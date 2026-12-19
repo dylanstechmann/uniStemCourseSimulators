@@ -3,11 +3,11 @@
   "id": "biomaterials",
   "legacy_code": "BME 350",
   "title": "Biomaterials & Tissue Engineering",
-  "description": "A partial, application-focused undergraduate sequence in biomaterials and cell-material interactions. Core instruction covers material properties, protein adsorption, scaffold transport/degradation, host-response evidence, and failure; selected tissue-engineering applications connect those foundations to cells, signals, and function.",
+  "description": "A partial, application-focused undergraduate sequence in biomaterials and cell-material interactions. Core instruction covers material properties, protein adsorption, scaffold fabrication/transport/degradation, tissue-regeneration rate limits, implant mechanics/corrosion budgets, host-response evidence, and failure; clinical translation, regulatory pathways, and commercialization remain out of scope.",
   "domain": "Bioengineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -19,7 +19,8 @@
       "Linked the four original lesson pairs to outcomes 1–4. Corrected the preserved scaffold-degradation and cartilage-evidence item associations, clarified the tissue-strategy objective to include functional readouts, broadened outcome 4 to include application-specific failure modes, and added direct practice for pore-architecture tradeoffs and cell-source choices. Existing question prompts and numeric keys are unchanged. The course remains partial, unreviewed and formative-only.",
       "Added an original comparative primer linking metal, ceramic, polymer and hydrogel classes to surface characterization, protein adsorption and application-specific host-response evidence; added eight formative items and four cards. All tabulated values are synthetic; course remains partial, unreviewed and formative-only.",
       "Clarified that biomaterials are the instructional core and tissue engineering is a selected application strand, then mapped the local sequence against undergraduate MIT OCW 3.051J and the selective graduate 20.441J comparator. The title remains, but comprehensive tissue regeneration, fabrication, clinical translation and implant design are not claimed; no lesson, item or card changed.",
-      "Linked the owner bioprinting-workbench repository as a link-only hobby/learning reference. No code, CAD, print parameter, protocol, dataset or validation claim was imported; the package remains partial, unreviewed and formative-only."
+      "Linked the owner bioprinting-workbench repository as a link-only hobby/learning reference. No code, CAD, print parameter, protocol, dataset or validation claim was imported; the package remains partial, unreviewed and formative-only.",
+      "Added four original quantitative modules (biomaterials-21 through biomaterials-24) covering tissue regeneration diffusion/remodeling/immune limits, scaffold fabrication rheology/electrospinning/lyophilization, implant stress-shielding/fatigue/wear/corrosion budgets, and an integrated candidate dossier with synthetic CSV table implant-fabrication-candidates.csv; added 28 formative items, 16 retrieval cards, and 1 self-assessment case rubric. Remains partial, unreviewed, and formative-only, with clinical translation, regulatory pathways, distribution, and commercialization excluded."
     ]
   },
   "prerequisites": {
@@ -565,11 +566,111 @@
         "biomaterials-outcome-3",
         "biomaterials-outcome-4"
       ]
+    },
+    {
+      "id": "biomaterials-21-objective-1",
+      "description": "Compute the Krogh-cylinder radial oxygen diffusion limit and compare cylindrical and planar diffusion scales to diagnose hypoxic-core risk.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomaterials-outcome-2",
+        "biomaterials-outcome-3"
+      ]
+    },
+    {
+      "id": "biomaterials-21-objective-2",
+      "description": "Formulate a net ECM remodeling balance combining synthesis with TIMP-buffered MMP proteolysis and evaluate steady-state turnover regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-3"
+      ]
+    },
+    {
+      "id": "biomaterials-21-objective-3",
+      "description": "Quantify M1/M2 macrophage fractions, fibrous-capsule diffusive resistance, and paracrine versus direct engraftment accounting.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-3",
+        "biomaterials-outcome-4"
+      ]
+    },
+    {
+      "id": "biomaterials-22-objective-1",
+      "description": "Compute power-law bioink viscosity and Hagen-Poiseuille extrusion wall shear stress to evaluate cell-viability shear thresholds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomaterials-outcome-2"
+      ]
+    },
+    {
+      "id": "biomaterials-22-objective-2",
+      "description": "Predict electrospinning fiber-diameter scaling and lyophilization pore-size control from solidification front velocity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-2"
+      ]
+    },
+    {
+      "id": "biomaterials-22-objective-3",
+      "description": "Evaluate crosslink gelation timing and printability shape factor trade-offs without equating geometric fidelity to biological function.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomaterials-outcome-2",
+        "biomaterials-outcome-4"
+      ]
+    },
+    {
+      "id": "biomaterials-23-objective-1",
+      "description": "Calculate composite axial load sharing and bone stress retention from implant and bone moduli and areas to quantify stress shielding.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomaterials-outcome-2"
+      ]
+    },
+    {
+      "id": "biomaterials-23-objective-2",
+      "description": "Compute the modified Goodman cyclic fatigue safety factor, Basquin cycle-life sensitivity, and Archard adhesive/abrasive wear volume.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomaterials-outcome-2",
+        "biomaterials-outcome-4"
+      ]
+    },
+    {
+      "id": "biomaterials-23-objective-3",
+      "description": "Apply Faraday's law to compute corrosion ion-release rates and evaluate galvanic area-ratio hazards without claiming regulatory safety.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-4"
+      ]
+    },
+    {
+      "id": "biomaterials-24-objective-1",
+      "description": "Screen synthetic fabrication, regeneration, and implant candidates simultaneously across non-compensatory quantitative gates.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-2",
+        "biomaterials-outcome-3",
+        "biomaterials-outcome-4"
+      ]
+    },
+    {
+      "id": "biomaterials-24-objective-2",
+      "description": "Document missing experimental evidence and exclude clinical translation, regulatory pathways, and commercialization from synthetic checks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomaterials-outcome-3",
+        "biomaterials-outcome-4"
+      ]
     }
   ],
   "duration": {
     "instructional_weeks": 14,
-    "equivalent_structure": "Proposed 14-week undergraduate scope only. Biomaterials properties, interfaces, scaffold mechanics/transport/degradation, host-response evidence and failure analysis form the core; selected cell, signal and tissue-engineering applications appear in weeks 9–14. Week 1 links the material-properties primer to material classes, surface characterization, adsorption and host-response evidence; week 6 pairs degradation time scales with controlled-release kinetics; week 12 is a synthetic degradation lab and week 14 reads a failure in a degrading vascular scaffold. The 3.051J/20.441J crosswalk identifies substantial omitted topics. Weeks 12–13 add an optional scaffold-property project with rehearsal practice and milestone self-checks. All activities are open, ungraded practice; there are no graded homework sets, exams or graded project, and workload is unmeasured, so the schedule is not evidence of semester equivalence.",
+    "equivalent_structure": "Proposed 14-week undergraduate scope only. Biomaterials properties, interfaces, scaffold fabrication/mechanics/transport/degradation, regeneration diffusion/remodeling limits, implant load-sharing/fatigue/wear/corrosion budgets, host-response evidence and failure analysis form the core; selected cell, signal and tissue-engineering applications appear in weeks 9–14. Week 1 links the material-properties primer to material classes, surface characterization, adsorption and host-response evidence; week 3 pairs scaffold architecture with fabrication rheology, electrospinning and lyophilization; week 6 pairs degradation time scales with controlled-release kinetics; week 9 pairs tissue strategies with Krogh diffusion, ECM remodeling and immune polarization; week 12 is a synthetic degradation lab with an optional scaffold-property project; week 13 pairs failure analysis with implant design budgets; and week 14 pairs vascular scaffold failure with Assignments 3 and 4. Clinical translation, regulatory pathways (FDA/EMA), commercial distribution and commercialization remain explicitly out of scope. All activities are open, ungraded practice and workload is unmeasured, so the schedule is not evidence of semester equivalence.",
     "weeks": [
       {
         "week": 1,
@@ -597,12 +698,14 @@
       },
       {
         "week": 3,
-        "title": "Scaffold architecture, degradation and mechanics",
+        "title": "Scaffold architecture, degradation, mechanics, and fabrication methods",
         "lesson_ids": [
-          "biomaterials-2"
+          "biomaterials-2",
+          "biomaterials-22"
         ],
         "assessment_ids": [
-          "biomaterials-2-practice"
+          "biomaterials-2-practice",
+          "biomaterials-22-practice"
         ]
       },
       {
@@ -663,12 +766,14 @@
       },
       {
         "week": 9,
-        "title": "Cells, signals and tissue-specific strategies",
+        "title": "Cells, signals, tissue strategies, and regeneration mechanisms",
         "lesson_ids": [
-          "biomaterials-3"
+          "biomaterials-3",
+          "biomaterials-21"
         ],
         "assessment_ids": [
-          "biomaterials-3-practice"
+          "biomaterials-3-practice",
+          "biomaterials-21-practice"
         ]
       },
       {
@@ -707,13 +812,15 @@
       },
       {
         "week": 13,
-        "title": "Translation, biocompatibility and failure analysis",
+        "title": "Translation, failure analysis, and implant design principles",
         "lesson_ids": [
-          "biomaterials-4"
+          "biomaterials-4",
+          "biomaterials-23"
         ],
         "assessment_ids": [
           "biomaterials-4-practice",
-          "biomaterials-scaffold-project"
+          "biomaterials-scaffold-project",
+          "biomaterials-23-practice"
         ]
       },
       {
@@ -721,12 +828,14 @@
         "title": "Reading a failure in a degrading vascular scaffold",
         "lesson_ids": [
           "biomaterials-13",
-          "biomaterials-20"
+          "biomaterials-20",
+          "biomaterials-24"
         ],
         "assessment_ids": [
           "biomaterials-13-practice",
           "biomaterials-case",
-          "biomaterials-20-practice"
+          "biomaterials-20-practice",
+          "biomaterials-24-practice"
         ]
       }
     ]
@@ -1474,6 +1583,151 @@
           ]
         }
       ]
+    },
+    {
+      "id": "biomaterials-module-21",
+      "title": "Tissue regeneration mechanisms: ECM remodeling, angiogenesis diffusion limits, and immune polarization",
+      "source_ids": [
+        "biomaterials",
+        "tissueEngineering"
+      ],
+      "lessons": [
+        {
+          "id": "biomaterials-21",
+          "title": "Tissue regeneration mechanisms: ECM remodeling, angiogenesis diffusion limits, and immune polarization",
+          "reading": "modules/21-tissue-regeneration-mechanisms.md",
+          "objectives": [
+            "biomaterials-21-objective-1",
+            "biomaterials-21-objective-2",
+            "biomaterials-21-objective-3"
+          ],
+          "worked_example": "For a synthetic vascularized construct with D = 1.6 × 10⁻⁹ m²/s, C₀ = 0.18 mol/m³, and q_v = 0.045 mol/(m³·s), the Krogh oxygen diffusion limit is R_max = √(4 D C₀ / q_v) = 160 μm. A 60 μm fibrous capsule with D_eff = 5.0 × 10⁻¹⁰ m²/s adds resistance R_cap = 1.20 × 10⁵ s/m in series with R_scaf = 4.0 × 10⁴ s/m, leaving only 25.0% of bare flux.",
+          "question_ids": [
+            "biomaterials-21:krogh-radius",
+            "biomaterials-21:planar-vs-krogh",
+            "biomaterials-21:mmp-timp-steady-state",
+            "biomaterials-21:capsule-flux-fraction",
+            "biomaterials-21:paracrine-immune-accounting",
+            "biomaterials-21:damkohler-hypoxia",
+            "biomaterials-21:paracrine-attribution",
+            "biomaterials-21:regeneration-model-limits"
+          ],
+          "card_ids": [
+            "biomaterials-21-card-1",
+            "biomaterials-21-card-2",
+            "biomaterials-21-card-3",
+            "biomaterials-21-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomaterials-module-22",
+      "title": "Scaffold fabrication methods: electrospinning, extrusion bioprinting rheology, and lyophilization pore control",
+      "source_ids": [
+        "biomaterials",
+        "tissueEngineering",
+        "owner-bioprinting-workbench"
+      ],
+      "lessons": [
+        {
+          "id": "biomaterials-22",
+          "title": "Scaffold fabrication methods: electrospinning, extrusion bioprinting rheology, and lyophilization pore control",
+          "reading": "modules/22-scaffold-fabrication-methods.md",
+          "objectives": [
+            "biomaterials-22-objective-1",
+            "biomaterials-22-objective-2",
+            "biomaterials-22-objective-3"
+          ],
+          "worked_example": "A synthetic power-law bioink with K = 32 Pa·s^0.40 and n = 0.40 flowing at Q = 5.0 mm³/s through a nozzle of radius R = 0.20 mm has apparent wall shear rate 795.8 s⁻¹ and Rabinowitsch-corrected wall shear rate 1094.2 s⁻¹, yielding apparent viscosity 0.481 Pa·s and wall shear stress 525.9 Pa; halving R at fixed Q raises shear rate eightfold.",
+          "question_ids": [
+            "biomaterials-22:power-law-viscosity",
+            "biomaterials-22:wall-shear-stress",
+            "biomaterials-22:lyophilization-pore-size",
+            "biomaterials-22:printability-shape-factor",
+            "biomaterials-22:electrospinning-and-nozzle-scaling",
+            "biomaterials-22:nozzle-radius-scaling",
+            "biomaterials-22:gelation-window-fidelity",
+            "biomaterials-22:fabrication-tradeoffs"
+          ],
+          "card_ids": [
+            "biomaterials-22-card-1",
+            "biomaterials-22-card-2",
+            "biomaterials-22-card-3",
+            "biomaterials-22-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomaterials-module-23",
+      "title": "Implant design principles: stress shielding, cyclic fatigue, wear, and corrosion-ion budgets",
+      "source_ids": [
+        "biomaterials",
+        "biomaterials-semester-topics"
+      ],
+      "lessons": [
+        {
+          "id": "biomaterials-23",
+          "title": "Implant design principles: stress shielding, cyclic fatigue, wear, and corrosion-ion budgets",
+          "reading": "modules/23-implant-design-principles.md",
+          "objectives": [
+            "biomaterials-23-objective-1",
+            "biomaterials-23-objective-2",
+            "biomaterials-23-objective-3"
+          ],
+          "worked_example": "Against cortical bone (E_b = 18 GPa, A_b = 220 mm²), a stiff stem (E_i = 110 GPa, A_i = 54 mm²) leaves bone stress retention σ_b / σ_native = 0.400 (60% shielding), whereas a compliant stem (E_i = 33 GPa) raises retention to 0.690. Separately, a trivalent alloy (M = 52.0 g/mol, z = 3) at I_corr = 2.5 μA releases 38.8 μg/day.",
+          "question_ids": [
+            "biomaterials-23:stress-shielding-ratio",
+            "biomaterials-23:goodman-safety-factor",
+            "biomaterials-23:archard-wear-volume",
+            "biomaterials-23:faraday-ion-release",
+            "biomaterials-23:fatigue-galvanic-coupled",
+            "biomaterials-23:stress-shielding-direction",
+            "biomaterials-23:galvanic-area-ratio",
+            "biomaterials-23:implant-budget-limits"
+          ],
+          "card_ids": [
+            "biomaterials-23-card-1",
+            "biomaterials-23-card-2",
+            "biomaterials-23-card-3",
+            "biomaterials-23-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomaterials-module-24",
+      "title": "Assignment 4: integrated scaffold fabrication, regeneration, and implant design dossier",
+      "source_ids": [
+        "biomaterials",
+        "tissueEngineering",
+        "biomaterials-semester-topics"
+      ],
+      "lessons": [
+        {
+          "id": "biomaterials-24",
+          "title": "Assignment 4: integrated scaffold fabrication, regeneration, and implant design dossier",
+          "reading": "assignments/coursework-04-fabrication-regeneration-implant-dossier.md",
+          "objectives": [
+            "biomaterials-24-objective-1",
+            "biomaterials-24-objective-2"
+          ],
+          "worked_example": "Across the four synthetic candidates in implant-fabrication-candidates.csv, evaluate every gate without averaging: Cand-1 fails extrusion wall shear (> 5000 Pa), Cand-2 fails Krogh oxygen radius (< 180 μm), Cand-3 fails both bone stress retention (< 0.50) and Faraday release (> 50 μg/day), and only Cand-4 satisfies all five model gates.",
+          "question_ids": [
+            "biomaterials-24:dossier-fabrication-krogh",
+            "biomaterials-24:dossier-implant-budget",
+            "biomaterials-24:noncompensatory-disqualification",
+            "biomaterials-24:dossier-evidence-boundary"
+          ],
+          "card_ids": [
+            "biomaterials-24-card-1",
+            "biomaterials-24-card-2",
+            "biomaterials-24-card-3",
+            "biomaterials-24-card-4"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -2006,6 +2260,111 @@
         "biomaterials-20:depth-2"
       ],
       "points": 8
+    },
+    {
+      "id": "biomaterials-21-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Tissue regeneration mechanisms practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "biomaterials-21-objective-1",
+        "biomaterials-21-objective-2",
+        "biomaterials-21-objective-3",
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-2",
+        "biomaterials-outcome-3",
+        "biomaterials-outcome-4"
+      ],
+      "question_ids": [
+        "biomaterials-21:krogh-radius",
+        "biomaterials-21:planar-vs-krogh",
+        "biomaterials-21:mmp-timp-steady-state",
+        "biomaterials-21:capsule-flux-fraction",
+        "biomaterials-21:paracrine-immune-accounting",
+        "biomaterials-21:damkohler-hypoxia",
+        "biomaterials-21:paracrine-attribution",
+        "biomaterials-21:regeneration-model-limits"
+      ],
+      "points": 11
+    },
+    {
+      "id": "biomaterials-22-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Scaffold fabrication methods practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "biomaterials-22-objective-1",
+        "biomaterials-22-objective-2",
+        "biomaterials-22-objective-3",
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-2",
+        "biomaterials-outcome-4"
+      ],
+      "question_ids": [
+        "biomaterials-22:power-law-viscosity",
+        "biomaterials-22:wall-shear-stress",
+        "biomaterials-22:lyophilization-pore-size",
+        "biomaterials-22:printability-shape-factor",
+        "biomaterials-22:electrospinning-and-nozzle-scaling",
+        "biomaterials-22:nozzle-radius-scaling",
+        "biomaterials-22:gelation-window-fidelity",
+        "biomaterials-22:fabrication-tradeoffs"
+      ],
+      "points": 11
+    },
+    {
+      "id": "biomaterials-23-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Implant design principles practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "biomaterials-23-objective-1",
+        "biomaterials-23-objective-2",
+        "biomaterials-23-objective-3",
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-2",
+        "biomaterials-outcome-4"
+      ],
+      "question_ids": [
+        "biomaterials-23:stress-shielding-ratio",
+        "biomaterials-23:goodman-safety-factor",
+        "biomaterials-23:archard-wear-volume",
+        "biomaterials-23:faraday-ion-release",
+        "biomaterials-23:fatigue-galvanic-coupled",
+        "biomaterials-23:stress-shielding-direction",
+        "biomaterials-23:galvanic-area-ratio",
+        "biomaterials-23:implant-budget-limits"
+      ],
+      "points": 11
+    },
+    {
+      "id": "biomaterials-24-practice",
+      "type": "homework",
+      "mode": "practice",
+      "title": "Assignment 4: integrated fabrication, regeneration, and implant dossier (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "biomaterials-24-objective-1",
+        "biomaterials-24-objective-2",
+        "biomaterials-outcome-1",
+        "biomaterials-outcome-2",
+        "biomaterials-outcome-3",
+        "biomaterials-outcome-4"
+      ],
+      "question_ids": [
+        "biomaterials-24:dossier-fabrication-krogh",
+        "biomaterials-24:dossier-implant-budget",
+        "biomaterials-24:noncompensatory-disqualification",
+        "biomaterials-24:dossier-evidence-boundary"
+      ],
+      "points": 10
     }
   ],
   "grading_policy": {
@@ -2130,28 +2489,33 @@
       "version": "0.5.1",
       "date": "2026-11-29",
       "summary": "Linked the owner bioprinting-workbench repository as a link-only hobby/learning reference. No code, CAD, print parameter, protocol, dataset or validation claim was imported; the package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.6.0",
+      "date": "2026-12-13",
+      "summary": "Added four original quantitative modules (biomaterials-21 through biomaterials-24): tissue regeneration diffusion/ECM/immune models, scaffold fabrication rheology/electrospinning/lyophilization, implant stress-shielding/fatigue/wear/corrosion budgets, and Assignment 4 dossier backed by synthetic CSV assignments/implant-fabrication-candidates.csv. Added 28 practice items, 16 retrieval cards, and 1 self-assessment case rubric while preserving all prior routes, keys, cards, and cases. Clinical translation, regulatory pathways (FDA/EMA), distribution, and commercialization remain explicitly excluded; package remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "The four original legacy units remain short primers despite their expansion; the package includes one synthetic-data virtual lab and one comparative primer, and is not equivalent to a full university semester. Tissue engineering is a selected application strand, not comprehensive training in regeneration mechanisms, scaffold fabrication, clinical translation or implant design; see scope-crosswalk.md.",
-    "A proposed 14-week schedule exists but is unmeasured and unreviewed. There is one synthetic-data virtual lab and three connected open reports but no experimental laboratory sequence,midterm or cumulative final. An optional scaffold-property project guide with rehearsal practice and Case studio milestone self-checks (weeks 12–13) is ungraded practice; the separate project draft stays inactive.",
-    "Practice items are short formative checks (two to three per expanded prototype unit and six to eleven per original lesson); they do not demonstrate comprehensive outcome coverage or mastery, and objective associations remain provisional.",
+    "The four original legacy units remain short primers despite their expansion; the package includes one synthetic-data virtual lab and four open dossiers, and is not equivalent to a full university semester.",
+    "A proposed 14-week schedule exists across 26 routes (150 practice items, 89 retrieval cards, 7 self-assessment cases) but is unmeasured and unreviewed. There is no wet-laboratory sequence, midterm, or cumulative final.",
+    "Practice items are formative checks; they do not demonstrate comprehensive mastery, and objective associations remain provisional.",
     "Bloom labels and structured prerequisite edges are initial authoring classifications awaiting subject-matter review.",
     "Question answers and solution feedback are intentionally public practice authoring specifications, not restricted exam keys.",
     "Total workload and weekly duration are unknown; former nominal credit values and hardcoded reading times do not establish workload.",
-    "All materials, cells, animals and numbers are synthetic teaching examples; this package gives no laboratory protocols or medical advice and says nothing about any real material, device, cell line or person. The formulas are first-order textbook estimates, not design methods.",
-    "The material-class comparison and host-response sequence is introductory. It does not cover the breadth of metals, ceramics, polymers, surface-modification techniques, complement/coagulation mechanisms, tissue-specific healing or device standards in the official comparators; its synthetic table is not material-performance data.",
-    "The scaffold-property project is optional and ungraded. Its five milestones are Case studio self-checks whose private drafts are never submitted or scored; the rehearsal practice uses separate synthetic candidates and criteria, and no software check evaluates a learner's project calculations or written interpretation. Milestone weeks are planning suggestions, not measured workload or deadlines.",
-    "The added surface reaction/common-site layer and linear cell-assay/net-growth models develop bounded mechanisms and quantitative evidence. Real coating chemistry,corrosion,polymer-brush conformations,protein structural changes,broader tissue/host mechanisms,biosensors,organ replacement and regulatory practice remain selective or deferred. No material-performance or compatibility claim is established.",
-    "Of the 116 numerical answers, 23 require units, 48 check significant figures and 0 check dimensions. New continuous normalized fields request three significant figures. Full reports,plots,code and experiments are not automatically evaluated."
+    "All materials, bioinks, cells, animals, alloys, and candidate tables are synthetic teaching examples; this package gives no laboratory protocols or medical advice, provides no fabrication recipes, and says nothing about any real material, device, cell line, or person.",
+    "The 0.6.0 regeneration, fabrication, and implant-design models are first-order lumped teaching equations. Clinical translation, regulatory approval pathways (FDA/EMA), commercial distribution, and commercialization are explicitly out of scope.",
+    "The scaffold-property project is optional and ungraded. Its five milestones are Case studio self-checks whose private drafts are never submitted or scored; the separate project draft stays inactive."
   ],
   "intentionally_omitted": [
-    "Graded assessments, an activated integrative project and a laboratory sequence are not authored yet (one synthetic-data virtual lab exists); the original lessons extend a partial package.",
-    "Detailed surface-analysis theory, comprehensive immune signaling, broad device-class coverage and graded laboratory or exam assessment remain outside this bounded primer."
+    "Graded assessments, an activated integrative project, and an experimental wet-laboratory sequence are not authored.",
+    "Clinical translation, regulatory approval pathways (FDA/EMA), patient-specific clinical protocols, commercial distribution, and commercialization are explicitly out of scope.",
+    "Detailed multi-physics finite-element implant modeling, polymer-brush conformation physics, organ-replacement therapies, and biosensors remain outside this undergraduate sequence."
   ],
   "learner_resources": [
     "labs/scaffold-degradation-time-course.csv",
     "assessment-specs/scaffold-property-comparison.csv",
-    "assignments/scaffold-rehearsal-candidates.csv"
+    "assignments/scaffold-rehearsal-candidates.csv",
+    "assignments/implant-fabrication-candidates.csv"
   ]
 }

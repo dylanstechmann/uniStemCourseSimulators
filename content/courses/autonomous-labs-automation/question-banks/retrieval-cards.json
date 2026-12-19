@@ -1,0 +1,693 @@
+{
+  "schema_version": "1.0",
+  "course_id": "autonomous-labs-automation",
+  "cards": [
+    {
+      "id": "autonomous-labs-automation-1-card-1",
+      "lesson_id": "autonomous-labs-automation-1",
+      "front": "2D homogeneous affine deck transform",
+      "back": "Maps deck-slot (x_d, y_d) to machine (x_m, y_m) via 6 parameters (translation, rotation, x/y scale, shear); needs >= 3 non-collinear fiducials.",
+      "objective_ids": [
+        "autonomous-labs-automation-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-1-card-2",
+      "lesson_id": "autonomous-labs-automation-1",
+      "front": "Jacobian rotational lever-arm error",
+      "back": "Joint angular uncertainty sigma_theta propagates laterally as L_arm * sigma_theta through the manipulator Jacobian.",
+      "objective_ids": [
+        "autonomous-labs-automation-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-1-card-3",
+      "lesson_id": "autonomous-labs-automation-1",
+      "front": "RSS tip-to-well positioning budget",
+      "back": "sigma_xy = sqrt(sigma_stage^2 + sigma_fid^2 + (L_arm * sigma_theta)^2); uncalibrated systematic bias adds linearly outside RSS.",
+      "objective_ids": [
+        "autonomous-labs-automation-1-objective-1",
+        "autonomous-labs-automation-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-1-card-4",
+      "lesson_id": "autonomous-labs-automation-1",
+      "front": "384-well radial clearance margin",
+      "back": "Delta_margin = r_well - r_tip - 3 * sigma_xy; must stay > 0 to avoid tip-to-wall contact.",
+      "objective_ids": [
+        "autonomous-labs-automation-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-2-card-1",
+      "lesson_id": "autonomous-labs-automation-2",
+      "front": "Boyle air-cushion dead-volume deficit",
+      "back": "delta_V_boyle = V_d * dP_h / (P0 - dP_h), where dP_h = rho * g * h reduces actual aspirated volume below piston stroke V_t.",
+      "objective_ids": [
+        "autonomous-labs-automation-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-2-card-2",
+      "lesson_id": "autonomous-labs-automation-2",
+      "front": "Altitude & dead-volume sensitivity",
+      "back": "Lower ambient P0 or oversized dead volume V_d magnifies relative under-aspiration delta_boyle = delta_V_boyle / V_t.",
+      "objective_ids": [
+        "autonomous-labs-automation-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-2-card-3",
+      "lesson_id": "autonomous-labs-automation-2",
+      "front": "Thermal air-cushion drift",
+      "back": "delta_V_T = V_d * (delta_T / T0); warming cold trapped air expands the cushion and causes premature tip dripping.",
+      "objective_ids": [
+        "autonomous-labs-automation-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-2-card-4",
+      "lesson_id": "autonomous-labs-automation-2",
+      "front": "Microplate edge evaporation bias",
+      "back": "Perimeter wells lose solvent faster than interior wells, concentrating non-volatile solutes by V0 / (V0 - V_evap).",
+      "objective_ids": [
+        "autonomous-labs-automation-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-3-card-1",
+      "lesson_id": "autonomous-labs-automation-3",
+      "front": "Hagen-Poiseuille tip pressure drop",
+      "back": "delta_P_HP = 8 * mu * L_tip * Q / (pi * r_tip^4); halving tip radius r_tip increases viscous resistance 16-fold.",
+      "objective_ids": [
+        "autonomous-labs-automation-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-3-card-2",
+      "lesson_id": "autonomous-labs-automation-3",
+      "front": "Pneumatic-hydraulic RC lag constant",
+      "back": "tau_lag = R_hyd * C_air = (8 * mu * L_tip / (pi * r_tip^4)) * (V_d / P0), independent of stroke rate Q.",
+      "objective_ids": [
+        "autonomous-labs-automation-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-3-card-3",
+      "lesson_id": "autonomous-labs-automation-3",
+      "front": "Post-stroke equilibration wait rule",
+      "back": "Waiting 4 * tau_lag recovers 1 - exp(-4) = 98.2% of transient viscous deficit before tip withdrawal.",
+      "objective_ids": [
+        "autonomous-labs-automation-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-3-card-4",
+      "lesson_id": "autonomous-labs-automation-3",
+      "front": "Bond number & capillary retention",
+      "back": "Bo = rho * g * r_tip^2 / gamma << 1 means surface tension dominates gravity, requiring controlled blowout or touch-off.",
+      "objective_ids": [
+        "autonomous-labs-automation-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-4-card-1",
+      "lesson_id": "autonomous-labs-automation-4",
+      "front": "Gravimetric air-buoyancy correction",
+      "back": "V_grav = (m_app / rho_g_ml) * (1 - rho_air / rho_cal) / (1 - rho_air / rho_kg_m3); corrects low-density air displacement.",
+      "objective_ids": [
+        "autonomous-labs-automation-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-4-card-2",
+      "lesson_id": "autonomous-labs-automation-4",
+      "front": "Load-cell 2% settling time",
+      "back": "t_s = 4 / (zeta * omega_n); sampling earlier captures mechanical ringing instead of equilibrium mass.",
+      "objective_ids": [
+        "autonomous-labs-automation-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-4-card-3",
+      "lesson_id": "autonomous-labs-automation-4",
+      "front": "Microplate vertical optical pathlength",
+      "back": "Nominal flat-cylinder ell_eff = V / (pi * r_w^2); hydrophilic meniscus curvature shortens center-beam pathlength.",
+      "objective_ids": [
+        "autonomous-labs-automation-4-objective-2",
+        "autonomous-labs-automation-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-4-card-4",
+      "lesson_id": "autonomous-labs-automation-4",
+      "front": "Replicate CV% vs. Z'-factor",
+      "back": "CV% = 100 * s / mean measures dispersion; Z' = 1 - 3*(sigma_p + sigma_n)/|mu_p - mu_n| gauges control separation.",
+      "objective_ids": [
+        "autonomous-labs-automation-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-5-card-1",
+      "lesson_id": "autonomous-labs-automation-5",
+      "front": "Deterministic workcell FSM invariants",
+      "back": "Guarded transitions must be mutually exclusive; dispense timeouts enter FAULT_LOCKED rather than silent auto-retry.",
+      "objective_ids": [
+        "autonomous-labs-automation-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-5-card-2",
+      "lesson_id": "autonomous-labs-automation-5",
+      "front": "Four Coffman deadlock conditions",
+      "back": "Mutual exclusion, hold-and-wait, no preemption, and circular wait; breaking global circular lock order prevents deadlock.",
+      "objective_ids": [
+        "autonomous-labs-automation-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-5-card-3",
+      "lesson_id": "autonomous-labs-automation-5",
+      "front": "Petri-net P-invariant mutual exclusion",
+      "back": "Token conservation M(p_lock) + M(p_runA) + M(p_runB) = 1 proves at most one pipeline uses a shared station.",
+      "objective_ids": [
+        "autonomous-labs-automation-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-5-card-4",
+      "lesson_id": "autonomous-labs-automation-5",
+      "front": "Banker's safe-sequence check",
+      "back": "A pooled buffer state is safe iff some completion ordering satisfies remaining need N_i <= available W at each step.",
+      "objective_ids": [
+        "autonomous-labs-automation-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-6-card-1",
+      "lesson_id": "autonomous-labs-automation-6",
+      "front": "Little's Law in workcells",
+      "back": "L_wip = lambda_arr * W_res holds for stable queues without assuming specific service-time distributions.",
+      "objective_ids": [
+        "autonomous-labs-automation-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-6-card-2",
+      "lesson_id": "autonomous-labs-automation-6",
+      "front": "Bottleneck cycle & steady throughput",
+      "back": "T_bn = max_k(t_k / c_k) and TP = 3600 / T_bn plates/h; speeding up non-bottlenecks yields zero steady throughput gain.",
+      "objective_ids": [
+        "autonomous-labs-automation-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-6-card-3",
+      "lesson_id": "autonomous-labs-automation-6",
+      "front": "Flow-shop Gantt makespan",
+      "back": "C_max = sum(t_k) + (N - 1) * T_bn; N = 1 plate sees latency sum(t_k) without pipelining speedup.",
+      "objective_ids": [
+        "autonomous-labs-automation-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-6-card-4",
+      "lesson_id": "autonomous-labs-automation-6",
+      "front": "High utilization & kinetic windows",
+      "back": "With stochastic retries, queue wait diverges as utilization rho -> 1, violating fixed enzymatic time windows.",
+      "objective_ids": [
+        "autonomous-labs-automation-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-7-card-1",
+      "lesson_id": "autonomous-labs-automation-7",
+      "front": "RBF Gaussian-process covariance",
+      "back": "k(x, x') = sigma_f^2 * exp(-(x - x')^2 / (2 * l^2)); lengthscale l sets spatial correlation range.",
+      "objective_ids": [
+        "autonomous-labs-automation-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-7-card-2",
+      "lesson_id": "autonomous-labs-automation-7",
+      "front": "GP posterior mean and variance",
+      "back": "mu_* = k_*^T (K + sigma_n^2 I)^-1 y and sigma_*^2 = k(x_*, x_*) - k_*^T C^-1 k_* (depends only on X, not y).",
+      "objective_ids": [
+        "autonomous-labs-automation-7-objective-1",
+        "autonomous-labs-automation-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-7-card-3",
+      "lesson_id": "autonomous-labs-automation-7",
+      "front": "Upper Confidence Bound (UCB)",
+      "back": "alpha_UCB(x) = mu_*(x) + kappa * sigma_*(x) trades off exploitation and exploration explicitly via kappa.",
+      "objective_ids": [
+        "autonomous-labs-automation-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-7-card-4",
+      "lesson_id": "autonomous-labs-automation-7",
+      "front": "Expected Improvement (EI) at mu_* = y_best",
+      "back": "EI = (mu_* - y_best)*Phi(Z) + sigma_* * phi(Z); remains strictly positive (~0.3989*sigma_*) when mu_* = y_best.",
+      "objective_ids": [
+        "autonomous-labs-automation-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-8-card-1",
+      "lesson_id": "autonomous-labs-automation-8",
+      "front": "Economic & regret stopping criteria",
+      "back": "Stop when max EI < c_step and posterior regret bound falls below target, avoiding premature halt during exploration.",
+      "objective_ids": [
+        "autonomous-labs-automation-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-8-card-2",
+      "lesson_id": "autonomous-labs-automation-8",
+      "front": "Kriging Believer batch diversity",
+      "back": "Hallucinating y = mu_*(x^(1)) updates C^-1 to shrink local variance around queued wells before selecting x^(2).",
+      "objective_ids": [
+        "autonomous-labs-automation-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-8-card-3",
+      "lesson_id": "autonomous-labs-automation-8",
+      "front": "Local penalization repulsion",
+      "back": "Multiplies acquisition by (1 - exp(-d^2 / (2 * r_pen^2))) to prevent redundant clustering around one peak.",
+      "objective_ids": [
+        "autonomous-labs-automation-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-8-card-4",
+      "lesson_id": "autonomous-labs-automation-8",
+      "front": "Lengthscale & noise safeguards",
+      "back": "Clamp sigma_n >= sigma_metrology, bound lengthscale priors, and reserve 10-20% space-filling anchors.",
+      "objective_ids": [
+        "autonomous-labs-automation-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-9-card-1",
+      "lesson_id": "autonomous-labs-automation-9",
+      "front": "Pressure-waveform fault separation",
+      "back": "Tip clogs spike |p_min| and integral I_p with slow bleed-down; air/foam suction collapses |p_min| with noise bursts.",
+      "objective_ids": [
+        "autonomous-labs-automation-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-9-card-2",
+      "lesson_id": "autonomous-labs-automation-9",
+      "front": "EWMA statistic & asymptotic limits",
+      "back": "z_t = lambda*x_t + (1-lambda)*z_{t-1}; limits mu_0 +/- L*sigma*sqrt(lambda / (2 - lambda)).",
+      "objective_ids": [
+        "autonomous-labs-automation-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-9-card-3",
+      "lesson_id": "autonomous-labs-automation-9",
+      "front": "Tabular upper CUSUM update",
+      "back": "C_t^+ = max(0, x_t - (mu_0 + K) + C_{t-1}^+); triggers out-of-control alarm when C_t^+ > H.",
+      "objective_ids": [
+        "autonomous-labs-automation-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-9-card-4",
+      "lesson_id": "autonomous-labs-automation-9",
+      "front": "Robust MAD outlier gating",
+      "back": "Modified z = (x - median) / (1.4826 * MAD); flag |M_i| > 3.5 in metadata without deleting or zeroing.",
+      "objective_ids": [
+        "autonomous-labs-automation-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-10-card-1",
+      "lesson_id": "autonomous-labs-automation-10",
+      "front": "Fail-closed active-high conjunction",
+      "back": "E_motion = I_door AND I_spill AND I_coll AND I_hb; open/broken sensor lines drop to 0 and halt motion.",
+      "objective_ids": [
+        "autonomous-labs-automation-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-10-card-2",
+      "lesson_id": "autonomous-labs-automation-10",
+      "front": "Watchdog latency margin",
+      "back": "delta_t_margin = T_wd - (t_poll + t_actuate) > 0 guarantees clearing before timeout; T_wd must still exceed heartbeat jitter.",
+      "objective_ids": [
+        "autonomous-labs-automation-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-10-card-3",
+      "lesson_id": "autonomous-labs-automation-10",
+      "front": "Common-cause fault-tree coupling",
+      "back": "P_sys = (1 - beta_CCF)^2 * P_A * P_B + beta_CCF * min(P_A, P_B); beta_CCF limits dual-channel gain.",
+      "objective_ids": [
+        "autonomous-labs-automation-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-10-card-4",
+      "lesson_id": "autonomous-labs-automation-10",
+      "front": "Model-only E-STOP & safety scope",
+      "back": "FSM reachability and spill-tray capacity checks verify logic models only, never physical robot safety certification.",
+      "objective_ids": [
+        "autonomous-labs-automation-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-11-card-1",
+      "lesson_id": "autonomous-labs-automation-11",
+      "front": "Content-addressed SHA-256 provenance",
+      "back": "Hashing raw instrument bytes and protocol manifests detects single-character tampering or silent edits.",
+      "objective_ids": [
+        "autonomous-labs-automation-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-11-card-2",
+      "lesson_id": "autonomous-labs-automation-11",
+      "front": "Barcode-to-well bijection",
+      "back": "Every scanned plate_barcode maps 1-to-1 to expected 96/384 well keys with finite numeric validation.",
+      "objective_ids": [
+        "autonomous-labs-automation-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-11-card-3",
+      "lesson_id": "autonomous-labs-automation-11",
+      "front": "Missing-channel preservation rule",
+      "back": "Blank unrecorded channels must stay null/blank; zero imputation severely deflates means and explodes CV%.",
+      "objective_ids": [
+        "autonomous-labs-automation-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-11-card-4",
+      "lesson_id": "autonomous-labs-automation-11",
+      "front": "Pseudoreplication vs. technical repeats",
+      "back": "Repeated dispenses from one source preparation share batch error; provenance models exclude 21 CFR Part 11 certification.",
+      "objective_ids": [
+        "autonomous-labs-automation-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-12-card-1",
+      "lesson_id": "autonomous-labs-automation-12",
+      "front": "Lab reconciliation: Boyle vs. gravimetry",
+      "back": "Compare buoyancy-corrected V_grav against V_asp = V_t - delta_V_boyle to flag partial clogs (LH04).",
+      "objective_ids": [
+        "autonomous-labs-automation-12-objective-1",
+        "autonomous-labs-automation-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-12-card-2",
+      "lesson_id": "autonomous-labs-automation-12",
+      "front": "Lab viscous suction scaling",
+      "back": "Evaluate delta_P_HP across LH01-LH06 to spot high-viscosity, narrow-tip resistance spikes (LH02).",
+      "objective_ids": [
+        "autonomous-labs-automation-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-12-card-3",
+      "lesson_id": "autonomous-labs-automation-12",
+      "front": "Lab blank channel preservation (LH05)",
+      "back": "Keep LH05 gravimetric and optical metrics blank ('gravimetric-optical-unrecorded') rather than imputing zeros.",
+      "objective_ids": [
+        "autonomous-labs-automation-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-12-card-4",
+      "lesson_id": "autonomous-labs-automation-12",
+      "front": "Lab Beer-Lambert & Little's Law",
+      "back": "Invert A = eps * ell * c for concentration and verify incubator residence W_res = L_wip * T_cycle.",
+      "objective_ids": [
+        "autonomous-labs-automation-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-13-card-1",
+      "lesson_id": "autonomous-labs-automation-13",
+      "front": "Flow-rate vs. suction & lag coupling",
+      "back": "Raising Q speeds active stroke time but increases delta_P_HP linearly and leaves tau_lag unchanged.",
+      "objective_ids": [
+        "autonomous-labs-automation-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-13-card-2",
+      "lesson_id": "autonomous-labs-automation-13",
+      "front": "Shared polling bus vs. watchdog margin",
+      "back": "Adding sensors on one polled bus raises t_poll and shrinks watchdog margin delta_t_margin.",
+      "objective_ids": [
+        "autonomous-labs-automation-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-13-card-3",
+      "lesson_id": "autonomous-labs-automation-13",
+      "front": "Pareto frontier dominance",
+      "back": "Design A dominates B iff A is <= B on all minimized objectives and strictly < on at least one.",
+      "objective_ids": [
+        "autonomous-labs-automation-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-13-card-4",
+      "lesson_id": "autonomous-labs-automation-13",
+      "front": "Non-bottleneck speed futility",
+      "back": "Boosting Q above a reader or incubator bottleneck yields zero steady throughput gain while adding suction risk.",
+      "objective_ids": [
+        "autonomous-labs-automation-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-14-card-1",
+      "lesson_id": "autonomous-labs-automation-14",
+      "front": "Stepper linear & volumetric step resolution",
+      "back": "delta_z = p_lead / (N_steps * m_micro) and delta_V_step = pi * r_syr^2 * delta_z (in uL when mm are used).",
+      "objective_ids": [
+        "autonomous-labs-automation-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-14-card-2",
+      "lesson_id": "autonomous-labs-automation-14",
+      "front": "Lead-screw torque requirement",
+      "back": "tau_req = F_ax * p_lead_m / (2 * pi * eta_screw); open-loop axes target SF_tau = tau_motor / tau_req >= 2.0.",
+      "objective_ids": [
+        "autonomous-labs-automation-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-14-card-3",
+      "lesson_id": "autonomous-labs-automation-14",
+      "front": "Microstepping friction limit",
+      "back": "High microstepping factors do not multiply torque margin; seal drag can stall microsteps into full-step errors.",
+      "objective_ids": [
+        "autonomous-labs-automation-14-objective-1",
+        "autonomous-labs-automation-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-14-card-4",
+      "lesson_id": "autonomous-labs-automation-14",
+      "front": "Amortized hardware & calibration cost",
+      "back": "C_plate = C_BOM / N_life + C_cal / N_cal + C_cons; inline gravimetry lowers C_cal to allow tighter N_cal.",
+      "objective_ids": [
+        "autonomous-labs-automation-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-project-guide-card-1",
+      "lesson_id": "autonomous-labs-automation-project-guide",
+      "front": "Project RSS & Boyle screening limits",
+      "back": "Project bounds: sigma_xy <= 0.150 mm and delta_boyle <= 2.50% (rehearsal: 0.120 mm, 2.00%).",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-project-guide-card-2",
+      "lesson_id": "autonomous-labs-automation-project-guide",
+      "front": "Project viscous & throughput bounds",
+      "back": "Project bounds: delta_P_HP <= 8000 Pa and bottleneck TP >= 12.0 plates/h (rehearsal: 6000 Pa, 15.0 plates/h).",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-project-guide-card-3",
+      "lesson_id": "autonomous-labs-automation-project-guide",
+      "front": "Project watchdog margin & candidate verdict",
+      "back": "Watchdog margin >= 0.250 s; C_A and C_D pass all five, C_B fails only delta_P_HP, and C_C fails all five.",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-project-guide-card-4",
+      "lesson_id": "autonomous-labs-automation-project-guide",
+      "front": "Project non-operational boundary",
+      "back": "Passing algebraic screening thresholds proves mathematical consistency only, not safety certification or GLP compliance.",
+      "objective_ids": [
+        "autonomous-labs-automation-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-15-card-1",
+      "lesson_id": "autonomous-labs-automation-15",
+      "front": "End-to-end relative uncertainty propagation",
+      "back": "u_c / c = sqrt((u_V/V)^2 + (u_A/A)^2 + (u_ell/ell)^2) for independent errors; single large terms dominate.",
+      "objective_ids": [
+        "autonomous-labs-automation-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-15-card-2",
+      "lesson_id": "autonomous-labs-automation-15",
+      "front": "Coupled fluidic wait & schedule check",
+      "back": "4 * tau_lag stabilization wait enters pipetting budget alongside bottleneck T_bn and watchdog delta_t_margin.",
+      "objective_ids": [
+        "autonomous-labs-automation-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-15-card-3",
+      "lesson_id": "autonomous-labs-automation-15",
+      "front": "Pathlength-volume covariance caveat",
+      "back": "In vertical microplate wells, dispensed volume V shifts optical pathlength ell_eff = V / (pi * r_w^2) directly.",
+      "objective_ids": [
+        "autonomous-labs-automation-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-15-card-4",
+      "lesson_id": "autonomous-labs-automation-15",
+      "front": "Sub-system optimization discipline",
+      "back": "Always target the dominant RSS variance term and the binding scheduling bottleneck first.",
+      "objective_ids": [
+        "autonomous-labs-automation-15-objective-1",
+        "autonomous-labs-automation-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-16-card-1",
+      "lesson_id": "autonomous-labs-automation-16",
+      "front": "Scalar optical non-identifiability",
+      "back": "Low mean absorbance alone cannot separate tip clogs, air leaks, barcode swaps, or missing-channel zero imputation.",
+      "objective_ids": [
+        "autonomous-labs-automation-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-16-card-2",
+      "lesson_id": "autonomous-labs-automation-16",
+      "front": "Orthogonal fault disambiguation",
+      "back": "Pressure waveforms separate clogs (high |p_min|) from air leaks (low |p_min|); hashes isolate barcode swaps.",
+      "objective_ids": [
+        "autonomous-labs-automation-16-objective-1",
+        "autonomous-labs-automation-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-16-card-3",
+      "lesson_id": "autonomous-labs-automation-16",
+      "front": "Zero-imputation signature",
+      "back": "Nominal p(t) + nominal V_grav + blank raw CSV + zeroed summary table diagnoses software zero imputation.",
+      "objective_ids": [
+        "autonomous-labs-automation-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "autonomous-labs-automation-16-card-4",
+      "lesson_id": "autonomous-labs-automation-16",
+      "front": "R4 scope & regulatory exclusion",
+      "back": "Synthetic audits provide no FDA/GLP/21 CFR Part 11 validation, clinical diagnosis, or physical safety certification.",
+      "objective_ids": [
+        "autonomous-labs-automation-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

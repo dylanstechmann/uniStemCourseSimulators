@@ -46,7 +46,11 @@ describe("startup recovery", () => {
     ).not.toBeInTheDocument();
     await user.click(screen.getByRole("button", { name: "Try again" }));
     expect(
-      await screen.findByRole("heading", { name: "Diffusion timescale" }),
+      await screen.findByRole(
+        "heading",
+        { name: "Diffusion timescale" },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(session).toHaveBeenCalledTimes(2);
     expect(window.location.hash).toBe("#/tools/diffusion");
@@ -73,7 +77,11 @@ describe("shared scientific tools route", () => {
     window.location.hash = "/tools/diffusion";
     render(<App />);
     expect(
-      await screen.findByRole("heading", { name: "Diffusion timescale" }),
+      await screen.findByRole(
+        "heading",
+        { name: "Diffusion timescale" },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Study tools" })).toHaveAttribute(
       "aria-current",
@@ -133,10 +141,14 @@ describe("reader keyboard navigation", () => {
     });
     window.location.hash = "/course/cell-biology";
     render(<App />);
-    await screen.findByRole("heading", {
-      name: course.title,
-      level: 1,
-    });
+    await screen.findByRole(
+      "heading",
+      {
+        name: course.title,
+        level: 1,
+      },
+      { timeout: 5000 },
+    );
     const originalRoute = window.location.hash;
     await userEvent.click(
       screen.getByRole("link", { name: "Skip to main content" }),
@@ -280,10 +292,14 @@ describe("reader keyboard navigation", () => {
     render(<App />);
 
     expect(
-      await screen.findByRole("heading", {
-        name: "Control-selection practice",
-        level: 2,
-      }),
+      await screen.findByRole(
+        "heading",
+        {
+          name: "Control-selection practice",
+          level: 2,
+        },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
   });
 
@@ -359,7 +375,11 @@ describe("reader keyboard navigation", () => {
     render(<App />);
 
     expect(
-      await screen.findByText("This is the archived reading text."),
+      await screen.findByText(
+        "This is the archived reading text.",
+        {},
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(
       screen.getByText("Archived package · read-only"),

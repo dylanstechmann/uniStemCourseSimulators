@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "mechanics-of-materials",
+  "cases": [
+    {
+      "id": "mechanics-of-materials:case",
+      "prompt": "A synthetic pin-ended strut of known cross-sectional area A and second moment of area I matches a measured Euler buckling load P_cr = 180.0 kN at length L = 2.50 m, and a single surface strain-gauge measurement along the axis gives eps_0 = +450 microstrain under combined axial and bending load. Explain why neither scalar measurement uniquely identifies (E, K) or (P_ax, M_bend) separately, and propose two orthogonal mechanical tests or gauge placements that break these degeneracies cleanly without making code-qualification or clinical claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanics-of-materials-16-objective-1",
+        "mechanics-of-materials-16-objective-2",
+        "mechanics-of-materials-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "mechanics-of-materials-case-criterion-1",
+          "criterion": "Identifies that P_cr = pi^2 * E * I / (K * L)^2 depends only on the ratio E / K^2, requiring an independent axial tension or bending-stiffness measurement to isolate E from boundary-condition factor K.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "mechanics-of-materials-case-criterion-2",
+          "criterion": "Explains that placing paired axial strain gauges on opposite extreme fibers (top and bottom at +/- c) separates uniform axial strain (mean) from flexural curvature strain (half-difference).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "mechanics-of-materials-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical model identifiability without ASME/AISC code stamping, clinical/implant approval, or commercial release claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "mechanics-of-materials:project-m1-axial-torsion",
+      "prompt": "Multi-constraint shaft-vessel-column project milestone 1 (suggested week 13). Compute cross-sectional properties (A, I, J, r_m/t), transmitted torque T = P / omega, torsional shear stress tau_{x,theta}, and total twist angle phi = T*L/(G*J) for candidates P_M1, P_M2, P_M3, and P_M4 in assessment-specs/shaft-beam-pressure-candidates.csv, checking r_m/t >= 10.0 and phi <= 0.0350 rad (Project Tasks 1 and 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanics-of-materials-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed A, I, J, r_m/t, torque T, shear stress tau_{x,theta}, and twist angle phi independently for P_M1..P_M4 with consistent SI units.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I identified P_M2 as violating the 0.0350 rad twist limit (phi = 0.04685 rad) and P_M3 as violating both twist and thin-wall applicability (r_m/t = 8.23 < 10.0).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I documented the uniform isotropic elasticity (nu = 0.30) and thin-wall membrane assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "mechanics-of-materials:project-m2-bending-shear",
+      "prompt": "Multi-constraint shaft-vessel-column project milestone 2 (suggested week 13). Compute pressure hoop stress sigma_theta = p*r_m/t, pressure axial stress sigma_{x,p} = p*r_m/(2*t), and peak outer compressive axial stress sigma_x = sigma_{x,p} - F_c/A - M*r_o/I for candidates P_M1..P_M4 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanics-of-materials-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I combined internal-pressure tension (+p*r_m/(2*t)), axial compression (-F_c/A), and outer-fiber bending compression (-M*r_o/I) with consistent signs.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I checked outer-surface radial stress boundary condition (sigma_r ~ 0) before assembling the 2D plane-stress tensor (sigma_x, sigma_theta, tau_{x,theta}).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted that outer-fiber bending compression opposes axial pressure tension while intensifying biaxial shear difference |sigma_theta - sigma_x|.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "mechanics-of-materials:project-m3-mohr-vonmises",
+      "prompt": "Multi-constraint shaft-vessel-column project milestone 3 (suggested week 13). Compute principal stresses (sigma_1, sigma_2, sigma_3 = 0), von Mises equivalent stress sigma_vM, yield safety factor SF_yield = sigma_y / sigma_vM, and Tresca safety factor SF_Tresca for P_M1..P_M4 against SF_yield >= 1.80 and SF_Tresca >= 1.60 (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanics-of-materials-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated both in-plane principal difference |sigma_1 - sigma_2| and out-of-plane differences |sigma_1 - 0|, |sigma_2 - 0| to obtain the true 3D Tresca maximum shear stress.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I verified that SF_Tresca <= SF_yield for every candidate and identified P_M3 as failing both yield checks (SF_yield = 1.085 < 1.80; SF_Tresca = 0.973 < 1.60).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I verified my Mohr-circle and von Mises calculations first on the separate rehearsal CSV (R_STRUCT_1, R_STRUCT_2).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "mechanics-of-materials:project-m4-buckling-selection",
+      "prompt": "Multi-constraint shaft-vessel-column project milestone 4 (suggested week 14). Compute Euler critical buckling load P_cr = pi^2*E*I/(K*L)^2 and buckling safety factor SF_buck = P_cr / F_c for P_M1..P_M4, apply all five thresholds jointly, and document every passing candidate and every failure channel (Project Tasks 5 and 6).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanics-of-materials-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed P_cr and SF_buck = P_cr / F_c accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_M1 and P_M4 as passing all five checks, P_M2 as failing only torsional twist (phi = 0.04685 rad > 0.0350 rad), and P_M3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I confirmed that stiffening P_M2 via larger outer radius reduces twist phi as r_o^-4 while simultaneously raising buckling safety factor.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "mechanics-of-materials:project-m5-limits-scope",
+      "prompt": "Multi-constraint shaft-vessel-column project milestone 5 (suggested week 14). Identify at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical or gauge check for each, and explicitly separate algebraic screening from ASME/AISC code compliance or clinical/commercial release claims (Project Tasks 7 and 8).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "mechanics-of-materials-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., thin-wall membrane approximation, elastic Euler buckling without imperfection knockdown, omission of cyclic fatigue stress concentrations).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal checks (e.g., Lamé thick-wall inner-surface check, eccentric secant sensitivity, and strain-rosette verification).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from ASME BPVC, AISC/ACI code stamping, medical device approval, and commercial release claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

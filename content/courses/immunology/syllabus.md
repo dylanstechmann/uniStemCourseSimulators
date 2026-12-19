@@ -1,0 +1,51 @@
+# Immunology
+
+**Maturity: partial. Version: 0.1.0.**
+
+Quantitative cellular and molecular immunology connecting innate pattern-recognition kinetics, complement cascade amplification, MHC peptide-binding thermodynamics, V(D)J recombination combinatorics, germinal-center affinity maturation, immunoglobulin affinity versus multivalent avidity, TCR kinetic proofreading, T-helper toggle switches, cytotoxic effector dynamics, mucosal sIgA transport, bistable tolerance thresholds, host-pathogen ODEs, and quantitative ELISA/flow immunometrics across synthetic models.
+
+## Prerequisites
+
+Foundations of Cell and Molecular Biology (`cell-biology`) and Molecular Biology (`molecular-biology`) are required prerequisites; Human Physiology (`physiology`) is recommended. These planned relationships establish no university equivalency, academic credit, or admission eligibility.
+
+## Authored outcomes
+
+- Quantify innate immune recognition kinetics, PAMP/DAMP receptor occupancy, NF-kB and inflammasome threshold switching, and complement cascade amplification and MAC lysis probabilities.
+- Analyze MHC Class I and Class II peptide-binding thermodynamics, V(D)J recombination combinatorics, and germinal-center affinity maturation under somatic hypermutation and clonal selection.
+- Compute monovalent antibody-antigen affinity versus multivalent avidity enhancement, TCR kinetic proofreading discrimination ratios, and thymic positive/negative selection windows.
+- Model CD4+ T-helper lineage toggle-switch polarization, CD8+ and NK cytotoxic effector-to-target killing dynamics, mucosal sIgA transcytosis flux, and bistable immune tolerance thresholds.
+- Formulate quantitative host-pathogen ODE clearance thresholds and reconcile synthetic ELISA 4-PL standard curves, flow-cytometry spillover compensation matrices, and SPR binding traces.
+- Synthesize coupled immune receptor-assay screening constraints across synthetic candidates and distinguish mechanistic parameter identifiability from empirical correlates under strict non-clinical boundaries.
+
+## Proposed 14-week schedule
+
+This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts, and retrieval card counts.
+
+| Week | Readings and activities | Items | Cards |
+| --- | --- | ---: | ---: |
+| 1 | [Innate Immune Recognition, Epithelial Barriers, and NF-κB / Inflammasome Kinetics](modules/01-innate-recognition-nfkb-inflammasome.md) | 6 | 4 |
+| 2 | [Complement Cascade Kinetics, C3 Amplification, and MAC Lysis Thresholds](modules/02-complement-cascade-kinetics-mac.md) | 6 | 4 |
+| 3 | [Antigen Processing, MHC Class I vs. II Pathways, and Peptide-MHC Binding Thermodynamics](modules/03-antigen-processing-mhc-thermodynamics.md) | 6 | 4 |
+| 4 | [V(D)J Recombination Combinatorics, the 12/23 Rule, and Repertoire Bounds](modules/04-vdj-recombination-combinatorics.md) | 6 | 4 |
+| 5 | [B-Cell Activation, Germinal-Center Somatic Hypermutation, and Clonal Selection](modules/05-bcell-germinal-center-affinity-maturation.md) | 6 | 4 |
+| 6 | [Immunoglobulin Structure, Monovalent Affinity vs. Multivalent Avidity, and Fc Effector Kinetics](modules/06-immunoglobulin-affinity-avidity-fc.md) | 6 | 4 |
+| 7 | [TCR Signaling, McKeithan Kinetic Proofreading, Thymic Selection, and Co-Stimulation Logic](modules/07-tcr-kinetic-proofreading-thymic-selection.md) | 6 | 4 |
+| 8 | [CD4+ T-Helper Lineage Polarization: Toggle Switches and Cytokine Cross-Inhibition](modules/08-cd4-helper-polarization-toggle-switches.md) | 6 | 4 |
+| 9 | [CD8+ Cytotoxic T-Cell and NK-Cell Effector Killing Dynamics](modules/09-cd8-nk-cytotoxic-killing-dynamics.md) | 6 | 4 |
+| 10 | [Mucosal and Tissue-Resident Immunity: sIgA Transcytosis and Stromal Compartmentalization](modules/10-mucosal-tissue-resident-immunity.md) | 6 | 4 |
+| 11 | [Central and Peripheral Tolerance, Regulatory Checkpoints, and Bistable Thresholds](modules/11-immune-tolerance-bistable-thresholds.md) | 6 | 4 |
+| 12 | [Quantitative Host-Pathogen ODE Dynamics: Clearance Thresholds and Within-Host R0](modules/12-host-pathogen-ode-dynamics.md); [Quantitative Immunometrics: ELISA 4-PL Standard Curves, Flow Compensation, and Detection Bounds](modules/13-quantitative-immunometrics-elisa-flow.md) | 12 | 8 |
+| 13 | [Virtual Lab: Synthetic ELISA 4-PL, SPR Affinity, and Flow-Cytometry Spillover Reconciliation](labs/immunology-binding-flow-lab.md); [Integrative Immune Receptor and Assay Kinetic Screening Project Guide (Optional, Ungraded)](assignments/immune-assay-design-project-guide.md) | 12 | 8 |
+| 14 | [Cumulative Synthesis and Case Analysis: Mechanistic Parameters vs. Empirical Correlates](modules/14-mechanistic-vs-correlate-case-analysis.md) | 6 | 4 |
+
+## Assessment and study policy
+
+Current formative inventory: 16 modules/lessons, 96 public practice items (`numeric`, `data_interpretation`, `single_choice`, `multiple_select`, `structured`, and `file_upload`), 64 retrieval cards, 1 synthetic ELISA/SPR/flow CSV lab (`labs/immunology-binding-flow-lab.md`), 1 optional integrative screening project guide (`assignments/immune-assay-design-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+
+## Scope exclusions and limitations
+
+All receptors, affinities, cytokine networks, viral ODE parameters, ELISA curves, and cytometer traces are original synthetic models. Theoretical human dosing, clinical immunotherapy or vaccine trials, patient diagnostic cutoffs, medical advice, regulatory approval pathways (FDA/EMA), commercial distribution, and wet-lab operating recipes are explicitly excluded. Workload is unmeasured (`null`) and qualified subject-matter review has not yet been performed.
+
+## Sources and licensing
+
+Original content is licensed under CC-BY-4.0 and developed with substantial AI assistance. Link-only curriculum comparators (MIT OCW HST.176, 7.016, 7.05) and conceptual references (OpenStax Microbiology Ch. 17–18, Anatomy and Physiology 2e Ch. 21, Biology 2e Ch. 42) are recorded in `source-map.json` and `content/sources/registry.json` with zero imported prose, figures, problems, or data.

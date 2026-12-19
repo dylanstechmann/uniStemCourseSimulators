@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "instrumentation-and-sensors",
+  "cases": [
+    {
+      "id": "instrumentation-and-sensors:case",
+      "prompt": "A synthetic strain bridge shows an unexplained +4.00 mV zero-load offset at V_ex = 6.00 V, and a single common-mode test yields V_cm,err = 2.00 mV at G = 100. Explain why neither single-point measurement uniquely separates self-heating from mechanical preload or internal INA CMRR from external cable imbalance, and propose two orthogonal perturbation probes without making clinical or regulatory claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "instrumentation-and-sensors-16-objective-1",
+        "instrumentation-and-sensors-16-objective-2",
+        "instrumentation-and-sensors-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "instrumentation-and-sensors-case-criterion-1",
+          "criterion": "Explains that halving V_ex scales linear resistor mismatch by 1/2 while scaling self-heating drift cubically by (1/2)^3 = 1/8.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "instrumentation-and-sensors-case-criterion-2",
+          "criterion": "Explains that shorting INA inputs (Delta_R_s = 0) or injecting a known Delta_R_s perturbation separates internal IC CMRR from source-impedance imbalance.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "instrumentation-and-sensors-case-criterion-3",
+          "criterion": "Keeps all conclusions bounded to synthetic mathematical model identifiability without clinical diagnosis, FDA/EMA regulatory clearance, or human dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors:project-m1-headroom",
+      "prompt": "Multi-constraint sensor-DAQ project milestone 1 (suggested week 13). Compute full-scale amplified output V_out,fs = V_ex * G_F * (eps_fs * 1×10⁻⁶) * G_INA for candidates P_S1, P_S2, P_S3, and P_S4 in assessment-specs/sensor-daq-candidates.csv and check V_out,fs <= 4.50 V (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated V_out,fs independently for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I flagged P_S3 (6.048 V > 4.50 V) as violating rail headroom while P_S1, P_S2, and P_S4 remain below 4.50 V.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the Stage-1 internal op-amp common-mode headroom idealization.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors:project-m2-cmrr",
+      "prompt": "Multi-constraint sensor-DAQ project milestone 2 (suggested week 13). Compute output-referred common-mode error V_cm,err in mV for P_S1..P_S4 and verify margins against the 2.50 mV screening threshold (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I converted CMRR_dB to linear ratio 10^(CMRR_dB/20) accurately for every candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified P_S3 (40.10 mV) as exceeding 2.50 mV while P_S1, P_S2, and P_S4 clear the bound.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I documented the assumption of balanced bridge source resistances (Delta_R_s = 0).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors:project-m3-noise",
+      "prompt": "Multi-constraint sensor-DAQ project milestone 3 (suggested week 13). Compute combined output-referred analog plus ADC quantization RMS noise V_n,tot in mV at 300 K for P_S1..P_S4 and check against 0.250 mV (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I summed amplified thermal+amp noise power over (pi/2)*f_c in quadrature with (V_FSR/2^N)^2 / 12.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I flagged P_S3 (0.4252 mV > 0.250 mV) as failing the noise floor bound while P_S1, P_S2, and P_S4 clear it.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that the white-noise ENBW equation omits low-frequency 1/f flicker noise.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors:project-m4-alias-thermal",
+      "prompt": "Multi-constraint sensor-DAQ project milestone 4 (suggested week 14). Compute 2nd-order Butterworth alias attenuation A_alias and bridge self-heating Delta_T_sh for P_S1..P_S4, apply all five thresholds jointly, and name every passing candidate and rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed A_alias and Delta_T_sh accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_S1 and P_S4 as passing all five checks, P_S2 as failing only A_alias (0.03588 > 0.0100), and P_S3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_DAQ_1, R_DAQ_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "instrumentation-and-sensors:project-m5-limits-scope",
+      "prompt": "Multi-constraint sensor-DAQ project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal diagnostic check for each, and separate algebraic DAQ screening from medical-device regulatory clearance or clinical diagnosis (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "instrumentation-and-sensors-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., zero 1/f flicker, Delta_R_s = 0 CMRR balance, ideal 2nd-order filter, steady lumped G_th).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal diagnostic checks (e.g., stepping V_ex for self-heating, injecting Delta_R_s for CMRR, sweeping f_in for alias verification).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from FDA/EMA medical-device clearance, clinical diagnosis, commercialization, and human dosing claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

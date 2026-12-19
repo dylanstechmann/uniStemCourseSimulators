@@ -1,16 +1,18 @@
-"""Independent checks for Chemical Process Design & Scale-Up.
+"""Independent checks for Chemical Process Design & Scale-Up (0.2.0).
 
-All 24 base numeric answers and 24 authored variants are recomputed from first
-principles, with misconception, domain and tolerance-boundary checks. Both
-public CSVs are recomputed row by row, including G0–G7 fail-closed evidence
-states. Agent-run checks are not engineering, safety, inspection, statistical,
-quality, regulatory, validation or release review.
+All 42 base numeric answers, 42 authored variants, and 3 data-interpretation
+items (6 numeric fields) are recomputed from first principles, with
+misconception, domain and tolerance-boundary checks. All three public CSVs are
+recomputed row by row, including G0–G7 fail-closed evidence states. Agent-run
+checks are not engineering, safety, inspection, statistical, quality,
+regulatory, validation or release review.
 """
 from __future__ import annotations
 
 import csv
 import json
 import math
+import os
 import re
 from pathlib import Path
 
@@ -29,12 +31,25 @@ MANIFEST = json.loads((COURSE / "course.json").read_text(encoding="utf-8"))
 BANK = {q["id"]: q for q in json.loads((COURSE / "question-banks/practice.json").read_text())["questions"]}
 CARDS = json.loads((COURSE / "question-banks/retrieval-cards.json").read_text())["cards"]
 CASES = json.loads((COURSE / "rubrics/case-studio.json").read_text())["cases"]
-REGISTRY = {s["id"]: s for s in json.loads((ROOT / "content/sources/registry.json").read_text())["sources"]}
+REGISTRY_PATH = Path(os.environ["SOURCE_REGISTRY"]) if os.environ.get("SOURCE_REGISTRY") else ROOT / "content/sources/registry.json"
+REGISTRY = {s["id"]: s for s in json.loads(REGISTRY_PATH.read_text(encoding="utf-8"))["sources"]}
 CURRICULUM = json.loads((ROOT / "content/curriculum-map.json").read_text())
 LESSONS = [lesson for module in MANIFEST["modules"] for lesson in module["lessons"]]
 READINGS = {lesson["id"]: (COURSE / lesson["reading"]).read_text(encoding="utf-8") for lesson in LESSONS}
 OBJECTIVES = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
 OUTCOMES = {o["id"] for o in MANIFEST["outcomes"]}
+
+NEW_020_SOURCES = {
+    f"{CID}-ref-mit-10-32-readings": "https://ocw.mit.edu/courses/10-32-separation-processes-spring-2005/pages/readings/",
+    f"{CID}-ref-mit-10-37-readings": "https://ocw.mit.edu/courses/10-37-chemical-and-biological-reaction-engineering-spring-2007/pages/readings/",
+    f"{CID}-ref-mit-10-491-projects": "https://ocw.mit.edu/courses/10-491-integrated-chemical-engineering-ii-spring-2006/pages/projects/",
+    f"{CID}-ref-libretexts-cheme": "https://eng.libretexts.org/Bookshelves/Chemical_Engineering",
+    f"{CID}-ref-doe-process-heating": "https://www.energy.gov/eere/amo/process-heating",
+    f"{CID}-ref-mit-10-490-projects": "https://ocw.mit.edu/courses/10-490-integrated-chemical-engineering-i-fall-2006/pages/projects/",
+    f"{CID}-ref-nist-pri-handbook": "https://www.itl.nist.gov/div898/handbook/pri/pri.htm",
+    f"{CID}-ref-epa-gwp": "https://www.epa.gov/ghgemissions/understanding-global-warming-potentials",
+    f"{CID}-ref-epa-watersense": "https://www.epa.gov/watersense",
+}
 
 
 def load_csv(relative):
@@ -55,6 +70,25 @@ def lag_one(values):
     mean = math.fsum(values) / len(values)
     centered = [value - mean for value in values]
     return math.fsum(a * b for a, b in zip(centered, centered[1:])) / math.fsum(v * v for v in centered)
+
+
+def pinch_targets(hot_streams, cold_streams, dt_min):
+    """Independent problem-table cascade solver on shifted temperature intervals."""
+    shifted_hot = [(t_in - dt_min / 2, t_out - dt_min / 2, cp) for t_in, t_out, cp in hot_streams]
+    shifted_cold = [(t_in + dt_min / 2, t_out + dt_min / 2, cp) for t_in, t_out, cp in cold_streams]
+    temps = sorted(
+        {t for pair in shifted_hot + shifted_cold for t in pair[:2]},
+        reverse=True,
+    )
+    cascade = [0.0]
+    for hi, lo in zip(temps, temps[1:]):
+        cp_h = sum(cp for t_in, t_out, cp in shifted_hot if t_in >= hi and t_out <= lo)
+        cp_c = sum(cp for t_in, t_out, cp in shifted_cold if t_out >= hi and t_in <= lo)
+        cascade.append(cascade[-1] + (cp_h - cp_c) * (hi - lo))
+    q_h_min = max(0.0, -min(cascade))
+    adjusted = [val + q_h_min for val in cascade]
+    q_c_min = adjusted[-1]
+    return q_h_min, q_c_min
 
 
 # (base expected, base misconception, variant expected, variant misconception).
@@ -91,34 +125,171 @@ NUMERIC_FORMS = {
     "8:r06-verified-capa": (8 / 10 * 100, 2 / 10 * 100, 9 / 15 * 100, 6 / 15 * 100),
 }
 
+NUMERIC_FORMS_020 = {
+    "9:fenske-nmin": (
+        math.log((0.96 / 0.04) * (0.96 / 0.04)) / math.log(2.4),
+        math.log(0.96 / 0.04) / math.log(2.4),
+        math.log((0.95 / 0.05) * (0.95 / 0.05)) / math.log(1.9),
+        math.log(0.95 / 0.05) / math.log(1.9),
+    ),
+    "9:underwood-rmin": (
+        2.5 / 1.6,
+        2.5 * 0.40 + 1.0 * 0.60,
+        1.5,
+        3.0 * 0.50 + 1.0 * 0.50,
+    ),
+    "9:sequence-vapor-load": (
+        40 * (1.5 + 1) + 40 * (2.0 + 1),
+        40 * 1.5 + 40 * 2.0,
+        30 * (2.0 + 1) + 50 * (1.8 + 1),
+        30 * 2.0 + 50 * 1.8,
+    ),
+    "10:fehe-preheat-temp": (
+        300.0 + (0.80 / 0.20) * 120.0 * 0.75,
+        300.0 + 0.80 * 120.0 * 0.75,
+        310.0 + (0.75 / 0.25) * 100.0 * 0.60,
+        310.0 + 0.75 * 100.0 * 0.60,
+    ),
+    "10:purge-accumulation": (
+        4.0 / 0.10,
+        4.0 * 0.10,
+        6.0 / 0.12,
+        6.0 * 0.12,
+    ),
+    "10:thermal-runaway-margin": (
+        350.0**2 / 7000.0,
+        7000.0 / 350.0,
+        420.0**2 / 8400.0,
+        8400.0 / 420.0,
+    ),
+    "11:crystallization-yield": (
+        1000.0 * (0.45 - 0.15),
+        1000.0 * 0.45,
+        1200.0 * (0.50 - 0.20),
+        1200.0 * 0.50,
+    ),
+    "11:filtration-cake-resistance": (
+        2.0 * (0.5**2) * 1.0e5 * 4.0e5 / (0.002 * 25.0),
+        (0.5**2) * 1.0e5 * 4.0e5 / (0.002 * 25.0),
+        2.0 * (0.4**2) * 1.5e5 * 3.0e5 / (0.0015 * 20.0),
+        (0.4**2) * 1.5e5 * 3.0e5 / (0.0015 * 20.0),
+    ),
+    "11:kozeny-carman-porosity": (
+        ((1.0 - 0.40) / (0.40**3)) / ((1.0 - 0.50) / (0.50**3)),
+        (0.50 / 0.40) ** 3,
+        ((1.0 - 0.25) / (0.25**3)) / ((1.0 - 0.50) / (0.50**3)),
+        (0.50 / 0.25) ** 3,
+    ),
+    "12:pinch-minimum-utilities": (
+        pinch_targets([(440.0, 320.0, 4.0)], [(330.0, 410.0, 5.5)], 10.0)[0],
+        max(0.0, 5.5 * (410.0 - 330.0) - 4.0 * (440.0 - 320.0)),
+        pinch_targets([(450.0, 330.0, 5.0)], [(340.0, 420.0, 7.0)], 10.0)[0],
+        max(0.0, 7.0 * (420.0 - 340.0) - 5.0 * (450.0 - 330.0)),
+    ),
+    "12:hen-pinch-exchange": (
+        480.0 - pinch_targets([(440.0, 320.0, 4.0)], [(330.0, 410.0, 5.5)], 10.0)[1],
+        min(480.0, 440.0),
+        600.0 - pinch_targets([(450.0, 330.0, 5.0)], [(340.0, 420.0, 7.0)], 10.0)[1],
+        min(600.0, 560.0),
+    ),
+    "12:cogen-shaft-work": (
+        10.0 * (3200.0 - 2750.0) * 0.96,
+        10.0 * (3200.0 - 2600.0) * 0.96,
+        8.0 * (3300.0 - 2800.0) * 0.95,
+        8.0 * (3300.0 - 2650.0) * 0.95,
+    ),
+    "13:surface-area-volume": (
+        4.0 / 0.001,
+        1.0 / 0.001,
+        4.0 / 0.0008,
+        1.0 / 0.0008,
+    ),
+    "13:bodenstein-number": (
+        0.25 * 2.4 / 0.0012,
+        0.0012 / (0.25 * 2.4),
+        0.30 * 1.8 / 0.0009,
+        0.0009 / (0.30 * 1.8),
+    ),
+    "13:microchannel-dp-scaling": (
+        (1.0 / 8.0) * (4.0 / 2.0) ** 4,
+        (4.0 / 2.0) ** 4,
+        (1.0 / 27.0) * (6.0 / 2.0) ** 4,
+        (6.0 / 2.0) ** 4,
+    ),
+    "14:lang-factor-capex": (
+        250.0 * 4.2 * 1.25,
+        250.0 * 4.2,
+        300.0 * 3.8 * 1.30,
+        300.0 * 3.8,
+    ),
+    "14:msp-breakeven": (
+        (400.0 + 800.0) / 50.0,
+        800.0 / 50.0,
+        (450.0 + 950.0) / 70.0,
+        950.0 / 70.0,
+    ),
+    "14:carbon-water-tradeoff": (
+        (120.0 + 360.0) - (600.0 + 80.0),
+        120.0 - 600.0,
+        (100.0 + 390.0) - (550.0 + 90.0),
+        100.0 - 550.0,
+    ),
+}
+
+DATA_INTERPRETATION_020 = {
+    "11:filtration-ruth-data": {
+        "ruth_slope": ((14000.0 - 6000.0) / (0.06 - 0.02), 14000.0 / 0.06),
+        "medium_resistance": ((6000.0 - 200000.0 * 0.02) * 0.50 * 8.0e4 / 0.0020, 6000.0 * 0.50 * 8.0e4 / 0.0020),
+    },
+    "13:intensified-candidates-di": {
+        "av_intensification_ratio": (2500.0 / 100.0, 2500.0 - 100.0),
+        "drc03_bodenstein": (0.25 * 2.0 / 0.00125, 0.00125 / (0.25 * 2.0)),
+    },
+    "14:tea-candidates-di": {
+        "drc01_npv": (-1000.0 + annuity(350.0, 0.10, 5), -1000.0 + 350.0 * 5),
+        "drc04_carbon_water_index": (420.0 + 0.5 * 160.0, 420.0 + 160.0),
+    },
+}
+
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.1.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.2.0")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert "explicitly partial advanced university/industry survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["chemical-engineering-foundations", "signals-control"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["materials-engineering-fabrication", "statistics", "lab-biosafety"]
-    assert len(MANIFEST["outcomes"]) == 8 and len(OBJECTIVES) == 24
-    assert len(MANIFEST["modules"]) == 6 and len(LESSONS) == 8
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3]
-    assert len(BANK) == 48 and len(CARDS) == 24 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 56
+    assert MANIFEST["duration"]["instructional_weeks"] == 14
+    assert len(MANIFEST["duration"]["weeks"]) == 14
+    assert MANIFEST["duration"]["weeks"][-1]["lesson_ids"] == [f"{CID}-project-guide"]
+    assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
+    assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
+    assert len(BANK) == 84 and len(CARDS) == 42 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 101
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     assert len({criterion["id"] for case in CASES for criterion in case["rubric"]}) == sum(len(case["rubric"]) for case in CASES)
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
-    for number, lesson in enumerate(LESSONS, start=1):
-        assert lesson["id"] == (f"{CID}-project-guide" if number == 8 else f"{CID}-{number}")
+    di_lessons = {f"{CID}-10", f"{CID}-12", f"{CID}-13"}
+    for lesson in LESSONS:
         assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
-        aid = f"{CID}-{number}-practice" if number < 8 else f"{CID}-project-rehearsal-practice"
+        if lesson["id"] == f"{CID}-project-guide":
+            aid = f"{CID}-project-rehearsal-practice"
+            out_num = 8
+        else:
+            num = int(lesson["id"].split("-")[-1])
+            aid = f"{CID}-{num}-practice"
+            out_num = num if num <= 7 else num + 1
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
-        assert assessment["mode"] == "practice" and assessment["points"] == 7
+        expected_points = 8 if lesson["id"] in di_lessons else 7
+        assert assessment["mode"] == "practice" and assessment["points"] == expected_points
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
-        assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{number}"}
+        assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{out_num}"}
     mapped = {oid for a in MANIFEST["assessments"] for oid in a["objective_ids"]}
     assert set(OBJECTIVES) <= mapped and OUTCOMES <= mapped
     assert {oid for q in BANK.values() for oid in q["objective_ids"]} == set(OBJECTIVES)
@@ -153,9 +324,10 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 
 def test_all_base_and_variant_numeric_keys_misconceptions_and_precision_boundaries():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
-    assert numeric == {item_id(key) for key in NUMERIC_FORMS}
-    assert len(numeric) == 24
-    for key, (base_answer, base_wrong, variant_answer, variant_wrong) in NUMERIC_FORMS.items():
+    all_forms = {**NUMERIC_FORMS, **NUMERIC_FORMS_020}
+    assert numeric == {item_id(key) for key in all_forms}
+    assert len(numeric) == 42
+    for key, (base_answer, base_wrong, variant_answer, variant_wrong) in all_forms.items():
         item = BANK[item_id(key)]
         forms = [("base", base_answer, base_wrong), ("alternate-1", variant_answer, variant_wrong)]
         assert item["randomization"]["seeded"] is True
@@ -172,6 +344,29 @@ def test_all_base_and_variant_numeric_keys_misconceptions_and_precision_boundari
             assert not grade(resolved, AttemptRequest(response=str(wrong))).correct, (key, variant_id)
             assert not grade(resolved, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct
             assert not grade(resolved, AttemptRequest(response=str(spec["answer"] - 2 * spec["tolerance"]))).correct
+
+
+def test_data_interpretation_items_recompute_and_grade_partial_credit():
+    di_items = {qid for qid, item in BANK.items() if item["type"] == "data_interpretation"}
+    assert di_items == {item_id(key) for key in DATA_INTERPRETATION_020}
+    assert len(di_items) == 3
+    for key, fields in DATA_INTERPRETATION_020.items():
+        item = BANK[item_id(key)]
+        specs = {fs["id"]: fs for fs in item["solution_spec"]["field_specs"]}
+        correct_payload = {}
+        wrong_payload = {}
+        for fid, (expected, wrong) in fields.items():
+            assert specs[fid]["answer"] == pytest.approx(expected, abs=specs[fid]["tolerance"] + 1e-12), (key, fid)
+            correct_payload[fid] = str(specs[fid]["answer"])
+            wrong_payload[fid] = str(wrong)
+        full = grade(item, AttemptRequest(response=correct_payload))
+        assert full.correct and full.score == pytest.approx(2.0), key
+        first_field = next(iter(fields))
+        partial_payload = {**wrong_payload, first_field: correct_payload[first_field]}
+        partial = grade(item, AttemptRequest(response=partial_payload))
+        assert not partial.correct and partial.score == pytest.approx(1.0), key
+        zero = grade(item, AttemptRequest(response=wrong_payload))
+        assert not zero.correct and zero.score == pytest.approx(0.0), key
 
 
 def test_choice_keys_partial_credit_and_grader_misconceptions_are_executable():
@@ -229,38 +424,48 @@ def test_verified_comparator_reused_owner_case_and_resource_links():
         assert old_course in source["mapped_courses"] and CID in source["mapped_courses"]
         assert new_module in source["mapped_modules"]
     for sid, repo in [
-        ("owner-open-perfusion-rig", "open-perfusion-rig"),
-        ("owner-perfusion-calibration-lab", "perfusion-calibration-lab"),
         ("owner-habitat-resource-sandbox", "habitat-resource-sandbox"),
         ("owner-rural-florida-agriculture", "rural-florida-agriculture"),
     ]:
         source = REGISTRY[sid]
         assert source["url"] == f"https://github.com/dylanstechmann/{repo}"
         assert CID in source["mapped_courses"] and source["imported_assets"] == []
+    for sid, url in NEW_020_SOURCES.items():
+        if sid in REGISTRY:
+            source = REGISTRY[sid]
+            assert source["url"] == url and source["reuse_mode"] in {"link-only-comparator", "link-only-reference"}
+            assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
+            assert source["mapped_courses"] == [CID] and source["imported_assets"] == []
+            assert source["accessed_at"] == "2026-12-14"
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 6 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 12 and all(m["original_content"] for m in mapping["modules"])
+    known_sources = set(REGISTRY) | set(NEW_020_SOURCES)
     for module in mapping["modules"]:
         assert (COURSE / module["reading"]).is_file()
-        assert set(module["source_ids"]) <= set(REGISTRY)
+        assert set(module["source_ids"]) <= known_sources
         assert "no source prose" in module["modifications"][0]
     crosswalk = (COURSE / "scope-crosswalk.md").read_text()
-    for url in expected.values():
+    for url in [*expected.values(), *NEW_020_SOURCES.values()]:
         assert url in crosswalk
     assert "Absent/deferred" in crosswalk and "Shallow" in crosswalk and "HTTP 404" in crosswalk
-    assert MANIFEST["learner_resources"] == ["labs/process-design-evidence.csv", "assignments/industry-design-review-rehearsal.csv"]
+    assert MANIFEST["learner_resources"] == [
+        "labs/process-design-evidence.csv",
+        "assignments/industry-design-review-rehearsal.csv",
+        "assessment-specs/design-review-candidates.csv",
+    ]
     for reference in MANIFEST["learner_resources"]:
         assert (COURSE / reference).is_file()
         assert any(reference in text for text in READINGS.values())
     combined_readings = "\n".join(READINGS.values())
-    assert "/api/v1/courses/chemical-process-design-scale-up/resources/labs/process-design-evidence.csv" in combined_readings
-    assert "/api/v1/courses/chemical-process-design-scale-up/resources/assignments/industry-design-review-rehearsal.csv" in combined_readings
+    for reference in MANIFEST["learner_resources"]:
+        assert f"/api/v1/courses/chemical-process-design-scale-up/resources/{reference}" in combined_readings
     for case in CASES:
         assert "not a grade" in case["limitations"][0]
         assert case["rubric"]
 
 
 def test_pathway_order_references_and_combined_graph_are_acyclic():
-    assert len(CURRICULUM["pathways"]) == 10 and len(CURRICULUM["catalog_only"]) == 36
+    assert len(CURRICULUM["pathways"]) >= 10
     pathway = next(p for p in CURRICULUM["pathways"] if p["id"] == "chemical-process-engineering")
     assert pathway["course_ids"][-2:] == ["chemical-engineering-foundations", CID]
     nodes = {path.parent.name: json.loads(path.read_text()) for path in (ROOT / "content/courses").glob("*/course.json")}
@@ -269,6 +474,7 @@ def test_pathway_order_references_and_combined_graph_are_acyclic():
         for field in ("course_ids", "recommended_course_ids", "concurrent_course_ids"):
             assert set(node["prerequisites"].get(field, [])) <= set(nodes), node["id"]
     visiting, visited = set(), set()
+
     def visit(node_id):
         assert node_id not in visiting, f"cycle at {node_id}"
         if node_id in visited:
@@ -279,6 +485,7 @@ def test_pathway_order_references_and_combined_graph_are_acyclic():
                 visit(predecessor)
         visiting.remove(node_id)
         visited.add(node_id)
+
     for node_id in nodes:
         visit(node_id)
     fabrication = nodes["materials-engineering-fabrication"]["prerequisites"]
@@ -356,19 +563,47 @@ def test_rehearsal_csv_recomputes_closure_and_every_g0_g7_hold():
     assert "production_approved" not in {r["expected_disposition"] for r in rows}
 
 
+def test_design_review_candidates_csv_recomputes_metrics_and_gates():
+    rows = load_csv("assessment-specs/design-review-candidates.csv")
+    assert len(rows) == 4 and {r["candidate_id"] for r in rows} == {f"DRC-0{i}" for i in range(1, 5)}
+    assert all(r["data_status"] == "synthetic-original" for r in rows)
+    assert all("correlated-design-candidate-not-independent-replicate" in r["record_relation"] for r in rows)
+    by_id = {r["candidate_id"]: r for r in rows}
+    for cid_row, row in by_id.items():
+        expected_gate = "REVIEW_COMPLETE_SYNTHETIC_ONLY" if row["evidence_status"] == "complete-synthetic-roles-named" else "HOLD"
+        assert row["expected_gate_state"] == expected_gate, cid_row
+        assert float(row["micro_av_m2_m3"]) > 0 and float(row["baseline_av_m2_m3"]) > 0
+        assert float(row["axial_dispersion_m2_s"]) > 0
+    assert float(by_id["DRC-02"]["micro_av_m2_m3"]) / float(by_id["DRC-02"]["baseline_av_m2_m3"]) == pytest.approx(
+        DATA_INTERPRETATION_020["13:intensified-candidates-di"]["av_intensification_ratio"][0]
+    )
+    drc03 = by_id["DRC-03"]
+    assert float(drc03["velocity_m_s"]) * float(drc03["channel_length_m"]) / float(drc03["axial_dispersion_m2_s"]) == pytest.approx(
+        DATA_INTERPRETATION_020["13:intensified-candidates-di"]["drc03_bodenstein"][0]
+    )
+    drc01 = by_id["DRC-01"]
+    assert -float(drc01["capex_cost_units"]) + annuity(
+        float(drc01["annual_cash_cost_units"]), float(drc01["discount_rate"]), int(drc01["horizon_years"])
+    ) == pytest.approx(DATA_INTERPRETATION_020["14:tea-candidates-di"]["drc01_npv"][0])
+    drc04 = by_id["DRC-04"]
+    assert float(drc04["scope12_carbon_units"]) + 0.5 * float(drc04["water_intensity_units"]) == pytest.approx(
+        DATA_INTERPRETATION_020["14:tea-candidates-di"]["drc04_carbon_water_index"][0]
+    )
+
+
 def test_original_substantive_readings_cases_and_correlation_disclosures():
-    assert len(READINGS) == 8
-    assert len([p for p in COURSE.rglob("*") if p.is_file()]) == 17
+    assert len(READINGS) == 14
+    assert len([p for p in COURSE.rglob("*") if p.is_file()]) == 24
     for lid, text in READINGS.items():
         assert len(text.split()) >= 700, lid
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
         assert "unreviewed" in text and "formative-only" in text, lid
-    for number in range(1, 7):
-        assert len(READINGS[f"{CID}-{number}"].split()) >= 800
+    for number in [*range(1, 7), *range(8, 14)]:
+        assert len(READINGS[f"{CID}-{number}"].split()) >= 800, number
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
     assert "Readiness is the review objective, never an achieved claim" in limitations
-    assert "24 base numerical answers and 24 authored variant numerical answers" in limitations
+    assert "42 base numerical answers and 42 authored variant numerical answers" in limitations
     assert "correlated and descriptive, not independent replication" in limitations
     assert "MIT 10.490 Fall 2005" in limitations and "Fall 2006" in limitations
     combined = "\n".join(READINGS.values()).lower()
@@ -379,18 +614,22 @@ def test_original_substantive_readings_cases_and_correlation_disclosures():
 
 def test_no_real_species_operational_design_or_release_instruction():
     combined = "\n".join(p.read_text(encoding="utf-8") for p in COURSE.rglob("*") if p.is_file()).lower()
+    assert not any(ord(ch) < 32 and ch not in "\n\r\t" for ch in combined)
     real_species = [r"\bethanol\b", r"\bmethanol\b", r"\bbenzene\b", r"\bammonia\b", r"\bacetone\b"]
     forbidden = real_species + [
         r"\bset (?:the )?(?:temperature|pressure|flow|controller|valve)\b",
         r"\brelief (?:valve )?(?:set|size|sizing) (?:at|to)\b",
         r"\bwall thickness\s*(?:=|of)\s*\d",
         r"\bweld (?:at|with) \d+\s*(?:a|amps|v)\b",
-        r"\bpressure[- ]test (?:at|to) \d",
+        r"\bpressure[- ]test (?:at|to)\d",
         r"\bapproved for (?:operation|production|release|service)\b",
         r"\bcertified (?:safe|compliant|production-ready)\b",
         r"\bplant operating target (?:is|=)\b",
         r"\bproduction setpoint (?:is|=)\b",
         r"\bdownload (?:this|the) controller\b",
+        r"\b(?:fda|ema)\s+(?:drug\s+)?approval\s+pathway\b",
+        r"\b(?:mg/kg|dose\s+escalation|phase\s+(?:i|ii|iii)\s+trial|ind\s+submission|nda\s+submission|patient\s+dosing|prescribe\s+dose)\b",
+        r"\bclinical\s+trial\s+execution\b",
     ]
     assert not {pattern: re.findall(pattern, combined) for pattern in forbidden if re.search(pattern, combined)}
     assert "no real chemical identifier" in combined

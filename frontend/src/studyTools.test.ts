@@ -1,5 +1,10 @@
 import { describe, expect, it } from "vitest";
-import { calculateStudyTool, studyTools } from "./studyTools";
+import {
+  calculateStudyTool,
+  studyToolCategories,
+  studyTools,
+  studyToolsForCourse,
+} from "./studyTools";
 import type { StudyToolId } from "./studyTools";
 
 function calculate(id: StudyToolId, overrides: Record<string, string> = {}) {
@@ -325,7 +330,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(15);
+    expect(studyTools).toHaveLength(40);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -757,5 +762,338 @@ describe("storage vs generation dispatch and booking custody tool", () => {
     expect(() =>
       byLabel({ gen1: "1e308", opening: "1e308", capacity: "1e308" }),
     ).toThrow(/numeric range/);
+  });
+});
+
+describe("Wave 4 cross-track study tools", () => {
+  it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
+    expect(studyTools).toHaveLength(40);
+    const validCategories = new Set(studyToolCategories.map((item) => item.id));
+    for (const tool of studyTools) {
+      expect(validCategories.has(tool.category)).toBe(true);
+      expect(tool.courseIds.length).toBeGreaterThan(0);
+    }
+    expect(studyToolsForCourse("biophysics").map((tool) => tool.id)).toEqual([
+      "wlc-polymer-force",
+      "nernst-ghk-membrane",
+    ]);
+    expect(
+      studyToolsForCourse("nuclear-engineering").map((tool) => tool.id),
+    ).toEqual(["reactor-six-factor", "gamma-shielding-attenuation"]);
+    expect(studyToolsForCourse("nonexistent-course")).toEqual([]);
+  });
+
+  it("computes worm-like chain entropic stretching force and rejects z >= Lc", () => {
+    const res = calculate("wlc-polymer-force");
+    expect(res[0].value).toBeCloseTo(4.141947, 5);
+    expect(res[1].value).toBeCloseTo(0.5, 6);
+    expect(res[2].value).toBeCloseTo(0.103548675, 6);
+    expect(res[3].value).toBeCloseTo(0.00012425841, 7);
+    expect(res[4].value).toBe(100);
+    expect(calculate("wlc-polymer-force", { extension: "0" })[2].value).toBe(0);
+    expect(() => calculate("wlc-polymer-force", { extension: "1000" })).toThrow(
+      /strictly less than contour length/,
+    );
+  });
+
+  it("computes Nernst equilibrium and GHK membrane potential and converges to EK when PNa/PK = 0", () => {
+    const res = calculate("nernst-ghk-membrane");
+    expect(res[0].value).toBeCloseTo(26.7266, 3);
+    expect(res[1].value).toBeCloseTo(-89.058, 2);
+    expect(res[2].value).toBeCloseTo(66.598, 2);
+    expect(res[3].value).toBeCloseTo(-68.568, 2);
+    const kOnly = calculate("nernst-ghk-membrane", { pNaRatio: "0" });
+    expect(kOnly[3].value).toBeCloseTo(kOnly[1].value, 6);
+  });
+
+  it("evaluates aqueous DLVO repulsion vs attraction and shows salt screening destabilization", () => {
+    const lowSalt = calculate("dlvo-colloid-stability");
+    expect(lowSalt[0].value).toBeCloseTo(3.04, 5);
+    expect(lowSalt[1].value).toBeGreaterThan(20);
+    expect(lowSalt[2].value).toBeLessThan(-4);
+    expect(lowSalt[3].value).toBeGreaterThan(15);
+    const highSalt = calculate("dlvo-colloid-stability", {
+      ionicStrength: "0.15",
+    });
+    expect(highSalt[0].value).toBeCloseTo(0.784925, 4);
+    expect(highSalt[3].value).toBeLessThan(0);
+  });
+
+  it("evaluates scaffold Gibson-Ashby modulus, hydrolytic decay, and Darcy perfusion velocity", () => {
+    const res = calculate("scaffold-porosity-modulus");
+    expect(res[0].value).toBeCloseTo(4, 6);
+    expect(res[1].value).toBeCloseTo(4 * Math.exp(-0.56), 5);
+    expect(res[2].value).toBeCloseTo(4 * Math.exp(-0.56) + 1.5, 5);
+    expect(res[3].value).toBeCloseTo(0.5, 6);
+    expect(res[4].value).toBeCloseTo(Math.LN2 / 0.02, 5);
+    const nonDegrading = calculate("scaffold-porosity-modulus", {
+      decayRate: "0",
+    });
+    expect(nonDegrading).toHaveLength(4);
+    expect(nonDegrading[1].value).toBeCloseTo(4, 6);
+  });
+
+  it("computes six-factor neutron multiplication, pcm/dollar reactivity, and prompt margin", () => {
+    const res = calculate("reactor-six-factor");
+    expect(res[0].value).toBeCloseTo(1.2263592, 6);
+    expect(res[1].value).toBeCloseTo(1.0007091072, 6);
+    expect(res[2].value).toBeCloseTo(70.8605, 3);
+    expect(res[3].value).toBeCloseTo(0.109016, 4);
+    expect(res[4].value).toBeCloseTo(579.1395, 3);
+  });
+
+  it("computes gamma attenuation optical thickness, HVL/TVL, and buildup-adjusted transmission", () => {
+    const res = calculate("gamma-shielding-attenuation");
+    expect(res[0].value).toBeCloseTo(2.31, 6);
+    expect(res[1].value).toBeCloseTo(Math.LN2 / 0.77, 5);
+    expect(res[2].value).toBeCloseTo(Math.LN10 / 0.77, 5);
+    expect(res[3].value).toBeCloseTo(100 * Math.exp(-2.31), 4);
+    expect(res[4].value).toBeCloseTo(150 * Math.exp(-2.31), 4);
+    expect(res[5].value).toBeCloseTo(150 * Math.exp(-2.31), 4);
+  });
+
+  it("computes Carnot limit, irreversible entropy generation, and zero Sgen at reversible limit", () => {
+    const res = calculate("carnot-rankine-cycle");
+    expect(res[0].value).toBeCloseTo(66.6667, 3);
+    expect(res[1].value).toBeCloseTo(40, 5);
+    expect(res[2].value).toBeCloseTo(400, 5);
+    expect(res[3].value).toBeCloseTo(600, 5);
+    expect(res[4].value).toBeCloseTo(8 / 9, 5);
+    expect(
+      calculate("carnot-rankine-cycle", { fractionCarnot: "1" })[4].value,
+    ).toBe(0);
+    expect(() => calculate("carnot-rankine-cycle", { tCold: "900" })).toThrow(
+      /strictly less than hot reservoir/,
+    );
+  });
+
+  it("switches between laminar 64/Re and declared turbulent Darcy friction factor in pipe flow", () => {
+    const turbulent = calculate("pipe-reynolds-darcy");
+    expect(turbulent[0].value).toBeCloseTo(5000, 5);
+    expect(turbulent[1].value).toBeCloseTo(0.03, 6);
+    expect(turbulent[2].value).toBeCloseTo(1875, 5);
+    expect(turbulent[3].value).toBeCloseTo(2.356194, 4);
+    expect(turbulent[5].value).toBeCloseTo(5e6, 2);
+
+    const laminar = calculate("pipe-reynolds-darcy", { velocity: "0.1" });
+    expect(laminar[0].value).toBeCloseTo(1000, 5);
+    expect(laminar[1].value).toBeCloseTo(0.064, 6);
+    expect(laminar[2].value).toBeCloseTo(160, 5);
+  });
+
+  it("compares simply-supported vs cantilever rectangular beam bending stress and deflection", () => {
+    const simple = calculate("beam-bending-deflection");
+    expect(simple[0].value).toBeCloseTo(416.6667, 3);
+    expect(simple[1].value).toBeCloseTo(500, 5);
+    expect(simple[2].value).toBeCloseTo(6, 5);
+    expect(simple[3].value).toBeCloseTo(0.2, 5);
+    expect(simple[4].value).toBeCloseTo(10000, 3);
+    expect(simple[5].value).toBeCloseTo(250 / 6, 4);
+
+    const cantilever = calculate("beam-bending-deflection", {
+      supportType: "cantilever",
+    });
+    expect(cantilever[1].value).toBeCloseTo(2000, 5);
+    expect(cantilever[2].value).toBeCloseTo(24, 5);
+    expect(cantilever[3].value).toBeCloseTo(3.2, 5);
+    expect(() =>
+      calculate("beam-bending-deflection", { supportType: "fixed-fixed" }),
+    ).toThrow(/declared beam support/);
+  });
+
+  it("evaluates underdamped and critically/overdamped second-order control response", () => {
+    const underdamped = calculate("second-order-control-response");
+    expect(underdamped[0].value).toBeCloseTo(8.660254, 4);
+    expect(underdamped[1].value).toBeCloseTo(16.30335, 3);
+    expect(underdamped[2].value).toBeCloseTo(0.36276, 4);
+    expect(underdamped[3].value).toBeCloseTo(0.8, 6);
+    expect(underdamped[4].value).toBeCloseTo(1.1547, 4);
+
+    const critical = calculate("second-order-control-response", { zeta: "1" });
+    expect(critical).toHaveLength(3);
+    expect(critical[0].value).toBeCloseTo(10, 6);
+    expect(critical[1].value).toBe(0);
+    expect(critical[2].value).toBeCloseTo(0.4, 6);
+  });
+
+  it("computes ADC quantization step, SQNR, Nyquist ratio, settling time, and enforces integer bits", () => {
+    const res = calculate("adc-quantization-nyquist");
+    expect(res[0].value).toBeCloseTo(3300 / 4096, 5);
+    expect(res[1].value).toBeCloseTo(3300 / 4096 / Math.sqrt(12), 5);
+    expect(res[2].value).toBeCloseTo(74.0081, 3);
+    expect(res[3].value).toBeCloseTo(5, 6);
+    expect(res[4].value).toBeCloseTo(0.5 * 13 * Math.LN2, 5);
+    expect(() =>
+      calculate("adc-quantization-nyquist", { bits: "12.5" }),
+    ).toThrow(/must be an integer/);
+  });
+});
+
+describe("Wave 5 full-catalog study tools", () => {
+  it("evaluates Hill receptor-ligand occupancy, pKd, and EC90/EC10 span", () => {
+    const res = calculate("dose-response-hill-binding");
+    expect(res[0].value).toBeCloseTo(200 / 3, 4);
+    expect(res[1].value).toBeCloseTo(200 / 3, 4);
+    expect(res[2].value).toBeCloseTo(-Math.log10(50e-9), 5);
+    expect(res[3].value).toBeCloseTo(81, 5);
+    expect(
+      calculate("dose-response-hill-binding", { hillN: "2" })[3].value,
+    ).toBeCloseTo(9, 5);
+    expect(
+      calculate("dose-response-hill-binding", { ligand: "0" })[0].value,
+    ).toBe(0);
+  });
+
+  it("computes population doublings, cumulative PDL, doubling time, and split ratio", () => {
+    const res = calculate("cell-population-doublings-passage");
+    expect(res[0].value).toBeCloseTo(3, 6);
+    expect(res[1].value).toBeCloseTo(13, 6);
+    expect(res[2].value).toBeCloseTo(Math.log(8) / 72, 6);
+    expect(res[3].value).toBeCloseTo(24, 6);
+    expect(res[4].value).toBeCloseTo(8, 6);
+    const declining = calculate("cell-population-doublings-passage", {
+      finalCells: "1",
+    });
+    expect(declining).toHaveLength(4);
+    expect(declining[0].value).toBeCloseTo(-1, 6);
+  });
+
+  it("computes Hardy-Weinberg allele frequencies, expected counts, and 1-df chi-square", () => {
+    const res = calculate("hardy-weinberg-chi-square");
+    expect(res[0].value).toBeCloseTo(0.65, 6);
+    expect(res[1].value).toBeCloseTo(0.35, 6);
+    expect(res[2].value).toBeCloseTo(42.25, 5);
+    expect(res[3].value).toBeCloseTo(45.5, 5);
+    expect(res[4].value).toBeCloseTo(12.25, 5);
+    expect(res[7].value).toBeCloseTo(1.46118, 4);
+    expect(() =>
+      calculate("hardy-weinberg-chi-square", { nAA: "0", nAa: "0", naa: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("hardy-weinberg-chi-square", { nAA: "1.5" }),
+    ).toThrow(/must be an integer/);
+  });
+
+  it("computes Beer-Lambert transmittance, concentration, LOD, and LOQ", () => {
+    const res = calculate("beer-lambert-lod-calibration");
+    expect(res[0].value).toBeCloseTo(10 ** -0.45 * 100, 4);
+    expect(res[1].value).toBeCloseTo(30, 5);
+    expect(res[2].value).toBeCloseTo(0.44, 5);
+    expect(res[3].value).toBeCloseTo(1.33333, 4);
+  });
+
+  it("scales Arrhenius kinetics and Q10 across temperatures", () => {
+    const res = calculate("arrhenius-eyring-kinetics");
+    expect(res[0].value).toBeCloseTo(2.55095, 4);
+    expect(res[1].value).toBeCloseTo(0.00255095, 6);
+    expect(res[2].value).toBeCloseTo(Math.LN2 / res[1].value, 4);
+    expect(res[3].value).toBeCloseTo(2.193, 2);
+    expect(res[4].value).toBeCloseTo(60 / 4.184, 4);
+  });
+
+  it("computes series RLC resonant frequency, reactance balance, Q, and bandwidth", () => {
+    const res = calculate("rlc-impedance-resonance");
+    expect(res[0].value).toBeCloseTo(1591.5494, 2);
+    expect(res[3].value).toBeCloseTo(100, 2);
+    expect(Math.abs(res[4].value)).toBeLessThan(0.01);
+    expect(res[5].value).toBeCloseTo(1, 6);
+    expect(res[6].value).toBeCloseTo(1591.5494, 2);
+  });
+
+  it("compares inverting vs non-inverting op-amp signal gain while keeping noise-gain bandwidth", () => {
+    const nonInv = calculate("opamp-gain-gbw-margin");
+    expect(nonInv[0].value).toBeCloseTo(10, 6);
+    expect(nonInv[1].value).toBeCloseTo(10, 6);
+    expect(nonInv[2].value).toBeCloseTo(1000, 5);
+    expect(nonInv[3].value).toBeCloseTo(397.887, 2);
+
+    const inv = calculate("opamp-gain-gbw-margin", { topology: "inverting" });
+    expect(inv[0].value).toBeCloseTo(-9, 6);
+    expect(inv[1].value).toBeCloseTo(10, 6);
+    expect(inv[2].value).toBeCloseTo(1000, 5);
+    expect(() =>
+      calculate("opamp-gain-gbw-margin", { topology: "open-loop" }),
+    ).toThrow(/feedback topology/);
+  });
+
+  it("evaluates synchronous digital setup/hold slacks, fmax, and CMOS dynamic power", () => {
+    const res = calculate("digital-logic-timing-power");
+    expect(res[0].value).toBeCloseTo(8, 6);
+    expect(res[1].value).toBeCloseTo(2, 6);
+    expect(res[2].value).toBeCloseTo(0.7, 6);
+    expect(res[3].value).toBeCloseTo(125, 5);
+    expect(res[4].value).toBeCloseTo(3.24, 5);
+  });
+
+  it("computes damped spring-mass oscillator frequency, damping ratio, energy, and ωd", () => {
+    const res = calculate("projectile-harmonic-dynamics");
+    expect(res[0].value).toBeCloseTo(10, 6);
+    expect(res[1].value).toBeCloseTo((2 * Math.PI) / 10, 5);
+    expect(res[2].value).toBeCloseTo(40, 6);
+    expect(res[3].value).toBeCloseTo(0.1, 6);
+    expect(res[4].value).toBeCloseTo(1, 6);
+    expect(res[5].value).toBeCloseTo(10, 6);
+    expect(res[6].value).toBeCloseTo(10 * Math.sqrt(0.99), 5);
+  });
+
+  it("computes 2x2 matrix real/complex eigenvalues, singular values, and condition number", () => {
+    const real = calculate("matrix-2x2-eigen-condition");
+    expect(real[0].value).toBe(7);
+    expect(real[1].value).toBe(10);
+    expect(real[3].value).toBeCloseTo(5, 6);
+    expect(real[4].value).toBeCloseTo(2, 6);
+    expect(real[7].value).toBeCloseTo(2.618034, 4);
+
+    const rot = calculate("matrix-2x2-eigen-condition", {
+      a: "0",
+      b: "-1",
+      c: "1",
+      d: "0",
+    });
+    expect(rot[3].label).toContain("real part");
+    expect(rot[3].value).toBe(0);
+    expect(rot[4].value).toBeCloseTo(1, 6);
+    expect(rot[7].value).toBeCloseTo(1, 6);
+  });
+
+  it("compares Forward Euler vs RK4 stability and error on Dahlquist decay", () => {
+    const res = calculate("numerical-ode-stability-error");
+    expect(res[0].value).toBeCloseTo(0.5, 6);
+    expect(res[1].value).toBeCloseTo(0.5, 6);
+    expect(res[2].value).toBeCloseTo(Math.exp(-2), 6);
+    expect(res[3].value).toBeCloseTo(0.0625, 6);
+    expect(res[6].value).toBeLessThan(res[4].value);
+    expect(() =>
+      calculate("numerical-ode-stability-error", { stepsN: "4.5" }),
+    ).toThrow(/must be an integer/);
+  });
+
+  it("computes standard error, 95% CI half-width, Cohen's d, and 80%-power sample size", () => {
+    const res = calculate("sample-size-confidence-interval");
+    expect(res[0].value).toBeCloseTo(2, 6);
+    expect(res[1].value).toBeCloseTo(3.91993, 4);
+    expect(res[2].value).toBeCloseTo(0.5, 6);
+    expect(res[3].value).toBe(63);
+    expect(() =>
+      calculate("sample-size-confidence-interval", { nCurrent: "25.5" }),
+    ).toThrow(/must be an integer/);
+  });
+
+  it("compares exponential vs logistic growth and computes inflection time", () => {
+    const res = calculate("exponential-logistic-growth");
+    expect(res[0].value).toBeCloseTo(10 * Math.exp(4), 4);
+    expect(res[1].value).toBeCloseTo(1000 / (1 + 99 * Math.exp(-4)), 4);
+    expect(res[2].value).toBeCloseTo(Math.LN2 / 0.2, 5);
+    expect(res[4].value).toBeCloseTo(Math.log(99) / 0.2, 4);
+  });
+
+  it("computes solid circular shaft torsion, twist angle, von Mises stress, and yield margin", () => {
+    const res = calculate("bolt-preload-shaft-torsion");
+    expect(res[0].value).toBeCloseTo(((Math.PI * 0.025 ** 4) / 32) * 1e8, 5);
+    expect(res[1].value).toBeCloseTo(20.3718, 3);
+    expect(res[2].value).toBeCloseTo(65.1899, 3);
+    expect(res[3].value).toBeCloseTo(1.89119, 3);
+    expect(res[4].value).toBeCloseTo(114.731, 2);
+    expect(res[5].value).toBeCloseTo(250 / res[4].value, 4);
   });
 });

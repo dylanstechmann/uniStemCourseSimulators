@@ -1,0 +1,4885 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nuclear-engineering",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "nuclear-engineering-1:reaction-q-value",
+      "type": "numeric",
+      "prompt": "In a synthetic exoergic nuclear reaction, total reactant atomic mass exceeds total product atomic mass by 0.00215 u (1 u = 931.494 MeV/c^2). Calculate the reaction Q-value in MeV. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.0027121,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the mass defect 0.00215 u by 931.494 MeV/u.",
+        "solution": "Q = 0.00215 * 931.494 = 2.0027 MeV.",
+        "lesson_ids": [
+          "nuclear-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "q-02",
+            "prompt": "In an alternate synthetic exoergic reaction, total reactant atomic mass exceeds total product atomic mass by 0.00180 u (1 u = 931.494 MeV/c^2). Calculate the reaction Q-value in MeV. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.6766892,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply 0.00180 u by 931.494 MeV/u.",
+              "solution": "Q = 0.00180 * 931.494 = 1.6767 MeV.",
+              "lesson_ids": [
+                "nuclear-engineering-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-1:bateman-peak-time",
+      "type": "numeric",
+      "prompt": "A synthetic two-step decay chain begins with pure parent activity (N_2(0) = 0) having parent decay constant lambda_1 = 0.100 h^-1 feeding a daughter with lambda_2 = 0.400 h^-1. Calculate the time t_max in hours when daughter activity peaks. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.620981203732968,
+        "unit": "h",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate t_max = ln(lambda_2 / lambda_1) / (lambda_2 - lambda_1).",
+        "solution": "t_max = ln(0.400 / 0.100) / (0.400 - 0.100) = 4.6210 h.",
+        "lesson_ids": [
+          "nuclear-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-1:threshold-bateman-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic endothermic reaction strikes a stationary target of mass 11.0093 u with a projectile of mass 2.0141 u and Q = -2.0027 MeV; separately, a Bateman chain starts at A_1(0) = 2000 Bq with lambda_1 = 0.100 h^-1 and lambda_2 = 0.400 h^-1. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "kth",
+          "type": "numeric",
+          "prompt": "Non-relativistic laboratory threshold kinetic energy K_th in MeV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "a2_peak",
+          "type": "numeric",
+          "prompt": "Peak daughter activity A_2(t_max) in Bq.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eq_type",
+          "type": "single_choice",
+          "prompt": "Which late-time equilibrium regime holds for lambda_2 = 4 * lambda_1?",
+          "options": [
+            "Transient equilibrium with late-time ratio A_2 / A_1 approaching 4/3",
+            "Strict secular equilibrium with A_2 / A_1 = 100",
+            "No equilibrium because daughter activity decays faster than parent"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kth",
+            "type": "numeric",
+            "answer": 2.3690989221058563,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "a2_peak",
+            "type": "numeric",
+            "answer": 1259.9210498948732,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eq_type",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply K_th = -Q * (1 + m_a/m_X) and A_2(t_max) = A_1(t_max) = A_1(0) * exp(-lambda_1 * t_max).",
+        "solution": "K_th = 2.3691 MeV, A_2(t_max) = 1259.92 Bq, and transient equilibrium ratio = lambda_2/(lambda_2 - lambda_1) = 4/3.",
+        "lesson_ids": [
+          "nuclear-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-1:binding-decay-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding nuclear binding energy, threshold kinematics, and Bateman decay chains.",
+      "options": [
+        "Binding energy per nucleon peaks near A = 56-62, making both light-element fusion and heavy-actinide fission exoergic.",
+        "Because momentum must be conserved in the laboratory frame, endothermic threshold K_th strictly exceeds |Q| for stationary targets.",
+        "In secular equilibrium (lambda_2 >> lambda_1), late-time daughter activity approaches parent activity.",
+        "If lambda_2 < lambda_1, the daughter and parent activities still converge to a constant ratio lambda_2 / (lambda_2 - lambda_1) > 1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check momentum conservation in lab frame and the sign of (lambda_2 - lambda_1) for equilibrium.",
+        "solution": "Statements 0, 1, and 2 hold; when lambda_2 < lambda_1, no equilibrium forms and the daughter eventually decays independently at lambda_2.",
+        "lesson_ids": [
+          "nuclear-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-1:semf-asymmetry",
+      "type": "single_choice",
+      "prompt": "In the liquid-drop semi-empirical mass formula, why do heavy stable nuclei require neutron excess (N > Z)?",
+      "options": [
+        "Long-range proton Coulomb repulsion scales roughly as Z^2 * A^(-1/3), favoring extra neutrons to dilute electrostatic energy despite Pauli asymmetry.",
+        "Free neutrons have lower rest mass than protons.",
+        "Surface tension vanishes when N > Z.",
+        "Pairing energy reverses sign above Z = 40."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the Z^2 * A^(-1/3) Coulomb term against linear volume binding.",
+        "solution": "Coulomb repulsion grows quadratically with Z, requiring N > Z in heavy nuclei to stay near beta stability.",
+        "lesson_ids": [
+          "nuclear-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-1:partial-decay-branch",
+      "type": "single_choice",
+      "prompt": "A synthetic radionuclide decays via two competing channels with partial decay constants lambda_a = 0.030 h^-1 and lambda_b = 0.090 h^-1. What is its effective total half-life and branching fraction to channel a?",
+      "options": [
+        "t_1/2 = 5.776 h and channel a branching = 0.25",
+        "t_1/2 = 23.10 h and channel a branching = 0.33",
+        "t_1/2 = 7.702 h and channel a branching = 0.75",
+        "t_1/2 = 11.55 h and channel a branching = 0.50"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Add partial decay constants lambda_tot = lambda_a + lambda_b before inverting for half-life.",
+        "solution": "lambda_tot = 0.120 h^-1 gives t_1/2 = ln(2)/0.120 = 5.776 h, and f_a = 0.030/0.120 = 0.25.",
+        "lesson_ids": [
+          "nuclear-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-2:mixture-mfp",
+      "type": "numeric",
+      "prompt": "A synthetic 6.00 g/cm^3 composite contains 75.0 wt% heavy species A (M = 180.0 g/mol, sigma_a = 10.0 b, sigma_s = 8.00 b) and 25.0 wt% light species B (M = 16.0 g/mol, sigma_a = 0.040 b, sigma_s = 3.80 b). Using N_A = 6.02214 × 10²³ mol^-1, calculate the neutron mean free path lambda in cm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.050048489796929,
+        "unit": "cm",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute N_i = w_i * rho * N_A / M_i, sum Sigma_t = sum N_i*(sigma_a + sigma_s)*10^-24, then invert lambda = 1 / Sigma_t.",
+        "solution": "Sigma_a = 0.1528 cm^-1, Sigma_s = 0.3350 cm^-1, Sigma_t = 0.4878 cm^-1, so lambda = 2.0500 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mfp-02",
+            "prompt": "An alternate 4.50 g/cm^3 synthetic composite contains 80.0 wt% heavy species A (M = 150.0 g/mol, sigma_a = 15.0 b, sigma_s = 9.00 b) and 20.0 wt% light species B (M = 16.0 g/mol, sigma_a = 0.020 b, sigma_s = 4.00 b). Calculate the neutron mean free path lambda in cm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2.0701751930628176,
+              "unit": "cm",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute number densities and total macroscopic cross section Sigma_t, then invert.",
+              "solution": "lambda = 1 / Sigma_t = 2.0702 cm.",
+              "lesson_ids": [
+                "nuclear-engineering-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-2:fission-power-mw",
+      "type": "numeric",
+      "prompt": "A uniform synthetic core of volume 5.00 × 10⁶ cm^3 has macroscopic fission cross section Sigma_f = 0.0750 cm^-1 and average scalar neutron flux phi = 4.00 × 10¹³ cm^-2 s^-1. Using E_R = 3.204 × 10⁻¹¹ J per fission, calculate the total thermal power in MW (enter the numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 480.59999999999997,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply E_R * Sigma_f * phi * V and divide by 10^6 to convert watts to megawatts.",
+        "solution": "P_th = 3.204 × 10^-11 * 0.0750 * 4.00 × 10^13 * 5.00 × 10^6 = 480.60 MW.",
+        "lesson_ids": [
+          "nuclear-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-2:eta-maxwell-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic fissile nuclide has nu = 2.42, sigma_f = 480 b, and sigma_gamma = 96.0 b; separately, a pure 1/v absorber medium has Sigma_a(E_0) = 0.250 cm^-1 at T_0 = 293.6 K. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "eta",
+          "type": "numeric",
+          "prompt": "Fuel reproduction factor eta = nu * sigma_f / (sigma_f + sigma_gamma).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sig_maxw",
+          "type": "numeric",
+          "prompt": "Maxwellian-averaged Sigma_a at T = 587.2 K (g_a = 1) in cm^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rate_inv",
+          "type": "single_choice",
+          "prompt": "For a pure 1/v absorber at fixed thermal neutron density n_th, raising temperature T causes the volumetric absorption rate R_a to:",
+          "options": [
+            "Remain unchanged because sigma_a(v) * v is independent of neutron speed",
+            "Increase proportionally to sqrt(T)",
+            "Decrease proportionally to 1/T"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "eta",
+            "type": "numeric",
+            "answer": 2.0166666666666666,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sig_maxw",
+            "type": "numeric",
+            "answer": 0.15666426716443754,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rate_inv",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use eta = nu / (1 + alpha) and Sigma_a_bar = Sigma_a(E_0) * (sqrt(pi)/2) * sqrt(T_0/T).",
+        "solution": "eta = 2.0167, Sigma_a_bar(587.2 K) = 0.15666 cm^-1, and R_a = Sigma_a0 * v_0 * n_th stays invariant.",
+        "lesson_ids": [
+          "nuclear-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-2:cross-section-facts",
+      "type": "multiple_select",
+      "prompt": "Select every true statement about neutron cross sections, scalar flux, and resonance broadening.",
+      "options": [
+        "Scalar flux phi = v * n equals total neutron track length swept per unit volume per unit time, not a directional vector flow across one plane.",
+        "For a collimated uncollided beam, interaction probability per unit path length is Sigma_t and mean free path is 1 / Sigma_t.",
+        "Doppler broadening of a Breit-Wigner fuel resonance raises its peak height while shrinking the area under sigma(E).",
+        "One barn equals 10^-24 cm^2 (10^-28 m^2)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how Doppler broadening affects resonance peak height versus integrated resonance area.",
+        "solution": "Statements 0, 1, and 3 are true; Doppler broadening lowers peak height while preserving integrated area under sigma(E), increasing self-shielded capture.",
+        "lesson_ids": [
+          "nuclear-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-2:capture-fission-alpha",
+      "type": "single_choice",
+      "prompt": "If a fissile target has capture-to-fission ratio alpha = 0.250 and emits nu = 2.50 neutrons per fission, what fraction of neutrons absorbed in fuel causes fission?",
+      "options": [
+        "0.800 (since sigma_f / sigma_a = 1 / (1 + alpha))",
+        "0.250",
+        "0.625",
+        "0.750"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Note sigma_a = sigma_f + sigma_gamma = sigma_f * (1 + alpha).",
+        "solution": "sigma_f / sigma_a = 1 / (1 + 0.250) = 0.800.",
+        "lesson_ids": [
+          "nuclear-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-2:survival-prob",
+      "type": "single_choice",
+      "prompt": "A neutron moves through a uniform slab with total macroscopic cross section Sigma_t = 0.500 cm^-1. What is the probability that it travels 4.00 cm without any collision?",
+      "options": [
+        "exp(-2.00) = 0.1353",
+        "1 - exp(-2.00) = 0.8647",
+        "0.500",
+        "0.250"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Uncollided survival probability over distance x is exp(-Sigma_t * x).",
+        "solution": "P_surv = exp(-0.500 * 4.00) = exp(-2.00) = 0.1353.",
+        "lesson_ids": [
+          "nuclear-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-3:avg-collisions",
+      "type": "numeric",
+      "prompt": "A synthetic moderator mixture combines hydrogen (xi_H = 1.000, Sigma_sH = 0.120 cm^-1) and carbon (A = 12, Sigma_sC = 0.080 cm^-1). Calculate the average number of elastic collisions required to slow a neutron from 2.00 MeV down to 0.0253 eV (enter the dimensionless number only).",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 27.424823261581707,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute xi_C = 1 + alpha*ln(alpha)/(1 - alpha) with alpha = (11/13)^2, weight bar_xi by Sigma_s, and compute ln(2.00 × 10^6 / 0.0253) / bar_xi.",
+        "solution": "xi_C = 0.1578, bar_xi = 0.6631, so N_coll = 18.185 / 0.6631 = 27.42.",
+        "lesson_ids": [
+          "nuclear-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ncoll-02",
+            "prompt": "A synthetic beryllium-9 moderator (alpha = (8/10)^2 = 0.6400) is used alone. Calculate the average number of elastic collisions required to slow a neutron from 2.00 MeV down to 0.0253 eV (enter the dimensionless number only).",
+            "solution_spec": {
+              "answer": 88.02297405114709,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute xi_Be = 1 + 0.64*ln(0.64)/0.36 and divide ln(2.00 × 10^6 / 0.0253) by xi_Be.",
+              "solution": "xi_Be = 0.2066, giving N_coll = 88.02.",
+              "lesson_ids": [
+                "nuclear-engineering-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-3:sdp-value",
+      "type": "numeric",
+      "prompt": "For the hydrogen-carbon mixture in the previous problem (bar_xi = 0.6631, Sigma_s = 0.200 cm^-1), calculate the slowing-down power SDP in cm^-1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.1326215191858563,
+        "unit": "1/cm",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1
+        }
+      },
+      "feedback": {
+        "hint": "Slowing-down power equals bar_xi * Sigma_s.",
+        "solution": "SDP = 0.6631 * 0.200 = 0.13262 cm^-1.",
+        "lesson_ids": [
+          "nuclear-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-3:moderation-metrics-table",
+      "type": "data_interpretation",
+      "prompt": "A carbon-12 target (A = 12) experiences elastic s-wave neutron collisions; separately, the hydrogen-carbon mixture above has SDP = 0.1326 cm^-1 and Sigma_a = 5.00 × 10⁻⁵ cm^-1. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-3-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_c",
+          "type": "numeric",
+          "prompt": "Minimum fractional post-collision energy alpha = E'_min / E for A = 12.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mu_bar",
+          "type": "numeric",
+          "prompt": "Average cosine of the laboratory scattering angle bar_mu0 = 2 / (3 A) for A = 12.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mr",
+          "type": "numeric",
+          "prompt": "Dimensionless moderating ratio MR = SDP / Sigma_a for the mixture.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "spectrum",
+          "type": "single_choice",
+          "prompt": "In an infinite weakly absorbing medium below a fast source, the steady slowing-down flux phi(E) scales approximately as:",
+          "options": [
+            "1 / (bar_xi * Sigma_s * E)",
+            "E * exp(-E / kB T)",
+            "Constant independent of E"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_c",
+            "type": "numeric",
+            "answer": 0.7159763313609467,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mu_bar",
+            "type": "numeric",
+            "answer": 0.05555555555555555,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mr",
+            "type": "numeric",
+            "answer": 2652.430383717126,
+            "unit": "",
+            "tolerance": 15.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "spectrum",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate alpha = ((A-1)/(A+1))^2, bar_mu0 = 2/(3A), MR = SDP/Sigma_a, and the 1/E slowing-down flux relation.",
+        "solution": "alpha_C = 0.7160, bar_mu0 = 0.05556, MR = 2652.4, and phi(E) = q / (bar_xi * Sigma_s * E).",
+        "lesson_ids": [
+          "nuclear-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-3:moderation-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about elastic neutron slowing-down kinematics and resonance escape.",
+      "options": [
+        "Hydrogen (A = 1, alpha = 0) can transfer 100% of a neutron's kinetic energy in a single head-on elastic collision.",
+        "Average logarithmic energy decrement xi is independent of incident neutron energy E in the elastic s-wave regime.",
+        "Moderating ratio MR = xi * Sigma_s / Sigma_a penalizes moderators with large parasitic absorption even if they have high xi.",
+        "Lumping fuel into discrete pins surrounded by moderator lowers resonance escape probability p relative to a homogeneous fuel-moderator mixture."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how heterogeneous fuel lumping alters spatial self-shielding and resonance escape.",
+        "solution": "Statements 0, 1, and 2 are accurate; heterogeneous fuel lumping increases resonance escape probability p by separating moderation from fuel resonances.",
+        "lesson_ids": [
+          "nuclear-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-3:lethargy-definition",
+      "type": "single_choice",
+      "prompt": "As a neutron slows down elastically from 1.0 MeV to 1.0 keV, how does its lethargy u = ln(E_ref / E) change?",
+      "options": [
+        "Lethargy increases by ln(1000) = 6.908.",
+        "Lethargy decreases by ln(1000) = 6.908.",
+        "Lethargy drops by a factor of 1000.",
+        "Lethargy remains constant during elastic scattering."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate Delta u = ln(E_1 / E_2).",
+        "solution": "Delta u = ln(1.0 × 10^6 / 1.0 × 10^3) = ln(1000) = +6.908.",
+        "lesson_ids": [
+          "nuclear-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-3:uniform-energy-pdf",
+      "type": "single_choice",
+      "prompt": "For isotropic center-of-mass elastic scattering off a nucleus of mass number A = 9 (alpha = 0.640), what is the probability that a 1.00 MeV neutron exits with energy between 0.820 MeV and 1.00 MeV?",
+      "options": [
+        "0.500",
+        "0.180",
+        "0.360",
+        "0.820"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Post-collision energy is uniformly distributed across [alpha*E, E] = [0.640, 1.00] MeV.",
+        "solution": "(1.00 - 0.820) / (1.00 - 0.640) = 0.180 / 0.360 = 0.500.",
+        "lesson_ids": [
+          "nuclear-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-4:diffusion-length",
+      "type": "numeric",
+      "prompt": "A synthetic moderating block (A = 9) has Sigma_s = 0.450 cm^-1 and Sigma_a = 0.00150 cm^-1. Accounting for anisotropic lab scattering (bar_mu0 = 2/(3A)), calculate the neutron diffusion length L in cm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 23.052553449442243,
+        "unit": "cm",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute Sigma_tr = Sigma_a + (1 - bar_mu0)*Sigma_s, D = 1/(3*Sigma_tr), and L = sqrt(D / Sigma_a).",
+        "solution": "Sigma_tr = 0.4182 cm^-1, D = 0.7971 cm, and L = sqrt(0.7971/0.00150) = 23.05 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "l-02",
+            "prompt": "An alternate A = 12 moderating block has Sigma_s = 0.380 cm^-1 and Sigma_a = 0.00250 cm^-1. Accounting for bar_mu0 = 2/(3A), calculate the neutron diffusion length L in cm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 19.2079921874709,
+              "unit": "cm",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute Sigma_tr, D = 1/(3*Sigma_tr), and L = sqrt(D / Sigma_a).",
+              "solution": "L = 19.21 cm.",
+              "lesson_ids": [
+                "nuclear-engineering-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-4:milne-extrapolation",
+      "type": "numeric",
+      "prompt": "For the A = 9 medium above (Sigma_tr = 0.41817 cm^-1), calculate the exact transport Milne vacuum extrapolation distance d_Milne = 0.7104 * lambda_tr in cm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.6988441610203269,
+        "unit": "cm",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute lambda_tr = 1 / Sigma_tr and multiply by 0.7104.",
+        "solution": "lambda_tr = 2.3914 cm, so d_Milne = 0.7104 * 2.3914 = 1.6988 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-4:diffusion-table",
+      "type": "data_interpretation",
+      "prompt": "An infinite planar isotropic source of strength S_p = 2.00 × 10⁸ cm^-2 s^-1 lies at x = 0 in the A = 9 medium (D = 0.7971 cm, L = 23.05 cm). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "d_cm",
+          "type": "numeric",
+          "prompt": "Diffusion coefficient D in cm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "phi0_1e9",
+          "type": "numeric",
+          "prompt": "Scalar flux phi(0) at the source plane in units of 10^9 cm^-2 s^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rms_cm",
+          "type": "numeric",
+          "prompt": "Root-mean-square crow-flight absorption distance sqrt(6)*L in cm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "validity",
+          "type": "single_choice",
+          "prompt": "Which condition most severely violates Fick's-law diffusion theory?",
+          "options": [
+            "Strong absorption where Sigma_a approaches or exceeds Sigma_s",
+            "Uniform weak absorption far from boundaries",
+            "Isotropic scattering in a heavy moderator"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "d_cm",
+            "type": "numeric",
+            "answer": 0.7971303308090871,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "phi0_1e9",
+            "type": "numeric",
+            "answer": 2.89194283023253,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rms_cm",
+            "type": "numeric",
+            "answer": 56.46699321936974,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "validity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use phi(0) = S_p * L / (2 * D) and <r^2> = 6 * L^2.",
+        "solution": "D = 0.7971 cm, phi(0) = 2.8919 × 10^9 cm^-2 s^-1, sqrt(6)*L = 56.47 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-4:diffusion-boundaries-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid boundary or interface condition in one-speed neutron diffusion theory.",
+      "options": [
+        "At an interface between two differing media, both scalar flux phi and normal net current J_n = -D * dphi/dn must be continuous.",
+        "At a planar vacuum boundary, extrapolated flux is set to zero at physical edge + d rather than forcing zero flux right on the physical surface.",
+        "Inside 1-3 mean free paths of a localized point source, higher angular transport moments decay and Fick's law becomes approximate.",
+        "Across an interface between different diffusion coefficients D_1 != D_2, dphi/dx must remain continuous while J_n jumps."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember it is normal current -D * dphi/dn that is continuous across a material interface, not dphi/dn.",
+        "solution": "Statements 0, 1, and 2 hold; when D_1 != D_2, continuity of -D*dphi/dn requires a slope kink in dphi/dx.",
+        "lesson_ids": [
+          "nuclear-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-4:partial-currents",
+      "type": "single_choice",
+      "prompt": "At a vacuum boundary (x = a), why does diffusion theory introduce a nonzero extrapolation distance d instead of setting J_-(a) = 0 directly with phi(a) = 0?",
+      "options": [
+        "Setting phi(a) = 0 and J_-(a) = phi/4 + (D/2)*phi'(a) = 0 simultaneously would force phi'(a) = 0 and eliminate all outward leakage.",
+        "Vacuum boundaries reflect 50% of exiting neutrons back into the slab.",
+        "Diffusion length L becomes imaginary near vacuum.",
+        "Scalar flux must diverge at vacuum interfaces."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect J_- = phi/4 + (D/2)*(dphi/dx) = 0 when phi > 0 at the boundary.",
+        "solution": "In diffusion theory phi(a) > 0 because exiting neutrons populate the boundary while zero neutrons enter from vacuum, yielding d = 2D (or 0.7104*lambda_tr in Milne transport).",
+        "lesson_ids": [
+          "nuclear-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-4:fick-minus-sign",
+      "type": "single_choice",
+      "prompt": "Why does Fick's law J = -D * grad(phi) carry a minus sign?",
+      "options": [
+        "Net neutron flow moves from regions of higher scalar flux density toward regions of lower scalar flux density.",
+        "Diffusion coefficient D is strictly negative in thermal moderators.",
+        "Neutron speed reverses direction on every elastic scatter.",
+        "Absorption cross sections create upward flux gradients."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "More collisions occur on the high-flux side of any reference plane.",
+        "solution": "Random-walk scattering drives net neutron current down the scalar flux gradient.",
+        "lesson_ids": [
+          "nuclear-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-5:bare-cylinder-keff",
+      "type": "numeric",
+      "prompt": "A synthetic bare cylindrical core (physical radius R = 48.0 cm, height H = 96.0 cm, extrapolation distance d = 2.00 cm) has eta = 1.720, f = 0.780, p = 0.860, epsilon = 1.035, and migration area M^2 = 70.0 cm^2. Using modified one-group buckling (nu_0 = 2.4048), calculate k_eff. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.970058663199126,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_inf = eta*f*p*epsilon, B_g^2 = (2.4048/(R+d))^2 + (pi/(H+2d))^2, and k_eff = k_inf / (1 + M^2 * B_g^2).",
+        "solution": "k_inf = 1.720 * 0.780 * 0.860 * 1.035 = 1.19416.",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "keff-02",
+            "prompt": "An alternate bare cylindrical core (R = 54.0 cm, H = 105.0 cm, d = 2.50 cm) has eta = 1.680, f = 0.820, p = 0.850, epsilon = 1.040, and M^2 = 68.0 cm^2. Calculate k_eff using modified one-group buckling. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 1.0332088239621298,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute k_inf, extrapolated R_tilde and H_tilde, B_g^2, and k_eff = k_inf / (1 + M^2 * B_g^2).",
+              "solution": "k_eff = 1.03321.",
+              "lesson_ids": [
+                "nuclear-engineering-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-5:critical-sphere-radius",
+      "type": "numeric",
+      "prompt": "Using the same core composition above (k_inf = 1.19416, M^2 = 70.0 cm^2, extrapolation distance d = 2.00 cm), calculate the critical physical radius R_crit in cm for a bare sphere. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 57.65145878809157,
+        "unit": "cm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Set B_g^2 = (pi / (R + d))^2 equal to B_m^2 = (k_inf - 1) / M^2 and solve for R.",
+        "solution": "B_m^2 = 0.002774 cm^-2, so R_tilde = pi / sqrt(B_m^2) = 59.65 cm and R_crit = 57.65 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-5:buckling-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate intermediate parameters for the R = 48.0 cm, H = 96.0 cm bare cylindrical core (k_inf = 1.19416, M^2 = 70.0 cm^2, d = 2.00 cm). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "kinf",
+          "type": "numeric",
+          "prompt": "Calculate the infinite multiplication factor k_inf.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bm2_1e3",
+          "type": "numeric",
+          "prompt": "Material buckling B_m^2 in units of 10^-3 cm^-2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pnl",
+          "type": "numeric",
+          "prompt": "Total modified one-group non-leakage probability P_NL = 1 / (1 + M^2 * B_g^2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sub_crit",
+          "type": "single_choice",
+          "prompt": "How does this bare cylinder behave relative to criticality?",
+          "options": [
+            "Subcritical because B_g^2 > B_m^2",
+            "Supercritical because B_g^2 > B_m^2",
+            "Exactly critical regardless of radius"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kinf",
+            "type": "numeric",
+            "answer": 1.19415816,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bm2_1e3",
+            "type": "numeric",
+            "answer": 2.7736879999999995,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pnl",
+            "type": "numeric",
+            "answer": 0.8123368375250445,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sub_crit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall B_g^2 > B_m^2 means geometric leakage exceeds excess infinite production.",
+        "solution": "k_inf = 1.19416, B_m^2 = 2.7737 × 10^-3 cm^-2, P_NL = 0.8123; since B_g^2 > B_m^2, it is subcritical.",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-5:criticality-factors-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the four-factor, six-factor, and buckling criticality models.",
+      "options": [
+        "A finite bare core can reach criticality only if k_inf > 1 (positive material buckling B_m^2 > 0).",
+        "For a bare finite cylinder of fixed volume, minimizing geometric buckling B_g^2 favors an aspect ratio near H / (2R) ~ 0.92.",
+        "In a two-component fuel-moderator mixture, increasing moderator concentration raises thermal utilization f.",
+        "Fast non-leakage probability P_FNL = exp(-B_g^2 * tau_th) or 1/(1 + tau_th * B_g^2) decreases as core size shrinks."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how adding moderator affects Sigma_a_mod relative to Sigma_a_fuel in f = Sigma_a_fuel / Sigma_a_tot.",
+        "solution": "Statements 0, 1, and 3 are true; adding moderator increases parasitic moderator absorption and lowers thermal utilization f (while raising resonance escape p).",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-5:slab-buckling",
+      "type": "single_choice",
+      "prompt": "What is the fundamental geometric buckling B_g^2 of an infinite bare slab of physical thickness a and extrapolation distance d on each face (extrapolated thickness a_tilde = a + 2d)?",
+      "options": [
+        "(pi / a_tilde)^2",
+        "(2 * pi / a_tilde)^2",
+        "(2.4048 / a_tilde)^2",
+        "pi / a_tilde"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve d^2 phi / dx^2 + B^2 phi = 0 with phi(+- a_tilde / 2) = 0.",
+        "solution": "The fundamental cosine mode cos(pi x / a_tilde) yields B_g^2 = (pi / a_tilde)^2.",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-5:minimum-buckling-shape",
+      "type": "single_choice",
+      "prompt": "Comparing a bare sphere, cube, and cylinder of equal volume V (neglecting extrapolation distance d), which shape has the smallest geometric buckling B_g^2 and therefore smallest critical mass?",
+      "options": [
+        "Sphere, because it minimizes surface-area-to-volume ratio and neutron leakage.",
+        "Cube, because corners focus returning flux.",
+        "Tall slender cylinder (H = 10 R).",
+        "All three have identical geometric buckling at equal volume."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Geometric buckling tracks surface-to-volume leakage efficiency.",
+        "solution": "A sphere minimizes surface-to-volume ratio, minimizing B_g^2 and critical volume.",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-6:reflector-albedo",
+      "type": "numeric",
+      "prompt": "A semi-infinite planar non-multiplying reflector has diffusion coefficient D_r = 0.850 cm and diffusion length L_r = 40.0 cm. Calculate the planar reflector albedo alpha_R = J_- / J_+ at the core-reflector interface. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.9184652278177459,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply alpha_R = (1 - 2*D_r/L_r) / (1 + 2*D_r/L_r).",
+        "solution": "2*D_r/L_r = 0.0425, so alpha_R = (1 - 0.0425)/(1 + 0.0425) = 0.9185.",
+        "lesson_ids": [
+          "nuclear-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "albedo-02",
+            "prompt": "An alternate semi-infinite planar reflector has D_r = 1.10 cm and diffusion length L_r = 55.0 cm. Calculate its planar reflector albedo alpha_R. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.923076923076923,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (1 - 2*D_r/L_r) / (1 + 2*D_r/L_r).",
+              "solution": "alpha_R = 0.9231.",
+              "lesson_ids": [
+                "nuclear-engineering-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-6:reflector-savings",
+      "type": "numeric",
+      "prompt": "A symmetric 1D core slab (D_c = 1.25 cm, B_m = 0.0350 cm^-1) is bounded by the semi-infinite reflector above (D_r = 0.850 cm, L_r = 40.0 cm). Using D_c * B_m * tan(B_m * a_refl) = D_r / L_r, calculate the reflector savings delta = a_tilde_bare - a_refl in cm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 31.961213271689168,
+        "unit": "cm",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute a_tilde_bare = pi/(2*B_m) and a_refl = arctan(D_r / (D_c * B_m * L_r)) / B_m, then subtract.",
+        "solution": "a_tilde_bare = 44.88 cm, a_refl = 12.92 cm, so delta = 31.96 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-6:two-group-table",
+      "type": "data_interpretation",
+      "prompt": "A bare uniform two-group core has B_g^2 = 2.20 × 10⁻³ cm^-2, D_1 = 1.35 cm, Sigma_R1 = 0.0280 cm^-1, Sigma_1->2 = 0.0238 cm^-1, nu*Sigma_f1 = 0.00560 cm^-1, D_2 = 0.320 cm, Sigma_a2 = 0.0850 cm^-1, and nu*Sigma_f2 = 0.1275 cm^-1. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "pfnl",
+          "type": "numeric",
+          "prompt": "Fast non-leakage probability P_FNL = 1 / (1 + L_1^2 * B_g^2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ptnl",
+          "type": "numeric",
+          "prompt": "Thermal non-leakage probability P_TNL = 1 / (1 + L_2^2 * B_g^2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "keff",
+          "type": "numeric",
+          "prompt": "Two-group effective multiplication factor k_eff.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "flux_peak",
+          "type": "single_choice",
+          "prompt": "Why does thermal flux often peak just inside a good moderator reflector around a thermal core?",
+          "options": [
+            "Fast neutrons leaking out of the core thermalize inside the reflector where thermal absorption Sigma_a2 is low before diffusing back",
+            "Fast neutrons undergo backward elastic acceleration in heavy fuel",
+            "Reflector materials emit prompt delayed precursors"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pfnl",
+            "type": "numeric",
+            "answer": 0.9041007426541815,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ptnl",
+            "type": "numeric",
+            "answer": 0.9917856809483805,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "keff",
+            "type": "numeric",
+            "answer": 1.324079716172334,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "flux_peak",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute L_1^2 = D_1 / Sigma_R1 and L_2^2 = D_2 / Sigma_a2, then combine fast and thermal fission terms.",
+        "solution": "P_FNL = 0.9041, P_TNL = 0.9918, and k_eff = 1.3241.",
+        "lesson_ids": [
+          "nuclear-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-6:reflector-two-group-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about reflected cores and two-group neutron diffusion.",
+      "options": [
+        "Reflector savings saturates once reflector thickness exceeds roughly 2-3 thermal diffusion lengths L_r.",
+        "At the core-reflector interface, both fast and thermal fluxes and normal currents remain continuous in two-group diffusion.",
+        "In two-group theory with negligible fast fission (Sigma_f1 = 0), thermal group balance fixes phi_1 / phi_2 = (Sigma_a2 + D_2 * B_g^2) / Sigma_1->2.",
+        "Doubling reflector thickness from 3 L_r to 10 L_r cuts critical fuel mass in half."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the tanh(b_tilde / L_r) saturation behavior for thick reflectors.",
+        "solution": "Statements 0, 1, and 2 hold; once b_tilde > 3 L_r, tanh(b_tilde/L_r) is > 0.995, yielding negligible additional savings.",
+        "lesson_ids": [
+          "nuclear-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-6:two-group-ratio",
+      "type": "single_choice",
+      "prompt": "In a bare homogeneous two-group core with zero fast fission, Sigma_1->2 = 0.0240 cm^-1, Sigma_a2 = 0.0800 cm^-1, D_2 = 0.400 cm, and B_g^2 = 2.50 × 10⁻³ cm^-2, what is the fast-to-thermal scalar flux ratio phi_1 / phi_2?",
+      "options": [
+        "3.375",
+        "0.296",
+        "1.500",
+        "4.000"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "From group-2 balance: (Sigma_a2 + D_2 * B_g^2)*phi_2 = Sigma_1->2 * phi_1.",
+        "solution": "phi_1 / phi_2 = (0.0800 + 0.400 * 0.00250) / 0.0240 = 0.0810 / 0.0240 = 3.375.",
+        "lesson_ids": [
+          "nuclear-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-6:reflector-thickness-rule",
+      "type": "single_choice",
+      "prompt": "Why does adding a reflector of thickness b = 3 L_r yield virtually the same critical core size as an infinite reflector?",
+      "options": [
+        "coth(3) = 1.005, meaning fewer than 1% of neutrons penetrating 3 L_r diffuse back to the core interface.",
+        "Fast neutrons cannot cross distances greater than L_r.",
+        "Reflector albedo switches sign beyond 3 L_r.",
+        "Fick's law enforces zero current at x = 3 L_r."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect coth(b_tilde / L_r) in the finite-reflector boundary condition.",
+        "solution": "Because exp(-3) = 0.0498 and round-trip attenuation scales as exp(-2 b/L_r), coth(3) = 1.00497 saturates savings.",
+        "lesson_ids": [
+          "nuclear-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-7:prompt-jump-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic core with effective delayed fraction beta_eff = 0.00650 experiences a step reactivity increase taking k_eff from 1.00000 to 1.00195. Using the prompt-jump approximation, calculate the immediate post-step power ratio P(0^+) / P_0. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.427380867583129,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute rho = (k_eff - 1)/k_eff, then evaluate beta_eff / (beta_eff - rho).",
+        "solution": "rho = 0.001946 (194.6 pcm), so P(0^+)/P_0 = 0.00650 / (0.00650 - 0.001946) = 1.4274.",
+        "lesson_ids": [
+          "nuclear-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pj-02",
+            "prompt": "An alternate step increase takes k_eff from 1.00000 to 1.00260 in a core with beta_eff = 0.00650. Calculate the prompt-jump ratio P(0^+) / P_0. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 1.6637902422834112,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute rho = (k_eff - 1)/k_eff and evaluate beta_eff / (beta_eff - rho).",
+              "solution": "P(0^+)/P_0 = 1.6638.",
+              "lesson_ids": [
+                "nuclear-engineering-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-7:inhour-period-s",
+      "type": "numeric",
+      "prompt": "Using the same step insertion (k_eff = 1.00195, beta_eff = 0.00650) with one-group effective precursor decay constant lambda_bar = 0.0750 s^-1 and prompt generation time Lambda = 4.00 × 10⁻⁵ s, solve the quadratic one-group inhour equation for the positive asymptotic reactor period T = 1 / omega_0 in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 31.22710623074938,
+        "unit": "s",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Solve Lambda * omega^2 + (beta_eff - rho + lambda_bar*Lambda)*omega - lambda_bar*rho = 0 for omega_0 > 0, then T = 1/omega_0.",
+        "solution": "omega_0 = 0.03202 s^-1 gives asymptotic period T = 31.23 s.",
+        "lesson_ids": [
+          "nuclear-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-7:kinetics-units-table",
+      "type": "data_interpretation",
+      "prompt": "For the step insertion taking k_eff from 1.00000 to 1.00195 with beta_eff = 0.00650, report the reactivity measures and regime boundary. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-7-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "rho_pcm",
+          "type": "numeric",
+          "prompt": "Reactivity rho in pcm (1 pcm = 10^-5).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rho_dollars",
+          "type": "numeric",
+          "prompt": "Calculate the reactivity rho_$ in dollars ($).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "What happens physically as rho approaches $1.00 (rho -> beta_eff)?",
+          "options": [
+            "The reactor reaches prompt criticality and the prompt-jump formula becomes singular because Lambda*omega is no longer negligible",
+            "Asymptotic period freezes at 1 / lambda_bar regardless of reactivity",
+            "Delayed precursors instantaneously disappear"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rho_pcm",
+            "type": "numeric",
+            "answer": 194.62049004440306,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rho_dollars",
+            "type": "numeric",
+            "answer": 0.2994161385298509,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply rho = (k_eff - 1)/k_eff by 10^5 for pcm and divide by beta_eff for dollars.",
+        "solution": "rho = 194.62 pcm = $0.2994; at $1.00 the core is prompt critical.",
+        "lesson_ids": [
+          "nuclear-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-7:kinetics-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding point reactor kinetics and delayed neutrons.",
+      "options": [
+        "Although delayed neutrons make up less than 1% of fission neutrons, they lengthen sub-prompt-critical reactor periods from milliseconds to tens of seconds.",
+        "For a large negative reactivity insertion (shutdown), core power cannot decay faster than the slowest delayed-neutron precursor decay constant.",
+        "For M delayed precursor groups, the inhour equation yields M + 1 real roots omega.",
+        "The prompt-jump approximation remains exact even when rho > beta_eff."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the root count of the inhour equation and the validity limit rho < beta_eff.",
+        "solution": "Statements 0, 1, and 2 are true; prompt-jump breaks down as rho approaches or exceeds beta_eff.",
+        "lesson_ids": [
+          "nuclear-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-7:negative-step-jump",
+      "type": "single_choice",
+      "prompt": "A steady core with beta_eff = 0.00650 experiences a sudden negative reactivity insertion of -325 pcm (-$0.50). Immediately after the prompt transient (before precursors decay), what is P(0^+) / P_0?",
+      "options": [
+        "0.667",
+        "0.500",
+        "1.500",
+        "0.333"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / (1 - rho_$) with rho_$ = -0.50.",
+        "solution": "1 / (1 - (-0.50)) = 1 / 1.50 = 0.667.",
+        "lesson_ids": [
+          "nuclear-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-7:prompt-supercritical-period",
+      "type": "single_choice",
+      "prompt": "If an idealized core with prompt generation time Lambda = 5.00 × 10⁻⁵ s and beta_eff = 0.00650 receives a prompt-supercritical step rho = 0.01150 ($1.77), what approximates its prompt e-folding rate omega_0?",
+      "options": [
+        "(rho - beta_eff) / Lambda = 100 s^-1 (period ~ 10 ms)",
+        "lambda_bar * rho / beta_eff ~ 0.14 s^-1",
+        "rho / Lambda = 230 s^-1",
+        "beta_eff / Lambda = 130 s^-1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "When omega >> lambda_i, the delayed sum approaches beta_eff so rho ~ omega*Lambda + beta_eff.",
+        "solution": "omega_0 ~ (0.01150 - 0.00650) / 5.00 × 10^-5 = 100 s^-1.",
+        "lesson_ids": [
+          "nuclear-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-8:xenon-worth-pcm",
+      "type": "numeric",
+      "prompt": "A synthetic thermal core has nu = 2.43, Sigma_f = 0.0850 cm^-1, gamma_I + gamma_X = 0.0665, lambda_X = 2.11 × 10⁻⁵ s^-1, and sigma_aX = 2.60 × 10⁻¹⁸ cm^2. At steady thermal flux phi_0 = 4.00 × 10¹³ cm^-2 s^-1, calculate the magnitude of equilibrium Xe-135 reactivity worth |rho_Xe| in pcm (enter the positive number only).",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2275.0523860746794,
+        "unit": "",
+        "tolerance": 5.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute X_inf = (gamma_tot * Sigma_f * phi_0) / (lambda_X + sigma_aX * phi_0), then |rho_Xe| = 10^5 * (sigma_aX * X_inf) / (nu * Sigma_f).",
+        "solution": "X_inf = 1.8074 × 10¹⁵ cm^-3, giving |rho_Xe| = 2275.1 pcm.",
+        "lesson_ids": [
+          "nuclear-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "xe-02",
+            "prompt": "Using the same xenon parameters (nu = 2.43, gamma_I + gamma_X = 0.0665, lambda_X = 2.11 × 10⁻⁵ s^-1, sigma_aX = 2.60 × 10⁻¹⁸ cm^2), calculate |rho_Xe| in pcm at a lower steady thermal flux phi_0 = 1.50 × 10¹³ cm^-2 s^-1. Enter the positive number only.",
+            "solution_spec": {
+              "answer": 1775.8468396294245,
+              "unit": "",
+              "tolerance": 5.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Notice Sigma_f cancels out in |rho_Xe| = 10^5 * gamma_tot * sigma_aX * phi_0 / (nu * (lambda_X + sigma_aX * phi_0)).",
+              "solution": "|rho_Xe| = 1775.8 pcm.",
+              "lesson_ids": [
+                "nuclear-engineering-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-8:temp-feedback-pcm",
+      "type": "numeric",
+      "prompt": "Raising a synthetic core from zero power to rated power heats fuel by +350 K (alpha_D = -2.20 pcm/K) and moderator by +25.0 K (alpha_m = -16.0 pcm/K). Calculate the total temperature reactivity defect in pcm (signed negative number only).",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -1170.0,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum alpha_D * Delta T_f + alpha_m * Delta T_m.",
+        "solution": "Delta rho = (-2.20)(350) + (-16.0)(25.0) = -770 - 400 = -1170.0 pcm.",
+        "lesson_ids": [
+          "nuclear-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-8:poisoning-table",
+      "type": "data_interpretation",
+      "prompt": "For the core above at phi_0 = 4.00 × 10¹³ cm^-2 s^-1 (Sigma_f = 0.0850 cm^-1, gamma_I = 0.0640, lambda_I = 2.93 × 10⁻⁵ s^-1, and Pm-149 yield gamma_P = 0.0110, nu = 2.43). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "i_inf_1e15",
+          "type": "numeric",
+          "prompt": "Equilibrium I-135 concentration I_inf in units of 10^15 cm^-3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sm_pcm",
+          "type": "numeric",
+          "prompt": "Flux-independent equilibrium Sm-149 worth magnitude |rho_Sm| = 10^5 * gamma_P / nu in pcm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "shutdown_behavior",
+          "type": "single_choice",
+          "prompt": "Following an abrupt flux drop phi -> 0 from phi_0 = 4.00 × 10¹³ cm^-2 s^-1, how do Xe-135 and Sm-149 behave?",
+          "options": [
+            "Xe-135 rises to a transient post-shutdown peak before decaying away, while Sm-149 rises monotonically to a permanent plateau",
+            "Both Xe-135 and Sm-149 decay monotonically toward zero immediately at t = 0",
+            "Xe-135 drops immediately to zero while Sm-149 peaks and decays away"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i_inf_1e15",
+            "type": "numeric",
+            "answer": 7.426621160409557,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sm_pcm",
+            "type": "numeric",
+            "answer": 452.67489711934155,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "shutdown_behavior",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute I_inf = gamma_I * Sigma_f * phi_0 / lambda_I and note Sm-149 is stable (lambda_Sm = 0).",
+        "solution": "I_inf = 7.427 × 10^15 cm^-3, |rho_Sm| = 452.7 pcm; I-135 builds up Xe-135 transiently while Pm-149 decays permanently into stable Sm-149.",
+        "lesson_ids": [
+          "nuclear-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-8:feedback-poison-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about reactivity feedback and fission-product poisoning.",
+      "options": [
+        "Fuel Doppler feedback acts promptly with fuel temperature rise because broadened U-238 resonances capture more epithermal neutrons.",
+        "In an under-moderated thermal lattice, thermal expansion of moderator density lowers reactivity (alpha_m < 0).",
+        "At high flux (sigma_aX * phi_0 >> lambda_X), equilibrium Xe-135 worth saturates near (gamma_I + gamma_X)/nu rather than growing indefinitely.",
+        "Equilibrium Sm-149 concentration doubles whenever steady thermal flux doubles."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether phi_0 cancels out of steady-state Sm-149 concentration S_inf = gamma_P * Sigma_f / sigma_aSm.",
+        "solution": "Statements 0, 1, and 2 are true; steady-state Sm-149 concentration is flux-independent for any nonzero flux.",
+        "lesson_ids": [
+          "nuclear-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-8:overmoderated-sign",
+      "type": "single_choice",
+      "prompt": "Why can an over-moderated thermal lattice exhibit a positive moderator temperature coefficient (alpha_m > 0)?",
+      "options": [
+        "Reducing moderator density removes excessive parasitic moderator absorption (raising f) more strongly than it increases leakage or resonance capture.",
+        "Coolant boiling increases thermal neutron scattering cross sections.",
+        "Doppler broadening reverses sign in over-moderated cores.",
+        "Fast fission vanishes when moderator warms up."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the competing shifts in thermal utilization f versus p and P_NL.",
+        "solution": "In an over-moderated lattice, moderator absorption dominates the balance, so reducing moderator density raises f and k_eff.",
+        "lesson_ids": [
+          "nuclear-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-8:xenon-peak-cause",
+      "type": "single_choice",
+      "prompt": "Physically, what causes the post-shutdown xenon-135 peak roughly 8-11 hours after flux drops to zero?",
+      "options": [
+        "Neutron burnout (sigma_aX * phi * X) stops immediately, while accumulated I-135 (t_1/2 = 6.57 h) continues beta-decaying into Xe-135 faster than Xe-135 (t_1/2 = 9.14 h) decays.",
+        "Direct fission yield gamma_X increases when flux drops to zero.",
+        "Samarium-149 transmutes into xenon-135 without neutrons.",
+        "Delayed neutron precursors emit xenon directly."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the production rate lambda_I * I_inf against loss rate lambda_X * X_inf at t = 0^+.",
+        "solution": "Because neutron burnout vanishes at shutdown, I-135 decay feeds Xe-135 faster than Xe-135 decays naturally until I-135 depletes.",
+        "lesson_ids": [
+          "nuclear-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-9:way-wigner-power",
+      "type": "numeric",
+      "prompt": "A synthetic core operates at steady thermal power P_0 = 1200 MW for T_0 = 200 days (1.728 × 10⁷ s) before shutting down. Using the Way-Wigner formula, calculate the decay heat power P_d in MW at t_s = 500 s after shutdown. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 18.873077163036935,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate P_d = 1200 * 0.0622 * (500^-0.2 - (500 + 1.728 × 10^7)^-0.2).",
+        "solution": "P_d(500 s) = 18.873 MW.",
+        "lesson_ids": [
+          "nuclear-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ww-02",
+            "prompt": "An alternate synthetic core operates at P_0 = 900 MW for T_0 = 300 days (2.592 × 10⁷ s). Using the Way-Wigner formula, calculate the decay heat power P_d in MW at t_s = 250 s after shutdown. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 16.712248139138644,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 900 * 0.0622 * (250^-0.2 - (250 + 2.592 × 10^7)^-0.2).",
+              "solution": "P_d(250 s) = 16.712 MW.",
+              "lesson_ids": [
+                "nuclear-engineering-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-9:burnup-gwd",
+      "type": "numeric",
+      "prompt": "The 1200 MW core above contains 40.0 metric tonnes of initial heavy metal (tHM) and operates for 200 effective full-power days. Calculate its specific burnup in GWd/tHM. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute BU = (P_th * T_eff) / M_HM0 in MWd/tHM and divide by 1000 for GWd/tHM.",
+        "solution": "BU = (1200 * 200) / 40.0 = 6000 MWd/tHM = 6.00 GWd/tHM.",
+        "lesson_ids": [
+          "nuclear-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-9:decay-energy-table",
+      "type": "data_interpretation",
+      "prompt": "For the 1200 MW core irradiated for T_0 = 200 days (1.728 × 10⁷ s), analyze cumulative decay energy from t_1 = 600 s to t_2 = 3600 s and depletion scaling. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ed_gj",
+          "type": "numeric",
+          "prompt": "Cumulative Way-Wigner decay energy E_d between 600 s and 3600 s in GJ.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fima_pct",
+          "type": "numeric",
+          "prompt": "Approximate percentage of initial heavy-metal atoms fissioned (% FIMA) at 6.00 GWd/tHM (using 1% FIMA ~ 10 GWd/tHM).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pulse_limit",
+          "type": "single_choice",
+          "prompt": "How does Way-Wigner decay power scale when irradiation duration is much shorter than cooling time (T_0 << t_s)?",
+          "options": [
+            "Proportional to T_0 * t_s^-1.2",
+            "Proportional to t_s^-0.2 independent of T_0",
+            "Constant independent of cooling time"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ed_gj",
+            "type": "numeric",
+            "answer": 41.73699139081854,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fima_pct",
+            "type": "numeric",
+            "answer": 0.6,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pulse_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Integrate 0.0622*P_0*(t^-0.2 - (t+T_0)^-0.2) dt and apply the 1 GWd/tHM ~ 0.1% FIMA scaling.",
+        "solution": "E_d = 41.74 GJ, FIMA ~ 0.60%, and short-pulse expansion gives t_s^-1.2 scaling.",
+        "lesson_ids": [
+          "nuclear-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-9:decay-burnup-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding decay heat and nuclear fuel burnup.",
+      "options": [
+        "Even when k_eff drops well below 1, beta/gamma decay of accumulated fission products and actinides generates substantial post-shutdown heat.",
+        "Roughly 1 gram of fissioned actinide releases ~1 MWd of thermal energy, corresponding to ~10 GWd/tHM per 1% FIMA.",
+        "Because fissile nuclei undergo non-fission radiative capture (alpha = sigma_gamma / sigma_f), total fissile atom destruction exceeds fissions by (1 + alpha).",
+        "Way-Wigner decay heat predicts zero decay heat for finite irradiation times T_0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check capture-to-fission destruction and the FIMA rule of thumb.",
+        "solution": "Statements 0, 1, and 2 are accurate; finite T_0 reduces long-lived inventory via -(t_s + T_0)^-0.2 rather than eliminating decay heat.",
+        "lesson_ids": [
+          "nuclear-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-9:constant-power-flux",
+      "type": "single_choice",
+      "prompt": "In an idealized pure-depletion fuel model with zero fertile conversion operating at constant thermal power P_th, how must core-average thermal flux phi(t) evolve as fissile concentration N_5(t) drops?",
+      "options": [
+        "Flux phi(t) must increase inversely with N_5(t) to keep the fission rate N_5 * sigma_f5 * phi constant.",
+        "Flux phi(t) decreases exponentially alongside N_5(t).",
+        "Flux phi(t) stays constant while thermal power increases.",
+        "Flux drops to zero when half the fissile atoms remain."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check P_th = E_R * N_5(t) * sigma_f5 * phi(t) * V.",
+        "solution": "Maintaining constant P_th as N_5(t) depletes requires raising neutron flux phi(t).",
+        "lesson_ids": [
+          "nuclear-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-9:way-wigner-domain",
+      "type": "single_choice",
+      "prompt": "Over what approximate post-shutdown cooling window does the empirical Way-Wigner correlation hold within ~20% accuracy for thermal fission products?",
+      "options": [
+        "From roughly 10 seconds to ~100 days after shutdown",
+        "Only below 1 millisecond after shutdown",
+        "From 1000 years to 100,000 years only",
+        "Only during steady full-power operation"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the validity bounds stated for the Way-Wigner power-law fit.",
+        "solution": "Way-Wigner fits mixed fission-product decay well from ~10 s up to ~100 days.",
+        "lesson_ids": [
+          "nuclear-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-10:alloy-hvl",
+      "type": "numeric",
+      "prompt": "A synthetic gamma-shield alloy of density 7.50 g/cm^3 combines 60.0 wt% component A (mu/rho = 0.0560 cm^2/g) and 40.0 wt% component B (mu/rho = 0.0440 cm^2/g). Calculate its narrow-beam half-value layer (HVL) in cm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.805070782708191,
+        "unit": "cm",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use Bragg additivity to find (mu/rho)_mix, multiply by density to get mu, then compute ln(2)/mu.",
+        "solution": "(mu/rho)_mix = 0.05120 cm^2/g, mu = 0.3840 cm^-1, so HVL = 1.8051 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "hvl-02",
+            "prompt": "An alternate 9.00 g/cm^3 synthetic alloy combines 70.0 wt% component A (mu/rho = 0.0600 cm^2/g) and 30.0 wt% component B (mu/rho = 0.0450 cm^2/g). Calculate its narrow-beam half-value layer (HVL) in cm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.3876820431630539,
+              "unit": "cm",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Apply Bragg additivity, multiply by 9.00 g/cm^3, and divide ln(2) by mu.",
+              "solution": "HVL = 1.3877 cm.",
+              "lesson_ids": [
+                "nuclear-engineering-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-10:broad-beam-trans",
+      "type": "numeric",
+      "prompt": "Using the 7.50 g/cm^3 alloy above (mu = 0.3840 cm^-1) at slab thickness x = 14.0 cm with Taylor buildup parameters A = 7.50, alpha_1 = -0.0550, and alpha_2 = +0.0750, calculate the broad-beam transmission factor B(mu*x) * exp(-mu*x). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.026541674326217932,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute mu*x, evaluate B = A*exp(-alpha_1*mu*x) + (1-A)*exp(-alpha_2*mu*x), and multiply by exp(-mu*x).",
+        "solution": "mu*x = 5.376, B = 5.7371, so T_broad = 0.02654.",
+        "lesson_ids": [
+          "nuclear-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-10:shielding-table",
+      "type": "data_interpretation",
+      "prompt": "Complete the remaining attenuation metrics for the 7.50 g/cm^3, 14.0 cm synthetic shield slab (mu = 0.3840 cm^-1, B = 5.737). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tvl",
+          "type": "numeric",
+          "prompt": "Narrow-beam tenth-value layer TVL = ln(10)/mu in cm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mfp",
+          "type": "numeric",
+          "prompt": "Dimensionless optical thickness mu * x in mean free paths.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "buildup",
+          "type": "numeric",
+          "prompt": "Taylor buildup factor B(mu*x).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Which photon interaction process dominates around 0.5-2.0 MeV in intermediate-Z shields with mu_C / rho nearly proportional to Z / A?",
+          "options": [
+            "Compton incoherent scattering",
+            "Photoelectric absorption scaling as Z^4.5",
+            "Pair production below 1.022 MeV"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tvl",
+            "type": "numeric",
+            "answer": 5.996315346338662,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mfp",
+            "type": "numeric",
+            "answer": 5.3759999999999994,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "buildup",
+            "type": "numeric",
+            "answer": 5.737140037336671,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use TVL = ln(10)/mu and recall the 1.022 MeV threshold for pair production.",
+        "solution": "TVL = 5.996 cm, mu*x = 5.376, B = 5.737, and Compton scattering dominates intermediate energies.",
+        "lesson_ids": [
+          "nuclear-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-10:attenuation-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding photon and fast-neutron shielding physics.",
+      "options": [
+        "Pair production is energetically forbidden below photon energy 2 * m_e * c^2 = 1.022 MeV.",
+        "Uncollided exponential attenuation exp(-mu*x) strictly underestimates broad-beam transmitted flux when scattered photons reach the detector.",
+        "Mass attenuation coefficient mu/rho is invariant to uniform compression or expansion of a single material.",
+        "Mass energy-absorption coefficient mu_en/rho is larger than total mass attenuation coefficient mu/rho because scattered photons deposit extra heat."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare mu_en/rho (local energy deposition) against mu/rho (primary removal).",
+        "solution": "Statements 0, 1, and 2 are true; mu_en/rho <= mu/rho because scattered photons and bremsstrahlung carry energy out of the local interaction volume.",
+        "lesson_ids": [
+          "nuclear-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-10:neutron-gamma-layering",
+      "type": "single_choice",
+      "prompt": "Why do composite fast-neutron shields pair heavy inelastic scatters with hydrogenous/borated layers and an outer gamma absorber?",
+      "options": [
+        "Heavy nuclei slow MeV neutrons via inelastic scattering, hydrogen thermalizes them to absorption, and the gamma layer attenuates secondary capture gamma rays.",
+        "Hydrogen absorbs MeV neutrons directly without scattering.",
+        "Heavy nuclei double neutron energy via pair production.",
+        "Boron prevents photoelectric absorption of X-rays."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace the energy cascade from MeV neutrons down to capture and secondary 2.2 MeV/7.6 MeV photons.",
+        "solution": "Inelastic + elastic moderation plus boron capture and outer gamma attenuation manage both primary neutrons and secondary capture gammas.",
+        "lesson_ids": [
+          "nuclear-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-10:hvl-count",
+      "type": "single_choice",
+      "prompt": "If a narrow-beam absorber has HVL = 2.50 cm, what thickness reduces uncollided photon intensity by a factor of 16?",
+      "options": [
+        "10.0 cm (4 half-value layers)",
+        "40.0 cm (16 half-value layers)",
+        "5.00 cm (2 half-value layers)",
+        "7.50 cm (3 half-value layers)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve (1/2)^n = 1/16 for n HVLs.",
+        "solution": "Since 2^4 = 16, 4 * 2.50 cm = 10.0 cm is required.",
+        "lesson_ids": [
+          "nuclear-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-11:axial-peaking",
+      "type": "numeric",
+      "prompt": "A synthetic fuel pin of physical height H = 3.20 m and extrapolated height H_tilde = 3.60 m has a cosine axial flux shape. Calculate its axial nuclear peaking factor F_z = q'_max / q'_avg. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.417803015182147,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate F_z = (pi*H/(2*H_tilde)) / sin(pi*H/(2*H_tilde)).",
+        "solution": "pi*H/(2*H_tilde) = 1.3963 rad, so F_z = 1.4178.",
+        "lesson_ids": [
+          "nuclear-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fz-02",
+            "prompt": "An alternate fuel pin has physical height H = 3.00 m and extrapolated height H_tilde = 3.50 m under a cosine axial flux profile. Calculate its axial peaking factor F_z. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 1.3810219552800949,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (pi*3.00/(2*3.50)) / sin(pi*3.00/(2*3.50)).",
+              "solution": "F_z = 1.3810.",
+              "lesson_ids": [
+                "nuclear-engineering-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-11:pin-centerline-k",
+      "type": "numeric",
+      "prompt": "For the H = 3.20 m pin above (H_tilde = 3.60 m, F_z = 1.4178) generating total pin power 64.0 kW, single-phase coolant enters at 565.0 K with mass flow 0.350 kg/s and c_p = 4400 J/(kg*K). Given R_f = 4.10 mm, R_i = 4.20 mm, R_o = 4.80 mm, k_f = 2.60 W/(m*K), k_c = 16.0 W/(m*K), h_g = 5500 W/(m^2*K), and h = 3.00 × 10⁴ W/(m^2*K), calculate the midplane fuel centerline temperature T_max(0) in kelvin. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1722.8031549768216,
+        "unit": "K",
+        "tolerance": 3.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Find q'_max = F_z * (P_pin/H), T_cool(0) = T_in + Delta T_core / 2, and add film, clad, gap, and fuel radial drops.",
+        "solution": "T_cool(0) = 585.78 K, q'_max = 28356.1 W/m, and total radial drop = 1137.0 K, giving T_max(0) = 1722.8 K.",
+        "lesson_ids": [
+          "nuclear-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-11:pin-drops-table",
+      "type": "data_interpretation",
+      "prompt": "Break down the midplane thermal budget for the 64.0 kW fuel pin above (q'_max = 28,356.1 W/m, m_dot = 0.350 kg/s, c_p = 4400 J/(kg*K)). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "dt_core",
+          "type": "numeric",
+          "prompt": "Total axial coolant temperature rise Delta T_core in K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dt_gap",
+          "type": "numeric",
+          "prompt": "Midplane pellet-clad gap drop Delta T_gap in K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dt_fuel",
+          "type": "numeric",
+          "prompt": "Midplane fuel pellet parabolic drop Delta T_fuel = q'_max / (4 * pi * k_f) in K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hotspot",
+          "type": "single_choice",
+          "prompt": "Where along the heated height z in [-H/2, +H/2] does peak outer cladding temperature T_co(z) occur?",
+          "options": [
+            "Strictly in the upper half (z > 0) because bulk coolant temperature rises upward past midplane",
+            "Strictly at the bottom inlet (z = -H/2)",
+            "Exactly at midplane (z = 0) regardless of coolant mass flow rate"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dt_core",
+            "type": "numeric",
+            "answer": 41.55844155844156,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dt_gap",
+            "type": "numeric",
+            "answer": 200.13335538521704,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dt_fuel",
+            "type": "numeric",
+            "answer": 867.8859930647394,
+            "unit": "",
+            "tolerance": 3.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hotspot",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate P_pin/(m_dot*c_p), q'_max/(2*pi*R_f*h_g), and q'_max/(4*pi*k_f).",
+        "solution": "Delta T_core = 41.56 K, Delta T_gap = 200.1 K, Delta T_fuel = 867.9 K; rising T_c(z) shifts the cladding peak above z = 0.",
+        "lesson_ids": [
+          "nuclear-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-11:thermal-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about 1D fuel-pin thermal conduction and single-phase enthalpy rise.",
+      "options": [
+        "At fixed linear heat generation rate q', fuel pellet radial drop q'/(4*pi*k_f) is independent of pellet radius R_f.",
+        "Decreasing fuel pellet radius at fixed total pin power lowers outer cladding surface heat flux q'' = q'/(2*pi*R_o) only if R_o grows—shrinking R_o raises q''.",
+        "Extrapolated reflector savings (H_tilde > H) flatten the axial cosine flux shape and lower axial peaking factor F_z below pi/2.",
+        "Full two-phase boiling and departure from nucleate boiling correlations are deferred to the follow-on thermal-hydraulics course."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how surface heat flux q'' = q'/(2*pi*R_o) responds when R_o shrinks at fixed q'.",
+        "solution": "Statements 0, 2, and 3 are true; shrinking R_o at fixed q' increases surface heat flux.",
+        "lesson_ids": [
+          "nuclear-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-11:radius-independence",
+      "type": "single_choice",
+      "prompt": "A cylindrical fuel pellet with constant k_f generates linear heat rate q' = 25.0 kW/m. If pellet radius R_f increases from 4.0 mm to 5.0 mm while q' stays fixed at 25.0 kW/m, how does T_centerline - T_surface change?",
+      "options": [
+        "It stays completely unchanged because T_centerline - T_surface = q' / (4 * pi * k_f).",
+        "It decreases by 36% because volumetric heat generation q''' drops.",
+        "It increases by 25% because heat travels farther radially.",
+        "It doubles."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute q''' = q' / (pi * R_f^2) into q''' * R_f^2 / (4 * k_f).",
+        "solution": "R_f^2 cancels identically between volumetric heat source and cylindrical conduction area.",
+        "lesson_ids": [
+          "nuclear-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-11:zero-extrapolation-fz",
+      "type": "single_choice",
+      "prompt": "In the limit of zero axial extrapolation distance (H_tilde -> H), what value does the axial cosine nuclear peaking factor F_z approach?",
+      "options": [
+        "pi / 2 = 1.5708",
+        "1.000",
+        "2.000",
+        "pi = 3.1416"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate (pi/2) / sin(pi/2).",
+        "solution": "At H_tilde = H, F_z = (pi/2) / 1 = 1.5708.",
+        "lesson_ids": [
+          "nuclear-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-12:annual-dpa",
+      "type": "numeric",
+      "prompt": "A synthetic structural alloy is exposed to fast neutron flux phi_fast = 3.20 × 10¹⁴ cm^-2 s^-1 with spectrum-averaged damage cross section bar_sigma_D = 8.50 × 10⁻²² cm^2. Using 1 yr = 3.1536 × 10⁷ s, calculate the annual NRT displacement damage in dpa/yr. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.577792,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute annual fluence Phi_yr = phi_fast * 3.1536 × 10^7, then multiply by bar_sigma_D.",
+        "solution": "Phi_yr = 1.00915 × 10²² cm^-2, so dpa/yr = 8.578.",
+        "lesson_ids": [
+          "nuclear-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dpa-02",
+            "prompt": "An alternate alloy is exposed to fast flux phi_fast = 2.40 × 10¹⁴ cm^-2 s^-1 with bar_sigma_D = 9.50 × 10⁻²² cm^2. Using 1 yr = 3.1536 × 10⁷ s, calculate the annual NRT displacement damage in dpa/yr. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 7.190207999999999,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply bar_sigma_D * phi_fast * 3.1536 × 10^7.",
+              "solution": "dpa/yr = 7.190.",
+              "lesson_ids": [
+                "nuclear-engineering-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-12:nrt-displacements",
+      "type": "numeric",
+      "prompt": "A primary knock-on atom in a synthetic alloy with threshold displacement energy E_d = 35.0 eV receives damage energy T_dam = 32.0 keV. Calculate the number of NRT Frenkel displacement pairs nu_NRT. Enter the dimensionless integer/number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 365.7142857142857,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert 32.0 keV to 32,000 eV and evaluate 0.8 * T_dam / (2 * E_d).",
+        "solution": "nu_NRT = 0.8 * 32000 / (2 * 35.0) = 365.71.",
+        "lesson_ids": [
+          "nuclear-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-12:dpa-helium-table",
+      "type": "data_interpretation",
+      "prompt": "For an A = 52 structural alloy struck by 2.00 MeV neutrons (with the 1-year exposure above: Phi_yr = 1.00915 × 10²² cm^-2, dpa = 8.578, and helium cross section sigma_He = 6.80 × 10⁻²⁸ cm^2). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tmax_kev",
+          "type": "numeric",
+          "prompt": "Maximum elastic PKA recoil energy T_max from a 2.00 MeV neutron in keV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "he_appm",
+          "type": "numeric",
+          "prompt": "Annual transmutation helium concentration C_He in appm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "he_dpa",
+          "type": "numeric",
+          "prompt": "Helium-to-damage ratio in appm He/dpa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "spectrum_diff",
+          "type": "single_choice",
+          "prompt": "Why does a 14 MeV fusion spectrum produce a much higher appm He/dpa ratio in steels than a fission spectrum?",
+          "options": [
+            "High-energy neutrons exceed endothermic (n,alpha) thresholds across major alloy elements",
+            "Thermal neutrons cannot induce any (n,alpha) reactions in any isotope",
+            "Elastic scattering converts iron directly into helium"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tmax_kev",
+            "type": "numeric",
+            "answer": 148.09540761836953,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "he_appm",
+            "type": "numeric",
+            "answer": 6.8622336,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "he_dpa",
+            "type": "numeric",
+            "answer": 0.7999999999999999,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "spectrum_diff",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate T_max = 4*A/(A+1)^2 * E_n and C_He = 10^6 * sigma_He * Phi_yr.",
+        "solution": "T_max = 148.1 keV, C_He = 6.862 appm, and ratio = 0.800 appm He/dpa.",
+        "lesson_ids": [
+          "nuclear-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-12:damage-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about radiation-damage dpa scaling and helium generation.",
+      "options": [
+        "Displacements per atom (dpa) normalizes lattice ballistic collision damage across differing neutron energy spectra.",
+        "A 0.025 eV thermal neutron transfers far less elastic recoil energy than E_d to an iron-group nucleus, causing negligible direct elastic cascade damage.",
+        "Insoluble transmutation helium stabilizes vacancy clusters and promotes void swelling and high-temperature grain-boundary embrittlement.",
+        "NRT-dpa predicts exact surviving microstructural defect density independently of irradiation temperature or dose rate."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish primary ballistic NRT production from temperature-dependent defect annealing.",
+        "solution": "Statements 0, 1, and 2 are true; surviving defect microstructures depend strongly on temperature and sink density.",
+        "lesson_ids": [
+          "nuclear-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-12:nrt-piecewise-threshold",
+      "type": "single_choice",
+      "prompt": "In the piecewise NRT model with E_d = 40.0 eV, what is nu_NRT when a struck lattice atom receives damage energy T_dam = 60.0 eV?",
+      "options": [
+        "1.0 (since E_d <= T_dam < 2.5 * E_d)",
+        "0.60",
+        "0.0",
+        "1.50"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the middle piecewise interval E_d <= T_dam < 2*E_d/0.8 = 2.5*E_d.",
+        "solution": "Between E_d (40 eV) and 2.5*E_d (100 eV), NRT assigns exactly 1 displacement.",
+        "lesson_ids": [
+          "nuclear-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-12:elastic-recoil-scaling",
+      "type": "single_choice",
+      "prompt": "Comparing beryllium (A = 9) against tungsten (A = 184) under identical 1.0 MeV elastic neutron collisions, which receives higher maximum recoil energy T_max?",
+      "options": [
+        "Beryllium (T_max = 0.360 MeV vs. 0.0215 MeV for tungsten)",
+        "Tungsten, because heavier nuclei absorb greater momentum transfer",
+        "Both receive identical T_max = 0.500 MeV",
+        "Neither can recoil under 1.0 MeV neutrons"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 4*A / (A + 1)^2.",
+        "solution": "Light targets recoil with a much larger fraction of incident neutron energy.",
+        "lesson_ids": [
+          "nuclear-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-13:ne02-keff",
+      "type": "numeric",
+      "prompt": "From labs/kinetics-shielding-traces.csv, compute the modified one-group criticality factor k_eff for synthetic record NE02 (k_inf = 1.240, M^2 = 60.0 cm^2, B_g^2 = 0.00380 cm^-2). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.009771986970684,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate k_inf / (1 + M^2 * B_g^2).",
+        "solution": "k_eff(NE02) = 1.240 / (1 + 60.0 * 0.00380) = 1.00977.",
+        "lesson_ids": [
+          "nuclear-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ne06-keff",
+            "prompt": "From labs/kinetics-shielding-traces.csv, compute the modified one-group criticality factor k_eff for synthetic record NE06 (k_inf = 1.220, M^2 = 65.0 cm^2, B_g^2 = 0.00360 cm^-2). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.9886547811993517,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1.220 / (1 + 65.0 * 0.00360).",
+              "solution": "k_eff(NE06) = 0.98865.",
+              "lesson_ids": [
+                "nuclear-engineering-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-13:ne06-trans-flux",
+      "type": "numeric",
+      "prompt": "For record NE06 in labs/kinetics-shielding-traces.csv (incident_gamma_flux = 2.50 × 10⁸ cm^-2 s^-1, mu = 0.440 cm^-1, thickness = 16.0 cm, B = 5.80), recompute the transmitted gamma flux in units of 10^6 cm^-2 s^-1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.2703835152744505,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate phi_0 * B * exp(-mu * x) and divide by 10^6.",
+        "solution": "phi_tot(NE06) = 250 * 5.80 * exp(-7.04) = 1.2704 × 10^6 cm^-2 s^-1.",
+        "lesson_ids": [
+          "nuclear-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile synthetic channels across NE02, NE03, and NE04 in labs/kinetics-shielding-traces.csv. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ne03_pj",
+          "type": "numeric",
+          "prompt": "Predicted prompt-jump ratio n(0^+)/n_0 for NE03 (beta_eff = 0.00650, step_reactivity = 260.0 pcm).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ne04_tpred",
+          "type": "numeric",
+          "prompt": "Predicted delayed-asymptotic inhour period T_pred for NE04 in seconds (beta_eff = 0.00700, lambda_bar = 0.085 s^-1, step = 140.0 pcm).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ne02_tg_1e5",
+          "type": "numeric",
+          "prompt": "Predicted transmitted gamma flux for NE02 in units of 10^5 cm^-2 s^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ne04_diag",
+          "type": "single_choice",
+          "prompt": "Why is NE04 flagged as inhour-period-mismatch?",
+          "options": [
+            "Its recorded period (112.94 s) is 2.40x longer than T_pred (47.06 s) even though its prompt jump (1.2500) matches 140 pcm",
+            "Its gamma shield thickness is missing",
+            "Its k_eff is below 1.000"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ne03_pj",
+            "type": "numeric",
+            "answer": 1.666666666666667,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ne04_tpred",
+            "type": "numeric",
+            "answer": 47.058823529411754,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ne02_tg_1e5",
+            "type": "numeric",
+            "answer": 9.548784840550317,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ne04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate beta_eff/(beta_eff - rho_0) for NE03 and (beta_eff - rho_0)/(lambda_bar * rho_0) for NE04.",
+        "solution": "NE03 prompt jump = 1.6667, NE04 T_pred = 47.06 s vs measured 112.94 s, NE02 gamma flux = 9.549 × 10^5 cm^-2 s^-1.",
+        "lesson_ids": [
+          "nuclear-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate data-handling rule for labs/kinetics-shielding-traces.csv.",
+      "options": [
+        "Record NE05 has blank transmitted_gamma_flux_cm2_s and must remain marked unrecorded rather than imputed as zero.",
+        "Records NE01-NE03 belong to alpha-sweep sharing core constants and are not statistically independent replicates.",
+        "Record NE04 exhibits an internal discrepancy between prompt-jump amplitude and asymptotic reactor period.",
+        "Replacing NE05's blank transmission cell with 0 gives a valid conservative shielding estimate."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what substituting zero transmitted flux implies physically about shield attenuation.",
+        "solution": "Statements 0, 1, and 2 are valid; imputing 0 transmitted flux falsely claims infinite shielding attenuation.",
+        "lesson_ids": [
+          "nuclear-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-13:ne05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In labs/kinetics-shielding-traces.csv, record NE05 leaves transmitted_gamma_flux_cm2_s blank (`shielding-channel-unrecorded`). What is the only valid analytical handling?",
+      "options": [
+        "Preserve the channel as unrecorded/missing and evaluate criticality and kinetics independently without inventing zero transmission.",
+        "Substitute zero so broad-beam transmission equals 0.000.",
+        "Copy NE04's transmitted flux directly into NE05.",
+        "Delete all columns of NE05 including k_inf and period."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Zero transmitted flux is an affirmative physical claim of complete attenuation, not an unknown.",
+        "solution": "Blank means unrecorded and must not be imputed as zero.",
+        "lesson_ids": [
+          "nuclear-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-13:ne03-criticality",
+      "type": "single_choice",
+      "prompt": "Evaluating k_eff = k_inf / (1 + M^2 * B_g^2) on NE03 (k_inf = 1.240, M^2 = 60.0 cm^2, B_g^2 = 0.00400 cm^-2) yields:",
+      "options": [
+        "1.00000 (critical baseline before the +260 pcm step)",
+        "0.96000 (subcritical)",
+        "1.24000",
+        "1.04000"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 1 + 60.0 * 0.00400 = 1.240.",
+        "solution": "1.240 / 1.240 = 1.00000 exactly.",
+        "lesson_ids": [
+          "nuclear-engineering-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-14:coupled-tmax",
+      "type": "numeric",
+      "prompt": "A synthetic core produces 360 MW across 24,000 fuel pins of height 3.00 m with axial peaking F_z = 1.45, series pin thermal resistance R_pin = 0.0380 m*K/W, and midplane coolant temperature 575.0 K. Calculate the peak fuel centerline temperature T_max in kelvin. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 850.5,
+        "unit": "K",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute q'_avg = P_th / (N_pins * H), q'_max = F_z * q'_avg, and T_max = T_cool + q'_max * R_pin.",
+        "solution": "q'_max = 7250.0 W/m, giving T_max = 575.0 + 275.5 = 850.5 K.",
+        "lesson_ids": [
+          "nuclear-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "tmax-02",
+            "prompt": "An alternate 400 MW core uses 25,000 fuel pins of height 3.20 m with F_z = 1.35, R_pin = 0.0400 m*K/W, and midplane coolant temperature 580.0 K. Calculate peak fuel centerline temperature T_max in kelvin. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 850.0,
+              "unit": "K",
+              "tolerance": 2.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "temperature": 1
+              }
+            },
+            "feedback": {
+              "hint": "Find q'_max per pin and add q'_max * R_pin to 580.0 K.",
+              "solution": "T_max = 850.0 K.",
+              "lesson_ids": [
+                "nuclear-engineering-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-14:coupled-dpa",
+      "type": "numeric",
+      "prompt": "At the core shroud of the concept above, fast flux is 2.20 × 10¹⁴ cm^-2 s^-1 and damage cross section is bar_sigma_D = 8.20 × 10⁻²² cm^2. Using 1 yr = 3.1536 × 10⁷ s, calculate the annual damage rate in dpa/yr (enter the numerical value only).",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.6890944,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply 8.20 × 10^-22 * 2.20 × 10^14 * 3.1536 × 10^7.",
+        "solution": "dpa/yr = 5.689.",
+        "lesson_ids": [
+          "nuclear-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-14:coupled-constraints-table",
+      "type": "data_interpretation",
+      "prompt": "For the 360 MW core concept above with average thermal flux 2.50 × 10¹³ cm^-2 s^-1 (gamma_tot = 0.0665, sigma_aX = 2.60 × 10⁻¹⁸ cm^2, lambda_X = 2.11 × 10⁻⁵ s^-1, nu = 2.43) and gamma shield mu = 0.440 cm^-1, x_sh = 21.0 cm, B_sh = 5.80. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "xe_pcm",
+          "type": "numeric",
+          "prompt": "Equilibrium Xe-135 reactivity magnitude |rho_Xe| in pcm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tg_1e4",
+          "type": "numeric",
+          "prompt": "Broad-beam gamma transmission T_gamma in units of 10^-4.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lever",
+          "type": "single_choice",
+          "prompt": "Which modification lowers peak centerline temperature T_max without altering core outer buckling B_g^2 or shield thickness?",
+          "options": [
+            "Subdividing the same total fuel volume into more thinner pins (raising N_pins while keeping core volume fixed, subject to lattice f/p balance)",
+            "Increasing gamma shield thickness x_sh",
+            "Doubling total core thermal power P_th"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "xe_pcm",
+            "type": "numeric",
+            "answer": 2065.9774498979564,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tg_1e4",
+            "type": "numeric",
+            "answer": 5.630500232954133,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate |rho_Xe| in pcm and B_sh * exp(-mu * x_sh).",
+        "solution": "|rho_Xe| = 2066.0 pcm and T_gamma = 5.631 × 10^-4; subdividing fuel pins lowers q' per pin directly.",
+        "lesson_ids": [
+          "nuclear-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid multi-physics sensitivity statement in coupled core-shielding scoping.",
+      "options": [
+        "Doubling total core power P_th at fixed geometry and pin count doubles q'_max, radial pin Delta T, and fast-neutron dpa/yr simultaneously.",
+        "Adding external gamma-shield thickness x_sh decreases transmitted gamma flux exponentially without perturbing internal core criticality.",
+        "Reducing core radius R at fixed power shrinks core volume, elevating power density and equilibrium xenon burnout flux.",
+        "Increasing pin count N_pins at fixed core power raises linear heat generation rate q' per pin."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember q'_avg = P_th / (N_pins * H).",
+        "solution": "Statements 0, 1, and 2 hold; increasing N_pins at fixed power *lowers* q' per pin.",
+        "lesson_ids": [
+          "nuclear-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-14:shield-step-sensitivity",
+      "type": "single_choice",
+      "prompt": "If an ex-core gamma shield with mu = 0.440 cm^-1 currently transmits T_gamma = 1.40 × 10⁻³ (slightly above a 1.00 × 10⁻³ screening target), how much extra thickness Delta x is needed at roughly constant buildup factor B?",
+      "options": [
+        "Delta x >= ln(1.40) / 0.440 = 0.765 cm",
+        "Delta x >= 10.0 cm",
+        "Delta x >= 0.050 cm",
+        "Core thermal power must be halved"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve exp(-mu * Delta x) = 1.00 / 1.40.",
+        "solution": "Delta x = ln(1.40) / 0.440 = 0.765 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-14:coupling-decoupled",
+      "type": "single_choice",
+      "prompt": "Why does increasing core thermal power at fixed fuel mass and geometry leave bare modified one-group geometric buckling B_g^2 unchanged while still shifting k_eff?",
+      "options": [
+        "B_g^2 depends only on geometry, whereas higher power heats fuel and coolant, inserting negative Doppler and moderator temperature feedback and changing equilibrium xenon.",
+        "Higher power physically expands geometric buckling B_g^2 by 50%.",
+        "Delayed neutron fraction beta_eff doubles with power.",
+        "Mass number A of fuel increases with flux."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate geometric parameters (R, H) from temperature/poison state variables.",
+        "solution": "Power shifts core temperatures and xenon inventory via feedback, altering k_inf and M^2 rather than B_g^2.",
+        "lesson_ids": [
+          "nuclear-engineering-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-project-guide:rehearsal-r1-keff",
+      "type": "numeric",
+      "prompt": "Using assignments/core-shielding-rehearsal.csv, compute modified one-group k_eff for rehearsal candidate R_CORE_1 (k_inf = 1.240, M^2 = 60.0 cm^2, B_g^2 = 0.00320 cm^-2). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.0402684563758389,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate k_inf / (1 + M^2 * B_g^2).",
+        "solution": "k_eff(R_CORE_1) = 1.04027.",
+        "lesson_ids": [
+          "nuclear-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-keff",
+            "prompt": "Using assignments/core-shielding-rehearsal.csv, compute modified one-group k_eff for rehearsal candidate R_CORE_2 (k_inf = 1.150, M^2 = 80.0 cm^2, B_g^2 = 0.00300 cm^-2). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.9274193548387096,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1.150 / (1 + 80.0 * 0.00300).",
+              "solution": "k_eff(R_CORE_2) = 0.92742.",
+              "lesson_ids": [
+                "nuclear-engineering-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-project-guide:rehearsal-r1-tmax",
+      "type": "numeric",
+      "prompt": "Using assignments/core-shielding-rehearsal.csv, compute the peak fuel centerline temperature T_max in kelvin for R_CORE_1 (T_cool = 580.0 K, q'_max = 25,000 W/m, R_pin = 0.0420 m*K/W). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1630.0,
+        "unit": "K",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate T_cool + q'_max * R_pin.",
+        "solution": "T_max(R_CORE_1) = 580.0 + 1050.0 = 1630.0 K.",
+        "lesson_ids": [
+          "nuclear-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the remaining coupled metrics across R_CORE_1 and R_CORE_2 in assignments/core-shielding-rehearsal.csv (gamma_tot = 0.0665, sigma_aX = 2.60 × 10⁻¹⁸ cm^2, lambda_X = 2.11 × 10⁻⁵ s^-1, nu = 2.43, 1 yr = 3.1536 × 10⁷ s). Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_xe",
+          "type": "numeric",
+          "prompt": "Equilibrium Xe-135 worth |rho_Xe| for R_CORE_1 in pcm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_xe",
+          "type": "numeric",
+          "prompt": "Equilibrium Xe-135 worth |rho_Xe| for R_CORE_2 in pcm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_tg_1e4",
+          "type": "numeric",
+          "prompt": "Broad-beam gamma transmission T_gamma for R_CORE_1 in units of 10^-4.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_dpa",
+          "type": "numeric",
+          "prompt": "Annual damage rate for R_CORE_2 in dpa/yr.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate satisfies all five screening thresholds?",
+          "options": [
+            "R_CORE_1 only (R_CORE_2 fails all five criteria)",
+            "R_CORE_2 only",
+            "Both R_CORE_1 and R_CORE_2"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_xe",
+            "type": "numeric",
+            "answer": 2065.9774498979555,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_xe",
+            "type": "numeric",
+            "answer": 2484.5836184892396,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_tg_1e4",
+            "type": "numeric",
+            "answer": 3.0104809233705168,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_dpa",
+            "type": "numeric",
+            "answer": 15.767999999999999,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Apply the five project-guide formulas to R_CORE_1 and R_CORE_2 and check against thresholds.",
+        "solution": "R_CORE_1: |rho_Xe|=2066.0 pcm, T_gamma=3.010×10^-4 (passes all); R_CORE_2: |rho_Xe|=2484.6 pcm, dpa=15.77 dpa/yr (fails all).",
+        "lesson_ids": [
+          "nuclear-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization embedded in the five project screening equations.",
+      "options": [
+        "Modified one-group criticality collapses fast and thermal leakage into a single uniform migration area M^2.",
+        "Point xenon calculation assumes a single spatially averaged thermal flux across the entire core.",
+        "Series thermal resistance R_pin neglects temperature-dependent fuel conductivity k_f(T) and two-phase coolant boiling.",
+        "Passing the five algebraic inequalities provides a full NRC reactor operating license."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember algebraic candidate screening does not constitute regulatory licensing.",
+        "solution": "Statements 0, 1, and 2 correctly describe model idealizations; licensing is strictly out of scope.",
+        "lesson_ids": [
+          "nuclear-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-project-guide:rehearsal-r2-tg",
+      "type": "single_choice",
+      "prompt": "What is the broad-beam gamma transmission T_gamma for rehearsal candidate R_CORE_2 (mu = 0.400 cm^-1, x_sh = 15.0 cm, B_sh = 5.00)?",
+      "options": [
+        "1.239 × 10^-2 (failing <= 1.00 × 10^-3 by more than 12x)",
+        "3.010 × 10^-4 (passing)",
+        "2.479 × 10^-3",
+        "0.500"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 5.00 * exp(-0.400 * 15.0) = 5.00 * exp(-6.00).",
+        "solution": "T_gamma(R_CORE_2) = 5.00 * 2.4788 × 10^-3 = 0.01239.",
+        "lesson_ids": [
+          "nuclear-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "How should passing synthetic candidates (such as P_N1 and P_N4 in the optional project guide) be interpreted?",
+      "options": [
+        "Strictly as configurations satisfying five idealized synthetic algebraic constraints, with no operational, enrichment, licensing, or biological exposure-limit claims.",
+        "As certified nuclear power plant designs ready for construction.",
+        "As validated medical exposure protocols.",
+        "As exempt from full 3D multi-group transport and thermal-hydraulic verification."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the R4 non-operational, non-regulatory scope boundary.",
+        "solution": "Algebraic screening verifies only consistency with the stated simplified equations.",
+        "lesson_ids": [
+          "nuclear-engineering-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-15:synth-keff",
+      "type": "numeric",
+      "prompt": "In a cumulative synthetic system audit, a bare cylindrical core has k_inf = 1.260, M^2 = 62.0 cm^2, and B_g^2 = 3.30 × 10⁻³ cm^-2. Calculate k_eff. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.045990370247385,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1.260 / (1 + 62.0 * 0.00330).",
+        "solution": "k_eff = 1.260 / 1.2046 = 1.04599.",
+        "lesson_ids": [
+          "nuclear-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-keff-02",
+            "prompt": "In an alternate cumulative audit, a core has k_inf = 1.220, M^2 = 58.0 cm^2, and B_g^2 = 3.10 × 10⁻³ cm^-2. Calculate k_eff. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 1.0340735717918292,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1.220 / (1 + 58.0 * 0.00310).",
+              "solution": "k_eff = 1.03407.",
+              "lesson_ids": [
+                "nuclear-engineering-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-15:synth-decay-mw",
+      "type": "numeric",
+      "prompt": "The synthetic core above operates at P_0 = 250 MW for T_0 = 240 days (2.0736 × 10⁷ s) containing 25.0 tHM. Using Way-Wigner scaling, calculate decay heat power P_d in MW at t_s = 800 s after shutdown. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.549215917351449,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 250 * 0.0622 * (800^-0.2 - (800 + 2.0736 × 10^7)^-0.2).",
+        "solution": "P_d(800 s) = 3.549 MW.",
+        "lesson_ids": [
+          "nuclear-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Complete the integrated audit for the 250 MW system (k_eff = 1.04599, beta_eff = 0.00650, T_0 = 240 d, 25.0 tHM, q'_max = 26,000 W/m, k_f = 2.80 W/(m*K), shield mu = 0.440 cm^-1, x_sh = 19.0 cm, linear B(mu*x) = 1 + 0.75*mu*x). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "nuclear-engineering-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "rho_dol",
+          "type": "numeric",
+          "prompt": "Uncompensated bare reactivity worth in dollars ($) relative to beta_eff = 0.00650.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bu_gwd",
+          "type": "numeric",
+          "prompt": "Specific burnup achieved over 240 EFPD in GWd/tHM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dt_fuel",
+          "type": "numeric",
+          "prompt": "Fuel pellet radial conduction temperature drop Delta T_fuel in K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tg_1e3",
+          "type": "numeric",
+          "prompt": "Broad-beam gamma transmission T_gamma in units of 10^-3.",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rho_dol",
+            "type": "numeric",
+            "answer": 6.764346764346754,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bu_gwd",
+            "type": "numeric",
+            "answer": 2.4,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dt_fuel",
+            "type": "numeric",
+            "answer": 738.9336643552284,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tg_1e3",
+            "type": "numeric",
+            "answer": 1.701502306501778,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check units across dollars, GWd/tHM, q'/(4*pi*k_f), and (1 + 0.75*mu*x)*exp(-mu*x).",
+        "solution": "rho_$ = $6.764, BU = 2.40 GWd/tHM, Delta T_fuel = 738.9 K, T_gamma = 1.702 × 10^-3.",
+        "lesson_ids": [
+          "nuclear-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid asymptotic limit across the multi-physics nuclear engineering equations.",
+      "options": [
+        "As core radius R -> infinity, geometric buckling B_g^2 -> 0 and k_eff -> k_inf.",
+        "As shield thickness x -> 0, buildup B(0) -> 1 and broad-beam transmission T_gamma -> 1.",
+        "As steady thermal flux phi_0 -> infinity, equilibrium Xe-135 concentration saturates while NRT-dpa still grows linearly with time.",
+        "As rho approaches beta_eff, the prompt-jump ratio approaches 1.000."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what happens to 1 / (1 - rho / beta_eff) as rho -> beta_eff.",
+        "solution": "Statements 0, 1, and 2 are true; the prompt-jump approximation diverges as rho -> beta_eff.",
+        "lesson_ids": [
+          "nuclear-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "Which combination of variables is strictly dimensionless?",
+      "options": [
+        "M^2 * B_g^2",
+        "D / Sigma_a",
+        "q' / k_f",
+        "sigma_D * phi_fast"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check units: M^2 is cm^2 and B_g^2 is cm^-2.",
+        "solution": "M^2 * B_g^2 is dimensionless, whereas D/Sigma_a is cm^2 (L^2), q'/k_f is K, and sigma_D*phi_fast is s^-1.",
+        "lesson_ids": [
+          "nuclear-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-15:coupled-uncertainty",
+      "type": "single_choice",
+      "prompt": "If fuel thermal conductivity k_f has a +/-10% uncertainty while linear heat rate q' is held fixed, which single-pin temperature drop changes in inverse proportion to k_f?",
+      "options": [
+        "Fuel pellet radial drop Delta T_fuel = q' / (4 * pi * k_f)",
+        "Axial coolant enthalpy rise Delta T_core",
+        "Convective boundary-layer film drop Delta T_film",
+        "Pellet-cladding gap drop Delta T_gap"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect each term of the four-resistance series conduction chain.",
+        "solution": "Only the pellet interior drop q' / (4*pi*k_f) depends on k_f.",
+        "lesson_ids": [
+          "nuclear-engineering-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-16:discrim-c1-keff",
+      "type": "numeric",
+      "prompt": "Competing models C1 (k_inf = 1.180, M^2 = 60.0 cm^2) and C2 (k_inf = 1.240, M^2 = 80.0 cm^2) both give k_eff = 1.000 at B_g^2 = 3.00 × 10⁻³ cm^-2. Calculate k_eff predicted by Model C1 at a higher-leakage test buckling B_g^2 = 5.50 × 10⁻³ cm^-2. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8872180451127819,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1.180 / (1 + 60.0 * 0.00550).",
+        "solution": "k_eff(C1) = 1.180 / 1.330 = 0.8872.",
+        "lesson_ids": [
+          "nuclear-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "c1-02",
+            "prompt": "Suppose Model C3 (k_inf = 1.160, M^2 = 50.0 cm^2) is tested at buckling B_g^2 = 5.00 × 10⁻³ cm^-2. Calculate its predicted k_eff. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.9279999999999999,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1.160 / (1 + 50.0 * 0.00500).",
+              "solution": "k_eff(C3) = 0.9280.",
+              "lesson_ids": [
+                "nuclear-engineering-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-16:discrim-delta-pcm",
+      "type": "numeric",
+      "prompt": "At the higher-leakage buckling B_g^2 = 5.50 × 10⁻³ cm^-2, compute the separation |k_eff(C1) - k_eff(C2)| in pcm (multiply |Delta k| by 10^5, enter numerical value only) between C1 (k_inf = 1.180, M^2 = 60.0 cm^2) and C2 (k_inf = 1.240, M^2 = 80.0 cm^2).",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2610.6934001670747,
+        "unit": "",
+        "tolerance": 30.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_eff(C2) = 1.240 / (1 + 80.0 * 0.00550) and subtract from k_eff(C1).",
+        "solution": "k_eff(C1) = 0.8872, k_eff(C2) = 0.8611, separation = 2611 pcm.",
+        "lesson_ids": [
+          "nuclear-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate model discrimination for C1 vs C2 at B_g^2 = 5.50 × 10⁻³ cm^-2 and single-pin resistance identifiability. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "kc2_high",
+          "type": "numeric",
+          "prompt": "Predicted k_eff for Model C2 at B_g^2 = 5.50 × 10⁻³ cm^-2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "inv_slope_c2",
+          "type": "numeric",
+          "prompt": "Slope d(1/k_eff) / d(B_g^2) = M^2 / k_inf for Model C2 in cm^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pin_probe",
+          "type": "single_choice",
+          "prompt": "Which perturbation separates gap conductance h_g from fuel thermal conductivity k_f in a 1D cylindrical pin?",
+          "options": [
+            "Comparing pins of two different pellet radii R_f at fixed q', because gap drop scales as 1/R_f while fuel drop q'/(4*pi*k_f) does not",
+            "Measuring centerline temperature at a single power and single radius",
+            "Increasing gamma shield thickness outside the vessel"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "kc2_high",
+            "type": "numeric",
+            "answer": 0.8611111111111112,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "inv_slope_c2",
+            "type": "numeric",
+            "answer": 64.51612903225806,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pin_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Note 1/k_eff = (1/k_inf) + (M^2/k_inf)*B_g^2 is linear in B_g^2.",
+        "solution": "k_eff(C2) = 0.8611, slope = 64.52 cm^2; varying pellet radius separates R_f-dependent gap drop from R_f-independent fuel drop.",
+        "lesson_ids": [
+          "nuclear-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid identifiability principle in synthetic nuclear engineering models.",
+      "options": [
+        "A single critical buckling measurement constrains only a curve in (k_inf, M^2) space, requiring multiple core sizes to identify both.",
+        "Combining immediate prompt-jump ratio with asymptotic inhour period breaks degeneracy between reactivity magnitude and delayed-neutron parameters.",
+        "Measuring broad-beam gamma transmission at a single slab thickness cannot separate linear attenuation mu from buildup B(mu*x).",
+        "A high R^2 fit over a single thickness or power point guarantees unique microscopic parameter recovery."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-engineering-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish curve fitting from structural parameter identifiability.",
+        "solution": "Statements 0, 1, and 2 are accurate; single-regime fits leave parameter combinations confounded.",
+        "lesson_ids": [
+          "nuclear-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-16:kinetics-degeneracy",
+      "type": "single_choice",
+      "prompt": "Why does measuring only a slow asymptotic reactor period T (for rho_0 << beta_eff) fail to identify prompt neutron generation time Lambda?",
+      "options": [
+        "In the delayed-dominated regime, the Lambda * omega term in the inhour equation is negligible compared to the precursor term.",
+        "Prompt neutrons cease to exist when T > 10 s.",
+        "Lambda equals zero identically in thermal reactors.",
+        "Delayed precursors determine gamma attenuation instead of period."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect the magnitude of omega*Lambda relative to sum omega*beta_i / (omega + lambda_i).",
+        "solution": "When omega ~ 0.02 s^-1 and Lambda ~ 5 × 10^-5 s, omega*Lambda ~ 10^-6 << rho_0, making T insensitive to Lambda.",
+        "lesson_ids": [
+          "nuclear-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which claim lies strictly outside the valid scope of this nuclear engineering course package?",
+      "options": [
+        "Using synthetic algebraic models to certify a reactor operating license, enrichment cascade, or biological radiation exposure cutoff.",
+        "Demonstrating how varying core buckling B_g^2 separates k_inf from migration area M^2.",
+        "Reconciling synthetic prompt-jump and inhour period traces while preserving missing channels.",
+        "Checking dimensional consistency of 1D fuel-pin thermal resistance chains."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Verify R4 scientific/non-operational exclusions.",
+        "solution": "Licensing, enrichment design, operational recipes, and biological exposure cutoffs are strictly excluded.",
+        "lesson_ids": [
+          "nuclear-engineering-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

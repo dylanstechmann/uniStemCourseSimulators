@@ -1,0 +1,4954 @@
+{
+  "schema_version": "1.0",
+  "course_id": "precalculus",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "precalculus-1:diff-quotient-quad",
+      "type": "numeric",
+      "prompt": "For f(x) = 3x^2 - 5x + 7, compute the secant difference quotient (f(x + h) - f(x)) / h at x = 4 and h = 0.25. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 19.75,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Expand (f(x+h) - f(x))/h = 3(2x + h) - 5 before substituting x = 4 and h = 0.25.",
+        "solution": "3*(2*4 + 0.25) - 5 = 24.75 - 5 = 19.75.",
+        "lesson_ids": [
+          "precalculus-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dq-02",
+            "prompt": "For f(x) = 2x^2 - 7x + 4, compute the secant difference quotient (f(x + h) - f(x)) / h at x = 5 and h = 0.40. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 13.8,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Simplify (f(x+h) - f(x))/h = 2(2x + h) - 7 and substitute x = 5, h = 0.40.",
+              "solution": "2*(2*5 + 0.40) - 7 = 20.80 - 7 = 13.80.",
+              "lesson_ids": [
+                "precalculus-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-1:rational-inverse-eval",
+      "type": "numeric",
+      "prompt": "Let f(x) = (4x + 5) / (2x - 3) for x != 1.5. Evaluate the inverse value f^(-1)(5). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.3333333333333335,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set (4x + 5)/(2x - 3) = 5 and solve for x.",
+        "solution": "4x + 5 = 5*(2x - 3) = 10x - 15 gives 6x = 20, so f^(-1)(5) = 10/3 = 3.3333.",
+        "lesson_ids": [
+          "precalculus-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-1:transform-domain-table",
+      "type": "data_interpretation",
+      "prompt": "Let f(u) = sqrt(u - 4) and define g(x) = -2*f(3*(x - 1)) + 5. Analyze the domain boundary and transformed outputs of g(x). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "precalculus-1-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "xmin",
+          "type": "numeric",
+          "prompt": "Minimum real input x in the domain of g(x).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "g5",
+          "type": "numeric",
+          "prompt": "Transformed output value g(5) rounded to at least three decimals.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "inv_check",
+          "type": "single_choice",
+          "prompt": "Which domain restriction makes h(x) = (x - 4)^2 + 1 invertible on its largest right branch?",
+          "options": [
+            "[4, infinity) because h is strictly increasing there and passes the horizontal line test",
+            "(-infinity, infinity) because every parabola is one-to-one over all reals",
+            "[1, infinity) because the vertical shift determines horizontal monotonicity"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "xmin",
+            "type": "numeric",
+            "answer": 2.3333333333333335,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "g5",
+            "type": "numeric",
+            "answer": -0.6568542494923806,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "inv_check",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Require 3*(x - 1) - 4 >= 0 for the domain minimum, and compute g(5) = -2*sqrt(12 - 4) + 5.",
+        "solution": "3x - 7 >= 0 gives x_min = 7/3 = 2.3333; g(5) = -2*sqrt(8) + 5 = -0.65685; right branch [4, inf) is strictly increasing.",
+        "lesson_ids": [
+          "precalculus-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-1:domain-inverse-select",
+      "type": "multiple_select",
+      "prompt": "Select every true statement regarding function domains, compositions, transformations, and inverses.",
+      "options": [
+        "For (f o g)(x) = f(g(x)), an input x must lie in dom(g) and g(x) must lie in dom(f) before algebraic simplification.",
+        "If f is invertible, then dom(f^(-1)) = range(f) and the graph of f^(-1) is the reflection of f across y = x.",
+        "In a*f(b*(x - c)) + d with b > 0, factoring b isolates the horizontal translation c.",
+        "Canceling a common factor in f(g(x)) automatically extends the domain of f o g to points excluded from dom(g)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check composite domain order and reflection symmetry across y = x.",
+        "solution": "Statements 1, 2, and 3 are true; algebraic cancellation never restores points excluded by the inner function g.",
+        "lesson_ids": [
+          "precalculus-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-1:composite-domain-hole",
+      "type": "single_choice",
+      "prompt": "Let f(u) = 1 / (u - 3) and g(x) = sqrt(x + 1). Which set equals the exact domain of (f o g)(x)?",
+      "options": [
+        "[-1, 8) union (8, infinity)",
+        "[-1, infinity) because the square root only restricts x >= -1",
+        "(8, infinity) because denominators must stay positive",
+        "(-infinity, 8) union (8, infinity) because sqrt(x+1) is always valid"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Enforce both x + 1 >= 0 for g and sqrt(x + 1) != 3 for f.",
+        "solution": "x + 1 >= 0 gives x >= -1, while sqrt(x + 1) = 3 excludes x = 8, leaving [-1, 8) union (8, infinity).",
+        "lesson_ids": [
+          "precalculus-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-1:even-odd-symmetry",
+      "type": "single_choice",
+      "prompt": "If p(x) is an odd function and q(x) is a nonzero even function on R, what symmetry does the product r(x) = p(x)*q(x) satisfy?",
+      "options": [
+        "Odd symmetry because r(-x) = (-p(x))*q(x) = -r(x)",
+        "Even symmetry because multiplying symmetric functions always gives an even product",
+        "Neither even nor odd unless p(0) = 1",
+        "Constant zero because odd and even functions are orthogonal pointwise"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute -x into r(-x) = p(-x)*q(-x) using p(-x) = -p(x) and q(-x) = q(x).",
+        "solution": "r(-x) = p(-x)*q(-x) = (-p(x))*(q(x)) = -r(x), so the product is odd.",
+        "lesson_ids": [
+          "precalculus-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-2:perp-line-eval",
+      "type": "numeric",
+      "prompt": "Line L_1 is given by 3x - 4y = 12. Line L_2 is perpendicular to L_1 and passes through (6, -3). Compute the y-coordinate on L_2 at x = 12. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -11.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find slope m_1 = 3/4, take negative reciprocal m_2 = -4/3, and evaluate y = -3 + m_2*(12 - 6).",
+        "solution": "m_1 = 3/4 implies m_2 = -4/3; y(12) = -3 - (4/3)*6 = -11.",
+        "lesson_ids": [
+          "precalculus-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "perp-02",
+            "prompt": "Line L_1 is given by 5x + 2y = 10. Line L_2 is perpendicular to L_1 and passes through (10, 1). Compute the y-coordinate on L_2 at x = 25. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 7.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find slope m_1 = -5/2, take m_2 = 2/5, and evaluate y = 1 + (2/5)*(25 - 10).",
+              "solution": "m_2 = 2/5; y(25) = 1 + (2/5)*15 = 7.",
+              "lesson_ids": [
+                "precalculus-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-2:piecewise-continuity-k",
+      "type": "numeric",
+      "prompt": "A piecewise function is defined by g(x) = k*x + 4 for x < 3 and g(x) = 2x^2 - 5 for x >= 3. Find the value of k that makes g(x) continuous at x = 3. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set the left-hand expression at x = 3 equal to g(3) = 2*(3^2) - 5.",
+        "solution": "3k + 4 = 18 - 5 = 13 gives 3k = 9, so k = 3.",
+        "lesson_ids": [
+          "precalculus-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-2:aroc-abs-table",
+      "type": "data_interpretation",
+      "prompt": "Consider the quadratic revenue function p(t) = 1.8t^2 + 4t + 10 on [2, 6] and the tolerance inequality |2x - 7| <= 9. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "precalculus-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "aroc",
+          "type": "numeric",
+          "prompt": "Average rate of change of p(t) over the interval [2, 6].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_upper",
+          "type": "numeric",
+          "prompt": "Upper endpoint x_max of the solution interval for |2x - 7| <= 9.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "empty_abs",
+          "type": "single_choice",
+          "prompt": "What is the real solution set of |3x + 5| <= -2?",
+          "options": [
+            "The empty set because absolute values are non-negative",
+            "[-7/3, -1] after dividing by -1",
+            "(-infinity, -7/3] union [-1, infinity)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "aroc",
+            "type": "numeric",
+            "answer": 18.4,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_upper",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "empty_abs",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute (p(6) - p(2))/(6 - 2), and solve -9 <= 2x - 7 <= 9.",
+        "solution": "p(6)=98.8, p(2)=25.2, AROC = 73.6/4 = 18.4; |2x-7|<=9 gives [-1, 8], x_upper = 8; |u|<=-2 has no solution.",
+        "lesson_ids": [
+          "precalculus-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-2:linear-abs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about linear equations, absolute-value inequalities, and average rates of change.",
+      "options": [
+        "The inequality |x - c| <= delta describes all real numbers within distance delta >= 0 of center c.",
+        "Every linear function f(x) = mx + b has identical average rate of change m across every closed interval [x_1, x_2].",
+        "For c > 0, |ax + b| >= c splits into two rays: ax + b <= -c or ax + b >= c.",
+        "Two lines with slopes m_1 = 2 and m_2 = -2 are perpendicular because their slopes sum to zero."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall perpendicularity requires m_1*m_2 = -1, not m_1 + m_2 = 0.",
+        "solution": "Statements 1, 2, and 3 are true; m_1 = 2 and m_2 = -2 give product -4 != -1.",
+        "lesson_ids": [
+          "precalculus-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-2:breakeven-threshold",
+      "type": "single_choice",
+      "prompt": "A synthetic fabrication run has fixed setup cost 4800 dollars, variable unit cost 18 dollars, and unit price 42 dollars. What break-even quantity q* equates cost and revenue?",
+      "options": [
+        "200 units",
+        "80 units",
+        "267 units",
+        "114 units"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve 4800 + 18q = 42q for q.",
+        "solution": "24q = 4800 yields q* = 200 units.",
+        "lesson_ids": [
+          "precalculus-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-2:piecewise-evaluation",
+      "type": "single_choice",
+      "prompt": "For f(x) = 3x + 2 (x <= -1), f(x) = x^2 - 4 (-1 < x < 3), and f(x) = 11 - x (x >= 3), evaluate f(-1) + f(3).",
+      "options": [
+        "7",
+        "5",
+        "-3",
+        "9"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use the <= -1 branch for x = -1 and the >= 3 branch for x = 3.",
+        "solution": "f(-1) = 3(-1) + 2 = -1 and f(3) = 11 - 3 = 8, so f(-1) + f(3) = 7.",
+        "lesson_ids": [
+          "precalculus-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-3:quad-vertex-max",
+      "type": "numeric",
+      "prompt": "Complete the square on q(t) = -4.5t^2 + 27t + 14.5 to find its global maximum value. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 55.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute vertex coordinate t_v = -b / (2a) and evaluate q(t_v).",
+        "solution": "t_v = 27 / 9 = 3.0; q(3) = -40.5 + 81 + 14.5 = 55.0.",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "quad-02",
+            "prompt": "Complete the square on q(t) = -3.2t^2 + 19.2t + 11.2 to find its global maximum value. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 40.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute t_v = -19.2 / (-6.4) = 3.0 and evaluate q(3.0).",
+              "solution": "t_v = 3.0; q(3) = -28.8 + 57.6 + 11.2 = 40.0.",
+              "lesson_ids": [
+                "precalculus-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-3:poly-remainder-eval",
+      "type": "numeric",
+      "prompt": "Use the Remainder Theorem to compute the remainder when P(x) = 2x^4 - 5x^3 + 3x^2 - 7x + 9 is divided by (x - 3). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 42.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "By the Remainder Theorem, dividing P(x) by (x - 3) leaves remainder P(3).",
+        "solution": "P(3) = 162 - 135 + 27 - 21 + 9 = 42.",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-3:cubic-complex-roots-table",
+      "type": "data_interpretation",
+      "prompt": "Consider the real cubic polynomial P(x) = x^3 - 6x^2 + 13x - 10, which vanishes at x = 2. Analyze its roots and factorization. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "precalculus-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "complex_mod",
+          "type": "numeric",
+          "prompt": "Modulus |z| = sqrt(a^2 + b^2) of each complex root of P(x).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "root_product",
+          "type": "numeric",
+          "prompt": "Product of all three complex roots of P(x).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "end_behavior",
+          "type": "single_choice",
+          "prompt": "What is the end behavior of Q(x) = -2x^5 + 7x^3 - 4 as x approaches +infinity and -infinity?",
+          "options": [
+            "Q(x) -> -infinity as x -> +infinity, and Q(x) -> +infinity as x -> -infinity",
+            "Q(x) -> +infinity as x -> +infinity, and Q(x) -> -infinity as x -> -infinity",
+            "Q(x) -> -infinity in both directions because the leading coefficient is negative"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "complex_mod",
+            "type": "numeric",
+            "answer": 2.23606797749979,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "root_product",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "end_behavior",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide P(x) by (x - 2) to get x^2 - 4x + 5, then solve with the quadratic formula.",
+        "solution": "(x-2)(x^2 - 4x + 5) has roots 2 and 2 +/- i; |2 +/- i| = sqrt(5) = 2.2361; product = 2*5 = 10.",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-3:polynomial-roots-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about real polynomials, divisibility, and root multiplicity.",
+      "options": [
+        "If P(x) has real coefficients and 3 - 4i is a root, then 3 + 4i must also be a root.",
+        "A polynomial of odd degree with real coefficients always has at least one real root.",
+        "At a real zero of even multiplicity, the graph touches the x-axis and turns around without crossing.",
+        "By the Rational Zero Theorem, every rational root of 3x^3 - 5x + 4 has numerator dividing 3 and denominator dividing 4."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check numerator vs. denominator roles in the Rational Zero Theorem: p | a_0 and q | a_n.",
+        "solution": "Statements 1, 2, and 3 are true; the fourth reverses p | a_0 and q | a_n.",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-3:rational-zero-candidates",
+      "type": "single_choice",
+      "prompt": "According to the Rational Zero Theorem, which list contains ALL positive rational root candidates of 2x^3 - 7x^2 + 3x + 6 = 0?",
+      "options": [
+        "{1/2, 1, 3/2, 2, 3, 6}",
+        "{1/3, 1/2, 2/3, 1, 2, 3}",
+        "{1/6, 1/3, 1/2, 1, 2, 3, 6}",
+        "{1, 2, 3, 6}"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "List positive divisors p of constant term 6 divided by positive divisors q of leading coefficient 2.",
+        "solution": "Divisors of 6 are {1,2,3,6} and of 2 are {1,2}, giving {1/2, 1, 3/2, 2, 3, 6}.",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-3:polynomial-from-zeros",
+      "type": "single_choice",
+      "prompt": "A degree-3 real polynomial has leading coefficient 1 and zeros at x = -2 (multiplicity 1) and x = 1 + 2i. What is its constant term?",
+      "options": [
+        "10",
+        "-10",
+        "5",
+        "-4"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Include conjugate root 1 - 2i, form (x + 2)*(x^2 - 2x + 5), and multiply constant terms.",
+        "solution": "P(x) = (x + 2)((x - 1)^2 + 4) = (x + 2)(x^2 - 2x + 5); constant term is 2*5 = 10.",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-4:rational-hole-y",
+      "type": "numeric",
+      "prompt": "Find the y-coordinate of the removable discontinuity (hole) of R(x) = (2x^2 - 10x + 12) / (x^2 - 9) at x = 3. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.3333333333333333,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Factor numerator and denominator, cancel (x - 3), and evaluate the reduced form at x = 3.",
+        "solution": "R(x) = 2(x-3)(x-2)/((x-3)(x+3)) reduces to 2(x-2)/(x+3); at x=3, y = 2(1)/6 = 1/3 = 0.3333.",
+        "lesson_ids": [
+          "precalculus-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "hole-02",
+            "prompt": "Find the y-coordinate of the removable discontinuity (hole) of R(x) = (3x^2 - 9x - 12) / (x^2 - 16) at x = 4. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 1.875,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Factor 3(x - 4)(x + 1) / ((x - 4)(x + 4)), cancel (x - 4), and substitute x = 4.",
+              "solution": "Reduced form 3(x+1)/(x+4) at x=4 equals 15/8 = 1.875.",
+              "lesson_ids": [
+                "precalculus-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-4:slant-asymptote-eval",
+      "type": "numeric",
+      "prompt": "Determine the slant (oblique) asymptote y = m*x + b of f(x) = (2x^2 + 5x - 3) / (x - 2) and evaluate this asymptote line at x = 10. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 29.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide 2x^2 + 5x - 3 by x - 2 to isolate the linear quotient m*x + b.",
+        "solution": "2x^2 + 5x - 3 = (x - 2)(2x + 9) + 15, so the slant asymptote is y = 2x + 9; at x = 10, y = 29.",
+        "lesson_ids": [
+          "precalculus-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-4:rational-asymptote-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze f(x) = (3x^2 - 12) / (x^2 - x - 6) by factoring numerator and denominator completely. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "horiz_asym",
+          "type": "numeric",
+          "prompt": "Value y of the horizontal asymptote of f(x).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vert_asym",
+          "type": "numeric",
+          "prompt": "Location x of the single vertical asymptote of f(x).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hole_y",
+          "type": "numeric",
+          "prompt": "Output y-coordinate of the removable hole at x = -2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sign_chart",
+          "type": "single_choice",
+          "prompt": "Which interval solves the rational inequality (x - 1) / (x + 4) <= 0?",
+          "options": [
+            "(-4, 1]",
+            "[-4, 1]",
+            "(-infinity, -4) union [1, infinity)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "horiz_asym",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vert_asym",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hole_y",
+            "type": "numeric",
+            "answer": 2.4,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sign_chart",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Factor f(x) = 3(x - 2)(x + 2) / ((x - 3)(x + 2)) and cancel (x + 2) for x != -2.",
+        "solution": "Horizontal asymptote y = 3; vertical asymptote x = 3; hole at x = -2 has y = 3(-4)/(-5) = 2.4; pole x=-4 excluded.",
+        "lesson_ids": [
+          "precalculus-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-4:rational-behavior-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding rational functions, asymptotes, and rational inequalities.",
+      "options": [
+        "A rational function cannot cross its vertical asymptote because the denominator vanishes there.",
+        "A rational function can intersect its horizontal or slant asymptote at finite x where the division remainder vanishes.",
+        "When solving P(x)/Q(x) >= 0, multiplying both sides by Q(x) is invalid unless the sign of Q(x) is invariant and tracked.",
+        "A rational function always has a horizontal asymptote whenever the numerator degree exceeds the denominator degree by 1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check deg(N) = deg(D) + 1: that produces a slant asymptote, not a horizontal asymptote.",
+        "solution": "Statements 1, 2, and 3 are true; deg(N) = deg(D) + 1 yields an oblique slant asymptote.",
+        "lesson_ids": [
+          "precalculus-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-4:vertical-asymptote-parity",
+      "type": "single_choice",
+      "prompt": "Consider g(x) = (x + 1) / ((x - 2)^2 * (x + 5)). How does g(x) behave near x = 2?",
+      "options": [
+        "g(x) diverges to +infinity from both the left and the right of x = 2",
+        "g(x) has a removable hole at x = 2",
+        "g(x) changes sign from -infinity on the left to +infinity on the right of x = 2",
+        "g(x) approaches a horizontal asymptote y = 2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the multiplicity of (x - 2) in the denominator and the sign of (x + 1)/(x + 5) near x = 2.",
+        "solution": "Near x = 2, (x+1)/(x+5) > 0 and (x-2)^2 > 0 on both sides, so g(x) -> +infinity from both sides.",
+        "lesson_ids": [
+          "precalculus-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-4:rational-inequality-roots",
+      "type": "single_choice",
+      "prompt": "What is the solution set of (x^2 - 9) / (x - 1) < 0?",
+      "options": [
+        "(-infinity, -3) union (1, 3)",
+        "(-3, 1) union (3, infinity)",
+        "(-infinity, -3] union (1, 3]",
+        "(-3, 3)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Mark critical points x = -3, 1, 3 and test each open subinterval.",
+        "solution": "Testing x = -4 (<0), x = 0 (>0), x = 2 (<0), x = 4 (>0) gives (-infinity, -3) union (1, 3).",
+        "lesson_ids": [
+          "precalculus-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-5:exp-half-life-h",
+      "type": "numeric",
+      "prompt": "A synthetic tracer follows C(t) = 240 * exp(-0.035 * t) with t in hours. Calculate its half-life t_{1/2} in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 19.804205158855577,
+        "unit": "h",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Set C(t) = C(0)/2 so exp(-0.035 * t_{1/2}) = 0.5, giving t_{1/2} = ln(2) / 0.035.",
+        "solution": "t_{1/2} = ln(2)/0.035 = 19.8042 h.",
+        "lesson_ids": [
+          "precalculus-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "hl-02",
+            "prompt": "An alternate synthetic tracer follows C(t) = 150 * exp(-0.050 * t) with t in hours. Calculate its half-life t_{1/2} in hours. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 13.862943611198904,
+              "unit": "h",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute t_{1/2} = ln(2) / 0.050.",
+              "solution": "t_{1/2} = ln(2)/0.050 = 13.8629 h.",
+              "lesson_ids": [
+                "precalculus-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-5:log-equation-domain",
+      "type": "numeric",
+      "prompt": "Solve log_2(x - 1) + log_2(x + 3) = 5 for real x satisfying all logarithmic domain conditions. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Combine logarithms to (x - 1)(x + 3) = 2^5 = 32 and verify x - 1 > 0 and x + 3 > 0.",
+        "solution": "x^2 + 2x - 35 = 0 yields x = 5 and x = -7; rejecting x = -7 leaves x = 5.",
+        "lesson_ids": [
+          "precalculus-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-5:compounding-semilog-table",
+      "type": "data_interpretation",
+      "prompt": "Compare compounding models for principal P = 5000, nominal rate r = 0.06/yr over t = 8 yr, and compute the semilog decay constant k through (x_1=2, y_1=40) and (x_2=6, y_2=10). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cont_bal",
+          "type": "numeric",
+          "prompt": "Continuously compounded balance P * exp(r * t) after 8 years.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "qtr_bal",
+          "type": "numeric",
+          "prompt": "Quarterly compounded balance P * (1 + r/4)^(4 * t) after 8 years.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "semilog_k",
+          "type": "numeric",
+          "prompt": "Exponential rate parameter k = ln(y_2 / y_1) / (x_2 - x_1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "loglog_slope",
+          "type": "single_choice",
+          "prompt": "On a log-log plot of ln(y) versus ln(x), what does a straight line of slope p = 2.5 represent?",
+          "options": [
+            "A power law y = C * x^2.5",
+            "An exponential function y = C * exp(2.5 * x)",
+            "A linear function y = 2.5 * x + C"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cont_bal",
+            "type": "numeric",
+            "answer": 8080.372010964467,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "qtr_bal",
+            "type": "numeric",
+            "answer": 8051.621600775936,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "semilog_k",
+            "type": "numeric",
+            "answer": -0.34657359027997264,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "loglog_slope",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 5000*exp(0.48), 5000*(1.015)^32, and ln(10/40)/4.",
+        "solution": "Continuous: 8080.37; quarterly: 8051.62; semilog k = -ln(4)/4 = -0.34657; log-log slope gives power exponent.",
+        "lesson_ids": [
+          "precalculus-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-5:exp-log-laws-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid identity or property of exponential and logarithmic functions (for a, u, v > 0 and b > 0, b != 1).",
+      "options": [
+        "log_b(u / v) = log_b(u) - log_b(v)",
+        "log_b(u) = ln(u) / ln(b)",
+        "b^(log_b(u)) = u for every u > 0",
+        "log_b(u + v) = log_b(u) + log_b(v) whenever u + v > 0"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Logarithms convert products to sums, not sums to sums.",
+        "solution": "Statements 1, 2, and 3 are true identities; log_b(u + v) != log_b(u) + log_b(v) in general.",
+        "lesson_ids": [
+          "precalculus-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-5:change-of-base-eval",
+      "type": "single_choice",
+      "prompt": "Using logarithm laws, what is the exact value of log_8(32) + log_9(27)?",
+      "options": [
+        "19/6",
+        "5/2",
+        "17/6",
+        "3"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Write bases and arguments as powers of 2 and 3: 8=2^3, 32=2^5, 9=3^2, 27=3^3.",
+        "solution": "log_8(32) = 5/3 and log_9(27) = 3/2, summing to 10/6 + 9/6 = 19/6.",
+        "lesson_ids": [
+          "precalculus-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-5:doubling-vs-initial",
+      "type": "single_choice",
+      "prompt": "If population A(t) = A_0 * exp(0.04 * t) doubles every T_d years, how does doubling A_0 to 2*A_0 affect T_d?",
+      "options": [
+        "T_d remains unchanged because T_d = ln(2) / 0.04 is independent of A_0",
+        "T_d doubles because twice the initial population takes twice as long to double",
+        "T_d halves because growth begins at twice the rate",
+        "T_d increases by ln(2) years"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve 2*A_0 = A_0*exp(k*T_d) and note that A_0 cancels.",
+        "solution": "A_0 cancels in 2*A_0 = A_0*exp(k*T_d), so T_d = ln(2)/k depends only on k.",
+        "lesson_ids": [
+          "precalculus-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-6:wheel-linear-speed",
+      "type": "numeric",
+      "prompt": "A wheel of radius r = 0.45 m rotates at 180 rpm. Calculate the tangential linear speed v = r*omega in m/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.482300164692441,
+        "unit": "m/s",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Convert 180 rpm to rad/s via 180 * (2*pi/60), then multiply by r = 0.45 m.",
+        "solution": "omega = 6*pi rad/s; v = 0.45 * 6*pi = 2.7*pi = 8.4823 m/s.",
+        "lesson_ids": [
+          "precalculus-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "linv-02",
+            "prompt": "A wheel of radius r = 0.60 m rotates at 150 rpm. Calculate the tangential linear speed v = r*omega in m/s. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 9.42477796076938,
+              "unit": "m/s",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1,
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Convert 150 rpm to rad/s via 150 * (2*pi/60) and multiply by r = 0.60 m.",
+              "solution": "omega = 5*pi rad/s; v = 0.60 * 5*pi = 3*pi = 9.4248 m/s.",
+              "lesson_ids": [
+                "precalculus-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-6:sector-area-cm2",
+      "type": "numeric",
+      "prompt": "Compute the area A = (1/2)*r^2*theta in cm^2 of a circular sector with radius r = 12.0 cm and central angle theta = 5*pi/6 rad. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 188.4955592153876,
+        "unit": "cm^2",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2
+        }
+      },
+      "feedback": {
+        "hint": "Use A = 0.5 * r^2 * theta with theta directly in radians.",
+        "solution": "A = 0.5 * 144 * (5*pi/6) = 60*pi = 188.496 cm^2.",
+        "lesson_ids": [
+          "precalculus-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-6:unit-circle-arc-table",
+      "type": "data_interpretation",
+      "prompt": "Suppose theta lies in Quadrant IV with sin(theta) = -5/13, and a separate circle of radius r = 8.0 m has central angle 7*pi/4 rad. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-6-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "cos_theta",
+          "type": "numeric",
+          "prompt": "Exact decimal value of cos(theta) in Quadrant IV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tan_theta",
+          "type": "numeric",
+          "prompt": "Exact decimal value of tan(theta) in Quadrant IV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "arc_len",
+          "type": "numeric",
+          "prompt": "Arc length s = r * theta in meters for r = 8.0 m and theta = 7*pi/4 rad.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ref_q3",
+          "type": "single_choice",
+          "prompt": "What is the acute reference angle in radians for theta = 11*pi/8?",
+          "options": [
+            "3*pi/8",
+            "pi/8",
+            "5*pi/8"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cos_theta",
+            "type": "numeric",
+            "answer": 0.9230769230769231,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tan_theta",
+            "type": "numeric",
+            "answer": -0.4166666666666667,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "arc_len",
+            "type": "numeric",
+            "answer": 43.982297150257104,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ref_q3",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use cos(theta) > 0 in QIV with sqrt(1 - sin^2(theta)), and subtract pi from 11*pi/8 in QIII.",
+        "solution": "cos(theta) = 12/13 = 0.9231; tan(theta) = -5/12 = -0.4167; s = 14*pi = 43.9823 m; ref angle = 11*pi/8 - pi = 3*pi/8.",
+        "lesson_ids": [
+          "precalculus-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-6:unit-circle-parity-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about radian measure, unit-circle ratios, and trigonometric parity.",
+      "options": [
+        "cos(-theta) = cos(theta) and sec(-theta) = sec(theta) because cosine is an even function.",
+        "sin(-theta) = -sin(theta) and tan(-theta) = -tan(theta) because sine and tangent are odd functions.",
+        "The fundamental period of tan(theta) is pi, whereas the fundamental period of sin(theta) is 2*pi.",
+        "Inserting degree measures directly into s = r*theta gives the correct arc length without conversion."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check parity (even vs. odd) and radian requirements in s = r*theta.",
+        "solution": "Statements 1, 2, and 3 are true; degree values must be multiplied by pi/180 before using s = r*theta.",
+        "lesson_ids": [
+          "precalculus-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-6:exact-unit-circle-eval",
+      "type": "single_choice",
+      "prompt": "What is the exact value of sec(5*pi/6) + cot(3*pi/4)?",
+      "options": [
+        "-2*sqrt(3)/3 - 1",
+        "2*sqrt(3)/3 - 1",
+        "-2 - sqrt(3)",
+        "2/sqrt(3) + 1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate cos(5*pi/6) = -sqrt(3)/2 and tan(3*pi/4) = -1, then take reciprocals.",
+        "solution": "sec(5*pi/6) = -2/sqrt(3) = -2*sqrt(3)/3 and cot(3*pi/4) = -1, giving -2*sqrt(3)/3 - 1.",
+        "lesson_ids": [
+          "precalculus-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-6:pythagorean-q2",
+      "type": "single_choice",
+      "prompt": "If tan(alpha) = -3/4 and alpha is in Quadrant II, what is the exact value of sin(alpha) + cos(alpha)?",
+      "options": [
+        "-1/5",
+        "7/5",
+        "1/5",
+        "-7/5"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "In Quadrant II, sin(alpha) > 0 and cos(alpha) < 0 on a 3-4-5 triangle.",
+        "solution": "sin(alpha) = 3/5 and cos(alpha) = -4/5, so sin(alpha) + cos(alpha) = -1/5.",
+        "lesson_ids": [
+          "precalculus-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-7:sinusoid-period-s",
+      "type": "numeric",
+      "prompt": "A periodic signal follows y(t) = 8.5 * cos((3*pi/4)*t - pi/3) + 12 where t is in seconds. Compute its period T in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.6666666666666665,
+        "unit": "s",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use T = 2*pi / B where angular frequency B = 3*pi/4 rad/s.",
+        "solution": "T = 2*pi / (3*pi/4) = 8/3 = 2.6667 s.",
+        "lesson_ids": [
+          "precalculus-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "per-02",
+            "prompt": "An alternate periodic signal follows y(t) = 6.0 * sin((5*pi/6)*t + pi/4) + 10 where t is in seconds. Compute its period T in seconds. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2.4,
+              "unit": "s",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute T = 2*pi / B with B = 5*pi/6 rad/s.",
+              "solution": "T = 2*pi / (5*pi/6) = 12/5 = 2.40 s.",
+              "lesson_ids": [
+                "precalculus-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-7:tan-arccos-exact",
+      "type": "numeric",
+      "prompt": "Evaluate tan(arccos(-7/25)) exactly using principal-branch trigonometry. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -3.4285714285714284,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Let theta = arccos(-7/25) in (pi/2, pi], find sin(theta) = 24/25 > 0, and form sin/cos.",
+        "solution": "In QII, cos(theta) = -7/25 and sin(theta) = 24/25, so tan(theta) = -24/7 = -3.4286.",
+        "lesson_ids": [
+          "precalculus-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-7:sinusoid-extrema-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic tidal wave reaches a peak (t = 2 s, y = 19 m) and its immediately following trough (t = 8 s, y = 5 m). Extract its sinusoidal parameters. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-7-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "amp",
+          "type": "numeric",
+          "prompt": "Amplitude A of the sinusoidal wave in meters.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "midline",
+          "type": "numeric",
+          "prompt": "Vertical midline D of the sinusoidal wave in meters.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "period",
+          "type": "numeric",
+          "prompt": "Full oscillation period T in seconds.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "arcsin_comp",
+          "type": "single_choice",
+          "prompt": "What is the exact principal value of arcsin(sin(5*pi/6))?",
+          "options": [
+            "pi/6",
+            "5*pi/6",
+            "-pi/6"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "amp",
+            "type": "numeric",
+            "answer": 7.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "midline",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "period",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "arcsin_comp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use A = (y_max - y_min)/2, D = (y_max + y_min)/2, and T = 2*(t_min - t_max).",
+        "solution": "A = (19-5)/2 = 7; D = (19+5)/2 = 12; T = 2*(8-2) = 12 s; sin(5*pi/6) = 1/2 maps to pi/6 in [-pi/2, pi/2].",
+        "lesson_ids": [
+          "precalculus-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-7:inverse-trig-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about sinusoidal models and principal inverse trigonometric branches.",
+      "options": [
+        "The range of arcsin(x) is [-pi/2, pi/2] and the range of arccos(x) is [0, pi].",
+        "The range of arctan(x) is (-pi/2, pi/2), matching the central vertical-asymptote branch of tan(x).",
+        "For y(t) = y_0*exp(-k*t)*cos(omega*t - phi) with k > 0, the amplitude envelope decays exponentially while zero crossings stay spaced by pi/omega.",
+        "arccos(cos(theta)) equals theta for every real angle theta without exception."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Test theta = 3*pi/2 in arccos(cos(theta)): cos(3*pi/2) = 0, and arccos(0) = pi/2 != 3*pi/2.",
+        "solution": "Statements 1, 2, and 3 are true; arccos(cos(theta)) = theta only when theta lies in [0, pi].",
+        "lesson_ids": [
+          "precalculus-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-7:phase-shift-extraction",
+      "type": "single_choice",
+      "prompt": "For y(t) = 4 * cos(2*t - pi/2) + 3, what are the period and horizontal phase shift when written in factored form A*cos(B*(t - C)) + D?",
+      "options": [
+        "Period pi and phase shift +pi/4",
+        "Period pi and phase shift +pi/2",
+        "Period 2*pi and phase shift +pi/4",
+        "Period pi and phase shift -pi/4"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Factor 2 out of (2*t - pi/2) to write 2*(t - pi/4).",
+        "solution": "B = 2 gives T = 2*pi/2 = pi, and 2*t - pi/2 = 2*(t - pi/4) gives phase shift C = +pi/4.",
+        "lesson_ids": [
+          "precalculus-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-7:tangent-asymptote-spacing",
+      "type": "single_choice",
+      "prompt": "What is the horizontal spacing between consecutive vertical asymptotes of f(x) = 3 * tan(4*x - pi/6)?",
+      "options": [
+        "pi/4",
+        "pi/2",
+        "pi/6",
+        "2*pi"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "For tan(B*x - phi), vertical asymptotes repeat once every period pi / |B|.",
+        "solution": "The period of tan(4x - pi/6) is pi / 4, so consecutive vertical asymptotes are spaced by pi/4.",
+        "lesson_ids": [
+          "precalculus-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-8:sum-angle-sin",
+      "type": "numeric",
+      "prompt": "Suppose sin(alpha) = 3/5 with alpha in Quadrant II and cos(beta) = 5/13 with beta in Quadrant IV. Compute exact sin(alpha + beta). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.9692307692307693,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find cos(alpha) = -4/5 and sin(beta) = -12/13, then apply sin(alpha)*cos(beta) + cos(alpha)*sin(beta).",
+        "solution": "sin(alpha+beta) = (3/5)*(5/13) + (-4/5)*(-12/13) = (15 + 48)/65 = 63/65 = 0.96923.",
+        "lesson_ids": [
+          "precalculus-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "trigid-02",
+            "prompt": "Suppose cos(alpha) = 8/17 with alpha in Quadrant I and sin(beta) = -4/5 with beta in Quadrant III. Compute exact cos(alpha - beta). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": -0.9882352941176471,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find sin(alpha) = 15/17 and cos(beta) = -3/5, then apply cos(alpha)*cos(beta) + sin(alpha)*sin(beta).",
+              "solution": "cos(alpha-beta) = (8/17)*(-3/5) + (15/17)*(-4/5) = -84/85 = -0.98824.",
+              "lesson_ids": [
+                "precalculus-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-8:auxiliary-amplitude",
+      "type": "numeric",
+      "prompt": "Rewrite 5*sin(theta) + 12*cos(theta) in the single-wave auxiliary form R*sin(theta + phi) with R > 0. Compute the amplitude R. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 13.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use R = sqrt(a^2 + b^2) for a*sin(theta) + b*cos(theta).",
+        "solution": "R = sqrt(5^2 + 12^2) = sqrt(169) = 13.",
+        "lesson_ids": [
+          "precalculus-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-8:double-half-angle-table",
+      "type": "data_interpretation",
+      "prompt": "Given tan(u) = -4/3 with pi/2 < u < pi, compute double-angle and half-angle values and solve a multiple-angle equation. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "sin2u",
+          "type": "numeric",
+          "prompt": "Exact decimal value of sin(2u).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cos2u",
+          "type": "numeric",
+          "prompt": "Exact decimal value of cos(2u).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cos_half",
+          "type": "numeric",
+          "prompt": "Exact positive value of cos(u/2) for u/2 in (pi/4, pi/2).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mult_sols",
+          "type": "single_choice",
+          "prompt": "How many distinct solutions does sin(3x) = 1/2 have in [0, 2*pi)?",
+          "options": [
+            "6 solutions",
+            "2 solutions",
+            "3 solutions"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sin2u",
+            "type": "numeric",
+            "answer": -0.96,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cos2u",
+            "type": "numeric",
+            "answer": -0.28,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cos_half",
+            "type": "numeric",
+            "answer": 0.4472135954999579,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mult_sols",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use sin(u) = 4/5, cos(u) = -3/5, cos(u/2) = +sqrt((1 + cos(u))/2), and 2*k solutions for sin(kx) = 1/2.",
+        "solution": "sin(2u) = -24/25 = -0.96; cos(2u) = -7/25 = -0.28; cos(u/2) = sqrt(1/5) = 0.44721; sin(3x) = 1/2 has 6 roots in [0, 2*pi).",
+        "lesson_ids": [
+          "precalculus-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-8:trig-identities-select",
+      "type": "multiple_select",
+      "prompt": "Select every exact trigonometric identity valid wherever all denominators are nonzero.",
+      "options": [
+        "cos(2u) = 1 - 2*sin^2(u)",
+        "sin^2(u) = (1 - cos(2u)) / 2",
+        "cos(alpha + beta) = cos(alpha)*cos(beta) - sin(alpha)*sin(beta)",
+        "sin(alpha + beta) = sin(alpha) + sin(beta)"
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify whether sine is linear under addition: test alpha = beta = pi/4.",
+        "solution": "Statements 1, 2, and 3 are exact identities; sin(pi/4 + pi/4) = 1 != sqrt(2).",
+        "lesson_ids": [
+          "precalculus-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-8:equation-factoring-trap",
+      "type": "single_choice",
+      "prompt": "When solving 2*sin(x)*cos(x) = sin(x) on [0, 2*pi), what error occurs if both sides are divided by sin(x)?",
+      "options": [
+        "Solutions x = 0 and x = pi where sin(x) = 0 are silently lost",
+        "Extraneous solutions at cos(x) = 0 are introduced",
+        "No solutions are lost because sin(x) cannot vanish on [0, 2*pi)",
+        "The period changes from 2*pi to pi"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Move all terms to one side and factor sin(x)*(2*cos(x) - 1) = 0.",
+        "solution": "Dividing by sin(x) discards all roots of sin(x) = 0 (x = 0 and x = pi in [0, 2*pi)).",
+        "lesson_ids": [
+          "precalculus-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-8:product-to-sum-eval",
+      "type": "single_choice",
+      "prompt": "Rewrite the product 2*cos(5x)*cos(x) as a sum of cosines using product-to-sum identities.",
+      "options": [
+        "cos(6x) + cos(4x)",
+        "cos(6x) - cos(4x)",
+        "sin(6x) + sin(4x)",
+        "2*cos(5x^2)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Expand cos(5x + x) + cos(5x - x).",
+        "solution": "cos(6x) + cos(4x) = (cos(5x)cos(x) - sin(5x)sin(x)) + (cos(5x)cos(x) + sin(5x)sin(x)) = 2*cos(5x)*cos(x).",
+        "lesson_ids": [
+          "precalculus-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-9:law-of-cosines-m",
+      "type": "numeric",
+      "prompt": "A triangle has sides a = 14.0 m and b = 10.0 m with included angle C = pi/3 rad. Compute the opposite side c in meters using the Law of Cosines. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.489995996796795,
+        "unit": "m",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute c = sqrt(a^2 + b^2 - 2ab*cos(pi/3)) with cos(pi/3) = 0.5.",
+        "solution": "c = sqrt(196 + 100 - 140) = sqrt(156) = 12.4900 m.",
+        "lesson_ids": [
+          "precalculus-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "loc-02",
+            "prompt": "An alternate triangle has sides a = 16.0 m and b = 9.0 m with included angle C = pi/3 rad. Compute the opposite side c in meters using the Law of Cosines. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 13.892443989449804,
+              "unit": "m",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(16^2 + 9^2 - 16*9).",
+              "solution": "c = sqrt(256 + 81 - 144) = sqrt(193) = 13.8924 m.",
+              "lesson_ids": [
+                "precalculus-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-9:scalar-projection-n",
+      "type": "numeric",
+      "prompt": "Compute the scalar projection comp_v(u) = (u . v) / ||v|| in newtons of force vector u = <18, -6> N onto direction vector v = <3, 4>. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "N",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute dot product u . v = 18*3 + (-6)*4 and divide by ||v|| = sqrt(3^2 + 4^2) = 5.",
+        "solution": "u . v = 54 - 24 = 30 and ||v|| = 5, so comp_v(u) = 30/5 = 6.0 N.",
+        "lesson_ids": [
+          "precalculus-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-9:heron-angle-table",
+      "type": "data_interpretation",
+      "prompt": "A planar triangle has side lengths a = 7, b = 8, and c = 9. Compute its semiperimeter, area, largest interior angle, and classify an SSA configuration. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-9-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "semiperim",
+          "type": "numeric",
+          "prompt": "Semiperimeter s = (a + b + c) / 2 of the 7-8-9 triangle.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "heron_area",
+          "type": "numeric",
+          "prompt": "Triangle area K from Heron's formula.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "angle_c_rad",
+          "type": "numeric",
+          "prompt": "Largest interior angle C (opposite side 9) in radians.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ssa_ambig",
+          "type": "single_choice",
+          "prompt": "For acute angle A = pi/6 rad and adjacent side b = 20, which value of opposite side a yields two distinct triangles?",
+          "options": [
+            "a = 14 (since b*sin(A) = 10 < a < 20)",
+            "a = 8 (since a < b*sin(A))",
+            "a = 24 (since a > b)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "semiperim",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "heron_area",
+            "type": "numeric",
+            "answer": 26.832815729997478,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "angle_c_rad",
+            "type": "numeric",
+            "answer": 1.2810446253588492,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ssa_ambig",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute s = 12, K = sqrt(12*5*4*3), cos(C) = (49+64-81)/(2*7*8), and compare a with b*sin(A) = 10.",
+        "solution": "s = 12; K = sqrt(720) = 26.8328; C = arccos(2/7) = 1.2810 rad; two triangles require 10 < a < 20.",
+        "lesson_ids": [
+          "precalculus-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-9:vectors-dot-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about 2D vectors, dot products, and oblique triangle laws.",
+      "options": [
+        "Two nonzero vectors u and v are orthogonal if and only if u . v = 0.",
+        "The Law of Cosines reduces to the Pythagorean Theorem when the included angle C = pi/2 rad.",
+        "Vector projection proj_v(u) = ((u . v) / ||v||^2) * v produces a vector parallel (or antiparallel) to v.",
+        "Scalar projection comp_v(u) equals (u . v) / ||v||^2 and is always non-negative."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Scalar projection divides by ||v|| (not ||v||^2) and carries a sign reflecting acute vs. obtuse angles.",
+        "solution": "Statements 1, 2, and 3 are true; scalar projection can be negative and divides by ||v||.",
+        "lesson_ids": [
+          "precalculus-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-9:orthogonal-vector-param",
+      "type": "single_choice",
+      "prompt": "For what scalar value k are the vectors u = <k, 6> and v = <3, -4> orthogonal?",
+      "options": [
+        "8",
+        "-8",
+        "9/2",
+        "-9/2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set the dot product 3k + 6*(-4) = 0.",
+        "solution": "3k - 24 = 0 yields k = 8.",
+        "lesson_ids": [
+          "precalculus-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-9:vector-work-calc",
+      "type": "single_choice",
+      "prompt": "A constant force F = <15, 20> N moves a particle along displacement d = <4, -1> m. How much mechanical work W = F . d is done?",
+      "options": [
+        "40 J",
+        "80 J",
+        "20 J",
+        "60 J"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute the dot product F_x*d_x + F_y*d_y.",
+        "solution": "W = 15*(4) + 20*(-1) = 60 - 20 = 40 J.",
+        "lesson_ids": [
+          "precalculus-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-10:demoivre-modulus-power",
+      "type": "numeric",
+      "prompt": "Let z = sqrt(3) - i. Using De Moivre's Theorem, compute the modulus |z^5|. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 32.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find r = |z| = sqrt(3 + 1) = 2 and evaluate |z^5| = r^5.",
+        "solution": "|z| = sqrt(3 + 1) = 2, so |z^5| = 2^5 = 32.",
+        "lesson_ids": [
+          "precalculus-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "demoivre-02",
+            "prompt": "Let z = 3 + 4i. Using De Moivre's Theorem, compute the modulus |z^4|. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 625.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find r = |z| = sqrt(3^2 + 4^2) = 5 and raise to the 4th power.",
+              "solution": "|z| = 5, so |z^4| = 5^4 = 625.",
+              "lesson_ids": [
+                "precalculus-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-10:parametric-projectile-range",
+      "type": "numeric",
+      "prompt": "A synthetic projectile follows parametric coordinates x(t) = 24*t and y(t) = 18*t - 4.9*t^2 in meters for t >= 0 seconds. Compute the horizontal landing range x(t_land) in meters where y(t_land) = 0 (t_land > 0). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 88.16326530612244,
+        "unit": "m",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Solve 18*t - 4.9*t^2 = 0 for t_land > 0, then substitute into x(t_land).",
+        "solution": "t_land = 18 / 4.9 = 3.6735 s, so x(t_land) = 24 * 18 / 4.9 = 88.1633 m.",
+        "lesson_ids": [
+          "precalculus-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-10:polar-cartesian-table",
+      "type": "data_interpretation",
+      "prompt": "Convert the polar point (r = 6, theta = 2*pi/3 rad) to Cartesian coordinates (x, y), find the radius of the polar circle r^2 - 8*r*cos(theta) + 12 = 0, and identify a complex argument. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-10-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "cart_x",
+          "type": "numeric",
+          "prompt": "Cartesian coordinate x = r * cos(theta).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cart_y",
+          "type": "numeric",
+          "prompt": "Cartesian coordinate y = r * sin(theta).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "circle_r",
+          "type": "numeric",
+          "prompt": "Radius R of the circle r^2 - 8*r*cos(theta) + 12 = 0.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "arg_q2",
+          "type": "single_choice",
+          "prompt": "What is the principal argument theta in [0, 2*pi) of z = -2 + 2i?",
+          "options": [
+            "3*pi/4",
+            "pi/4",
+            "7*pi/4"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cart_x",
+            "type": "numeric",
+            "answer": -2.9999999999999987,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cart_y",
+            "type": "numeric",
+            "answer": 5.196152422706632,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "circle_r",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "arg_q2",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Complete the square on x^2 - 8x + y^2 = -12 to get (x - 4)^2 + y^2 = 4.",
+        "solution": "x = -3.0, y = 3*sqrt(3) = 5.1962; circle (x-4)^2 + y^2 = 4 has R = 2; -2 + 2i lies in QII with theta = 3*pi/4.",
+        "lesson_ids": [
+          "precalculus-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-10:polar-complex-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding polar coordinates, parametric equations, and De Moivre's Theorem.",
+      "options": [
+        "The polar points (r, theta) and (-r, theta + pi) represent the exact same point in the plane.",
+        "The polar rose r = 4*cos(6*theta) has 12 petals because n = 6 is even.",
+        "Every nonzero complex number has n distinct complex n-th roots equally spaced by 2*pi/n radians around a circle of radius r^(1/n).",
+        "Eliminating parameter t from x = cos(t), y = sin(t) (0 <= t <= pi) produces the full circle x^2 + y^2 = 1."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the parameter restriction 0 <= t <= pi: sin(t) >= 0 covers only the upper semicircle.",
+        "solution": "Statements 1, 2, and 3 are true; restricting 0 <= t <= pi traces only the upper semicircle y >= 0.",
+        "lesson_ids": [
+          "precalculus-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-10:demoivre-cube-root-angle",
+      "type": "single_choice",
+      "prompt": "For z = 8*(cos(pi/2) + i*sin(pi/2)), what are the three cube roots' angular spacing and modulus?",
+      "options": [
+        "Modulus 2, spaced every 2*pi/3 rad starting at pi/6",
+        "Modulus 2, spaced every pi/3 rad starting at pi/6",
+        "Modulus 8/3, spaced every 2*pi/3 rad starting at pi/2",
+        "Modulus 4, spaced every 2*pi/3 rad starting at pi/3"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Take cube root 8^(1/3) = 2 and divide angle (pi/2 + 2*pi*k) by 3.",
+        "solution": "r^(1/3) = 2 and angles are (pi/2)/3 + 2*pi*k/3 = pi/6 + 2*pi*k/3.",
+        "lesson_ids": [
+          "precalculus-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-10:parametric-line-elim",
+      "type": "single_choice",
+      "prompt": "Eliminate parameter t from x(t) = 3t - 2 and y(t) = 6t + 5 for all real t to write y in terms of x.",
+      "options": [
+        "y = 2x + 9",
+        "y = 2x + 1",
+        "y = 0.5x + 6",
+        "y = 2x - 9"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve t = (x + 2)/3 and substitute into y = 6t + 5.",
+        "solution": "y = 6*((x + 2)/3) + 5 = 2*(x + 2) + 5 = 2x + 9.",
+        "lesson_ids": [
+          "precalculus-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-11:ellipse-eccentricity",
+      "type": "numeric",
+      "prompt": "Complete the square on the ellipse 9x^2 + 25y^2 - 54x + 100y - 44 = 0 and compute its eccentricity eps = c / a. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Rewrite as 9(x - 3)^2 + 25(y + 2)^2 = 225, divide by 225 to read a = 5, b = 3, and compute c = sqrt(a^2 - b^2).",
+        "solution": "(x-3)^2/25 + (y+2)^2/9 = 1 gives a = 5, b = 3, c = 4, and eps = 4/5 = 0.80.",
+        "lesson_ids": [
+          "precalculus-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ell-02",
+            "prompt": "For the translated ellipse (x + 1)^2 / 169 + (y - 4)^2 / 25 = 1, compute its eccentricity eps = c / a. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.9230769230769231,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Read a = 13, b = 5, compute c = sqrt(169 - 25) = 12, and divide c/a.",
+              "solution": "c = 12 and a = 13, giving eps = 12/13 = 0.92308.",
+              "lesson_ids": [
+                "precalculus-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-11:partial-fraction-a",
+      "type": "numeric",
+      "prompt": "Decompose (7x + 11) / ((x - 1)*(x + 5)) = A / (x - 1) + B / (x + 5). Compute the exact numerical value of A. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply by (x - 1)(x + 5) to obtain 7x + 11 = A(x + 5) + B(x - 1) and evaluate at x = 1.",
+        "solution": "At x = 1, 18 = 6A gives A = 3.",
+        "lesson_ids": [
+          "precalculus-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-11:hyperbola-matrix-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze the hyperbola x^2 / 16 - y^2 / 9 = 1 and the 2x2 matrix M = [[4, -3], [2, 5]]. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-11-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "hyp_c",
+          "type": "numeric",
+          "prompt": "Focal distance c = sqrt(a^2 + b^2) of the hyperbola.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "asym_slope",
+          "type": "numeric",
+          "prompt": "Positive slope b/a of the hyperbola's asymptote line.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mat_det",
+          "type": "numeric",
+          "prompt": "Determinant ad - bc of the 2x2 matrix M.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ecc_class",
+          "type": "single_choice",
+          "prompt": "Which conic classification corresponds strictly to eccentricity eps > 1?",
+          "options": [
+            "Hyperbola",
+            "Ellipse",
+            "Parabola"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "hyp_c",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "asym_slope",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mat_det",
+            "type": "numeric",
+            "answer": 26.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ecc_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For hyperbola x^2/a^2 - y^2/b^2 = 1, c = sqrt(a^2 + b^2) and asymptotes have slope +/- b/a.",
+        "solution": "a = 4, b = 3 gives c = 5 and asymptote slope 3/4 = 0.75; det(M) = 20 - (-6) = 26; eps > 1 is a hyperbola.",
+        "lesson_ids": [
+          "precalculus-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-11:conics-matrices-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding conic sections, matrix systems, and partial-fraction decomposition.",
+      "options": [
+        "A 2x2 linear system A*x = b has a unique solution if and only if det(A) != 0.",
+        "Before applying partial fractions to N(x)/D(x) with deg(N) >= deg(D), polynomial long division must reduce the remainder degree below deg(D).",
+        "For an ellipse with a > b, focal distance satisfies c^2 = a^2 - b^2 so eccentricity lies in [0, 1).",
+        "An irreducible quadratic denominator factor (x^2 + 4) requires only a constant numerator A / (x^2 + 4) in partial fractions."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall irreducible quadratics take a linear numerator (Bx + C) / (ax^2 + bx + c).",
+        "solution": "Statements 1, 2, and 3 are true; irreducible quadratics require Bx + C in the numerator.",
+        "lesson_ids": [
+          "precalculus-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-11:parabola-focus-coord",
+      "type": "single_choice",
+      "prompt": "What are the vertex and focus of the parabola (x - 2)^2 = 12*(y + 1)?",
+      "options": [
+        "Vertex (2, -1) and focus (2, 2)",
+        "Vertex (2, -1) and focus (5, -1)",
+        "Vertex (-2, 1) and focus (-2, 4)",
+        "Vertex (2, -1) and focus (2, -4)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare with (x - h)^2 = 4*p*(y - k) to read 4p = 12, p = 3 upward.",
+        "solution": "Vertex is (2, -1) with p = 3 along +y, placing the focus at (2, -1 + 3) = (2, 2).",
+        "lesson_ids": [
+          "precalculus-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-11:partial-fraction-repeated",
+      "type": "single_choice",
+      "prompt": "Which partial-fraction template is correct for the proper rational expression (3x^2 + 5) / ((x - 2)^2 * (x^2 + 9))?",
+      "options": [
+        "A/(x - 2) + B/(x - 2)^2 + (Cx + D)/(x^2 + 9)",
+        "A/(x - 2)^2 + (Cx + D)/(x^2 + 9)",
+        "A/(x - 2) + B/(x - 2)^2 + C/(x^2 + 9)",
+        "(Ax + B)/(x - 2)^2 + (Cx + D)/(x^2 + 9)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Include every power 1..2 of (x - 2) and a linear numerator Cx + D over irreducible (x^2 + 9).",
+        "solution": "Repeated linear factor (x-2)^2 needs A/(x-2) + B/(x-2)^2, and irreducible quadratic (x^2+9) needs (Cx+D)/(x^2+9).",
+        "lesson_ids": [
+          "precalculus-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-12:infinite-geom-sum",
+      "type": "numeric",
+      "prompt": "Evaluate the infinite geometric series sum_{k=0}^infinity 27 * (-2/3)^k. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 16.200000000000003,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Verify |r| = 2/3 < 1 and apply S_inf = a_1 / (1 - r).",
+        "solution": "S_inf = 27 / (1 + 2/3) = 27 / (5/3) = 81/5 = 16.2.",
+        "lesson_ids": [
+          "precalculus-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "geom-02",
+            "prompt": "Evaluate the infinite geometric series sum_{k=0}^infinity 45 * (1/4)^k. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 60.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply S_inf = 45 / (1 - 1/4).",
+              "solution": "S_inf = 45 / 0.75 = 60.0.",
+              "lesson_ids": [
+                "precalculus-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-12:binomial-x6-coeff",
+      "type": "numeric",
+      "prompt": "Use the Binomial Theorem to find the exact numerical coefficient of x^6 in the expansion of (2x^2 - 3)^5. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 720.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Identify k such that (x^2)^(5 - k) = x^6, then evaluate C(5, k) * 2^(5-k) * (-3)^k.",
+        "solution": "2*(5 - k) = 6 gives k = 2; coefficient is C(5,2)*(2^3)*(-3)^2 = 10 * 8 * 9 = 720.",
+        "lesson_ids": [
+          "precalculus-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-12:sequence-series-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze the arithmetic sequence a_n = 7 + 4*(n - 1) and the finite geometric series sum_{k=0}^5 3 * 2^k. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-12-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "arith_a20",
+          "type": "numeric",
+          "prompt": "Twentieth term a_20 of the arithmetic sequence.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "arith_s20",
+          "type": "numeric",
+          "prompt": "Partial sum S_20 of the first twenty arithmetic terms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "geom_s6",
+          "type": "numeric",
+          "prompt": "Six-term geometric partial sum sum_{k=0}^5 3 * 2^k.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "geom_conv",
+          "type": "single_choice",
+          "prompt": "For nonzero first term a_1, when does the infinite geometric series sum_{k=0}^infinity a_1 * r^k converge?",
+          "options": [
+            "When |r| < 1 strictly",
+            "When r <= 1 including r = 1 and r = -1",
+            "Whenever r > 0"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "arith_a20",
+            "type": "numeric",
+            "answer": 83.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "arith_s20",
+            "type": "numeric",
+            "answer": 900.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "geom_s6",
+            "type": "numeric",
+            "answer": 189.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "geom_conv",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use a_n = a_1 + (n-1)d, S_n = (n/2)(a_1 + a_n), and a_1*(1 - r^6)/(1 - r).",
+        "solution": "a_20 = 83; S_20 = 10*(7 + 83) = 900; geom sum = 3*(64 - 1) = 189; convergence requires |r| < 1.",
+        "lesson_ids": [
+          "precalculus-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-12:sequences-induction-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding sequences, series, binomial expansions, and mathematical induction.",
+      "options": [
+        "In mathematical induction, verifying the base case P(n_0) is required because the inductive implication P(m) => P(m+1) alone can hold vacuously for false statements.",
+        "The expansion of (a + b)^n for non-negative integer n contains n + 1 terms with symmetric coefficients C(n, k) = C(n, n - k).",
+        "An infinite geometric series with a_1 = 5 and r = -1 diverges because its partial sums oscillate between 5 and 0.",
+        "To prove P(m + 1) by induction, you first assume P(m + 1) is true and deduce P(m)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Never assume the target statement P(m+1) in the inductive step; assume P(m) and deduce P(m+1).",
+        "solution": "Statements 1, 2, and 3 are true; the fourth reverses the logical direction of the inductive step.",
+        "lesson_ids": [
+          "precalculus-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-12:binomial-constant-term",
+      "type": "single_choice",
+      "prompt": "What is the x-independent constant term in the expansion of (x + 2/x)^6?",
+      "options": [
+        "160",
+        "60",
+        "240",
+        "64"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set x^(6 - k) * x^(-k) = x^0 to find k = 3, then compute C(6, 3) * 2^3.",
+        "solution": "k = 3 gives C(6, 3) * 2^3 = 20 * 8 = 160.",
+        "lesson_ids": [
+          "precalculus-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-12:induction-step-algebra",
+      "type": "single_choice",
+      "prompt": "In proving sum_{i=1}^n (2i - 1) = n^2 by mathematical induction, assuming sum_{i=1}^m (2i - 1) = m^2 reduces the sum up to m + 1 to which algebraic expression?",
+      "options": [
+        "m^2 + (2(m + 1) - 1) = m^2 + 2m + 1 = (m + 1)^2",
+        "m^2 + (2m - 1) = (m + 1)^2",
+        "(m + 1)^2 - 2m = m^2 + 1",
+        "2m^2 + 1 = (m + 1)^2"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Split sum_{i=1}^{m+1} into sum_{i=1}^m plus the (m+1)-th term 2(m+1) - 1.",
+        "solution": "Adding the (m+1)-th odd integer 2(m+1)-1 = 2m+1 to m^2 produces (m+1)^2.",
+        "lesson_ids": [
+          "precalculus-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-13:pc02-envelope",
+      "type": "numeric",
+      "prompt": "From labs/function-signal-traces.csv, compute the predicted exponential envelope E_pred = y0 * exp(-k * t_s) for trace PC02. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.043840552427671,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 12.0 * exp(-0.080 * 5.00) using PC02 parameters.",
+        "solution": "PC02: 12.0 * exp(-0.080 * 5.00) = 8.04384.",
+        "lesson_ids": [
+          "precalculus-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "pc06-env",
+            "prompt": "From labs/function-signal-traces.csv, compute the predicted exponential envelope E_pred = y0 * exp(-k * t_s) for trace PC06. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 6.892071947552017,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 18.0 * exp(-0.120 * 8.00) using PC06 parameters.",
+              "solution": "PC06: 18.0 * exp(-0.120 * 8.00) = 6.89207.",
+              "lesson_ids": [
+                "precalculus-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-13:pc06-damped-signal",
+      "type": "numeric",
+      "prompt": "From labs/function-signal-traces.csv, compute the predicted damped harmonic signal s_pred = y0 * exp(-k * t_s) * cos(omega * t_s - phi) for trace PC06 (angles in radians). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.346826151016714,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply PC06 envelope 6.89207 by cos(2.500 * 8.00 - 0.750) in radians.",
+        "solution": "PC06: E_pred = 6.89207, cos(19.25 rad) = 0.92089, s_pred = 6.34683.",
+        "lesson_ids": [
+          "precalculus-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile synthetic trace records PC01, PC03, and PC04 in labs/function-signal-traces.csv against the exponential-harmonic model equations. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "pc01_hl",
+          "type": "numeric",
+          "prompt": "Predicted exponential half-life t_{1/2} in seconds for PC01.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pc03_sig",
+          "type": "numeric",
+          "prompt": "Predicted damped signal s_pred at t_s = 7.50 s for PC03.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pc04_diff",
+          "type": "numeric",
+          "prompt": "Absolute discrepancy |measured_envelope - E_pred| for trace PC04.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pc04_diag",
+          "type": "single_choice",
+          "prompt": "Which diagnosis explains the PC04 discrepancy flagged as envelope-decay-mismatch?",
+          "options": [
+            "PC04 half-life, period, and signal match the pure formulas, whereas measured_envelope (14.20) exceeds E_pred (11.1381) by 3.0619",
+            "PC04 period is twice 2*pi/omega due to degree-radian conversion error",
+            "PC04 half-life violates ln(2)/k while measured_envelope matches E_pred"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pc01_hl",
+            "type": "numeric",
+            "answer": 8.664339756999317,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pc03_sig",
+            "type": "numeric",
+            "answer": -2.94043324496675,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pc04_diff",
+            "type": "numeric",
+            "answer": 3.061898947489464,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pc04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute ln(2)/0.080 for PC01, 12*exp(-0.6)*cos(14.6) for PC03, and |14.20 - 18*exp(-0.48)| for PC04.",
+        "solution": "PC01 t_1/2 = 8.6643 s; PC03 s_pred = -2.94043; PC04 |14.20 - 11.13810| = 3.06190.",
+        "lesson_ids": [
+          "precalculus-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every sound data-reconciliation practice for labs/function-signal-traces.csv.",
+      "options": [
+        "Treat PC01..PC03 (alpha-sweep) as correlated samples along one parameter set rather than independent replications.",
+        "Keep PC05 measured_signal explicitly unrecorded instead of imputing 0.",
+        "Verify angular arguments omega*t_s - phi are evaluated in radians before computing cos().",
+        "Replace PC05 blank measured_signal with 0.0 so average signal amplitude can be computed."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Never replace a blank unrecorded measurement with 0.0.",
+        "solution": "Statements 1, 2, and 3 preserve sweep correlation, missingness, and radian units; imputing 0 falsifies cos = 0.",
+        "lesson_ids": [
+          "precalculus-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-13:pc05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In labs/function-signal-traces.csv, why is replacing PC05's blank measured_signal with 0 mathematically incorrect?",
+      "options": [
+        "Substituting 0 falsely implies cos(omega*t_s - phi) = 0, whereas the true signal channel was simply unrecorded",
+        "Because exponential envelopes equal zero at t_s = 6.00 s",
+        "Because omega = 0 rad/s in beta-sweep",
+        "Because blank cells always indicate a negative signal value"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish an unrecorded observation from an actual zero-crossing measurement.",
+        "solution": "Blank in PC05 denotes signal-channel-unrecorded; setting it to 0 asserts a false zero crossing.",
+        "lesson_ids": [
+          "precalculus-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-13:pc04-period-check",
+      "type": "single_choice",
+      "prompt": "For trace PC04 (omega = 2.500 rad/s), does measured_period_s (2.51327 s) agree with the undamped model period T = 2*pi / omega?",
+      "options": [
+        "Yes; 2*pi / 2.500 = 2.51327 s, confirming the mismatch is isolated to measured_envelope",
+        "No; 2*pi / 2.500 = 5.02655 s",
+        "No; period depends on decay rate k via 2*pi / k",
+        "Yes, only because omega = 2.500 is in degrees per second"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 2*pi / 2.500 directly.",
+        "solution": "T = 2*pi / 2.500 = 2.513274 s matches measured_period_s, isolating the PC04 mismatch to measured_envelope.",
+        "lesson_ids": [
+          "precalculus-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-14:coupled-apex-m",
+      "type": "numeric",
+      "prompt": "A synthetic trajectory parabola has coefficients a = 2.0, b = 14.0, and c = 6.0 in h(t) = -a*t^2 + b*t + c (meters). Compute apex height h_max = c + b^2/(4a) in meters. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 30.5,
+        "unit": "m",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Substitute a = 2.0, b = 14.0, c = 6.0 into c + b^2/(4a).",
+        "solution": "h_max = 6.0 + 196/8 = 6.0 + 24.5 = 30.5 m.",
+        "lesson_ids": [
+          "precalculus-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "apex-02",
+            "prompt": "An alternate synthetic trajectory parabola has coefficients a = 2.5, b = 18.0, and c = 7.0 in h(t) = -a*t^2 + b*t + c (meters). Compute apex height h_max = c + b^2/(4a) in meters. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 39.4,
+              "unit": "m",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 7.0 + 18.0^2 / (4 * 2.5).",
+              "solution": "h_max = 7.0 + 324/10 = 39.4 m.",
+              "lesson_ids": [
+                "precalculus-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-14:coupled-envelope",
+      "type": "numeric",
+      "prompt": "Compute the exponential settling envelope E(t) = A_0 * exp(-k * t) for A_0 = 12.0, k = 0.250, and t = 8.0. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.6240233988393524,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 12.0 * exp(-2.0).",
+        "solution": "12.0 * exp(-2.0) = 1.62402.",
+        "lesson_ids": [
+          "precalculus-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-14:coupled-constraints-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the remaining three channels of a coupled configuration: vector u = <15, 8> m onto v = <3, 4>, ellipse semi-axes a_ell = 10 and b_ell = 6, and infinite geometric series s_1 = 24 with r = 0.72. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "pv_m",
+          "type": "numeric",
+          "prompt": "Scalar projection p_v = (u . v) / ||v|| in meters.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ell_eps",
+          "type": "numeric",
+          "prompt": "Conic ellipse eccentricity eps = sqrt(a_ell^2 - b_ell^2) / a_ell.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "geom_sinf",
+          "type": "numeric",
+          "prompt": "Infinite geometric series sum S_inf = s_1 / (1 - r).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decoupled_lever",
+          "type": "single_choice",
+          "prompt": "If a configuration clears h_max, E, p_v, and eps but fails S_inf <= 100, which adjustment fixes S_inf without disturbing the other four channels?",
+          "options": [
+            "Reduce geometric ratio r or initial term s_1",
+            "Increase ellipse semi-minor axis b_ell",
+            "Increase quadratic coefficient a"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pv_m",
+            "type": "numeric",
+            "answer": 15.4,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ell_eps",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "geom_sinf",
+            "type": "numeric",
+            "answer": 85.71428571428571,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decoupled_lever",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute (45+32)/5, sqrt(64)/10, and 24/0.28.",
+        "solution": "p_v = 77/5 = 15.4 m; eps = 8/10 = 0.80; S_inf = 24/0.28 = 85.7143; adjusting r or s_1 is strictly decoupled.",
+        "lesson_ids": [
+          "precalculus-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate sensitivity statement for the five coupled precalculus equations.",
+      "options": [
+        "Increasing b_ell toward a_ell decreases ellipse eccentricity eps toward 0 without altering h_max, E, p_v, or S_inf.",
+        "Increasing quadratic curvature parameter a while holding b and c fixed lowers parabolic apex h_max.",
+        "Increasing decay rate k reduces exponential envelope E(t_chk) monotonically for t_chk > 0.",
+        "Increasing geometric ratio r closer to 1 reduces infinite series sum S_inf = s_1 / (1 - r)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "As r approaches 1 from below, 1 - r shrinks and S_inf grows larger, not smaller.",
+        "solution": "Statements 1, 2, and 3 are true; increasing r toward 1 increases S_inf.",
+        "lesson_ids": [
+          "precalculus-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-14:eccentricity-target-b",
+      "type": "single_choice",
+      "prompt": "For an ellipse with fixed semi-major axis a_ell = 10, what minimum integer semi-minor axis b_ell guarantees eccentricity eps <= 0.800?",
+      "options": [
+        "b_ell = 6",
+        "b_ell = 5",
+        "b_ell = 4",
+        "b_ell = 3"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve sqrt(100 - b^2)/10 <= 0.800, i.e., 100 - b^2 <= 64.",
+        "solution": "b^2 >= 36 implies b_ell >= 6.",
+        "lesson_ids": [
+          "precalculus-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-14:vector-scaling-linearity",
+      "type": "single_choice",
+      "prompt": "If displacement vector u is doubled to 2*u while reference vector v remains unchanged, how does scalar projection p_v = (u . v) / ||v|| change?",
+      "options": [
+        "p_v doubles because dot product is linear in u",
+        "p_v quadruples because ||u||^2 scales by 4",
+        "p_v remains unchanged because v sets the scale",
+        "p_v halves because ||v|| appears in the denominator"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Substitute 2*u into (u . v) / ||v||.",
+        "solution": "(2u . v)/||v|| = 2 * (u . v)/||v|| = 2*p_v.",
+        "lesson_ids": [
+          "precalculus-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-project-guide:rehearsal-r1-apex",
+      "type": "numeric",
+      "prompt": "From assignments/trajectory-envelope-rehearsal.csv, compute the quadratic apex height h_max = quad_c + quad_b^2/(4*quad_a) in meters for rehearsal candidate R_PATH_1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 54.0,
+        "unit": "m",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate 4.0 + 20.0^2 / (4 * 2.0) for R_PATH_1.",
+        "solution": "R_PATH_1 h_max = 54.00 m.",
+        "lesson_ids": [
+          "precalculus-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-apex",
+            "prompt": "From assignments/trajectory-envelope-rehearsal.csv, compute the quadratic apex height h_max = quad_c + quad_b^2/(4*quad_a) in meters for rehearsal candidate R_PATH_2. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "m",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 2.0 + 10.0^2 / (4 * 2.5) for R_PATH_2.",
+              "solution": "R_PATH_2 h_max = 12.00 m.",
+              "lesson_ids": [
+                "precalculus-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-project-guide:rehearsal-r1-sinf",
+      "type": "numeric",
+      "prompt": "From assignments/trajectory-envelope-rehearsal.csv, compute the infinite geometric series sum S_inf = geom_s1 / (1 - geom_r) for rehearsal candidate R_PATH_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 79.99999999999999,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 24.0 / (1 - 0.70) for R_PATH_1.",
+        "solution": "R_PATH_1 S_inf = 80.00.",
+        "lesson_ids": [
+          "precalculus-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Complete the five-threshold reconciliation across R_PATH_1 and R_PATH_2 in assignments/trajectory-envelope-rehearsal.csv. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "precalculus-project-guide-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_env",
+          "type": "numeric",
+          "prompt": "Exponential settling envelope E(t_chk) for R_PATH_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_pv",
+          "type": "numeric",
+          "prompt": "Vector scalar projection p_v in meters for R_PATH_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_ecc",
+          "type": "numeric",
+          "prompt": "Conic ellipse eccentricity eps for R_PATH_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_sinf",
+          "type": "numeric",
+          "prompt": "Infinite geometric series sum S_inf for R_PATH_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate passes all five synthetic screening thresholds simultaneously?",
+          "options": [
+            "R_PATH_1 passes all five checks, whereas R_PATH_2 fails all five",
+            "Both R_PATH_1 and R_PATH_2 pass all five checks",
+            "R_PATH_2 passes all five checks, whereas R_PATH_1 fails S_inf"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_env",
+            "type": "numeric",
+            "answer": 1.3133599779823808,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_pv",
+            "type": "numeric",
+            "answer": 20.4,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_ecc",
+            "type": "numeric",
+            "answer": 0.9230769230769231,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_sinf",
+            "type": "numeric",
+            "answer": 120.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check h_max >= 25.0 m, E <= 1.50, p_v >= 12.0 m, eps <= 0.800, and S_inf <= 100.0.",
+        "solution": "R_PATH_1: E=1.3134, p_v=20.40 m (passes all); R_PATH_2: eps=0.9231, S_inf=120.00 (fails all).",
+        "lesson_ids": [
+          "precalculus-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization embedded in the five trajectory-envelope screening equations.",
+      "options": [
+        "The parabolic trajectory assumes constant quadratic coefficients without aerodynamic drag or wind shear.",
+        "The exponential settling check assumes pure exponential decay without an additive noise floor.",
+        "The infinite geometric sum requires |geom_r| < 1 and constant ratio across all steps.",
+        "Passing all five algebraic bounds guarantees physical flight certification and university calculus credit."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Algebraic screening on synthetic CSVs establishes zero physical certification or credit.",
+        "solution": "Statements 1, 2, and 3 accurately identify idealizations; statement 4 violates scope boundaries.",
+        "lesson_ids": [
+          "precalculus-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-project-guide:rehearsal-r2-pv",
+      "type": "single_choice",
+      "prompt": "For R_PATH_2 in assignments/trajectory-envelope-rehearsal.csv (u = <6, 5> m, v = <4, 3>), what is scalar projection p_v and how does it compare to the 12.0 m bound?",
+      "options": [
+        "p_v = 7.80 m, failing the >= 12.0 m bound",
+        "p_v = 12.60 m, passing the >= 12.0 m bound",
+        "p_v = 1.56 m, failing the >= 12.0 m bound",
+        "p_v = 15.00 m, passing the >= 12.0 m bound"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute (6*4 + 5*3) / sqrt(4^2 + 3^2) = 39 / 5.",
+        "solution": "p_v = 39 / 5 = 7.80 m < 12.0 m, failing the alignment bound.",
+        "lesson_ids": [
+          "precalculus-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "Why does the project guide separate rehearsal candidates (R_PATH_1, R_PATH_2) from project candidates (P_T1..P_T4)?",
+      "options": [
+        "So learners verify formula units and inequalities on a known pair before screening new candidates, while keeping all conclusions bounded to synthetic models",
+        "Because R_PATH_1 uses derivatives while P_T1 uses algebraic formulas",
+        "So passing P_T1 grants official university precalculus placement credit",
+        "Because P_T1..P_T4 are real aerospace telemetry records"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Rehearsal checks pipeline correctness independently before evaluating P_T1..P_T4.",
+        "solution": "Rehearsal isolates formula/unit verification on known synthetic cases without claiming real telemetry or credit.",
+        "lesson_ids": [
+          "precalculus-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-15:radical-limit-eval",
+      "type": "numeric",
+      "prompt": "Evaluate the algebraic limit lim_{x -> 4} (sqrt(x + 5) - 3) / (x - 4) by rationalizing the numerator. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.16666666666666666,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply numerator and denominator by (sqrt(x + 5) + 3), cancel (x - 4), and substitute x = 4.",
+        "solution": "((x + 5) - 9) / ((x - 4)*(sqrt(x + 5) + 3)) = 1 / (sqrt(x + 5) + 3) -> 1/6 = 0.16667.",
+        "lesson_ids": [
+          "precalculus-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "lim-02",
+            "prompt": "Evaluate the algebraic limit lim_{x -> 7} (sqrt(x + 9) - 4) / (x - 7) by rationalizing the numerator. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.125,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply by (sqrt(x + 9) + 4) / (sqrt(x + 9) + 4), cancel (x - 7), and substitute x = 7.",
+              "solution": "Reduces to 1 / (sqrt(x + 9) + 4) -> 1/8 = 0.125.",
+              "lesson_ids": [
+                "precalculus-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-15:limit-at-infinity-rat",
+      "type": "numeric",
+      "prompt": "Evaluate the limit at infinity lim_{x -> infinity} (6x^3 - 5x + 2) / (2x^3 + 7x^2 - 1). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide every term in numerator and denominator by x^3.",
+        "solution": "Dividing by x^3 yields (6 - 5/x^2 + 2/x^3) / (2 + 7/x - 1/x^3) -> 6/2 = 3.0.",
+        "lesson_ids": [
+          "precalculus-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-15:limits-continuity-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate continuity of f(x) = (x^2 - 25)/(x - 5) for x < 5 and f(x) = 3x - c for x >= 5, plus a secant slope and rational limit. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-15-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "cont_c",
+          "type": "numeric",
+          "prompt": "Parameter c making f(x) continuous at x = 5.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "secant_slope",
+          "type": "numeric",
+          "prompt": "Secant slope (g(3.01) - g(3)) / 0.01 for g(x) = x^2 + 2x.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rat_lim",
+          "type": "numeric",
+          "prompt": "Algebraic limit lim_{x -> 2} (x^2 - 4) / (x^2 + x - 6).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ivt_hyp",
+          "type": "single_choice",
+          "prompt": "Which hypothesis is required to apply the Intermediate Value Theorem to guarantee a root of h(x) = 0 inside (a, b) when h(a) < 0 < h(b)?",
+          "options": [
+            "h must be continuous on the closed interval [a, b]",
+            "h must be a linear polynomial on [a, b]",
+            "h must have a removable discontinuity inside (a, b)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "cont_c",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "secant_slope",
+            "type": "numeric",
+            "answer": 8.009999999999806,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rat_lim",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ivt_hyp",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Left limit at x = 5 is lim (x + 5) = 10 = 3(5) - c; factor (x-2)(x+2)/((x-2)(x+3)).",
+        "solution": "c = 15 - 10 = 5; secant slope = 8.01; rational limit = (2+2)/(2+3) = 0.80; IVT requires continuity on [a, b].",
+        "lesson_ids": [
+          "precalculus-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-15:limits-continuity-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about algebraic limits, continuity, and discontinuities.",
+      "options": [
+        "A two-sided limit lim_{x -> a} f(x) = L exists if and only if both one-sided limits equal L.",
+        "If lim_{x -> a} f(x) exists and is finite while f(a) is undefined or differs from the limit, x = a is a removable discontinuity.",
+        "Continuity at a requires three conditions: f(a) defined, lim_{x -> a} f(x) exists, and lim_{x -> a} f(x) = f(a).",
+        "If lim_{x -> a^-} f(x) = 4 and lim_{x -> a^+} f(x) = 7, then lim_{x -> a} f(x) equals their midpoint 5.5."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "When left and right limits disagree, the two-sided limit does not exist.",
+        "solution": "Statements 1, 2, and 3 are true; differing one-sided limits create a jump discontinuity with no two-sided limit.",
+        "lesson_ids": [
+          "precalculus-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-15:discontinuity-type-check",
+      "type": "single_choice",
+      "prompt": "Consider h(x) = (x^2 - 1) / (x - 1) for x != 1, and h(1) = 7. What type of discontinuity occurs at x = 1?",
+      "options": [
+        "Removable discontinuity because lim_{x -> 1} h(x) = 2 exists but differs from h(1) = 7",
+        "Jump discontinuity because left and right limits differ",
+        "Infinite discontinuity because the denominator vanishes at x = 1",
+        "No discontinuity because h(1) = 7 is defined"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare lim_{x -> 1} (x + 1) = 2 against h(1) = 7.",
+        "solution": "The finite two-sided limit 2 exists, while h(1) = 7 != 2, defining a removable discontinuity.",
+        "lesson_ids": [
+          "precalculus-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-15:ivt-root-bracket",
+      "type": "single_choice",
+      "prompt": "For continuous polynomial p(x) = x^3 - 4x - 2, evaluate p(2) = -2 and p(3) = 13. What does the Intermediate Value Theorem guarantee?",
+      "options": [
+        "At least one real root c in (2, 3) satisfying p(c) = 0",
+        "Exactly three real roots inside (2, 3)",
+        "That p(2.5) = 0 exactly",
+        "That p has a vertical asymptote in (2, 3)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "0 lies strictly between p(2) = -2 and p(3) = 13 for continuous p(x).",
+        "solution": "Continuity on [2, 3] with opposite signs guarantees at least one root c in (2, 3).",
+        "lesson_ids": [
+          "precalculus-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-16:discrim-growth-gap",
+      "type": "numeric",
+      "prompt": "Linear model L(t) = 10 + (10/3)*t and exponential model E(t) = 10 * 2^(t/3) agree identically at t = 0 (10) and t = 3 (20). Compute the separation |E(6) - L(6)| at t = 6. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E(6) = 10*2^2 = 40 and L(6) = 10 + 20 = 30, then subtract.",
+        "solution": "E(6) = 40 and L(6) = 30 give |40 - 30| = 10.0.",
+        "lesson_ids": [
+          "precalculus-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "discrim-02",
+            "prompt": "Linear model L(t) = 12 + 3*t and exponential model E(t) = 12 * 2^(t/4) agree identically at t = 0 (12) and t = 4 (24). Compute the separation |E(8) - L(8)| at t = 8. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate E(8) = 12*4 = 48 and L(8) = 12 + 24 = 36.",
+              "solution": "E(8) = 48 and L(8) = 36 give |48 - 36| = 12.0.",
+              "lesson_ids": [
+                "precalculus-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "precalculus-16:aliasing-separation",
+      "type": "numeric",
+      "prompt": "Two harmonic curves y_1(t) = cos(pi * t) and y_2(t) = cos(3 * pi * t) agree at every integer t. Compute the vertical separation |y_1(0.25) - y_2(0.25)| at t = 0.25. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.414213562373095,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate cos(pi/4) = sqrt(2)/2 and cos(3*pi/4) = -sqrt(2)/2.",
+        "solution": "|sqrt(2)/2 - (-sqrt(2)/2)| = sqrt(2) = 1.41421.",
+        "lesson_ids": [
+          "precalculus-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Compare degenerate models: L(t) = 10 + 5t vs. E(t) = 10*2^(t/2) (agreeing at t=0, 2), and y_1(t)=cos(pi*t) vs. y_2(t)=cos(3*pi*t). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "precalculus-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "lin_t4",
+          "type": "numeric",
+          "prompt": "Linear prediction L(4) at t = 4.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "exp_t4",
+          "type": "numeric",
+          "prompt": "Exponential prediction E(4) at t = 4.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alias_gap",
+          "type": "numeric",
+          "prompt": "Aliasing separation |y_1(0.25) - y_2(0.25)| at t = 0.25.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "nyquist_probe",
+          "type": "single_choice",
+          "prompt": "Which sampling design breaks the integer-time aliasing degeneracy between cos(pi*t) and cos(3*pi*t)?",
+          "options": [
+            "Sample finer than the Nyquist interval Delta_t < pi / (3*pi) = 1/3, such as t = 0.25",
+            "Collect additional samples at larger integers t = 10, 20, 30",
+            "Sample only at half-integers t = 0.5, 1.5, 2.5 where both cosines vanish"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lin_t4",
+            "type": "numeric",
+            "answer": 30.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "exp_t4",
+            "type": "numeric",
+            "answer": 40.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alias_gap",
+            "type": "numeric",
+            "answer": 1.4142135623730951,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nyquist_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate L(4) = 10 + 20, E(4) = 10*4, and |cos(pi/4) - cos(3*pi/4)|.",
+        "solution": "L(4) = 30, E(4) = 40, aliasing gap at t=0.25 is sqrt(2) = 1.4142; sampling with Delta_t < 1/3 breaks aliasing.",
+        "lesson_ids": [
+          "precalculus-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid principle of deterministic precalculus model identifiability.",
+      "options": [
+        "Two distinct positive points uniquely fit both a line y = mx + b and an exponential y = A_0*exp(kt), requiring a third non-collinear sample to discriminate them.",
+        "Sampling two sinusoids at integer multiples of a shared aliasing period produces identical values despite distinct frequencies.",
+        "Measuring both an axial vertex and a separate coordinate or asymptote resolves conic and rational scale degeneracies.",
+        "Adding 100 more samples at integer t in Z resolves the aliasing between cos(pi*t) and cos(3*pi*t)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "precalculus-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Additional samples inside the exact same aliasing lattice remain identical.",
+        "solution": "Statements 1, 2, and 3 correctly diagnose non-uniqueness; statement 4 samples inside the degenerate lattice.",
+        "lesson_ids": [
+          "precalculus-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-16:conic-single-point-degeneracy",
+      "type": "single_choice",
+      "prompt": "Why does observing a single point (x_0, y_0) = (4, 3) on an origin-centered ellipse x^2/a^2 + y^2/b^2 = 1 fail to identify (a, b) uniquely?",
+      "options": [
+        "One scalar equation 16/a^2 + 9/b^2 = 1 leaves a one-parameter family of valid (a, b) pairs",
+        "Because ellipses cannot pass through (4, 3)",
+        "Because eccentricity is fixed at 1 for every ellipse",
+        "Because b must always equal a"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count equations vs. unknowns: one equation in two unknowns (a, b).",
+        "solution": "16/a^2 + 9/b^2 = 1 constrains only a curve in (a, b); a second non-symmetric point or intercept is required.",
+        "lesson_ids": [
+          "precalculus-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which boundary strictly separates this course's deterministic identifiability analysis from statistical and calculus extensions?",
+      "options": [
+        "Deterministic precalculus identifiability tests algebraic non-uniqueness on exact synthetic formulas without claiming statistical regression, calculus derivatives, or university placement credit",
+        "Precalculus identifiability proves experimental confidence intervals and L'H\u00f4pital limits",
+        "Passing Case studio self-checks certifies college calculus readiness automatically",
+        "All synthetic traces are calibrated physical sensor streams"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "precalculus-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep claims strictly bounded to deterministic algebraic identifiability.",
+        "solution": "Statistical estimation belongs to statistics, derivatives to calculus-1, and zero placement/credit is claimed.",
+        "lesson_ids": [
+          "precalculus-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

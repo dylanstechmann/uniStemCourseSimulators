@@ -1,0 +1,4586 @@
+{
+  "schema_version": "1.0",
+  "course_id": "organic-chemistry-2",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "organic-chemistry-2-1:huckel-gap",
+      "type": "numeric",
+      "prompt": "Using the open-chain Hückel molecular orbital eigenvalue formula E_k = alpha + 2 beta cos(k pi / (n + 1)), calculate the dimensionless HOMO-LUMO energy gap (Delta E / |beta|) for neutral hexa-1,3,5-triene (n = 6). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8900837358252576,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Take k_HOMO = 3 and k_LUMO = 4 for n = 6, then compute 2 * [cos(3*pi/7) - cos(4*pi/7)].",
+        "solution": "For n = 6, k=3 and k=4 give 2*(cos(3pi/7) - cos(4pi/7)) = 0.8901 |beta|.",
+        "lesson_ids": [
+          "organic-chemistry-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-1:huckel-gap-v1",
+            "prompt": "Using the open-chain Hückel eigenvalue formula E_k = alpha + 2 beta cos(k pi / (n + 1)), calculate the dimensionless HOMO-LUMO energy gap (Delta E / |beta|) for neutral 1,3-butadiene (n = 4). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 1.2360679774997896,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Take k_HOMO = 2 and k_LUMO = 3 for n = 4.",
+              "solution": "For n = 4, 2*(cos(2pi/5) - cos(3pi/5)) = 1.2361 |beta|.",
+              "lesson_ids": [
+                "organic-chemistry-2-1"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "organic-chemistry-2-1:huckel-gap-v2",
+            "prompt": "Using the open-chain Hückel eigenvalue formula E_k = alpha + 2 beta cos(k pi / (n + 1)), calculate the dimensionless HOMO-LUMO energy gap (Delta E / |beta|) for neutral octa-1,3,5,7-tetraene (n = 8). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.6945927106677214,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Take k_HOMO = 4 and k_LUMO = 5 for n = 8.",
+              "solution": "For n = 8, 2*(cos(4pi/9) - cos(5pi/9)) = 0.6946 |beta|.",
+              "lesson_ids": [
+                "organic-chemistry-2-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-1:kinetic-ratio",
+      "type": "numeric",
+      "prompt": "In a synthetic conjugated-diene addition at T = 240.0 K (R = 8.31446 × 10⁻³ kJ/(mol·K)), the 1,2-addition pathway has a lower activation barrier than 1,4-addition by Delta Delta G_dagger = 3.80 kJ/mol. Under strict kinetic control, compute the product ratio [P_1,2] / [P_1,4]. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.714792226698414,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exp(Delta Delta G_dagger / (R * T)) with RT = 1.9955 kJ/mol.",
+        "solution": "RT = 1.9955 kJ/mol, so [P_1,2]/[P_1,4] = exp(3.80 / 1.9955) = 6.715.",
+        "lesson_ids": [
+          "organic-chemistry-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-1:uv-huckel-di",
+      "type": "data_interpretation",
+      "prompt": "Synthetic polyene SynthPoly-1A exhibits a UV-Vis absorption maximum at lambda_max = 260.0 nm (using Delta E = 119627 / lambda [nm] in kJ/mol). Evaluate its transition energy, 1,3-butadiene delocalization energy, and selectivity regime.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "uv_energy",
+          "type": "numeric",
+          "prompt": "Molar photon transition energy at lambda_max = 260.0 nm in kJ/mol (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "de_beta",
+          "type": "numeric",
+          "prompt": "Hückel delocalization energy DE_pi / |beta| for 1,3-butadiene (4 alpha + 4 beta reference, positive magnitude).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Which statement distinguishes kinetic from thermodynamic 1,2/1,4-addition control?",
+          "options": [
+            "Thermodynamic control requires reversible equilibration so product ratios reflect Delta G_deg rather than Delta G_dagger.",
+            "The 1,2-adduct always has a more substituted internal double bond than the 1,4-adduct.",
+            "Lowering temperature shifts a reversible system further toward the thermodynamic product."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "uv_energy",
+            "type": "numeric",
+            "answer": 460.1038461538462,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "de_beta",
+            "type": "numeric",
+            "answer": 0.4721359549995796,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 119627 / 260.0 and compare E_pi = 2(E_1 + E_2) against 4 alpha + 4 beta.",
+        "solution": "Delta E = 460.1 kJ/mol; DE_pi = 0.472 |beta|; thermodynamic control reflects reversible equilibration.",
+        "lesson_ids": [
+          "organic-chemistry-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-1:mo-node-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about linear conjugated polyene Hückel molecular orbitals (n = 4, 6, 8).",
+      "options": [
+        "The lowest bonding MO (k = 1) has zero vertical nodes between adjacent p_z orbitals.",
+        "Adding one extra conjugated double bond (increasing n by 2) decreases the HOMO-LUMO gap and shifts lambda_max to longer wavelength.",
+        "In 1,3-butadiene, psi_2 (HOMO) has two vertical nodes and symmetric terminal phases.",
+        "The k-th linear Hückel MO contains exactly k - 1 vertical nodes."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the node count k - 1 for k = 1..n and how conjugation shifts lambda_max.",
+        "solution": "k=1 has 0 nodes, k-th MO has k-1 nodes, and extending conjugation narrows the HOMO-LUMO gap (red shift). psi_2 has 1 node, not 2.",
+        "lesson_ids": [
+          "organic-chemistry-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-1:bond-alternation-limit",
+      "type": "single_choice",
+      "prompt": "Why does an idealized infinite polyene in standard Hückel theory predict a vanishing HOMO-LUMO band gap, whereas real long polyenes converge to a finite optical gap?",
+      "options": [
+        "Real polyenes retain single/double bond-length alternation (Peierls distortion) and electron correlation neglected by uniform-beta HMO.",
+        "Real polyenes lose all p_z overlap beyond four carbons.",
+        "Planck's constant increases at longer molecular wavelengths.",
+        "Antibonding orbitals drop below bonding orbitals once n exceeds 10."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider which two assumptions enter uniform-beta HMO.",
+        "solution": "Uniform beta neglects Peierls bond-length alternation and electron-electron repulsion, both of which sustain a finite band gap.",
+        "lesson_ids": [
+          "organic-chemistry-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-1:allylic-capture-site",
+      "type": "single_choice",
+      "prompt": "Under irreversible kinetic conditions for H-Br addition to 1,3-butadiene, why can the less-substituted 1,2-adduct form faster than the more stable 1,4-adduct?",
+      "options": [
+        "Internal C2 often bears higher positive charge density and closer bromide ion-pair proximity in the allylic transition state, lowering Delta G_dagger_1,2.",
+        "1,2-Addition bypasses the allylic carbocation completely via a concerted [2+2] transition state.",
+        "The 1,4-adduct is higher in free energy than the starting diene.",
+        "Terminal C1 is never protonated in conjugated dienes."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare kinetic transition-state stabilization vs. product alkene substitution.",
+        "solution": "Higher C2 positive charge and tight ion-pairing lower Delta G_dagger for 1,2-capture even though the internal 1,4-alkene is more thermodynamically stable.",
+        "lesson_ids": [
+          "organic-chemistry-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-2:eyring-symmetry-ratio",
+      "type": "numeric",
+      "prompt": "In a synthetic 4-electron electrocyclic ring opening at T = 350.0 K (R = 8.31446 × 10⁻³ kJ/(mol·K)), the symmetry-forbidden disrotatory barrier exceeds the allowed conrotatory barrier by Delta Delta G_dagger = 52.0 kJ/mol. Calculate log10(k_con / k_dis). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.7604260044614515,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Delta Delta G_dagger / (2.302585 * R * T).",
+        "solution": "log10(k_con/k_dis) = 52.0 / (2.302585 * 2.91006) = 7.76.",
+        "lesson_ids": [
+          "organic-chemistry-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-2:eyring-symmetry-ratio-v1",
+            "prompt": "In a synthetic 4-electron electrocyclic ring opening at T = 400.0 K (R = 8.31446 × 10⁻³ kJ/(mol·K)), the symmetry-forbidden disrotatory barrier exceeds the allowed conrotatory barrier by Delta Delta G_dagger = 52.0 kJ/mol. Calculate log10(k_con / k_dis). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 6.790372753903771,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 52.0 / (2.302585 * 8.31446 × 10⁻³ * 400.0).",
+              "solution": "At 400 K, RT = 3.3258 kJ/mol and log10(k_con/k_dis) = 6.79.",
+              "lesson_ids": [
+                "organic-chemistry-2-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-2:photochem-lambda",
+      "type": "numeric",
+      "prompt": "A synthetic conjugated triene requires vertical pi -> pi* excitation energy Delta E = 435.0 kJ/mol to reach the photochemical excited state (Delta E = 119627 / lambda [nm]). Compute the threshold excitation wavelength lambda in nm.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 275.0045977011494,
+        "unit": "nm",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Divide 119627 by 435.0 kJ/mol.",
+        "solution": "lambda = 119627 / 435.0 = 275.0 nm.",
+        "lesson_ids": [
+          "organic-chemistry-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-2:torquoselectivity-di",
+      "type": "data_interpretation",
+      "prompt": "Synthetic 3-donor-cyclobutene SynthCB-2B undergoes thermal conrotatory ring opening at T = 340.0 K with outward preference Delta Delta G_dagger(in - out) = 10.50 kJ/mol (R = 8.31446 × 10⁻³ kJ/(mol·K)). Evaluate its torquoselective branching.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "torq_ratio",
+          "type": "numeric",
+          "prompt": "Outward-to-inward conrotatory rate ratio [E]/[Z] at 340.0 K.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "torq_frac",
+          "type": "numeric",
+          "prompt": "Mole fraction of outward (E)-diene product (between 0 and 1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "torq_rule",
+          "type": "single_choice",
+          "prompt": "Which electronic effect drives inward torquoselectivity in 3-substituted cyclobutenes?",
+          "options": [
+            "A strong pi-acceptor substituent (-CHO, -BH2) stabilizes the breaking sigma-bond HOMO by rotating inward.",
+            "A pi-donor substituent (-OMe) forms a covalent bond to the opposite C=C carbon by rotating inward.",
+            "Inward rotation switches a 4-electron thermal reaction from conrotatory to disrotatory."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "torq_ratio",
+            "type": "numeric",
+            "answer": 41.029629937387824,
+            "unit": "",
+            "tolerance": 0.8,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "torq_frac",
+            "type": "numeric",
+            "answer": 0.9762072613656195,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "torq_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute exp(10.50 / (R * 340.0)), then fraction = ratio / (1 + ratio).",
+        "solution": "Ratio = 41.03, outward mole fraction = 0.9762; pi-acceptors favor inward rotation.",
+        "lesson_ids": [
+          "organic-chemistry-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-2:wh-selection-select",
+      "type": "multiple_select",
+      "prompt": "Select every stereochemically valid electrocyclic outcome under Woodward-Hoffmann orbital symmetry rules.",
+      "options": [
+        "Thermal closure of (2E,4Z,6E)-octa-2,4,6-triene (6 pi electrons) proceeds disrotatorily to yield cis-5,6-dimethylcyclohexa-1,3-diene.",
+        "Thermal opening of cis-3,4-dimethylcyclobutene (4 electrons) proceeds conrotatorily to yield (2E,4Z)-hexa-2,4-diene.",
+        "Photochemical closure of a 6-pi-electron triene proceeds disrotatorily, identical to thermal closure.",
+        "In Zimmerman's model, a thermal 4n conrotatory transition state has a Möbius orbital topology with one phase inversion."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "6 pi thermal = disrotatory; 4 pi thermal = conrotatory; photo flips the parity.",
+        "solution": "Thermal 6-pi is disrotatory (giving cis from E,Z,E), thermal 4-pi is conrotatory (cis -> E,Z), and conrotatory 4n corresponds to Möbius aromatic TS.",
+        "lesson_ids": [
+          "organic-chemistry-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-2:cis-34-dimethyl-photo",
+      "type": "single_choice",
+      "prompt": "Upon photochemical (h nu) 4-electron electrocyclic ring closure of (2E,4Z)-hexa-2,4-diene, which cyclobutene isomer is symmetry-allowed?",
+      "options": [
+        "trans-3,4-Dimethylcyclobutene (via photochemical disrotatory closure)",
+        "cis-3,4-Dimethylcyclobutene (via photochemical disrotatory closure)",
+        "trans-3,4-Dimethylcyclobutene (via photochemical conrotatory closure)",
+        "Only an acyclic diradical with no stereospecificity"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "4 pi photochemical is disrotatory; track one outer methyl and one inner methyl under opposite rotations.",
+        "solution": "4 pi photochemical uses disrotatory motion; in (2E,4Z), opposite rotations place one methyl up and one methyl down -> trans-3,4-dimethylcyclobutene.",
+        "lesson_ids": [
+          "organic-chemistry-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-2:ring-strain-direction",
+      "type": "single_choice",
+      "prompt": "Why does thermal cyclobutene ring opening proceed exergonically toward 1,3-butadiene, whereas hexa-1,3,5-triene ring closure proceeds toward 1,3-cyclohexadiene?",
+      "options": [
+        "Cyclobutene releases ~115 kJ/mol of 4-membered ring strain upon opening, whereas forming a strain-free 6-membered ring gains one strong C-C sigma bond over a weaker pi bond.",
+        "4-pi systems are thermally forbidden from forming rings.",
+        "1,3-Cyclohexadiene has higher angle strain than hexa-1,3,5-triene.",
+        "Conrotatory motion always favors ring opening over ring closure."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare 4-membered strain release vs. 6-membered sigma-bond formation.",
+        "solution": "Thermodynamics depends on ring strain vs. sigma-over-pi bond enthalpy: cyclobutene opens to relieve ~115 kJ/mol strain, while hexatriene closes to gain a strain-free sigma bond.",
+        "lesson_ids": [
+          "organic-chemistry-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-3:endo-exo-ratio",
+      "type": "numeric",
+      "prompt": "In a synthetic normal-demand Diels-Alder cycloaddition at T = 298.15 K (RT = 2.47896 kJ/mol), secondary orbital overlap stabilizes the endo transition state by Delta Delta G_dagger = 6.20 kJ/mol over exo. Calculate the kinetic [endo] / [exo] ratio. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 12.195324143610662,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exp(6.20 / 2.47896).",
+        "solution": "[endo]/[exo] = exp(6.20 / 2.47896) = 12.195.",
+        "lesson_ids": [
+          "organic-chemistry-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-3:endo-exo-ratio-v1",
+            "prompt": "In a synthetic normal-demand Diels-Alder cycloaddition at T = 250.0 K (R = 8.31446 × 10⁻³ kJ/(mol·K)), secondary orbital overlap stabilizes the endo transition state by Delta Delta G_dagger = 6.20 kJ/mol over exo. Calculate the kinetic [endo] / [exo] ratio. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 19.74213816108163,
+              "unit": "",
+              "tolerance": 0.3,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate exp(6.20 / (8.31446 × 10⁻³ * 250.0)).",
+              "solution": "At 250 K, RT = 2.0786 kJ/mol and [endo]/[exo] = 19.742.",
+              "lesson_ids": [
+                "organic-chemistry-2-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-3:fmo-gap-diff",
+      "type": "numeric",
+      "prompt": "Diene D has E_HOMO = -542.0 kJ/mol and E_LUMO = -88.0 kJ/mol. Dienophile A has E_HOMO = -650.0 kJ/mol and E_LUMO = -212.0 kJ/mol. Compute the controlling (smaller) frontier HOMO-LUMO energy gap in kJ/mol. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 330.0,
+        "unit": "kJ/mol",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compare |E_HOMO(D) - E_LUMO(A)| against |E_HOMO(A) - E_LUMO(D)|.",
+        "solution": "Normal gap = |-542.0 - (-212.0)| = 330.0 kJ/mol vs. inverse gap = 562.0 kJ/mol.",
+        "lesson_ids": [
+          "organic-chemistry-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-3:iedda-fmo-di",
+      "type": "data_interpretation",
+      "prompt": "Synthetic electron-poor tetrazine diene T has E_HOMO = -680.0 kJ/mol and E_LUMO = -245.0 kJ/mol; electron-rich enamine dienophile E has E_HOMO = -520.0 kJ/mol and E_LUMO = -185.0 kJ/mol. Compute both FMO gaps and classify the regime.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-3-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "nedda_gap",
+          "type": "numeric",
+          "prompt": "Normal-demand gap |E_HOMO(diene) - E_LUMO(alkene)| in kJ/mol (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "iedda_gap",
+          "type": "numeric",
+          "prompt": "Inverse-demand gap |E_HOMO(alkene) - E_LUMO(diene)| in kJ/mol (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "demand",
+          "type": "single_choice",
+          "prompt": "Which electron-demand regime governs this cycloaddition?",
+          "options": [
+            "Inverse electron-demand Diels-Alder (diene LUMO + dienophile HOMO)",
+            "Normal electron-demand Diels-Alder (diene HOMO + dienophile LUMO)",
+            "Thermal [2+2] suprafacial cycloaddition"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nedda_gap",
+            "type": "numeric",
+            "answer": 495.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "iedda_gap",
+            "type": "numeric",
+            "answer": 275.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "demand",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute both |HOMO-LUMO| differences; the smaller gap dominates.",
+        "solution": "Normal gap = 495.0 kJ/mol, inverse gap = 275.0 kJ/mol -> inverse electron-demand Diels-Alder.",
+        "lesson_ids": [
+          "organic-chemistry-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-3:da-sigmatropic-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding Diels-Alder regioselectivity and [3,3]-sigmatropic rearrangements.",
+      "options": [
+        "A 1-EDG-substituted diene and an EWG-substituted dienophile favor the 1,2 ('ortho') cyclohexene regioisomer.",
+        "A 2-EDG-substituted diene and an EWG-substituted dienophile favor the 1,4 ('para') cyclohexene regioisomer.",
+        "The Claisen rearrangement of an allyl vinyl ether is thermodynamically driven by forming a strong C=O bond at the expense of a C=C pi bond.",
+        "Thermal [3,3]-sigmatropic rearrangements proceed through a 4-electron Möbius transition state."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall the 'ortho/para' Diels-Alder FMO rule and the 6-electron chair TS of [3,3] shifts.",
+        "solution": "1,2 and 1,4 adducts match terminal FMO coefficients, and Claisen gains C=O bond energy; [3,3] shifts use a 6-electron Hückel chair TS.",
+        "lesson_ids": [
+          "organic-chemistry-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-3:oxy-cope-driver",
+      "type": "single_choice",
+      "prompt": "Why does deprotonating a 3-hydroxy-1,5-diene to its potassium alkoxide (anionic oxy-Cope) accelerate [3,3]-sigmatropic rearrangement by >10^10-fold?",
+      "options": [
+        "The oxyanion weakens the adjacent C3-C4 sigma bond via n_O -> sigma* hyperconjugation and converts the product into a stabilized enolate.",
+        "The potassium counterion turns the reaction into a [2+2] photochemical process.",
+        "Deprotonation raises the activation barrier so equilibrium shifts backward.",
+        "It changes the sigmatropic order from [3,3] to [1,3]."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider both transition-state bond weakening and product enolate stabilization.",
+        "solution": "Oxyanion n_O -> sigma* donation weakens the breaking C3-C4 bond in the TS and traps the product irreversibly as an enolate/ketone.",
+        "lesson_ids": [
+          "organic-chemistry-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-3:s-cis-requirement",
+      "type": "single_choice",
+      "prompt": "Why is 1,3-cyclopentadiene orders of magnitude faster in Diels-Alder reactions than acyclic (2Z,4Z)-hexa-2,4-diene?",
+      "options": [
+        "Cyclopentadiene is locked in the reactive s-cis geometry, whereas (2Z,4Z)-hexa-2,4-diene suffers severe inner-methyl steric clash in s-cis.",
+        "Cyclopentadiene has 4 pi electrons whereas hexa-2,4-diene has 6.",
+        "Acyclic dienes cannot undergo suprafacial overlap.",
+        "Cyclopentadiene reacts via an inverse-demand [2+2] mechanism."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the conformational barrier to s-cis geometry.",
+        "solution": "Concerted [4+2] requires s-cis diene alignment; cyclopentadiene is pre-organized in s-cis, while Z,Z-dienes suffer severe s-cis steric crowding.",
+        "lesson_ids": [
+          "organic-chemistry-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-4:hammett-rate-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic aryl ester alkaline hydrolysis series obeys the Hammett equation log10(k_X / k_H) = rho * sigma with rho = +2.40. Using sigma_p(NO2) = +0.78, calculate the rate ratio k(p-NO2) / k(H). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 74.47319739059888,
+        "unit": "",
+        "tolerance": 1.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 10^(2.40 * 0.78).",
+        "solution": "k(p-NO2)/k(H) = 10^(1.872) = 74.47.",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-4:hammett-rate-ratio-v1",
+            "prompt": "A synthetic aryl ester alkaline hydrolysis series obeys log10(k_X / k_H) = rho * sigma with rho = +2.40. Using sigma_p(Cl) = +0.23, calculate k(p-Cl) / k(H). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 3.5645113342624426,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 10^(2.40 * 0.23).",
+              "solution": "k(p-Cl)/k(H) = 10^(0.552) = 3.565.",
+              "lesson_ids": [
+                "organic-chemistry-2-4"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "organic-chemistry-2-4:hammett-rate-ratio-v2",
+            "prompt": "A synthetic aryl ester alkaline hydrolysis series obeys log10(k_X / k_H) = rho * sigma with rho = +2.40. Using sigma_p(OMe) = -0.27, calculate k(p-OMe) / k(H). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.2249054605835781,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 10^(2.40 * -0.27).",
+              "solution": "k(p-OMe)/k(H) = 10^(-0.648) = 0.2249.",
+              "lesson_ids": [
+                "organic-chemistry-2-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-4:frost-cp-anion",
+      "type": "numeric",
+      "prompt": "Using the Frost-circle formula E_k = alpha + 2 beta cos(2 pi k / n) for the aromatic cyclopentadienyl anion (n = 5, 6 pi electrons), calculate the positive magnitude of total pi-delocalization stabilization relative to two isolated ethylenic double bonds plus one localized p_z lone pair (6 alpha + 4 beta) in units of |beta|. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.4721359549995796,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 2*(2) + 4*(2*cos(2*pi/5)) - 4.",
+        "solution": "E_pi = 6 alpha + (4 + 8 cos(72 deg)) beta = 6 alpha + 6.4721 beta -> DE_pi = 2.4721 |beta|.",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-4:hammett-extract-di",
+      "type": "data_interpretation",
+      "prompt": "In a synthetic electrophilic aromatic substitution series, chlorobenzene (meta-substitution, sigma_m = +0.37) reacts with relative rate k(m-Cl) / k(H) = 0.0320. Extract rho and predict the relative rate for nitrobenzene (sigma_p = +0.78).",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "rho_val",
+          "type": "numeric",
+          "prompt": "Extracted Hammett reaction constant rho (negative value, dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "k_pno2",
+          "type": "numeric",
+          "prompt": "Predicted k(p-NO2) / k(H) using sigma_p(NO2) = +0.78 (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ts_charge",
+          "type": "single_choice",
+          "prompt": "What does the sign of rho indicate about the transition state?",
+          "options": [
+            "Positive charge develops on the aromatic ring in the rate-determining transition state (characteristic of EAS).",
+            "Negative charge builds up on the aromatic ring in the rate-determining step (characteristic of SNAr).",
+            "No charge change occurs between reactant and transition state."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rho_val",
+            "type": "numeric",
+            "answer": -4.040135193729983,
+            "unit": "",
+            "tolerance": 0.08,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "k_pno2",
+            "type": "numeric",
+            "answer": 0.0007058209565914035,
+            "unit": "",
+            "tolerance": 5e-05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ts_charge",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "rho = log10(0.0320) / 0.37, then k(p-NO2)/k(H) = 10^(rho * 0.78).",
+        "solution": "rho = -4.040; k(p-NO2)/k(H) = 0.00071; negative rho signals positive charge buildup.",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-4:eas-frost-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Frost-circle diagrams and EAS regioselectivity.",
+      "options": [
+        "In a Frost-circle inscribed polygon, the vertex at k = 0 always points straight down, corresponding to a single non-degenerate MO at alpha + 2 beta.",
+        "Chlorobenzene reacts slower than benzene in nitration yet predominantly gives ortho/para substitution because Cl is inductively withdrawing and pi-donating.",
+        "Meta-methoxy (sigma_m = +0.12) acts as an electron-withdrawing substituent in Hammett benzoic acid ionization because resonance cannot reach the meta position.",
+        "Square cyclobutadiene (n = 4, 4 pi electrons) has a closed-shell aromatic configuration in its Frost diagram."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Frost-circle orientation, halogen EAS behavior, and meta-OMe Hammett sign.",
+        "solution": "k=0 points down (alpha + 2 beta), halogens are deactivating o/p directors, and meta-OMe is inductively withdrawing (+0.12). Cyclobutadiene has 2 unpaired electrons at E = alpha.",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-4:nonlinear-hammett",
+      "type": "single_choice",
+      "prompt": "What mechanistic diagnosis is indicated by a sharply concave-downward (broken) Hammett plot where rho is positive for electron-donating substituents and negative for electron-withdrawing substituents?",
+      "options": [
+        "A change in the rate-determining step across a two-step reaction mechanism as substituents alter the relative heights of two barriers.",
+        "A breakdown of Planck's constant in polar solvents.",
+        "Proof that all substituents act strictly through steric hindrance.",
+        "Violation of first-order mass conservation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider a two-step mechanism (e.g., tetrahedral formation vs. collapse) whose RDS switches with electronics.",
+        "solution": "A concave-downward Hammett break arises when a change in substituent electronics switches which step in a two-step mechanism is rate-determining.",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-4:sigma-plus-reason",
+      "type": "single_choice",
+      "prompt": "Why does solvolysis of para-methoxybenzyl chloride correlate much better with Okamoto-Brown sigma_p+ (-0.78) than with standard benzoic-acid sigma_p (-0.27)?",
+      "options": [
+        "The developing benzylic carbocation engages in direct through-resonance with the para-methoxy lone pair, which cannot occur in benzoate anion.",
+        "Methoxy becomes an inductive donor only at high temperature.",
+        "Standard sigma_p omits the para position completely.",
+        "Benzylic solvolysis builds negative charge at the benzylic carbon."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare direct carbocation pi-conjugation vs. carboxylate ionization.",
+        "solution": "Direct resonance delocalization of positive charge onto para-OMe stabilizes the carbocation far beyond benzoate induction/dipole effects, requiring sigma+.",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-5:dbe-calc",
+      "type": "numeric",
+      "prompt": "Calculate the Double Bond Equivalents (DBE / Index of Hydrogen Deficiency) for the neutral synthetic formula C9H10BrNO2. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply DBE = C + 1 - H/2 - X/2 + N/2, omitting oxygen.",
+        "solution": "DBE = 9 + 1 - 10/2 - 1/2 + 1/2 = 5.0.",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-5:dbe-calc-v1",
+            "prompt": "Calculate the Double Bond Equivalents (DBE) for the neutral synthetic formula C8H7ClO2. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply DBE = C + 1 - H/2 - X/2 + N/2.",
+              "solution": "DBE = 8 + 1 - 7/2 - 1/2 = 5.0.",
+              "lesson_ids": [
+                "organic-chemistry-2-5"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "organic-chemistry-2-5:dbe-calc-v2",
+            "prompt": "Calculate the Double Bond Equivalents (DBE) for the neutral synthetic formula C10H12N2O. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply DBE = C + 1 - H/2 - X/2 + N/2.",
+              "solution": "DBE = 10 + 1 - 12/2 + 2/2 = 6.0.",
+              "lesson_ids": [
+                "organic-chemistry-2-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-5:ir-isotope-shift",
+      "type": "numeric",
+      "prompt": "A synthetic sp2 C-H stretch absorbs at 3000 cm^-1. Using Hooke's-law reduced-mass scaling with m_C = 12.000 u, m_H = 1.007825 u, and m_D = 2.014102 u (constant force constant k), predict the corresponding C-D stretching wavenumber in cm^-1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2202.690010770331,
+        "unit": "cm^-1",
+        "tolerance": 15.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute mu_CH and mu_CD, then scale 3000 * sqrt(mu_CH / mu_CD).",
+        "solution": "mu_CH = 0.9297 u, mu_CD = 1.7246 u -> nu_CD = 2202.7 cm^-1.",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-5:ms-nmr-di",
+      "type": "data_interpretation",
+      "prompt": "Synthetic unknown SynthSpec-5B displays MS [M+1]/M = 11.00%, an M : M+2 : M+4 isotopic cluster of 9 : 6 : 1, and rigid cyclohexane trans-diaxial protons (phi = 180 deg, Karplus A = 9.5 Hz, B = -1.2 Hz, C = 1.4 Hz). Quantify these spectral constraints.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "nc_est",
+          "type": "numeric",
+          "prompt": "Estimated carbon count n_C from MS M+1 / M = 11.00% (using 1.10% per C, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "j_karplus",
+          "type": "numeric",
+          "prompt": "Karplus vicinal coupling 3J(180 deg) for A = 9.5 Hz, B = -1.2 Hz, C = 1.4 Hz (in Hz, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "halogen",
+          "type": "single_choice",
+          "prompt": "Which halogen composition matches M : M+2 : M+4 = 9 : 6 : 1?",
+          "options": [
+            "Two chlorine atoms (Cl2)",
+            "One bromine atom (Br)",
+            "One chlorine and one bromine atom (ClBr)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "nc_est",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "j_karplus",
+            "type": "numeric",
+            "answer": 12.1,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "halogen",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide 11.00 by 1.10 for n_C, evaluate A cos^2(pi) + B cos(pi) + C, and recall binomial (3+1)^2 = 9:6:1.",
+        "solution": "n_C = 10, 3J(180 deg) = 12.1 Hz, 9:6:1 indicates Cl2.",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-5:2d-nmr-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate diagnostic capability in 1D/2D NMR and mass spectrometry.",
+      "options": [
+        "HSQC identifies direct one-bond C-H attachments, leaving quaternary carbonyl and ipso carbons without cross-peaks.",
+        "HMBC detects two- and three-bond C-H couplings, allowing spin-system linkage across quaternary carbons and ester oxygens.",
+        "An odd nominal molecular ion M+ in electron-ionization MS indicates an odd number of nitrogen atoms.",
+        "A fluorine atom (19F) produces a 1:1 M / M+2 doublet in unit-mass MS analogous to bromine."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check HSQC vs. HMBC bond range, the nitrogen rule, and 19F isotopic abundance (100%).",
+        "solution": "HSQC maps 1J_CH, HMBC maps 2J/3J_CH across quaternary centers, and odd M+ tracks odd N count. 19F is monoisotopic (no M+2 doublet).",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-5:multiplet-tree-struct",
+      "type": "structured",
+      "prompt": "A proton H_x in a synthetic rigid molecule couples to one proton H_a (3J = 11.0 Hz) and two equivalent methylene protons H_b (3J = 4.0 Hz) in the first-order limit. Complete the splitting-tree analysis.",
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "lines",
+          "type": "single_choice",
+          "prompt": "How many distinct lines appear in the H_x multiplet (with J_a != 2 J_b)?",
+          "options": [
+            "6 lines (doublet of triplets)",
+            "4 lines (quartet)",
+            "3 lines (triplet)"
+          ],
+          "points": 1
+        },
+        {
+          "id": "intensities",
+          "type": "single_choice",
+          "prompt": "What relative peak intensities appear within each triplet sub-multiplet?",
+          "options": [
+            "1 : 2 : 1",
+            "1 : 3 : 3 : 1",
+            "1 : 1 : 1"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lines",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "intensities",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "lines",
+            "criterion": "Applies (n_A + 1)(n_B + 1) = 2 * 3 = 6 lines",
+            "points": 1,
+            "evidence": [
+              "2 * 3 = 6 lines"
+            ]
+          },
+          {
+            "id": "intensities",
+            "criterion": "Identifies 1:2:1 Pascal intensities for coupling to two equivalent protons",
+            "points": 1,
+            "evidence": [
+              "1:2:1 Pascal triplet"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Multiply (n_A + 1)(n_B + 1) and apply Pascal's triangle to each sub-multiplet.",
+        "solution": "Coupling to 1 H_a gives a doublet (1:1), each line split by 2 H_b into a 1:2:1 triplet -> 6-line doublet of triplets.",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-5:carbonyl-ir-order",
+      "type": "single_choice",
+      "prompt": "Which ordering correctly ranks C=O IR stretching wavenumbers from highest to lowest frequency based on bond force constant k?",
+      "options": [
+        "Cyclobutanone (~1780 cm^-1) > acyclic saturated ester (~1735 cm^-1) > conjugated aryl ketone (~1685 cm^-1) > tertiary amide (~1650 cm^-1)",
+        "Tertiary amide > conjugated aryl ketone > acyclic saturated ester > cyclobutanone",
+        "Acyclic saturated ester > cyclobutanone > tertiary amide > conjugated aryl ketone",
+        "Conjugated aryl ketone > cyclobutanone > tertiary amide > acyclic saturated ester"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ring strain increases exocyclic C=O s-character (higher k); resonance donation (amide N > aryl pi) lowers C=O bond order (lower k).",
+        "solution": "Angle strain raises C=O s-character and k (cyclobutanone ~1780), whereas amide resonance weakens C=O double-bond character (~1650).",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-6:hydride-demand",
+      "type": "numeric",
+      "prompt": "A synthetic substrate (15.0 mmol) contains one carboxylic acid (-CO2H), one ketone (C=O), and one secondary alcohol (-OH). Calculate the theoretical minimum molar amount of LiAlH4 (delivering 4 H^- equivalents per mole, accounting for both acidic-proton deprotonation and reduction) required for complete reduction in mmol. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 18.75,
+        "unit": "mmol",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Count 1 H^- to deprotonate -OH, 1 H^- to deprotonate -CO2H, 2 H^- to reduce the carboxylate, and 1 H^- to reduce the ketone; divide total H^- by 4.",
+        "solution": "Equivalents H^- per mole substrate: 1 (-OH) + 1 (-CO2H deprotonation) + 2 (carboxylate -> CH2OH) + 1 (ketone) = 5 equiv -> 75.0 mmol H^- / 4 = 18.75 mmol LiAlH4.",
+        "lesson_ids": [
+          "organic-chemistry-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-6:hydride-demand-v1",
+            "prompt": "A synthetic substrate (20.0 mmol) contains one methyl ester (-CO2Me) and one ketone (C=O) with zero acidic -OH/-NH protons. Calculate the theoretical minimum molar amount of LiAlH4 (4 H^- per mole) required for complete reduction in mmol. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 15.0,
+              "unit": "mmol",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1
+              }
+            },
+            "feedback": {
+              "hint": "Count 2 H^- for the ester and 1 H^- for the ketone; divide total H^- by 4.",
+              "solution": "3 equiv H^- per substrate -> 60.0 mmol H^- / 4 = 15.0 mmol LiAlH4.",
+              "lesson_ids": [
+                "organic-chemistry-2-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-6:epoxide-regio-frac",
+      "type": "numeric",
+      "prompt": "In a synthetic acid-catalyzed epoxide ring opening at 298.15 K (RT = 2.47896 kJ/mol), transition-state stabilization at the tertiary carbon lowers Delta G_dagger by 7.50 kJ/mol relative to attack at the primary carbon. Calculate the mole fraction of the tertiary-attack regioisomer (between 0 and 1). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.9537114648544037,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute ratio = exp(7.50 / 2.47896), then fraction = ratio / (1 + ratio).",
+        "solution": "Ratio = exp(3.0255) = 20.60, giving mole fraction = 0.9537.",
+        "lesson_ids": [
+          "organic-chemistry-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-6:redox-bookkeeping-di",
+      "type": "data_interpretation",
+      "prompt": "Evaluate carbon oxidation-state and stoichiometric electron bookkeeping for oxidizing a primary alcohol (R-CH2OH, Ox = -1) completely to a carboxylic acid (R-CO2H, Ox = +3).",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-6-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "delta_ox",
+          "type": "numeric",
+          "prompt": "Net oxidation-state change Delta Ox at the carbonyl carbon (primary alcohol -> carboxylic acid, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cr_equiv",
+          "type": "numeric",
+          "prompt": "Minimum stoichiometric moles of Cr(VI) (each accepting 3e-) per mole of primary alcohol oxidized to carboxylic acid.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "selective_ox",
+          "type": "single_choice",
+          "prompt": "Which reagent halts cleanly at the aldehyde (Delta Ox = +2) by excluding water?",
+          "options": [
+            "Dess-Martin periodinane (DMP) or Swern oxidation",
+            "Aqueous chromic acid (H2CrO4 / H2O)",
+            "KMnO4 in aqueous base"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "delta_ox",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cr_equiv",
+            "type": "numeric",
+            "answer": 1.3333333333333333,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "selective_ox",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Ox rises from -1 to +3 (4e-); each Cr(VI) -> Cr(III) accepts 3e-.",
+        "solution": "Delta Ox = +4; Cr(VI) demand = 4/3 = 1.333 mol/mol; anhydrous DMP/Swern stops at the aldehyde.",
+        "lesson_ids": [
+          "organic-chemistry-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-6:chemoselective-redox-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate chemoselectivity or stereochemical statement for alcohol/epoxide transformations.",
+      "options": [
+        "NaBH4 reduces aldehydes and ketones selectively in the presence of unactivated methyl esters.",
+        "Basic alkoxide opening of 2,2-dimethyloxirane attacks the less-substituted CH2 carbon via SN2 inversion.",
+        "Acid-catalyzed methanolysis of 2,2-dimethyloxirane attacks the more-substituted tertiary carbon with inversion.",
+        "Aqueous Cr(VI) stops at the aldehyde because aldehyde hydrates cannot be oxidized further."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check NaBH4 ester tolerance and base (steric SN2) vs. acid (electronic SN1-like) epoxide opening.",
+        "solution": "NaBH4 spares simple esters; base opens the less-hindered C while acid opens the more-substituted C with inversion. Hydrates are rapidly oxidized by Cr(VI).",
+        "lesson_ids": [
+          "organic-chemistry-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-6:dibal-ester-stop",
+      "type": "single_choice",
+      "prompt": "Why does treating a methyl ester with 1.0 equivalent of DIBAL-H at low temperature (-78 deg C) followed by neutral quench stop at the aldehyde rather than over-reducing to the primary alcohol?",
+      "options": [
+        "The tetrahedral aluminum hemiacetal intermediate remains stable at low temperature until quench, preventing aldehyde exposure to excess hydride.",
+        "DIBAL-H cannot react with aldehydes under any conditions.",
+        "Methanol leaves irreversibly before hydride transfer.",
+        "Aluminum oxidizes the alcohol back to an aldehyde."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider the stability of the tetrahedral intermediate prior to quench.",
+        "solution": "Low-temperature stability of the tetrahedral aluminate intermediate prevents collapse to the free aldehyde while DIBAL-H is still present.",
+        "lesson_ids": [
+          "organic-chemistry-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-6:ox-state-ketone",
+      "type": "single_choice",
+      "prompt": "What is the formal carbon oxidation state Ox(C) of the central carbonyl carbon in acetone ((CH3)2C=O)?",
+      "options": [
+        "+2",
+        "0",
+        "+1",
+        "+3"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count 0 for each C-C bond and +1 for each bond to oxygen.",
+        "solution": "Two C-C bonds (0) plus two C-O bonds (+2) give Ox(C) = +2.",
+        "lesson_ids": [
+          "organic-chemistry-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-7:hydrate-fraction",
+      "type": "numeric",
+      "prompt": "Synthetic electron-deficient aldehyde SynthAld-7A has apparent aqueous hydration standard free energy Delta G_deg_hyd = -5.60 kJ/mol at 298.15 K (RT = 2.47896 kJ/mol). Calculate the equilibrium hydrate fraction f_hyd = K'_hyd / (1 + K'_hyd). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.9054253412941001,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute K'_hyd = exp(-Delta G_deg / RT), then f_hyd = K' / (1 + K').",
+        "solution": "K'_hyd = exp(5.60 / 2.47896) = 9.574, so f_hyd = 0.9054.",
+        "lesson_ids": [
+          "organic-chemistry-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-7:hydrate-fraction-v1",
+            "prompt": "Synthetic alkyl ketone SynthKet-7B has apparent aqueous hydration standard free energy Delta G_deg_hyd = +3.40 kJ/mol at 298.15 K (RT = 2.47896 kJ/mol). Calculate the equilibrium hydrate fraction f_hyd = K'_hyd / (1 + K'_hyd). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.20237034628257747,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute K'_hyd = exp(-3.40 / 2.47896), then f_hyd = K' / (1 + K').",
+              "solution": "K'_hyd = 0.2537, so f_hyd = 0.2024.",
+              "lesson_ids": [
+                "organic-chemistry-2-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-7:imine-opt-ph",
+      "type": "numeric",
+      "prompt": "In a simplified symmetric two-pK_a crossover model for imine condensation pairing an amine (pK_aH = 6.40) with an acid catalyst (pK_a = 3.20), compute the optimal reaction pH = 0.5 * (pK_aH + pK_a). Enter the value and unit (pH).",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.8,
+        "unit": "pH",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Take the arithmetic mean of 6.40 and 3.20.",
+        "solution": "pH_opt = 0.5 * (6.40 + 3.20) = 4.80 pH.",
+        "lesson_ids": [
+          "organic-chemistry-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-7:acetal-hwe-di",
+      "type": "data_interpretation",
+      "prompt": "Evaluate synthetic carbonyl-to-alkene and acetal equilibria at 298.15 K (RT = 2.47896 kJ/mol): cyclic acetalization with K_eq = [Acetal][H2O] / ([Ketone][Diol]) = 2.50 (C_ketone = 1.00 M, C_diol = 2.00 M), and HWE olefination favoring (E) by 8.10 kJ/mol.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "acetal_conv",
+          "type": "numeric",
+          "prompt": "Equilibrium cyclic acetal concentration [Acetal] in M (bare number) from C_ketone = 1.00 M, C_diol = 2.00 M, K_eq = 2.50 (initial [Acetal] = [H2O] = 0).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hwe_e_frac",
+          "type": "numeric",
+          "prompt": "HWE (E)-alkene mole fraction at 298.15 K for Delta Delta G_dagger(Z - E) = 8.10 kJ/mol (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "wittig_z",
+          "type": "single_choice",
+          "prompt": "Which phosphorus ylide class predominantly yields the (Z)-alkene with aldehydes under salt-free kinetic control?",
+          "options": [
+            "Non-stabilized alkylidene triphenylphosphorane (e.g., Ph3P=CHCH3)",
+            "Ester-stabilized ylide (Ph3P=CHCO2Me)",
+            "Standard HWE diethyl phosphonate carbanion"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "acetal_conv",
+            "type": "numeric",
+            "answer": 0.792174872340067,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hwe_e_frac",
+            "type": "numeric",
+            "answer": 0.9632970331704328,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "wittig_z",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve x^2 / ((1-x)(2-x)) = 2.50 for x < 1.00, and evaluate exp(8.10/RT)/(1+exp(8.10/RT)).",
+        "solution": "Acetal conversion x = 0.7922 M; HWE E-fraction = 0.9633; non-stabilized Wittig ylides give (Z)-alkenes.",
+        "lesson_ids": [
+          "organic-chemistry-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-7:carbonyl-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate mechanistic principle governing acetals, imines, and Wittig/HWE olefinations.",
+      "options": [
+        "Imine formation drops sharply at very low pH because protonation converts the nucleophilic amine into non-nucleophilic RNH3+.",
+        "Imine formation slows at high pH because acid-catalyzed dehydration of the carbinolamine becomes rate-limiting.",
+        "Cyclic acetals are stable to LiAlH4 and Grignard reagents because RO- cannot depart without acid catalysis.",
+        "HWE reactions produce triphenylphosphine oxide (Ph3P=O) as their stoichiometric phosphorus byproduct."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall the bell-shaped imine pH profile, acetal stability, and HWE water-soluble phosphate byproduct.",
+        "solution": "Both low-pH amine protonation and high-pH dehydration bottlenecks explain the bell curve; acetals resist bases. HWE yields phosphate salts, not Ph3P=O.",
+        "lesson_ids": [
+          "organic-chemistry-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-7:fluorinated-hydrate",
+      "type": "single_choice",
+      "prompt": "Why is trifluoroacetaldehyde (CF3CHO) almost completely hydrated in water, whereas acetone ((CH3)2C=O) is <0.2% hydrated?",
+      "options": [
+        "CF3 destabilizes the partial positive carbonyl carbon inductively and avoids steric crowding of two alkyl groups in the sp3 hydrate.",
+        "CF3 donates pi electrons into the carbonyl pi* orbital.",
+        "Acetone forms a covalent hemiacetal with itself instead of water.",
+        "Fluorine forms strong hydrogen bonds only in the unhydrated ketone."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare inductive stabilization/destabilization of sp2 carbonyl vs. sp3 gem-diol and steric relief.",
+        "solution": "Electron-withdrawing CF3 destabilizes the polarized sp2 carbonyl carbon and stabilizes the sp3 hydrate, whereas two methyls stabilize C=O and crowd the hydrate.",
+        "lesson_ids": [
+          "organic-chemistry-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-7:enamine-vs-imine",
+      "type": "single_choice",
+      "prompt": "Why does condensing a ketone with a secondary amine (R2NH) under mild acid catalysis yield an enamine rather than a neutral imine?",
+      "options": [
+        "The intermediate iminium ion (R2C=NR'2+) lacks an N-H proton and must deprotonate at an alpha-carbon to achieve neutrality.",
+        "Secondary amines are too basic to attack carbonyls.",
+        "Secondary amines oxidize the ketone to an alpha,beta-unsaturated ester.",
+        "Carbinolamines from secondary amines cannot lose water."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace the fate of the iminium intermediate after water departure.",
+        "solution": "With two alkyl groups on nitrogen, the iminium ion has no N-H proton, so loss of an alpha-CH proton yields the neutral enamine.",
+        "lesson_ids": [
+          "organic-chemistry-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-8:fischer-conv",
+      "type": "numeric",
+      "prompt": "For a synthetic Fischer esterification (Acid + Alcohol <=> Ester + H2O) with K_eq = 4.00, initial [Acid]_0 = 1.00 M, initial [Alcohol]_0 = 3.00 M, and zero initial ester/water, calculate the equilibrium ester concentration [Ester]_eq in M. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.9028324592902729,
+        "unit": "M",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Solve x^2 / ((1.00 - x)(3.00 - x)) = 4.00 for the root 0 < x < 1.00.",
+        "solution": "3x^2 - 16x + 12 = 0 gives x = 0.9028 M (90.3% conversion).",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-8:fischer-conv-v1",
+            "prompt": "For a synthetic Fischer esterification (Acid + Alcohol <=> Ester + H2O) with K_eq = 4.00, initial [Acid]_0 = 1.00 M, initial [Alcohol]_0 = 5.00 M, and zero initial ester/water, calculate [Ester]_eq in M. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.9449495366961068,
+              "unit": "M",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Solve x^2 / ((1.00 - x)(5.00 - x)) = 4.00 for 0 < x < 1.00.",
+              "solution": "3x^2 - 24x + 20 = 0 gives x = 0.9449 M.",
+              "lesson_ids": [
+                "organic-chemistry-2-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-8:tetrahedral-partition",
+      "type": "numeric",
+      "prompt": "A phenoxide nucleophile (conjugate acid pK_a = 10.0) adds to a synthetic trifluoroethyl ester (leaving alcohol pK_a = 12.4). Using a Bronsted tetrahedral-collapse model log10(k_fwd / k_rev) = beta_lg * (pK_a,NuH - pK_a,YH) with beta_lg = 0.50, calculate the forward-to-reverse collapse ratio k_fwd / k_rev. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.0630957344480193,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 10^(0.50 * (10.0 - 12.4)).",
+        "solution": "k_fwd / k_rev = 10^(-1.20) = 0.0631.",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-8:acyl-ladder-di",
+      "type": "data_interpretation",
+      "prompt": "Analyze nucleophilic transacylation converting a thioester (leaving thiol pK_a = 10.0) with methoxide (pK_a = 16.0) at 298.15 K (RT = 2.47896 kJ/mol, beta_lg = 0.40).",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "lg_ratio",
+          "type": "numeric",
+          "prompt": "Tetrahedral collapse ratio k_elim(SR) / k_elim(OMe) for beta_lg = 0.40 (pK_a(RSH)=10.0, pK_a(MeOH)=16.0, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dg_trans",
+          "type": "numeric",
+          "prompt": "Approximate thermodynamic Delta G_deg for converting a thioester + MeO- into a methyl ester + RS- at 298.15 K (in kJ/mol, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "order_choice",
+          "type": "single_choice",
+          "prompt": "Which acyl reactivity order toward nucleophilic acyl substitution is correct?",
+          "options": [
+            "Acyl chloride > acid anhydride > thioester > ester > amide",
+            "Amide > ester > thioester > acid anhydride > acyl chloride",
+            "Ester > thioester > acyl chloride > amide > acid anhydride"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lg_ratio",
+            "type": "numeric",
+            "answer": 251.18864315095823,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dg_trans",
+            "type": "numeric",
+            "answer": -34.24804623079101,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "order_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 10^(0.40 * 6.0) for collapse ratio and -RT ln(10) * 6.0 for transacylation free energy.",
+        "solution": "Collapse ratio = 251.2; Delta G_deg = -34.25 kJ/mol; reactivity follows leaving-group pK_a and resonance.",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-8:acyl-transfer-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate explanation for why amides are vastly less reactive toward nucleophilic acyl substitution than acyl chlorides or thioesters.",
+      "options": [
+        "Strong n_N -> pi*_CO resonance stabilization (~75 kJ/mol) lowers ground-state amide carbonyl electrophilicity.",
+        "The unprotonated amide leaving group (R2N-, pK_a ~ 38) is far too basic to depart from an anionic tetrahedral intermediate.",
+        "Thioesters experience weak 3p-2p orbital overlap with sulfur and expel a much better leaving group (RS-, pK_a ~ 10).",
+        "Acyl chlorides are less reactive than esters because chlorine forms stronger pi donation into C=O than oxygen."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Contrast n->pi* donation and leaving-group pK_a across N, O, S, and Cl.",
+        "solution": "Amides combine strong ground-state N->CO resonance with an extremely poor R2N- leaving group; Cl- is an excellent leaving group with poor 3p-2p donation.",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-8:saponification-irreversible",
+      "type": "single_choice",
+      "prompt": "Why is basic ester hydrolysis (saponification with OH-) thermodynamically irreversible, whereas acid-catalyzed Fischer esterification is reversible?",
+      "options": [
+        "Final deprotonation of the carboxylic acid product (pK_a ~ 4.8) by alkoxide (pK_a ~ 16) releases ~63 kJ/mol, trapping the inert carboxylate.",
+        "Hydroxide cannot add to esters reversibly.",
+        "Alkoxide leaving groups have lower pK_a than carboxylic acids.",
+        "Acid catalysis destroys the ester carbonyl permanently."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the final acid-base step after tetrahedral collapse.",
+        "solution": "Deprotonating RCO2H (pK_a ~ 4.8) with RO- (pK_a ~ 16) is downhill by ~11 pK_a units, rendering saponification irreversible.",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-8:direct-acid-amine",
+      "type": "single_choice",
+      "prompt": "Why does mixing a carboxylic acid and a neutral primary amine at 298 K fail to yield an amide directly without an activating reagent?",
+      "options": [
+        "Fast proton transfer forms an unreactive ammonium carboxylate salt (RCO2- R'NH3+) with an unactivated OH- leaving group.",
+        "Amines are weaker bases than carboxylic acids.",
+        "Amides are always higher in energy than acyl chlorides.",
+        "Tetrahedral intermediates cannot form from neutral amines."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare proton-transfer kinetics vs. nucleophilic addition to RCO2H.",
+        "solution": "Brønsted acid-base transfer generates RCO2- + R'NH3+, leaving both partners deactivated until a coupling reagent converts OH into a good leaving group.",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-9:enolate-kdep",
+      "type": "numeric",
+      "prompt": "Calculate the deprotonation equilibrium constant K_deprot = [Enolate][EtOH] / ([Ketone][EtO-]) when a synthetic ketone (alpha-CH pK_a = 19.5) reacts with sodium ethoxide (EtOH pK_a = 16.0). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.00031622776601683794,
+        "unit": "",
+        "tolerance": 5e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 10^(pK_a(EtOH) - pK_a(ketone)).",
+        "solution": "K_deprot = 10^(16.0 - 19.5) = 10^(-3.5) = 0.000316.",
+        "lesson_ids": [
+          "organic-chemistry-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-9:enolate-kdep-v1",
+            "prompt": "Calculate the deprotonation equilibrium constant K_deprot when a synthetic ester (alpha-CH pK_a = 25.0) reacts with sodium ethoxide (EtOH pK_a = 16.0). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 1e-09,
+              "unit": "",
+              "tolerance": 1e-10,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 10^(16.0 - 25.0).",
+              "solution": "K_deprot = 10^(-9.0) = 1.0 × 10⁻⁹.",
+              "lesson_ids": [
+                "organic-chemistry-2-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-9:zimmerman-de",
+      "type": "numeric",
+      "prompt": "A (Z)-boron enolate reacts with an aldehyde through a Zimmerman-Traxler chair transition state at T = 195.0 K (R = 8.31446 × 10⁻³ kJ/(mol·K)), favoring the syn-aldol adduct by Delta Delta G_dagger = 5.80 kJ/mol. Calculate the syn diastereomeric excess (de = 100 * ([syn] - [anti]) / ([syn] + [anti])) in %. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 94.56196392238137,
+        "unit": "%",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute r = exp(5.80 / (R * 195.0)), then de = 100 * (r - 1)/(r + 1).",
+        "solution": "r = 35.78 -> de = 94.56 %.",
+        "lesson_ids": [
+          "organic-chemistry-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-9:claisen-robinson-di",
+      "type": "data_interpretation",
+      "prompt": "Analyze why Claisen condensations require a full stoichiometric equivalent of alkoxide base at 298.15 K (RT = 2.47896 kJ/mol): initial acyl transfer is uphill by Delta G_deg_1 = +13.5 kJ/mol, followed by deprotonation of the beta-ketoester (pK_a = 11.0) by ethoxide (pK_a = 16.0).",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "claisen_deprot",
+          "type": "numeric",
+          "prompt": "Free energy Delta G_deg_2 of irreversible beta-ketoester deprotonation (pK_a 11.0) by EtO- (EtOH pK_a 16.0) at 298.15 K in kJ/mol (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "claisen_net",
+          "type": "numeric",
+          "prompt": "Net Claisen reaction Delta G_deg_net = Delta G_deg_1 + Delta G_deg_2 in kJ/mol (given Delta G_deg_1 = +13.5 kJ/mol, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "robinson_steps",
+          "type": "single_choice",
+          "prompt": "Which elementary sequence defines a Robinson annulation?",
+          "options": [
+            "1,4-Michael conjugate addition of an enolate to an enone, followed by intramolecular aldol condensation and dehydration to a cyclohexenone.",
+            "1,2-Aldol addition followed by [4+2] Diels-Alder cycloaddition.",
+            "Claisen ester condensation followed by Wolff-Kishner reduction."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "claisen_deprot",
+            "type": "numeric",
+            "answer": -28.540038525659174,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "claisen_net",
+            "type": "numeric",
+            "answer": -15.040038525659174,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "robinson_steps",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Delta G_deg_2 = -RT ln(10) * (16.0 - 11.0), then sum with +13.5 kJ/mol.",
+        "solution": "Delta G_deg_2 = -28.54 kJ/mol; Delta G_deg_net = -15.04 kJ/mol; Robinson = Michael + intramolecular aldol.",
+        "lesson_ids": [
+          "organic-chemistry-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-9:enolate-control-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate comparison between kinetic and thermodynamic enolate formation.",
+      "options": [
+        "LDA (pK_aH ~ 36) at 195 K deprotonates 2-methylcyclohexanone faster at the less sterically hindered alpha-CH2 site.",
+        "Ethoxide in ethanol equilibrates enolates reversibly toward the more highly substituted, lower-energy internal enolate.",
+        "In Zimmerman-Traxler chairs, (Z)-enolates favor syn-aldol products while (E)-enolates favor anti-aldol products.",
+        "Esters bearing only one alpha-hydrogen undergo high-yielding Claisen condensation with catalytic NaOEt."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check kinetic vs. thermodynamic regioselectivity, Zimmerman-Traxler mapping, and Claisen alpha-H requirement (needs >= 2 alpha-H).",
+        "solution": "LDA at low T gives kinetic less-substituted enolate, EtO- gives thermodynamic enolate, and Z->syn / E->anti. Claisen requires a second alpha-H for final deprotonation.",
+        "lesson_ids": [
+          "organic-chemistry-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-9:dieckmann-ring",
+      "type": "single_choice",
+      "prompt": "Treating diethyl heptanedioate (a 1,7-diester) with stoichiometric sodium ethoxide followed by acidic neutralization produces which Dieckmann cyclization product?",
+      "options": [
+        "2-(Ethoxycarbonyl)cyclohexan-1-one (a 6-membered cyclic beta-ketoester)",
+        "A 7-membered cyclic beta-ketoester",
+        "A 4-membered cyclobutanone",
+        "No reaction because 1,7-diesters are too short to cyclize"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count carbons from the alpha-carbon of one ester (C2) to the carbonyl carbon of the second ester (C7): 7 - 2 + 1 = 6.",
+        "solution": "Enolate formation at C2 attacks the C7 ester carbonyl, closing a favorable 6-membered ring beta-ketoester.",
+        "lesson_ids": [
+          "organic-chemistry-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-9:boron-vs-li-zt",
+      "type": "single_choice",
+      "prompt": "Why do dialkylboron enolates generally achieve higher syn/anti aldol diastereoselectivity than lithium enolates?",
+      "options": [
+        "Shorter B-O bonds (~1.45 A vs. Li-O ~1.9 A) tighten the 6-membered Zimmerman-Traxler chair, magnifying axial/equatorial steric discrimination.",
+        "Boron enolates react via free acyclic carbocations.",
+        "Lithium enolates always give 50:50 racemic mixtures regardless of geometry.",
+        "Boron enolates reverse Zimmerman-Traxler selectivity so (Z) gives anti."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare M-O bond lengths inside the 6-membered chair transition state.",
+        "solution": "Tighter B-O bonds pull the aldehyde and enolate substituents closer together, amplifying Delta Delta G_dagger between competing chairs.",
+        "lesson_ids": [
+          "organic-chemistry-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-10:electron-count",
+      "type": "numeric",
+      "prompt": "Using the ionic electron-counting formalism for the neutral square-planar cross-coupling intermediate [Pd(PPh3)2(Ar)(Br)] (Pd is Group 10), calculate the total valence electron count around Pd. Enter the dimensionless integer only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 16.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Count two X-type ligands (Ar-, Br- -> Pd(II) d8) plus 4 ligands * 2e- each.",
+        "solution": "Pd(II) is d8 + 2(Ar-) + 2(Br-) + 2*2(PPh3) = 16 valence electrons.",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-10:electron-count-v1",
+            "prompt": "Using the ionic electron-counting formalism for the neutral monoligated cross-coupling intermediate [Pd(P^tBu3)(Ar)(Br)] (Pd is Group 10), calculate the total valence electron count around Pd. Enter the dimensionless integer only.",
+            "solution_spec": {
+              "answer": 14.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Pd(II) is d8, plus one X-type Ar-, one X-type Br-, and one L-type phosphine.",
+              "solution": "d8 + 2*(2 + 1) = 14 valence electrons.",
+              "lesson_ids": [
+                "organic-chemistry-2-10"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "organic-chemistry-2-10:electron-count-v2",
+            "prompt": "Using the ionic electron-counting formalism for the neutral Wilkinson-type octahedral dihydride [Rh(PPh3)3(H)2(Cl)] (Rh is Group 9), calculate the total valence electron count around Rh. Enter the dimensionless integer only.",
+            "solution_spec": {
+              "answer": 18.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Three X-type ligands (2 H-, 1 Cl-) give Rh(III) d6; sum with 6 total 2e- ligands.",
+              "solution": "Rh(III) d6 + 2*(3 + 3) = 18 valence electrons.",
+              "lesson_ids": [
+                "organic-chemistry-2-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-10:ton-calc",
+      "type": "numeric",
+      "prompt": "A synthetic Suzuki-Miyaura cross-coupling converts 40.0 mmol of aryl bromide into 36.8 mmol of biaryl product using 0.25 mol% Pd catalyst (n_cat = 0.0025 * 40.0 mmol). Calculate the catalyst Turnover Number (TON). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 367.99999999999994,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "TON = n_product / n_catalyst = 36.8 / 0.100.",
+        "solution": "n_cat = 0.100 mmol, so TON = 36.8 / 0.100 = 368.0.",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-10:pd-cycle-di",
+      "type": "data_interpretation",
+      "prompt": "Evaluate elementary catalytic step bookkeeping and turnover efficiency for a synthetic Suzuki-Miyaura cycle operating at TON = 240 over t = 6.0 h.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "oa_delta_e",
+          "type": "numeric",
+          "prompt": "Change in Pd valence electron count (Delta N_e) upon oxidative addition of Ph-I to 14e- Pd(0)L2 (bare integer).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tof_hr",
+          "type": "numeric",
+          "prompt": "Turnover Frequency TOF (in h^-1, bare number) if TON = 240 is achieved over 6.0 h.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "suzuki_base",
+          "type": "single_choice",
+          "prompt": "What essential mechanistic role does exogenous base (OH- or F-) play in the Suzuki-Miyaura cycle?",
+          "options": [
+            "Converts neutral organoboronic acid into a nucleophilic four-coordinate boronate (or forms Ar-Pd-OH) to accelerate transmetalation.",
+            "Reduces Pd(II) directly to Pd(0) before oxidative addition.",
+            "Causes beta-hydride elimination of the aryl ring."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "oa_delta_e",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tof_hr",
+            "type": "numeric",
+            "answer": 40.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "suzuki_base",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Oxidative addition adds 2e- (Delta N_e = +2); TOF = TON / t; base activates boronic acid transmetalation.",
+        "solution": "Delta N_e = +2; TOF = 240 / 6.0 = 40.0 h^-1; base enables transmetalation.",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-10:organometallic-steps-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate mechanistic rule for elementary organometallic steps.",
+      "options": [
+        "Oxidative addition of Ar-X increases both formal metal oxidation state and valence electron count by +2.",
+        "Reductive elimination decreases both formal oxidation state and valence electron count by 2 and requires the two departing groups to be cis.",
+        "Beta-hydride elimination requires a syn-coplanar beta-C-H bond and an open coordination site (<= 16e- metal).",
+        "Transmetalation changes the metal's formal oxidation state by +2."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify Delta Ox and Delta N_e for oxidative addition (+2, +2), reductive elimination (-2, -2), beta-H elimination (0, +2), and transmetalation (0, 0).",
+        "solution": "Oxidative addition (+2/+2), cis reductive elimination (-2/-2), and syn beta-H elimination are exact; transmetalation preserves formal oxidation state.",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-10:aryl-halide-rate",
+      "type": "single_choice",
+      "prompt": "In Pd(0) oxidative addition across aryl halides, why does Ar-I react dramatically faster than Ar-Cl?",
+      "options": [
+        "The C-I bond is weaker (~270 kJ/mol vs. C-Cl ~400 kJ/mol) and has a lower-lying C-X sigma* acceptor orbital.",
+        "Chloride is a stronger pi-donor to Pd(0) before bond cleavage.",
+        "Ar-Cl undergoes oxidative addition by a 1-electron radical chain only.",
+        "Iodide prevents reductive elimination."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare C-X bond dissociation energies and sigma* LUMO energies.",
+        "solution": "Weaker C-I bond strength and lower C-I sigma* energy lower the oxidative-addition barrier relative to Ar-Br and Ar-Cl.",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-10:heck-stereochem",
+      "type": "single_choice",
+      "prompt": "Why does Mizoroki-Heck coupling of an aryl halide with a monosubstituted terminal alkene predominantly yield the (E)-alkene?",
+      "options": [
+        "Both migratory insertion and beta-hydride elimination are stereospecific syn steps, requiring C-C bond rotation to a conformer minimizing Ar/EWG clash before syn beta-H elimination.",
+        "Heck coupling proceeds via free vinyl carbocations.",
+        "Beta-hydride elimination occurs exclusively anti-periplanar.",
+        "Oxidative addition flips the alkene geometry directly."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace syn insertion -> bond rotation -> syn beta-H elimination.",
+        "solution": "Syn insertion followed by C-C rotation to align a syn beta-H away from steric clash delivers the (E)-alkene upon syn elimination.",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-11:amine-speciation",
+      "type": "numeric",
+      "prompt": "Pyridine has conjugate-acid pK_aH = 5.23. Using the Henderson-Hasselbalch relation at buffered pH = 6.00, calculate the fraction of pyridine in its protonated pyridinium form (f_BH+ = 1 / (1 + 10^(pH - pK_aH))). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.14517082246824053,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / (1 + 10^(6.00 - 5.23)).",
+        "solution": "f_BH+ = 1 / (1 + 10^0.77) = 1 / 6.8884 = 0.1452.",
+        "lesson_ids": [
+          "organic-chemistry-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-11:amine-speciation-v1",
+            "prompt": "Imidazole has conjugate-acid pK_aH = 6.99. At buffered pH = 6.00, calculate the fraction of imidazole in its protonated imidazolium form f_BH+. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.9071699361527149,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 / (1 + 10^(6.00 - 6.99)).",
+              "solution": "f_BH+ = 1 / (1 + 10^(-0.99)) = 0.9072.",
+              "lesson_ids": [
+                "organic-chemistry-2-11"
+              ],
+              "misconception_ids": []
+            }
+          },
+          {
+            "id": "organic-chemistry-2-11:amine-speciation-v2",
+            "prompt": "Aniline has conjugate-acid pK_aH = 4.63. At buffered pH = 5.00, calculate the fraction of aniline in its protonated anilinium form f_BH+. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.299022601389892,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 / (1 + 10^(5.00 - 4.63)).",
+              "solution": "f_BH+ = 1 / (1 + 10^0.37) = 0.2990.",
+              "lesson_ids": [
+                "organic-chemistry-2-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-11:pt-equilibrium",
+      "type": "numeric",
+      "prompt": "Calculate the proton-transfer equilibrium constant K_PT for pyridinium (pK_aH = 5.23) transferring a proton to neutral imidazole (pK_aH = 6.99). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 57.543993733715666,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "K_PT = 10^(pK_aH(Im) - pK_aH(Py)).",
+        "solution": "K_PT = 10^(6.99 - 5.23) = 10^1.76 = 57.54.",
+        "lesson_ids": [
+          "organic-chemistry-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-11:heterocycle-di",
+      "type": "data_interpretation",
+      "prompt": "Analyze heteroaromatic reactivity at 298.15 K (RT = 2.47896 kJ/mol) for 5-membered pyrrole (Delta G_dagger_C3 - Delta G_dagger_C2 = 6.50 kJ/mol) vs. benzo-fused indole.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "pyr_pi_dens",
+          "type": "numeric",
+          "prompt": "Mean pi-electron density per ring atom in neutral pyrrole (6 pi / 5 atoms, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c2_c3_ratio",
+          "type": "numeric",
+          "prompt": "C2 / C3 EAS kinetic regioisomer ratio in substituted pyrrole at 298.15 K for Delta Delta G_dagger = 6.50 kJ/mol (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "indole_site",
+          "type": "single_choice",
+          "prompt": "Where does indole undergo electrophilic aromatic substitution (EAS) preferentially?",
+          "options": [
+            "At C3 (beta to nitrogen), preserving the intact 6-pi benzene ring in the sigma-complex.",
+            "At C2 (alpha to nitrogen), requiring disruption of the benzene sextet to delocalize onto nitrogen.",
+            "At C5 on the benzene ring exclusively."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pyr_pi_dens",
+            "type": "numeric",
+            "answer": 1.2,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c2_c3_ratio",
+            "type": "numeric",
+            "answer": 13.764203683441016,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "indole_site",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide 6 pi electrons by 5 ring atoms; compute exp(6.50 / 2.47896); check indole aromatic preservation.",
+        "solution": "6/5 = 1.20 e-/atom; [C2]/[C3] = 13.76; indole reacts at C3 to keep the benzene ring aromatic.",
+        "lesson_ids": [
+          "organic-chemistry-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-11:het-reactivity-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement contrasting pyridine, pyrrole, and aryldiazonium reactivity.",
+      "options": [
+        "Pyridine is pi-deficient and strongly deactivated toward EAS; when EAS occurs, it attacks C3 to avoid placing a sextet positive charge on N.",
+        "Pyridine undergoes nucleophilic aromatic substitution (SNAr / Chichibabin) selectively at C2 and C4 because the Meisenheimer anion delocalizes onto electronegative N.",
+        "Pyrrole's nitrogen lone pair is part of the 6-pi aromatic sextet, explaining why pyrrole (pK_aH = -3.8) is orders of magnitude less basic than pyridine (pK_aH = 5.23).",
+        "Aryldiazonium salts undergo electrophilic azo coupling with strongly electron-poor nitrobenzene."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check pyridine C3 EAS vs. C2/C4 NAS, pyrrole lone-pair aromaticity, and azo-coupling electronics (needs strongly activated ArO-/ArNR2).",
+        "solution": "Pyridine EAS = C3, NAS = C2/C4; pyrrole lone pair is aromatic. Weakly electrophilic ArN2+ requires strongly activated phenoxide or aniline partners.",
+        "lesson_ids": [
+          "organic-chemistry-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-11:sandmeyer-role",
+      "type": "single_choice",
+      "prompt": "Why do Sandmeyer reactions of aryldiazonium salts (Ar-N2+ + CuX -> Ar-X + N2) succeed for installing aryl halides and nitriles at positions incompatible with direct EAS?",
+      "options": [
+        "Loss of ultra-stable neutral N2 (945 kJ/mol) via Cu(I) single-electron transfer generates an aryl radical/Cu(II) pathway independent of ring EAS directing rules.",
+        "Cu(I) turns the aromatic ring into a strong nucleophile.",
+        "N2 remains permanently bonded inside the final aryl product.",
+        "Sandmeyer substitution proceeds via a classical SN2 backside attack on the sp2 aryl carbon."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider N2 leaving-group stability and Cu(I)-mediated radical redox transfer.",
+        "solution": "Cu(I) SET reduces ArN2+ to release N2 and form an aryl radical captured as Ar-X, bypassing EAS regioselectivity constraints.",
+        "lesson_ids": [
+          "organic-chemistry-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-11:imidazole-basicity",
+      "type": "single_choice",
+      "prompt": "Why is imidazole (pK_aH = 6.99) noticeably more basic than pyridine (pK_aH = 5.23) even though both have an sp2 in-plane lone pair?",
+      "options": [
+        "Protonating N3 of imidazole preserves the 6-pi aromatic sextet and generates two equivalent symmetric amidinium resonance contributors.",
+        "Imidazole is nonaromatic until protonated.",
+        "Imidazole has two sp3 nitrogens.",
+        "Pyridine loses aromaticity upon protonation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Draw the conjugate acid of imidazole (imidazolium) and count equivalent resonance contributors.",
+        "solution": "Imidazolium retains 6-pi aromaticity and shares the positive charge symmetrically across both nitrogens via two identical resonance forms.",
+        "lesson_ids": [
+          "organic-chemistry-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-12:atom-economy",
+      "type": "numeric",
+      "prompt": "A synthetic Wittig olefination combines benzaldehyde (MW = 106.12 g/mol) and a phosphorus ylide (MW = 352.41 g/mol) to produce a stilbene-like alkene (MW = 180.25 g/mol) alongside Ph3P=O waste. Calculate the stoichiometric Atom Economy (AE) in %. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 39.310404989858895,
+        "unit": "%",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 100 * MW_target / (MW_aldehyde + MW_ylide).",
+        "solution": "AE = 100 * 180.25 / 458.53 = 39.31 %.",
+        "lesson_ids": [
+          "organic-chemistry-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-12:atom-economy-v1",
+            "prompt": "A synthetic Diels-Alder cycloaddition combines a diene (MW = 68.12 g/mol) and a cyclic anhydride dienophile (MW = 98.06 g/mol) to give a single adduct (MW = 166.18 g/mol). Calculate the stoichiometric Atom Economy (AE) in %. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 100.0,
+              "unit": "%",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 100 * 166.18 / (68.12 + 98.06).",
+              "solution": "Every reactant atom is incorporated: AE = 100.0 %.",
+              "lesson_ids": [
+                "organic-chemistry-2-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-12:pmi-calc",
+      "type": "numeric",
+      "prompt": "A synthetic step uses 1.50 kg of substrate, 2.50 kg of reagent, and 28.0 kg of solvent/workup media to isolate 1.60 kg of purified product. Calculate the Process Mass Intensity (PMI = m_total_inputs / m_product). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum all input masses (1.50 + 2.50 + 28.0) and divide by 1.60 kg.",
+        "solution": "PMI = 32.0 / 1.60 = 20.00.",
+        "lesson_ids": [
+          "organic-chemistry-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-12:pg-metrics-di",
+      "type": "data_interpretation",
+      "prompt": "Evaluate protecting-group compounding and mass efficiency: adding a protection/deprotection loop (each 85% yield) around a core 85% step, plus RME for isolating 1.25 kg product from 3.00 kg total reactants.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-12-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "pg_yield",
+          "type": "numeric",
+          "prompt": "Overall 3-step yield (0.85 per step) when 2 protecting-group steps are added to 1 core step (dimensionless fraction).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rme_val",
+          "type": "numeric",
+          "prompt": "Reaction Mass Efficiency RME (in %, bare number) for 1.25 kg product from 1.20 kg + 1.80 kg reactants.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ortho_pair",
+          "type": "single_choice",
+          "prompt": "Which protecting-group trio provides mutual orthogonality for a ketone, a secondary alcohol, and a primary amine?",
+          "options": [
+            "1,3-Dioxolane acetal (acid-labile), TBS silyl ether (fluoride-labile), and Fmoc carbamate (base-labile)",
+            "THP ether (acid-labile), 1,3-dioxolane acetal (acid-labile), and Boc carbamate (acid-labile)",
+            "Benzyl ether (H2/Pd), Cbz carbamate (H2/Pd), and benzyl ester (H2/Pd)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "pg_yield",
+            "type": "numeric",
+            "answer": 0.6141249999999999,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rme_val",
+            "type": "numeric",
+            "answer": 41.666666666666664,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ortho_pair",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 0.85^3, RME = 100 * 1.25 / 3.00, and check distinct cleavage triggers.",
+        "solution": "3-step yield = 0.6141; RME = 41.67 %; acetal/TBS/Fmoc use distinct acid/F-/base triggers.",
+        "lesson_ids": [
+          "organic-chemistry-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-12:metrics-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate relationship among Atom Economy (AE), RME, PMI, and E-factor.",
+      "options": [
+        "E-factor equals PMI - 1 because total input mass equals product mass plus waste mass.",
+        "Atom Economy ignores reaction yield, stoichiometric excesses, and solvent mass.",
+        "In most multi-step organic syntheses, solvents and aqueous/chromatographic workup media dominate PMI far more than stoichiometric reagents.",
+        "Adding two high-yielding (95%) protecting-group steps always lowers PMI because extra reagents dilute waste."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check mass conservation (m_in = m_prod + m_waste), AE definition, and solvent dominance in PMI.",
+        "solution": "E = PMI - 1, AE is purely stoichiometric, and solvents dominate PMI. Extra protecting steps always add reagent/solvent mass and raise PMI.",
+        "lesson_ids": [
+          "organic-chemistry-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-12:orthogonal-cleavage",
+      "type": "single_choice",
+      "prompt": "A synthetic intermediate carries both a Boc-protected amine and a TBS-protected alcohol. Treating it with tetrabutylammonium fluoride (TBAF) achieves which outcome?",
+      "options": [
+        "Selectively cleaves the TBS silyl ether while leaving the acid-labile Boc carbamate intact.",
+        "Selectively cleaves the Boc carbamate while leaving TBS intact.",
+        "Cleaves both Boc and TBS simultaneously.",
+        "Converts the TBS ether into a benzyl ether."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Match fluoride nucleophilicity for Si-O vs. acid requirement for Boc.",
+        "solution": "Fluoride forms a strong Si-F bond to cleave TBS selectively while leaving the acid-labile Boc group undisturbed.",
+        "lesson_ids": [
+          "organic-chemistry-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-12:fgi-bypass",
+      "type": "single_choice",
+      "prompt": "Why does replacing a protection-reduction-deprotection detour with a single chemoselective hydride reduction (e.g., NaBH4 on a keto-ester) improve both yield and PMI?",
+      "options": [
+        "Eliminating two steps avoids yield compounding (y_PG * y_dePG) and removes both protecting reagents and two solvent/purification cycles.",
+        "NaBH4 increases the molecular weight of the product.",
+        "Chemoselective reactions have Atom Economy > 100%.",
+        "Bypassing protecting groups eliminates the need for stoichiometric mass balance."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider step-count savings in both yield product and solvent/workup mass.",
+        "solution": "Removing two unnecessary steps boosts overall yield and avoids two full cycles of stoichiometric reagents and solvents.",
+        "lesson_ids": [
+          "organic-chemistry-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-13:convergent-gain",
+      "type": "numeric",
+      "prompt": "A synthetic target requires N = 7 bond-forming steps, each proceeding at uniform fractional yield y = 0.80. Compare a 7-step linear route (LLS = 7) against a symmetric 3 + 3 + 1 convergent route (LLS = 4) by computing the longest-linear-sequence yield ratio Y_conv,LLS / Y_lin. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.9531249999999998,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 0.80^4 / 0.80^7 = 0.80^(-3).",
+        "solution": "Y_conv = 0.4096 vs. Y_lin = 0.2097 -> gain ratio = 1.9531.",
+        "lesson_ids": [
+          "organic-chemistry-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-13:convergent-gain-v1",
+            "prompt": "A synthetic target requires N = 9 bond-forming steps at uniform yield y = 0.80. Compare a 9-step linear route (LLS = 9) against a symmetric 4 + 4 + 1 convergent route (LLS = 5) by computing Y_conv,LLS / Y_lin. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 2.4414062499999996,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 0.80^5 / 0.80^9 = 0.80^(-4).",
+              "solution": "Y_conv = 0.3277 vs. Y_lin = 0.1342 -> gain ratio = 2.4414.",
+              "lesson_ids": [
+                "organic-chemistry-2-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-13:min-step-yield",
+      "type": "numeric",
+      "prompt": "To achieve an overall longest-linear-sequence yield of at least 50.0% (0.500) across a 6-step linear sequence, calculate the minimum required uniform fractional yield per step (between 0 and 1). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.8908987181403393,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve y^6 = 0.500 -> y = 0.500^(1/6).",
+        "solution": "y_min = 0.500^(1/6) = 0.8909 (89.1% per step).",
+        "lesson_ids": [
+          "organic-chemistry-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-13:retro-scaling-di",
+      "type": "data_interpretation",
+      "prompt": "Quantify starting-material amplification (moles of initial starting material required per mole of target) at uniform step yield y = 0.78 for an 8-step linear route vs. an LLS = 4 convergent route, and identify dissonant synthon pairing.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "lin_amp",
+          "type": "numeric",
+          "prompt": "Initial starting-material amplification factor 1 / Y_lin for an 8-step linear route at y = 0.78 per step (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "conv_amp",
+          "type": "numeric",
+          "prompt": "Longest-branch starting-material amplification factor 1 / Y_conv,LLS for a convergent LLS = 4 route at y = 0.78 per step (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "polarity_match",
+          "type": "single_choice",
+          "prompt": "Which target motif is dissonant (1,2- or 1,4-difunctional) and directly invites an umpolung acyl-anion synthon (d1)?",
+          "options": [
+            "1,4-Diketone (via Stetter d1 + a3 addition or dithiane + alpha-haloketone)",
+            "1,3-Hydroxyketone (aldol product via natural d2 + a1)",
+            "1,5-Diketone (Michael product via natural d2 + a3)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lin_amp",
+            "type": "numeric",
+            "answer": 7.298660764366715,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "conv_amp",
+            "type": "numeric",
+            "answer": 2.7016033691803676,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "polarity_match",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute 0.78^(-8) and 0.78^(-4); 1,2- and 1,4-motifs are dissonant.",
+        "solution": "Linear amplification = 7.30, convergent LLS amplification = 2.70; 1,4-diketones are dissonant.",
+        "lesson_ids": [
+          "organic-chemistry-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-13:synthon-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate retrosynthetic and umpolung principle.",
+      "options": [
+        "In a 1,3-dithiane umpolung sequence, deprotonating C2 of the thioacetal creates an acyl anion equivalent (d1) rather than a natural carbonyl electrophile (a1).",
+        "Opening an epoxide (a2 synthon) with a ketone enolate (d2 synthon) directly constructs a dissonant 1,4-hydroxyketone relationship.",
+        "Consonant 1,3- and 1,5-difunctional targets match alternating carbonyl donor/acceptor polarities without requiring polarity inversion.",
+        "Retrosynthetic arrows (=>) represent forward reaction conditions applied chronologically."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check d1/a2 umpolung mappings, consonant 1,3/1,5 polarity, and definition of the retrosynthetic arrow.",
+        "solution": "Dithianes provide d1 acyl anions, epoxides provide a2 electrophiles, and 1,3/1,5 patterns are consonant. Retrosynthetic => points backward from target to precursors.",
+        "lesson_ids": [
+          "organic-chemistry-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-13:breslow-umpolung",
+      "type": "single_choice",
+      "prompt": "How does an N-heterocyclic carbene (NHC) catalyst invert aldehyde reactivity in the Stetter 1,4-diketone synthesis?",
+      "options": [
+        "Nucleophilic NHC addition and proton transfer generate the nucleophilic Breslow enaminol intermediate (d1), which attacks a Michael acceptor (a3).",
+        "NHC oxidizes the aldehyde into an acyl chloride.",
+        "NHC acts solely as a Brønsted base to form a beta-enolate.",
+        "NHC coordinates Pd(0) to trigger Suzuki transmetalation."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the polarity of the Breslow intermediate formed from RCHO + NHC.",
+        "solution": "The Breslow intermediate places nucleophilic character at the former aldehyde carbonyl carbon (d1), enabling conjugate addition to enones (a3).",
+        "lesson_ids": [
+          "organic-chemistry-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-13:disconnection-priority",
+      "type": "single_choice",
+      "prompt": "When choosing among candidate C-C disconnections in a complex retrosynthetic tree, which strategic criterion best maximizes convergent efficiency?",
+      "options": [
+        "Disconnecting centrally to split the target into two fragments of roughly equal complexity coupled late via a reliable high-yielding transform.",
+        "Disconnecting one single methyl group at a time from the periphery to maximize LLS length.",
+        "Performing all protecting-group installations at the final step.",
+        "Preferring transforms that require four extra FGI steps over direct C-C coupling."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate how central vs. peripheral disconnections affect LLS and fragment size.",
+        "solution": "Central disconnections into balanced fragments shorten LLS and maximize convergent yield amplification.",
+        "lesson_ids": [
+          "organic-chemistry-2-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-lab:oc02-dbe",
+      "type": "numeric",
+      "prompt": "Using record OC02 in labs/spectroscopy-catalysis-traces.csv, calculate the Double Bond Equivalents (DBE) from its elemental counts (c_atoms, h_atoms, n_atoms, halogen_atoms). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-lab-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Read C=9, H=9, N=0, X=1 from OC02 and apply DBE = C + 1 - H/2 - X/2 + N/2.",
+        "solution": "DBE(OC02) = 9 + 1 - 9/2 - 1/2 = 5.0.",
+        "lesson_ids": [
+          "organic-chemistry-2-lab"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "organic-chemistry-2-lab:oc02-dbe-v1",
+            "prompt": "Using record OC03 in labs/spectroscopy-catalysis-traces.csv, calculate the Double Bond Equivalents (DBE) from its elemental counts. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Read C=10, H=12, N=1, X=1 from OC03 and apply DBE = C + 1 - H/2 - X/2 + N/2.",
+              "solution": "DBE(OC03) = 10 + 1 - 6 - 0.5 + 0.5 = 5.0.",
+              "lesson_ids": [
+                "organic-chemistry-2-lab"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-lab:oc06-ton",
+      "type": "numeric",
+      "prompt": "Using record OC06 in labs/spectroscopy-catalysis-traces.csv, compute the catalyst Turnover Number (TON = isolated_product_mmol / (substrate_mmol * cat_mol_pct / 100)). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-lab-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 220.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute n_cat = 20.0 * 0.0040 = 0.080 mmol, then 17.60 / 0.080.",
+        "solution": "TON(OC06) = 17.60 / 0.080 = 220.0.",
+        "lesson_ids": [
+          "organic-chemistry-2-lab"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-lab:lab-reconcile-di",
+      "type": "data_interpretation",
+      "prompt": "Reconcile catalytic turnover and molar mass closure across records OC03 and OC04 in labs/spectroscopy-catalysis-traces.csv.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-lab-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "oc03_tof",
+          "type": "numeric",
+          "prompt": "Turnover Frequency TOF for OC03 in h^-1 (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "oc04_deficit",
+          "type": "numeric",
+          "prompt": "Unrecovered molar mass-balance deficit for OC04 in mmol (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "oc04_diag",
+          "type": "single_choice",
+          "prompt": "What does the OC04 molar reconciliation establish?",
+          "options": [
+            "1.80 mmol (18.0%) of initial substrate is unaccounted for across isolated product, recovered substrate, and characterized byproduct.",
+            "OC04 achieved 100% closed mass balance with zero losses.",
+            "OC04 must contain one bromine atom because its mass balance does not close."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "oc03_tof",
+            "type": "numeric",
+            "answer": 42.5,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "oc04_deficit",
+            "type": "numeric",
+            "answer": 1.8000000000000007,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "oc04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute TON/reaction_time_h for OC03 and substrate_mmol - (prod + rec + byprod) for OC04.",
+        "solution": "TOF(OC03) = 42.50 h^-1; OC04 unrecovered deficit = 1.80 mmol.",
+        "lesson_ids": [
+          "organic-chemistry-2-lab"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-lab:lab-bounds-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid analytical rule when auditing labs/spectroscopy-catalysis-traces.csv.",
+      "options": [
+        "OC02 (ms_m_plus_2_pct = 97.30%) matches one bromine atom (~1:1 M:M+2), whereas OC03 (32.00%) matches one chlorine atom (~3:1 M:M+2).",
+        "In OC05, the blank ms_m_plus_2_pct cell must be reported as unrecorded rather than imputed as zero halogen.",
+        "Every carbon count estimated via ms_m_plus_1_pct / 1.10 matches c_atoms across OC01 through OC06.",
+        "Treating a blank ms_m_plus_2_pct cell as 0.00% proves OC05 has zero sulfur, chlorine, or bromine."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-lab-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check M+2 halogen signatures, missing-data discipline for OC05, and M+1 ratios.",
+        "solution": "OC02 = Br, OC03 = Cl, OC05 blank = unrecorded (never zero!), and M+1/1.10 matches c_atoms across all six rows.",
+        "lesson_ids": [
+          "organic-chemistry-2-lab"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-lab:oc05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In record OC05 (SynthNitrile-E5), why is substituting ms_m_plus_2_pct = 0 when the CSV cell is blank scientifically invalid?",
+      "options": [
+        "A blank cell indicates an unrecorded measurement channel (evidence_status = ms-m2-channel-unrecorded), whereas 0 asserts an observed absence of M+2 isotopologues.",
+        "Nitrogen-containing compounds always produce M+2 = 100%.",
+        "Blank CSV cells automatically mean the reaction failed.",
+        "Carbon-13 natural abundance causes M+2 to vanish for C11 formulas."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-lab-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish unrecorded data from an observed zero value.",
+        "solution": "Preserving blanks as unrecorded avoids false-negative halogen claims when the M+2 channel was not captured.",
+        "lesson_ids": [
+          "organic-chemistry-2-lab"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-lab:oc04-ir-lactone",
+      "type": "single_choice",
+      "prompt": "Record OC04 (SynthLactone-D4, C7H10O2, DBE = 3.0) exhibits an elevated IR carbonyl stretch at 1775 cm^-1. Which structural feature best explains this elevated wavenumber?",
+      "options": [
+        "Ring strain in a 5-membered gamma-lactone (or strained cyclic ester) increases exocyclic C=O s-character and force constant k.",
+        "Amide resonance lowering the carbonyl bond order.",
+        "Presence of a bromine atom directly bonded to the carbonyl.",
+        "Over-oxidation to a carboxylate salt."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-lab-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall how ring strain shifts C=O IR frequency upward.",
+        "solution": "Strained 5-membered lactones absorb near 1770-1780 cm^-1 due to higher exocyclic C=O s-character.",
+        "lesson_ids": [
+          "organic-chemistry-2-lab"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-project-guide:rehearsal-ylls",
+      "type": "numeric",
+      "prompt": "Using rehearsal candidate R_ALPHA in assignments/retrosynthesis-audit-rehearsal.csv, calculate its Longest Linear Sequence overall yield Y_LLS = (step_yield_frac)^(lls_steps). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.4521217599999999,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 0.82^4.",
+        "solution": "Y_LLS(R_ALPHA) = 0.82^4 = 0.4521.",
+        "lesson_ids": [
+          "organic-chemistry-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-project-guide:rehearsal-ae-rb",
+      "type": "numeric",
+      "prompt": "Using rehearsal candidate R_BETA in assignments/retrosynthesis-audit-rehearsal.csv, calculate its Route Atom Economy (AE = 100 * mw_target_g_mol / mw_total_reactants_g_mol) in %. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 50.0,
+        "unit": "%",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 100 * 220.0 / 440.0.",
+        "solution": "AE(R_BETA) = 50.00 %.",
+        "lesson_ids": [
+          "organic-chemistry-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Complete the five-channel rehearsal reconciliation for R_ALPHA and R_BETA in assignments/retrosynthesis-audit-rehearsal.csv at T = 298.15 K (RT = 2.47896 kJ/mol).",
+      "points": 5,
+      "objective_ids": [
+        "organic-chemistry-2-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_pmi",
+          "type": "numeric",
+          "prompt": "Process Mass Intensity PMI for R_ALPHA (dimensionless, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alpha_ton",
+          "type": "numeric",
+          "prompt": "Catalytic Turnover Number TON for R_ALPHA (dimensionless, bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alpha_s",
+          "type": "numeric",
+          "prompt": "Kinetic selectivity ratio S = exp(ddg_dagger_kj_mol / 2.47896) for R_ALPHA at 298.15 K (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_s",
+          "type": "numeric",
+          "prompt": "Kinetic selectivity ratio S for R_BETA at 298.15 K (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate passes all five rehearsal thresholds (Y_LLS >= 0.40, AE >= 60%, PMI <= 15, TON >= 150, S >= 30)?",
+          "options": [
+            "R_ALPHA passes all five criteria, whereas R_BETA fails all five.",
+            "Both R_ALPHA and R_BETA pass all five criteria.",
+            "R_BETA passes all five criteria, whereas R_ALPHA fails PMI."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_pmi",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alpha_ton",
+            "type": "numeric",
+            "answer": 180.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alpha_s",
+            "type": "numeric",
+            "answer": 40.90447043999329,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_s",
+            "type": "numeric",
+            "answer": 16.840203235167504,
+            "unit": "",
+            "tolerance": 0.4,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate PMI = total_input_mass / target_mass, TON = cat_step_yield / cat_mol_frac, and S = exp(ddg / 2.47896).",
+        "solution": "R_ALPHA: PMI=12.0, TON=180, S=40.90 (all pass); R_BETA: S=16.84, PMI=24.0, TON=90, Y_LLS=0.2252 (all fail).",
+        "lesson_ids": [
+          "organic-chemistry-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every valid idealization or boundary in the five-equation retrosynthetic screening model.",
+      "options": [
+        "Y_LLS = y_step^L assumes uniform independent step yields without bottleneck coupling between fragments.",
+        "Atom Economy ignores solvent and workup mass, which can dominate PMI even for high-AE routes.",
+        "Selectivity S = exp(Delta Delta G_dagger / RT) assumes kinetic irreversible control without product epimerization.",
+        "Passing all five algebraic screening thresholds proves that a route has been experimentally validated in the laboratory."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify simplifying model assumptions and reject claims of experimental validation.",
+        "solution": "Uniform step yields, solvent-free AE, and irreversible Eyring selectivity are idealizations; algebraic screening is not wet-lab validation.",
+        "lesson_ids": [
+          "organic-chemistry-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-project-guide:rehearsal-beta-ton",
+      "type": "single_choice",
+      "prompt": "For R_BETA, why does reducing catalyst loading from x_cat = 0.008 to 0.004 at fixed catalytic step yield (0.72) bring TON above the 150 threshold?",
+      "options": [
+        "TON = Y_cat_step / x_cat doubles from 90 to 180 when catalyst mole fraction is halved at constant conversion.",
+        "Halving x_cat automatically doubles Atom Economy.",
+        "TON depends on lls_steps rather than catalyst loading.",
+        "Halving x_cat increases PMI."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect TON = Y_cat_step / x_cat.",
+        "solution": "Because TON is inversely proportional to x_cat, halving catalyst loading at fixed yield doubles TON from 90 to 180.",
+        "lesson_ids": [
+          "organic-chemistry-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-project-guide:rehearsal-scope-boundary",
+      "type": "single_choice",
+      "prompt": "What is the proper interpretation of identifying passing candidates (P_A and P_D) in assessment-specs/retrosynthesis-audit-candidates.csv?",
+      "options": [
+        "It demonstrates algebraic compliance with five synthetic planning inequalities, without establishing wet-lab reproducibility, safety, or clinical/commercial viability.",
+        "It certifies GMP commercial readiness and regulatory approval.",
+        "It proves the catalyst never deactivates during scale-up.",
+        "It replaces spectroscopic characterization of all intermediates."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Separate mathematical screening from experimental, regulatory, and clinical claims.",
+        "solution": "Algebraic route screening filters mathematical candidates under declared assumptions and makes zero laboratory, regulatory, or clinical claims.",
+        "lesson_ids": [
+          "organic-chemistry-2-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-15:coupled-lls-yield",
+      "type": "numeric",
+      "prompt": "In synthetic sequence SynthAudit-15, a Diels-Alder step (90.0% yield) is followed by three sequential post-cycloaddition steps each proceeding at 85.0% yield. Calculate the overall 4-step fractional yield (between 0 and 1). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5527124999999999,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply 0.90 * (0.85^3).",
+        "solution": "Y_overall = 0.90 * 0.614125 = 0.5527.",
+        "lesson_ids": [
+          "organic-chemistry-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-15:hammett-oa-gain",
+      "type": "numeric",
+      "prompt": "In a Pd(0) oxidative-addition step obeying Hammett LFER with rho = +1.85, switching from Ph-Br (sigma = 0) to p-CF3-C6H4-Br (sigma_p = +0.54) changes the oxidative-addition rate by what factor k(p-CF3) / k(H)? Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9.977000638225535,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 10^(1.85 * 0.54).",
+        "solution": "k(p-CF3)/k(H) = 10^0.999 = 9.977.",
+        "lesson_ids": [
+          "organic-chemistry-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-15:cumulative-audit-di",
+      "type": "data_interpretation",
+      "prompt": "Audit synthetic target SynthAudit-15 (C13H13F3O2) formed via a Diels-Alder step (Delta Delta G_dagger = 7.20 kJ/mol at 298.15 K, RT = 2.47896 kJ/mol) and cross-coupling.",
+      "points": 3,
+      "objective_ids": [
+        "organic-chemistry-2-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "endo_ratio",
+          "type": "numeric",
+          "prompt": "Diels-Alder kinetic [endo]/[exo] ratio at 298.15 K for Delta Delta G_dagger = 7.20 kJ/mol (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dbe_f3",
+          "type": "numeric",
+          "prompt": "DBE for target formula C13H13F3O2 (bare number).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ms_f_trap",
+          "type": "single_choice",
+          "prompt": "What MS M+2 signature does C13H13F3O2 produce from its three fluorine atoms?",
+          "options": [
+            "No halogen M+2 enhancement (~0.4-0.6% background only), because 19F is 100% monoisotopic.",
+            "A 27:27:9:1 M:M+2:M+4:M+6 halogen cluster.",
+            "A 1:1 M:M+2 doublet identical to bromine."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "endo_ratio",
+            "type": "numeric",
+            "answer": 18.25516755840796,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dbe_f3",
+            "type": "numeric",
+            "answer": 6.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ms_f_trap",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute exp(7.20 / 2.47896), DBE = 13 + 1 - 13/2 - 3/2, and recall 19F is monoisotopic.",
+        "solution": "[endo]/[exo] = 18.26; DBE = 6.0; 19F has no M+2 isotope.",
+        "lesson_ids": [
+          "organic-chemistry-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-15:ambiguity-breakers-select",
+      "type": "multiple_select",
+      "prompt": "Select every orthogonal experiment or correlation that genuinely breaks structural ambiguity between constitutional or stereoisomeric organic candidates sharing identical DBE and carbonyl IR frequency.",
+      "options": [
+        "2D HMBC (2J/3J_CH) to distinguish Ar-C(=O)-O-CH3 from Ar-O-C(=O)-CH3 across the ester linkage.",
+        "NOESY dipolar cross-peaks and Karplus 3J_HH dihedral couplings to assign endo vs. exo Diels-Alder stereoisomers.",
+        "13C or 2H isotopic labeling to trace atom connectivity across degenerate [3,3]-sigmatropic rearrangements.",
+        "Comparing unit-mass M+1 intensity alone to distinguish two structural isomers with the same molecular formula."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "M+1 intensity scales with carbon count n_C, which is identical for all constitutional/stereoisomers of a fixed formula.",
+        "solution": "HMBC, NOESY/Karplus, and isotopic labeling break connectivity/stereochemical degeneracies; identical-formula isomers have identical M+1.",
+        "lesson_ids": [
+          "organic-chemistry-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-15:ester-hmbc-struct",
+      "type": "structured",
+      "prompt": "Two regioisomeric esters share formula C9H10O2 (DBE = 5.0) and IR stretch ~1735 cm^-1: Candidate I (methyl benzoate analog, Ar-C(=O)-OCH3) vs. Candidate II (phenyl acetate analog, Ar-O-C(=O)CH3). Distinguish them via HMBC and 1H chemical shift.",
+      "points": 2,
+      "objective_ids": [
+        "organic-chemistry-2-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "h_shift",
+          "type": "single_choice",
+          "prompt": "Which isomer shows a 3H singlet near 3.9 ppm (deshielded by ester oxygen) rather than ~2.3 ppm?",
+          "options": [
+            "Candidate I (Ar-C(=O)-OCH3)",
+            "Candidate II (Ar-O-C(=O)CH3)",
+            "Both isomers show identical 3H shifts at 1.2 ppm"
+          ],
+          "points": 1
+        },
+        {
+          "id": "hmbc",
+          "type": "single_choice",
+          "prompt": "In Candidate I, which protons exhibit a 3J_CH HMBC cross-peak to the ester carbonyl carbon (~167 ppm)?",
+          "options": [
+            "Both the -OCH3 methyl singlet and the ortho-aryl protons",
+            "Only the meta-aryl protons",
+            "Neither -OCH3 nor aryl protons"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "h_shift",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "hmbc",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "h_shift",
+            "criterion": "Assigns -OCH3 (~3.9 ppm) vs. -C(=O)CH3 (~2.3 ppm) correctly",
+            "points": 1,
+            "evidence": [
+              "OCH3 3.9 ppm"
+            ]
+          },
+          {
+            "id": "hmbc",
+            "criterion": "Traces 3J_CH correlations from both OCH3 and ortho-ArH to C=O",
+            "points": 1,
+            "evidence": [
+              "HMBC 3J_CH"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check proton deshielding on O-CH3 vs. C(=O)-CH3 and count bonds (3J) to the carbonyl carbon.",
+        "solution": "Candidate I has OCH3 (~3.9 ppm) and 3J_CH HMBC cross-peaks from both OCH3 and ortho-aryl protons to the C=O carbon.",
+        "lesson_ids": [
+          "organic-chemistry-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-15:scope-boundary-final",
+      "type": "single_choice",
+      "prompt": "Which boundary statement accurately frames every quantitative model in this course package?",
+      "options": [
+        "All calculations evaluate synthetic kinetic, thermodynamic, spectroscopic, and mass-balance models and exclude human dosing, clinical translation, regulatory approval, commercialization, and wet-lab procedures.",
+        "Positive Hammett rho and high TON certify a synthetic compound for clinical trials.",
+        "Computed PMI <= 18.0 guarantees regulatory approval and commercial profitability.",
+        "Virtual lab CSV checks replace physical NMR and elemental microanalysis."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify the explicit R4 scope exclusions of this package.",
+        "solution": "The course models physical-organic, synthetic, and analytical theory exclusively; clinical, dosing, regulatory, commercial, and wet-lab procedures are out of scope.",
+        "lesson_ids": [
+          "organic-chemistry-2-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

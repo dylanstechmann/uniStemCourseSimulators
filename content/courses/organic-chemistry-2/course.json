@@ -1,0 +1,1621 @@
+{
+  "schema_version": "1.0",
+  "id": "organic-chemistry-2",
+  "title": "Organic Chemistry II: Synthesis, Catalysis & Spectroscopic Analysis",
+  "description": "Quantitative second-semester organic chemistry covering conjugated Hückel MOs, Woodward-Hoffmann pericyclic rules, FMO Diels-Alder/sigmatropic shifts, Frost circles, Hammett rho-sigma LFERs, coupled DBE/IR/MS/NMR elucidation, chemoselective redox and carbonyl/enolate condensations, 16/18e cross-coupling catalysis, heterocycles, protecting-group orthogonality, atom-economy/PMI accounting, and retrosynthetic disconnection logic across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Chemistry",
+  "level": "Year 2",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Organic Chemistry II course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, 1 synthetic CSV spectroscopy/catalysis virtual lab, 1 optional integrative retrosynthetic audit project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "organic-chemistry"
+    ],
+    "recommended_course_ids": [],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Resonance, acid-base equilibria, stereochemistry, substitution/elimination mechanisms, and introductory carbonyl reactivity from Organic Chemistry I"
+    ],
+    "statement": "Recommended sequence: Organic Chemistry I for Life Sciences. These project-planned dependencies do not establish any university admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "organic-chemistry-2-outcome-1",
+      "description": "Quantify pi-conjugation, Hückel molecular-orbital energy levels, Woodward-Hoffmann orbital symmetry selection rules, FMO HOMO-LUMO gaps, and Frost-circle/Hammett rho-sigma linear free-energy relationships.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "organic-chemistry-2-outcome-2",
+      "description": "Deconvolve molecular formulas, degrees of unsaturation (DBE), Hooke's-law IR stretching shifts, mass-spectrometric M+1/M+2 isotopic envelopes, and 1H/13C/2D NMR coupling trees into bounded structural hypotheses.",
+      "bloom": "apply"
+    },
+    {
+      "id": "organic-chemistry-2-outcome-3",
+      "description": "Evaluate chemoselective redox states, carbonyl/imine/acetal equilibria, Wittig/HWE stereocontrol, tetrahedral-intermediate leaving-group pKa partitioning, and kinetic vs. thermodynamic enolate condensations.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "organic-chemistry-2-outcome-4",
+      "description": "Apply 16/18-electron Tolman valence counting, organometallic cross-coupling turnover metrics, and heterocyclic pKaH and EAS/NAS selectivity models.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "organic-chemistry-2-outcome-5",
+      "description": "Reconcile synthetic multi-spectrum and catalytic-yield mass-balance CSV records while preserving unrecorded channels and flagging stoichiometric inconsistencies.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "organic-chemistry-2-outcome-6",
+      "description": "Formulate orthogonal protecting-group sequences, retrosynthetic synthon/umpolung disconnections, convergent vs. linear yield/atom-economy/PMI audits, and structural-ambiguity discrimination boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "organic-chemistry-2-1-objective-1",
+      "description": "Compute open-chain Hückel MO eigenvalues, node counts, and HOMO-LUMO energy gaps for conjugated polyenes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-1-objective-2",
+      "description": "Convert UV-Vis lambda_max shifts to molar transition energies and evaluate Hückel delocalization stabilization.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-1-objective-3",
+      "description": "Calculate kinetic vs. thermodynamic 1,2- and 1,4-addition product ratios from activation and standard free-energy differences.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-2-objective-1",
+      "description": "Apply Woodward-Hoffmann and Zimmerman rules to predict thermal and photochemical conrotatory/disrotatory modes for 4n and 4n+2 systems.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-2-objective-2",
+      "description": "Quantify allowed vs. forbidden barrier rate ratios and photochemical vertical excitation wavelength thresholds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-2-objective-3",
+      "description": "Predict inward vs. outward torquoselectivity and stereospecific diene/cyclobutene isomer mappings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-3-objective-1",
+      "description": "Compare normal- and inverse-electron-demand Diels-Alder HOMO-LUMO energy gaps using Klopman-Salem FMO perturbation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-3-objective-2",
+      "description": "Predict Diels-Alder ortho/para regioselectivity and compute kinetic endo:exo diastereomer ratios from Delta Delta G_dagger.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-3-objective-3",
+      "description": "Analyze chair transition-state stereocontrol and thermodynamic driving forces in Cope, oxy-Cope, and Claisen [3,3] shifts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-4-objective-1",
+      "description": "Construct Frost-circle MO energy levels E_k = alpha + 2 beta cos(2 pi k / n) and compute cyclic pi-delocalization energies.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-4-objective-2",
+      "description": "Predict EAS directing patterns and substituent electronics from Wheland sigma-complex resonance and sigma / sigma+ constants.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-4-objective-3",
+      "description": "Calculate Hammett rate/equilibrium ratios and extract reaction constant rho from log10(k_X / k_H) = rho sigma.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-1"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-5-objective-1",
+      "description": "Calculate Double Bond Equivalents (DBE) from heteroatom-bearing molecular formulas and apply the MS nitrogen rule.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-2"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-5-objective-2",
+      "description": "Predict Hooke's-law isotopic IR wavenumber shifts and interpret first-order multiplet trees and carbonyl strain shifts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-2"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-5-objective-3",
+      "description": "Deconvolve MS M+1/M+2 isotopic patterns, Karplus 3J_HH dihedral couplings, and HSQC/HMBC 2D NMR correlations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-2"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-6-objective-1",
+      "description": "Assign formal carbon oxidation states Ox(C) and balance stoichiometric oxidant/reductant electron equivalents.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-6-objective-2",
+      "description": "Distinguish anhydrous aldehyde-selective oxidants (Swern, DMP) from aqueous Cr(VI) and calculate LiAlH4 hydride demand.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-6-objective-3",
+      "description": "Predict and quantify acid-catalyzed vs. base-promoted epoxide ring-opening regioselectivity and stereochemical inversion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-7-objective-1",
+      "description": "Calculate carbonyl hydration equilibrium constants and hydrate fractions from Delta G_deg_hyd and substituent electronics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-7-objective-2",
+      "description": "Explain the bell-shaped pH-rate profile of imine condensation and compute crossover pH optima.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-7-objective-3",
+      "description": "Solve cyclic acetal equilibrium conversions and predict (E)/(Z) olefination selectivity in Wittig and HWE reactions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-8-objective-1",
+      "description": "Calculate tetrahedral-intermediate collapse partitioning ratios from leaving-group pK_a ladders and Bronsted beta_lg.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-8-objective-2",
+      "description": "Rank acyl derivatives by leaving-group basicity and ground-state n_Y -> pi*_CO resonance stabilization.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-8-objective-3",
+      "description": "Solve Fischer esterification mass-action quadratics and contrast reversible esterification with irreversible saponification.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-9-objective-1",
+      "description": "Compute carbonyl deprotonation equilibria K_deprot and contrast kinetic (LDA) vs. thermodynamic (RO-) enolate selectivity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-9-objective-2",
+      "description": "Predict syn/anti aldol diastereoselectivity from (Z)/(E) enolates using Zimmerman-Traxler chair models and calculate de.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-9-objective-3",
+      "description": "Quantify Claisen beta-ketoester deprotonation driving forces and trace Robinson annulation (Michael + aldol) ring closure.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-3"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-10-objective-1",
+      "description": "Determine formal metal oxidation states and 16e/18e Tolman valence electron counts using ionic ligand counting.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-4"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-10-objective-2",
+      "description": "Track Delta N_e, Delta Ox, and stereoelectronic rules across oxidative addition, transmetalation, insertion, beta-H elimination, and reductive elimination.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-4"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-10-objective-3",
+      "description": "Compute catalytic Turnover Number (TON) and Turnover Frequency (TOF) across Suzuki-Miyaura, Heck, and Buchwald-Hartwig cycles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-4"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-11-objective-1",
+      "description": "Compute buffered Henderson-Hasselbalch protonation fractions and explain pK_aH trends across aliphatic, aryl, and heterocyclic amines.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-4"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-11-objective-2",
+      "description": "Distinguish Sandmeyer Cu(I) dediazoniative substitution from electrophilic azo coupling in aryldiazonium salts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-4"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-11-objective-3",
+      "description": "Predict EAS and NAS regioselectivity in pi-excessive (pyrrole, indole) vs. pi-deficient (pyridine) heterocycles.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-4"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-12-objective-1",
+      "description": "Design orthogonal protecting-group trios using distinct acid, base, fluoride, and hydrogenolysis triggers.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-12-objective-2",
+      "description": "Calculate stoichiometric Atom Economy (AE) and contrast cycloadditions against Wittig-type byproduct-losing reactions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-12-objective-3",
+      "description": "Compute multistep yield compounding, Reaction Mass Efficiency (RME), Process Mass Intensity (PMI), and E-factor.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-13-objective-1",
+      "description": "Translate target bonds into retrosynthetic disconnections, synthons, and synthetic equivalents using alternating donor/acceptor polarity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-13-objective-2",
+      "description": "Resolve dissonant 1,2- and 1,4-difunctional disconnections using 1,3-dithiane, NHC Breslow, or epoxide umpolung equivalents.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-13-objective-3",
+      "description": "Quantify longest-linear-sequence yield advantages of convergent trees over linear routes and compute required step-yield floors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-lab-objective-1",
+      "description": "Compute DBE and reconcile MS M+1/M+2 isotopic envelopes and IR carbonyl stretching wavenumbers across synthetic records.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-5"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-lab-objective-2",
+      "description": "Preserve blank unrecorded MS channels (OC05) explicitly without silent zero-imputation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-5"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-lab-objective-3",
+      "description": "Audit catalytic molar mass balances, flag unclosed deficits (OC04), and compute TON and TOF.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-5"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-project-guide-objective-1",
+      "description": "Compute longest-linear-sequence yields (Y_LLS) and stoichiometric atom economies (AE) across rehearsal and candidate routes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-project-guide-objective-2",
+      "description": "Evaluate process mass intensity (PMI), catalytic TON, and kinetic selectivity margins (S) jointly against five screening thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-project-guide-objective-3",
+      "description": "Identify binding failure criteria, idealizing model assumptions, and non-operational/non-clinical boundaries.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-15-objective-1",
+      "description": "Couple Hammett substituent effects, FMO cycloaddition selectivity, and multistep yield compounding across integrated synthetic sequences.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-15-objective-2",
+      "description": "Design orthogonal 2D NMR (HMBC, NOESY), Karplus dihedral, and MS/isotopic checks to resolve isomeric structural degeneracies.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-15-objective-3",
+      "description": "Enforce strict R4 scientific boundaries excluding human dosing, clinical translation, regulatory approval, commercialization, and wet-lab procedures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "organic-chemistry-2-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Conjugated dienes, Huckel molecular orbitals & kinetic vs. thermodynamic control",
+        "lesson_ids": [
+          "organic-chemistry-2-1"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Pericyclic reactions I: electrocyclic ring opening/closing & Woodward-Hoffmann rules",
+        "lesson_ids": [
+          "organic-chemistry-2-2"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Pericyclic reactions II: Diels-Alder FMO gaps, endo selectivity & sigmatropic shifts",
+        "lesson_ids": [
+          "organic-chemistry-2-3"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Aromaticity, Frost circles, EAS directing effects & Hammett linear free-energy relationships",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Coupled spectroscopic elucidation: DBE, IR, mass spectrometry & 1D/2D NMR trees",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Alcohols, ethers, epoxides & chemoselective redox bookkeeping",
+        "lesson_ids": [
+          "organic-chemistry-2-6"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Aldehydes, ketones, acetals, imines & Wittig / HWE stereocontrol",
+        "lesson_ids": [
+          "organic-chemistry-2-7"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Carboxylic acid derivatives, leaving-group pKa ladders & transacylation equilibria",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Enolate equilibria, aldol / Claisen condensations & Robinson annulation",
+        "lesson_ids": [
+          "organic-chemistry-2-9"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Organometallics & transition-metal cross-coupling catalysis",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Amines, diazonium chemistry & heterocyclic reactivity",
+        "lesson_ids": [
+          "organic-chemistry-2-11"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Protecting-group orthogonality, green synthesis metrics & retrosynthetic disconnection logic",
+        "lesson_ids": [
+          "organic-chemistry-2-12",
+          "organic-chemistry-2-13"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-12-practice",
+          "organic-chemistry-2-13-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Virtual lab (spectroscopy & catalysis) & integrative retrosynthetic audit project guide",
+        "lesson_ids": [
+          "organic-chemistry-2-lab",
+          "organic-chemistry-2-project-guide"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-lab-assessment",
+          "organic-chemistry-2-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative synthesis, structural-ambiguity audit & project self-checks",
+        "lesson_ids": [
+          "organic-chemistry-2-15"
+        ],
+        "assessment_ids": [
+          "organic-chemistry-2-15-practice",
+          "organic-chemistry-2-integrative-project",
+          "organic-chemistry-2-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured; proposed 14-week partial scope awaiting learner timing and subject-matter review."
+  },
+  "modules": [
+    {
+      "id": "organic-chemistry-2-module-1",
+      "title": "Conjugated Dienes, Hückel Molecular Orbitals & Kinetic vs. Thermodynamic Control",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-openstax-dienes-mo"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-1",
+          "title": "Conjugated Dienes, Hückel Molecular Orbitals & Kinetic vs. Thermodynamic Control",
+          "reading": "modules/01-conjugated-dienes-huckel-mo-control.md",
+          "objectives": [
+            "organic-chemistry-2-1-objective-1",
+            "organic-chemistry-2-1-objective-2",
+            "organic-chemistry-2-1-objective-3"
+          ],
+          "worked_example": "For synthetic linear triene SynthTriene-1 (n = 6), the Hückel HOMO-LUMO gap is 2×(cos(3×pi/7) - cos(4×pi/7)) = 0.8901 |beta|. At lambda_max = 265.8 nm, molar transition energy is 119627 / 265.8 = 450.0 kJ/mol. Under kinetic control at 298.15 K with Delta Delta G_dagger = 4.20 kJ/mol, [P_1,2]/[P_1,4] = exp(4.20 / 2.47896) = 5.443.",
+          "question_ids": [
+            "organic-chemistry-2-1:huckel-gap",
+            "organic-chemistry-2-1:kinetic-ratio",
+            "organic-chemistry-2-1:uv-huckel-di",
+            "organic-chemistry-2-1:mo-node-select",
+            "organic-chemistry-2-1:bond-alternation-limit",
+            "organic-chemistry-2-1:allylic-capture-site"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-1-card-1",
+            "organic-chemistry-2-1-card-2",
+            "organic-chemistry-2-1-card-3",
+            "organic-chemistry-2-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-2",
+      "title": "Pericyclic Reactions I: Electrocyclic Ring Opening/Closing & Woodward–Hoffmann Rules",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-calendar",
+        "orgchem2-mit-ocw-5-43-spring-2007-syllabus",
+        "orgchem2-openstax-pericyclic-mo"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-2",
+          "title": "Pericyclic Reactions I: Electrocyclic Ring Opening/Closing & Woodward–Hoffmann Rules",
+          "reading": "modules/02-pericyclic-electrocyclic-woodward-hoffmann.md",
+          "objectives": [
+            "organic-chemistry-2-2-objective-1",
+            "organic-chemistry-2-2-objective-2",
+            "organic-chemistry-2-2-objective-3"
+          ],
+          "worked_example": "For synthetic 4-electron cyclobutene SynthCB-2 at 360.0 K (RT = 2.9932 kJ/mol), thermal ring opening is conrotatory. With a symmetry-forbidden penalty of 58.0 kJ/mol, k_con / k_dis = exp(58.0 / 2.9932) = 2.60 × 10^8. If outward torquoselectivity is favored by 12.5 kJ/mol, [E]/[Z] = 65.10 (98.5% outward).",
+          "question_ids": [
+            "organic-chemistry-2-2:eyring-symmetry-ratio",
+            "organic-chemistry-2-2:photochem-lambda",
+            "organic-chemistry-2-2:torquoselectivity-di",
+            "organic-chemistry-2-2:wh-selection-select",
+            "organic-chemistry-2-2:cis-34-dimethyl-photo",
+            "organic-chemistry-2-2:ring-strain-direction"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-2-card-1",
+            "organic-chemistry-2-2-card-2",
+            "organic-chemistry-2-2-card-3",
+            "organic-chemistry-2-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-3",
+      "title": "Pericyclic Reactions II: Diels–Alder FMO Gaps, Endo Selectivity & Sigmatropic Shifts",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-mit-ocw-5-43-spring-2007-syllabus",
+        "orgchem2-openstax-diels-alder"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-3",
+          "title": "Pericyclic Reactions II: Diels–Alder FMO Gaps, Endo Selectivity & Sigmatropic Shifts",
+          "reading": "modules/03-pericyclic-diels-alder-sigmatropic.md",
+          "objectives": [
+            "organic-chemistry-2-3-objective-1",
+            "organic-chemistry-2-3-objective-2",
+            "organic-chemistry-2-3-objective-3"
+          ],
+          "worked_example": "For synthetic pair SynthDA-3 at 298.15 K, diene HOMO (-560 kJ/mol) to dienophile LUMO (-195 kJ/mol) gives normal-demand gap 365.0 kJ/mol versus inverse gap 550.0 kJ/mol. Secondary orbital overlap stabilizing endo by 6.20 kJ/mol yields kinetic ratio [endo]/[exo] = exp(6.20 / 2.47896) = 12.20 (92.4% endo).",
+          "question_ids": [
+            "organic-chemistry-2-3:endo-exo-ratio",
+            "organic-chemistry-2-3:fmo-gap-diff",
+            "organic-chemistry-2-3:iedda-fmo-di",
+            "organic-chemistry-2-3:da-sigmatropic-select",
+            "organic-chemistry-2-3:oxy-cope-driver",
+            "organic-chemistry-2-3:s-cis-requirement"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-3-card-1",
+            "organic-chemistry-2-3-card-2",
+            "organic-chemistry-2-3-card-3",
+            "organic-chemistry-2-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-4",
+      "title": "Aromaticity, Frost Circles, EAS Directing Effects & Hammett Linear Free-Energy Relationships",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-mit-ocw-5-43-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-4",
+          "title": "Aromaticity, Frost Circles, EAS Directing Effects & Hammett Linear Free-Energy Relationships",
+          "reading": "modules/04-aromaticity-frost-hammett-lfer.md",
+          "objectives": [
+            "organic-chemistry-2-4-objective-1",
+            "organic-chemistry-2-4-objective-2",
+            "organic-chemistry-2-4-objective-3"
+          ],
+          "worked_example": "For cyclopentadienyl anion (n = 5, 6 pi), Frost-circle levels give E_pi = 6 alpha + 6.4721 beta (DE = 2.4721 |beta|). In an ester hydrolysis series with rho = +2.40, p-NO2 (sigma_p = +0.78) accelerates the rate by 10^(2.40 × 0.78) = 74.47-fold relative to unsubstituted H.",
+          "question_ids": [
+            "organic-chemistry-2-4:hammett-rate-ratio",
+            "organic-chemistry-2-4:frost-cp-anion",
+            "organic-chemistry-2-4:hammett-extract-di",
+            "organic-chemistry-2-4:eas-frost-select",
+            "organic-chemistry-2-4:nonlinear-hammett",
+            "organic-chemistry-2-4:sigma-plus-reason"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-4-card-1",
+            "organic-chemistry-2-4-card-2",
+            "organic-chemistry-2-4-card-3",
+            "organic-chemistry-2-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-5",
+      "title": "Coupled Spectroscopic Elucidation: DBE, IR, Mass Spectrometry & 1D/2D NMR Trees",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-openstax-spectroscopy-nmr"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-5",
+          "title": "Coupled Spectroscopic Elucidation: DBE, IR, Mass Spectrometry & 1D/2D NMR Trees",
+          "reading": "modules/05-coupled-spectroscopic-elucidation.md",
+          "objectives": [
+            "organic-chemistry-2-5-objective-1",
+            "organic-chemistry-2-5-objective-2",
+            "organic-chemistry-2-5-objective-3"
+          ],
+          "worked_example": "For SynthSpec-5 (C9H10BrNO), DBE = 9 + 1 - 10/2 - 1/2 + 1/2 = 5.0, M+1 = 9.90% (~9 carbons), and 1:1 M:M+2 confirms 1 Br. Deuterating an amide N-H stretch at 3320 cm^-1 shifts nu_ND to 3320 × sqrt(0.94015 / 1.76084) = 2426 cm^-1.",
+          "question_ids": [
+            "organic-chemistry-2-5:dbe-calc",
+            "organic-chemistry-2-5:ir-isotope-shift",
+            "organic-chemistry-2-5:ms-nmr-di",
+            "organic-chemistry-2-5:2d-nmr-select",
+            "organic-chemistry-2-5:multiplet-tree-struct",
+            "organic-chemistry-2-5:carbonyl-ir-order"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-5-card-1",
+            "organic-chemistry-2-5-card-2",
+            "organic-chemistry-2-5-card-3",
+            "organic-chemistry-2-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-6",
+      "title": "Alcohols, Ethers, Epoxides & Chemoselective Redox Bookkeeping",
+      "source_ids": [
+        "orgchem2-uci-chem51b",
+        "orgchem2-openstax-alcohols"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-6",
+          "title": "Alcohols, Ethers, Epoxides & Chemoselective Redox Bookkeeping",
+          "reading": "modules/06-alcohols-ethers-epoxides-redox.md",
+          "objectives": [
+            "organic-chemistry-2-6-objective-1",
+            "organic-chemistry-2-6-objective-2",
+            "organic-chemistry-2-6-objective-3"
+          ],
+          "worked_example": "For 20.0 mmol of SynthRedox-6 (one ketone, one methyl ester, one phenolic -OH), LiAlH4 requires 1 (-OH deprotonation) + 1 (ketone) + 2 (ester) = 4 equiv H^- per substrate (80.0 mmol H^- / 4 = 20.0 mmol LiAlH4). Acid-catalyzed epoxide Delta Delta G_dagger = 8.40 kJ/mol at 298.15 K gives 96.7% major regioisomer.",
+          "question_ids": [
+            "organic-chemistry-2-6:hydride-demand",
+            "organic-chemistry-2-6:epoxide-regio-frac",
+            "organic-chemistry-2-6:redox-bookkeeping-di",
+            "organic-chemistry-2-6:chemoselective-redox-select",
+            "organic-chemistry-2-6:dibal-ester-stop",
+            "organic-chemistry-2-6:ox-state-ketone"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-6-card-1",
+            "organic-chemistry-2-6-card-2",
+            "organic-chemistry-2-6-card-3",
+            "organic-chemistry-2-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-7",
+      "title": "Aldehydes, Ketones, Acetals, Imines & Wittig / HWE Stereocontrol",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-uci-chem51b",
+        "orgchem2-openstax-carbonyls"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-7",
+          "title": "Aldehydes, Ketones, Acetals, Imines & Wittig / HWE Stereocontrol",
+          "reading": "modules/07-aldehydes-ketones-acetals-wittig-hwe.md",
+          "objectives": [
+            "organic-chemistry-2-7-objective-1",
+            "organic-chemistry-2-7-objective-2",
+            "organic-chemistry-2-7-objective-3"
+          ],
+          "worked_example": "For fluorinated aldehyde SynthAld-7 with Delta G_deg_hyd = -6.80 kJ/mol at 298.15 K, K'_hyd = exp(6.80 / 2.47896) = 15.54 and f_hyd = 0.9395. Separately, an HWE transition state favoring (E) by 7.80 kJ/mol yields [E]/[Z] = 23.25 (95.9% E).",
+          "question_ids": [
+            "organic-chemistry-2-7:hydrate-fraction",
+            "organic-chemistry-2-7:imine-opt-ph",
+            "organic-chemistry-2-7:acetal-hwe-di",
+            "organic-chemistry-2-7:carbonyl-select",
+            "organic-chemistry-2-7:fluorinated-hydrate",
+            "organic-chemistry-2-7:enamine-vs-imine"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-7-card-1",
+            "organic-chemistry-2-7-card-2",
+            "organic-chemistry-2-7-card-3",
+            "organic-chemistry-2-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-8",
+      "title": "Carboxylic Acid Derivatives, Leaving-Group pKa Ladders & Transacylation Equilibria",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-uci-chem51c",
+        "orgchem2-openstax-carboxylic-derivatives"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-8",
+          "title": "Carboxylic Acid Derivatives, Leaving-Group pKa Ladders & Transacylation Equilibria",
+          "reading": "modules/08-carboxylic-acid-derivatives-transacylation.md",
+          "objectives": [
+            "organic-chemistry-2-8-objective-1",
+            "organic-chemistry-2-8-objective-2",
+            "organic-chemistry-2-8-objective-3"
+          ],
+          "worked_example": "For SynthAcyl-8 at 298.15 K, phenoxide (pK_a 10.0) adding to an ethyl ester (EtOH pK_a 16.0) with beta_lg = 0.50 collapses backward by k_fwd/k_rev = 10^(-3.00) = 1.00 × 10⁻³. In Fischer esterification (C_A = 1.00 M, C_B = 3.00 M, K_eq = 4.00), solving 3x^2 - 16x + 12 = 0 gives [Ester]_eq = 0.9028 M.",
+          "question_ids": [
+            "organic-chemistry-2-8:fischer-conv",
+            "organic-chemistry-2-8:tetrahedral-partition",
+            "organic-chemistry-2-8:acyl-ladder-di",
+            "organic-chemistry-2-8:acyl-transfer-select",
+            "organic-chemistry-2-8:saponification-irreversible",
+            "organic-chemistry-2-8:direct-acid-amine"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-8-card-1",
+            "organic-chemistry-2-8-card-2",
+            "organic-chemistry-2-8-card-3",
+            "organic-chemistry-2-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-9",
+      "title": "Enolate Equilibria, Aldol / Claisen Condensations & Robinson Annulation",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-calendar",
+        "orgchem2-uci-chem51b",
+        "orgchem2-openstax-enolates"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-9",
+          "title": "Enolate Equilibria, Aldol / Claisen Condensations & Robinson Annulation",
+          "reading": "modules/09-enolates-aldol-claisen-robinson.md",
+          "objectives": [
+            "organic-chemistry-2-9-objective-1",
+            "organic-chemistry-2-9-objective-2",
+            "organic-chemistry-2-9-objective-3"
+          ],
+          "worked_example": "Treating a synthetic ketone (pK_a = 19.5) with ethoxide (pK_a = 16.0) gives K_deprot = 10^(-3.5) = 3.162 × 10⁻⁴ (thermodynamic equilibration), whereas LDA (pK_a = 36.0) gives quantitative kinetic deprotonation. At 195 K, a (Z)-boron enolate with Delta Delta G_dagger = 5.40 kJ/mol gives [syn]/[anti] = 27.96 (93.1% de).",
+          "question_ids": [
+            "organic-chemistry-2-9:enolate-kdep",
+            "organic-chemistry-2-9:zimmerman-de",
+            "organic-chemistry-2-9:claisen-robinson-di",
+            "organic-chemistry-2-9:enolate-control-select",
+            "organic-chemistry-2-9:dieckmann-ring",
+            "organic-chemistry-2-9:boron-vs-li-zt"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-9-card-1",
+            "organic-chemistry-2-9-card-2",
+            "organic-chemistry-2-9-card-3",
+            "organic-chemistry-2-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-10",
+      "title": "Organometallics & Transition-Metal Cross-Coupling Catalysis",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-mit-ocw-5-43-spring-2007-syllabus",
+        "orgchem2-uci-chem51c"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-10",
+          "title": "Organometallics & Transition-Metal Cross-Coupling Catalysis",
+          "reading": "modules/10-organometallics-cross-coupling-catalysis.md",
+          "objectives": [
+            "organic-chemistry-2-10-objective-1",
+            "organic-chemistry-2-10-objective-2",
+            "organic-chemistry-2-10-objective-3"
+          ],
+          "worked_example": "For [Pd(P^tBu3)(Ph)(Br)], two X-type ligands (Ph-, Br-) assign Pd(II) (d8) and one L-type ligand gives 8 + 2(3) = 14e-. Using 0.20 mol% Pd on 25.0 mmol substrate to obtain 22.5 mmol product over 5.0 h yields TON = 22.5 / 0.050 = 450 and TOF = 90.0 h^-1.",
+          "question_ids": [
+            "organic-chemistry-2-10:electron-count",
+            "organic-chemistry-2-10:ton-calc",
+            "organic-chemistry-2-10:pd-cycle-di",
+            "organic-chemistry-2-10:organometallic-steps-select",
+            "organic-chemistry-2-10:aryl-halide-rate",
+            "organic-chemistry-2-10:heck-stereochem"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-10-card-1",
+            "organic-chemistry-2-10-card-2",
+            "organic-chemistry-2-10-card-3",
+            "organic-chemistry-2-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-11",
+      "title": "Amines, Diazonium Chemistry & Heterocyclic Reactivity",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-uci-chem51c",
+        "orgchem2-openstax-amines"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-11",
+          "title": "Amines, Diazonium Chemistry & Heterocyclic Reactivity",
+          "reading": "modules/11-amines-diazonium-heterocycles.md",
+          "objectives": [
+            "organic-chemistry-2-11-objective-1",
+            "organic-chemistry-2-11-objective-2",
+            "organic-chemistry-2-11-objective-3"
+          ],
+          "worked_example": "At pH = 6.00, pyridine (pK_aH = 5.23) is 14.5% protonated whereas imidazole (pK_aH = 6.99) is 90.7% protonated, giving proton-transfer constant K_PT = 10^(6.99 - 5.23) = 57.54. In pyrrole, C2 EAS preference of 6.50 kJ/mol at 298.15 K yields [C2]/[C3] = 13.76.",
+          "question_ids": [
+            "organic-chemistry-2-11:amine-speciation",
+            "organic-chemistry-2-11:pt-equilibrium",
+            "organic-chemistry-2-11:heterocycle-di",
+            "organic-chemistry-2-11:het-reactivity-select",
+            "organic-chemistry-2-11:sandmeyer-role",
+            "organic-chemistry-2-11:imidazole-basicity"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-11-card-1",
+            "organic-chemistry-2-11-card-2",
+            "organic-chemistry-2-11-card-3",
+            "organic-chemistry-2-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-12",
+      "title": "Protecting-Group Orthogonality, Chemoselective FGI & Quantitative Synthesis Metrics",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-uci-chem51c"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-12",
+          "title": "Protecting-Group Orthogonality, Chemoselective FGI & Quantitative Synthesis Metrics",
+          "reading": "modules/12-protecting-groups-green-metrics.md",
+          "objectives": [
+            "organic-chemistry-2-12-objective-1",
+            "organic-chemistry-2-12-objective-2",
+            "organic-chemistry-2-12-objective-3"
+          ],
+          "worked_example": "A synthetic Wittig olefination (MW_prod = 180.25 from 106.12 + 352.41 g/mol) achieves only AE = 39.31% due to Ph3P=O waste, compared with 100.0% for Diels-Alder. Isolating 1.25 kg product from 3.00 kg reactants and 22.0 kg solvent gives RME = 41.67%, PMI = 20.0, and E-factor = 19.0.",
+          "question_ids": [
+            "organic-chemistry-2-12:atom-economy",
+            "organic-chemistry-2-12:pmi-calc",
+            "organic-chemistry-2-12:pg-metrics-di",
+            "organic-chemistry-2-12:metrics-select",
+            "organic-chemistry-2-12:orthogonal-cleavage",
+            "organic-chemistry-2-12:fgi-bypass"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-12-card-1",
+            "organic-chemistry-2-12-card-2",
+            "organic-chemistry-2-12-card-3",
+            "organic-chemistry-2-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-13",
+      "title": "Retrosynthetic Disconnection Logic: Synthons, Umpolung & Convergent Scaling",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-calendar",
+        "orgchem2-mit-ocw-5-43-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-13",
+          "title": "Retrosynthetic Disconnection Logic: Synthons, Umpolung & Convergent Scaling",
+          "reading": "modules/13-retrosynthetic-disconnection-logic.md",
+          "objectives": [
+            "organic-chemistry-2-13-objective-1",
+            "organic-chemistry-2-13-objective-2",
+            "organic-chemistry-2-13-objective-3"
+          ],
+          "worked_example": "For a 9-step synthesis at y = 0.82 per step, linear yield is 0.82^9 = 0.1676 (5.97x material amplification), whereas a 4 + 4 + 1 convergent tree (LLS = 5) raises LLS yield to 0.82^5 = 0.3707 (2.21x improvement). Achieving 50% yield over LLS = 6 requires y >= 0.50^(1/6) = 0.8909.",
+          "question_ids": [
+            "organic-chemistry-2-13:convergent-gain",
+            "organic-chemistry-2-13:min-step-yield",
+            "organic-chemistry-2-13:retro-scaling-di",
+            "organic-chemistry-2-13:synthon-select",
+            "organic-chemistry-2-13:breslow-umpolung",
+            "organic-chemistry-2-13:disconnection-priority"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-13-card-1",
+            "organic-chemistry-2-13-card-2",
+            "organic-chemistry-2-13-card-3",
+            "organic-chemistry-2-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-14",
+      "title": "Virtual Lab: Coupled Spectroscopy & Catalytic-Yield Mass-Balance Reconciliation",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-openstax-spectroscopy-nmr"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-lab",
+          "title": "Virtual Lab: Coupled Spectroscopy & Catalytic-Yield Mass-Balance Reconciliation",
+          "reading": "labs/organic-spectroscopy-catalysis-lab.md",
+          "objectives": [
+            "organic-chemistry-2-lab-objective-1",
+            "organic-chemistry-2-lab-objective-2",
+            "organic-chemistry-2-lab-objective-3"
+          ],
+          "worked_example": "In record OC01 of spectroscopy-catalysis-traces.csv (C8H10O), DBE = 4.0, M+1 = 8.80% (8 C), M+2 = 0.25% (no Cl/Br), mass balance closes exactly (8.40 + 1.10 + 0.50 = 10.00 mmol), and 1.0 mol% catalyst over 4.0 h gives TON = 84.0 and TOF = 21.0 h^-1.",
+          "question_ids": [
+            "organic-chemistry-2-lab:oc02-dbe",
+            "organic-chemistry-2-lab:oc06-ton",
+            "organic-chemistry-2-lab:lab-reconcile-di",
+            "organic-chemistry-2-lab:lab-bounds-select",
+            "organic-chemistry-2-lab:oc05-missing-rule",
+            "organic-chemistry-2-lab:oc04-ir-lactone"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-lab-card-1",
+            "organic-chemistry-2-lab-card-2",
+            "organic-chemistry-2-lab-card-3",
+            "organic-chemistry-2-lab-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-15",
+      "title": "Integrative Retrosynthetic Route & Mass-Efficiency Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-calendar",
+        "orgchem2-mit-ocw-5-43-spring-2007-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-project-guide",
+          "title": "Integrative Retrosynthetic Route & Mass-Efficiency Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/retrosynthesis-audit-project-guide.md",
+          "objectives": [
+            "organic-chemistry-2-project-guide-objective-1",
+            "organic-chemistry-2-project-guide-objective-2",
+            "organic-chemistry-2-project-guide-objective-3"
+          ],
+          "worked_example": "For separate synthetic route X (L = 4, y = 0.85, MW 240/384, input 14.0 kg/1.0 kg, Y_cat = 0.84, x_cat = 0.004, Delta Delta G_dagger = 9.00 kJ/mol at 298.15 K), Y_LLS = 0.5220, AE = 62.50%, PMI = 14.0, TON = 210, and S = 37.73.",
+          "question_ids": [
+            "organic-chemistry-2-project-guide:rehearsal-ylls",
+            "organic-chemistry-2-project-guide:rehearsal-ae-rb",
+            "organic-chemistry-2-project-guide:rehearsal-full-reconcile",
+            "organic-chemistry-2-project-guide:rehearsal-assumptions",
+            "organic-chemistry-2-project-guide:rehearsal-beta-ton",
+            "organic-chemistry-2-project-guide:rehearsal-scope-boundary"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-project-guide-card-1",
+            "organic-chemistry-2-project-guide-card-2",
+            "organic-chemistry-2-project-guide-card-3",
+            "organic-chemistry-2-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "organic-chemistry-2-module-16",
+      "title": "Cumulative Synthesis & Structural-Ambiguity Audit",
+      "source_ids": [
+        "orgchem2-mit-ocw-5-13-fall-2006-syllabus",
+        "orgchem2-mit-ocw-5-43-spring-2007-syllabus",
+        "orgchem2-openstax-spectroscopy-nmr"
+      ],
+      "lessons": [
+        {
+          "id": "organic-chemistry-2-15",
+          "title": "Cumulative Synthesis & Structural-Ambiguity Audit",
+          "reading": "modules/15-cumulative-synthesis-structural-audit.md",
+          "objectives": [
+            "organic-chemistry-2-15-objective-1",
+            "organic-chemistry-2-15-objective-2",
+            "organic-chemistry-2-15-objective-3"
+          ],
+          "worked_example": "In SynthAudit-15, Diels-Alder selectivity Delta Delta G_dagger = 7.20 kJ/mol yields 18.26:1 endo:exo; 90% Diels-Alder followed by three 85% steps gives 0.90 × 0.85^3 = 0.5527 overall yield. Switching Ph-Br to p-CF3-C6H4-Br (sigma_p = +0.54, rho = +1.85) speeds Pd oxidative addition 9.98-fold.",
+          "question_ids": [
+            "organic-chemistry-2-15:coupled-lls-yield",
+            "organic-chemistry-2-15:hammett-oa-gain",
+            "organic-chemistry-2-15:cumulative-audit-di",
+            "organic-chemistry-2-15:ambiguity-breakers-select",
+            "organic-chemistry-2-15:ester-hmbc-struct",
+            "organic-chemistry-2-15:scope-boundary-final"
+          ],
+          "card_ids": [
+            "organic-chemistry-2-15-card-1",
+            "organic-chemistry-2-15-card-2",
+            "organic-chemistry-2-15-card-3",
+            "organic-chemistry-2-15-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "organic-chemistry-2-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Conjugated Dienes, Hückel Molecular Orbitals & Kinetic vs. Thermodynamic Control practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "organic-chemistry-2-1-objective-1",
+        "organic-chemistry-2-1-objective-2",
+        "organic-chemistry-2-1-objective-3",
+        "organic-chemistry-2-outcome-1"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-1:huckel-gap",
+        "organic-chemistry-2-1:kinetic-ratio",
+        "organic-chemistry-2-1:uv-huckel-di",
+        "organic-chemistry-2-1:mo-node-select",
+        "organic-chemistry-2-1:bond-alternation-limit",
+        "organic-chemistry-2-1:allylic-capture-site"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pericyclic Reactions I: Electrocyclic Ring Opening/Closing & Woodward–Hoffmann Rules practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "organic-chemistry-2-2-objective-1",
+        "organic-chemistry-2-2-objective-2",
+        "organic-chemistry-2-2-objective-3",
+        "organic-chemistry-2-outcome-1"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-2:eyring-symmetry-ratio",
+        "organic-chemistry-2-2:photochem-lambda",
+        "organic-chemistry-2-2:torquoselectivity-di",
+        "organic-chemistry-2-2:wh-selection-select",
+        "organic-chemistry-2-2:cis-34-dimethyl-photo",
+        "organic-chemistry-2-2:ring-strain-direction"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pericyclic Reactions II: Diels–Alder FMO Gaps, Endo Selectivity & Sigmatropic Shifts practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "organic-chemistry-2-3-objective-1",
+        "organic-chemistry-2-3-objective-2",
+        "organic-chemistry-2-3-objective-3",
+        "organic-chemistry-2-outcome-1"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-3:endo-exo-ratio",
+        "organic-chemistry-2-3:fmo-gap-diff",
+        "organic-chemistry-2-3:iedda-fmo-di",
+        "organic-chemistry-2-3:da-sigmatropic-select",
+        "organic-chemistry-2-3:oxy-cope-driver",
+        "organic-chemistry-2-3:s-cis-requirement"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Aromaticity, Frost Circles, EAS Directing Effects & Hammett Linear Free-Energy Relationships practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-1",
+        "organic-chemistry-2-4-objective-2",
+        "organic-chemistry-2-4-objective-3",
+        "organic-chemistry-2-outcome-1"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-4:hammett-rate-ratio",
+        "organic-chemistry-2-4:frost-cp-anion",
+        "organic-chemistry-2-4:hammett-extract-di",
+        "organic-chemistry-2-4:eas-frost-select",
+        "organic-chemistry-2-4:nonlinear-hammett",
+        "organic-chemistry-2-4:sigma-plus-reason"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Spectroscopic Elucidation: DBE, IR, Mass Spectrometry & 1D/2D NMR Trees practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-1",
+        "organic-chemistry-2-5-objective-2",
+        "organic-chemistry-2-5-objective-3",
+        "organic-chemistry-2-outcome-2"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-5:dbe-calc",
+        "organic-chemistry-2-5:ir-isotope-shift",
+        "organic-chemistry-2-5:ms-nmr-di",
+        "organic-chemistry-2-5:2d-nmr-select",
+        "organic-chemistry-2-5:multiplet-tree-struct",
+        "organic-chemistry-2-5:carbonyl-ir-order"
+      ],
+      "points": 10
+    },
+    {
+      "id": "organic-chemistry-2-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Alcohols, Ethers, Epoxides & Chemoselective Redox Bookkeeping practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "organic-chemistry-2-6-objective-1",
+        "organic-chemistry-2-6-objective-2",
+        "organic-chemistry-2-6-objective-3",
+        "organic-chemistry-2-outcome-3"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-6:hydride-demand",
+        "organic-chemistry-2-6:epoxide-regio-frac",
+        "organic-chemistry-2-6:redox-bookkeeping-di",
+        "organic-chemistry-2-6:chemoselective-redox-select",
+        "organic-chemistry-2-6:dibal-ester-stop",
+        "organic-chemistry-2-6:ox-state-ketone"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Aldehydes, Ketones, Acetals, Imines & Wittig / HWE Stereocontrol practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "organic-chemistry-2-7-objective-1",
+        "organic-chemistry-2-7-objective-2",
+        "organic-chemistry-2-7-objective-3",
+        "organic-chemistry-2-outcome-3"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-7:hydrate-fraction",
+        "organic-chemistry-2-7:imine-opt-ph",
+        "organic-chemistry-2-7:acetal-hwe-di",
+        "organic-chemistry-2-7:carbonyl-select",
+        "organic-chemistry-2-7:fluorinated-hydrate",
+        "organic-chemistry-2-7:enamine-vs-imine"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Carboxylic Acid Derivatives, Leaving-Group pKa Ladders & Transacylation Equilibria practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-1",
+        "organic-chemistry-2-8-objective-2",
+        "organic-chemistry-2-8-objective-3",
+        "organic-chemistry-2-outcome-3"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-8:fischer-conv",
+        "organic-chemistry-2-8:tetrahedral-partition",
+        "organic-chemistry-2-8:acyl-ladder-di",
+        "organic-chemistry-2-8:acyl-transfer-select",
+        "organic-chemistry-2-8:saponification-irreversible",
+        "organic-chemistry-2-8:direct-acid-amine"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Enolate Equilibria, Aldol / Claisen Condensations & Robinson Annulation practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "organic-chemistry-2-9-objective-1",
+        "organic-chemistry-2-9-objective-2",
+        "organic-chemistry-2-9-objective-3",
+        "organic-chemistry-2-outcome-3"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-9:enolate-kdep",
+        "organic-chemistry-2-9:zimmerman-de",
+        "organic-chemistry-2-9:claisen-robinson-di",
+        "organic-chemistry-2-9:enolate-control-select",
+        "organic-chemistry-2-9:dieckmann-ring",
+        "organic-chemistry-2-9:boron-vs-li-zt"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Organometallics & Transition-Metal Cross-Coupling Catalysis practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-1",
+        "organic-chemistry-2-10-objective-2",
+        "organic-chemistry-2-10-objective-3",
+        "organic-chemistry-2-outcome-4"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-10:electron-count",
+        "organic-chemistry-2-10:ton-calc",
+        "organic-chemistry-2-10:pd-cycle-di",
+        "organic-chemistry-2-10:organometallic-steps-select",
+        "organic-chemistry-2-10:aryl-halide-rate",
+        "organic-chemistry-2-10:heck-stereochem"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Amines, Diazonium Chemistry & Heterocyclic Reactivity practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "organic-chemistry-2-11-objective-1",
+        "organic-chemistry-2-11-objective-2",
+        "organic-chemistry-2-11-objective-3",
+        "organic-chemistry-2-outcome-4"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-11:amine-speciation",
+        "organic-chemistry-2-11:pt-equilibrium",
+        "organic-chemistry-2-11:heterocycle-di",
+        "organic-chemistry-2-11:het-reactivity-select",
+        "organic-chemistry-2-11:sandmeyer-role",
+        "organic-chemistry-2-11:imidazole-basicity"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Protecting-Group Orthogonality, Chemoselective FGI & Quantitative Synthesis Metrics practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "organic-chemistry-2-12-objective-1",
+        "organic-chemistry-2-12-objective-2",
+        "organic-chemistry-2-12-objective-3",
+        "organic-chemistry-2-outcome-6"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-12:atom-economy",
+        "organic-chemistry-2-12:pmi-calc",
+        "organic-chemistry-2-12:pg-metrics-di",
+        "organic-chemistry-2-12:metrics-select",
+        "organic-chemistry-2-12:orthogonal-cleavage",
+        "organic-chemistry-2-12:fgi-bypass"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Retrosynthetic Disconnection Logic: Synthons, Umpolung & Convergent Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "organic-chemistry-2-13-objective-1",
+        "organic-chemistry-2-13-objective-2",
+        "organic-chemistry-2-13-objective-3",
+        "organic-chemistry-2-outcome-6"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-13:convergent-gain",
+        "organic-chemistry-2-13:min-step-yield",
+        "organic-chemistry-2-13:retro-scaling-di",
+        "organic-chemistry-2-13:synthon-select",
+        "organic-chemistry-2-13:breslow-umpolung",
+        "organic-chemistry-2-13:disconnection-priority"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-lab-assessment",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: coupled spectroscopy & catalytic-yield mass-balance reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "organic-chemistry-2-lab-objective-1",
+        "organic-chemistry-2-lab-objective-2",
+        "organic-chemistry-2-lab-objective-3",
+        "organic-chemistry-2-outcome-5"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-lab:oc02-dbe",
+        "organic-chemistry-2-lab:oc06-ton",
+        "organic-chemistry-2-lab:lab-reconcile-di",
+        "organic-chemistry-2-lab:lab-bounds-select",
+        "organic-chemistry-2-lab:oc05-missing-rule",
+        "organic-chemistry-2-lab:oc04-ir-lactone"
+      ],
+      "points": 9
+    },
+    {
+      "id": "organic-chemistry-2-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Integrative retrosynthetic audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "organic-chemistry-2-project-guide-objective-1",
+        "organic-chemistry-2-project-guide-objective-2",
+        "organic-chemistry-2-project-guide-objective-3",
+        "organic-chemistry-2-outcome-6"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-project-guide:rehearsal-ylls",
+        "organic-chemistry-2-project-guide:rehearsal-ae-rb",
+        "organic-chemistry-2-project-guide:rehearsal-full-reconcile",
+        "organic-chemistry-2-project-guide:rehearsal-assumptions",
+        "organic-chemistry-2-project-guide:rehearsal-beta-ton",
+        "organic-chemistry-2-project-guide:rehearsal-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "organic-chemistry-2-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis & Structural-Ambiguity Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "organic-chemistry-2-15-objective-1",
+        "organic-chemistry-2-15-objective-2",
+        "organic-chemistry-2-15-objective-3",
+        "organic-chemistry-2-outcome-6"
+      ],
+      "question_ids": [
+        "organic-chemistry-2-15:coupled-lls-yield",
+        "organic-chemistry-2-15:hammett-oa-gain",
+        "organic-chemistry-2-15:cumulative-audit-di",
+        "organic-chemistry-2-15:ambiguity-breakers-select",
+        "organic-chemistry-2-15:ester-hmbc-struct",
+        "organic-chemistry-2-15:scope-boundary-final"
+      ],
+      "points": 10
+    },
+    {
+      "id": "organic-chemistry-2-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Integrative retrosynthetic audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "organic-chemistry-2-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Organic Chemistry II integrative structural-ambiguity case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/spectroscopy-catalysis-traces.csv",
+    "assignments/retrosynthesis-audit-rehearsal.csv",
+    "assessment-specs/retrosynthesis-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations and orbital/reaction relationships are presented in LaTeX and structured tables with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Organic Chemistry II course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, synthetic spectroscopy/catalysis virtual lab, optional integrative retrosynthetic audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All molecules, spectroscopic signals, catalytic turnover records, route metrics, and candidate parameters are synthetic teaching models rather than experimental laboratory measurements.",
+    "Human dosing, clinical therapeutics, clinical translation, regulatory approval pathways (FDA/EMA), commercialization, distribution, and wet-lab operational procedures or solvent safety recipes are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances; selected items require supported SI/unit entries while others specify bare numbers in named units."
+  ],
+  "intentionally_omitted": [
+    "Human dosing protocols, clinical therapeutics, clinical trial interpretation, diagnostic cutoffs, and regulatory approval pathways (FDA/EMA).",
+    "Commercial chemical manufacturing, distribution, GMP release, and wet-lab operational procedures or solvent safety recipes.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

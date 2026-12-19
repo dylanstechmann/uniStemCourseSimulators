@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "heat-mass-transfer",
+  "cards": [
+    {
+      "id": "heat-mass-transfer-1-card-1",
+      "lesson_id": "heat-mass-transfer-1",
+      "front": "Fourier's law & thermal diffusivity",
+      "back": "q'' = -k grad(T) [W/m^2]; alpha = k / (rho*c_p) [m^2/s] measures heat propagation speed vs. thermal storage.",
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-1-card-2",
+      "lesson_id": "heat-mass-transfer-1",
+      "front": "Planar, cylindrical & spherical conduction resistances",
+      "back": "R_wall = L/(kA); R_cyl = ln(r_2/r_1)/(2*pi*k*L); R_sph = (1/r_1 - 1/r_2)/(4*pi*k).",
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-1-card-3",
+      "lesson_id": "heat-mass-transfer-1",
+      "front": "Critical radius of insulation",
+      "back": "r_cr,cyl = k_ins/h_o and r_cr,sph = 2*k_ins/h_o; heat loss peaks at r_o = r_cr when r_i < r_cr.",
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-1-card-4",
+      "lesson_id": "heat-mass-transfer-1",
+      "front": "Series vs. parallel thermal resistance bounds",
+      "back": "Isothermal transverse planes minimize R_eff (lower bound); adiabatic partitions block cross-flow (upper bound).",
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-2-card-1",
+      "lesson_id": "heat-mass-transfer-2",
+      "front": "Uniform internal heat generation T_max",
+      "back": "Plane slab: T_max = T_s + q_dot*L^2/(2k). Solid cylinder: T_max = T_s + q_dot*r_o^2/(4k).",
+      "objective_ids": [
+        "heat-mass-transfer-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-2-card-2",
+      "lesson_id": "heat-mass-transfer-2",
+      "front": "Quasi-1D fin parameter m",
+      "back": "m = sqrt(h*P/(k*A_c)) [m^-1], valid when transverse fin Biot number Bi_delta = h*(t/2)/k << 1.",
+      "objective_ids": [
+        "heat-mass-transfer-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-2-card-3",
+      "lesson_id": "heat-mass-transfer-2",
+      "front": "Fin efficiency & effectiveness",
+      "back": "Adiabatic/corrected tip: eta_f = tanh(m*L_c)/(m*L_c); epsilon_f = sqrt(k*P/(h*A_c))*tanh(m*L_c) >= 2 desired.",
+      "objective_ids": [
+        "heat-mass-transfer-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-2-card-4",
+      "lesson_id": "heat-mass-transfer-2",
+      "front": "Overall fin-array efficiency eta_o",
+      "back": "eta_o = 1 - (A_f/A_t)*(1 - eta_f), giving total array heat rate q_t = eta_o * h * A_t * theta_b.",
+      "objective_ids": [
+        "heat-mass-transfer-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-3-card-1",
+      "lesson_id": "heat-mass-transfer-3",
+      "front": "Lumped-capacitance Biot criterion",
+      "back": "Bi = h*L_c/k < 0.1 with L_c = V/A_s ensures <5% internal spatial temperature variation; tau_t = rho*V*c_p/(h*A_s).",
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-3-card-2",
+      "lesson_id": "heat-mass-transfer-3",
+      "front": "First-term Heisler regime",
+      "back": "Valid for Fo = alpha*t/L^2 > 0.2: theta*(x*, Fo) ~ C_1*exp(-zeta_1^2 * Fo)*f_1(zeta_1*x*).",
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-3-card-3",
+      "lesson_id": "heat-mass-transfer-3",
+      "front": "Semi-infinite constant-T_s solution",
+      "back": "(T(x,t) - T_s)/(T_i - T_s) = erf(x/(2*sqrt(alpha*t))), with q''_s(t) = k*(T_s - T_i)/sqrt(pi*alpha*t).",
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-3-card-4",
+      "lesson_id": "heat-mass-transfer-3",
+      "front": "Thermal contact effusivity",
+      "back": "Two semi-infinite solids in contact jump to T_int = (e_A*T_A + e_B*T_B)/(e_A + e_B), where e = sqrt(k*rho*c_p).",
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-4-card-1",
+      "lesson_id": "heat-mass-transfer-4",
+      "front": "2D conduction shape factor S",
+      "back": "q = S*k*(T_1 - T_2); buried horizontal cylinder S = 2*pi*L/ln(4*z/D) for z > 1.5*D.",
+      "objective_ids": [
+        "heat-mass-transfer-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-4-card-2",
+      "lesson_id": "heat-mass-transfer-4",
+      "front": "2D steady interior finite difference",
+      "back": "T_{m,n} = (T_{m+1,n} + T_{m-1,n} + T_{m,n+1} + T_{m,n-1})/4 + q_dot*Delta_x^2/(4*k) on square grid.",
+      "objective_ids": [
+        "heat-mass-transfer-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-4-card-3",
+      "lesson_id": "heat-mass-transfer-4",
+      "front": "Flat convective boundary stencil",
+      "back": "2*T_{m-1,n} + T_{m,n+1} + T_{m,n-1} + 2*Bi_dx*T_inf - 2*(2 + Bi_dx)*T_{m,n} = 0, where Bi_dx = h*Delta_x/k.",
+      "objective_ids": [
+        "heat-mass-transfer-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-4-card-4",
+      "lesson_id": "heat-mass-transfer-4",
+      "front": "Explicit FTCS stability bounds",
+      "back": "2D interior: Fo_dx <= 1/4; 2D flat convective boundary: Fo_dx*(2 + Bi_dx) <= 1/2 (Delta_t_max scales as Delta_x^2).",
+      "objective_ids": [
+        "heat-mass-transfer-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-5-card-1",
+      "lesson_id": "heat-mass-transfer-5",
+      "front": "Prandtl number & boundary-layer ratio",
+      "back": "Pr = nu/alpha compares momentum to thermal diffusivity; laminar flat plate satisfies delta/delta_t ~ Pr^(1/3).",
+      "objective_ids": [
+        "heat-mass-transfer-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-5-card-2",
+      "lesson_id": "heat-mass-transfer-5",
+      "front": "Laminar flat-plate correlations",
+      "back": "Re_L < 5×10⁵: Nu_x = 0.332*Re_x^0.5*Pr^(1/3); plate average Nu_bar_L = 2*Nu_L = 0.664*Re_L^0.5*Pr^(1/3).",
+      "objective_ids": [
+        "heat-mass-transfer-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-5-card-3",
+      "lesson_id": "heat-mass-transfer-5",
+      "front": "Mixed laminar-turbulent flat plate",
+      "back": "Transition at Re_c = 5×10⁵ gives average Nu_bar_L = (0.037*Re_L^0.8 - 871)*Pr^(1/3).",
+      "objective_ids": [
+        "heat-mass-transfer-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-5-card-4",
+      "lesson_id": "heat-mass-transfer-5",
+      "front": "Whitaker sphere correlation",
+      "back": "Nu_bar_D = 2 + (0.4*Re_D^0.5 + 0.06*Re_D^(2/3))*Pr^0.4*(mu_inf/mu_s)^0.25, recovering Nu_D -> 2 as Re_D -> 0.",
+      "objective_ids": [
+        "heat-mass-transfer-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-6-card-1",
+      "lesson_id": "heat-mass-transfer-6",
+      "front": "Internal bulk mean temperature",
+      "back": "T_m(x) weights T(r,x) by axial velocity so q = m_dot*c_p*(T_{m,o} - T_{m,i}) holds exactly.",
+      "objective_ids": [
+        "heat-mass-transfer-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-6-card-2",
+      "lesson_id": "heat-mass-transfer-6",
+      "front": "Laminar fully developed Nusselt limits",
+      "back": "Uniform heat flux q''_s = const gives Nu_D = 4.364; uniform wall T_s = const gives Nu_D = 3.657 with exponential T_m(x).",
+      "objective_ids": [
+        "heat-mass-transfer-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-6-card-3",
+      "lesson_id": "heat-mass-transfer-6",
+      "front": "Dittus-Boelter & Gnielinski correlations",
+      "back": "Dittus-Boelter: Nu_D = 0.023*Re_D^0.8*Pr^n (n=0.4 heating, 0.3 cooling); Gnielinski links Nu_D to friction factor f.",
+      "objective_ids": [
+        "heat-mass-transfer-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-6-card-4",
+      "lesson_id": "heat-mass-transfer-6",
+      "front": "Hydraulic diameter D_h",
+      "back": "D_h = 4*A_c/P_w replaces D in turbulent duct correlations, but laminar Nu depends on duct aspect ratio.",
+      "objective_ids": [
+        "heat-mass-transfer-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-7-card-1",
+      "lesson_id": "heat-mass-transfer-7",
+      "front": "Grashof, Rayleigh & Richardson numbers",
+      "back": "Gr_L = g*beta*DeltaT*L^3/nu^2; Ra_L = Gr_L*Pr (turbulent transition ~10^9); Ri = Gr_L/Re_L^2 gauges mixed convection.",
+      "objective_ids": [
+        "heat-mass-transfer-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-7-card-2",
+      "lesson_id": "heat-mass-transfer-7",
+      "front": "Churchill-Chu vertical plate",
+      "back": "Nu_bar_L = {0.825 + 0.387*Ra_L^(1/6)/[1 + (0.492/Pr)^(9/16)]^(8/27)}^2 across all Ra_L <= 10^12.",
+      "objective_ids": [
+        "heat-mass-transfer-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-7-card-3",
+      "lesson_id": "heat-mass-transfer-7",
+      "front": "Zuber pool-boiling CHF",
+      "back": "q''_max = 0.149*h_fg*sqrt(rho_v)*[sigma*g*(rho_l - rho_v)]^(1/4); exceeding CHF causes jump to film boiling.",
+      "objective_ids": [
+        "heat-mass-transfer-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-7-card-4",
+      "lesson_id": "heat-mass-transfer-7",
+      "front": "Nusselt laminar film condensation",
+      "back": "h_bar ~ C*[rho_l*(rho_l - rho_v)*g*h'_fg*k_l^3/(mu_l*DeltaT*L)]^(1/4) with C=0.943 (vertical plate) or 0.729 (horizontal tube).",
+      "objective_ids": [
+        "heat-mass-transfer-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-8-card-1",
+      "lesson_id": "heat-mass-transfer-8",
+      "front": "Overall UA with fouling",
+      "back": "1/UA = 1/(eta_o*h*A)_i + R''_{f,i}/(eta_o*A)_i + R_wall + R''_{f,o}/(eta_o*A)_o + 1/(eta_o*h*A)_o.",
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-8-card-2",
+      "lesson_id": "heat-mass-transfer-8",
+      "front": "LMTD & counterflow advantage",
+      "back": "q = U*A*F*DeltaT_lm; counterflow reduces pinch irreversibility and allows T_{c,o} > T_{h,o} (F=1 for pure counterflow).",
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-8-card-3",
+      "lesson_id": "heat-mass-transfer-8",
+      "front": "Capacity rates & NTU",
+      "back": "C_min = min(C_h, C_c), C_r = C_min/C_max, NTU = UA/C_min, q_max = C_min*(T_{h,i} - T_{c,i}), q = epsilon*q_max.",
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-8-card-4",
+      "lesson_id": "heat-mass-transfer-8",
+      "front": "Effectiveness-NTU formulas",
+      "back": "Counterflow: eps = (1 - exp(-NTU*(1-C_r)))/(1 - C_r*exp(-NTU*(1-C_r))); C_r=1 -> NTU/(1+NTU); C_r=0 -> 1 - exp(-NTU).",
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-9-card-1",
+      "lesson_id": "heat-mass-transfer-9",
+      "front": "Wien & Stefan-Boltzmann laws",
+      "back": "lambda_max*T = 2897.8 um*K; E_b = sigma*T^4 with sigma = 5.67037×10⁻⁸ W/(m^2*K^4).",
+      "objective_ids": [
+        "heat-mass-transfer-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-9-card-2",
+      "lesson_id": "heat-mass-transfer-9",
+      "front": "Kirchhoff's law & gray diffuse surfaces",
+      "back": "Spectral directional epsilon_lambda = alpha_lambda always; gray diffuse assumption extends this to total epsilon = alpha.",
+      "objective_ids": [
+        "heat-mass-transfer-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-9-card-3",
+      "lesson_id": "heat-mass-transfer-9",
+      "front": "View factor reciprocity & summation",
+      "back": "A_i*F_{ij} = A_j*F_{ji} and sum_j F_{ij} = 1; flat/convex surfaces have self-view factor F_{ii} = 0.",
+      "objective_ids": [
+        "heat-mass-transfer-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-9-card-4",
+      "lesson_id": "heat-mass-transfer-9",
+      "front": "Gray diffuse radiosity & shields",
+      "back": "R_surf = (1-epsilon)/(epsilon*A), R_space = 1/(A*F); N equal shields cut parallel-plate flux by (N + 1)^(-1).",
+      "objective_ids": [
+        "heat-mass-transfer-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-10-card-1",
+      "lesson_id": "heat-mass-transfer-10",
+      "front": "Fick's first law & molar drift",
+      "back": "N_A = J*_A + x_A*(N_A + N_B) = -c*D_AB*grad(x_A) + x_A*(N_A + N_B); drift vanishes for equimolar or dilute transfer.",
+      "objective_ids": [
+        "heat-mass-transfer-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-10-card-2",
+      "lesson_id": "heat-mass-transfer-10",
+      "front": "Stagnant Stefan diffusion",
+      "back": "N_{A,z} = (c*D_AB/L)*ln((1 - x_{A,2})/(1 - x_{A,1})), exceeding equimolar flux via convective bulk drift.",
+      "objective_ids": [
+        "heat-mass-transfer-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-10-card-3",
+      "lesson_id": "heat-mass-transfer-10",
+      "front": "Thiele modulus & effectiveness factor",
+      "back": "phi = L*sqrt(k_1/D_eff) and eta_cat = tanh(phi)/phi; phi << 1 is kinetic control, phi >> 1 is diffusion control.",
+      "objective_ids": [
+        "heat-mass-transfer-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-10-card-4",
+      "lesson_id": "heat-mass-transfer-10",
+      "front": "Unsteady semi-infinite diffusion",
+      "back": "(c_A - c_{A,s})/(c_{A,i} - c_{A,s}) = erf(z/(2*sqrt(D_AB*t))), directly mirroring 1D transient conduction.",
+      "objective_ids": [
+        "heat-mass-transfer-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-11-card-1",
+      "lesson_id": "heat-mass-transfer-11",
+      "front": "Sherwood, Schmidt & Lewis numbers",
+      "back": "Sh = h_m*L/D_AB <-> Nu; Sc = nu/D_AB <-> Pr; Le = alpha/D_AB = Sc/Pr (delta_t/delta_c ~ Le^(1/3)).",
+      "objective_ids": [
+        "heat-mass-transfer-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-11-card-2",
+      "lesson_id": "heat-mass-transfer-11",
+      "front": "Chilton-Colburn heat-mass analogy",
+      "back": "j_H = j_D implies h / h_m = rho*c_p * Le^(2/3) under low mass-transfer rates and matching boundary conditions.",
+      "objective_ids": [
+        "heat-mass-transfer-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-11-card-3",
+      "lesson_id": "heat-mass-transfer-11",
+      "front": "Two-film interfacial resistance",
+      "back": "1/K_L = 1/k_L + 1/(H_c*k_G) where H_c = c_{A,G}/c_{A,L} at equilibrium.",
+      "objective_ids": [
+        "heat-mass-transfer-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-11-card-4",
+      "lesson_id": "heat-mass-transfer-11",
+      "front": "Liquid- vs. gas-film control",
+      "back": "Sparingly soluble gases (large H_c >> 1) are liquid-film controlled; highly soluble gases (H_c << 1) are gas-film controlled.",
+      "objective_ids": [
+        "heat-mass-transfer-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-12-card-1",
+      "lesson_id": "heat-mass-transfer-12",
+      "front": "Adiabatic wet-bulb energy balance",
+      "back": "h*(T_inf - T_w) = h_m*(rho_{v,w} - rho_{v,inf})*h_fg combines sensible heating with latent evaporation.",
+      "objective_ids": [
+        "heat-mass-transfer-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-12-card-2",
+      "lesson_id": "heat-mass-transfer-12",
+      "front": "Lewis relation in air-water",
+      "back": "Because Le ~ 0.85-1.0 for air-water vapor, wet-bulb temperature closely matches adiabatic saturation temperature.",
+      "objective_ids": [
+        "heat-mass-transfer-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-12-card-3",
+      "lesson_id": "heat-mass-transfer-12",
+      "front": "Radiative impact on wet surfaces",
+      "back": "External heat flux q''_rad or q''_wall adds to the left side of the balance, raising steady wetted temperature above T_w.",
+      "objective_ids": [
+        "heat-mass-transfer-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-12-card-4",
+      "lesson_id": "heat-mass-transfer-12",
+      "front": "Droplet D^2 evaporation law",
+      "back": "d(D^2)/dt = -8*D_AB*(rho_{v,s} - rho_{v,inf})/rho_l from Sh = 2, making droplet lifetime scale with D_0^2.",
+      "objective_ids": [
+        "heat-mass-transfer-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-13-card-1",
+      "lesson_id": "heat-mass-transfer-13",
+      "front": "Lab Dittus-Boelter & exchanger model",
+      "back": "h_pred = 0.023*Re_D^0.8*Pr^0.4 * k_f/D; Q_pred = eps_cf(UA/C_min, C_min/C_max)*C_min*(T_{h,in} - T_{c,in}).",
+      "objective_ids": [
+        "heat-mass-transfer-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-13-card-2",
+      "lesson_id": "heat-mass-transfer-13",
+      "front": "Lab Chilton-Colburn flux check",
+      "back": "N''_{A,pred} = [h_pred/(rho*c_p*Le^(2/3))] * Delta_c_A reconciles convective and diffusive channels.",
+      "objective_ids": [
+        "heat-mass-transfer-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-13-card-3",
+      "lesson_id": "heat-mass-transfer-13",
+      "front": "Correlated sweep provenance",
+      "back": "HM01-HM03 (reynolds-sweep) and HM04-HM06 (ntu-sweep) hold auxiliary parameters constant; never treat rows as independent samples.",
+      "objective_ids": [
+        "heat-mass-transfer-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-13-card-4",
+      "lesson_id": "heat-mass-transfer-13",
+      "front": "Missing-channel preservation rule",
+      "back": "HM05 leaves measured_mass_flux_mol_m2_s blank (mass-channel-unrecorded); never impute missing sensor fields as 0.0.",
+      "objective_ids": [
+        "heat-mass-transfer-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-14-card-1",
+      "lesson_id": "heat-mass-transfer-14",
+      "front": "Coupled h sensitivity",
+      "back": "Raising convective h lowers T_wall but simultaneously increases lumped Biot number Bi and diffusive loss N''_A.",
+      "objective_ids": [
+        "heat-mass-transfer-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-14-card-2",
+      "lesson_id": "heat-mass-transfer-14",
+      "front": "Decoupled conductive lever",
+      "back": "Increasing wall conductivity k_w or reducing thickness L_w lowers T_wall without altering Bi, Q, N''_A, or eta_o.",
+      "objective_ids": [
+        "heat-mass-transfer-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-14-card-3",
+      "lesson_id": "heat-mass-transfer-14",
+      "front": "Resistance dominance check",
+      "back": "When convective resistance 1/h >> L_w/k_w, upgrading k_w yields only modest T_wall reduction.",
+      "objective_ids": [
+        "heat-mass-transfer-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-14-card-4",
+      "lesson_id": "heat-mass-transfer-14",
+      "front": "Exchanger NTU diminishing returns",
+      "back": "Counterflow effectiveness approaches 1 asymptotically at high NTU, giving smaller incremental Q per added UA.",
+      "objective_ids": [
+        "heat-mass-transfer-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-project-guide-card-1",
+      "lesson_id": "heat-mass-transfer-project-guide",
+      "front": "Five project screening thresholds",
+      "back": "Bi <= 0.100, T_wall <= 390.0 K, Q >= 24,000 W, N''_A <= 1.80×10⁻³ mol/(m^2*s), and eta_o >= 0.850.",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-project-guide-card-2",
+      "lesson_id": "heat-mass-transfer-project-guide",
+      "front": "Rehearsal verification baseline",
+      "back": "Verify scripts on R_HM_1 (passes all 5) and R_HM_2 (fails all 5) before screening P_H1..P_H4.",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-project-guide-card-3",
+      "lesson_id": "heat-mass-transfer-project-guide",
+      "front": "Candidate P_H2 single-channel failure",
+      "back": "P_H2 clears Bi, Q, N''_A, and eta_o yet fails T_wall = 418.83 K > 390.0 K due to high L_w/k_w.",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-project-guide-card-4",
+      "lesson_id": "heat-mass-transfer-project-guide",
+      "front": "Scoping vs. certification boundary",
+      "back": "Algebraic threshold screening provides no ASME pressure-vessel certification, plant licensing, or clinical thermal dosing.",
+      "objective_ids": [
+        "heat-mass-transfer-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-15-card-1",
+      "lesson_id": "heat-mass-transfer-15",
+      "front": "Zero-thickness & Bi -> 0 limits",
+      "back": "L -> 0 eliminates wall resistance; Bi -> 0 enforces spatial isothermality inside the transient solid.",
+      "objective_ids": [
+        "heat-mass-transfer-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-15-card-2",
+      "lesson_id": "heat-mass-transfer-15",
+      "front": "NTU -> 0 & C_r -> 0 exchanger limits",
+      "back": "As NTU -> 0, epsilon -> NTU (q -> UA*DeltaT_max); as C_r -> 0, all exchangers obey epsilon = 1 - exp(-NTU).",
+      "objective_ids": [
+        "heat-mass-transfer-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-15-card-3",
+      "lesson_id": "heat-mass-transfer-15",
+      "front": "Chilton-Colburn unit identity",
+      "back": "h / (rho*c_p) has SI units [W/(m^2*K)] / [J/(m^3*K)] = m/s, identical to mass-transfer coefficient h_m.",
+      "objective_ids": [
+        "heat-mass-transfer-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-15-card-4",
+      "lesson_id": "heat-mass-transfer-15",
+      "front": "Linear correlation error propagation",
+      "back": "Because N''_A scales as h^1 at fixed properties, +/-15% uncertainty in h transfers directly to +/-15% in N''_A.",
+      "objective_ids": [
+        "heat-mass-transfer-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-16-card-1",
+      "lesson_id": "heat-mass-transfer-16",
+      "front": "Series conduction-convection degeneracy",
+      "back": "One steady measurement of R''_tot = L_w/k_w + 1/h cannot separate wall conductivity k_w from convective h.",
+      "objective_ids": [
+        "heat-mass-transfer-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-16-card-2",
+      "lesson_id": "heat-mass-transfer-16",
+      "front": "Wilson-plot & thickness-sweep probes",
+      "back": "Plotting R''_tot vs. L_w or 1/U vs. u_m^(-0.8) isolates fixed wall/fouling resistances from convective scaling.",
+      "objective_ids": [
+        "heat-mass-transfer-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-16-card-3",
+      "lesson_id": "heat-mass-transfer-16",
+      "front": "Radiation-convection separation",
+      "back": "Varying surface temperature T_s exploits h_rad ~ T_m^3 scaling (or chamber evacuation) to isolate epsilon from h.",
+      "objective_ids": [
+        "heat-mass-transfer-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-16-card-4",
+      "lesson_id": "heat-mass-transfer-16",
+      "front": "Identifiability vs. regulatory claims",
+      "back": "Breaking parameter degeneracies mathematically does not establish experimental calibration or regulatory device approval.",
+      "objective_ids": [
+        "heat-mass-transfer-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "regenerative-medicine",
+  "cases": [
+    {
+      "id": "regenerative-medicine:case",
+      "prompt": "A synthetic vascularized construct yields planar oxygen ceiling L_max = 200 μm and single-time-point day-28 modulus E_net(28) = 55 kPa. Explain why neither scalar measurement uniquely identifies underlying transport or remodeling parameters, and propose two orthogonal non-clinical checks that break the degeneracies.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "regenerative-medicine-15-objective-1",
+        "regenerative-medicine-15-objective-2",
+        "regenerative-medicine-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "regenmed-case-criterion-1",
+          "criterion": "Identifies that L_max constrains only D_O2 / Q and proposes acellular diffusivity measurement or boundary C_0 perturbation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "regenmed-case-criterion-2",
+          "criterion": "Explains that single-time-point E_net(28) conflates k_deg and k_neo and proposes longitudinal sampling or acellular hydrolysis controls.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "regenmed-case-criterion-3",
+          "criterion": "Keeps conclusions strictly within synthetic model identifiability without clinical, dosing, or regulatory claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "regenerative-medicine:project-m1-transport",
+      "prompt": "Multi-scale construct audit milestone 1 (suggested week 13). Compute planar oxygen penetration ceiling L_max for candidates PC_A..PC_D in assessment-specs/regen-construct-candidates.csv and diagnose why PC_B fails the 200.0 μm threshold (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed L_max = sqrt(2 D_O2 (C_0 - C_crit) / Q) for all four candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I identified PC_B as failing L_max (161.81 μm < 200.0 μm) due to elevated oxygen consumption Q.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the zero-order Michaelis-Menten and planar symmetry assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "regenerative-medicine:project-m2-mechanics",
+      "prompt": "Multi-scale construct audit milestone 2 (suggested week 13). Compute E_scaf(28), E_neo(28), and E_net(28) for PC_A..PC_D and explain why PC_C falls below the 40.0 kPa composite stiffness requirement (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed exponential scaffold decay and neotissue growth separately before summing to E_net(28).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I explained that rapid hydrolysis (k_deg = 0.095 d^-1) and low asymptotic neotissue (32.0 kPa) drop PC_C to 24.89 kPa.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I checked Voigt iso-strain load-sharing limitations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "regenerative-medicine:project-m3-vascular-shear",
+      "prompt": "Multi-scale construct audit milestone 3 (suggested week 13). Calculate VEGF decay length lambda_VEGF and bioreactor wall shear stress tau_w for PC_A..PC_D and verify shear bounds (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated lambda_VEGF = sqrt(D_VEGF / k_VEGF) in micrometers for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I converted viscosity to Pa·s (or applied factor 0.001) before computing tau_w = 4 mu Q_flow / (pi R_ch^3).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I flagged PC_C for excessive wall shear (1.8295 Pa > 1.20 Pa) driven by high flow and narrower radius.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "regenerative-medicine:project-m4-screening",
+      "prompt": "Multi-scale construct audit milestone 4 (suggested week 14). Compute receptor occupancy theta, apply all five thresholds jointly to PC_A..PC_D, identify passing candidates PC_A and PC_D, and propose one parameter fix for a failing candidate (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I identified PC_A and PC_D as passing all five screening thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I listed the binding failure(s) for PC_B (L_max only) and PC_C (E_net(28), tau_w, and theta).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I proposed a physically consistent model parameter adjustment without claiming experimental validation.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "regenerative-medicine:project-m5-limits-scope",
+      "prompt": "Multi-scale construct audit milestone 5 (suggested week 14). Identify at least two idealizing assumptions across the five construct equations, propose an orthogonal check for each, and separate algebraic selection from clinical, dosing, or regulatory claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "regenerative-medicine-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I named coupled model idealizations (e.g., zero-order O2 uptake, Voigt iso-strain, steady Newtonian Poiseuille flow, single-Kd equilibrium).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational orthogonal model checks for each named idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly excluded human dosing, clinical trials, patient engraftment, FDA/EMA pathways, and commercialization.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

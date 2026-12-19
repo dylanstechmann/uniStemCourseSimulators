@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "physical-chemistry",
+  "cases": [
+    {
+      "id": "physical-chemistry:case",
+      "prompt": "A synthetic Eyring kinetic measurement at T_0 = 400.0 K yields Delta G^ddag = 92.0 kJ/mol, and a single IR band is observed at nu_{01} = 2000.0 cm^-1. Explain why neither single-point observation uniquely identifies (Delta H^ddag, Delta S^ddag) or (nu_e, nu_e*x_e), propose two orthogonal variable perturbations that break each degeneracy, and state why model identifiability makes no regulatory, operational, or human dosing claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "physical-chemistry-16-objective-1",
+        "physical-chemistry-16-objective-2",
+        "physical-chemistry-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "physical-chemistry-case-criterion-1",
+          "criterion": "Explains that Delta G^ddag(T_0) = Delta H^ddag - T_0 Delta S^ddag defines a degenerate line at fixed T_0, requiring variable-temperature Eyring regression ln(k/T) vs 1/T.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "physical-chemistry-case-criterion-2",
+          "criterion": "Explains that nu_{01} = nu_e - 2*nu_e*x_e leaves anharmonicity confounded with nu_e unless an overtone (nu_{02} = 2*nu_e - 6*nu_e*x_e) or hot-band transition is measured.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "physical-chemistry-case-criterion-3",
+          "criterion": "Keeps conclusions strictly within synthetic mathematical identifiability, excluding plant operation, FDA/EMA approval, commercialization, and human dosing.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "physical-chemistry:project-m1-fugacity",
+      "prompt": "Reaction-channel project milestone 1 (suggested week 13). Compute virial fugacity coefficient phi = exp(BP/(RT)) and departure |phi - 1| for P_C1, P_C2, P_C3, and P_C4 in assessment-specs/pchem-reaction-candidates.csv and check |phi - 1| <= 0.120 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "physical-chemistry-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted B from cm^3/mol to m^3/mol (1×10⁻⁶) and P from bar to Pa (1×10⁵) consistently for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I checked |phi - 1| <= 0.120 and flagged P_C3 as failing real-gas proximity (phi = 0.7768, |phi - 1| = 0.2232).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I documented the truncated two-body pressure-virial assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "physical-chemistry:project-m2-gibbs",
+      "prompt": "Reaction-channel project milestone 2 (suggested week 13). Compute standard reaction Gibbs energy Delta_r G^o(T) = Delta_r H^o - T*(Delta_r S^o / 1000) for P_C1..P_C4 and check Delta_r G^o <= -5.0 kJ/mol (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "physical-chemistry-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I converted Delta_r S^o from J/(mol*K) to kJ/(mol*K) before subtracting T*Delta_r S^o for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I confirmed P_C1 (-13.84), P_C2 (-10.72), and P_C4 (-13.70 kJ/mol) clear <= -5.0 kJ/mol while P_C3 (+20.00 kJ/mol) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I noted the constant-Delta_r H^o / constant-Delta_r S^o (Delta_r C_P = 0) idealization.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "physical-chemistry:project-m3-spectro-stat",
+      "prompt": "Reaction-channel project milestone 3 (suggested week 13). Compute anharmonic zero-point energy E_ZPE and vibrational partition function q_vib(T) for P_C1..P_C4 and check E_ZPE <= 25.0 kJ/mol and q_vib >= 1.050 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "physical-chemistry-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I evaluated E_ZPE = N_A*h*c*(0.5*nu_e - 0.25*nu_e*x_e)/1000 and Theta_v = h*c*nu_e/k_B accurately for P_C1..P_C4.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I flagged P_C3 as failing both spectroscopic bounds (E_ZPE = 26.88 kJ/mol > 25.0; q_vib = 1.0000 < 1.050).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished single-mode harmonic q_vib from full anharmonic state sums.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "physical-chemistry:project-m4-eyring-select",
+      "prompt": "Reaction-channel project milestone 4 (suggested week 14). Compute Eyring transition-state rate constant k_TST(T) for P_C1..P_C4, apply all five screening thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "physical-chemistry-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed k_TST = (k_B*T/h)*exp(Delta S^ddag/R - Delta H^ddag*1000/(R*T)) accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_C1 (40.08 s^-1) and P_C4 (31.31 s^-1) as passing all five checks, P_C2 as failing only k_TST (2.58×10⁻³ s^-1 < 1.00 s^-1), and P_C3 as failing all five.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my workflow on rehearsal CSV R_CHEM_1 and R_CHEM_2 before screening P_C1..P_C4.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "physical-chemistry:project-m5-limits-scope",
+      "prompt": "Reaction-channel project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic screening from chemical plant commissioning, FDA/EMA regulatory approval, or human dosing claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "physical-chemistry-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., two-body virial truncation, Kirchhoff Delta_r C_P = 0, harmonic q_vib, unit Eyring transmission kappa = 1).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal multi-point checks (multi-T Eyring slope, overtone IR spectroscopy, multi-P virial isotherms).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from plant licensing, FDA/EMA regulatory approval, commercialization, and human dosing.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

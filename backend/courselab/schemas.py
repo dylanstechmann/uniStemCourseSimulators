@@ -309,12 +309,33 @@ class CurriculumAlignment(BaseModel):
     disclaimer: str
 
 
+class TrackProject(BaseModel):
+    id: str
+    title: str
+    summary: str
+    cost_and_sourcing_focus: str
+    course_ids: list[str]
+    source_ids: list[str] = Field(default_factory=list)
+
+
+class DegreeTrack(BaseModel):
+    id: str
+    title: str
+    goal: str
+    non_credential_disclaimer: str
+    foundation_course_ids: list[str]
+    core_course_ids: list[str]
+    advanced_or_queued_course_ids: list[str]
+    hands_on_projects: list[TrackProject]
+
+
 class PublicCurriculum(BaseModel):
     schema_version: str
     description: str
     nodes: list[CurriculumNode]
     pathways: list[CurriculumPathway]
     alignment_maps: list[CurriculumAlignment]
+    degree_tracks: list[DegreeTrack] = Field(default_factory=list)
 
 
 class ScheduledLesson(BaseModel):

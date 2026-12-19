@@ -1617,6 +1617,1214 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "materials-science-9:diffusion-length",
+      "type": "numeric",
+      "prompt": "In a fictional constant-diffusivity semi-infinite solid, D = 2.5×10⁻¹¹ m²/s for duration t = 3600 s. What is the characteristic diffusion length 2√(Dt) in millimeters? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-9-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute Dt first, take the square root in meters, convert to millimeters, and include the factor of 2.",
+        "solution": "Dt = 2.5×10⁻¹¹ × 3600 = 9.0×10⁻⁸ m², so √(Dt) = 3.0×10⁻⁴ m = 0.30 mm and 2√(Dt) = 0.60 mm.",
+        "lesson_ids": [
+          "materials-science-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-9 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.6,
+        "unit": "",
+        "tolerance": 6e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-9:erf-concentration",
+      "type": "numeric",
+      "prompt": "A fictional semi-infinite solid starts at uniform baseline C₀ = 0.20 at.% with surface concentration held at Cs = 1.20 at.%. At a depth where z = x/[2√(Dt)] = 0.50, using erf(0.50) = 0.5205, what is C(x,t) in at.%? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute C = C₀ + (Cs − C₀)[1 − erf(z)]; avoid using erf(z) directly without subtracting from 1.",
+        "solution": "C = 0.20 + (1.20 − 0.20)(1 − 0.5205) = 0.20 + 0.4795 = 0.6795 at.%.",
+        "lesson_ids": [
+          "materials-science-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-9 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.6795,
+        "unit": "",
+        "tolerance": 6.794999999999999e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-9:isoconcentration-time",
+      "type": "numeric",
+      "prompt": "Under an idealized constant-diffusivity error-function model, a given relative concentration ratio is reached at depth x₁ after model time t₁ = 1800 s. How many seconds t₂ are needed to reach the same concentration ratio at depth x₂ = 2x₁ with D unchanged? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-9-objective-1"
+      ],
+      "feedback": {
+        "hint": "At fixed similarity parameter z = x/[2√(Dt)], time scales with the square of depth.",
+        "solution": "Since x₂/x₁ = √(t₂/t₁) = 2, t₂ = 4 × 1800 = 7200 s.",
+        "lesson_ids": [
+          "materials-science-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-9 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 7200.0,
+        "unit": "",
+        "tolerance": 0.0072,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-9:similarity-assumption",
+      "type": "single_choice",
+      "prompt": "Which condition must hold for the standard semi-infinite complementary error-function solution to apply strictly to a fictional solute profile?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-9-objective-2",
+        "materials-science-9-objective-3"
+      ],
+      "feedback": {
+        "hint": "Think about whether diffusivity, surface concentration, and domain extent are allowed to vary or hit finite boundaries.",
+        "solution": "The similarity solution assumes constant diffusivity, fixed surface concentration, uniform initial solute, and a semi-infinite single-phase domain.",
+        "lesson_ids": [
+          "materials-science-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-9 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Diffusivity increases exponentially with solute concentration across the profile.",
+        "Diffusivity is constant, surface concentration stays fixed, and the far boundary remains unaffected.",
+        "A moving two-phase interface consumes the host grain interior.",
+        "Grain-boundary short circuits dominate transport over bulk lattice diffusion."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-9:parabolic-scaling",
+      "type": "single_choice",
+      "prompt": "Two fictional model durations t₁ and t₂ = 9t₁ share the same constant D and surface boundary condition. How does the characteristic depth 2√(Dt₂) compare with 2√(Dt₁)?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-9-objective-1"
+      ],
+      "feedback": {
+        "hint": "Diffusion distance grows with the square root of elapsed time.",
+        "solution": "Because √(9t₁) = 3√t₁, increasing time ninefold triples the characteristic diffusion depth.",
+        "lesson_ids": [
+          "materials-science-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-9 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "It increases by a factor of 9.",
+        "It increases by a factor of 81.",
+        "It increases by a factor of 3.",
+        "It stays unchanged because D is constant."
+      ],
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "materials-science-9:nonsteady-evidence-limits",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately describe evidence limits when fitting an idealized error-function model to a fictional depth profile? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-science-9-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate mathematical curve fitting from mechanism verification and operational recipes.",
+        "solution": "Boltzmann x/√t collapse across durations tests similarity scaling, competing mechanisms remain possible, and synthetic fits give no operational process recipe.",
+        "lesson_ids": [
+          "materials-science-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-9 evidence practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Checking whether profiles at two durations collapse against x/√t tests whether parabolic similarity scaling holds.",
+        "Fitting one erf curve uniquely proves vacancy-mediated bulk diffusion with zero grain-boundary contribution.",
+        "Composition-dependent diffusivity or surface-reaction barriers can skew profiles away from a single erfc(z) shape.",
+        "A synthetic error-function calculation supplies no operational thermal recipe or material approval."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-science-10:regular-critical-temp",
+      "type": "numeric",
+      "prompt": "A fictional symmetric regular binary solution has interaction parameter Ω = 16628 J/mol and gas constant R = 8.314 J/(mol·K). What is its upper critical solution temperature Tc in Kelvin? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-10-objective-1"
+      ],
+      "feedback": {
+        "hint": "At the critical point of a symmetric regular solution, Tc = Ω/(2R).",
+        "solution": "Tc = 16628 / (2 × 8.314) = 1000 K.",
+        "lesson_ids": [
+          "materials-science-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-10 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1000.0,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-10:spinodal-temperature",
+      "type": "numeric",
+      "prompt": "For the same fictional symmetric regular solution (Ω = 16628 J/mol, R = 8.314 J/(mol·K)), what is the chemical spinodal temperature Ts in Kelvin at mole fraction XB = 0.25? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Set ∂²ΔGmix/∂XB² = −2Ω + RT/[XB(1−XB)] = 0 and solve for T.",
+        "solution": "Ts = 2Ω XB(1 − XB)/R = 2 × 16628 × 0.25 × 0.75 / 8.314 = 750 K.",
+        "lesson_ids": [
+          "materials-science-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-10 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 750.0,
+        "unit": "",
+        "tolerance": 0.00075,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-10:mixing-free-energy",
+      "type": "numeric",
+      "prompt": "An ideal equimolar binary solution (XA = XB = 0.50, Ω = 0) is modeled at T = 1000 K with R = 8.314 J/(mol·K). What is its molar Gibbs free energy of mixing ΔGmix in J/mol? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-10-objective-1"
+      ],
+      "feedback": {
+        "hint": "ΔGmix = RT(XA ln XA + XB ln XB); remember that mole fractions below 1 have negative natural logarithms.",
+        "solution": "ΔGmix = 8.314 × 1000 × (0.50 ln 0.50 + 0.50 ln 0.50) = −8314 × ln 2 = −5762.825659… J/mol.",
+        "lesson_ids": [
+          "materials-science-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-10 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": -5762.825659175385,
+        "unit": "",
+        "tolerance": 0.005762825659175385,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-10:binodal-vs-spinodal",
+      "type": "single_choice",
+      "prompt": "At a temperature inside a miscibility gap where ∂²ΔGmix/∂XB² < 0 for a fictional alloy composition, which local stability regime applies?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Negative second curvature means any infinitesimal composition ripple lowers free energy.",
+        "solution": "Negative curvature defines the unstable chemical spinodal regime where phase separation faces no thermodynamic nucleation barrier.",
+        "lesson_ids": [
+          "materials-science-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-10 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "The homogeneous solution is unconditionally stable at all temperatures.",
+        "The solution is metastable and requires a finite nucleation barrier.",
+        "The solution lies inside the chemical spinodal and is unstable to infinitesimal fluctuations.",
+        "The enthalpy of mixing must be negative (Ω < 0)."
+      ],
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "materials-science-10:chemical-potential-tangent",
+      "type": "single_choice",
+      "prompt": "How are equilibrium coexisting compositions on the binodal determined from a molar G(XB) curve at constant T and P?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-10-objective-1",
+        "materials-science-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Two phases in equilibrium must share the same chemical potential for each component.",
+        "solution": "Equating μA and μB across two compositions corresponds geometrically to a common tangent touching G(XB) at both binodal compositions.",
+        "lesson_ids": [
+          "materials-science-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-10 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "By finding where G(XB) crosses zero.",
+        "By constructing a common tangent to G(XB) so both phases share equal μA and μB intercepts.",
+        "By setting ∂²G/∂XB² = 0, which gives the binodal directly.",
+        "By choosing the single equimolar composition regardless of asymmetry."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-10:spinodal-model-limits",
+      "type": "multiple_select",
+      "prompt": "Which limitations apply to the idealized chemical spinodal regular-solution model? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-science-10-objective-3"
+      ],
+      "feedback": {
+        "hint": "Consider elastic strain energy, model parameters, and the difference between thermodynamics and kinetics.",
+        "solution": "Coherency strain depresses the coherent spinodal below the chemical spinodal, Ω ignores vibrational/compositional complexity, and thermodynamics does not supply rates or thermal recipes.",
+        "lesson_ids": [
+          "materials-science-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-10 evidence practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Positive coherency strain energy from lattice mismatch shifts the coherent spinodal below the purely chemical Ts.",
+        "Real solutions can violate constant-Ω and ideal-configurational-entropy assumptions.",
+        "Knowing Tc and Ts determines exact transformation times and supplies a complete heat-treatment schedule.",
+        "Free-energy curvature identifies thermodynamic driving tendencies rather than kinetic diffusivities."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-science-11:fermi-occupancy",
+      "type": "numeric",
+      "prompt": "In a fictional electronic solid, an allowed state lies at E − EF = 0.10 eV when thermal energy is kBT = 0.025 eV. Using the exact Fermi–Dirac distribution, what is the occupation probability f(E)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-11-objective-1"
+      ],
+      "feedback": {
+        "hint": "Evaluate 1 / [1 + exp((E − EF)/(kBT))]; avoid dropping the +1 in the denominator.",
+        "solution": "Exponent is 0.10 / 0.025 = 4.0, so f(E) = 1 / (1 + exp(4)) = 0.01798621….",
+        "lesson_ids": [
+          "materials-science-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-11 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.01798620996209156,
+        "unit": "",
+        "tolerance": 1.7986209962091557e-08,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-11:minority-carrier",
+      "type": "numeric",
+      "prompt": "A fictional n-type semiconductor has intrinsic carrier concentration ni = 1.5×10¹⁶ m⁻³ and completely ionized donor density Nd = 3.0×10²² m⁻³ (with n ≈ Nd). Using np = ni², what is the minority hole concentration p in m⁻³? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute ni² first and divide by Nd.",
+        "solution": "p = (1.5×10¹⁶)² / (3.0×10²²) = 2.25×10³² / (3.0×10²²) = 7.5×10⁹ m⁻³.",
+        "lesson_ids": [
+          "materials-science-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-11 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 7500000000.000001,
+        "unit": "",
+        "tolerance": 7500.000000000001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-11:drift-conductivity",
+      "type": "numeric",
+      "prompt": "A fictional doped semiconductor has n = 2.0×10²² m⁻³, μn = 0.12 m²/(V·s), p = 5.0×10⁹ m⁻³, μp = 0.04 m²/(V·s), and q = 1.602×10⁻¹⁹ C. What is the drift conductivity σ in S/m? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use σ = q(nμn + pμp) and verify SI units.",
+        "solution": "σ = 1.602×10⁻¹⁹ × (2.0×10²² × 0.12 + 5.0×10⁹ × 0.04) ≈ 384.48 S/m.",
+        "lesson_ids": [
+          "materials-science-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-11 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 384.480000000032,
+        "unit": "",
+        "tolerance": 0.000384480000000032,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-11:extrinsic-temp-regime",
+      "type": "single_choice",
+      "prompt": "Across the extrinsic saturation plateau where n ≈ Nd remains nearly constant as temperature rises moderately, why does a fictional doped semiconductor's conductivity typically decrease slightly?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-11-objective-3"
+      ],
+      "feedback": {
+        "hint": "Look at how thermal lattice vibrations affect carrier mobility μn(T) when n is fixed.",
+        "solution": "With carrier concentration pinned near Nd, increased phonon scattering reduces carrier mobility μn(T), lowering σ = qnμn until intrinsic excitation takes over at higher T.",
+        "lesson_ids": [
+          "materials-science-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-11 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Donors permanently convert into acceptors as temperature increases.",
+        "Increased lattice phonon scattering reduces carrier mobility while n stays nearly flat.",
+        "The bandgap widens infinitely above room temperature.",
+        "Elementary charge q decreases with rising temperature."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-11:bandgap-class-basis",
+      "type": "single_choice",
+      "prompt": "In an idealized band model at T = 0 K, what distinguishes a semiconductor from a metal?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-11-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compare the occupation of the highest bands and the presence of a forbidden energy gap.",
+        "solution": "A semiconductor has a completely filled valence band separated from an empty conduction band by a moderate forbidden bandgap, whereas a metal has a partially filled or overlapping band.",
+        "lesson_ids": [
+          "materials-science-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-11 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "A semiconductor has zero bandgap and overlapping valence/conduction bands.",
+        "A semiconductor has a filled valence band separated from an empty conduction band by a moderate gap, whereas a metal has states available across EF.",
+        "A metal cannot conduct unless dopants are added.",
+        "Semiconductors have higher density than all metals."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-11:carrier-evidence-limits",
+      "type": "multiple_select",
+      "prompt": "Why is a single room-temperature conductivity measurement insufficient to characterize a fictional doped semiconductor? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-science-11-objective-2",
+        "materials-science-11-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate the product nμ from individual carrier density, mobility, defects, and temperature regimes.",
+        "solution": "One σ value confounds carrier concentration with mobility, cannot distinguish intentional dopants from active defects, and omits freeze-out/intrinsic temperature limits.",
+        "lesson_ids": [
+          "materials-science-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-11 evidence practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "One σ value only constrains the mobility-weighted sum and cannot separate n from μ without additional evidence such as Hall measurements.",
+        "Knowing σ alone uniquely identifies both the dopant element and the exact crystal defect density.",
+        "Electrically active defects or grain boundaries can alter both carrier density and mobility.",
+        "Temperature-dependent measurements are needed to distinguish freeze-out, extrinsic saturation and intrinsic regimes."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-science-12:dielectric-capacitance",
+      "type": "numeric",
+      "prompt": "A fictional parallel-plate dielectric slab has relative permittivity εr = 25, plate area A = 2.0×10⁻⁴ m², thickness d = 1.0×10⁻³ m, and ε₀ = 8.854×10⁻¹² F/m. Neglecting fringing fields, what is the capacitance in picofarads (pF)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-12-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute C = εr ε₀ A / d in farads, then multiply by 10¹² to convert to pF.",
+        "solution": "C = 25 × 8.854×10⁻¹² × 2.0×10⁻⁴ / 1.0×10⁻³ = 4.427×10⁻¹¹ F = 44.27 pF.",
+        "lesson_ids": [
+          "materials-science-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-12 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 44.269999999999996,
+        "unit": "",
+        "tolerance": 4.4269999999999995e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-12:beer-lambert-intensity",
+      "type": "numeric",
+      "prompt": "Monochromatic light enters the bulk of a fictional optical plate at internal intensity I₀ = 100 W/m² with bulk absorption coefficient α = 200 m⁻¹ across thickness x = 0.0050 m. Using Beer–Lambert internal attenuation I = I₀ exp(−αx), what is the emerging intensity in W/m²? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Compute the dimensionless optical depth αx before taking exp(−αx).",
+        "solution": "αx = 200 × 0.0050 = 1.0, so I = 100 × exp(−1) = 36.7879441… W/m².",
+        "lesson_ids": [
+          "materials-science-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-12 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 36.787944117144235,
+        "unit": "",
+        "tolerance": 3.678794411714423e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-12:magnetic-flux-density",
+      "type": "numeric",
+      "prompt": "A fictional linear soft-magnetic core experiences field H = 1000 A/m with magnetic susceptibility χm = 499 (so M = χm H). Using μ₀ = 4π×10⁻⁷ T·m/A, what is the magnetic flux density B = μ₀(H + M) in Tesla? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-12-objective-2"
+      ],
+      "feedback": {
+        "hint": "Remember μr = 1 + χm, so H + M = (1 + χm)H.",
+        "solution": "H + M = 500 × 1000 = 500,000 A/m, so B = 4π×10⁻⁷ × 500,000 = 0.2π = 0.62831853… T.",
+        "lesson_ids": [
+          "materials-science-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-12 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.6283185307179586,
+        "unit": "",
+        "tolerance": 6.283185307179586e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-12:soft-hard-hysteresis",
+      "type": "single_choice",
+      "prompt": "Why are grain boundaries and fine precipitates that raise mechanical yield strength often undesirable in a fictional AC transformer core?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-12-objective-2"
+      ],
+      "feedback": {
+        "hint": "Think about how microstructural obstacles interact with magnetic domain-wall motion.",
+        "solution": "Microstructural defects pin magnetic domain walls, increasing coercivity Hc and hysteresis loop area (cyclic core loss).",
+        "lesson_ids": [
+          "materials-science-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-12 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "They eliminate vacuum permeability μ₀ inside the core.",
+        "They pin magnetic domain walls, raising coercivity and widening hysteresis energy loss per cycle.",
+        "They automatically turn a ferromagnet into a diamagnet.",
+        "They reduce dielectric breakdown strength in free space."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-12:fresnel-vs-absorption",
+      "type": "single_choice",
+      "prompt": "When evaluating a fictional transparent window from a single total-transmittance measurement at one thickness, what confounding risk arises?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Both boundary Fresnel reflection and bulk absorption/scattering reduce total transmitted light.",
+        "solution": "A single total-transmittance number confounds surface Fresnel reflection loss with bulk absorption and pore/grain-boundary scattering.",
+        "lesson_ids": [
+          "materials-science-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-12 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Fresnel surface reflection and bulk absorption/scattering both reduce transmission and cannot be separated from one thickness alone.",
+        "Refractive index n has zero effect on surface reflection at normal incidence.",
+        "Beer–Lambert absorption increases transmitted intensity above I₀.",
+        "Surface reflection depends only on sample thickness x."
+      ],
+      "solution_spec": {
+        "answer": 0
+      }
+    },
+    {
+      "id": "materials-science-12:functional-tradeoff-evidence",
+      "type": "multiple_select",
+      "prompt": "Which statements accurately preserve functional-property evidence boundaries across dielectric, magnetic and optical evaluations? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-science-12-objective-1",
+        "materials-science-12-objective-2",
+        "materials-science-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check frequency/wavelength dependence, loss terms, and microstructure sensitivity.",
+        "solution": "Permittivity varies with frequency and carries AC dissipation via tan δ, linear μr breaks down near saturation/hysteresis, and porosity causes optical scattering and dielectric weakness.",
+        "lesson_ids": [
+          "materials-science-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-12 evidence practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Relative permittivity depends on frequency and temperature as different polarization mechanisms relax.",
+        "A high static εr guarantees low AC dielectric heating regardless of loss tangent or frequency.",
+        "Porosity and grain boundaries can degrade both optical clarity via scattering and dielectric breakdown resistance.",
+        "Linear B = μ₀(1 + χm)H applies only within the unsaturated, low-hysteresis regime."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-science-13:nernst-potential",
+      "type": "numeric",
+      "prompt": "For a fictional divalent metal reduction half-cell M²⁺ + 2e⁻ ⇌ M(s) at 298.15 K with E° = −0.400 V and ion activity 0.010 (using RT ln(10)/F = 0.05916 V), what is the Nernst potential E in volts? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-13-objective-1"
+      ],
+      "feedback": {
+        "hint": "Use E = E° + (0.05916/z) log₁₀(a_M2+); note that log₁₀(0.010) = −2.",
+        "solution": "E = −0.400 + (0.05916 / 2) × (−2) = −0.400 − 0.05916 = −0.45916 V.",
+        "lesson_ids": [
+          "materials-science-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-13 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": -0.45916,
+        "unit": "",
+        "tolerance": 4.5916e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-13:faraday-mass-loss",
+      "type": "numeric",
+      "prompt": "A fictional divalent metal (M = 56.0 g/mol, z = 2) undergoes uniform model anodic dissolution at Icorr = 0.010 A for t = 86400 s. Using F = 96485 C/mol, what mass in grams is oxidized? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-13-objective-2"
+      ],
+      "feedback": {
+        "hint": "Apply Faraday's law Δm = M Icorr t / (z F); keep valence z = 2 in the denominator.",
+        "solution": "Δm = (56.0 × 0.010 × 86400) / (2 × 96485) = 0.25073327… g.",
+        "lesson_ids": [
+          "materials-science-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-13 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.2507332746022698,
+        "unit": "",
+        "tolerance": 2.507332746022698e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-13:cathode-anode-area",
+      "type": "numeric",
+      "prompt": "In a fictional galvanic couple, a cathode of area Ac = 0.040 m² carries total reduction current Ic = 2.0×10⁻³ A and is coupled to a small anode of area Aa = 4.0×10⁻⁴ m². By charge conservation (Ia = Ic), what is the average anodic current density ia in A/m²? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-13-objective-2"
+      ],
+      "feedback": {
+        "hint": "Total anodic current equals total cathodic current, then divide by the small anode area Aa.",
+        "solution": "ia = Ic / Aa = 2.0×10⁻³ / (4.0×10⁻⁴) = 5.0 A/m², 100× larger than the cathodic current density.",
+        "lesson_ids": [
+          "materials-science-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-13 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 4.9999999999999996e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-13:thermo-vs-kinetics",
+      "type": "single_choice",
+      "prompt": "A fictional alloy has a large positive thermodynamic cell EMF for oxidation in aerated water, yet shows negligible steady mass loss under a protective film. Which distinction explains this?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate equilibrium driving force (EMF) from reaction rate (Icorr).",
+        "solution": "Cell EMF indicates thermodynamic spontaneity, whereas actual mass-loss rate is governed kinetically by corrosion current Icorr and passive-film barriers.",
+        "lesson_ids": [
+          "materials-science-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-13 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Positive EMF guarantees rapid dissolution under all conditions.",
+        "Thermodynamic EMF predicts spontaneity, whereas kinetic barriers such as passivity can limit Icorr and mass-loss rate.",
+        "Standard reduction potentials must be multiplied by specimen area before subtracting.",
+        "Faraday's constant changes sign when a passive oxide forms."
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-13:passivity-pitting-threshold",
+      "type": "single_choice",
+      "prompt": "When an external oxidizer or galvanic couple shifts a fictional passivating alloy's mixed potential above its pitting breakdown potential Epit, what risk arises?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Think about what happens when localized film breakdown creates tiny active pits surrounded by a large passive cathode.",
+        "solution": "Localized passivity breakdown can initiate rapid pitting inside tiny active anodes driven by the surrounding large passive surface.",
+        "lesson_ids": [
+          "materials-science-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-13 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Uniform Faraday thinning predicts the exact maximum pit depth automatically.",
+        "Passivation permanently stops all localized attack regardless of chloride or potential.",
+        "Localized breakdown can drive intense anodic current density inside pits despite low average uniform loss.",
+        "Anodic current drops to zero because Epit is exceeded."
+      ],
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "materials-science-13:corrosion-evidence-limits",
+      "type": "multiple_select",
+      "prompt": "Which boundaries apply when interpreting synthetic electrochemical corrosion models? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-science-13-objective-1",
+        "materials-science-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Check intensive potentials, uniform vs localized geometry, and non-operational boundaries.",
+        "solution": "Standard potentials are intensive, uniform Faraday mass loss misses localized pitting/crevice penetration, and fictional models supply no test procedure or real compatibility approval.",
+        "lesson_ids": [
+          "materials-science-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-13 evidence practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Standard half-cell potentials are intensive quantities and are not scaled by stoichiometric multipliers.",
+        "Uniform Faraday mass loss captures the full penetration risk of localized pitting and crevice corrosion.",
+        "An unfavorable small-anode / large-cathode area ratio concentrates anodic current density onto the anode.",
+        "These synthetic calculations supply no electrochemical instrument setting, standard-specific compliance or real alloy approval."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-science-14:lot-diffusion-depth",
+      "type": "numeric",
+      "prompt": "From the synthetic synthesis table, Lot S2 uses D = 1.6×10⁻¹¹ m²/s and t = 2500 s. What is its characteristic nonsteady diffusion depth 2√(Dt) in millimeters? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute √(Dt) in meters, convert to millimeters, and multiply by 2.",
+        "solution": "Dt = 1.6×10⁻¹¹ × 2500 = 4.0×10⁻⁸ m², √(Dt) = 2.0×10⁻⁴ m = 0.20 mm, so 2√(Dt) = 0.40 mm.",
+        "lesson_ids": [
+          "materials-science-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-14 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.4,
+        "unit": "",
+        "tolerance": 4e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-14:weibull-failure-prob",
+      "type": "numeric",
+      "prompt": "From the synthetic synthesis table, Lot S3 has Weibull characteristic strength σ₀ = 250 MPa and modulus m = 4. At reference tensile stress σ = 125 MPa, what is the Weibull failure probability Pf as a percentage (0 to 100)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute Pf = 100 × [1 − exp(−(σ/σ₀)^m)]; do not report the survival probability exp(−(σ/σ₀)^m).",
+        "solution": "(125/250)⁴ = 0.5⁴ = 0.0625, so Pf = 100 × [1 − exp(−0.0625)] = 6.0586937…%.",
+        "lesson_ids": [
+          "materials-science-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-14 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 6.058693718652419,
+        "unit": "",
+        "tolerance": 6.058693718652419e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-14:lot-xrd-lattice",
+      "type": "numeric",
+      "prompt": "From the synthetic synthesis table, Lot S1 shows a stipulated cubic (200) reflection at 2θ = 50.0° with λ = 0.154 nm. What is the cubic lattice parameter a in nanometers? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "Halve 2θ to θ = 25.0°, find d = λ/[2sin(θ)], then multiply by √(2² + 0² + 0²) = 2.",
+        "solution": "d(200) = 0.154 / [2 sin(25°)] = 0.18219752… nm, and a = 2d = 0.36439504… nm.",
+        "lesson_ids": [
+          "materials-science-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-14 numeric practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.36439504380548476,
+        "unit": "",
+        "tolerance": 3.6439504380548474e-07,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "materials-science-14:lot-eligibility-screen",
+      "type": "single_choice",
+      "prompt": "Applying the assignment's hard synthetic gates (2√(Dt) ≥ 0.35 mm, icorr ≤ 0.25 A/m², Pf ≤ 10%, and complete non-blank records), which candidate lots are conditionally eligible within the teaching model?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-14-objective-2"
+      ],
+      "feedback": {
+        "hint": "Check each hard gate independently before comparing trade-offs.",
+        "solution": "Lot S1 and Lot S3 satisfy all three quantitative gates with complete synthetic entries; Lot S2 fails the corrosion gate (0.42 > 0.25 A/m²), and Lot S4 is missing corrosion evidence.",
+        "lesson_ids": [
+          "materials-science-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-14 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Lot S1 and Lot S2 only",
+        "Lot S1 and Lot S3 only",
+        "Lot S3 and Lot S4 only",
+        "All four lots because diffusion depth passes for every lot"
+      ],
+      "solution_spec": {
+        "answer": 1
+      }
+    },
+    {
+      "id": "materials-science-14:lot-missing-corrosion",
+      "type": "single_choice",
+      "prompt": "Lot S4 has a blank corrosion current density (`corrosion-evidence-unknown`) while passing the diffusion depth gate. How must it be handled in the synthesis dossier?",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-14-objective-2",
+        "materials-science-14-objective-3"
+      ],
+      "feedback": {
+        "hint": "Never substitute zero or another lot's number for missing evidence.",
+        "solution": "Missing corrosion evidence remains unknown, so Lot S4 cannot be treated as zero-corrosion or conditionally eligible without that measurement.",
+        "lesson_ids": [
+          "materials-science-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-14 decision practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Enter 0 A/m² for Lot S4 so it passes the corrosion gate.",
+        "Copy Lot S3's corrosion current density because both are oxides/ceramics.",
+        "Retain `corrosion-evidence-unknown` and disqualify it from passing the corrosion gate until evidence is supplied.",
+        "Waive the corrosion gate because diffusion depth exceeds 0.35 mm."
+      ],
+      "solution_spec": {
+        "answer": 2
+      }
+    },
+    {
+      "id": "materials-science-14:synthesis-tradeoff-audit",
+      "type": "multiple_select",
+      "prompt": "Which conclusions belong in a sound cumulative synthesis dossier comparing Lot S1 and Lot S3? Select all that apply.",
+      "points": 2,
+      "objective_ids": [
+        "materials-science-14-objective-2",
+        "materials-science-14-objective-3"
+      ],
+      "feedback": {
+        "hint": "Separate distinct physical channels, trade-offs, and unmeasured risks.",
+        "solution": "Lot S1 and Lot S3 trade uniform corrosion current against Weibull brittle-fracture scatter, one XRD peak leaves composition unresolved, and unmeasured fatigue/pitting/joining gates stay open.",
+        "lesson_ids": [
+          "materials-science-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original materials-science-14 evidence practice developed with substantial AI assistance on 2026-12-13; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "options": [
+        "Lot S3 has lower uniform corrosion current density than Lot S1, whereas Lot S1 has lower Weibull failure probability at 125 MPa.",
+        "Passing all three synthetic teaching gates qualifies Lot S1 and Lot S3 for immediate service without fatigue or joining evidence.",
+        "One stipulated cubic XRD peak constrains interplanar spacing but does not uniquely identify chemical composition or phase purity.",
+        "Cyclic fatigue, pitting potential Epit, thermal stability and joining remain unresolved evidence gaps."
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
     }
   ]
 }

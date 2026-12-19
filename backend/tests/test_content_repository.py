@@ -690,3 +690,62 @@ def test_private_assessment_symlink_cannot_escape_mount(tmp_path):
     repository = ContentRepository(public_root, second_private_root)
     with pytest.raises(ContentInvalid):
         repository.assessment_source_file("cell-biology", "private://answer.json")
+
+
+def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
+    content_root = Path(__file__).resolve().parents[2] / "content"
+    repository = ContentRepository(content_root)
+
+    curriculum = repository.curriculum()
+    track_ids = [track.id for track in curriculum.degree_tracks]
+    assert track_ids == [
+        "track-foundational-stem-engineering-core",
+        "track-regenerative-medicine-bioengineering",
+        "track-autonomous-labs-robotics",
+        "track-lab-facilities-energy-nuclear-materials",
+    ]
+    for track in curriculum.degree_tracks:
+        disclaimer = track.non_credential_disclaimer.lower()
+        assert "not" in disclaimer or "no " in disclaimer
+        assert "credit" in disclaimer or "accredit" in disclaimer
+        assert track.hands_on_projects
+        for project in track.hands_on_projects:
+            assert project.course_ids
+            assert project.cost_and_sourcing_focus
+
+    expected_packages = {
+        "biophysics": (
+            "0.1.0",
+            16,
+            6,
+            [
+                "labs/single-molecule-traces.csv",
+                "assignments/biophysics-assay-rehearsal.csv",
+                "assessment-specs/biophysics-assay-candidates.csv",
+            ],
+        ),
+        "nanomedicine": (
+            "0.1.0",
+            17,
+            6,
+            [
+                "labs/nanoparticle-metrology.csv",
+                "assignments/nanocarrier-candidates.csv",
+            ],
+        ),
+        "biomaterials": ("0.6.0", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
+        "materials-science": ("0.2.0", 14, None, []),
+    }
+    for course_id, (version, lesson_count, case_count, resources) in expected_packages.items():
+        course = repository.course(course_id)
+        assert course.version == version
+        lessons = [lesson for module in course.modules for lesson in module.lessons]
+        assert len(lessons) == lesson_count
+        if case_count is not None:
+            assert len(repository.case_studies(course_id)) == case_count
+        for rel_path in resources:
+            resource_bytes = repository.learner_resource(course_id, rel_path)
+            assert len(resource_bytes) > 0 and b"\n" in resource_bytes
+        first_question = repository.questions(course_id)[0]
+        public = repository.public_question(first_question)
+        assert "solution_spec" not in public.model_dump()

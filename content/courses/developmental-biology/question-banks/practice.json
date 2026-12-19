@@ -1,0 +1,4991 @@
+{
+  "schema_version": "1.0",
+  "course_id": "developmental-biology",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "developmental-biology-1:ca-wave-speed",
+      "type": "numeric",
+      "prompt": "In synthetic oocyte model Zyg-1A, effective buffered Ca2+ diffusivity is D_eff = 36.0 um^2/s and autocatalytic release rate is k_rel = 0.250 s^-1. Using the Fisher wave relation v = 2*sqrt(D_eff * k_rel), calculate the cortical calcium wave speed in um/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate v = 2 * sqrt(36.0 * 0.250).",
+        "solution": "v = 2 * sqrt(9.0) = 6 um/s.",
+        "lesson_ids": [
+          "developmental-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ca-wave-02",
+            "prompt": "In alternate synthetic oocyte model Zyg-1B, effective buffered Ca2+ diffusivity is D_eff = 16.0 um^2/s and release rate is k_rel = 0.490 s^-1. Using v = 2*sqrt(D_eff * k_rel), calculate the cortical wave speed in um/s. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 5.6,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply 16.0 by 0.490, take the square root, and multiply by 2.",
+              "solution": "v = 2 * sqrt(7.84) = 5.6 um/s.",
+              "lesson_ids": [
+                "developmental-biology-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-1:mzt-cycle-number",
+      "type": "numeric",
+      "prompt": "A synthetic diploid zygote has constant cytoplasmic volume V_cyto = 6.40×10⁷ um^3 and initial nuclear volume V_nuc,0 = 625.0 um^3. If the mid-blastula transition triggers at nucleocytoplasmic ratio R* = 0.080, calculate the critical cleavage cycle number n*. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 13.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve 2^n * V_nuc,0 / V_cyto = R* using log2.",
+        "solution": "n* = log2((0.080 * 6.40×10⁷) / 625.0) = log2(8192) = 13 cycles.",
+        "lesson_ids": [
+          "developmental-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-1:fertilization-mzt-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic deuterostome egg (diameter d = 600.0 um) has extracellular [Na+]_out = 450.0 mM and intracellular [Na+]_in = 30.0 mM (with RT/F = 25.69 mV), and propagates a cortical Ca2+ wave at 6.00 um/s. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "developmental-biology-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "e_na_mv",
+          "type": "numeric",
+          "prompt": "Sodium Nernst equilibrium potential E_Na in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "transit_s",
+          "type": "numeric",
+          "prompt": "Semicircular cortical transit time (pi*d)/(2*v) in s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "haploid_shift",
+          "type": "single_choice",
+          "prompt": "How does haploid fertilization change the MZT cycle threshold n*?",
+          "options": [
+            "MZT delays by exactly 1 cleavage cycle (n* + 1)",
+            "MZT accelerates by 2 cleavage cycles (n* - 2)",
+            "MZT cycle number n* stays unchanged"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "e_na_mv",
+            "type": "numeric",
+            "answer": 69.56980966631578,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "transit_s",
+            "type": "numeric",
+            "answer": 157.07963267948966,
+            "unit": "",
+            "tolerance": 0.8,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "haploid_shift",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute E_Na = 25.69 * ln(450/30), semicircular arc length pi*d/2, and note haploid DNA halves V_nuc,0.",
+        "solution": "E_Na = 69.57 mV, transit = 157.08 s, and halving DNA per nucleus requires one extra doubling cycle.",
+        "lesson_ids": [
+          "developmental-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-1:cleavage-blocks-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about fertilization polyspermy blocks, cortical Ca2+ waves, and MZT titration.",
+      "options": [
+        "The fast block relies on rapid Na+ influx depolarizing V_m above 0 mV within seconds of first sperm fusion.",
+        "The slow block uses IP3-triggered cortical Ca2+ release to drive exocytosis and elevate the fertilization envelope.",
+        "During equal holoblastic cleavage without growth, individual blastomere volume drops by 2^-n while total DNA grows as 2^n.",
+        "Tetraploid embryos contain twice as much DNA per nucleus as diploids and therefore delay MZT by one extra cycle."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall how DNA ploidy shifts the N/C titration ratio 2^n * V_nuc,0 / V_cyto = R*.",
+        "solution": "Statements 0, 1, and 2 hold; tetraploids reach R* one cycle earlier (n* - 1), not later.",
+        "lesson_ids": [
+          "developmental-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-1:nernst-fast-block",
+      "type": "single_choice",
+      "prompt": "Why must the electrical fast block to polyspermy be followed by a structural slow block?",
+      "options": [
+        "Ion pumps and K+ channels repolarize the oocyte membrane within minutes, ending electrostatic exclusion.",
+        "Depolarization permanently destroys all egg surface receptors after 500 ms.",
+        "Cortical granules cannot fuse until membrane potential returns below -90 mV.",
+        "Sperm motility increases exponentially above +15 mV."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider how long a transient membrane depolarization can persist energetically.",
+        "solution": "Membrane repolarization restores negative resting potential within minutes, requiring a permanent physical envelope barrier.",
+        "lesson_ids": [
+          "developmental-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-1:blastomere-volume-ratio",
+      "type": "single_choice",
+      "prompt": "After 8 synchronous equal holoblastic cleavage cycles from a zygote of volume V_0, what is the volume of each blastomere?",
+      "options": [
+        "V_0 / 256",
+        "V_0 / 128",
+        "V_0 / 64",
+        "V_0 / 16"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Count blastomeres as 2^n for n = 8.",
+        "solution": "With 2^8 = 256 equal blastomeres conserving total volume V_0, each blastomere has volume V_0 / 256.",
+        "lesson_ids": [
+          "developmental-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-2:sdd-boundary-um",
+      "type": "numeric",
+      "prompt": "In synthetic embryonic field Morph-2A, a morphogen diffuses at D = 20.0 um^2/s with uniform first-order decay k = 0.0050 s^-1 from source C_0 = 160.0 nM. Calculate the French-flag boundary position x_theta in um where concentration reaches threshold theta = 20.0 nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 131.51543065760475,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "First compute lambda = sqrt(D/k), then x_theta = lambda * ln(C_0 / theta).",
+        "solution": "lambda = sqrt(4000) = 63.246 um; x_theta = 63.246 * ln(8) = 131.52 um.",
+        "lesson_ids": [
+          "developmental-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "sdd-02",
+            "prompt": "In alternate synthetic field Morph-2B, a morphogen diffuses at D = 27.0 um^2/s with decay rate k = 0.0030 s^-1 from source C_0 = 160.0 nM. Calculate the boundary position x_theta in um for threshold theta = 20.0 nM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 197.27314598640714,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute lambda = sqrt(27.0 / 0.0030) = sqrt(9000) first.",
+              "solution": "lambda = 94.868 um; x_theta = 197.27 um.",
+              "lesson_ids": [
+                "developmental-biology-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-2:boundary-precision-um",
+      "type": "numeric",
+      "prompt": "For an exponential morphogen gradient with decay length lambda = 63.2456 um and relative concentration readout noise CV_C = sigma_C / theta = 0.090, calculate the French-flag positional boundary error sigma_x in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.692099788303082,
+        "unit": "μm",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply linear error propagation sigma_x = lambda * CV_C.",
+        "solution": "sigma_x = 63.2456 * 0.090 = 5.6921 um.",
+        "lesson_ids": [
+          "developmental-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-2:sdd-powerlaw-table",
+      "type": "data_interpretation",
+      "prompt": "Compare an exponential SDD gradient (D = 20.0 um^2/s, k = 0.0050 s^-1, C_0 = 160.0 nM) against a quadratic self-enhanced clearance gradient (D = 24.0 um^2/s, k_2 = 0.010 nM^-1 s^-1, C_0 = 90.0 nM). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "lambda_um",
+          "type": "numeric",
+          "prompt": "Characteristic exponential decay length lambda in um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "shift_2x_um",
+          "type": "numeric",
+          "prompt": "Boundary displacement Delta x_theta in um when C_0 doubles in the exponential SDD model.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x0_um",
+          "type": "numeric",
+          "prompt": "Power-law offset scale x_0 = sqrt(6*D/(k_2*C_0)) in um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "buffering",
+          "type": "single_choice",
+          "prompt": "Which gradient better buffers distal positions against fluctuations in source amplitude C_0?",
+          "options": [
+            "Self-enhanced power-law clearance because x_0 shrinks as C_0 rises",
+            "Linear first-order SDD because lambda grows proportionally with C_0",
+            "Both exhibit identical ln(2) amplitude sensitivity everywhere"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lambda_um",
+            "type": "numeric",
+            "answer": 63.245553203367585,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "shift_2x_um",
+            "type": "numeric",
+            "answer": 43.83847688586826,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x0_um",
+            "type": "numeric",
+            "answer": 12.649110640673518,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "buffering",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use lambda = sqrt(D/k), Delta x = lambda * ln(2), and x_0 = sqrt(6*D/(k_2*C_0)).",
+        "solution": "lambda = 63.246 um, Delta x = 43.838 um, x_0 = 12.649 um.",
+        "lesson_ids": [
+          "developmental-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-2:morphogen-scaling-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about morphogen gradients and embryo size scaling.",
+      "options": [
+        "Doubling source amplitude C_0 in an exponential SDD gradient shifts every fate boundary outward by lambda * ln(2).",
+        "Increasing lambda improves distal signaling reach while worsening positional precision sigma_x = lambda * CV_C at fixed noise.",
+        "Expander-repressor feedback adjusts clearance rate globally so lambda scales proportionally with embryo length L.",
+        "In a self-enhanced quadratic clearance model (-k_2 C^2), steady-state concentration decays exponentially as e^(-x/x_0)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the functional form of steady-state C(x) under quadratic clearance D C'' - k_2 C^2 = 0.",
+        "solution": "Statements 0, 1, and 2 hold; quadratic self-clearance produces an algebraic power law (x + x_0)^-2, not an exponential.",
+        "lesson_ids": [
+          "developmental-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-2:reflecting-boundary-condition",
+      "type": "single_choice",
+      "prompt": "When does the semi-infinite exponential C_0 * exp(-x/lambda) closely approximate a finite tissue of length L with zero distal flux?",
+      "options": [
+        "When tissue length satisfies L >= 3 * lambda so distal boundary reflection is negligible.",
+        "When decay length satisfies lambda >> L so concentration stays spatially flat.",
+        "Only when diffusivity D equals zero.",
+        "Only when source concentration C_0 equals threshold theta."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare cosh((L-x)/lambda)/cosh(L/lambda) against exp(-x/lambda) when L/lambda is large.",
+        "solution": "For L >= 3*lambda, cosh((L-x)/lambda)/cosh(L/lambda) matches exp(-x/lambda) closely across anterior and medial domains.",
+        "lesson_ids": [
+          "developmental-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-2:precision-steepness-tradeoff",
+      "type": "single_choice",
+      "prompt": "If two morphogen models produce the same threshold position x_theta = 120 um, which model yields sharper spatial boundary precision at fixed relative readout noise CV_C?",
+      "options": [
+        "The model with smaller lambda and proportionally larger source ratio C_0 / theta.",
+        "The model with larger lambda and smaller source ratio C_0 / theta.",
+        "Both yield identical boundary error sigma_x because x_theta is equal.",
+        "Precision depends only on C_0 and is independent of lambda."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall sigma_x = lambda * CV_C.",
+        "solution": "Because sigma_x scales linearly with lambda at fixed CV_C, a steeper gradient (smaller lambda, higher C_0/theta) minimizes boundary blur.",
+        "lesson_ids": [
+          "developmental-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-3:turing-wavelength-um",
+      "type": "numeric",
+      "prompt": "A synthetic dermal Turing model has Jacobian entries f_u = +0.500 h^-1, f_v = -1.000 h^-1, g_u = +0.900 h^-1, g_v = -0.700 h^-1, activator diffusivity D_u = 4.00 um^2/h, and inhibitor diffusivity D_v = 64.0 um^2/h. Calculate the fastest-growing Turing wavelength Lambda = 2*pi / q_peak in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 26.310155998761086,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate q_peak^2 = (D_v*f_u + D_u*g_v) / (2 * D_u * D_v), then Lambda = 2*pi / q_peak.",
+        "solution": "q_peak^2 = (32.0 - 2.8) / 512.0 = 0.057031 um^-2, so Lambda = 2*pi / 0.23881 = 26.31 um.",
+        "lesson_ids": [
+          "developmental-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "turing-02",
+            "prompt": "An alternate synthetic dermal Turing model keeps f_u = +0.500 h^-1, f_v = -1.000 h^-1, g_u = +0.900 h^-1, g_v = -0.700 h^-1, with D_u = 3.00 um^2/h and D_v = 75.0 um^2/h. Calculate the peak Turing wavelength Lambda in um. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 22.401881429487457,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Recompute q_peak^2 = (75*0.5 - 3*0.7) / (2*3*75).",
+              "solution": "q_peak^2 = 35.4 / 450 = 0.07867 um^-2, Lambda = 22.402 um.",
+              "lesson_ids": [
+                "developmental-biology-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-3:dispersion-lhs",
+      "type": "numeric",
+      "prompt": "For the dermal Turing parameters above (f_u = 0.500 h^-1, g_v = -0.700 h^-1, D_u = 4.00 um^2/h, D_v = 64.0 um^2/h), calculate the instability numerator (D_v*f_u + D_u*g_v) in um^2/h^2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 29.2,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate D_v * f_u + D_u * g_v directly.",
+        "solution": "64.0*(0.500) + 4.00*(-0.700) = 32.0 - 2.80 = 29.2 um^2/h^2.",
+        "lesson_ids": [
+          "developmental-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-3:schnakenberg-table",
+      "type": "data_interpretation",
+      "prompt": "Consider dimensionless Schnakenberg kinetics f(u,v) = a - u + u^2 v and g(u,v) = b - u^2 v with a = 0.20 and b = 1.00. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "u_star",
+          "type": "numeric",
+          "prompt": "Homogeneous steady-state activator level u* = a + b.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_star",
+          "type": "numeric",
+          "prompt": "Homogeneous steady-state inhibitor level v* = b / (a+b)^2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "f_u",
+          "type": "numeric",
+          "prompt": "Jacobian self-activation entry f_u = (b - a)/(a + b).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "self_act",
+          "type": "single_choice",
+          "prompt": "Why must b > a hold for Turing instability in the Schnakenberg model?",
+          "options": [
+            "f_u = (b - a)/(a + b) must be positive so the activator self-amplifies locally",
+            "det(J) = (a + b)^2 turns negative when b < a",
+            "Diffusivity D_u becomes imaginary when b < a"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "u_star",
+            "type": "numeric",
+            "answer": 1.2,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_star",
+            "type": "numeric",
+            "answer": 0.6944444444444444,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "f_u",
+            "type": "numeric",
+            "answer": 0.6666666666666667,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "self_act",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Substitute a = 0.20 and b = 1.00 into the exact Schnakenberg steady-state and Jacobian formulas.",
+        "solution": "u* = 1.2, v* = 0.69444, f_u = 0.66667, requiring b > a for f_u > 0.",
+        "lesson_ids": [
+          "developmental-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-3:turing-conditions-select",
+      "type": "multiple_select",
+      "prompt": "Select every mathematical requirement for diffusion-driven Turing instability in a two-component activator-inhibitor system.",
+      "options": [
+        "Homogeneous trace f_u + g_v < 0 and determinant f_u*g_v - f_v*g_u > 0.",
+        "Opposite signs of diagonal Jacobian entries (f_u > 0 and g_v < 0) so D_v*f_u + D_u*g_v can turn positive.",
+        "Inhibitor diffusivity sufficiently exceeds activator diffusivity so D_v*f_u + D_u*g_v > 2*sqrt(D_u*D_v*det(J)).",
+        "Equal diffusivities D_u = D_v maximize the Turing instability bandwidth."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what happens to D_v*f_u + D_u*g_v when D_u = D_v and f_u + g_v < 0.",
+        "solution": "Statements 0, 1, and 2 are necessary; if D_u = D_v, then D*(f_u + g_v) < 0, forbidding Turing instability.",
+        "lesson_ids": [
+          "developmental-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-3:turing-domain-minimum",
+      "type": "single_choice",
+      "prompt": "If an embryonic dermal patch has width L smaller than half the critical Turing wavelength (L < Lambda_c / 2) under zero-flux boundaries, what spatial pattern forms?",
+      "options": [
+        "The tissue remains spatially uniform because even the fundamental cosine mode m = 1 is stable.",
+        "Twice as many stripes form to pack inside L.",
+        "Infinite-frequency noise dominates regardless of diffusion.",
+        "The activator and inhibitor reverse roles spontaneously."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the fundamental zero-flux mode wavenumber q_1 = pi / L relative to q_c = 2*pi / Lambda_c.",
+        "solution": "When L < Lambda_c / 2, q_1 = pi/L > 2*pi/Lambda_c falls outside the unstable band, suppressing periodic patterning.",
+        "lesson_ids": [
+          "developmental-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-3:effective-diffusivity-ratio",
+      "type": "single_choice",
+      "prompt": "How can two morphogen proteins of nearly identical molecular weight still achieve a large effective diffusivity ratio D_v / D_u in vivo?",
+      "options": [
+        "Differential extracellular matrix trapping or receptor-mediated internalization slows the activator's effective diffusivity.",
+        "Stokes-Einstein thermal motion naturally gives identical proteins a 20-fold diffusivity difference.",
+        "Cytoplasmic viscosity reverses Fick's sign for inhibitors.",
+        "Turing patterning works equally well when D_u = D_v."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish free-solution diffusivity from effective tissue diffusivity with binding/trapping.",
+        "solution": "Transient heparan-sulfate or receptor binding reduces D_u,eff without changing free aqueous molecular weight.",
+        "lesson_ids": [
+          "developmental-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-4:hill-boundary-um",
+      "type": "numeric",
+      "prompt": "A synthetic anterior gradient M(x) = M_0 * exp(-x/lambda) has M_0 = 120.0 nM and lambda = 80.0 um, activating a zygotic gap enhancer with half-maximal threshold K = 15.0 nM. Calculate the half-maximal expression boundary x_1/2 in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 166.35532333438687,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Set M(x_1/2) = K and solve x_1/2 = lambda * ln(M_0 / K).",
+        "solution": "x_1/2 = 80.0 * ln(120.0 / 15.0) = 80.0 * ln(8) = 166.36 um.",
+        "lesson_ids": [
+          "developmental-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bcd-02",
+            "prompt": "An alternate synthetic anterior gradient has M_0 = 120.0 nM, longer decay length lambda = 90.0 um, and enhancer threshold K = 15.0 nM. Calculate the half-maximal boundary x_1/2 in um. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 187.14973875118523,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Multiply 90.0 um by ln(8).",
+              "solution": "x_1/2 = 90.0 * ln(8) = 187.15 um.",
+              "lesson_ids": [
+                "developmental-biology-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-4:transition-width-um",
+      "type": "numeric",
+      "prompt": "For an anterior morphogen gradient with decay length lambda = 80.0 um decoded by a cooperative Hill enhancer of Hill coefficient n = 5, calculate the transition width w_transition = 4*lambda / n in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 64.0,
+        "unit": "μm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Divide 4 * lambda by the Hill coefficient n.",
+        "solution": "w_transition = (4 * 80.0) / 5 = 64 um.",
+        "lesson_ids": [
+          "developmental-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-4:gap-enhancer-table",
+      "type": "data_interpretation",
+      "prompt": "A synthetic blastoderm (lambda = 80.0 um, nuclear spacing = 8.0 um) uses a cooperative enhancer with n = 5 and a symmetric mutual-repression toggle with alpha/gamma = 15.0 nM, K = 3.0 nM, and m = 2. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-4-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "slope_per_um",
+          "type": "numeric",
+          "prompt": "Spatial activation slope |df/dx| at x_1/2 in um^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "nuclei_span",
+          "type": "numeric",
+          "prompt": "Number of nuclear diameters spanned by w_transition = 4*lambda / n.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rho_toggle",
+          "type": "numeric",
+          "prompt": "Dimensionless toggle repression strength rho = alpha / (gamma * K).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bistable_regime",
+          "type": "single_choice",
+          "prompt": "Is the mutual-repression circuit bistable at rho = 5.0 and m = 2?",
+          "options": [
+            "Yes, because rho = 5.0 exceeds the symmetric m = 2 saddle-node threshold rho_c = 2.0",
+            "No, because m = 2 requires rho > 10.0 to break symmetry",
+            "No, symmetric mutual repression is always monostable"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "slope_per_um",
+            "type": "numeric",
+            "answer": 0.015625,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "nuclei_span",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rho_toggle",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bistable_regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute |df/dx| = n/(4*lambda), divide w_transition by 8.0 um, and evaluate alpha/(gamma*K).",
+        "solution": "|df/dx| = 0.015625 um^-1, span = 8 nuclei, rho = 5 > 2.0 (bistable).",
+        "lesson_ids": [
+          "developmental-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-4:ap-canalization-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding maternal Bicoid decoding and zygotic gap-gene boundary sharpening.",
+      "options": [
+        "Increasing Hill cooperativity n sharpens boundary slope |df/dx| = n/(4*lambda) without changing the half-maximal position x_1/2.",
+        "Mutual cross-repression between gap genes creates bistable attractors that canalize borders against maternal dose variation.",
+        "A pure single-pole exponential gradient with fixed lambda fails to preserve fractional boundary x_1/2 / L when embryo length L doubles.",
+        "A Langmuir non-cooperative binding site (n = 1) produces a steeper spatial border than n = 6."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how n enters both x_1/2 and |df/dx|.",
+        "solution": "Statements 0, 1, and 2 are true; n = 1 gives a 6-fold wider transition than n = 6.",
+        "lesson_ids": [
+          "developmental-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-4:gap-nullcline-basin",
+      "type": "single_choice",
+      "prompt": "In a phase plane of two mutually repressing gap factors (A, B) in the bistable regime, how does a transient anterior Bicoid pulse determine cell fate?",
+      "options": [
+        "It biases initial synthesis into either the high-A or high-B attractor basin across the separatrix.",
+        "It permanently eliminates all steady states from the differential equations.",
+        "It forces both A and B to oscillate continuously.",
+        "It changes the physical diffusion constant of nuclear DNA."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think of the separatrix dividing two stable steady states in a toggle switch.",
+        "solution": "Maternal input nudges trajectories across the unstable saddle separatrix into the appropriate stable gap-gene basin.",
+        "lesson_ids": [
+          "developmental-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-4:bicoid-dose-shift",
+      "type": "single_choice",
+      "prompt": "If maternal bicoid mRNA dosage is experimentally doubled (M_0 -> 2 M_0) in a pure exponential decoding model without gap-gene compensation, by how much does x_1/2 shift posteriorly?",
+      "options": [
+        "lambda * ln(2)",
+        "2 * lambda",
+        "lambda / 2",
+        "0 um, because x_1/2 is independent of M_0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare lambda*ln(2*M_0/K) minus lambda*ln(M_0/K).",
+        "solution": "Doubling M_0 adds lambda * ln(2) to x_1/2 = lambda * ln(M_0 / K).",
+        "lesson_ids": [
+          "developmental-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-5:convergent-extension-width",
+      "type": "numeric",
+      "prompt": "A synthetic mesodermal sheet of constant thickness has initial length L_0 = 250.0 um and width W_0 = 600.0 um. Area-conserving convergent extension elongates the tissue to L_f = 750.0 um. Calculate the final mediolateral width W_f in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 200.0,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply area conservation L_0 * W_0 = L_f * W_f.",
+        "solution": "W_f = 600.0 * (250.0 / 750.0) = 200 um.",
+        "lesson_ids": [
+          "developmental-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ce-02",
+            "prompt": "An alternate synthetic mesodermal sheet of constant thickness has initial length L_0 = 300.0 um and width W_0 = 540.0 um, elongating via area-conserving intercalation to L_f = 900.0 um. Calculate W_f in um. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 180.0,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Divide W_0 by stretch ratio 900.0 / 300.0 = 3.0.",
+              "solution": "W_f = 540.0 / 3.0 = 180 um.",
+              "lesson_ids": [
+                "developmental-biology-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-5:apical-wedge-radius",
+      "type": "numeric",
+      "prompt": "During synthetic ventral furrow invagination, epithelial cells of height h = 30.0 um constrict their apical width to w_a = 3.00 um while keeping basal width w_b = 9.00 um. Calculate the induced circular radius of curvature R_curve = h*(w_a + w_b) / (2*(w_b - w_a)) in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "μm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Substitute h, w_a, and w_b into the circular wedge formula.",
+        "solution": "R_curve = 30.0 * 12.0 / (2 * 6.0) = 30 um.",
+        "lesson_ids": [
+          "developmental-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-5:gastrulation-emt-table",
+      "type": "data_interpretation",
+      "prompt": "An area-conserving sheet doubles in AP length (lambda_AP = 2.00), and E-cadherin expression obeys E = 120.0 / (1 + (S / 24.0)^4) with Snail repressor S. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "strain_ap",
+          "type": "numeric",
+          "prompt": "True logarithmic Hencky AP strain ln(L_f / L_0).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ecad_epi",
+          "type": "numeric",
+          "prompt": "Epithelial steady-state E-cadherin level at low Snail S = 12.0 nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ecad_mes",
+          "type": "numeric",
+          "prompt": "Mesenchymal steady-state E-cadherin level at high Snail S = 48.0 nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dah_sorting",
+          "type": "single_choice",
+          "prompt": "Under Steinberg's Differential Adhesion Hypothesis, which germ layer occupies the outer enveloping position?",
+          "options": [
+            "The tissue with lower effective surface tension sigma",
+            "The tissue with higher cortical tension and zero intercellular adhesion",
+            "The tissue with larger cell nuclei regardless of tension"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "strain_ap",
+            "type": "numeric",
+            "answer": 0.6931471805599453,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ecad_epi",
+            "type": "numeric",
+            "answer": 112.94117647058823,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ecad_mes",
+            "type": "numeric",
+            "answer": 7.0588235294117645,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dah_sorting",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute ln(2.0), evaluate E at S = 12 nM and S = 48 nM, and minimize surface free energy.",
+        "solution": "strain = 0.69315, E(12) = 112.94, E(48) = 7.0588; lower surface tension envelops.",
+        "lesson_ids": [
+          "developmental-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-5:gastrulation-mechanics-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about gastrulation mechanics, differential adhesion, and EMT switching.",
+      "options": [
+        "Mediolateral cell intercalation lengthens the AP axis while narrowing ML width at roughly constant tissue thickness.",
+        "Apical actomyosin constriction narrows w_a below w_b, generating concave inward curvature R_curve.",
+        "Hysteretic Snail-ZEB-miR-200 feedback allows cells to remain mesenchymal even after transient inductive TGF-beta signals dip slightly.",
+        "Passive epiboly thinning (lambda_h < 1) narrows mediolateral width while elongating only one axis."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Contrast anisotropic convergent extension against isotropic epiboly thinning.",
+        "solution": "Statements 0, 1, and 2 hold; passive thinning (epiboly) expands a sheet isotropically across both planar axes.",
+        "lesson_ids": [
+          "developmental-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-5:volume-conservation-3d",
+      "type": "single_choice",
+      "prompt": "In an incompressible 3D tissue block where AP length triples (lambda_AP = 3.0) and thickness halves (lambda_h = 0.50), what is the mediolateral stretch ratio lambda_ML = W_f / W_0?",
+      "options": [
+        "2/3 (0.667)",
+        "1/3 (0.333)",
+        "3/2 (1.50)",
+        "6.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Solve lambda_AP * lambda_ML * lambda_h = 1.",
+        "solution": "3.0 * lambda_ML * 0.50 = 1 gives lambda_ML = 1 / 1.50 = 2/3.",
+        "lesson_ids": [
+          "developmental-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-5:emt-cadherins",
+      "type": "single_choice",
+      "prompt": "Which molecular transition directly accompanies developmental EMT delamination at the primitive streak or neural crest?",
+      "options": [
+        "Snail/Slug repression of E-cadherin junctions paired with upregulation of motile N-cadherin/vimentin programs",
+        "Hyper-activation of desmosomal E-cadherin plaques to freeze apical polarity",
+        "Elimination of all integrins and extracellular matrix receptors",
+        "Complete arrest of actomyosin remodeling"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify the cadherin switch driven by Snail/ZEB transcriptional repression.",
+        "solution": "Snail represses epithelial E-cadherin, dissolving stable adherens junctions so cells become migratory.",
+        "lesson_ids": [
+          "developmental-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-6:free-bmp-nm",
+      "type": "numeric",
+      "prompt": "In synthetic ectoderm model Org-6A, total BMP is B_tot = 30.0 nM, secreted Chordin is C_tot = 26.0 nM, and complex dissociation constant is K_d = 3.00 nM. Solve the mass-action equilibrium quadratic for free BMP concentration [B]_free in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "nM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute [BC] = 0.5*((B+C+K_d) - sqrt((B+C+K_d)^2 - 4*B*C)), then [B]_free = B_tot - [BC].",
+        "solution": "[BC] = 20 nM, so [B]_free = 30.0 - 20 = 10 nM.",
+        "lesson_ids": [
+          "developmental-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "bmp-02",
+            "prompt": "In alternate synthetic ectoderm model Org-6B with B_tot = 30.0 nM and K_d = 3.00 nM, secreted Chordin increases to C_tot = 34.0 nM. Calculate the equilibrium free BMP concentration [B]_free in nM. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 6.611874208078341,
+              "unit": "nM",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1,
+                "length": -3
+              }
+            },
+            "feedback": {
+              "hint": "Re-evaluate the binding quadratic with B+C+K_d = 67.0 nM.",
+              "solution": "[BC] = 23.388 nM, [B]_free = 6.6119 nM.",
+              "lesson_ids": [
+                "developmental-biology-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-6:chordin-neural-threshold",
+      "type": "numeric",
+      "prompt": "If B_tot = 30.0 nM and K_d = 3.00 nM, what total Chordin concentration C_tot* in nM is required to lower free BMP down to the neural-induction threshold [B]_free = 5.00 nM? Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 40.0,
+        "unit": "nM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "At [B]_free = 5.00 nM, [BC] = 25.0 nM and [C]_free = K_d * [BC] / [B]_free.",
+        "solution": "[C]_free = 3.00 * 25.0 / 5.00 = 15.0 nM, so C_tot* = 25.0 + 15.0 = 40 nM.",
+        "lesson_ids": [
+          "developmental-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-6:organizer-sequestration-table",
+      "type": "data_interpretation",
+      "prompt": "Compare tight binding (K_d = 0.01 nM), moderate binding (K_d = 3.00 nM), and weak binding (K_d = 60.0 nM) at B_tot = 30.0 nM and C_tot = 26.0 nM. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "developmental-biology-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "bfree_tight",
+          "type": "numeric",
+          "prompt": "Stoichiometric limit [B]_free = max(0, B_tot - C_tot) in nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bfree_weak",
+          "type": "numeric",
+          "prompt": "Weak-binding approximation [B]_free ~ B_tot / (1 + C_tot / K_d) at K_d = 60.0 nM in nM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "shuttling_role",
+          "type": "single_choice",
+          "prompt": "Why does dorsal Chordin paradoxically sharpen the ventral BMP peak in Tolloid-expressing embryos?",
+          "options": [
+            "Chordin protects bound BMP from uptake and diffuses ventrally where Tolloid cleaves Chordin to release free BMP",
+            "Chordin activates BMP transcription directly inside ventral nuclei",
+            "Tolloid converts Chordin into a covalent BMP dimer"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "bfree_tight",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bfree_weak",
+            "type": "numeric",
+            "answer": 20.930232558139533,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "shuttling_role",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare stoichiometric subtraction against weak-binding fractional suppression and facilitated shuttling.",
+        "solution": "Tight limit = 4.0 nM, weak approx = 20.93 nM; Chordin-Tolloid shuttling concentrates BMP ventrally.",
+        "lesson_ids": [
+          "developmental-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-6:organizer-neural-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Spemann organizer function and neural induction.",
+      "options": [
+        "Transplanting a dorsal blastopore lip ventrally recruits host ventral tissue into a secondary neural tube and somite axis.",
+        "Ectodermal cells adopt a neural fate by default when extracellular BMP signaling is blocked by Chordin, Noggin, or Follistatin.",
+        "Facilitated Chordin shuttling plus ventral Tolloid cleavage helps embryos rescale dorsal-ventral proportions after bisection.",
+        "The Spemann organizer induces neural plate solely by secreting high concentrations of BMP4 ligand."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall whether BMP4 promotes epidermis or neural tissue in amphibian ectoderm.",
+        "solution": "Statements 0, 1, and 2 are correct; high BMP4 specifies epidermis, whereas BMP inhibition specifies neural tissue.",
+        "lesson_ids": [
+          "developmental-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-6:default-neural-experiment",
+      "type": "single_choice",
+      "prompt": "When dissociated amphibian animal-cap ectoderm cells are dispersed in simple saline (diluting endogenous autocrine BMP), what fate do they adopt?",
+      "options": [
+        "Neural fate (Sox2/NCAM positive), confirming neural default upon BMP dilution.",
+        "Epidermal keratinized sheets.",
+        "Cardiac mesoderm.",
+        "Definitive endoderm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider what happens to autocrine BMP concentration when cells are dissociated.",
+        "solution": "Dissociation dilutes autocrine BMP below threshold, allowing cells to follow the intrinsic neural default pathway.",
+        "lesson_ids": [
+          "developmental-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-6:half-embryo-scaling",
+      "type": "single_choice",
+      "prompt": "Why does bisection of an early amphibian blastula yield two smaller but well-proportioned tadpoles rather than half-embryos lacking ventral structures?",
+      "options": [
+        "Chordin–BMP shuttling and Sizzled/Tolloid feedback re-normalize gradient range to the smaller domain length.",
+        "Cleavage divisions double cell size to restore original embryo radius.",
+        "Maternal Bicoid mRNA re-synthesizes inside the blastocoel.",
+        "Notch-Delta lateral inhibition replaces all mesoderm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Connect BMP–Chordin–Tolloid feedback to domain-size scaling.",
+        "solution": "Feedback between dorsal Chordin/Sizzled and ventral BMP/Tolloid scales DV gradient proportions to embryo size.",
+        "lesson_ids": [
+          "developmental-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-7:notch-loop-gain",
+      "type": "numeric",
+      "prompt": "In a symmetric two-cell Collier Notch-Delta model f(D) = D^k / (K_D^k + D^k) and g(N) = 1 / (1 + (N/K_N)^m) with K_D = K_N = 0.500 and Hill exponents k = m = 3, the homogeneous steady state sits at D* = N* = 0.500. Calculate the antisymmetric loop gain G = |f'(D*) * g'(N*)|. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.25,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At D* = K_D and N* = K_N, f'(K_D) = k / (4*K_D) and |g'(K_N)| = m / (4*K_N).",
+        "solution": "f'(0.5) = 3/(4*0.5) = 1.50 and |g'(0.5)| = 1.50, so G = 1.50 * 1.50 = 2.25.",
+        "lesson_ids": [
+          "developmental-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "notch-02",
+            "prompt": "In an alternate symmetric two-cell Collier Notch-Delta model with K_D = K_N = 0.500 and higher cooperativity k = m = 4 (still yielding D* = N* = 0.500), calculate the loop gain G = |f'(D*) * g'(N*)|. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 4.0,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use f'(K_D) = k / (4*K_D) with k = m = 4.",
+              "solution": "f'(0.5) = |g'(0.5)| = 4/(4*0.5) = 2.00, so G = 4.",
+              "lesson_ids": [
+                "developmental-biology-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-7:hex-lattice-threshold",
+      "type": "numeric",
+      "prompt": "On a 2D hexagonal epithelium where each cell contacts 6 neighbors (alternating mode eigenvalue mu_min = -1/2), if K_D = K_N = 0.500 and k = m = 2.50, evaluate the critical product G / 2 that determines whether salt-and-pepper patterning occurs (instability requires G / 2 > 1). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.78125,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute G = (2.5 / (4 * 0.5))^2 and divide by 2 for the hexagonal lattice eigenvalue.",
+        "solution": "G = 1.25^2 = 1.5625, so G/2 = 0.78125 < 1 (uniform).",
+        "lesson_ids": [
+          "developmental-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-7:notch-lattice-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate the two-cell vs. hexagonal-lattice bifurcation for k = m = 3 at K_D = K_N = 0.500 (G = 2.25). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "f_prime",
+          "type": "numeric",
+          "prompt": "Trans-activation derivative f'(0.500).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "two_cell_margin",
+          "type": "numeric",
+          "prompt": "Two-cell bifurcation margin G - 1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hex_eigen_ratio",
+          "type": "numeric",
+          "prompt": "Hexagonal lattice stability ratio G / 2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cis_effect",
+          "type": "single_choice",
+          "prompt": "How does intracellular cis-inhibition between Notch and Delta in the same membrane affect lateral inhibition?",
+          "options": [
+            "It acts as a titration switch that sharpens sender-vs-receiver separation and widens the patterning regime",
+            "It destroys trans-activation completely so no senders can ever form",
+            "It turns all cells into dual high-Notch/high-Delta senders"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "f_prime",
+            "type": "numeric",
+            "answer": 1.5,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "two_cell_margin",
+            "type": "numeric",
+            "answer": 1.25,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hex_eigen_ratio",
+            "type": "numeric",
+            "answer": 1.125,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cis_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute f'(0.5) = 1.50, G - 1 = 1.25, G/2 = 1.125, and recall cis titration.",
+        "solution": "f'(0.5) = 1.50, G - 1 = 1.25, G/2 = 1.125 > 1 (patterns on hex lattice), and cis-inhibition sharpens switching.",
+        "lesson_ids": [
+          "developmental-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-7:notch-delta-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Notch-Delta lateral inhibition.",
+      "options": [
+        "A cell expressing high Delta activates Notch in neighboring cells, repressing proneural genes and Delta in those neighbors.",
+        "Because the hexagonal lattice alternating eigenvalue is -1/2, lattice patterning requires loop gain G > 2 rather than G > 1.",
+        "Gamma-secretase cleavage releases NICD to drive Hes/E(spl) transcriptional repression.",
+        "Lateral inhibition produces broad smooth morphogen gradients spanning 50 cell diameters without cell-cell contact."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish juxtacrine contact signaling from long-range secreted morphogens.",
+        "solution": "Statements 0, 1, and 2 are accurate; Notch-Delta requires direct membrane contact (or filopodia) rather than long-range free diffusion.",
+        "lesson_ids": [
+          "developmental-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-7:notch-loss-phenotype",
+      "type": "single_choice",
+      "prompt": "In a vertebrate or Drosophila proneural cluster, what phenotype occurs when Notch receptor signaling is genetically lost across all cells?",
+      "options": [
+        "Neurogenic hyperplasia: nearly all competent cells adopt the Delta-high neural precursor fate instead of spacing out.",
+        "Complete loss of all neurons with 100% epidermal cells.",
+        "Periodic doubling of somite length.",
+        "Immediate reversal of anteroposterior Hox polarity."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "If no cell can receive lateral inhibition, what happens to proneural repression?",
+        "solution": "Without Notch-mediated Hes repression, every cell in the proneural cluster differentiates as a neuroblast.",
+        "lesson_ids": [
+          "developmental-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-7:mutual-inhibition-positive-loop",
+      "type": "single_choice",
+      "prompt": "Why does mutual inhibition between two neighboring cells (cell 1 inhibits cell 2, cell 2 inhibits cell 1) act mathematically like a positive feedback switch?",
+      "options": [
+        "Two negative signs in series around the two-cell loop yield positive loop gain (+1).",
+        "Delta directly activates its own promoter inside the same cell.",
+        "Cell membranes invert the sign of diffusion coefficients.",
+        "Notch degradation rate becomes negative."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace the sign of a perturbation dD_1 -> dN_2 -> dD_2 -> dN_1 -> dD_1.",
+        "solution": "An increase in D_1 raises N_2, which lowers D_2, lowering N_1, which further reinforces D_1.",
+        "lesson_ids": [
+          "developmental-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-8:somite-length-um",
+      "type": "numeric",
+      "prompt": "In synthetic vertebrate PSM model Som-8A, the FGF/RA determination wavefront sweeps posteriorly at v_wf = 2.60 um/min while the Hes7 segmentation clock oscillates with period T_clk = 110.0 min. Calculate somite AP length S in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 286.0,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply wavefront velocity v_wf by clock period T_clk.",
+        "solution": "S = 2.60 * 110.0 = 286 um.",
+        "lesson_ids": [
+          "developmental-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "som-02",
+            "prompt": "In alternate synthetic PSM model Som-8B, wavefront speed slows to v_wf = 2.20 um/min while clock period remains T_clk = 110.0 min. Calculate somite length S in um. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 242.00000000000003,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Multiply 2.20 um/min by 110.0 min.",
+              "solution": "S = 2.20 * 110.0 = 242 um.",
+              "lesson_ids": [
+                "developmental-biology-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-8:hes-delay-period",
+      "type": "numeric",
+      "prompt": "A delayed negative-feedback Hes oscillator has combined transcriptional plus translational delay tau_tot = 38.0 min and effective lifetime turnover term tau_deg = 17.0 min in T_clk = 2*(tau_tot + tau_deg). Calculate the clock period T_clk in min. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 110.0,
+        "unit": "min",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate T_clk = 2 * (tau_tot + tau_deg).",
+        "solution": "T_clk = 2 * (38.0 + 17.0) = 110 min.",
+        "lesson_ids": [
+          "developmental-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-8:somite-hox-table",
+      "type": "data_interpretation",
+      "prompt": "In a 1320-min somitogenesis window with v_wf = 2.60 um/min and T_clk = 110.0 min, a 5' Hox gene lies 84.0 kb from the 3' cluster opening front progressing at 7.0 kb/h. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-8-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "somite_count",
+          "type": "numeric",
+          "prompt": "Total number of somites formed in 1320 min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "short_tclk",
+          "type": "numeric",
+          "prompt": "New clock period in min if intron deletion cuts tau_tot from 38.0 to 28.0 min (tau_deg = 17.0 min).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hox_lag_h",
+          "type": "numeric",
+          "prompt": "Activation delay in hours for the 5' Hox gene 84.0 kb away.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "intron_effect",
+          "type": "single_choice",
+          "prompt": "How does shortening Hes7 introns without altering v_wf change somite anatomy?",
+          "options": [
+            "It shortens T_clk, producing a larger number of smaller somites",
+            "It lengthens T_clk, producing fewer, larger somites",
+            "It freezes Hox collinearity at Hox1"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "somite_count",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "short_tclk",
+            "type": "numeric",
+            "answer": 90.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hox_lag_h",
+            "type": "numeric",
+            "answer": 12.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "intron_effect",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Divide 1320 by 110, recompute 2*(28+17), and divide 84.0 kb by 7.0 kb/h.",
+        "solution": "12 somites, shortened T_clk = 90.0 min, Hox lag = 12 h; shorter introns yield more, smaller somites.",
+        "lesson_ids": [
+          "developmental-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-8:somitogenesis-hox-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about somitogenesis clock-and-wavefront mechanics and Hox collinearity.",
+      "options": [
+        "Somite length equals the distance the FGF/RA determination front retreats during one segmentation clock cycle (S = v_wf * T_clk).",
+        "Delayed negative feedback in Hes/Her transcription requires explicit intron-splicing and translation delays to sustain oscillations.",
+        "Spatial and temporal Hox collinearity maps 3'-to-5' chromosomal order onto early-to-late anterior-to-posterior axial identities.",
+        "Traveling kinematic phase waves in the PSM require cells to physically migrate anteriorly at the wave speed."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish kinematic phase waves from physical cell advection.",
+        "solution": "Statements 0, 1, and 2 hold; kinematic phase waves arise from stationary cells oscillating with an anterior phase lag.",
+        "lesson_ids": [
+          "developmental-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-8:remove-introns-hes7",
+      "type": "single_choice",
+      "prompt": "What occurs mathematically and developmentally when all introns are removed from a Hes7-type segmentation clock gene so delay tau_tot drops too low?",
+      "options": [
+        "Damped convergence to a constant steady state abolishes oscillations, causing fused unsegmented somites.",
+        "Oscillation period doubles cleanly.",
+        "Wavefront velocity v_wf reverses direction toward the head.",
+        "Every somite splits into three ectopic limb buds."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall Hopf bifurcation requirements for delayed negative feedback.",
+        "solution": "Without sufficient transcriptional/intron delay, the negative feedback loop decays to a flat steady state and segmentation fails.",
+        "lesson_ids": [
+          "developmental-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-8:ra-fgf-antagonism",
+      "type": "single_choice",
+      "prompt": "In the vertebrate presomitic mesoderm, how do posterior FGF8/Wnt3a and anterior retinoic acid (RA) position the determination wavefront?",
+      "options": [
+        "Mutual antagonism creates a sharp threshold where FGF falls below permissive levels, allowing Mesp2 somite-boundary activation.",
+        "FGF8 and RA add linearly to accelerate mitosis uniformly everywhere.",
+        "RA is secreted exclusively from the tailbud tip to block differentiation.",
+        "Both ligands act solely through membrane Na+ depolarization."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider the opposing anterior-posterior signaling gradients in the PSM.",
+        "solution": "Antagonistic posterior FGF/Wnt and anterior RA gradients define the moving maturation threshold.",
+        "lesson_ids": [
+          "developmental-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-9:shh-dosage-reach",
+      "type": "numeric",
+      "prompt": "In synthetic limb bud Limb-9A, ZPA Shh amplitude is C_0 = 100.0 nM with decay length lambda_Shh = 150.0 um. If digit IV fate requires cumulative dosage I_IV = C_0 * t_exp * exp(-x / lambda_Shh) >= 250.0 nM*h over exposure time t_exp = 10.0 h, calculate the spatial reach x_IV in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 207.94415416798358,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Solve exp(-x_IV / lambda_Shh) = 250.0 / (100.0 * 10.0) = 0.250.",
+        "solution": "x_IV = 150.0 * ln(4.0) = 207.94 um.",
+        "lesson_ids": [
+          "developmental-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "limb-02",
+            "prompt": "In alternate synthetic limb bud Limb-9B with C_0 = 100.0 nM, t_exp = 10.0 h, and shorter decay length lambda_Shh = 120.0 um, calculate the digit IV reach x_IV in um for I_IV = 250.0 nM*h. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 166.35532333438687,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Multiply 120.0 um by ln(4.0).",
+              "solution": "x_IV = 120.0 * ln(4.0) = 166.36 um.",
+              "lesson_ids": [
+                "developmental-biology-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-9:digit-ray-count",
+      "type": "numeric",
+      "prompt": "A synthetic distal autopod arc spans width W_auto = 960.0 um with BMP-Sox9-Wnt Turing wavelength Lambda_digit = 160.0 um. Calculate the expected number of digit rays W_auto / Lambda_digit. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide autopod arc width W_auto by Turing wavelength Lambda_digit.",
+        "solution": "N_digits = 960.0 / 160.0 = 6 digit rays.",
+        "lesson_ids": [
+          "developmental-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-9:limb-zpa-aer-table",
+      "type": "data_interpretation",
+      "prompt": "For Limb-9A (C_0 = 100.0 nM, lambda_Shh = 150.0 um, I_IV = 250.0 nM*h, W_auto = 960.0 um, Lambda_digit = 160.0 um), analyze temporal truncation and autopod expansion. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "x_iv_5h",
+          "type": "numeric",
+          "prompt": "Digit IV reach x_IV in um if exposure duration is halved from 10.0 h to 5.0 h.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "shift_um",
+          "type": "numeric",
+          "prompt": "Inward shift Delta x_IV = lambda_Shh * ln(2) in um when t_exp halves.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "expanded_digits",
+          "type": "numeric",
+          "prompt": "Expected digit count if AER expansion widens W_auto by 25% to 1200.0 um at fixed Lambda_digit.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "aer_zpa_loop",
+          "type": "single_choice",
+          "prompt": "What links posterior Shh in the ZPA to FGF4/FGF8 maintenance in the AER?",
+          "options": [
+            "Shh induces mesenchymal Gremlin1, which blocks BMP4 and sustains AER FGF expression",
+            "Shh diffuses directly into the dorsal ectoderm to activate En1",
+            "AER FGF8 degrades Gremlin1 to terminate ZPA transcription immediately"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "x_iv_5h",
+            "type": "numeric",
+            "answer": 103.97207708399179,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "shift_um",
+            "type": "numeric",
+            "answer": 103.97207708399179,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "expanded_digits",
+            "type": "numeric",
+            "answer": 7.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "aer_zpa_loop",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Halving t_exp cuts C_0*t_exp to 500 nM*h (ratio 2.0 to 250), shifting reach inward by 150*ln(2).",
+        "solution": "x_IV(5h) = 103.97 um, shift = 103.97 um, digits = 7.5; Gremlin1 closes the ZPA-AER loop.",
+        "lesson_ids": [
+          "developmental-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-9:limb-axes-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about three-axis tetrapod limb-bud patterning.",
+      "options": [
+        "Early excision of the AER truncates distal skeletal elements while preserving more proximal stylopod segments.",
+        "Grafting a second ZPA to the anterior margin induces mirror-image digit duplication.",
+        "Posterior digit identity integrates both local Shh concentration and duration of exposure.",
+        "Deleting dorsal Wnt7a transforms the ventral footpad into a dorsal nail-bearing surface."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the dorsal-to-ventral vs. ventral-to-dorsal direction of Wnt7a loss.",
+        "solution": "Statements 0, 1, and 2 hold; losing dorsal Wnt7a causes ventralization (double-ventral footpads), not dorsalization.",
+        "lesson_ids": [
+          "developmental-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-9:polydactyly-turing",
+      "type": "single_choice",
+      "prompt": "In a BMP-Sox9-Wnt Turing model of autopod condensation, why can over-proliferation of the distal handplate generate extra digits without changing molecular signaling kinetics?",
+      "options": [
+        "A wider autopod domain W_auto accommodates more wavelengths Lambda_digit across the same intrinsic Turing period.",
+        "Handplate expansion eliminates Sox9 completely.",
+        "Wnt converts into a fast-diffusing morphogen that halves Lambda_digit.",
+        "Extra digits arise only when the stylopod is deleted."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Relate domain width W_auto to fixed Turing wavelength Lambda_digit.",
+        "solution": "Expanding W_auto at fixed Lambda_digit allows additional chondrogenic Sox9 maxima to fit inside the autopod.",
+        "lesson_ids": [
+          "developmental-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-9:shh-gremlin-termination",
+      "type": "single_choice",
+      "prompt": "What naturally terminates the ZPA-AER FGF/Shh feedback loop once the limb bud reaches full distal outgrowth?",
+      "options": [
+        "Refractory separation between the expanding Shh-descendant zone and distal Gremlin1-expressing mesenchyme allows BMP4 to repress AER FGFs.",
+        "Cytoplasmic Ca2+ waves permanently depolarize the AER membrane.",
+        "Hox genes delete all FGF receptors at stage 10.",
+        "The ZPA migrates backward into the neural tube."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall how proliferative expansion breaks the Shh-Gremlin1 relay.",
+        "solution": "As Shh-expressing descendants fail to express Gremlin1, expanding posterior tissue separates Shh from Gremlin1, terminating the loop.",
+        "lesson_ids": [
+          "developmental-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-10:murray-symmetric-radius",
+      "type": "numeric",
+      "prompt": "A synthetic embryonic arterial trunk of radius r_0 = 120.0 um bifurcates symmetrically (r_1 = r_2) following Murray's law r_0^3 = r_1^3 + r_2^3. Calculate the daughter vessel radius r_1 in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 95.24406311809197,
+        "unit": "μm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Solve r_1 = r_0 * 2^(-1/3).",
+        "solution": "r_1 = 120.0 * 0.79370 = 95.244 um.",
+        "lesson_ids": [
+          "developmental-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "murray-02",
+            "prompt": "An alternate synthetic embryonic trunk of radius r_0 = 150.0 um bifurcates symmetrically following Murray's law r_0^3 = 2 * r_1^3. Calculate daughter radius r_1 in um. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 119.05507889761496,
+              "unit": "μm",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Multiply 150.0 um by 2^(-1/3).",
+              "solution": "r_1 = 150.0 * 0.79370 = 119.06 um.",
+              "lesson_ids": [
+                "developmental-biology-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-10:murray-asymmetric-radius",
+      "type": "numeric",
+      "prompt": "If a parent vessel of radius r_0 = 120.0 um splits asymmetrically into one major daughter r_1 = 100.0 um and one minor daughter r_2 under Murray's law r_0^3 = r_1^3 + r_2^3, calculate r_2 in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 89.95882890550827,
+        "unit": "μm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute r_2 = (r_0^3 - r_1^3)^(1/3).",
+        "solution": "r_2 = (120^3 - 100^3)^(1/3) = (728000)^(1/3) = 89.959 um.",
+        "lesson_ids": [
+          "developmental-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-10:branching-murray-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze 3 generations of symmetric Murray branching starting from r_0 = 120.0 um (8 terminal branches). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "area_step",
+          "type": "numeric",
+          "prompt": "Single-generation cross-sectional area expansion ratio (2*r_1^2) / r_0^2 = 2^(1/3).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r_gen3",
+          "type": "numeric",
+          "prompt": "Daughter radius r_3 at generation g = 3 in um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "total_tips",
+          "type": "numeric",
+          "prompt": "Total number of terminal tips at generation g = 3.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "shear_invariance",
+          "type": "single_choice",
+          "prompt": "What mechanical quantity stays constant across every generation of a symmetric Murray tree?",
+          "options": [
+            "Laminar wall shear stress tau_w = 4*mu*Q / (pi * r^3)",
+            "Mean fluid velocity v = Q / (pi * r^2)",
+            "Reynolds number Re = 2*rho*Q / (pi * mu * r)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "area_step",
+            "type": "numeric",
+            "answer": 1.2599210498948732,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r_gen3",
+            "type": "numeric",
+            "answer": 60.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "total_tips",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "shear_invariance",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Note r_3 = r_0 * 2^(-3/3) = r_0 / 2 and check how Q ~ r^3 keeps Q / r^3 invariant.",
+        "solution": "area ratio = 1.2599, r_3 = 60.0 um, 8 tips, and wall shear stress tau_w remains constant.",
+        "lesson_ids": [
+          "developmental-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-10:branching-morphogenesis-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about epithelial branching morphogenesis and Murray's law.",
+      "options": [
+        "In early lung branching, FGF10 activates FGFR2b on epithelial tips, which induce Sprouty2 and SHH to split the bud.",
+        "Laplacian tip growth (v_tip proportional to |grad c|) amplifies convex outward protrusions via Mullins-Sekerka instability.",
+        "Because r_1 = r_0 * 2^(-1/3), combined daughter cross-sectional area increases by ~26% per symmetric bifurcation.",
+        "Murray's law requires total daughter cross-sectional area to shrink at every generation to accelerate capillary blood flow."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether capillary networks speed up or slow down flow relative to the aorta.",
+        "solution": "Statements 0, 1, and 2 hold; area expands (2^(1/3) per generation), slowing flow for exchange.",
+        "lesson_ids": [
+          "developmental-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-10:sprouty-loss-lung",
+      "type": "single_choice",
+      "prompt": "If intracellular FGF feedback inhibitor Sprouty2 is inactivated in synthetic branching lung epithelium, what morphological defect arises?",
+      "options": [
+        "Excessive lateral tip budding and dilated cystic tips due to unrestrained FGF10-FGFR2b signaling.",
+        "Complete absence of any epithelial tube lumen.",
+        "Immediate transformation of lung endoderm into somites.",
+        "Murray exponent shifts from 3 to 10."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider the role of negative feedback in setting clefting vs. unchecked tip proliferation.",
+        "solution": "Without Sprouty2 inhibition beneath the tip, FGF10 signaling expands broadly, producing hyper-branched or cystic buds.",
+        "lesson_ids": [
+          "developmental-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-10:murray-cost-tradeoff",
+      "type": "single_choice",
+      "prompt": "What two physical costs does Murray's cubic law (r_0^3 = r_1^3 + r_2^3) balance in optimal vascular branching?",
+      "options": [
+        "Viscous Poiseuille pumping power dissipation (proportional to 1/r^4) versus vascular wall/blood maintenance cost (proportional to r^2).",
+        "Turbulent kinetic energy versus gravitational potential energy.",
+        "Osmotic oncotic pressure versus nuclear DNA content.",
+        "Surface tension versus bone mineralization rate."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the derivative of (a/r^4 + b*r^2) with respect to r.",
+        "solution": "Minimizing viscous dissipation (~Q^2/r^4) plus metabolic volume cost (~r^2) yields Q proportional to r^3.",
+        "lesson_ids": [
+          "developmental-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-11:blastema-effective-rate",
+      "type": "numeric",
+      "prompt": "A synthetic salamander blastema has maximal proliferation rate r = 0.300 d^-1 and nerve-trophic cutoff eta_c = 0.250 in r_eff = r * max(0, eta - eta_c) / (1 - eta_c). At partial innervation eta = 0.750, calculate r_eff in d^-1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.19999999999999998,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate r * (eta - eta_c) / (1 - eta_c).",
+        "solution": "r_eff = 0.300 * (0.500 / 0.750) = 0.2 d^-1.",
+        "lesson_ids": [
+          "developmental-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "regen-02",
+            "prompt": "In an alternate partial-denervation test with r = 0.300 d^-1 and eta_c = 0.250, trophic innervation drops to eta = 0.625. Calculate r_eff in d^-1. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.15,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (0.625 - 0.250) / 0.750 = 0.500.",
+              "solution": "r_eff = 0.300 * 0.500 = 0.15 d^-1.",
+              "lesson_ids": [
+                "developmental-biology-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-11:blastema-90pct-days",
+      "type": "numeric",
+      "prompt": "Under full innervation (r_eff = 0.300 d^-1), a synthetic blastema grows logistically from V_0 = 2.50 mm^3 toward missing segment capacity K = 50.0 mm^3. Calculate the time t_0.90 in days to restore 90% of K (V = 45.0 mm^3). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 17.138878521675537,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply t_f = (1/r_eff) * ln((f*(K - V_0)) / ((1 - f)*V_0)).",
+        "solution": "t_0.90 = (1/0.300) * ln(0.90*47.5 / (0.10*2.50)) = ln(171.0)/0.300 = 17.139 days.",
+        "lesson_ids": [
+          "developmental-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-11:regeneration-scaling-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze the logistic blastema (V_0 = 2.50 mm^3, K = 50.0 mm^3, r = 0.300 d^-1, eta_c = 0.250) and planarian AP scaling. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "t_50_full",
+          "type": "numeric",
+          "prompt": "Time in days to reach 50% capacity (V = 25.0 mm^3) at eta = 1.00.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t_90_partial",
+          "type": "numeric",
+          "prompt": "Time in days to reach 90% capacity under partial innervation eta = 0.750 (r_eff = 0.200 d^-1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "planarian_lambda",
+          "type": "numeric",
+          "prompt": "Required Wnt/Notum decay length in um in a 400-um fragment if a 2000-um adult has lambda = 350.0 um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "intercalation_rule",
+          "type": "single_choice",
+          "prompt": "If a distal wrist blastema is grafted onto a proximal upper-arm stump, what does positional intercalation predict?",
+          "options": [
+            "Cells proliferate to fill in the missing intermediate forearm coordinates between upper arm and wrist",
+            "The wrist blastema regresses back into a single zygote",
+            "The stump duplicates a second proximal shoulder distal to the wrist"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "t_50_full",
+            "type": "numeric",
+            "answer": 9.814796597221468,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t_90_partial",
+            "type": "numeric",
+            "answer": 25.7083177825133,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "planarian_lambda",
+            "type": "numeric",
+            "answer": 70.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "intercalation_rule",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute logistic times at f = 0.50 and f = 0.90 (with r_eff = 0.200) and scale lambda proportionally with L.",
+        "solution": "t_50 = 9.8148 d, t_90(partial) = 25.708 d, lambda_frag = 70.0 um; intercalation restores missing middle values.",
+        "lesson_ids": [
+          "developmental-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-11:regeneration-modes-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about epimorphic regeneration, morphallaxis, and positional memory.",
+      "options": [
+        "Epimorphic salamander limb regeneration builds a proliferating blastema beneath a specialized wound epidermis / AEC.",
+        "Sufficient axonal nerve-derived trophic signaling (e.g., nAG/FGF) is required for blastema expansion past the mitotic threshold.",
+        "Planarian whole-body regeneration scales anterior-posterior Wnt/Notum gradient length proportionally with fragment size.",
+        "Epimorphic limb blastemas routinely regenerate proximal structures (such as shoulder) when amputated at the distal wrist."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall the rule of distal transformation in epimorphic blastemas.",
+        "solution": "Statements 0, 1, and 2 hold; blastemas obey distal transformation and restore only structures distal to the cut.",
+        "lesson_ids": [
+          "developmental-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-11:denervation-bifurcation",
+      "type": "single_choice",
+      "prompt": "In the trophic logistic blastema model, what happens when nerve supply drops below the critical threshold (eta <= eta_c)?",
+      "options": [
+        "Effective growth rate r_eff collapses to zero, stalling blastema outgrowth despite intact wound closure.",
+        "Proliferation rate accelerates infinitely.",
+        "The limb switches to morphallactic shrinking without cell division.",
+        "Carrying capacity K doubles automatically."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check r_eff = r * max(0, eta - eta_c)/(1 - eta_c) when eta <= eta_c.",
+        "solution": "Below the nerve-trophic floor eta_c, blastema cells fail to sustain mitosis (r_eff = 0) and regeneration stalls.",
+        "lesson_ids": [
+          "developmental-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-11:morphallaxis-vs-epimorphosis",
+      "type": "single_choice",
+      "prompt": "How does Hydra head regeneration primarily differ from salamander limb regeneration?",
+      "options": [
+        "Hydra executes morphallaxis by repatterning existing tissues without requiring a localized proliferative blastema.",
+        "Hydra requires myelinated peripheral nerve trunks for blastema growth.",
+        "Salamander limbs regenerate solely by shrinking existing bone without DNA replication.",
+        "Hydra lacks any Wnt or BMP positional gradients."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast morphallaxis against epimorphosis.",
+        "solution": "Hydra repatterns pre-existing cells via morphallaxis, whereas salamander limbs proliferate a new blastema.",
+        "lesson_ids": [
+          "developmental-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-12:shadow-enhancer-corr",
+      "type": "numeric",
+      "prompt": "In synthetic cis-regulatory locus CRM-12A, primary enhancer E1 fails under heat stress with p_1 = 0.200 and shadow enhancer E2 fails with p_2 = 0.150. If shared upstream pathway noise induces correlation rho = 0.300, calculate the joint failure probability P_fail = p_1*p_2 + rho*sqrt(p_1*(1-p_1)*p_2*(1-p_2)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.0728485705712571,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate p_1*p_2 first, then add rho * sqrt(p_1*(1-p_1)*p_2*(1-p_2)).",
+        "solution": "0.0300 + 0.300*sqrt(0.16*0.1275) = 0.0300 + 0.04285 = 0.072849.",
+        "lesson_ids": [
+          "developmental-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "crm-02",
+            "prompt": "In alternate synthetic locus CRM-12B with independent enhancers (rho = 0), E1 fails with p_1 = 0.250 and E2 fails with p_2 = 0.160. Calculate the joint failure probability P_fail = p_1 * p_2. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.04,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply p_1 by p_2 directly when rho = 0.",
+              "solution": "P_fail = 0.250 * 0.160 = 0.04.",
+              "lesson_ids": [
+                "developmental-biology-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-12:allometric-exponent",
+      "type": "numeric",
+      "prompt": "Across a beetle clade, body size X increases from 15.0 mm to 45.0 mm while horn length Y scales from 3.00 mm to 27.0 mm following Y = a * X^b. Calculate the allometric exponent b. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute b = ln(Y_2 / Y_1) / ln(X_2 / X_1).",
+        "solution": "b = ln(9.0) / ln(3.0) = 2 (positive allometry).",
+        "lesson_ids": [
+          "developmental-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-12:crm-evo-devo-table",
+      "type": "data_interpretation",
+      "prompt": "Compare enhancer vs. coding mutations where each disrupted essential tissue imposes fitness penalty s = 0.25 (survival W = (1 - s)^N_t), alongside shadow-enhancer buffering (p_1 = 0.200, p_2 = 0.150, rho = 0). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-12-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "w_enhancer",
+          "type": "numeric",
+          "prompt": "Survival W for a tissue-specific enhancer deletion (N_t = 1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "w_coding",
+          "type": "numeric",
+          "prompt": "Survival W for a pleiotropic coding-region mutation affecting N_t = 6 tissues.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_fail_indep",
+          "type": "numeric",
+          "prompt": "Independent shadow-enhancer joint failure probability p_1 * p_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "evo_devo_bias",
+          "type": "single_choice",
+          "prompt": "Why does morphological evolution preferentially modify cis-regulatory enhancers of toolkit genes?",
+          "options": [
+            "Modular enhancers alter expression in one tissue without incurring pleiotropic lethality in other essential organs",
+            "Enhancer DNA mutates 10,000 times faster chemically than coding exons",
+            "Protein coding sequences cannot be transcribed by RNA Polymerase II"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "w_enhancer",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "w_coding",
+            "type": "numeric",
+            "answer": 0.177978515625,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_fail_indep",
+            "type": "numeric",
+            "answer": 0.03,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "evo_devo_bias",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate (0.75)^1, (0.75)^6, and 0.200 * 0.150.",
+        "solution": "W(1) = 0.750, W(6) = 0.17798, P_fail(indep) = 0.03; enhancer modularity avoids pleiotropy.",
+        "lesson_ids": [
+          "developmental-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-12:evo-devo-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about cis-regulatory modularity, shadow enhancers, and evo-devo.",
+      "options": [
+        "Independent tissue-specific CRMs (e.g., limb ZRS vs. neural-tube enhancers) decouple morphological evolution from protein pleiotropy.",
+        "Redundant shadow enhancers suppress developmental failure probabilistically when upstream stress noises are imperfectly correlated.",
+        "Positive allometry (b > 1 in Y = a * X^b) causes structures to grow disproportionately faster than overall body size.",
+        "Positive correlation rho > 0 between shadow-enhancer failures reduces joint failure risk below p_1 * p_2."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the sign of the correlation term +rho * sqrt(...) in joint failure probability.",
+        "solution": "Statements 0, 1, and 2 hold; positive correlation rho > 0 increases joint failure above p_1 * p_2.",
+        "lesson_ids": [
+          "developmental-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-12:heterochrony-neoteny",
+      "type": "single_choice",
+      "prompt": "In evolutionary heterochrony, how does neoteny produce paedomorphic adult traits?",
+      "options": [
+        "Somatic morphological development slows relative to sexual maturation, retaining juvenile features in reproductive adults.",
+        "Somatic development accelerates tenfold before gastrulation.",
+        "All cis-regulatory enhancers are deleted after fertilization.",
+        "Allometric scaling exponent b must equal 0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish slowed somatic rate (neoteny) from accelerated germline maturation (progenesis).",
+        "solution": "Neoteny decelerates somatic tissue maturation relative to reproductive development.",
+        "lesson_ids": [
+          "developmental-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-12:boltzmann-cooperativity",
+      "type": "single_choice",
+      "prompt": "In an equilibrium Boltzmann enhancer occupancy model, what is the role of protein-protein interaction energy omega > 1 between transcription factor and RNA Polymerase II?",
+      "options": [
+        "It stabilizes simultaneous binding, increasing promoter occupancy P_ON at sub-saturating activator concentration.",
+        "It represses transcription completely regardless of activator concentration.",
+        "It forces all enhancers to operate identically across all germ layers.",
+        "It eliminates the binding dissociation constant K_A."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check how omega multiplies the bound-polymerase Boltzmann weight.",
+        "solution": "Attractive cooperativity omega > 1 boosts the statistical weight of the active TF-polymerase state.",
+        "lesson_ids": [
+          "developmental-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-13:db02-boundary-um",
+      "type": "numeric",
+      "prompt": "From labs/morphogenesis-lineage-traces.csv, use record DB02's diffusivity (25.0 um^2/s), decay rate (0.0040 s^-1), source concentration (100.0 nM), and threshold (12.5 nM) to compute predicted SDD boundary x_theta in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 164.39428832200596,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute lambda = sqrt(25.0 / 0.0040) and multiply by ln(100.0 / 12.5).",
+        "solution": "lambda = 79.057 um, x_theta = 164.39 um.",
+        "lesson_ids": [
+          "developmental-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "db03-x",
+            "prompt": "From labs/morphogenesis-lineage-traces.csv, use record DB03's diffusivity (9.0 um^2/s), decay rate (0.0025 s^-1), source concentration (64.0 nM), and threshold (8.0 nM) to compute predicted SDD boundary x_theta in um. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 124.76649250079015,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute lambda = sqrt(9.0 / 0.0025) = 60.0 um, then multiply by ln(8).",
+              "solution": "x_theta = 60.0 * ln(8) = 124.77 um.",
+              "lesson_ids": [
+                "developmental-biology-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-13:db04-somite-pred-um",
+      "type": "numeric",
+      "prompt": "From labs/morphogenesis-lineage-traces.csv, compute the clock-and-wavefront predicted somite length S_pred = v_wf * T_clk in um for mismatched record DB04 (v_wf = 2.50 um/min, T_clk = 80.0 min). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 200.0,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply DB04 wavefront speed by clock period.",
+        "solution": "S_pred = 2.50 * 80.0 = 200 um (vs. 275.0 um recorded).",
+        "lesson_ids": [
+          "developmental-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records DB04, DB05, and DB06 in labs/morphogenesis-lineage-traces.csv. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-13-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "db05_xpred",
+          "type": "numeric",
+          "prompt": "Predicted SDD boundary x_theta in um for DB05 (whose measured_boundary_um cell is blank).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "db06_spred",
+          "type": "numeric",
+          "prompt": "Predicted somite length S_pred in um for DB06.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "db04_pcoll_pct",
+          "type": "numeric",
+          "prompt": "Clonal barcode collision probability P_coll in percent (100 * P_coll) for DB04 (k_c = 60, M = 100000).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "db04_diag",
+          "type": "single_choice",
+          "prompt": "What diagnostic explains DB04's evidence_status = wavefront-somite-mismatch?",
+          "options": [
+            "Measured somite length (275.0 um) exceeds S_pred = 200.0 um by 75.0 um, indicating unmodeled wavefront acceleration or elongation",
+            "DB04 has a blank measured_boundary_um channel",
+            "DB04 belongs to morphogen-sweep and lacks clock parameters"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "db05_xpred",
+            "type": "numeric",
+            "answer": 113.32081883870062,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "db06_spred",
+            "type": "numeric",
+            "answer": 210.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "db04_pcoll_pct",
+            "type": "numeric",
+            "answer": 1.7544275130325304,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "db04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt(12/0.003)*ln(6) for DB05, 2.00*105.0 for DB06, and 100*(1 - exp(-60*59/200000)) for DB04.",
+        "solution": "DB05 x_pred = 113.32 um, DB06 S_pred = 210 um, DB04 P_coll = 1.7544%, mismatch is +75 um.",
+        "lesson_ids": [
+          "developmental-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate provenance and data-hygiene rule for labs/morphogenesis-lineage-traces.csv.",
+      "options": [
+        "Blank measured_boundary_um in DB05 denotes an unrecorded threshold channel and must never be replaced with 0 um.",
+        "Records DB01-DB03 (morphogen-sweep) share identical somite and clonal settings and cannot be treated as independent replicates.",
+        "Records DB04-DB06 (somite-sweep) share identical morphogen parameters (D = 12.0, k = 0.0030, C_0 = 90.0, theta = 15.0).",
+        "All values in the trace CSV are clinical human embryo measurements."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check data_status = synthetic-original and run_family groupings.",
+        "solution": "Statements 0, 1, and 2 hold; all traces carry data_status = synthetic-original and are strictly pedagogical.",
+        "lesson_ids": [
+          "developmental-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-13:db05-missing-rule",
+      "type": "single_choice",
+      "prompt": "If an automated script replaces DB05's blank measured_boundary_um cell with 0.0 um before plotting, what false biological conclusion does it introduce?",
+      "options": [
+        "It implies the fate boundary collapsed directly onto the morphogen source (x = 0) despite predicted x_theta = 113.3 um.",
+        "It proves DB05 has infinite diffusivity D.",
+        "It transforms DB05 into a somite mismatch record.",
+        "It doubles DB05's clonal barcode diversity M."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast missingness against zero spatial boundary.",
+        "solution": "Imputing zero confuses missing data with zero spatial reach at the morphogen source.",
+        "lesson_ids": [
+          "developmental-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-13:db05-collision-check",
+      "type": "single_choice",
+      "prompt": "For record DB05 (clones_k = 50, barcode_diversity_m = 80000), what is the barcode collision probability P_coll?",
+      "options": [
+        "1.52%",
+        "12.50%",
+        "0.05%",
+        "50.00%"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 1 - exp(-(50*49) / (2 * 80000)).",
+        "solution": "50*49 / 160000 = 0.0153125, giving P_coll = 1 - exp(-0.0153125) = 1.52%.",
+        "lesson_ids": [
+          "developmental-biology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-14:barcode-collision-prob",
+      "type": "numeric",
+      "prompt": "In synthetic Brainbow/barcode tracing model Trace-14A, k_c = 80 independent founder clones are tagged randomly with replacement from M = 100000 unique barcodes. Calculate the collision probability P_coll = 1 - exp(-k_c*(k_c - 1)/(2*M)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.03110593779711235,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate k_c*(k_c - 1)/(2*M) = 6320 / 200000 = 0.0316, then 1 - exp(-0.0316).",
+        "solution": "P_coll = 1 - exp(-0.0316) = 0.031106.",
+        "lesson_ids": [
+          "developmental-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "coll-02",
+            "prompt": "In alternate tracing model Trace-14B with M = 100000 unique barcodes, fewer founder clones k_c = 60 are labeled. Calculate P_coll = 1 - exp(-k_c*(k_c - 1)/(2*M)). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.017544275130325304,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 60*59 / 200000 = 0.0177.",
+              "solution": "P_coll = 1 - exp(-0.0177) = 0.017544.",
+              "lesson_ids": [
+                "developmental-biology-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-14:poisson-polyclonal-frac",
+      "type": "numeric",
+      "prompt": "Sparse Cre/loxP clonal induction occurs at Poisson mean mu = 0.250 events per progenitor patch. Calculate the polyclonal contamination fraction among labeled patches, 1 - (mu * exp(-mu)) / (1 - exp(-mu)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.11979708395305033,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute P(1) = 0.250*exp(-0.250) and P(>=1) = 1 - exp(-0.250), then 1 - P(1)/P(>=1).",
+        "solution": "P(1) = 0.1947, P(>=1) = 0.2212, polyclonal fraction = 0.1198.",
+        "lesson_ids": [
+          "developmental-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-14:coupled-clonal-table",
+      "type": "data_interpretation",
+      "prompt": "Size barcode library diversity M to trace k_c = 100 clones at P_coll <= 0.020, and examine an antagonistic SDD coupling where D rises 2.25x (lambda increases 1.50x) at fixed k and CV_C = 0.080 (initial lambda = 50.0 um). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "developmental-biology-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "m_min",
+          "type": "numeric",
+          "prompt": "Minimum unique barcode count M required so 1 - exp(-100*99/(2*M)) <= 0.020.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "new_sigx_um",
+          "type": "numeric",
+          "prompt": "New French-flag boundary error sigma_x in um after lambda rises 1.50x from 50.0 um to 75.0 um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lever_fix",
+          "type": "single_choice",
+          "prompt": "Which single-parameter adjustment restores sigma_x <= 4.00 um without shrinking reach x_theta?",
+          "options": [
+            "Reduce readout concentration noise CV_C without altering lambda",
+            "Double diffusivity D again",
+            "Increase clone count k_c in the barcode assay"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "m_min",
+            "type": "numeric",
+            "answer": 245016.6664399201,
+            "unit": "",
+            "tolerance": 500.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "new_sigx_um",
+            "type": "numeric",
+            "answer": 6.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lever_fix",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve 9900 / (2*M) <= -ln(0.980) for M, compute 75.0 * 0.080, and check decoupled precision levers.",
+        "solution": "M >= 2.4502×10⁵, new sigma_x = 6.00 um; lowering CV_C sharpens precision without reducing reach.",
+        "lesson_ids": [
+          "developmental-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-14:coupled-trace-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about clonal lineage statistics and coupled developmental trade-offs.",
+      "options": [
+        "Increasing Cre induction dose mu raises labeled patch yield while simultaneously increasing polyclonal contamination.",
+        "Keeping barcode collision probability bounded as clone count k_c grows requires library diversity M to scale roughly as k_c^2.",
+        "Raising morphogen diffusivity D increases signaling reach x_theta while worsening French-flag boundary noise sigma_x unless CV_C or k compensates.",
+        "Raising activator diffusivity D_u improves Turing instability ratio R_D = D_v / D_u."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how D_u enters R_D = D_v / D_u.",
+        "solution": "Statements 0, 1, and 2 hold; increasing D_u shrinks R_D = D_v / D_u and opposes Turing instability.",
+        "lesson_ids": [
+          "developmental-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-14:shannon-clonal-entropy",
+      "type": "single_choice",
+      "prompt": "In a lineage-tracing sample containing 4 clones at fractions (0.70, 0.10, 0.10, 0.10) vs. 4 equal clones at (0.25, 0.25, 0.25, 0.25), how does Shannon clonal entropy H = -sum(p_i * ln p_i) compare?",
+      "options": [
+        "Clonal dominance lowers H below ln(4) = 1.386, yielding fewer effective clones e^H < 4.",
+        "Clonal dominance raises H above ln(4).",
+        "Both distributions share H = 0.",
+        "Shannon entropy depends only on total cell count, not clone fractions."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall that Shannon entropy is maximized by the uniform distribution.",
+        "solution": "Unequal clonal expansion reduces Shannon entropy H below ln(4) and reduces effective clone diversity e^H.",
+        "lesson_ids": [
+          "developmental-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-14:decoupled-somite-lever",
+      "type": "single_choice",
+      "prompt": "If a synthetic embryo passes morphogen reach, boundary precision, Turing ratio, and barcode collision checks, failing ONLY somite length (S = 270 um > 240 um), which change fixes S without perturbing the other four metrics?",
+      "options": [
+        "Slow determination wavefront speed v_wf or shorten segmentation clock period T_clk.",
+        "Double morphogen diffusivity D.",
+        "Halve barcode diversity M.",
+        "Double activator diffusivity D_u."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Look at which variables appear in S = v_wf * T_clk.",
+        "solution": "Adjusting v_wf or T_clk lowers S directly without altering SDD, Turing, or barcode metrics.",
+        "lesson_ids": [
+          "developmental-biology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-project-guide:rehearsal-r1-xtheta",
+      "type": "numeric",
+      "prompt": "From assignments/patterning-audit-rehearsal.csv, compute the French-flag boundary reach x_theta in um for rehearsal candidate R_DEV_1 (D = 16.0 um^2/s, k = 0.0040 s^-1, C_0 = 80.0 nM, theta = 10.0 nM). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 131.51543065760475,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute lambda = sqrt(16.0 / 0.0040) and multiply by ln(80.0 / 10.0).",
+        "solution": "lambda = 63.2456 um, x_theta = 131.52 um (>= 120.0 um threshold).",
+        "lesson_ids": [
+          "developmental-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-xth",
+            "prompt": "From assignments/patterning-audit-rehearsal.csv, compute the French-flag boundary reach x_theta in um for rehearsal candidate R_DEV_2 (D = 25.0 um^2/s, k = 0.0025 s^-1, C_0 = 45.0 nM, theta = 15.0 nM). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 109.86122886681098,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute lambda = sqrt(25.0 / 0.0025) = 100.0 um, then multiply by ln(3.0).",
+              "solution": "x_theta = 100.0 * ln(3.0) = 109.86 um (< 120.0 um fail).",
+              "lesson_ids": [
+                "developmental-biology-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-project-guide:rehearsal-r1-sigmax",
+      "type": "numeric",
+      "prompt": "From assignments/patterning-audit-rehearsal.csv, compute the positional boundary error sigma_x = lambda * CV_C in um for R_DEV_1 (lambda = 63.2456 um, CV_C = 0.10). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.324555320336759,
+        "unit": "μm",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply lambda by conc_cv = 0.10.",
+        "solution": "sigma_x = 63.2456 * 0.10 = 6.3246 um (<= 8.00 um pass).",
+        "lesson_ids": [
+          "developmental-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all remaining metrics across R_DEV_1 and R_DEV_2 in assignments/patterning-audit-rehearsal.csv. Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_som",
+          "type": "numeric",
+          "prompt": "R_DEV_1 somite length S in um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_som",
+          "type": "numeric",
+          "prompt": "R_DEV_2 somite length S in um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_rd",
+          "type": "numeric",
+          "prompt": "R_DEV_1 Turing diffusivity ratio R_D = D_v / D_u.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_pcoll_pct",
+          "type": "numeric",
+          "prompt": "R_DEV_2 barcode collision probability in percent (100 * P_coll).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate satisfies all five screening thresholds simultaneously?",
+          "options": [
+            "R_DEV_1 only (R_DEV_2 fails all five criteria)",
+            "R_DEV_2 only (R_DEV_1 fails Turing ratio)",
+            "Both R_DEV_1 and R_DEV_2 pass all five thresholds"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_som",
+            "type": "numeric",
+            "answer": 198.00000000000003,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_som",
+            "type": "numeric",
+            "answer": 280.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_rd",
+            "type": "numeric",
+            "answer": 16.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_pcoll_pct",
+            "type": "numeric",
+            "answer": 6.891061812224219,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute S = v_wf*T_clk, R_D = D_v/D_u, and 100*(1 - exp(-k*(k-1)/(2*M))).",
+        "solution": "R_DEV_1: S=198, R_D=16; R_DEV_2: S=280, P_coll=6.8911%; only R_DEV_1 passes all 5.",
+        "lesson_ids": [
+          "developmental-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every valid idealization embedded in the five algebraic project screening equations.",
+      "options": [
+        "Steady-state 1D SDD neglects tissue growth advection during morphogen gradient formation.",
+        "Evaluating R_D = D_v / D_u alone omits checking the reaction Jacobian signs f_u > 0 and g_v < 0.",
+        "Birthday-paradox collision assumes all M barcodes occur with equal probability without dominant MMEJ deletions.",
+        "Satisfying all five inequalities certifies clinical embryonic viability and regulatory approval."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify what each simplified scalar formula leaves out, and check the non-clinical boundary.",
+        "solution": "Statements 0, 1, and 2 identify genuine model idealizations; statement 3 violates the non-clinical scope boundary.",
+        "lesson_ids": [
+          "developmental-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-project-guide:rehearsal-r2-pcoll",
+      "type": "single_choice",
+      "prompt": "What is the exact clonal barcode collision probability P_coll for R_DEV_1 (k_c = 50, M = 100000)?",
+      "options": [
+        "0.012175 (1.218%)",
+        "0.06890 (6.890%)",
+        "0.02500 (2.500%)",
+        "0.12175 (12.175%)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 1 - exp(-(50*49) / 200000).",
+        "solution": "50*49 / 200000 = 0.01225 gives P_coll = 0.012175 <= 0.025.",
+        "lesson_ids": [
+          "developmental-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "What is the bounded educational role of screening P_D1..P_D4 in the optional developmental-biology project?",
+      "options": [
+        "It illustrates coupled quantitative constraint auditing on synthetic mathematical models with zero clinical or wet-lab claims.",
+        "It provides a clinical regulatory checklist for reproductive medicine clinics.",
+        "It establishes synthetic embryo microinjection schedules.",
+        "It establishes clinical patient-care cutoffs and therapeutic regimens."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep conclusions strictly within synthetic mathematical modeling.",
+        "solution": "All screening tables are strictly synthetic pedagogical exercises excluding clinical translation and therapeutic dosing.",
+        "lesson_ids": [
+          "developmental-biology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-15:synth-xtheta-um",
+      "type": "numeric",
+      "prompt": "In synthetic multi-scale embryo Synth-15A, D = 18.0 um^2/s, k = 0.0050 s^-1, C_0 = 120.0 nM, and theta = 15.0 nM. Calculate the steady-state SDD threshold coordinate x_theta in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 124.76649250079015,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute lambda = sqrt(18.0 / 0.0050) = 60.0 um and multiply by ln(8.0).",
+        "solution": "x_theta = 60.0 * ln(8.0) = 124.77 um.",
+        "lesson_ids": [
+          "developmental-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-02",
+            "prompt": "In alternate multi-scale embryo Synth-15B, D rises to 20.0 um^2/s at fixed k = 0.0050 s^-1, C_0 = 120.0 nM, and theta = 15.0 nM. Calculate x_theta in um. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 131.51543065760475,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute lambda = sqrt(20.0 / 0.0050) = 63.2456 um first.",
+              "solution": "x_theta = 63.2456 * ln(8.0) = 131.52 um.",
+              "lesson_ids": [
+                "developmental-biology-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-15:synth-mzt-clock-min",
+      "type": "numeric",
+      "prompt": "If MZT nucleocytoplasmic titration occurs at cycle n* = 12.0 and each synchronous cleavage cycle lasts tau_c = 24.0 min, calculate the developmental clock time t_MZT in min. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 288.0,
+        "unit": "min",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply critical cycle count n* by single-cycle duration tau_c.",
+        "solution": "t_MZT = 12.0 * 24.0 = 288 min.",
+        "lesson_ids": [
+          "developmental-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate cross-scale metrics for Synth-15A (L = 240.0 um, D = 18.0 um^2/s, k = 0.0050 s^-1, parent vessel r_0 = 90.0 um, S = 210.0 um at v_wf = 2.10 um/min). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "tau_diff_s",
+          "type": "numeric",
+          "prompt": "Diffusive relaxation time tau_diff = L^2 / D in s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_um",
+          "type": "numeric",
+          "prompt": "Symmetric Murray daughter radius r_1 = r_0 * 2^(-1/3) in um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t_clk_min",
+          "type": "numeric",
+          "prompt": "Segmentation clock period T_clk = S / v_wf in min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "quasi_steady",
+          "type": "single_choice",
+          "prompt": "If tissue growth doubling time tau_growth = 18000 s vs. clearance time 1/k = 200 s, is the quasi-steady SDD gradient valid?",
+          "options": [
+            "Yes, because clearance (200 s) is 90x faster than tissue growth (18000 s)",
+            "No, because tissue growth dilutes the morphogen 100x faster than clearance",
+            "Only when diffusivity D equals zero"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_diff_s",
+            "type": "numeric",
+            "answer": 3200.0,
+            "unit": "",
+            "tolerance": 20.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_um",
+            "type": "numeric",
+            "answer": 71.43304733856898,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t_clk_min",
+            "type": "numeric",
+            "answer": 100.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "quasi_steady",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare 240^2 / 18, 90*2^(-1/3), 210/2.1, and 1/k = 200 s against 18000 s.",
+        "solution": "tau_diff = 3200 s, r_1 = 71.433 um, T_clk = 100.0 min; 200 s << 18000 s validates quasi-steady SDD.",
+        "lesson_ids": [
+          "developmental-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate limiting-case check across developmental physics models.",
+      "options": [
+        "As clearance k -> 0 in a finite reflecting domain, lambda -> infinity and concentration flattens toward uniform exposure.",
+        "As Hill cooperativity n -> infinity, boundary transition width w = 4*lambda / n approaches zero (step switch).",
+        "As barcode diversity M -> infinity at fixed clone count k_c, collision probability P_coll approaches zero.",
+        "As symmetric Murray generation g increases, combined vascular cross-sectional area shrinks exponentially to zero."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the sign of area scaling 2^(g/3) in Murray's law.",
+        "solution": "Statements 0, 1, and 2 are valid asymptotic limits; Murray area expands as 2^(g/3) rather than shrinking.",
+        "lesson_ids": [
+          "developmental-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "Which dimensionless ratio compares morphogen clearance rate k against tissue growth dilution rate g_tissue?",
+      "options": [
+        "k / g_tissue",
+        "k * D * L",
+        "v_wf / T_clk",
+        "D / x_theta"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Both k and g_tissue carry units of inverse time (s^-1).",
+        "solution": "Dividing clearance rate k (s^-1) by growth rate g_tissue (s^-1) yields a pure dimensionless timescale ratio.",
+        "lesson_ids": [
+          "developmental-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-15:thermal-somite-compensation",
+      "type": "single_choice",
+      "prompt": "In an ectothermic fish or frog embryo whose segmentation clock period T_clk lengthens by 25% upon cooling, what must happen to wavefront velocity v_wf to preserve identical somite length S?",
+      "options": [
+        "Wavefront velocity v_wf must slow by 20% (factor 1 / 1.25 = 0.80) so v_wf * T_clk remains constant.",
+        "Wavefront velocity v_wf must also increase by 25%.",
+        "Somite length S is independent of v_wf.",
+        "Wavefront velocity must reverse sign."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Hold S = v_wf * T_clk constant under T_clk' = 1.25 * T_clk.",
+        "solution": "Since S = v_wf * T_clk, increasing T_clk by 1.25x requires v_wf' = v_wf / 1.25 = 0.80 * v_wf.",
+        "lesson_ids": [
+          "developmental-biology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-16:discrim-sdd-xtheta",
+      "type": "numeric",
+      "prompt": "Two competing SDD models—Model A (D = 36.0 um^2/s, k = 0.0090 s^-1) and Model B (D = 9.0 um^2/s, k = 0.00225 s^-1)—share C_0 = 80.0 nM and theta = 10.0 nM. Calculate their identical steady-state boundary coordinate x_theta in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 131.51543065760478,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Notice 36.0/0.0090 = 9.0/0.00225 = 4000 um^2, giving identical lambda = 63.2456 um.",
+        "solution": "lambda = 63.2456 um and x_theta = 131.52 um for both Model A and Model B.",
+        "lesson_ids": [
+          "developmental-biology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "id-02",
+            "prompt": "In an alternate degenerate pair—Model C (D = 49.0 um^2/s, k = 0.01225 s^-1) and Model D (D = 16.0 um^2/s, k = 0.0040 s^-1)—with C_0 = 80.0 nM and theta = 10.0 nM, calculate their identical steady-state boundary x_theta in um. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 131.51543065760475,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Both models satisfy D/k = 4000 um^2.",
+              "solution": "lambda = 63.2456 um and x_theta = 131.52 um.",
+              "lesson_ids": [
+                "developmental-biology-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-16:discrim-frap-ratio",
+      "type": "numeric",
+      "prompt": "For degenerate Model A (D = 36.0 um^2/s) vs. Model B (D = 9.0 um^2/s), a transient FRAP photobleaching probe of spot radius w = 24.0 um yields recovery time tau_FRAP = w^2 / (4*D). Calculate Model B's recovery time tau_B in s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 16.0,
+        "unit": "s",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate 24.0^2 / (4 * 9.0).",
+        "solution": "tau_B = 576.0 / 36.0 = 16 s (vs. tau_A = 4 s).",
+        "lesson_ids": [
+          "developmental-biology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology practice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Break two scalar degeneracies: (1) Model A (D = 36.0 um^2/s) vs. Model B (D = 9.0 um^2/s) via FRAP w = 24.0 um, and (2) two somite models producing S = 216.0 um via budding rate 1 / T_clk. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "developmental-biology-16-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "tau_a_s",
+          "type": "numeric",
+          "prompt": "Model A FRAP recovery time tau_A = w^2 / (4*D_A) in s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "frap_ratio",
+          "type": "numeric",
+          "prompt": "Recovery time ratio tau_B / tau_A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "vwf_fast",
+          "type": "numeric",
+          "prompt": "Recovered wavefront speed v_wf = S / T_clk in um/min if observed clock period is T_clk = 72.0 min (S = 216.0 um).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "turing_probe",
+          "type": "single_choice",
+          "prompt": "Which perturbation distinguishes an autonomous Turing stripe pattern from a monotonic-morphogen stripe readout?",
+          "options": [
+            "Varying tissue domain width L to test whether new stripes insert at fixed intrinsic wavelength Lambda_T",
+            "Measuring a single stripe width in one fixed-size wild-type embryo",
+            "Computing only the steady-state product v_wf * T_clk"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tau_a_s",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "frap_ratio",
+            "type": "numeric",
+            "answer": 4.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "vwf_fast",
+            "type": "numeric",
+            "answer": 3.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "turing_probe",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute tau_A = 576/(4*36), ratio 36/9, and 216/72; domain-size scaling tests Turing periodicity.",
+        "solution": "tau_A = 4 s, ratio = 4.00, v_wf = 3.00 um/min; changing domain size tests Turing insertion.",
+        "lesson_ids": [
+          "developmental-biology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology data-interpretation item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about model discrimination and parameter identifiability in developmental biology.",
+      "options": [
+        "Measuring only steady-state SDD profile C(x) identifies lambda = sqrt(D/k) and cannot separate D from k individually.",
+        "Transient FRAP or pulse-chase dynamics isolate D independently, pinning k = D / lambda^2.",
+        "Measuring only final somite length S leaves v_wf and T_clk confounded along the hyperbola v_wf * T_clk = S.",
+        "A single scalar boundary measurement x_theta uniquely determines D, k, C_0, and theta simultaneously."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "developmental-biology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Count how many independent equations a single scalar measurement x_theta provides vs. 4 unknown parameters.",
+        "solution": "Statements 0, 1, and 2 hold; one scalar boundary leaves 3 degrees of freedom unidentifiable.",
+        "lesson_ids": [
+          "developmental-biology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology multiple-select item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-16:amplitude-vs-lambda-test",
+      "type": "single_choice",
+      "prompt": "How can an experimentalist distinguish whether a distal boundary shift in a mutant embryo came from doubled morphogen production (C_0 -> 2 C_0) versus doubled decay length (lambda -> 2 lambda)?",
+      "options": [
+        "Compare shifts across two distinct thresholds theta_1 and theta_2: doubled C_0 shifts every boundary by the same offset lambda*ln(2), whereas doubled lambda scales each coordinate proportionally by 2x.",
+        "Measure only a single boundary x_theta in the mutant.",
+        "Both perturbations produce identical profiles C(x) everywhere.",
+        "Count total somite number in the tailbud."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare additive offset lambda*ln(2) against multiplicative scaling 2*x_theta.",
+        "solution": "Doubling C_0 translates boundaries additively by lambda*ln(2), while doubling lambda stretches coordinates multiplicatively.",
+        "lesson_ids": [
+          "developmental-biology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Why must identifiability analyses in this developmental biology course remain strictly bounded to synthetic teaching models?",
+      "options": [
+        "Because the course excludes clinical translation, therapeutic trials, regulatory approval pathways, commercialization, and therapeutic dosing calculations.",
+        "Because differential equations cannot describe biological tissues.",
+        "Because no developmental models contain nonlinear terms.",
+        "Because all embryonic gradients have zero diffusivity."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "State the explicit scope boundaries documented in course.json and scope-crosswalk.md.",
+        "solution": "This partial, unreviewed package is restricted to synthetic mathematical education with clinical translation, regulatory pathways, commercialization, and therapeutic dosing excluded.",
+        "lesson_ids": [
+          "developmental-biology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

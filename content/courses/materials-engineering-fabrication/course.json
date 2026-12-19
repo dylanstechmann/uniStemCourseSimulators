@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "materials-engineering-fabrication",
   "title": "Materials Engineering for Fabrication",
-  "description": "An explicitly partial advanced university/industry design-review survey of materials engineering for fabrication: nine routes in seven thematic modules spanning service-driven selection, process–structure–property/defects, comparative fabrication and joining, datums/GD&T/tolerance stacks, metrology/SPC/capability, drawing-to-release evidence, a synthetic evidence lab, a release-evidence gap-analysis project, and R0–R5 fabrication readiness levels with physical bounds and fail-closed holds. Fabrication readiness is the review objective, never an achieved claim. It is original, unreviewed and formative-only.",
+  "description": "An explicitly partial advanced university/industry design-review survey of materials engineering for fabrication: fourteen routes in twelve thematic modules spanning service-driven selection, process–structure–property/defects, comparative fabrication and joining, datums/GD&T/tolerance stacks, metrology/SPC/capability, drawing-to-release evidence, a synthetic evidence lab, a release-evidence gap-analysis project, R0–R5 fabrication readiness levels, solidification/shrinkage/thermal-mismatch stress, polymer cure conversion and composite laminate bounds, subtractive surface-integrity and fatigue-notch sensitivity, joining dilution/Volkersen shear-lag/NDE detectability, and Weibull lot reliability with digital-thread DFM release synthesis. Fabrication readiness is the review objective, never an achieved claim. It is original, unreviewed and formative-only.",
   "domain": "Materials and manufacturing engineering",
   "level": "Year 4 / industry design review",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -79,6 +79,31 @@
     {
       "id": "materials-engineering-fabrication-outcome-9",
       "description": "Classify digital and physical fabrication artifacts across R0–R5 readiness ceilings, recompute solid-volume bounds and slicer/measurement discrepancies, and enforce uncertainty, no-PII and fail-closed R5 hold gates.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "materials-engineering-fabrication-outcome-10",
+      "description": "Evaluate Chvorinov solidification-time scaling, linearized pattern shrinkage allowances and constrained thermoelastic stress bounds without operational casting recipes.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "materials-engineering-fabrication-outcome-11",
+      "description": "Analyze calorimetric cure conversion, composite rule-of-mixtures stiffness bounds and differential cure-shrinkage warpage sensitivity without prescribing thermal schedules.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "materials-engineering-fabrication-outcome-12",
+      "description": "Evaluate orthogonal cutting shear-plane force decomposition, kinematic cusp geometry and fatigue-notch knockdown factors alongside surface-integrity boundaries.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "materials-engineering-fabrication-outcome-13",
+      "description": "Analyze fusion-weld dilution, Volkersen adhesive shear-lag transfer length and independent NDE flaw-detectability bounds without welding procedures.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "materials-engineering-fabrication-outcome-14",
+      "description": "Synthesize Weibull lot survival bounds, environmental wall-loss margins, series-system survival and fail-closed R0–R5 digital-thread DFM holds.",
       "bloom": "evaluate"
     }
   ],
@@ -298,11 +323,131 @@
       "course_outcome_ids": [
         "materials-engineering-fabrication-outcome-9"
       ]
+    },
+    {
+      "id": "materials-engineering-fabrication-10-objective-1",
+      "description": "Apply Chvorinov solidification-time scaling to evaluate casting and feeder-riser cooling hierarchy without fabricating pouring schedules.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-10"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-10-objective-2",
+      "description": "Recompute linearized isotropic pattern shrinkage allowances while separating volumetric feeding demand from linear dimensional compensation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-10"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-10-objective-3",
+      "description": "Bound constrained thermoelastic mismatch stress and identify yield truncation, relaxation and debonding limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-10"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-11-objective-1",
+      "description": "Compute calorimetric degree of conversion from residual reaction enthalpy and distinguish conversion from void-free laminate consolidation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-11"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-11-objective-2",
+      "description": "Evaluate longitudinal Voigt and transverse Reuss composite stiffness bounds while preserving fiber-alignment and interfacial assumptions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-11"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-11-objective-3",
+      "description": "Quantify differential cure-shrinkage warpage sensitivity in unsymmetric versus balanced symmetric laminate strips.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-11"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-12-objective-1",
+      "description": "Decompose orthogonal cutting forces onto the shear plane for mechanistic review without specifying speeds, feeds or toolpaths.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-12"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-12-objective-2",
+      "description": "Compute idealized kinematic cusp height and contrast geometric roughness envelopes against subsurface surface integrity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-12"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-12-objective-3",
+      "description": "Calculate fatigue notch factors from elastic concentration and notch sensitivity while accounting for residual-stress and microcrack limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-12"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-13-objective-1",
+      "description": "Compute fusion-zone dilution ratios and assess heat-affected-zone degradation risks without operational weld settings.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-13"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-13-objective-2",
+      "description": "Calculate Volkersen adhesive shear-lag transfer length and explain peak-shear edge saturation in long lap joints.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-13"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-13-objective-3",
+      "description": "Combine independent NDE detection probabilities against critical flaw-size margins while rejecting correlated scan replication.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-13"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-14-objective-1",
+      "description": "Compute two-parameter Weibull survival probabilities and interpret Weibull modulus as a flaw-scatter indicator.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-14"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-14-objective-2",
+      "description": "Evaluate bounded environmental wall-loss margins while identifying small-anode galvanic acceleration failures.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-14"
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-14-objective-3",
+      "description": "Synthesize series-system survival bounds with fail-closed R0–R5 readiness caps and authorized human release boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "materials-engineering-fabrication-outcome-14"
+      ]
     }
   ],
   "duration": {
-    "instructional_weeks": 9,
-    "equivalent_structure": "A proposed, unmeasured nine-period sequence of nine lesson routes grouped into seven thematic modules. The synthetic evidence lab and optional project sit with the sixth integrative module, followed by a seventh module on R0–R5 fabrication readiness levels and fail-closed holds. This is an explicitly partial advanced university/industry design-review survey, not a reviewed or complete course.",
+    "instructional_weeks": 14,
+    "equivalent_structure": "A proposed, unmeasured fourteen-week sequence of fourteen lesson routes grouped into twelve thematic modules. Modules 1–7 preserve the nine 0.2.0 design-review, synthetic-lab, gap-analysis project and R0–R5 readiness routes, followed by Modules 8–12 deepening solidification/shrinkage, polymer cure/composite laminates, subtractive surface integrity/fatigue, joining/NDE detectability, and Weibull lot reliability/digital-thread synthesis. This is an explicitly partial advanced university/industry design-review survey, not a reviewed or complete course.",
     "weeks": [
       {
         "week": 1,
@@ -393,6 +538,56 @@
         ],
         "assessment_ids": [
           "materials-engineering-fabrication-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Solidification, casting shrinkage and thermal-mismatch stress",
+        "lesson_ids": [
+          "materials-engineering-fabrication-10"
+        ],
+        "assessment_ids": [
+          "materials-engineering-fabrication-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Polymer cure conversion, shrinkage warpage and laminate stiffness bounds",
+        "lesson_ids": [
+          "materials-engineering-fabrication-11"
+        ],
+        "assessment_ids": [
+          "materials-engineering-fabrication-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Subtractive mechanics, surface-integrity geometry and fatigue-notch sensitivity",
+        "lesson_ids": [
+          "materials-engineering-fabrication-12"
+        ],
+        "assessment_ids": [
+          "materials-engineering-fabrication-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Joining mechanics, dilution and nondestructive flaw detectability",
+        "lesson_ids": [
+          "materials-engineering-fabrication-13"
+        ],
+        "assessment_ids": [
+          "materials-engineering-fabrication-13-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Lot reliability, Weibull bounds, environmental margin and DFM synthesis",
+        "lesson_ids": [
+          "materials-engineering-fabrication-14"
+        ],
+        "assessment_ids": [
+          "materials-engineering-fabrication-14-practice"
         ]
       }
     ]
@@ -672,7 +867,6 @@
       "source_ids": [
         "owner-open-construction-equipment",
         "owner-follow-me-drone-agent",
-        "owner-open-perfusion-rig",
         "owner-bioprinting-workbench"
       ],
       "lessons": [
@@ -698,6 +892,174 @@
             "materials-engineering-fabrication-9-card-1",
             "materials-engineering-fabrication-9-card-2",
             "materials-engineering-fabrication-9-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-module-8",
+      "title": "Solidification, casting shrinkage and thermal-mismatch stress",
+      "source_ids": [
+        "fab2-mit-ocw-3-044-spring-2013-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "materials-engineering-fabrication-10",
+          "title": "Solidification, casting shrinkage and thermal-mismatch stress",
+          "reading": "modules/08-solidification-shrinkage-thermal-stress.md",
+          "objectives": [
+            "materials-engineering-fabrication-10-objective-1",
+            "materials-engineering-fabrication-10-objective-2",
+            "materials-engineering-fabrication-10-objective-3"
+          ],
+          "worked_example": "For V = 240 cm³, A = 120 cm² and B = 2.5 min/cm² with n = 2, Chvorinov time is 2.5 × 2.0² = 10.0 min. A 150 mm part with linearized β_V = 0.06 needs pattern span 150 × (1 + 0.06/3) = 153.0 mm. Constrained mismatch E_eff |α₁−α₂| ΔT = 80,000 × 10 × 10⁻⁶ × 150 = 120.0 MPa is an elastic upper bound only.",
+          "question_ids": [
+            "materials-engineering-fabrication-10:chvorinov-time",
+            "materials-engineering-fabrication-10:pattern-allowance",
+            "materials-engineering-fabrication-10:thermal-mismatch-stress",
+            "materials-engineering-fabrication-10:riser-modulus",
+            "materials-engineering-fabrication-10:yield-cap-boundary",
+            "materials-engineering-fabrication-10:solidification-review"
+          ],
+          "card_ids": [
+            "materials-engineering-fabrication-10-card-1",
+            "materials-engineering-fabrication-10-card-2",
+            "materials-engineering-fabrication-10-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-module-9",
+      "title": "Polymer cure conversion, shrinkage warpage and laminate stiffness bounds",
+      "source_ids": [
+        "fab2-mit-ocw-3-063-spring-2007-syllabus",
+        "fab2-mit-ocw-3-11-fall-1999-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "materials-engineering-fabrication-11",
+          "title": "Polymer cure conversion, shrinkage warpage and laminate stiffness bounds",
+          "reading": "modules/09-polymer-cure-composite-laminates.md",
+          "objectives": [
+            "materials-engineering-fabrication-11-objective-1",
+            "materials-engineering-fabrication-11-objective-2",
+            "materials-engineering-fabrication-11-objective-3"
+          ],
+          "worked_example": "Residual exotherm 48 J/g out of 400 J/g gives degree of conversion 1 − 48/400 = 0.88. With V_f = 0.60, E_f = 230 GPa and E_m = 4 GPa, the Voigt upper bound is 0.60×230 + 0.40×4 = 139.6 GPa. An unsymmetric bilayer strip (Δε = 0.004, L = 100 mm, h = 2.0 mm) predicts 3.75 mm warpage.",
+          "question_ids": [
+            "materials-engineering-fabrication-11:degree-of-conversion",
+            "materials-engineering-fabrication-11:laminate-voigt-modulus",
+            "materials-engineering-fabrication-11:bilayer-cure-warpage",
+            "materials-engineering-fabrication-11:cure-conversion-boundary",
+            "materials-engineering-fabrication-11:symmetric-layup-warpage",
+            "materials-engineering-fabrication-11:composite-evidence"
+          ],
+          "card_ids": [
+            "materials-engineering-fabrication-11-card-1",
+            "materials-engineering-fabrication-11-card-2",
+            "materials-engineering-fabrication-11-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-module-10",
+      "title": "Subtractive mechanics, surface-integrity geometry and fatigue-notch sensitivity",
+      "source_ids": [
+        "fab2-mit-ocw-2-002-spring-2004-syllabus",
+        "fab2-mit-ocw-3-11-fall-1999-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "materials-engineering-fabrication-12",
+          "title": "Subtractive mechanics, surface-integrity geometry and fatigue-notch sensitivity",
+          "reading": "modules/10-subtractive-surface-integrity-fatigue.md",
+          "objectives": [
+            "materials-engineering-fabrication-12-objective-1",
+            "materials-engineering-fabrication-12-objective-2",
+            "materials-engineering-fabrication-12-objective-3"
+          ],
+          "worked_example": "With F_c = 800 N, F_t = 300 N, cos φ = 0.8 and sin φ = 0.6, shear-plane force is 800×0.8 − 300×0.6 = 460 N. Idealized cusp height for R = 5.0 mm and spacing s = 0.40 mm is 0.40²/(8×5.0) = 0.004 mm = 4.0 μm. For K_t = 2.6 and notch sensitivity q = 0.75, fatigue notch factor is 1 + 0.75×(2.6 − 1) = 2.2.",
+          "question_ids": [
+            "materials-engineering-fabrication-12:merchant-shear-force",
+            "materials-engineering-fabrication-12:cusp-height",
+            "materials-engineering-fabrication-12:fatigue-notch-factor",
+            "materials-engineering-fabrication-12:surface-integrity-residual",
+            "materials-engineering-fabrication-12:kinematic-approximation",
+            "materials-engineering-fabrication-12:subtractive-evidence"
+          ],
+          "card_ids": [
+            "materials-engineering-fabrication-12-card-1",
+            "materials-engineering-fabrication-12-card-2",
+            "materials-engineering-fabrication-12-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-module-11",
+      "title": "Joining mechanics, dilution and nondestructive flaw detectability",
+      "source_ids": [
+        "fab2-mit-ocw-3-37-fall-2002-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "materials-engineering-fabrication-13",
+          "title": "Joining mechanics, dilution and nondestructive flaw detectability",
+          "reading": "modules/11-joining-mechanics-nde-pod.md",
+          "objectives": [
+            "materials-engineering-fabrication-13-objective-1",
+            "materials-engineering-fabrication-13-objective-2",
+            "materials-engineering-fabrication-13-objective-3"
+          ],
+          "worked_example": "Melted base area 12 mm² plus filler area 28 mm² gives weld dilution 12/(12+28)×100 = 30.0%. For symmetric adherends (E = 72,000 MPa, t = 2.5 mm) and adhesive (t_a = 0.20 mm, G_a = 500 MPa), Volkersen shear-lag length is √(36,000/1,000) = 6.0 mm. Two independent NDE modalities (0.80 and 0.85) give combined detection 1 − 0.20×0.15 = 97.0%.",
+          "question_ids": [
+            "materials-engineering-fabrication-13:weld-dilution",
+            "materials-engineering-fabrication-13:volkersen-decay-length",
+            "materials-engineering-fabrication-13:nde-combined-pod",
+            "materials-engineering-fabrication-13:volkersen-overlap",
+            "materials-engineering-fabrication-13:nde-independence",
+            "materials-engineering-fabrication-13:joining-audit"
+          ],
+          "card_ids": [
+            "materials-engineering-fabrication-13-card-1",
+            "materials-engineering-fabrication-13-card-2",
+            "materials-engineering-fabrication-13-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "materials-engineering-fabrication-module-12",
+      "title": "Lot reliability, Weibull bounds, environmental margin and DFM synthesis",
+      "source_ids": [
+        "fab2-nist-sematech-product-reliability",
+        "fab2-mit-ocw-2-002-spring-2004-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "materials-engineering-fabrication-14",
+          "title": "Lot reliability, Weibull bounds, environmental margin and DFM synthesis",
+          "reading": "modules/12-weibull-reliability-dfm-synthesis.md",
+          "objectives": [
+            "materials-engineering-fabrication-14-objective-1",
+            "materials-engineering-fabrication-14-objective-2",
+            "materials-engineering-fabrication-14-objective-3"
+          ],
+          "worked_example": "A synthetic Weibull lot (m = 4, σ_0 = 300 MPa) at σ = 150 MPa gives survival exp(−0.5⁴) ≈ 0.9394. Wall thickness 6.0 mm losing 0.08 mm/yr over 15 yr retains 4.8 mm, leaving 0.8 mm margin above 4.0 mm minimum. Three independent series subsystems (0.96, 0.95, 0.98) yield 0.96×0.95×0.98×100 = 89.376% survival.",
+          "question_ids": [
+            "materials-engineering-fabrication-14:weibull-survival",
+            "materials-engineering-fabrication-14:corrosion-wall-margin",
+            "materials-engineering-fabrication-14:series-system-survival",
+            "materials-engineering-fabrication-14:weibull-scatter",
+            "materials-engineering-fabrication-14:galvanic-area-ratio",
+            "materials-engineering-fabrication-14:dfm-synthesis-gates"
+          ],
+          "card_ids": [
+            "materials-engineering-fabrication-14-card-1",
+            "materials-engineering-fabrication-14-card-2",
+            "materials-engineering-fabrication-14-card-3"
           ]
         }
       ]
@@ -903,6 +1265,116 @@
       "points": 7
     },
     {
+      "id": "materials-engineering-fabrication-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Solidification, casting shrinkage and thermal-mismatch stress",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "materials-engineering-fabrication-10-objective-1",
+        "materials-engineering-fabrication-10-objective-2",
+        "materials-engineering-fabrication-10-objective-3",
+        "materials-engineering-fabrication-outcome-10"
+      ],
+      "question_ids": [
+        "materials-engineering-fabrication-10:chvorinov-time",
+        "materials-engineering-fabrication-10:pattern-allowance",
+        "materials-engineering-fabrication-10:thermal-mismatch-stress",
+        "materials-engineering-fabrication-10:riser-modulus",
+        "materials-engineering-fabrication-10:yield-cap-boundary",
+        "materials-engineering-fabrication-10:solidification-review"
+      ],
+      "points": 7
+    },
+    {
+      "id": "materials-engineering-fabrication-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Polymer cure conversion, shrinkage warpage and laminate stiffness bounds",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "materials-engineering-fabrication-11-objective-1",
+        "materials-engineering-fabrication-11-objective-2",
+        "materials-engineering-fabrication-11-objective-3",
+        "materials-engineering-fabrication-outcome-11"
+      ],
+      "question_ids": [
+        "materials-engineering-fabrication-11:degree-of-conversion",
+        "materials-engineering-fabrication-11:laminate-voigt-modulus",
+        "materials-engineering-fabrication-11:bilayer-cure-warpage",
+        "materials-engineering-fabrication-11:cure-conversion-boundary",
+        "materials-engineering-fabrication-11:symmetric-layup-warpage",
+        "materials-engineering-fabrication-11:composite-evidence"
+      ],
+      "points": 7
+    },
+    {
+      "id": "materials-engineering-fabrication-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Subtractive mechanics, surface-integrity geometry and fatigue-notch sensitivity",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "materials-engineering-fabrication-12-objective-1",
+        "materials-engineering-fabrication-12-objective-2",
+        "materials-engineering-fabrication-12-objective-3",
+        "materials-engineering-fabrication-outcome-12"
+      ],
+      "question_ids": [
+        "materials-engineering-fabrication-12:merchant-shear-force",
+        "materials-engineering-fabrication-12:cusp-height",
+        "materials-engineering-fabrication-12:fatigue-notch-factor",
+        "materials-engineering-fabrication-12:surface-integrity-residual",
+        "materials-engineering-fabrication-12:kinematic-approximation",
+        "materials-engineering-fabrication-12:subtractive-evidence"
+      ],
+      "points": 7
+    },
+    {
+      "id": "materials-engineering-fabrication-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Joining mechanics, dilution and nondestructive flaw detectability",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "materials-engineering-fabrication-13-objective-1",
+        "materials-engineering-fabrication-13-objective-2",
+        "materials-engineering-fabrication-13-objective-3",
+        "materials-engineering-fabrication-outcome-13"
+      ],
+      "question_ids": [
+        "materials-engineering-fabrication-13:weld-dilution",
+        "materials-engineering-fabrication-13:volkersen-decay-length",
+        "materials-engineering-fabrication-13:nde-combined-pod",
+        "materials-engineering-fabrication-13:volkersen-overlap",
+        "materials-engineering-fabrication-13:nde-independence",
+        "materials-engineering-fabrication-13:joining-audit"
+      ],
+      "points": 7
+    },
+    {
+      "id": "materials-engineering-fabrication-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Lot reliability, Weibull bounds, environmental margin and DFM synthesis",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "materials-engineering-fabrication-14-objective-1",
+        "materials-engineering-fabrication-14-objective-2",
+        "materials-engineering-fabrication-14-objective-3",
+        "materials-engineering-fabrication-outcome-14"
+      ],
+      "question_ids": [
+        "materials-engineering-fabrication-14:weibull-survival",
+        "materials-engineering-fabrication-14:corrosion-wall-margin",
+        "materials-engineering-fabrication-14:series-system-survival",
+        "materials-engineering-fabrication-14:weibull-scatter",
+        "materials-engineering-fabrication-14:galvanic-area-ratio",
+        "materials-engineering-fabrication-14:dfm-synthesis-gates"
+      ],
+      "points": 7
+    },
+    {
       "id": "materials-engineering-fabrication-release-gap-project",
       "type": "project",
       "mode": "self-assessment",
@@ -957,18 +1429,23 @@
       "version": "0.2.0",
       "date": "2026-12-01",
       "summary": "Added Module 7 / Lesson 9 on R0–R5 fabrication readiness levels, solid-volume upper-bound checks, catalog-vs-slicer gaps, measured-vs-slicer error with uncertainty, no-PII role-only rules, fail-closed R5 guards and synthetic readiness-ladder.csv (nine routes in seven modules, 54 public practice items worth 63 points with 27 base and 27 authored variant numeric forms, 27 retrieval cards, three public CSVs). Fabrication readiness remains a review objective only; no machine settings, standard-specific compliance checklist, supplier approval or production release is supplied."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-14",
+      "summary": "Expanded from nine routes in seven modules to full 14-week semester depth (fourteen routes in twelve modules) by appending Modules 8–12 / Lessons 10–14 covering solidification and thermal-mismatch stress, polymer cure conversion and composite laminate bounds, subtractive surface integrity and fatigue-notch sensitivity, joining dilution/Volkersen shear-lag/NDE detectability, and Weibull lot reliability with digital-thread DFM synthesis. Preserved all 0.2.0 lessons 1–7, project-guide, lesson 9, 54 items, 27 cards, 6 cases and 3 CSVs; added 30 public practice items (15 numeric with 15 authored-variants-v1 alternates) and 15 retrieval cards for 84 total items worth 98 practice points and 42 cards. Fabrication readiness remains a review objective only; no machine settings, standard-specific compliance checklist, supplier approval or production release is supplied."
     }
   ],
   "limitations": [
-    "This nine-route, seven-module package is an explicitly partial advanced university/industry design-review survey, not a complete or measured course. It is unreviewed and formative-only; no competency, credit, professional qualification, supplier approval or institutional authorization is established.",
+    "This fourteen-route, twelve-module package is an explicitly partial advanced university/industry design-review survey, not a complete or measured course. It is unreviewed and formative-only; no competency, credit, professional qualification, supplier approval or institutional authorization is established.",
     "Fabrication readiness is the review objective, never an achieved claim. Real readiness requires approved drawings/BOM, qualified engineering and safety review, material and process qualification, calibrated inspection and measurement-system analysis, lot traceability, nonconformance closure and named authorized human release, none of which this synthetic package grants.",
     "All components, materials, suppliers, lots, measurements, properties, risks and CSV rows are original synthetic fictional teaching constructions. Arithmetic consistency is not physical validation, process capability evidence, engineering approval or production release.",
-    "No feeds/speeds, CNC toolpaths, weld parameters, cure schedules, machine setups, detailed process recipes, standard-specific compliance checklists, supplier approval, purchasing instruction or production release is supplied. Heat-treatment and cure discussion is conceptual only.",
+    "No feeds/speeds, CNC toolpaths, weld parameters, cure schedules, machine setups, detailed process recipes, standard-specific compliance checklists, supplier approval, purchasing instruction or production release is supplied. Heat-treatment, solidification, cure, cutting and joining discussion is analytical and non-operational.",
     "Worst-case and RSS tolerance stacks are distinct. RSS is used only where statistical independence is explicitly declared; no independence is inferred from repeated measurements, common lots, shared setups or correlated dimensions.",
     "Cp/Cpk values are arithmetic exercises only for declared stable and appropriately pooled processes. They are withheld or rejected for unstable or improperly pooled records. Repeated gauge measurements are not independent parts and do not increase the part count.",
     "Synthetic cases may conclude only synthetic_review_complete when every declared teaching gate has evidence, or evidence_gaps_remain with a hold whenever evidence is missing, unstable, open or unauthorized. Neither outcome means production_approved.",
-    "Of the 27 base numerical answers and 27 authored variant numerical answers, 0 require units, 0 check significant figures and 0 check dimensions. Every base and variant key has an authored absolute tolerance and independent arithmetic/misconception/boundary tests; learners must still show units and derivations.",
-    "Every numeric item has one authored randomization variant in version 0.2.0; all 54 numeric forms and all three public CSV stack/capability/yield/lot/readiness-ladder relationships are independently recomputed by package tests.",
+    "Of the 42 base numerical answers and 42 authored variant numerical answers, 0 require units, 0 check significant figures and 0 check dimensions. Every base and variant key has an authored absolute tolerance and independent arithmetic/misconception/boundary tests; learners must still show units and derivations.",
+    "Every numeric item has one authored randomization variant in version 0.3.0; all 84 numeric forms and all three public CSV stack/capability/yield/lot/readiness-ladder relationships are independently recomputed by package tests.",
     "Automated tools set only R0–R2 readiness ceilings; non-printable full-scale concept CAD caps at R0/R1 and arbitrary-unit illustrative GLBs cap strictly at R0. R3–R4 require owner measurement records with positive uncertainty and zero-PII role-only attribution, while R5 (manual owner release) stays outside all automated tools and coursework.",
     "Mechanical Design remains a broader catalog-only planning node. This package is a related/recommended advanced fabrication review survey and does not consume or complete that node. Chemical Engineering Foundations is an optional acyclic process/monitoring cross-link only.",
     "Official MIT/NIST and reused materials, mechanics and statistics records plus owner application repositories are link-only. No third-party prose, standard, figure, table, problem, dataset, CAD or code is imported, and no endorsement or qualified review is implied."

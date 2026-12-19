@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "circuits-1",
+  "cards": [
+    {
+      "id": "circuits-1-1-card-1",
+      "lesson_id": "circuits-1-1",
+      "front": "Lumped-matter validity condition",
+      "back": "Lumped KCL/KVL hold when max circuit size d_max << lambda = c/f and external magnetic flux dPhi_B/dt is confined to discrete inductors.",
+      "objective_ids": [
+        "circuits-1-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-1-card-2",
+      "lesson_id": "circuits-1-1",
+      "front": "Passive sign convention (PSC)",
+      "back": "Current reference enters the (+) voltage terminal; p = v*i > 0 means absorbed power, p < 0 means delivered power.",
+      "objective_ids": [
+        "circuits-1-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-1-card-3",
+      "lesson_id": "circuits-1-1",
+      "front": "Independent KCL and KVL counts",
+      "back": "A connected graph with N nodes and B branches has N - 1 independent KCL node equations and B - (N - 1) independent KVL loop equations.",
+      "objective_ids": [
+        "circuits-1-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-1-card-4",
+      "lesson_id": "circuits-1-1",
+      "front": "Tellegen's conservation theorem",
+      "back": "For any lumped circuit obeying KCL and KVL under PSC, sum(v_b * i_b) = 0 identically across all B branches.",
+      "objective_ids": [
+        "circuits-1-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-2-card-1",
+      "lesson_id": "circuits-1-2",
+      "front": "Loaded voltage divider",
+      "back": "Attaching R_L in parallel with R_2 drops divider output to V_s * (R_2 || R_L) / (R_1 + (R_2 || R_L)), recovering V_s*R_2/(R_1+R_2) as R_L -> inf.",
+      "objective_ids": [
+        "circuits-1-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-2-card-2",
+      "lesson_id": "circuits-1-2",
+      "front": "Two-branch current divider",
+      "back": "For I_s feeding parallel R_1 and R_2, i_1 = I_s * R_2 / (R_1 + R_2) = I_s * G_1 / (G_1 + G_2).",
+      "objective_ids": [
+        "circuits-1-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-2-card-3",
+      "lesson_id": "circuits-1-2",
+      "front": "Delta-to-Wye conversion",
+      "back": "R_a = R_ab*R_ca / (R_ab + R_bc + R_ca); for balanced networks, R_Y = R_Delta / 3.",
+      "objective_ids": [
+        "circuits-1-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-2-card-4",
+      "lesson_id": "circuits-1-2",
+      "front": "Wye-to-Delta conversion",
+      "back": "R_ab = (R_a*R_b + R_b*R_c + R_c*R_a) / R_c; external port behavior is preserved, while internal resistor power differs.",
+      "objective_ids": [
+        "circuits-1-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-3-card-1",
+      "lesson_id": "circuits-1-3",
+      "front": "Nodal matrix G*e = i_s",
+      "back": "Diagonal G_kk sums conductances attached to node k; off-diagonal G_jk = -sum(G_shared); symmetric only without dependent sources.",
+      "objective_ids": [
+        "circuits-1-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-3-card-2",
+      "lesson_id": "circuits-1-3",
+      "front": "Supernode procedure",
+      "back": "Enclose any floating voltage source between nodes j and k in one combined KCL boundary plus constraint e_j - e_k = V_src.",
+      "objective_ids": [
+        "circuits-1-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-3-card-3",
+      "lesson_id": "circuits-1-3",
+      "front": "Four linear dependent sources",
+      "back": "VCCS (i = g_m*v_x, S), VCVS (v = mu*v_x, 1), CCCS (i = beta*i_x, 1), CCVS (v = r_m*i_x, Ω).",
+      "objective_ids": [
+        "circuits-1-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-3-card-4",
+      "lesson_id": "circuits-1-3",
+      "front": "Datum invariance",
+      "back": "Shifting the 0 V reference node shifts all node potentials equally without changing any branch voltage difference or current.",
+      "objective_ids": [
+        "circuits-1-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-4-card-1",
+      "lesson_id": "circuits-1-4",
+      "front": "Planarity requirement",
+      "back": "Standard mesh window currents exist only for planar graphs embeddable in a plane with zero wire crossings.",
+      "objective_ids": [
+        "circuits-1-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-4-card-2",
+      "lesson_id": "circuits-1-4",
+      "front": "Supermesh procedure",
+      "back": "Combine two meshes sharing a current source into one outer-perimeter KVL equation plus branch current difference i_j - i_k = I_src.",
+      "objective_ids": [
+        "circuits-1-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-4-card-3",
+      "lesson_id": "circuits-1-4",
+      "front": "Source transformation",
+      "back": "V_s in series with R_s equals I_s = V_s/R_s in parallel with R_s externally; never hide a dependent-source controlling variable inside.",
+      "objective_ids": [
+        "circuits-1-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-4-card-4",
+      "lesson_id": "circuits-1-4",
+      "front": "Topological duality",
+      "back": "Node voltage <-> mesh current, conductance G <-> resistance R, KCL <-> KVL, series <-> parallel, supernode <-> supermesh.",
+      "objective_ids": [
+        "circuits-1-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-5-card-1",
+      "lesson_id": "circuits-1-5",
+      "front": "Superposition scope",
+      "back": "Zero all other independent sources (V -> short, I -> open), keep all dependent sources active, and never superpose quadratic power.",
+      "objective_ids": [
+        "circuits-1-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-5-card-2",
+      "lesson_id": "circuits-1-5",
+      "front": "Thevenin/Norton relation",
+      "back": "v_ab = V_th - R_th*i_ab; I_N = V_th / R_th and R_N = R_th whenever R_th != 0.",
+      "objective_ids": [
+        "circuits-1-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-5-card-3",
+      "lesson_id": "circuits-1-5",
+      "front": "Test-source extraction",
+      "back": "Universal R_th method: zero independent sources, leave dependent sources active, apply V_test, and compute R_th = V_test / I_test.",
+      "objective_ids": [
+        "circuits-1-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-5-card-4",
+      "lesson_id": "circuits-1-5",
+      "front": "External vs. internal equivalence",
+      "back": "Thevenin/Norton equivalents match only external port v-i curves; internal power dissipation differs from the original network.",
+      "objective_ids": [
+        "circuits-1-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-6-card-1",
+      "lesson_id": "circuits-1-6",
+      "front": "DC maximum power transfer",
+      "back": "For fixed V_th and R_th > 0, varying R_L maximizes load power at R_L = R_th with P_max = V_th^2 / (4*R_th).",
+      "objective_ids": [
+        "circuits-1-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-6-card-2",
+      "lesson_id": "circuits-1-6",
+      "front": "Fixed-load trap",
+      "back": "If R_L is fixed and R_th is adjustable, load power is maximized by minimizing R_th -> 0, not by matching R_th = R_L.",
+      "objective_ids": [
+        "circuits-1-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-6-card-3",
+      "lesson_id": "circuits-1-6",
+      "front": "Matched efficiency limit",
+      "back": "At R_L = R_th, external Thevenin efficiency eta_th = R_L / (R_th + R_L) is exactly 50%; utility grids run R_L >> R_th.",
+      "objective_ids": [
+        "circuits-1-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-6-card-4",
+      "lesson_id": "circuits-1-6",
+      "front": "Wheatstone bridge port",
+      "back": "Null balance holds at R_1*R_4 = R_2*R_3; detector port resistance is R_th,AB = (R_1 || R_2) + (R_3 || R_4).",
+      "objective_ids": [
+        "circuits-1-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-7-card-1",
+      "lesson_id": "circuits-1-7",
+      "front": "Ideal op-amp golden rules",
+      "back": "Under unsaturated negative feedback only: zero input currents (i_+ = i_- = 0) and virtual short (v_+ = v_-).",
+      "objective_ids": [
+        "circuits-1-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-7-card-2",
+      "lesson_id": "circuits-1-7",
+      "front": "Canonical closed-loop gains",
+      "back": "Inverting: -R_f/R_1 (R_in = R_1); Non-inverting: 1 + R_f/R_g (R_in -> inf); Summing: -R_f*sum(v_k/R_k).",
+      "objective_ids": [
+        "circuits-1-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-7-card-3",
+      "lesson_id": "circuits-1-7",
+      "front": "Finite-gain gain error",
+      "back": "Actual gain is A_ideal / (1 + 1/(A_ol*beta)); relative fractional error scales inversely with loop gain L_0 = A_ol*beta.",
+      "objective_ids": [
+        "circuits-1-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-7-card-4",
+      "lesson_id": "circuits-1-7",
+      "front": "Rail saturation breakdown",
+      "back": "If ideal v_out exceeds supply rails +/-V_sat or feedback is positive, the op-amp clips and v_+ != v_-.",
+      "objective_ids": [
+        "circuits-1-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-8-card-1",
+      "lesson_id": "circuits-1-8",
+      "front": "Capacitor and inductor laws",
+      "back": "i_C = C*dv_C/dt, w_C = (1/2)*C*v_C^2; v_L = L*di_L/dt, w_L = (1/2)*L*i_L^2 under PSC.",
+      "objective_ids": [
+        "circuits-1-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-8-card-2",
+      "lesson_id": "circuits-1-8",
+      "front": "DC steady-state equivalents",
+      "back": "When dv/dt = 0 and di/dt = 0, an ideal capacitor acts as an open circuit and an ideal inductor acts as a short circuit.",
+      "objective_ids": [
+        "circuits-1-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-8-card-3",
+      "lesson_id": "circuits-1-8",
+      "front": "Switching continuity principle",
+      "back": "Under bounded currents and voltages, state variables v_C and i_L cannot jump at t = 0, while i_C and v_L can jump.",
+      "objective_ids": [
+        "circuits-1-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-8-card-4",
+      "lesson_id": "circuits-1-8",
+      "front": "Series/parallel C and L",
+      "back": "Parallel C adds (C_eq = sum C_k); series L adds (L_eq = sum L_k); series C and parallel L combine reciprocally.",
+      "objective_ids": [
+        "circuits-1-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-9-card-1",
+      "lesson_id": "circuits-1-9",
+      "front": "Universal first-order step",
+      "back": "x(t) = x(inf) + [x(0^+) - x(inf)]*exp(-t/tau), with tau_RC = R_th*C and tau_RL = L / R_th.",
+      "objective_ids": [
+        "circuits-1-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-9-card-2",
+      "lesson_id": "circuits-1-9",
+      "front": "ZIR + ZSR decomposition",
+      "back": "x_ZIR(t) = x(0^+)*exp(-t/tau) from initial energy alone; x_ZSR(t) = x(inf)*(1 - exp(-t/tau)) from sources alone.",
+      "objective_ids": [
+        "circuits-1-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-9-card-3",
+      "lesson_id": "circuits-1-9",
+      "front": "Settling milestones",
+      "back": "At t = tau error is 36.79%; 1% settling occurs at t_1% = tau*ln(100) ~ 4.605*tau; at t = 5*tau error is 0.674%.",
+      "objective_ids": [
+        "circuits-1-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-9-card-4",
+      "lesson_id": "circuits-1-9",
+      "front": "Sequential pulse switching",
+      "back": "At switch instant t_1, carry x(t_1^+) = x(t_1^-) forward and recompute (V_th,2, R_th,2, tau_2) for t >= t_1.",
+      "objective_ids": [
+        "circuits-1-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-10-card-1",
+      "lesson_id": "circuits-1-10",
+      "front": "Series vs. parallel RLC damping",
+      "back": "omega_0 = 1/sqrt(LC); series alpha = R/(2L), zeta = (R/2)*sqrt(C/L); parallel alpha = 1/(2RC), zeta = (1/(2R))*sqrt(L/C).",
+      "objective_ids": [
+        "circuits-1-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-10-card-2",
+      "lesson_id": "circuits-1-10",
+      "front": "Three damping regimes",
+      "back": "zeta > 1 overdamped (two real roots); zeta = 1 critically damped (fastest non-oscillatory); 0 < zeta < 1 underdamped (omega_d = omega_0*sqrt(1 - zeta^2)).",
+      "objective_ids": [
+        "circuits-1-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-10-card-3",
+      "lesson_id": "circuits-1-10",
+      "front": "Second-order initial slope",
+      "back": "Use i_L(0^+) to get dv_C/dt(0^+) = i_C(0^+)/C, or v_C(0^+) to get di_L/dt(0^+) = v_L(0^+)/L.",
+      "objective_ids": [
+        "circuits-1-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-10-card-4",
+      "lesson_id": "circuits-1-10",
+      "front": "First underdamped peak",
+      "back": "From zero initial state, step overshoot peaks at t_p = pi / omega_d with value V_s*(1 + exp(-alpha*pi/omega_d)).",
+      "objective_ids": [
+        "circuits-1-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-11-card-1",
+      "lesson_id": "circuits-1-11",
+      "front": "Phasor mapping",
+      "back": "x(t) = X_m*cos(omega*t + phi) <-> X = X_m∠phi; time differentiation d/dt maps to j*omega.",
+      "objective_ids": [
+        "circuits-1-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-11-card-2",
+      "lesson_id": "circuits-1-11",
+      "front": "Element impedances",
+      "back": "Z_R = R; Z_L = j*omega*L (voltage leads current by 90 deg); Z_C = -j/(omega*C) (current leads voltage by 90 deg).",
+      "objective_ids": [
+        "circuits-1-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-11-card-3",
+      "lesson_id": "circuits-1-11",
+      "front": "AC frequency limits",
+      "back": "As omega -> 0, |Z_C| -> inf and |Z_L| -> 0; as omega -> inf, |Z_C| -> 0 and |Z_L| -> inf.",
+      "objective_ids": [
+        "circuits-1-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-11-card-4",
+      "lesson_id": "circuits-1-11",
+      "front": "Multi-frequency warning",
+      "back": "Never add phasors of different frequencies omega_1 != omega_2 directly; solve each frequency separately and sum in time.",
+      "objective_ids": [
+        "circuits-1-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-12-card-1",
+      "lesson_id": "circuits-1-12",
+      "front": "Complex power S",
+      "back": "S = V_rms * conj(I_rms) = P + j*Q [VA]; P = V_rms*I_rms*cos(theta) [W], Q = V_rms*I_rms*sin(theta) [var], S = sqrt(P^2 + Q^2).",
+      "objective_ids": [
+        "circuits-1-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-12-card-2",
+      "lesson_id": "circuits-1-12",
+      "front": "Power factor sign convention",
+      "back": "theta = theta_v - theta_i > 0 gives lagging pf (inductive, Q > 0); theta < 0 gives leading pf (capacitive, Q < 0).",
+      "objective_ids": [
+        "circuits-1-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-12-card-3",
+      "lesson_id": "circuits-1-12",
+      "front": "Shunt PF correction formula",
+      "back": "C = P * (tan(theta_old) - tan(theta_new)) / (omega * V_rms^2); ideal shunt C supplies -Q without changing P.",
+      "objective_ids": [
+        "circuits-1-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-12-card-4",
+      "lesson_id": "circuits-1-12",
+      "front": "Conjugate AC matching",
+      "back": "Maximum real power transfers when Z_L = conj(Z_th): P_max = |V_th,rms|^2 / (4*R_th) = V_m,th^2 / (8*R_th).",
+      "objective_ids": [
+        "circuits-1-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-13-card-1",
+      "lesson_id": "circuits-1-13",
+      "front": "Lab DC reconciliation",
+      "back": "V_L,pred = V_th * R_L / (R_th + R_L); verified across both r-sweep and c-sweep families.",
+      "objective_ids": [
+        "circuits-1-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-13-card-2",
+      "lesson_id": "circuits-1-13",
+      "front": "Lab anomaly CK04",
+      "back": "CK04 matches DC V_L and AC P, yet measured tau = 0.620 ms is 2.58x slower than R_s*C = 0.240 ms (rc-tau-mismatch).",
+      "objective_ids": [
+        "circuits-1-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-13-card-3",
+      "lesson_id": "circuits-1-13",
+      "front": "Missing-channel preservation",
+      "back": "CK05 measured_real_power_w is blank (unrecorded); never impute 0 W, which would falsely imply zero power or an open circuit.",
+      "objective_ids": [
+        "circuits-1-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-13-card-4",
+      "lesson_id": "circuits-1-13",
+      "front": "Correlated sweep provenance",
+      "back": "CK01-CK03 (r-sweep) and CK04-CK06 (c-sweep) vary parameters systematically from shared baselines and are not independent replicates.",
+      "objective_ids": [
+        "circuits-1-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-14-card-1",
+      "lesson_id": "circuits-1-14",
+      "front": "Resistance settling-damping conflict",
+      "back": "Lowering R_eq speeds up RC settling t_1% = R_eq*C*ln(100) but simultaneously reduces series-RLC damping zeta = (R_eq/2)*sqrt(C/L).",
+      "objective_ids": [
+        "circuits-1-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-14-card-2",
+      "lesson_id": "circuits-1-14",
+      "front": "Load efficiency-power conflict",
+      "back": "Raising R_L >> R_th improves DC efficiency and cuts P_loss,dc, but moves away from matched maximum load power R_L = R_th.",
+      "objective_ids": [
+        "circuits-1-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-14-card-3",
+      "lesson_id": "circuits-1-14",
+      "front": "Decoupled inductance lever",
+      "back": "Adjusting L changes damping zeta and AC reactance X without altering DC V_L, P_loss,dc, or first-order RC settling time.",
+      "objective_ids": [
+        "circuits-1-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-14-card-4",
+      "lesson_id": "circuits-1-14",
+      "front": "Resonant PF decoupling",
+      "back": "Tuning omega*L = 1/(omega*C) cancels net reactance X = 0 to reach pf = 1.000 independently of DC loading.",
+      "objective_ids": [
+        "circuits-1-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-project-guide-card-1",
+      "lesson_id": "circuits-1-project-guide",
+      "front": "Project five thresholds",
+      "back": "V_L >= 10.0 V, P_loss,dc <= 1.20 W, t_settle <= 15.0 ms, zeta >= 0.700, and AC pf >= 0.850 at omega_ac = 2000 rad/s.",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-project-guide-card-2",
+      "lesson_id": "circuits-1-project-guide",
+      "front": "Rehearsal check R_CKT_1 vs R_CKT_2",
+      "back": "R_CKT_1 passes all five thresholds (V_L=12 V, pf=0.9821); R_CKT_2 fails all five (V_L=7.5 V, pf=0.1008).",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-project-guide-card-3",
+      "lesson_id": "circuits-1-project-guide",
+      "front": "Project selection outcome",
+      "back": "P_E1 and P_E4 pass all five checks; P_E2 fails only AC power factor (0.4138 < 0.850); P_E3 fails all five checks.",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-project-guide-card-4",
+      "lesson_id": "circuits-1-project-guide",
+      "front": "Non-operational project boundary",
+      "back": "Algebraic threshold screening assumes ideal buffering and zero ESR/parasitics and confers no hardware safety certification.",
+      "objective_ids": [
+        "circuits-1-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-15-card-1",
+      "lesson_id": "circuits-1-15",
+      "front": "RC charging energy split",
+      "back": "Charging uncharged C from constant V_s through any R > 0 stores (1/2)*C*V_s^2 in C and dissipates exactly (1/2)*C*V_s^2 in R.",
+      "objective_ids": [
+        "circuits-1-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-15-card-2",
+      "lesson_id": "circuits-1-15",
+      "front": "Circuit time-scale dimensions",
+      "back": "RC, L/R, and sqrt(LC) all carry exact SI dimensions of time (seconds); omega_0 = 1/sqrt(LC) has units rad/s.",
+      "objective_ids": [
+        "circuits-1-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-15-card-3",
+      "lesson_id": "circuits-1-15",
+      "front": "Resonant AC limit",
+      "back": "At omega = 1/sqrt(LC), inductive and capacitive reactances cancel (X = 0), minimizing |Z| = R and setting pf = 1.",
+      "objective_ids": [
+        "circuits-1-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-15-card-4",
+      "lesson_id": "circuits-1-15",
+      "front": "Worst-case tolerance bound",
+      "back": "Multiplicative tolerance (+/-dR, +/-dC) bounds upper product tau_max = (1 + dR)*(1 + dC)*R_nom*C_nom.",
+      "objective_ids": [
+        "circuits-1-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-16-card-1",
+      "lesson_id": "circuits-1-16",
+      "front": "DC Thevenin degeneracy",
+      "back": "One loaded voltage reading V_L(R_L) gives only a line in (V_th, R_th); two distinct loads are required to identify both.",
+      "objective_ids": [
+        "circuits-1-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-16-card-2",
+      "lesson_id": "circuits-1-16",
+      "front": "AC (L, C) reactance degeneracy",
+      "back": "A single frequency omega_1 determines only X = omega_1*L - 1/(omega_1*C); probing a second omega_2 != omega_1 solves L and C uniquely.",
+      "objective_ids": [
+        "circuits-1-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-16-card-3",
+      "lesson_id": "circuits-1-16",
+      "front": "Op-amp feedback-ratio probe",
+      "back": "Changing external beta separates finite-A_ol gain error (scales with 1/beta) from fixed resistor-ratio tolerance error.",
+      "objective_ids": [
+        "circuits-1-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-16-card-4",
+      "lesson_id": "circuits-1-16",
+      "front": "Topology equivalence boundary",
+      "back": "External port measurements cannot distinguish internally equivalent topologies (such as Delta vs. Wye) or establish safety certification.",
+      "objective_ids": [
+        "circuits-1-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

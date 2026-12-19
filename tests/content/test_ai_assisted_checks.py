@@ -428,6 +428,22 @@ BIOCHEMISTRY_NUMERIC = {
     "biochemistry-34:pka-catalytic-subunits": 2 * (25 * 400 // 4),
     "biochemistry-34:camp-steady-state": 0.90 / 1.5,
     "biochemistry-34:pde-inhibitor-steady-state": 0.90 / 0.50,
+    # 0.8.0 allostery (35), Bohr/BPG/CO2 (36), and carbohydrate structure (37)
+    "biochemistry-35:mwc-r-fraction": (1 + 4.0) ** 4 / (500.0 + (1 + 4.0) ** 4),
+    "biochemistry-35:mwc-y-saturation": (1000.0 * 0.050 * 5.0 * (1 + 0.050 * 5.0) ** 3 + 5.0 * (1 + 5.0) ** 3) / (1000.0 * (1 + 0.050 * 5.0) ** 4 + (1 + 5.0) ** 4),
+    "biochemistry-35:mwc-l-effective-inhibitor": 210.0 * (1 + 10.0 / 10.0) ** 4,
+    "biochemistry-35:knf-dimer-saturation": (1.0 + 4.0 * 1.0 ** 2) / (1 + 2 * 1.0 + 4.0 * 1.0 ** 2),
+    "biochemistry-35:knf-negative-cooperativity": (2.0 + 0.20 * 2.0 ** 2) / (1 + 2 * 2.0 + 0.20 * 2.0 ** 2),
+    "biochemistry-36:his146-protonation-shift": 1 / (1 + 10 ** (7.3 - 8.0)) - 1 / (1 + 10 ** (7.3 - 6.5)),
+    "biochemistry-36:bohr-p50-shift": 26.0 * 10 ** (-0.45 * (7.15 - 7.40)),
+    "biochemistry-36:bohr-unloading-gain": 100.0 * (100.0 ** 2.8 / (26.0 ** 2.8 + 100.0 ** 2.8) - 30.0 ** 2.8 / (32.0 ** 2.8 + 30.0 ** 2.8)),
+    "biochemistry-36:bpg-leff-scaling": 350.0 * (1 + 4.36 / 0.040),
+    "biochemistry-36:co2-bicarbonate-fraction": (2.40 - 0.18 - 0.36) / 2.40 * 100.0,
+    "biochemistry-37:aldohexose-stereoisomers": 2 ** 4,
+    "biochemistry-37:mutarotation-alpha-fraction": (55.0 - 20.0) / (120.0 - 20.0),
+    "biochemistry-37:anomer-delta-g": -2.479 * math.log(0.70 / 0.30),
+    "biochemistry-37:glycogen-nonreducing-ends": 1800 // 12 + 1,
+    "biochemistry-37:gag-negative-charge": 45 * 3,
 }
 
 
@@ -1093,6 +1109,19 @@ BIOMATERIALS_NUMERIC = {
     "biomaterials-15:first-order-percent": (1 - math.exp(-0.05 * 24)) * 100,
     "biomaterials-15:first-order-half-time": math.log(2) / 0.05,
     "biomaterials-15:release-exponent": math.log(0.30 / 0.10) / math.log(4.0),
+    # 2026-12-13 regeneration, scaffold fabrication, and implant design modules (0.6.0)
+    "biomaterials-21:krogh-radius": math.sqrt(4 * 1.8e-9 * 0.18 / 0.054) * 1e6,
+    "biomaterials-21:planar-vs-krogh": math.sqrt(1.0 / 6.0),
+    "biomaterials-21:mmp-timp-steady-state": 0.90 / (0.040 * (15.0 / (1.0 + 10.0 / 5.0))),
+    "biomaterials-21:capsule-flux-fraction": 4.0e4 / (4.0e4 + (96e-6 / 6.0e-10)),
+    "biomaterials-22:power-law-viscosity": 32.0 * (250.0 ** (0.40 - 1.0)),
+    "biomaterials-22:wall-shear-stress": 32.0 * (((3 * 0.40 + 1) / (4 * 0.40)) * (4 * 5.0e-9 / (math.pi * (0.20e-3) ** 3))) ** 0.40,
+    "biomaterials-22:lyophilization-pore-size": 210.0 * ((0.40 / 1.60) ** 0.65),
+    "biomaterials-22:printability-shape-factor": (2.40 ** 2) / (16.0 * 0.30),
+    "biomaterials-23:stress-shielding-ratio": 1.0 / (1.0 + (110.0 * 54.0) / (18.0 * 220.0)),
+    "biomaterials-23:goodman-safety-factor": 1.0 / (120.0 / 300.0 + 200.0 / 800.0),
+    "biomaterials-23:archard-wear-volume": (1.5e-6 * 1800.0 * 3.0e4 / 1.2e9) * 1e9,
+    "biomaterials-23:faraday-ion-release": (52.0 * 2.5e-6 / (3 * 96485.0)) * 86400.0 * 1e6,
 }
 
 

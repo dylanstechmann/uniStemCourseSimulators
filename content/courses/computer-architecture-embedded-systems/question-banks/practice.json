@@ -1,0 +1,4840 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computer-architecture-embedded-systems",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "comp-arch-1:single-cycle-fmax",
+      "type": "numeric",
+      "prompt": "Synthetic single-cycle core SynthCore-A1 has timing parameters t_pc-q = 0.20 ns, t_imem = 1.60 ns, t_rf-read = 0.80 ns, t_alu = 1.40 ns, t_dmem = 2.00 ns, t_mux = 0.30 ns, and t_setup = 0.20 ns (control decode overlaps t_rf-read). Compute the maximum clock frequency f_max set by the load instruction critical path in MHz (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 153.84615384615384,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum every element along the load path (PC-to-Q + IMEM + RF + ALU + DMEM + WB mux + setup), then invert T_clk,min.",
+        "solution": "T_clk,min = 0.20 + 1.60 + 0.80 + 1.40 + 2.00 + 0.30 + 0.20 = 6.50 ns; f_max = 1000 / 6.50 = 153.85 MHz.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Alternate single-cycle core SynthCore-A1B has t_pc-q = 0.25 ns, t_imem = 1.80 ns, t_rf-read = 0.90 ns, t_alu = 1.55 ns, t_dmem = 2.25 ns, t_mux = 0.30 ns, and t_setup = 0.20 ns. Compute its load-critical-path maximum clock frequency in MHz (enter the bare number).",
+            "solution_spec": {
+              "answer": 137.93103448275863,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum the 7 delays along the load path and compute 1000 / T_clk,min (ns) in MHz.",
+              "solution": "T_clk,min = 7.25 ns, so f_max = 1000 / 7.25 = 137.93 MHz.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-1:amdahl-speedup",
+      "type": "numeric",
+      "prompt": "On benchmark Bench-1A, an embedded DSP routine accounts for 35.0% of baseline execution time. Adding a custom instruction accelerates that routine by 5.00x without changing clock frequency or the remaining 65.0% of time. Compute the overall Amdahl speedup factor (enter the dimensionless bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.3888888888888888,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply S_total = 1 / ((1 - f_enh) + f_enh / S_enh).",
+        "solution": "S_total = 1 / (0.65 + 0.35 / 5.00) = 1 / 0.720 = 1.3889.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "On benchmark Bench-1B, a matrix kernel occupies 60.0% of baseline runtime and is accelerated by 4.00x with the remaining 40.0% unchanged. Compute the overall Amdahl speedup factor (enter the dimensionless bare number).",
+            "solution_spec": {
+              "answer": 1.8181818181818181,
+              "unit": "",
+              "tolerance": 0.015,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 / (0.40 + 0.60 / 4.00).",
+              "solution": "S_total = 1 / (0.40 + 0.15) = 1 / 0.55 = 1.8182.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-1:isa-cpu-time-table",
+      "type": "data_interpretation",
+      "prompt": "Single-cycle core SynthCore-A1 runs 3.60 million instructions at CPI = 1.0 and f_clk = 150.0 MHz, with 35.0% of baseline time in the DSP routine evaluated above. Enter numeric answers as bare numbers in the requested units.",
+      "points": 3,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "texec_ms",
+          "type": "numeric",
+          "prompt": "Baseline execution time T_exec in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "smax_ceil",
+          "type": "numeric",
+          "prompt": "Theoretical Amdahl ceiling S_max if the 35.0% DSP routine took zero time (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "bottleneck",
+          "type": "single_choice",
+          "prompt": "Which statement accurately interprets this single-cycle performance profile?",
+          "options": [
+            "Because arithmetic instructions skip data memory yet wait for the load-set 6.50 ns period, pipelining or targeting the unaccelerated 65% dominates future gains.",
+            "Doubling DSP speedup from 5x to 10x will double whole-program throughput.",
+            "Raising register count from 32 to 64 automatically halves CPI below 1.0 on a single-cycle core."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "texec_ms",
+            "type": "numeric",
+            "answer": 24.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "smax_ceil",
+            "type": "numeric",
+            "answer": 1.5384615384615383,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "bottleneck",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use T_exec = IC * CPI / f_clk (convert s to ms) and S_max = 1 / (1 - f_enh).",
+        "solution": "T_exec = 3.60 × 10⁶ / (1.50 × 10⁸) s = 24.0 ms; S_max = 1 / 0.65 = 1.538.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-1:isa-encoding-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding fixed-width 32-bit RISC ISA encoding and single-cycle timing.",
+      "options": [
+        "A 5-bit register specifier directly addresses 32 architectural registers in the register file.",
+        "Fixing instruction width at 32 bits lets instruction fetch and register specifier extraction begin before full opcode decoding completes.",
+        "Implicit 2-byte alignment on a 12-bit signed B-type immediate doubles PC-relative branch byte reach to [-4096, +4094] bytes.",
+        "In a single-cycle core, store instructions usually require a longer critical path than load instructions because they must wait for write-back muxing into the register file."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check 2^5 register count, fixed-width parallel decode, B-type left-shift by 1 bit, and whether stores write the register file.",
+        "solution": "5-bit specifiers address 32 registers, fixed 32-bit layout simplifies decode, and B-type shifts by 1 bit; stores do not use the WB mux or write to the register file.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-1:critical-path-slack",
+      "type": "single_choice",
+      "prompt": "In SynthCore-A1 (load path 6.50 ns, t_dmem = 2.00 ns), an R-type register-register ALU instruction completes its datapath before the rising clock edge with how much timing slack?",
+      "options": [
+        "2.00 ns of unused slack, because R-type instructions bypass data memory while waiting for the single-cycle clock period.",
+        "0.00 ns, because all instructions traverse data memory regardless of opcode.",
+        "4.50 ns, because R-type instructions skip instruction fetch as well as data memory.",
+        "6.50 ns, because single-cycle cores execute R-type instructions asynchronously."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the R-type path (no t_dmem) against the load-set 6.50 ns clock period.",
+        "solution": "R-type skips t_dmem = 2.00 ns, finishing in 4.50 ns and wasting 2.00 ns of timing slack each cycle.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-1:amdahl-ceiling",
+      "type": "single_choice",
+      "prompt": "An embedded firmware team compares two architectural upgrades for a workload where sensor-ISR parsing takes 70% of runtime and matrix math takes 30%. Which upgrade gives the higher overall Amdahl speedup?",
+      "options": [
+        "Accelerating sensor-ISR parsing by 3.0x (1 / (0.30 + 0.70/3) = 1.875x) beats accelerating matrix math by 10.0x (1 / (0.70 + 0.30/10) = 1.370x).",
+        "Accelerating matrix math by 10.0x beats accelerating sensor-ISR parsing by 3.0x because 10.0 > 3.0.",
+        "Both upgrades yield identical overall speedup because clock frequency is unchanged.",
+        "Neither upgrade improves runtime unless CPI exceeds 2.0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate Amdahl's formula for both (f=0.70, S=3) and (f=0.30, S=10).",
+        "solution": "Targeting the 70% bottleneck by 3x yields 1.875x overall speedup, far exceeding the 1.370x from a 10x speedup on a 30% fraction.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-2:pipeline-fmax",
+      "type": "numeric",
+      "prompt": "Synthetic 5-stage pipeline SynthPipe-P2A has combinational stage delays IF = 1.55 ns, ID = 1.05 ns, EX = 1.40 ns, MEM = 1.85 ns, WB = 0.90 ns, and inter-stage pipeline register overhead t_reg = 0.15 ns. Calculate the maximum pipeline clock frequency in MHz (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 500.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "T_pipe,min equals the slowest combinational stage delay plus pipeline register overhead t_reg.",
+        "solution": "max(stage) = 1.85 ns (MEM); T_pipe,min = 1.85 + 0.15 = 2.00 ns -> f_max = 1000 / 2.00 = 500.00 MHz.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Alternate 5-stage pipeline SynthPipe-P2B has stage delays IF = 1.80 ns, ID = 1.20 ns, EX = 2.05 ns, MEM = 1.70 ns, WB = 0.95 ns, and register overhead t_reg = 0.20 ns. Calculate its maximum clock frequency in MHz (enter the bare number).",
+            "solution_spec": {
+              "answer": 444.44444444444446,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Identify max(stage) + t_reg and invert to MHz.",
+              "solution": "T_pipe,min = 2.05 + 0.20 = 2.25 ns -> f_max = 1000 / 2.25 = 444.44 MHz.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-2:effective-cpi",
+      "type": "numeric",
+      "prompt": "An in-order 5-stage core with ideal CPI_base = 1.00 experiences 4.8% unscheduled 1-cycle load-use stalls (f_lu = 0.048) and 20.0% conditional branches resolved in EX (2-cycle misprediction flush) with 85.0% predictor accuracy. Compute effective CPI (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.108,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add load-use stall cycles and branch misprediction cycles: CPI_eff = 1 + f_lu*1 + f_br*(1 - p_hit)*2.",
+        "solution": "CPI_eff = 1.00 + 0.048 + 0.20*(1 - 0.85)*2 = 1.00 + 0.048 + 0.060 = 1.108.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate benchmark on the same 5-stage core exhibits 6.5% 1-cycle load-use stalls (f_lu = 0.065) and 15.0% branches resolved in EX (2-cycle flush) with 90.0% predictor accuracy. Compute effective CPI (enter the bare number).",
+            "solution_spec": {
+              "answer": 1.095,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1.00 + 0.065 + 0.15 * 0.10 * 2.",
+              "solution": "CPI_eff = 1.00 + 0.065 + 0.030 = 1.095.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-2:hazard-stall-table",
+      "type": "data_interpretation",
+      "prompt": "On SynthPipe-P2A running 4.00 million instructions at f_clk = 440.0 MHz (CPI_base = 1.00), 24.0% of instructions are loads (25.0% of which cause a 1-cycle load-use stall) and 20.0% are EX-resolved branches (2-cycle flush, 90.0% accuracy). Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "lu_cpi",
+          "type": "numeric",
+          "prompt": "Load-use stall contribution to CPI.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "br_cpi",
+          "type": "numeric",
+          "prompt": "Branch misprediction stall contribution to CPI.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "texec_ms",
+          "type": "numeric",
+          "prompt": "Total execution time in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mitigation",
+          "type": "single_choice",
+          "prompt": "Which change removes the load-use stall CPI without altering pipeline depth?",
+          "options": [
+            "Compiler instruction scheduling that fills the slot after each load with an independent instruction.",
+            "Adding a second EX-to-EX bypass wire from ALU output back to EX input.",
+            "Writing the register file on the falling half-cycle only."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lu_cpi",
+            "type": "numeric",
+            "answer": 0.06,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "br_cpi",
+            "type": "numeric",
+            "answer": 0.04000000000000001,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "texec_ms",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mitigation",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute f_lu = 0.24*0.25, f_br_miss = 0.20*0.10*2, then T_exec = IC * CPI_eff / f_clk.",
+        "solution": "lu_cpi = 0.060, br_cpi = 0.040, CPI_eff = 1.100, T_exec = 10.00 ms.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-2:forwarding-paths-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about hazards and forwarding in a canonical in-order 5-stage pipeline (IF, ID, EX, MEM, WB).",
+      "options": [
+        "EX/MEM-to-EX and MEM/WB-to-EX forwarding eliminate stall bubbles between back-to-back dependent ALU instructions.",
+        "Because register reads occur in ID and writes occur strictly in WB in program order, WAR and WAW hazards do not arise in this 5-stage pipeline.",
+        "Separate instruction and data L1 caches prevent structural hazards between IF and MEM stages.",
+        "EX/MEM-to-EX forwarding eliminates the 1-cycle stall when an ALU instruction immediately follows a dependent load (lw)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember when the loaded word becomes available from DMEM (end of MEM, not end of EX).",
+        "solution": "Forwarding solves ALU-ALU RAW hazards, in-order WB prevents WAR/WAW, and split I/D caches avoid IF/MEM structural hazards; load-use still needs 1 stall cycle because DMEM finishes at the end of MEM.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-2:load-use-interlock",
+      "type": "single_choice",
+      "prompt": "Why does `lw x5, 0(x6)` immediately followed by `add x7, x5, x8` force a 1-cycle stall even with full forwarding hardware?",
+      "options": [
+        "The loaded data emerges from data memory only at the end of MEM, which is too late for the start of `add`'s EX stage in the same cycle.",
+        "The register file lacks a second read port for `x8`.",
+        "The PC incrementer cannot update during `lw` execution.",
+        "Load instructions suffer a mandatory WAW hazard with `add`."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace the pipeline timing diagram for cycle k (lw in EX, add in ID) vs cycle k+1 (lw in MEM, add in EX).",
+        "solution": "Loaded data is only ready at the end of MEM (MEM/WB boundary), forcing a 1-cycle bubble before MEM/WB-to-EX forwarding can supply it.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-2:branch-stage-tradeoff",
+      "type": "single_choice",
+      "prompt": "Moving conditional branch resolution from EX back to ID cuts the branch misprediction flush from 2 cycles to 1 cycle, yet can introduce what architectural trade-off?",
+      "options": [
+        "A tighter ID-stage critical path (adding a comparator and extra forwarding muxes in ID) plus a 1-cycle branch-data stall when a branch tests an immediately preceding ALU result.",
+        "Elimination of all RAW data hazards across the entire pipeline.",
+        "A forced increase in single-cycle load memory latency.",
+        "Conversion of every conditional branch into an unaligned jump."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider what logic moves into ID and when the branch operand is ready if computed in the previous ALU instruction.",
+        "solution": "Early branch resolution in ID trims flush penalty to 1 cycle at the cost of ID critical-path pressure and a 1-cycle stall if branching on a fresh ALU output.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-3:roofline-ridge-point",
+      "type": "numeric",
+      "prompt": "Vector core VecCore-3A runs at 600.0 MHz with 1 FMA pipeline of 8 single-precision lanes (2 FLOP/lane/cycle) and sustained off-chip memory bandwidth of 4.80 GB/s. Calculate the Roofline ridge point I* in FLOP/byte (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute P_peak = f_clk(GHz) * lanes * 2 (GFLOP/s), then divide by B_mem (GB/s).",
+        "solution": "P_peak = 0.600 * 8 * 2 = 9.60 GFLOP/s; I* = 9.60 / 4.80 = 2.00 FLOP/byte.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Alternate vector core VecCore-3B runs at 500.0 MHz with 1 FMA pipeline of 4 lanes (2 FLOP/lane/cycle) and memory bandwidth 2.50 GB/s. Compute its Roofline ridge point I* in FLOP/byte (enter the bare number).",
+            "solution_spec": {
+              "answer": 1.6,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide P_peak = 0.500 * 4 * 2 GFLOP/s by 2.50 GB/s.",
+              "solution": "P_peak = 4.00 GFLOP/s; I* = 4.00 / 2.50 = 1.60 FLOP/byte.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-3:attainable-gflops",
+      "type": "numeric",
+      "prompt": "On VecCore-3A (P_peak = 9.60 GFLOP/s, B_mem = 4.80 GB/s), a 1D FIR kernel exhibits arithmetic intensity I = 0.500 FLOP/byte across DRAM. Calculate the Roofline attainable performance in GFLOP/s (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.4,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate P_att = min(P_peak, I * B_mem).",
+        "solution": "P_att = min(9.60, 0.500 * 4.80) = 2.40 GFLOP/s.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "On VecCore-3B (P_peak = 4.00 GFLOP/s, B_mem = 2.50 GB/s), a tiled convolution kernel achieves I = 1.25 FLOP/byte. Calculate attainable performance in GFLOP/s (enter the bare number).",
+            "solution_spec": {
+              "answer": 3.125,
+              "unit": "",
+              "tolerance": 0.04,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compare P_peak against I * B_mem.",
+              "solution": "P_att = min(4.00, 1.25 * 2.50) = 3.125 GFLOP/s.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-3:simd-roofline-table",
+      "type": "data_interpretation",
+      "prompt": "A streaming kernel performs 4 FLOPs per 16 bytes transferred on a core with P_peak = 6.40 GFLOP/s and B_mem = 6.40 GB/s (scalar baseline achieved 0.80 GFLOP/s). Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "arith_int",
+          "type": "numeric",
+          "prompt": "Arithmetic intensity I in FLOP/byte.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_att",
+          "type": "numeric",
+          "prompt": "Roofline attainable performance in GFLOP/s.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "speedup",
+          "type": "numeric",
+          "prompt": "Speedup over the 0.80 GFLOP/s scalar baseline.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "regime",
+          "type": "single_choice",
+          "prompt": "Which Roofline regime governs this kernel?",
+          "options": [
+            "Memory-bandwidth bound, because I = 0.25 < I* = 1.00 FLOP/byte.",
+            "Compute bound, because SIMD lanes are narrower than 16.",
+            "Compute bound, because attainable performance equals scalar baseline."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "arith_int",
+            "type": "numeric",
+            "answer": 0.25,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_att",
+            "type": "numeric",
+            "answer": 1.6,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "speedup",
+            "type": "numeric",
+            "answer": 2.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute I = 4/16, P_att = min(6.40, I*6.40), and speedup = P_att / 0.80.",
+        "solution": "I = 0.25 FLOP/byte, P_att = 1.60 GFLOP/s, speedup = 2.00x (memory-bandwidth bound).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-3:ilp-dependences-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Instruction-Level Parallelism and SIMD vectorization limits.",
+      "options": [
+        "A loop-carried recurrence of latency 6 cycles at iteration distance 2 caps minimum initiation interval at II_min = 3 cycles/iteration regardless of superscalar issue width.",
+        "Vectorizing an array of length M = 11 across N_lanes = 8 SIMD lanes leaves tail remainder lanes with effective lane utilization 11/16 = 68.75%.",
+        "Loop tiling improves performance on memory-bound kernels by keeping reused tiles in cache, increasing off-chip arithmetic intensity I.",
+        "Doubling superscalar issue width W always doubles execution speed on pointer-chasing linked-list traversals."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check II_min = ceil(Delta/d), M / (N * ceil(M/N)), tiling's effect on Q_bytes, and pointer-chasing serial RAW dependences.",
+        "solution": "Recurrence bound II_min = 3, tail efficiency 11/16 = 68.75%, and tiling boosts arithmetic intensity; pointer chasing is latency-bound by serial RAW dependences.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-3:loop-carried-bound",
+      "type": "single_choice",
+      "prompt": "A 2nd-order digital filter computes y[n] = a1*y[n-1] + a2*y[n-2] + x[n], where each multiply-add recurrence step from y[n-1] to y[n] takes 4 cycles (distance 1). What is the minimum Initiation Interval (II_min) on an infinitely wide superscalar core?",
+      "options": [
+        "4 cycles per iteration, set by the distance-1 RAW loop-carried recurrence.",
+        "1 cycle per iteration, because the core has infinite issue width.",
+        "2 cycles per iteration, averaged over distance 2.",
+        "0.25 cycles per iteration via 4-lane SIMD."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate II_min = ceil(Delta_rec / d) for the tightest recurrence cycle (d = 1).",
+        "solution": "The distance-1 dependence from y[n-1] to y[n] requires 4 cycles, capping throughput at II_min = 4 cycles/iteration.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-3:tiling-intensity-effect",
+      "type": "single_choice",
+      "prompt": "Why does matrix-multiply cache blocking (tiling) shift a kernel rightward on a Roofline chart?",
+      "options": [
+        "Reusing tiles inside L1/L2 SRAM reduces total off-chip DRAM bytes transferred Q_bytes for the same FLOP count W_ops, raising I = W_ops / Q_bytes.",
+        "Blocking doubles the hardware memory bus clock rate.",
+        "Blocking reduces total FLOPs W_ops to zero while keeping DRAM bytes constant.",
+        "Blocking eliminates every instruction fetch from the pipeline."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Look at the definition I = W_ops / Q_bytes when data stays resident in cache.",
+        "solution": "Tiling keeps working tiles in SRAM, slashing off-chip Q_bytes and increasing arithmetic intensity I.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-4:cache-tag-bits",
+      "type": "numeric",
+      "prompt": "CacheSys-4A uses 32-bit byte-addressed physical addresses with 64 KiB total data capacity, 64-byte cache blocks, and 4-way set associativity. Calculate the number of tag bits per cache line (enter the integer bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 18,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute b = log2(B), S = C / (B * W), s = log2(S), and t = 32 - s - b.",
+        "solution": "b = 6, S = 65536 / 256 = 256 -> s = 8, so t = 32 - 8 - 6 = 18 bits.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Alternate cache CacheSys-4B uses 32-bit physical addresses with 32 KiB capacity, 32-byte blocks, and 8-way set associativity. Calculate the number of tag bits per line (enter the integer bare number).",
+            "solution_spec": {
+              "answer": 20,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute b = log2(32), S = 32768 / (32 * 8), and t = 32 - s - b.",
+              "solution": "b = 5, S = 128 -> s = 7, so t = 32 - 7 - 5 = 20 bits.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-4:single-level-amat",
+      "type": "numeric",
+      "prompt": "An L1 cache has hit latency t_hit = 1.20 ns, miss rate MR = 6.00% (0.060), and miss penalty t_miss = 45.0 ns. Calculate single-level Average Memory Access Time (AMAT) in nanoseconds (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.8999999999999995,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate AMAT = t_hit + MR * t_miss.",
+        "solution": "AMAT = 1.20 + 0.060 * 45.0 = 1.20 + 2.70 = 3.90 ns.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate L1 cache has hit latency t_hit = 1.00 ns, miss rate MR = 3.50% (0.035), and miss penalty t_miss = 60.0 ns. Calculate single-level AMAT in nanoseconds (enter the bare number).",
+            "solution_spec": {
+              "answer": 3.1,
+              "unit": "",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1.00 + 0.035 * 60.0.",
+              "solution": "AMAT = 1.00 + 2.10 = 3.10 ns.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-4:cache-writeback-table",
+      "type": "data_interpretation",
+      "prompt": "A 32-bit addressed 32 KiB 4-way write-back cache (64 B blocks, 1 valid + 1 dirty bit per block, ignoring LRU bits) handles 250.0 million memory accesses/s with MR = 4.00% and dirty-eviction fraction f_dirty = 0.50. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "tag_bits",
+          "type": "numeric",
+          "prompt": "Tag width per block in bits.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sram_bytes",
+          "type": "numeric",
+          "prompt": "Total SRAM storage (data + tag + valid + dirty) in bytes.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "wb_mbps",
+          "type": "numeric",
+          "prompt": "Total refill + dirty write-back memory bandwidth in MB/s (1 MB = 10^6 bytes).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "policy",
+          "type": "single_choice",
+          "prompt": "What must firmware do before triggering a non-coherent peripheral DMA read from a CPU-populated buffer in this write-back cache?",
+          "options": [
+            "Clean (flush) dirty D-cache lines covering the buffer to SRAM/DRAM before starting DMA.",
+            "Invalidate the instruction cache before every store instruction.",
+            "Reduce associativity from 4-way to direct-mapped at runtime."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "tag_bits",
+            "type": "numeric",
+            "answer": 19.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sram_bytes",
+            "type": "numeric",
+            "answer": 34112.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "wb_mbps",
+            "type": "numeric",
+            "answer": 960.0,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "policy",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "512 blocks * (19 + 1 + 1) bits = 1344 metadata bytes; traffic = accesses * MR * B * (1 + f_dirty).",
+        "solution": "19 tag bits, 34112 total SRAM bytes, 960.0 MB/s memory bandwidth; dirty lines must be cleaned before DMA reads RAM.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-4:three-cs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate classification under the 3C cache miss taxonomy (compulsory, capacity, conflict).",
+      "options": [
+        "First-time access to a previously untouched 64-byte cache line produces a compulsory (cold) miss.",
+        "When a loop strides across addresses spaced by S*B bytes in a direct-mapped cache, conflict misses occur even though total cache capacity exceeds the working set.",
+        "Increasing associativity at constant capacity C and block size B reduces conflict misses while increasing tag width by 1 bit per doubling of W.",
+        "Doubling cache block size B monotonically decreases all three miss categories without ever increasing miss penalty."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check each of compulsory, conflict, and associativity tag scaling; large blocks increase transfer penalty and can cause cache pollution.",
+        "solution": "Cold misses hit untouched blocks, stride-S*B collisions cause conflict misses, and higher associativity lowers conflicts while widening tags; huge blocks worsen miss penalty and pollution.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-4:conflict-miss-associativity",
+      "type": "single_choice",
+      "prompt": "Holding total capacity C and block size B fixed, doubling set associativity from 2-way to 4-way alters set index bits s and tag bits t in what exact way?",
+      "options": [
+        "Set index bits s decrease by 1 bit and tag bits t increase by 1 bit, while block offset b is unchanged.",
+        "Block offset b increases by 1 bit and tag bits t remain constant.",
+        "Both s and t decrease by 1 bit.",
+        "Set index bits s increase by 1 bit and tag bits t decrease by 1 bit."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall S = C / (B * W) and A = t + s + b.",
+        "solution": "Doubling W halves sets S, decreasing s by 1 and raising t = A - s - b by 1.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-4:write-allocate-tradeoff",
+      "type": "single_choice",
+      "prompt": "Why do write-back caches typically pair with write-allocate on a store miss whereas write-through caches often pair with no-write-allocate?",
+      "options": [
+        "Write-back aims to absorb subsequent stores to the same line inside L1 before eviction, whereas write-through writes every store downward anyway so streaming writes avoid polluting L1.",
+        "Write-allocate is physically impossible in SRAM with dirty bits.",
+        "No-write-allocate guarantees zero cache misses on read-only instruction fetches.",
+        "Write-through caches store dirty bits inside the ALU."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider whether subsequent stores benefit from allocating the line in L1 under each write policy.",
+        "solution": "Write-back amortizes repeated stores in L1 (favoring write-allocate), while write-through sends stores downstream regardless (favoring no-write-allocate).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-5:two-level-amat",
+      "type": "numeric",
+      "prompt": "Memory subsystem MemSys-5A has L1 hit time 1.00 ns, L1 miss rate 4.00%, L2 hit time 6.00 ns, local L2 miss rate 25.0%, and DRAM miss penalty 90.0 ns. Compute the two-level cache AMAT in nanoseconds (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.14,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply AMAT_2 = t_L1 + MR_L1 * (t_L2 + MR_L2,local * t_mem).",
+        "solution": "AMAT_2 = 1.00 + 0.04*(6.00 + 0.25*90.0) = 1.00 + 0.04*28.5 = 2.14 ns.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Alternate memory subsystem MemSys-5B has t_L1 = 1.20 ns, MR_L1 = 5.00%, t_L2 = 8.00 ns, MR_L2,local = 30.0%, and t_mem = 110.0 ns. Compute its two-level AMAT in nanoseconds (enter the bare number).",
+            "solution_spec": {
+              "answer": 3.25,
+              "unit": "",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1.20 + 0.05 * (8.00 + 0.30 * 110.0).",
+              "solution": "AMAT_2 = 1.20 + 0.05*41.0 = 3.25 ns.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-5:tlb-reach-kib",
+      "type": "numeric",
+      "prompt": "An embedded processor uses a 128-entry TLB with 4 KiB base pages. Compute its TLB reach in KiB (enter the integer bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 512.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply N_TLB entries by page size P in KiB.",
+        "solution": "R_TLB = 128 * 4 KiB = 512 KiB.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-5:dram-tlb-table",
+      "type": "data_interpretation",
+      "prompt": "MemSys-5C has t_L1 = 1.00 ns, MR_L1 = 6.00%, t_L2 = 8.00 ns, MR_L2,local = 25.0%, t_mem = 100.0 ns, overlapped VIPT TLB hit (t_TLB,hit = 0), TLB miss rate 0.40% (0.004) with 150.0 ns page walk, and DRAM t_RFC = 260 ns per t_REFI = 7800 ns. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "mr_global",
+          "type": "numeric",
+          "prompt": "Global L2 miss rate (dimensionless fraction).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "amat_eff",
+          "type": "numeric",
+          "prompt": "Effective AMAT including TLB page-walk overhead in ns.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ref_pct",
+          "type": "numeric",
+          "prompt": "DRAM auto-refresh rank availability overhead percentage (%).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "design_choice",
+          "type": "single_choice",
+          "prompt": "Which change shrinks the 0.60 ns TLB page-walk term without enlarging L1/L2 caches?",
+          "options": [
+            "Mapping large contiguous DSP buffers with 2 MiB superpages to expand TLB reach.",
+            "Lowering t_REFI to 3900 ns.",
+            "Removing the L1 valid bits."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mr_global",
+            "type": "numeric",
+            "answer": 0.015,
+            "unit": "",
+            "tolerance": 0.0005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "amat_eff",
+            "type": "numeric",
+            "answer": 3.58,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ref_pct",
+            "type": "numeric",
+            "answer": 3.3333333333333335,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "design_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "MR_L2,global = MR_L1 * MR_L2,local; AMAT_eff = AMAT_cache + MR_TLB * t_walk; refresh % = 100 * t_RFC / t_REFI.",
+        "solution": "MR_L2,global = 0.015, AMAT_eff = 3.58 ns, refresh = 3.33%.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-5:vm-tlb-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about virtual memory, multi-level page tables, and TLB behavior.",
+      "options": [
+        "A multi-level radix page table avoids allocating 4 MiB of contiguous PTEs per sparse process, at the cost of sequential memory reads during a hardware page-table walk.",
+        "In a VIPT L1 cache, constraining set-index plus offset bits to stay within page offset (s + b <= p) prevents virtual-to-physical aliasing without OS page coloring.",
+        "Local L2 miss rate typically looks larger than L1 miss rate because L1 already filtered out most temporally local hits.",
+        "Increasing DRAM page size has no effect on TLB reach."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check radix table memory trade-offs, VIPT s+b<=p rule, L1 filtering, and R_TLB = N_TLB * P.",
+        "solution": "Radix tables save space while adding walk steps, VIPT s+b <= p avoids aliasing, and L1 filtering makes local L2 miss rate look higher; larger virtual pages directly expand TLB reach.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-5:vipt-cache-indexing",
+      "type": "single_choice",
+      "prompt": "For 4 KiB virtual pages (12-bit page offset) and 64-byte cache lines, what is the maximum capacity of a 4-way set-associative VIPT L1 cache before virtual index bits spill into the VPN?",
+      "options": [
+        "16 KiB (C / W <= P => C <= 4 * 4 KiB = 16 KiB).",
+        "4 KiB, independent of associativity.",
+        "64 KiB, because 4-way tags replace index bits.",
+        "256 KiB, equal to 64-entry TLB reach."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the VIPT constraint s + b <= p, which simplifies to C / W <= P.",
+        "solution": "Each way can hold at most 1 page (4 KiB) without indexing into VPN bits, so 4 ways give 4 * 4 KiB = 16 KiB.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-5:dram-row-conflict",
+      "type": "single_choice",
+      "prompt": "An open-page DRAM bank has Row A latched in its sense amplifiers and receives a read targeting Row B in the same bank (t_RP = 14 ns, t_RCD = 14 ns, t_CAS = 14 ns). What total command latency precedes the data burst?",
+      "options": [
+        "42 ns (PRE t_RP + ACT t_RCD + CAS t_CAS), 3.0x slower than a 14 ns row-buffer hit.",
+        "14 ns, because sense amplifiers hold all rows of a bank simultaneously.",
+        "28 ns, because precharge runs in parallel with CAS.",
+        "260 ns, equal to a full refresh cycle."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Sum precharge, row activate, and column read delays for a same-bank row conflict.",
+        "solution": "Row conflict requires PRE (14 ns) + ACT (14 ns) + CAS (14 ns) = 42 ns.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-6:i2c-effective-rate",
+      "type": "numeric",
+      "prompt": "On BusNode-6A, a 400.0 kbit/s I2C bus transfers a single 6-byte sensor read transaction (START + 7-bit addr/RW/ACK + 6*(8 data + 1 ACK) + STOP). Compute the exact transaction duration in ms (enter value and unit, e.g., ms).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.1625,
+        "unit": "ms",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Count total bit-times as 9*(N_bytes + 1) + 2 and divide by 400,000 bit/s.",
+        "solution": "Total bits = 9*(6 + 1) + 2 = 65 bits; duration = 65 / 400,000 s = 0.1625 ms.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "On BusNode-6B, a 100.0 kbit/s standard-mode I2C bus transfers an 8-byte sensor packet (START + addr/ACK + 8*(8 data + 1 ACK) + STOP). Compute the transaction duration in ms (enter value and unit).",
+            "solution_spec": {
+              "answer": 0.83,
+              "unit": "ms",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute 9*(8 + 1) + 2 bits divided by 100,000 bit/s.",
+              "solution": "Total bits = 83 bits; duration = 83 / 100,000 s = 0.830 ms.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-6:dma-cpu-saving",
+      "type": "numeric",
+      "prompt": "A 60.0 MHz CPU receives 12000 bytes/s via 64-byte DMA blocks (320 CPU cycles total per block for setup and completion ISR). Calculate the resulting CPU utilization percentage consumed by DMA management (enter value and %, e.g., 0.10 %).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.1,
+        "unit": "%",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute blocks/s = 12000 / 64, multiply by 320 cycles, divide by 6.0 × 10⁷ cycles/s, and convert to %.",
+        "solution": "187.5 blocks/s * 320 cyc = 60000 cyc/s out of 60,000,000 -> 0.100%.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An 80.0 MHz CPU receives 16000 bytes/s via 128-byte DMA blocks (384 cycles per block for setup and completion). Calculate the CPU utilization percentage for DMA management (enter value and %).",
+            "solution_spec": {
+              "answer": 0.06,
+              "unit": "%",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (16000 / 128) * 384 / 80,000,000 * 100%.",
+              "solution": "125 blocks/s * 384 cyc = 48000 cyc/s out of 80,000,000 -> 0.060%.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-6:bus-framing-table",
+      "type": "data_interpretation",
+      "prompt": "Compare two transfers on BusNode-6C: (1) a 6-byte I2C read (65 bit-times for 48 payload bits) and (2) an 8-byte-wide (64-bit) AXI4 burst of 16 beats with 4 cycles of address/turnaround overhead at 200.0 MHz, paired with 128-byte DMA offload replacing 1-byte IRQs. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "i2c_eff",
+          "type": "numeric",
+          "prompt": "I2C frame goodput efficiency (dimensionless fraction).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "axi_mbps",
+          "type": "numeric",
+          "prompt": "Sustained AXI burst payload bandwidth in MB/s (1 MB = 10^6 B).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "irq_factor",
+          "type": "numeric",
+          "prompt": "Interrupt-frequency reduction factor moving from 1-byte IRQs to 128-byte DMA blocks.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "arbitration",
+          "type": "single_choice",
+          "prompt": "How does classic CAN resolve simultaneous bus transmission by two nodes without corrupting the winning frame?",
+          "options": [
+            "Non-destructive bitwise arbitration where dominant 0 overrides recessive 1 on the identifier field.",
+            "Random exponential backoff after colliding on the CRC delimiter.",
+            "Dedicated chip-select lines wired to every node."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i2c_eff",
+            "type": "numeric",
+            "answer": 0.7384615384615385,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "axi_mbps",
+            "type": "numeric",
+            "answer": 1280.0,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "irq_factor",
+            "type": "numeric",
+            "answer": 128.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "arbitration",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "I2C efficiency = 48/65; AXI burst = (16 * 8 B) / 20 cycles * 200 MHz.",
+        "solution": "i2c_eff = 0.7385, axi_mbps = 1280.0 MB/s, irq_factor = 128x; CAN uses non-destructive wired-AND arbitration.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-6:bus-protocol-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about SPI, I2C, CAN, and DMA bus interactions.",
+      "options": [
+        "SPI achieves higher wire efficiency than I2C for multi-byte bursts because it lacks per-byte ACK and START/STOP framing bits.",
+        "DMA reduces CPU interrupt cycles but still consumes memory-bus cycles via bus-master arbitration (cycle stealing).",
+        "When DMA targets cacheable SRAM without hardware cache coherency, firmware must invalidate stale CPU D-cache lines before reading newly DMA-written buffers.",
+        "Classic CAN bit-stuffing never adds extra bits to the wire frame."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Compare SPI vs I2C framing, DMA bus contention, D-cache coherency, and CAN 5-identical-bit stuffing.",
+        "solution": "SPI avoids ACK/address framing, DMA steals interconnect cycles and requires cache maintenance on non-coherent cores, whereas CAN bit-stuffing dynamically lengthens frames.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-6:can-bit-stuffing",
+      "type": "single_choice",
+      "prompt": "In Classic CAN 2.0A, a 4-byte payload frame has 34 + 32 = 66 bits in the bit-stuffed region (SOF through CRC) and 13 unstuffed fixed bits (CRC delimiter through IFS). What is the worst-case stuffed wire bit count?",
+      "options": [
+        "95 bits (66 + floor((66 - 1)/4) + 13 = 66 + 16 + 13).",
+        "79 bits (66 + 13, zero stuff bits).",
+        "112 bits (2x the payload bits).",
+        "66 bits total."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the worst-case CAN bit-stuffing formula floor((N_stuff - 1) / 4).",
+        "solution": "Worst-case alternating 5-bit/4-bit runs insert floor(65/4) = 16 stuff bits: 66 + 16 + 13 = 95 bits.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-6:dma-coherency-hazard",
+      "type": "single_choice",
+      "prompt": "A firmware routine populates a 256-byte transmit packet in write-back D-cache and immediately triggers a non-coherent DMA controller to send it over SPI. What failure can occur?",
+      "options": [
+        "The DMA engine reads stale pre-update bytes from SRAM because the modified bytes are still sitting dirty in the CPU's L1 D-cache.",
+        "The SPI clock drops to 0 Hz automatically.",
+        "The CPU register file overflows into the vector table.",
+        "I2C open-drain pull-ups pull MOSI low."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace where modified bytes reside in a write-back cache before eviction or explicit clean.",
+        "solution": "Without cleaning dirty D-cache lines to SRAM/DRAM before launching DMA, the peripheral reads stale memory.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-7:worst-case-irq-latency",
+      "type": "numeric",
+      "prompt": "On 120.0 MHz node IntNode-7A, hardware interrupt entry requires 12 sync+stack cycles plus up to 6 instruction-drain cycles. Critical-section masking adds 5.20 us, a higher-priority ISR adds 2.80 us, and flash/DMA contention adds 0.50 us. Compute worst-case interrupt latency in us (enter value and unit, e.g., us).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.65,
+        "unit": "μs",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert (12 + 6) cycles at 120 MHz into microseconds (18 / 120 = 0.15 us) and sum with software/bus delays.",
+        "solution": "L_hw,max = 18 / 120 = 0.150 us; L_max = 5.20 + 2.80 + 0.50 + 0.150 = 8.65 us.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "On 100.0 MHz node IntNode-7B, hardware entry requires 12 sync+stack cycles plus up to 8 drain cycles, with 3.50 us masking, 4.10 us higher-priority ISR interference, and 0.40 us bus stalls. Compute worst-case latency in us (enter value and unit).",
+            "solution_spec": {
+              "answer": 8.2,
+              "unit": "μs",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Add 20 / 100 = 0.20 us hardware delay to 3.50 + 4.10 + 0.40 us.",
+              "solution": "L_max = 8.00 + 0.20 = 8.20 us.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-7:cfg-wcet-cycles",
+      "type": "numeric",
+      "prompt": "An ISR CFG has an entry block of 20 cycles, a loop guaranteed to run at most N_max = 10 iterations (each iteration executes either a 12-cycle fast branch or a 22-cycle slow branch plus a 5-cycle loop latch), and a 12-cycle exit block. Compute the static WCET bound in cycles (enter the integer bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 302.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Maximize the loop body branch (22 + 5 = 27 cycles/iter) across 10 iterations plus entry and exit blocks.",
+        "solution": "WCET = 20 + 10*(22 + 5) + 12 = 302 cycles.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate ISR CFG has an entry block of 16 cycles, a bounded loop of at most N_max = 15 iterations (slow branch 18 cycles, fast branch 9 cycles, loop latch 4 cycles), and a 14-cycle exit block. Compute the static WCET bound in cycles (enter the integer bare number).",
+            "solution_spec": {
+              "answer": 360.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 16 + 15*(18 + 4) + 14.",
+              "solution": "WCET = 16 + 330 + 14 = 360 cycles.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-7:irq-jitter-table",
+      "type": "data_interpretation",
+      "prompt": "On a 100.0 MHz controller, hardware sync+stack takes 10 cycles and instruction drain spans [1, 9] cycles. Worst-case masking is 4.00 us, higher-priority ISR interference is 2.50 us, and bus stall is 0.30 us (all zero in best case). Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "lmin_us",
+          "type": "numeric",
+          "prompt": "Best-case interrupt latency L_min in us.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lmax_us",
+          "type": "numeric",
+          "prompt": "Worst-case interrupt latency L_max in us.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "jitter_us",
+          "type": "numeric",
+          "prompt": "Release jitter J = L_max - L_min in us.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mitigation",
+          "type": "single_choice",
+          "prompt": "Which change cuts release jitter most directly without changing core clock?",
+          "options": [
+            "Shortening the 4.00 us critical-section interrupt mask and placing ISR vectors in zero-wait-state SRAM/TCM.",
+            "Replacing tail-chaining with full register unstacking.",
+            "Removing static loop bounds from the ISR CFG."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lmin_us",
+            "type": "numeric",
+            "answer": 0.11,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lmax_us",
+            "type": "numeric",
+            "answer": 6.99,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "jitter_us",
+            "type": "numeric",
+            "answer": 6.88,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mitigation",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "At 100 MHz, 1 cycle = 0.01 us; L_min = 11*0.01 us and L_max = 6.80 + 19*0.01 us.",
+        "solution": "L_min = 0.11 us, L_max = 6.99 us, jitter = 6.88 us.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-7:wcet-soundness-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle regarding static WCET analysis and interrupt hardware.",
+      "options": [
+        "Observed maximum execution time over randomized bench tests yields a lower bound (high-water mark), not a sound WCET upper bound.",
+        "IPET formulates WCET over a control-flow graph as maximizing sum(c_i * x_i) subject to flow conservation and explicit loop bounds.",
+        "Tail-chaining skips unstacking and re-stacking when transitioning directly from one exiting ISR to a pending ISR.",
+        "Out-of-order superscalar pipelines guarantee that an L1 cache hit can never lengthen total program execution time compared to a miss."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check measurement vs proof, IPET constraints, tail-chaining, and timing anomalies.",
+        "solution": "Testing gives only lower bounds, IPET requires flow + loop bounds, and tail-chaining saves stacking cycles; out-of-order cores can suffer counterintuitive timing anomalies.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-7:tail-chaining-mechanism",
+      "type": "single_choice",
+      "prompt": "How does hardware tail-chaining reduce back-to-back interrupt service overhead?",
+      "options": [
+        "When a second IRQ is pending at ISR return, hardware suppresses pop/re-push of caller-saved registers and jumps straight to the next ISR after fetching its vector.",
+        "It disables all lower-priority interrupts permanently after boot.",
+        "It merges two unrelated ISRs into one combined C function at compile time.",
+        "It bypasses the stack pointer by storing registers in flash."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall what occurs between ISR1 exit and ISR2 entry when ISR2 is already pending.",
+        "solution": "Tail-chaining omits redundant unstacking and re-stacking cycles between back-to-back ISRs.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-7:timing-anomaly-source",
+      "type": "single_choice",
+      "prompt": "Why do hard real-time embedded cores favor in-order pipelines and Tightly Coupled Memory (TCM) for WCET predictability?",
+      "options": [
+        "In-order execution with deterministic TCM avoids cache/pipeline timing anomalies where a local hit could paradoxically lengthen global execution.",
+        "In-order cores execute all loops in zero cycles.",
+        "TCM automatically proves loop bounds without programmer annotations.",
+        "Out-of-order cores cannot execute branch instructions."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Connect timing anomalies in speculative/out-of-order hardware to monotonic worst-case composition.",
+        "solution": "In-order cores with TCM prevent non-monotonic timing anomalies, making local worst-case assumptions sound.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-8:liu-layland-bound",
+      "type": "numeric",
+      "prompt": "Compute the Liu-Layland Rate Monotonic sufficient utilization bound U_LL(n) for n = 4 independent periodic implicit-deadline tasks (enter the dimensionless bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7568284600108841,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate n * (2^(1/n) - 1) for n = 4.",
+        "solution": "U_LL(4) = 4 * (2^(1/4) - 1) = 0.7568.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Compute the Liu-Layland Rate Monotonic sufficient utilization bound U_LL(n) for n = 5 independent implicit-deadline tasks (enter the dimensionless bare number).",
+            "solution_spec": {
+              "answer": 0.7434917749851755,
+              "unit": "",
+              "tolerance": 0.004,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 5 * (2^(1/5) - 1).",
+              "solution": "U_LL(5) = 5 * (2^(1/5) - 1) = 0.7435.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-8:exact-rta-response",
+      "type": "numeric",
+      "prompt": "Three RM tasks have (C1=1.0 ms, T1=4.0 ms), (C2=2.0 ms, T2=10.0 ms), and (C3=4.5 ms, T3=16.0 ms) with implicit deadlines D_i = T_i and zero blocking. Compute the exact worst-case response time R_3 of the lowest-priority task in ms (enter value and unit).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 9.5,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Iterate R^(k+1) = 4.5 + ceil(R^(k)/4)*1.0 + ceil(R^(k)/10)*2.0 starting at 4.5 ms until convergence.",
+        "solution": "4.5 -> 8.5 -> 9.5 -> 9.5 ms (converged; R_3 = 9.50 ms <= 16.0 ms).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Three RM tasks have (C1=1.5 ms, T1=5.0 ms), (C2=2.0 ms, T2=12.0 ms), and (C3=6.0 ms, T3=20.0 ms) with zero blocking. Compute exact worst-case response time R_3 in ms (enter value and unit).",
+            "solution_spec": {
+              "answer": 14.5,
+              "unit": "ms",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Iterate R^(k+1) = 6.0 + ceil(R^(k)/5)*1.5 + ceil(R^(k)/12)*2.0 starting at 6.0 ms.",
+              "solution": "6.0 -> 11.0 -> 12.5 -> 14.5 -> 14.5 ms (R_3 = 14.50 ms).",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-8:rm-schedulability-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze RTOS-Set-8B under RM scheduling: tau_1 (C1=1.0 ms, T1=5.0 ms), tau_2 (C2=3.0 ms, T2=12.0 ms), tau_3 (C3=7.0 ms, T3=20.0 ms) with D_i = T_i. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "u_tot",
+          "type": "numeric",
+          "prompt": "Total processor utilization U (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ull3",
+          "type": "numeric",
+          "prompt": "Liu-Layland bound U_LL(3) for 3 tasks.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r3_ms",
+          "type": "numeric",
+          "prompt": "Exact worst-case response time R_3 of tau_3 in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "verdict",
+          "type": "single_choice",
+          "prompt": "What is the exact RM schedulability verdict for RTOS-Set-8B?",
+          "options": [
+            "Schedulable: U = 0.800 exceeds U_LL(3) = 0.780 (inconclusive), but exact RTA yields R_3 = 17.0 ms <= 20.0 ms.",
+            "Unschedulable: any task set with U > U_LL(3) automatically misses deadlines under RM.",
+            "Unschedulable: R_3 diverges beyond 20.0 ms."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "u_tot",
+            "type": "numeric",
+            "answer": 0.8,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ull3",
+            "type": "numeric",
+            "answer": 0.7797631496846196,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r3_ms",
+            "type": "numeric",
+            "answer": 17.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "verdict",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute U = sum(C_i/T_i), U_LL(3) = 3*(2^(1/3)-1), and iterate RTA for tau_3.",
+        "solution": "U = 0.800, U_LL(3) = 0.7798, R_3 = 17.0 ms <= 20.0 ms (RM-schedulable).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-8:rm-assumptions-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Rate Monotonic scheduling and Liu-Layland theory.",
+      "options": [
+        "Rate Monotonic assigns higher fixed priority to tasks with shorter periods and is optimal among fixed-priority policies for independent implicit-deadline tasks.",
+        "If U <= U_LL(n), the task set is guaranteed RM-schedulable; if U_LL(n) < U <= 1.0, Liu-Layland is inconclusive and requires exact RTA.",
+        "Harmonic task sets (e.g., periods 5, 10, 20 ms) remain RM-schedulable up to total utilization U = 1.00.",
+        "Exceeding U_LL(n) proves that no fixed-priority schedule can meet deadlines."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall that U <= U_LL(n) is sufficient, not necessary.",
+        "solution": "RM is optimal among fixed-priority implicit-deadline schedulers, U_LL is only a sufficient bound, and harmonic periods reach U = 1.00.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-8:harmonic-periods-bound",
+      "type": "single_choice",
+      "prompt": "Three tasks have harmonic periods T1 = 4.0 ms, T2 = 8.0 ms, and T3 = 32.0 ms with execution times C1 = 1.0 ms, C2 = 3.0 ms, and C3 = 12.0 ms (U = 0.25 + 0.375 + 0.375 = 1.00). Under RM scheduling, what happens?",
+      "options": [
+        "All deadlines are met (R_3 = 32.0 ms <= 32.0 ms), because harmonic periods align all preemptions cleanly up to U = 1.00.",
+        "Task tau_3 misses its deadline because U = 1.00 > U_LL(3) = 0.780.",
+        "Task tau_1 misses its deadline due to harmonic resonance.",
+        "Only EDF can schedule harmonic task sets above 69.3% utilization."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Run RTA on C3=12, T3=32: within 32 ms, tau_1 runs 8 times (8 ms) and tau_2 runs 4 times (12 ms), summing to 12+8+12 = 32 ms.",
+        "solution": "Harmonic periods eliminate fractional-period slack waste, allowing RM to reach 100% utilization.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-8:critical-instant-meaning",
+      "type": "single_choice",
+      "prompt": "What does the Liu-Layland Critical Instant Theorem establish for fixed-priority preemptive tasks?",
+      "options": [
+        "A task's worst-case response time occurs when it is released simultaneously with all higher-priority tasks.",
+        "A task's worst-case response time occurs when higher-priority tasks are phased half a period apart.",
+        "Context-switch overhead is zero whenever all periods are prime numbers.",
+        "Lowest-priority tasks always finish first when released at t = 0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider which release alignment maximizes higher-priority interference in [0, R_i].",
+        "solution": "Simultaneous release with all higher-priority tasks maximizes interference, justifying the ceiling-sum in exact RTA.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-9:edf-demand-bound",
+      "type": "numeric",
+      "prompt": "Two constrained-deadline periodic tasks run under EDF: Task A (C_A = 2.0 ms, D_A = 4.0 ms, T_A = 6.0 ms) and Task B (C_B = 3.0 ms, D_B = 7.0 ms, T_B = 10.0 ms). Compute the processor demand bound h(t) at t = 10.0 ms in ms (enter value and unit).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.0,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate h(t) = floor((t + T_A - D_A)/T_A)*C_A + floor((t + T_B - D_B)/T_B)*C_B.",
+        "solution": "floor(12/6)*2.0 + floor(13/10)*3.0 = 4.0 + 3.0 = 7.0 ms <= 10.0 ms.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-9:pcp-blocking-rta",
+      "type": "numeric",
+      "prompt": "Under RM + Priority Ceiling Protocol, three tasks (C1=1.0, T1=5.0 ms), (C2=2.5, T2=10.0 ms), and (C3=5.0, T3=20.0 ms) share a mutex such that task tau_3 suffers worst-case PCP blocking B_3 = 1.50 ms. Compute exact worst-case response time R_3 in ms (enter value and unit).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 14.5,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Start RTA at R_3^(0) = C_3 + B_3 = 6.50 ms and iterate with preemptions from tau_1 and tau_2.",
+        "solution": "6.5 -> 11.0 -> 14.5 -> 14.5 ms (R_3 = 14.50 ms).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Under RM + PCP, three tasks (C1=1.5, T1=6.0 ms), (C2=2.0, T2=12.0 ms), and (C3=6.0, T3=24.0 ms) have B_3 = 2.00 ms. Compute exact R_3 in ms (enter value and unit).",
+            "solution_spec": {
+              "answer": 16.5,
+              "unit": "ms",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Start at R_3^(0) = 6.0 + 2.0 = 8.0 ms and iterate.",
+              "solution": "8.0 -> 13.0 -> 16.5 -> 16.5 ms (R_3 = 16.50 ms).",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-9:blocking-protocol-table",
+      "type": "data_interpretation",
+      "prompt": "Three RM tasks run under Immediate Ceiling PCP: tau_1 (C1=1.0, T1=5.0 ms, P=3, uses M1 for 0.30 ms), tau_2 (C2=2.0, T2=10.0 ms, P=2, uses M2 for 0.50 ms), and tau_3 (C3=6.0, T3=20.0 ms, P=1, uses M1 for 1.40 ms and M2 for 0.90 ms separately). Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "u_tot",
+          "type": "numeric",
+          "prompt": "Total processor utilization U (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "b2_ms",
+          "type": "numeric",
+          "prompt": "Worst-case PCP blocking time B_2 experienced by tau_2 in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_ms",
+          "type": "numeric",
+          "prompt": "Exact worst-case response time R_2 of tau_2 in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "protocol",
+          "type": "single_choice",
+          "prompt": "Why does B_2 equal 1.40 ms even though tau_2 never acquires mutex M1?",
+          "options": [
+            "Because ceil(M1) = 3 >= P_2 = 2, tau_3 runs at priority 3 while holding M1, causing push-through blocking of tau_2.",
+            "Because tau_2 inherits tau_1's period whenever M2 is locked.",
+            "Because Priority Ceiling Protocol allows unbounded chained blocking."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "u_tot",
+            "type": "numeric",
+            "answer": 0.7,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "b2_ms",
+            "type": "numeric",
+            "answer": 1.4,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_ms",
+            "type": "numeric",
+            "answer": 4.4,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "protocol",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "ceil(M1)=3 >= P_2, so B_2 = max(1.40, 0.90) = 1.40 ms; then R_2 = 2.0 + 1.40 + ceil(R_2/5)*1.0.",
+        "solution": "U = 0.70, B_2 = 1.40 ms, R_2 = 4.40 ms (push-through blocking from ceil(M1) >= P_2).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-9:pip-vs-pcp-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate comparison between Priority Inheritance Protocol (PIP) and Priority Ceiling Protocol (PCP).",
+      "options": [
+        "PIP eliminates unbounded priority inversion by elevating a mutex holder's priority to match the highest blocked waiter.",
+        "PIP can suffer chained blocking across multiple locks and does not prevent mutual deadlock when locks are acquired in opposite orders.",
+        "PCP guarantees single-blocking (at most one lower-priority critical section blocks any higher-priority task) and prevents deadlock under single-core execution.",
+        "Under PCP, a task may suspend indefinitely on blocking I/O while holding a mutex without affecting blocking bounds."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall PIP's two limitations (chained blocking, deadlock) and PCP's non-suspending critical-section assumption.",
+        "solution": "PIP cures unbounded inversion but allows chained blocking and deadlocks; PCP ensures single-blocking and deadlock freedom when critical sections do not self-suspend.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-9:edf-overload-behavior",
+      "type": "single_choice",
+      "prompt": "How does transient overload (U > 1.00) affect Earliest Deadline First (EDF) compared to fixed-priority Rate Monotonic (RM)?",
+      "options": [
+        "RM sheds load deterministically on the lowest-priority tasks while protecting high-priority tasks, whereas EDF suffers a domino effect where advancing deadlines cause widespread misses.",
+        "EDF protects the shortest-period tasks identically to RM under any overload.",
+        "Neither RM nor EDF can miss a deadline unless U > 2.00.",
+        "RM causes a domino effect on tau_1 while EDF protects tau_n."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast static priority isolation vs dynamic shifting absolute deadlines when CPU demand exceeds 100%.",
+        "solution": "Fixed RM priorities shield short-period tasks during overload; EDF's dynamic deadlines cause cascading domino misses.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-9:deadlock-pcp-property",
+      "type": "single_choice",
+      "prompt": "Why is mutual deadlock between two single-core tasks impossible under Immediate Ceiling Priority Ceiling Protocol (ICPP)?",
+      "options": [
+        "Upon acquiring any resource S_k, a task immediately runs at ceil(S_k), preventing any task that could contend for S_k (or higher-ceiling locks) from preempting until S_k is released.",
+        "ICPP disables all hardware interrupts globally during every task period.",
+        "ICPP forces every mutex to be read-only.",
+        "ICPP converts all blocking mutexes into lock-free CAS loops."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Ask whether a second task needing S_k can preempt a task already holding S_k at priority ceil(S_k).",
+        "solution": "Elevation to ceil(S_k) blocks preemption by all contending tasks, breaking the circular-wait condition for deadlock.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-10:spsc-ring-capacity",
+      "type": "numeric",
+      "prompt": "Bare-metal ring buffer RingNode-10A uses the 1-sentinel-slot masked indexing convention (`(head + 1) & (N - 1) == tail` for full) with N = 128 total slots and 32-byte payloads per slot. Compute its maximum usable payload capacity in bytes (enter the integer bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4064.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "One slot is reserved as the full/empty sentinel, leaving N - 1 usable slots.",
+        "solution": "Usable capacity = (128 - 1) * 32 = 4064 bytes.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-10:cas-retry-latency",
+      "type": "numeric",
+      "prompt": "A multi-producer atomic counter uses LR/SC with uncontended cost C_base = 14 cycles and per-retry stall C_retry = 20 cycles. If k = 5 cores contend simultaneously on the same cache line, compute the worst-case completion cycles of the 5th-finishing core (enter the integer bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 94.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate C_base + (k - 1) * C_retry.",
+        "solution": "14 + (5 - 1) * 20 = 94 cycles.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate atomic flag uses C_base = 10 cycles and C_retry = 16 cycles across k = 4 simultaneously contending cores. Compute the 4th-finishing core's latency in cycles (enter the integer bare number).",
+            "solution_spec": {
+              "answer": 58.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 10 + (4 - 1) * 16.",
+              "solution": "10 + 3 * 16 = 58 cycles.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-10:spsc-dma-table",
+      "type": "data_interpretation",
+      "prompt": "An ISR-to-task 64-slot masked SPSC ring (63 usable slots of 32 bytes each) receives burst packets at 1000 packets/s while the consumer drains at 750 packets/s. Enter numeric answers as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "net_kbps",
+          "type": "numeric",
+          "prompt": "Net ring fill rate in kB/s (1 kB = 1000 B).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "burst_ms",
+          "type": "numeric",
+          "prompt": "Maximum burst duration before overflow in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "barrier",
+          "type": "single_choice",
+          "prompt": "Which barrier pairing prevents the consumer from reading uninitialized payload bytes after observing an updated `head` index on a weakly ordered core?",
+          "options": [
+            "Producer stores payload, executes release-store on `head`; consumer executes acquire-load on `head` before reading payload.",
+            "Declare `head` as `volatile` with no memory fence.",
+            "Execute `load-acquire` on payload before writing `head`."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "net_kbps",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "burst_ms",
+            "type": "numeric",
+            "answer": 252.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "barrier",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Net fill = (1000 - 750) * 32 B/s = 8000 B/s = 8.0 kB/s; burst time = (63 * 32) / 8000 s.",
+        "solution": "Net fill = 8.0 kB/s, burst tolerance = 252.0 ms; release-acquire enforces cross-core ordering.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-10:volatile-vs-fence-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about `volatile`, memory barriers, and MMIO ordering.",
+      "options": [
+        "`volatile` prevents the compiler from caching MMIO register reads in CPU registers or optimizing away repeated MMIO writes.",
+        "`volatile` alone does not prevent the compiler from reordering ordinary non-volatile RAM descriptor writes across an MMIO doorbell write.",
+        "Weakly ordered architectures (ARM, RISC-V RVWMO) require hardware fences (`DMB`/`DSB` or `fence`) to order normal RAM writes before an MMIO trigger.",
+        "Marking a shared struct `volatile` guarantees atomic 64-bit Compare-And-Swap across multiple cores."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate compiler preservation (`volatile`) from cross-variable/hardware ordering (`fence`/atomics).",
+        "solution": "`volatile` preserves accesses to that object only; ordering relative to RAM buffers and hardware store buffers requires fences/atomics.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-10:acquire-release-pair",
+      "type": "single_choice",
+      "prompt": "In a weakly ordered RISC-V core, firmware writes a DMA descriptor in non-cached SRAM and then writes an MMIO `START` register. Which ordering primitive ensures the DMA controller cannot start reading an incomplete descriptor?",
+      "options": [
+        "A hardware memory fence (`fence w,o` / `DSB`) inserted between writing the descriptor and writing the MMIO `START` register.",
+        "Casting the descriptor pointer to `const`.",
+        "Adding a `nop` instruction with no fence.",
+        "Reading the descriptor back from instruction cache."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify the barrier ordering normal memory writes (`w`) before device MMIO output (`o`).",
+        "solution": "A hardware write-to-output fence (`fence w,o` / `DSB`) ensures descriptor stores reach memory before the MMIO doorbell.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-10:aba-hazard-fix",
+      "type": "single_choice",
+      "prompt": "How does pairing a monotonic version counter with a pointer (`(ptr, tag)`) defeat the ABA hazard in a lock-free stack?",
+      "options": [
+        "Even if a freed node `A` is reallocated at the same address, incrementing `tag` makes `(A, tag+1) != (A, tag)`, causing the stale CAS to fail cleanly.",
+        "It disables interrupts during every `malloc` call.",
+        "It guarantees every node address increases monotonically forever without freeing memory.",
+        "It turns CAS into a blocking Priority Ceiling mutex."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider why `(A, tag_old)` no longer matches `(A, tag_new)` even when pointer bits repeat.",
+        "solution": "The version tag distinguishes recycled addresses across pop/push cycles so stale CAS attempts fail.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-11:q15-step-resolution",
+      "type": "numeric",
+      "prompt": "Signed 16-bit fixed-point format Q3.12 uses 1 sign bit, 3 integer magnitude bits, and 12 fractional bits. Compute its minimum representable step resolution Delta = 2^(-12) multiplied by 1000 (in milli-units, bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.244140625,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 1000 / 2^12 = 1000 / 4096.",
+        "solution": "Delta = 1 / 4096 = 0.00024414, so 1000 * Delta = 0.2441 milli-units.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-11:adc-ideal-snr",
+      "type": "numeric",
+      "prompt": "An ideal 14-bit ADC samples a full-scale coherent sinusoid with no distortion or thermal noise. Compute its theoretical Signal-to-Quantization-Noise Ratio (SQNR = 6.02*N + 1.76) in dB (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 86.04,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute N = 14 into 6.02 * N + 1.76 dB.",
+        "solution": "SQNR = 6.02(14) + 1.76 = 86.04 dB.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An ideal 10-bit ADC samples a full-scale coherent sinusoid. Compute its theoretical SQNR = 6.02*N + 1.76 in dB (enter the bare number).",
+            "solution_spec": {
+              "answer": 61.959999999999994,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 6.02(10) + 1.76.",
+              "solution": "SQNR = 60.20 + 1.76 = 61.96 dB.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-11:pwm-adc-table",
+      "type": "data_interpretation",
+      "prompt": "Mixed-signal node SigNode-11B pairs a 12-bit unipolar ADC (V_ref = 4.096 V) with a 64.0 MHz hardware timer driving PWM at ARR = 1599. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "lsb_mv",
+          "type": "numeric",
+          "prompt": "ADC LSB step size q in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pwm_khz",
+          "type": "numeric",
+          "prompt": "PWM carrier frequency in kHz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pwm_bits",
+          "type": "numeric",
+          "prompt": "Effective PWM duty-cycle resolution in bits.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "saturation",
+          "type": "single_choice",
+          "prompt": "When multiplying two Q0.15 numbers equal to -1.0 (-32768), why must firmware saturate rather than wrap?",
+          "options": [
+            "Because (-1.0)*(-1.0) = +1.0 exceeds the maximum Q0.15 value (1 - 2^(-15)), so two's-complement wraparound would flip it to -1.0.",
+            "Because Q0.15 cannot represent negative numbers.",
+            "Because shifting right by 15 bits divides by zero."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "lsb_mv",
+            "type": "numeric",
+            "answer": 1.0,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pwm_khz",
+            "type": "numeric",
+            "answer": 40.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pwm_bits",
+            "type": "numeric",
+            "answer": 10.643856189774725,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "saturation",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "q = 4096 mV / 4096; f_PWM = 64 MHz / (1599 + 1); B_PWM = log2(1600).",
+        "solution": "LSB = 1.000 mV, f_PWM = 40.0 kHz, B_PWM = 10.644 bits; Q15 (-1)*(-1) needs saturation.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-11:qformat-overflow-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about fixed-point Q-format arithmetic and ADC quantization.",
+      "options": [
+        "Multiplying Q1.14 by Q1.14 produces 28 fractional bits, requiring an arithmetic right shift by 14 bits to return to Q1.14.",
+        "Adding half an LSB (2^(s-1)) before right-shifting by s bits reduces systematic negative truncation bias.",
+        "Ideal ADC RMS quantization noise equals q / sqrt(12) under uniform [-q/2, +q/2] quantization error.",
+        "Raising PWM carrier frequency at fixed timer clock f_tim simultaneously increases PWM duty-cycle bit resolution."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Q-multiplication shift count, rounding bias, q/sqrt(12), and f_PWM vs ARR trade-off.",
+        "solution": "Multiplication sums fractional bits, half-LSB rounding avoids negative bias, and RMS noise is q/sqrt(12); higher f_PWM shrinks ARR and lowers duty resolution.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-11:enob-interpretation",
+      "type": "single_choice",
+      "prompt": "A 12-bit ADC achieves measured SINAD = 61.96 dB on a full-scale tone. What is its Effective Number of Bits (ENOB), and what caused the drop below 12 bits?",
+      "options": [
+        "ENOB = (61.96 - 1.76) / 6.02 = 10.0 bits, reflecting thermal noise, aperture jitter, and harmonic distortion beyond ideal quantization.",
+        "ENOB = 12.0 bits, because SINAD never reflects distortion.",
+        "ENOB = 6.0 bits, because half the codes are stuck at zero.",
+        "ENOB = 14.0 bits, due to oversampling gain."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Invert SINAD = 6.02 * ENOB + 1.76.",
+        "solution": "ENOB = (61.96 - 1.76) / 6.02 = 10.00 bits due to physical noise and distortion.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-11:pwm-freq-res-tradeoff",
+      "type": "single_choice",
+      "prompt": "A 48.0 MHz timer must generate a 187.5 kHz PWM carrier. What duty-cycle resolution does ARR + 1 = 256 counts permit?",
+      "options": [
+        "8.0 bits (log2(256) = 8 bits, 0.391% duty step).",
+        "12.0 bits, regardless of carrier frequency.",
+        "16.0 bits, because timers are 16-bit registers.",
+        "4.0 bits, because PWM splits half-cycles."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute B_PWM = log2(48.0 MHz / 187.5 kHz).",
+        "solution": "48.0 MHz / 187.5 kHz = 256 counts -> log2(256) = 8.0 bits.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-12:cmos-dynamic-power",
+      "type": "numeric",
+      "prompt": "Synthetic core PowerNode-12A has effective switched capacitance C_dyn = alpha * C_eff = 0.300 nF (0.300 × 10⁻⁹ F) operating at V_DD = 1.50 V and f_clk = 40.0 MHz. Calculate dynamic switching power P_dyn in watts (enter value and unit W).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.027000000000000003,
+        "unit": "W",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Apply P_dyn = C_dyn * V_DD^2 * f_clk in SI units (F, V, Hz).",
+        "solution": "P_dyn = (0.300 × 10⁻⁹) * (1.50^2) * (40.0 × 10⁶) = 0.0270 W (27.0 mW).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Alternate core PowerNode-12B has C_dyn = 0.200 nF operating at V_DD = 1.20 V and f_clk = 50.0 MHz. Calculate dynamic switching power in watts (enter value and unit W).",
+            "solution_spec": {
+              "answer": 0.0144,
+              "unit": "W",
+              "tolerance": 0.0005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Compute (0.200 × 10⁻⁹) * (1.20^2) * (50.0 × 10⁶) W.",
+              "solution": "P_dyn = 0.0144 W (14.4 mW).",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-12:duty-cycle-battery-hours",
+      "type": "numeric",
+      "prompt": "A duty-cycled sensor node draws I_act = 30.0 mA for 4.00% of each period and I_sleep = 0.200 mA for the remaining 96.0%. Given a derated battery capacity of 696.0 mAh, compute expected runtime in hours (enter value and unit h).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 500.00000000000006,
+        "unit": "h",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute I_avg = 0.04*30.0 + 0.96*0.200 mA, then divide 696.0 mAh by I_avg.",
+        "solution": "I_avg = 1.20 + 0.192 = 1.392 mA; T_life = 696.0 / 1.392 = 500.0 h.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "An alternate node draws I_act = 36.0 mA for 5.00% of each cycle and I_sleep = 0.120 mA for 95.0% from a 960.0 mAh cell. Compute expected runtime in hours (enter value and unit h).",
+            "solution_spec": {
+              "answer": 501.56739811912223,
+              "unit": "h",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute I_avg = 0.05*36.0 + 0.95*0.120 mA and divide into 960.0 mAh.",
+              "solution": "I_avg = 1.914 mA; T_life = 960.0 / 1.914 = 501.57 h.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-12:dvfs-energy-table",
+      "type": "data_interpretation",
+      "prompt": "PowerNode-12C (C_dyn = 0.250 nF) runs a 3.00 million-cycle task once every 1.00 s at V_DD = 1.20 V, f_clk = 15.0 MHz, P_leak = 4.60 mW, and deep-sleep power P_sleep = 0.100 mW. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "e_act_uj",
+          "type": "numeric",
+          "prompt": "Active energy per cycle (dynamic + leakage) in uJ.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e_slp_uj",
+          "type": "numeric",
+          "prompt": "Deep-sleep energy over the remaining cycle duration in uJ.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e_tot_uj",
+          "type": "numeric",
+          "prompt": "Total cycle energy in uJ.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "strategy",
+          "type": "single_choice",
+          "prompt": "Why does halving f_clk WITHOUT lowering V_DD increase total task energy?",
+          "options": [
+            "Dynamic energy C_dyn*V_DD^2*N_cyc stays constant while doubling execution time doubles static leakage energy.",
+            "Lower clock frequency quadruples C_dyn.",
+            "Deep-sleep power increases proportionally to frequency."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "e_act_uj",
+            "type": "numeric",
+            "answer": 2000.0,
+            "unit": "",
+            "tolerance": 10.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e_slp_uj",
+            "type": "numeric",
+            "answer": 80.00000000000001,
+            "unit": "",
+            "tolerance": 2.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e_tot_uj",
+            "type": "numeric",
+            "answer": 2080.0,
+            "unit": "",
+            "tolerance": 10.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "strategy",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "t_act = 3.0 × 10⁶ / (1.5 × 10⁷) = 0.20 s; P_dyn = (0.25 × 10⁻⁹) * 1.44 * (1.5 × 10⁷) = 5.40 mW -> P_act = 10.0 mW; 1 mW * 1 s = 1000 uJ.",
+        "solution": "E_act = 2000.0 uJ, E_sleep = 80.0 uJ, E_tot = 2080.0 uJ.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-12:dvfs-leakage-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate principle of CMOS power, DVFS, and sleep duty-cycle budgeting.",
+      "options": [
+        "Scaling V_DD down quadratically lowers dynamic energy per cycle (C_dyn * V_DD^2 * N_cyc).",
+        "Race-to-sleep can beat slow DVFS when active static/bias overhead is large relative to deep-sleep retention power.",
+        "At ultra-low active duty cycles (< 1%), reducing microampere deep-sleep current can save more battery life than optimizing active CPU MIPS.",
+        "Lowering f_clk while holding V_DD fixed cuts dynamic energy per completed instruction in half."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish dynamic power (depends on f_clk) from dynamic energy per instruction (independent of f_clk at fixed V_DD).",
+        "solution": "DVFS saves dynamic energy via V_DD^2, race-to-sleep wins when active static power dominates, and sleep current dominates low duty cycles; frequency scaling alone leaves dynamic energy per instruction unchanged.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-12:race-to-sleep-condition",
+      "type": "single_choice",
+      "prompt": "Under what condition does running fast at nominal V_DD and sleeping early ('race-to-sleep') consume LESS total task energy than running slowly at the same V_DD?",
+      "options": [
+        "Whenever active static leakage (plus active oscillator/peripheral bias) exceeds deep-sleep power, because finishing in half the time cuts leakage duration in half.",
+        "Whenever deep-sleep power is higher than active dynamic power.",
+        "Only when V_DD is raised proportionally to task cycle count.",
+        "Never, because faster execution always increases dynamic energy per cycle even at fixed V_DD."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Examine E_task = C_dyn * V_DD^2 * N_cyc + P_leak * (N_cyc / f_clk) + P_sleep * (T_cyc - t_act) at fixed V_DD.",
+        "solution": "At fixed V_DD, dynamic energy is invariant to speed while faster completion shrinks the leakage window.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-12:edp-minimization",
+      "type": "single_choice",
+      "prompt": "Why do architects evaluate Energy-Delay Product (EDP = E_task * T_task) instead of minimizing energy alone?",
+      "options": [
+        "Minimizing energy alone drives voltage and frequency toward the subthreshold minimum-energy point with extreme delay; EDP penalizes excessive latency blowup.",
+        "EDP has units of watts and cancels clock frequency completely.",
+        "Minimizing EDP maximizes leakage current.",
+        "EDP is valid only for analog ADCs."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider what happens to execution time T_task if you minimize E_task without a latency penalty.",
+        "solution": "EDP balances energy savings against runtime delay so slowdowns cannot hide behind tiny energy gains.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-14:trace02-amat-ns",
+      "type": "numeric",
+      "prompt": "Using labs/embedded-timing-traces.csv, compute the two-level cache AMAT in nanoseconds for record TRACE02 (SynthNode-B2) (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 13.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute T_clk = 1000 / clk_mhz, AMAT_cyc = L1 + MR1*(L2 + MR2*mem), and multiply.",
+        "solution": "T_clk = 5.0 ns, AMAT_cyc = 1 + 0.04*(10 + 0.25*120) = 2.60 cyc -> 13.00 ns.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-14:trace06-bus-util-pct",
+      "type": "numeric",
+      "prompt": "Using labs/embedded-timing-traces.csv, compute the framed peripheral bus utilization percentage U_bus for record TRACE06 (SynthNode-F6) (enter value and %).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 38.4,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 100 * (sample_rate_hz * wire_bits_per_frame / 1000) / bus_rate_kbps.",
+        "solution": "R_wire = 6000*128/1000 = 768 kbps out of 2000 kbps -> 38.40%.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-14:lab-trace-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records TRACE01, TRACE03, and TRACE04 from labs/embedded-timing-traces.csv. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "t1_amat_ns",
+          "type": "numeric",
+          "prompt": "TRACE01 two-level cache AMAT in ns.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t3_bus_pct",
+          "type": "numeric",
+          "prompt": "TRACE03 framed bus utilization in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t4_slack_ms",
+          "type": "numeric",
+          "prompt": "TRACE04 deadline slack (deadline_ms - rta_worst_ms) in ms (include minus sign if negative).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "t4_diag",
+          "type": "single_choice",
+          "prompt": "What best explains TRACE04's evidence_status (`bus-saturation-deadline-miss`)?",
+          "options": [
+            "Bus utilization reaches 96.0% alongside 65.0 ns AMAT, driving rta_worst_ms (6.40 ms) past the 5.00 ms deadline.",
+            "Bus utilization is below 10%, so the deadline miss must come from negative clock skew.",
+            "TRACE04 is unrecorded like TRACE05."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "t1_amat_ns",
+            "type": "numeric",
+            "answer": 24.000000000000004,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t3_bus_pct",
+            "type": "numeric",
+            "answer": 55.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t4_slack_ms",
+            "type": "numeric",
+            "answer": -1.4000000000000004,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "t4_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use the governing equations on TRACE01 (100 MHz), TRACE03 (5000 Hz * 110 b / 1000 kbps), and TRACE04 (5.00 - 6.40 ms).",
+        "solution": "TRACE01 AMAT = 24.0 ns, TRACE03 bus = 55.0%, TRACE04 slack = -1.40 ms (96% bus saturation + 65 ns AMAT).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-14:lab-methodology-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate analytical rule for interpreting labs/embedded-timing-traces.csv.",
+      "options": [
+        "Every row represents a synthetic scenario (`synthetic-original`) rather than physical hardware telemetry.",
+        "Blank cells in TRACE05 (`l2-telemetry-unrecorded`) denote unknown missing values and must never be imputed as zero.",
+        "Bus utilization must account for total wire bits per frame rather than payload bits alone.",
+        "Because there are 6 rows, computing a sample mean and 95% t-interval treats TRACE01-TRACE06 as independent physical replicates."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check data_status, blank-cell rule, payload vs wire framing, and correlated-scenario warning.",
+        "solution": "Rows are synthetic correlated scenarios, blanks stay unknown, and wire bits govern bus load; treating 6 scenarios as independent replicates is invalid.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-14:trace05-blank-rule",
+      "type": "single_choice",
+      "prompt": "In labs/embedded-timing-traces.csv, record TRACE05 has blank entries for `l2_local_miss_rate` and `mem_penalty_cycles` (`evidence_status = l2-telemetry-unrecorded`). What is the only defensible handling when reporting TRACE05 AMAT?",
+      "options": [
+        "Leave TRACE05 AMAT explicitly unknown/uncomputable rather than substituting 0, because bus utilization (30.0%) and RTA slack (+1.90 ms) are still computable independently.",
+        "Impute 0 for both blanks to report AMAT = 1.48 cycles.",
+        "Copy TRACE04's L2 miss rate into TRACE05.",
+        "Delete the entire TRACE05 row from the CSV."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the synthetic-data non-imputation rule.",
+        "solution": "Missing telemetry remains explicitly unknown for AMAT while intact bus/RTA columns remain valid.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-14:correlated-rows-limit",
+      "type": "single_choice",
+      "prompt": "Why is averaging `rta_worst_ms` across `TRACE01` through `TRACE06` statistically invalid for claiming hardware performance?",
+      "options": [
+        "The six rows are distinct correlated synthetic configurations (`SynthNode-A1..F6`), not independent random trials of one system.",
+        "CSV files cannot store more than 5 floating-point numbers.",
+        "Bus utilization and clock frequency are always uncorrelated constants.",
+        "Averaging milliseconds violates SI dimensional homogeneity."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Review the correlated-scenario boundary in Section 5 of the lab guide.",
+        "solution": "Correlated scenario rows represent distinct model configurations, not independent replicates.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-13:hamming-secded-bits",
+      "type": "numeric",
+      "prompt": "Compute the minimum total check bits (Hamming SEC parity bits p plus 1 overall parity bit) required for SEC-DED protection of a k = 16-bit data word (enter the integer bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find smallest integer p with 2^p >= 16 + p + 1, then add 1 for the overall parity bit.",
+        "solution": "For k = 16, p = 5 gives 2^5 = 32 >= 22 (p=4 gives 16 < 21), plus 1 overall bit = 6 SEC-DED check bits.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Compute the minimum total SEC-DED check bits (p + 1) required to protect a k = 128-bit memory bus word (enter the integer bare number).",
+            "solution_spec": {
+              "answer": 9.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find smallest p with 2^p >= 128 + p + 1, then add 1.",
+              "solution": "p = 8 gives 2^8 = 256 >= 137 (p=7 gives 128 < 136), plus 1 overall bit = 9 SEC-DED check bits.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-13:watchdog-window-margin",
+      "type": "numeric",
+      "prompt": "Windowed watchdog FaultGuard-13A enforces valid kick window [t_min, t_max] = [6.50 ms, 13.50 ms], while nominal firmware kicks arrive within [8.20 ms, 11.40 ms]. Compute the smaller (limiting) safety margin against early or late watchdog reset in ms (enter value and unit).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.7,
+        "unit": "ms",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compare early margin (t_kick,min - t_min) against late margin (t_max - t_kick,max) and take the smaller.",
+        "solution": "Early margin = 8.20 - 6.50 = 1.70 ms; late margin = 13.50 - 11.40 = 2.10 ms; limiting margin = 1.70 ms.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alt-1",
+            "prompt": "Alternate windowed watchdog FaultGuard-13B enforces [t_min, t_max] = [5.00 ms, 10.00 ms] with nominal kicks in [6.25 ms, 8.50 ms]. Compute the limiting early/late safety margin in ms (enter value and unit).",
+            "solution_spec": {
+              "answer": 1.25,
+              "unit": "ms",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Take min(6.25 - 5.00, 10.00 - 8.50) ms.",
+              "solution": "Early margin = 1.25 ms, late margin = 1.50 ms -> limiting margin = 1.25 ms.",
+              "lesson_ids": [
+                "computer-architecture-embedded-systems-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-13:ecc-crc-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate fault-containment parameters for a 64-bit SRAM word with Hamming SEC-DED and a CRC-16 link (r = 16). Separately, a readback produces nonzero syndrome s = 0b001011 (11) with overall parity P_ov = 1. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "secded_64",
+          "type": "numeric",
+          "prompt": "Total SEC-DED check bits required for k = 64 data bits.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "crc_burst",
+          "type": "numeric",
+          "prompt": "Maximum contiguous burst length (in bits) 100% guaranteed detectable by CRC-16.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "err_pos",
+          "type": "numeric",
+          "prompt": "1-indexed bit position indicated by syndrome 0b001011.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "syndrome_class",
+          "type": "single_choice",
+          "prompt": "How does SEC-DED hardware act on s = 11 (nonzero) and P_ov = 1?",
+          "options": [
+            "Classifies it as a correctable single-bit error at bit 11 and flips bit 11.",
+            "Classifies it as an uncorrectable double-bit error and raises a bus fault.",
+            "Ignores the error because P_ov = 1 means zero errors."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "secded_64",
+            "type": "numeric",
+            "answer": 8.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "crc_burst",
+            "type": "numeric",
+            "answer": 16.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "err_pos",
+            "type": "numeric",
+            "answer": 11.0,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "syndrome_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "For k=64, 2^7=128 >= 72 -> p=7 + 1 = 8 bits; degree-r CRC catches all bursts <= r bits; s!=0 with P_ov=1 is a single-bit error.",
+        "solution": "8 SEC-DED bits for 64-bit word, 16-bit guaranteed burst detection for CRC-16, bit 11 correctable single-bit error.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-13:fault-containment-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about ECC, CRC, and windowed watchdogs.",
+      "options": [
+        "Adding an overall parity bit raises a distance-3 Hamming SEC code to distance-4 SEC-DED so 2-bit errors are detected without miscorrection.",
+        "A degree-r CRC generator polynomial detects 100% of single burst errors up to r bits in length.",
+        "A windowed watchdog rejects both hung firmware (late kick > t_max) and runaway fast-loop kicks (early kick < t_min).",
+        "Computing Hamming SEC-DED parity bounds analytically satisfies automotive/avionics functional-safety certification without physical HIL verification."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Remember the R4 non-certification boundary alongside SEC-DED, CRC, and WWDG mechanics.",
+        "solution": "SEC-DED prevents 2-bit miscorrection, CRC-r catches bursts <= r bits, and WWDG bounds both early and late kicks; analytical modeling never confers safety certification.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-13:secded-double-error",
+      "type": "single_choice",
+      "prompt": "What happens in a Hamming SEC-DED decoder when a memory word suffers two bit flips, yielding nonzero syndrome s != 0 and overall parity P_ov = 0?",
+      "options": [
+        "Hardware detects an uncorrectable double-bit error (DED) and raises a fault/trap instead of flipping a third bit.",
+        "Hardware flips the bit indexed by s to repair both errors.",
+        "Hardware treats P_ov = 0 as proof that the word is error-free.",
+        "Hardware automatically recomputes the missing bits using CRC-16."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast P_ov = 1 (odd number of flips -> 1-bit error) vs P_ov = 0 with s != 0 (even nonzero flips -> 2-bit error).",
+        "solution": "Nonzero s with even overall parity P_ov = 0 signals a double-bit error trap.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-13:windowed-watchdog-purpose",
+      "type": "single_choice",
+      "prompt": "Why does a windowed watchdog add a lower bound t_min compared to a standard countdown watchdog?",
+      "options": [
+        "To catch runaway fast loops or clock-overspeed faults that repeatedly kick the watchdog too early.",
+        "To double CPU clock frequency during normal execution.",
+        "To allow firmware to skip servicing interrupts permanently.",
+        "To replace DRAM refresh timers."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider what failure mode defeats an upper-bound-only watchdog.",
+        "solution": "A runaway fast loop refreshes an ordinary watchdog endlessly; t_min traps prematurely early kicks.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-project-guide:rehearsal-amat",
+      "type": "numeric",
+      "prompt": "Using assignments/realtime-firmware-audit-rehearsal.csv, compute the two-level cache AMAT in nanoseconds for rehearsal candidate REV_ALPHA (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.04,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply l1_hit_ns + l1_miss_rate * (l2_hit_ns + l2_local_miss_rate * mem_penalty_ns).",
+        "solution": "REV_ALPHA AMAT = 1.0 + 0.04*(6.0 + 0.25*80.0) = 2.040 ns.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-project-guide:rehearsal-rta",
+      "type": "numeric",
+      "prompt": "Using assignments/realtime-firmware-audit-rehearsal.csv, compute the exact RM+PCP worst-case response time R_3 of task tau_3 for rehearsal candidate REV_ALPHA in ms (enter value and unit).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 10.0,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Iterate R_3^(k+1) = 5.0 + 1.0 + ceil(R_3^(k)/5)*1.0 + ceil(R_3^(k)/10)*2.0 starting at 6.0 ms.",
+        "solution": "6.0 -> 10.0 -> 10.0 ms (R_3 = 10.00 ms <= 20.0 ms).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile rehearsal candidates REV_ALPHA and REV_BETA in assignments/realtime-firmware-audit-rehearsal.csv against the five rehearsal thresholds (CPI <= 1.30, AMAT <= 5.00 ns, U_bus <= 60.0%, R_3 <= 20.0 ms, P_avg <= 45.0 mW). Enter numeric answers as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "alpha_cpi",
+          "type": "numeric",
+          "prompt": "REV_ALPHA effective pipeline CPI (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "alpha_bus",
+          "type": "numeric",
+          "prompt": "REV_ALPHA framed bus utilization in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_r3",
+          "type": "numeric",
+          "prompt": "REV_BETA exact response time R_3 in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "beta_pavg",
+          "type": "numeric",
+          "prompt": "REV_BETA average system power P_avg in mW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal feasibility verdict holds under the five stricter rehearsal thresholds?",
+          "options": [
+            "REV_ALPHA passes all five rehearsal thresholds, whereas REV_BETA fails all five.",
+            "Both REV_ALPHA and REV_BETA pass all five thresholds.",
+            "REV_BETA passes R_3 <= 20.0 ms because its total utilization is below 1.00."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "alpha_cpi",
+            "type": "numeric",
+            "answer": 1.1600000000000001,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "alpha_bus",
+            "type": "numeric",
+            "answer": 48.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_r3",
+            "type": "numeric",
+            "answer": 23.5,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "beta_pavg",
+            "type": "numeric",
+            "answer": 59.796,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute CPI_eff, U_bus, converged R_3 (9.5+3.0=12.5 -> 19.5 -> 20.5 -> 23.5 ms), and P_avg.",
+        "solution": "REV_ALPHA: CPI=1.160, U_bus=48.0%; REV_BETA: R_3=23.5 ms, P_avg=59.80 mW.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization present in the five-equation firmware audit screening model.",
+      "options": [
+        "Cache miss rates are treated as fixed constants rather than dynamically varying with preemption cache-coldness.",
+        "Peripheral bus utilization ignores CAN bit-stuffing variance and error-frame retransmissions.",
+        "Exact RTA assumes zero RTOS context-switch cycle overhead and non-suspending PCP critical sections.",
+        "Passing the five rehearsal thresholds proves compliance with automotive/avionics functional-safety certification."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Identify the three genuine modeling idealizations and reject the certification claim.",
+        "solution": "Constant miss rates, ideal bus framing, and zero context-switch overhead are modeling simplifications; certification claims are excluded.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-project-guide:rehearsal-bus-margin",
+      "type": "single_choice",
+      "prompt": "For REV_ALPHA (U_bus = 48.0%) against the 60.0% rehearsal bus threshold, what maximum sample-rate increase factor can REV_ALPHA tolerate before hitting 60.0% utilization?",
+      "options": [
+        "1.25x (4000 Hz -> 5000 Hz raises utilization from 48.0% to 60.0%).",
+        "2.00x (4000 Hz -> 8000 Hz).",
+        "1.05x (4000 Hz -> 4200 Hz).",
+        "0.80x (sample rate must decrease)."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute 60.0% / 48.0%.",
+        "solution": "60.0 / 48.0 = 1.25x (5000 Hz max at 120 wire bits/frame on 1000 kbps).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-project-guide:rehearsal-scope-boundary",
+      "type": "single_choice",
+      "prompt": "After verifying that a synthetic firmware candidate meets all five algebraic thresholds in the project CSV, what can you legitimately conclude?",
+      "options": [
+        "Only that the candidate satisfies the simplified synthetic model inequalities; physical board bring-up, hardware-in-the-loop timing, and safety certification are not established.",
+        "That the firmware is certified under functional-safety standards for deployment.",
+        "That PCB trace impedance and analog filtering require no further engineering.",
+        "That real battery runtime will never deviate from P_avg."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply the strict non-certification and synthetic-screening scope limit.",
+        "solution": "Algebraic screening narrows synthetic candidates; it never confers physical signoff or safety certification.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-15:coupled-wcet-inflation",
+      "type": "numeric",
+      "prompt": "In case node FaultNode-X15 (nominal C1=0.80 ms/T1=4.0 ms, C2=2.00 ms/T2=10.0 ms, C3=4.40 ms/T3=20.0 ms), DMA cache thrashing inflates all execution times by 1.40x at 100.0 MHz (C1'=1.12, C2'=2.80, C3'=6.16 ms). Compute exact worst-case response time R_3' in ms (enter value and unit).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 17.36,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Iterate R_3^(k+1) = 6.16 + ceil(R_3^(k)/4)*1.12 + ceil(R_3^(k)/10)*2.80 starting at 6.16 ms.",
+        "solution": "6.16 -> 11.20 -> 15.12 -> 16.24 -> 17.36 -> 17.36 ms (R_3' = 17.36 ms).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-15:dvfs-deadline-fmin",
+      "type": "numeric",
+      "prompt": "While FaultNode-X15 experiences the 1.40x cache-thrash slowdown (requiring U = 0.868 at 100.0 MHz), what is the absolute minimum DVFS clock frequency in MHz below which total utilization exceeds 1.00 (guaranteeing overload failure)? (Enter the bare number.)",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 86.8,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set U_nom * 1.40 * (100.0 / f_min) = 1.00 and solve for f_min.",
+        "solution": "f_min = 0.868 * 100.0 = 86.8 MHz.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-15:failure-case-table",
+      "type": "data_interpretation",
+      "prompt": "In an alternate burst on FaultNode-X15, CPI thrashing inflates nominal (0.80/4, 2.00/10, 4.40/20 ms) execution times by 1.45x at 100.0 MHz, while a 2.40 million-cycle frame runs at C_dyn = 0.200 nF and V_DD = 1.50 V. Enter numeric answers as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "u_nom",
+          "type": "numeric",
+          "prompt": "Nominal utilization U_nom before thrashing (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r3_infl",
+          "type": "numeric",
+          "prompt": "Inflated exact response time R_3 under 1.45x thrashing in ms.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "edyn_uj",
+          "type": "numeric",
+          "prompt": "Dynamic frame energy E_dyn in uJ.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "root_cause",
+          "type": "single_choice",
+          "prompt": "If task tau_1 also occasionally consumes corrupted DMA sensor bytes even while all deadlines pass, what root defect explains it?",
+          "options": [
+            "Missing D-cache invalidation and hardware memory fence (`DMB`/`fence r,r`) after polling the `volatile` DMA-done flag.",
+            "Liu-Layland bound U_LL(3) = 0.7798 is too small for 3 tasks.",
+            "Dynamic energy E_dyn depends inversely on V_DD^2."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "u_nom",
+            "type": "numeric",
+            "answer": 0.62,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r3_infl",
+            "type": "numeric",
+            "answer": 17.98,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "edyn_uj",
+            "type": "numeric",
+            "answer": 1080.0,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "root_cause",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute U_nom = 0.20+0.20+0.22; scale C_i by 1.45 for RTA; E_dyn = C_dyn * V_DD^2 * N_cyc.",
+        "solution": "U_nom = 0.620, R_3 = 17.98 ms, E_dyn = 1080.0 uJ; volatile alone lacks cache/hardware ordering.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-15:cross-layer-coupling-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate cross-layer failure mechanism in embedded computer architectures.",
+      "options": [
+        "Background DMA traffic can evict cache lines, inflating WCET C_i and pushing an RM task set past a preemption boundary even when nominal U < U_LL.",
+        "Disabling Priority Ceiling Protocol exposes high-priority tasks to unbounded priority inversion from medium-priority tasks.",
+        "Downscaling DVFS frequency without checking exact RTA stretches C_i and can trigger deadline misses even when average power drops.",
+        "Placing `volatile` on a DMA buffer guarantees D-cache coherency and hardware memory ordering across all RISC-V and ARM cores."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Evaluate cache-WCET coupling, priority inversion, DVFS-RTA coupling, and `volatile` limits.",
+        "solution": "Cache thrashing, missing PCP, and naive DVFS all couple into real-time deadlines; `volatile` never provides cache coherency or hardware barriers.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-15:mmio-dma-race-diagnosis",
+      "type": "single_choice",
+      "prompt": "On FaultNode-X15, task tau_1 polls `while (!(*dma_done)) {}` (where `dma_done` is `volatile`) and immediately reads `rx_buf[0..15]` from cacheable SRAM, occasionally observing yesterday's sample. Which fix addresses the actual hardware-software boundary fault?",
+      "options": [
+        "Place `rx_buf` in non-cacheable TCM/region (or invalidate D-cache over `rx_buf`) and execute a hardware acquire/read fence (`DMB`/`fence r,r`) after observing `dma_done == 1`.",
+        "Increase the RM priority of tau_3.",
+        "Double the SPI bus pull-up resistance.",
+        "Replace `uint32_t` with `Q0.15` fixed-point scaling."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify what separates stale cached lines and reordered loads from fresh DMA-written SRAM.",
+        "solution": "Cache invalidation (or non-cacheable TCM) plus a hardware read barrier prevents stale speculative reads after `dma_done` flips.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-15:non-certification-boundary",
+      "type": "single_choice",
+      "prompt": "Which scope statement accurately summarizes the boundary of this cumulative architecture and real-time case analysis?",
+      "options": [
+        "It provides analytical cross-layer timing, memory-ordering, and power reasoning on synthetic nodes, with no functional-safety certification (ISO 26262, DO-178C, IEC 61508), clinical, or hardware signoff claims.",
+        "Passing exact RTA here certifies an automotive electronic control unit for road deployment.",
+        "The synthetic parameters represent measured silicon from commercial microcontrollers.",
+        "Hardware watchdogs replace the need for memory fences."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Enforce the explicit R4 non-certification and synthetic-model boundary.",
+        "solution": "All analyses are synthetic educational models with zero certification or clinical claims.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

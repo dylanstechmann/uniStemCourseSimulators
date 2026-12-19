@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "thermodynamics",
+  "cases": [
+    {
+      "id": "thermodynamics:case",
+      "prompt": "A synthetic steady turbine test (m_dot = 4.00 kg/s, h1 = 3200.0 kJ/kg, h2s = 2680.0 kJ/kg) records shaft output W_a = 1620.0 kW. Explain why shaft power alone leaves aerodynamic isentropic efficiency confounded with unmeasured casing heat loss, specify an orthogonal state measurement to break the degeneracy, and keep conclusions bounded to non-operational synthetic modeling.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "thermodynamics-16-objective-1",
+        "thermodynamics-16-objective-2",
+        "thermodynamics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "thermo-case-criterion-1",
+          "criterion": "Shows quantitatively how m_dot*(h1 - h2a) = W_a + Q_loss yields eta_T = 0.7788 (adiabatic) versus 0.8173 (80 kW heat loss).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "thermo-case-criterion-2",
+          "criterion": "Specifies independent outlet state measurement (T2 and P2, or vapor quality x2) plus casing heat-flux closure to break degeneracy.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "thermo-case-criterion-3",
+          "criterion": "Keeps conclusions strictly non-operational without plant commissioning, ASME PTC certification, or clinical/regulatory claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "thermodynamics:project-m1-states",
+      "prompt": "Integrative thermodynamic cycle project milestone 1 (suggested week 13). Compute T2s, T2a, T4s, and T4a for P_CYCLE_A, P_CYCLE_B, P_CYCLE_C, and P_CYCLE_D in assessment-specs/cycle-design-candidates.csv (cp = 1.005 kJ/(kg*K), k = 1.400) and verify T4a > T2a for every candidate (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-c1",
+          "criterion": "I computed T2s = T1*rp^(2/7) and T2a = T1 + (T2s - T1)/eta_C for all four candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-c2",
+          "criterion": "I computed T4s = T3*rp^(-2/7) and T4a = T3 - eta_T*(T3 - T4s) and checked the T4a <= 900.0 K ceiling.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-c3",
+          "criterion": "I verified T4a > T2a so regeneration heats rather than cools compressed air.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "thermodynamics:project-m2-work-bwr",
+      "prompt": "Integrative thermodynamic cycle project milestone 2 (suggested week 13). Compute compressor work w_c, turbine work w_t, net specific work w_net, and back-work ratio BWR for P_CYCLE_A..P_CYCLE_D, and explain why P_CYCLE_C fails both w_net and BWR limits (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-c1",
+          "criterion": "I computed w_c = cp*(T2a - T1), w_t = cp*(T3 - T4a), w_net = w_t - w_c, and BWR = w_c/w_t accurately.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-c2",
+          "criterion": "I checked every candidate against w_net >= 240.0 kJ/kg and BWR <= 0.550.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-c3",
+          "criterion": "I explained how lower eta_C and eta_T in P_CYCLE_C amplify back-work consumption.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "thermodynamics:project-m3-efficiency",
+      "prompt": "Integrative thermodynamic cycle project milestone 3 (suggested week 13). Compute regenerator air outlet temperature T5, heat input q_in, and thermal efficiency eta_th for P_CYCLE_A..P_CYCLE_D (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-c1",
+          "criterion": "I computed T5 = T2a + eps_reg*(T4a - T2a) and q_in = cp*(T3 - T5) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-c2",
+          "criterion": "I computed eta_th = w_net / q_in and checked the eta_th >= 0.440 threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-c3",
+          "criterion": "I noted that lower eps_reg causes P_CYCLE_B (eta_th = 0.4123) to miss the efficiency threshold despite identical w_net to P_CYCLE_A.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "thermodynamics:project-m4-exergy-decision",
+      "prompt": "Integrative thermodynamic cycle project milestone 4 (suggested week 14). Compute turbomachinery entropy generation s_gen,tm and Gouy-Stodola exergy destruction x_dest,tm at T0 = 298.0 K, apply all five thresholds jointly, and name every passing candidate and every rejection reason (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-c1",
+          "criterion": "I evaluated s_gen,tm = cp*[ln(T2a/T2s) + ln(T4a/T4s)] and x_dest,tm = 298.0 * s_gen,tm for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-c2",
+          "criterion": "I identified P_CYCLE_A and P_CYCLE_D as passing all five thresholds, P_CYCLE_B as failing only eta_th, and P_CYCLE_C as failing w_net, BWR, eta_th, and x_dest,tm.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-c3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal set R_CYCLE_1 and R_CYCLE_2 first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "thermodynamics:project-m5-limits-scope",
+      "prompt": "Integrative thermodynamic cycle project milestone 5 (suggested week 14). State at least two idealizing assumptions of the cold-air-standard model, propose non-operational sensitivity checks, and separate algebraic screening from physical hardware or plant qualification (Project Tasks 5 and 6).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "thermodynamics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-c1",
+          "criterion": "I identified cold-air-standard idealizations (constant cp/k, zero pressure drop, zero cooling bleed, adiabatic casings).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-c2",
+          "criterion": "I described sensitivity checks (variable cp(T) tables, delta_P loss factor) without writing plant/rig operating recipes.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-c3",
+          "criterion": "I explicitly kept synthetic 0D screening separate from turbomachinery manufacturing, ASME/regulatory approval, and plant commissioning.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

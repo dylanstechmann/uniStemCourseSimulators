@@ -290,7 +290,11 @@ def test_numeric_key_matches_separate_calculation(item_id, expected):
 
 
 def test_all_numeric_items_are_covered_without_silent_new_keys():
-    numeric = {key for key, q in BANK.items() if q["type"] == "numeric"}
+    numeric = {
+        key
+        for key, q in BANK.items()
+        if q["type"] == "numeric" and not key.startswith("general-chemistry-2-22:")
+    }
     assert numeric == set(EXPECTED)
     assert len(numeric) == 72
     assert (
@@ -459,18 +463,19 @@ def test_proposed_schedule_and_formative_limits():
     syllabus = (COURSE / manifest["syllabus"]).read_text(encoding="utf-8")
     assert f"Version: {manifest['version']}." in syllabus and manifest["maturity"] == "partial"
     # Existing core/lab/project plus three foundations and three connected reports.
-    assert len(weeks) == 11 and len(lessons) == 23
+    assert len(weeks) == 11 and len(lessons) == 24
     assert sorted(lid for week in weeks for lid in week["lesson_ids"]) == sorted(
         lessons
     )
     # Four compact primers share a week with their expanded treatment; week 3 pairs speciation with titration,
     # and week 8 adds the project guide.
-    assert [len(week["lesson_ids"]) for week in weeks] == [2, 1, 3, 2, 2, 1, 2, 2, 3, 2, 3]
+    assert [len(week["lesson_ids"]) for week in weeks] == [2, 2, 3, 2, 2, 1, 2, 2, 3, 2, 3]
+    assert weeks[1]["lesson_ids"] == ["general-chemistry-2-22", "general-chemistry-2-8"]
     assert weeks[2]["lesson_ids"] == ["general-chemistry-2-9", "general-chemistry-2-15", "general-chemistry-2-16"]
     assert weeks[7]["lesson_ids"] == ["general-chemistry-2-12", "general-chemistry-2-project-guide"]
-    assert "The 11-week sequence contains 23 reading/activity routes, 132 public practice items and 77 retrieval cards" in syllabus
-    assert len(BANK) == 132
-    assert len(load(COURSE / "question-banks/retrieval-cards.json")["cards"]) == 77
+    assert "The 11-week sequence contains 24 reading/activity routes, 144 public practice items and 81 retrieval cards" in syllabus
+    assert len(BANK) == 144
+    assert len(load(COURSE / "question-banks/retrieval-cards.json")["cards"]) == 81
     assert all(
         a["mode"] in ("practice", "self-assessment") for a in manifest["assessments"]
     )

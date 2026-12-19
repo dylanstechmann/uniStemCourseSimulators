@@ -10,6 +10,8 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 
 from .aseptic_change import AsepticMediumChange
 from .autoclave import AutoclaveValidation
+from .bioprinting_check import ScaffoldBioprintingCheck
+from .bioreactor_do_cascade import BioreactorDissolvedOxygenCascade
 from .bsc import BiosafetyCabinetSession
 from .cell_count import HemocytometerCount
 from .contamination import ContaminationDiagnosis
@@ -17,17 +19,21 @@ from .cryopreservation import CryopreservationRun
 from .engine import ActionRejected, ProtocolInvalid, ProtocolModel, replay
 from .exposure import ExposureResponse
 from .hpsc_maintenance import HpscMaintenance
+from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
 from .media_prep import SupplementedMediumPreparation
+from .opamp_bench_triage import ElectronicBenchOpAmpTriage
 from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
+from .shielding_interlock_audit import SyntheticShieldingInterlockAudit
 
 MODELS: dict[str, type[ProtocolModel]] = {
     model.protocol_id: model for model in (
         PipetteVerification, AerobicPlateCount, BiosafetyCabinetSession,
         AutoclaveValidation, ExposureResponse, HemocytometerCount, AsepticMediumChange,
         SupplementedMediumPreparation, AdherentPassage, CryopreservationRun, ContaminationDiagnosis,
-        HpscMaintenance,
+        HpscMaintenance, AutonomousLiquidHandlerCalibration, SyntheticShieldingInterlockAudit,
+        BioreactorDissolvedOxygenCascade, ElectronicBenchOpAmpTriage, ScaffoldBioprintingCheck,
     )
 }
 

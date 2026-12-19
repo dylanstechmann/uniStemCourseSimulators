@@ -484,4 +484,80 @@ describe("materials and chemical engineering tools", () => {
     expect(state).toHaveValue("unknown");
     expect(lsl).toHaveValue(40);
   });
+
+  it("filters calculators by track category and computes a Wave 4 regenerative calculator", async () => {
+    const user = userEvent.setup();
+    render(
+      <StudyTools
+        toolId="wlc-polymer-force"
+        courses={[course("biophysics", "Biophysics")]}
+      />,
+    );
+    const filterGroup = screen.getByRole("group", {
+      name: "Filter calculators by track",
+    });
+    expect(filterGroup).toBeInTheDocument();
+    const allBtn = screen.getByRole("button", { name: /All tools \(40\)/ });
+    expect(allBtn).toHaveAttribute("aria-pressed", "true");
+
+    const regenBtn = screen.getByRole("button", {
+      name: /Regenerative & Bioengineering \(7\)/,
+    });
+    await user.click(regenBtn);
+    expect(regenBtn).toHaveAttribute("aria-pressed", "true");
+    expect(allBtn).toHaveAttribute("aria-pressed", "false");
+    expect(
+      screen.getByRole("link", { name: "Worm-like chain (WLC) force" }),
+    ).toHaveAttribute("aria-current", "page");
+    expect(screen.queryByRole("link", { name: "Dilution" })).toBeNull();
+
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByText("Kuhn length b").nextElementSibling,
+    ).toHaveTextContent("100 nm");
+    expect(screen.getByRole("link", { name: "Biophysics" })).toHaveAttribute(
+      "href",
+      "#/course/biophysics",
+    );
+
+    const nuclearBtn = screen.getByRole("button", {
+      name: /Facilities, Energy & Nuclear \(10\)/,
+    });
+    await user.click(nuclearBtn);
+    expect(
+      screen.getByRole("link", { name: "Six-factor neutron multiplication" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Showing 10 calculators in Facilities, Energy & Nuclear/,
+      ),
+    ).toBeInTheDocument();
+  });
+
+  it("renders an accessible SVG response curve and expandable data table for plotted calculators", async () => {
+    const user = userEvent.setup();
+    render(
+      <StudyTools
+        toolId="wlc-polymer-force"
+        courses={[course("biophysics", "Biophysics")]}
+      />,
+    );
+    expect(
+      screen.queryByRole("img", { name: /Worm-like chain force–extension/i }),
+    ).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByRole("img", {
+        name: "Worm-like chain force–extension curve",
+      }),
+    ).toBeInTheDocument();
+    const summary = screen.getByText("View sampled curve values");
+    await user.click(summary);
+    expect(
+      screen.getByRole("columnheader", { name: "WLC Force (pN)" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("columnheader", { name: "Linear limit (pN)" }),
+    ).toBeInTheDocument();
+  });
 });

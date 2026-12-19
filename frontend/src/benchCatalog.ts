@@ -1,0 +1,186 @@
+export type BenchCategory =
+  | "wet-lab-biosafety"
+  | "cell-culture"
+  | "automation-electronics-biofab"
+  | "facilities-nuclear";
+
+export const benchCategories: { id: BenchCategory; label: string }[] = [
+  { id: "wet-lab-biosafety", label: "Wet-Lab & Biosafety" },
+  { id: "cell-culture", label: "Cell Culture & Stem Cells" },
+  {
+    id: "automation-electronics-biofab",
+    label: "Automation, Electronics & Biofab",
+  },
+  { id: "facilities-nuclear", label: "Bioprocess, Facilities & Nuclear" },
+];
+
+export type BenchProtocolMeta = {
+  id: string;
+  title: string;
+  category: BenchCategory;
+  courseIds: string[];
+};
+
+export const benchCatalog: BenchProtocolMeta[] = [
+  {
+    id: "micropipette-gravimetric-verification",
+    title: "Gravimetric verification of a 1000 µL micropipette",
+    category: "wet-lab-biosafety",
+    courseIds: ["lab-measurement", "analytical-chemistry"],
+  },
+  {
+    id: "decimal-dilution-aerobic-plate-count",
+    title: "Decimal dilutions and the aerobic plate count",
+    category: "wet-lab-biosafety",
+    courseIds: ["lab-measurement", "microbiology"],
+  },
+  {
+    id: "class-ii-bsc-session-with-spill",
+    title: "Working in a Class II biological safety cabinet, with a spill",
+    category: "wet-lab-biosafety",
+    courseIds: ["lab-biosafety", "cell-culture-practice"],
+  },
+  {
+    id: "autoclave-waste-load-validation",
+    title: "Validating an autoclave cycle for a biohazardous waste load",
+    category: "wet-lab-biosafety",
+    courseIds: ["lab-biosafety", "microbiology"],
+  },
+  {
+    id: "exposure-incident-first-response",
+    title: "The first minutes after an exposure to human cell material",
+    category: "wet-lab-biosafety",
+    courseIds: ["lab-biosafety", "cell-culture-practice"],
+  },
+  {
+    id: "aseptic-medium-change-with-hidden-contamination",
+    title: "Aseptic medium change with hidden contamination",
+    category: "cell-culture",
+    courseIds: ["cell-culture-practice", "cell-culture-stem-cell-lab"],
+  },
+  {
+    id: "hemocytometer-cell-count-viability",
+    title: "Hemocytometer cell count and trypan-blue viability",
+    category: "cell-culture",
+    courseIds: [
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "cell-biology",
+    ],
+  },
+  {
+    id: "filter-sterilize-and-qc-a-supplemented-medium",
+    title: "Filter-sterilize and QC a supplemented medium",
+    category: "cell-culture",
+    courseIds: [
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "biotherapeutic-manufacturing",
+    ],
+  },
+  {
+    id: "passage-an-adherent-line-to-a-target-density",
+    title: "Passage an adherent line to a target density",
+    category: "cell-culture",
+    courseIds: [
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "stem-cell-biology",
+    ],
+  },
+  {
+    id: "freeze-and-thaw-with-viability-outcomes",
+    title: "Freeze and thaw with viability outcomes",
+    category: "cell-culture",
+    courseIds: [
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "stem-cell-biology",
+    ],
+  },
+  {
+    id: "diagnose-a-contaminated-culture-from-clues",
+    title: "Diagnose a contaminated culture from clues",
+    category: "cell-culture",
+    courseIds: [
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "microbiology",
+    ],
+  },
+  {
+    id: "maintain-an-hpsc-culture-without-spontaneous-differentiation",
+    title: "Maintain an hPSC culture without spontaneous differentiation",
+    category: "cell-culture",
+    courseIds: [
+      "cell-culture-practice",
+      "cell-culture-stem-cell-lab",
+      "stem-cell-biology",
+      "regenerative-medicine",
+    ],
+  },
+  {
+    id: "autonomous-liquid-handler-calibration",
+    title:
+      "Autonomous syringe liquid-handler gravimetric calibration & fault triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "autonomous-labs-automation",
+      "robotics-mechatronics",
+      "instrumentation-and-sensors",
+      "lab-measurement",
+    ],
+  },
+  {
+    id: "electronic-bench-power-and-opamp-triage",
+    title: "Bench power bring-up & op-amp amplifier fault triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "analog-electronics",
+      "circuits-1",
+      "circuits-2",
+      "instrumentation-and-sensors",
+      "embedded-systems",
+    ],
+  },
+  {
+    id: "scaffold-bioprinting-rheology-and-crosslink-check",
+    title: "Extrusion bioprinting printability & UV crosslink verification",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "biomaterials",
+      "materials-engineering-fabrication",
+      "regenerative-medicine",
+      "biomedical-engineering-design",
+    ],
+  },
+  {
+    id: "bioreactor-dissolved-oxygen-cascade",
+    title: "Stirred-tank bioreactor dissolved-oxygen cascade & aeration triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "bioreactors",
+      "biotherapeutic-manufacturing",
+      "chemical-engineering-foundations",
+      "chemical-process-design-scale-up",
+    ],
+  },
+  {
+    id: "synthetic-radiation-shielding-interlock-audit",
+    title: "Synthetic radiation-shielding & interlock boundary audit",
+    category: "facilities-nuclear",
+    courseIds: [
+      "nuclear-engineering",
+      "nuclear-thermal-hydraulics-materials",
+      "lab-biosafety",
+    ],
+  },
+];
+
+export function benchCategoryForProtocol(id: string): BenchCategory | null {
+  return benchCatalog.find((item) => item.id === id)?.category ?? null;
+}
+
+export function benchProtocolsForCourse(courseId: string): BenchProtocolMeta[] {
+  return benchCatalog.filter((item) => item.courseIds.includes(courseId));
+}

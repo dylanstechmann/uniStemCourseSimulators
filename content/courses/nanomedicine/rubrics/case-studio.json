@@ -1,0 +1,210 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nanomedicine",
+  "cases": [
+    {
+      "id": "nanomedicine:case",
+      "prompt": "Synthetic Lot NM-FAIL-09 claimed clean loading and PEG-brush targeting in PBS buffer while ignoring a 25% mass-balance deficit, replacing an unreadable zeta record with 0.0 mV, fitting Higuchi kinetics past F = 0.60, summing (A+B)/(α+β) for AUC, and proposing human Phase I dosing. Write an integrative audit separating verified calculations from invalid extrapolations and restoring strict non-clinical boundaries.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nanomedicine-15-objective-1",
+        "nanomedicine-15-objective-2",
+        "nanomedicine-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "Recomputes NM-FAIL-09 MBR (75.0%), D/L (0.200), and preserves the unreadable zeta cell as unknown rather than 0.0 mV",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "Shows D = 4.00 nm > R_F = 3.458 nm (mushroom, not brush) and explains why PBS buffer binding omits Vroman corona masking",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "Recomputes Renkin–Pappenheimer D_eff/D_0 = 0.00302 at λ = 0.80 and rejects Higuchi fitting above F = 0.60",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "Corrects biexponential AUC to 70.0 µg·h/mL (CL = 1.429 mL/h) and enforces strict exclusions against human dosing, clinical trials, regulatory pathways, and GMP release",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Zero-point self-assessment on synthetic data; never submitted, scored, or used for clinical, regulatory, or manufacturing decisions."
+      ]
+    },
+    {
+      "id": "nanomedicine:project-m1-scaling-stability",
+      "prompt": "Project milestone 1 (suggested week 13): Verify radius bounds, Renkin–Pappenheimer size-hindrance trends, and colloidal |ζ| margins for synthetic project candidates NP-A, NP-B, and NP-C in nanocarrier-candidates.csv.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nanomedicine-1-objective-1",
+        "nanomedicine-2-objective-2",
+        "nanomedicine-project-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I verified radius_nm against the project ceiling (≤ 55 nm) and flagged NP-C (72 nm) as oversized.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I checked |zeta_mv| ≥ 15 mV for all three candidates and noted high-salt Debye compression limits.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I separated project rules from NR-01/NR-02 rehearsal rules.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional private Case studio self-check for synthetic screening; never submitted or graded."
+      ]
+    },
+    {
+      "id": "nanomedicine:project-m2-stealth-corona",
+      "prompt": "Project milestone 2 (suggested week 13): Compute anchor spacing D = σ^(-1/2) and brush ratio D/R_F for NP-A, NP-B, and NP-C; diagnose why NP-A's sparse PEG grafting fails stealth and collapses f_exposed.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nanomedicine-4-objective-2",
+        "nanomedicine-5-objective-3",
+        "nanomedicine-project-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed D = σ^(-1/2) correctly (3.162 nm for NP-A, 1.581 nm for NP-B, 1.667 nm for NP-C).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I flagged NP-A (D/R_F = 0.791 > 0.65) as failing the polymer-brush stealth requirement.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I connected NP-A's mushroom regime to reduced f_exposed (0.35) and f_circ (0.30).",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional private Case studio self-check for synthetic screening; never submitted or graded."
+      ]
+    },
+    {
+      "id": "nanomedicine:project-m3-transport-avidity",
+      "prompt": "Project milestone 3 (suggested week 13): Audit NP-C's interstitial extravasation collapse (f_extr = 0.25) and explain why its high drug-to-lipid ratio (D/L = 0.22) cannot rescue its failed radius under non-compensatory constraints.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nanomedicine-7-objective-1",
+        "nanomedicine-13-objective-2",
+        "nanomedicine-13-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I explained how NP-C's 72 nm radius sharply depresses ECM penetration compared with 40–48 nm candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I enforced non-compensatory screening so high D/L (0.22) does not override failed radius or Y_net.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I checked D/L ≥ 0.14 across all three project candidates.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional private Case studio self-check for synthetic screening; never submitted or graded."
+      ]
+    },
+    {
+      "id": "nanomedicine:project-m4-escape-release",
+      "prompt": "Project milestone 4 (suggested week 13): Compute endosomal escape yield Y_esc and serial cytosolic delivery yield Y_net for NP-A, NP-B, and NP-C, and compile the six-constraint pass/fail matrix.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nanomedicine-9-objective-1",
+        "nanomedicine-13-objective-1",
+        "nanomedicine-project-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed Y_esc (NP-A 30.0%, NP-B 28.0%, NP-C 25.0%) from k_escape/(k_escape+k_deg).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I computed Y_net (NP-A 1.525%, NP-B 5.910%, NP-C 2.346%) and verified NP-B is the sole candidate passing all six project gates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I reported each failed threshold separately for NP-A and NP-C.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional private Case studio self-check for synthetic screening; never submitted or graded."
+      ]
+    },
+    {
+      "id": "nanomedicine:project-m5-evidence-audit",
+      "prompt": "Project milestone 5 (suggested week 13): Document missing experimental kinetics, protein-corona uncertainty, batch-to-batch PDI risk, and strict exclusions of human dosing, clinical trials, regulatory approval, and GMP release.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nanomedicine-14-objective-2",
+        "nanomedicine-14-objective-3",
+        "nanomedicine-project-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I listed missing empirical evidence (serum corona dynamics, real escape rates, batch PDI) as unknown.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I stated explicitly that passing synthetic candidate NP-B receives no preclinical/clinical safety or efficacy endorsement.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I excluded clinical trial design, human dosing, regulatory pathways, GMP release, distribution, and commercialization.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional private Case studio self-check for synthetic screening; never submitted or graded."
+      ]
+    }
+  ]
+}

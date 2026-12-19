@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "biophysics",
+  "cases": [
+    {
+      "id": "biophysics:case",
+      "prompt": "A synthetic membrane-tether pulling experiment yields F_t = 12.57 pN and a single-particle tracking dataset over one decade of lag time fits MSD ~ tau^0.75. Explain why neither observation uniquely identifies a single physical model and propose two orthogonal measurements or perturbations that break the degeneracies without inventing clinical claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biophysics-15-objective-1",
+        "biophysics-15-objective-2",
+        "biophysics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "biophysics-case-criterion-1",
+          "criterion": "Identifies that F_t = 2 pi sqrt(2 kappa_b sigma) constrains only the product kappa_b * sigma and requires independent radius R_t or tension variation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biophysics-case-criterion-2",
+          "criterion": "Distinguishes true viscoelastic subdiffusion from two-component normal diffusion heterogeneity using multi-decade lags or displacement distributions.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biophysics-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic physical model identifiability without clinical or wet-lab protocol claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "biophysics:project-m1-thermodynamics",
+      "prompt": "Integrative biophysical assay project milestone 1 (suggested week 13). Compute the Debye screening length lambda_D for candidates P_A, P_B, P_C, and P_D in assessment-specs/biophysics-assay-candidates.csv and compare lambda_D against molecular and dye length scales (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biophysics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated lambda_D = 0.304 / sqrt(I) nm for every candidate without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I checked which candidates violate the screening threshold lambda_D <= 1.00 nm.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the Debye-Huckel point-ion and low-potential assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biophysics:project-m2-mechanics",
+      "prompt": "Integrative biophysical assay project milestone 2 (suggested week 13). Compute fractional extension x/L and Marko-Siggia entropic force F_WLC for P_A..P_D at kBT = 4.114 pN*nm, and explain why P_C enters steep nonlinear stiffening (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biophysics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed x/L and applied Marko-Siggia accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I explained the 1/(1 - x/L)^2 divergence driving P_C above the 2.00 pN threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I retained intermediate precision before reporting F_WLC in pN.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biophysics:project-m3-kinetics",
+      "prompt": "Integrative biophysical assay project milestone 3 (suggested week 13). Calculate Bell-model off-rates k_off(F) and mean bond lifetimes tau_bond(F) for P_A..P_D under their supplied forces (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biophysics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed dimensionless F * x_dagger / kBT before exponentiating.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I inverted k_off to mean lifetime tau_bond = 1 / k_off in seconds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I checked every candidate against the tau_bond >= 2.00 s requirement.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biophysics:project-m4-spectroscopy",
+      "prompt": "Integrative biophysical assay project milestone 4 (suggested week 14). Compute FRET efficiency E and reaction-diffusion decay length lambda_RD for P_A..P_D, apply all five thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biophysics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I evaluated E = 1/(1 + (r/R0)^6) and lambda_RD = sqrt(D/k) for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_A and P_D as passing all five thresholds and named the binding failure(s) for P_B and P_C.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I checked my arithmetic workflow on the separate rehearsal set first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "biophysics:project-m5-limits-scope",
+      "prompt": "Integrative biophysical assay project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal check for each without writing a wet-lab procedure, and separate algebraic selection from biological or clinical claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "biophysics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., Debye-Huckel, inextensible WLC, Bell fixed x_dagger, kappa^2 = 2/3).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I named non-operational physical checks that could test those assumptions.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly kept synthetic model screening separate from clinical, diagnostic, or wet-lab claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

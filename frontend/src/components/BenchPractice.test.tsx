@@ -373,4 +373,73 @@ describe("bench practice", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Debrief remains available.")).toBeInTheDocument();
   });
+
+  it("filters bench protocols by domain category when multiple categories are loaded", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+    render(<BenchPractice protocolId={protocol.id} />);
+    const group = await screen.findByRole("group", {
+      name: "Filter bench protocols by domain",
+    });
+    expect(group).toBeInTheDocument();
+    const cellBtn = screen.getByRole("button", {
+      name: /Cell Culture & Stem Cells \(1\)/,
+    });
+    await user.click(cellBtn);
+    expect(cellBtn).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByRole("link", {
+        name: "Aseptic medium change with hidden contamination",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", {
+        name: "Gravimetric verification of a 1000 µL micropipette",
+      }),
+    ).toBeNull();
+  });
+
+  it("lazy-loads BenchSchematic for hardware and engineering protocols", async () => {
+    const user = userEvent.setup();
+    const opAmpProtocol: BenchProtocol = {
+      ...protocol,
+      id: "electronic-bench-power-and-opamp-triage",
+      title: "Dual-rail bench PSU bring-up and op-amp amplifier fault triage",
+      actions: [
+        { name: "enable_power_rails", label: "Enable rails", params: [] },
+      ],
+    };
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([opAmpProtocol]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(opAmpProtocol);
+    vi.spyOn(api, "benchReplay").mockResolvedValue(
+      run({
+        protocol_id: opAmpProtocol.id,
+        panels: [
+          {
+            title: "Synthetic electronics bench",
+            rows: [
+              ["Bench PSU current limit", "30 mA (configured)"],
+              ["Dual ±12 V rails", "OFF"],
+              ["Quiescent current checked", "no"],
+              ["DC output offset probed", "no"],
+              ["1 kHz test sine (100 mVpk)", "OFF"],
+              ["Oscilloscope output probed", "no"],
+              ["Decoupling/feedback inspected", "no"],
+            ],
+          },
+        ],
+      }),
+    );
+    render(<BenchPractice protocolId={opAmpProtocol.id} />);
+    await user.click(await screen.findByRole("button", { name: "Start run" }));
+    expect(
+      await screen.findByRole("img", {
+        name: "Synthetic electronics bench & oscilloscope schematic",
+      }),
+    ).toBeInTheDocument();
+  });
 });

@@ -1,0 +1,4833 @@
+{
+  "schema_version": "1.0",
+  "course_id": "power-systems-lab-energy",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "power-systems-lab-energy-1:three-phase-active-power",
+      "type": "numeric",
+      "prompt": "Balanced three-phase laboratory feeder SynthFeeder-1A runs at V_LL = 480.0 V, line current I_L = 125.0 A, and lagging power factor 0.800. Calculate total three-phase active power P in kW. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 83.13843876330611,
+        "unit": "kW",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Use P_3ph = sqrt(3) * V_LL * I_L * pf and convert watts to kW.",
+        "solution": "P = sqrt(3) * 480.0 * 125.0 * 0.800 / 1000 = 83.14 kW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Balanced three-phase laboratory feeder SynthFeeder-1A-V1 runs at V_LL = 415.0 V, line current I_L = 160.0 A, and lagging power factor 0.850. Calculate total three-phase active power P in kW. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 97.75694757918743,
+              "unit": "kW",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt(3) * 415.0 * 160.0 * 0.850 / 1000.",
+              "solution": "P = sqrt(3) * 415.0 * 160.0 * 0.850 / 1000 = 97.76 kW."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-1:pf-correction-kvar",
+      "type": "numeric",
+      "prompt": "Balanced three-phase load SynthLoad-1B draws active power P = 240.0 kW at lagging power factor pf_1 = 0.750. Calculate the shunt capacitor reactive power Q_C in kvar needed to raise power factor to pf_2 = 0.950 lagging. Enter the bare number in kvar.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 132.77591964224013,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Q_C = P * (tan(arccos(pf_1)) - tan(arccos(pf_2))).",
+        "solution": "tan(arccos 0.750) = 0.8819 and tan(arccos 0.950) = 0.3287, so Q_C = 240.0 * (0.8819 - 0.3287) = 132.78 kvar.",
+        "lesson_ids": [
+          "power-systems-lab-energy-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-1:delta-wye-table",
+      "type": "data_interpretation",
+      "prompt": "Balanced delta-connected load SynthDelta-1C is energized at V_LL = 480.0 V with per-phase impedance Z_delta = 12.0 + j9.0 ohm (|Z_delta| = 15.0 ohm). Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "i_phase",
+          "type": "numeric",
+          "prompt": "Delta phase current magnitude I_phi in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_line",
+          "type": "numeric",
+          "prompt": "Supply line current magnitude I_L in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_total",
+          "type": "numeric",
+          "prompt": "Total three-phase active power P_3ph in kW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "wye_equiv",
+          "type": "single_choice",
+          "prompt": "What per-phase wye impedance Z_Y draws the identical line current and power at 480.0 V?",
+          "options": [
+            "4.0 + j3.0 ohm (Z_delta / 3)",
+            "36.0 + j27.0 ohm (3 * Z_delta)",
+            "12.0 + j9.0 ohm (unchanged)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i_phase",
+            "type": "numeric",
+            "answer": 32.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_line",
+            "type": "numeric",
+            "answer": 55.42562584220407,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_total",
+            "type": "numeric",
+            "answer": 36.864,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "wye_equiv",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "In delta, V_phi = V_LL, I_L = sqrt(3)*I_phi, P = 3 * I_phi^2 * R_phi, and Z_Y = Z_delta / 3.",
+        "solution": "I_phi = 480/15 = 32.0 A; I_L = 32*sqrt(3) = 55.43 A; P = 3*(32^2)*12/1000 = 36.86 kW; Z_Y = Z_delta / 3 = 4.0 + j3.0 ohm.",
+        "lesson_ids": [
+          "power-systems-lab-energy-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-1:ac-power-properties",
+      "type": "multiple_select",
+      "prompt": "Select every statement that holds accurately for balanced sinusoidal three-phase AC power networks.",
+      "options": [
+        "Total instantaneous power delivered to a balanced three-phase load is constant in time, eliminating 2*omega torque pulsation.",
+        "Adding an ideal parallel capacitor bank reduces upstream line current and I^2*R feeder losses without changing load active power P.",
+        "Reactive power Q represents net irreversible shaft work averaged over one fundamental period.",
+        "Converting a balanced delta load Z_delta to its wye equivalent Z_delta / 3 preserves line currents and total complex power S."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check instantaneous 3-phase cancellation, capacitor compensation, and Y-delta impedance scaling.",
+        "solution": "Balanced 3-phase instantaneous power is constant, capacitors offset lagging vars without altering P, and Z_Y = Z_delta/3; Q averages to zero over each cycle.",
+        "lesson_ids": [
+          "power-systems-lab-energy-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-1:leading-vs-lagging",
+      "type": "single_choice",
+      "prompt": "Under passive sign convention (S = V I*), an inductive motor branch absorbs positive reactive power Q > 0. What happens to the phase of its current relative to terminal voltage?",
+      "options": [
+        "Current lags terminal voltage by angle theta > 0.",
+        "Current leads terminal voltage by angle theta > 0.",
+        "Current is strictly in phase with terminal voltage (theta = 0).",
+        "Instantaneous power p(t) becomes negative at every instant of the cycle."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall S = VI* = VI(cos theta + j sin theta) when theta = theta_v - theta_i.",
+        "solution": "Positive Q = VI sin(theta_v - theta_i) > 0 requires theta_v > theta_i, meaning current lags voltage.",
+        "lesson_ids": [
+          "power-systems-lab-energy-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-1:loss-reduction-ratio",
+      "type": "single_choice",
+      "prompt": "When power factor on a fixed-active-power, fixed-voltage radial feeder is improved from 0.700 lagging to 0.980 lagging, upstream feeder I^2 R ohmic losses multiply by approximately:",
+      "options": [
+        "0.510 (a 49.0% reduction in ohmic feeder loss)",
+        "0.714 (linear scaling with current ratio only)",
+        "1.400 (losses increase due to capacitor charging)",
+        "1.960 (inverse-square increase)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Since I scales as P / (V * pf), I^2 * R scales as (pf_1 / pf_2)^2.",
+        "solution": "(0.700 / 0.980)^2 = (0.7143)^2 = 0.5102, cutting ohmic line loss by nearly half.",
+        "lesson_ids": [
+          "power-systems-lab-energy-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-2:pu-base-conversion",
+      "type": "numeric",
+      "prompt": "Synthetic transformer SynthXfmr-2A has leakage reactance X_old = 0.080 pu on its nameplate rating of 15.0 MVA, 13.8 kV. Convert this reactance to a common system base of S_b,new = 50.0 MVA and V_b,new = 13.2 kV. Enter the bare number in pu.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.2914600550964188,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply X_old by (S_b,new / S_b,old) * (V_b,old / V_b,new)^2.",
+        "solution": "X_new = 0.080 * (50.0/15.0) * (13.8/13.2)^2 = 0.2915 pu.",
+        "lesson_ids": [
+          "power-systems-lab-energy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Synthetic transformer SynthXfmr-2A-V1 has leakage reactance X_old = 0.065 pu on its nameplate rating of 20.0 MVA, 13.8 kV. Convert this reactance to a common system base of S_b,new = 100.0 MVA and V_b,new = 13.8 kV. Enter the bare number in pu.",
+            "solution_spec": {
+              "answer": 0.325,
+              "unit": "",
+              "tolerance": 0.004,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use Z_pu,new = Z_pu,old * (S_b,new / S_b,old) * (V_b,old / V_b,new)^2.",
+              "solution": "X_new = 0.065 * (100.0/20.0) * 1.0 = 0.3250 pu."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-2:xfmr-max-eff-load",
+      "type": "numeric",
+      "prompt": "Synthetic transformer SynthXfmr-2B (S_rated = 1000 kVA, no-load core loss P_core = 3.20 kW, full-load copper loss P_Cu,fl = 12.80 kW) feeds a load at pf = 0.900. Calculate the output active power P_out in kW at maximum efficiency. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 450.0,
+        "unit": "kW",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Maximum efficiency occurs when x_opt = sqrt(P_core / P_Cu,fl), then P_out = x_opt * S_rated * pf.",
+        "solution": "x_opt = sqrt(3.20 / 12.80) = 0.500, so P_out = 0.500 * 1000 * 0.900 = 450.0 kW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-2:xfmr-reg-eff-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic transformer SynthXfmr-2C (S_rated = 2000 kVA, R_pu = 0.015, X_pu = 0.065, P_core = 4.00 kW, P_Cu,fl = 20.00 kW) operates at rated apparent power (I_pu = 1.00) and lagging pf = 0.850. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "vr_pct",
+          "type": "numeric",
+          "prompt": "Approximate percent voltage regulation VR in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eff_pct",
+          "type": "numeric",
+          "prompt": "Transformer full-load efficiency eta in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "x_opt",
+          "type": "numeric",
+          "prompt": "Optimal per-unit loading fraction x_opt for peak efficiency.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "reg_sign",
+          "type": "single_choice",
+          "prompt": "When would transformer voltage regulation become negative (secondary voltage above no-load)?",
+          "options": [
+            "Under a sufficiently leading capacitive load where X_pu*sin(theta) < -R_pu*cos(theta).",
+            "Under a purely resistive unity-pf load.",
+            "Whenever core loss exceeds copper loss."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "vr_pct",
+            "type": "numeric",
+            "answer": 4.69908746967714,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eff_pct",
+            "type": "numeric",
+            "answer": 98.60788863109049,
+            "unit": "",
+            "tolerance": 0.15,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "x_opt",
+            "type": "numeric",
+            "answer": 0.4472135954999579,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "reg_sign",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use VR ~ I_pu*(R_pu*cos theta + X_pu*sin theta), eta = P_out/(P_out + P_core + P_Cu), and x_opt = sqrt(P_core/P_Cu,fl).",
+        "solution": "VR = (0.015*0.850 + 0.065*0.5268)*100 = 4.70%; P_out = 1700 kW gives eta = 98.61%; x_opt = sqrt(0.20) = 0.4472.",
+        "lesson_ids": [
+          "power-systems-lab-energy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-2:pu-xfmr-facts",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement regarding per-unit normalization and power-transformer loss modeling.",
+      "options": [
+        "Choosing voltage bases across an ideal transformer in exact proportion to its turns ratio eliminates the turns ratio from the per-unit circuit.",
+        "Per-unit base impedance Z_b = V_b,LL^2 / S_b,3ph gives the same value as V_b,phi^2 / S_b,1ph.",
+        "Transformer core loss scales quadratically with load current (x^2 * P_core) while winding copper loss stays constant.",
+        "Maximum transformer efficiency at fixed power factor occurs when constant core loss equals variable copper loss."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check turns-ratio elimination, Z_b consistency, and constant core vs x^2 copper loss.",
+        "solution": "Per-unit eliminates ideal turns ratios and Z_b is identical on 1-phase or 3-phase bases; core loss is nearly load-independent while copper loss scales as x^2.",
+        "lesson_ids": [
+          "power-systems-lab-energy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-2:zb-calculation",
+      "type": "single_choice",
+      "prompt": "What is the three-phase impedance base Z_b in a 13.8 kV voltage zone on a 100.0 MVA system apparent-power base?",
+      "options": [
+        "1.904 ohm",
+        "0.138 ohm",
+        "13.80 ohm",
+        "5.713 ohm"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate Z_b = V_b,LL^2 / S_b,3ph using kV^2 / MVA.",
+        "solution": "Z_b = 13.8^2 / 100.0 = 190.44 / 100.0 = 1.9044 ohm.",
+        "lesson_ids": [
+          "power-systems-lab-energy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-2:voltage-base-error",
+      "type": "single_choice",
+      "prompt": "Omitting the (V_old / V_new)^2 factor when converting a 13.8 kV transformer impedance onto a 13.2 kV system bus base introduces what relative error in Z_pu,new?",
+      "options": [
+        "It understates Z_pu,new by roughly 8.5% because (13.8/13.2)^2 = 1.093 is omitted.",
+        "Zero error, because per-unit impedances are invariant to bus voltage bases.",
+        "It overstates Z_pu,new by a factor of sqrt(3).",
+        "It flips the sign of reactive leakage impedance."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare 1.0 against (13.8 / 13.2)^2 = 1.093.",
+        "solution": "Omitting (13.8/13.2)^2 = 1.0930 understates Z_pu,new by 1 - 1/1.0930 = 8.51%.",
+        "lesson_ids": [
+          "power-systems-lab-energy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-3:feeder-voltage-drop-pct",
+      "type": "numeric",
+      "prompt": "Three-phase distribution feeder SynthLine-3A (V_LL = 12.47 kV, R = 1.80 ohm, X = 2.40 ohm per phase) delivers P = 3.20 MW and Q = 1.50 Mvar at the receiving end. Compute the approximate percent voltage drop in %. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.019257766353762,
+        "unit": "%",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply Delta V_pct = ((P*R + Q*X) / V_LL^2) * 100% with P in MW, Q in Mvar, V_LL in kV.",
+        "solution": "Delta V_pct = (3.20*1.80 + 1.50*2.40) / 12.47^2 * 100 = (9.36 / 155.50)*100 = 6.02%.",
+        "lesson_ids": [
+          "power-systems-lab-energy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Three-phase distribution feeder SynthLine-3A-V1 (V_LL = 13.80 kV, R = 1.20 ohm, X = 2.10 ohm per phase) delivers P = 4.00 MW and Q = 1.00 Mvar at the receiving end. Compute the approximate percent voltage drop in %. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 3.6231884057971007,
+              "unit": "%",
+              "tolerance": 0.15,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (4.00*1.20 + 1.00*2.10) / 13.80^2 * 100%.",
+              "solution": "Delta V_pct = (6.90 / 190.44) * 100 = 3.62%."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-3:surge-impedance-loading",
+      "type": "numeric",
+      "prompt": "Lossless three-phase transmission line SynthLine-3B operates at V_LL = 138.0 kV with distributed inductance L' = 1.05 mH/km and capacitance C' = 11.2 nF/km. Calculate its surge impedance loading (SIL) in MW. Enter the bare number in MW.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 62.19744354875046,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Z_c = sqrt(L'/C') in ohms, then SIL = V_LL^2 / Z_c in MW.",
+        "solution": "Z_c = sqrt((1.05 × 10⁻³) / (11.2 × 10⁻⁹)) = 306.19 ohm, giving SIL = 138.0^2 / 306.19 = 62.20 MW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-3:pi-abcd-table",
+      "type": "data_interpretation",
+      "prompt": "Medium-length 138.0 kV line SynthLine-3C has nominal-Pi series impedance Z = 8.0 + j40.0 ohm and total shunt admittance Y = j0.00050 S (surge impedance Z_c = 350.0 ohm), delivering P = 80.0 MW, Q = 20.0 Mvar. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "a_mag",
+          "type": "numeric",
+          "prompt": "Magnitude of nominal-Pi parameter |A| = |1 + ZY/2| (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_loss_kw",
+          "type": "numeric",
+          "prompt": "Approximate three-phase series I^2*R ohmic loss in kW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "sil_mw",
+          "type": "numeric",
+          "prompt": "Line surge impedance loading SIL in MW for Z_c = 350.0 ohm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ferranti_choice",
+          "type": "single_choice",
+          "prompt": "What happens to receiving-end voltage magnitude on an open-circuited medium/long line (I_R = 0) compared with V_S?",
+          "options": [
+            "|V_R| rises above |V_S| (Ferranti effect) because |A| < 1 under shunt capacitive charging.",
+            "|V_R| drops below |V_S| due to series inductive reactance.",
+            "|V_R| equals zero whenever I_R = 0."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "a_mag",
+            "type": "numeric",
+            "answer": 0.990002020199959,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_loss_kw",
+            "type": "numeric",
+            "answer": 2856.5427431211933,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "sil_mw",
+            "type": "numeric",
+            "answer": 54.41142857142857,
+            "unit": "",
+            "tolerance": 0.8,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ferranti_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute A = 1 + (8 + j40)(j0.0005)/2 = 0.990 + j0.002, P_loss = ((P^2+Q^2)/V_LL^2)*R*1000, and SIL = V_LL^2/Z_c.",
+        "solution": "|A| = 0.9900, P_loss = 2856.5 kW, SIL = 54.41 MW; open-circuit charging yields |V_R| = |V_S|/|A| > |V_S|.",
+        "lesson_ids": [
+          "power-systems-lab-energy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-3:feeder-model-checks",
+      "type": "multiple_select",
+      "prompt": "Select every physically accurate property of nominal-Pi lines and distribution feeders.",
+      "options": [
+        "A symmetric passive two-port nominal-Pi line satisfies AD - BC = 1 identically.",
+        "Because overhead feeders typically have X > R, reactive power Q often dominates voltage sag, so shunt capacitors relieve voltage drop.",
+        "Doubling nominal line-to-line voltage at fixed P, Q, and R reduces both percent voltage drop and ohmic line loss by a factor of 4.",
+        "Operating a transmission line above its surge impedance loading (SIL) makes it a net source of reactive power."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify reciprocity AD - BC = 1, Q*X dominance, 1/V^2 scaling, and reactive sign above SIL.",
+        "solution": "AD - BC = 1, Q*X drives sag, losses scale as 1/V^2, and loading ABOVE SIL causes net reactive absorption (I^2 omega L' > V^2 omega C').",
+        "lesson_ids": [
+          "power-systems-lab-energy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-3:abcd-determinant",
+      "type": "single_choice",
+      "prompt": "If a symmetric nominal-Pi transmission model has A = D = 0.980 + j0.005 and B = 10.0 + j50.0 ohm, what consistency identity must C satisfy?",
+      "options": [
+        "AD - BC = 1 (reciprocity of a passive bilateral two-port network)",
+        "A + D = B * C",
+        "AB - CD = 0",
+        "|A|^2 + |B|^2 = 1"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall the determinant of the two-port ABCD transmission matrix.",
+        "solution": "Every passive bilateral linear two-port network satisfies det([A B; C D]) = AD - BC = 1.",
+        "lesson_ids": [
+          "power-systems-lab-energy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-3:sil-reactive-balance",
+      "type": "single_choice",
+      "prompt": "Why does a lossless line loaded exactly at its surge impedance loading (SIL) exhibit flat voltage magnitude along its entire length?",
+      "options": [
+        "Distributed inductive reactive absorption (omega L' I^2) cancels distributed capacitive reactive generation (omega C' V^2) locally everywhere.",
+        "Series inductance and shunt capacitance both vanish when P = SIL.",
+        "Line current drops to zero at P = SIL.",
+        "Shunt reactors automatically switch in at P = SIL."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check V/I = sqrt(L'/C') implies (1/2) L' I^2 = (1/2) C' V^2.",
+        "solution": "When V/I = Z_c = sqrt(L'/C'), reactive series absorption equals shunt reactive generation per unit length.",
+        "lesson_ids": [
+          "power-systems-lab-energy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-4:dc-power-flow",
+      "type": "numeric",
+      "prompt": "In lossless two-bus link SynthLink-4A (S_base = 100.0 MVA, series reactance X = 0.200 pu), Bus 1 leads Bus 2 by delta_1 - delta_2 = 0.120 rad. Compute the DC linear power flow P_12 in MW. Enter the bare number in MW.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 60.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use P_12,pu = (delta_1 - delta_2) / X and multiply by S_base.",
+        "solution": "P_12 = (0.120 / 0.200) * 100.0 = 60.0 MW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "In lossless two-bus link SynthLink-4A-V1 (S_base = 100.0 MVA, series reactance X = 0.250 pu), Bus 1 leads Bus 2 by delta_1 - delta_2 = 0.175 rad. Compute the DC linear power flow P_12 in MW. Enter the bare number in MW.",
+            "solution_spec": {
+              "answer": 70.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate ((0.175) / 0.250) * 100.0.",
+              "solution": "P_12 = (0.175 / 0.250) * 100.0 = 70.0 MW."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-4:nr-angle-step",
+      "type": "numeric",
+      "prompt": "Lossless two-bus AC system SynthBus-4B has slack Bus 1 (|V_1| = 1.00 pu, delta_1 = 0) linked via X = 0.250 pu to PQ Bus 2 with scheduled load P_2^sch = -0.800 pu (Q_2^sch = 0). Starting from flat start (delta_2^(0) = 0, |V_2|^(0) = 1.00 pu), compute the first Newton-Raphson angle update delta_2^(1) in rad. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -0.2,
+        "unit": "rad",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At flat start, P_2 = 0 so Delta P_2 = -0.800 pu and J_11 = dP_2/d(delta_2) = 1/X = 4.00 pu/rad.",
+        "solution": "delta_2^(1) = Delta P_2 / (1/X) = -0.800 / 4.00 = -0.200 rad.",
+        "lesson_ids": [
+          "power-systems-lab-energy-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-4:ybus-thermal-table",
+      "type": "data_interpretation",
+      "prompt": "Lossless two-bus branch SynthBranch-4C (S_base = 100.0 MVA, series X = 0.250 pu, total Bus 2 shunt susceptance b_20 = +0.050 pu) carries delta_1 - delta_2 = 0.100 rad with reactive flow Q_12 = 15.0 Mvar and thermal rating 50.0 MVA. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "y22_imag",
+          "type": "numeric",
+          "prompt": "Imaginary part Im(Y_22) of bus admittance matrix diagonal in pu (signed).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_dc_mw",
+          "type": "numeric",
+          "prompt": "DC active power flow P_12 in MW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "s_mva",
+          "type": "numeric",
+          "prompt": "Apparent branch loading |S_12| = sqrt(P_12^2 + Q_12^2) in MVA.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dc_limit",
+          "type": "single_choice",
+          "prompt": "Which phenomenon is omitted by the linear DC power-flow model?",
+          "options": [
+            "Reactive power flows, voltage-magnitude drops, and I^2*R active losses.",
+            "Active power balance at PQ load buses.",
+            "Branch series inductive reactance X."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "y22_imag",
+            "type": "numeric",
+            "answer": -3.95,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_dc_mw",
+            "type": "numeric",
+            "answer": 40.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "s_mva",
+            "type": "numeric",
+            "answer": 42.720018726587654,
+            "unit": "",
+            "tolerance": 0.4,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dc_limit",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Y_22 = y_20 + y_12 = j0.050 + 1/(j0.250) = -j3.950 pu; P_dc = (0.100/0.250)*100; |S| = sqrt(40^2 + 15^2).",
+        "solution": "Im(Y_22) = -3.95 pu, P_dc = 40.0 MW, |S| = 42.72 MVA; DC power flow omits Q, |V| variations, and losses.",
+        "lesson_ids": [
+          "power-systems-lab-energy-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-4:power-flow-bus-types",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about bus classifications and Newton–Raphson power flow.",
+      "options": [
+        "A slack (swing) bus specifies |V| and delta = 0 to absorb unknown network losses and enforce global power conservation.",
+        "A PV bus specifies active power injection P and voltage magnitude |V| while solving for angle delta and reactive injection Q.",
+        "Off-diagonal elements of Y_bus equal the negative primitive admittance (-y_ij) of connected branches.",
+        "Newton–Raphson fails to converge only when bus angles are measured in radians instead of degrees."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Review slack, PV, Y_bus off-diagonal signs, and Jacobian singularity.",
+        "solution": "Slack fixes |V| and delta, PV fixes P and |V|, and Y_ij = -y_ij; NR diverges near voltage collapse (singular Jacobian), not from radian units.",
+        "lesson_ids": [
+          "power-systems-lab-energy-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-4:nr-jacobian-diagnostics",
+      "type": "structured",
+      "prompt": "Audit two power-flow diagnostic questions on a two-bus AC network.",
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "q_sign",
+          "type": "single_choice",
+          "prompt": "If PQ Bus 2 absorbs more inductive reactive power (Q_2^sch becomes more negative) at fixed P_2, how does |V_2| respond in the first NR update?",
+          "options": [
+            "|V_2| decreases because dQ_2/d|V_2| > 0 near nominal voltage.",
+            "|V_2| increases without bound.",
+            "|V_2| stays strictly unchanged because Q decouples from |V|."
+          ],
+          "points": 1
+        },
+        {
+          "id": "collapse",
+          "type": "single_choice",
+          "prompt": "What mathematical condition marks the static voltage-collapse nose point in AC power flow?",
+          "options": [
+            "The Newton–Raphson power-flow Jacobian matrix becomes singular (det(J) -> 0).",
+            "Series reactance X drops to zero.",
+            "Bus 1 slack angle equals zero."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "q_sign",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "collapse",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "q_sign",
+            "criterion": "Identifies positive dQ_2/d|V_2| sensitivity causing voltage sag under reactive absorption.",
+            "points": 1,
+            "evidence": [
+              "Q_2 = (|V_2|^2 - |V_1||V_2|cos delta)/X gives dQ_2/d|V_2| = +1/X > 0."
+            ]
+          },
+          {
+            "id": "collapse",
+            "criterion": "Identifies Jacobian singularity as the mathematical signature of static voltage collapse.",
+            "points": 1,
+            "evidence": [
+              "At maximum power transfer, multiple branches coalesce and det(J) vanishes."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check the sign of dQ_2/d|V_2| and the Jacobian behavior at maximum loadability.",
+        "solution": "Near nominal voltage dQ_2/d|V_2| > 0 so reactive load lowers |V_2|, and static voltage collapse corresponds to a singular NR Jacobian.",
+        "lesson_ids": [
+          "power-systems-lab-energy-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-4:thermal-mva-check",
+      "type": "single_choice",
+      "prompt": "A branch rated at 45.0 MVA carries P = 36.0 MW and Q = 27.0 Mvar. What is its apparent-power thermal loading percentage?",
+      "options": [
+        "100.0% (at its exact thermal apparent-power ceiling)",
+        "80.0% (checking active power only)",
+        "140.0% (adding P + Q linearly)",
+        "60.0% (checking reactive power only)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Thermal current depends on apparent power |S| = sqrt(P^2 + Q^2).",
+        "solution": "|S| = sqrt(36.0^2 + 27.0^2) = 45.0 MVA, which is 100.0% of the 45.0 MVA thermal limit.",
+        "lesson_ids": [
+          "power-systems-lab-energy-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-5:swing-acceleration",
+      "type": "numeric",
+      "prompt": "Synchronous generator SynthGen-5A (H = 4.00 s, f = 60.0 Hz, omega_s = 120*pi rad/s) delivers P_m = 0.800 pu before a bolted three-phase terminal fault drops electrical output P_e to 0 pu. Compute the initial rotor angular acceleration in rad/s^2. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 37.69911184307752,
+        "unit": "",
+        "tolerance": 0.4,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use alpha_0 = (omega_s / (2*H)) * (P_m - P_e,fault).",
+        "solution": "alpha_0 = (120*pi / 8.00) * 0.800 = 12*pi = 37.70 rad/s^2.",
+        "lesson_ids": [
+          "power-systems-lab-energy-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Synchronous generator SynthGen-5A-V1 (H = 5.00 s, f = 50.0 Hz, omega_s = 100*pi rad/s) delivers P_m = 0.750 pu before a bolted three-phase terminal fault drops electrical output P_e to 0 pu. Compute the initial rotor angular acceleration in rad/s^2. Enter the bare number.",
+            "solution_spec": {
+              "answer": 23.561944901923447,
+              "unit": "",
+              "tolerance": 0.4,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (100*pi / (2*5.00)) * 0.750.",
+              "solution": "alpha_0 = (100*pi / 10.00) * 0.750 = 7.5*pi = 23.56 rad/s^2."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-5:eac-critical-clearing",
+      "type": "numeric",
+      "prompt": "Generator SynthGen-5B operates at P_m = 0.800 pu against pre- and post-fault transfer limit P_max = 1.600 pu (delta_0 = pi/6 rad, delta_max = 5*pi/6 rad). For a bolted terminal fault (P_e,fault = 0), calculate the Equal-Area Criterion critical clearing angle delta_cr in radians. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.388618134871565,
+        "unit": "rad",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve cos(delta_cr) = (P_m*(delta_max - delta_0) + P_max*cos(delta_max)) / P_max.",
+        "solution": "cos(delta_cr) = 0.5*(2*pi/3) + cos(5*pi/6) = 1.0472 - 0.8660 = 0.1812, giving delta_cr = 1.3886 rad.",
+        "lesson_ids": [
+          "power-systems-lab-energy-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-5:synchronous-power-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic 6-pole, 60.0 Hz synchronous generator SynthGen-5C has internal EMF E_f = 1.20 pu, terminal voltage V = 1.00 pu, synchronous reactance X_s = 0.80 pu, and mechanical input P_m = 0.750 pu. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "n_sync_rpm",
+          "type": "numeric",
+          "prompt": "Synchronous mechanical speed n_s in rpm.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_max_pu",
+          "type": "numeric",
+          "prompt": "Steady-state maximum power transfer P_max in pu.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "delta0_deg",
+          "type": "numeric",
+          "prompt": "Steady-state rotor power angle delta_0 in degrees.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "eac_choice",
+          "type": "single_choice",
+          "prompt": "In the Equal-Area Criterion, what happens if fault clearing occurs at delta_cl > delta_cr?",
+          "options": [
+            "Accelerating area exceeds maximum decelerating area, so the rotor loses synchronism on the first swing.",
+            "The machine decelerates smoothly back to delta_0.",
+            "Reactive output instantly doubles P_max."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "n_sync_rpm",
+            "type": "numeric",
+            "answer": 1200.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_max_pu",
+            "type": "numeric",
+            "answer": 1.4999999999999998,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "delta0_deg",
+            "type": "numeric",
+            "answer": 30.00000000000001,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "eac_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "n_s = 120*f/p, P_max = E_f*V/X_s, and delta_0 = arcsin(P_m / P_max).",
+        "solution": "n_s = 1200 rpm, P_max = 1.50 pu, delta_0 = 30.00 deg; clearing beyond delta_cr leaves net positive kinetic energy past delta_max.",
+        "lesson_ids": [
+          "power-systems-lab-energy-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-5:stability-concepts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about synchronous machine inertia and transient stability.",
+      "options": [
+        "Inertia constant H measures stored rotor kinetic energy at synchronous speed in seconds of rated MVA.",
+        "Lowering aggregate system inertia H increases initial frequency acceleration (RoCoF) for a given power imbalance.",
+        "The classical swing equation holds if mechanical damping, AVR dynamics, and multi-machine modes are neglected over the first swing.",
+        "A synchronous generator remains statically stable at any rotor angle delta between 90 degrees and 180 degrees."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check H definition, RoCoF inverse-H scaling, classical swing assumptions, and dP/d(delta) > 0.",
+        "solution": "H is stored kinetic energy divided by S_rated, RoCoF scales as 1/(2H), and static stability requires dP_e/d(delta) > 0 (0 < delta < 90 deg).",
+        "lesson_ids": [
+          "power-systems-lab-energy-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-5:excitation-effect",
+      "type": "single_choice",
+      "prompt": "At fixed active power output P_e and terminal voltage V, increasing synchronous field excitation E_f raises the static pull-out limit P_max and causes the machine to:",
+      "options": [
+        "Supply more lagging reactive power (increase Q_e) at a smaller steady-state rotor angle delta.",
+        "Absorb more reactive power while doubling synchronous speed n_s.",
+        "Lose synchronism unless mechanical power drops to zero.",
+        "Operate in discontinuous conduction mode."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check P_e = (E_f V / X_s) sin delta and Q_e = (E_f V cos delta - V^2)/X_s.",
+        "solution": "Higher E_f raises P_max, reduces delta for fixed P_e, and increases E_f V cos delta, exporting lagging reactive power.",
+        "lesson_ids": [
+          "power-systems-lab-energy-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-5:pole-count-speed",
+      "type": "single_choice",
+      "prompt": "A synchronous hydro-generator runs at 300 rpm in a 50.0 Hz grid. How many magnetic poles does its rotor carry?",
+      "options": [
+        "20 poles",
+        "12 poles",
+        "4 poles",
+        "10 poles"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Invert n_s = 120 * f / p.",
+        "solution": "p = 120 * 50.0 / 300 = 20 poles.",
+        "lesson_ids": [
+          "power-systems-lab-energy-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-6:buck-inductor-ripple",
+      "type": "numeric",
+      "prompt": "Ideal synchronous buck converter SynthBuck-6A operates in CCM with V_in = 48.0 V, V_out = 12.0 V (D = 0.250), switching frequency f_s = 100.0 kHz, and inductance L = 45.0 uH. Calculate peak-to-peak inductor current ripple Delta i_L in amperes. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "A",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate Delta i_L = (V_in - V_out)*D / (f_s * L).",
+        "solution": "Delta i_L = (36.0 * 0.250) / (100000 * 0.000045) = 9.0 / 4.5 = 2.000 A.",
+        "lesson_ids": [
+          "power-systems-lab-energy-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Ideal synchronous buck converter SynthBuck-6A-V1 operates in CCM with V_in = 60.0 V, V_out = 15.0 V (D = 0.250), switching frequency f_s = 80.0 kHz, and inductance L = 75.0 uH. Calculate peak-to-peak inductor current ripple Delta i_L in amperes. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.8750000000000002,
+              "unit": "A",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "current": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate (60.0 - 15.0)*0.250 / (80000 * 0.000075).",
+              "solution": "Delta i_L = 11.25 / 6.00 = 1.875 A."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-6:boost-ccm-boundary",
+      "type": "numeric",
+      "prompt": "Ideal boost converter SynthBoost-6B steps V_in = 24.0 V up to V_out = 48.0 V (D = 0.500) at f_s = 50.0 kHz with resistive load R = 16.0 ohm. Calculate the critical boundary inductance L_crit in microhenries (uH). Enter the bare number in uH.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 20.0,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use L_crit,boost = D * (1 - D)^2 * R / (2 * f_s) and convert H to uH.",
+        "solution": "L_crit = 0.50 * 0.25 * 16.0 / (2 * 50000) = 20.0 uH.",
+        "lesson_ids": [
+          "power-systems-lab-energy-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-6:converter-sizing-table",
+      "type": "data_interpretation",
+      "prompt": "Ideal CCM buck converter SynthBuck-6C steps V_in = 36.0 V down to V_out = 9.00 V across R = 3.00 ohm at f_s = 100.0 kHz with L = 27.0 uH and zero-ESR C = 50.0 uF. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "duty",
+          "type": "numeric",
+          "prompt": "Steady-state duty ratio D (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "delta_v_mv",
+          "type": "numeric",
+          "prompt": "Ideal capacitive output voltage ripple Delta v_C in mV.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_in_avg",
+          "type": "numeric",
+          "prompt": "Average DC input current I_in in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dcm_choice",
+          "type": "single_choice",
+          "prompt": "What happens to ideal diode-rectified boost gain V_out/V_in if load resistance R rises high enough to enter DCM at fixed D?",
+          "options": [
+            "V_out/V_in rises above 1 / (1 - D) because inductor current falls to zero before period end.",
+            "V_out/V_in collapses to zero immediately.",
+            "V_out/V_in stays locked at 1 / (1 - D) independently of load."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "duty",
+            "type": "numeric",
+            "answer": 0.25,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "delta_v_mv",
+            "type": "numeric",
+            "answer": 62.500000000000014,
+            "unit": "",
+            "tolerance": 1.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_in_avg",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dcm_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "D = V_out/V_in, Delta i_L = 2.50 A, Delta v_C = Delta i_L/(8 f_s C), and I_in = D * I_out.",
+        "solution": "D = 0.250, Delta i_L = 2.50 A gives Delta v_C = 62.5 mV, I_in = 0.75 A; in DCM, gain exceeds CCM values.",
+        "lesson_ids": [
+          "power-systems-lab-energy-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-6:dcdc-conservation-laws",
+      "type": "multiple_select",
+      "prompt": "Select every valid statement about steady-state non-isolated DC–DC converters.",
+      "options": [
+        "Periodic steady state requires zero average inductor voltage <v_L> = 0 over one switching period.",
+        "Periodic steady state requires zero average capacitor current <i_C> = 0 over one switching period.",
+        "In a boost converter, output ripple Delta v_C = (I_out * D)/(f_s * C) because the diode is off during interval DT_s.",
+        "Ideal lossless buck converters draw continuous non-pulsating input current."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check volt-second balance, charge balance, boost diode off-interval, and buck input switch pulsation.",
+        "solution": "Both <v_L>=0 and <i_C>=0 hold in steady state and boost capacitor discharges during DT_s; buck INPUT current is pulsating (output current is continuous).",
+        "lesson_ids": [
+          "power-systems-lab-energy-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-6:boost-parasitic-ceiling",
+      "type": "single_choice",
+      "prompt": "Why does an ideal boost formula M(D) = 1/(1 - D) fail to deliver arbitrarily high step-up voltage as D approaches 1 in practical inductors?",
+      "options": [
+        "Average inductor current I_L = I_out/(1 - D) grows sharply, causing I_L^2 R_L winding losses to dominate and collapse conversion gain.",
+        "Inductor volt-second balance reverses sign above D = 0.50.",
+        "Output capacitor charge balance forbids D > 0.50.",
+        "Switching frequency drops to zero as D approaches 1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Relate inductor current I_L = I_in to I_out / (1 - D).",
+        "solution": "As D -> 1, I_L = I_out/(1 - D) surges, magnifying series R_L losses and capping achievable boost ratio.",
+        "lesson_ids": [
+          "power-systems-lab-energy-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-6:buck-boost-polarity",
+      "type": "single_choice",
+      "prompt": "In CCM, an inverting buck–boost converter operates with V_in = 24.0 V and duty ratio D = 0.600. What is its ideal output voltage magnitude |V_out|?",
+      "options": [
+        "36.0 V",
+        "14.4 V",
+        "60.0 V",
+        "16.0 V"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Apply |V_out| = V_in * D / (1 - D).",
+        "solution": "|V_out| = 24.0 * (0.600 / 0.400) = 36.0 V.",
+        "lesson_ids": [
+          "power-systems-lab-energy-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-7:spwm-dc-bus-min",
+      "type": "numeric",
+      "prompt": "Three-phase VSI SynthInv-7A must synthesize V_LL,rms = 480.0 V in the linear SPWM region at modulation index m_a = 0.900. Compute the required DC-link voltage V_dc in volts. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 870.929686322908,
+        "unit": "V",
+        "tolerance": 1.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Invert V_LL,rms = (sqrt(3)/(2*sqrt(2))) * m_a * V_dc.",
+        "solution": "V_dc = (2*sqrt(2)/sqrt(3)) * (480.0 / 0.900) = 870.93 V.",
+        "lesson_ids": [
+          "power-systems-lab-energy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Three-phase VSI SynthInv-7A-V1 must synthesize V_LL,rms = 400.0 V in the linear SPWM region at modulation index m_a = 0.950. Compute the required DC-link voltage V_dc in volts. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 687.5760681496641,
+              "unit": "V",
+              "tolerance": 1.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate (2*sqrt(2)/sqrt(3)) * (400.0 / 0.950).",
+              "solution": "V_dc = 1.6330 * 421.05 = 687.58 V."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-7:droop-frequency-shift",
+      "type": "numeric",
+      "prompt": "Grid-forming inverter SynthGFM-7B operates with no-load frequency f_0 = 60.00 Hz (P_0 = 0 kW) and static f-P droop slope m_p = 0.0050 Hz/kW. Calculate steady-state islanded frequency in Hz when active load equals P = 80.0 kW. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 59.6,
+        "unit": "Hz",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply f = f_0 - m_p * (P - P_0).",
+        "solution": "f = 60.00 - 0.0050 * 80.0 = 59.60 Hz.",
+        "lesson_ids": [
+          "power-systems-lab-energy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-7:dq0-droop-table",
+      "type": "data_interpretation",
+      "prompt": "Grid-forming inverter SynthInv-7C uses power-invariant dq0 scaling locked to v_d = 480.0 V, v_q = 0 V, delivering P = 96.0 kW and lagging Q = 36.0 kvar with f_0 = 60.00 Hz, P_0 = 0, and m_p = 0.0040 Hz/kW. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "id_amp",
+          "type": "numeric",
+          "prompt": "Direct-axis current i_d in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "iq_amp",
+          "type": "numeric",
+          "prompt": "Quadrature-axis current i_q in A (signed under P = v_d*i_d, Q = -v_d*i_q).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "freq_hz",
+          "type": "numeric",
+          "prompt": "Steady-state droop frequency f in Hz.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "gfm_choice",
+          "type": "single_choice",
+          "prompt": "Why can two grid-following (GFL) inverters alone not black-start an isolated islanded microgrid?",
+          "options": [
+            "GFL current sources require an external voltage and frequency reference for their PLL and do not form bus voltage autonomously.",
+            "GFL inverters cannot convert DC to AC.",
+            "GFL inverters always operate at unity modulation index."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "id_amp",
+            "type": "numeric",
+            "answer": 200.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "iq_amp",
+            "type": "numeric",
+            "answer": -75.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "freq_hz",
+            "type": "numeric",
+            "answer": 59.616,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "gfm_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute i_d = P/v_d, i_q = -Q/v_d, and f = f_0 - m_p P.",
+        "solution": "i_d = 200.0 A, i_q = -75.0 A, f = 59.616 Hz; GFL inverters need an existing voltage-forming bus.",
+        "lesson_ids": [
+          "power-systems-lab-energy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-7:inverter-dq0-checks",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about three-phase PWM inverters and dq0 droop control.",
+      "options": [
+        "Under PLL alignment v_q = 0 in power-invariant dq coordinates, active power P = v_d i_d decouples from reactive power Q = -v_d i_q.",
+        "Space-vector PWM (SVPWM) raises maximum linear line-to-line output voltage by 2/sqrt(3) over plain SPWM by adding zero-sequence common-mode voltage.",
+        "Two parallel GFM inverters sharing a common bus frequency partition active load inversely with their f-P droop slopes m_p.",
+        "Droop control requires high-bandwidth fiber communication between inverters to compute steady-state frequency."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check dq0 decoupling, SVPWM ceiling, inverse droop sharing, and local-measurement droop.",
+        "solution": "dq0 decouples P and Q, SVPWM gains 2/sqrt(3), and droop shares load inversely with m_p using only local frequency/power measurements.",
+        "lesson_ids": [
+          "power-systems-lab-energy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-7:gfl-vs-gfm-audit",
+      "type": "structured",
+      "prompt": "Evaluate two structural control distinctions for inverter-based microgrids.",
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "sharing",
+          "type": "single_choice",
+          "prompt": "If Unit 1 has m_p1 = 0.004 Hz/kW and Unit 2 has m_p2 = 0.008 Hz/kW (both f_0 = 60.0 Hz, P_0 = 0), how does steady-state load partition?",
+          "options": [
+            "Unit 1 carries twice the active power of Unit 2 (P_1 = 2 P_2).",
+            "Unit 2 carries twice the active power of Unit 1.",
+            "Both carry identical active power regardless of m_p."
+          ],
+          "points": 1
+        },
+        {
+          "id": "resistive_coupling",
+          "type": "single_choice",
+          "prompt": "Why can standard inductive f-P / V-Q droop misbehave on low-voltage microgrid cables with high R/X ratios?",
+          "options": [
+            "High R/X couples active power P strongly to voltage magnitude V and Q to phase angle delta.",
+            "Resistive cables eliminate all AC phase shifts.",
+            "DC-link voltage V_dc becomes negative."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sharing",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "resistive_coupling",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sharing",
+            "criterion": "Applies inverse droop slope load-sharing P_1/P_2 = m_p2/m_p1.",
+            "points": 1,
+            "evidence": [
+              "Equal f implies m_p1 P_1 = m_p2 P_2, so P_1 / P_2 = 0.008 / 0.004 = 2."
+            ]
+          },
+          {
+            "id": "resistive_coupling",
+            "criterion": "Identifies R/X cross-coupling limitation in conventional inductive droop laws.",
+            "points": 1,
+            "evidence": [
+              "When R dominates X, Delta V ~ PR/V^2 couples P directly to bus voltage."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Check equal steady-state frequency f across droop units and R/X coupling in Delta V.",
+        "solution": "Smaller droop slope m_p picks up proportionally larger load share, and high R/X couples P to voltage sag.",
+        "lesson_ids": [
+          "power-systems-lab-energy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-7:svpwm-ceiling",
+      "type": "single_choice",
+      "prompt": "What is the maximum fundamental line-to-line RMS voltage achievable in the linear SVPWM region from a 700.0 V DC link?",
+      "options": [
+        "495.0 V (V_dc / sqrt(2))",
+        "428.7 V (0.6124 * V_dc)",
+        "700.0 V (V_dc)",
+        "350.0 V (V_dc / 2)"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "In SVPWM, linear V_LL,rms,max = V_dc / sqrt(2).",
+        "solution": "700.0 / sqrt(2) = 494.97 V ~ 495.0 V.",
+        "lesson_ids": [
+          "power-systems-lab-energy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-8:pv-fill-factor",
+      "type": "numeric",
+      "prompt": "Synthetic PV module SynthPV-8A exhibits V_oc = 42.0 V, I_sc = 10.5 A, V_mpp = 34.4 V, and I_mpp = 9.80 A at STC. Compute its dimensionless fill factor FF. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7644444444444445,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use FF = (V_mpp * I_mpp) / (V_oc * I_sc).",
+        "solution": "FF = (34.4 * 9.80) / (42.0 * 10.5) = 337.12 / 441.0 = 0.7644.",
+        "lesson_ids": [
+          "power-systems-lab-energy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Synthetic PV module SynthPV-8A-V1 exhibits V_oc = 45.0 V, I_sc = 11.0 A, V_mpp = 37.0 V, and I_mpp = 10.2 A at STC. Compute its dimensionless fill factor FF. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.7624242424242423,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (37.0 * 10.2) / (45.0 * 11.0).",
+              "solution": "FF = 377.4 / 495.0 = 0.7624."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-8:battery-thevenin-eff",
+      "type": "numeric",
+      "prompt": "Electrochemical battery rack SynthBatt-8B is modeled with V_oc = 512.0 V and internal resistance R_int = 0.160 ohm. During constant discharge at I = 120.0 A, compute terminal discharge efficiency eta_dis = V_t / V_oc in %. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 96.25,
+        "unit": "%",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute V_t = V_oc - I * R_int, then divide by V_oc and multiply by 100%.",
+        "solution": "V_t = 512.0 - 120.0*0.160 = 492.8 V, giving eta_dis = (492.8/512.0)*100 = 96.25%.",
+        "lesson_ids": [
+          "power-systems-lab-energy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-8:pv-batt-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic PV module SynthPV-8C (V_oc,STC = 40.0 V, I_sc,STC = 10.0 A, FF = 0.780, beta_V = -0.140 V/K) operates at T_c = 50.0 C, while paired rack SynthBatt-8C (V_oc = 400.0 V, R_int = 0.100 ohm) discharges at I = 100.0 A. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "p_mpp_w",
+          "type": "numeric",
+          "prompt": "PV module STC peak power P_mpp,STC in W.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_oc_hot",
+          "type": "numeric",
+          "prompt": "PV open-circuit voltage V_oc at T_c = 50.0 C in V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_loss_kw",
+          "type": "numeric",
+          "prompt": "Battery internal I^2*R_int thermal loss in kW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "crate_choice",
+          "type": "single_choice",
+          "prompt": "If battery nameplate capacity is 200.0 Ah, what C-rate corresponds to I = 100.0 A?",
+          "options": [
+            "0.50 C (a 2-hour nominal discharge rate).",
+            "2.00 C (a 30-minute nominal discharge rate).",
+            "0.20 C (a 5-hour nominal discharge rate)."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_mpp_w",
+            "type": "numeric",
+            "answer": 312.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_oc_hot",
+            "type": "numeric",
+            "answer": 36.5,
+            "unit": "",
+            "tolerance": 0.1,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_loss_kw",
+            "type": "numeric",
+            "answer": 1.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "crate_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "P_mpp = FF * V_oc * I_sc, V_oc(T) = V_oc,STC + beta_V*(T_c - 25), P_loss = I^2 R_int, and C-rate = I / Q_nom.",
+        "solution": "P_mpp = 312.0 W, V_oc(50 C) = 36.5 V, P_loss = 1.00 kW, and 100/200 = 0.50 C.",
+        "lesson_ids": [
+          "power-systems-lab-energy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-8:pv-storage-principles",
+      "type": "multiple_select",
+      "prompt": "Select every accurate physical property of single-diode PV and Thévenin battery models.",
+      "options": [
+        "Elevated series resistance R_s lowers PV fill factor FF by rounding the knee of the I-V curve.",
+        "Increasing PV cell temperature at constant irradiance reduces open-circuit voltage V_oc and lowers peak power.",
+        "Battery internal joule heating I^2*R_int grows quadratically with C-rate, penalizing high-rate discharge efficiency.",
+        "Short-circuit current I_sc and open-circuit voltage V_oc represent the maximum power output operating points of a solar cell."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check R_s knee rounding, negative beta_V temperature coefficient, quadratic I^2*R_int loss, and P=0 at I_sc/V_oc.",
+        "solution": "R_s lowers FF, heating lowers V_oc, and battery loss grows as I^2; both I_sc (V=0) and V_oc (I=0) produce zero electrical power.",
+        "lesson_ids": [
+          "power-systems-lab-energy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-8:irradiance-scaling",
+      "type": "single_choice",
+      "prompt": "At constant cell temperature, plane-of-array irradiance drops from 1000 W/m^2 to 400 W/m^2. How does short-circuit current I_sc respond to first order?",
+      "options": [
+        "I_sc scales approximately linearly to 40.0% of its STC value.",
+        "I_sc drops to 16.0% because current scales with irradiance squared.",
+        "I_sc remains constant while V_oc drops to 40.0%.",
+        "I_sc increases due to reduced recombination."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Photogenerated current I_ph is directly proportional to incident photon flux.",
+        "solution": "I_sc scales nearly linearly with irradiance G / G_STC, so 400/1000 = 40.0%.",
+        "lesson_ids": [
+          "power-systems-lab-energy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-8:dod-cycle-tradeoff",
+      "type": "single_choice",
+      "prompt": "Limiting battery depth of discharge from 100% to 80% DoD_max immediately reduces usable energy per cycle by 20%, yet is widely adopted in stationary microgrids because:",
+      "options": [
+        "Restricting DoD lowers electrode mechanical strain and side reactions, substantially extending cycle life.",
+        "Restricting DoD raises open-circuit voltage V_oc above 1000 V.",
+        "Restricting DoD eliminates internal resistance R_int completely.",
+        "Restricting DoD converts AC directly without an inverter."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider why cycle-degradation models penalize deep cycling.",
+        "solution": "Bounding DoD trades 20% single-cycle capacity for markedly slower capacity fade and longer pack cycle life.",
+        "lesson_ids": [
+          "power-systems-lab-energy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-9:microgrid-autonomy-hours",
+      "type": "numeric",
+      "prompt": "Facility microgrid SynthMicro-9A has battery bank E_nom = 1600 kWh, DoD_max = 0.800, discharge efficiency eta_dis = 0.950, and inverter efficiency eta_inv = 0.940. Under a zero-PV night outage serving critical Tier-1 load P_crit = 42.0 kW, compute outage autonomy duration in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 27.215238095238096,
+        "unit": "h",
+        "tolerance": 0.25,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute E_usable = E_nom * DoD_max * eta_dis * eta_inv, then divide by P_crit.",
+        "solution": "E_usable = 1600*0.800*0.950*0.940 = 1143.04 kWh, giving t_aut = 1143.04 / 42.0 = 27.22 h.",
+        "lesson_ids": [
+          "power-systems-lab-energy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Facility microgrid SynthMicro-9A-V1 has battery bank E_nom = 2000 kWh, DoD_max = 0.850, discharge efficiency eta_dis = 0.960, and inverter efficiency eta_inv = 0.950. Under a zero-PV night outage serving critical Tier-1 load P_crit = 50.0 kW, compute outage autonomy duration in hours. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 31.007999999999996,
+              "unit": "h",
+              "tolerance": 0.25,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate (2000*0.850*0.960*0.950) / 50.0.",
+              "solution": "E_usable = 1550.40 kWh, giving t_aut = 31.01 h."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-9:nminus1-shed-kw",
+      "type": "numeric",
+      "prompt": "Microgrid SynthMicro-9B has three identical 60.0 kW dispatchable inverters serving Tier-1 (75.0 kW), Tier-2 (35.0 kW), and Tier-3 (40.0 kW) loads (150.0 kW total). After one inverter trips in an N-1 contingency, calculate the minimum load in kW that must be shed. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "kW",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Subtract N-1 remaining capacity (2 * 60.0 kW) from total connected load.",
+        "solution": "Remaining capacity is 120.0 kW against 150.0 kW demand, requiring 30.0 kW of Tier-3 load shedding.",
+        "lesson_ids": [
+          "power-systems-lab-energy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-9:dispatch-ledger-table",
+      "type": "data_interpretation",
+      "prompt": "Microgrid SynthMicro-9C has three 50.0 kW blocks serving Tier-1 (60.0 kW), Tier-2 (30.0 kW), and Tier-3 (35.0 kW) loads. Under N-1 outage of one block, remaining battery energy is E_nom = 1200 kWh with DoD_max = 0.800, eta_dis = 0.950, and eta_inv = 0.950. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "e_usable_kwh",
+          "type": "numeric",
+          "prompt": "Usable AC critical-load energy E_usable in kWh.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_nminus1_kw",
+          "type": "numeric",
+          "prompt": "Remaining dispatchable N-1 power capacity in kW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "shed_kw",
+          "type": "numeric",
+          "prompt": "Minimum non-critical load to shed in kW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "autonomy_choice",
+          "type": "single_choice",
+          "prompt": "Why does substituting nameplate E_nom directly into t_aut = E_nom / P_crit misrepresent outage resilience?",
+          "options": [
+            "It ignores DoD limits, electrochemical discharge loss, and inverter conversion loss, overstating autonomy by roughly 25-35%.",
+            "It understates autonomy because inverters generate net extra energy.",
+            "It has zero effect when power factor is unity."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "e_usable_kwh",
+            "type": "numeric",
+            "answer": 866.4,
+            "unit": "",
+            "tolerance": 3.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_nminus1_kw",
+            "type": "numeric",
+            "answer": 100.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "shed_kw",
+            "type": "numeric",
+            "answer": 25.0,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "autonomy_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute E_usable = 1200*0.80*0.95*0.95, P_avail,N-1 = 100 kW, and shed = 125 - 100 kW.",
+        "solution": "E_usable = 866.40 kWh, P_avail,N-1 = 100.0 kW, minimum shed = 25.0 kW; neglecting DoD and efficiencies inflates autonomy.",
+        "lesson_ids": [
+          "power-systems-lab-energy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-9:microgrid-ledger-rules",
+      "type": "multiple_select",
+      "prompt": "Select every valid practice in microgrid outage and contingency budgeting.",
+      "options": [
+        "N-1 adequacy requires Tier-1 critical loads to remain 100% served after losing the single largest dispatchable unit.",
+        "Load-shedding ledgers drop discretionary Tier-3 loads before deferrable Tier-2 loads to protect Tier-1.",
+        "Spinning reserve headroom absorbs rapid PV cloud-ramp steps before load shedding acts.",
+        "Nameplate battery kWh equals deliverable AC kWh during islanded discharge."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check N-1 criterion, load priority hierarchy, spinning reserve, and conversion losses.",
+        "solution": "N-1 protects Tier 1, load shedding drops Tier 3 first, and spinning reserve covers PV ramps; nameplate kWh must be derated by DoD and efficiencies.",
+        "lesson_ids": [
+          "power-systems-lab-energy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-9:firm-gen-bridge",
+      "type": "single_choice",
+      "prompt": "If an islanded microgrid has E_usable = 720.0 kWh, critical load P_crit = 50.0 kW, and a firm continuous generator supplying P_firm = 20.0 kW, how long can storage bridge the critical load?",
+      "options": [
+        "24.0 h",
+        "14.4 h",
+        "36.0 h",
+        "10.3 h"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Battery supplies only the net deficit P_crit - P_firm.",
+        "solution": "t_aut = 720.0 / (50.0 - 20.0) = 720.0 / 30.0 = 24.0 h.",
+        "lesson_ids": [
+          "power-systems-lab-energy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-9:inverter-kva-headroom",
+      "type": "single_choice",
+      "prompt": "A 100.0 kVA inverter supplies P = 80.0 kW to an islanded bus. What is the maximum reactive power |Q| it can simultaneously export without exceeding its apparent-power rating?",
+      "options": [
+        "60.0 kvar",
+        "20.0 kvar",
+        "100.0 kvar",
+        "80.0 kvar"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use Q_max = sqrt(S_rated^2 - P^2).",
+        "solution": "Q_max = sqrt(100^2 - 80^2) = 60.0 kvar.",
+        "lesson_ids": [
+          "power-systems-lab-energy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-10:three-phase-fault-mva",
+      "type": "numeric",
+      "prompt": "On system base S_base = 50.0 MVA, bus SynthFault-10A has positive-sequence Thevenin reactance X_1,th = 0.125 pu (neglecting resistance, pre-fault voltage 1.00 pu). Compute symmetrical three-phase short-circuit apparent power S_sc in MVA. Enter the bare number in MVA.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 400.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate S_sc = S_base / X_1,th.",
+        "solution": "S_sc = 50.0 / 0.125 = 400.0 MVA.",
+        "lesson_ids": [
+          "power-systems-lab-energy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "On system base S_base = 25.0 MVA, bus SynthFault-10A-V1 has positive-sequence Thevenin reactance X_1,th = 0.080 pu (neglecting resistance, pre-fault voltage 1.00 pu). Compute symmetrical three-phase short-circuit apparent power S_sc in MVA. Enter the bare number in MVA.",
+            "solution_spec": {
+              "answer": 312.5,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate S_sc = 25.0 / 0.080.",
+              "solution": "S_sc = 25.0 / 0.080 = 312.5 MVA."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-10:relay-cti-margin",
+      "type": "numeric",
+      "prompt": "For fault current I_f = 2400 A, inverse-time overcurrent relays follow t = TDS * (0.14 / (M^0.02 - 1)) where M = I_f / I_pickup. Downstream relay R1 (I_pickup = 300 A, TDS = 0.15) coordinates with upstream relay R2 (I_pickup = 400 A, TDS = 0.30). Compute the coordination time interval CTI = t_2 - t_1 in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.6566416935690255,
+        "unit": "s",
+        "tolerance": 0.015,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute M_1 = 8.0, t_1, and M_2 = 6.0, t_2, then subtract t_2 - t_1.",
+        "solution": "t_1 = 0.4945 s and t_2 = 1.1512 s, giving CTI = 0.6566 s.",
+        "lesson_ids": [
+          "power-systems-lab-energy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-10:fault-sequence-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic 13.8 kV bus SynthFault-10B (S_base = 50.0 MVA, pre-fault V = 1.00 pu) has sequence reactances X_1 = 0.200 pu, X_2 = 0.200 pu, and X_0 = 0.100 pu. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "i_base_a",
+          "type": "numeric",
+          "prompt": "Three-phase base current I_base in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_sc_3ph_a",
+          "type": "numeric",
+          "prompt": "Bolted three-phase fault current I_sc,3ph in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_slg_a",
+          "type": "numeric",
+          "prompt": "Bolted single-line-to-ground fault current I_SLG in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "cti_choice",
+          "type": "single_choice",
+          "prompt": "Why can inverter-only microgrids cause inverse-time overcurrent relays tuned for grid-connected faults to under-trip when islanded?",
+          "options": [
+            "Inverters limit fault current to roughly 1.1-1.5 pu, yielding small multiples M and long or unattained trip times.",
+            "Inverters produce 10x higher zero-sequence current than synchronous transformers.",
+            "Inverter buses reduce CTI to negative values automatically."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i_base_a",
+            "type": "numeric",
+            "answer": 2091.8488014116874,
+            "unit": "",
+            "tolerance": 5.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_sc_3ph_a",
+            "type": "numeric",
+            "answer": 10459.244007058438,
+            "unit": "",
+            "tolerance": 25.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_slg_a",
+            "type": "numeric",
+            "answer": 12551.092808470125,
+            "unit": "",
+            "tolerance": 25.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "cti_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "I_base = S_base/(sqrt(3)*V_base), I_3ph = (1/X_1)*I_base, and I_SLG = (3/(X_1+X_2+X_0))*I_base.",
+        "solution": "I_base = 2091.8 A, I_sc,3ph = 10459 A, I_SLG = 12551 A (exceeding 3-phase because X_0 < X_1); inverter fault ceilings starve M.",
+        "lesson_ids": [
+          "power-systems-lab-energy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-10:sequence-protection-facts",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about symmetrical components and overcurrent coordination.",
+      "options": [
+        "Zero-sequence current cannot flow into an ungrounded wye or ungrounded delta winding side.",
+        "A bolted SLG fault places positive-, negative-, and zero-sequence networks in series.",
+        "An upstream backup relay should remain slower than its downstream primary relay by at least the Coordination Time Interval (CTI) across the fault band.",
+        "Three-phase bolted faults always produce higher phase current than SLG faults regardless of X_0."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check zero-sequence return paths, SLG series connection, CTI selectivity, and X_0 < X_1 exception.",
+        "solution": "Zero-sequence needs a ground return, SLG connects 1-2-0 in series, and CTI preserves selectivity; SLG exceeds 3-phase whenever X_0 < X_1 (with X_1=X_2).",
+        "lesson_ids": [
+          "power-systems-lab-energy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-10:protection-audit-structured",
+      "type": "structured",
+      "prompt": "Evaluate two protection-engineering checks on fault thermal energy and selectivity.",
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "i2t_check",
+          "type": "single_choice",
+          "prompt": "If fault current doubles while clearing time stays unchanged, how does conductor thermal let-through energy I^2 t change?",
+          "options": [
+            "It increases by a factor of 4.",
+            "It doubles.",
+            "It stays constant."
+          ],
+          "points": 1
+        },
+        {
+          "id": "selectivity",
+          "type": "single_choice",
+          "prompt": "What occurs if downstream and upstream relays cross curves (CTI <= 0) at high fault current?",
+          "options": [
+            "Both breakers may trip simultaneously, blacking out healthy upstream feeders.",
+            "Fault current drops to zero automatically.",
+            "Zero-sequence current cancels positive sequence."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i2t_check",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "selectivity",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "i2t_check",
+            "criterion": "Applies quadratic I^2*t thermal let-through scaling.",
+            "points": 1,
+            "evidence": [
+              "Since heating scales as I^2 * t, doubling I quadruples I^2 * t."
+            ]
+          },
+          {
+            "id": "selectivity",
+            "criterion": "Identifies loss of selective coordination when CTI collapses.",
+            "points": 1,
+            "evidence": [
+              "Without positive CTI margin, upstream backup trips before or with downstream primary."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall I^2*t scaling and the purpose of positive CTI margin.",
+        "solution": "Thermal let-through scales as I^2*t (4x when I doubles), and CTI <= 0 causes miscoordination.",
+        "lesson_ids": [
+          "power-systems-lab-energy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-10:delta-wye-zero-seq",
+      "type": "single_choice",
+      "prompt": "Why does a solidly grounded wye-delta transformer isolate zero-sequence fault currents on its wye side from appearing as zero-sequence line currents on its delta side?",
+      "options": [
+        "Zero-sequence currents circulate internally inside the closed delta loop and cannot exit onto the three delta lines.",
+        "Delta windings have infinite positive-sequence impedance.",
+        "Wye neutrals force positive- and negative-sequence currents to zero.",
+        "Delta connections convert 60 Hz currents to DC."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace KCL at the delta line terminals when I_a0 = I_b0 = I_c0.",
+        "solution": "Co-phasal zero-sequence currents circulate inside the delta triangle without entering the external three-wire lines.",
+        "lesson_ids": [
+          "power-systems-lab-energy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-11:thd-true-pf",
+      "type": "numeric",
+      "prompt": "Nonlinear drive load SynthHarm-11A draws fundamental current I_1 = 100.0 A at displacement power factor DPF = 0.960, plus harmonics I_5 = 24.0 A and I_7 = 18.0 A from a pure sinusoidal voltage source. Compute the dimensionless true power factor PF_true. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.9195132338123052,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute THD_I = sqrt(I_5^2 + I_7^2)/I_1, then PF_true = DPF / sqrt(1 + THD_I^2).",
+        "solution": "THD_I = 30.0/100.0 = 0.300, giving PF_true = 0.960 / sqrt(1.090) = 0.9195.",
+        "lesson_ids": [
+          "power-systems-lab-energy-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Nonlinear drive load SynthHarm-11A-V1 draws fundamental current I_1 = 80.0 A at displacement power factor DPF = 0.950, plus harmonics I_5 = 20.0 A and I_7 = 15.0 A from a pure sinusoidal voltage source. Compute the dimensionless true power factor PF_true. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.9067559791332782,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute THD_I = 25.0/80.0 = 0.3125, then DPF / sqrt(1 + THD_I^2).",
+              "solution": "PF_true = 0.950 / sqrt(1 + 0.3125^2) = 0.9068."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-11:fault-loop-touch-v",
+      "type": "numeric",
+      "prompt": "On a 277.0 V line-to-neutral circuit SynthLoop-11B, bolted earth-fault loop impedance is Z_s = 0.554 ohm with protective-earth return resistance R_PE = 0.080 ohm. Compute the prospective enclosure touch voltage V_touch in volts during the fault. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 39.99999999999999,
+        "unit": "V",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute earth-fault current I_ef = V_LN / Z_s, then V_touch = I_ef * R_PE.",
+        "solution": "I_ef = 277.0 / 0.554 = 500.0 A, giving V_touch = 500.0 * 0.080 = 40.0 V.",
+        "lesson_ids": [
+          "power-systems-lab-energy-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-11:harmonics-ground-table",
+      "type": "data_interpretation",
+      "prompt": "Balanced 4-wire wye feeder SynthPQ-11C supplies identical single-phase nonlinear loads drawing I_1 = 100.0 A per phase, I_3 = 15.0 A, I_5 = 20.0 A, and I_7 = 12.0 A. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "thd_pct",
+          "type": "numeric",
+          "prompt": "Total current harmonic distortion THD_I in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_rms_a",
+          "type": "numeric",
+          "prompt": "Total phase RMS current I_rms in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "i_neutral_a",
+          "type": "numeric",
+          "prompt": "Fundamental-cancelled neutral RMS current I_N from third harmonic in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "harm_choice",
+          "type": "single_choice",
+          "prompt": "Why do shunt capacitor banks fail to raise PF_true when THD_I is high and DPF is already 0.99?",
+          "options": [
+            "Capacitors only shift fundamental displacement angle and cannot remove harmonic currents, and may amplify harmonic resonance.",
+            "Capacitors double fundamental active power P.",
+            "Capacitors increase triplen zero-sequence neutral return."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "thd_pct",
+            "type": "numeric",
+            "answer": 27.730849247724095,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_rms_a",
+            "type": "numeric",
+            "answer": 103.77379245262264,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "i_neutral_a",
+            "type": "numeric",
+            "answer": 45.0,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "harm_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "THD_I = sqrt(15^2+20^2+12^2)/100, I_rms = sqrt(I_1^2 + sum I_h^2), and triplen I_N = 3*I_3.",
+        "solution": "THD_I = 27.73%, I_rms = 103.77 A, and I_N = 45.0 A; shunt caps do not filter harmonics.",
+        "lesson_ids": [
+          "power-systems-lab-energy-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-11:pq-grounding-principles",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about harmonic distortion and fault-loop earthing.",
+      "options": [
+        "With pure sinusoidal voltage, harmonic currents carry zero net average active power P while increasing apparent power |S|.",
+        "Balanced third-harmonic currents (h = 3) are co-phasal across phases a, b, and c and add to 3*I_3 in the neutral conductor.",
+        "Lowering total fault-loop impedance Z_s increases prospective earth-fault current I_ef, accelerating overcurrent breaker clearing.",
+        "Zero-sequence fundamental current and 5th-harmonic current both add constructively in a balanced 4-wire neutral."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify orthogonal frequency power integral, 3*120=360 deg triplen alignment, and I_ef = V_LN / Z_s.",
+        "solution": "Harmonics add RMS without net P, triplen harmonics sum to 3*I_3 in neutral, and lower Z_s raises I_ef; 5th harmonics are negative-sequence and cancel in balanced neutral.",
+        "lesson_ids": [
+          "power-systems-lab-energy-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-11:harmonic-power-integral",
+      "type": "single_choice",
+      "prompt": "Over one fundamental 60 Hz cycle, a purely sinusoidal 277 V source feeds a load drawing 5th-harmonic current I_5 = 20.0 A (300 Hz). How much average active power does the 5th-harmonic current transfer?",
+      "options": [
+        "0 W (orthogonal sinusoids at distinct integer harmonics have zero average product)",
+        "5540 W",
+        "1108 W",
+        "2770 W"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Integrate sin(omega t) * sin(5 omega t + phi) over one period T.",
+        "solution": "By Fourier orthogonality, distinct harmonics transfer zero net active power when voltage is pure fundamental.",
+        "lesson_ids": [
+          "power-systems-lab-energy-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-11:zs-ceiling",
+      "type": "single_choice",
+      "prompt": "If an overcurrent protective device requires at least 400.0 A of earth-fault current to trip instantaneously on a 240.0 V line-to-neutral branch, what is the maximum allowable fault-loop impedance Z_s?",
+      "options": [
+        "0.600 ohm",
+        "1.667 ohm",
+        "0.060 ohm",
+        "9.600 ohm"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Use Z_s,max = V_LN / I_ef,min.",
+        "solution": "Z_s,max = 240.0 / 400.0 = 0.600 ohm.",
+        "lesson_ids": [
+          "power-systems-lab-energy-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-12:mg02-vdrop",
+      "type": "numeric",
+      "prompt": "Using record MG02 in labs/microgrid-dispatch-traces.csv (V_LL = 0.480 kV, P = 150.0 kW, Q = 90.0 kvar, R = 0.030 ohm, X = 0.050 ohm), compute linearized three-phase percent feeder voltage drop Delta V_pct in %. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.90625,
+        "unit": "%",
+        "tolerance": 0.12,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert kW and kvar to MW and Mvar (divide by 1000), then apply ((P*R + Q*X)/V_LL^2)*100%.",
+        "solution": "Delta V_pct = (0.150*0.030 + 0.090*0.050) / 0.480^2 * 100 = 0.00900 / 0.2304 * 100 = 3.906%.",
+        "lesson_ids": [
+          "power-systems-lab-energy-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-12:mg06-autonomy",
+      "type": "numeric",
+      "prompt": "Using record MG06 in labs/microgrid-dispatch-traces.csv (E_nom = 6400.0 kWh, DoD_max = 0.80, eta_dis = 0.96, P_dc = 2500.0 kW, P_ac,inv = 2400.0 kW, P_crit = 200.0 kW), compute outage critical-load autonomy t_aut in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 23.592959999999998,
+        "unit": "h",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute eta_inv = P_ac,inv / P_dc, then E_usable = E_nom * DoD_max * eta_dis * eta_inv, and divide by P_crit.",
+        "solution": "eta_inv = 0.960, E_usable = 6400*0.80*0.96*0.96 = 4718.59 kWh, giving t_aut = 4718.59 / 200.0 = 23.59 h.",
+        "lesson_ids": [
+          "power-systems-lab-energy-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-12:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile records MG01, MG03, and MG04 in labs/microgrid-dispatch-traces.csv. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "mg03_vdrop",
+          "type": "numeric",
+          "prompt": "Linearized feeder voltage drop Delta V_pct for MG03 in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mg04_eta_inv",
+          "type": "numeric",
+          "prompt": "Inverter conversion efficiency eta_inv for MG04 in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mg01_autonomy",
+          "type": "numeric",
+          "prompt": "Islanded critical-load autonomy t_aut for MG01 in hours.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mg04_diag",
+          "type": "single_choice",
+          "prompt": "What physical diagnostic explains why MG04 carries evidence_status = feeder-loss-mismatch?",
+          "options": [
+            "MG04 combines depressed inverter efficiency (85.0%) with excessive linearized feeder voltage sag (8.07%).",
+            "MG04 has an unrecorded reactive power channel.",
+            "MG04 operates with negative battery resistance."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mg03_vdrop",
+            "type": "numeric",
+            "answer": 2.450073964497041,
+            "unit": "",
+            "tolerance": 0.12,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mg04_eta_inv",
+            "type": "numeric",
+            "answer": 85.0,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mg01_autonomy",
+            "type": "numeric",
+            "answer": 23.347199999999997,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mg04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute MG03 Delta V_pct, MG04 P_ac/P_dc*100, and MG01 autonomy carefully from CSV columns.",
+        "solution": "MG03 Delta V = 2.45%, MG04 eta_inv = 85.0% (and Delta V = 8.07%), MG01 t_aut = 23.35 h.",
+        "lesson_ids": [
+          "power-systems-lab-energy-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-12:lab-bounds-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid methodological boundary for reconciling labs/microgrid-dispatch-traces.csv.",
+      "options": [
+        "Blank q_load_kvar in MG05 must remain unrecorded rather than being imputed as 0 kvar.",
+        "Correlated scenario rows across synthetic sites are distinct teaching cases, not independent statistical replicates.",
+        "Omitting inverter efficiency eta_inv from E_usable overstates islanded outage autonomy.",
+        "Passing linearized feeder checks on synthetic CSV traces certifies utility interconnection approval."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check blank-cell rule, non-replicate rows, loss accounting, and non-operational scope.",
+        "solution": "Preserve blanks in MG05, treat rows as non-independent scenarios, and include eta_inv in autonomy; synthetic checks carry no interconnection authority.",
+        "lesson_ids": [
+          "power-systems-lab-energy-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-12:mg05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In record MG05 of labs/microgrid-dispatch-traces.csv, q_load_kvar is blank (evidence_status = reactive-channel-unrecorded). What is the valid analytical treatment for MG05 feeder voltage drop?",
+      "options": [
+        "Mark MG05 feeder voltage drop and reactive-dependent loss as unrecorded/indeterminate rather than substituting q_load_kvar = 0.",
+        "Set q_load_kvar = 0 kvar to compute a minimum bound and report it as exact.",
+        "Copy q_load_kvar from MG03 because both operate at 4.16 kV.",
+        "Delete MG05 from the dataset before saving."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Blank CSV fields indicate missing telemetry, never zero reactive demand.",
+        "solution": "Substituting 0 for an unrecorded channel biases voltage drop low and hides missing data.",
+        "lesson_ids": [
+          "power-systems-lab-energy-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-12:mg03-ohmic-loss",
+      "type": "single_choice",
+      "prompt": "For record MG03 (V_LL = 4.16 kV, P = 800.0 kW, Q = 350.0 kvar, R = 0.320 ohm), what is the three-phase feeder ohmic loss P_loss?",
+      "options": [
+        "14.10 kW",
+        "4.44 kW",
+        "29.58 kW",
+        "0.80 kW"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate ((0.800^2 + 0.350^2) / 4.16^2) * 0.320 * 1000 kW.",
+        "solution": "P_loss = (0.7625 / 17.3056) * 0.320 * 1000 = 14.10 kW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-13:chp-euf-pct",
+      "type": "numeric",
+      "prompt": "Synthetic CHP cogeneration unit SynthCHP-13A consumes Q_fuel = 1200 kW thermal fuel input to produce W_e = 420.0 kW electrical power and Q_h = 540.0 kW useful recovered heat. Compute the first-law Energy Utilization Factor eta_EUF in %. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 80.0,
+        "unit": "%",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate ((W_e + Q_h) / Q_fuel) * 100%.",
+        "solution": "eta_EUF = (420.0 + 540.0) / 1200 * 100 = 80.0%.",
+        "lesson_ids": [
+          "power-systems-lab-energy-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Synthetic CHP cogeneration unit SynthCHP-13A-V1 consumes Q_fuel = 1500 kW thermal fuel input to produce W_e = 510.0 kW electrical power and Q_h = 660.0 kW useful recovered heat. Compute the first-law Energy Utilization Factor eta_EUF in %. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 78.0,
+              "unit": "%",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (510.0 + 660.0) / 1500 * 100%.",
+              "solution": "eta_EUF = 1170 / 1500 * 100 = 78.0%."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-13:chp-exergy-rate",
+      "type": "numeric",
+      "prompt": "For SynthCHP-13A delivering W_e = 420.0 kW electrical work and Q_h = 540.0 kW thermal energy at T_h = 400.0 K against ambient T_0 = 298.0 K, compute the total useful second-law exergy rate E_useful in kW. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 557.7,
+        "unit": "kW",
+        "tolerance": 1.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Use E_useful = W_e + Q_h * (1 - T_0 / T_h).",
+        "solution": "E_useful = 420.0 + 540.0*(1 - 298.0/400.0) = 420.0 + 137.70 = 557.70 kW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-13:chp-hvac-table",
+      "type": "data_interpretation",
+      "prompt": "Facility cogeneration plant SynthCHP-13B consumes Q_fuel = 1000 kW to deliver W_e = 350.0 kW and Q_h = 450.0 kW. Reference separate generation uses eta_e,ref = 0.350 and eta_h,ref = 0.900; recovered heat drives an absorption chiller (COP_abs = 0.800) displacing an electric chiller (COP_e = 4.00). Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "euf_pct",
+          "type": "numeric",
+          "prompt": "First-law Energy Utilization Factor eta_EUF in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "fesr_pct",
+          "type": "numeric",
+          "prompt": "Fuel Energy Savings Ratio FESR in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "elec_saved_kw",
+          "type": "numeric",
+          "prompt": "Electric chiller demand offset W_saved in kW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "second_law",
+          "type": "single_choice",
+          "prompt": "Why does second-law exergy efficiency remain much lower than first-law EUF in low-temperature heating CHP?",
+          "options": [
+            "Low-temperature heat carries Carnot availability factor (1 - T_0/T_h) << 1, whereas electrical work is 100% exergy.",
+            "The First Law forbids electrical work from exceeding recovered heat.",
+            "Fuel lower heating value equals zero in second-law balances."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "euf_pct",
+            "type": "numeric",
+            "answer": 80.0,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "fesr_pct",
+            "type": "numeric",
+            "answer": 33.333333333333336,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "elec_saved_kw",
+            "type": "numeric",
+            "answer": 90.0,
+            "unit": "",
+            "tolerance": 1.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "second_law",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "EUF = (350+450)/1000, FESR = 1 - 1000/(350/0.35 + 450/0.90), and W_saved = Q_h * (COP_abs / COP_e).",
+        "solution": "EUF = 80.0%, separate fuel = 1500 kW gives FESR = 33.33%, and W_saved = 90.0 kW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-13:chp-principles",
+      "type": "multiple_select",
+      "prompt": "Select every accurate thermodynamic statement about facility CHP and trigeneration coupling.",
+      "options": [
+        "First-law EUF adds electrical output W_e and recovered heat Q_h without weighting thermodynamic work potential.",
+        "Positive Fuel Energy Savings Ratio (FESR > 0) confirms primary fuel savings relative to stated reference grid and boiler efficiencies.",
+        "Routing recovered heat through an absorption chiller offsets electric vapor-compression load by Q_h * (COP_abs / COP_e).",
+        "Raising thermal delivery temperature T_h lowers the Carnot exergy factor (1 - T_0/T_h)."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check EUF vs exergy weighting, FESR > 0, absorption offset, and T_h dependence of 1 - T_0/T_h.",
+        "solution": "EUF treats work and heat equally, FESR > 0 shows fuel savings, and absorption offsets electric cooling; higher T_h RAISES 1 - T_0/T_h.",
+        "lesson_ids": [
+          "power-systems-lab-energy-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-13:power-to-heat-ratio",
+      "type": "single_choice",
+      "prompt": "A CHP unit produces W_e = 270.0 kW electrical output and Q_h = 360.0 kW useful thermal output. What is its power-to-heat ratio R_P/H?",
+      "options": [
+        "0.750",
+        "1.333",
+        "0.429",
+        "630.0"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide W_e by Q_h.",
+        "solution": "R_P/H = 270.0 / 360.0 = 0.750.",
+        "lesson_ids": [
+          "power-systems-lab-energy-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-13:thermal-dump-limit",
+      "type": "single_choice",
+      "prompt": "When does a high-EUF CHP unit fail to realize its rated primary fuel savings in real seasonal operation?",
+      "options": [
+        "When facility thermal demand falls below recovered Q_h, forcing waste heat to be rejected unused.",
+        "Whenever electrical power factor exceeds 0.90.",
+        "When ambient temperature T_0 drops below T_h.",
+        "Whenever W_e equals electrical load."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check the coincident thermal/electrical demand assumption.",
+        "solution": "Unutilized heat rejected to ambient drops effective useful Q_h toward zero, collapsing actual EUF and FESR.",
+        "lesson_ids": [
+          "power-systems-lab-energy-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide:rehearsal-vdrop",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_ALPHA in assignments/microgrid-budget-rehearsal.csv, compute linearized three-phase feeder voltage drop Delta V_pct in %. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.64686575443787,
+        "unit": "%",
+        "tolerance": 0.08,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Apply ((P_load/1000)*R + (Q_load/1000)*X) / V_LL^2 * 100%.",
+        "solution": "Delta V_pct = (0.400*0.45 + 0.150*0.70) / 4.16^2 * 100 = 1.647%.",
+        "lesson_ids": [
+          "power-systems-lab-energy-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "For rehearsal candidate R_BETA in assignments/microgrid-budget-rehearsal.csv, compute linearized three-phase feeder voltage drop Delta V_pct in %. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 4.593888683431953,
+              "unit": "%",
+              "tolerance": 0.12,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (0.650*0.60 + 0.450*0.90) / 4.16^2 * 100%.",
+              "solution": "Delta V_pct = (0.390 + 0.405) / 17.3056 * 100 = 4.594%."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide:rehearsal-autonomy",
+      "type": "numeric",
+      "prompt": "For rehearsal candidate R_ALPHA in assignments/microgrid-budget-rehearsal.csv, compute N-1 islanded critical-load outage autonomy t_aut in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 29.257142857142856,
+        "unit": "h",
+        "tolerance": 0.25,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use t_aut = (batt_nom_kwh * dod_max * eta_dis * (p_ac_inv / p_dc)) / p_crit.",
+        "solution": "eta_inv = 400/420 = 0.9524, so t_aut = 1600*0.80*0.96*0.9524 / 40.0 = 29.26 h.",
+        "lesson_ids": [
+          "power-systems-lab-energy-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile remaining metrics for R_ALPHA and R_BETA in assignments/microgrid-budget-rehearsal.csv against the rehearsal thresholds (Delta V <= 2.50%, eta_inv >= 94.0%, t_aut >= 24.0 h, rho_brk <= 0.75, eta_EUF >= 0.75). Enter numeric responses as bare numbers in the requested units.",
+      "points": 5,
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "ra_rho",
+          "type": "numeric",
+          "prompt": "Breaker fault-interrupting ratio rho_brk = I_sc / I_brk for R_ALPHA (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rb_eta",
+          "type": "numeric",
+          "prompt": "Inverter conversion efficiency eta_inv for R_BETA in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rb_aut",
+          "type": "numeric",
+          "prompt": "Islanded autonomy t_aut for R_BETA in hours.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rb_euf",
+          "type": "numeric",
+          "prompt": "CHP Energy Utilization Factor eta_EUF for R_BETA (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Which rehearsal candidate passes all five rehearsal thresholds?",
+          "options": [
+            "Only R_ALPHA passes all five; R_BETA fails every threshold.",
+            "Both R_ALPHA and R_BETA pass all five thresholds.",
+            "Only R_BETA passes all five thresholds."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "ra_rho",
+            "type": "numeric",
+            "answer": 0.5782755100056348,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rb_eta",
+            "type": "numeric",
+            "answer": 90.27777777777779,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rb_aut",
+            "type": "numeric",
+            "answer": 14.496969696969698,
+            "unit": "",
+            "tolerance": 0.25,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rb_euf",
+            "type": "numeric",
+            "answer": 0.6571428571428571,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute I_sc = S_base / (sqrt(3)*V_LL*X_th), rho_brk = I_sc/I_brk, eta_inv, t_aut, and EUF.",
+        "solution": "R_ALPHA rho_brk = 0.5783 and passes all 5; R_BETA has eta_inv = 90.28%, t_aut = 14.50 h, EUF = 0.6571, failing all 5.",
+        "lesson_ids": [
+          "power-systems-lab-energy-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying assumption embedded in the five project-guide sizing equations.",
+      "options": [
+        "Linearized Delta V drops the transverse voltage component Delta V_perp.",
+        "Inverter stage efficiency eta_inv is treated as a single constant ratio independent of load fraction.",
+        "Three-phase short-circuit current I_sc = S_base / (sqrt(3)*V_LL*X_th) neglects subtransient decay and inverter fault ceilings.",
+        "Passing the five algebraic thresholds certifies PE-stamped utility interconnection approval."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check linearization, constant efficiency, Thévenin fault idealization, and R4 boundaries.",
+        "solution": "Linearization, constant efficiency, and ideal Thévenin fault sources are algebraic simplifications; project checks confer no licensing or utility approval.",
+        "lesson_ids": [
+          "power-systems-lab-energy-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide:rehearsal-alpha-euf",
+      "type": "single_choice",
+      "prompt": "What is the CHP Energy Utilization Factor eta_EUF for rehearsal candidate R_ALPHA?",
+      "options": [
+        "0.800",
+        "0.657",
+        "0.356",
+        "0.952"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compute (w_e_kw + q_h_kw) / q_fuel_kw for R_ALPHA.",
+        "solution": "(240.0 + 300.0) / 675.0 = 540.0 / 675.0 = 0.800.",
+        "lesson_ids": [
+          "power-systems-lab-energy-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-project-guide:rehearsal-scope-boundary",
+      "type": "single_choice",
+      "prompt": "If candidate P_A satisfies every inequality in assessment-specs/microgrid-budget-candidates.csv, what can a careful engineer conclude?",
+      "options": [
+        "P_A satisfies the synthetic five-equation algebraic screening model; field viability, NEC/IEEE compliance, and interconnection still require non-synthetic review.",
+        "P_A is automatically cleared for energized grid synchronization.",
+        "P_A requires no protective relay coordination study.",
+        "P_A guarantees positive commercial tariff arbitrage."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish algebraic model screening from physical commissioning and licensing.",
+        "solution": "Synthetic model satisfaction is necessary homework only; it establishes no compliance, commissioning, or commercial claim.",
+        "lesson_ids": [
+          "power-systems-lab-energy-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-14:voltage-upgrade-loss-ratio",
+      "type": "numeric",
+      "prompt": "Upgrading synthetic campus feeder SynthSite-14A from V_1 = 4.16 kV to V_2 = 12.47 kV at fixed P, Q, and conductor resistance R scales three-phase I^2*R ohmic line losses by what dimensionless factor P_loss,2 / P_loss,1? Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.11128938803569625,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Ohmic loss scales as 1 / V_LL^2, so the ratio is (V_1 / V_2)^2.",
+        "solution": "(4.16 / 12.47)^2 = 0.11129.",
+        "lesson_ids": [
+          "power-systems-lab-energy-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Upgrading synthetic campus feeder SynthSite-14A-V1 from V_1 = 4.16 kV to V_2 = 13.80 kV at fixed P, Q, and conductor resistance R scales three-phase I^2*R ohmic line losses by what dimensionless factor P_loss,2 / P_loss,1? Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.09087166561646715,
+              "unit": "",
+              "tolerance": 0.004,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (4.16 / 13.80)^2.",
+              "solution": "(4.16 / 13.80)^2 = 0.09087."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-14:annual-loss-mwh",
+      "type": "numeric",
+      "prompt": "Feeder SynthSite-14B experiences peak ohmic power loss P_loss,peak = 45.0 kW and loss load factor LLF = 0.400 over an 8760-hour year. Calculate total annual ohmic energy lost in MWh. Enter the bare number in MWh.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 157.68,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply P_loss,peak * LLF * 8760 and divide by 1000 to convert kWh to MWh.",
+        "solution": "45.0 * 0.400 * 8760 / 1000 = 157.68 MWh.",
+        "lesson_ids": [
+          "power-systems-lab-energy-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-14:sizing-tradeoff-table",
+      "type": "data_interpretation",
+      "prompt": "Synthetic campus feeder SynthSite-14C serves P = 1.80 MW, Q = 0.80 Mvar over R = 0.600 ohm per phase, comparing 4.16 kV vs 12.47 kV operation, and requires 24.0 h battery autonomy at P_crit = 80.0 kW (DoD_max = 0.80, eta_dis = 0.95, eta_inv = 0.95). Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "i_line_low",
+          "type": "numeric",
+          "prompt": "Line current magnitude at 4.16 kV in A.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_loss_high_kw",
+          "type": "numeric",
+          "prompt": "Three-phase ohmic line loss at 12.47 kV in kW.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "batt_kwh_req",
+          "type": "numeric",
+          "prompt": "Required nameplate battery bank energy E_nom in kWh.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "coupling_choice",
+          "type": "single_choice",
+          "prompt": "Why does increasing battery E/P ratio (hours of storage at fixed inverter power) improve electrochemical discharge efficiency eta_dis?",
+          "options": [
+            "Lower C-rate discharge reduces current I and quadratic I^2*R_int internal heating losses.",
+            "Higher E/P eliminates inverter switching altogether.",
+            "Lower C-rate doubles open-circuit voltage V_oc."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "i_line_low",
+            "type": "numeric",
+            "answer": 273.37695687871764,
+            "unit": "",
+            "tolerance": 1.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_loss_high_kw",
+            "type": "numeric",
+            "answer": 14.970974444520897,
+            "unit": "",
+            "tolerance": 0.4,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "batt_kwh_req",
+            "type": "numeric",
+            "answer": 2659.279778393352,
+            "unit": "",
+            "tolerance": 10.0,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "coupling_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "I_L = |S|/(sqrt(3)*V_LL), P_loss = ((P^2+Q^2)/V_LL^2)*R*1000, and E_nom = P_crit*t/(DoD*eta_dis*eta_inv).",
+        "solution": "I_L(4.16 kV) = 273.4 A, P_loss(12.47 kV) = 14.97 kW, E_nom = 2659.3 kWh.",
+        "lesson_ids": [
+          "power-systems-lab-energy-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-14:coupled-tradeoff-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate coupled trade-off across facility power architectures.",
+      "options": [
+        "Loss load factor LLF = <I^2>/I_peak^2 generally satisfies LF^2 <= LLF <= LF.",
+        "Raising PV DC-to-AC ratio above 1.00 boosts off-peak inverter utilization while introducing noon clipping unless DC-coupled storage absorbs excess.",
+        "Stepping backbone voltage up from 4.16 kV to 12.47 kV shrinks both percent voltage drop and ohmic loss by ~9x at fixed R.",
+        "Doubling feeder voltage automatically eliminates the need for overcurrent breaker coordination."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check LLF bounds, DC/AC clipping vs DC coupling, 1/V^2 scaling, and protection independence.",
+        "solution": "LF^2 <= LLF <= LF, DC/AC > 1 clips without DC storage, and voltage upgrade cuts loss by (V_1/V_2)^2; fault protection remains mandatory at every voltage.",
+        "lesson_ids": [
+          "power-systems-lab-energy-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-14:dc-ac-coupling-audit",
+      "type": "structured",
+      "prompt": "Evaluate two architectural trade-offs for PV-storage inverters and feeder sizing.",
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "dc_coupling",
+          "type": "single_choice",
+          "prompt": "How does DC-coupling battery charging ahead of a 100 kW AC inverter change energy capture when a 135 kW PV array peaks at solar noon?",
+          "options": [
+            "Excess DC power above inverter rating can charge the battery directly instead of being clipped.",
+            "DC-coupling forces the inverter to run at 50 Hz.",
+            "DC-coupling doubles AC feeder voltage drop."
+          ],
+          "points": 1
+        },
+        {
+          "id": "llf_ineq",
+          "type": "single_choice",
+          "prompt": "Why is loss load factor LLF never strictly greater than linear load factor LF for nonnegative fluctuating current I(t) <= I_peak?",
+          "options": [
+            "Because 0 <= I(t)/I_peak <= 1 implies (I(t)/I_peak)^2 <= I(t)/I_peak pointwise in time.",
+            "Because conductor resistance decreases with squared current.",
+            "Because reactive power equals zero during off-peak hours."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dc_coupling",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "llf_ineq",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "dc_coupling",
+            "criterion": "Identifies DC-coupled battery capture of over-paneled PV clipping power.",
+            "points": 1,
+            "evidence": [
+              "DC-coupled converters divert excess PV DC power straight to storage before the AC inverter stage."
+            ]
+          },
+          {
+            "id": "llf_ineq",
+            "criterion": "Proves LLF <= LF from (I/I_peak)^2 <= I/I_peak on [0, 1].",
+            "points": 1,
+            "evidence": [
+              "Squaring a fraction in [0, 1] cannot enlarge it, so < (I/I_peak)^2 > <= < I/I_peak >."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare DC-bus power routing before AC inversion and pointwise bounds on (I/I_peak)^2.",
+        "solution": "DC-coupling captures clipped PV power, and LLF <= LF follows directly from u^2 <= u for u in [0, 1].",
+        "lesson_ids": [
+          "power-systems-lab-energy-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-14:ep-decoupling",
+      "type": "single_choice",
+      "prompt": "A microgrid requires 120.0 kW peak backup power and 2400 kWh of usable AC energy. What nominal storage duration (E_usable / P_peak) does this represent?",
+      "options": [
+        "20.0 h",
+        "2.0 h",
+        "0.05 h",
+        "12.0 h"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Divide usable energy (kWh) by peak power (kW).",
+        "solution": "2400 kWh / 120.0 kW = 20.0 h storage duration.",
+        "lesson_ids": [
+          "power-systems-lab-energy-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-15:identifiability-dpf-vs-thd",
+      "type": "numeric",
+      "prompt": "Load A has DPF = 0.850 with zero harmonic distortion (THD_I = 0), while nonlinear Load B has DPF = 0.980. Calculate the current total harmonic distortion THD_I (as a dimensionless decimal ratio, not %) that gives Load B the identical true power factor PF_true = 0.850. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.5738234540356327,
+        "unit": "",
+        "tolerance": 0.008,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Invert PF_true = DPF / sqrt(1 + THD_I^2) to solve THD_I = sqrt((DPF / PF_true)^2 - 1).",
+        "solution": "THD_I = sqrt((0.980 / 0.850)^2 - 1) = sqrt(1.3292 - 1) = 0.5738.",
+        "lesson_ids": [
+          "power-systems-lab-energy-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "v1",
+            "prompt": "Load A-V1 has DPF = 0.800 with zero harmonic distortion (THD_I = 0), while nonlinear Load B-V1 has DPF = 0.960. Calculate the current total harmonic distortion THD_I (as a dimensionless decimal ratio, not %) that gives Load B-V1 the identical true power factor PF_true = 0.800. Enter the bare number.",
+            "solution_spec": {
+              "answer": 0.6633249580710799,
+              "unit": "",
+              "tolerance": 0.008,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate sqrt((0.960 / 0.800)^2 - 1).",
+              "solution": "THD_I = sqrt(1.4400 - 1) = 0.6633."
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-15:feeder-rx-degeneracy",
+      "type": "numeric",
+      "prompt": "Two 12.47 kV feeders deliver P = 1.00 MW and Q = 0.50 Mvar with identical linearized voltage drop (PR + QX = 0.80 MW*ohm): Feeder 1 has R_1 = 0.400 ohm, X_1 = 0.800 ohm, while Feeder 2 has R_2 = 0.600 ohm, X_2 = 0.400 ohm. Compute the dimensionless ratio of ohmic losses P_loss,2 / P_loss,1. Enter the bare number.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.4999999999999998,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At identical P, Q, and V_LL, ohmic loss P_loss = ((P^2+Q^2)/V_LL^2)*R scales strictly with R.",
+        "solution": "P_loss,2 / P_loss,1 = R_2 / R_1 = 0.600 / 0.400 = 1.50.",
+        "lesson_ids": [
+          "power-systems-lab-energy-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-15:model-identifiability",
+      "type": "data_interpretation",
+      "prompt": "Compare degenerate 12.47 kV feeders Feeder 1 (R = 0.400 ohm, X = 0.800 ohm) and Feeder 2 (R = 0.600 ohm, X = 0.400 ohm) both serving P = 1.00 MW and Q = 0.50 Mvar. Enter numeric responses as bare numbers in the requested units.",
+      "points": 4,
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "dv1_pct",
+          "type": "numeric",
+          "prompt": "Linearized voltage drop Delta V_pct for Feeder 1 in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dv2_pct",
+          "type": "numeric",
+          "prompt": "Linearized voltage drop Delta V_pct for Feeder 2 in %.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "loss_ratio",
+          "type": "numeric",
+          "prompt": "Ohmic loss ratio P_loss,2 / P_loss,1 (dimensionless).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "ident",
+          "type": "single_choice",
+          "prompt": "Which perturbation breaks the R-X voltage-drop degeneracy between Feeder 1 and Feeder 2?",
+          "options": [
+            "Varying reactive power Q while holding P fixed measures slope d(Delta V)/dQ ~ X/V_LL, isolating X from R.",
+            "Reading voltage drop a second time at the exact same P and Q.",
+            "Multiplying both P and Q by 1.000."
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dv1_pct",
+            "type": "numeric",
+            "answer": 0.5144664757567319,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dv2_pct",
+            "type": "numeric",
+            "answer": 0.5144664757567319,
+            "unit": "",
+            "tolerance": 0.03,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "loss_ratio",
+            "type": "numeric",
+            "answer": 1.4999999999999998,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "ident",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Delta V_pct for both feeders, take R_2/R_1, and check how d(Delta V)/dQ isolates X.",
+        "solution": "Both feeders give Delta V = 0.514%, yet Feeder 2 has 1.50x higher ohmic loss; perturbing Q isolates X directly.",
+        "lesson_ids": [
+          "power-systems-lab-energy-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-15:discrimination-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid principle of power-system model identifiability and scope boundaries.",
+      "options": [
+        "A single scalar measurement of true power factor PF_true cannot separate fundamental displacement (DPF) from harmonic distortion (THD_I).",
+        "Perturbing reactive injection Q at fixed active load P separates feeder reactance X from series resistance R.",
+        "Replacing synchronous voltage-behind-reactance fault models with current-limited inverter models prevents overstating islanded fault currents.",
+        "Breaking algebraic parameter degeneracy in a synthetic model establishes PE licensing and utility interconnection approval."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Verify DPF/THD degeneracy, Q-perturbation, inverter fault ceiling, and R4 non-licensing boundaries.",
+        "solution": "Harmonic spectrum separates DPF from THD_I, Q-steps isolate X, and inverter ceilings prevent fault overestimation; synthetic identifiability grants no licensing or interconnection approval.",
+        "lesson_ids": [
+          "power-systems-lab-energy-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-15:capacitor-harmonics-trap",
+      "type": "single_choice",
+      "prompt": "Why can installing shunt power-factor capacitors worsen a facility bus whose low PF_true = 0.850 is actually driven by high THD_I rather than lagging displacement?",
+      "options": [
+        "Shunt capacitors cannot cancel harmonic currents and can form a parallel LC resonance with upstream source inductance at harmonic frequencies.",
+        "Shunt capacitors convert fundamental active power into third-harmonic current.",
+        "Shunt capacitors always increase series feeder resistance R.",
+        "Shunt capacitors force battery DoD to 100%."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider how shunt C interacts with upstream transformer/feeder inductance L_sys at harmonic h * f_1.",
+        "solution": "When low PF_true is caused by THD_I, shunt capacitors do not remove harmonics and risk parallel LC harmonic resonance.",
+        "lesson_ids": [
+          "power-systems-lab-energy-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-15:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which boundary must always remain explicit when reporting synthetic microgrid adequacy, fault-margin, and CHP energy-budget results?",
+      "options": [
+        "Synthetic algebraic models establish no electrical licensing/PE stamp, utility interconnection approval, NEC/IEEE compliance, energized switching SOP, or commercial tariff advice.",
+        "Synthetic equations become legally binding once Delta V_pct falls below 3.00%.",
+        "Three-phase balanced models automatically verify unbalanced arc-flash PPE boundaries.",
+        "Passing five synthetic inequalities eliminates the need for qualified engineering review."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall R4 and the non-operational scope exclusions.",
+        "solution": "All models in this package are synthetic and unreviewed, establishing zero licensing, interconnection, operational, or commercial claims.",
+        "lesson_ids": [
+          "power-systems-lab-energy-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

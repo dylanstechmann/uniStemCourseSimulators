@@ -1,0 +1,1624 @@
+{
+  "schema_version": "1.0",
+  "id": "biophysics",
+  "title": "Biophysics",
+  "description": "Quantitative physical biology connecting statistical thermodynamics, diffusion, polymer elasticity, ionic electrostatics, membrane mechanics, ion-channel transport, molecular motors, reaction-diffusion gradients, optical/single-molecule spectroscopy, and nonequilibrium bounds across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Biophysics",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-13 (0.1.0): Initial AI-assisted original Biophysics course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, 1 synthetic CSV single-molecule virtual lab, 1 optional integrative assay project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "physics-mechanics",
+      "physics-em",
+      "calculus-2",
+      "differential-equations"
+    ],
+    "recommended_course_ids": [
+      "biochemistry",
+      "cell-biology",
+      "general-chemistry-2"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Classical mechanics, work, energy, and introductory electricity and magnetism",
+      "Integral calculus, ordinary differential equations, and basic thermodynamics",
+      "Introductory cellular and biochemical macromolecular structure"
+    ],
+    "statement": "Physics: Mechanics, Physics: Electricity & Magnetism, Calculus II, and Differential Equations are required prerequisites; Biochemistry, Cell Biology, and General Chemistry II are recommended. These planned relationships establish no university equivalency."
+  },
+  "outcomes": [
+    {
+      "id": "biophysics-outcome-1",
+      "description": "Quantify thermal equilibrium, macromolecular folding stability, diffusive transport, and entropic polymer elasticity using Boltzmann weighting, Stokes-Einstein scaling, and worm-like-chain models.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "biophysics-outcome-2",
+      "description": "Evaluate ionic screening, charged-surface potentials, membrane curvature elasticity, and transmembrane electrochemical transport under Debye-Huckel, Donnan, Helfrich, Nernst, and Goldman-Hodgkin-Katz models.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "biophysics-outcome-3",
+      "description": "Model stochastic single-channel gating, force-dependent molecular-motor kinetics, reaction-diffusion gradients, and nonequilibrium dissipation using Markov dwell times, Bell/Kramers rates, and dimensionless transport ratios.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "biophysics-outcome-4",
+      "description": "Calculate optical diffraction limits, photon shot-noise SNR, FRET distances, optical-trap stiffness, anomalous MSD exponents, and FCS autocorrelation timescales from synthetic spectroscopic expressions.",
+      "bloom": "apply"
+    },
+    {
+      "id": "biophysics-outcome-5",
+      "description": "Reconcile synthetic single-molecule optical trap, FRET, and Bell rupture traces while preserving missing-channel records and explicit calibration boundaries.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "biophysics-outcome-6",
+      "description": "Synthesize multi-scale biophysical screening constraints across synthetic macromolecular assay candidates and distinguish mathematical model identifiability from experimental or clinical claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "biophysics-1-objective-1",
+      "description": "Convert molecular thermal energy scales (kB T) and molar free-energy differences into dimensionless Boltzmann weights.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-1-objective-2",
+      "description": "Calculate two-state folded fractions and thermal melting midpoints from enthalpy and entropy parameters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-1-objective-3",
+      "description": "Evaluate heat-capacity curvature and two-state validity boundaries using calorimetric versus van 't Hoff criteria.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-2-objective-1",
+      "description": "Compute 1D, 2D, and 3D diffusive root-mean-square displacements and L-squared transit timescales.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-2-objective-2",
+      "description": "Apply Stokes-Einstein hydrodynamics and low-Reynolds-number scaling to relate particle size, viscosity, and diffusivity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-2-objective-3",
+      "description": "Calculate Smoluchowski diffusion-limited association rates and explain steric and electrostatic deviations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-3-objective-1",
+      "description": "Relate persistence length, bending rigidity, and equivalent Kuhn length in freely jointed and worm-like chains.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-3-objective-2",
+      "description": "Calculate Kratky-Porod mean-squared end-to-end distances across flexible and semiflexible chain ratios.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-3-objective-3",
+      "description": "Compute entropic restoring forces from the Marko-Siggia interpolation and identify high-extension nonlinearity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-1"
+      ]
+    },
+    {
+      "id": "biophysics-4-objective-1",
+      "description": "Compute electrolyte ionic strength including multivalent valences and determine the Debye screening length.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-4-objective-2",
+      "description": "Distinguish linearized Debye-Huckel potential decay from nonlinear Gouy-Chapman surface-charge scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-4-objective-3",
+      "description": "Solve Donnan equilibrium ion partitioning, transmembrane Donnan potential, and osmotic excess from fixed macromolecular charge.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-5-objective-1",
+      "description": "Classify amphiphile self-assembly geometry from the critical packing parameter v/(a0 lc).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-5-objective-2",
+      "description": "Calculate Helfrich spherical bending energy and equilibrium membrane tether radius and pulling force.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-5-objective-3",
+      "description": "Identify parameter degeneracy in force-only tether measurements and interpret cooperative gel-fluid transitions.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-6-objective-1",
+      "description": "Calculate Nernst equilibrium reversal potentials for monovalent and divalent ions including valence sign.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-6-objective-2",
+      "description": "Compute steady-state multi-ion membrane potentials using the Goldman-Hodgkin-Katz voltage equation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-6-objective-3",
+      "description": "Interpret single-channel Ohmic flux and dimensionless Poisson-Nernst-Planck pore-to-Debye regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-2"
+      ]
+    },
+    {
+      "id": "biophysics-7-objective-1",
+      "description": "Quantify capacitive ion-transfer budgets, RC membrane time constants, and cable length constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-7-objective-2",
+      "description": "Derive steady-state open probability and exponential mean dwell times for two-state Markov channel gating.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-7-objective-3",
+      "description": "Estimate unitary current and channel count from ensemble binomial mean-variance noise parabolas.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-8-objective-1",
+      "description": "Apply Kramers barrier crossing and Bell's slip-bond law to compute force-accelerated off-rates and bond lifetimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-8-objective-2",
+      "description": "Calculate molecular motor stall forces and mechanochemical efficiencies from step size and ATP free energy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-8-objective-3",
+      "description": "Distinguish slip-bond versus catch-bond regimes and thermodynamic stall bounds from unloaded kinetic rates.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-9-objective-1",
+      "description": "Evaluate Peclet and Damkohler numbers (and Thiele modulus) to classify advection, diffusion, and reaction regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-9-objective-2",
+      "description": "Calculate 1D steady-state morphogen decay lengths and source-flux amplitudes from diffusivity and clearance rate.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-9-objective-3",
+      "description": "Analyze how domain size, source flux, and nonlinear saturation alter spatial gradient scaling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-10-objective-1",
+      "description": "Calculate Abbe lateral and axial diffraction limits and distinguish optical resolution from single-emitter localization precision.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "biophysics-10-objective-2",
+      "description": "Compute single-frame photon shot-noise SNR and Beer-Lambert optical absorbance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "biophysics-10-objective-3",
+      "description": "Invert Forster FRET efficiency into donor-acceptor separation while tracking gamma and orientation-factor assumptions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "biophysics-11-objective-1",
+      "description": "Calibrate optical trap stiffness independently from thermal variance equipartition and Lorentzian corner frequency.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "biophysics-11-objective-2",
+      "description": "Classify Brownian, subdiffusive, and superdiffusive trajectories from log-log mean-squared displacement scaling exponents.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "biophysics-11-objective-3",
+      "description": "Extract molecular number and diffusivity from fluorescence correlation spectroscopy zero-lag amplitude and lag time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-4"
+      ]
+    },
+    {
+      "id": "biophysics-12-objective-1",
+      "description": "Recompute equipartition and power-spectral trap stiffnesses across synthetic single-molecule traces to detect drift mismatch.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-5"
+      ]
+    },
+    {
+      "id": "biophysics-12-objective-2",
+      "description": "Convert synthetic donor-acceptor photon counts into FRET efficiencies and distances while preserving missing channels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-5"
+      ]
+    },
+    {
+      "id": "biophysics-12-objective-3",
+      "description": "Calculate Bell-model constant-force rupture lifetimes across multi-channel synthetic constructs without overclaiming mechanism.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-5"
+      ]
+    },
+    {
+      "id": "biophysics-13-objective-1",
+      "description": "Compute cycle affinity and steady-state entropy production rate from forward and reverse Markov cycle rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-13-objective-2",
+      "description": "Apply the thermodynamic uncertainty relation (TUR) to bound minimum dissipation for a target current precision.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-13-objective-3",
+      "description": "Interpret fluctuation-dissipation theorem violation and effective temperature in active nonequilibrium systems.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-3"
+      ]
+    },
+    {
+      "id": "biophysics-project-guide-objective-1",
+      "description": "Reconcile electrostatic Debye screening and WLC entropic tension across synthetic rehearsal and candidate constructs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "biophysics-project-guide-objective-2",
+      "description": "Evaluate Bell bond lifetimes, FRET efficiencies, and reaction-diffusion decay lengths against multi-channel design thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "biophysics-project-guide-objective-3",
+      "description": "Identify binding failure criteria and model-assumption limits without conflating algebraic feasibility with wet-lab validation.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "biophysics-14-objective-1",
+      "description": "Check dimensionless regime ratios (L/Lp, f_tilde, a/lambda_D, Pe, Da_II) in coupled macromolecular models.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "biophysics-14-objective-2",
+      "description": "Compare trap relaxation timescales against force-dependent kinetic lifetimes to detect temporal aliasing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "biophysics-14-objective-3",
+      "description": "Explain why perturbing ionic strength simultaneously alters electrostatic screening, polymer stiffness, and Donnan pressure.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "biophysics-15-objective-1",
+      "description": "Design discriminating perturbations to break parameter degeneracies in Helfrich tether pulling and polymer stretching.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "biophysics-15-objective-2",
+      "description": "Distinguish anomalous subdiffusion, two-component normal diffusion, and photophysical FRET artifacts from single-curve fits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    },
+    {
+      "id": "biophysics-15-objective-3",
+      "description": "State non-clinical, non-diagnostic boundaries when interpreting multi-channel biophysical models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biophysics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Thermal energy, Boltzmann distributions & two-state folding",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "assessment_ids": [
+          "biophysics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Random walks, Stokes-Einstein diffusion & Smoluchowski capture",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "assessment_ids": [
+          "biophysics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Polymer biophysics: FJC vs. worm-like chain entropic elasticity",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "assessment_ids": [
+          "biophysics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Electrostatics in ionic solutions: Debye-Huckel, Gouy-Chapman & Donnan",
+        "lesson_ids": [
+          "biophysics-4"
+        ],
+        "assessment_ids": [
+          "biophysics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Membrane thermodynamics: packing parameter, Helfrich bending & transitions",
+        "lesson_ids": [
+          "biophysics-5"
+        ],
+        "assessment_ids": [
+          "biophysics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Ion channels & electrochemical transport: Nernst, GHK & PNP scaling",
+        "lesson_ids": [
+          "biophysics-6"
+        ],
+        "assessment_ids": [
+          "biophysics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Excitable membrane energetics & stochastic Markov channel gating",
+        "lesson_ids": [
+          "biophysics-7"
+        ],
+        "assessment_ids": [
+          "biophysics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Mechanochemistry & molecular motors: Kramers, Bell & Brownian ratchets",
+        "lesson_ids": [
+          "biophysics-8"
+        ],
+        "assessment_ids": [
+          "biophysics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Reaction-diffusion coupling, Peclet & Damkohler numbers & morphogens",
+        "lesson_ids": [
+          "biophysics-9"
+        ],
+        "assessment_ids": [
+          "biophysics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Optical biophysics: Abbe diffraction, shot-noise SNR, Beer-Lambert & FRET",
+        "lesson_ids": [
+          "biophysics-10"
+        ],
+        "assessment_ids": [
+          "biophysics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Single-molecule force & fluctuation spectroscopy: traps, MSD & FCS",
+        "lesson_ids": [
+          "biophysics-11"
+        ],
+        "assessment_ids": [
+          "biophysics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Virtual lab: single-molecule trap, FRET & Bell rupture reconciliation",
+        "lesson_ids": [
+          "biophysics-12"
+        ],
+        "assessment_ids": [
+          "biophysics-12-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Nonequilibrium steady states & integrative biophysical assay project guide",
+        "lesson_ids": [
+          "biophysics-13",
+          "biophysics-project-guide"
+        ],
+        "assessment_ids": [
+          "biophysics-13-practice",
+          "biophysics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative multi-scale synthesis & model-discrimination case analysis",
+        "lesson_ids": [
+          "biophysics-14",
+          "biophysics-15"
+        ],
+        "assessment_ids": [
+          "biophysics-14-practice",
+          "biophysics-15-practice",
+          "biophysics-integrative-project",
+          "biophysics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured; proposed 14-week partial scope awaiting learner timing and subject-matter review."
+  },
+  "modules": [
+    {
+      "id": "biophysics-module-1",
+      "title": "Thermal Energy, Boltzmann Distributions & Two-State Macromolecular Folding",
+      "source_ids": [
+        "mit-ocw-8-044-spring-2013-syllabus",
+        "mit-ocw-5-60-spring-2008-syllabus",
+        "openstax-uphy2-first-law-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-1",
+          "title": "Thermal Energy, Boltzmann Distributions & Two-State Macromolecular Folding",
+          "reading": "modules/01-thermal-energy-boltzmann-folding.md",
+          "objectives": [
+            "biophysics-1-objective-1",
+            "biophysics-1-objective-2",
+            "biophysics-1-objective-3"
+          ],
+          "worked_example": "For synthetic protein SynthFold-1 with unfolding enthalpy 120.0 kJ/mol and entropy 0.360 kJ/(mol·K), Tm = 120.0/0.360 = 333.33 K. At 310.0 K, unfolding free energy is 120.0 - 310.0(0.360) = 8.40 kJ/mol, giving dimensionless ratio 8.40/(0.00831446×310) = 3.259 and folded fraction 1/(1 + exp(-3.259)) = 0.9630.",
+          "question_ids": [
+            "biophysics-1:folded-fraction",
+            "biophysics-1:melting-temp",
+            "biophysics-1:vant-hoff-table",
+            "biophysics-1:boltzmann-assumptions",
+            "biophysics-1:degeneracy-shift",
+            "biophysics-1:kbt-ratio-check"
+          ],
+          "card_ids": [
+            "biophysics-1-card-1",
+            "biophysics-1-card-2",
+            "biophysics-1-card-3",
+            "biophysics-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-2",
+      "title": "Random Walks, Diffusion Scaling, Stokes-Einstein & Smoluchowski Capture",
+      "source_ids": [
+        "mit-ocw-20-430j-fall-2015-calendar",
+        "mit-ocw-5-60-spring-2008-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-2",
+          "title": "Random Walks, Diffusion Scaling, Stokes-Einstein & Smoluchowski Capture",
+          "reading": "modules/02-random-walks-diffusion-smoluchowski.md",
+          "objectives": [
+            "biophysics-2-objective-1",
+            "biophysics-2-objective-2",
+            "biophysics-2-objective-3"
+          ],
+          "worked_example": "For fictional spherical protein SynthTracer-2 of radius 3.20 nm in 0.890 mPa·s buffer at 298.0 K, Stokes drag is 6×pi×(8.90 × 10⁻⁴)×(3.20 × 10⁻⁹) = 5.368 × 10⁻¹¹ N·s/m, giving diffusivity D = (4.114 × 10⁻²¹) / (5.368 × 10⁻¹¹) = 76.64 um^2/s. Across 15.0 um in 3D, diffusive transit time is 15^2 / (6 × 76.64) = 0.489 s, and the Smoluchowski upper bound for 5.0 nm capture radius is 2.90 × 10⁹ M^-1 s^-1.",
+          "question_ids": [
+            "biophysics-2:diff-time-3d",
+            "biophysics-2:stokes-einstein-d",
+            "biophysics-2:reynolds-smoluchowski",
+            "biophysics-2:diffusion-scaling-facts",
+            "biophysics-2:mass-scaling",
+            "biophysics-2:smoluchowski-trap"
+          ],
+          "card_ids": [
+            "biophysics-2-card-1",
+            "biophysics-2-card-2",
+            "biophysics-2-card-3",
+            "biophysics-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-3",
+      "title": "Polymer Biophysics: Freely Jointed vs. Worm-Like Chain & Entropic Elasticity",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "mit-ocw-8-044-spring-2013-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-3",
+          "title": "Polymer Biophysics: Freely Jointed vs. Worm-Like Chain & Entropic Elasticity",
+          "reading": "modules/03-polymer-biophysics-fjc-wlc.md",
+          "objectives": [
+            "biophysics-3-objective-1",
+            "biophysics-3-objective-2",
+            "biophysics-3-objective-3"
+          ],
+          "worked_example": "For synthetic polymer SynthPolymer-3 with contour length 300 nm and persistence length 50.0 nm at 298.0 K (kB T = 4.114 pN·nm), bending rigidity is 205.7 pN·nm^2 and Kuhn length is 100.0 nm. The Kratky-Porod formula with L/Lp = 6 gives RMS end-to-end size 158.15 nm, and stretching to x/L = 0.80 requires Marko-Siggia force (4.114/50)×(1/(4×0.04) - 0.25 + 0.80) = 0.5595 pN.",
+          "question_ids": [
+            "biophysics-3:wlc-force",
+            "biophysics-3:kratky-porod-rms",
+            "biophysics-3:wlc-parameters",
+            "biophysics-3:polymer-regime-checks",
+            "biophysics-3:low-force-spring",
+            "biophysics-3:wlc-extension-limit"
+          ],
+          "card_ids": [
+            "biophysics-3-card-1",
+            "biophysics-3-card-2",
+            "biophysics-3-card-3",
+            "biophysics-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-4",
+      "title": "Electrostatics in Ionic Solutions: Debye-Huckel Screening, Gouy-Chapman & Donnan Equilibrium",
+      "source_ids": [
+        "mit-ocw-20-430j-fall-2015-calendar",
+        "mit-ocw-20-430j-fall-2015-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-4",
+          "title": "Electrostatics in Ionic Solutions: Debye-Huckel Screening, Gouy-Chapman & Donnan Equilibrium",
+          "reading": "modules/04-electrostatics-debye-donnan.md",
+          "objectives": [
+            "biophysics-4-objective-1",
+            "biophysics-4-objective-2",
+            "biophysics-4-objective-3"
+          ],
+          "worked_example": "Adding 10 mM MgCl2 to 100 mM NaCl yields ionic strength I = 0.5×(0.100 + 0.100 + 0.010×4 + 0.020) = 0.130 M and Debye length 0.304/sqrt(0.130) = 0.843 nm at 298 K. Separately, in 100 mM monovalent salt with 60 mM fixed negative macromolecular charge, the Donnan ratio is 0.30 + sqrt(0.09 + 1) = 1.344, giving internal cation 134.4 mM, anion 74.4 mM, and Donnan potential -7.59 mV.",
+          "question_ids": [
+            "biophysics-4:debye-length-mix",
+            "biophysics-4:donnan-ratio",
+            "biophysics-4:donnan-partition",
+            "biophysics-4:screening-assumptions",
+            "biophysics-4:valence-effect",
+            "biophysics-4:gc-linear-limit"
+          ],
+          "card_ids": [
+            "biophysics-4-card-1",
+            "biophysics-4-card-2",
+            "biophysics-4-card-3",
+            "biophysics-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-5",
+      "title": "Membrane Thermodynamics: Packing Parameter, Helfrich Bending & Phase Transitions",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "mit-ocw-5-60-spring-2008-syllabus",
+        "openstax-uphy2-first-law-thermo"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-5",
+          "title": "Membrane Thermodynamics: Packing Parameter, Helfrich Bending & Phase Transitions",
+          "reading": "modules/05-membrane-thermodynamics-helfrich.md",
+          "objectives": [
+            "biophysics-5-objective-1",
+            "biophysics-5-objective-2",
+            "biophysics-5-objective-3"
+          ],
+          "worked_example": "Synthetic amphiphile SynthLipid-5 (v = 0.92 nm^3, a0 = 0.64 nm^2, lc = 1.85 nm) gives packing parameter P = 0.777 in the planar bilayer regime. With bending modulus 80.0 pN·nm and tension 0.040 pN/nm, tether radius is sqrt(80/(2×0.04)) = 31.62 nm and holding force is 2×pi×sqrt(2×80×0.04) = 15.90 pN, leaving kappa_b×sigma confounded without radius.",
+          "question_ids": [
+            "biophysics-5:packing-parameter",
+            "biophysics-5:tether-radius",
+            "biophysics-5:helfrich-tether",
+            "biophysics-5:membrane-thermo-select",
+            "biophysics-5:area-expansion",
+            "biophysics-5:coop-melting"
+          ],
+          "card_ids": [
+            "biophysics-5-card-1",
+            "biophysics-5-card-2",
+            "biophysics-5-card-3",
+            "biophysics-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-6",
+      "title": "Ion Channels & Electrochemical Transport: Nernst, Goldman-Hodgkin-Katz & PNP Scaling",
+      "source_ids": [
+        "mit-ocw-20-430j-fall-2015-calendar",
+        "mit-ocw-20-430j-fall-2015-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-6",
+          "title": "Ion Channels & Electrochemical Transport: Nernst, Goldman-Hodgkin-Katz & PNP Scaling",
+          "reading": "modules/06-ion-channels-ghk-pnp.md",
+          "objectives": [
+            "biophysics-6-objective-1",
+            "biophysics-6-objective-2",
+            "biophysics-6-objective-3"
+          ],
+          "worked_example": "At 298.15 K (RT/F = 25.693 mV) with K_o=5 mM, K_i=140 mM, Na_o=145 mM, Na_i=15 mM, Cl_o=110 mM, Cl_i=10 mM and relative permeabilities 1 : 0.04 : 0.45, the GHK ratio is (5 + 5.8 + 4.5)/(140 + 0.6 + 49.5) = 15.3/190.1, giving resting potential Vm = -64.7 mV and unitary current -2.19 pA at 40 pS with E_rev = -10 mV.",
+          "question_ids": [
+            "biophysics-6:nernst-calcium",
+            "biophysics-6:ghk-potential",
+            "biophysics-6:channel-flux-pnp",
+            "biophysics-6:ghk-pnp-select",
+            "biophysics-6:chloride-sign",
+            "biophysics-6:driving-force-zero"
+          ],
+          "card_ids": [
+            "biophysics-6-card-1",
+            "biophysics-6-card-2",
+            "biophysics-6-card-3",
+            "biophysics-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-7",
+      "title": "Excitable Membrane Energetics & Stochastic Single-Channel Markov Gating",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "mit-ocw-8-044-spring-2013-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-7",
+          "title": "Excitable Membrane Energetics & Stochastic Single-Channel Markov Gating",
+          "reading": "modules/07-excitable-membranes-markov-gating.md",
+          "objectives": [
+            "biophysics-7-objective-1",
+            "biophysics-7-objective-2",
+            "biophysics-7-objective-3"
+          ],
+          "worked_example": "Synthetic channel SynthChan-7 with opening rate 120 /s and closing rate 80 /s has steady open probability Po = 120/200 = 0.600, relaxation time 1/200 = 5.00 ms, mean open time 1/80 = 12.50 ms, and mean closed time 1/120 = 8.33 ms. For 200 independent 1.50 pA channels, mean current is 180.0 pA and variance is 200×(1.5^2)×0.6×0.4 = 108.0 pA^2.",
+          "question_ids": [
+            "biophysics-7:mean-open-time",
+            "biophysics-7:binomial-std",
+            "biophysics-7:cable-capacitance",
+            "biophysics-7:markov-gating-select",
+            "biophysics-7:noise-parabola-slope",
+            "biophysics-7:multi-exponential-dwell"
+          ],
+          "card_ids": [
+            "biophysics-7-card-1",
+            "biophysics-7-card-2",
+            "biophysics-7-card-3",
+            "biophysics-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-8",
+      "title": "Mechanochemistry & Molecular Motors: Kramers Escape, Bell Unbinding & Brownian Ratchets",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "mit-ocw-5-60-spring-2008-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-8",
+          "title": "Mechanochemistry & Molecular Motors: Kramers Escape, Bell Unbinding & Brownian Ratchets",
+          "reading": "modules/08-mechanochemistry-motors-bell-kramers.md",
+          "objectives": [
+            "biophysics-8-objective-1",
+            "biophysics-8-objective-2",
+            "biophysics-8-objective-3"
+          ],
+          "worked_example": "Synthetic bond SynthBond-8 (k0 = 0.040 /s, x_dagger = 0.70 nm, kB T = 4.114 pN·nm) has thermal force scale Fb = 5.877 pN; pulling at F = 11.754 pN (2 Fb) multiplies off-rate by e^2 = 7.389 to give 0.2956 /s and lifetime 3.383 s. Separately, motor SynthMotor-8 with 8.0 nm step and forward/backward ratio 5 × 10⁴ stalls at 0.51425×ln(5 × 10⁴) = 5.564 pN.",
+          "question_ids": [
+            "biophysics-8:bell-koff",
+            "biophysics-8:motor-stall",
+            "biophysics-8:bell-motor-analysis",
+            "biophysics-8:mechanochem-select",
+            "biophysics-8:kramers-viscosity",
+            "biophysics-8:slip-vs-catch-high-f"
+          ],
+          "card_ids": [
+            "biophysics-8-card-1",
+            "biophysics-8-card-2",
+            "biophysics-8-card-3",
+            "biophysics-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-9",
+      "title": "Reaction-Diffusion Coupling, Peclet & Damkohler Numbers & Morphogen Decay Lengths",
+      "source_ids": [
+        "mit-ocw-20-430j-fall-2015-calendar",
+        "mit-ocw-20-430j-fall-2015-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-9",
+          "title": "Reaction-Diffusion Coupling, Peclet & Damkohler Numbers & Morphogen Decay Lengths",
+          "reading": "modules/09-reaction-diffusion-peclet-damkohler.md",
+          "objectives": [
+            "biophysics-9-objective-1",
+            "biophysics-9-objective-2",
+            "biophysics-9-objective-3"
+          ],
+          "worked_example": "For synthetic morphogen SynthMorph-9 (D = 20.0 um^2/s, k = 0.080 /s, L = 120.0 um, v = 0.50 um/s), Peclet number is Pe = (0.50×120)/20 = 3.00 and diffusive Damkohler number is Da_II = 0.080×(120^2)/20 = 57.6 (Thiele modulus 7.589). Without flow, decay length is sqrt(20/0.080) = 15.81 um, attenuating c0 = 80 nM to 10.83 nM at 2×lambda.",
+          "question_ids": [
+            "biophysics-9:peclet-number",
+            "biophysics-9:morphogen-lambda",
+            "biophysics-9:rd-gradient-table",
+            "biophysics-9:rd-scaling-select",
+            "biophysics-9:thiele-regime",
+            "biophysics-9:scale-invariance"
+          ],
+          "card_ids": [
+            "biophysics-9-card-1",
+            "biophysics-9-card-2",
+            "biophysics-9-card-3",
+            "biophysics-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-10",
+      "title": "Optical Physics in Biology: Abbe Diffraction Limit, Shot-Noise SNR, Beer-Lambert & FRET",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "openstax-uphy3-interference"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-10",
+          "title": "Optical Physics in Biology: Abbe Diffraction Limit, Shot-Noise SNR, Beer-Lambert & FRET",
+          "reading": "modules/10-optical-biophysics-abbe-fret.md",
+          "objectives": [
+            "biophysics-10-objective-1",
+            "biophysics-10-objective-2",
+            "biophysics-10-objective-3"
+          ],
+          "worked_example": "For synthetic optics SynthOpt-10 (lambda = 520 nm, NA = 1.30), Abbe lateral limit is 520/(2×1.30) = 200.0 nm. With 900 signal photons, 64 background photons, and read noise 6.0, SNR = 900/sqrt(1000) = 28.46. For R0 = 5.40 nm and I_A = 640, I_D = 160 (E = 0.800), inverted FRET distance is 5.40×(0.25)^(1/6) = 4.286 nm.",
+          "question_ids": [
+            "biophysics-10:abbe-limit",
+            "biophysics-10:fret-distance",
+            "biophysics-10:optics-snr-bl",
+            "biophysics-10:optics-fret-select",
+            "biophysics-10:inner-filter",
+            "biophysics-10:axial-resolution"
+          ],
+          "card_ids": [
+            "biophysics-10-card-1",
+            "biophysics-10-card-2",
+            "biophysics-10-card-3",
+            "biophysics-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-11",
+      "title": "Single-Molecule Force & Fluctuation Spectroscopy: Optical Traps, MSD & FCS",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "mit-ocw-8-044-spring-2013-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-11",
+          "title": "Single-Molecule Force & Fluctuation Spectroscopy: Optical Traps, MSD & FCS",
+          "reading": "modules/11-single-molecule-traps-msd-fcs.md",
+          "objectives": [
+            "biophysics-11-objective-1",
+            "biophysics-11-objective-2",
+            "biophysics-11-objective-3"
+          ],
+          "worked_example": "For a 500 nm radius bead in 0.890 mPa·s buffer at 298 K (drag 8.388 × 10⁻⁶ pN·s/nm), variance 51.425 nm^2 gives k_equip = 4.114/51.425 = 0.0800 pN/nm, matching k_PSD = 2×pi×gamma×(1517.9 Hz) = 0.0800 pN/nm. Separately, FCS G(0) = 0.200 yields N = 5.0 molecules and tau_D = 0.360 ms with w_xy = 0.240 um yields D = 40.0 um^2/s.",
+          "question_ids": [
+            "biophysics-11:trap-equipartition",
+            "biophysics-11:fcs-diffusivity",
+            "biophysics-11:trap-msd-fcs-table",
+            "biophysics-11:spectroscopy-select",
+            "biophysics-11:fcs-concentration-trap",
+            "biophysics-11:trap-corner-scaling"
+          ],
+          "card_ids": [
+            "biophysics-11-card-1",
+            "biophysics-11-card-2",
+            "biophysics-11-card-3",
+            "biophysics-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-12",
+      "title": "Virtual Lab: Single-Molecule Optical Trap, FRET Histogram & Force-Rupture Reconciliation",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "openstax-uphy3-interference"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-12",
+          "title": "Virtual Lab: Single-Molecule Optical Trap, FRET Histogram & Force-Rupture Reconciliation",
+          "reading": "labs/biophysics-single-molecule-lab.md",
+          "objectives": [
+            "biophysics-12-objective-1",
+            "biophysics-12-objective-2",
+            "biophysics-12-objective-3"
+          ],
+          "worked_example": "In record SM01 of single-molecule-traces.csv, k_equip = 4.114/82.28 = 0.0500 pN/nm matches k_PSD = 2×pi×(8.388 × 10⁻⁶)×948.7 = 0.0500 pN/nm. Photon counts (600 donor, 400 acceptor) yield E = 0.400 and r = 5.778 nm for R0 = 5.40 nm, while Bell force 12.0 pN gives k_off = 0.4604 /s and mean lifetime 2.172 s.",
+          "question_ids": [
+            "biophysics-12:sm02-kequip",
+            "biophysics-12:sm06-fret-r",
+            "biophysics-12:lab-reconciliation",
+            "biophysics-12:lab-bounds-select",
+            "biophysics-12:sm05-missing-rule",
+            "biophysics-12:sm03-relaxation-time"
+          ],
+          "card_ids": [
+            "biophysics-12-card-1",
+            "biophysics-12-card-2",
+            "biophysics-12-card-3",
+            "biophysics-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-13",
+      "title": "Nonequilibrium Steady States, Entropy Production & Fluctuation-Dissipation Bounds",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "mit-ocw-8-044-spring-2013-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-13",
+          "title": "Nonequilibrium Steady States, Entropy Production & Fluctuation-Dissipation Bounds",
+          "reading": "modules/12-nonequilibrium-fluctuation-dissipation.md",
+          "objectives": [
+            "biophysics-13-objective-1",
+            "biophysics-13-objective-2",
+            "biophysics-13-objective-3"
+          ],
+          "worked_example": "For synthetic 3-state cycle SynthCycle-12 with forward product 3.0 × 10⁶ s^-3 and reverse product 100 s^-3 at 298 K, cycle affinity is 4.114×ln(3.0 × 10⁴) = 42.41 pN·nm (10.31 kB T). At 25 cycles/s, dissipation is 257.7 kB T/s, bounding 1-second current relative uncertainty above sqrt(2/257.7) = 0.0881 (8.81%).",
+          "question_ids": [
+            "biophysics-13:cycle-affinity",
+            "biophysics-13:tur-cv-min",
+            "biophysics-13:ness-fdt-table",
+            "biophysics-13:ness-tur-select",
+            "biophysics-13:kolmogorov-check",
+            "biophysics-13:tur-precision-cost"
+          ],
+          "card_ids": [
+            "biophysics-13-card-1",
+            "biophysics-13-card-2",
+            "biophysics-13-card-3",
+            "biophysics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-14",
+      "title": "Integrative Biophysical Assay Design & Multi-Scale Model Reconciliation Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "mit-ocw-20-430j-fall-2015-syllabus",
+        "mit-ocw-20-416j-fall-2014-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-project-guide",
+          "title": "Integrative Biophysical Assay Design & Multi-Scale Model Reconciliation Project Guide (Optional, Ungraded)",
+          "reading": "assignments/biophysics-assay-project-guide.md",
+          "objectives": [
+            "biophysics-project-guide-objective-1",
+            "biophysics-project-guide-objective-2",
+            "biophysics-project-guide-objective-3"
+          ],
+          "worked_example": "For separate worked candidate X (I = 0.12 M, L = 200 nm, Lp = 45 nm, x = 160 nm, k0 = 0.06 /s, x_dagger = 0.50 nm, F = 10 pN, R0 = 5.4 nm, r = 5.4 nm, D = 24 um^2/s, k = 0.24 /s), Debye length is 0.8776 nm, WLC force is 0.6217 pN, Bell lifetime is 4.943 s, FRET efficiency is 0.5000, and decay length is 10.00 um.",
+          "question_ids": [
+            "biophysics-project-guide:rehearsal-debye",
+            "biophysics-project-guide:rehearsal-wlc",
+            "biophysics-project-guide:rehearsal-full-reconcile",
+            "biophysics-project-guide:rehearsal-assumptions",
+            "biophysics-project-guide:rehearsal-fret-beta",
+            "biophysics-project-guide:rehearsal-scope-boundary"
+          ],
+          "card_ids": [
+            "biophysics-project-guide-card-1",
+            "biophysics-project-guide-card-2",
+            "biophysics-project-guide-card-3",
+            "biophysics-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-15",
+      "title": "Cumulative Quantitative Synthesis: Multi-Scale Physical Limits in a Synthetic Assembly",
+      "source_ids": [
+        "mit-ocw-20-430j-fall-2015-calendar",
+        "mit-ocw-5-60-spring-2008-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-14",
+          "title": "Cumulative Quantitative Synthesis: Multi-Scale Physical Limits in a Synthetic Assembly",
+          "reading": "modules/13-cumulative-quantitative-synthesis.md",
+          "objectives": [
+            "biophysics-14-objective-1",
+            "biophysics-14-objective-2",
+            "biophysics-14-objective-3"
+          ],
+          "worked_example": "In synthetic assembly SynthAssembly-14 (I = 0.16 M, L = 200 nm, Lp = 50 nm, x = 160 nm, k_trap = 0.080 pN/nm, gamma = 8.388 × 10⁻⁶ pN·s/nm), Debye length is 0.760 nm, WLC force is 0.5595 pN (f_tilde = 6.80), trap relaxation time is 0.1049 ms, and Bell lifetime at 8.0 pN is 7.56 s—confirming 7.2 × 10⁴ separation between bead equilibration and rupture.",
+          "question_ids": [
+            "biophysics-14:trap-relax-ms",
+            "biophysics-14:coupled-ftilde",
+            "biophysics-14:multiscale-ratios",
+            "biophysics-14:synthesis-select",
+            "biophysics-14:aliasing-bottleneck",
+            "biophysics-14:coupled-error"
+          ],
+          "card_ids": [
+            "biophysics-14-card-1",
+            "biophysics-14-card-2",
+            "biophysics-14-card-3",
+            "biophysics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biophysics-module-16",
+      "title": "Case Analysis: Model Discrimination & Experimental Identifiability in Synthetic Assemblies",
+      "source_ids": [
+        "mit-ocw-20-416j-fall-2014-syllabus",
+        "openstax-uphy3-interference"
+      ],
+      "lessons": [
+        {
+          "id": "biophysics-15",
+          "title": "Case Analysis: Model Discrimination & Experimental Identifiability in Synthetic Assemblies",
+          "reading": "modules/14-model-discrimination-case-analysis.md",
+          "objectives": [
+            "biophysics-15-objective-1",
+            "biophysics-15-objective-2",
+            "biophysics-15-objective-3"
+          ],
+          "worked_example": "Two synthetic membranes with (kappa_b = 50 pN·nm, sigma = 0.040 pN/nm) and (kappa_b = 100 pN·nm, sigma = 0.020 pN/nm) yield the same product 2.00 pN^2 and identical tether force 4×pi = 12.566 pN, yet predict distinct tether radii of 25.00 nm versus 50.00 nm—demonstrating that force alone leaves bending stiffness and tension confounded.",
+          "question_ids": [
+            "biophysics-15:discrim-radius",
+            "biophysics-15:discrim-ratio",
+            "biophysics-15:model-identifiability",
+            "biophysics-15:discrimination-select",
+            "biophysics-15:alex-artifact",
+            "biophysics-15:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "biophysics-15-card-1",
+            "biophysics-15-card-2",
+            "biophysics-15-card-3",
+            "biophysics-15-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "biophysics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thermal Energy, Boltzmann Distributions & Two-State Macromolecular Folding practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "biophysics-1-objective-1",
+        "biophysics-1-objective-2",
+        "biophysics-1-objective-3",
+        "biophysics-outcome-1"
+      ],
+      "question_ids": [
+        "biophysics-1:folded-fraction",
+        "biophysics-1:melting-temp",
+        "biophysics-1:vant-hoff-table",
+        "biophysics-1:boltzmann-assumptions",
+        "biophysics-1:degeneracy-shift",
+        "biophysics-1:kbt-ratio-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biophysics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Random Walks, Diffusion Scaling, Stokes-Einstein & Smoluchowski Capture practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "biophysics-2-objective-1",
+        "biophysics-2-objective-2",
+        "biophysics-2-objective-3",
+        "biophysics-outcome-1"
+      ],
+      "question_ids": [
+        "biophysics-2:diff-time-3d",
+        "biophysics-2:stokes-einstein-d",
+        "biophysics-2:reynolds-smoluchowski",
+        "biophysics-2:diffusion-scaling-facts",
+        "biophysics-2:mass-scaling",
+        "biophysics-2:smoluchowski-trap"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biophysics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Polymer Biophysics: Freely Jointed vs. Worm-Like Chain & Entropic Elasticity practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "biophysics-3-objective-1",
+        "biophysics-3-objective-2",
+        "biophysics-3-objective-3",
+        "biophysics-outcome-1"
+      ],
+      "question_ids": [
+        "biophysics-3:wlc-force",
+        "biophysics-3:kratky-porod-rms",
+        "biophysics-3:wlc-parameters",
+        "biophysics-3:polymer-regime-checks",
+        "biophysics-3:low-force-spring",
+        "biophysics-3:wlc-extension-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electrostatics in Ionic Solutions: Debye-Huckel Screening, Gouy-Chapman & Donnan Equilibrium practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "biophysics-4-objective-1",
+        "biophysics-4-objective-2",
+        "biophysics-4-objective-3",
+        "biophysics-outcome-2"
+      ],
+      "question_ids": [
+        "biophysics-4:debye-length-mix",
+        "biophysics-4:donnan-ratio",
+        "biophysics-4:donnan-partition",
+        "biophysics-4:screening-assumptions",
+        "biophysics-4:valence-effect",
+        "biophysics-4:gc-linear-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Membrane Thermodynamics: Packing Parameter, Helfrich Bending & Phase Transitions practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "biophysics-5-objective-1",
+        "biophysics-5-objective-2",
+        "biophysics-5-objective-3",
+        "biophysics-outcome-2"
+      ],
+      "question_ids": [
+        "biophysics-5:packing-parameter",
+        "biophysics-5:tether-radius",
+        "biophysics-5:helfrich-tether",
+        "biophysics-5:membrane-thermo-select",
+        "biophysics-5:area-expansion",
+        "biophysics-5:coop-melting"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biophysics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ion Channels & Electrochemical Transport: Nernst, Goldman-Hodgkin-Katz & PNP Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "biophysics-6-objective-1",
+        "biophysics-6-objective-2",
+        "biophysics-6-objective-3",
+        "biophysics-outcome-2"
+      ],
+      "question_ids": [
+        "biophysics-6:nernst-calcium",
+        "biophysics-6:ghk-potential",
+        "biophysics-6:channel-flux-pnp",
+        "biophysics-6:ghk-pnp-select",
+        "biophysics-6:chloride-sign",
+        "biophysics-6:driving-force-zero"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Excitable Membrane Energetics & Stochastic Single-Channel Markov Gating practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "biophysics-7-objective-1",
+        "biophysics-7-objective-2",
+        "biophysics-7-objective-3",
+        "biophysics-outcome-3"
+      ],
+      "question_ids": [
+        "biophysics-7:mean-open-time",
+        "biophysics-7:binomial-std",
+        "biophysics-7:cable-capacitance",
+        "biophysics-7:markov-gating-select",
+        "biophysics-7:noise-parabola-slope",
+        "biophysics-7:multi-exponential-dwell"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mechanochemistry & Molecular Motors: Kramers Escape, Bell Unbinding & Brownian Ratchets practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "biophysics-8-objective-1",
+        "biophysics-8-objective-2",
+        "biophysics-8-objective-3",
+        "biophysics-outcome-3"
+      ],
+      "question_ids": [
+        "biophysics-8:bell-koff",
+        "biophysics-8:motor-stall",
+        "biophysics-8:bell-motor-analysis",
+        "biophysics-8:mechanochem-select",
+        "biophysics-8:kramers-viscosity",
+        "biophysics-8:slip-vs-catch-high-f"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reaction-Diffusion Coupling, Peclet & Damkohler Numbers & Morphogen Decay Lengths practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "biophysics-9-objective-1",
+        "biophysics-9-objective-2",
+        "biophysics-9-objective-3",
+        "biophysics-outcome-3"
+      ],
+      "question_ids": [
+        "biophysics-9:peclet-number",
+        "biophysics-9:morphogen-lambda",
+        "biophysics-9:rd-gradient-table",
+        "biophysics-9:rd-scaling-select",
+        "biophysics-9:thiele-regime",
+        "biophysics-9:scale-invariance"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Optical Physics in Biology: Abbe Diffraction Limit, Shot-Noise SNR, Beer-Lambert & FRET practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "biophysics-10-objective-1",
+        "biophysics-10-objective-2",
+        "biophysics-10-objective-3",
+        "biophysics-outcome-4"
+      ],
+      "question_ids": [
+        "biophysics-10:abbe-limit",
+        "biophysics-10:fret-distance",
+        "biophysics-10:optics-snr-bl",
+        "biophysics-10:optics-fret-select",
+        "biophysics-10:inner-filter",
+        "biophysics-10:axial-resolution"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Single-Molecule Force & Fluctuation Spectroscopy: Optical Traps, MSD & FCS practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "biophysics-11-objective-1",
+        "biophysics-11-objective-2",
+        "biophysics-11-objective-3",
+        "biophysics-outcome-4"
+      ],
+      "question_ids": [
+        "biophysics-11:trap-equipartition",
+        "biophysics-11:fcs-diffusivity",
+        "biophysics-11:trap-msd-fcs-table",
+        "biophysics-11:spectroscopy-select",
+        "biophysics-11:fcs-concentration-trap",
+        "biophysics-11:trap-corner-scaling"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-12-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: single-molecule optical trap, FRET, and Bell rupture (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "biophysics-12-objective-1",
+        "biophysics-12-objective-2",
+        "biophysics-12-objective-3",
+        "biophysics-outcome-5"
+      ],
+      "question_ids": [
+        "biophysics-12:sm02-kequip",
+        "biophysics-12:sm06-fret-r",
+        "biophysics-12:lab-reconciliation",
+        "biophysics-12:lab-bounds-select",
+        "biophysics-12:sm05-missing-rule",
+        "biophysics-12:sm03-relaxation-time"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Nonequilibrium Steady States, Entropy Production & Fluctuation-Dissipation Bounds practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "biophysics-13-objective-1",
+        "biophysics-13-objective-2",
+        "biophysics-13-objective-3",
+        "biophysics-outcome-3"
+      ],
+      "question_ids": [
+        "biophysics-13:cycle-affinity",
+        "biophysics-13:tur-cv-min",
+        "biophysics-13:ness-fdt-table",
+        "biophysics-13:ness-tur-select",
+        "biophysics-13:kolmogorov-check",
+        "biophysics-13:tur-precision-cost"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Integrative biophysical assay project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "biophysics-project-guide-objective-1",
+        "biophysics-project-guide-objective-2",
+        "biophysics-project-guide-objective-3",
+        "biophysics-outcome-6"
+      ],
+      "question_ids": [
+        "biophysics-project-guide:rehearsal-debye",
+        "biophysics-project-guide:rehearsal-wlc",
+        "biophysics-project-guide:rehearsal-full-reconcile",
+        "biophysics-project-guide:rehearsal-assumptions",
+        "biophysics-project-guide:rehearsal-fret-beta",
+        "biophysics-project-guide:rehearsal-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "biophysics-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: Multi-Scale Physical Limits in a Synthetic Assembly practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "biophysics-14-objective-1",
+        "biophysics-14-objective-2",
+        "biophysics-14-objective-3",
+        "biophysics-outcome-6"
+      ],
+      "question_ids": [
+        "biophysics-14:trap-relax-ms",
+        "biophysics-14:coupled-ftilde",
+        "biophysics-14:multiscale-ratios",
+        "biophysics-14:synthesis-select",
+        "biophysics-14:aliasing-bottleneck",
+        "biophysics-14:coupled-error"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biophysics-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Experimental Identifiability in Synthetic Assemblies practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "biophysics-15-objective-1",
+        "biophysics-15-objective-2",
+        "biophysics-15-objective-3",
+        "biophysics-outcome-6"
+      ],
+      "question_ids": [
+        "biophysics-15:discrim-radius",
+        "biophysics-15:discrim-ratio",
+        "biophysics-15:model-identifiability",
+        "biophysics-15:discrimination-select",
+        "biophysics-15:alex-artifact",
+        "biophysics-15:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biophysics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Integrative biophysical assay project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "biophysics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Biophysics integrative model-discrimination case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/single-molecule-traces.csv",
+    "assignments/biophysics-assay-rehearsal.csv",
+    "assessment-specs/biophysics-assay-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-13",
+      "summary": "Initial AI-assisted original Biophysics course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, synthetic single-molecule virtual lab, optional integrative assay project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All macromolecular constructs, photon counts, trap traces, candidate parameters, and concentrations are synthetic teaching models rather than physical laboratory measurements.",
+    "Clinical translation, diagnostic decision thresholds, therapeutic dosing protocols, regulatory approval pathways (FDA/EMA), wet-lab calibration procedures, and commercialization are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances; 7 items require supported SI/unit entries while others specify bare numbers in named units."
+  ],
+  "intentionally_omitted": [
+    "Clinical trial interpretation, medical diagnostic thresholds, human dosing protocols, and regulatory approval pathways (FDA/EMA).",
+    "Wet-lab optical alignment, laser safety procedures, sample preparation protocols, and commercial assay manufacturing.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

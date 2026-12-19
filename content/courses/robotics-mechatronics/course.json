@@ -1,0 +1,1716 @@
+{
+  "schema_version": "1.0",
+  "id": "robotics-mechatronics",
+  "title": "Robotics and Mechatronics",
+  "description": "Quantitative first-principles robotics and mechatronics integrating SO(3)/SE(3) spatial kinematics and quaternions, Denavit-Hartenberg and Product-of-Exponentials chains, geometric Jacobians, manipulability and singularities, static duality and damped least-squares inverse kinematics, Euler-Lagrange dynamics, reflected actuator inertia and motor thermal/voltage envelopes, quadrature encoders and sampled-data lag, cubic/quintic trajectories, computed-torque and impedance/force control, and EKF mobile localization across synthetic benchmarks. Original, unreviewed, and formative-only.",
+  "domain": "Mechanical engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Robotics and Mechatronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab, 1 optional coupled 2-DOF manipulator and drive audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "calculus-3",
+      "linear-algebra",
+      "dynamics",
+      "embedded-systems",
+      "feedback-control"
+    ],
+    "recommended_course_ids": [
+      "mechanical-design"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Multivariable vector calculus, linear algebra (eigenvalues, singular values, matrix exponentials), and rigid-body dynamics",
+      "Embedded sampled-data interfacing and classical feedback control (poles, damping, phase margin)"
+    ],
+    "statement": "Recommended sequence: Calculus III; Linear Algebra; Engineering Dynamics; Embedded Systems; Feedback Control Systems; Mechanical Design (recommended). These project-planned dependencies do not establish any university admission, safety certification, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "robotics-mechatronics-outcome-1",
+      "description": "Formulate 3D rigid-body orientation and pose kinematics using SO(3) rotation matrices, Euler angles, unit quaternions, and SE(3) exponential screw transforms.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "robotics-mechatronics-outcome-2",
+      "description": "Derive serial manipulator forward and inverse kinematics using Denavit-Hartenberg conventions, Product of Exponentials (PoE), analytical solution branches, and damped least-squares (DLS) iteration.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "robotics-mechatronics-outcome-3",
+      "description": "Compute manipulator geometric Jacobians, kinematic manipulability ellipsoids, singular configurations, static wrench-torque duality, and redundant null-space projections.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "robotics-mechatronics-outcome-4",
+      "description": "Formulate Euler-Lagrange manipulator dynamics, reflected motor-gearhead inertia, electric actuator envelopes, cubic/quintic trajectories, and computed-torque or impedance/force controllers.",
+      "bloom": "apply"
+    },
+    {
+      "id": "robotics-mechatronics-outcome-5",
+      "description": "Reconcile synthetic actuator-encoder-IMU-EKF telemetry traces across gear-ratio and covariance sweeps while preserving blank unrecorded channels and non-independent correlated records.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "robotics-mechatronics-outcome-6",
+      "description": "Synthesize coupled kinematic, dynamic, actuator-thermal, trajectory-torque, and EKF localization constraints across synthetic mechatronic architectures while separating model identifiability from physical robot safety certification or regulatory approval.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "robotics-mechatronics-1-objective-1",
+      "description": "Compute rotated vector coordinates and verify orthogonality and unit determinant properties of SO(3) matrices.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-1"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-1-objective-2",
+      "description": "Convert between axis-angle exponential coordinates (Rodrigues formula) and unit quaternions without sign or normalization errors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-1"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-1-objective-3",
+      "description": "Diagnose Euler-angle representation singularities (gimbal lock) relative to singularity-free quaternion interpolation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-1"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-2-objective-1",
+      "description": "Compose and invert SE(3) homogeneous transformation matrices to map point and frame coordinates across rigid bodies.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-1"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-2-objective-2",
+      "description": "Construct normalized screw axes S = (omega, v) and adjoint matrices [Ad_T] to transform spatial twists and wrenches between frames.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-1"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-2-objective-3",
+      "description": "Evaluate SE(3) matrix exponentials for finite screw displacements with coupled rotation and helical pitch translation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-1"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-3-objective-1",
+      "description": "Construct standard Denavit-Hartenberg link transforms A_i(theta_i, d_i, a_i, alpha_i) and multiply chains to obtain end-effector pose.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-2"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-3-objective-2",
+      "description": "Formulate Product of Exponentials (PoE) forward kinematics T(theta) = exp([S_1]theta_1)...exp([S_n]theta_n) M in the space frame.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-2"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-3-objective-3",
+      "description": "Reconcile DH parameter conventions against global PoE screw axes for revolute and prismatic joints.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-2"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-4-objective-1",
+      "description": "Assemble spatial and geometric manipulator Jacobians J(q) mapping joint velocities to end-effector linear and angular twists.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-3"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-4-objective-2",
+      "description": "Compute Yoshikawa manipulability w = sqrt(det(J J^T)) and singular value bounds for planar and spatial arms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-3"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-4-objective-3",
+      "description": "Identify interior, wrist, and workspace-boundary singularities where rank(J) drops and velocity directions vanish.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-3"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-5-objective-1",
+      "description": "Apply static virtual-work duality tau = J(q)^T F to compute required joint holding torques against external end-effector wrenches.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-2"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-5-objective-2",
+      "description": "Evaluate damped least-squares (Levenberg-Marquardt) Jacobian inverses J^T (J J^T + lambda^2 I)^(-1) near singular configurations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-2"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-5-objective-3",
+      "description": "Decompose redundant joint velocities into minimum-norm task motion and null-space (I - J^+ J) self-motion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-2"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-6-objective-1",
+      "description": "Derive joint-space inertia matrices M(q) from total link translational and rotational kinetic energy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-6-objective-2",
+      "description": "Compute Christoffel-symbol Coriolis/centrifugal torques C(q, q_dot) q_dot and verify skew-symmetry of M_dot - 2C.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-6-objective-3",
+      "description": "Evaluate configuration-dependent gravitational torque vectors g(q) and dynamic coupling torques across multi-link arms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-7-objective-1",
+      "description": "Calculate reflected load inertia J_L / N^2, inertia mismatch ratio, and optimal gear ratio N_opt = sqrt(J_L / J_m) for peak load acceleration.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-7-objective-2",
+      "description": "Relate motor armature voltage, back-EMF constant K_e, winding resistance R_a, and torque constant K_t across speed-torque curves.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-7-objective-3",
+      "description": "Evaluate continuous winding I^2 R thermal dissipation and steady-state junction temperature rise against allowable motor margins.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-8-objective-1",
+      "description": "Compute angular resolution, quantization variance, and finite-difference velocity noise amplification in quadrature encoders.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-8-objective-2",
+      "description": "Predict discrete sampling aliasing frequencies and zero-order-hold (ZOH) phase margin loss at crossover frequency omega_c.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-8-objective-3",
+      "description": "Combine gyroscope integration and accelerometer tilt corrections using complementary or discrete-time sensor fusion weights.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-9-objective-1",
+      "description": "Derive rest-to-rest cubic polynomial coefficients and calculate peak velocity 1.5*Delta_q / T and boundary acceleration 6*Delta_q / T^2.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-9-objective-2",
+      "description": "Formulate quintic polynomial time-scaling s(t) with zero initial/final acceleration to eliminate torque discontinuities at endpoints.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-9-objective-3",
+      "description": "Synthesize trapezoidal velocity profiles subject to simultaneous velocity and acceleration limits and identify triangular-profile bounds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-10-objective-1",
+      "description": "Analyze steady-state gravity sag under pure PD control versus exact equilibrium with PD plus feedforward gravity compensation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-10-objective-2",
+      "description": "Formulate computed-torque inverse-dynamics control tau = M(q)(q_dd_d + K_v e_dot + K_p e) + C(q,q_dot)q_dot + g(q) for decoupled error dynamics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-10-objective-3",
+      "description": "Select gains (K_p, K_v) for specified natural frequency omega_n and damping ratio zeta, and diagnose inertia-mismatch instability risks.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-11-objective-1",
+      "description": "Compute steady-state contact force F = K_d * K_e / (K_d + K_e) * (x_0 - x_e) when a Cartesian impedance controller contacts an elastic surface.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-11-objective-2",
+      "description": "Map desired Cartesian virtual stiffness K_x into configuration-dependent joint stiffness K_q = J(q)^T K_x J(q).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-11-objective-3",
+      "description": "Partition orthogonal motion-controlled and force-controlled task subspaces using natural and artificial constraints in hybrid control.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-12-objective-1",
+      "description": "Convert left and right wheel angular speeds into differential-drive chassis forward velocity v and yaw rate omega.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-12-objective-2",
+      "description": "Linearize unicycle odometry kinematics to construct state-transition Jacobians F_k and propagate prior covariance P_k|k-1.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-12-objective-3",
+      "description": "Compute Kalman gain K_k, innovation residual, and posterior covariance P_k|k for scalar and range-bearing landmark observations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-4"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-13-objective-1",
+      "description": "Recompute reflected inertia J_eff and steady motor current I_pred across gear-ratio and damping parameters in synthetic traces.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-5"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-13-objective-2",
+      "description": "Verify scalar EKF Kalman gain and posterior variance updates while flagging unmodeled motor-current anomalies.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-5"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-13-objective-3",
+      "description": "Preserve blank unrecorded thermal loss channels without zero substitution and avoid treating correlated sweeps as independent replicates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-5"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-14-objective-1",
+      "description": "Evaluate how gear ratio N simultaneously governs reflected inertia ratio, motor torque demand, winding I^2 R loss, and back-EMF voltage ceiling.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-14-objective-2",
+      "description": "Trade off manipulator link length L and elbow angle q_2 between reach/manipulability and joint gravitational torque load.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-14-objective-3",
+      "description": "Identify single-parameter bottlenecks where raising N fixes thermal torque limits while violating bus-voltage saturation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-project-guide-objective-1",
+      "description": "Compute workspace manipulability |det J| and reflected inertia mismatch ratio gamma_J across synthetic rehearsal and project drive candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-project-guide-objective-2",
+      "description": "Evaluate peak motor torque tau_m, RMS winding copper loss P_cu, and peak bus voltage V_req against five joint engineering thresholds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-project-guide-objective-3",
+      "description": "Diagnose model idealizations (rigid links, constant gear efficiency, fixed thermal ceiling) and separate screening from robot safety certification.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-15-objective-1",
+      "description": "Propagate end-effector force and motion specifications through Jacobian static duality, trajectory acceleration, and gearhead actuator limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-15-objective-2",
+      "description": "Verify dimensional consistency across rotational inertia, torque constants, electrical impedance, and Kalman covariance equations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-15-objective-3",
+      "description": "Quantify sensitivity of peak bus voltage and copper loss to simultaneous trajectory speedup and payload mass growth.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-16-objective-1",
+      "description": "Diagnose algebraic parameter degeneracies in steady-state motor current (K_t vs. b_m/eta) and single-step EKF variance matching (Q vs. R).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-16-objective-2",
+      "description": "Design orthogonal multi-speed, multi-load, and multi-innovation consistency checks (NIS) to break model non-identifiability.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-16-objective-3",
+      "description": "Separate mathematical model consistency from physical robot safety certification, regulatory compliance (ISO 10218 / ISO/TS 15066), or clinical deployment.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "robotics-mechatronics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "SO(3) rotations, Euler angles, gimbal lock & unit quaternions",
+        "lesson_ids": [
+          "robotics-mechatronics-1"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "SE(3) homogeneous transforms, twists & exponential coordinates",
+        "lesson_ids": [
+          "robotics-mechatronics-2"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Serial forward kinematics: Denavit-Hartenberg & Product of Exponentials",
+        "lesson_ids": [
+          "robotics-mechatronics-3"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Differential kinematics: Jacobians, manipulability & singularities",
+        "lesson_ids": [
+          "robotics-mechatronics-4"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Static force-torque duality, null-space redundancy & DLS inverse kinematics",
+        "lesson_ids": [
+          "robotics-mechatronics-5"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Euler-Lagrange manipulator dynamics: M(q), Coriolis & gravity",
+        "lesson_ids": [
+          "robotics-mechatronics-6"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Electromechanical actuation: motors, reflected inertia & thermal limits",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Sensors & sampled-data loops: quadrature encoders, IMUs, aliasing & ZOH",
+        "lesson_ids": [
+          "robotics-mechatronics-8"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Trajectory generation: cubic, quintic & trapezoidal time-scaling",
+        "lesson_ids": [
+          "robotics-mechatronics-9"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Model-based motion control: PD+gravity & computed torque",
+        "lesson_ids": [
+          "robotics-mechatronics-10"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Physical interaction control: impedance, admittance & hybrid force control",
+        "lesson_ids": [
+          "robotics-mechatronics-11"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Mobile kinematics & EKF localization plus synthetic telemetry virtual lab",
+        "lesson_ids": [
+          "robotics-mechatronics-12",
+          "robotics-mechatronics-13"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-12-practice",
+          "robotics-mechatronics-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled mechatronic trade-offs & optional drive-audit project guide",
+        "lesson_ids": [
+          "robotics-mechatronics-14",
+          "robotics-mechatronics-project-guide"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-14-practice",
+          "robotics-mechatronics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & model-identifiability case analysis",
+        "lesson_ids": [
+          "robotics-mechatronics-15",
+          "robotics-mechatronics-16"
+        ],
+        "assessment_ids": [
+          "robotics-mechatronics-15-practice",
+          "robotics-mechatronics-16-practice",
+          "robotics-mechatronics-integrative-project",
+          "robotics-mechatronics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "robotics-mechatronics-module-1",
+      "title": "3D Rotations (SO(3)), Euler Angles, Gimbal Lock & Unit Quaternions",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212",
+        "robotics-mechatronics-ref-mr-foundations"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-1",
+          "title": "3D Rotations (SO(3)), Euler Angles, Gimbal Lock & Unit Quaternions",
+          "reading": "modules/01-so3-rotations-quaternions.md",
+          "worked_example": "For a 60 deg (pi/3 rad) rotation about unit axis u_hat = (0, 0.6, 0.8), Rodrigues' formula rotates vector p = (1, 0, 0)^T to p' = (0.5000, 0.6928, -0.5196)^T while the corresponding unit quaternion has scalar part q_w = cos(pi/6) = 0.86603 and vector part q_v = (0, 0.3000, 0.4000).",
+          "objectives": [
+            "robotics-mechatronics-1-objective-1",
+            "robotics-mechatronics-1-objective-2",
+            "robotics-mechatronics-1-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-1:rodrigues-y-component",
+            "robotics-mechatronics-1:quaternion-scalar-part",
+            "robotics-mechatronics-1:so3-quaternion-table",
+            "robotics-mechatronics-1:so3-properties-select",
+            "robotics-mechatronics-1:euler-gimbal-lock",
+            "robotics-mechatronics-1:slerp-advantage"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-1-card-1",
+            "robotics-mechatronics-1-card-2",
+            "robotics-mechatronics-1-card-3",
+            "robotics-mechatronics-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-2",
+      "title": "Homogeneous Transforms (SE(3)), Screw Twists & Exponential Coordinates",
+      "source_ids": [
+        "robotics-mechatronics-ref-mr-foundations",
+        "robotics-mechatronics-ref-libretexts-mech"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-2",
+          "title": "Homogeneous Transforms (SE(3)), Screw Twists & Exponential Coordinates",
+          "reading": "modules/02-se3-transforms-screw-twists.md",
+          "worked_example": "A rigid transform T_ab with R_z(90 deg) and translation p = (0.40, -0.20, 0.15)^T m maps body point p_b = (0.30, 0.10, 0)^T m to p_a = (0.30, 0.10, 0.15)^T m, while its inverse T_ba translates origin p_a = 0 to -R^T p = (0.20, 0.40, -0.15)^T m.",
+          "objectives": [
+            "robotics-mechatronics-2-objective-1",
+            "robotics-mechatronics-2-objective-2",
+            "robotics-mechatronics-2-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-2:se3-point-map-x",
+            "robotics-mechatronics-2:screw-helical-pitch",
+            "robotics-mechatronics-2:se3-inverse-adjoint-table",
+            "robotics-mechatronics-2:se3-twist-select",
+            "robotics-mechatronics-2:se3-bottom-row",
+            "robotics-mechatronics-2:screw-axis-frame"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-2-card-1",
+            "robotics-mechatronics-2-card-2",
+            "robotics-mechatronics-2-card-3",
+            "robotics-mechatronics-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-3",
+      "title": "Serial Manipulator Forward Kinematics: Standard DH & Product of Exponentials (PoE)",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212",
+        "robotics-mechatronics-ref-mit-212-syllabus",
+        "robotics-mechatronics-ref-mr-foundations"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-3",
+          "title": "Serial Manipulator Forward Kinematics: Standard DH & Product of Exponentials (PoE)",
+          "reading": "modules/03-forward-kinematics-dh-poe.md",
+          "worked_example": "For a planar 2R manipulator with L_1 = 0.60 m and L_2 = 0.40 m at q_1 = 30 deg, q_2 = 60 deg, the tip coordinates are x = 0.60×cos(30 deg) + 0.40×cos(90 deg) = 0.5196 m and y = 0.60×sin(30 deg) + 0.40×sin(90 deg) = 0.7000 m, matching the PoE exponential product.",
+          "objectives": [
+            "robotics-mechatronics-3-objective-1",
+            "robotics-mechatronics-3-objective-2",
+            "robotics-mechatronics-3-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-3:planar-2r-fk-x",
+            "robotics-mechatronics-3:spatial-3r-z-height",
+            "robotics-mechatronics-3:dh-poe-table",
+            "robotics-mechatronics-3:dh-poe-select",
+            "robotics-mechatronics-3:dh-transform-order",
+            "robotics-mechatronics-3:poe-home-matrix"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-3-card-1",
+            "robotics-mechatronics-3-card-2",
+            "robotics-mechatronics-3-card-3",
+            "robotics-mechatronics-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-4",
+      "title": "Differential Kinematics: Geometric Jacobians, Manipulability & Singularities",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212-syllabus",
+        "robotics-mechatronics-ref-mit-212-notes",
+        "robotics-mechatronics-ref-mr-numerical-ik"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-4",
+          "title": "Differential Kinematics: Geometric Jacobians, Manipulability & Singularities",
+          "reading": "modules/04-jacobians-manipulability-singularities.md",
+          "worked_example": "For a planar 2R arm with L_1 = 0.50 m, L_2 = 0.40 m at q_2 = pi/3 rad, |det J| = L_1×L_2*|sin(q_2)| = 0.1732 m^2; at q_2 = 0 or pi rad, |det J| vanishes, eliminating radial end-effector velocity capability.",
+          "objectives": [
+            "robotics-mechatronics-4-objective-1",
+            "robotics-mechatronics-4-objective-2",
+            "robotics-mechatronics-4-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-4:planar-2r-manipulability",
+            "robotics-mechatronics-4:planar-tip-vy",
+            "robotics-mechatronics-4:jacobian-singularity-table",
+            "robotics-mechatronics-4:jacobian-properties-select",
+            "robotics-mechatronics-4:spatial-vs-body-jacobian",
+            "robotics-mechatronics-4:condition-number-meaning"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-4-card-1",
+            "robotics-mechatronics-4-card-2",
+            "robotics-mechatronics-4-card-3",
+            "robotics-mechatronics-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-5",
+      "title": "Static Force-Torque Duality, Null-Space Redundancy & Damped Least-Squares (DLS) IK",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212-syllabus",
+        "robotics-mechatronics-ref-mit-212-notes",
+        "robotics-mechatronics-ref-mr-numerical-ik"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-5",
+          "title": "Static Force-Torque Duality, Null-Space Redundancy & Damped Least-Squares (DLS) IK",
+          "reading": "modules/05-statics-redundancy-dls-ik.md",
+          "worked_example": "When a scalar Jacobian mode has singular value sigma = 0.050 m/rad and damping factor lambda = 0.100 m/rad, damped inverse gain is sigma / (sigma^2 + lambda^2) = 0.050 / 0.0125 = 4.00 rad/m instead of an unbounded 1/sigma = 20.0 rad/m.",
+          "objectives": [
+            "robotics-mechatronics-5-objective-1",
+            "robotics-mechatronics-5-objective-2",
+            "robotics-mechatronics-5-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-5:dls-ik-step",
+            "robotics-mechatronics-5:static-torque-joint1",
+            "robotics-mechatronics-5:statics-nullspace-table",
+            "robotics-mechatronics-5:ik-redundancy-select",
+            "robotics-mechatronics-5:ik-branch-continuity",
+            "robotics-mechatronics-5:pseudoinverse-norm"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-5-card-1",
+            "robotics-mechatronics-5-card-2",
+            "robotics-mechatronics-5-card-3",
+            "robotics-mechatronics-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-6",
+      "title": "Euler-Lagrange Manipulator Dynamics: Inertia Matrix, Coriolis & Gravity Terms",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212",
+        "robotics-mechatronics-ref-mit-6832",
+        "robotics-mechatronics-ref-mr-lagrangian"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-6",
+          "title": "Euler-Lagrange Manipulator Dynamics: Inertia Matrix, Coriolis & Gravity Terms",
+          "reading": "modules/06-euler-lagrange-dynamics.md",
+          "worked_example": "For a planar 2R arm (m_1 = 2.0 kg, L_1 = 0.50 m, l_c1 = 0.25 m, I_1 = 0.040 kg·m^2; m_2 = 1.5 kg, L_2 = 0.40 m, l_c2 = 0.20 m, I_2 = 0.020 kg·m^2) at q_2 = pi/2 rad, the diagonal base inertia element is M_11 = 0.6200 kg·m^2 while coupling M_12 = 0.0800 kg·m^2.",
+          "objectives": [
+            "robotics-mechatronics-6-objective-1",
+            "robotics-mechatronics-6-objective-2",
+            "robotics-mechatronics-6-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-6:inertia-m11",
+            "robotics-mechatronics-6:gravity-torque-g1",
+            "robotics-mechatronics-6:dynamics-terms-table",
+            "robotics-mechatronics-6:lagrangian-select",
+            "robotics-mechatronics-6:coriolis-vs-centrifugal",
+            "robotics-mechatronics-6:lagrangian-potential"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-6-card-1",
+            "robotics-mechatronics-6-card-2",
+            "robotics-mechatronics-6-card-3",
+            "robotics-mechatronics-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-7",
+      "title": "Electromechanical Actuation: DC/BLDC Motors, Reflected Inertia & Thermal Limits",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212-notes",
+        "robotics-mechatronics-ref-mit-6832-readings",
+        "robotics-mechatronics-ref-libretexts-mech"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-7",
+          "title": "Electromechanical Actuation: DC/BLDC Motors, Reflected Inertia & Thermal Limits",
+          "reading": "modules/07-actuation-reflected-inertia-motors.md",
+          "worked_example": "Matching a load inertia J_L = 0.180 kg·m^2 to a motor rotor J_m = 2.00×10⁻⁴ kg·m^2 yields optimal acceleration gear ratio N_opt = sqrt(0.180 / 2.00×10⁻⁴) = 30.0, giving reflected inertia J_L/N^2 = 2.00×10⁻⁴ kg·m^2 and total motor-shaft inertia J_eff = 4.00×10⁻⁴ kg·m^2.",
+          "objectives": [
+            "robotics-mechatronics-7-objective-1",
+            "robotics-mechatronics-7-objective-2",
+            "robotics-mechatronics-7-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-7:optimal-gear-ratio",
+            "robotics-mechatronics-7:winding-copper-loss",
+            "robotics-mechatronics-7:actuator-budget-table",
+            "robotics-mechatronics-7:actuator-physics-select",
+            "robotics-mechatronics-7:no-load-speed",
+            "robotics-mechatronics-7:motor-constant-km"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-7-card-1",
+            "robotics-mechatronics-7-card-2",
+            "robotics-mechatronics-7-card-3",
+            "robotics-mechatronics-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-8",
+      "title": "Mechatronic Sensors & Sampled-Data Loops: Encoders, IMUs, Aliasing & ZOH Lag",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-16410",
+        "robotics-mechatronics-ref-libretexts-mech"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-8",
+          "title": "Mechatronic Sensors & Sampled-Data Loops: Encoders, IMUs, Aliasing & ZOH Lag",
+          "reading": "modules/08-sensors-encoders-imu-sampled-data.md",
+          "worked_example": "A 2048-PPR optical encoder read in 4x quadrature gives 8192 counts/rev (angular step 7.6699×10⁻⁴ rad/count); sampling a control loop at f_s = 200 Hz (T_s = 5.0 ms) introduces ZOH phase lag phi_ZOH = omega_c × T_s / 2 = 0.125 rad (7.16 deg) at omega_c = 50 rad/s.",
+          "objectives": [
+            "robotics-mechatronics-8-objective-1",
+            "robotics-mechatronics-8-objective-2",
+            "robotics-mechatronics-8-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-8:zoh-phase-lag",
+            "robotics-mechatronics-8:encoder-velocity-step",
+            "robotics-mechatronics-8:sampled-sensor-table",
+            "robotics-mechatronics-8:sensors-select",
+            "robotics-mechatronics-8:nyquist-criterion",
+            "robotics-mechatronics-8:imu-gyro-bias"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-8-card-1",
+            "robotics-mechatronics-8-card-2",
+            "robotics-mechatronics-8-card-3",
+            "robotics-mechatronics-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-9",
+      "title": "Joint-Space & Task-Space Trajectory Generation: Cubic, Quintic & Trapezoidal Profiles",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-6832-readings",
+        "robotics-mechatronics-ref-mr-foundations",
+        "robotics-mechatronics-ref-libretexts-mech"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-9",
+          "title": "Joint-Space & Task-Space Trajectory Generation: Cubic, Quintic & Trapezoidal Profiles",
+          "reading": "modules/09-cubic-quintic-trajectories.md",
+          "worked_example": "A rest-to-rest cubic trajectory moving Delta_q = 1.20 rad over T = 0.80 s reaches midpoint velocity v_max = 1.5 × 1.20 / 0.80 = 2.25 rad/s and initial acceleration a_0 = 6 × 1.20 / 0.64 = 11.25 rad/s^2, whereas a quintic profile peaks at 1.875 × 1.20 / 0.80 = 2.8125 rad/s with zero endpoint jerk step.",
+          "objectives": [
+            "robotics-mechatronics-9-objective-1",
+            "robotics-mechatronics-9-objective-2",
+            "robotics-mechatronics-9-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-9:cubic-peak-velocity",
+            "robotics-mechatronics-9:trapezoidal-total-time",
+            "robotics-mechatronics-9:trajectory-profiles-table",
+            "robotics-mechatronics-9:trajectory-select",
+            "robotics-mechatronics-9:quintic-boundary-count",
+            "robotics-mechatronics-9:joint-vs-task-space"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-9-card-1",
+            "robotics-mechatronics-9-card-2",
+            "robotics-mechatronics-9-card-3",
+            "robotics-mechatronics-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-10",
+      "title": "Model-Based Motion Control: PD+Gravity & Computed-Torque Feedback Linearization",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212-notes",
+        "robotics-mechatronics-ref-mit-6832",
+        "robotics-mechatronics-ref-mr-force-control"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-10",
+          "title": "Model-Based Motion Control: PD+Gravity & Computed-Torque Feedback Linearization",
+          "reading": "modules/10-computed-torque-motion-control.md",
+          "worked_example": "To achieve critically damped error convergence (zeta = 1.0) at natural frequency omega_n = 15.0 rad/s in computed-torque control, outer-loop gains are K_p = omega_n^2 = 225 s^-2 and K_v = 2×zeta×omega_n = 30.0 s^-1, independent of configuration-varying M(q) when the inertia model is exact.",
+          "objectives": [
+            "robotics-mechatronics-10-objective-1",
+            "robotics-mechatronics-10-objective-2",
+            "robotics-mechatronics-10-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-10:computed-torque-kp",
+            "robotics-mechatronics-10:pd-gravity-sag",
+            "robotics-mechatronics-10:computed-torque-table",
+            "robotics-mechatronics-10:motion-control-select",
+            "robotics-mechatronics-10:gravity-comp-advantage",
+            "robotics-mechatronics-10:feedforward-acceleration"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-10-card-1",
+            "robotics-mechatronics-10-card-2",
+            "robotics-mechatronics-10-card-3",
+            "robotics-mechatronics-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-11",
+      "title": "Physical Interaction Control: Impedance, Admittance & Hybrid Force-Position Regulation",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212",
+        "robotics-mechatronics-ref-mit-212-notes",
+        "robotics-mechatronics-ref-mr-force-control"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-11",
+          "title": "Physical Interaction Control: Impedance, Admittance & Hybrid Force-Position Regulation",
+          "reading": "modules/11-impedance-hybrid-force-control.md",
+          "worked_example": "When a Cartesian impedance controller with virtual stiffness K_d = 400 N/m commands virtual equilibrium 0.030 m inside a compliant surface of stiffness K_e = 1200 N/m, steady-state contact force is F = (400×1200)/(400+1200) × 0.030 = 9.00 N and surface deflection is 7.50 mm.",
+          "objectives": [
+            "robotics-mechatronics-11-objective-1",
+            "robotics-mechatronics-11-objective-2",
+            "robotics-mechatronics-11-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-11:impedance-contact-force",
+            "robotics-mechatronics-11:joint-stiffness-k11",
+            "robotics-mechatronics-11:interaction-control-table",
+            "robotics-mechatronics-11:interaction-select",
+            "robotics-mechatronics-11:impedance-vs-admittance",
+            "robotics-mechatronics-11:stiff-contact-hazard"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-11-card-1",
+            "robotics-mechatronics-11-card-2",
+            "robotics-mechatronics-11-card-3",
+            "robotics-mechatronics-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-12",
+      "title": "Mobile-Robot Kinematics & EKF Localization: Differential Drive & Covariance Updates",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-16410",
+        "robotics-mechatronics-ref-mit-16410-notes"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-12",
+          "title": "Mobile-Robot Kinematics & EKF Localization: Differential Drive & Covariance Updates",
+          "reading": "modules/12-mobile-kinematics-ekf-localization.md",
+          "worked_example": "A differential-drive robot (wheel radius r = 0.10 m, track width b = 0.50 m) running wheel speeds omega_R = 8.0 rad/s and omega_L = 6.0 rad/s moves at v = 0.70 m/s and omega = 0.40 rad/s; in a scalar EKF step with P_pred = 0.080 m^2 and measurement variance R = 0.020 m^2, Kalman gain is K = 0.800 and posterior variance drops to P_post = 0.0160 m^2.",
+          "objectives": [
+            "robotics-mechatronics-12-objective-1",
+            "robotics-mechatronics-12-objective-2",
+            "robotics-mechatronics-12-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-12:diff-drive-linear-vel",
+            "robotics-mechatronics-12:ekf-posterior-variance",
+            "robotics-mechatronics-12:ekf-mobile-table",
+            "robotics-mechatronics-12:ekf-localization-select",
+            "robotics-mechatronics-12:ekf-innovation-s",
+            "robotics-mechatronics-12:unicycle-f-jacobian"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-12-card-1",
+            "robotics-mechatronics-12-card-2",
+            "robotics-mechatronics-12-card-3",
+            "robotics-mechatronics-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-13",
+      "title": "Virtual Lab: Synthetic Actuator, Reflected-Inertia & EKF Telemetry Reconciliation",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-6832-readings",
+        "robotics-mechatronics-ref-mit-16410",
+        "robotics-mechatronics-ref-mit-16410-notes"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-13",
+          "title": "Virtual Lab: Synthetic Actuator, Reflected-Inertia & EKF Telemetry Reconciliation",
+          "reading": "labs/mechatronic-telemetry-ekf-lab.md",
+          "worked_example": "For trace RM01 (gear-sweep: N = 20.0, eta = 0.88, J_m = 1.20×10⁻⁴ kg·m^2, J_L = 0.0480 kg·m^2, K_t = 0.160 N·m/A, R_a = 0.80 Ohm, b_m = 2.0×10⁻⁴ N·m×s/rad, omega_m = 40.0 rad/s, tau_L = 2.20 N·m), J_eff = 2.40×10⁻⁴ kg·m^2, I_pred = 0.83125 A, I^2 R = 0.5528 W, and EKF gain K = 0.050/(0.050+0.050) = 0.5000.",
+          "objectives": [
+            "robotics-mechatronics-13-objective-1",
+            "robotics-mechatronics-13-objective-2",
+            "robotics-mechatronics-13-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-13:rm02-reflected-inertia",
+            "robotics-mechatronics-13:rm06-ekf-gain",
+            "robotics-mechatronics-13:lab-reconciliation",
+            "robotics-mechatronics-13:lab-provenance-select",
+            "robotics-mechatronics-13:rm05-missing-rule",
+            "robotics-mechatronics-13:rm05-ekf-consistent"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-13-card-1",
+            "robotics-mechatronics-13-card-2",
+            "robotics-mechatronics-13-card-3",
+            "robotics-mechatronics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-14",
+      "title": "Coupled Kinematic, Dynamic, Actuator-Thermal & Control-Bandwidth Trade-Offs",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212-syllabus",
+        "robotics-mechatronics-ref-mit-6832"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-14",
+          "title": "Coupled Kinematic, Dynamic, Actuator-Thermal & Control-Bandwidth Trade-Offs",
+          "reading": "modules/13-coupled-mechatronic-tradeoffs.md",
+          "worked_example": "Increasing gear ratio from N = 25 to N = 50 cuts load-reflected torque and RMS copper loss by 4x, yet doubles required back-EMF voltage K_t × N × omega_L and quadruples motor-rotor inertial torque J_m × N × ddq_L during rapid slews, potentially exceeding a 48 V bus ceiling.",
+          "objectives": [
+            "robotics-mechatronics-14-objective-1",
+            "robotics-mechatronics-14-objective-2",
+            "robotics-mechatronics-14-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-14:coupled-motor-torque",
+            "robotics-mechatronics-14:coupled-bus-voltage",
+            "robotics-mechatronics-14:coupled-tradeoff-table",
+            "robotics-mechatronics-14:tradeoffs-select",
+            "robotics-mechatronics-14:inertia-mismatch-impact",
+            "robotics-mechatronics-14:decoupled-design-pitfall"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-14-card-1",
+            "robotics-mechatronics-14-card-2",
+            "robotics-mechatronics-14-card-3",
+            "robotics-mechatronics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-15",
+      "title": "Coupled 2-DOF Manipulator & Mechatronic Drive Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212-syllabus",
+        "robotics-mechatronics-ref-mit-6832-readings"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-project-guide",
+          "title": "Coupled 2-DOF Manipulator & Mechatronic Drive Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/mechatronic-drive-audit-project-guide.md",
+          "worked_example": "For separate worked candidate X_DRV (L = 0.50 m, q_2 = 1.000 rad, N = 30.0, eta = 0.90, J_m = 1.60×10⁻⁴ kg·m^2, J_L = 0.250 kg·m^2, K_t = 0.220 N·m/A, R_a = 0.65 Ohm, tau_grav = 25.0 N·m, tau_rms = 18.0 N·m, ddq = 8.0 rad/s^2, dq = 3.0 rad/s), |det J| = 0.21037 m^2, gamma_J = 1.736, tau_m = 1.0384 N·m, P_cu = 5.969 W, and V_req = 22.868 V, clearing all five thresholds.",
+          "objectives": [
+            "robotics-mechatronics-project-guide-objective-1",
+            "robotics-mechatronics-project-guide-objective-2",
+            "robotics-mechatronics-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-project-guide:rehearsal-r1-manip",
+            "robotics-mechatronics-project-guide:rehearsal-r1-taum",
+            "robotics-mechatronics-project-guide:rehearsal-full-reconcile",
+            "robotics-mechatronics-project-guide:rehearsal-assumptions",
+            "robotics-mechatronics-project-guide:rehearsal-r2-gamma",
+            "robotics-mechatronics-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-project-guide-card-1",
+            "robotics-mechatronics-project-guide-card-2",
+            "robotics-mechatronics-project-guide-card-3",
+            "robotics-mechatronics-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Kinematics, Dynamics & Control Budgets",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212-notes",
+        "robotics-mechatronics-ref-mit-6832",
+        "robotics-mechatronics-ref-mr-lagrangian"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Kinematics, Dynamics & Control Budgets",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "Halving slew duration T in a cubic trajectory quadruples peak acceleration (a_max proportional to 1/T^2) and doubles peak velocity (v_max proportional to 1/T); for a geared axis, inertial motor torque scales 4x while back-EMF doubles, sharply tightening bus-voltage headroom.",
+          "objectives": [
+            "robotics-mechatronics-15-objective-1",
+            "robotics-mechatronics-15-objective-2",
+            "robotics-mechatronics-15-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-15:synth-static-tau1",
+            "robotics-mechatronics-15:synth-quintic-apeak",
+            "robotics-mechatronics-15:synth-audit-table",
+            "robotics-mechatronics-15:synth-limits-select",
+            "robotics-mechatronics-15:dimensional-check",
+            "robotics-mechatronics-15:speedup-voltage-risk"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-15-card-1",
+            "robotics-mechatronics-15-card-2",
+            "robotics-mechatronics-15-card-3",
+            "robotics-mechatronics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "robotics-mechatronics-module-17",
+      "title": "Case Analysis: Model Discrimination, Parameter Identifiability & EKF Consistency",
+      "source_ids": [
+        "robotics-mechatronics-ref-mit-212-notes",
+        "robotics-mechatronics-ref-mit-16410",
+        "robotics-mechatronics-ref-mit-16410-notes"
+      ],
+      "lessons": [
+        {
+          "id": "robotics-mechatronics-16",
+          "title": "Case Analysis: Model Discrimination, Parameter Identifiability & EKF Consistency",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two synthetic motor-drive models D1 (K_t = 0.200 N·m/A, b_eff = 2.00×10⁻³ N·m×s/rad) and D2 (K_t = 0.220 N·m/A, b_eff = 2.75×10⁻³ N·m×s/rad) produce identical steady current I = 1.500 A at omega_m = 40.0 rad/s and load tau_eff = 0.220 N·m, yet diverge by 0.150 A at omega_m = 100.0 rad/s, proving multi-speed sweeps break collinearity.",
+          "objectives": [
+            "robotics-mechatronics-16-objective-1",
+            "robotics-mechatronics-16-objective-2",
+            "robotics-mechatronics-16-objective-3"
+          ],
+          "question_ids": [
+            "robotics-mechatronics-16:discrim-d1-current",
+            "robotics-mechatronics-16:discrim-delta-amp",
+            "robotics-mechatronics-16:model-identifiability-table",
+            "robotics-mechatronics-16:identifiability-select",
+            "robotics-mechatronics-16:inertia-excitation",
+            "robotics-mechatronics-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "robotics-mechatronics-16-card-1",
+            "robotics-mechatronics-16-card-2",
+            "robotics-mechatronics-16-card-3",
+            "robotics-mechatronics-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "robotics-mechatronics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "3D Rotations (SO(3)), Euler Angles, Gimbal Lock & Unit Quaternions practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "robotics-mechatronics-1-objective-1",
+        "robotics-mechatronics-1-objective-2",
+        "robotics-mechatronics-1-objective-3",
+        "robotics-mechatronics-outcome-1"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-1:rodrigues-y-component",
+        "robotics-mechatronics-1:quaternion-scalar-part",
+        "robotics-mechatronics-1:so3-quaternion-table",
+        "robotics-mechatronics-1:so3-properties-select",
+        "robotics-mechatronics-1:euler-gimbal-lock",
+        "robotics-mechatronics-1:slerp-advantage"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Homogeneous Transforms (SE(3)), Screw Twists & Exponential Coordinates practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "robotics-mechatronics-2-objective-1",
+        "robotics-mechatronics-2-objective-2",
+        "robotics-mechatronics-2-objective-3",
+        "robotics-mechatronics-outcome-1"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-2:se3-point-map-x",
+        "robotics-mechatronics-2:screw-helical-pitch",
+        "robotics-mechatronics-2:se3-inverse-adjoint-table",
+        "robotics-mechatronics-2:se3-twist-select",
+        "robotics-mechatronics-2:se3-bottom-row",
+        "robotics-mechatronics-2:screw-axis-frame"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Serial Manipulator Forward Kinematics: Standard DH & Product of Exponentials (PoE) practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "robotics-mechatronics-3-objective-1",
+        "robotics-mechatronics-3-objective-2",
+        "robotics-mechatronics-3-objective-3",
+        "robotics-mechatronics-outcome-2"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-3:planar-2r-fk-x",
+        "robotics-mechatronics-3:spatial-3r-z-height",
+        "robotics-mechatronics-3:dh-poe-table",
+        "robotics-mechatronics-3:dh-poe-select",
+        "robotics-mechatronics-3:dh-transform-order",
+        "robotics-mechatronics-3:poe-home-matrix"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Differential Kinematics: Geometric Jacobians, Manipulability & Singularities practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "robotics-mechatronics-4-objective-1",
+        "robotics-mechatronics-4-objective-2",
+        "robotics-mechatronics-4-objective-3",
+        "robotics-mechatronics-outcome-3"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-4:planar-2r-manipulability",
+        "robotics-mechatronics-4:planar-tip-vy",
+        "robotics-mechatronics-4:jacobian-singularity-table",
+        "robotics-mechatronics-4:jacobian-properties-select",
+        "robotics-mechatronics-4:spatial-vs-body-jacobian",
+        "robotics-mechatronics-4:condition-number-meaning"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Static Force-Torque Duality, Null-Space Redundancy & Damped Least-Squares (DLS) IK practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "robotics-mechatronics-5-objective-1",
+        "robotics-mechatronics-5-objective-2",
+        "robotics-mechatronics-5-objective-3",
+        "robotics-mechatronics-outcome-2"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-5:dls-ik-step",
+        "robotics-mechatronics-5:static-torque-joint1",
+        "robotics-mechatronics-5:statics-nullspace-table",
+        "robotics-mechatronics-5:ik-redundancy-select",
+        "robotics-mechatronics-5:ik-branch-continuity",
+        "robotics-mechatronics-5:pseudoinverse-norm"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Euler-Lagrange Manipulator Dynamics: Inertia Matrix, Coriolis & Gravity Terms practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "robotics-mechatronics-6-objective-1",
+        "robotics-mechatronics-6-objective-2",
+        "robotics-mechatronics-6-objective-3",
+        "robotics-mechatronics-outcome-4"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-6:inertia-m11",
+        "robotics-mechatronics-6:gravity-torque-g1",
+        "robotics-mechatronics-6:dynamics-terms-table",
+        "robotics-mechatronics-6:lagrangian-select",
+        "robotics-mechatronics-6:coriolis-vs-centrifugal",
+        "robotics-mechatronics-6:lagrangian-potential"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electromechanical Actuation: DC/BLDC Motors, Reflected Inertia & Thermal Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-1",
+        "robotics-mechatronics-7-objective-2",
+        "robotics-mechatronics-7-objective-3",
+        "robotics-mechatronics-outcome-4"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-7:optimal-gear-ratio",
+        "robotics-mechatronics-7:winding-copper-loss",
+        "robotics-mechatronics-7:actuator-budget-table",
+        "robotics-mechatronics-7:actuator-physics-select",
+        "robotics-mechatronics-7:no-load-speed",
+        "robotics-mechatronics-7:motor-constant-km"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mechatronic Sensors & Sampled-Data Loops: Encoders, IMUs, Aliasing & ZOH Lag practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "robotics-mechatronics-8-objective-1",
+        "robotics-mechatronics-8-objective-2",
+        "robotics-mechatronics-8-objective-3",
+        "robotics-mechatronics-outcome-4"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-8:zoh-phase-lag",
+        "robotics-mechatronics-8:encoder-velocity-step",
+        "robotics-mechatronics-8:sampled-sensor-table",
+        "robotics-mechatronics-8:sensors-select",
+        "robotics-mechatronics-8:nyquist-criterion",
+        "robotics-mechatronics-8:imu-gyro-bias"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Joint-Space & Task-Space Trajectory Generation: Cubic, Quintic & Trapezoidal Profiles practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "robotics-mechatronics-9-objective-1",
+        "robotics-mechatronics-9-objective-2",
+        "robotics-mechatronics-9-objective-3",
+        "robotics-mechatronics-outcome-4"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-9:cubic-peak-velocity",
+        "robotics-mechatronics-9:trapezoidal-total-time",
+        "robotics-mechatronics-9:trajectory-profiles-table",
+        "robotics-mechatronics-9:trajectory-select",
+        "robotics-mechatronics-9:quintic-boundary-count",
+        "robotics-mechatronics-9:joint-vs-task-space"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Model-Based Motion Control: PD+Gravity & Computed-Torque Feedback Linearization practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "robotics-mechatronics-10-objective-1",
+        "robotics-mechatronics-10-objective-2",
+        "robotics-mechatronics-10-objective-3",
+        "robotics-mechatronics-outcome-4"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-10:computed-torque-kp",
+        "robotics-mechatronics-10:pd-gravity-sag",
+        "robotics-mechatronics-10:computed-torque-table",
+        "robotics-mechatronics-10:motion-control-select",
+        "robotics-mechatronics-10:gravity-comp-advantage",
+        "robotics-mechatronics-10:feedforward-acceleration"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Physical Interaction Control: Impedance, Admittance & Hybrid Force-Position Regulation practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "robotics-mechatronics-11-objective-1",
+        "robotics-mechatronics-11-objective-2",
+        "robotics-mechatronics-11-objective-3",
+        "robotics-mechatronics-outcome-4"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-11:impedance-contact-force",
+        "robotics-mechatronics-11:joint-stiffness-k11",
+        "robotics-mechatronics-11:interaction-control-table",
+        "robotics-mechatronics-11:interaction-select",
+        "robotics-mechatronics-11:impedance-vs-admittance",
+        "robotics-mechatronics-11:stiff-contact-hazard"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mobile-Robot Kinematics & EKF Localization: Differential Drive & Covariance Updates practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "robotics-mechatronics-12-objective-1",
+        "robotics-mechatronics-12-objective-2",
+        "robotics-mechatronics-12-objective-3",
+        "robotics-mechatronics-outcome-4"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-12:diff-drive-linear-vel",
+        "robotics-mechatronics-12:ekf-posterior-variance",
+        "robotics-mechatronics-12:ekf-mobile-table",
+        "robotics-mechatronics-12:ekf-localization-select",
+        "robotics-mechatronics-12:ekf-innovation-s",
+        "robotics-mechatronics-12:unicycle-f-jacobian"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic actuator, reflected inertia, and EKF telemetry reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "robotics-mechatronics-13-objective-1",
+        "robotics-mechatronics-13-objective-2",
+        "robotics-mechatronics-13-objective-3",
+        "robotics-mechatronics-outcome-5"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-13:rm02-reflected-inertia",
+        "robotics-mechatronics-13:rm06-ekf-gain",
+        "robotics-mechatronics-13:lab-reconciliation",
+        "robotics-mechatronics-13:lab-provenance-select",
+        "robotics-mechatronics-13:rm05-missing-rule",
+        "robotics-mechatronics-13:rm05-ekf-consistent"
+      ],
+      "points": 10
+    },
+    {
+      "id": "robotics-mechatronics-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Kinematic, Dynamic, Actuator-Thermal & Control-Bandwidth Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "robotics-mechatronics-14-objective-1",
+        "robotics-mechatronics-14-objective-2",
+        "robotics-mechatronics-14-objective-3",
+        "robotics-mechatronics-outcome-6"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-14:coupled-motor-torque",
+        "robotics-mechatronics-14:coupled-bus-voltage",
+        "robotics-mechatronics-14:coupled-tradeoff-table",
+        "robotics-mechatronics-14:tradeoffs-select",
+        "robotics-mechatronics-14:inertia-mismatch-impact",
+        "robotics-mechatronics-14:decoupled-design-pitfall"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled 2-DOF manipulator & drive audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "robotics-mechatronics-project-guide-objective-1",
+        "robotics-mechatronics-project-guide-objective-2",
+        "robotics-mechatronics-project-guide-objective-3",
+        "robotics-mechatronics-outcome-6"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-project-guide:rehearsal-r1-manip",
+        "robotics-mechatronics-project-guide:rehearsal-r1-taum",
+        "robotics-mechatronics-project-guide:rehearsal-full-reconcile",
+        "robotics-mechatronics-project-guide:rehearsal-assumptions",
+        "robotics-mechatronics-project-guide:rehearsal-r2-gamma",
+        "robotics-mechatronics-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "robotics-mechatronics-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Kinematics, Dynamics & Control Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "robotics-mechatronics-15-objective-1",
+        "robotics-mechatronics-15-objective-2",
+        "robotics-mechatronics-15-objective-3",
+        "robotics-mechatronics-outcome-6"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-15:synth-static-tau1",
+        "robotics-mechatronics-15:synth-quintic-apeak",
+        "robotics-mechatronics-15:synth-audit-table",
+        "robotics-mechatronics-15:synth-limits-select",
+        "robotics-mechatronics-15:dimensional-check",
+        "robotics-mechatronics-15:speedup-voltage-risk"
+      ],
+      "points": 10
+    },
+    {
+      "id": "robotics-mechatronics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination, Parameter Identifiability & EKF Consistency practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "robotics-mechatronics-16-objective-1",
+        "robotics-mechatronics-16-objective-2",
+        "robotics-mechatronics-16-objective-3",
+        "robotics-mechatronics-outcome-6"
+      ],
+      "question_ids": [
+        "robotics-mechatronics-16:discrim-d1-current",
+        "robotics-mechatronics-16:discrim-delta-amp",
+        "robotics-mechatronics-16:model-identifiability-table",
+        "robotics-mechatronics-16:identifiability-select",
+        "robotics-mechatronics-16:inertia-excitation",
+        "robotics-mechatronics-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "robotics-mechatronics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled 2-DOF manipulator & drive audit milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "robotics-mechatronics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Robotics and mechatronics model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/mechatronic-telemetry-traces.csv",
+    "assignments/mechatronic-drive-rehearsal.csv",
+    "assessment-specs/mechatronic-drive-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Robotics and Mechatronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV actuator/EKF virtual lab, optional coupled drive-audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All manipulators, motor/gearhead parameters, sensor traces, and EKF covariance matrices are synthetic teaching models rather than physical dyno or field measurements.",
+    "Physical robot safety certification, regulatory approval (ISO 10218, ISO/TS 15066, ANSI/RIA R15.06, UL 1740, CE Machinery Regulation, IEC 61508 SIL / ISO 13849 PL), human-robot collaborative contact-force qualification, clinical surgical device clearance, and autonomous vehicle road-deployment approval are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Physical robot safety certification, industrial cell safeguarding sign-off, and ISO 10218 / ISO/TS 15066 / ANSI R15.06 regulatory compliance.",
+    "Hardware safety-PLC wiring, SIL/PL functional safety validation, UL/CE machinery certification, and commercial robot deployment.",
+    "Clinical surgical robotics clearance, human-tissue interaction validation, and medical device regulatory pathways.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

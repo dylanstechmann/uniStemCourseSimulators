@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "embedded-systems",
+  "cases": [
+    {
+      "id": "embedded-systems:case",
+      "prompt": "A synthetic microcontroller node logs an I2C Fast-Mode rise time t_r = 254.19 ns and a single-frequency ADC SINAD = 68.0 dB at f_in = 5.0 kHz. Explain why neither scalar reading uniquely identifies (R_p, C_bus) or isolates aperture clock jitter from static quantization/thermal noise, and propose two orthogonal physical probes without claiming functional-safety certification.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "embedded-systems-16-objective-1",
+        "embedded-systems-16-objective-2",
+        "embedded-systems-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "embedded-systems-case-criterion-1",
+          "criterion": "Explains that t_r = 0.8473 * R_p * C_bus constrains only the R_p * C_bus product, requiring a static V_OL/I_OL sink-current measurement or pull-up swap to separate R_p from C_bus.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "embedded-systems-case-criterion-2",
+          "criterion": "Shows that sweeping input tone f_in separates -20 dB/decade aperture jitter SNR_j from frequency-flat quantization/thermal noise.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "embedded-systems-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic algebraic identifiability without ISO 26262, DO-178C, IEC 62304, medical regulatory, or commercial deployment claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "embedded-systems:project-m1-rms-utilization",
+      "prompt": "Coupled embedded node project milestone 1 (suggested week 13). Compute 3-task Rate Monotonic CPU utilization U_rms = sum(C_i / T_i) and Liu-Layland margin for candidates P_E1, P_E2, P_E3, and P_E4 in assessment-specs/embedded-node-candidates.csv and check U_rms <= 0.77976 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed U_rms = C_1/T_1 + C_2/T_2 + C_3/T_3 independently for P_E1..P_E4 without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified that P_E1 (0.6000), P_E2 (0.6400), and P_E4 (0.6350) clear the 0.77976 bound while P_E3 (0.9800) fails.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted that Liu-Layland assumes independent implicit-deadline tasks with zero mutex blocking.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "embedded-systems:project-m2-interrupt-latency",
+      "prompt": "Coupled embedded node project milestone 2 (suggested week 13). Compute worst-case interrupt latency L_max = t_crit + t_stack + t_dma_stall for P_E1..P_E4 and compare against the 25.0 us screening limit (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I summed t_crit, t_stack, and t_dma_stall accurately in microseconds for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified P_E1 (16.0 us), P_E2 (16.0 us), and P_E4 (19.0 us) as passing <= 25.0 us while P_E3 (28.0 us) exceeds the limit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I contrasted PRIMASK critical-section reduction against DMA SRAM bank isolation.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "embedded-systems:project-m3-bus-adc-integrity",
+      "prompt": "Coupled embedded node project milestone 3 (suggested week 13). Compute I2C Fast-Mode rise time t_r = 0.8473 * R_p * C_bus in nanoseconds (limit <= 300.0 ns) and SAR ADC aperture-jitter SNR_j = -20*log10(2*pi*f_in*t_j) in dB (limit >= 70.0 dB) for P_E1..P_E4 (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I converted ohms and picofarads cleanly into nanoseconds for t_r across all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I flagged P_E2 (355.87 ns > 300.0 ns) and P_E3 (427.04 ns > 300.0 ns) as failing the Fast-Mode I2C rise-time bound and P_E3 (62.90 dB < 70.0 dB) as failing ADC jitter SNR.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that lumped RC rise time omits trace inductance and static V_OL sink-current verification.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "embedded-systems:project-m4-power-screening",
+      "prompt": "Coupled embedded node project milestone 4 (suggested week 14). Compute duty-cycled average current I_avg in mA (limit <= 1.50 mA) for P_E1..P_E4, apply all five screening bounds jointly, and report every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I calculated d_act = t_act / T_cycle and I_avg = d_act * I_act + (1 - d_act) * I_sleep accurately for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_E1 and P_E4 as passing all five bounds, P_E2 as failing solely I2C rise time (355.87 ns > 300.0 ns), and P_E3 as failing all five bounds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my pipeline on the separate rehearsal CSV (R_NODE_1, R_NODE_2) before evaluating P_E1..P_E4.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "embedded-systems:project-m5-limits-scope",
+      "prompt": "Coupled embedded node project milestone 5 (suggested week 14). Identify at least two simplifying assumptions across the five coupled equations, propose an orthogonal check for each, and separate algebraic screening from safety certification or medical device claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "embedded-systems-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., blocking-free Liu-Layland utilization, additive non-overlapping DMA stall, lumped I2C capacitance, jitter-only SNR, and constant-voltage current averaging).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal diagnostic checks (e.g., exact RTA with IPCP blocking, multi-frequency ADC tone sweeps, static V_OL sink tests).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from ISO 26262, DO-178C, IEC 62304, FDA/EMA clinical approval, and EMC qualification claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

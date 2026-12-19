@@ -52,6 +52,24 @@ export interface CurriculumPathway {
   source_ids: string[];
   sequence_note: string;
 }
+export interface TrackProject {
+  id: string;
+  title: string;
+  summary: string;
+  cost_and_sourcing_focus: string;
+  course_ids: string[];
+  source_ids?: string[];
+}
+export interface DegreeTrack {
+  id: string;
+  title: string;
+  goal: string;
+  non_credential_disclaimer: string;
+  foundation_course_ids: string[];
+  core_course_ids: string[];
+  advanced_or_queued_course_ids: string[];
+  hands_on_projects: TrackProject[];
+}
 export interface CurriculumMap {
   schema_version: string;
   description: string;
@@ -65,6 +83,7 @@ export interface CurriculumMap {
     advanced_nodes: string[];
     disclaimer: string;
   }[];
+  degree_tracks?: DegreeTrack[];
 }
 export interface LearningObjective {
   id: string;

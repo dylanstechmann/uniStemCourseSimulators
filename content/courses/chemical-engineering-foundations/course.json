@@ -2,11 +2,11 @@
   "schema_version": "1.0",
   "id": "chemical-engineering-foundations",
   "title": "Chemical Engineering Foundations",
-  "description": "An explicitly partial university-level survey of chemical engineering foundations: eight routes in six thematic modules spanning process variables and balances, reactive/recycle systems, energy and phase equilibrium, transport, reaction and separation concepts, a synthetic reconciliation lab and an integrated model-audit project. Deeper thermodynamics, fluid mechanics, heat/mass transfer, reaction and separation packages remain future distinct nodes. It is original, unreviewed and formative-only.",
+  "description": "An explicitly partial university-level survey and 14-week semester deepening of chemical engineering foundations: fourteen routes in twelve thematic modules spanning process variables and balances, reactive/recycle systems, energy and binary/nonideal phase equilibrium, transport and shell/packed-bed/transient scaling, ideal and multi-reaction nonisothermal kinetics, separation trade-offs and staged cascades, a synthetic reconciliation lab, an integrated model-audit project, and process dynamics with inherent-safety boundary synthesis. Deeper thermodynamics, fluid mechanics, and heat/mass transfer packages remain separate nodes. It is original, unreviewed and formative-only.",
   "domain": "Chemical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -74,6 +74,36 @@
       "id": "chemical-engineering-foundations-outcome-8",
       "description": "Integrate a conceptual flowsheet and evidence-based model audit without operational or safety approval claims.",
       "bloom": "create"
+    },
+    {
+      "id": "chemical-engineering-foundations-outcome-9",
+      "description": "Compute modified Raoult activity coefficients, bubble/dew pressure bounds and azeotropic limits without real mixture claims.",
+      "bloom": "apply"
+    },
+    {
+      "id": "chemical-engineering-foundations-outcome-10",
+      "description": "Apply cylindrical momentum shell balances, Ergun packed-bed pressure-drop terms and compressible choked-flow limits.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "chemical-engineering-foundations-outcome-11",
+      "description": "Evaluate transient Biot/Fourier conduction bounds, diffusive penetration scaling and Chilton–Colburn heat–mass analogies.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "chemical-engineering-foundations-outcome-12",
+      "description": "Analyze multi-reaction series/parallel selectivity, reversible equilibrium ceilings and nonisothermal CSTR multiplicity boundaries.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "chemical-engineering-foundations-outcome-13",
+      "description": "Compute McCabe–Thiele feed q-lines, minimum reflux pinch limits and Kremser analytical absorption recoveries.",
+      "bloom": "apply"
+    },
+    {
+      "id": "chemical-engineering-foundations-outcome-14",
+      "description": "Synthesize linear residence-time surge buffering, frequency attenuation, two-phase relief-flux ratios and inherent-safety hierarchies.",
+      "bloom": "evaluate"
     }
   ],
   "lesson_objectives": [
@@ -268,11 +298,155 @@
       "course_outcome_ids": [
         "chemical-engineering-foundations-outcome-8"
       ]
+    },
+    {
+      "id": "chemical-engineering-foundations-9-objective-1",
+      "description": "Compute symmetric two-suffix Margules activity coefficients and verify pure-component versus infinite-dilution limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-9"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-9-objective-2",
+      "description": "Calculate nonideal bubble-point pressure and ideal-liquid dew-point pressure while bounding the two-phase envelope.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-9"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-9-objective-3",
+      "description": "Identify azeotropic volatility inversion and nonideal VLE model assumptions without claiming plant separation feasibility.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-9"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-10-objective-1",
+      "description": "Apply cylindrical shell momentum balance results and Hagen–Poiseuille flow scaling while verifying laminar Reynolds bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-10"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-10-objective-2",
+      "description": "Evaluate viscous and inertial Ergun packed-bed pressure-drop terms and porosity sensitivity without equipment sizing.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-10"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-10-objective-3",
+      "description": "Determine isentropic critical choked pressure ratios and compressible-flow regime limits for synthetic ideal gases.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-10"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-11-objective-1",
+      "description": "Compute the Biot number using characteristic volume-to-area length and validate the lumped-capacitance boundary.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-11"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-11-objective-2",
+      "description": "Calculate lumped thermal transients from Biot and Fourier numbers and scale diffusive penetration depth with square-root time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-11"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-11-objective-3",
+      "description": "Apply the Chilton–Colburn analogy to translate Nusselt benchmarks into Sherwood and convective mass-transfer estimates within stated limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-11"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-12-objective-1",
+      "description": "Calculate optimal PFR residence time for first-order series intermediates and contrast PFR versus CSTR concentration profiles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-12"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-12-objective-2",
+      "description": "Evaluate parallel-reaction order selectivity and thermodynamic reversible equilibrium conversion ceilings.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-12"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-12-objective-3",
+      "description": "Couple adiabatic reaction energy balances and interpret CSTR ignition/extinction tangency boundaries without plant setpoints.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-12"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-13-objective-1",
+      "description": "Determine McCabe–Thiele feed q-line slopes from thermal quality and explain constant molar overflow assumptions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-13"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-13-objective-2",
+      "description": "Compute minimum reflux ratio from a pinch intersection and identify azeotropic separation barriers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-13"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-13-objective-3",
+      "description": "Calculate dilute multistage absorber recovery with the Kremser equation and explain the A_abs < 1 asymptotic ceiling.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-13"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-14-objective-1",
+      "description": "Compute linear first-order surge-tank step response and sinusoidal amplitude attenuation ratios from residence time constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-14"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-14-objective-2",
+      "description": "Apply the inherent-safety hierarchy and compare two-phase flashing flux scaling ratios without relief valve sizing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-14"
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-14-objective-3",
+      "description": "Integrate multi-unit flowsheet dynamic and safety boundaries while preserving non-operational, unreviewed disclosures.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "chemical-engineering-foundations-outcome-14"
+      ]
     }
   ],
   "duration": {
-    "instructional_weeks": 8,
-    "equivalent_structure": "A proposed, unmeasured eight-period sequence of eight lesson routes grouped into six thematic modules. The reconciliation lab and optional project sit with the sixth integrative module. This is an explicitly partial university-level survey, not a reviewed or complete course.",
+    "instructional_weeks": 14,
+    "equivalent_structure": "A 14-week semester-depth sequence of fourteen lesson routes grouped into twelve thematic modules. The reconciliation lab and integrated flowsheet audit project sit in module 6 at weeks 7–8, followed by six advanced foundation modules across weeks 9–14. This remains an explicitly partial, unreviewed and formative-only package.",
     "weeks": [
       {
         "week": 1,
@@ -353,6 +527,66 @@
         "assessment_ids": [
           "chemical-engineering-foundations-project-rehearsal-practice",
           "chemical-engineering-foundations-flowsheet-audit-project"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Multicomponent and nonideal vapor–liquid equilibrium",
+        "lesson_ids": [
+          "chemical-engineering-foundations-9"
+        ],
+        "assessment_ids": [
+          "chemical-engineering-foundations-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Momentum shell balances, packed beds and compressible bounds",
+        "lesson_ids": [
+          "chemical-engineering-foundations-10"
+        ],
+        "assessment_ids": [
+          "chemical-engineering-foundations-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Transient heat and mass transfer and analogy scaling",
+        "lesson_ids": [
+          "chemical-engineering-foundations-11"
+        ],
+        "assessment_ids": [
+          "chemical-engineering-foundations-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Multi-reaction kinetics, selectivity and nonisothermal coupling",
+        "lesson_ids": [
+          "chemical-engineering-foundations-12"
+        ],
+        "assessment_ids": [
+          "chemical-engineering-foundations-12-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Staged separation cascades: McCabe–Thiele and Kremser limits",
+        "lesson_ids": [
+          "chemical-engineering-foundations-13"
+        ],
+        "assessment_ids": [
+          "chemical-engineering-foundations-13-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Process dynamics, surge buffering and inherent-safety synthesis",
+        "lesson_ids": [
+          "chemical-engineering-foundations-14"
+        ],
+        "assessment_ids": [
+          "chemical-engineering-foundations-14-practice"
         ]
       }
     ]
@@ -615,6 +849,205 @@
           ]
         }
       ]
+    },
+    {
+      "id": "chemical-engineering-foundations-module-7",
+      "title": "Multicomponent and nonideal vapor–liquid equilibrium",
+      "source_ids": [
+        "chemeng2-mit-ocw-10-40-fall-2003-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-engineering-foundations-9",
+          "title": "Multicomponent and nonideal vapor–liquid equilibrium",
+          "reading": "modules/07-multicomponent-nonideal-vle.md",
+          "objectives": [
+            "chemical-engineering-foundations-9-objective-1",
+            "chemical-engineering-foundations-9-objective-2",
+            "chemical-engineering-foundations-9-objective-3"
+          ],
+          "worked_example": "For synthetic A/B with x_A = 0.40 and symmetric Margules A_AB = 1.25, γ_A = exp(1.25 × 0.36) = 1.568312. With γ_A = 1.50, γ_B = 1.20, P_A^sat = 120 kPa and P_B^sat = 50 kPa, P_bub = 108 kPa; at y_A = 0.60 ideal liquid gives P_dew = 83.3333 kPa.",
+          "question_ids": [
+            "chemical-engineering-foundations-9:margules-gamma",
+            "chemical-engineering-foundations-9:bubble-pressure",
+            "chemical-engineering-foundations-9:dew-pressure",
+            "chemical-engineering-foundations-9:azeotrope-limit",
+            "chemical-engineering-foundations-9:phase-envelope-bound",
+            "chemical-engineering-foundations-9:nonideal-vle-audit"
+          ],
+          "card_ids": [
+            "chemical-engineering-foundations-9-card-1",
+            "chemical-engineering-foundations-9-card-2",
+            "chemical-engineering-foundations-9-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-module-8",
+      "title": "Momentum shell balances, packed beds and compressible bounds",
+      "source_ids": [
+        "chemeng2-mit-ocw-10-302-fall-2004-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-engineering-foundations-10",
+          "title": "Momentum shell balances, packed beds and compressible bounds",
+          "reading": "modules/08-momentum-shell-balances-packed-beds.md",
+          "objectives": [
+            "chemical-engineering-foundations-10-objective-1",
+            "chemical-engineering-foundations-10-objective-2",
+            "chemical-engineering-foundations-10-objective-3"
+          ],
+          "worked_example": "Synthetic laminar tube flow (R = 0.005 m, L = 2.0 m, μ = 0.004 Pa·s, ΔP = 640 Pa, Re = 562.5) gives Q = 19.6350 cm³/s. A packed bed (ε = 0.40, D_p = 0.005 m, v₀ = 0.20 m/s, L = 2.0 m) yields Ergun ΔP = 223.5 kPa; isentropic gas γ = 1.40 chokes at P*/P₀ = 0.528282.",
+          "question_ids": [
+            "chemical-engineering-foundations-10:hagen-poiseuille",
+            "chemical-engineering-foundations-10:ergun-dp",
+            "chemical-engineering-foundations-10:mach-limit",
+            "chemical-engineering-foundations-10:shell-shear-profile",
+            "chemical-engineering-foundations-10:ergun-regime-scale",
+            "chemical-engineering-foundations-10:momentum-model-limits"
+          ],
+          "card_ids": [
+            "chemical-engineering-foundations-10-card-1",
+            "chemical-engineering-foundations-10-card-2",
+            "chemical-engineering-foundations-10-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-module-9",
+      "title": "Transient heat and mass transfer and analogy scaling",
+      "source_ids": [
+        "chemeng2-mit-ocw-2-51-fall-2008-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-engineering-foundations-11",
+          "title": "Transient heat and mass transfer and analogy scaling",
+          "reading": "modules/09-transient-heat-mass-transfer-scaling.md",
+          "objectives": [
+            "chemical-engineering-foundations-11-objective-1",
+            "chemical-engineering-foundations-11-objective-2",
+            "chemical-engineering-foundations-11-objective-3"
+          ],
+          "worked_example": "A synthetic sphere (R = 0.03 m, L_c = 0.01 m, h = 25 W/(m²·K), k = 5.0 W/(m·K)) has Bi = 0.05 < 0.1; at Fo = 10 from 400 K to 300 K, T = 360.6531 K. Chilton–Colburn scaling from Nu = 60, Pr = 0.729 to Sc = 1.728 gives Sh = 80 and k_c = 20 mm/s.",
+          "question_ids": [
+            "chemical-engineering-foundations-11:biot-number",
+            "chemical-engineering-foundations-11:lumped-transient",
+            "chemical-engineering-foundations-11:sherwood-analogy",
+            "chemical-engineering-foundations-11:biot-criterion-meaning",
+            "chemical-engineering-foundations-11:penetration-scaling",
+            "chemical-engineering-foundations-11:analogy-boundaries"
+          ],
+          "card_ids": [
+            "chemical-engineering-foundations-11-card-1",
+            "chemical-engineering-foundations-11-card-2",
+            "chemical-engineering-foundations-11-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-module-10",
+      "title": "Multi-reaction kinetics, selectivity and nonisothermal coupling",
+      "source_ids": [
+        "chemeng2-mit-ocw-10-37-spring-2007-lecture-notes"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-engineering-foundations-12",
+          "title": "Multi-reaction kinetics, selectivity and nonisothermal coupling",
+          "reading": "modules/10-multi-reaction-kinetics-nonisothermal.md",
+          "objectives": [
+            "chemical-engineering-foundations-12-objective-1",
+            "chemical-engineering-foundations-12-objective-2",
+            "chemical-engineering-foundations-12-objective-3"
+          ],
+          "worked_example": "Series first-order PFR kinetics A → B → S with k₁ = 0.4 min⁻¹ and k₂ = 0.1 min⁻¹ peak at τ_opt = 4.620981 min. Reversible A ⇌ B with K_eq = 3.0 caps equilibrium conversion at 75%; exothermic T_in = 320 K with ΔT_ad = 30 K at X = 0.70 exits at 341 K.",
+          "question_ids": [
+            "chemical-engineering-foundations-12:series-tau-opt",
+            "chemical-engineering-foundations-12:reversible-xeq",
+            "chemical-engineering-foundations-12:adiabatic-temp-rise",
+            "chemical-engineering-foundations-12:parallel-reactor-choice",
+            "chemical-engineering-foundations-12:multiplicity-tangency",
+            "chemical-engineering-foundations-12:reaction-coupling-audit"
+          ],
+          "card_ids": [
+            "chemical-engineering-foundations-12-card-1",
+            "chemical-engineering-foundations-12-card-2",
+            "chemical-engineering-foundations-12-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-module-11",
+      "title": "Staged separation cascades: McCabe–Thiele and Kremser limits",
+      "source_ids": [
+        "chemeng2-mit-ocw-10-32-spring-2005-calendar"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-engineering-foundations-13",
+          "title": "Staged separation cascades: McCabe–Thiele and Kremser limits",
+          "reading": "modules/11-staged-separation-cascades.md",
+          "objectives": [
+            "chemical-engineering-foundations-13-objective-1",
+            "chemical-engineering-foundations-13-objective-2",
+            "chemical-engineering-foundations-13-objective-3"
+          ],
+          "worked_example": "For synthetic McCabe–Thiele feed quality q = 0.60, the q-line slope is −1.50; with x_D = 0.92 and pinch (0.42, 0.62), R_min = 1.50. A 3-stage Kremser absorber with A_abs = 1.50 and pure solvent captures 87.6923% of entering solute.",
+          "question_ids": [
+            "chemical-engineering-foundations-13:qline-slope",
+            "chemical-engineering-foundations-13:min-reflux",
+            "chemical-engineering-foundations-13:kremser-recovery",
+            "chemical-engineering-foundations-13:mccabe-thiele-cmo",
+            "chemical-engineering-foundations-13:kremser-ceiling",
+            "chemical-engineering-foundations-13:cascade-model-audit"
+          ],
+          "card_ids": [
+            "chemical-engineering-foundations-13-card-1",
+            "chemical-engineering-foundations-13-card-2",
+            "chemical-engineering-foundations-13-card-3"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "chemical-engineering-foundations-module-12",
+      "title": "Process dynamics, surge buffering and inherent-safety synthesis",
+      "source_ids": [
+        "chemeng2-mit-ocw-10-450-spring-2006-syllabus",
+        "chemeng2-mit-ocw-10-34-fall-2015-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "chemical-engineering-foundations-14",
+          "title": "Process dynamics, surge buffering and inherent-safety synthesis",
+          "reading": "modules/12-process-dynamics-safety-synthesis.md",
+          "objectives": [
+            "chemical-engineering-foundations-14-objective-1",
+            "chemical-engineering-foundations-14-objective-2",
+            "chemical-engineering-foundations-14-objective-3"
+          ],
+          "worked_example": "A linear surge vessel (V_eff = 12 m³, F₀ = 4.0 m³/h, τ = 3.0 h) responds to ΔF = 2.0 m³/h at t = 3.0 h with F_out = 5.264241 m³/h and sinusoidal AR = 0.242536 at ω = 4/3 rad/h. Scaling G_ref = 400 kg/(m²·s) by flashing ratio 0.45 gives 180 kg/(m²·s).",
+          "question_ids": [
+            "chemical-engineering-foundations-14:surge-step",
+            "chemical-engineering-foundations-14:frequency-attenuation",
+            "chemical-engineering-foundations-14:flowsheet-dynamics-synthesis",
+            "chemical-engineering-foundations-14:inherent-safety-hierarchy",
+            "chemical-engineering-foundations-14:surge-linear-boundary",
+            "chemical-engineering-foundations-14:integrated-synthesis-audit"
+          ],
+          "card_ids": [
+            "chemical-engineering-foundations-14-card-1",
+            "chemical-engineering-foundations-14-card-2",
+            "chemical-engineering-foundations-14-card-3"
+          ]
+        }
+      ]
     }
   ],
   "assessments": [
@@ -803,6 +1236,138 @@
       "objective_ids": [],
       "question_ids": [],
       "points": 0
+    },
+    {
+      "id": "chemical-engineering-foundations-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Multicomponent and nonideal vapor–liquid equilibrium",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "chemical-engineering-foundations-9-objective-1",
+        "chemical-engineering-foundations-9-objective-2",
+        "chemical-engineering-foundations-9-objective-3",
+        "chemical-engineering-foundations-outcome-9"
+      ],
+      "question_ids": [
+        "chemical-engineering-foundations-9:margules-gamma",
+        "chemical-engineering-foundations-9:bubble-pressure",
+        "chemical-engineering-foundations-9:dew-pressure",
+        "chemical-engineering-foundations-9:azeotrope-limit",
+        "chemical-engineering-foundations-9:phase-envelope-bound",
+        "chemical-engineering-foundations-9:nonideal-vle-audit"
+      ],
+      "points": 7
+    },
+    {
+      "id": "chemical-engineering-foundations-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Momentum shell balances, packed beds and compressible bounds",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "chemical-engineering-foundations-10-objective-1",
+        "chemical-engineering-foundations-10-objective-2",
+        "chemical-engineering-foundations-10-objective-3",
+        "chemical-engineering-foundations-outcome-10"
+      ],
+      "question_ids": [
+        "chemical-engineering-foundations-10:hagen-poiseuille",
+        "chemical-engineering-foundations-10:ergun-dp",
+        "chemical-engineering-foundations-10:mach-limit",
+        "chemical-engineering-foundations-10:shell-shear-profile",
+        "chemical-engineering-foundations-10:ergun-regime-scale",
+        "chemical-engineering-foundations-10:momentum-model-limits"
+      ],
+      "points": 7
+    },
+    {
+      "id": "chemical-engineering-foundations-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Transient heat and mass transfer and analogy scaling",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "chemical-engineering-foundations-11-objective-1",
+        "chemical-engineering-foundations-11-objective-2",
+        "chemical-engineering-foundations-11-objective-3",
+        "chemical-engineering-foundations-outcome-11"
+      ],
+      "question_ids": [
+        "chemical-engineering-foundations-11:biot-number",
+        "chemical-engineering-foundations-11:lumped-transient",
+        "chemical-engineering-foundations-11:sherwood-analogy",
+        "chemical-engineering-foundations-11:biot-criterion-meaning",
+        "chemical-engineering-foundations-11:penetration-scaling",
+        "chemical-engineering-foundations-11:analogy-boundaries"
+      ],
+      "points": 8
+    },
+    {
+      "id": "chemical-engineering-foundations-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Multi-reaction kinetics, selectivity and nonisothermal coupling",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "chemical-engineering-foundations-12-objective-1",
+        "chemical-engineering-foundations-12-objective-2",
+        "chemical-engineering-foundations-12-objective-3",
+        "chemical-engineering-foundations-outcome-12"
+      ],
+      "question_ids": [
+        "chemical-engineering-foundations-12:series-tau-opt",
+        "chemical-engineering-foundations-12:reversible-xeq",
+        "chemical-engineering-foundations-12:adiabatic-temp-rise",
+        "chemical-engineering-foundations-12:parallel-reactor-choice",
+        "chemical-engineering-foundations-12:multiplicity-tangency",
+        "chemical-engineering-foundations-12:reaction-coupling-audit"
+      ],
+      "points": 7
+    },
+    {
+      "id": "chemical-engineering-foundations-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Staged separation cascades: McCabe–Thiele and Kremser limits",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "chemical-engineering-foundations-13-objective-1",
+        "chemical-engineering-foundations-13-objective-2",
+        "chemical-engineering-foundations-13-objective-3",
+        "chemical-engineering-foundations-outcome-13"
+      ],
+      "question_ids": [
+        "chemical-engineering-foundations-13:qline-slope",
+        "chemical-engineering-foundations-13:min-reflux",
+        "chemical-engineering-foundations-13:kremser-recovery",
+        "chemical-engineering-foundations-13:mccabe-thiele-cmo",
+        "chemical-engineering-foundations-13:kremser-ceiling",
+        "chemical-engineering-foundations-13:cascade-model-audit"
+      ],
+      "points": 7
+    },
+    {
+      "id": "chemical-engineering-foundations-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Formative practice: Process dynamics, surge buffering and inherent-safety synthesis",
+      "path": "question-banks/practice.json",
+      "objective_ids": [
+        "chemical-engineering-foundations-14-objective-1",
+        "chemical-engineering-foundations-14-objective-2",
+        "chemical-engineering-foundations-14-objective-3",
+        "chemical-engineering-foundations-outcome-14"
+      ],
+      "question_ids": [
+        "chemical-engineering-foundations-14:surge-step",
+        "chemical-engineering-foundations-14:frequency-attenuation",
+        "chemical-engineering-foundations-14:flowsheet-dynamics-synthesis",
+        "chemical-engineering-foundations-14:inherent-safety-hierarchy",
+        "chemical-engineering-foundations-14:surge-linear-boundary",
+        "chemical-engineering-foundations-14:integrated-synthesis-audit"
+      ],
+      "points": 8
     }
   ],
   "grading_policy": {
@@ -843,18 +1408,23 @@
       "version": "0.1.0",
       "date": "2026-11-26",
       "summary": "New explicitly partial university-level chemical engineering survey: eight routes in six modules, eight original substantive readings, 48 public practice items worth 56 points, 24 retrieval cards, two original synthetic CSVs, one zero-point integrative case and five zero-point project milestones. All third-party sources are link-only; no operational design, recipe, equipment rating or safety approval is supplied."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-14",
+      "summary": "Expanded from 8-period survey to 14-week semester depth by appending Modules 7–12 (Lessons 9–14: nonideal VLE, shell/packed-bed/compressible momentum, transient Biot/Fourier/Sherwood scaling, multi-reaction nonisothermal kinetics, McCabe–Thiele/Kremser cascades, and linear dynamics/inherent-safety synthesis) with 36 new practice items (16 numeric items with authored-variants-v1, 2 data_interpretation items, 12 single_choice, 6 multiple_select), 18 retrieval cards, 6 new outcomes, 18 new objectives and 7 new link-only MIT OCW comparator records while preserving all 0.1.0 routes, items, cards, cases and CSVs."
     }
   ],
   "limitations": [
-    "This eight-route, six-module package is an explicitly partial university-level survey, not a complete or measured course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
-    "All processes, species A/B/S, scenarios, measurements and CSV rows are original synthetic teaching constructions. Arithmetic closure is not proof of safe or feasible operation, experimental validation or engineering approval.",
+    "This 14-route, 12-module package is an explicitly partial university-level survey and semester deepening, not a complete or measured course. It is unreviewed and formative-only; no competency, credit, qualification or institutional authorization is established.",
+    "All processes, species A/B/C/S, scenarios, measurements and CSV rows are original synthetic teaching constructions. Arithmetic closure is not proof of safe or feasible operation, experimental validation or engineering approval.",
     "No real production recipe, chemical identifier, hazardous operational condition, plant operating target, controller setting, line or pump sizing, equipment rating or relief sizing is supplied. No safety, release or operating approval is granted.",
-    "Catalog-only thermodynamics, fluid-mechanics and heat-mass-transfer nodes are not promoted. Full property methods, fluid mechanics, transport, reaction engineering, separations, process control, safety and design remain future distinct packages.",
-    "VLE uses declared synthetic constant K values only. It is not a real mixture model, phase-data prediction or general flash solver; two-phase and physical-domain checks are mandatory.",
-    "Fluid, exchanger, reactor and separator examples use bounded ideal models. They provide no detailed design, scale-up, equipment selection, correlation validation, process safety or operability assessment.",
+    "Catalog-only thermodynamics, fluid-mechanics and heat-mass-transfer nodes are not promoted by this package. Full specialized property methods, multidimensional transport, reaction engineering, separations, process control, safety and design remain distinct packages.",
+    "VLE uses declared synthetic constant K values or two-suffix symmetric Margules parameters only. It is not a real mixture model, phase-data prediction or general flash solver; two-phase and physical-domain checks are mandatory.",
+    "Fluid, packed-bed, transient transfer, exchanger, reactor, cascade and surge examples use bounded ideal models. They provide no detailed design, scale-up, equipment selection, correlation validation, controller tuning, process safety or operability assessment.",
     "Rows reused within a lab scenario are correlated records, not independent replicates. Reconciliation is deterministic closure practice, not uncertainty quantification or statistical independence evidence; missing values remain unknown and never become zero.",
-    "Of the 24 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions. Every numeric key has an authored absolute tolerance and independent arithmetic/misconception tests; learners must still show units and derivations.",
-    "No numeric question uses authored randomization variants in version 0.1.0; all 24 base numeric keys and all public CSV conservation/closure relationships are independently recomputed by the package tests.",
+    "Of the 40 numeric answers (plus 4 data-interpretation numeric fields), 0 require units, 0 check significant figures and 0 check dimensions. Every numeric key has an authored absolute tolerance and independent arithmetic/misconception tests; learners must still show units and derivations.",
+    "The 24 original 0.1.0 numeric questions have no authored variants; all 16 new 0.2.0 numeric questions use seeded authored-variants-v1 variants, and all 40 numeric keys, 4 data-interpretation fields and both public CSV conservation/closure relationships are independently recomputed by the package tests.",
     "Official MIT and reused chemistry, transport, statistics and control records are link-only. No third-party prose, figure, table, problem, dataset or asset is imported, and no endorsement or qualified review is implied."
   ],
   "intentionally_omitted": [

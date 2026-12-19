@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "fluid-mechanics",
+  "cases": [
+    {
+      "id": "fluid-mechanics:case",
+      "prompt": "A synthetic rough pipeline at fixed L/D = 500 matches total head loss K_eff = 14.00 at high Reynolds number, and a short capillary tube yields a single pressure-drop measurement delta_p at flow rate Q. Explain why neither scalar match uniquely identifies (f, sum K_L) or (mu, K_entrance) and propose two orthogonal perturbations that break the degeneracies without claiming PE certification or clinical hemodynamic guidance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fluid-mechanics-16-objective-1",
+        "fluid-mechanics-16-objective-2",
+        "fluid-mechanics-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "fluid-mechanics-case-criterion-1",
+          "criterion": "Identifies that K_eff = f*(L/D) + sum K_L traces a collinear line in (f, sum K_L) at fixed L/D and requires varying pipe length L or intermediate pressure taps.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "fluid-mechanics-case-criterion-2",
+          "criterion": "Explains that sweeping Q and plotting delta_p / Q versus Q separates linear Hagen-Poiseuille viscous loss from quadratic entrance/fitting losses.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "fluid-mechanics-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical identifiability without PE stamping, pipeline code certification, airworthiness, or clinical claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "fluid-mechanics:project-m1-head-flow",
+      "prompt": "Coupled pump-loop project milestone 1 (suggested week 13). Compute velocity V, system demand head h_sys = dz + (f*(L/D) + sum K_L)*V^2/(2g), and check Q >= 0.020 m^3/s and H_pump >= h_sys for candidates P_F1, P_F2, P_F3, and P_F4 in assessment-specs/pump-loop-candidates.csv (Project Tasks 1-2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fluid-mechanics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed V = 4*Q/(pi*D^2) and system head h_sys independently for all four project candidates without reusing rehearsal numbers.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I checked Q >= 0.020 m^3/s and H_pump >= h_sys for every candidate and flagged P_F3 as failing both flow and head checks.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the constant-f and isothermal 20 C water idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "fluid-mechanics:project-m2-cavitation",
+      "prompt": "Coupled pump-loop project milestone 2 (suggested week 13). Compute Net Positive Suction Head Available NPSH_A for P_F1..P_F4 and test against NPSH_R to isolate cavitation risk (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fluid-mechanics-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated (p_atm - p_v)/(rho*g) = 10.111 m accurately before subtracting suction lift z_s and suction loss h_Ls.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I flagged both P_F2 (NPSH_A = 2.41 m < 4.20 m) and P_F3 (NPSH_A = 1.61 m < 4.50 m) as cavitation-noncompliant while P_F1 and P_F4 pass.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I verified that reducing z_s raises NPSH_A without altering delivery head loss h_sys.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "fluid-mechanics:project-m3-power",
+      "prompt": "Coupled pump-loop project milestone 3 (suggested week 13). Compute pump shaft power P_shaft = rho*g*Q*H_pump / (eta * 1000) in kW for P_F1..P_F4 and verify the 18.0 kW bound (Project Task 4).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fluid-mechanics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I maintained consistent SI units (kg/m^3 * m/s^2 * m^3/s * m / 1000 = kW) across all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_F3 as exceeding 18.0 kW while P_F1, P_F2, and P_F4 remain below 12 kW.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that fixed pump efficiency neglects off-design part-load efficiency drop.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "fluid-mechanics:project-m4-surge-screening",
+      "prompt": "Coupled pump-loop project milestone 4 (suggested week 14). Compute Joukowsky water-hammer surge delta_p_surge = rho * a_wave * V in MPa for P_F1..P_F4, apply all five thresholds jointly, and document every passing and failing candidate (Project Tasks 5-6).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fluid-mechanics-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed Joukowsky surge accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_F1 and P_F4 as passing all five checks, P_F2 as failing only NPSH_A (2.41 m < 4.20 m), and P_F3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation pipeline on the separate rehearsal CSV (R_LOOP_1, R_LOOP_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "fluid-mechanics:project-m5-limits-scope",
+      "prompt": "Coupled pump-loop project milestone 5 (suggested week 14). State at least two idealizations across the five coupled hydraulic equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from PE certification or clinical claims (Project Tasks 7-8).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "fluid-mechanics-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., constant Darcy f, isothermal p_v, fixed pump efficiency, instantaneous Joukowsky closure).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal analytical checks (e.g., Colebrook iteration across Q, valve-stroke timing vs 2L/a_wave, suction temperature sweep).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated synthetic threshold screening from PE stamping, ASME piping codes, clinical hemodynamic guidance, and commercial claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

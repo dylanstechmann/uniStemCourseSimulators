@@ -1,0 +1,686 @@
+{
+  "schema_version": "1.0",
+  "course_id": "digital-electronics",
+  "cards": [
+    {
+      "id": "digital-electronics-1-card-1",
+      "lesson_id": "digital-electronics-1",
+      "front": "Two's-complement range",
+      "back": "N-bit signed two's complement spans [-2^(N-1), 2^(N-1) - 1]; MSB carries weight -2^(N-1).",
+      "objective_ids": [
+        "digital-electronics-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-1-card-2",
+      "lesson_id": "digital-electronics-1",
+      "front": "Two's-complement negation",
+      "back": "Invert all bits and add 1 modulo 2^N: -X = ~X + 1 (valid for every value except -2^(N-1)).",
+      "objective_ids": [
+        "digital-electronics-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-1-card-3",
+      "lesson_id": "digital-electronics-1",
+      "front": "Signed vs. unsigned overflow",
+      "back": "Unsigned carry-out C_N signals unsigned overflow; signed overflow is V = C_N xor C_{N-1}.",
+      "objective_ids": [
+        "digital-electronics-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-1-card-4",
+      "lesson_id": "digital-electronics-1",
+      "front": "Gray code & Hamming distance",
+      "back": "Gray transitions satisfy d_H = 1; single parity gives d_min = 2 (error detection only, not correction).",
+      "objective_ids": [
+        "digital-electronics-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-2-card-1",
+      "lesson_id": "digital-electronics-2",
+      "front": "Boolean distributivity & duality",
+      "back": "Both AND and OR distribute over each other: X + YZ = (X+Y)(X+Z); duals swap +/. and 0/1.",
+      "objective_ids": [
+        "digital-electronics-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-2-card-2",
+      "lesson_id": "digital-electronics-2",
+      "front": "Consensus theorem",
+      "back": "XY + ~XZ + YZ = XY + ~XZ eliminates redundant product terms statically (though YZ prevents static-1 hazards).",
+      "objective_ids": [
+        "digital-electronics-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-2-card-3",
+      "lesson_id": "digital-electronics-2",
+      "front": "Canonical SOP & POS",
+      "back": "Every n-variable truth table splits into 2^n rows: active minterms sum m(...) and false maxterms prod M(...).",
+      "objective_ids": [
+        "digital-electronics-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-2-card-4",
+      "lesson_id": "digital-electronics-2",
+      "front": "NAND/NOR universality",
+      "back": "Two-level SOP maps directly to NAND-NAND via bubble pushing; two-level POS maps directly to NOR-NOR.",
+      "objective_ids": [
+        "digital-electronics-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-3-card-1",
+      "lesson_id": "digital-electronics-3",
+      "front": "Prime vs. essential prime implicants",
+      "back": "A PI cannot grow into a larger power-of-two block; an EPI uniquely covers at least one on-set minterm.",
+      "objective_ids": [
+        "digital-electronics-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-3-card-2",
+      "lesson_id": "digital-electronics-3",
+      "front": "Don't-care (d) rules",
+      "back": "Don't-cares may expand PI groups to cut literals, but are omitted from essentiality checks and need not be covered.",
+      "objective_ids": [
+        "digital-electronics-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-3-card-3",
+      "lesson_id": "digital-electronics-3",
+      "front": "Quine-McCluskey steps",
+      "back": "Group minterms by popcount, merge single-bit diffs iteratively, then solve the prime-implicant chart over F_ON.",
+      "objective_ids": [
+        "digital-electronics-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-3-card-4",
+      "lesson_id": "digital-electronics-3",
+      "front": "Dual POS minimization",
+      "back": "Minimize off-set F_OFF + F_DC as minimal SOP, then apply De Morgan's law to invert into minimal POS.",
+      "objective_ids": [
+        "digital-electronics-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-4-card-1",
+      "lesson_id": "digital-electronics-4",
+      "front": "Static noise margins",
+      "back": "NM_H = V_OH - V_IH and NM_L = V_IL - V_OL must both exceed zero, with transition gain |dV_out/dV_in| > 1.",
+      "objective_ids": [
+        "digital-electronics-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-4-card-2",
+      "lesson_id": "digital-electronics-4",
+      "front": "Inverter threshold V_M",
+      "back": "V_M = (V_Tn + sqrt(k_p/k_n)*(V_DD - |V_Tp|)) / (1 + sqrt(k_p/k_n)); k_p = k_n centers V_M at V_DD/2.",
+      "objective_ids": [
+        "digital-electronics-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-4-card-3",
+      "lesson_id": "digital-electronics-4",
+      "front": "CMOS PUN/PDN duality",
+      "back": "NMOS pull-down uses series=AND, parallel=OR; PMOS pull-up is the exact topological dual so static current is zero.",
+      "objective_ids": [
+        "digital-electronics-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-4-card-4",
+      "lesson_id": "digital-electronics-4",
+      "front": "Series transistor sizing",
+      "back": "k series devices in PDN (NANDk) or PUN (NORk) require k-times wider transistors to preserve reference drive resistance.",
+      "objective_ids": [
+        "digital-electronics-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-5-card-1",
+      "lesson_id": "digital-electronics-5",
+      "front": "First-order RC propagation delay",
+      "back": "t_pd = ln(2) * R_eff * C_L ~ 0.693 * R_eff * C_L; contamination t_cd tracks fastest parallel-branch switching.",
+      "objective_ids": [
+        "digital-electronics-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-5-card-2",
+      "lesson_id": "digital-electronics-5",
+      "front": "Logical effort path optimization",
+      "back": "Path effort F = G*B*H; minimum normalized delay D_min = N*F^(1/N) + sum(p_i) occurs at equal stage effort.",
+      "objective_ids": [
+        "digital-electronics-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-5-card-3",
+      "lesson_id": "digital-electronics-5",
+      "front": "Dynamic switching power",
+      "back": "P_dyn = alpha * C_L * V_DD^2 * f; each full cycle draws C_L*V_DD^2 divided equally between pull-up and pull-down.",
+      "objective_ids": [
+        "digital-electronics-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-5-card-4",
+      "lesson_id": "digital-electronics-5",
+      "front": "Short-circuit & leakage power",
+      "back": "Short-circuit current flows briefly while V_Tn < V_in < V_DD - |V_Tp|; static leakage P_stat = I_leak * V_DD.",
+      "objective_ids": [
+        "digital-electronics-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-6-card-1",
+      "lesson_id": "digital-electronics-6",
+      "front": "Mux Shannon synthesis",
+      "back": "A 2^k-to-1 mux realizes any (k+1)-variable function by feeding {0, 1, X, ~X} cofactors into data pins.",
+      "objective_ids": [
+        "digital-electronics-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-6-card-2",
+      "lesson_id": "digital-electronics-6",
+      "front": "Decoders & priority encoders",
+      "back": "Decoders generate all 2^n minterms; priority encoders enforce deterministic precedence plus a Valid bit.",
+      "objective_ids": [
+        "digital-electronics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-6-card-3",
+      "lesson_id": "digital-electronics-6",
+      "front": "Tri-state vs. mux buses",
+      "back": "Internal RTL favors mux trees over tri-state drivers to avoid crowbar contention during overlapping enables.",
+      "objective_ids": [
+        "digital-electronics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-6-card-4",
+      "lesson_id": "digital-electronics-6",
+      "front": "Logarithmic barrel shifter",
+      "back": "Cascading log2(N) stages of 2-to-1 muxes shifts any N-bit word in O(log2 N) delay with 160 muxes for 32 bits.",
+      "objective_ids": [
+        "digital-electronics-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-7-card-1",
+      "lesson_id": "digital-electronics-7",
+      "front": "Ripple-carry vs. CLA delay",
+      "back": "N-bit RCA scales O(N) linearly; hierarchical CLA uses G_i=A_i*B_i and P_i=A_i xor B_i for O(log N) carry depth.",
+      "objective_ids": [
+        "digital-electronics-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-7-card-2",
+      "lesson_id": "digital-electronics-7",
+      "front": "Two's-complement subtractor flags",
+      "back": "Compute A + ~B + 1; Z=all-zero, N=S_{N-1}, C=C_N, signed overflow V = C_N xor C_{N-1}.",
+      "objective_ids": [
+        "digital-electronics-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-7-card-3",
+      "lesson_id": "digital-electronics-7",
+      "front": "Unsigned array multiplier",
+      "back": "An N x M unsigned array multiplier uses N*M partial-product AND gates and produces an (N + M)-bit product.",
+      "objective_ids": [
+        "digital-electronics-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-7-card-4",
+      "lesson_id": "digital-electronics-7",
+      "front": "Static-1 hazard elimination",
+      "back": "Adding redundant consensus prime implicants bridges adjacent 1-cells across single-variable transitions.",
+      "objective_ids": [
+        "digital-electronics-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-8-card-1",
+      "lesson_id": "digital-electronics-8",
+      "front": "Bistable equilibrium & latches",
+      "back": "Cross-coupled inverters have two stable rails and one metastable saddle; NOR SR forbids S=R=1, D latch passes D while E=1.",
+      "objective_ids": [
+        "digital-electronics-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-8-card-2",
+      "lesson_id": "digital-electronics-8",
+      "front": "Flip-flop aperture window",
+      "back": "Data D must remain stable from t_su before the active clock edge until t_h after it (aperture = t_su + t_h).",
+      "objective_ids": [
+        "digital-electronics-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-8-card-3",
+      "lesson_id": "digital-electronics-8",
+      "front": "Metastability growth",
+      "back": "Near V_M, internal differential voltage grows exponentially as delta_V_0 * exp(+t / tau) toward a valid rail.",
+      "objective_ids": [
+        "digital-electronics-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-8-card-4",
+      "lesson_id": "digital-electronics-8",
+      "front": "Single-flop MTBF",
+      "back": "MTBF = exp(t_r / tau) / (T_0 * f_c * f_d); removing intermediate logic expands t_r and multiplies MTBF exponentially.",
+      "objective_ids": [
+        "digital-electronics-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-9-card-1",
+      "lesson_id": "digital-electronics-9",
+      "front": "Signed skew setup equation",
+      "back": "With t_skew = t_capture - t_launch, T_clk,min = t_pcq + t_pd_logic + t_su + t_jitter - t_skew and f_max = 1/T_clk,min.",
+      "objective_ids": [
+        "digital-electronics-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-9-card-2",
+      "lesson_id": "digital-electronics-9",
+      "front": "Hold constraint & frequency invariance",
+      "back": "t_ccq + t_cd_logic >= t_h + t_skew is independent of T_clk; lowering f_clk never fixes a hold violation.",
+      "objective_ids": [
+        "digital-electronics-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-9-card-3",
+      "lesson_id": "digital-electronics-9",
+      "front": "Pipelining & retiming",
+      "back": "Inserting K register stages boosts throughput ~K-fold while slightly increasing single-item latency due to K register overheads.",
+      "objective_ids": [
+        "digital-electronics-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-9-card-4",
+      "lesson_id": "digital-electronics-9",
+      "front": "Latch-based clock gating",
+      "back": "Always latch EN on the active-low clock phase before forming GCLK = CLK & EN_latched to prevent clock glitches.",
+      "objective_ids": [
+        "digital-electronics-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-10-card-1",
+      "lesson_id": "digital-electronics-10",
+      "front": "Moore vs. Mealy outputs",
+      "back": "Moore Y = lambda(S) is glitch-immune from input changes; Mealy Y = lambda(S, X) responds same-cycle with fewer states.",
+      "objective_ids": [
+        "digital-electronics-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-10-card-2",
+      "lesson_id": "digital-electronics-10",
+      "front": "Binary vs. one-hot encoding",
+      "back": "Binary uses ceil(log2 N) flops; one-hot uses N flops for shallow decode logic and higher FPGA f_max.",
+      "objective_ids": [
+        "digital-electronics-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-10-card-3",
+      "lesson_id": "digital-electronics-10",
+      "front": "Unused states & safe recovery",
+      "back": "Always provide an explicit default transition to IDLE/RESET so illegal state codes cannot lock up an FSM.",
+      "objective_ids": [
+        "digital-electronics-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-10-card-4",
+      "lesson_id": "digital-electronics-10",
+      "front": "Registered Mealy architecture",
+      "back": "Adding an output flip-flop after Mealy output logic recovers Moore glitch immunity at 1 cycle extra latency.",
+      "objective_ids": [
+        "digital-electronics-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-11-card-1",
+      "lesson_id": "digital-electronics-11",
+      "front": "Synchronous vs. ripple counters",
+      "back": "Ripple counters accumulate k*t_pcq skew; synchronous counters share one CLK for single-flop output settling.",
+      "objective_ids": [
+        "digital-electronics-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-11-card-2",
+      "lesson_id": "digital-electronics-11",
+      "front": "Maximal-length LFSR",
+      "back": "An n-bit primitive-polynomial XOR LFSR visits 2^n - 1 non-zero states while avoiding the all-zeros lockup.",
+      "objective_ids": [
+        "digital-electronics-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-11-card-3",
+      "lesson_id": "digital-electronics-11",
+      "front": "6T SRAM CR & PR sizing",
+      "back": "Read stability requires CR = (W/L)_pd/(W/L)_acc > 1; write ability requires PR = (W/L)_pu/(W/L)_acc < 1.",
+      "objective_ids": [
+        "digital-electronics-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-11-card-4",
+      "lesson_id": "digital-electronics-11",
+      "front": "FPGA K-LUT capacity",
+      "back": "Every K-input LUT stores 2^K SRAM bits, giving identical area and delay for any K-variable function.",
+      "objective_ids": [
+        "digital-electronics-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-12-card-1",
+      "lesson_id": "digital-electronics-12",
+      "front": "FSMD datapath-control split",
+      "back": "Datapath holds registers/muxes/ALUs driven by enables; control FSM sequences states using scalar status flags.",
+      "objective_ids": [
+        "digital-electronics-12-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-12-card-2",
+      "lesson_id": "digital-electronics-12",
+      "front": "Ready/valid flow control",
+      "back": "Data transfers only when valid && ready == 1 on rising CLK; valid must never combinationally depend on ready.",
+      "objective_ids": [
+        "digital-electronics-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-12-card-3",
+      "lesson_id": "digital-electronics-12",
+      "front": "SPI vs. UART clocking",
+      "back": "SPI shares SCLK (opposite-edge launch/sample); UART relies on start-edge oversampling bounded by frame drift.",
+      "objective_ids": [
+        "digital-electronics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-12-card-4",
+      "lesson_id": "digital-electronics-12",
+      "front": "UART framing efficiency",
+      "back": "A frame of F = 1 + D + P + S bits yields efficiency D/F and limits relative clock error to < 0.5/(F - 0.5).",
+      "objective_ids": [
+        "digital-electronics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-13-card-1",
+      "lesson_id": "digital-electronics-13",
+      "front": "Lab setup/hold reconciliation",
+      "back": "Recompute T_clk + t_skew - (t_pcq + t_pd + t_su) and t_ccq + t_cd - (t_h + t_skew) across every CSV trace.",
+      "objective_ids": [
+        "digital-electronics-13-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-13-card-2",
+      "lesson_id": "digital-electronics-13",
+      "front": "Flagging hold-slack anomalies",
+      "back": "Trace DE04 matches setup slack yet diverges on hold (-0.350 vs +0.320 ns), exposing an unmodeled fast-path race.",
+      "objective_ids": [
+        "digital-electronics-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-13-card-3",
+      "lesson_id": "digital-electronics-13",
+      "front": "Preserving unrecorded channels",
+      "back": "Keep DE05's blank measured_mtbf_yr as unrecorded rather than substituting 0 yr.",
+      "objective_ids": [
+        "digital-electronics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-13-card-4",
+      "lesson_id": "digital-electronics-13",
+      "front": "Correlated sweep provenance",
+      "back": "setup-sweep (DE01-03) and cdc-sweep (DE04-06) share baseline parameters and are not independent random samples.",
+      "objective_ids": [
+        "digital-electronics-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-14-card-1",
+      "lesson_id": "digital-electronics-14",
+      "front": "Why multi-bit binary CDC fails",
+      "back": "Bit-to-bit wire skew and independent metastability resolution corrupt multi-bit binary words across async clocks.",
+      "objective_ids": [
+        "digital-electronics-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-14-card-2",
+      "lesson_id": "digital-electronics-14",
+      "front": "Multi-flop synchronizer MTBF",
+      "back": "Zero combinational logic between N >= 2 flops maximizes t_r per stage, raising MTBF exponentially with exp(t_r/tau).",
+      "objective_ids": [
+        "digital-electronics-14-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-14-card-3",
+      "lesson_id": "digital-electronics-14",
+      "front": "Gray-coded async FIFO pointers",
+      "back": "Gray pointers flip only 1 bit per increment (d_H = 1); (k+1)-bit FULL inverts the top 2 MSBs relative to read pointer.",
+      "objective_ids": [
+        "digital-electronics-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-14-card-4",
+      "lesson_id": "digital-electronics-14",
+      "front": "Async FIFO burst depth",
+      "back": "Minimum depth holds excess burst writes D_min >= B - floor((B / f_w) * f_r), rounded up to 2^k for Gray wrapping.",
+      "objective_ids": [
+        "digital-electronics-14-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-project-guide-card-1",
+      "lesson_id": "digital-electronics-project-guide",
+      "front": "Project five screening gates",
+      "back": "NM_min >= 0.45 V, f_max >= 125 MHz, hold_slack >= 0.25 ns, P_tot <= 10.0 mW, and MTBF >= 1000 yr.",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-project-guide-card-2",
+      "lesson_id": "digital-electronics-project-guide",
+      "front": "Rehearsal verification discipline",
+      "back": "Validate equations on R_DIG_1 (passes all 5) and R_DIG_2 (fails all 5) before auditing P_D1..P_D4.",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-project-guide-card-3",
+      "lesson_id": "digital-electronics-project-guide",
+      "front": "Power-unit consistency",
+      "back": "alpha * C_eff [pF] * V_DD^2 [V^2] * f_op [MHz] * 1×10⁻³ produces dynamic power directly in mW.",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-project-guide-card-4",
+      "lesson_id": "digital-electronics-project-guide",
+      "front": "Synthetic screening vs. sign-off",
+      "back": "Algebraic threshold satisfaction does not grant foundry PDK sign-off, DO-254/IEC 61508 certification, or clinical claims.",
+      "objective_ids": [
+        "digital-electronics-project-guide-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-15-card-1",
+      "lesson_id": "digital-electronics-15",
+      "front": "Coupled V_DD scaling trade-off",
+      "back": "Lowering V_DD cuts dynamic power quadratically while increasing gate delay and metastability constant tau.",
+      "objective_ids": [
+        "digital-electronics-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-15-card-2",
+      "lesson_id": "digital-electronics-15",
+      "front": "Energy-Delay Product (EDP)",
+      "back": "EDP = E_cyc * T_clk,min captures joint energy-speed efficiency across supply and sizing corners.",
+      "objective_ids": [
+        "digital-electronics-15-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-15-card-3",
+      "lesson_id": "digital-electronics-15",
+      "front": "Asymptotic CDC collapse limit",
+      "back": "As T_clk approaches t_su,sync (t_r -> 0), exp(t_r/tau) -> 1 and MTBF collapses toward 1/(T_0*f_c*f_d).",
+      "objective_ids": [
+        "digital-electronics-15-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-15-card-4",
+      "lesson_id": "digital-electronics-15",
+      "front": "Dimensional power sanity check",
+      "back": "1 pF * 1 V^2 * 1 MHz = 10^-12 * 10^6 W = 10^-6 W = 10^-3 mW.",
+      "objective_ids": [
+        "digital-electronics-15-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-16-card-1",
+      "lesson_id": "digital-electronics-16",
+      "front": "Timing skew-vs-logic degeneracy",
+      "back": "Matching f_max leaves (t_pd_logic, t_skew) degenerate; hold slack breaks the tie via opposite skew sign.",
+      "objective_ids": [
+        "digital-electronics-16-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-16-card-2",
+      "lesson_id": "digital-electronics-16",
+      "front": "Power-sweep decomposition",
+      "back": "Measuring P_tot(f) across frequencies at fixed V_DD isolates dynamic slope alpha*C_eff*V_DD^2 from static intercept P_leak.",
+      "objective_ids": [
+        "digital-electronics-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-16-card-3",
+      "lesson_id": "digital-electronics-16",
+      "front": "CDC tau/T_0 extraction",
+      "back": "Regressing ln(MTBF * f_c * f_d) versus resolution time t_r yields slope 1/tau and intercept -ln(T_0).",
+      "objective_ids": [
+        "digital-electronics-16-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-16-card-4",
+      "lesson_id": "digital-electronics-16",
+      "front": "Strict certification exclusion",
+      "back": "Synthetic identifiability carries no ASIC tape-out, safety certification, regulatory medical clearance, or clinical device claim.",
+      "objective_ids": [
+        "digital-electronics-16-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    }
+  ]
+}

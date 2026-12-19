@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nuclear-engineering",
+  "cases": [
+    {
+      "id": "nuclear-engineering:case",
+      "prompt": "A synthetic bare core criticality calculation at buckling Bg^2 = 3.00 × 10⁻³ cm^-2 matches k_eff = 1.000, and a single-power fuel-pin observation yields total radial temperature drop dT_total = 600 K at q' = 20.0 kW/m. Explain why neither scalar match uniquely identifies (k_inf, M^2) or (h_gap, k_fuel) and propose two orthogonal perturbations or checks that break the degeneracies without making operational or licensing claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-engineering-16-objective-1",
+        "nuclear-engineering-16-objective-2",
+        "nuclear-engineering-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "nuclear-engineering-case-criterion-1",
+          "criterion": "Identifies that k_eff = k_inf / (1 + M^2 Bg^2) constrains only a curve in (k_inf, M^2) at fixed Bg^2 and requires perturbing Bg^2 across multiple core dimensions.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "nuclear-engineering-case-criterion-2",
+          "criterion": "Explains that varying linear heat rate q' tests conduction linearity while varying pellet radius Rf or coolant flow separates Rf-dependent gap drop from Rf-independent fuel conduction drop.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "nuclear-engineering-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical model identifiability without operational, enrichment, biological-exposure, or regulatory claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "nuclear-engineering:project-m1-criticality",
+      "prompt": "Coupled core-shielding project milestone 1 (suggested week 13). Compute modified one-group k_eff and excess reactivity in pcm for candidates P_N1, P_N2, P_N3, and P_N4 in assessment-specs/core-shielding-candidates.csv and check k_eff >= 1.000 (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I calculated k_eff = k_inf / (1 + M^2 * Bg^2) independently for all four project candidates without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I converted k_eff to reactivity rho = (k_eff - 1) / k_eff in pcm and flagged P_N3 as subcritical (k_eff < 1.000).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the uniform bare-core modified one-group buckling idealizations.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "nuclear-engineering:project-m2-xenon",
+      "prompt": "Coupled core-shielding project milestone 2 (suggested week 13). Compute equilibrium Xe-135 reactivity worth magnitude |rho_Xe| in pcm for P_N1..P_N4 and compare against the 2400 pcm screening threshold and high-flux saturation limit (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I evaluated sigma_aX * phi_th relative to lambda_X accurately before computing |rho_Xe| in pcm for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I checked every candidate against |rho_Xe| <= 2400 pcm and identified P_N3 as exceeding the threshold.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I compared each equilibrium worth against the asymptotic saturation ceiling (gamma_I + gamma_X)/nu = 2737 pcm.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "nuclear-engineering:project-m3-thermal",
+      "prompt": "Coupled core-shielding project milestone 3 (suggested week 13). Compute peak 1D fuel centerline temperature T_max = T_cool + q'_max * R_pin for P_N1..P_N4 and evaluate margin below 1800 K (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I maintained consistent SI units (W/m times m*K/W = K) when computing T_max for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I identified P_N3 as exceeding the 1800 K synthetic centerline bound while P_N1, P_N2, and P_N4 remain below 1800 K.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I noted that constant series resistance neglects temperature-dependent fuel conductivity and two-phase coolant regimes.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "nuclear-engineering:project-m4-shielding-dpa",
+      "prompt": "Coupled core-shielding project milestone 4 (suggested week 14). Compute broad-beam gamma transmission T_gamma = B_sh * exp(-mu * x_sh) and annual NRT-dpa for P_N1..P_N4, apply all five thresholds jointly, and name every passing candidate and every rejection reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I computed T_gamma and annual dpa/yr accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_N1 and P_N4 as passing all five checks, P_N2 as failing only T_gamma (4.480 x 10^-3 > 1.00 x 10^-3), and P_N3 as failing all five thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my calculation workflow on the separate rehearsal CSV (R_CORE_1, R_CORE_2) first.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "nuclear-engineering:project-m5-limits-scope",
+      "prompt": "Coupled core-shielding project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal analytical check for each, and separate algebraic candidate screening from reactor licensing or operational safety claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-engineering-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (e.g., uniform one-group M^2, point xenon averaging, constant R_pin, point-kernel buildup, temperature-uncorrected NRT-dpa).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-operational analytical checks (e.g., multi-buckling perturbations, multi-thickness spectroscopy, variable pellet radius).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated algebraic threshold screening from NRC/regulatory licensing, operational startup recipes, enrichment design, and biological exposure claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

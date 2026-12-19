@@ -1,0 +1,194 @@
+{
+  "schema_version": "1.0",
+  "course_id": "power-systems-lab-energy",
+  "cases": [
+    {
+      "id": "power-systems-lab-energy:case",
+      "prompt": "A synthetic 12.47 kV feeder exhibits Delta V = 1.03% at P = 1.60 MW, Q = 0.80 Mvar, while a plant meter reads true power factor PF_true = 0.850. Explain why neither observation uniquely identifies the physical cause (R vs. X on the feeder; DPF vs. THD_I on the load) and propose two orthogonal perturbations or measurements that break these degeneracies without claiming utility interconnection or energized SOPs.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-systems-lab-energy-15-objective-1",
+        "power-systems-lab-energy-15-objective-2",
+        "power-systems-lab-energy-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "power-systems-lab-energy-case-criterion-1",
+          "criterion": "Identifies that Delta V ~ (P R + Q X)/V^2 leaves R and X confounded along a line and proposes varying reactive Q at fixed P to isolate X.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "power-systems-lab-energy-case-criterion-2",
+          "criterion": "Distinguishes displacement PF from harmonic distortion in PF_true = DPF/sqrt(1 + THD_I^2) and notes parallel LC resonance risk of blind shunt capacitors.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "power-systems-lab-energy-case-criterion-3",
+          "criterion": "Keeps conclusions bounded to synthetic mathematical model identifiability without PE licensing, utility interconnection, or energized SOP claims.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Self-assessment checklist only; responses save privately and award no points or grades."
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy:project-m1-feeder",
+      "prompt": "Microgrid energy-budget project milestone 1 (suggested week 13). Compute linearized three-phase feeder voltage drop Delta V_pct for candidates P_A, P_B, P_C, and P_D in assessment-specs/microgrid-budget-candidates.csv and evaluate reactive-power sag drivers (Project Task 1).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed Delta V_pct = ((P/1000)*R + (Q/1000)*X)/V_LL^2 * 100% for P_A..P_D without reusing rehearsal values.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I identified that P_C (4.19%) exceeds the 3.00% voltage-drop threshold while P_A, P_B, and P_D satisfy it.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I noted the small-angle linearization assumption omitting transverse voltage drop Delta V_perp.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy:project-m2-conversion",
+      "prompt": "Microgrid energy-budget project milestone 2 (suggested week 13). Compute inverter conversion efficiency eta_inv = (P_ac,inv / P_dc)*100% for P_A..P_D and trace how conversion loss propagates into usable storage energy (Project Task 2).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I computed eta_inv accurately for all four project candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I identified that P_C (89.74%) falls below the 93.0% inverter efficiency ceiling.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I retained intermediate precision before computing E_usable.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy:project-m3-autonomy",
+      "prompt": "Microgrid energy-budget project milestone 3 (suggested week 13). Compute usable AC storage energy E_usable and islanded outage autonomy t_aut for P_A..P_D against the 24.0 h threshold (Project Task 3).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I discounted nameplate kWh sequentially by DoD_max, eta_dis, and eta_inv before dividing by P_crit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I verified that P_B achieves only 21.62 h (< 24.0 h) and P_C achieves 14.38 h, while P_A and P_D exceed 24.0 h.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished nameplate kWh from usable AC outage kWh.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy:project-m4-protection-chp",
+      "prompt": "Microgrid energy-budget project milestone 4 (suggested week 14). Compute symmetrical fault current I_sc, breaker ratio rho_brk, and CHP Energy Utilization Factor eta_EUF for P_A..P_D, apply all five thresholds jointly, and name every passing candidate and failure reason (Project Tasks 4 and 5).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I evaluated rho_brk = I_sc / I_brk and eta_EUF = (W_e + Q_h) / Q_fuel for all four candidates.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I identified P_A and P_D as passing all five criteria, P_B as failing solely t_aut (21.62 h), and P_C as failing all five.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I verified my formulas on rehearsal table R_ALPHA/R_BETA before scoring P_A..P_D.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    },
+    {
+      "id": "power-systems-lab-energy:project-m5-limits-scope",
+      "prompt": "Microgrid energy-budget project milestone 5 (suggested week 14). State at least two idealizing assumptions across the five coupled equations, propose an orthogonal non-operational check for each, and separate algebraic selection from licensing, interconnection, or tariff claims (Project Tasks 6 and 7).",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "power-systems-lab-energy-project-guide-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified coupled idealizations (linearized Delta V, constant eta_inv, Thévenin fault vs inverter ceiling, coincident CHP heat demand).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed orthogonal non-operational checks (e.g., Q perturbation, part-load efficiency curves) without writing energized SOPs.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly separated synthetic adequacy from PE stamps, NEC/IEEE compliance, utility interconnection, and commercial tariffs.",
+          "points": 0,
+          "levels": []
+        }
+      ],
+      "limitations": [
+        "Optional self-check; saved privately with zero points or submission."
+      ]
+    }
+  ]
+}

@@ -214,6 +214,7 @@ class ContentRepository:
         return PublicCurriculum(
             schema_version=source["schema_version"], description=source["description"],
             nodes=nodes, pathways=source["pathways"], alignment_maps=source["alignment_maps"],
+            degree_tracks=source.get("degree_tracks", []),
         )
 
     def sources(self) -> list[dict]:

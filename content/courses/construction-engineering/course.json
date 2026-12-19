@@ -1,0 +1,1627 @@
+{
+  "schema_version": "1.0",
+  "id": "construction-engineering",
+  "title": "Construction Engineering, Structural Systems & Site Infrastructure",
+  "description": "Quantitative civil and construction engineering connecting structural load paths, shallow-foundation bearing capacity, 1D consolidation settlement, reinforced concrete and steel framing, cementitious hydration durability, mass-haul earthwork accounting, site hydrology, building-envelope hygrothermal balances, prefabrication tolerance stacks, rigging stability, CPM scheduling, site utility hydraulics, and earned-value tracking across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Civil and construction engineering",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Construction Engineering course package across 14 proposed weeks (16 modules/lessons, 96 practice items with 16 seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV structural/site virtual lab, 1 optional modular facility audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "statics-materials",
+      "materials-science"
+    ],
+    "recommended_course_ids": [
+      "agriculture-construction-habitats",
+      "engineering-design-experimental-methods"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Planar statics, free-body equilibrium, axial/bending/shear stresses, and Euler column buckling",
+      "Microstructure-property scaling, elastic modulus, and brittle versus ductile material failure modes",
+      "Mass and energy conservation accounting and experimental uncertainty propagation"
+    ],
+    "statement": "Recommended sequence: Statics & Mechanics of Materials; Materials Science; Agriculture, Construction and Closed-Loop Habitats (recommended); Engineering Design and Experimental Methods (recommended). These planning dependencies confer no structural engineering stamp or code approval."
+  },
+  "outcomes": [
+    {
+      "id": "construction-engineering-outcome-1",
+      "description": "Quantify gravity and lateral load paths, tributary areas, factored demand combinations, and capacity-to-demand ratios across framed structural assemblies.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "construction-engineering-outcome-2",
+      "description": "Evaluate effective vertical stress, Terzaghi shallow-foundation bearing capacity, footing eccentricity, 1D primary consolidation settlement, and infinite-slope stability under synthetic geotechnical models.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "construction-engineering-outcome-3",
+      "description": "Compute reinforced concrete Whitney flexural strength, balanced steel limits, shear stirrup equilibrium, steel column buckling resistance, bolted shear-bearing capacity, and cementitious gel-space durability scaling.",
+      "bloom": "apply"
+    },
+    {
+      "id": "construction-engineering-outcome-4",
+      "description": "Reconcile bank-loose-compacted earthwork mass-haul ledgers, Rational peak runoff, SCS curve-number retention, Manning open-channel hydraulics, and pressurized pipe/feeder drops.",
+      "bloom": "apply"
+    },
+    {
+      "id": "construction-engineering-outcome-5",
+      "description": "Formulate building-envelope thermal-bridging UA balances, interstitial dew-point checks, prefabrication RSS tolerance stacks, rigging sling amplification, CPM float/crashing, and EVM CPI/SPI forecasts.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "construction-engineering-outcome-6",
+      "description": "Audit coupled modular facility candidates and synthetic multi-channel lab traces while enforcing missing-data preservation, inverse model identifiability, and non-licensing boundaries.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "construction-engineering-1-objective-1",
+      "description": "Compute beam tributary widths, uniform line loads, and simply supported bending moments.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "construction-engineering-1-objective-2",
+      "description": "Evaluate factored gravity, wind, and seismic load combinations including uplift ballast reduction.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "construction-engineering-1-objective-3",
+      "description": "Calculate structural capacity-to-demand and demand-to-capacity ratios for member screening.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-1"
+      ]
+    },
+    {
+      "id": "construction-engineering-2-objective-1",
+      "description": "Compute effective vertical stress above and below static groundwater tables using buoyant unit weight.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "construction-engineering-2-objective-2",
+      "description": "Calculate Terzaghi shallow-foundation ultimate bearing capacity and allowable soil pressure.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "construction-engineering-2-objective-3",
+      "description": "Evaluate footing kern eccentricity, trapezoidal edge pressures, and overturning safety factors.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "construction-engineering-3-objective-1",
+      "description": "Compute 1D primary consolidation settlement across normally consolidated and overconsolidated stress branches.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "construction-engineering-3-objective-2",
+      "description": "Calculate Terzaghi consolidation time constants using drainage path length and time factor Tv.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "construction-engineering-3-objective-3",
+      "description": "Evaluate infinite-slope Mohr-Coulomb safety factors under dry and steady-seepage conditions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-2"
+      ]
+    },
+    {
+      "id": "construction-engineering-4-objective-1",
+      "description": "Derive Whitney stress-block depth and nominal flexural moment capacity for reinforced concrete beams.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-4-objective-2",
+      "description": "Verify tension-steel yielding ductility against balanced reinforcement limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-4-objective-3",
+      "description": "Compute concrete and stirrup truss-analogy shear capacities across rectangular webs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-5-objective-1",
+      "description": "Distinguish elastic Euler buckling from inelastic column buckling using slenderness thresholds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-5-objective-2",
+      "description": "Explain lateral-torsional buckling dependence on unbraced compression-flange length.",
+      "bloom": "understand",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-5-objective-3",
+      "description": "Evaluate competing bolted shear rupture and plate bearing/tearout connection limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-6-objective-1",
+      "description": "Calculate Powers gel-space ratio and Abrams water-to-cement compressive strength scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-6-objective-2",
+      "description": "Compute adiabatic hydration temperature rise and restrained thermal-shrinkage tensile stress.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-6-objective-3",
+      "description": "Relate clear concrete cover thickness to Fickian carbonation or chloride initiation time.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-3"
+      ]
+    },
+    {
+      "id": "construction-engineering-7-objective-1",
+      "description": "Convert earthwork volumes accurately across bank, loose, and compacted states using dry-density conservation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-7-objective-2",
+      "description": "Construct cumulative mass-haul ordinates to determine borrow, waste, and balance loops.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-7-objective-3",
+      "description": "Compute overhaul moments beyond free-haul distance and loose-to-bank haul productivity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-8-objective-1",
+      "description": "Calculate composite Rational runoff coefficients and peak storm discharge rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-8-objective-2",
+      "description": "Compute SCS curve-number storage retention, initial abstraction, and direct runoff depth.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-8-objective-3",
+      "description": "Determine Manning open-channel velocity, conveyance capacity, and detention volume balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-9-objective-1",
+      "description": "Compute series wall thermal resistance and parallel-path effective U-values with framing bridges.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-9-objective-2",
+      "description": "Locate interstitial condensation planes by comparing wall-interface temperatures against dew point.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-9-objective-3",
+      "description": "Couple envelope conductive UA transmission with air-change-per-hour ventilation heat loads.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-10-objective-1",
+      "description": "Contrast worst-case linear tolerance accumulation against root-sum-square statistical stacks and systematic bias.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-10-objective-2",
+      "description": "Compute bridle sling tension amplification and horizontal frame compression from sling angle.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-10-objective-3",
+      "description": "Evaluate crane tipping overturning moments and stability safety margins at varying boom radii.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-11-objective-1",
+      "description": "Execute forward and backward CPM passes to determine project duration and critical activities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-11-objective-2",
+      "description": "Distinguish total float from free float across sequential and parallel network branches.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-11-objective-3",
+      "description": "Select minimum-cost crashing steps while updating parallel critical paths.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-12-objective-1",
+      "description": "Compute pressurized pipe friction head loss using Darcy-Weisbach and Hazen-Williams scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-12-objective-2",
+      "description": "Calculate single-phase and balanced three-phase feeder voltage drops over site cable runs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-12-objective-3",
+      "description": "Diagnose cost and schedule performance using Earned Value Management CPI, SPI, and EAC.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-4"
+      ]
+    },
+    {
+      "id": "construction-engineering-13-objective-1",
+      "description": "Reconcile reported footing edge pressures against planar eccentricity equilibrium and flag mismatches.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "construction-engineering-13-objective-2",
+      "description": "Recompute Whitney nominal beam capacities across synthetic CSV trace rows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "construction-engineering-13-objective-3",
+      "description": "Evaluate Rational site runoff while preserving blank unrecorded channels as unknown.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "construction-engineering-14-objective-1",
+      "description": "Quantify how dead-load changes propagate across flexural demand, footing bearing, and consolidation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-14-objective-2",
+      "description": "Evaluate envelope thermal-break returns against structural stud-fraction constraints.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-14-objective-3",
+      "description": "Balance impervious roof expansion against runoff conveyance and modular footprint choices.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-5"
+      ]
+    },
+    {
+      "id": "construction-engineering-project-guide-objective-1",
+      "description": "Compute coupled flexural DCR and shallow-footing bearing factors across modular candidate tables.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "construction-engineering-project-guide-objective-2",
+      "description": "Evaluate 1D consolidation settlement, parallel-path U_eff, and Rational runoff utilization against thresholds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "construction-engineering-project-guide-objective-3",
+      "description": "Distinguish synthetic multi-constraint candidate screening from PE certification or construction permits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "construction-engineering-15-objective-1",
+      "description": "Identify load-moment and drainage-diffusivity parameter degeneracies from single-channel outputs.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "construction-engineering-15-objective-2",
+      "description": "Propose orthogonal measurements that decouple confounded structural and geotechnical unknowns.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    },
+    {
+      "id": "construction-engineering-15-objective-3",
+      "description": "Separate inverse mathematical identifiability from forensic legal claims or field testing recipes.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "construction-engineering-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Structural Load Paths, Tributary Areas & Demand Combinations",
+        "lesson_ids": [
+          "construction-engineering-1"
+        ],
+        "assessment_ids": [
+          "construction-engineering-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Geotechnical Foundations I: Effective Stress & Bearing Capacity",
+        "lesson_ids": [
+          "construction-engineering-2"
+        ],
+        "assessment_ids": [
+          "construction-engineering-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Geotechnical Foundations II: Consolidation Settlement & Slope Stability",
+        "lesson_ids": [
+          "construction-engineering-3"
+        ],
+        "assessment_ids": [
+          "construction-engineering-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Reinforced Concrete Bending & Shear Equilibrium",
+        "lesson_ids": [
+          "construction-engineering-4"
+        ],
+        "assessment_ids": [
+          "construction-engineering-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Steel & Timber Column Buckling and Bolted Connections",
+        "lesson_ids": [
+          "construction-engineering-5"
+        ],
+        "assessment_ids": [
+          "construction-engineering-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Cementitious Hydration, Porosity Scaling & Durability Cover",
+        "lesson_ids": [
+          "construction-engineering-6"
+        ],
+        "assessment_ids": [
+          "construction-engineering-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Site Earthwork & Mass-Haul Volume Accounting",
+        "lesson_ids": [
+          "construction-engineering-7"
+        ],
+        "assessment_ids": [
+          "construction-engineering-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Site Hydrology, Rational Runoff, SCS & Manning Hydraulics",
+        "lesson_ids": [
+          "construction-engineering-8"
+        ],
+        "assessment_ids": [
+          "construction-engineering-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Building-Envelope Heat, Moisture & Ventilation Balances",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "assessment_ids": [
+          "construction-engineering-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Modular Prefabrication Tolerances, Rigging & Crane Stability",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "assessment_ids": [
+          "construction-engineering-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Critical-Path Scheduling (CPM), Float & Time-Cost Crashing",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "assessment_ids": [
+          "construction-engineering-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Site Utility Routing, Earned-Value Tracking & Virtual Lab",
+        "lesson_ids": [
+          "construction-engineering-12",
+          "construction-engineering-13"
+        ],
+        "assessment_ids": [
+          "construction-engineering-12-practice",
+          "construction-engineering-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled Modular Facility Trade-Offs & Project Rehearsal",
+        "lesson_ids": [
+          "construction-engineering-14",
+          "construction-engineering-project-guide"
+        ],
+        "assessment_ids": [
+          "construction-engineering-14-practice",
+          "construction-engineering-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Load-Path & Settlement Identifiability Case Synthesis",
+        "lesson_ids": [
+          "construction-engineering-15"
+        ],
+        "assessment_ids": [
+          "construction-engineering-15-practice",
+          "construction-engineering-integrative-project",
+          "construction-engineering-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured in partial 0.1.0 release; no empirical cohort timing study has been conducted."
+  },
+  "modules": [
+    {
+      "id": "construction-engineering-module-1",
+      "title": "Structural Load Paths, Tributary Areas, and Demand-Capacity Combinations",
+      "source_ids": [
+        "constreng-mit-ocw-1-050-fall-2004-syllabus",
+        "constreng-mit-ocw-1-051-fall-2003-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-1",
+          "title": "Structural Load Paths, Tributary Areas, and Demand-Capacity Combinations",
+          "reading": "modules/01-load-paths-tributary-areas-demand-combinations.md",
+          "objectives": [
+            "construction-engineering-1-objective-1",
+            "construction-engineering-1-objective-2",
+            "construction-engineering-1-objective-3"
+          ],
+          "worked_example": "A synthetic interior floor beam spanning 6.00 m at 3.50 m tributary spacing carries unfactored dead load 4.00 kN/m^2 and live load 2.50 kN/m^2, giving w_D = 14.0 kN/m and w_L = 8.75 kN/m. Factored U_2 = 1.2(14.0) + 1.6(8.75) = 30.80 kN/m yields M_u = 30.80×(6.00^2)/8 = 138.6 kN·m; with phi×M_n = 180.0 kN·m, DCR = 0.770 and CDR = 1.299.",
+          "question_ids": [
+            "construction-engineering-1:factored-moment",
+            "construction-engineering-1:seismic-base-shear",
+            "construction-engineering-1:load-path-table",
+            "construction-engineering-1:load-path-select",
+            "construction-engineering-1:uplift-reversal",
+            "construction-engineering-1:cdr-meaning"
+          ],
+          "card_ids": [
+            "construction-engineering-1-card-1",
+            "construction-engineering-1-card-2",
+            "construction-engineering-1-card-3",
+            "construction-engineering-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-2",
+      "title": "Geotechnical Foundations I: Effective Stress, Terzaghi Bearing Capacity, and Eccentricity",
+      "source_ids": [
+        "constreng-mit-ocw-1-361-fall-2004-syllabus",
+        "constreng-mit-ocw-1-364-fall-2003-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-2",
+          "title": "Geotechnical Foundations I: Effective Stress, Terzaghi Bearing Capacity, and Eccentricity",
+          "reading": "modules/02-geotechnical-effective-stress-bearing-capacity.md",
+          "objectives": [
+            "construction-engineering-2-objective-1",
+            "construction-engineering-2-objective-2",
+            "construction-engineering-2-objective-3"
+          ],
+          "worked_example": "A synthetic 2.40 m square footing embedded 1.00 m in dry soil (gamma = 18.0 kN/m^3, c' = 10.0 kPa, Nc = 25.1, Nq = 12.7, Ngamma = 9.7, sc = 1.3, sgamma = 0.8) has q_ult = 10(25.1)(1.3) + 18.0(12.7) + 0.5(18.0)(2.40)(9.7)(0.8) = 722.4 kPa. Under P = 576.0 kN and M = 115.2 kN·m (e = 0.200 m <= B/6 = 0.400 m), q_max = 100.0×(1 + 0.500) = 150.0 kPa.",
+          "question_ids": [
+            "construction-engineering-2:effective-stress",
+            "construction-engineering-2:terzaghi-qult",
+            "construction-engineering-2:footing-eccentricity",
+            "construction-engineering-2:geotech-bearing-select",
+            "construction-engineering-2:overturning-vs-bearing",
+            "construction-engineering-2:kern-boundary"
+          ],
+          "card_ids": [
+            "construction-engineering-2-card-1",
+            "construction-engineering-2-card-2",
+            "construction-engineering-2-card-3",
+            "construction-engineering-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-3",
+      "title": "Geotechnical Foundations II: 1D Primary Consolidation Settlement and Infinite-Slope Stability",
+      "source_ids": [
+        "constreng-mit-ocw-1-361-fall-2004-syllabus",
+        "constreng-mit-ocw-1-364-fall-2003-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-3",
+          "title": "Geotechnical Foundations II: 1D Primary Consolidation Settlement and Infinite-Slope Stability",
+          "reading": "modules/03-consolidation-settlement-slope-stability.md",
+          "objectives": [
+            "construction-engineering-3-objective-1",
+            "construction-engineering-3-objective-2",
+            "construction-engineering-3-objective-3"
+          ],
+          "worked_example": "A synthetic 3.60 m doubly drained clay layer (H_dr = 1.80 m, e0 = 0.80, Cc = 0.36, cv = 2.70 m^2/yr) at sigma0' = 80.0 kPa receives delta_sigma' = 40.0 kPa, giving normally consolidated settlement Sc = (0.36×3600/1.80)×log10(120/80) = 720×0.17609 = 126.8 mm and t_50 = 0.197×(1.80^2)/2.70 = 0.2364 yr.",
+          "question_ids": [
+            "construction-engineering-3:two-branch-consolidation",
+            "construction-engineering-3:consolidation-t90",
+            "construction-engineering-3:slope-seepage-table",
+            "construction-engineering-3:consolidation-slope-select",
+            "construction-engineering-3:drainage-path-rule",
+            "construction-engineering-3:seepage-ratio"
+          ],
+          "card_ids": [
+            "construction-engineering-3-card-1",
+            "construction-engineering-3-card-2",
+            "construction-engineering-3-card-3",
+            "construction-engineering-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-4",
+      "title": "Reinforced Concrete and Composite Bending: Whitney Stress Block and Shear Equilibrium",
+      "source_ids": [
+        "constreng-mit-ocw-1-051-fall-2003-syllabus",
+        "constreng-mit-ocw-1-051-fall-2003-notes",
+        "constreng-mit-ocw-1-054-spring-2004-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-4",
+          "title": "Reinforced Concrete and Composite Bending: Whitney Stress Block and Shear Equilibrium",
+          "reading": "modules/04-reinforced-concrete-flexure-shear.md",
+          "objectives": [
+            "construction-engineering-4-objective-1",
+            "construction-engineering-4-objective-2",
+            "construction-engineering-4-objective-3"
+          ],
+          "worked_example": "A synthetic rectangular beam (b = 300 mm, d = 500 mm, As = 1500 mm^2, fc' = 30.0 MPa with beta1 = 0.85, fy = 420 MPa) develops Whitney block depth a = (1500×420)/(0.85×30×300) = 82.35 mm and Mn = 1500×420×(500 - 41.18)×10^-6 = 289.1 kN·m. Neutral axis c = 96.89 mm gives steel strain 0.003×(500/96.89 - 1) = 0.01248.",
+          "question_ids": [
+            "construction-engineering-4:whitney-mn",
+            "construction-engineering-4:rc-shear-vn",
+            "construction-engineering-4:rc-ductility-table",
+            "construction-engineering-4:rc-flexure-select",
+            "construction-engineering-4:stirrup-spacing-cap",
+            "construction-engineering-4:overreinforced-trap"
+          ],
+          "card_ids": [
+            "construction-engineering-4-card-1",
+            "construction-engineering-4-card-2",
+            "construction-engineering-4-card-3",
+            "construction-engineering-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-5",
+      "title": "Steel and Timber Framing: Column Buckling, Lateral-Torsional Stability, and Bolted Shear-Bearing",
+      "source_ids": [
+        "constreng-mit-ocw-1-050-fall-2004-syllabus",
+        "constreng-mit-ocw-1-051-fall-2003-syllabus",
+        "constreng-mit-ocw-1-051-fall-2003-notes"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-5",
+          "title": "Steel and Timber Framing: Column Buckling, Lateral-Torsional Stability, and Bolted Shear-Bearing",
+          "reading": "modules/05-steel-timber-buckling-connections.md",
+          "objectives": [
+            "construction-engineering-5-objective-1",
+            "construction-engineering-5-objective-2",
+            "construction-engineering-5-objective-3"
+          ],
+          "worked_example": "A synthetic steel column (Ag = 5000 mm^2, r_min = 50.0 mm, E = 200,000 MPa, Fy = 345 MPa, KL = 4000 mm) has KL/r = 80.0 <= 113.4, giving Euler stress Fe = pi^2×200,000/6400 = 308.4 MPa, inelastic critical stress Fcr = (0.658^(345/308.4))×345 = 216.0 MPa, and Pn = 1080 kN.",
+          "question_ids": [
+            "construction-engineering-5:column-pn",
+            "construction-engineering-5:bolt-tearout",
+            "construction-engineering-5:slender-column-table",
+            "construction-engineering-5:ltb-connection-select",
+            "construction-engineering-5:ltb-mechanism",
+            "construction-engineering-5:k-factor-ratio"
+          ],
+          "card_ids": [
+            "construction-engineering-5-card-1",
+            "construction-engineering-5-card-2",
+            "construction-engineering-5-card-3",
+            "construction-engineering-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-6",
+      "title": "Cementitious Hydration, Water-to-Cement Porosity Scaling, and Thermal-Shrinkage Cover",
+      "source_ids": [
+        "constreng-mit-ocw-1-054-spring-2004-syllabus",
+        "constreng-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-6",
+          "title": "Cementitious Hydration, Water-to-Cement Porosity Scaling, and Thermal-Shrinkage Cover",
+          "reading": "modules/06-cementitious-hydration-porosity-durability.md",
+          "objectives": [
+            "construction-engineering-6-objective-1",
+            "construction-engineering-6-objective-2",
+            "construction-engineering-6-objective-3"
+          ],
+          "worked_example": "A synthetic concrete mix (w/c = 0.45, degree of hydration alpha = 0.85, cement mass 400 kg/m^3, H_hyd = 380 kJ/kg, rho = 2400 kg/m^3, cp = 0.90 kJ/(kg·K)) reaches Powers gel-space ratio X = 0.68×0.85/(0.32×0.85 + 0.45) = 0.8006 and adiabatic rise dT_ad = (400×380×0.85)/(2400×0.90) = 59.81 K.",
+          "question_ids": [
+            "construction-engineering-6:gel-space-ratio",
+            "construction-engineering-6:adiabatic-rise",
+            "construction-engineering-6:hydration-durability-table",
+            "construction-engineering-6:hydration-select",
+            "construction-engineering-6:stoichiometric-wc",
+            "construction-engineering-6:cover-squared"
+          ],
+          "card_ids": [
+            "construction-engineering-6-card-1",
+            "construction-engineering-6-card-2",
+            "construction-engineering-6-card-3",
+            "construction-engineering-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-7",
+      "title": "Site Earthwork and Mass-Haul Accounting: Bank-Loose-Compacted Volumes and Haul Moments",
+      "source_ids": [
+        "constreng-mit-ocw-1-364-fall-2003-syllabus",
+        "constreng-mit-ocw-1-040-spring-2009-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-7",
+          "title": "Site Earthwork and Mass-Haul Accounting: Bank-Loose-Compacted Volumes and Haul Moments",
+          "reading": "modules/07-earthwork-mass-haul-accounting.md",
+          "objectives": [
+            "construction-engineering-7-objective-1",
+            "construction-engineering-7-objective-2",
+            "construction-engineering-7-objective-3"
+          ],
+          "worked_example": "Soil with bank dry unit weight 16.8 kN/m^3, loose 14.0 kN/m^3, and compacted 18.9 kN/m^3 has swell Sw = 16.8/14.0 - 1 = 0.200 (20%) and shrinkage factor 1 - Sh = 16.8/18.9 = 0.8889. Compacting 1800 cm^3 of fill requires 1800×(18.9/16.8) = 2025 bm^3 of bank cut, or 2025×1.20 = 2430 lm^3 loose haulage.",
+          "question_ids": [
+            "construction-engineering-7:bank-from-compacted",
+            "construction-engineering-7:overhaul-moment",
+            "construction-engineering-7:mass-haul-table",
+            "construction-engineering-7:earthwork-select",
+            "construction-engineering-7:balance-loop-meaning",
+            "construction-engineering-7:shrinkage-error"
+          ],
+          "card_ids": [
+            "construction-engineering-7-card-1",
+            "construction-engineering-7-card-2",
+            "construction-engineering-7-card-3",
+            "construction-engineering-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-8",
+      "title": "Site Hydrology and Drainage Hydraulics: Rational Runoff, SCS Retention, Manning Flow, and Detention",
+      "source_ids": [
+        "constreng-mit-ocw-1-72-fall-2005-syllabus",
+        "constreng-usgs-surface-runoff"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-8",
+          "title": "Site Hydrology and Drainage Hydraulics: Rational Runoff, SCS Retention, Manning Flow, and Detention",
+          "reading": "modules/08-site-hydrology-drainage-hydraulics.md",
+          "objectives": [
+            "construction-engineering-8-objective-1",
+            "construction-engineering-8-objective-2",
+            "construction-engineering-8-objective-3"
+          ],
+          "worked_example": "A synthetic 2.50 ha pad with composite C = 0.72 under rainfall intensity i = 80.0 mm/h yields Rational peak Qp = (0.72×80.0×2.50)/360 = 0.400 m^3/s. For CN = 75, potential storage S = 25,400/75 - 254 = 84.67 mm; under P = 100.0 mm, direct runoff is (100 - 16.93)^2 / (100 + 67.73) = 41.17 mm.",
+          "question_ids": [
+            "construction-engineering-8:rational-qp",
+            "construction-engineering-8:scs-runoff-depth",
+            "construction-engineering-8:manning-swale-table",
+            "construction-engineering-8:hydrology-select",
+            "construction-engineering-8:rational-360-factor",
+            "construction-engineering-8:scs-cn100"
+          ],
+          "card_ids": [
+            "construction-engineering-8-card-1",
+            "construction-engineering-8-card-2",
+            "construction-engineering-8-card-3",
+            "construction-engineering-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-9",
+      "title": "Building-Envelope Heat, Moisture, and Ventilation Balances: Thermal Bridges, Dew Point, and ACH",
+      "source_ids": [
+        "constreng-mit-ocw-1-020-spring-2008-syllabus",
+        "constreng-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-9",
+          "title": "Building-Envelope Heat, Moisture, and Ventilation Balances: Thermal Bridges, Dew Point, and ACH",
+          "reading": "modules/09-building-envelope-hygrothermal-ventilation.md",
+          "objectives": [
+            "construction-engineering-9-objective-1",
+            "construction-engineering-9-objective-2",
+            "construction-engineering-9-objective-3"
+          ],
+          "worked_example": "A synthetic framed wall (85% cavity at U_cav = 0.240 W/(m^2·K), 15% stud bridge at U_stud = 0.840 W/(m^2·K)) has effective transmittance U_eff = 0.85(0.240) + 0.15(0.840) = 0.330 W/(m^2·K). Across 100 m^2 at dT = 25.0 K, conduction is 825.0 W; adding 0.60 ACH across 250 m^3 adds 1206×(150/3600)×25.0 = 1256 W.",
+          "question_ids": [
+            "construction-engineering-9:parallel-ueff",
+            "construction-engineering-9:ach-vent-load",
+            "construction-engineering-9:dewpoint-plane-table",
+            "construction-engineering-9:envelope-select",
+            "construction-engineering-9:steel-stud-bridge",
+            "construction-engineering-9:warm-side-retarder"
+          ],
+          "card_ids": [
+            "construction-engineering-9-card-1",
+            "construction-engineering-9-card-2",
+            "construction-engineering-9-card-3",
+            "construction-engineering-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-10",
+      "title": "Modular Prefabrication Tolerance Stacks, Rigging Sling Tension, and Crane Stability Margins",
+      "source_ids": [
+        "constreng-mit-ocw-1-040-spring-2009-syllabus",
+        "constreng-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-10",
+          "title": "Modular Prefabrication Tolerance Stacks, Rigging Sling Tension, and Crane Stability Margins",
+          "reading": "modules/10-modular-prefab-tolerances-rigging-cranes.md",
+          "objectives": [
+            "construction-engineering-10-objective-1",
+            "construction-engineering-10-objective-2",
+            "construction-engineering-10-objective-3"
+          ],
+          "worked_example": "Four modular tolerances of +/- 3.0 mm yield worst-case stack 12.0 mm versus RSS stack sqrt(4×9) = 6.00 mm. Lifting W = 100.0 kN with 10% dynamic factor (W_dyn = 110.0 kN) on a 2-leg sling at theta = 30 deg (sin = 0.50) produces leg tension T = 110.0/(2×0.50) = 110.0 kN and inward horizontal compression 95.26 kN.",
+          "question_ids": [
+            "construction-engineering-10:rss-tolerance",
+            "construction-engineering-10:sling-tension",
+            "construction-engineering-10:rigging-crane-table",
+            "construction-engineering-10:prefab-rigging-select",
+            "construction-engineering-10:sling-30deg",
+            "construction-engineering-10:wc-vs-rss"
+          ],
+          "card_ids": [
+            "construction-engineering-10-card-1",
+            "construction-engineering-10-card-2",
+            "construction-engineering-10-card-3",
+            "construction-engineering-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-11",
+      "title": "Critical-Path Scheduling (CPM), Total and Free Float, and Time-Cost Crashing",
+      "source_ids": [
+        "constreng-mit-ocw-1-040-spring-2009-syllabus",
+        "constreng-mit-ocw-1-011-spring-2011-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-11",
+          "title": "Critical-Path Scheduling (CPM), Total and Free Float, and Time-Cost Crashing",
+          "reading": "modules/11-critical-path-scheduling-crashing.md",
+          "objectives": [
+            "construction-engineering-11-objective-1",
+            "construction-engineering-11-objective-2",
+            "construction-engineering-11-objective-3"
+          ],
+          "worked_example": "In a synthetic network where path A(3)-B(7)-D(4) totals 14 days and parallel path A(3)-C(5)-D(4) totals 12 days, activity C has ES = 3, EF = 8, LS = 5, LF = 10, yielding TF = FF = 2 days. Crashing B (slope 80 units/day) by 2 days compresses total duration to 12 days for 160 units and makes C newly critical.",
+          "question_ids": [
+            "construction-engineering-11:cpm-total-float",
+            "construction-engineering-11:cpm-crash-cost",
+            "construction-engineering-11:float-distinction-table",
+            "construction-engineering-11:cpm-select",
+            "construction-engineering-11:backward-pass-rule",
+            "construction-engineering-11:parallel-crash-trap"
+          ],
+          "card_ids": [
+            "construction-engineering-11-card-1",
+            "construction-engineering-11-card-2",
+            "construction-engineering-11-card-3",
+            "construction-engineering-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-12",
+      "title": "Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM",
+      "source_ids": [
+        "constreng-mit-ocw-1-040-spring-2009-syllabus",
+        "constreng-mit-ocw-1-011-spring-2011-syllabus",
+        "constreng-mit-ocw-1-72-fall-2005-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-12",
+          "title": "Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM",
+          "reading": "modules/12-site-utilities-hydraulics-voltage-drop-evm.md",
+          "objectives": [
+            "construction-engineering-12-objective-1",
+            "construction-engineering-12-objective-2",
+            "construction-engineering-12-objective-3"
+          ],
+          "worked_example": "A 180 m pipe (D = 0.120 m, Darcy f = 0.024) flowing at V = 1.50 m/s loses hf = 0.024×(180/0.120)×(2.25/19.62) = 4.128 m. Separately, EVM records BAC = 400,000, PV = 200,000, EV = 160,000, AC = 180,000 give CPI = 0.8889, SPI = 0.8000, and typical forecast EAC = 450,000.",
+          "question_ids": [
+            "construction-engineering-12:darcy-headloss",
+            "construction-engineering-12:feeder-vdrop",
+            "construction-engineering-12:evm-table",
+            "construction-engineering-12:utilities-evm-select",
+            "construction-engineering-12:three-phase-drop",
+            "construction-engineering-12:evm-sv-sign"
+          ],
+          "card_ids": [
+            "construction-engineering-12-card-1",
+            "construction-engineering-12-card-2",
+            "construction-engineering-12-card-3",
+            "construction-engineering-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-13",
+      "title": "Virtual Lab: Synthetic Footing Bearing, Concrete Beam Capacity, and Site Runoff Reconciliation",
+      "source_ids": [
+        "constreng-mit-ocw-1-051-fall-2003-syllabus",
+        "constreng-mit-ocw-1-054-spring-2004-syllabus",
+        "constreng-mit-ocw-1-361-fall-2004-syllabus",
+        "constreng-usgs-surface-runoff"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-13",
+          "title": "Virtual Lab: Synthetic Footing Bearing, Concrete Beam Capacity, and Site Runoff Reconciliation",
+          "reading": "labs/construction-structural-site-lab.md",
+          "objectives": [
+            "construction-engineering-13-objective-1",
+            "construction-engineering-13-objective-2",
+            "construction-engineering-13-objective-3"
+          ],
+          "worked_example": "In structural-site-traces.csv record CE01, B = 2.0 m, P = 320 kN, and M = 32.0 kN·m give e = 0.100 m and q_max = 104.0 kPa (FS = 4.038 vs q_ult = 420 kPa); Whitney beam block a = 65.88 mm yields Mn = 235.4 kN·m; and Rational runoff Qp = 0.70×60×1.80/360 = 0.210 m^3/s.",
+          "question_ids": [
+            "construction-engineering-13:ce02-qmax",
+            "construction-engineering-13:ce03-beam-mn",
+            "construction-engineering-13:lab-reconciliation",
+            "construction-engineering-13:lab-bounds-select",
+            "construction-engineering-13:ce05-missing-rule",
+            "construction-engineering-13:ce02-fs-bear"
+          ],
+          "card_ids": [
+            "construction-engineering-13-card-1",
+            "construction-engineering-13-card-2",
+            "construction-engineering-13-card-3",
+            "construction-engineering-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-14",
+      "title": "Coupled Modular Facility Multi-Constraint Trade-Offs: Mass, Envelope, Hydrology, and Schedule",
+      "source_ids": [
+        "constreng-mit-ocw-1-051-fall-2003-syllabus",
+        "constreng-mit-ocw-1-040-spring-2009-syllabus",
+        "constreng-mit-ocw-1-011-spring-2011-syllabus",
+        "constreng-mit-ocw-1-020-spring-2008-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-14",
+          "title": "Coupled Modular Facility Multi-Constraint Trade-Offs: Mass, Envelope, Hydrology, and Schedule",
+          "reading": "modules/13-coupled-modular-facility-tradeoffs.md",
+          "objectives": [
+            "construction-engineering-14-objective-1",
+            "construction-engineering-14-objective-2",
+            "construction-engineering-14-objective-3"
+          ],
+          "worked_example": "Doubling stories on half the footprint halves roof runoff Qp and trims wall-plus-roof area by 16.8%, yet concentrates column loads onto fewer pads—raising q_act by 50% and increasing clay settlement unless footing width B increases to restore bearing margin.",
+          "question_ids": [
+            "construction-engineering-14:coupled-pad-widen",
+            "construction-engineering-14:ext-thermal-break",
+            "construction-engineering-14:coupled-layout-table",
+            "construction-engineering-14:tradeoff-select",
+            "construction-engineering-14:ext-insul-leverage",
+            "construction-engineering-14:detention-vs-swale"
+          ],
+          "card_ids": [
+            "construction-engineering-14-card-1",
+            "construction-engineering-14-card-2",
+            "construction-engineering-14-card-3",
+            "construction-engineering-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-15",
+      "title": "Optional Project Guide: Coupled Modular Facility Design Audit (Ungraded)",
+      "source_ids": [
+        "constreng-mit-ocw-1-051-fall-2003-notes",
+        "constreng-mit-ocw-1-364-fall-2003-syllabus",
+        "constreng-mit-ocw-1-011-spring-2011-syllabus",
+        "constreng-mit-ocw-1-020-spring-2008-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-project-guide",
+          "title": "Optional Project Guide: Coupled Modular Facility Design Audit (Ungraded)",
+          "reading": "assignments/modular-facility-audit-project-guide.md",
+          "objectives": [
+            "construction-engineering-project-guide-objective-1",
+            "construction-engineering-project-guide-objective-2",
+            "construction-engineering-project-guide-objective-3"
+          ],
+          "worked_example": "For worked candidate X, Mu = 126.0 kN·m and phi×Mn = 179.5 kN·m give DCR = 0.7020, q_act = 72.0 kPa gives FS_bear = 3.750, clay Sc = 23.75 mm, parallel U_eff = 0.280 W/(m^2·K), and runoff ratio eta_Q = 0.6667—satisfying all screening limits.",
+          "question_ids": [
+            "construction-engineering-project-guide:rehearsal-dcr",
+            "construction-engineering-project-guide:rehearsal-settlement",
+            "construction-engineering-project-guide:rehearsal-full-reconcile",
+            "construction-engineering-project-guide:rehearsal-assumptions",
+            "construction-engineering-project-guide:rehearsal-r1-etaq",
+            "construction-engineering-project-guide:rehearsal-scope-boundary"
+          ],
+          "card_ids": [
+            "construction-engineering-project-guide-card-1",
+            "construction-engineering-project-guide-card-2",
+            "construction-engineering-project-guide-card-3",
+            "construction-engineering-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "construction-engineering-module-16",
+      "title": "Case Analysis: Load-Path, Bearing-Capacity, and Settlement Identifiability in Modular Sites",
+      "source_ids": [
+        "constreng-mit-ocw-1-051-fall-2003-notes",
+        "constreng-mit-ocw-1-361-fall-2004-syllabus",
+        "constreng-nist-tn1297-uncertainty"
+      ],
+      "lessons": [
+        {
+          "id": "construction-engineering-15",
+          "title": "Case Analysis: Load-Path, Bearing-Capacity, and Settlement Identifiability in Modular Sites",
+          "reading": "modules/14-load-path-settlement-identifiability-case.md",
+          "objectives": [
+            "construction-engineering-15-objective-1",
+            "construction-engineering-15-objective-2",
+            "construction-engineering-15-objective-3"
+          ],
+          "worked_example": "Two square footings (B = 2.50 m) with concentric P = 900 kN vs eccentric P = 562.5 kN, M = 140.625 kN·m produce identical q_max = 144.0 kPa, yet opposite-edge pressures diverge sharply (144.0 kPa vs 36.0 kPa), breaking the load-moment degeneracy.",
+          "question_ids": [
+            "construction-engineering-15:discrim-qmin",
+            "construction-engineering-15:discrim-cv-ratio",
+            "construction-engineering-15:model-identifiability",
+            "construction-engineering-15:identifiability-select",
+            "construction-engineering-15:deflection-vs-strength",
+            "construction-engineering-15:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "construction-engineering-15-card-1",
+            "construction-engineering-15-card-2",
+            "construction-engineering-15-card-3",
+            "construction-engineering-15-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "construction-engineering-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Structural Load Paths, Tributary Areas, and Demand-Capacity Combinations practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "construction-engineering-1-objective-1",
+        "construction-engineering-1-objective-2",
+        "construction-engineering-1-objective-3",
+        "construction-engineering-outcome-1"
+      ],
+      "question_ids": [
+        "construction-engineering-1:factored-moment",
+        "construction-engineering-1:seismic-base-shear",
+        "construction-engineering-1:load-path-table",
+        "construction-engineering-1:load-path-select",
+        "construction-engineering-1:uplift-reversal",
+        "construction-engineering-1:cdr-meaning"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Geotechnical Foundations I: Effective Stress, Terzaghi Bearing Capacity, and Eccentricity practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "construction-engineering-2-objective-1",
+        "construction-engineering-2-objective-2",
+        "construction-engineering-2-objective-3",
+        "construction-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "construction-engineering-2:effective-stress",
+        "construction-engineering-2:terzaghi-qult",
+        "construction-engineering-2:footing-eccentricity",
+        "construction-engineering-2:geotech-bearing-select",
+        "construction-engineering-2:overturning-vs-bearing",
+        "construction-engineering-2:kern-boundary"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Geotechnical Foundations II: 1D Primary Consolidation Settlement and Infinite-Slope Stability practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "construction-engineering-3-objective-1",
+        "construction-engineering-3-objective-2",
+        "construction-engineering-3-objective-3",
+        "construction-engineering-outcome-2"
+      ],
+      "question_ids": [
+        "construction-engineering-3:two-branch-consolidation",
+        "construction-engineering-3:consolidation-t90",
+        "construction-engineering-3:slope-seepage-table",
+        "construction-engineering-3:consolidation-slope-select",
+        "construction-engineering-3:drainage-path-rule",
+        "construction-engineering-3:seepage-ratio"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reinforced Concrete and Composite Bending: Whitney Stress Block and Shear Equilibrium practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "construction-engineering-4-objective-1",
+        "construction-engineering-4-objective-2",
+        "construction-engineering-4-objective-3",
+        "construction-engineering-outcome-3"
+      ],
+      "question_ids": [
+        "construction-engineering-4:whitney-mn",
+        "construction-engineering-4:rc-shear-vn",
+        "construction-engineering-4:rc-ductility-table",
+        "construction-engineering-4:rc-flexure-select",
+        "construction-engineering-4:stirrup-spacing-cap",
+        "construction-engineering-4:overreinforced-trap"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Steel and Timber Framing: Column Buckling, Lateral-Torsional Stability, and Bolted Shear-Bearing practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "construction-engineering-5-objective-1",
+        "construction-engineering-5-objective-2",
+        "construction-engineering-5-objective-3",
+        "construction-engineering-outcome-3"
+      ],
+      "question_ids": [
+        "construction-engineering-5:column-pn",
+        "construction-engineering-5:bolt-tearout",
+        "construction-engineering-5:slender-column-table",
+        "construction-engineering-5:ltb-connection-select",
+        "construction-engineering-5:ltb-mechanism",
+        "construction-engineering-5:k-factor-ratio"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cementitious Hydration, Water-to-Cement Porosity Scaling, and Thermal-Shrinkage Cover practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "construction-engineering-6-objective-1",
+        "construction-engineering-6-objective-2",
+        "construction-engineering-6-objective-3",
+        "construction-engineering-outcome-3"
+      ],
+      "question_ids": [
+        "construction-engineering-6:gel-space-ratio",
+        "construction-engineering-6:adiabatic-rise",
+        "construction-engineering-6:hydration-durability-table",
+        "construction-engineering-6:hydration-select",
+        "construction-engineering-6:stoichiometric-wc",
+        "construction-engineering-6:cover-squared"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Site Earthwork and Mass-Haul Accounting: Bank-Loose-Compacted Volumes and Haul Moments practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "construction-engineering-7-objective-1",
+        "construction-engineering-7-objective-2",
+        "construction-engineering-7-objective-3",
+        "construction-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "construction-engineering-7:bank-from-compacted",
+        "construction-engineering-7:overhaul-moment",
+        "construction-engineering-7:mass-haul-table",
+        "construction-engineering-7:earthwork-select",
+        "construction-engineering-7:balance-loop-meaning",
+        "construction-engineering-7:shrinkage-error"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Site Hydrology and Drainage Hydraulics: Rational Runoff, SCS Retention, Manning Flow, and Detention practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "construction-engineering-8-objective-1",
+        "construction-engineering-8-objective-2",
+        "construction-engineering-8-objective-3",
+        "construction-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "construction-engineering-8:rational-qp",
+        "construction-engineering-8:scs-runoff-depth",
+        "construction-engineering-8:manning-swale-table",
+        "construction-engineering-8:hydrology-select",
+        "construction-engineering-8:rational-360-factor",
+        "construction-engineering-8:scs-cn100"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Building-Envelope Heat, Moisture, and Ventilation Balances: Thermal Bridges, Dew Point, and ACH practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "construction-engineering-9-objective-1",
+        "construction-engineering-9-objective-2",
+        "construction-engineering-9-objective-3",
+        "construction-engineering-outcome-5"
+      ],
+      "question_ids": [
+        "construction-engineering-9:parallel-ueff",
+        "construction-engineering-9:ach-vent-load",
+        "construction-engineering-9:dewpoint-plane-table",
+        "construction-engineering-9:envelope-select",
+        "construction-engineering-9:steel-stud-bridge",
+        "construction-engineering-9:warm-side-retarder"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Modular Prefabrication Tolerance Stacks, Rigging Sling Tension, and Crane Stability Margins practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "construction-engineering-10-objective-1",
+        "construction-engineering-10-objective-2",
+        "construction-engineering-10-objective-3",
+        "construction-engineering-outcome-5"
+      ],
+      "question_ids": [
+        "construction-engineering-10:rss-tolerance",
+        "construction-engineering-10:sling-tension",
+        "construction-engineering-10:rigging-crane-table",
+        "construction-engineering-10:prefab-rigging-select",
+        "construction-engineering-10:sling-30deg",
+        "construction-engineering-10:wc-vs-rss"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Critical-Path Scheduling (CPM), Total and Free Float, and Time-Cost Crashing practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "construction-engineering-11-objective-1",
+        "construction-engineering-11-objective-2",
+        "construction-engineering-11-objective-3",
+        "construction-engineering-outcome-5"
+      ],
+      "question_ids": [
+        "construction-engineering-11:cpm-total-float",
+        "construction-engineering-11:cpm-crash-cost",
+        "construction-engineering-11:float-distinction-table",
+        "construction-engineering-11:cpm-select",
+        "construction-engineering-11:backward-pass-rule",
+        "construction-engineering-11:parallel-crash-trap"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "construction-engineering-12-objective-1",
+        "construction-engineering-12-objective-2",
+        "construction-engineering-12-objective-3",
+        "construction-engineering-outcome-4"
+      ],
+      "question_ids": [
+        "construction-engineering-12:darcy-headloss",
+        "construction-engineering-12:feeder-vdrop",
+        "construction-engineering-12:evm-table",
+        "construction-engineering-12:utilities-evm-select",
+        "construction-engineering-12:three-phase-drop",
+        "construction-engineering-12:evm-sv-sign"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic footing bearing, beam capacity, and site runoff (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "construction-engineering-13-objective-1",
+        "construction-engineering-13-objective-2",
+        "construction-engineering-13-objective-3",
+        "construction-engineering-outcome-6"
+      ],
+      "question_ids": [
+        "construction-engineering-13:ce02-qmax",
+        "construction-engineering-13:ce03-beam-mn",
+        "construction-engineering-13:lab-reconciliation",
+        "construction-engineering-13:lab-bounds-select",
+        "construction-engineering-13:ce05-missing-rule",
+        "construction-engineering-13:ce02-fs-bear"
+      ],
+      "points": 10
+    },
+    {
+      "id": "construction-engineering-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Modular Facility Multi-Constraint Trade-Offs: Mass, Envelope, Hydrology, and Schedule practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "construction-engineering-14-objective-1",
+        "construction-engineering-14-objective-2",
+        "construction-engineering-14-objective-3",
+        "construction-engineering-outcome-5"
+      ],
+      "question_ids": [
+        "construction-engineering-14:coupled-pad-widen",
+        "construction-engineering-14:ext-thermal-break",
+        "construction-engineering-14:coupled-layout-table",
+        "construction-engineering-14:tradeoff-select",
+        "construction-engineering-14:ext-insul-leverage",
+        "construction-engineering-14:detention-vs-swale"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Modular facility audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "construction-engineering-project-guide-objective-1",
+        "construction-engineering-project-guide-objective-2",
+        "construction-engineering-project-guide-objective-3",
+        "construction-engineering-outcome-6"
+      ],
+      "question_ids": [
+        "construction-engineering-project-guide:rehearsal-dcr",
+        "construction-engineering-project-guide:rehearsal-settlement",
+        "construction-engineering-project-guide:rehearsal-full-reconcile",
+        "construction-engineering-project-guide:rehearsal-assumptions",
+        "construction-engineering-project-guide:rehearsal-r1-etaq",
+        "construction-engineering-project-guide:rehearsal-scope-boundary"
+      ],
+      "points": 10
+    },
+    {
+      "id": "construction-engineering-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Load-Path, Bearing-Capacity, and Settlement Identifiability in Modular Sites practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "construction-engineering-15-objective-1",
+        "construction-engineering-15-objective-2",
+        "construction-engineering-15-objective-3",
+        "construction-engineering-outcome-6"
+      ],
+      "question_ids": [
+        "construction-engineering-15:discrim-qmin",
+        "construction-engineering-15:discrim-cv-ratio",
+        "construction-engineering-15:model-identifiability",
+        "construction-engineering-15:identifiability-select",
+        "construction-engineering-15:deflection-vs-strength",
+        "construction-engineering-15:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "construction-engineering-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Modular facility audit milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "construction-engineering-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Construction engineering inverse identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/structural-site-traces.csv",
+    "assignments/modular-facility-rehearsal.csv",
+    "assessment-specs/modular-facility-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "Visual screen-reader auditing of rendered LaTeX equations and interactive data tables has not yet been performed."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial partial AI-assisted Construction Engineering package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, 1 synthetic virtual lab, 1 optional project guide, and 6 self-assessment Case studio entries)."
+    }
+  ],
+  "limitations": [
+    "Partial unreviewed release: qualified civil/structural engineering subject-matter review has not yet been performed.",
+    "Formative-only inventory with unlimited practice retries; no summative exam bank, PE stamp, or academic credit is implemented.",
+    "Workload hours are null until empirical cohort timing measurements exist.",
+    "All footing pressures, soil profiles, beam sections, runoff records, schedules, and facility candidates are original synthetic models."
+  ],
+  "intentionally_omitted": [
+    "Professional Engineering (PE) stamping, municipal building permits, structural/geotechnical code compliance, and stormwater regulatory sign-offs.",
+    "OSHA compliance plans, crane-lift charts, excavation shoring permits, concrete mix/curing recipes, weld procedures, and contractor bidding or commercialization.",
+    "Human dosing, clinical translation, protected summative exam keys, and instructor grading workflows."
+  ]
+}

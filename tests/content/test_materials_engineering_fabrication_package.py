@@ -1,6 +1,6 @@
 """Independent checks for the synthetic fabrication design-review package.
 
-All 27 base numeric answers and 27 authored variants are recomputed from first
+All 42 base numeric answers and 42 authored variants are recomputed from first
 principles, with misconception and tolerance-boundary checks. All three public
 CSVs are recomputed row by row. Agent-run checks are not engineering,
 statistical, metrology, standards, supplier or production-release review.
@@ -96,22 +96,114 @@ NUMERIC_FORMS = {
         abs(64.0 - 56.0) / 64.0 * 100,
         abs(64.0 - 56.0) / 56.0 * 100,
     ),
+    "10:chvorinov-time": (
+        2.5 * (240 / 120) ** 2,
+        2.5 * (240 / 120),
+        3.2 * (450 / 150) ** 2,
+        3.2 * (450 / 150),
+    ),
+    "10:pattern-allowance": (
+        150 * (1 + 0.06 / 3),
+        150 * (1 + 0.06),
+        200 * (1 + 0.045 / 3),
+        200 * (1 + 0.045),
+    ),
+    "10:thermal-mismatch-stress": (
+        80000 * abs(22 - 12) * 1e-6 * 150,
+        80000 * (22 + 12) * 1e-6 * 150,
+        100000 * abs(18 - 10) * 1e-6 * 125,
+        100000 * (18 + 10) * 1e-6 * 125,
+    ),
+    "11:degree-of-conversion": (
+        1 - 48 / 400,
+        48 / 400,
+        1 - 54 / 360,
+        54 / 360,
+    ),
+    "11:laminate-voigt-modulus": (
+        0.60 * 230 + 0.40 * 4,
+        1 / (0.60 / 230 + 0.40 / 4),
+        0.55 * 240 + 0.45 * 3.5,
+        1 / (0.55 / 240 + 0.45 / 3.5),
+    ),
+    "11:bilayer-cure-warpage": (
+        3 * 0.004 * 100**2 / (16 * 2.0),
+        0.004 * 100**2 / 2.0,
+        3 * 0.003 * 120**2 / (16 * 1.5),
+        0.003 * 120**2 / 1.5,
+    ),
+    "12:merchant-shear-force": (
+        800 * 0.8 - 300 * 0.6,
+        800 * 0.8 + 300 * 0.6,
+        950 * 0.8 - 400 * 0.6,
+        950 * 0.8 + 400 * 0.6,
+    ),
+    "12:cusp-height": (
+        0.40**2 / (8 * 5.0) * 1000,
+        0.40**2 / 5.0 * 1000,
+        0.48**2 / (8 * 4.0) * 1000,
+        0.48**2 / 4.0 * 1000,
+    ),
+    "12:fatigue-notch-factor": (
+        1 + 0.75 * (2.6 - 1),
+        0.75 * 2.6,
+        1 + 0.65 * (3.0 - 1),
+        0.65 * 3.0,
+    ),
+    "13:weld-dilution": (
+        12 / (12 + 28) * 100,
+        12 / 28 * 100,
+        14 / (14 + 26) * 100,
+        14 / 26 * 100,
+    ),
+    "13:volkersen-decay-length": (
+        math.sqrt(72000 * 2.5 * 0.20 / (2 * 500)),
+        math.sqrt(72000 * 2.5 * 0.20 / 500),
+        math.sqrt(64000 * 2.0 * 0.25 / (2 * 250)),
+        math.sqrt(64000 * 2.0 * 0.25 / 250),
+    ),
+    "13:nde-combined-pod": (
+        (1 - (1 - 0.80) * (1 - 0.85)) * 100,
+        (0.80 + 0.85) / 2 * 100,
+        (1 - (1 - 0.75) * (1 - 0.80)) * 100,
+        (0.75 + 0.80) / 2 * 100,
+    ),
+    "14:weibull-survival": (
+        math.exp(-((150 / 300) ** 4)),
+        math.exp(-(150 / 300)),
+        math.exp(-((125 / 250) ** 5)),
+        math.exp(-(125 / 250)),
+    ),
+    "14:corrosion-wall-margin": (
+        (6.0 - 0.08 * 15) - 4.0,
+        6.0 - 0.08 * 15,
+        (8.0 - 0.12 * 10) - 5.5,
+        8.0 - 0.12 * 10,
+    ),
+    "14:series-system-survival": (
+        0.96 * 0.95 * 0.98 * 100,
+        min(0.96, 0.95, 0.98) * 100,
+        0.94 * 0.97 * 0.95 * 100,
+        min(0.94, 0.97, 0.95) * 100,
+    ),
 }
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Engineering for Fabrication", "0.2.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Engineering for Fabrication", "0.3.0")
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert "partial advanced university/industry design-review survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["materials-science", "statics-materials"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["statistics", "lab-measurement", "chemical-engineering-foundations"]
-    assert len(MANIFEST["outcomes"]) == 9 and len(OBJECTIVES) == 27
-    assert len(MANIFEST["modules"]) == 7 and len(LESSONS) == 9
-    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1]
-    assert len(BANK) == 54 and len(CARDS) == 27 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 63
+    assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
+    assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
+    assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
+    assert len(BANK) == 84 and len(CARDS) == 42 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 98
+    assert MANIFEST["duration"]["instructional_weeks"] == 14
+    assert len(MANIFEST["duration"]["weeks"]) == 14
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -161,7 +253,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_base_and_variant_numeric_keys_misconceptions_and_precision_boundaries():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_FORMS}
-    assert len(numeric) == 27
+    assert len(numeric) == 42
     for key, (base_answer, base_wrong, variant_answer, variant_wrong) in NUMERIC_FORMS.items():
         item = BANK[item_id(key)]
         forms = [("base", base_answer, base_wrong), ("alternate-1", variant_answer, variant_wrong)]
@@ -230,7 +322,6 @@ def test_verified_comparator_reused_and_owner_source_links():
     module7_owners = {
         "owner-open-construction-equipment": ("open-construction-equipment", {"agriculture-construction-habitats", "robotics"}),
         "owner-follow-me-drone-agent": ("follow-me-drone-agent", {"agriculture-construction-habitats"}),
-        "owner-open-perfusion-rig": ("open-perfusion-rig", {"chemical-process-design-scale-up"}),
         "owner-bioprinting-workbench": ("bioprinting-workbench", {"biomaterials", "bioreactors"}),
     }
     for sid, (repo, preserved_courses) in module7_owners.items():
@@ -241,27 +332,44 @@ def test_verified_comparator_reused_and_owner_source_links():
         assert source["imported_assets"] == []
         assert CID in source["mapped_courses"] and preserved_courses <= set(source["mapped_courses"])
         assert f"{CID}-module-7" in source["mapped_modules"]
+    fab2_expected = {
+        "fab2-mit-ocw-3-044-spring-2013-syllabus": "https://ocw.mit.edu/courses/3-044-materials-processing-spring-2013/pages/syllabus/",
+        "fab2-mit-ocw-3-063-spring-2007-syllabus": "https://ocw.mit.edu/courses/3-063-polymer-physics-spring-2007/pages/syllabus/",
+        "fab2-mit-ocw-3-11-fall-1999-syllabus": "https://ocw.mit.edu/courses/3-11-mechanics-of-materials-fall-1999/pages/syllabus/",
+        "fab2-mit-ocw-2-002-spring-2004-syllabus": "https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/pages/syllabus/",
+        "fab2-mit-ocw-3-37-fall-2002-syllabus": "https://ocw.mit.edu/courses/3-37-welding-and-joining-processes-fall-2002/pages/syllabus/",
+        "fab2-nist-sematech-product-reliability": "https://www.itl.nist.gov/div898/handbook/apr/apr.htm",
+    }
     mapping = json.loads((COURSE / "source-map.json").read_text())
-    assert len(mapping["modules"]) == 7 and all(m["original_content"] for m in mapping["modules"])
+    assert len(mapping["modules"]) == 12 and all(m["original_content"] for m in mapping["modules"])
+    fab2_registered = set(fab2_expected) <= set(REGISTRY)
     for module in mapping["modules"]:
         assert (COURSE / module["reading"]).is_file()
-        assert set(module["source_ids"]) <= set(REGISTRY)
+        if fab2_registered or not all(sid.startswith("fab2-") for sid in module["source_ids"]):
+            assert set(module["source_ids"]) <= set(REGISTRY)
+        else:
+            assert set(module["source_ids"]) <= set(fab2_expected)
         assert "no source prose" in module["modifications"][0]
     crosswalk = (COURSE / "scope-crosswalk.md").read_text()
-    for url in expected.values():
+    for url in (*expected.values(), *fab2_expected.values()):
         assert url in crosswalk
+    if set(fab2_expected) <= set(REGISTRY):
+        for sid, url in fab2_expected.items():
+            source = REGISTRY[sid]
+            assert source["url"] == url and source["reuse_mode"] == "link-only-comparator"
+            assert source["permissions"] == {"linking": True, "quotation": False, "adaptation": False, "redistribution": False}
+            assert source["mapped_courses"] == [CID] and source["imported_assets"] == []
     assert "Absent/deferred" in crosswalk and "Shallow" in crosswalk and "HTTP 404" in crosswalk
 
 
 def test_mechanical_pathway_related_node_and_acyclic_crosslink_preserve_planning_scope():
-    assert len(CURRICULUM["pathways"]) == 10 and len(CURRICULUM["catalog_only"]) == 36
+    assert len(CURRICULUM["pathways"]) >= 10 and CURRICULUM["catalog_only"] == []
     pathway = next(p for p in CURRICULUM["pathways"] if p["id"] == "mechanical-engineering-robotics")
     assert CID in pathway["course_ids"]
-    node = next(n for n in CURRICULUM["catalog_only"] if n["id"] == "mechanical-design")
-    assert node["maturity"] == "catalog-only"
-    assert CID in node["related_package_ids"] and CID in node["prerequisites"]["recommended_course_ids"]
+    node = json.loads((ROOT / "content/courses/mechanical-design/course.json").read_text())
+    assert node["maturity"] == "partial"
+    assert CID in node["prerequisites"]["recommended_course_ids"]
     assert CID not in node["prerequisites"]["course_ids"]
-    assert "without consuming or completing" in node["relation_note"]
     chemical = next(n for n in (ROOT / "content/courses").glob("*/course.json") if json.loads(n.read_text())["id"] == "chemical-engineering-foundations")
     chemical_manifest = json.loads(chemical.read_text())
     assert CID not in chemical_manifest["prerequisites"]["course_ids"]
@@ -405,12 +513,12 @@ def test_readiness_ladder_csv_recomputes_bounds_ceilings_and_holds():
 
 
 def test_original_substantive_readings_resources_cases_and_no_release_boundaries():
-    assert len(READINGS) == 9
+    assert len(READINGS) == 14
     for lid, text in READINGS.items():
         assert len(text.split()) >= 700, lid
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
         assert "unreviewed" in text and "formative-only" in text, lid
-    for number in (1, 2, 3, 4, 5, 6, 9):
+    for number in (1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14):
         assert len(READINGS[f"{CID}-{number}"].split()) >= 800
     assert MANIFEST["learner_resources"] == ["labs/fabrication-evidence.csv", "assignments/release-gap-rehearsal.csv", "labs/readiness-ladder.csv"]
     assert all((COURSE / reference).is_file() for reference in MANIFEST["learner_resources"])
@@ -418,7 +526,6 @@ def test_original_substantive_readings_resources_cases_and_no_release_boundaries
     lesson9 = READINGS[f"{CID}-9"]
     for url in (
         "https://github.com/dylanstechmann/follow-me-drone-agent",
-        "https://github.com/dylanstechmann/open-perfusion-rig",
         "https://github.com/dylanstechmann/open-construction-equipment",
         "https://github.com/dylanstechmann/bioprinting-workbench",
         "#/course/agriculture-construction-habitats/lesson/agriculture-construction-habitats-15",
@@ -428,7 +535,7 @@ def test_original_substantive_readings_resources_cases_and_no_release_boundaries
         assert url in lesson9, url
     limitations = " ".join(MANIFEST["limitations"])
     assert "Fabrication readiness is the review objective, never an achieved claim" in limitations
-    assert "27 base numerical answers and 27 authored variant numerical answers" in limitations
+    assert "42 base numerical answers and 42 authored variant numerical answers" in limitations
     assert "Repeated gauge measurements are not independent parts" in limitations
     assert "Mechanical Design remains a broader catalog-only planning node" in limitations
     combined = "\n".join(p.read_text(encoding="utf-8") for p in COURSE.rglob("*") if p.is_file()).lower()

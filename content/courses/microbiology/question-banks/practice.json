@@ -1,0 +1,4908 @@
+{
+  "schema_version": "1.0",
+  "course_id": "microbiology",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "microbiology-1:rod-sv-ratio",
+      "type": "numeric",
+      "prompt": "Model a synthetic rod-shaped bacterium as a cylinder of length L = 3.00 um capped by two hemispheres of radius r = 0.500 um. Calculate its surface-to-volume ratio A/V in um^-1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.363636363636364,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use A = 2*pi*r*L + 4*pi*r^2 and V = pi*r^2*L + (4/3)*pi*r^3.",
+        "solution": "A/V = (2*3.00 + 4*0.500)/(0.500*3.00 + (4/3)*0.250) = 8.00 / 1.8333 = 4.3636 um^-1.",
+        "lesson_ids": [
+          "microbiology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "sv-02",
+            "prompt": "In an alternate synthetic morphology check, a spherical coccus has radius r = 0.750 um. Calculate its surface-to-volume ratio A/V in um^-1. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 4.0,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "For a sphere, A/V = 3 / r.",
+              "solution": "A/V = 3 / 0.750 = 4.0000 um^-1.",
+              "lesson_ids": [
+                "microbiology-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-1:optical-resolution",
+      "type": "numeric",
+      "prompt": "A bright-field objective has numerical aperture NA = 1.30 and illuminates a bacterial specimen at wavelength lambda = 520 nm. Calculate the Rayleigh lateral resolution limit d_min = 0.61 * lambda / NA. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 243.99999999999997,
+        "unit": "nm",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply 0.61 by 520 nm and divide by 1.30.",
+        "solution": "d_min = 0.61 * 520 / 1.30 = 244.00 nm.",
+        "lesson_ids": [
+          "microbiology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-1:scaling-envelope-table",
+      "type": "data_interpretation",
+      "prompt": "Compare a small spherical coccus (r_1 = 0.600 um) and a giant spherical cell (r_2 = 6.00 um) assuming identical maximum surface uptake flux per unit area. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-1-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "sv_small",
+          "type": "numeric",
+          "prompt": "Surface-to-volume ratio A/V (in um^-1) of a spherical cell with r_1 = 0.600 um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "flux_ratio",
+          "type": "numeric",
+          "prompt": "Ratio of maximum diffusive nutrient supply per unit volume for r_1 = 0.600 um relative to a giant cell r_2 = 6.00 um.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "envelope_class",
+          "type": "single_choice",
+          "prompt": "Which membrane chemistry distinguishes hyperthermophilic archaea from Gram-negative bacteria?",
+          "options": [
+            "Ether-linked isoprenoid phytanyl lipids often forming tetraether monolayers without murein",
+            "Ester-linked straight-chain fatty acids beneath an outer lipopolysaccharide leaflet",
+            "Cholesterol-rich bilayers anchored to beta-(1,4)-N-acetylmuramic acid"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "sv_small",
+            "type": "numeric",
+            "answer": 5.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "flux_ratio",
+            "type": "numeric",
+            "answer": 10.0,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "envelope_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall (A/V)_sphere = 3/r, so diffusive supply per unit volume scales inversely with radius.",
+        "solution": "For r_1 = 0.600 um, A/V = 5.00 um^-1; relative to r_2 = 6.00 um, supply per unit volume is 10.0x higher; archaea deploy ether-linked isoprenoid lipids.",
+        "lesson_ids": [
+          "microbiology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-1:envelope-scaling-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding prokaryotic envelope architecture and diffusive scaling.",
+      "options": [
+        "Gram-negative bacteria contain an outer membrane with lipopolysaccharide and a thin peptidoglycan layer inside the periplasm.",
+        "Gram-positive bacteria lack an outer lipid membrane and anchor teichoic acids to a thick peptidoglycan wall.",
+        "Archaeal cell walls replace murein with pseudopeptidoglycan, S-layer proteins, or sulfated polymers and use ether-linked isoprenoid lipids.",
+        "Doubling a spherical cell's radius at constant surface permeability increases its surface-to-volume ratio by a factor of two."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how A/V = 3/r behaves when radius doubles, and compare Gram-positive, Gram-negative, and archaeal envelopes.",
+        "solution": "Statements 0, 1, and 2 are accurate; doubling sphere radius halves A/V = 3/r rather than doubling it.",
+        "lesson_ids": [
+          "microbiology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-1:peptidoglycan-crosslink",
+      "type": "single_choice",
+      "prompt": "Why does bacterial peptidoglycan prevent osmotic lysis under positive cytoplasmic turgor pressure?",
+      "options": [
+        "Covalent beta-(1,4) glycan strands cross-linked by D-amino-acid peptides form a continuous load-bearing meshwork.",
+        "Phospholipid bilayers alone sustain > 1 MPa circumferential tension without protein or wall support.",
+        "Lipopolysaccharide O-antigen chains polymerize across the cytoplasm to neutralize turgor.",
+        "Periplasmic porins pump water outward via direct ATP hydrolysis."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Focus on the covalently cross-linked meshwork surrounding the cytoplasmic membrane.",
+        "solution": "Covalent NAG-NAM glycan chains cross-linked by D-amino-acid peptides resist osmotic turgor stress.",
+        "lesson_ids": [
+          "microbiology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-1:giant-bacterium-strategy",
+      "type": "single_choice",
+      "prompt": "How do giant bacteria such as Thiomargarita overcome the diffusive surface-to-volume bottleneck predicted by 3/r scaling?",
+      "options": [
+        "They compress metabolically active cytoplasm into a thin peripheral shell around a large central vacuole.",
+        "They eliminate the cytoplasmic membrane entirely so external solutes enter without diffusion barriers.",
+        "They raise cytoplasmic viscosity tenfold to accelerate Fickian diffusion.",
+        "They shorten illumination wavelength inside the cytoplasm to bypass Rayleigh limits."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about reducing effective cytoplasmic diffusion path length despite large outer radius.",
+        "solution": "A large central vacuole confines active cytoplasm to a thin outer shell, keeping diffusion distances short.",
+        "lesson_ids": [
+          "microbiology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-2:redox-gibbs",
+      "type": "numeric",
+      "prompt": "At biochemical standard state (pH 7.0, 298.15 K), a synthetic denitrifier couples NADH/NAD+ (E'^0 = -0.320 V) to NO3-/NO2- (E'^0 = +0.420 V) with n = 2 transferred electrons (F = 96.485 kJ/(V*mol)). Calculate delta G'^0. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": -142.7978,
+        "unit": "kJ/mol",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute delta E'^0 = E'_acceptor - E'_donor, then apply delta G'^0 = -n * F * delta E'^0.",
+        "solution": "delta E'^0 = 0.420 - (-0.320) = +0.740 V; delta G'^0 = -2 * 96.485 * 0.740 = -142.80 kJ/mol.",
+        "lesson_ids": [
+          "microbiology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dg-02",
+            "prompt": "In an alternate anaerobic pathway at 298.15 K, a sulfate-reducer couples 4 H2 (H2/H+ E'^0 = -0.414 V) to SO4^2-/HS- (E'^0 = -0.217 V) with n = 8 transferred electrons per mole SO4^2-. Calculate delta G'^0. Enter the value and unit.",
+            "solution_spec": {
+              "answer": -152.06035999999997,
+              "unit": "kJ/mol",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -2,
+                "amount": -1
+              }
+            },
+            "feedback": {
+              "hint": "Compute delta E'^0 = -0.217 - (-0.414), then multiply by -8 * 96.485.",
+              "solution": "delta E'^0 = +0.197 V; delta G'^0 = -8 * 96.485 * 0.197 = -152.06 kJ/mol.",
+              "lesson_ids": [
+                "microbiology-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-2:proton-motive-force",
+      "type": "numeric",
+      "prompt": "At 298.15 K (2.303*R*T/F = 59.159 mV), a bacterium maintains membrane electrical potential delta psi = -115.0 mV (inside negative), cytoplasmic pH_in = 7.60, and periplasmic pH_out = 5.80. Calculate the signed proton-motive force delta p = delta psi - 59.159*(pH_in - pH_out). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": -221.4862,
+        "unit": "mV",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Note delta pH = 7.60 - 5.80 = +1.80 reinforces the negative delta psi.",
+        "solution": "delta p = -115.0 - 59.159*(1.80) = -221.49 mV.",
+        "lesson_ids": [
+          "microbiology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-2:bioenergetics-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate aerobic NADH oxidation (n = 2 electrons, delta E'^0 = +1.140 V, F = 96.485 kJ/(V*mol)) against cellular phosphorylation cost delta G'_ATP = +50.0 kJ/mol. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-2-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "dg_rxn",
+          "type": "numeric",
+          "prompt": "Standard transformed delta G'^0 (in kJ/mol) for n = 2 electrons across delta E'^0 = +1.140 V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "max_atp",
+          "type": "numeric",
+          "prompt": "Thermodynamic upper bound on moles of ATP synthesized per mole NADH oxidized at delta G'_ATP = +50.0 kJ/mol.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "metabolism_mode",
+          "type": "single_choice",
+          "prompt": "Which trophic classification describes a bacterium oxidizing H2S as electron donor while fixing CO2 as sole carbon source?",
+          "options": [
+            "Chemolithoautotroph",
+            "Chemoorganoheterotroph",
+            "Photoheterotroph"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "dg_rxn",
+            "type": "numeric",
+            "answer": -219.98579999999998,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "max_atp",
+            "type": "numeric",
+            "answer": 4.399716,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "metabolism_mode",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute delta G'^0 = -n*F*delta E'^0 and divide |delta G'^0| by 50.0 kJ/mol.",
+        "solution": "delta G'^0 = -219.99 kJ/mol, max ATP = 4.400 mol/mol NADH; H2S + CO2 characterizes chemolithoautotrophy.",
+        "lesson_ids": [
+          "microbiology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-2:redox-pmf-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about microbial electron towers, proton-motive force, and non-standard thermodynamics.",
+      "options": [
+        "A positive redox couple gap delta E'^0 = E'_acceptor - E'_donor yields negative delta G'^0.",
+        "Syntrophic reactions near delta G'^0 ~ 0 can become exergonic when product H2 partial pressure is drawn down, making R*T*ln(Q) strongly negative.",
+        "Chemolithotrophs whose donor potential lies above NAD+/NADH must expend proton-motive force via reverse electron flow to reduce NAD(P)+.",
+        "An alkaline cytoplasm relative to the periplasm makes delta pH negative and opposes inward proton flow through ATP synthase."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the sign of delta pH = pH_in - pH_out when cytoplasm is alkaline.",
+        "solution": "Statements 0, 1, and 2 hold; when pH_in > pH_out, delta pH is positive and reinforces inward proton-motive drive.",
+        "lesson_ids": [
+          "microbiology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-2:electron-acceptor-hierarchy",
+      "type": "single_choice",
+      "prompt": "Under standard physiological conditions, why does aerobic respiration support a larger ATP yield per mole of organic donor than sulfate reduction?",
+      "options": [
+        "O2/H2O (+0.816 V) sits far higher on the electron tower than SO4^2-/HS- (-0.217 V), producing a much larger |delta G'^0|.",
+        "Sulfate reduction violates the Nernst equation by requiring positive delta G' to proceed.",
+        "Oxygen bypasses ATP synthase by transferring electrons directly to ADP.",
+        "Sulfate cannot cross bacterial membranes without first oxidizing to elemental sulfur."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the standard reduction potentials of O2/H2O and SO4^2-/HS-.",
+        "solution": "O2/H2O has a much higher reduction potential (+0.816 V), giving far greater free energy release per electron pair.",
+        "lesson_ids": [
+          "microbiology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-2:uncoupler-effect",
+      "type": "single_choice",
+      "prompt": "What happens immediately to oxygen consumption and ATP synthesis in respiring bacteria when a protonophore uncoupler dissipates the membrane H+ gradient?",
+      "options": [
+        "ATP synthesis collapses while electron-transport O2 consumption accelerates because backpressure from delta p disappears.",
+        "Both O2 consumption and ATP synthesis halt instantaneously because O2 binds directly to ATP synthase.",
+        "Membrane potential delta psi doubles in magnitude to restore delta p.",
+        "ATP synthase reverses to pump O2 out of the cytoplasm."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider thermodynamic backpressure on proton-pumping complexes.",
+        "solution": "Dissipating delta p uncouples phosphorylation from respiration: ATP synthesis drops while electron-transport O2 flux speeds up.",
+        "lesson_ids": [
+          "microbiology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-3:ethanol-yield",
+      "type": "numeric",
+      "prompt": "A synthetic yeast fermentation consumes 90.0 g/L of glucose (M = 180.156 g/mol), routing 88.0% of consumed glucose to ethanolic fermentation (1 glucose -> 2 ethanol + 2 CO2; M_EtOH = 46.068 g/mol). Calculate the produced ethanol mass concentration. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 40.504735895557175,
+        "unit": "g/L",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply moles glucose * 0.880 * 2 * 46.068 g/mol.",
+        "solution": "EtOH = (90.0 / 180.156) * 0.880 * 2 * 46.068 = 40.505 g/L.",
+        "lesson_ids": [
+          "microbiology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ferm-02",
+            "prompt": "In an alternate homolactic fermentation (1 glucose -> 2 lactate; M_lactate = 90.08 g/mol), 72.0 g/L of glucose (M = 180.156 g/mol) is consumed with 92.0% routed to lactate. Calculate the produced lactate mass concentration. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 66.24147072537134,
+              "unit": "g/L",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Multiply moles glucose * 0.920 * 2 * 90.08 g/mol.",
+              "solution": "Lactate = (72.0 / 180.156) * 0.920 * 2 * 90.08 = 66.241 g/L.",
+              "lesson_ids": [
+                "microbiology-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-3:volumetric-our",
+      "type": "numeric",
+      "prompt": "An aerobic microbial culture maintains biomass X = 4.20 g/L with specific oxygen uptake rate q_O2 = 8.50 mmol/(g*h). Calculate the volumetric oxygen uptake rate OUR = q_O2 * X. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 35.7,
+        "unit": "mmol/(L*h)",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "time": -1,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply X (g/L) by q_O2 (mmol/(g*h)).",
+        "solution": "OUR = 4.20 * 8.50 = 35.70 mmol/(L*h).",
+        "lesson_ids": [
+          "microbiology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-3:fermentation-balance-table",
+      "type": "data_interpretation",
+      "prompt": "An aerobic batch culture consumes 20.0 g/L glucose (M = 180.156 g/mol) and 0.280 mol/L O2 while producing 8.40 g/L biomass (48.0 wt% carbon) and 0.300 mol/L CO2. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "microbiology-3-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "y_xs",
+          "type": "numeric",
+          "prompt": "Observed biomass yield Y_{X/S} in g biomass per g glucose.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rq",
+          "type": "numeric",
+          "prompt": "Respiratory quotient RQ = delta CO2 / delta O2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "c_recovery_pct",
+          "type": "numeric",
+          "prompt": "Total carbon recovery (%) across biomass (48.0 wt% C, M_C = 12.011 g/mol) and CO2 relative to 20.0 g/L glucose (M = 180.156 g/mol).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pathway_choice",
+          "type": "single_choice",
+          "prompt": "Which glycolytic route yields 1 net ATP, 1 NADH, and 1 NADPH per glucose without phosphofructokinase?",
+          "options": [
+            "Entner-Doudoroff (ED) pathway",
+            "Embden-Meyerhof-Parnas (EMP) pathway",
+            "Homolactic lactate dehydrogenase shunt"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "y_xs",
+            "type": "numeric",
+            "answer": 0.42000000000000004,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rq",
+            "type": "numeric",
+            "answer": 1.0714285714285714,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "c_recovery_pct",
+            "type": "numeric",
+            "answer": 95.43648230788445,
+            "unit": "",
+            "tolerance": 0.3,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pathway_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute Y_{X/S} = X/S, RQ = CO2/O2, and carbon moles in biomass + CO2 divided by 6*(20.0/180.156).",
+        "solution": "Y_X/S = 0.420 g/g, RQ = 1.0714, carbon recovery = 95.44%; Entner-Doudoroff nets 1 ATP, 1 NADH, 1 NADPH.",
+        "lesson_ids": [
+          "microbiology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-3:fermentation-redox-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about microbial fermentation and catabolic carbon-electron balancing.",
+      "options": [
+        "Fermentation must regenerate NAD+ internally from NADH using organic intermediates because no external terminal electron acceptor is available.",
+        "Diverting acetyl-CoA to acetate instead of ethanol in mixed-acid fermentation yields an extra substrate-level ATP via acetate kinase.",
+        "Respiratory quotient RQ > 1.00 during aerobic glucose growth often signals overflow fermentative CO2 release alongside respiration.",
+        "The Entner-Doudoroff pathway nets 4 ATP per glucose molecule via double substrate-level phosphorylation."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the net ATP yield of the Entner-Doudoroff pathway (1 ATP, not 4).",
+        "solution": "Statements 0, 1, and 2 are accurate; Entner-Doudoroff nets 1 ATP per glucose.",
+        "lesson_ids": [
+          "microbiology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-3:redox-closure-role",
+      "type": "single_choice",
+      "prompt": "Why does anaerobic homolactic fermentation convert pyruvate to lactate rather than secreting pyruvate directly?",
+      "options": [
+        "Lactate dehydrogenase re-oxidizes glycolytic NADH back to NAD+ so glyceraldehyde-3-phosphate dehydrogenase can keep running.",
+        "Lactate secretion generates two additional ATP molecules via oxidative phosphorylation.",
+        "Pyruvate cannot cross bacterial membranes under anaerobic conditions.",
+        "Lactate fixes dissolved CO2 into biomass carbon."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Track the NADH/NAD+ cofactor balance in EMP glycolysis.",
+        "solution": "Reducing pyruvate to lactate regenerates NAD+ needed for glycolysis to continue without an electron transport chain.",
+        "lesson_ids": [
+          "microbiology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-3:substrate-rq-value",
+      "type": "single_choice",
+      "prompt": "For complete aerobic oxidation of a pure saturated fatty acid (more reduced than carbohydrate), how does the respiratory quotient RQ compare to 1.00?",
+      "options": [
+        "RQ < 1.00 because oxidizing reduced methylene carbons consumes more O2 per CO2 released.",
+        "RQ > 1.50 because fatty acids release extra fermentative CO2.",
+        "RQ = 1.00 identically for all organic carbon substrates.",
+        "RQ = 0 because lipids do not enter the citric acid cycle."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare O2 stoichiometry for CH2 vs. CH2O units.",
+        "solution": "More reduced substrates require extra O2 to form H2O, lowering CO2/O2 below 1.00.",
+        "lesson_ids": [
+          "microbiology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-4:specific-growth-rate",
+      "type": "numeric",
+      "prompt": "During balanced exponential growth, a synthetic bacterial culture increases from biomass X_1 = 0.180 g/L at t_1 = 1.50 h to X_2 = 1.44 g/L at t_2 = 4.50 h. Calculate the specific growth rate mu. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6931471805599453,
+        "unit": "1/h",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute mu = ln(X_2 / X_1) / (t_2 - t_1).",
+        "solution": "mu = ln(1.44 / 0.180) / 3.00 = ln(8) / 3.00 = 0.69315 1/h.",
+        "lesson_ids": [
+          "microbiology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mu-02",
+            "prompt": "In an alternate exponential batch run, biomass increases from X_1 = 0.250 g/L at t_1 = 2.00 h to X_2 = 2.00 g/L at t_2 = 6.00 h. Calculate the specific growth rate mu. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.5198603854199589,
+              "unit": "1/h",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Apply mu = ln(X_2 / X_1) / (t_2 - t_1).",
+              "solution": "mu = ln(2.00 / 0.250) / 4.00 = ln(8) / 4.00 = 0.51986 1/h.",
+              "lesson_ids": [
+                "microbiology-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-4:viable-plate-cfu",
+      "type": "numeric",
+      "prompt": "A synthetic culture sample is serially diluted to cumulative dilution factor d = 1.00×10⁻⁵, and 0.100 mL is plated, yielding 142 isolated colonies. Calculate the original viable titer in CFU/mL. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 141999999.99999997,
+        "unit": "",
+        "tolerance": 1000000.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide colony count by (dilution factor * plated volume in mL).",
+        "solution": "CFU/mL = 142 / (1.00×10⁻⁵ * 0.100) = 1.420×10⁸ CFU/mL.",
+        "lesson_ids": [
+          "microbiology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-4:growth-enumeration-table",
+      "type": "data_interpretation",
+      "prompt": "A culture grows exponentially at constant mu = 0.800 h^-1 for 5.00 h while tracked by OD600. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-4-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "t_double",
+          "type": "numeric",
+          "prompt": "Doubling time t_d (in h) when specific growth rate mu = 0.800 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "generations",
+          "type": "numeric",
+          "prompt": "Number of generations elapsed over a 5.00 h exponential interval.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "od_regime",
+          "type": "single_choice",
+          "prompt": "Why does OD600 underestimate true biomass concentration above ~0.8-1.0 absorbance units?",
+          "options": [
+            "Multiple scattering breaks single-scattering Beer-Lambert linearity while dead intact cells still scatter light",
+            "Living cells turn optically transparent above OD600 = 0.8",
+            "Spectrophotometer wavelength shifts automatically from 600 nm to 260 nm"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "t_double",
+            "type": "numeric",
+            "answer": 0.8664339756999315,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "generations",
+            "type": "numeric",
+            "answer": 5.770780163555854,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "od_regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use t_d = ln(2)/mu and n = delta t / t_d.",
+        "solution": "t_d = 0.8664 h, generations = 5.7708; multiple scattering causes OD600 saturation.",
+        "lesson_ids": [
+          "microbiology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-4:growth-enumeration-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding batch growth phases, viable plate counts, and turbidity measurements.",
+      "options": [
+        "In balanced exponential growth, biomass, protein, and RNA concentrations all increase at the same specific rate mu.",
+        "Plating dilutions yielding 30-300 colonies balances Poisson sampling noise against colony-overlap undercounting.",
+        "Diauxic growth on glucose plus lactose exhibits a secondary lag phase while cells derepress lactose catabolism.",
+        "OD600 directly measures viable dividing cell counts and remains strictly linear up to OD600 = 10."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Recall OD600 detects dead cells too and saturates above ~0.6-1.0.",
+        "solution": "Statements 0, 1, and 2 hold; OD600 is non-viable-specific and nonlinear at high turbidity.",
+        "lesson_ids": [
+          "microbiology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-4:diauxic-pause-cause",
+      "type": "single_choice",
+      "prompt": "What regulatory shift causes the intermediate lag plateau during diauxic growth on a mixture of glucose and a secondary sugar?",
+      "options": [
+        "Exhaustion of glucose lifts catabolite repression so cells synthesize transport and catabolic enzymes for the secondary sugar.",
+        "Cells undergo spontaneous sporulation before germinating on the second sugar.",
+        "Ribosomes halt all translation permanently until external ATP is added.",
+        "Secondary sugars cannot enter cells until pH drops below 3.0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Think about carbon catabolite repression and enzyme induction.",
+        "solution": "Once glucose depletes, relief of catabolite repression allows transcription and translation of secondary-sugar enzymes.",
+        "lesson_ids": [
+          "microbiology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-4:poisson-plate-error",
+      "type": "single_choice",
+      "prompt": "For an ideal unclustered suspension plated to yield C = 100 colonies, what is the approximate Poisson relative counting standard error (1/sqrt(C))?",
+      "options": [
+        "10%",
+        "1%",
+        "50%",
+        "0.1%"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / sqrt(100).",
+        "solution": "Poisson counting standard error is sqrt(C)/C = 1/sqrt(100) = 0.10 (10%).",
+        "lesson_ids": [
+          "microbiology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-5:chemostat-effluent-s",
+      "type": "numeric",
+      "prompt": "A synthetic continuous chemostat operates at dilution rate D = 0.450 h^-1 with Monod parameters mu_max = 0.750 h^-1 and K_s = 0.120 g/L (below washout). Calculate steady-state effluent substrate S*. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.18,
+        "unit": "g/L",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply S* = K_s * D / (mu_max - D).",
+        "solution": "S* = (0.120 * 0.450) / (0.750 - 0.450) = 0.1800 g/L.",
+        "lesson_ids": [
+          "microbiology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "chem-02",
+            "prompt": "In an alternate chemostat run, mu_max = 0.900 h^-1, K_s = 0.0800 g/L, and dilution rate D = 0.540 h^-1. Calculate steady-state effluent substrate S*. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.12000000000000001,
+              "unit": "g/L",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Use S* = K_s * D / (mu_max - D).",
+              "solution": "S* = (0.0800 * 0.540) / (0.900 - 0.540) = 0.1200 g/L.",
+              "lesson_ids": [
+                "microbiology-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-5:washout-dilution",
+      "type": "numeric",
+      "prompt": "For a chemostat fed inlet substrate S_in = 10.0 g/L with mu_max = 0.750 h^-1 and K_s = 0.120 g/L, calculate the critical washout dilution rate D_c. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.741106719367589,
+        "unit": "1/h",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply D_c = mu_max * S_in / (K_s + S_in).",
+        "solution": "D_c = 0.750 * 10.0 / (0.120 + 10.0) = 0.74111 1/h.",
+        "lesson_ids": [
+          "microbiology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-5:chemostat-balance-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate an ideal chemostat at D = 0.450 h^-1 with S_in = 12.0 g/L, Y_{X/S} = 0.450 g/g, and S* = 0.180 g/L. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-5-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "x_star",
+          "type": "numeric",
+          "prompt": "Steady-state biomass concentration X* (in g/L) when S_in = 12.0 g/L, Y_{X/S} = 0.450 g/g, and S* = 0.180 g/L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "prod_px",
+          "type": "numeric",
+          "prompt": "Volumetric biomass productivity P_X = D * X* (in g/(L*h)) at D = 0.450 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "washout_state",
+          "type": "single_choice",
+          "prompt": "In an ideal Monod chemostat operated below washout, how does doubling inlet feed S_in affect steady-state S* and X*?",
+          "options": [
+            "S* remains unchanged while X* increases linearly with (S_in - S*)",
+            "S* doubles proportionally while X* remains constant",
+            "Both S* and X* drop to zero due to substrate inhibition"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "x_star",
+            "type": "numeric",
+            "answer": 5.319,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "prod_px",
+            "type": "numeric",
+            "answer": 2.39355,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "washout_state",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute X* = Y*(S_in - S*) and P_X = D * X*.",
+        "solution": "X* = 5.319 g/L, P_X = 2.3935 g/(L*h); S* is independent of S_in below washout.",
+        "lesson_ids": [
+          "microbiology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-5:chemostat-pirt-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about Monod growth, Pirt maintenance energy, and chemostat operation.",
+      "options": [
+        "At steady state in a sterile-feed chemostat below washout, specific growth rate locks to mu(S*) = D.",
+        "Under Pirt maintenance (m_S > 0), observed biomass yield Y_{X/S}^{obs} decreases as dilution rate D approaches zero.",
+        "Critical washout dilution rate D_c = mu_max * S_in / (K_s + S_in) is strictly less than mu_max for finite S_in.",
+        "Increasing dilution rate D lowers steady-state effluent substrate S* monotonically toward zero."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the derivative of S* = K_s*D/(mu_max - D) with respect to D.",
+        "solution": "Statements 0, 1, and 2 hold; increasing D raises effluent substrate S* until washout occurs.",
+        "lesson_ids": [
+          "microbiology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-5:pirt-maintenance-intercept",
+      "type": "single_choice",
+      "prompt": "In a linear Pirt plot of specific substrate uptake rate q_S versus dilution rate D (where mu = D at steady state), what do the slope and vertical intercept represent?",
+      "options": [
+        "Slope equals 1 / Y_{X/S}^{true} and y-intercept equals maintenance coefficient m_S.",
+        "Slope equals m_S and y-intercept equals mu_max.",
+        "Slope equals K_s and y-intercept equals D_c.",
+        "Slope equals Y_{X/S}^{obs} and y-intercept equals zero."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect q_S = (1 / Y_{X/S}^{true}) * mu + m_S.",
+        "solution": "Plotting q_S vs. mu = D yields slope 1/Y_{X/S}^{true} and intercept m_S.",
+        "lesson_ids": [
+          "microbiology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-5:monod-ks-meaning",
+      "type": "single_choice",
+      "prompt": "What physical condition defines the Monod half-saturation constant K_s?",
+      "options": [
+        "The limiting substrate concentration S at which specific growth rate equals half of mu_max.",
+        "The substrate concentration at which biomass yield drops to zero.",
+        "The dilution rate where washout begins.",
+        "The maximum intracellular enzyme concentration."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Set mu(S) = 0.5 * mu_max in the Monod equation.",
+        "solution": "When S = K_s, mu = mu_max * K_s / (2*K_s) = 0.5 * mu_max.",
+        "lesson_ids": [
+          "microbiology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-6:z-value-d-time",
+      "type": "numeric",
+      "prompt": "A synthetic endospore population has reference decimal reduction time D_{121.1} = 1.80 min at 121.1 C and thermal resistance constant Z = 10.0 C. Calculate the decimal reduction time D_{131.1} at 131.1 C. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.18000000000000002,
+        "unit": "min",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply D_{T2} = D_{T1} * 10^((T_1 - T_2)/Z).",
+        "solution": "D_{131.1} = 1.80 * 10^((121.1 - 131.1)/10.0) = 0.1800 min.",
+        "lesson_ids": [
+          "microbiology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "dval-02",
+            "prompt": "In an alternate thermal resistance check, D_{115} = 4.50 min at 115.0 C with Z = 8.00 C. Calculate the decimal reduction time D_{123} at 123.0 C. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.45,
+              "unit": "min",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Use D_{T2} = D_{T1} * 10^((T_1 - T_2)/Z).",
+              "solution": "D_{123} = 4.50 * 10^((115.0 - 123.0)/8.00) = 0.4500 min.",
+              "lesson_ids": [
+                "microbiology-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-6:sal-holding-time",
+      "type": "numeric",
+      "prompt": "A synthetic vessel holds initial bioburden N_0 = 1.00×10⁶ spores/unit with D_T = 0.400 min at holding temperature T. Calculate the isothermal holding time required to reach a mathematical sterility assurance level SAL = 1.00×10⁻⁶ (12 decimal reductions). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.800000000000001,
+        "unit": "min",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the 12 log10 decades (from 10^6 down to 10^-6) by D_T.",
+        "solution": "t = 12 * 0.400 = 4.80 min.",
+        "lesson_ids": [
+          "microbiology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-6:inactivation-table",
+      "type": "data_interpretation",
+      "prompt": "Compare a thermal holding run (D_T = 1.50 min, t = 9.00 min) against a Chick-Watson chemical disinfection run (k = 0.400 L/(mg*min), n = 1.00, C = 3.00 mg/L, t = 10.0 min). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "microbiology-6-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "k_first_order",
+          "type": "numeric",
+          "prompt": "First-order thermal inactivation rate constant k_T (in min^-1) for D_T = 1.50 min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "log10_red_thermal",
+          "type": "numeric",
+          "prompt": "Thermal log10 reduction achieved after t = 9.00 min at D_T = 1.50 min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "log10_red_chem",
+          "type": "numeric",
+          "prompt": "Chick-Watson chemical log10 reduction for k = 0.400 L/(mg*min), n = 1.00, C = 3.00 mg/L, t = 10.0 min.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "tailing_cause",
+          "type": "single_choice",
+          "prompt": "What physical or biological factor produces concave-upward 'tailing' in real inactivation survival curves?",
+          "options": [
+            "Cellular clumping, biofilm shielding, or heterogeneous resistant subpopulations",
+            "Exact adherence to homogeneous first-order kinetics",
+            "Instantaneous heating across zero-thickness membranes"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "k_first_order",
+            "type": "numeric",
+            "answer": 1.5350567286626973,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "log10_red_thermal",
+            "type": "numeric",
+            "answer": 6.0,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "log10_red_chem",
+            "type": "numeric",
+            "answer": 5.211533782839022,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tailing_cause",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Recall k_T = ln(10)/D_T and log10(N_0/N) = k*C^n*t / ln(10).",
+        "solution": "k_T = 1.5351 min^-1, thermal = 6.00 decades, chemical = 5.2115 decades; heterogeneity/clumping causes tailing.",
+        "lesson_ids": [
+          "microbiology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-6:inactivation-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about thermal D-values, Z-values, F_0 lethality, and Chick-Watson disinfection.",
+      "options": [
+        "A smaller Z-value implies stronger sensitivity of death rate to small increases in temperature.",
+        "Each holding duration equal to D_T removes 90% (one log10 decade) of the surviving population under log-linear kinetics.",
+        "In Chick-Watson disinfection with concentration exponent n > 1, doubling concentration accelerates killing more strongly than doubling contact time.",
+        "Raising temperature by +Z degrees multiplies the decimal reduction time D_T by a factor of 10."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check the sign in D_{T2} = D_{T1} * 10^((T_1 - T_2)/Z): higher T lowers D_T.",
+        "solution": "Statements 0, 1, and 2 hold; raising T by +Z divides D_T by 10 rather than multiplying by 10.",
+        "lesson_ids": [
+          "microbiology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-6:htst-nutrient-tradeoff",
+      "type": "single_choice",
+      "prompt": "Why does high-temperature short-time thermal treatment preserve heat-labile nutrients better than lower-temperature prolonged heating at equal microbial F_0 lethality?",
+      "options": [
+        "Microbial spores typically have smaller Z-values (~10 C) than chemical nutrient degradation (Z_chem ~ 25-35 C), so raising T speeds microbial death faster than nutrient loss.",
+        "Vitamins exhibit negative Z-values above 100 C.",
+        "F_0 lethality only depends on holding time and is independent of temperature.",
+        "Spores stop obeying first-order kinetics above 121.1 C."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare temperature sensitivity of a small Z_microbe vs. large Z_nutrient.",
+        "solution": "Because Z_microbe < Z_nutrient, elevating temperature accelerates spore inactivation far more steeply than nutrient degradation.",
+        "lesson_ids": [
+          "microbiology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-6:spore-shoulder-cause",
+      "type": "single_choice",
+      "prompt": "What commonly produces an initial flat 'shoulder' before log-linear decline on a thermal spore survival curve?",
+      "options": [
+        "Heat activation of dormant spores or multi-hit damage accumulation before viability collapses.",
+        "Spontaneous multiplication of endospores at 121.1 C.",
+        "Complete chemical degradation of the disinfectant prior to mixing.",
+        "Negative first-order rate constants at t = 0."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider multi-target damage or thermal spore activation.",
+        "solution": "Initial heat activation of dormant spores or multi-hit target requirements delay onset of exponential death, creating a shoulder.",
+        "lesson_ids": [
+          "microbiology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-7:hill-repression",
+      "type": "numeric",
+      "prompt": "A synthetic bacterial promoter is regulated by a cooperative repressor with K_d = 20.0 nM and Hill coefficient n = 2. At active repressor concentration [R] = 80.0 nM, calculate the fractional transcription activity f([R]) = 1 / (1 + ([R]/K_d)^n). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.058823529411764705,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 / (1 + (80.0/20.0)^2).",
+        "solution": "f = 1 / (1 + 4^2) = 1/17 = 0.058824.",
+        "lesson_ids": [
+          "microbiology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "hill-02",
+            "prompt": "In an alternate cooperative promoter model, K_d = 30.0 nM and Hill coefficient n = 3. At [R] = 60.0 nM, calculate fractional transcription activity f([R]) = 1 / (1 + ([R]/K_d)^n). Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.1111111111111111,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 / (1 + (60.0/30.0)^3).",
+              "solution": "f = 1 / (1 + 2^3) = 1/9 = 0.111111.",
+              "lesson_ids": [
+                "microbiology-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-7:steady-state-protein",
+      "type": "numeric",
+      "prompt": "A bacterial gene produces protein at constant synthesis rate alpha = 18.0 nM/h in cells growing at mu = 0.720 h^-1 with active proteolysis rate gamma_deg = 0.180 h^-1. Calculate the steady-state protein concentration P*. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 20.000000000000004,
+        "unit": "nM",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Combine total clearance gamma = mu + gamma_deg and evaluate P* = alpha / gamma.",
+        "solution": "gamma = 0.720 + 0.180 = 0.900 h^-1; P* = 18.0 / 0.900 = 20.00 nM.",
+        "lesson_ids": [
+          "microbiology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-7:operon-logic-table",
+      "type": "data_interpretation",
+      "prompt": "Compare switch steepness S_90/S_10 = 81^(1/n) between non-cooperative (n = 1) and cooperative (n = 3) repressors, and classify operon logic. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-7-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "s_ratio_n1",
+          "type": "numeric",
+          "prompt": "Dynamic range ratio S_90 / S_10 for a non-cooperative Hill repressor (n = 1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "s_ratio_n3",
+          "type": "numeric",
+          "prompt": "Dynamic range ratio S_90 / S_10 for a cooperative Hill repressor (n = 3).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "operon_regime",
+          "type": "single_choice",
+          "prompt": "How does negative repressible control (e.g., trp operon) differ from negative inducible control (e.g., lac operon)?",
+          "options": [
+            "An aporepressor requires a small-molecule corepressor to bind DNA and shut off transcription, whereas an inducible repressor binds DNA alone until an inducer releases it",
+            "Inducible operons lack operators and rely solely on ribosomal attenuation",
+            "Repressible operons use sigma factors rather than DNA-binding proteins"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "s_ratio_n1",
+            "type": "numeric",
+            "answer": 81.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "s_ratio_n3",
+            "type": "numeric",
+            "answer": 4.3267487109222245,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "operon_regime",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate 81^(1/n) for n = 1 and n = 3.",
+        "solution": "S_90/S_10 = 81.0 for n = 1 and 4.3267 for n = 3; trp uses corepressor-activated repression.",
+        "lesson_ids": [
+          "microbiology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-7:regulation-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about prokaryotic transcriptional regulation, two-component signaling, and protein turnover.",
+      "options": [
+        "Increasing Hill cooperativity n compresses the S_90/S_10 dynamic range, sharpening an analog response into an ultrasensitive switch.",
+        "For stable bacterial proteins (gamma_deg << mu), intracellular concentration decays after transcriptional shutoff primarily via dilution by cell division.",
+        "Two-component systems transduce signals via histidine-kinase autophosphorylation followed by phosphotransfer to an aspartate on a response regulator.",
+        "In the lac operon, glucose depletion lowers intracellular cAMP so CRP dissociates and blocks transcription."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how glucose depletion affects cAMP levels.",
+        "solution": "Statements 0, 1, and 2 hold; glucose depletion elevates cAMP to activate CRP-dependent transcription.",
+        "lesson_ids": [
+          "microbiology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-7:trp-attenuation-logic",
+      "type": "single_choice",
+      "prompt": "In the E. coli trp operon attenuation mechanism, what happens when intracellular charged tRNA^Trp is abundant?",
+      "options": [
+        "Ribosomes translate the leader Trp codons rapidly, allowing the 3-4 terminator hairpin to form and halt RNA polymerase prematurely.",
+        "Ribosomes stall at the Trp codons, stabilizing the 2-3 antiterminator hairpin to boost transcription.",
+        "RNA polymerase switches to sigma-32 heat-shock specificity.",
+        "Tryptophan binds directly to 16S rRNA to cleave trpE mRNA."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Trace coupled transcription-translation hairpin competition (2-3 vs. 3-4).",
+        "solution": "Rapid translation through tandem Trp codons frees region 2 to pair with 1, letting 3-4 form the rho-independent terminator.",
+        "lesson_ids": [
+          "microbiology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-7:proteolysis-response-time",
+      "type": "single_choice",
+      "prompt": "Why do bacteria attach ClpXP degradation tags to regulatory proteins such as SOS or stress factors despite the extra ATP cost?",
+      "options": [
+        "Elevating gamma_deg >> mu shortens protein half-life ln(2)/gamma so the circuit resets faster than one cell generation.",
+        "Proteolysis converts degraded amino acids directly into DNA replication primers.",
+        "Tagged proteins cannot dilute during exponential cell division.",
+        "ClpXP increases promoter K_d without changing protein clearance."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall response timescale tau = 1/(mu + gamma_deg).",
+        "solution": "Raising active proteolysis gamma_deg decouples response speed from the slow cell-division dilution rate mu.",
+        "lesson_ids": [
+          "microbiology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-8:luria-delbruck-rate",
+      "type": "numeric",
+      "prompt": "In a synthetic Luria-Delbrueck fluctuation assay of 40 parallel cultures each grown to N_t = 2.00×10⁸ cells, 14 cultures produce zero resistant colonies (p_0 = 14/40). Estimate the mutation rate per cell division using the p_0 method. Enter the numerical value only (e.g., in scientific notation).",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.249110622493389e-09,
+        "unit": "",
+        "tolerance": 1e-10,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null,
+        "relative_tolerance": 0.02
+      },
+      "feedback": {
+        "hint": "Evaluate m = -ln(14/40) and divide by N_t = 2.00×10⁸.",
+        "solution": "m = -ln(0.350) = 1.04982; mutation rate = 1.04982 / 2.00×10⁸ = 5.2491×10⁻⁹.",
+        "lesson_ids": [
+          "microbiology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "ld-02",
+            "prompt": "In an alternate Luria-Delbrueck fluctuation assay of 50 parallel cultures each grown to N_t = 1.50×10⁸ cells, 18 cultures produce zero resistant colonies. Estimate the mutation rate per cell division via the p_0 method. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 6.811008316879876e-09,
+              "unit": "",
+              "tolerance": 1e-10,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null,
+              "relative_tolerance": 0.02
+            },
+            "feedback": {
+              "hint": "Evaluate m = -ln(18/50) and divide by 1.50×10⁸.",
+              "solution": "m = -ln(0.360) = 1.02165; mutation rate = 1.02165 / 1.50×10⁸ = 6.8110×10⁻⁹.",
+              "lesson_ids": [
+                "microbiology-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-8:wu-cotransduction",
+      "type": "numeric",
+      "prompt": "A generalized transducing phage packages chromosomal DNA segments of length L = 90.0 kb and cotransduces two markers at frequency c = 0.343. Using Wu's linkage formula d = L*(1 - c^(1/3)), calculate the chromosomal separation d in kb. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 26.999999999999993,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Note 0.343^(1/3) = 0.700.",
+        "solution": "d = 90.0 * (1 - 0.700) = 27.00 kb.",
+        "lesson_ids": [
+          "microbiology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-8:hgt-fluctuation-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze a 30-culture fluctuation assay (11 zero-colony tubes) and a generalized transduction cross (L = 100 kb, c = 0.125). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mean_m",
+          "type": "numeric",
+          "prompt": "Mean mutational events per culture m = -ln(p_0) when 11 of 30 cultures have zero colonies.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "wu_dist_kb",
+          "type": "numeric",
+          "prompt": "Wu physical map distance d (in kb) for L = 100 kb and cotransduction frequency c = 0.125.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "hgt_mechanism",
+          "type": "single_choice",
+          "prompt": "Which gene-transfer mechanism is DNase-resistant yet completely blocked when donor and recipient cells are separated by a 0.22 um filter?",
+          "options": [
+            "Conjugation",
+            "Natural transformation",
+            "Generalized transduction"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mean_m",
+            "type": "numeric",
+            "answer": 1.0033021088637848,
+            "unit": "",
+            "tolerance": 0.01,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "wu_dist_kb",
+            "type": "numeric",
+            "answer": 50.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "hgt_mechanism",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute m = -ln(11/30) and d = 100*(1 - 0.125^(1/3)).",
+        "solution": "m = 1.00330, d = 50.0 kb; a 0.22 um filter blocks direct cell-contact conjugation while passing phage virions and free DNA.",
+        "lesson_ids": [
+          "microbiology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-8:hgt-crispr-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about fluctuation tests, horizontal gene transfer, and CRISPR-Cas adaptive immunity.",
+      "options": [
+        "Jackpot variance-to-mean ratios (sigma^2 / mean >> 1) across parallel cultures demonstrate pre-selective spontaneous mutation.",
+        "Natural transformation is abolished by extracellular DNase I, whereas transduction and conjugation resist DNase I.",
+        "CRISPR effector complexes require an invader-flanking PAM sequence to avoid cleaving the host's own chromosomal CRISPR array.",
+        "Specialized transduction packages random segments from anywhere around the entire bacterial chromosome with equal frequency."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Distinguish specialized transduction (adjacent to prophage att site) from generalized transduction.",
+        "solution": "Statements 0, 1, and 2 are accurate; specialized transduction transfers only loci adjacent to the integrated prophage att site.",
+        "lesson_ids": [
+          "microbiology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-8:specialized-vs-generalized",
+      "type": "single_choice",
+      "prompt": "Why is specialized transduction restricted to a narrow subset of host chromosomal genes compared to generalized transduction?",
+      "options": [
+        "Erroneous prophage excision links viral DNA only to host genes immediately flanking the att integration site.",
+        "Generalized transducing phages use reverse transcriptase to copy all mRNAs.",
+        "Specialized phages degrade all host DNA outside the oriC locus.",
+        "Conjugative pili selectively block transfer of non-att markers."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Contrast temperate prophage excision with random lytic headful packaging.",
+        "solution": "Aberrant excision from a specific chromosomal att locus captures only neighboring host DNA.",
+        "lesson_ids": [
+          "microbiology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-8:crispr-pam-purpose",
+      "type": "single_choice",
+      "prompt": "What functional failure would occur if a Type II CRISPR-Cas nuclease cleaved targets without checking for a flanking PAM motif?",
+      "options": [
+        "Autoimmune cleavage of the matching spacer sequence inside the bacterium's own chromosomal CRISPR array.",
+        "Inability of Cas1-Cas2 to acquire new spacers.",
+        "Complete conversion of RNA guides into double-stranded plasmid DNA.",
+        "Accelerated F-plasmid conjugation across dead cells."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Notice the chromosomal CRISPR array carries the exact spacer sequence, yet lacks the protospacer PAM.",
+        "solution": "Without PAM verification, the crRNA-Cas complex would target and cut the host's own chromosomal CRISPR locus.",
+        "lesson_ids": [
+          "microbiology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-9:poisson-moi-infected",
+      "type": "numeric",
+      "prompt": "A bacteriophage stock is mixed with susceptible bacteria at multiplicity of infection MOI = 1.60. Assuming Poisson adsorption, calculate the fraction of cells infected by at least one phage (1 - exp(-MOI)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7981034820053446,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 - exp(-1.60).",
+        "solution": "P(k >= 1) = 1 - exp(-1.60) = 1 - 0.20190 = 0.79810.",
+        "lesson_ids": [
+          "microbiology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "moi-02",
+            "prompt": "In an alternate phage adsorption experiment, MOI = 0.450. Assuming Poisson adsorption, calculate the fraction of cells infected by at least one phage. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.36237184837822667,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 - exp(-0.450).",
+              "solution": "P(k >= 1) = 1 - exp(-0.450) = 0.36237.",
+              "lesson_ids": [
+                "microbiology-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-9:phage-burst-size",
+      "type": "numeric",
+      "prompt": "In a synchronized one-step phage growth assay, initial infective centers during the latent period measure I_0 = 2.50×10⁵ mL^-1 and the post-lysis plaque plateau reaches P_final = 3.00×10⁷ PFU/mL. Calculate the average burst size B in PFU per infected cell. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 120.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide P_final by I_0.",
+        "solution": "B = 3.00×10⁷ / 2.50×10⁵ = 120.0 PFU/infected cell.",
+        "lesson_ids": [
+          "microbiology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-9:phage-capsid-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate Poisson infection statistics at MOI m = 2.00 alongside Caspar-Klug capsid geometry for (h, k) = (2, 1). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "microbiology-9-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "p_uninfected",
+          "type": "numeric",
+          "prompt": "Uninfected fraction P(0) = exp(-m) at MOI m = 2.00.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_multi",
+          "type": "numeric",
+          "prompt": "Multiply infected fraction P(k >= 2) = 1 - exp(-m)*(1 + m) at MOI m = 2.00.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "subunits",
+          "type": "numeric",
+          "prompt": "Total Caspar-Klug protein subunits 60*T for an icosahedral capsid with (h, k) = (2, 1).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "baltimore_class",
+          "type": "single_choice",
+          "prompt": "Which Baltimore viral group packages its own RNA-dependent RNA polymerase because host ribosomes cannot translate negative-sense genomic RNA directly?",
+          "options": [
+            "Group V (-ssRNA)",
+            "Group IV (+ssRNA)",
+            "Group I (dsDNA)"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p_uninfected",
+            "type": "numeric",
+            "answer": 0.1353352832366127,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_multi",
+            "type": "numeric",
+            "answer": 0.5939941502901619,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "subunits",
+            "type": "numeric",
+            "answer": 420,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "baltimore_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use P(0)=exp(-m), P(>=2)=1-exp(-m)(1+m), and T = h^2 + h*k + k^2.",
+        "solution": "P(0) = 0.13534, P(>=2) = 0.59399, T = 7 so 60*T = 420 subunits; Group V (-ssRNA) requires virion RdRp.",
+        "lesson_ids": [
+          "microbiology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-9:virology-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement regarding viral classification, Poisson adsorption, and one-step phage growth.",
+      "options": [
+        "Even at MOI = 1.00, 36.8% of cells remain completely uninfected under independent Poisson adsorption.",
+        "During the eclipse period, intracellular host cells contain viral nucleic acids and proteins but zero fully assembled infectious virions.",
+        "In temperate phage lambda, high co-infection MOI favors lysogeny over lytic lysis by boosting CII/CI accumulation.",
+        "Positive-sense (+ssRNA) viruses require a virion-packaged RNA-dependent RNA polymerase before translating any viral protein."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether (+ssRNA) acts directly as mRNA on host ribosomes.",
+        "solution": "Statements 0, 1, and 2 hold; (+ssRNA) genomes can be translated immediately by host ribosomes upon entry.",
+        "lesson_ids": [
+          "microbiology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-9:eclipse-vs-latent",
+      "type": "single_choice",
+      "prompt": "How is the end of the phage eclipse period experimentally distinguished from the end of the latent period in a one-step growth curve?",
+      "options": [
+        "Artificial chloroform lysis releases infectious intracellular phage at the end of the eclipse period before natural host lysis ends the latent period.",
+        "Chloroform lysis kills extracellular virions while leaving bacterial hosts intact.",
+        "Plaque counts drop to zero when the eclipse period ends.",
+        "MOI doubles spontaneously at the end of the eclipse period."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare premature artificial cell disruption against natural burst.",
+        "solution": "Disrupting infected cells reveals when mature virions first assemble inside (eclipse end) prior to natural lysis (latent end).",
+        "lesson_ids": [
+          "microbiology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-9:single-hit-low-moi",
+      "type": "single_choice",
+      "prompt": "When designing a single-copy phage transduction assay where multiply infected cells must be minimized (< 5% of infected cells), what MOI regime is selected?",
+      "options": [
+        "Low MOI (e.g., m <= 0.10), where P(k >= 2 | k >= 1) is small.",
+        "High MOI (m >= 10), so every cell receives exactly one virion.",
+        "MOI = 1.0, because Poisson variance vanishes at m = 1.",
+        "MOI = 0, which maximizes single-hit transduction."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare P(>=2) vs. P(1) as m -> 0.",
+        "solution": "At low MOI (m <= 0.10), the conditional probability of co-infection among infected cells is ~m/2 <= 5%.",
+        "lesson_ids": [
+          "microbiology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-10:fici-synergy",
+      "type": "numeric",
+      "prompt": "In an in vitro checkerboard broth microdilution assay (non-clinical research model), Agent A alone has MIC_A = 16.0 ug/mL and Agent B alone has MIC_B = 32.0 ug/mL. Combined growth inhibition occurs at (C_A, C_B) = (2.00, 4.00) ug/mL. Calculate the fractional inhibitory concentration index FICI. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.25,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate C_A/MIC_A + C_B/MIC_B.",
+        "solution": "FICI = 2.00/16.0 + 4.00/32.0 = 0.125 + 0.125 = 0.250.",
+        "lesson_ids": [
+          "microbiology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "fici-02",
+            "prompt": "In an alternate in vitro checkerboard assay, MIC_A = 8.00 ug/mL and MIC_B = 64.0 ug/mL, with combined inhibition at (C_A, C_B) = (2.00, 8.00) ug/mL. Calculate FICI. Enter the numerical value only.",
+            "solution_spec": {
+              "answer": 0.375,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 2.00/8.00 + 8.00/64.0.",
+              "solution": "FICI = 0.250 + 0.125 = 0.375.",
+              "lesson_ids": [
+                "microbiology-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-10:lactamase-hydrolysis",
+      "type": "numeric",
+      "prompt": "A purified beta-lactamase variant exhibits in vitro V_max = 45.0 uM/s and K_m = 60.0 uM against a synthetic cephalosporin substrate at [S] = 30.0 uM. Calculate the initial hydrolysis velocity v. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "μM/s",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "time": -1,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply Michaelis-Menten v = V_max * [S] / (K_m + [S]).",
+        "solution": "v = 45.0 * 30.0 / (60.0 + 30.0) = 15.00 uM/s.",
+        "lesson_ids": [
+          "microbiology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-10:antimicrobial-assay-table",
+      "type": "data_interpretation",
+      "prompt": "Analyze an in vitro checkerboard combination (C_A = 4.0/16.0, C_B = 16.0/32.0) and purified beta-lactamase velocity (V_max = 60.0 uM/s, K_m = [S] = 40.0 uM). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-10-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "fici_val",
+          "type": "numeric",
+          "prompt": "FICI for combined inhibition at C_A = 4.0 ug/mL (MIC_A = 16.0) and C_B = 16.0 ug/mL (MIC_B = 32.0).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "v_init",
+          "type": "numeric",
+          "prompt": "In vitro hydrolysis rate v (in uM/s) at V_max = 60.0 uM/s, K_m = 40.0 uM, and [S] = 40.0 uM.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "interaction_class",
+          "type": "single_choice",
+          "prompt": "How is FICI = 0.750 classified in an in vitro checkerboard assay, and what can it NOT establish?",
+          "options": [
+            "Indifferent/additive (0.5 < FICI <= 4.0); it cannot establish human patient dosing, clinical efficacy, or regulatory approval",
+            "Synergy (<= 0.5), proving safe human combination dosing immediately",
+            "Antagonism (> 4.0), establishing clinical toxicity"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fici_val",
+            "type": "numeric",
+            "answer": 0.75,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "v_init",
+            "type": "numeric",
+            "answer": 30.0,
+            "unit": "",
+            "tolerance": 0.2,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "interaction_class",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute FICI and v = V_max/2 at [S] = K_m, keeping conclusions strictly in vitro.",
+        "solution": "FICI = 0.750 (indifferent/additive) and v = 30.0 uM/s; in vitro assays never establish human dosing or clinical efficacy.",
+        "lesson_ids": [
+          "microbiology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-10:antimicrobial-targets-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate mechanistic statement about antimicrobial targets, resistance pathways, and in vitro assay boundaries.",
+      "options": [
+        "Beta-lactams covalently acylate active-site serines of penicillin-binding proteins, disrupting peptidoglycan cross-linking.",
+        "Proton-motive-force-driven efflux pumps, reduced porin permeability, target alteration, and beta-lactamase hydrolysis are distinct resistance mechanisms.",
+        "Fluoroquinolones target bacterial DNA gyrase and topoisomerase IV, whereas rifamycins inhibit bacterial RNA polymerase.",
+        "An in vitro MIC value alone determines an approved human patient dosing schedule without clinical trials or pharmacokinetics."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Exclude any claim that in vitro MIC sets human clinical dosing.",
+        "solution": "Statements 0, 1, and 2 describe valid molecular mechanisms; in vitro MICs never establish human dosing or regulatory approval.",
+        "lesson_ids": [
+          "microbiology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-10:bacteriostatic-vs-cidal",
+      "type": "single_choice",
+      "prompt": "In an in vitro assay, how is a bactericidal agent distinguished from a purely bacteriostatic agent using MBC and MIC?",
+      "options": [
+        "Bactericidal agents achieve >= 3-log10 (99.9%) CFU/mL killing at an MBC close to the MIC (MBC/MIC <= 4), whereas bacteriostatic agents have MBC/MIC >> 4.",
+        "Bacteriostatic agents have MBC = 0 ug/mL.",
+        "Bactericidal agents always yield FICI > 4.0.",
+        "Bacteriostatic agents lyse peptidoglycan instantaneously while bactericidal agents inhibit 30S ribosomes reversibly."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare the ratio of killing threshold (MBC) to growth-inhibition threshold (MIC).",
+        "solution": "A low MBC/MIC ratio (typically <= 4) indicates killing near the inhibitory concentration rather than reversible growth arrest.",
+        "lesson_ids": [
+          "microbiology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-10:inoculum-effect-reason",
+      "type": "single_choice",
+      "prompt": "Why can an elevated starting bacterial inoculum raise the apparent in vitro MIC of a beta-lactam in a beta-lactamase-producing strain?",
+      "options": [
+        "Higher total enzyme concentration [E]_0 increases collective drug hydrolysis rate V_max = k_cat*[E]_0, depleting intact antibiotic before growth arrests.",
+        "Dense cultures eliminate peptidoglycan from the cell wall.",
+        "High cell density reverses Michaelis-Menten kinetics so v becomes negative.",
+        "Beta-lactams dimerize into inactive polymers above 10^5 CFU/mL independently of enzymes."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Recall V_max = k_cat * [E]_0.",
+        "solution": "More cells supply more beta-lactamase molecules, increasing collective drug clearance prior to cell-wall arrest.",
+        "lesson_ids": [
+          "microbiology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-11:biofilm-penetration",
+      "type": "numeric",
+      "prompt": "A planar synthetic biofilm has effective oxygen diffusivity D_e = 6.00×10⁻¹⁰ m^2/s, surface concentration S_0 = 2.00×10⁻² kg/m^3, and zero-order volumetric uptake q_max*X_f = 6.00×10⁻³ kg/(m^3*s). Calculate the critical penetration depth L_crit = sqrt(2*D_e*S_0 / (q_max*X_f)). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 63.24555320336759,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute L_crit in meters and multiply by 1×10⁶ to convert to um.",
+        "solution": "L_crit = sqrt(2*6.00×10⁻¹⁰*0.020/0.00600)*1×10⁶ = 63.25 um.",
+        "lesson_ids": [
+          "microbiology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "biofilm-02",
+            "prompt": "In an alternate planar biofilm, D_e = 4.50×10⁻¹⁰ m^2/s, S_0 = 2.50×10⁻² kg/m^3, and q_max*X_f = 5.00×10⁻³ kg/(m^3*s). Calculate the critical penetration depth L_crit. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 67.08203932499369,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Use L_crit = sqrt(2*D_e*S_0/(q_max*X_f)) in um.",
+              "solution": "L_crit = 67.08 um.",
+              "lesson_ids": [
+                "microbiology-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-11:quorum-autoinducer",
+      "type": "numeric",
+      "prompt": "A well-mixed bacterial culture at density X = 5.00×10¹¹ cells/L secretes autoinducer at rate k_p = 1.20×10⁻¹⁹ mol/(cell*h) while dilution plus decay removes signal at gamma_A = 0.600 h^-1. Calculate the steady-state autoinducer concentration [A]*. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 100.00000000000003,
+        "unit": "nM",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute [A]* = k_p*X/gamma_A in mol/L, then multiply by 1×10⁹ to convert to nM.",
+        "solution": "[A]* = (1.20×10⁻¹⁹ * 5.00×10¹¹ / 0.600) = 1.00×10⁻⁷ M = 100.0 nM.",
+        "lesson_ids": [
+          "microbiology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-11:biofilm-competition-table",
+      "type": "data_interpretation",
+      "prompt": "Two bacterial strains compete for a single limiting substrate in an ideal chemostat at D = 0.300 h^-1: Species A (mu_max = 0.800 h^-1, K_s = 0.050 g/L) and Species B (mu_max = 0.600 h^-1, K_s = 0.020 g/L). Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-11-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "rstar_a",
+          "type": "numeric",
+          "prompt": "Break-even substrate R*_A (in g/L) for Species A (mu_max = 0.800 h^-1, K_s = 0.050 g/L) at D = 0.300 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "rstar_b",
+          "type": "numeric",
+          "prompt": "Break-even substrate R*_B (in g/L) for Species B (mu_max = 0.600 h^-1, K_s = 0.020 g/L) at D = 0.300 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "winner",
+          "type": "single_choice",
+          "prompt": "According to Tilman's R* competition rule at D = 0.300 h^-1, which outcome occurs at steady state?",
+          "options": [
+            "Species B competitively excludes Species A because R*_B < R*_A",
+            "Species A excludes Species B because mu_max,A > mu_max,B",
+            "Both species coexist stably at identical biomass concentrations"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rstar_a",
+            "type": "numeric",
+            "answer": 0.03,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "rstar_b",
+            "type": "numeric",
+            "answer": 0.02,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "winner",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute R*_i = K_s,i * D / (mu_max,i - D) and identify which species survives at lower substrate.",
+        "solution": "R*_A = 0.0300 g/L and R*_B = 0.0200 g/L, so Species B draws S down to 0.0200 g/L and excludes Species A.",
+        "lesson_ids": [
+          "microbiology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-11:quorum-biofilm-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about quorum sensing, biofilm reaction-diffusion, and chemostat resource competition.",
+      "options": [
+        "In diffusion sensing, restricting mass transfer (lowering gamma_A) raises local autoinducer concentration [A]* even without increasing cell density X.",
+        "When biofilm thickness L_b exceeds L_crit, deep interior cells enter nutrient-starved dormant states that exhibit phenotypic tolerance without genetic resistance mutations.",
+        "Under Tilman's R* rule for one limiting nutrient at fixed dilution rate D, the species with the lowest break-even R* wins competitive exclusion.",
+        "Doubling surface substrate S_0 quadruples the zero-order biofilm penetration depth L_crit."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how L_crit = sqrt(2*D_e*S_0 / R_v) scales with S_0.",
+        "solution": "Statements 0, 1, and 2 are accurate; L_crit scales as sqrt(S_0), so doubling S_0 multiplies L_crit by sqrt(2).",
+        "lesson_ids": [
+          "microbiology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-11:biofilm-dormancy-tolerance",
+      "type": "single_choice",
+      "prompt": "Why do metabolically dormant cells inside the anoxic core of a thick biofilm (L_b > L_crit) often survive antimicrobial exposure without acquiring resistance mutations?",
+      "options": [
+        "Arrested growth and low ATP/PMF reduce target activity and drug uptake while EPS diffusion slows delivery (phenotypic tolerance).",
+        "Deep biofilm cells delete all chromosomal DNA until washout occurs.",
+        "Zero-order uptake converts the antimicrobial directly into glucose.",
+        "Autoinducers chemically raise D_e tenfold in the biofilm core."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Distinguish physiological dormancy/transport limitation from heritable genetic resistance.",
+        "solution": "Metabolic arrest and slow diffusion shield deep cells transiently via phenotypic tolerance rather than genetic mutation.",
+        "lesson_ids": [
+          "microbiology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-11:rstar-crossover-shift",
+      "type": "single_choice",
+      "prompt": "In Problem 3's competition between Species A (mu_max = 0.800 h^-1, K_s = 0.050 g/L) and Species B (mu_max = 0.600 h^-1, K_s = 0.020 g/L), what happens if the chemostat dilution rate is raised to D = 0.700 h^-1?",
+      "options": [
+        "Species B washes out immediately because D > mu_max,B, leaving Species A as the sole survivor.",
+        "Species B continues to exclude Species A because K_s,B < K_s,A.",
+        "Both species double their steady-state productivity simultaneously.",
+        "Autoinducer synthesis locks both species into coexistence."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Compare D = 0.700 h^-1 against mu_max,B = 0.600 h^-1.",
+        "solution": "At D = 0.700 h^-1 > 0.600 h^-1, Species B cannot divide fast enough to avoid washout, reversing the winner to Species A.",
+        "lesson_ids": [
+          "microbiology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-12:nitrogenase-atp",
+      "type": "numeric",
+      "prompt": "According to the canonical nitrogenase stoichiometry (N2 + 8 H+ + 8 e- + 16 ATP -> 2 NH3 + H2 + 16 ADP + 16 Pi), how many moles of ATP are hydrolyzed to fix 0.450 mol of N2? Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.2,
+        "unit": "mol",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Multiply 0.450 mol N2 by 16 mol ATP/mol N2.",
+        "solution": "ATP = 16 * 0.450 = 7.20 mol.",
+        "lesson_ids": [
+          "microbiology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "nfix-02",
+            "prompt": "Using canonical nitrogenase stoichiometry (16 mol ATP per mol N2 fixed into 2 mol NH3), how many moles of ATP are hydrolyzed to produce 1.50 mol of NH3? Enter the value and unit.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "mol",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "amount": 1
+              }
+            },
+            "feedback": {
+              "hint": "1.50 mol NH3 corresponds to 0.750 mol N2 fixed.",
+              "solution": "ATP = 16 * (1.50/2) = 12.00 mol.",
+              "lesson_ids": [
+                "microbiology-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-12:shannon-diversity",
+      "type": "numeric",
+      "prompt": "A synthetic 4-taxon 16S rRNA amplicon dataset has relative abundances p = [0.50, 0.25, 0.15, 0.10]. Calculate the Shannon diversity index H' = -sum(p_i * ln(p_i)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.207973687592232,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use natural logarithms ln(p_i), not log10.",
+        "solution": "H' = -(0.50*ln(0.50) + 0.25*ln(0.25) + 0.15*ln(0.15) + 0.10*ln(0.10)) = 1.20797.",
+        "lesson_ids": [
+          "microbiology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-12:biogeochem-diversity-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate a 4-taxon synthetic community (p = [0.40, 0.30, 0.20, 0.10]) and sediment redox stratification. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-12-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "shannon_h",
+          "type": "numeric",
+          "prompt": "Shannon diversity H' (natural log) for relative abundances p = [0.40, 0.30, 0.20, 0.10].",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "pielou_j",
+          "type": "numeric",
+          "prompt": "Pielou evenness J' = H' / ln(S) across S = 4 taxa.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "electron_acceptor_order",
+          "type": "single_choice",
+          "prompt": "In a thermodynamically stratified aquatic sediment, which sequence orders terminal electron acceptors from shallowest (most favorable) to deepest?",
+          "options": [
+            "O2 -> NO3- -> Fe3+ -> SO4^2- -> CO2",
+            "CO2 -> SO4^2- -> Fe3+ -> NO3- -> O2",
+            "SO4^2- -> O2 -> CO2 -> NO3- -> Fe3+"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "shannon_h",
+            "type": "numeric",
+            "answer": 1.2798542258336676,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pielou_j",
+            "type": "numeric",
+            "answer": 0.9232196723355078,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "electron_acceptor_order",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute H' = -sum(p_i ln p_i) and J' = H'/ln(4).",
+        "solution": "H' = 1.27985, J' = 0.92322; electron acceptors deplete in decreasing potential order O2 -> NO3- -> Fe3+ -> SO4^2- -> CO2.",
+        "lesson_ids": [
+          "microbiology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-12:biogeochem-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about nitrogen cycling, redox stratification, and amplicon diversity metrics.",
+      "options": [
+        "Anammox bacteria oxidize NH4+ anaerobically using NO2- as electron acceptor inside specialized anammoxosome membranes.",
+        "Nitrogenase requires 16 mol ATP per mol N2 reduced partly because two electrons are obligatorily routed to H2 evolution.",
+        "Compositional 16S rRNA read proportions cannot determine absolute cell abundances without spike-in calibration or qPCR.",
+        "Pielou evenness J' equals zero when all S taxa share identical abundance p_i = 1/S."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what J' = H'/ln(S) equals when H' = ln(S).",
+        "solution": "Statements 0, 1, and 2 hold; equal abundances maximize evenness at J' = 1.0, not zero.",
+        "lesson_ids": [
+          "microbiology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-12:nitrification-vs-denitrification",
+      "type": "single_choice",
+      "prompt": "How do microbial nitrification and denitrification play opposite roles in ecosystem fixed-nitrogen retention?",
+      "options": [
+        "Nitrification aerobically oxidizes NH4+ to NO3-, whereas denitrification anaerobically reduces NO3- back to gaseous N2O and N2.",
+        "Nitrification reduces atmospheric N2 directly to NH3, whereas denitrification oxidizes NH4+ to NO2-.",
+        "Both processes occur exclusively inside anoxic methanogenic archaea.",
+        "Denitrification fixes CO2 using H2S without transforming nitrogen oxidation states."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check oxidation states of NH4+ (-3), NO3- (+5), and N2 (0).",
+        "solution": "Nitrification oxidizes ammonium to nitrate aerobically; denitrification reduces nitrate back to N2 gas under anoxia.",
+        "lesson_ids": [
+          "microbiology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-12:amplicon-copy-bias",
+      "type": "single_choice",
+      "prompt": "Why can a fast-growing copiotroph appear overrepresented in 16S rRNA gene amplicon sequencing relative to its true cell fraction?",
+      "options": [
+        "Copiotrophs often encode 6-15 ribosomal RNA operons per genome compared to 1-2 copies in slow-growing oligotrophs.",
+        "16S rRNA genes are absent in oligotrophic bacteria.",
+        "Shannon diversity H' divides read counts by genome GC content automatically.",
+        "PCR amplifies only dead cells lacking cytoplasmic membranes."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Consider rRNA operon copy-number variation across bacterial genomes.",
+        "solution": "Multiple 16S rRNA operon copies per cell inflate gene-amplicon counts relative to single-copy organisms.",
+        "lesson_ids": [
+          "microbiology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-13:mb02-s-out",
+      "type": "numeric",
+      "prompt": "Using labs/microbial-kinetics-phage-traces.csv, recompute the predicted Monod steady-state effluent substrate S* for trace MB02 from its k_s_g_l, mu_max_per_h, and dilution_per_h columns. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.10000000000000002,
+        "unit": "g/L",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate S* = K_s * D / (mu_max - D) for row MB02.",
+        "solution": "For MB02, S* = 0.100 * 0.400 / (0.800 - 0.400) = 0.1000 g/L.",
+        "lesson_ids": [
+          "microbiology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "mb06-s-out",
+            "prompt": "Using labs/microbial-kinetics-phage-traces.csv, recompute the predicted Monod steady-state effluent substrate S* for trace MB06 from its k_s_g_l, mu_max_per_h, and dilution_per_h columns. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.059999999999999984,
+              "unit": "g/L",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate S* = K_s * D / (mu_max - D) for row MB06.",
+              "solution": "For MB06, S* = 0.120 * 0.300 / (0.900 - 0.300) = 0.0600 g/L.",
+              "lesson_ids": [
+                "microbiology-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-13:mb06-log-red",
+      "type": "numeric",
+      "prompt": "Using labs/microbial-kinetics-phage-traces.csv, recompute the predicted thermal log10 reduction L_red = hold_min / D_T for trace MB06 at temp_c = 131.1 C. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 13.999999999999998,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute D_T = d_ref_min * 10^((121.1 - temp_c)/z_c), then divide hold_min by D_T.",
+        "solution": "For MB06, D_{131.1} = 1.80 * 10^(-1) = 0.180 min, so L_red = 2.52 / 0.180 = 14.000 decades.",
+        "lesson_ids": [
+          "microbiology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-13:lab-reconciliation",
+      "type": "data_interpretation",
+      "prompt": "Reconcile MB01, MB03, and MB04 in labs/microbial-kinetics-phage-traces.csv across chemostat, thermal, and Poisson phage channels. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "microbiology-13-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "mb03_p0",
+          "type": "numeric",
+          "prompt": "Predicted Poisson uninfected cell fraction P(0) = exp(-phage_moi) for MB03.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mb04_x_pred",
+          "type": "numeric",
+          "prompt": "Predicted ideal chemostat biomass X*_pred (in g/L) for MB04.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mb01_d_temp",
+          "type": "numeric",
+          "prompt": "Thermal decimal reduction time D_T (in min) for MB01.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "mb04_diag",
+          "type": "single_choice",
+          "prompt": "What mismatch does MB04 exhibit relative to the ideal steady-state chemostat model?",
+          "options": [
+            "Measured biomass (2.1000 g/L) is far below X*_pred (5.3325 g/L) despite matching S*, flagging unmodeled maintenance loss or biomass washout",
+            "Measured S* exceeds inlet feed concentration S_in",
+            "Thermal log10 reduction is 10x slower than predicted"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "mb03_p0",
+            "type": "numeric",
+            "answer": 0.1353352832366127,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mb04_x_pred",
+            "type": "numeric",
+            "answer": 5.3325,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mb01_d_temp",
+            "type": "numeric",
+            "answer": 1.6,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "mb04_diag",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Evaluate exp(-MOI) for MB03, Y*(S_in - S*) for MB04, and D_T for MB01.",
+        "solution": "MB03 P(0) = 0.13534, MB04 X*_pred = 5.3325 g/L (vs. measured 2.1000 g/L), MB01 D_T = 1.600 min.",
+        "lesson_ids": [
+          "microbiology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-13:lab-provenance-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate audit rule for labs/microbial-kinetics-phage-traces.csv.",
+      "options": [
+        "MB01-MB03 belong to a correlated dilution sweep with shared (S_in, K_s, mu_max, Y_{X/S}) and are not independent statistical replicates.",
+        "The blank measured_uninfected_frac cell in MB05 represents an unrecorded phage channel and must never be imputed as zero.",
+        "All rows carry data_status = synthetic-original and establish no physical lab validation or clinical protocol.",
+        "Imputing MB05's blank phage channel as 0.0 preserves mass balance and implies zero phage added."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check what P(0) = 0 would mean physically (MOI -> infinity, not MOI = 0).",
+        "solution": "Statements 0, 1, and 2 hold; substituting 0 for a blank P(0) would falsely imply 100% infection / infinite MOI.",
+        "lesson_ids": [
+          "microbiology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-13:mb05-missing-rule",
+      "type": "single_choice",
+      "prompt": "In trace MB05, why is replacing the blank measured_uninfected_frac entry with 0 scientifically invalid?",
+      "options": [
+        "P(0) = 0 corresponds to infinite phage multiplicity rather than missing data; missing measurements must stay explicitly flagged as unrecorded.",
+        "Zero uninfected cells would require negative dilution rate D.",
+        "Thermal inactivation always sets P(0) = 0.",
+        "Blank CSV cells denote pure water blanks rather than unrecorded channels."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect P(0) = exp(-MOI) as MOI -> infinity vs. missing measurement.",
+        "solution": "An unrecorded channel reflects missing instrumentation data; substituting 0 implies complete infection (infinite MOI).",
+        "lesson_ids": [
+          "microbiology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-13:mb01-mb03-trend",
+      "type": "single_choice",
+      "prompt": "Across correlated sweep MB01 -> MB02 -> MB03 as dilution rate rises from 0.200 to 0.600 h^-1, how do S* and X* move?",
+      "options": [
+        "Effluent substrate S* rises sharply from 0.0333 to 0.3000 g/L while biomass X* edges down from 4.9833 to 4.8500 g/L.",
+        "Effluent substrate S* falls to zero while biomass doubles.",
+        "Both S* and X* remain invariant because Y_{X/S} is constant.",
+        "Washout occurs at MB01 before D reaches 0.200 h^-1."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-13-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect rows MB01, MB02, and MB03 in the CSV.",
+        "solution": "Increasing D drives S* upward toward S_in and slightly reduces X* = Y*(S_in - S*).",
+        "lesson_ids": [
+          "microbiology-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-14:coupled-productivity",
+      "type": "numeric",
+      "prompt": "A synthetic continuous chemostat has S_in = 14.0 g/L, K_s = 0.150 g/L, mu_max = 0.800 h^-1, and Y_{X/S} = 0.480 g/g operated at D = 0.500 h^-1. Calculate the volumetric biomass productivity P_X = D * X*. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.3,
+        "unit": "g/(L*h)",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "First find S* = K_s*D/(mu_max - D), then P_X = D*Y*(S_in - S*).",
+        "solution": "S* = 0.250 g/L, X* = 6.600 g/L, P_X = 0.500 * 6.600 = 3.300 g/(L*h).",
+        "lesson_ids": [
+          "microbiology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "prod-02",
+            "prompt": "In an alternate chemostat design, S_in = 12.0 g/L, K_s = 0.100 g/L, mu_max = 0.750 h^-1, and Y_{X/S} = 0.450 g/g at D = 0.450 h^-1. Calculate volumetric biomass productivity P_X. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 2.399625,
+              "unit": "g/(L*h)",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1,
+                "time": -1
+              }
+            },
+            "feedback": {
+              "hint": "Find S* first, then P_X = D*Y*(S_in - S*).",
+              "solution": "S* = 0.150 g/L, X* = 5.3325 g/L, P_X = 2.3996 g/(L*h).",
+              "lesson_ids": [
+                "microbiology-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-14:coupled-hold-time",
+      "type": "numeric",
+      "prompt": "An effluent thermal inactivation loop has reference D_{121.1} = 1.60 min and Z = 10.0 C, operating at T = 126.1 C. Calculate the minimum holding time t_min required to achieve 12.0 log10 decades of inactivation. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-14-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.071573107523289,
+        "unit": "min",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute D_{126.1} = 1.60 * 10^(-0.5), then multiply by 12.0.",
+        "solution": "D_{126.1} = 0.50596 min, so t_min = 12 * 0.50596 = 6.0716 min.",
+        "lesson_ids": [
+          "microbiology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-14:coupled-tradeoffs-table",
+      "type": "data_interpretation",
+      "prompt": "Evaluate coupled chemostat, thermal inactivation, and biofilm metrics for a synthetic concept (K_s = 0.120 g/L, mu_max = 0.850 h^-1, D = 0.450 h^-1; D_{121.1} = 1.50 min, Z = 10.0 C, T = 128.1 C; D_e = 6.00×10⁻¹⁰ m^2/s, S_0 = 0.024 kg/m^3, R_v = 6.00×10⁻³ kg/(m^3*s)). Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "microbiology-14-objective-3"
+      ],
+      "response_fields": [
+        {
+          "id": "s_out",
+          "type": "numeric",
+          "prompt": "Steady-state effluent substrate S* (in g/L) for K_s = 0.120 g/L, mu_max = 0.850 h^-1, D = 0.450 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "d_temp",
+          "type": "numeric",
+          "prompt": "Scaled thermal D_{128.1} (in min) for D_{121.1} = 1.50 min and Z = 10.0 C.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "l_crit_um",
+          "type": "numeric",
+          "prompt": "Biofilm critical penetration depth L_crit (in um) for D_e = 6.00×10⁻¹⁰ m^2/s, S_0 = 0.024 kg/m^3, R_v = 6.00×10⁻³ kg/(m^3*s).",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "lever_choice",
+          "type": "single_choice",
+          "prompt": "Which design change raises volumetric productivity P_X without increasing effluent substrate S* (below washout)?",
+          "options": [
+            "Increasing inlet substrate concentration S_in at fixed dilution rate D",
+            "Raising dilution rate D toward critical washout D_c",
+            "Lowering thermal holding time t_hold in the effluent loop"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "s_out",
+            "type": "numeric",
+            "answer": 0.135,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "d_temp",
+            "type": "numeric",
+            "answer": 0.29928934724533196,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "l_crit_um",
+            "type": "numeric",
+            "answer": 69.2820323027551,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "lever_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute S*, D_T, and L_crit independently, and remember S* is independent of S_in.",
+        "solution": "S* = 0.1350 g/L, D_{128.1} = 0.2993 min, L_crit = 69.28 um; raising S_in lifts P_X at constant S*.",
+        "lesson_ids": [
+          "microbiology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-14:tradeoffs-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about multi-constraint bioprocess and containment coupling.",
+      "options": [
+        "Adjusting downstream thermal holding time t_hold changes L_red independently of upstream chemostat S* and P_X.",
+        "Raising chemostat dilution rate D increases S* while narrowing the safety margin below critical washout D_c.",
+        "Increasing attached biofilm cell density X_f raises volumetric reaction rate while shrinking critical oxygen penetration depth L_crit.",
+        "Lowering biofilm surface concentration S_0 increases L_crit proportionally."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check how L_crit depends on S_0 (directly proportional to sqrt(S_0)).",
+        "solution": "Statements 0, 1, and 2 hold; lowering S_0 shrinks L_crit rather than increasing it.",
+        "lesson_ids": [
+          "microbiology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-14:decoupled-lever",
+      "type": "single_choice",
+      "prompt": "Suppose a synthetic concept satisfies S*, P_X, L_crit, and P_inf bounds, but fails only thermal inactivation L_red >= 12.0. Which change fixes L_red cleanly without perturbing the other four metrics?",
+      "options": [
+        "Extending effluent thermal holding time t_hold or raising holding loop temperature T.",
+        "Doubling chemostat dilution rate D above mu_max.",
+        "Halving inlet substrate feed S_in.",
+        "Increasing biofilm volumetric uptake R_v."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-14-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify which parameters appear only in L_red = t_hold / D_T.",
+        "solution": "Adjusting t_hold or T in the downstream thermal loop alters L_red without shifting upstream chemostat or biofilm metrics.",
+        "lesson_ids": [
+          "microbiology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-14:dopt-intuition",
+      "type": "single_choice",
+      "prompt": "Why does volumetric biomass productivity P_X = D * X* reach a sharp maximum below D_c and then collapse to zero as D -> D_c?",
+      "options": [
+        "Near D_c, effluent substrate S* surges rapidly toward S_in, driving X* = Y*(S_in - S*) down to zero faster than D increases.",
+        "Biomass yield Y_{X/S} becomes negative above D_opt.",
+        "Thermal inactivation inside the chemostat kills all biomass at D_opt.",
+        "Phage MOI diverges at D_c."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-14-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect S* = K_s*D/(mu_max - D) near washout.",
+        "solution": "S* approaches S_in sharply near D_c, collapsing remaining biomass X* and productivity D*X*.",
+        "lesson_ids": [
+          "microbiology-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-project-guide:rehearsal-r1-s-out",
+      "type": "numeric",
+      "prompt": "Using assignments/bioprocess-containment-rehearsal.csv, compute steady-state effluent substrate S* for rehearsal candidate R_BIO_1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.11250000000000002,
+        "unit": "g/L",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use S* = k_s_g_l * dilution_per_h / (mu_max_per_h - dilution_per_h) for R_BIO_1.",
+        "solution": "For R_BIO_1, S* = 0.100 * 0.450 / (0.850 - 0.450) = 0.1125 g/L.",
+        "lesson_ids": [
+          "microbiology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "r2-s-out",
+            "prompt": "Using assignments/bioprocess-containment-rehearsal.csv, compute steady-state effluent substrate S* for rehearsal candidate R_BIO_2. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.5133333333333333,
+              "unit": "g/L",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Use S* = k_s_g_l * dilution_per_h / (mu_max_per_h - dilution_per_h) for R_BIO_2.",
+              "solution": "For R_BIO_2, S* = 0.220 * 0.420 / (0.600 - 0.420) = 0.5133 g/L.",
+              "lesson_ids": [
+                "microbiology-project-guide"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-project-guide:rehearsal-r1-px",
+      "type": "numeric",
+      "prompt": "Using assignments/bioprocess-containment-rehearsal.csv, compute volumetric biomass productivity P_X = D * Y_{X/S} * (S_in - S*) for R_BIO_1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-project-guide-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.5677,
+        "unit": "g/(L*h)",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Use S* = 0.1125 g/L from R_BIO_1, then multiply D * Y * (S_in - S*).",
+        "solution": "For R_BIO_1, P_X = 0.450 * 0.480 * (12.0 - 0.1125) = 2.5677 g/(L*h).",
+        "lesson_ids": [
+          "microbiology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-project-guide:rehearsal-full-reconcile",
+      "type": "data_interpretation",
+      "prompt": "Reconcile all five synthetic screening metrics for R_BIO_1 and R_BIO_2 in assignments/bioprocess-containment-rehearsal.csv against thresholds (S* <= 0.250 g/L, P_X >= 1.50 g/(L*h), L_red >= 12.0, L_crit >= 45.0 um, P_inf <= 0.050). Enter numeric responses as bare numbers.",
+      "points": 5,
+      "objective_ids": [
+        "microbiology-project-guide-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "r1_lred",
+          "type": "numeric",
+          "prompt": "Thermal log10 reduction L_red for R_BIO_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_lred",
+          "type": "numeric",
+          "prompt": "Thermal log10 reduction L_red for R_BIO_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r1_lcrit_um",
+          "type": "numeric",
+          "prompt": "Biofilm critical penetration depth L_crit (in um) for R_BIO_1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "r2_pinf",
+          "type": "numeric",
+          "prompt": "Single-hit phage infection probability P_inf = 1 - exp(-m) for R_BIO_2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "decision",
+          "type": "single_choice",
+          "prompt": "Applying all five synthetic project thresholds jointly to R_BIO_1 and R_BIO_2, which outcome holds?",
+          "options": [
+            "R_BIO_1 passes all five thresholds while R_BIO_2 fails all five thresholds",
+            "Both R_BIO_1 and R_BIO_2 pass all five thresholds",
+            "R_BIO_2 passes all five while R_BIO_1 fails phage contamination"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "r1_lred",
+            "type": "numeric",
+            "answer": 13.703203194062977,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_lred",
+            "type": "numeric",
+            "answer": 6.8181818181818175,
+            "unit": "",
+            "tolerance": 0.05,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r1_lcrit_um",
+            "type": "numeric",
+            "answer": 69.2820323027551,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "r2_pinf",
+            "type": "numeric",
+            "answer": 0.164729788588728,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "decision",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute L_red, L_crit, and P_inf for both rehearsal candidates and compare against every threshold.",
+        "solution": "R_BIO_1 (L_red=13.703, L_crit=69.28 um) passes all five; R_BIO_2 (L_red=6.818, P_inf=0.1647) fails all five.",
+        "lesson_ids": [
+          "microbiology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-project-guide:rehearsal-assumptions",
+      "type": "multiple_select",
+      "prompt": "Select every simplifying idealization embedded in the five algebraic screening equations of the project guide.",
+      "options": [
+        "Observed biomass yield Y_{X/S} is treated as constant across dilution rates, neglecting Pirt maintenance diversion.",
+        "Thermal inactivation assumes instantaneous isothermal plug flow at T without heat-up lag or spore tailing.",
+        "Biofilm penetration depth uses zero-order substrate uptake, ignoring Monod kinetics near S ~ K_s.",
+        "The equations predict clinical safety and FDA/EMA regulatory approval automatically for passing candidates."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Exclude any clinical or regulatory claim.",
+        "solution": "Statements 0, 1, and 2 describe real model idealizations; algebraic screening carries zero clinical or regulatory authority.",
+        "lesson_ids": [
+          "microbiology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-project-guide:rehearsal-r2-lcrit",
+      "type": "single_choice",
+      "prompt": "Which quantitative threshold violation occurs in R_BIO_2's biofilm channel?",
+      "options": [
+        "L_crit = 32.40 um sits below the 45.0 um minimum penetration floor.",
+        "L_crit = 95.0 um exceeds the 45.0 um ceiling.",
+        "R_BIO_2 passes L_crit cleanly and fails only P_inf.",
+        "Biofilm diffusivity D_e is negative in R_BIO_2."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-project-guide-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evaluate 1×10⁶ * sqrt(2 * 3.50×10⁻¹⁰ * 0.012 / 8.00×10⁻³).",
+        "solution": "For R_BIO_2, L_crit = 32.40 um < 45.0 um, failing the biofilm penetration floor.",
+        "lesson_ids": [
+          "microbiology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-project-guide:project-scope-boundary",
+      "type": "single_choice",
+      "prompt": "What does clearing all five synthetic screening inequalities in the project guide establish?",
+      "options": [
+        "Only that the synthetic algebraic parameter set satisfies the five stated classroom bounds, establishing no physical bioprocess readiness, human dosing, or regulatory approval.",
+        "Full GMP bioreactor validation and FDA/EMA regulatory authorization.",
+        "Authorized wet-lab culturing of BSL-3 pathogens.",
+        "Proven clinical therapeutic efficacy in human trials."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-project-guide-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Keep synthetic algebraic screening strictly distinct from physical or regulatory claims.",
+        "solution": "Clearing synthetic bounds verifies only algebraic consistency inside an idealized teaching model.",
+        "lesson_ids": [
+          "microbiology-project-guide"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-15:synth-chemostat-s",
+      "type": "numeric",
+      "prompt": "In an integrated synthetic bioprocess audit, a chemostat has K_s = 0.090 g/L, mu_max = 0.900 h^-1, and D = 0.500 h^-1. Calculate steady-state effluent substrate S*. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.11249999999999999,
+        "unit": "g/L",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate K_s * D / (mu_max - D).",
+        "solution": "S* = 0.090 * 0.500 / 0.400 = 0.1125 g/L.",
+        "lesson_ids": [
+          "microbiology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "synth-s-02",
+            "prompt": "In an alternate integrated audit, K_s = 0.140 g/L, mu_max = 0.800 h^-1, and D = 0.400 h^-1. Calculate steady-state effluent substrate S*. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.14,
+              "unit": "g/L",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 0.140 * 0.400 / (0.800 - 0.400).",
+              "solution": "S* = 0.1400 g/L.",
+              "lesson_ids": [
+                "microbiology-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-15:synth-log-red",
+      "type": "numeric",
+      "prompt": "In the same integrated system, effluent is held for t_hold = 4.80 min at T = 127.1 C where D_{121.1} = 1.60 min and Z = 10.0 C. Calculate the achieved thermal log10 reduction L_red. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-15-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 11.943215116604916,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute D_{127.1} = 1.60 * 10^(-0.60), then divide 4.80 by D_{127.1}.",
+        "solution": "D_{127.1} = 0.40190 min, so L_red = 4.80 / 0.40190 = 11.943 decades.",
+        "lesson_ids": [
+          "microbiology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-15:synth-audit-table",
+      "type": "data_interpretation",
+      "prompt": "Complete an end-to-end multi-domain synthetic audit linking chemostat productivity, redox thermodynamics, phage MOI, and biofilm diffusion. Enter numeric responses as bare numbers.",
+      "points": 4,
+      "objective_ids": [
+        "microbiology-15-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "px_rate",
+          "type": "numeric",
+          "prompt": "Volumetric biomass productivity P_X (in g/(L*h)) for S_in = 12.0 g/L, Y_{X/S} = 0.480 g/g, D = 0.500 h^-1, and S* = 0.1125 g/L.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "dg_rxn",
+          "type": "numeric",
+          "prompt": "Standard free energy delta G'^0 (in kJ/mol) for n = 2 electrons across delta E'^0 = +0.850 V.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "p_inf",
+          "type": "numeric",
+          "prompt": "Single-hit phage infection probability P_inf = 1 - exp(-0.030) at MOI = 0.030.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "l_crit_um",
+          "type": "numeric",
+          "prompt": "Biofilm critical penetration depth L_crit (in um) for D_e = 5.00×10⁻¹⁰ m^2/s, S_0 = 0.020 kg/m^3, R_v = 5.00×10⁻³ kg/(m^3*s).",
+          "unit": "",
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "px_rate",
+            "type": "numeric",
+            "answer": 2.8529999999999998,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dg_rxn",
+            "type": "numeric",
+            "answer": -164.0245,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "p_inf",
+            "type": "numeric",
+            "answer": 0.029554466451491845,
+            "unit": "",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "l_crit_um",
+            "type": "numeric",
+            "answer": 63.24555320336759,
+            "unit": "",
+            "tolerance": 0.5,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute each quantity from its governing physical conservation or kinetic equation.",
+        "solution": "P_X = 2.8530 g/(L*h), delta G'^0 = -164.02 kJ/mol, P_inf = 0.02955, L_crit = 63.25 um.",
+        "lesson_ids": [
+          "microbiology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-15:synth-limits-select",
+      "type": "multiple_select",
+      "prompt": "Select every valid asymptotic limiting behavior across the coupled microbiological equations.",
+      "options": [
+        "As D -> D_c, steady-state S* approaches S_in and biomass X* -> 0.",
+        "As T -> T_ref = 121.1 C, 10^((121.1 - T)/Z) approaches 1 so D_T = D_ref.",
+        "For trace phage MOI m << 1, single-hit infection probability 1 - exp(-m) approaches m linearly.",
+        "As D -> 0 with positive maintenance m_S > 0, observed yield Y_{X/S}^{obs} approaches Y_{X/S}^{true} rather than zero."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check Pirt maintenance 1/Y_obs = 1/Y_true + m_S/D as D -> 0.",
+        "solution": "Statements 0, 1, and 2 are exact asymptotes; as D -> 0 with m_S > 0, maintenance consumes all substrate and Y_obs -> 0.",
+        "lesson_ids": [
+          "microbiology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-15:dimensional-check",
+      "type": "single_choice",
+      "prompt": "In the biofilm critical penetration depth formula L_crit = sqrt(2 * D_e * S_0 / (q_max * X_f)), what units must (q_max * X_f) carry when D_e is in m^2/s and S_0 is in kg/m^3 to yield L_crit directly in meters?",
+      "options": [
+        "kg / (m^3 * s)",
+        "kg / m^2",
+        "m^2 / s",
+        "1 / h"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Check (m^2/s)*(kg/m^3) / [units] = m^2.",
+        "solution": "(m^2/s * kg/m^3) / (kg/(m^3*s)) = m^2, whose square root is meters.",
+        "lesson_ids": [
+          "microbiology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-15:coupled-uncertainty",
+      "type": "single_choice",
+      "prompt": "If thermal resistance Z in a coupled audit is underestimated by 2 C during high-temperature extrapolation above 121.1 C, how does the predicted D_T error behave?",
+      "options": [
+        "Predicted D_T becomes artificially too small, overestimating achieved log10 inactivation L_red.",
+        "Predicted D_T becomes artificially too large, underestimating L_red.",
+        "D_T is completely insensitive to Z errors whenever T > 121.1 C.",
+        "Chemostat effluent S* drops by 10-fold."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-15-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Inspect D_T = D_ref * 10^((121.1 - T)/Z) when 121.1 - T < 0 and Z is smaller.",
+        "solution": "A smaller Z makes the negative exponent (121.1 - T)/Z more negative, underpredicting D_T and dangerously overestimating L_red.",
+        "lesson_ids": [
+          "microbiology-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-16:discrim-c1-s",
+      "type": "numeric",
+      "prompt": "Two synthetic Monod models—C1 (mu_max = 0.800 h^-1, K_s = 0.100 g/L) and C2 (mu_max = 1.000 h^-1, K_s = 0.150 g/L)—predict identical effluent S* = 0.100 g/L at D_1 = 0.400 h^-1. Calculate Model C1's predicted effluent S* at D_2 = 0.650 h^-1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.4333333333333333,
+        "unit": "g/L",
+        "tolerance": 0.003,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate 0.100 * 0.650 / (0.800 - 0.650).",
+        "solution": "S*_C1(0.650) = 0.0650 / 0.150 = 0.43333 g/L.",
+        "lesson_ids": [
+          "microbiology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "c1-02",
+            "prompt": "Using Model C1 (mu_max = 0.800 h^-1, K_s = 0.100 g/L), calculate its predicted effluent S* at D_3 = 0.600 h^-1. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.2999999999999999,
+              "unit": "g/L",
+              "tolerance": 0.003,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": -3,
+                "mass": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate 0.100 * 0.600 / (0.800 - 0.600).",
+              "solution": "S*_C1(0.600) = 0.3000 g/L.",
+              "lesson_ids": [
+                "microbiology-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "microbiology-16:discrim-delta-s",
+      "type": "numeric",
+      "prompt": "At D_2 = 0.650 h^-1, calculate the absolute separation |S*_C1 - S*_C2| between Model C1 (mu_max = 0.800 h^-1, K_s = 0.100 g/L) and Model C2 (mu_max = 1.000 h^-1, K_s = 0.150 g/L). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "microbiology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.1547619047619047,
+        "unit": "g/L",
+        "tolerance": 0.003,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute S*_C2 = 0.150*0.650/(1.000-0.650) and take |S*_C1 - S*_C2|.",
+        "solution": "S*_C2 = 0.27857 g/L, so |S*_C1 - S*_C2| = 0.15476 g/L.",
+        "lesson_ids": [
+          "microbiology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-16:model-identifiability-table",
+      "type": "data_interpretation",
+      "prompt": "Compare Models C1 (0.800 h^-1, 0.100 g/L) and C2 (1.000 h^-1, 0.150 g/L) at D_2 = 0.650 h^-1 and in inverse-rate 1/D vs. 1/S* coordinates. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "microbiology-16-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "c2_high_s",
+          "type": "numeric",
+          "prompt": "Model C2 predicted effluent substrate S*_C2 (in g/L) at D_2 = 0.650 h^-1.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "e_slope_c2",
+          "type": "numeric",
+          "prompt": "Linearized inverse-Monod slope K_s / mu_max (in g*h/L) for Model C2.",
+          "unit": "",
+          "points": 1
+        },
+        {
+          "id": "probe_choice",
+          "type": "single_choice",
+          "prompt": "Why does a single chemostat measurement at D_1 = 0.400 h^-1 fail to distinguish Model C1 from Model C2?",
+          "options": [
+            "Both (mu_max, K_s) pairs lie on the same iso-S* line at D_1 = 0.400 h^-1; probing a second dilution rate D_2 near washout breaks the degeneracy",
+            "Monod kinetics has no dependence on K_s below washout",
+            "Effluent substrate S* is always equal to inlet feed S_in"
+          ],
+          "points": 1
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "c2_high_s",
+            "type": "numeric",
+            "answer": 0.2785714285714286,
+            "unit": "",
+            "tolerance": 0.003,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "e_slope_c2",
+            "type": "numeric",
+            "answer": 0.15,
+            "unit": "",
+            "tolerance": 0.002,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "probe_choice",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute S*_C2(0.650) and slope K_s/mu_max for C2.",
+        "solution": "S*_C2 = 0.27857 g/L, slope = 0.150 g*h/L; varying D breaks Monod parameter non-identifiability.",
+        "lesson_ids": [
+          "microbiology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-16:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about parameter identifiability and experimental perturbation design.",
+      "options": [
+        "Varying chemostat dilution rate D across low and high regimes separates slope K_s/mu_max from intercept 1/mu_max.",
+        "Varying isothermal inactivation temperature T across multiple setpoints is required to identify thermal resistance Z independently of D_ref.",
+        "Varying Pirt chemostat dilution rates D separates true yield Y_{X/S}^{true} from maintenance coefficient m_S.",
+        "Collecting 10 replicates at the exact same dilution rate D_1 resolves non-identifiability between mu_max and K_s."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "microbiology-16-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          2
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Check whether repeating identical D_1 adds any new mathematical constraint in (mu_max, K_s) space.",
+        "solution": "Statements 0, 1, and 2 hold; repeating one D_1 reduces measurement noise at S*(D_1) but leaves the (mu_max, K_s) degeneracy unbroken.",
+        "lesson_ids": [
+          "microbiology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-16:dz-degeneracy",
+      "type": "single_choice",
+      "prompt": "If a single isothermal inactivation test at T_1 = 126.1 C achieves 12.0 decades in t = 6.00 min, why can infinitely many (D_{121.1}, Z) pairs explain that single observation?",
+      "options": [
+        "Any (D_{121.1}, Z) pair satisfying D_{121.1} * 10^(-5.0/Z) = 0.500 min reproduces the identical point at 126.1 C; testing at a second temperature T_2 is needed to fix Z.",
+        "Thermal inactivation does not depend on Z above 121.1 C.",
+        "Twelve decades of reduction violates first-order kinetics.",
+        "Holding time t and D_T are independent constants."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-16-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Notice one scalar D_{126.1} = 0.500 min leaves two unknowns (D_{121.1}, Z).",
+        "solution": "One temperature fixes only D_{T1}; at least two distinct temperatures are required to separate D_ref and Z.",
+        "lesson_ids": [
+          "microbiology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "microbiology-16:scope-exclusion-check",
+      "type": "single_choice",
+      "prompt": "Which conclusion remains strictly outside the scope of mathematical model identifiability in this Microbiology package?",
+      "options": [
+        "Clinical therapeutic recommendations, human patient antibiotic dosing, FDA/EMA regulatory approvals, or wet-lab pathogen protocols.",
+        "Checking whether two Monod parameterizations intersect at one dilution rate D_1.",
+        "Designing orthogonal multi-temperature checks to isolate Z from D_ref.",
+        "Computing Lineweaver-Burk sensitivity slopes for synthetic chemostat traces."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "microbiology-16-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Identify non-mathematical clinical, dosing, regulatory, or wet-lab claims.",
+        "solution": "Mathematical model identifiability applies solely to synthetic equations and establishes no clinical, dosing, regulatory, or wet-lab authority.",
+        "lesson_ids": [
+          "microbiology-16"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic microbiology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
 import { api, errorMessage } from "../api";
+import { benchProtocolsForCourse } from "../benchCatalog";
+import { studyToolsForCourse } from "../studyTools";
 import type {
   Attempt,
   AssessmentPlan,
@@ -775,6 +777,64 @@ export function CourseWorkspace({
           ) : (
             <>
               <CourseSchedule courseId={id} weeks={course.weeks} />
+              {(() => {
+                const relatedTools = studyToolsForCourse(course.id);
+                const relatedBench = benchProtocolsForCourse(course.id);
+                return (
+                  <>
+                    {relatedTools.length > 0 && (
+                      <section
+                        className="card"
+                        aria-labelledby="course-study-tools-heading"
+                      >
+                        <h2 id="course-study-tools-heading">
+                          Interactive study tools
+                        </h2>
+                        <p className="muted">
+                          Deterministic calculators paired with this course’s
+                          models (ungraded scratch work).
+                        </p>
+                        <ul className="course-tools-list">
+                          {relatedTools.map((tool) => (
+                            <li key={tool.id}>
+                              <a href={`#/tools/${tool.id}`}>{tool.title}</a>
+                              <span className="muted">
+                                {" "}
+                                — {tool.description}
+                              </span>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
+                    {relatedBench.length > 0 && (
+                      <section
+                        className="card"
+                        aria-labelledby="course-bench-practice-heading"
+                      >
+                        <h2 id="course-bench-practice-heading">
+                          Bench practice simulations
+                        </h2>
+                        <p className="muted">
+                          Server-replayed formative procedure simulations paired
+                          with this course (ungraded, non-operational).
+                        </p>
+                        <ul className="course-tools-list">
+                          {relatedBench.map((protocol) => (
+                            <li key={protocol.id}>
+                              <a
+                                href={`#/bench/${encodeURIComponent(protocol.id)}`}
+                              >
+                                {protocol.title}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      </section>
+                    )}
+                  </>
+                );
+              })()}
               <section className="card">
                 <h2>Syllabus</h2>
                 <MarkdownReader>{course.syllabus_markdown}</MarkdownReader>

@@ -1,0 +1,1713 @@
+{
+  "schema_version": "1.0",
+  "id": "biomedical-engineering-design",
+  "title": "Biomedical Engineering Design",
+  "description": "Quantitative Year-4 biomedical engineering design linking specification Jacobians and V-model traceability, exact-constraint kinematic couplings and actuator sizing, Krogh cylinder oxygen transport, countercurrent hollow-fiber membrane separators, Basquin-Goodman-Miner cyclic fatigue, sterilization polymer compatibility, bioinstrumentation isolation leakage and CMRR, low-noise analog front-ends and ADC budgets, conceptual energy-tissue SAR/Pennes/Arrhenius bounds, Fault Tree and FMEA reliability, statistical tolerance intervals and ANOVA Gage R&R, assembly tolerance stacks, and multi-subsystem verification across synthetic models. Original, unreviewed, and formative-only.",
+  "domain": "Biomedical engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Biomedical Engineering Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV verification-trace virtual lab, 1 optional coupled biomedical instrument verification project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "instrumentation-and-sensors",
+      "materials-science",
+      "transport",
+      "statistics"
+    ],
+    "recommended_course_ids": [
+      "cellular-biomechanics",
+      "engineering-design-experimental-methods"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Circuit instrumentation, analog signal conditioning, and sensor uncertainty analysis",
+      "Materials mechanics, transport conservation balances, and statistical inference"
+    ],
+    "statement": "Recommended sequence: Instrumentation and Sensors; Materials Science for Engineers; Thermodynamics and Transport; Probability and Statistics; Cellular Biomechanics & Mechanobiology (recommended); Engineering Design and Experimental Methods (recommended). These project-planned dependencies do not establish any university's admission or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "biomedical-engineering-design-outcome-1",
+      "description": "Formulate quantitative engineering specifications, sensitivity Jacobians, worst-case versus root-sum-square error budgets, V-model verification traceability, kinematic couplings, and precision actuator sizing.",
+      "bloom": "apply"
+    },
+    {
+      "id": "biomedical-engineering-design-outcome-2",
+      "description": "Analyze Krogh cylinder oxygen transport reaction-diffusion limits and size countercurrent hollow-fiber membrane separators using overall mass-transfer effectiveness and Hagen-Poiseuille hydraulics.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "biomedical-engineering-design-outcome-3",
+      "description": "Evaluate cyclic biomaterial fatigue lifetimes using Basquin-Goodman-Miner models and assess sterilization compatibility across thermal, hydrolytic, and radiation chain-scission bounds.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "biomedical-engineering-design-outcome-4",
+      "description": "Design bioinstrumentation isolation barriers, common-mode rejection bridges, low-noise analog front-end bandwidth/ADC budgets, and conceptual steady-state energy-tissue bioheat and Arrhenius bounds.",
+      "bloom": "apply"
+    },
+    {
+      "id": "biomedical-engineering-design-outcome-5",
+      "description": "Quantify system reliability via Fault Tree minimal cut sets and FMEA allocations, compute normal tolerance intervals, process capability, ANOVA Gage R&R, tolerance stacks, and reconcile synthetic verification traces.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "biomedical-engineering-design-outcome-6",
+      "description": "Synthesize coupled multi-subsystem biomedical instrument constraints, conduct an ungraded conceptual candidate verification review, and distinguish mathematical parameter identifiability from clinical or regulatory claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "biomedical-engineering-design-1-objective-1",
+      "description": "Formulate sensitivity Jacobians and propagate component tolerances into worst-case and root-sum-square (RSS) functional error budgets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-1"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-1-objective-2",
+      "description": "Compute standardized design margin indices Z combining manufacturing process variability and measurement uncertainty.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-1"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-1-objective-3",
+      "description": "Distinguish uncoupled, decoupled, and coupled Axiomatic Design matrices across V-model specification-to-verification links.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-1"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-2-objective-1",
+      "description": "Apply exact-constraint degree-of-freedom counting (C = 6 - DOF) and resolve six-point contact forces on Maxwell three-vee kinematic couplings.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-1"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-2-objective-2",
+      "description": "Calculate Hertzian peak compressive contact stress and elastic normal deflection between spherical couplings and planar grooves.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-1"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-2-objective-3",
+      "description": "Size precision lead-screw actuator torque budgets combining axial preload, pitch efficiency, and rotational inertia acceleration.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-1"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-3-objective-1",
+      "description": "Solve the steady cylindrical Krogh-Erlang diffusion-reaction boundary-value problem for radial oxygen concentration profiles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-2"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-3-objective-2",
+      "description": "Evaluate the dimensionless Damkohler number and capillary-wall diffusive flux required to sustain zero-flux outer tissue boundaries.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-2"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-3-objective-3",
+      "description": "Identify critical hypoxic radius limits and geometric scaling bounds where zero-order uptake assumptions break down.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-2"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-4-objective-1",
+      "description": "Compute countercurrent mass-exchanger NTU, capacity ratio, solute effectiveness, and volumetric clearance from KoA.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-2"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-4-objective-2",
+      "description": "Calculate Hagen-Poiseuille axial pressure drop and wall shear rate across bundles of N parallel hollow fibers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-2"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-4-objective-3",
+      "description": "Contrast countercurrent versus cocurrent asymptotic clearance limits and fiber-radius fourth-power pressure sensitivity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-2"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-5-objective-1",
+      "description": "Apply notch sensitivity factors and the modified Goodman relation to compute alternating-mean fatigue safety factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-3"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-5-objective-2",
+      "description": "Predict finite high-cycle fatigue life Nf by combining equivalent fully reversed stress with Basquin power-law parameters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-3"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-5-objective-3",
+      "description": "Quantify cumulative variable-amplitude fatigue damage fractions using the Palmgren-Miner linear summation rule.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-3"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-6-objective-1",
+      "description": "Compute isothermal and piecewise equivalent thermal lethality F0 from reference temperature and z-value kinetics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-3"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-6-objective-2",
+      "description": "Evaluate Arrhenius Q10 accelerated-aging factors and test durations while enforcing glass-transition temperature margins.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-3"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-6-objective-3",
+      "description": "Quantify radiation-induced polymer chain-scission number-average molecular weight reduction as a function of absorbed dose.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-3"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-7-objective-1",
+      "description": "Compute mains-frequency capacitive barrier leakage currents across isolated floating sensor stages.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-7-objective-2",
+      "description": "Evaluate effective common-mode rejection ratio CMRR_eff combining amplifier CMRR and electrode-impedance mismatch dividers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-7-objective-3",
+      "description": "Quantify driven-right-leg active common-mode attenuation and explain bridge-mismatch saturation limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-8-objective-1",
+      "description": "Integrate voltage, current, and Johnson thermal noise spectral densities over first-order equivalent noise bandwidth Bn = (pi/2) f_-3dB.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-8-objective-2",
+      "description": "Calculate input-referred ADC quantization step, RMS quantization floor, SNR, and effective number of bits (ENOB).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-8-objective-3",
+      "description": "Verify anti-aliasing filter stopband attenuation margins relative to sampling Nyquist and signal bandwidth.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-9-objective-1",
+      "description": "Compute electromagnetic specific absorption rate (SAR) and skin depth from field amplitude, conductivity, frequency, and density.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-9-objective-2",
+      "description": "Evaluate steady-state Pennes bioheat perfusion length scales and conceptual temperature rise dT_ss = rho * SAR / (omega_b rho_b c_b).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-9-objective-3",
+      "description": "Compute dimensionless Arrhenius thermal damage integrals Omega(t) while maintaining strict non-clinical biophysical framing.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-4"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-10-objective-1",
+      "description": "Compute series, active parallel, and k-out-of-n redundant subsystem reliability over defined mission durations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-10-objective-2",
+      "description": "Evaluate Fault Tree top-event failure probabilities from minimal cut sets using exact inclusion-exclusion and rare-event bounds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-10-objective-3",
+      "description": "Allocate quantitative FMEA failure-rate budgets and contrast severity-weighted risk against unweighted RPN products.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-11-objective-1",
+      "description": "Construct normal two-sided statistical tolerance intervals xbar +/- k*s covering a target population fraction at stated confidence.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-11-objective-2",
+      "description": "Compute process capability indices Cp and Cpk relative to bilateral specification limits and process centering.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-11-objective-3",
+      "description": "Decompose ANOVA Gage R&R variance into repeatability, reproducibility, %GRR, and number of distinct categories (ndc).",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-12-objective-1",
+      "description": "Propagate 1D assembly dimensions into nominal clearance, worst-case minimum clearance, and statistical RSS stack limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-12-objective-2",
+      "description": "Calculate minimum zero-failure binomial verification sample sizes n = ceil(ln(1 - C) / ln(R)) for reliability-confidence targets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-12-objective-3",
+      "description": "Contrast benchtop engineering design verification against user-needs validation and identify RSS independence violations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-13-objective-1",
+      "description": "Recompute mains capacitive leakage, bridge-degraded effective CMRR, and Gage R&R %GRR across synthetic records BM01-BM06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-13-objective-2",
+      "description": "Diagnose the BM04 cmrr-bridge-mismatch telemetry error where reported CMRR ignored electrode-impedance divider attenuation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-13-objective-3",
+      "description": "Reconcile steady-state bioheat temperature rise while preserving blank unrecorded BM05 channels and correlated sweep provenance.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-5"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-14-objective-1",
+      "description": "Quantify how isolation capacitance, AFE bandwidth, RF/power SAR, flexure stress, and metrology noise interact in coupled instruments.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-14-objective-2",
+      "description": "Evaluate five-channel engineering feasibility margins across electrical, thermal, structural, and statistical constraints simultaneously.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-14-objective-3",
+      "description": "Identify decoupled versus tightly coupled design levers that resolve single-channel threshold violations without degrading sibling budgets.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-project-guide-objective-1",
+      "description": "Compute coupled isolation leakage, AFE RMS noise, and conceptual bioheat rise across synthetic rehearsal and project candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-project-guide-objective-2",
+      "description": "Evaluate Goodman cyclic fatigue safety factor and Gage R&R %GRR against screening thresholds to isolate passing candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-project-guide-objective-3",
+      "description": "Separate algebraic conceptual candidate screening from regulatory clearance (FDA/EMA), clinical trials, and human patient dosing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-15-objective-1",
+      "description": "Chain fluid-transport sizing, bioinstrumentation isolation/noise, cyclic fatigue, and statistical capability in an end-to-end design audit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-15-objective-2",
+      "description": "Verify asymptotic physical limits including infinite common-mode input impedance, zero leakage capacitance, and infinite perfusion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-15-objective-3",
+      "description": "Bound propagated uncertainty and identify breakdown regimes when chaining lumped biomedical engineering design models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-16-objective-1",
+      "description": "Diagnose parameter degeneracies in single-point leakage, single-mismatch CMRR, lumped Gage R&R, and Krogh transport observations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-16-objective-2",
+      "description": "Design orthogonal frequency, impedance-bridge, multi-operator ANOVA, and geometric perturbations that break degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-16-objective-3",
+      "description": "Separate mathematical model identifiability from clinical validation, regulatory approval, and commercialization claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "biomedical-engineering-design-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Quantitative functional specifications, error budgeting & V-model traceability",
+        "lesson_ids": [
+          "biomedical-engineering-design-1"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Kinematic coupling, exact constraint & precision actuator sizing",
+        "lesson_ids": [
+          "biomedical-engineering-design-2"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Krogh cylinder oxygen transport & tissue diffusion-reaction bounds",
+        "lesson_ids": [
+          "biomedical-engineering-design-3"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Membrane separators, countercurrent dialyzer KoA & hollow-fiber sizing",
+        "lesson_ids": [
+          "biomedical-engineering-design-4"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Biomaterial cyclic fatigue, Basquin-Goodman life & Miner damage",
+        "lesson_ids": [
+          "biomedical-engineering-design-5"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Sterilization physics, polymer thermal-hydrolytic margins & shelf life",
+        "lesson_ids": [
+          "biomedical-engineering-design-6"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Bioinstrumentation isolation barriers, leakage & common-mode rejection",
+        "lesson_ids": [
+          "biomedical-engineering-design-7"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Low-noise analog front-ends, spectral integration & ADC budgets",
+        "lesson_ids": [
+          "biomedical-engineering-design-8"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Energy-tissue coupling: SAR, Pennes bioheat & thermal damage integrals",
+        "lesson_ids": [
+          "biomedical-engineering-design-9"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Reliability architecture, fault tree cut sets & quantitative FMEA budgets",
+        "lesson_ids": [
+          "biomedical-engineering-design-10"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Statistical tolerance intervals, process capability & Gage R&R metrology",
+        "lesson_ids": [
+          "biomedical-engineering-design-11"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Mechanical tolerance stacks, verification sampling & synthetic trace lab",
+        "lesson_ids": [
+          "biomedical-engineering-design-12",
+          "biomedical-engineering-design-13"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-12-practice",
+          "biomedical-engineering-design-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled instrument trade-offs & optional verification audit project guide",
+        "lesson_ids": [
+          "biomedical-engineering-design-14",
+          "biomedical-engineering-design-project-guide"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-14-practice",
+          "biomedical-engineering-design-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative quantitative synthesis & model-identifiability case analysis",
+        "lesson_ids": [
+          "biomedical-engineering-design-15",
+          "biomedical-engineering-design-16"
+        ],
+        "assessment_ids": [
+          "biomedical-engineering-design-15-practice",
+          "biomedical-engineering-design-16-practice",
+          "biomedical-engineering-design-integrative-project",
+          "biomedical-engineering-design-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "biomedical-engineering-design-module-1",
+      "title": "Quantitative Functional Specifications, Error Budgeting & V-Model Traceability",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-75-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-2-75-notes",
+        "biomedical-engineering-design-ref-mit-ocw-2-782j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-1",
+          "title": "Quantitative Functional Specifications, Error Budgeting & V-Model Traceability",
+          "reading": "modules/01-functional-specs-error-budgeting-v-model.md",
+          "worked_example": "For a microfluidic flow target y = 2.00 x1 + 1.50 x2 with tolerances dx1 = 0.040 and dx2 = 0.030, worst-case error is 0.125 while RSS error is sqrt(0.080^2 + 0.045^2) = 0.0918. Against an upper limit USL = 10.50 with mean 10.00, process sigma = 0.12, and measurement sigma = 0.05, combined sigma_eff = 0.130 gives margin Z = 3.846.",
+          "objectives": [
+            "biomedical-engineering-design-1-objective-1",
+            "biomedical-engineering-design-1-objective-2",
+            "biomedical-engineering-design-1-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-1:rss-error-budget",
+            "biomedical-engineering-design-1:design-margin-z",
+            "biomedical-engineering-design-1:v-model-budget-table",
+            "biomedical-engineering-design-1:v-model-select",
+            "biomedical-engineering-design-1:axiomatic-independence",
+            "biomedical-engineering-design-1:rss-vs-worst-case"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-1-card-1",
+            "biomedical-engineering-design-1-card-2",
+            "biomedical-engineering-design-1-card-3",
+            "biomedical-engineering-design-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-2",
+      "title": "Kinematic Coupling, Exact Constraint & Precision Actuator Sizing",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-75-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-2-75-notes",
+        "biomedical-engineering-design-ref-mit-ocw-2-72-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-2",
+          "title": "Kinematic Coupling, Exact Constraint & Precision Actuator Sizing",
+          "reading": "modules/02-kinematic-coupling-exact-constraint-sizing.md",
+          "worked_example": "In a three-ball 45-degree Maxwell kinematic coupling preloaded with 180 N total axial force, each of the six contacts carries Fn = 180 / (3 × sqrt(2)) = 42.43 N. For a steel ball (R = 6.0 mm) on a flat hardened steel groove (E* = 115.4 GPa), Hertzian peak stress is sigma_max = 1791 MPa and normal deflection is delta = 3.24 um.",
+          "objectives": [
+            "biomedical-engineering-design-2-objective-1",
+            "biomedical-engineering-design-2-objective-2",
+            "biomedical-engineering-design-2-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-2:hertz-contact-stress",
+            "biomedical-engineering-design-2:leadscrew-torque-nm",
+            "biomedical-engineering-design-2:kinematic-sizing-table",
+            "biomedical-engineering-design-2:exact-constraint-select",
+            "biomedical-engineering-design-2:maxwell-vs-kelvin-coupling",
+            "biomedical-engineering-design-2:flexure-stiffness-scaling"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-2-card-1",
+            "biomedical-engineering-design-2-card-2",
+            "biomedical-engineering-design-2-card-3",
+            "biomedical-engineering-design-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-3",
+      "title": "Krogh Cylinder Oxygen Transport & Tissue Diffusion-Reaction Bounds",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-10-302-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-3",
+          "title": "Krogh Cylinder Oxygen Transport & Tissue Diffusion-Reaction Bounds",
+          "reading": "modules/03-krogh-cylinder-oxygen-transport.md",
+          "worked_example": "For a synthetic capillary of radius Rc = 4.0 um feeding tissue annulus Rt = 40.0 um with wall concentration C0 = 0.120 mol/m^3, diffusivity D = 2.00×10⁻⁹ m^2/s, and consumption Q0 = 0.080 mol/(m^3·s), the outer-edge concentration drop is 0.08615 mol/m^3, leaving C(Rt) = 0.03385 mol/m^3 and Damkohler number Da = 0.5333.",
+          "objectives": [
+            "biomedical-engineering-design-3-objective-1",
+            "biomedical-engineering-design-3-objective-2",
+            "biomedical-engineering-design-3-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-3:krogh-outer-conc",
+            "biomedical-engineering-design-3:krogh-damkohler",
+            "biomedical-engineering-design-3:krogh-sensitivity-table",
+            "biomedical-engineering-design-3:krogh-assumptions-select",
+            "biomedical-engineering-design-3:krogh-zero-flux-bc",
+            "biomedical-engineering-design-3:krogh-hypoxic-radius"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-3-card-1",
+            "biomedical-engineering-design-3-card-2",
+            "biomedical-engineering-design-3-card-3",
+            "biomedical-engineering-design-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-4",
+      "title": "Membrane Separators, Countercurrent Dialyzer KoA & Hollow-Fiber Sizing",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-10-302-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-4",
+          "title": "Membrane Separators, Countercurrent Dialyzer KoA & Hollow-Fiber Sizing",
+          "reading": "modules/04-membrane-separators-dialyzer-sizing.md",
+          "worked_example": "A synthetic countercurrent hollow-fiber module (KoA = 600 mL/min, Qb = 300 mL/min, Qd = 600 mL/min) yields NTU = 2.00, Cr = 0.500, effectiveness = 0.7852, and solute clearance Cl = 235.6 mL/min. Across 8000 parallel fibers (ri = 100 um, L = 0.25 m, mu = 3.0 mPa·s), blood-side pressure drop is 9.549 kPa.",
+          "objectives": [
+            "biomedical-engineering-design-4-objective-1",
+            "biomedical-engineering-design-4-objective-2",
+            "biomedical-engineering-design-4-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-4:dialyzer-clearance",
+            "biomedical-engineering-design-4:fiber-pressure-drop",
+            "biomedical-engineering-design-4:dialyzer-sizing-table",
+            "biomedical-engineering-design-4:membrane-transport-select",
+            "biomedical-engineering-design-4:poiseuille-radius-fourth",
+            "biomedical-engineering-design-4:ultrafiltration-sieving"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-4-card-1",
+            "biomedical-engineering-design-4-card-2",
+            "biomedical-engineering-design-4-card-3",
+            "biomedical-engineering-design-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-5",
+      "title": "Biomaterial Cyclic Fatigue, Basquin-Goodman Life & Miner Damage Accumulation",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-782j-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-2-72-syllabus",
+        "biomedical-engineering-design-ref-libretexts-mechanics"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-5",
+          "title": "Biomaterial Cyclic Fatigue, Basquin-Goodman Life & Miner Damage Accumulation",
+          "reading": "modules/05-cyclic-fatigue-goodman-miner-damage.md",
+          "worked_example": "A notched Ti-6Al-4V flexure (Kf = 1.40, sigma_e = 320 MPa, sigma_u = 900 MPa) under sigma_a = 110 MPa and sigma_m = 180 MPa achieves modified Goodman safety factor nf = 1 / (1.40×110/320 + 180/900) = 1.468. With Basquin parameters sigma_f' = 1400 MPa and b = -0.095, equivalent stress 192.5 MPa gives Nf = 2.66×10⁸ reversals.",
+          "objectives": [
+            "biomedical-engineering-design-5-objective-1",
+            "biomedical-engineering-design-5-objective-2",
+            "biomedical-engineering-design-5-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-5:goodman-safety-factor",
+            "biomedical-engineering-design-5:basquin-cycles",
+            "biomedical-engineering-design-5:miner-damage-table",
+            "biomedical-engineering-design-5:fatigue-design-select",
+            "biomedical-engineering-design-5:goodman-vs-soderberg",
+            "biomedical-engineering-design-5:mean-stress-compression"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-5-card-1",
+            "biomedical-engineering-design-5-card-2",
+            "biomedical-engineering-design-5-card-3",
+            "biomedical-engineering-design-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-6",
+      "title": "Sterilization Physics, Polymer Thermal-Hydrolytic Margins & Shelf-Life Scaling",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-782j-syllabus",
+        "biomedical-engineering-design-ref-nist-reliability-models"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-6",
+          "title": "Sterilization Physics, Polymer Thermal-Hydrolytic Margins & Shelf-Life Scaling",
+          "reading": "modules/06-sterilization-compatibility-thermal-hydrolytic.md",
+          "worked_example": "Holding a synthetic chamber cycle at 124.1 C for 10.0 min with z = 10.0 C accumulates F0 = 10.0 × 10^(3.0/10.0) = 19.95 min. For accelerated polymer aging at 55 C (ambient 25 C, Q10 = 2.0), AAF = 8.00, reducing a 730-day target interval to 91.25 chamber days while staying below Tg.",
+          "objectives": [
+            "biomedical-engineering-design-6-objective-1",
+            "biomedical-engineering-design-6-objective-2",
+            "biomedical-engineering-design-6-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-6:f0-lethality-min",
+            "biomedical-engineering-design-6:arrhenius-aging-days",
+            "biomedical-engineering-design-6:sterilization-compat-table",
+            "biomedical-engineering-design-6:sterilization-select",
+            "biomedical-engineering-design-6:z-value-d-value",
+            "biomedical-engineering-design-6:gamma-crosslink-vs-scission"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-6-card-1",
+            "biomedical-engineering-design-6-card-2",
+            "biomedical-engineering-design-6-card-3",
+            "biomedical-engineering-design-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-7",
+      "title": "Bioinstrumentation Isolation Barriers, Leakage Budgets & Common-Mode Rejection",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-20-309-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-6-071j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-7",
+          "title": "Bioinstrumentation Isolation Barriers, Leakage Budgets & Common-Mode Rejection",
+          "reading": "modules/07-bioinstrumentation-isolation-leakage-cmrr.md",
+          "worked_example": "An isolated front-end with C_iso = 85.0 pF facing 240 V rms at 60.0 Hz passes capacitive leakage I_leak = 2×pi×60×240×85e-12 = 7.691 uA. With intrinsic op-amp CMRR = 100 dB, electrode mismatch dZe = 5.0 kOhm, and common-mode input impedance Zin,cm = 20 MOhm, effective CMRR drops to 71.70 dB.",
+          "objectives": [
+            "biomedical-engineering-design-7-objective-1",
+            "biomedical-engineering-design-7-objective-2",
+            "biomedical-engineering-design-7-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-7:isolation-leakage-ua",
+            "biomedical-engineering-design-7:effective-cmrr-db",
+            "biomedical-engineering-design-7:isolation-cmrr-table",
+            "biomedical-engineering-design-7:isolation-cmrr-select",
+            "biomedical-engineering-design-7:drl-loop-purpose",
+            "biomedical-engineering-design-7:mains-capacitive-coupling"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-7-card-1",
+            "biomedical-engineering-design-7-card-2",
+            "biomedical-engineering-design-7-card-3",
+            "biomedical-engineering-design-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-8",
+      "title": "Low-Noise Analog Front-Ends, Noise Spectral Integration & ADC Quantization Budgets",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-20-309-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-6-071j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-8",
+          "title": "Low-Noise Analog Front-Ends, Noise Spectral Integration & ADC Quantization Budgets",
+          "reading": "modules/08-low-noise-afe-spectral-adc-budgets.md",
+          "worked_example": "An instrumentation amplifier with en = 12.0 nV/rtHz, in = 0.20 pA/rtHz, source resistance Rs = 25.0 kOhm at 300 K, and 1st-order cutoff f_-3dB = 200 Hz (Bn = 314.16 Hz) exhibits total white spectral density 23.62 nV/rtHz and input-referred RMS noise vn,rms = 0.4186 uV.",
+          "objectives": [
+            "biomedical-engineering-design-8-objective-1",
+            "biomedical-engineering-design-8-objective-2",
+            "biomedical-engineering-design-8-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-8:afe-rms-noise-uv",
+            "biomedical-engineering-design-8:adc-enob",
+            "biomedical-engineering-design-8:afe-adc-table",
+            "biomedical-engineering-design-8:afe-noise-select",
+            "biomedical-engineering-design-8:flicker-1f-corner",
+            "biomedical-engineering-design-8:antialias-nyquist-margin"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-8-card-1",
+            "biomedical-engineering-design-8-card-2",
+            "biomedical-engineering-design-8-card-3",
+            "biomedical-engineering-design-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-9",
+      "title": "Energy-Tissue Coupling: SAR, Pennes Bioheat Steady-State & Thermal Damage Integrals",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-10-302-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-9",
+          "title": "Energy-Tissue Coupling: SAR, Pennes Bioheat Steady-State & Thermal Damage Integrals",
+          "reading": "modules/09-energy-tissue-sar-bioheat-integrals.md",
+          "worked_example": "A conceptual tissue phantom (sigma = 0.80 S/m, rho = 1050 kg/m^3, k = 0.50 W/(m·K), perfusion product Wb = 3600 W/(m^3·K)) exposed to E0 = 100 V/m at 100 MHz experiences SAR = 3.810 W/kg, skin depth delta = 56.27 mm, perfusion length lambda_b = 11.79 mm, and steady-state rise dT_ss = 1.111 K.",
+          "objectives": [
+            "biomedical-engineering-design-9-objective-1",
+            "biomedical-engineering-design-9-objective-2",
+            "biomedical-engineering-design-9-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-9:sar-w-kg",
+            "biomedical-engineering-design-9:pennes-dt-ss",
+            "biomedical-engineering-design-9:bioheat-arrhenius-table",
+            "biomedical-engineering-design-9:bioheat-select",
+            "biomedical-engineering-design-9:skin-depth-freq",
+            "biomedical-engineering-design-9:perfusion-sink-term"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-9-card-1",
+            "biomedical-engineering-design-9-card-2",
+            "biomedical-engineering-design-9-card-3",
+            "biomedical-engineering-design-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-10",
+      "title": "Reliability Architecture, Fault Tree Cut Sets & Quantitative FMEA Budgets",
+      "source_ids": [
+        "biomedical-engineering-design-ref-nist-reliability-models"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-10",
+          "title": "Reliability Architecture, Fault Tree Cut Sets & Quantitative FMEA Budgets",
+          "reading": "modules/10-reliability-fta-fmea-budgets.md",
+          "worked_example": "A sensor node combining a series power rail (R1 = 0.990) with a two-unit active parallel transducer pair (R2 = 0.950 each) achieves R_sys = 0.990 × (1 - 0.050^2) = 0.987525. Separately, a Fault Tree with independent minimal cut sets {A, B} (PA = 0.020, PB = 0.030) and {C} (PC = 0.0040) gives P_top = 0.0006 + 0.0040 - 2.4×10⁻⁶ = 0.0045976.",
+          "objectives": [
+            "biomedical-engineering-design-10-objective-1",
+            "biomedical-engineering-design-10-objective-2",
+            "biomedical-engineering-design-10-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-10:series-parallel-rel",
+            "biomedical-engineering-design-10:fta-cutset-prob",
+            "biomedical-engineering-design-10:fmea-budget-table",
+            "biomedical-engineering-design-10:fta-fmea-select",
+            "biomedical-engineering-design-10:k-out-of-n-voting",
+            "biomedical-engineering-design-10:exponential-memoryless"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-10-card-1",
+            "biomedical-engineering-design-10-card-2",
+            "biomedical-engineering-design-10-card-3",
+            "biomedical-engineering-design-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-11",
+      "title": "Statistical Tolerance Intervals, Process Capability & Gage R&R Metrology",
+      "source_ids": [
+        "biomedical-engineering-design-ref-nist-gage-variability",
+        "biomedical-engineering-design-ref-nist-tolerance-intervals"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-11",
+          "title": "Statistical Tolerance Intervals, Process Capability & Gage R&R Metrology",
+          "reading": "modules/11-statistical-tolerance-intervals-gage-rr.md",
+          "worked_example": "For a CNC microfluidic channel with mu = 200.4 um, sigma = 1.20 um, LSL = 195.0 um, and USL = 205.0 um, Cp = 1.389 while off-center Cpk = (205.0 - 200.4)/(3×1.20) = 1.278. A metrology study with sigma_part = 1.15 um, sigma_repeat = 0.060 um, and sigma_reprod = 0.080 um yields sigma_GRR = 0.100 um, %GRR = 8.663%, and ndc = 16.",
+          "objectives": [
+            "biomedical-engineering-design-11-objective-1",
+            "biomedical-engineering-design-11-objective-2",
+            "biomedical-engineering-design-11-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-11:cpk-index",
+            "biomedical-engineering-design-11:gage-rr-pct",
+            "biomedical-engineering-design-11:tolerance-gage-table",
+            "biomedical-engineering-design-11:metrology-select",
+            "biomedical-engineering-design-11:ndc-threshold",
+            "biomedical-engineering-design-11:cp-vs-cpk"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-11-card-1",
+            "biomedical-engineering-design-11-card-2",
+            "biomedical-engineering-design-11-card-3",
+            "biomedical-engineering-design-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-12",
+      "title": "Mechanical Tolerance Stacks, Clearance Margins & Design-Verification Sample Sizing",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-75-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-2-75-notes",
+        "biomedical-engineering-design-ref-mit-ocw-2-72-syllabus",
+        "biomedical-engineering-design-ref-nist-tolerance-intervals"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-12",
+          "title": "Mechanical Tolerance Stacks, Clearance Margins & Design-Verification Sample Sizing",
+          "reading": "modules/12-tolerance-stacks-verification-sampling.md",
+          "worked_example": "In a cartridge loop gap = L_housing (25.00 +/- 0.060 mm) - L_seal (4.50 +/- 0.030 mm) - L_insert (20.10 +/- 0.040 mm), nominal clearance is 0.400 mm, worst-case minimum is 0.270 mm, and RSS 3-sigma minimum is 0.400 - sqrt(0.060^2 + 0.030^2 + 0.040^2) = 0.3219 mm. Proving R = 0.95 at 95% confidence with zero failures requires n = 59 units.",
+          "objectives": [
+            "biomedical-engineering-design-12-objective-1",
+            "biomedical-engineering-design-12-objective-2",
+            "biomedical-engineering-design-12-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-12:rss-stack-sigma",
+            "biomedical-engineering-design-12:zero-failure-sample-n",
+            "biomedical-engineering-design-12:stack-sampling-table",
+            "biomedical-engineering-design-12:stack-sampling-select",
+            "biomedical-engineering-design-12:rss-independence-assumption",
+            "biomedical-engineering-design-12:verification-vs-validation"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-12-card-1",
+            "biomedical-engineering-design-12-card-2",
+            "biomedical-engineering-design-12-card-3",
+            "biomedical-engineering-design-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-13",
+      "title": "Virtual Lab: Synthetic Verification-Trace, Gage R&R & Isolation-Thermal Reconciliation",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-20-309-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-6-071j-syllabus",
+        "biomedical-engineering-design-ref-nist-gage-variability"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-13",
+          "title": "Virtual Lab: Synthetic Verification-Trace, Gage R&R & Isolation-Thermal Reconciliation",
+          "reading": "labs/verification-trace-lab.md",
+          "worked_example": "For record BM01 in labs/verification-trace-records.csv (120 V, 60 Hz, C_iso = 80.0 pF, dZe = 2.0 kOhm, Zin,cm = 20.0 MOhm), capacitive leakage is 3.6191 uA, effective CMRR drops from 100 dB to 79.1721 dB, %GRR is 5.7050%, and conceptual bioheat rise is 0.7500 K.",
+          "objectives": [
+            "biomedical-engineering-design-13-objective-1",
+            "biomedical-engineering-design-13-objective-2",
+            "biomedical-engineering-design-13-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-13:bm02-cmrr-eff",
+            "biomedical-engineering-design-13:bm03-grr-pct",
+            "biomedical-engineering-design-13:lab-reconciliation",
+            "biomedical-engineering-design-13:lab-provenance-select",
+            "biomedical-engineering-design-13:bm05-missing-rule",
+            "biomedical-engineering-design-13:correlated-sweep-limit"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-13-card-1",
+            "biomedical-engineering-design-13-card-2",
+            "biomedical-engineering-design-13-card-3",
+            "biomedical-engineering-design-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-14",
+      "title": "Coupled Multi-Subsystem Biomedical Instrument Design Trade-Offs",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-75-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-2-782j-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-2-72-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-14",
+          "title": "Coupled Multi-Subsystem Biomedical Instrument Design Trade-Offs",
+          "reading": "modules/13-coupled-biomedical-instrument-tradeoffs.md",
+          "worked_example": "A synthetic portable biopotential telemetry unit with C_iso = 72.0 pF (240 V, 60 Hz) passes 6.514 uA leakage; with en = 12.0 nV/rtHz, Rs = 18.0 kOhm, and f_-3dB = 260 Hz, noise is 0.4311 uV_rms; SAR = 3.20 W/kg gives dT_ss = 0.9333 K; and Goodman flexure parameters give nf = 1.786.",
+          "objectives": [
+            "biomedical-engineering-design-14-objective-1",
+            "biomedical-engineering-design-14-objective-2",
+            "biomedical-engineering-design-14-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-14:coupled-ileak-ua",
+            "biomedical-engineering-design-14:coupled-goodman-nf",
+            "biomedical-engineering-design-14:coupled-tradeoffs-table",
+            "biomedical-engineering-design-14:coupled-tradeoffs-select",
+            "biomedical-engineering-design-14:bandwidth-noise-scaling",
+            "biomedical-engineering-design-14:isolation-thermal-decouple"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-14-card-1",
+            "biomedical-engineering-design-14-card-2",
+            "biomedical-engineering-design-14-card-3",
+            "biomedical-engineering-design-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-15",
+      "title": "Coupled Biomedical Instrument Verification Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-75-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-2-782j-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-2-72-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-project-guide",
+          "title": "Coupled Biomedical Instrument Verification Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/biomedical-instrument-review-project-guide.md",
+          "worked_example": "For separate worked candidate X_BIO (C_iso = 60.0 pF, en = 11.0 nV/rtHz, Rs = 16.0 kOhm, BW = 220 Hz, SAR = 3.00 W/kg), leakage is 5.429 uA (<= 10.0), AFE noise is 0.3653 uV_rms (<= 1.00), bioheat rise is 0.8750 K (<= 1.50), Goodman nf is 1.955 (>= 1.50), and %GRR is 6.525% (<= 10.0%), clearing all five thresholds.",
+          "objectives": [
+            "biomedical-engineering-design-project-guide-objective-1",
+            "biomedical-engineering-design-project-guide-objective-2",
+            "biomedical-engineering-design-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-project-guide:rehearsal-r1-ileak",
+            "biomedical-engineering-design-project-guide:rehearsal-r1-nf",
+            "biomedical-engineering-design-project-guide:rehearsal-full-reconcile",
+            "biomedical-engineering-design-project-guide:rehearsal-assumptions",
+            "biomedical-engineering-design-project-guide:rehearsal-r2-dt",
+            "biomedical-engineering-design-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-project-guide-card-1",
+            "biomedical-engineering-design-project-guide-card-2",
+            "biomedical-engineering-design-project-guide-card-3",
+            "biomedical-engineering-design-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Conservation & Design Margin Chains",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-75-notes",
+        "biomedical-engineering-design-ref-mit-ocw-20-309-syllabus",
+        "biomedical-engineering-design-ref-mit-ocw-10-302-syllabus",
+        "biomedical-engineering-design-ref-nist-tolerance-intervals"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Conservation & Design Margin Chains",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "In an end-to-end synthesis audit, a balanced countercurrent membrane separator (KoA = 500 mL/min, Qb = Qd = 250 mL/min) achieves NT = 2.00 and clearance 166.7 mL/min; an AFE with CMRR_amp = 100 dB, dZe = 4.0 kOhm, Zin,cm = 25 MOhm yields 75.39 dB; and Goodman/Cpk margins confirm coupled feasibility.",
+          "objectives": [
+            "biomedical-engineering-design-15-objective-1",
+            "biomedical-engineering-design-15-objective-2",
+            "biomedical-engineering-design-15-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-15:synth-dialyzer-cl",
+            "biomedical-engineering-design-15:synth-cmrr-eff",
+            "biomedical-engineering-design-15:synth-audit-table",
+            "biomedical-engineering-design-15:synth-limits-select",
+            "biomedical-engineering-design-15:dimensional-audit",
+            "biomedical-engineering-design-15:coupled-uncertainty-prop"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-15-card-1",
+            "biomedical-engineering-design-15-card-2",
+            "biomedical-engineering-design-15-card-3",
+            "biomedical-engineering-design-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "biomedical-engineering-design-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Biomedical Design Models",
+      "source_ids": [
+        "biomedical-engineering-design-ref-mit-ocw-2-75-notes",
+        "biomedical-engineering-design-ref-mit-ocw-20-309-syllabus",
+        "biomedical-engineering-design-ref-nist-gage-variability"
+      ],
+      "lessons": [
+        {
+          "id": "biomedical-engineering-design-16",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Biomedical Design Models",
+          "reading": "modules/15-model-identifiability-case-analysis.md",
+          "worked_example": "Two front-end models (M1: CMRR_amp = 95 dB, Zin,cm = 20 MOhm; M2: CMRR_amp = 110 dB, Zin,cm = 12.14 MOhm) both yield 79.17 dB at dZe = 2.0 kOhm, yet separate by 4.18 dB (65.87 dB vs. 61.69 dB) when dZe increases to 10.0 kOhm, resolving internal op-amp rejection from input impedance.",
+          "objectives": [
+            "biomedical-engineering-design-16-objective-1",
+            "biomedical-engineering-design-16-objective-2",
+            "biomedical-engineering-design-16-objective-3"
+          ],
+          "question_ids": [
+            "biomedical-engineering-design-16:discrim-c1-cmrr",
+            "biomedical-engineering-design-16:discrim-delta-db",
+            "biomedical-engineering-design-16:model-identifiability-table",
+            "biomedical-engineering-design-16:identifiability-select",
+            "biomedical-engineering-design-16:grr-repeat-vs-reprod",
+            "biomedical-engineering-design-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "biomedical-engineering-design-16-card-1",
+            "biomedical-engineering-design-16-card-2",
+            "biomedical-engineering-design-16-card-3",
+            "biomedical-engineering-design-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "biomedical-engineering-design-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Quantitative Functional Specifications, Error Budgeting & V-Model Traceability practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-1-objective-1",
+        "biomedical-engineering-design-1-objective-2",
+        "biomedical-engineering-design-1-objective-3",
+        "biomedical-engineering-design-outcome-1"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-1:rss-error-budget",
+        "biomedical-engineering-design-1:design-margin-z",
+        "biomedical-engineering-design-1:v-model-budget-table",
+        "biomedical-engineering-design-1:v-model-select",
+        "biomedical-engineering-design-1:axiomatic-independence",
+        "biomedical-engineering-design-1:rss-vs-worst-case"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biomedical-engineering-design-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Kinematic Coupling, Exact Constraint & Precision Actuator Sizing practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "biomedical-engineering-design-2-objective-1",
+        "biomedical-engineering-design-2-objective-2",
+        "biomedical-engineering-design-2-objective-3",
+        "biomedical-engineering-design-outcome-1"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-2:hertz-contact-stress",
+        "biomedical-engineering-design-2:leadscrew-torque-nm",
+        "biomedical-engineering-design-2:kinematic-sizing-table",
+        "biomedical-engineering-design-2:exact-constraint-select",
+        "biomedical-engineering-design-2:maxwell-vs-kelvin-coupling",
+        "biomedical-engineering-design-2:flexure-stiffness-scaling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biomedical-engineering-design-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Krogh Cylinder Oxygen Transport & Tissue Diffusion-Reaction Bounds practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "biomedical-engineering-design-3-objective-1",
+        "biomedical-engineering-design-3-objective-2",
+        "biomedical-engineering-design-3-objective-3",
+        "biomedical-engineering-design-outcome-2"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-3:krogh-outer-conc",
+        "biomedical-engineering-design-3:krogh-damkohler",
+        "biomedical-engineering-design-3:krogh-sensitivity-table",
+        "biomedical-engineering-design-3:krogh-assumptions-select",
+        "biomedical-engineering-design-3:krogh-zero-flux-bc",
+        "biomedical-engineering-design-3:krogh-hypoxic-radius"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biomedical-engineering-design-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Membrane Separators, Countercurrent Dialyzer KoA & Hollow-Fiber Sizing practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "biomedical-engineering-design-4-objective-1",
+        "biomedical-engineering-design-4-objective-2",
+        "biomedical-engineering-design-4-objective-3",
+        "biomedical-engineering-design-outcome-2"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-4:dialyzer-clearance",
+        "biomedical-engineering-design-4:fiber-pressure-drop",
+        "biomedical-engineering-design-4:dialyzer-sizing-table",
+        "biomedical-engineering-design-4:membrane-transport-select",
+        "biomedical-engineering-design-4:poiseuille-radius-fourth",
+        "biomedical-engineering-design-4:ultrafiltration-sieving"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Biomaterial Cyclic Fatigue, Basquin-Goodman Life & Miner Damage Accumulation practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "biomedical-engineering-design-5-objective-1",
+        "biomedical-engineering-design-5-objective-2",
+        "biomedical-engineering-design-5-objective-3",
+        "biomedical-engineering-design-outcome-3"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-5:goodman-safety-factor",
+        "biomedical-engineering-design-5:basquin-cycles",
+        "biomedical-engineering-design-5:miner-damage-table",
+        "biomedical-engineering-design-5:fatigue-design-select",
+        "biomedical-engineering-design-5:goodman-vs-soderberg",
+        "biomedical-engineering-design-5:mean-stress-compression"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sterilization Physics, Polymer Thermal-Hydrolytic Margins & Shelf-Life Scaling practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "biomedical-engineering-design-6-objective-1",
+        "biomedical-engineering-design-6-objective-2",
+        "biomedical-engineering-design-6-objective-3",
+        "biomedical-engineering-design-outcome-3"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-6:f0-lethality-min",
+        "biomedical-engineering-design-6:arrhenius-aging-days",
+        "biomedical-engineering-design-6:sterilization-compat-table",
+        "biomedical-engineering-design-6:sterilization-select",
+        "biomedical-engineering-design-6:z-value-d-value",
+        "biomedical-engineering-design-6:gamma-crosslink-vs-scission"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bioinstrumentation Isolation Barriers, Leakage Budgets & Common-Mode Rejection practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "biomedical-engineering-design-7-objective-1",
+        "biomedical-engineering-design-7-objective-2",
+        "biomedical-engineering-design-7-objective-3",
+        "biomedical-engineering-design-outcome-4"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-7:isolation-leakage-ua",
+        "biomedical-engineering-design-7:effective-cmrr-db",
+        "biomedical-engineering-design-7:isolation-cmrr-table",
+        "biomedical-engineering-design-7:isolation-cmrr-select",
+        "biomedical-engineering-design-7:drl-loop-purpose",
+        "biomedical-engineering-design-7:mains-capacitive-coupling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "biomedical-engineering-design-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Low-Noise Analog Front-Ends, Noise Spectral Integration & ADC Quantization Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "biomedical-engineering-design-8-objective-1",
+        "biomedical-engineering-design-8-objective-2",
+        "biomedical-engineering-design-8-objective-3",
+        "biomedical-engineering-design-outcome-4"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-8:afe-rms-noise-uv",
+        "biomedical-engineering-design-8:adc-enob",
+        "biomedical-engineering-design-8:afe-adc-table",
+        "biomedical-engineering-design-8:afe-noise-select",
+        "biomedical-engineering-design-8:flicker-1f-corner",
+        "biomedical-engineering-design-8:antialias-nyquist-margin"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Energy-Tissue Coupling: SAR, Pennes Bioheat Steady-State & Thermal Damage Integrals practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "biomedical-engineering-design-9-objective-1",
+        "biomedical-engineering-design-9-objective-2",
+        "biomedical-engineering-design-9-objective-3",
+        "biomedical-engineering-design-outcome-4"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-9:sar-w-kg",
+        "biomedical-engineering-design-9:pennes-dt-ss",
+        "biomedical-engineering-design-9:bioheat-arrhenius-table",
+        "biomedical-engineering-design-9:bioheat-select",
+        "biomedical-engineering-design-9:skin-depth-freq",
+        "biomedical-engineering-design-9:perfusion-sink-term"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reliability Architecture, Fault Tree Cut Sets & Quantitative FMEA Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "biomedical-engineering-design-10-objective-1",
+        "biomedical-engineering-design-10-objective-2",
+        "biomedical-engineering-design-10-objective-3",
+        "biomedical-engineering-design-outcome-5"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-10:series-parallel-rel",
+        "biomedical-engineering-design-10:fta-cutset-prob",
+        "biomedical-engineering-design-10:fmea-budget-table",
+        "biomedical-engineering-design-10:fta-fmea-select",
+        "biomedical-engineering-design-10:k-out-of-n-voting",
+        "biomedical-engineering-design-10:exponential-memoryless"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Statistical Tolerance Intervals, Process Capability & Gage R&R Metrology practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "biomedical-engineering-design-11-objective-1",
+        "biomedical-engineering-design-11-objective-2",
+        "biomedical-engineering-design-11-objective-3",
+        "biomedical-engineering-design-outcome-5"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-11:cpk-index",
+        "biomedical-engineering-design-11:gage-rr-pct",
+        "biomedical-engineering-design-11:tolerance-gage-table",
+        "biomedical-engineering-design-11:metrology-select",
+        "biomedical-engineering-design-11:ndc-threshold",
+        "biomedical-engineering-design-11:cp-vs-cpk"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Mechanical Tolerance Stacks, Clearance Margins & Design-Verification Sample Sizing practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "biomedical-engineering-design-12-objective-1",
+        "biomedical-engineering-design-12-objective-2",
+        "biomedical-engineering-design-12-objective-3",
+        "biomedical-engineering-design-outcome-5"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-12:rss-stack-sigma",
+        "biomedical-engineering-design-12:zero-failure-sample-n",
+        "biomedical-engineering-design-12:stack-sampling-table",
+        "biomedical-engineering-design-12:stack-sampling-select",
+        "biomedical-engineering-design-12:rss-independence-assumption",
+        "biomedical-engineering-design-12:verification-vs-validation"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic verification-trace, Gage R&R, and isolation-thermal reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "biomedical-engineering-design-13-objective-1",
+        "biomedical-engineering-design-13-objective-2",
+        "biomedical-engineering-design-13-objective-3",
+        "biomedical-engineering-design-outcome-5"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-13:bm02-cmrr-eff",
+        "biomedical-engineering-design-13:bm03-grr-pct",
+        "biomedical-engineering-design-13:lab-reconciliation",
+        "biomedical-engineering-design-13:lab-provenance-select",
+        "biomedical-engineering-design-13:bm05-missing-rule",
+        "biomedical-engineering-design-13:correlated-sweep-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Multi-Subsystem Biomedical Instrument Design Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "biomedical-engineering-design-14-objective-1",
+        "biomedical-engineering-design-14-objective-2",
+        "biomedical-engineering-design-14-objective-3",
+        "biomedical-engineering-design-outcome-6"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-14:coupled-ileak-ua",
+        "biomedical-engineering-design-14:coupled-goodman-nf",
+        "biomedical-engineering-design-14:coupled-tradeoffs-table",
+        "biomedical-engineering-design-14:coupled-tradeoffs-select",
+        "biomedical-engineering-design-14:bandwidth-noise-scaling",
+        "biomedical-engineering-design-14:isolation-thermal-decouple"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Coupled biomedical instrument verification rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "biomedical-engineering-design-project-guide-objective-1",
+        "biomedical-engineering-design-project-guide-objective-2",
+        "biomedical-engineering-design-project-guide-objective-3",
+        "biomedical-engineering-design-outcome-6"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-project-guide:rehearsal-r1-ileak",
+        "biomedical-engineering-design-project-guide:rehearsal-r1-nf",
+        "biomedical-engineering-design-project-guide:rehearsal-full-reconcile",
+        "biomedical-engineering-design-project-guide:rehearsal-assumptions",
+        "biomedical-engineering-design-project-guide:rehearsal-r2-dt",
+        "biomedical-engineering-design-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "biomedical-engineering-design-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Conservation & Design Margin Chains practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "biomedical-engineering-design-15-objective-1",
+        "biomedical-engineering-design-15-objective-2",
+        "biomedical-engineering-design-15-objective-3",
+        "biomedical-engineering-design-outcome-6"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-15:synth-dialyzer-cl",
+        "biomedical-engineering-design-15:synth-cmrr-eff",
+        "biomedical-engineering-design-15:synth-audit-table",
+        "biomedical-engineering-design-15:synth-limits-select",
+        "biomedical-engineering-design-15:dimensional-audit",
+        "biomedical-engineering-design-15:coupled-uncertainty-prop"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Biomedical Design Models practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "biomedical-engineering-design-16-objective-1",
+        "biomedical-engineering-design-16-objective-2",
+        "biomedical-engineering-design-16-objective-3",
+        "biomedical-engineering-design-outcome-6"
+      ],
+      "question_ids": [
+        "biomedical-engineering-design-16:discrim-c1-cmrr",
+        "biomedical-engineering-design-16:discrim-delta-db",
+        "biomedical-engineering-design-16:model-identifiability-table",
+        "biomedical-engineering-design-16:identifiability-select",
+        "biomedical-engineering-design-16:grr-repeat-vs-reprod",
+        "biomedical-engineering-design-16:scope-exclusion-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "biomedical-engineering-design-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Coupled biomedical instrument verification milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "biomedical-engineering-design-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Biomedical engineering design model-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/verification-trace-records.csv",
+    "assignments/biomedical-instrument-rehearsal.csv",
+    "assessment-specs/biomedical-instrument-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Biomedical Engineering Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV verification-trace virtual lab, optional coupled instrument verification project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All geometries, transport coefficients, fatigue parameters, isolation specs, SAR levels, and verification traces are synthetic teaching models rather than experimental bench measurements.",
+    "Clinical translation, clinical trial execution, FDA 510(k)/PMA/De Novo or EMA regulatory approval pathways, medical device commercialization/distribution, and human patient dosing or therapeutic delivery protocols are explicitly out of scope.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Clinical translation, clinical trial protocols, and human patient safety or efficacy studies.",
+    "FDA 510(k), PMA, De Novo, IDE, and EMA regulatory approval submissions, quality-system audits, and IEC certification testing.",
+    "Commercial medical device manufacturing release, marketing, and clinical distribution.",
+    "Human or patient dosing calculations and therapeutic delivery procedures.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

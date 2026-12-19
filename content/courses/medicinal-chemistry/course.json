@@ -1,0 +1,1713 @@
+{
+  "schema_version": "1.0",
+  "id": "medicinal-chemistry",
+  "title": "Medicinal Chemistry",
+  "description": "Quantitative first-principles medicinal chemistry linking noncovalent target-ligand binding thermodynamics (K_d, Delta G^o, enthalpy-entropy compensation), ligand efficiency (LE, LLE, BEI), Cheng-Prusoff K_i, tight-binding Morrison kinetics and target residence time, acid-base ionization (pK_a, log D_7.4, TPSA, solubility), stereochemical eudismic recognition and atropisomerism, bioisosterism and Hammett sigma-rho LFER, Hansch/Free-Wilson QSAR and SALI activity cliffs, covalent k_inact/K_I inhibition, sequential prodrug linker kinetics, Phase I/II microsomal CL_int,u and well-stirred extraction, PAINS/reactive-metabolite/hERG selectivity, PAMPA/efflux permeability, synthetic SAR-ADME trace reconciliation, and multi-parameter optimization (MPO) across nonclinical models. Original, unreviewed, and formative-only.",
+  "domain": "Chemistry",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.1.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-14 (0.1.0): Initial AI-assisted original Medicinal Chemistry course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV SAR-ADME virtual lab, 1 optional ligand MPO audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "organic-chemistry",
+      "biochemistry"
+    ],
+    "recommended_course_ids": [
+      "analytical-chemistry"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Organic reaction mechanisms, functional groups, stereochemistry, and resonance",
+      "Protein structure, enzyme catalysis, Michaelis-Menten kinetics, and reversible inhibition"
+    ],
+    "statement": "Recommended sequence: Organic Chemistry I; Biochemistry I: Proteins, Enzymes & Metabolism; Analytical Chemistry (recommended). These project-planned dependencies do not establish any university admission, licensing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "medicinal-chemistry-outcome-1",
+      "description": "Quantify noncovalent target-ligand binding thermodynamics (K_d, Delta G^o_bind, enthalpy-entropy compensation), ligand efficiency metrics (LE, LLE, BEI), and biochemical assay conversions (Cheng-Prusoff K_i, tight-binding Morrison K_i^app, and target residence time tau = 1/k_off).",
+      "bloom": "analyze"
+    },
+    {
+      "id": "medicinal-chemistry-outcome-2",
+      "description": "Analyze molecular ionization (pK_a), pH-dependent lipophilicity (log D_7.4), topological polar surface area (TPSA), conformational preorganization, and bioisosteric or Hammett electronic perturbations in structure-activity relationships.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "medicinal-chemistry-outcome-3",
+      "description": "Formulate quantitative structure-activity relationships (Hansch/Free-Wilson LFER, matched molecular pairs, activity cliffs) and kinetic models for covalent k_inact/K_I inhibitors and chemical or enzymatic prodrug activation.",
+      "bloom": "apply"
+    },
+    {
+      "id": "medicinal-chemistry-outcome-4",
+      "description": "Evaluate in vitro ADME properties including CYP450/UGT Phase I-II intrinsic clearance, well-stirred hepatic extraction, soft-spot blocking, structural alerts (PAINS, reactive metabolites, hERG), and passive PAMPA versus P-gp efflux permeability.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "medicinal-chemistry-outcome-5",
+      "description": "Reconcile synthetic SAR, enzyme inhibition, microsomal stability, and PAMPA permeability trace datasets while flagging kinetic mismatches, blank unrecorded channels, and correlated analog-series dependencies.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "medicinal-chemistry-outcome-6",
+      "description": "Synthesize multi-parameter optimization (MPO) trade-offs across potency, lipophilic ligand efficiency, metabolic stability, permeability, and off-target selectivity while separating nonclinical chemical lead-audit criteria from clinical, regulatory, or dosing claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "medicinal-chemistry-1-objective-1",
+      "description": "Compute standard binding free energy Delta G^o_bind and fractional target occupancy from K_d at stated temperature.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-1-objective-2",
+      "description": "Decompose Delta G^o_bind into enthalpic (Delta H^o) and entropic (T*Delta S^o) terms using ITC balances.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-1-objective-3",
+      "description": "Explain enthalpy-entropy compensation, hydration-shell desolvation, and van 't Hoff Delta C_p^o curvature.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-2-objective-1",
+      "description": "Calculate heavy-atom Ligand Efficiency (LE) and Binding Efficiency Index (BEI) from affinity and molecular size.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-2-objective-2",
+      "description": "Evaluate Lipophilic Ligand Efficiency (LLE) and LELP to separate specific recognition from hydrophobic partitioning.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-2-objective-3",
+      "description": "Interpret Lipinski Rule of 5 and Veber rotatable-bond/TPSA bounds as empirical heuristics with explicit macrocycle exceptions.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-3-objective-1",
+      "description": "Convert apparent IC50 values into intrinsic inhibition constants K_i or K_i' across competitive, uncompetitive, and noncompetitive mechanisms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-3-objective-2",
+      "description": "Apply the Morrison tight-binding quadratic equation when K_i^app approaches or drops below total enzyme concentration [E]_T.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-3-objective-3",
+      "description": "Relate k_on, k_off, K_d, complex half-life t_{1/2,off}, and target residence time tau = 1/k_off in open systems.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-1"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-4-objective-1",
+      "description": "Compute Henderson-Hasselbalch ionized fractions and monoprotic log D_pH values from neutral log P and pK_a.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-4-objective-2",
+      "description": "Analyze 2D Topological Polar Surface Area (TPSA) fragment contributions and zwitterionic isoelectric log D behavior.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-4-objective-3",
+      "description": "Evaluate intrinsic Yalkowsky GSE solubility versus pH-dependent solubility curves up to counterion K_sp ceilings.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-5-objective-1",
+      "description": "Quantify chiral pocket discrimination using Eudismic Ratio (ER), Eudismic Index (EI), and Delta Delta G^o_enant under Easson-Stedman and Pfeiffer models.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-5-objective-2",
+      "description": "Calculate axial-chirality racemization rate constants k_rac and half-lives t_{1/2,rac} = ln(2)/(2*k_rac) from Eyring barriers Delta G^ddagger.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-5-objective-3",
+      "description": "Evaluate bioactive conformer populations f_bio and entropic preorganization gains from macrocyclization versus ring strain.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-6-objective-1",
+      "description": "Select classical and nonclassical bioisosteres (tetrazoles, acylsulfonamides, oxetanes, bicyclo[1.1.1]pentane) to preserve geometry while tuning polarity and F_sp3.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-6-objective-2",
+      "description": "Predict substituent-driven pK_a and equilibrium shifts via Hammett sigma-rho linear free-energy relationships and diagnose ortho breakdown.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-6-objective-3",
+      "description": "Quantify beta-fluorine amine pK_a attenuation and compare orthogonal C-F...C=O dipolar contacts against H-bond acceptor weakness.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-2"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-7-objective-1",
+      "description": "Determine optimal lipophilicity log P_0 from parabolic Hansch QSAR equations and audit descriptor collinearity and degrees of freedom.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-7-objective-2",
+      "description": "Decompose substituent SAR via Free-Wilson indicator weights and diagnose non-additive subsite coupling or steric clashes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-7-objective-3",
+      "description": "Quantify Matched Molecular Pair (MMP) activity cliffs using SALI = |Delta pK_i|/(1 - T_c) and explain structural mechanisms.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-8-objective-1",
+      "description": "Calculate pseudo-first-order inactivation rates k_obs, half-lives t_{1/2,inact}, and second-order efficiency k_inact/K_I from two-step binding parameters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-8-objective-2",
+      "description": "Explain why time-dependent IC50(t) depends on pre-incubation duration and how substrate competition shifts apparent K_I.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-8-objective-3",
+      "description": "Evaluate covalent thiol selectivity S_cov = (k_inact/K_I)/k_GSH and compare irreversible Michael acceptors with reversible-covalent warheads.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-9-objective-1",
+      "description": "Integrate consecutive first-order prodrug release kinetics P -> I -> A to compute active species [A](t) and peak intermediate time t_max.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-9-objective-2",
+      "description": "Compare lipophilic ester masking against polar phosphate monoesters and distinguish carrier-linked prodrugs from bioprecursors.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-9-objective-3",
+      "description": "Evaluate enzymatic-to-buffer stability ratios and self-immolative 1,6-elimination linker collapse bottlenecks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-3"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-10-objective-1",
+      "description": "Calculate unbound microsomal intrinsic clearance CL_int,u = (1000*ln 2)/(t_1/2 * C_prot * f_u,inc) from substrate-depletion traces.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-10-objective-2",
+      "description": "Scale CL_int,u into the well-stirred hepatic extraction model (E_H and F_H = 1 - E_H) and distinguish flow-limited from capacity-limited regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-10-objective-3",
+      "description": "Evaluate metabolic soft-spot mitigation via log D_7.4 reduction, C-F/CF3 blocking, primary KIE deuteration, and metabolic switching checks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-11-objective-1",
+      "description": "Quantify electrophilic reactive-metabolite capture via competing glutathione trapping fraction f_trap = k_GSH*[GSH]/(k_GSH*[GSH] + k_hyd).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-11-objective-2",
+      "description": "Evaluate off-target hERG selectivity S_hERG = K_i,hERG / K_i and apply basic pK_a, log D_7.4, and zwitterionic mitigation levers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-11-objective-3",
+      "description": "Discriminate genuine 1:1 reversible binders from PAINS and colloidal aggregators using Hill slopes and non-ionic detergent shifts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-12-objective-1",
+      "description": "Calculate passive effective permeability P_e from PAMPA donor/acceptor concentrations under 100% mass-recovery assumptions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-12-objective-2",
+      "description": "Evaluate bidirectional Caco-2/MDCK efflux ratios ER and unbound brain-to-plasma partition K_p,uu without tissue-binding bias.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-12-objective-3",
+      "description": "Apply HBD, TPSA, intramolecular H-bonding, and BCS Class II/III levers to balance permeability and solubility.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-4"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-13-objective-1",
+      "description": "Recompute competitive Cheng-Prusoff K_i and flag kinetic mismatches (MC04) across synthetic trace records MC01-MC06.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-5"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-13-objective-2",
+      "description": "Verify unbound microsomal clearance CL_int,u and PAMPA P_e across quinazoline and indole analog series.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-5"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-13-objective-3",
+      "description": "Preserve blank unrecorded PAMPA channels (MC05) and non-independent congeneric series provenance during data reconciliation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-5"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-14-objective-1",
+      "description": "Compute weighted MPO desirability scores S_MPO and recognize why additive averages must not mask single-channel failures.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-14-objective-2",
+      "description": "Quantify how lowering log D_7.4 shifts f_u,b, CL_int,u, well-stirred F_H, LLE, and hERG simultaneously.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-14-objective-3",
+      "description": "Select orthogonal structural levers (HBD masking, CH->N/F swaps) to resolve isolated permeability or stability bottlenecks.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-project-guide-objective-1",
+      "description": "Compute LE and LLE across synthetic rehearsal and project candidate tables using consistent 298.15 K constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-project-guide-objective-2",
+      "description": "Evaluate CL_int,u, Caco-2 efflux ratio ER, and hERG selectivity S_hERG against joint screening bounds to separate passing from failing candidates.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-project-guide-objective-3",
+      "description": "Identify model idealizations across the five MPO equations and separate early-discovery screening from clinical, regulatory, synthesis, or dosing claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-15-objective-1",
+      "description": "Chain Cheng-Prusoff K_i, Delta G^o, LE, Henderson-Hasselbalch log D_7.4, LLE, CL_int,u, and well-stirred E_H with strict unit conversion.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-15-objective-2",
+      "description": "Verify asymptotic limiting behaviors across [S]<<K_m, high/low pH, flow-limited extraction, and covalent saturation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-15-objective-3",
+      "description": "Quantify how upstream assay errors (uncorrected [S]/K_m or biased f_u,inc) propagate through downstream efficiency and clearance audits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-16-objective-1",
+      "description": "Diagnose non-uniqueness in single-concentration IC50 (Morrison vs. classical, competitive vs. uncompetitive) and single-C_prot microsomal half-lives.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-16-objective-2",
+      "description": "Design orthogonal [E]_T-dilution, [S]/K_m-perturbation, jump-dilution, and C_prot-titration probes to break kinetic degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-16-objective-3",
+      "description": "Separate mathematical biochemical identifiability from clinical trial prediction, regulatory approval, wet-lab synthesis, or human dosing claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "medicinal-chemistry-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Target-ligand binding thermodynamics, K_d, free energy & ITC decomposition",
+        "lesson_ids": [
+          "medicinal-chemistry-1"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Ligand efficiency metrics (LE, LLE, BEI) & Ro5/Veber property space",
+        "lesson_ids": [
+          "medicinal-chemistry-2"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Cheng-Prusoff K_i, Morrison tight-binding & target residence time",
+        "lesson_ids": [
+          "medicinal-chemistry-3"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Ionization pK_a, log D_7.4, TPSA & pH-dependent aqueous solubility",
+        "lesson_ids": [
+          "medicinal-chemistry-4"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Eudismic ratio, atropisomer racemization & macrocyclic preorganization",
+        "lesson_ids": [
+          "medicinal-chemistry-5"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Bioisosterism, fluorine pK_a modulation & Hammett sigma-rho LFER",
+        "lesson_ids": [
+          "medicinal-chemistry-6"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Hansch parabolic QSAR, Free-Wilson additivity & SALI activity cliffs",
+        "lesson_ids": [
+          "medicinal-chemistry-7"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Targeted covalent inhibition: k_inact/K_I kinetics & thiol selectivity",
+        "lesson_ids": [
+          "medicinal-chemistry-8"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Prodrug masking & consecutive P -> I -> A linker activation kinetics",
+        "lesson_ids": [
+          "medicinal-chemistry-9"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Phase I/II metabolism, microsomal CL_int,u & well-stirred extraction",
+        "lesson_ids": [
+          "medicinal-chemistry-10"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Structural alerts, GSH bioactivation trapping, PAINS & hERG selectivity",
+        "lesson_ids": [
+          "medicinal-chemistry-11"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "PAMPA permeability, Caco-2 efflux, K_p,uu & synthetic SAR-ADME lab",
+        "lesson_ids": [
+          "medicinal-chemistry-12",
+          "medicinal-chemistry-13"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-12-practice",
+          "medicinal-chemistry-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Coupled MPO trade-offs & optional ligand-audit project guide",
+        "lesson_ids": [
+          "medicinal-chemistry-14",
+          "medicinal-chemistry-project-guide"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-14-practice",
+          "medicinal-chemistry-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative synthesis & assay-artifact model identifiability case analysis",
+        "lesson_ids": [
+          "medicinal-chemistry-15",
+          "medicinal-chemistry-16"
+        ],
+        "assessment_ids": [
+          "medicinal-chemistry-15-practice",
+          "medicinal-chemistry-16-practice",
+          "medicinal-chemistry-integrative-project",
+          "medicinal-chemistry-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual SAR-ADME lab, and optional ligand-audit project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "medicinal-chemistry-module-1",
+      "title": "Target-Ligand Binding Thermodynamics: K_d, Free Energy & Enthalpy-Entropy Compensation",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-7-05-syllabus",
+        "medicinal-chemistry-ref-mit-ocw-5-60-syllabus",
+        "medicinal-chemistry-ref-rcsb-pdb"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-1",
+          "title": "Target-Ligand Binding Thermodynamics: K_d, Free Energy & Enthalpy-Entropy Compensation",
+          "reading": "modules/01-binding-thermodynamics-enthalpy-entropy.md",
+          "worked_example": "A synthetic kinase ligand binds with K_d = 10.0 nM (1.00×10⁻⁸ M) and ITC enthalpy Delta H^o = -48.50 kJ/mol at T = 298.15 K. Evaluating Delta G^o = R×T×ln(1.00×10⁻⁸) yields -45.66 kJ/mol, leaving T×Delta S^o = -48.50 - (-45.66) = -2.84 kJ/mol (enthalpy-driven complexation), and reaching theta = 80.0% occupancy at free ligand [L] = 40.0 nM.",
+          "objectives": [
+            "medicinal-chemistry-1-objective-1",
+            "medicinal-chemistry-1-objective-2",
+            "medicinal-chemistry-1-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-1:dg-from-kd",
+            "medicinal-chemistry-1:tds-from-dh-dg",
+            "medicinal-chemistry-1:itc-thermo-table",
+            "medicinal-chemistry-1:thermo-compensation-select",
+            "medicinal-chemistry-1:occupancy-ninety-pct",
+            "medicinal-chemistry-1:desolvation-penalty"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-1-card-1",
+            "medicinal-chemistry-1-card-2",
+            "medicinal-chemistry-1-card-3",
+            "medicinal-chemistry-1-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-2",
+      "title": "Ligand Efficiency Metrics (LE, LLE, BEI) & Physicochemical Drug-Likeness Bounds",
+      "source_ids": [
+        "medicinal-chemistry-ref-chembl-docs",
+        "medicinal-chemistry-ref-pubchem-docs"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-2",
+          "title": "Ligand Efficiency Metrics (LE, LLE, BEI) & Physicochemical Drug-Likeness Bounds",
+          "reading": "modules/02-ligand-efficiency-metrics-druglikeness.md",
+          "worked_example": "Comparing Fragment Hit A (pK_d = 5.60, N_HA = 16, log D_7.4 = 1.40, MW = 225 Da) against Analog B (pK_d = 7.40, N_HA = 34, log D_7.4 = 4.60, MW = 490 Da) at 298.15 K gives LE_A = 0.477 vs. LE_B = 0.297 kcal/(mol×HA), LLE_A = 4.20 vs. LLE_B = 2.80, and BEI_A = 24.9 vs. BEI_B = 15.1, revealing hydrophobic inflation in B.",
+          "objectives": [
+            "medicinal-chemistry-2-objective-1",
+            "medicinal-chemistry-2-objective-2",
+            "medicinal-chemistry-2-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-2:ligand-efficiency",
+            "medicinal-chemistry-2:lle-calculation",
+            "medicinal-chemistry-2:lead-efficiency-table",
+            "medicinal-chemistry-2:efficiency-bounds-select",
+            "medicinal-chemistry-2:lelp-meaning",
+            "medicinal-chemistry-2:ro5-tpsa-check"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-2-card-1",
+            "medicinal-chemistry-2-card-2",
+            "medicinal-chemistry-2-card-3",
+            "medicinal-chemistry-2-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-3",
+      "title": "Biochemical Assay Conversion: Cheng-Prusoff K_i, Morrison Tight-Binding & Target Residence Time",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-07sc-syllabus",
+        "medicinal-chemistry-ref-mit-ocw-7-05-syllabus",
+        "medicinal-chemistry-ref-libretexts-enzymes"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-3",
+          "title": "Biochemical Assay Conversion: Cheng-Prusoff K_i, Morrison Tight-Binding & Target Residence Time",
+          "reading": "modules/03-cheng-prusoff-morrison-residence-time.md",
+          "worked_example": "A competitive inhibitor shows IC50 = 150 nM at [S] = 4.0×K_m in dilute assay ([E]_T = 0.20 nM) with k_on = 1.50×10⁶ M^-1 s^-1. Cheng-Prusoff yields K_i = 150 / (1 + 4.0) = 30.0 nM, giving k_off = k_on × K_i = 0.0450 s^-1 and residence time tau = 22.2 s; at [E]_T = 20.0 nM and K_i^app = 60.0 nM, Morrison gives v_i/v_0 = 0.6458 at [I]_T = 40.0 nM.",
+          "objectives": [
+            "medicinal-chemistry-3-objective-1",
+            "medicinal-chemistry-3-objective-2",
+            "medicinal-chemistry-3-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-3:cheng-prusoff-ki",
+            "medicinal-chemistry-3:residence-time-min",
+            "medicinal-chemistry-3:morrison-kinetics-table",
+            "medicinal-chemistry-3:kinetics-mechanisms-select",
+            "medicinal-chemistry-3:noncompetitive-ic50",
+            "medicinal-chemistry-3:residence-open-system"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-3-card-1",
+            "medicinal-chemistry-3-card-2",
+            "medicinal-chemistry-3-card-3",
+            "medicinal-chemistry-3-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-4",
+      "title": "Acid-Base Ionization (pK_a), log D_7.4, TPSA & pH-Dependent Aqueous Solubility",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-12-syllabus",
+        "medicinal-chemistry-ref-pubchem-docs",
+        "medicinal-chemistry-ref-openstax-ochem"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-4",
+          "title": "Acid-Base Ionization (pK_a), log D_7.4, TPSA & pH-Dependent Aqueous Solubility",
+          "reading": "modules/04-ionization-pka-logd-tpsa-solubility.md",
+          "worked_example": "A synthetic basic amine (log P = 4.10, pK_a = 8.90, T_m = 165 C, S_0 = 1.50 mg/L) is 96.93% protonated at pH 7.40, dropping log D_7.4 to 4.10 - log10(1 + 10^1.50) = 2.586. Yalkowsky's GSE predicts intrinsic log S_w = 0.5 - 0.01(165 - 25) - 4.10 = -5.00 (10 uM), while buffered solubility at pH 6.40 rises to S_tot = 1.50×(1 + 10^2.50) = 475.8 mg/L.",
+          "objectives": [
+            "medicinal-chemistry-4-objective-1",
+            "medicinal-chemistry-4-objective-2",
+            "medicinal-chemistry-4-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-4:logd-base",
+            "medicinal-chemistry-4:ph-solubility",
+            "medicinal-chemistry-4:physchem-profile-table",
+            "medicinal-chemistry-4:ionization-solubility-select",
+            "medicinal-chemistry-4:tpsa-fragment-order",
+            "medicinal-chemistry-4:salt-kinetics-limit"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-4-card-1",
+            "medicinal-chemistry-4-card-2",
+            "medicinal-chemistry-4-card-3",
+            "medicinal-chemistry-4-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-5",
+      "title": "Stereochemical Recognition, Eudismic Ratio, Atropisomerism & Macrocyclic Preorganization",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-12-syllabus",
+        "medicinal-chemistry-ref-mit-ocw-5-43-syllabus",
+        "medicinal-chemistry-ref-rcsb-pdb"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-5",
+          "title": "Stereochemical Recognition, Eudismic Ratio, Atropisomerism & Macrocyclic Preorganization",
+          "reading": "modules/05-stereochemistry-conformation-preorganization.md",
+          "worked_example": "A chiral biaryl inhibitor at 298.15 K with eutomer K_d = 2.50 nM and distomer K_d = 500 nM exhibits ER = 200, EI = 2.301, and Delta Delta G^o_enant = 13.13 kJ/mol. With an axial rotational barrier Delta G^ddagger = 102.0 kJ/mol at 310.15 K, Eyring theory yields k_rac = 4.287×10⁻⁵ s^-1 and reversible racemization half-life t_{1/2,rac} = ln(2)/(2×k_rac) = 2.25 h.",
+          "objectives": [
+            "medicinal-chemistry-5-objective-1",
+            "medicinal-chemistry-5-objective-2",
+            "medicinal-chemistry-5-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-5:eudismic-ddg",
+            "medicinal-chemistry-5:atropisomer-half-life",
+            "medicinal-chemistry-5:preorganization-table",
+            "medicinal-chemistry-5:stereo-preorg-select",
+            "medicinal-chemistry-5:pfeiffer-exception",
+            "medicinal-chemistry-5:atropisomer-factor-two"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-5-card-1",
+            "medicinal-chemistry-5-card-2",
+            "medicinal-chemistry-5-card-3",
+            "medicinal-chemistry-5-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-6",
+      "title": "Classical & Nonclassical Bioisosterism, Fluorine Modulation & Hammett Electronic Effects",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-13-syllabus",
+        "medicinal-chemistry-ref-mit-ocw-5-43-syllabus",
+        "medicinal-chemistry-ref-mit-ocw-5-43-notes"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-6",
+          "title": "Classical & Nonclassical Bioisosterism, Fluorine Modulation & Hammett Electronic Effects",
+          "reading": "modules/06-bioisosterism-hammett-scaffold-hopping.md",
+          "worked_example": "In an aniline series obeying pK_a = 4.65 - 2.90×sigma, meta-cyano substitution (sigma_m = +0.56) drops pK_a to 4.65 - 1.624 = 3.03. Swapping a carboxylic acid for an acylsulfonamide bioisostere (pK_a = 4.80, log P = 2.95) leaves the ligand 99.75% anionic at pH 7.40 with log D_7.4 = 2.95 - log10(1 + 10^2.60) = 0.349.",
+          "objectives": [
+            "medicinal-chemistry-6-objective-1",
+            "medicinal-chemistry-6-objective-2",
+            "medicinal-chemistry-6-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-6:hammett-pka",
+            "medicinal-chemistry-6:fluorine-amine-pka",
+            "medicinal-chemistry-6:bioisostere-swap-table",
+            "medicinal-chemistry-6:bioisostere-fluorine-select",
+            "medicinal-chemistry-6:hammett-ortho-failure",
+            "medicinal-chemistry-6:oxetane-bioisostere"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-6-card-1",
+            "medicinal-chemistry-6-card-2",
+            "medicinal-chemistry-6-card-3",
+            "medicinal-chemistry-6-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-7",
+      "title": "Hansch Parabolic QSAR, Free-Wilson Additivity, Matched Molecular Pairs & Activity Cliffs",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-43-syllabus",
+        "medicinal-chemistry-ref-mit-ocw-5-43-notes"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-7",
+          "title": "Hansch Parabolic QSAR, Free-Wilson Additivity, Matched Molecular Pairs & Activity Cliffs",
+          "reading": "modules/07-hansch-qsar-free-wilson-mmp.md",
+          "worked_example": "A synthetic series following pIC50 = -0.30×(log P)^2 + 1.68×log P + 0.45×sigma + 5.10 achieves optimal lipophilicity at log P_0 = 1.68/(2×0.30) = 2.80. Around a Free-Wilson core (mu_0 = 6.20), combining R1=OMe (+0.55) and R2=F (+0.40) predicts pK_i = 7.15; observing 6.30 signals -0.85 units of steric non-additivity, while a T_c = 0.90 jump of 2.70 gives SALI = 27.0.",
+          "objectives": [
+            "medicinal-chemistry-7-objective-1",
+            "medicinal-chemistry-7-objective-2",
+            "medicinal-chemistry-7-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-7:hansch-optimal-logp",
+            "medicinal-chemistry-7:sali-activity-cliff",
+            "medicinal-chemistry-7:free-wilson-mmp-table",
+            "medicinal-chemistry-7:qsar-mmp-select",
+            "medicinal-chemistry-7:parabolic-turnaround",
+            "medicinal-chemistry-7:mmp-magic-methyl"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-7-card-1",
+            "medicinal-chemistry-7-card-2",
+            "medicinal-chemistry-7-card-3",
+            "medicinal-chemistry-7-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-8",
+      "title": "Targeted Covalent Inhibition: Two-Step k_inact/K_I Kinetics & Warhead Selectivity",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-07sc-syllabus",
+        "medicinal-chemistry-ref-libretexts-enzymes"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-8",
+          "title": "Targeted Covalent Inhibition: Two-Step k_inact/K_I Kinetics & Warhead Selectivity",
+          "reading": "modules/08-covalent-inhibition-kinact-ki.md",
+          "worked_example": "A targeted covalent inhibitor with K_I = 150 nM (1.50×10⁻⁷ M), k_inact = 3.60×10⁻³ s^-1, and k_GSH = 0.240 M^-1 s^-1 yields covalent efficiency k_inact/K_I = 2.40×10⁴ M^-1 s^-1 and thiol selectivity index S_cov = 1.00×10⁵. At [I] = 75.0 nM, pseudo-first-order inactivation proceeds at k_obs = (3.60×10⁻³×75)/(150+75) = 1.20×10⁻³ s^-1 with half-life t_{1/2,inact} = 577.6 s.",
+          "objectives": [
+            "medicinal-chemistry-8-objective-1",
+            "medicinal-chemistry-8-objective-2",
+            "medicinal-chemistry-8-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-8:kobs-covalent",
+            "medicinal-chemistry-8:kinact-ki-ratio",
+            "medicinal-chemistry-8:warhead-selectivity-table",
+            "medicinal-chemistry-8:covalent-kinetics-select",
+            "medicinal-chemistry-8:saturation-limit",
+            "medicinal-chemistry-8:competing-substrate-ki"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-8-card-1",
+            "medicinal-chemistry-8-card-2",
+            "medicinal-chemistry-8-card-3",
+            "medicinal-chemistry-8-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-9",
+      "title": "Prodrug Design & Linker Kinetics: Esterase Cleavage & Self-Immolative Spacers",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-13-syllabus",
+        "medicinal-chemistry-ref-mit-ocw-5-60-syllabus",
+        "medicinal-chemistry-ref-libretexts-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-9",
+          "title": "Prodrug Design & Linker Kinetics: Esterase Cleavage & Self-Immolative Spacers",
+          "reading": "modules/09-prodrug-linker-activation-kinetics.md",
+          "worked_example": "A self-immolative prodrug (P_0 = 50.0 uM, k_1 = 0.800 h^-1, k_2 = 2.40 h^-1, k_buffer = 0.010 h^-1) exhibits chemical buffer stability t_{1/2,buffer} = 69.3 h (selectivity ratio 80). Intermediate [I](t) peaks at t_max = ln(2.40/0.800)/(2.40 - 0.800) = 0.6866 h, while active payload reaches [A](1.50 h) = 50.0×(1 - (2.40×e^-1.20 - 0.800×e^-3.60)/1.60) = 28.09 uM.",
+          "objectives": [
+            "medicinal-chemistry-9-objective-1",
+            "medicinal-chemistry-9-objective-2",
+            "medicinal-chemistry-9-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-9:sequential-prodrug-active",
+            "medicinal-chemistry-9:linker-peak-time",
+            "medicinal-chemistry-9:ester-prodrug-table",
+            "medicinal-chemistry-9:prodrug-strategies-select",
+            "medicinal-chemistry-9:bioprecursor-def",
+            "medicinal-chemistry-9:fast-spacer-limit"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-9-card-1",
+            "medicinal-chemistry-9-card-2",
+            "medicinal-chemistry-9-card-3",
+            "medicinal-chemistry-9-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-10",
+      "title": "Metabolism (Phase I/II), Microsomal CL_int Scaling, Well-Stirred Extraction & Soft-Spot Blocking",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-43-notes",
+        "medicinal-chemistry-ref-mit-ocw-5-07sc-syllabus",
+        "medicinal-chemistry-ref-libretexts-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-10",
+          "title": "Metabolism (Phase I/II), Microsomal CL_int Scaling, Well-Stirred Extraction & Soft-Spot Blocking",
+          "reading": "modules/10-metabolism-intrinsic-clearance-soft-spots.md",
+          "worked_example": "A benzylic-CH3 lead (C_prot = 0.500 mg/mL, f_u,inc = 0.400) depletes with t_1/2 = 17.33 min (k_dep = 0.0400 min^-1), giving CL_int,u = 200.0 uL/(min×mg). Deuteration with primary KIE = 5.00 slows k_dep to 0.00800 min^-1 (t_1/2 = 86.64 min) absent switching; separately, f_u,b = 0.100 and CL_int,u,liver = 300 at Q_H = 20.0 mL/(min×kg) yield E_H = 0.600 and F_H = 0.400.",
+          "objectives": [
+            "medicinal-chemistry-10-objective-1",
+            "medicinal-chemistry-10-objective-2",
+            "medicinal-chemistry-10-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-10:unbound-clint",
+            "medicinal-chemistry-10:well-stirred-eh",
+            "medicinal-chemistry-10:soft-spot-kie-table",
+            "medicinal-chemistry-10:metabolism-pathways-select",
+            "medicinal-chemistry-10:metabolic-switching",
+            "medicinal-chemistry-10:flow-limited-lever"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-10-card-1",
+            "medicinal-chemistry-10-card-2",
+            "medicinal-chemistry-10-card-3",
+            "medicinal-chemistry-10-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-11",
+      "title": "Structural Alerts, Reactive Metabolite Bioactivation, PAINS & Off-Target hERG Selectivity",
+      "source_ids": [
+        "medicinal-chemistry-ref-chembl-docs",
+        "medicinal-chemistry-ref-libretexts-enzymes"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-11",
+          "title": "Structural Alerts, Reactive Metabolite Bioactivation, PAINS & Off-Target hERG Selectivity",
+          "reading": "modules/11-reactive-metabolites-pains-hERG-selectivity.md",
+          "worked_example": "Hit 1 drops 60-fold in potency with 0.01% Triton X-100 (IC50 shifts from 0.60 to 36.0 uM, Hill slope n_H = 3.2), diagnosing colloidal aggregation. Hit 2 achieves hERG selectivity S_hERG = 2000 / 5.00 = 400 (Delta pK_i = 2.602). For a reactive quinone-imine (k_hyd = 0.150 s^-1, k_GSH = 45.0 M^-1 s^-1 at 5.00 mM GSH), f_trap = 0.225/(0.225+0.150) = 0.600.",
+          "objectives": [
+            "medicinal-chemistry-11-objective-1",
+            "medicinal-chemistry-11-objective-2",
+            "medicinal-chemistry-11-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-11:herg-selectivity",
+            "medicinal-chemistry-11:gsh-trapping-fraction",
+            "medicinal-chemistry-11:pains-aggregator-table",
+            "medicinal-chemistry-11:alerts-herg-select",
+            "medicinal-chemistry-11:steep-hill-slope",
+            "medicinal-chemistry-11:herg-zwitterion-lever"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-11-card-1",
+            "medicinal-chemistry-11-card-2",
+            "medicinal-chemistry-11-card-3",
+            "medicinal-chemistry-11-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-12",
+      "title": "Membrane Permeability: PAMPA P_e, Caco-2 Efflux Ratio & Unbound Brain Partition K_p,uu",
+      "source_ids": [
+        "medicinal-chemistry-ref-pubchem-docs",
+        "medicinal-chemistry-ref-openstax-ochem"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-12",
+          "title": "Membrane Permeability: PAMPA P_e, Caco-2 Efflux Ratio & Unbound Brain Partition K_p,uu",
+          "reading": "modules/12-membrane-permeability-pampa-efflux-bcs.md",
+          "worked_example": "In a PAMPA assay (V_D = V_A = 0.250 mL, A = 0.300 cm^2, t = 14400 s, C_D0 = 100 uM, C_A = 15.0 uM), C_eq = 50.0 uM gives P_e = -2.8935×10⁻⁵ × ln(1 - 15/50) = 1.032×10⁻⁵ cm/s. In MDCK-MDR1 cells, CL_pass = 16.0 and CL_efflux = 24.0 uL/(min×g) yield unbound K_p,uu = 16.0/(16.0 + 24.0) = 0.400.",
+          "objectives": [
+            "medicinal-chemistry-12-objective-1",
+            "medicinal-chemistry-12-objective-2",
+            "medicinal-chemistry-12-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-12:pampa-pe",
+            "medicinal-chemistry-12:kpuu-partition",
+            "medicinal-chemistry-12:caco2-efflux-table",
+            "medicinal-chemistry-12:permeability-efflux-select",
+            "medicinal-chemistry-12:intramolecular-hbond",
+            "medicinal-chemistry-12:kp-vs-kpuu"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-12-card-1",
+            "medicinal-chemistry-12-card-2",
+            "medicinal-chemistry-12-card-3",
+            "medicinal-chemistry-12-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-13",
+      "title": "Virtual Lab: Synthetic SAR-ADME Trace Reconciliation",
+      "source_ids": [
+        "medicinal-chemistry-ref-chembl-docs",
+        "medicinal-chemistry-ref-libretexts-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-13",
+          "title": "Virtual Lab: Synthetic SAR-ADME Trace Reconciliation",
+          "reading": "labs/medicinal-sar-adme-lab.md",
+          "worked_example": "For synthetic trace MC01 (quinazoline-series), competitive Cheng-Prusoff gives K_i,pred = 60.0/(1 + 40.0/20.0) = 20.0 nM, microsomal clearance yields CL_int,u = (1000×ln 2)/(46.210×0.50×0.50) = 60.00 uL/(min×mg), and PAMPA (C_eq = 50.0 uM, C_A = 16.0 uM) yields P_e = 8.9274×10⁻⁶ cm/s; MC04 exposes a 24.0 vs. 80.0 nM K_i mismatch while MC05 preserves a blank unrecorded PAMPA channel.",
+          "objectives": [
+            "medicinal-chemistry-13-objective-1",
+            "medicinal-chemistry-13-objective-2",
+            "medicinal-chemistry-13-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-13:mc02-ki",
+            "medicinal-chemistry-13:mc06-pe",
+            "medicinal-chemistry-13:lab-reconciliation",
+            "medicinal-chemistry-13:lab-provenance-select",
+            "medicinal-chemistry-13:mc05-missing-rule",
+            "medicinal-chemistry-13:mc04-mechanism"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-13-card-1",
+            "medicinal-chemistry-13-card-2",
+            "medicinal-chemistry-13-card-3",
+            "medicinal-chemistry-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-14",
+      "title": "Coupled Multi-Parameter Optimization (MPO): Potency-Lipophilicity-Clearance-Permeability Trade-Offs",
+      "source_ids": [
+        "medicinal-chemistry-ref-chembl-docs",
+        "medicinal-chemistry-ref-pubchem-docs"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-14",
+          "title": "Coupled Multi-Parameter Optimization (MPO): Potency-Lipophilicity-Clearance-Permeability Trade-Offs",
+          "reading": "modules/13-multi-parameter-optimization-mpo-tradeoffs.md",
+          "worked_example": "Equal-weighted MPO scores d = (0.88, 0.64, 0.92, 0.80) yield S_MPO = 0.810. Swapping to a polar pyridine drops log D_7.4 from 3.4 to 2.3, raising f_u,b from 0.040 to 0.090 while cutting CL_int,u,liver from 500 to 120 mL/(min×kg) at Q_H = 20.0, boosting hepatic availability F_H from 0.500 to 0.649.",
+          "objectives": [
+            "medicinal-chemistry-14-objective-1",
+            "medicinal-chemistry-14-objective-2",
+            "medicinal-chemistry-14-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-14:mpo-desirability-score",
+            "medicinal-chemistry-14:coupled-clint-eh",
+            "medicinal-chemistry-14:coupled-tradeoffs-table",
+            "medicinal-chemistry-14:mpo-tradeoffs-select",
+            "medicinal-chemistry-14:single-channel-fix",
+            "medicinal-chemistry-14:mpo-masking-trap"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-14-card-1",
+            "medicinal-chemistry-14-card-2",
+            "medicinal-chemistry-14-card-3",
+            "medicinal-chemistry-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-15",
+      "title": "Ligand Multi-Parameter Optimization (MPO) Audit Project Guide (Optional, Ungraded)",
+      "source_ids": [
+        "medicinal-chemistry-ref-chembl-docs",
+        "medicinal-chemistry-ref-pubchem-docs"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-project-guide",
+          "title": "Ligand Multi-Parameter Optimization (MPO) Audit Project Guide (Optional, Ungraded)",
+          "reading": "assignments/ligand-mpo-audit-project-guide.md",
+          "worked_example": "For synthetic candidate X_LIG (K_i = 10.0 nM, N_HA = 28, log D_7.4 = 2.60, t_1/2 = 80.0 min, C_prot = 0.50 mg/mL, f_u,inc = 0.60, P_app,AB = 15.0, P_app,BA = 24.0, K_i,hERG = 3500 nM), LE = 0.3898 >= 0.320, LLE = 5.400 >= 3.50, CL_int,u = 28.88 <= 40.0, ER = 1.60 <= 2.50, and S_hERG = 350 >= 100, passing all five synthetic thresholds.",
+          "objectives": [
+            "medicinal-chemistry-project-guide-objective-1",
+            "medicinal-chemistry-project-guide-objective-2",
+            "medicinal-chemistry-project-guide-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-project-guide:rehearsal-r1-le",
+            "medicinal-chemistry-project-guide:rehearsal-r1-clint-u",
+            "medicinal-chemistry-project-guide:rehearsal-full-reconcile",
+            "medicinal-chemistry-project-guide:rehearsal-assumptions",
+            "medicinal-chemistry-project-guide:rehearsal-r2-er",
+            "medicinal-chemistry-project-guide:project-scope-boundary"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-project-guide-card-1",
+            "medicinal-chemistry-project-guide-card-2",
+            "medicinal-chemistry-project-guide-card-3",
+            "medicinal-chemistry-project-guide-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-16",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Structure-Property-Activity Audit in Synthetic Lead Series",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-60-syllabus",
+        "medicinal-chemistry-ref-chembl-docs",
+        "medicinal-chemistry-ref-libretexts-kinetics"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-15",
+          "title": "Cumulative Quantitative Synthesis: End-to-End Structure-Property-Activity Audit in Synthetic Lead Series",
+          "reading": "modules/14-cumulative-quantitative-synthesis.md",
+          "worked_example": "Chaining IC50 = 50.0 nM ([S] = 4×K_m), N_HA = 26, log P = 3.60, pK_a = 8.40 (pH 7.40), t_1/2 = 46.21 min (C_prot = 0.50, f_u,inc = 0.50), SF = 1.80, f_u,b = 0.100, and Q_H = 20.0 gives K_i = 10.0 nM (pK_i = 8.000, LE = 0.4198), log D_7.4 = 2.5586 (LLE = 5.441), CL_int,u = 60.00 uL/(min×mg), and E_H = 0.3506 (F_H = 0.6494).",
+          "objectives": [
+            "medicinal-chemistry-15-objective-1",
+            "medicinal-chemistry-15-objective-2",
+            "medicinal-chemistry-15-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-15:synth-ki-dg",
+            "medicinal-chemistry-15:synth-clint-eh",
+            "medicinal-chemistry-15:synth-audit-table",
+            "medicinal-chemistry-15:synth-limits-select",
+            "medicinal-chemistry-15:dimensional-check",
+            "medicinal-chemistry-15:coupled-uncertainty"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-15-card-1",
+            "medicinal-chemistry-15-card-2",
+            "medicinal-chemistry-15-card-3",
+            "medicinal-chemistry-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "medicinal-chemistry-module-17",
+      "title": "Case Analysis: Model Discrimination, Assay Artifacts & Parameter Identifiability in Synthetic Medicinal Chemistry",
+      "source_ids": [
+        "medicinal-chemistry-ref-mit-ocw-5-07sc-syllabus",
+        "medicinal-chemistry-ref-libretexts-enzymes"
+      ],
+      "lessons": [
+        {
+          "id": "medicinal-chemistry-16",
+          "title": "Case Analysis: Model Discrimination, Assay Artifacts & Parameter Identifiability in Synthetic Medicinal Chemistry",
+          "reading": "modules/15-model-identifiability-assay-artifacts.md",
+          "worked_example": "At [E]_T = 40.0 nM and [S] = K_m, tight-binding Hypothesis H1 (K_i^app = 10.0 nM) and classical Hypothesis H2 (K_i^app = 30.0 nM) both produce IC50 = 30.0 nM. Diluting [E]_T tenfold to 4.0 nM shifts H1 to IC50 = 10.0 + 2.0 = 12.0 nM while H2 stays at 30.0 nM, opening an 18.0 nM separation.",
+          "objectives": [
+            "medicinal-chemistry-16-objective-1",
+            "medicinal-chemistry-16-objective-2",
+            "medicinal-chemistry-16-objective-3"
+          ],
+          "question_ids": [
+            "medicinal-chemistry-16:discrim-morrison-ic50",
+            "medicinal-chemistry-16:discrim-delta-ic50",
+            "medicinal-chemistry-16:model-identifiability-table",
+            "medicinal-chemistry-16:identifiability-select",
+            "medicinal-chemistry-16:cprot-degeneracy",
+            "medicinal-chemistry-16:scope-exclusion-check"
+          ],
+          "card_ids": [
+            "medicinal-chemistry-16-card-1",
+            "medicinal-chemistry-16-card-2",
+            "medicinal-chemistry-16-card-3",
+            "medicinal-chemistry-16-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "medicinal-chemistry-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Target-Ligand Binding Thermodynamics: K_d, Free Energy & Enthalpy-Entropy Compensation practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "medicinal-chemistry-1-objective-1",
+        "medicinal-chemistry-1-objective-2",
+        "medicinal-chemistry-1-objective-3",
+        "medicinal-chemistry-outcome-1"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-1:dg-from-kd",
+        "medicinal-chemistry-1:tds-from-dh-dg",
+        "medicinal-chemistry-1:itc-thermo-table",
+        "medicinal-chemistry-1:thermo-compensation-select",
+        "medicinal-chemistry-1:occupancy-ninety-pct",
+        "medicinal-chemistry-1:desolvation-penalty"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ligand Efficiency Metrics (LE, LLE, BEI) & Physicochemical Drug-Likeness Bounds practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "medicinal-chemistry-2-objective-1",
+        "medicinal-chemistry-2-objective-2",
+        "medicinal-chemistry-2-objective-3",
+        "medicinal-chemistry-outcome-1"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-2:ligand-efficiency",
+        "medicinal-chemistry-2:lle-calculation",
+        "medicinal-chemistry-2:lead-efficiency-table",
+        "medicinal-chemistry-2:efficiency-bounds-select",
+        "medicinal-chemistry-2:lelp-meaning",
+        "medicinal-chemistry-2:ro5-tpsa-check"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Biochemical Assay Conversion: Cheng-Prusoff K_i, Morrison Tight-Binding & Target Residence Time practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "medicinal-chemistry-3-objective-1",
+        "medicinal-chemistry-3-objective-2",
+        "medicinal-chemistry-3-objective-3",
+        "medicinal-chemistry-outcome-1"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-3:cheng-prusoff-ki",
+        "medicinal-chemistry-3:residence-time-min",
+        "medicinal-chemistry-3:morrison-kinetics-table",
+        "medicinal-chemistry-3:kinetics-mechanisms-select",
+        "medicinal-chemistry-3:noncompetitive-ic50",
+        "medicinal-chemistry-3:residence-open-system"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Acid-Base Ionization (pK_a), log D_7.4, TPSA & pH-Dependent Aqueous Solubility practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "medicinal-chemistry-4-objective-1",
+        "medicinal-chemistry-4-objective-2",
+        "medicinal-chemistry-4-objective-3",
+        "medicinal-chemistry-outcome-2"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-4:logd-base",
+        "medicinal-chemistry-4:ph-solubility",
+        "medicinal-chemistry-4:physchem-profile-table",
+        "medicinal-chemistry-4:ionization-solubility-select",
+        "medicinal-chemistry-4:tpsa-fragment-order",
+        "medicinal-chemistry-4:salt-kinetics-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stereochemical Recognition, Eudismic Ratio, Atropisomerism & Macrocyclic Preorganization practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "medicinal-chemistry-5-objective-1",
+        "medicinal-chemistry-5-objective-2",
+        "medicinal-chemistry-5-objective-3",
+        "medicinal-chemistry-outcome-2"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-5:eudismic-ddg",
+        "medicinal-chemistry-5:atropisomer-half-life",
+        "medicinal-chemistry-5:preorganization-table",
+        "medicinal-chemistry-5:stereo-preorg-select",
+        "medicinal-chemistry-5:pfeiffer-exception",
+        "medicinal-chemistry-5:atropisomer-factor-two"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Classical & Nonclassical Bioisosterism, Fluorine Modulation & Hammett Electronic Effects practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "medicinal-chemistry-6-objective-1",
+        "medicinal-chemistry-6-objective-2",
+        "medicinal-chemistry-6-objective-3",
+        "medicinal-chemistry-outcome-2"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-6:hammett-pka",
+        "medicinal-chemistry-6:fluorine-amine-pka",
+        "medicinal-chemistry-6:bioisostere-swap-table",
+        "medicinal-chemistry-6:bioisostere-fluorine-select",
+        "medicinal-chemistry-6:hammett-ortho-failure",
+        "medicinal-chemistry-6:oxetane-bioisostere"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hansch Parabolic QSAR, Free-Wilson Additivity, Matched Molecular Pairs & Activity Cliffs practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "medicinal-chemistry-7-objective-1",
+        "medicinal-chemistry-7-objective-2",
+        "medicinal-chemistry-7-objective-3",
+        "medicinal-chemistry-outcome-3"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-7:hansch-optimal-logp",
+        "medicinal-chemistry-7:sali-activity-cliff",
+        "medicinal-chemistry-7:free-wilson-mmp-table",
+        "medicinal-chemistry-7:qsar-mmp-select",
+        "medicinal-chemistry-7:parabolic-turnaround",
+        "medicinal-chemistry-7:mmp-magic-methyl"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Targeted Covalent Inhibition: Two-Step k_inact/K_I Kinetics & Warhead Selectivity practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "medicinal-chemistry-8-objective-1",
+        "medicinal-chemistry-8-objective-2",
+        "medicinal-chemistry-8-objective-3",
+        "medicinal-chemistry-outcome-3"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-8:kobs-covalent",
+        "medicinal-chemistry-8:kinact-ki-ratio",
+        "medicinal-chemistry-8:warhead-selectivity-table",
+        "medicinal-chemistry-8:covalent-kinetics-select",
+        "medicinal-chemistry-8:saturation-limit",
+        "medicinal-chemistry-8:competing-substrate-ki"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Prodrug Design & Linker Kinetics: Esterase Cleavage & Self-Immolative Spacers practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "medicinal-chemistry-9-objective-1",
+        "medicinal-chemistry-9-objective-2",
+        "medicinal-chemistry-9-objective-3",
+        "medicinal-chemistry-outcome-3"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-9:sequential-prodrug-active",
+        "medicinal-chemistry-9:linker-peak-time",
+        "medicinal-chemistry-9:ester-prodrug-table",
+        "medicinal-chemistry-9:prodrug-strategies-select",
+        "medicinal-chemistry-9:bioprecursor-def",
+        "medicinal-chemistry-9:fast-spacer-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Metabolism (Phase I/II), Microsomal CL_int Scaling, Well-Stirred Extraction & Soft-Spot Blocking practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "medicinal-chemistry-10-objective-1",
+        "medicinal-chemistry-10-objective-2",
+        "medicinal-chemistry-10-objective-3",
+        "medicinal-chemistry-outcome-4"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-10:unbound-clint",
+        "medicinal-chemistry-10:well-stirred-eh",
+        "medicinal-chemistry-10:soft-spot-kie-table",
+        "medicinal-chemistry-10:metabolism-pathways-select",
+        "medicinal-chemistry-10:metabolic-switching",
+        "medicinal-chemistry-10:flow-limited-lever"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Structural Alerts, Reactive Metabolite Bioactivation, PAINS & Off-Target hERG Selectivity practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "medicinal-chemistry-11-objective-1",
+        "medicinal-chemistry-11-objective-2",
+        "medicinal-chemistry-11-objective-3",
+        "medicinal-chemistry-outcome-4"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-11:herg-selectivity",
+        "medicinal-chemistry-11:gsh-trapping-fraction",
+        "medicinal-chemistry-11:pains-aggregator-table",
+        "medicinal-chemistry-11:alerts-herg-select",
+        "medicinal-chemistry-11:steep-hill-slope",
+        "medicinal-chemistry-11:herg-zwitterion-lever"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Membrane Permeability: PAMPA P_e, Caco-2 Efflux Ratio & Unbound Brain Partition K_p,uu practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "medicinal-chemistry-12-objective-1",
+        "medicinal-chemistry-12-objective-2",
+        "medicinal-chemistry-12-objective-3",
+        "medicinal-chemistry-outcome-4"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-12:pampa-pe",
+        "medicinal-chemistry-12:kpuu-partition",
+        "medicinal-chemistry-12:caco2-efflux-table",
+        "medicinal-chemistry-12:permeability-efflux-select",
+        "medicinal-chemistry-12:intramolecular-hbond",
+        "medicinal-chemistry-12:kp-vs-kpuu"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-13-lab",
+      "type": "lab",
+      "mode": "practice",
+      "title": "Virtual lab: synthetic SAR-ADME trace reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "medicinal-chemistry-13-objective-1",
+        "medicinal-chemistry-13-objective-2",
+        "medicinal-chemistry-13-objective-3",
+        "medicinal-chemistry-outcome-5"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-13:mc02-ki",
+        "medicinal-chemistry-13:mc06-pe",
+        "medicinal-chemistry-13:lab-reconciliation",
+        "medicinal-chemistry-13:lab-provenance-select",
+        "medicinal-chemistry-13:mc05-missing-rule",
+        "medicinal-chemistry-13:mc04-mechanism"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Multi-Parameter Optimization (MPO): Potency-Lipophilicity-Clearance-Permeability Trade-Offs practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "medicinal-chemistry-14-objective-1",
+        "medicinal-chemistry-14-objective-2",
+        "medicinal-chemistry-14-objective-3",
+        "medicinal-chemistry-outcome-6"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-14:mpo-desirability-score",
+        "medicinal-chemistry-14:coupled-clint-eh",
+        "medicinal-chemistry-14:coupled-tradeoffs-table",
+        "medicinal-chemistry-14:mpo-tradeoffs-select",
+        "medicinal-chemistry-14:single-channel-fix",
+        "medicinal-chemistry-14:mpo-masking-trap"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Ligand MPO audit project rehearsal (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "medicinal-chemistry-project-guide-objective-1",
+        "medicinal-chemistry-project-guide-objective-2",
+        "medicinal-chemistry-project-guide-objective-3",
+        "medicinal-chemistry-outcome-6"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-project-guide:rehearsal-r1-le",
+        "medicinal-chemistry-project-guide:rehearsal-r1-clint-u",
+        "medicinal-chemistry-project-guide:rehearsal-full-reconcile",
+        "medicinal-chemistry-project-guide:rehearsal-assumptions",
+        "medicinal-chemistry-project-guide:rehearsal-r2-er",
+        "medicinal-chemistry-project-guide:project-scope-boundary"
+      ],
+      "points": 11
+    },
+    {
+      "id": "medicinal-chemistry-15-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Quantitative Synthesis: End-to-End Structure-Property-Activity Audit in Synthetic Lead Series practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "medicinal-chemistry-15-objective-1",
+        "medicinal-chemistry-15-objective-2",
+        "medicinal-chemistry-15-objective-3",
+        "medicinal-chemistry-outcome-6"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-15:synth-ki-dg",
+        "medicinal-chemistry-15:synth-clint-eh",
+        "medicinal-chemistry-15:synth-audit-table",
+        "medicinal-chemistry-15:synth-limits-select",
+        "medicinal-chemistry-15:dimensional-check",
+        "medicinal-chemistry-15:coupled-uncertainty"
+      ],
+      "points": 10
+    },
+    {
+      "id": "medicinal-chemistry-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination, Assay Artifacts & Parameter Identifiability in Synthetic Medicinal Chemistry practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "medicinal-chemistry-16-objective-1",
+        "medicinal-chemistry-16-objective-2",
+        "medicinal-chemistry-16-objective-3",
+        "medicinal-chemistry-outcome-6"
+      ],
+      "question_ids": [
+        "medicinal-chemistry-16:discrim-morrison-ic50",
+        "medicinal-chemistry-16:discrim-delta-ic50",
+        "medicinal-chemistry-16:model-identifiability-table",
+        "medicinal-chemistry-16:identifiability-select",
+        "medicinal-chemistry-16:cprot-degeneracy",
+        "medicinal-chemistry-16:scope-exclusion-check"
+      ],
+      "points": 9
+    },
+    {
+      "id": "medicinal-chemistry-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Ligand MPO audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "medicinal-chemistry-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Medicinal chemistry integrative assay-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/sar-adme-traces.csv",
+    "assignments/ligand-mpo-rehearsal.csv",
+    "assessment-specs/ligand-mpo-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-14",
+      "summary": "Initial AI-assisted original Medicinal Chemistry course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV SAR-ADME virtual lab, optional ligand MPO project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All binding constants, enthalpies, enzyme rates, microsomal half-lives, PAMPA concentrations, and hERG ratios are synthetic teaching models rather than experimental measurements.",
+    "Clinical translation protocols, clinical trials (Phase I-III), FDA or EMA regulatory approval pathways (IND/NDA/MAA), drug commercialization and distribution, wet-lab preparative synthesis recipes, and human or patient dosing calculations are explicitly out of scope.",
+    "Whole-organism pharmacokinetic-pharmacodynamic scaling and clinical trial design are deferred to pharmacology and drug-discovery-translation.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Clinical translation protocols, clinical trial design or execution, and clinical efficacy claims.",
+    "FDA, EMA, or international regulatory approval pathways, IND/NDA/MAA filings, and GMP/GLP compliance.",
+    "Commercialization, supply-chain distribution, pricing, and market access.",
+    "Wet-lab preparative synthesis recipes, reaction workups, purification instructions, and reagent handling.",
+    "Human or patient dosing calculations and therapeutic dose selection.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}
