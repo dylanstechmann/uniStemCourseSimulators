@@ -1,6 +1,6 @@
 # Robotics and Mechatronics
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 First-principles quantitative robotics and mechatronics linking 3D rigid-body rotations ($SO(3)$) and unit quaternions, $SE(3)$ homogeneous transforms and screw twists, Denavit–Hartenberg and Product of Exponentials (PoE) forward kinematics, geometric Jacobians and Yoshikawa manipulability, static force-torque duality and damped least-squares (DLS) inverse kinematics, Euler–Lagrange manipulator dynamics, reflected actuator-gearhead inertia and motor thermal/voltage envelopes, quadrature encoders and zero-order-hold lag, cubic/quintic/trapezoidal trajectories, PD+gravity and computed-torque control, impedance and hybrid force-position interaction, and differential-drive EKF localization across synthetic benchmarks.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [3D Rotations (SO(3)), Euler Angles, Gimbal Lock & Unit Quaternions](modules/01-so3-rotations-quaternions.md) | 6 | 4 |
-| 2 | [Homogeneous Transforms (SE(3)), Screw Twists & Exponential Coordinates](modules/02-se3-transforms-screw-twists.md) | 6 | 4 |
-| 3 | [Serial Manipulator Forward Kinematics: Standard DH & Product of Exponentials (PoE)](modules/03-forward-kinematics-dh-poe.md) | 6 | 4 |
-| 4 | [Differential Kinematics: Geometric Jacobians, Manipulability & Singularities](modules/04-jacobians-manipulability-singularities.md) | 6 | 4 |
-| 5 | [Static Force-Torque Duality, Null-Space Redundancy & Damped Least-Squares (DLS) IK](modules/05-statics-redundancy-dls-ik.md) | 6 | 4 |
-| 6 | [Euler-Lagrange Manipulator Dynamics: Inertia Matrix, Coriolis & Gravity Terms](modules/06-euler-lagrange-dynamics.md) | 6 | 4 |
-| 7 | [Electromechanical Actuation: DC/BLDC Motors, Reflected Inertia & Thermal Limits](modules/07-actuation-reflected-inertia-motors.md) | 6 | 4 |
-| 8 | [Mechatronic Sensors & Sampled-Data Loops: Encoders, IMUs, Aliasing & ZOH Lag](modules/08-sensors-encoders-imu-sampled-data.md) | 6 | 4 |
-| 9 | [Joint-Space & Task-Space Trajectory Generation: Cubic, Quintic & Trapezoidal Profiles](modules/09-cubic-quintic-trajectories.md) | 6 | 4 |
-| 10 | [Model-Based Motion Control: PD+Gravity & Computed-Torque Feedback Linearization](modules/10-computed-torque-motion-control.md) | 6 | 4 |
-| 11 | [Physical Interaction Control: Impedance, Admittance & Hybrid Force-Position Regulation](modules/11-impedance-hybrid-force-control.md) | 6 | 4 |
-| 12 | [Mobile-Robot Kinematics & EKF Localization: Differential Drive & Covariance Updates](modules/12-mobile-kinematics-ekf-localization.md); [Virtual Lab: Synthetic Actuator, Reflected-Inertia & EKF Telemetry Reconciliation](labs/mechatronic-telemetry-ekf-lab.md) | 12 | 8 |
+| 1 | [3D Rotations (SO(3)), Euler Angles, Gimbal Lock & Unit Quaternions](modules/01-so3-rotations-quaternions.md) | 7 | 5 |
+| 2 | [Homogeneous Transforms (SE(3)), Screw Twists & Exponential Coordinates](modules/02-se3-transforms-screw-twists.md) | 7 | 5 |
+| 3 | [Serial Manipulator Forward Kinematics: Standard DH & Product of Exponentials (PoE)](modules/03-forward-kinematics-dh-poe.md) | 7 | 5 |
+| 4 | [Differential Kinematics: Geometric Jacobians, Manipulability & Singularities](modules/04-jacobians-manipulability-singularities.md) | 7 | 5 |
+| 5 | [Static Force-Torque Duality, Null-Space Redundancy & Damped Least-Squares (DLS) IK](modules/05-statics-redundancy-dls-ik.md) | 7 | 5 |
+| 6 | [Euler-Lagrange Manipulator Dynamics: Inertia Matrix, Coriolis & Gravity Terms](modules/06-euler-lagrange-dynamics.md) | 7 | 5 |
+| 7 | [Electromechanical Actuation: DC/BLDC Motors, Reflected Inertia & Thermal Limits](modules/07-actuation-reflected-inertia-motors.md) | 7 | 5 |
+| 8 | [Mechatronic Sensors & Sampled-Data Loops: Encoders, IMUs, Aliasing & ZOH Lag](modules/08-sensors-encoders-imu-sampled-data.md) | 7 | 5 |
+| 9 | [Joint-Space & Task-Space Trajectory Generation: Cubic, Quintic & Trapezoidal Profiles](modules/09-cubic-quintic-trajectories.md) | 7 | 5 |
+| 10 | [Model-Based Motion Control: PD+Gravity & Computed-Torque Feedback Linearization](modules/10-computed-torque-motion-control.md) | 7 | 5 |
+| 11 | [Physical Interaction Control: Impedance, Admittance & Hybrid Force-Position Regulation](modules/11-impedance-hybrid-force-control.md) | 7 | 5 |
+| 12 | [Mobile-Robot Kinematics & EKF Localization: Differential Drive & Covariance Updates](modules/12-mobile-kinematics-ekf-localization.md); [Virtual Lab: Synthetic Actuator, Reflected-Inertia & EKF Telemetry Reconciliation](labs/mechatronic-telemetry-ekf-lab.md) | 13 | 9 |
 | 13 | [Coupled Kinematic, Dynamic, Actuator-Thermal & Control-Bandwidth Trade-Offs](modules/13-coupled-mechatronic-tradeoffs.md); [Coupled 2-DOF Manipulator & Mechatronic Drive Audit Project Guide (Optional, Ungraded)](assignments/mechatronic-drive-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: End-to-End Kinematics, Dynamics & Control Budgets](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination, Parameter Identifiability & EKF Consistency](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants), 68 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab (`labs/mechatronic-telemetry-ekf-lab.md`), 1 optional coupled 2-DOF manipulator and drive audit project guide (`assignments/mechatronic-drive-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and hardware-confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab (`labs/mechatronic-telemetry-ekf-lab.md`), 1 optional coupled 2-DOF manipulator and drive audit project guide (`assignments/mechatronic-drive-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

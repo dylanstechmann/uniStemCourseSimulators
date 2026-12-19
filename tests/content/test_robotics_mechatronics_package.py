@@ -1,4 +1,4 @@
-"""Robotics and Mechatronics 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Robotics and Mechatronics 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -113,52 +113,74 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     py1 = 0.80 * math.sin(math.pi / 3.0)
     qw1 = math.cos(math.pi / 6.0)
+    dqx1 = 0.5 * (0.60 * 1.50 + 0.80 * 3.00)
 
     # L2
     pax2 = -0.20 + 0.60
     pitch2 = (2.0 * 0.30) / (2.0**2)
+    th2 = math.pi / 2.0
+    px2 = -(1.0 - math.cos(th2)) * (-0.50)
+    py2 = math.sin(th2) * (-0.50)
+    pz2 = th2 * 0.30
+    pnorm2 = math.sqrt(px2**2 + py2**2 + pz2**2)
 
     # L3
     x3 = 0.60 * math.cos(math.pi / 6.0) + 0.40 * math.cos(math.pi / 2.0)
     z3 = 0.30 + 0.50 * math.sin(math.pi / 4.0) + 0.40 * math.sin(0.0)
+    dshift3 = 0.45 / math.tan(0.0120)
 
     # L4
     detj4 = 0.50 * 0.40 * abs(math.sin(math.pi / 3.0))
     ydot4 = 0.50 * 1.20 + 0.40 * math.cos(math.pi / 3.0) * (1.20 - 0.50)
+    tr4 = 0.60**2 + 2.0 * (0.40**2) + 2.0 * 0.60 * 0.40 * math.cos(math.pi / 6.0)
+    det4 = (0.60 * 0.40 * math.sin(math.pi / 6.0)) ** 2
+    lam_max4 = 0.5 * (tr4 + math.sqrt(tr4**2 - 4.0 * det4))
+    lam_min4 = 0.5 * (tr4 - math.sqrt(tr4**2 - 4.0 * det4))
+    kappa4 = math.sqrt(lam_max4 / lam_min4)
 
     # L5
     dls5 = (0.050 / (0.050**2 + 0.100**2)) * 0.025
     tau1_5 = -0.40 * 20.0 + 0.50 * (-30.0)
+    q1dot5 = 0.80 * 0.60 + (1.0 - 0.80**2) * 1.50 + (-0.80 * 0.60) * (-0.50)
 
     # L6
     m11_6 = 0.040 + 2.0 * (0.25**2) + 0.020 + 1.5 * (0.50**2 + 0.20**2)
     g1_6 = (2.0 * 0.25 + 1.5 * 0.50) * 9.81 * math.cos(0.0) + 1.5 * 0.20 * 9.81 * math.cos(math.pi / 2.0)
+    h6 = -2.0 * 0.60 * 0.25 * math.sin(math.pi / 6.0)
+    c1_6 = h6 * (2.0 * 2.50 * (-2.00) + (-2.00) ** 2)
 
     # L7
     nopt7 = math.sqrt(0.180 / 2.00e-4)
     im7 = 18.0 / (30.0 * 0.90 * 0.200)
     pcu7 = (im7**2) * 0.80
+    tau_cont7 = 0.280 * math.sqrt(90.0 / 2.50)
+    ddq_max7 = tau_cont7 / (2.0 * math.sqrt(1.60e-4 * 0.400))
 
     # L8
     phi_zoh8 = 50.0 * (1.0 / 200.0) / 2.0
     vel_res8 = (2.0 * math.pi / 4000.0) / 0.0050
+    sigma_w8 = (2.0 * math.pi / 10000.0) / (math.sqrt(6.0) * 0.0020)
 
     # L9
     vmax_c9 = 1.5 * 1.20 / 0.80
     t_trap9 = 2.00 / 1.60 + 1.60 / 3.20
+    t_min9 = max(1.875 * 2.40 / 4.00, math.sqrt((10.0 / math.sqrt(3.0)) * 2.40 / 9.00))
 
     # L10
     kp10 = 15.0**2
     ess10 = 12.0 / 150.0
+    zeta_eff10 = 1.0 * math.sqrt(0.45 / 0.75)
 
     # L11
     f11 = (400.0 * 1200.0) / (400.0 + 1200.0) * 0.030
     kq00_11 = (-0.40) ** 2 * 500.0 + (0.50) ** 2 * 800.0
+    zeta_c11 = 60.0 / (2.0 * math.sqrt(2.00 * (500.0 + 2000.0)))
 
     # L12
     v12 = 0.10 * (8.00 + 6.00) / 2.0
     k12 = 0.0800 / (0.0800 + 0.0200)
     ppost12 = (1.0 - k12) * 0.0800
+    pyy12 = 0.030 + (2.00 * 1.50) ** 2 * 0.025 + 0.018
 
     # L13
     m02 = eval_lab_row(traces["RM02"])
@@ -183,28 +205,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:rodrigues-y-component": (py1, "m"),
         f"{CID}-1:quaternion-scalar-part": (qw1, ""),
+        f"{CID}-1:deep-deriv-calc": (dqx1, ""),
         f"{CID}-2:se3-point-map-x": (pax2, "m"),
         f"{CID}-2:screw-helical-pitch": (pitch2, ""),
+        f"{CID}-2:deep-deriv-calc": (pnorm2, "m"),
         f"{CID}-3:planar-2r-fk-x": (x3, "m"),
         f"{CID}-3:spatial-3r-z-height": (z3, "m"),
+        f"{CID}-3:deep-deriv-calc": (dshift3, "m"),
         f"{CID}-4:planar-2r-manipulability": (detj4, ""),
         f"{CID}-4:planar-tip-vy": (ydot4, "m/s"),
+        f"{CID}-4:deep-deriv-calc": (kappa4, ""),
         f"{CID}-5:dls-ik-step": (dls5, "rad"),
         f"{CID}-5:static-torque-joint1": (tau1_5, "N*m"),
+        f"{CID}-5:deep-deriv-calc": (q1dot5, "rad/s"),
         f"{CID}-6:inertia-m11": (m11_6, "kg*m^2"),
         f"{CID}-6:gravity-torque-g1": (g1_6, "N*m"),
+        f"{CID}-6:deep-deriv-calc": (c1_6, "N*m"),
         f"{CID}-7:optimal-gear-ratio": (nopt7, ""),
         f"{CID}-7:winding-copper-loss": (pcu7, "W"),
+        f"{CID}-7:deep-deriv-calc": (ddq_max7, ""),
         f"{CID}-8:zoh-phase-lag": (phi_zoh8, "rad"),
         f"{CID}-8:encoder-velocity-step": (vel_res8, "rad/s"),
+        f"{CID}-8:deep-deriv-calc": (sigma_w8, "rad/s"),
         f"{CID}-9:cubic-peak-velocity": (vmax_c9, "rad/s"),
         f"{CID}-9:trapezoidal-total-time": (t_trap9, "s"),
+        f"{CID}-9:deep-deriv-calc": (t_min9, "s"),
         f"{CID}-10:computed-torque-kp": (kp10, ""),
         f"{CID}-10:pd-gravity-sag": (ess10, "rad"),
+        f"{CID}-10:deep-deriv-calc": (zeta_eff10, ""),
         f"{CID}-11:impedance-contact-force": (f11, "N"),
         f"{CID}-11:joint-stiffness-k11": (kq00_11, ""),
+        f"{CID}-11:deep-deriv-calc": (zeta_c11, ""),
         f"{CID}-12:diff-drive-linear-vel": (v12, "m/s"),
         f"{CID}-12:ekf-posterior-variance": (ppost12, ""),
+        f"{CID}-12:deep-deriv-calc": (pyy12, ""),
         f"{CID}-13:rm02-reflected-inertia": (m02["jeff"] * 1.0e4, ""),
         f"{CID}-13:rm06-ekf-gain": (m06["k_ekf"], ""),
         f"{CID}-14:coupled-motor-torque": (tau_n25, "N*m"),
@@ -368,7 +402,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_robotics_mechatronics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -382,7 +416,7 @@ def test_robotics_mechatronics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["mechanical-design"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
     assert set(expected_numeric_map()) == {
         qid for qid, q in BANK.items() if q["type"] == "numeric"

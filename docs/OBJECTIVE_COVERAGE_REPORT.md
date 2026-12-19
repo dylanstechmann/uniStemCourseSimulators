@@ -7,9 +7,9 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | Package | Maturity | Lessons | Objectives | Practice items | Cards | Objectives with no assessment mapping | Objectives with no practice item | Objectives linked to no outcome | Course outcomes | Outcomes no lesson objective links to | Outcomes no assessment lists |
 |---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
 | agriculture-construction-habitats | partial | 23 | 70 | 138 | 69 | 0 | 0 | 0 | 8 | 0 | 0 |
-| analog-electronics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| analog-electronics | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | analytical-chemistry | partial | 16 | 48 | 96 | 64 | 0 | 0 | 0 | 6 | 0 | 0 |
-| autonomous-labs-automation | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| autonomous-labs-automation | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biochemistry | partial | 48 | 106 | 317 | 182 | 0 | 0 | 0 | 6 | 0 | 0 |
 | bioethics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biomaterials | partial | 26 | 69 | 162 | 101 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -47,7 +47,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | geroscience | partial | 28 | 81 | 135 | 99 | 0 | 0 | 0 | 4 | 0 | 0 |
 | heat-mass-transfer | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | immunology | partial | 16 | 48 | 96 | 64 | 0 | 0 | 0 | 6 | 0 | 0 |
-| instrumentation-and-sensors | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| instrumentation-and-sensors | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | lab-biosafety | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
 | lab-measurement | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
 | linear-algebra | partial | 22 | 62 | 133 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
@@ -74,7 +74,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | programming | partial | 28 | 78 | 145 | 93 | 0 | 0 | 0 | 5 | 0 | 0 |
 | regenerative-medicine | partial | 16 | 48 | 108 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | robotics | partial | 25 | 72 | 148 | 87 | 0 | 0 | 0 | 5 | 0 | 0 |
-| robotics-mechatronics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| robotics-mechatronics | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | signals-and-systems | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | signals-control | partial | 26 | 76 | 151 | 89 | 0 | 0 | 0 | 6 | 0 | 0 |
 | statics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -87,7 +87,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 80 packages, 1576 lessons, 4532 objectives, 9488 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 80 packages, 1576 lessons, 4532 objectives, 9536 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

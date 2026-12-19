@@ -1,4 +1,4 @@
-"""Autonomous Laboratories 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Autonomous Laboratories 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -134,29 +134,59 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     r_hyd_15 = (8.0 * 0.006 * 0.012) / (math.pi * (0.00030**4))
     wait_15 = 4.0 * r_hyd_15 * (200e-9 / P_ATM_PA)
 
+    sig_reg_sq_1 = (0.040**2) * (0.25 + (180.0**2) / (4.0 * (120.0**2)))
+    deep_margin_1 = 1.65 - 0.70 - 85.0 * math.sin(0.0020) - 3.0 * math.sqrt(0.045**2 + sig_reg_sq_1)
+    deep_vol_2 = boyle_deficit_ul(200.0, 920.0, 48.0) + 200.0 * 4200.0 / (P_ATM_PA - 4200.0)
+    dp_allow_3 = P_ATM_PA - (1080.0 * G_ACCEL * 0.040) - 3200.0 - 85000.0
+    r_hyd_deep_3 = (8.0 * 0.025 * 0.012) / (math.pi * (0.00020**4))
+    deep_qmax_3 = (dp_allow_3 / r_hyd_deep_3) * 1e9
+    deep_vgrav_4 = gravimetric_true_ul(48.60 + 0.0320 * 25.0, 0.9970)
+    deep_wq_6 = (0.850 * 120.0 / (1.0 - 0.850)) * ((1.0 + 0.50) / 2.0)
+    z_deep_7 = (0.720 - 0.800) / 0.200
+    deep_kappa_7 = norm_pdf(z_deep_7) / norm_cdf(z_deep_7)
+    deep_mi_8 = 0.5 * math.log((1.0 + 0.400 / 0.100) ** 2 - (0.080 / 0.100) ** 2)
+    deep_ewma_sd_9 = 0.90 * math.sqrt((0.20 / (2.0 - 0.20)) * (1.0 - (1.0 - 0.20) ** 6))
+    q_ind_10 = (1.0 - 0.040) * 0.020
+    deep_pfd_10 = 3.0 * (q_ind_10**2) * (1.0 - q_ind_10) + (q_ind_10**3) + 0.040 * 0.020
+    mean_imp_11 = (7.0 / 8.0) * 80.00
+    var_imp_11 = (6.0 * (0.600**2) + (7.0 * 1.0 / 8.0) * (80.00**2)) / 7.0
+    deep_cv_11 = 100.0 * math.sqrt(var_imp_11) / mean_imp_11
+    deep_qopt_13 = min((12000.0 / (2.0 * 25.0 * 0.00040)) ** (1.0 / 3.0), 110.0, 120.0)
+
     return {
         f"{CID}-1:rss-tip-error": (rss_positioning_mm(0.050, 0.045, 250.0, 0.00032), "mm"),
         f"{CID}-1:well-clearance-margin": (1.65 - 0.70 - 3.0 * 0.110, "mm"),
+        f"{CID}-1:deep-deriv-calc": (deep_margin_1, "mm"),
         f"{CID}-2:boyle-deficit": (boyle_deficit_ul(250.0, 1000.0, 50.0), "μL"),
         f"{CID}-2:thermal-cushion-drift": (240.0 * (8.0 / 298.0), "μL"),
+        f"{CID}-2:deep-deriv-calc": (deep_vol_2, "μL"),
         f"{CID}-3:hp-pressure-drop": (hagen_poiseuille_pa(10.0, 12.0, 50.0, 0.25), "Pa"),
         f"{CID}-3:rc-lag-tau": (tau_3, "s"),
+        f"{CID}-3:deep-deriv-calc": (deep_qmax_3, ""),
         f"{CID}-4:gravimetric-buoyancy": (gravimetric_true_ul(124.50, 1.050), "μL"),
         f"{CID}-4:z-prime-factor": (1.0 - (3.0 * (0.040 + 0.020)) / abs(1.20 - 0.10), ""),
+        f"{CID}-4:deep-deriv-calc": (deep_vgrav_4, "μL"),
         f"{CID}-5:banker-free-slots": (0.0, ""),
         f"{CID}-5:petri-invariant-bound": (1.0, ""),
+        f"{CID}-5:deep-deriv-calc": (10.0 - 1.0 - 2.0 - 2.0 * 2.0, ""),
         f"{CID}-6:bottleneck-throughput": (bottleneck_tp_pph(195.0, 140.0, 1350.0, 6), ""),
         f"{CID}-6:gantt-makespan": ((180.0 + 900.0 + 120.0) + 9.0 * 180.0, "s"),
+        f"{CID}-6:deep-deriv-calc": (deep_wq_6, "s"),
         f"{CID}-7:gp-posterior-mean": (mu_7, ""),
         f"{CID}-7:expected-improvement": (ei_7, ""),
+        f"{CID}-7:deep-deriv-calc": (deep_kappa_7, ""),
         f"{CID}-8:local-penalization": (0.250 * (1.0 - math.exp(-(0.30**2) / (2.0 * (0.40**2)))), ""),
         f"{CID}-8:regret-bound": ((0.920 + 2.0 * 0.080) - (0.900 - 2.0 * 0.050), ""),
+        f"{CID}-8:deep-deriv-calc": (deep_mi_8, ""),
         f"{CID}-9:ewma-ucl": (50.0 + 3.0 * 0.60 * math.sqrt(0.20 / 1.80), "μL"),
         f"{CID}-9:cusum-step3": (c3, "μL"),
+        f"{CID}-9:deep-deriv-calc": (deep_ewma_sd_9, "μL"),
         f"{CID}-10:watchdog-margin": (watchdog_margin_s(0.550, 0.140, 0.110), "s"),
         f"{CID}-10:fault-tree-ccf": (((1.0 - 0.080) ** 2) * (0.025**2) + 0.080 * 0.025, ""),
+        f"{CID}-10:deep-deriv-calc": (deep_pfd_10, ""),
         f"{CID}-11:missing-preserving-cv": (cv_11, "%"),
         f"{CID}-11:zero-imputation-cv": (bad_cv_11, "%"),
+        f"{CID}-11:deep-deriv-calc": (deep_cv_11, "%"),
         f"{CID}-12:lh02-boyle-deficit": (
             boyle_deficit_ul(float(lh02["dead_vol_ul"]), float(lh02["fluid_density_kg_m3"]), float(lh02["head_height_mm"])),
             "μL",
@@ -167,6 +197,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         ),
         f"{CID}-13:coupled-pipette-cycle": (3600.0 / max(200.0, 190.0), ""),
         f"{CID}-13:max-feasible-flow": (q_max_13, ""),
+        f"{CID}-13:deep-deriv-calc": (deep_qopt_13, ""),
         f"{CID}-14:syringe-step-vol": (math.pi * (3.00**2) * (2.00 / (200.0 * 16.0)), "μL"),
         f"{CID}-14:lead-screw-torque-margin": (0.250 / ((60.0 * 0.0040) / (2.0 * math.pi * 0.45)), ""),
         f"{CID}-project-guide:rehearsal-rss": (
@@ -329,7 +360,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_autonomous_labs_automation_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -343,7 +374,7 @@ def test_autonomous_labs_automation_package_structure_provenance_and_exclusions(
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert len({q["type"] for q in BANK.values()}) == 5
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 

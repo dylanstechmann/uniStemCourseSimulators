@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "instrumentation-and-sensors:case",
-      "prompt": "A synthetic strain bridge shows an unexplained +4.00 mV zero-load offset at V_ex = 6.00 V, and a single common-mode test yields V_cm,err = 2.00 mV at G = 100. Explain why neither single-point measurement uniquely separates self-heating from mechanical preload or internal INA CMRR from external cable imbalance, and propose two orthogonal perturbation probes without making clinical or regulatory claims.",
+      "prompt": "A synthetic 350 ohm strain bridge exhibits an unexplained +4.00 mV zero-load output at V_ex = 6.00 V, while its three-op-amp INA front end (G = 100, Stage-1 gain G_1 = 100, V_cm = 2.00 V) reports a single-point common-mode output error V_cm,err = 2.00 mV. Simultaneously, a 14-bit SAR ADC downstream (ideal SQNR = 86.04 dB) measures only 77.0 dB SINAD (ENOB = 12.50 bits) on a 50.0 kHz full-scale tone, and a single-frequency 400 Hz attenuation test measures -3.0 dB. Using cubic self-heating scaling (V_sh proportional to V_ex³), the effective CMRR decomposition 1/CMRR_eff = 1/CMRR_INA + ΔR_s/R_cm (plus Stage-2 resistor-mismatch bound (1 + G_diff)/(4 ΔR/R)), combined quantization/thermal/jitter SINAD budgeting, and phase-vs-frequency response, explain why none of these scalar observations uniquely identifies one hardware fault, and design orthogonal perturbation probes that cleanly isolate every degeneracy without making clinical or regulatory claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "instrumentation-and-sensors-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "instrumentation-and-sensors-case-criterion-1",
-          "criterion": "Explains that halving V_ex scales linear resistor mismatch by 1/2 while scaling self-heating drift cubically by (1/2)^3 = 1/8.",
+          "criterion": "Shows quantitatively that halving V_ex from 6.00 V to 3.00 V scales linear bridge resistor mismatch or mechanical preload by 1/2 (+2.00 mV) while scaling Joule self-heating drift cubically by (1/2)³ = 1/8 (+0.50 mV), cleanly separating static preload from thermal excitation bias.",
           "points": 0,
           "levels": []
         },
         {
           "id": "instrumentation-and-sensors-case-criterion-2",
-          "criterion": "Explains that shorting INA inputs (Delta_R_s = 0) or injecting a known Delta_R_s perturbation separates internal IC CMRR from source-impedance imbalance.",
+          "criterion": "Demonstrates via 1/CMRR_eff = 1/CMRR_INA + ΔR_s/R_cm that a single balanced V_cm,err = 2.00 mV measurement cannot distinguish Stage-2 resistor-mismatch CMRR from external cable imbalance or finite R_cm, and proposes shorting INA inputs (ΔR_s = 0) plus injecting a known series ΔR_test to isolate both mechanisms.",
           "points": 0,
           "levels": []
         },
         {
           "id": "instrumentation-and-sensors-case-criterion-3",
-          "criterion": "Keeps all conclusions bounded to synthetic mathematical model identifiability without clinical diagnosis, FDA/EMA regulatory clearance, or human dosing claims.",
+          "criterion": "Separates dynamic transducer resonance from 1st-order electrical filter roll-off via multi-frequency phase lag or electrical step injection, and separates clock aperture jitter (-20 log10(2π f_in t_j), which degrades 20 dB/decade with f_in) from broadband front-end ENBW thermal noise or harmonic distortion by sweeping tone frequency f_in.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "instrumentation-and-sensors-case-criterion-4",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic mathematical model identifiability and GUM uncertainty framing without clinical diagnosis, medical-device regulatory clearance, commercialization, or human physiological claims.",
           "points": 0,
           "levels": []
         }

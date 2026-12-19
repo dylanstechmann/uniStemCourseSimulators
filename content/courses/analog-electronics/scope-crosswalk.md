@@ -1,6 +1,6 @@
 # Analog Electronics Scope Crosswalk
 
-This crosswalk covers `analog-electronics` version `0.1.0` (14 proposed weeks, 17 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare, Engineering LibreTexts, and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute engineering review, university equivalency, accreditation, or hardware safety/regulatory qualification.
+This crosswalk covers `analog-electronics` version `0.2.0` (14 proposed weeks, 17 modules/lessons, 114 public practice items, 80 retrieval cards, 6 self-assessment Case studio entries; partial, unreviewed, and formative-only). It is an AI-assisted comparison against official public MIT OpenCourseWare, Engineering LibreTexts, and OpenStax comparator/reference pages checked on 2026-12-14, deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware-confounder diagnostics across core modules 01–12. It does not constitute engineering review, university equivalency, accreditation, or hardware safety/regulatory qualification.
 
 ## Comparator boundaries
 

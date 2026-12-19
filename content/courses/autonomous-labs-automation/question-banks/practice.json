@@ -298,6 +298,40 @@
       ]
     },
     {
+      "id": "autonomous-labs-automation-1:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic 384-well gantry (r_well = 1.65 mm, r_tip = 0.70 mm) calibrates N = 4 deck corner fiducials placed symmetrically at radial distance r_fid = 120.0 mm from the deck centroid (S_r^2 = 4 × 120.0^2 mm^2) using a touch probe with repeatability sigma_p = 0.040 mm. At an extrapolated well radius r_ext = 180.0 mm from the centroid, linear stage repeatability is sigma_stage = 0.045 mm (sigma_theta = 0), and an uncalibrated vertical Abbe pitch tilt theta = 0.0020 rad acts over offset L_Abbe = 85.0 mm (delta_x_Abbe = L_Abbe × sin(theta)). Using sigma_reg^2 = sigma_p^2 × (1/N + r_ext^2 / S_r^2) and subtracting deterministic Abbe bias outside RSS, calculate the remaining 3-sigma radial clearance margin in mm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.6070116744132488,
+        "unit": "mm",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate sigma_reg^2 = 0.040^2 × (0.25 + 180^2 / 57600), combine in RSS with sigma_stage = 0.045 mm, then subtract both L_Abbe × sin(0.0020) and 3 × sigma_xy from r_well - r_tip.",
+        "solution": "sigma_reg^2 = 0.00130 mm^2; sigma_xy = sqrt(0.045^2 + 0.00130) = 0.05766 mm (3 × sigma_xy = 0.1730 mm); Abbe bias = 85.0 × sin(0.0020) = 0.1700 mm; clearance margin = 1.65 - 0.70 - 0.1700 - 0.1730 = 0.6070 mm.",
+        "lesson_ids": [
+          "autonomous-labs-automation-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "autonomous-labs-automation-2:boyle-deficit",
       "type": "numeric",
       "prompt": "An air-displacement pipette with dead volume V_d = 250.0 uL aspirates liquid of density 1000.0 kg/m^3 to a column height h = 50.0 mm at ambient pressure P0 = 101325 Pa (g = 9.80665 m/s^2). Calculate the Boyle dead-volume aspiration deficit delta_V_boyle in uL. Enter the value and unit.",
@@ -593,6 +627,40 @@
       ]
     },
     {
+      "id": "autonomous-labs-automation-2:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "An unprewetted (dry) air-displacement pipette channel with dead volume V_dead = 200.0 μL at ambient pressure P0 = 101325 Pa and T0 = 298.0 K aspirates an aqueous-ethanol mixture (density 920.0 kg/m^3, equilibrium vapor pressure P_vap = 4200.0 Pa) to column height h = 48.0 mm (g = 9.80665 m/s^2). Assuming isothermal equilibration and full headspace vapor saturation during the first dry draw, calculate the combined under-aspiration volume deficit delta_V_total = V_dead × dP_h / (P0 - dP_h) + V_dead × P_vap / (P0 - P_vap) in μL. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 9.507114986281644,
+        "unit": "μL",
+        "tolerance": 0.08,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Compute hydrostatic head dP_h = rho × g × h (with h in meters), evaluate the Boyle hydrostatic expansion term, and add the dry-tip vapor-saturation expansion term.",
+        "solution": "dP_h = 920.0 × 9.80665 × 0.0480 = 433.06 Pa; hydrostatic deficit = 200.0 × (433.06 / 100891.94) = 0.8585 μL; vapor-saturation expansion = 200.0 × (4200.0 / 97125.0) = 8.6486 μL; total deficit = 9.507 μL.",
+        "lesson_ids": [
+          "autonomous-labs-automation-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "autonomous-labs-automation-3:hp-pressure-drop",
       "type": "numeric",
       "prompt": "A synthetic pipette aspirates viscous reagent (viscosity 10.0 mPa*s) at flow rate Q = 50.0 uL/s through a cylindrical tip orifice of length L_tip = 12.0 mm and inner radius r_tip = 0.25 mm. Calculate the Hagen-Poiseuille aspiration pressure drop delta_P_HP in Pa. Enter the value and unit.",
@@ -872,6 +940,38 @@
         "High blowout velocity lowers fluid viscosity permanently.",
         "Blowout eliminates the need for XY deck fiducials."
       ]
+    },
+    {
+      "id": "autonomous-labs-automation-3:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A pipette tip orifice modeled as an effective cylinder of length L_tip = 12.0 mm and inner radius r_tip = 0.20 mm aspirates a viscous buffer (viscosity 25.0 mPa·s, density 1080 kg/m^3, vapor pressure P_vap = 3200 Pa) to column height h = 40.0 mm at ambient pressure P0 = 101325 Pa (g = 9.80665 m/s^2). Enforcing an outgassing and air-ingestion safety margin delta_P_margin = 85000 Pa above P_vap (so P0 - rho × g × h - delta_P_HP >= P_vap + delta_P_margin), calculate the maximum permissible aspiration flow rate Q_max in μL/s. Enter the numeric value in μL/s only.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 26.601650930536483,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract rho × g × h, P_vap, and delta_P_margin from P0 to find allowable viscous pressure drop, then divide by R_hyd = 8 × mu × L_tip / (pi × r_tip^4) and convert m^3/s to μL/s.",
+        "solution": "dP_h = 423.65 Pa; allowable delta_P_HP = 101325 - 423.65 - 3200 - 85000 = 12701.35 Pa; R_hyd = 4.7746 × 10¹¹ Pa·s/m^3; Q_max = (12701.35 / R_hyd) × 10⁹ = 26.60 μL/s.",
+        "lesson_ids": [
+          "autonomous-labs-automation-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
     },
     {
       "id": "autonomous-labs-automation-4:gravimetric-buoyancy",
@@ -1165,6 +1265,40 @@
         "Because NIR light converts air-displacement tips into positive-displacement plungers.",
         "Because Beer-Lambert fails below 600 nm."
       ]
+    },
+    {
+      "id": "autonomous-labs-automation-4:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "An inline analytical microbalance records apparent mass m_obs = 48.60 mg at settling time t = 25.0 s after dispensing pure water (density rho_w = 0.9970 g/mL = 997.0 kg/m^3) in ambient air (rho_a = 1.20 kg/m^3, steel calibration reference rho_c = 8000 kg/m^3) while open-pan evaporation proceeds at constant rate m_dot_evap = 0.0320 mg/s. Using the combined evaporation back-extrapolation and ISO buoyancy equation V = ((m_obs + m_dot_evap × t) / rho_w) × (1 - rho_a / rho_c) / (1 - rho_a / rho_w), calculate the true dispensed volume V in μL. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 49.60091383812011,
+        "unit": "μL",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Reconstruct zero-time apparent mass m0 = m_obs + m_dot_evap × t first, divide by rho_w in g/mL, and multiply by the buoyancy factor.",
+        "solution": "m0 = 48.60 + 0.0320 × 25.0 = 49.40 mg; buoyancy factor B = (1 - 1.20/8000) / (1 - 1.20/997.0) = 1.001055; V = (49.40 / 0.9970) × 1.001055 = 49.601 μL.",
+        "lesson_ids": [
+          "autonomous-labs-automation-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
     },
     {
       "id": "autonomous-labs-automation-5:banker-free-slots",
@@ -1487,6 +1621,38 @@
       ]
     },
     {
+      "id": "autonomous-labs-automation-5:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic workcell Petri net models a shared multi-slot centrifuge rotor governed by the P-invariant conservation equation M(p_free) + M(p_load_A) + M(p_spin_A) + 2 × M(p_double_B) = K_inv, where balanced Assay B occupies two rotor slots per active token. Initially the rotor is idle with M0(p_free) = 10 and all active places equal to 0. After a valid firing sequence leaves M(p_load_A) = 1, M(p_spin_A) = 2, and M(p_double_B) = 2, use y^T M = y^T M0 to compute the exact remaining free rotor slot count M(p_free). Enter the dimensionless integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate K_inv = y^T M0 from the initial marking, then subtract M(p_load_A), M(p_spin_A), and 2 × M(p_double_B).",
+        "solution": "K_inv = 10; M(p_free) = 10 - 1 - 2 - 2(2) = 3 remaining free slots.",
+        "lesson_ids": [
+          "autonomous-labs-automation-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "autonomous-labs-automation-6:bottleneck-throughput",
       "type": "numeric",
       "prompt": "A synthetic 3-stage pipeline has liquid handler cycle time t_pipette = 195.0 s (1 slot), optical reader time t_reader = 140.0 s (1 slot), and incubator dwell t_inc = 1350.0 s across N_slots = 6 parallel slots. Calculate the steady-state bottleneck throughput in plates/h. Enter the bare number only.",
@@ -1759,6 +1925,40 @@
         "Serial execution is always twice as fast for N = 1.",
         "Single-plate makespan depends only on incubator slots."
       ]
+    },
+    {
+      "id": "autonomous-labs-automation-6:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A single-channel optical plate reader with mean service time S_bar = 120.0 s receives stochastic Poisson plate arrivals at server utilization rho = 0.850. Occasional barcode retries yield a service-time squared coefficient of variation c_s^2 = 0.50 (midway between deterministic M/D/1 and exponential M/M/1). Using the exact Pollaczek-Khinchine M/G/1 queueing formula W_q = (rho × S_bar / (1 - rho)) × (1 + c_s^2) / 2, calculate the mean waiting time in queue W_q in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 509.9999999999999,
+        "unit": "s",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute the M/M/1 baseline wait rho × S_bar / (1 - rho), then multiply by the variability factor (1 + c_s^2) / 2.",
+        "solution": "M/M/1 factor = (0.850 × 120.0) / 0.150 = 680.0 s; variability factor = (1 + 0.50) / 2 = 0.75; W_q = 680.0 × 0.75 = 510.0 s.",
+        "lesson_ids": [
+          "autonomous-labs-automation-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
     },
     {
       "id": "autonomous-labs-automation-7:gp-posterior-mean",
@@ -2050,6 +2250,38 @@
       ]
     },
     {
+      "id": "autonomous-labs-automation-7:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "At candidate formulation x_*, a Gaussian-process surrogate predicts posterior mean mu_* = 0.720 and standard deviation sigma_* = 0.200 against incumbent optimum y_best = 0.800, giving standardized improvement Z = (mu_* - y_best) / sigma_* = -0.400. Using the exact Expected Improvement partial derivatives (dEI/dmu_* = Phi(Z) and dEI/dsigma_* = phi(Z)), calculate the local exploration-to-exploitation marginal trade-off ratio kappa_eff = phi(Z) / Phi(Z) (the equivalent local UCB weight at Z = -0.400). Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.068756171745621,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate standard normal density phi(-0.400) = exp(-0.08) / sqrt(2 × pi) and CDF Phi(-0.400), then take their ratio.",
+        "solution": "At Z = -0.400, phi(-0.400) = 0.36827 and Phi(-0.400) = 0.34458, yielding kappa_eff = 0.36827 / 0.34458 = 1.0688.",
+        "lesson_ids": [
+          "autonomous-labs-automation-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "autonomous-labs-automation-8:local-penalization",
       "type": "numeric",
       "prompt": "In a batch BO step, x^(1) = 1.00 is already selected. Candidate x_B = 1.30 has unpenalized EI = 0.250 and local penalization radius r_pen = 0.40. Compute the penalized acquisition score alpha_batch(x_B) = EI * (1 - exp(-(x_B - x^(1))^2 / (2 * r_pen^2))). Enter the bare number only.",
@@ -2320,6 +2552,38 @@
         "To eliminate the need for barcode mapping.",
         "To reduce pipette dead volume physically."
       ]
+    },
+    {
+      "id": "autonomous-labs-automation-8:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A 2-well parallel plate batch proposes two candidate conditions with identical marginal GP posterior variance Sigma_11 = Sigma_22 = 0.400, cross-covariance Sigma_12 = 0.080, and observation noise variance sigma_n^2 = 0.100. Using the Shannon mutual-information log-determinant formula I(y_B; f | X) = 0.5 × ln(det(I_2 + Sigma_B / sigma_n^2)) (natural logarithm, in nats), calculate the batch information gain in nats. Enter the numeric value in nats only.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.596471221420848,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Form the 2 × 2 matrix M = I_2 + Sigma_B / 0.100 with diagonals 5.0 and off-diagonals 0.80, compute det(M) = 5.0^2 - 0.80^2, and take 0.5 × ln(det(M)).",
+        "solution": "det(M) = 25.0 - 0.64 = 24.36; I = 0.5 × ln(24.36) = 1.5965 nats (versus 1.0986 nats for redundant duplicates).",
+        "lesson_ids": [
+          "autonomous-labs-automation-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
     },
     {
       "id": "autonomous-labs-automation-9:ewma-ucl",
@@ -2598,6 +2862,40 @@
         "CUSUM alarms only occur on random false positives.",
         "Zeroing C_t^+ alters optical absorbance directly."
       ]
+    },
+    {
+      "id": "autonomous-labs-automation-9:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "An inline gravimetric EWMA control chart monitors 100.0 μL dispenses with in-control standard deviation sigma = 0.90 μL and smoothing constant lambda = 0.20. Using the exact finite-sample EWMA standard deviation sigma_{Z,t} = sigma × sqrt((lambda / (2 - lambda)) × (1 - (1 - lambda)^(2t))), calculate the exact time-varying standard deviation sigma_{Z,3} at step t = 3 in μL. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.25769563442169524,
+        "unit": "μL",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3
+        }
+      },
+      "feedback": {
+        "hint": "Compute lambda / (2 - lambda) = 0.20 / 1.80, multiply by 1 - 0.80^6, take the square root, and multiply by sigma = 0.90 μL.",
+        "solution": "lambda / (2 - lambda) = 1/9; 1 - 0.80^6 = 1 - 0.262144 = 0.737856; sigma_{Z,3} = 0.90 × sqrt(0.737856 / 9) = 0.30 × 0.85899 = 0.2577 μL.",
+        "lesson_ids": [
+          "autonomous-labs-automation-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
     },
     {
       "id": "autonomous-labs-automation-10:watchdog-margin",
@@ -2941,6 +3239,38 @@
       ]
     },
     {
+      "id": "autonomous-labs-automation-10:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic model-level spill-containment barrier uses 2-out-of-3 (2oo3) trip voting across three identical spill probes, each with single-channel unrevealed fail-danger probability q = 0.020 per demand and common-cause factor beta_CCF = 0.040. Letting q_ind = (1 - beta_CCF) × q, calculate the total 2oo3 fail-danger probability P_fd = 3 × q_ind^2 × (1 - q_ind) + q_ind^3 + beta_CCF × q. Enter the dimensionless probability value only.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.0018917642239999997,
+        "unit": "",
+        "tolerance": 5e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute q_ind = 0.960 × 0.020 = 0.0192 first, evaluate the binomial 2-or-3 failure sum, and add the linear common-cause term beta_CCF × q.",
+        "solution": "q_ind = 0.0192; independent term = 3(0.0192^2)(0.9808) + 0.0192^3 = 0.001092; common-cause term = 0.040 × 0.020 = 0.000800; P_fd = 0.001892.",
+        "lesson_ids": [
+          "autonomous-labs-automation-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "autonomous-labs-automation-11:missing-preserving-cv",
       "type": "numeric",
       "prompt": "Five gravimetric test transfers record volumes [99.2, 100.4, 99.8, 100.6] uL in Wells A1-A4 while Well A5 has a blank missing entry (evidence_status = 'gravimetric-unrecorded'). Preserving the blank without zero imputation, calculate the valid sample CV% (100 * s / mean). Enter the value and % unit.",
@@ -3211,6 +3541,38 @@
         "Batch diversity increases monotonically.",
         "Watchdog latency margin improves."
       ]
+    },
+    {
+      "id": "autonomous-labs-automation-11:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "An automated gravimetric audit plate contains n = 7 valid replicate wells with sample mean 80.00 μL and sample standard deviation s_n = 0.600 μL, plus k = 1 unrecorded blank well ('gravimetric-optical-unrecorded'). Using the closed-form zero-imputation variance equation s_imp^2 = ((n - 1) × s_n^2 + (n × k / (n + k)) × x_bar^2) / (n + k - 1) and corrupted mean x_bar_imp = (n / (n + k)) × x_bar, calculate the corrupted CV_imp% = 100 × s_imp / x_bar_imp caused by silently imputing 0.0 μL for the blank well. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 40.41389363614721,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute x_bar_imp = (7/8) × 80.00 = 70.00 μL and s_imp^2 = (6 × 0.36 + (7/8) × 6400) / 7, then take 100 × sqrt(s_imp^2) / x_bar_imp.",
+        "solution": "x_bar_imp = 70.00 μL; s_imp^2 = (2.16 + 5600.0) / 7 = 800.31 μL^2 (s_imp = 28.290 μL); CV_imp = 100 × 28.290 / 70.00 = 40.41%.",
+        "lesson_ids": [
+          "autonomous-labs-automation-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
     },
     {
       "id": "autonomous-labs-automation-12:lh02-boyle-deficit",
@@ -3780,6 +4142,38 @@
         "When A has the lowest BOM cost only.",
         "Whenever A uses an 8-channel pipette."
       ]
+    },
+    {
+      "id": "autonomous-labs-automation-13:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A coupled workcell transfers V_batch = 12000 μL per plate with non-stroke overhead t_fixed + t_grav + t_ver = 140.0 s, downstream reader bottleneck t_reader = 240.0 s (fixing Pareto-dominance ceiling Q_bn = 120.0 μL/s), and cavitation ceiling Q_cav = 110.0 μL/s. Minimizing scalarized cycle-plus-error Lagrangian L(Q) = w1 × (V_batch / Q) + w2 × c_Q × Q^2 with pressure-variance coefficient c_Q = 0.00040 (s/μL)^2 and weight ratio w2 / w1 = 25.0 s, use the KKT stationarity solution Q* = (V_batch / (2 × (w2 / w1) × c_Q))^(1/3) clamped to min(Q*, Q_cav, Q_bn) to calculate the optimal flow rate Q_opt in μL/s. Enter the numeric value in μL/s only.",
+      "points": 1,
+      "objective_ids": [
+        "autonomous-labs-automation-13-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 84.3432665301749,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 2 × 25.0 × 0.00040 = 0.020, divide 12000 by 0.020, take the cube root, and confirm it lies below both Q_cav = 110 μL/s and Q_bn = 120 μL/s.",
+        "solution": "Q* = (12000 / 0.020)^(1/3) = (600000)^(1/3) = 84.34 μL/s; since 84.34 < min(110.0, 120.0), Q_opt = 84.34 μL/s.",
+        "lesson_ids": [
+          "autonomous-labs-automation-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic autonomous-labs-automation derivation practice item authored with AI assistance for Wave 6C (0.2.0); no external prose, code, or dataset imported."
+        ]
+      }
     },
     {
       "id": "autonomous-labs-automation-14:syringe-step-vol",

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "robotics-mechatronics:case",
-      "prompt": "A synthetic single-axis servo trace matches steady current I = 1.500 A at omega_m = 40.0 rad/s and load tau_eff = 0.220 N*m, while a 1D EKF matches Kalman gain K = 0.800. Explain why neither scalar match uniquely identifies (K_t, b_eff) or (P_pred, R), and propose orthogonal multi-condition checks without claiming physical robot safety certification.",
+      "prompt": "A synthetic single-axis servo trace matches steady current I = 1.500 A at omega_m = 40.0 rad/s and shaft load tau_eff = 0.220 N·m (fit equally well by D1: K_t = 0.200 N·m/A, b_eff = 2.00 × 10⁻³ N·m·s/rad and D2: K_t = 0.220 N·m/A, b_eff = 2.75 × 10⁻³ N·m·s/rad), while a computed-torque joint loop exhibits unexpected overshoot under a new payload (rho = M_hat / M < 1) and a 1D EKF matches Kalman gain K = 0.800 (fit equally well by E1: P_pred = 0.080 m², R = 0.020 m² and E2: P_pred = 0.160 m², R = 0.040 m²). Using steady-state electromechanical balance, computed-torque error scaling (zeta_eff = zeta sqrt(rho)), and Normalized Innovation Squared (NIS = y^T S⁻¹ y) with Joseph-form covariance updates, explain why single-operating-point matches fail to identify (K_t, b_eff, J_eq) or (P_pred, R), quantify how orthogonal multi-speed (100 rad/s), nonzero-acceleration, and NIS checks (y = 0.300 m) break every degeneracy, and keep all conclusions strictly bounded to synthetic identifiability without claiming physical robot safety certification.",
       "mode": "self-assessment",
       "objective_ids": [
         "robotics-mechatronics-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "robotics-mechatronics-case-criterion-1",
-          "criterion": "Explains that I = (tau_eff + b_eff*omega_m)/K_t constrains only a line in (1/K_t, b_eff/K_t) at one speed-load point and requires multi-speed plus multi-torque excitation.",
+          "criterion": "Proves that steady-state I = (tau_eff + b_eff omega_m) / K_t imposes only one linear constraint on (1/K_t, b_eff/K_t) at omega_m = 40.0 rad/s (where D1 and D2 both give 1.500 A) and demonstrates how probing at omega_m = 100.0 rad/s separates D1 (2.100 A) from D2 (2.250 A) by 0.150 A while noting that reflected inertia J_eq = J_m + J_L/N² vanishes unless nonzero acceleration (ddq != 0) is excited.",
           "points": 0,
           "levels": []
         },
         {
           "id": "robotics-mechatronics-case-criterion-2",
-          "criterion": "Explains that K = P_pred/(P_pred + R) is invariant to scaling (P_pred, R) by a common constant, requiring Normalized Innovation Squared (NIS = y^2 / S) to verify absolute covariance scale.",
+          "criterion": "Connects unmodeled payload inertia mismatch rho = M_hat / M < 1 in computed-torque control to simultaneous drops in effective natural frequency (omega_n,eff = omega_n sqrt(rho)) and damping ratio (zeta_eff = zeta sqrt(rho)), distinguishing dynamic inertial lag from static gravity sag e_ss = (M_hat K_p)⁻¹ (g - g_hat).",
           "points": 0,
           "levels": []
         },
         {
           "id": "robotics-mechatronics-case-criterion-3",
-          "criterion": "Keeps claims strictly bounded to synthetic mathematical identifiability without ISO 10218, ISO/TS 15066, UL, CE, or regulatory safety certification claims.",
+          "criterion": "Demonstrates that Kalman gain K = P_pred / (P_pred + R) = 0.800 is invariant to common scaling (alpha P_pred, alpha R), explains why Joseph-form updates preserve symmetric PSD covariance, and applies NIS = y² / S on y = 0.300 m to separate E1 (NIS = 0.900, consistent with E[NIS] = 1) from over-inflated E2 (NIS = 0.450).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "robotics-mechatronics-case-criterion-4",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability and stochastic filter consistency without making ISO 10218, ISO/TS 15066, ANSI/RIA R15.06, IEC 61508 SIL / ISO 13849 PL, UL 1740, CE Machinery Regulation, clinical, or road-deployment certification claims.",
           "points": 0,
           "levels": []
         }

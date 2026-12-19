@@ -11,9 +11,9 @@ This is a personal hobby and learning project developed with substantial AI assi
 | Course and syllabus | Version | Calendar blocks | Project guide block | Guide |
 | --- | --- | ---: | ---: | --- |
 | [Agriculture, Construction and Closed-Loop Habitats (partial survey)](../content/courses/agriculture-construction-habitats/syllabus.md) | 0.16.0 | 18 | 8 | [Project guide](../content/courses/agriculture-construction-habitats/assignments/integrative-habitat-project-guide.md) |
-| [Analog Electronics](../content/courses/analog-electronics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/analog-electronics/assignments/sensor-afe-design-project-guide.md) |
+| [Analog Electronics](../content/courses/analog-electronics/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/analog-electronics/assignments/sensor-afe-design-project-guide.md) |
 | [Analytical Chemistry](../content/courses/analytical-chemistry/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/analytical-chemistry/assignments/method-validation-project-guide.md) |
-| [Autonomous Laboratories, Liquid Handling & Closed-Loop Experimentation](../content/courses/autonomous-labs-automation/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/autonomous-labs-automation/assignments/closed-loop-assay-project-guide.md) |
+| [Autonomous Laboratories, Liquid Handling & Closed-Loop Experimentation](../content/courses/autonomous-labs-automation/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/autonomous-labs-automation/assignments/closed-loop-assay-project-guide.md) |
 | [Biochemistry I: Proteins, Enzymes & Metabolism](../content/courses/biochemistry/syllabus.md) | 0.8.0 | 14 | 5 | [Project guide](../content/courses/biochemistry/assignments/protein-state-project-guide.md) |
 | [Bioethics in Regenerative and Translational Science](../content/courses/bioethics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/bioethics/assignments/translational-governance-audit-project-guide.md) |
 | [Biomaterials & Tissue Engineering](../content/courses/biomaterials/syllabus.md) | 0.7.0 | 14 | 12 | [Project guide](../content/courses/biomaterials/assignments/scaffold-property-project-guide.md) |
@@ -51,7 +51,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Geroscience & Regenerative Biology](../content/courses/geroscience/syllabus.md) | 0.12.0 | 14 | 14 | [Project guide](../content/courses/geroscience/assignments/surrogate-evidence-project-guide.md) |
 | [Heat and Mass Transfer](../content/courses/heat-mass-transfer/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/heat-mass-transfer/assignments/thermal-mass-audit-project-guide.md) |
 | [Immunology](../content/courses/immunology/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/immunology/assignments/immune-assay-design-project-guide.md) |
-| [Instrumentation and Sensors](../content/courses/instrumentation-and-sensors/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/instrumentation-and-sensors/assignments/sensor-daq-audit-project-guide.md) |
+| [Instrumentation and Sensors](../content/courses/instrumentation-and-sensors/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/instrumentation-and-sensors/assignments/sensor-daq-audit-project-guide.md) |
 | [Laboratory Safety and Biosafety](../content/courses/lab-biosafety/syllabus.md) | 0.1.0 | 6 | 6 | [Project guide](../content/courses/lab-biosafety/assignments/ipsc-project-biosafety-plan-guide.md) |
 | [Laboratory Measurement and Solution Preparation](../content/courses/lab-measurement/syllabus.md) | 0.1.0 | 6 | 6 | [Project guide](../content/courses/lab-measurement/assignments/reagent-and-assay-qualification-project-guide.md) |
 | [Linear Algebra for Modeling & Robotics](../content/courses/linear-algebra/syllabus.md) | 0.5.0 | 14 | 12 | [Project guide](../content/courses/linear-algebra/assignments/hidden-state-reconstruction-project-guide.md) |
@@ -78,7 +78,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Programming & Numerical Methods for Bioengineering](../content/courses/programming/syllabus.md) | 0.7.0 | 14 | 13 | [Project guide](../content/courses/programming/assignments/sensor-calibration-project-guide.md) |
 | [Regenerative Medicine](../content/courses/regenerative-medicine/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/regenerative-medicine/assignments/regen-construct-audit-project-guide.md) |
 | [Robotics & Mechatronics](../content/courses/robotics/syllabus.md) | 0.8.1 | 15 | 13 | [Project guide](../content/courses/robotics/assignments/trajectory-margin-project-guide.md) |
-| [Robotics and Mechatronics](../content/courses/robotics-mechatronics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/robotics-mechatronics/assignments/mechatronic-drive-audit-project-guide.md) |
+| [Robotics and Mechatronics](../content/courses/robotics-mechatronics/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/robotics-mechatronics/assignments/mechatronic-drive-audit-project-guide.md) |
 | [Signals and Systems](../content/courses/signals-and-systems/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/signals-and-systems/assignments/signal-chain-audit-project-guide.md) |
 | [Signals, Systems & Feedback Control](../content/courses/signals-control/syllabus.md) | 0.6.1 | 14 | 13 | [Project guide](../content/courses/signals-control/assignments/sampled-loop-project-guide.md) |
 | [Engineering Statics](../content/courses/statics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/statics/assignments/truss-frame-rig-project-guide.md) |

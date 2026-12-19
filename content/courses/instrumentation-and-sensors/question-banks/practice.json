@@ -291,6 +291,38 @@
       }
     },
     {
+      "id": "instrumentation-and-sensors-1:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A combined voltage uncertainty budget sums two independent components: u_1 = 0.400 mV (Type A with ν_1 = 8 degrees of freedom) and u_2 = 0.300 mV (Type A with ν_2 = 16 degrees of freedom). Using the Welch-Satterthwaite formula ν_eff = u_c⁴ / (u_1⁴ / ν_1 + u_2⁴ / ν_2), calculate the effective degrees of freedom ν_eff. Enter the dimensionless numeric value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 16.863406408094434,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute u_c = sqrt(0.400² + 0.300²) = 0.500 mV, then divide 0.500⁴ by (0.400⁴ / 8 + 0.300⁴ / 16).",
+        "solution": "u_c = 0.500 mV, so u_c⁴ = 0.0625 mV⁴. Denominator = 0.0256/8 + 0.0081/16 = 0.003200 + 0.00050625 = 0.00370625, giving ν_eff = 16.86.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "instrumentation-and-sensors-2:thermal-probe-settling",
       "type": "numeric",
       "prompt": "A synthetic lumped thermal probe (rho = 8000 kg/m^3, c_p = 480 J/(kg*K), V = 1.50×10⁻⁸ m^3, A = 3.00×10⁻⁵ m^2) sits in fluid with h = 300 W/(m^2*K). Calculate the time required to complete 95% of a step temperature change in seconds. Enter the value and unit.",
@@ -565,6 +597,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-2:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A first-order thermal probe with unity static gain (K = 1) and time constant τ = 5.00 s starts at equilibrium y(0) = 0 and tracks a linear temperature ramp u(t) = u̇_0 · t with rate u̇_0 = 0.800 K/s. Using the exact ODE ramp solution e(t) = u(t) - y(t) = u̇_0 · τ · (1 - exp(-t / τ)), calculate the dynamic tracking lag error e(t) at t = 8.00 s in kelvin. Enter the numeric value in K only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.1924139280213786,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate steady-state ramp error e_ss = u̇_0 · τ = 4.00 K, then multiply by (1 - exp(-8.00 / 5.00)).",
+        "solution": "e_ss = 0.800 × 5.00 = 4.00 K; exp(-1.60) = 0.20190, so e(8.00 s) = 4.00 × 0.79810 = 3.192 K.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -845,6 +909,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-3:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic underdamped seismic accelerometer has undamped natural frequency f_n = 500 Hz and damping ratio ζ = 0.200 (below the 1 / sqrt(2) peaking boundary). Using the first-principles resonance formula M_r = 1 / (2 · ζ · sqrt(1 - ζ²)), calculate the steady-state resonant peak magnification factor M_r. Enter the dimensionless numeric value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.5515518153991437,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute ζ = 0.200 directly into M_r = 1 / (2 · ζ · sqrt(1 - ζ²)).",
+        "solution": "sqrt(1 - 0.04) = 0.97980; M_r = 1 / (0.400 × 0.97980) = 2.552.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1135,6 +1231,38 @@
       }
     },
     {
+      "id": "instrumentation-and-sensors-4:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic doped-silicon piezoresistive strain gauge with gauge factor G_F = 110.0 is wired in a quarter-bridge and subjected to tensile strain ε = 500 microstrain (5.00 × 10⁻⁴), giving fractional shift δ = G_F · ε = 0.0550. Using the exact quarter-bridge output V_exact = V_ex · δ / (4 + 2δ) versus linearized V_lin = V_ex · δ / 4, calculate the percent nonlinearity error [(V_lin - V_exact) / V_lin] × 100% = [δ / (2 + δ)] × 100%. Enter the numeric percentage value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.67639902676399,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute δ = 110.0 × 5.00 × 10⁻⁴ = 0.0550, then evaluate 100 × δ / (2 + δ).",
+        "solution": "δ = 0.0550; relative nonlinearity error = (0.0550 / 2.0550) × 100% = 2.676%.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "instrumentation-and-sensors-5:ntc-beta-resistance",
       "type": "numeric",
       "prompt": "A synthetic NTC thermistor has R_0 = 10000 ohm at T_0 = 298.15 K and Beta = 3950 K. Calculate its resistance at T = 323.15 K in ohms. Enter the value and unit.",
@@ -1417,6 +1545,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-5:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic NTC thermistor has R_0 = 8000 ohm at T_0 = 298.15 K, β = 3900 K, and thermal dissipation constant G_th = 2.00 mW/K. It is excited with a constant DC current I = 0.400 mA in a 298.15 K bath. Combining self-heating rise ΔT_sh = I² · R_0 / G_th with local fractional sensitivity |α(T_0)| = β / T_0², calculate the magnitude of the first-order self-heating resistance shift |ΔR / R_0| in percent (%). Enter the numeric percentage value only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.807856790529131,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find P = I² · R_0 in mW, divide by G_th = 2.00 mW/K to get ΔT_sh, then multiply by (β / T_0²) × 100%.",
+        "solution": "P = (4.00 × 10⁻⁴)² × 8000 = 1.280 mW, so ΔT_sh = 1.280 / 2.00 = 0.640 K. With |α(298.15 K)| = 3900 / 298.15² = 4.3873%/K, |ΔR / R_0| = 4.3873% × 0.640 = 2.808%.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1707,6 +1867,38 @@
       }
     },
     {
+      "id": "instrumentation-and-sensors-6:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic n-type semiconductor Hall plate of thickness t = 2.00 μm and carrier density n = 2.50 × 10²² m⁻³ carries bias current I = 4.00 mA perpendicular to magnetic flux density B = 0.150 T (elementary charge e = 1.60218 × 10⁻¹⁹ C). Using the Lorentz-equilibrium relation V_H = I · B / (n · e · t), calculate the Hall voltage V_H in millivolts (mV). Enter the numeric value in mV only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 74.89810889352916,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert I = 4.00 × 10⁻³ A and t = 2.00 × 10⁻⁶ m into SI units before evaluating I · B / (n · e · t), then multiply by 1000 for mV.",
+        "solution": "Numerator I · B = 6.00 × 10⁻⁴ A·T; denominator n · e · t = (2.50 × 10²²)(1.60218 × 10⁻¹⁹)(2.00 × 10⁻⁶) = 8.0109 × 10⁻³, giving V_H = 0.07490 V = 74.90 mV.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "instrumentation-and-sensors-7:photodiode-tia-output",
       "type": "numeric",
       "prompt": "A silicon photodiode at wavelength lambda = 850 nm has external quantum efficiency eta = 0.82 and receives P_opt = 15.0 uW optical power while driving a transimpedance amplifier with R_f = 200 kohm. Calculate the TIA output voltage magnitude |V_out| in volts. Enter the value and unit.",
@@ -1989,6 +2181,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-7:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A silicon photodiode transimpedance amplifier uses feedback resistor R_f = 250 kΩ at T = 300.0 K (k_B = 1.38065 × 10⁻²³ J/K, q = 1.60218 × 10⁻¹⁹ C). Equating shot-noise current density 2 · q · I_cross to feedback-resistor Johnson noise 4 · k_B · T / R_f gives I_cross = 2 · k_B · T / (q · R_f). Calculate the crossover current I_cross in nanoamperes (nA). Enter the numeric value in nA only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 206.81599829148428,
+        "unit": "",
+        "tolerance": 1.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute thermal voltage V_T = k_B · T / q ≈ 25.852 mV, then evaluate I_cross = 2 · V_T / R_f and convert to nA.",
+        "solution": "2 · V_T = 51.704 mV; I_cross = 0.051704 V / (2.50 × 10⁵ Ω) = 2.0682 × 10⁻⁷ A = 206.8 nA.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2282,6 +2506,38 @@
       }
     },
     {
+      "id": "instrumentation-and-sensors-8:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A planar working electrode of area A = 2.00 × 10⁻⁶ m² performs a diffusion-limited n = 2 electron potential-step electrolysis of an analyte at bulk concentration C* = 1.50 mol/m³ with diffusivity D = 6.40 × 10⁻¹⁰ m²/s (F = 96,485.3 C/mol). Using the Cottrell equation i(t) = n · F · A · C* · sqrt(D / (π · t)), calculate the transient current i(t) at t = 0.500 s in microamperes (μA). Enter the numeric value in μA only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 11.685373409754641,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate prefactor n · F · A · C* in C/m and multiply by sqrt(D / (π · t)) in m/s, then multiply by 10⁶ for μA.",
+        "solution": "n · F · A · C* = 2 × 96,485.3 × (2.00 × 10⁻⁶) × 1.50 = 0.57891 C/m; sqrt(6.40 × 10⁻¹⁰ / (0.500 π)) = 2.0185 × 10⁻⁵ m/s, giving i(0.500 s) = 11.69 μA.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "instrumentation-and-sensors-9:ina-total-output",
       "type": "numeric",
       "prompt": "A 3-op-amp instrumentation amplifier has R_1 = 24.5 kohm, R_G = 1.00 kohm, R_3/R_2 = 1.00, V_ref = 0 V, and CMRR = 94.0 dB. With V_diff = 20.0 mV and V_cm = +3.00 V, calculate total output voltage V_out in volts. Enter the value and unit.",
@@ -2571,6 +2827,38 @@
       }
     },
     {
+      "id": "instrumentation-and-sensors-9:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A classic three-op-amp instrumentation amplifier operates with Stage-1 gain G_1 = 25.0 and a unity-gain (G_diff = 1.00) Stage-2 difference amplifier built from resistors matched to worst-case fractional tolerance ΔR / R = 0.050% (5.00 × 10⁻⁴). Using CMRR_diff = (1 + G_diff) / (4 · ΔR / R) and cascaded CMRR_tot = G_1 · CMRR_diff, calculate the worst-case overall CMRR_tot in decibels (dB). Enter the numeric value in dB only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 87.95880017344075,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute linear CMRR_diff = 2 / (4 × 5.00 × 10⁻⁴) = 1000, multiply by G_1 = 25.0, then take 20 · log10(CMRR_tot).",
+        "solution": "CMRR_diff = 1000 (60.0 dB); CMRR_tot = 25.0 × 1000 = 25,000, giving 20 · log10(25,000) = 87.96 dB.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "instrumentation-and-sensors-10:total-enbw-noise",
       "type": "numeric",
       "prompt": "A sensor with source resistance R_s = 15.0 kohm at T = 300 K feeds an op-amp (e_n = 6.0 nV/rtHz, i_n = 1.2 pA/rtHz) followed by a 1-pole low-pass filter at f_c = 2.00 kHz. Calculate the total input-referred RMS noise voltage in microvolts (uV). Enter the numerical value only.",
@@ -2841,6 +3129,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-10:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A two-stage sensor preamplifier chain cascades a low-noise first stage (power gain G_1 = 10.0, Noise Figure NF_1 = 2.00 dB) into a second stage with NF_2 = 12.0 dB. Using the Friis cascaded noise-factor equation F_tot = F_1 + (F_2 - 1) / G_1 (with F_i = 10^(NF_i / 10)), calculate the overall cascaded Noise Figure NF_tot = 10 · log10(F_tot) in decibels (dB). Enter the numeric value in dB only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.871081555823076,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert NF_1 and NF_2 from dB to linear factors F_1 and F_2 first, evaluate F_tot, then convert back via 10 · log10(F_tot).",
+        "solution": "F_1 = 10^0.20 = 1.5849 and F_2 = 10^1.20 = 15.849; F_tot = 1.5849 + 14.849 / 10.0 = 3.0698, so NF_tot = 10 · log10(3.0698) = 4.871 dB.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3131,6 +3451,38 @@
       }
     },
     {
+      "id": "instrumentation-and-sensors-11:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A white-noise-limited modulated sensor signal passes through a bandpass pre-filter of equivalent noise bandwidth B_in = 4.00 kHz into an in-phase (Δφ = 0) synchronous cosine lock-in detector whose 1-pole output filter has time constant τ_LPF = 0.500 s (giving output ENBW B_LPF = 1 / (4 · τ_LPF)). Calculate the resulting amplitude (voltage) SNR improvement factor sqrt(B_in / B_LPF). Enter the dimensionless numeric factor only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 89.44271909999159,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute B_LPF = 1 / (4 × 0.500 s) = 0.500 Hz, then take sqrt(4000 / 0.500).",
+        "solution": "B_LPF = 0.500 Hz; bandwidth compression ratio = 4000 / 0.500 = 8000, giving voltage SNR improvement sqrt(8000) = 89.44 (+39.03 dB).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "instrumentation-and-sensors-12:adc-quantization-rms",
       "type": "numeric",
       "prompt": "A 16-bit uniform ADC operates over a full-scale input span V_FSR = 5.00 V. Calculate its ideal RMS quantization noise e_q = LSB / sqrt(12) in microvolts (uV). Enter the numerical value only.",
@@ -3403,6 +3755,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-12:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "An otherwise ideal 14-bit ADC (ideal SQNR = 6.02 × 14 + 1.76 = 86.04 dB) digitizes a full-scale f_in = 100.0 kHz sine wave using a clock with RMS aperture jitter t_j = 120.0 ps (1.20 × 10⁻¹⁰ s). Combining quantization power and jitter ceiling SNR_j = -20 · log10(2 · π · f_in · t_j) via SINAD = -10 · log10(10^(-SQNR/10) + 10^(-SNR_j/10)), calculate the resulting Effective Number of Bits ENOB = (SINAD - 1.76) / 6.02. Enter the numeric value in bits only.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 13.142157273548799,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate SNR_j first, combine inverse linear SNRs to obtain total SINAD in dB, then convert to ENOB.",
+        "solution": "2 · π · (100.0 kHz) · (120.0 ps) = 7.5398 × 10⁻⁵, so SNR_j = 82.453 dB. Combining with SQNR = 86.040 dB gives SINAD = 80.878 dB and ENOB = (80.878 - 1.76) / 6.02 = 13.14 bits.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic instrumentation and sensors derivation practice item developed with AI assistance for Wave 6C (0.2.0) on 2026-12-19; no external problem, prose, code, or dataset imported."
         ]
       }
     },

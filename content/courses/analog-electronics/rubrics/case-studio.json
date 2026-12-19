@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "analog-electronics:case",
-      "prompt": "A synthetic common-source stage at load resistance R_D = 10.0 kOhm matches midband gain |A_v| = 19.20, and a single-pole noise measurement reports total output RMS noise v_n_out = 105.7 uV_rms at closed-loop bandwidth f_CL = 2.847 MHz. Explain why neither scalar observation uniquely identifies (g_m, r_o) or (e_nw, f_ce, C_gd) and propose two orthogonal external circuit probes that break the degeneracies without claiming foundry silicon yield or clinical device qualification.",
+      "prompt": "A synthetic common-source stage at load resistance R_D = 10.0 kΩ matches midband gain |A_v| = 19.20 (degenerate between Model M1: g_m = 2.40 mS, r_o = 40.0 kΩ and Model M2: g_m = 2.1333 mS, r_o = 90.0 kΩ), a single-point bandwidth trace records one OCTC corner frequency from τ_OCTC = R_sig [C_gs + C_gd (1 + g_m R_D)] + R_D (C_gd + C_L), and a single-pole noise measurement reports total output RMS noise v_n,out = 105.7 μV_rms at closed-loop bandwidth f_CL = 2.847 MHz. Using the linearized inversion 1/|A_v| = 1/(g_m r_o) + 1/(g_m R_D), exact two-node Miller pole/zero relations, and the thermal + current + 1/f noise integral v_n,in² = (e_nw² + i_nw² R_s² + 4 k_B T R_s)(π/2) f_c + e_nw² f_ce ln(f_c / f_L), explain why none of these scalar observations uniquely identifies (g_m, r_o), (C_gs, C_gd, C_L), or (e_nw, i_nw, f_ce), compute how stepping R_D to 40.0 kΩ separates M1 from M2, and propose orthogonal external circuit probes that break each degeneracy without claiming foundry silicon yield, EMC compliance, or clinical device qualification.",
       "mode": "self-assessment",
       "objective_ids": [
         "analog-electronics-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "analog-electronics-case-criterion-1",
-          "criterion": "Identifies that |A_v| = g_m*(R_D || r_o) constrains only a single curve at fixed R_D and requires stepping R_D at fixed DC bias so 1/|A_v| = 1/(g_m*r_o) + 1/(g_m*R_D) separates slope 1/g_m from intercept 1/(g_m*r_o).",
+          "criterion": "Shows that |A_v| = g_m (R_D || r_o) = 19.20 at R_D = 10.0 kΩ constrains only one curve in (g_m, r_o), applies 1/|A_v| = 1/(g_m r_o) + 1/(g_m R_D) at fixed DC Q-point to separate slope 1/g_m from intercept 1/(g_m r_o), and verifies that stepping R_D to 40.0 kΩ separates M1 (48.00) from M2 (59.08) by 11.08.",
           "points": 0,
           "levels": []
         },
         {
           "id": "analog-electronics-case-criterion-2",
-          "criterion": "Explains that stepping input source resistance R_sig separates input-node Miller capacitance from output load capacitance, while octave-band PSD splitting or R_s variation separates white thermal floor from 1/f corner and current noise.",
+          "criterion": "Demonstrates why a single OCTC bandwidth leaves (C_gs, C_gd, C_L) collinear and explains how stepping R_sig separates input-node Miller capacitance C_gs + C_gd (1 + |A_v|) from output capacitance C_gd + C_L while noting exact two-node b_2 and RHP zero ω_z = g_m / C_gd limits.",
           "points": 0,
           "levels": []
         },
         {
           "id": "analog-electronics-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic mathematical circuit identifiability without silicon tape-out, EMC compliance, or clinical patient-isolation claims.",
+          "criterion": "Explains why one scalar RMS noise reading mixes e_nw², i_nw² R_s², 4 k_B T R_s, and e_nw² f_ce ln(f_c / f_L), proposing orthogonal source-resistance R_s stepping (across R_s,opt = e_nw / i_nw) plus octave-band PSD splitting (and verifying first-order π/2 f_c roll-off) to isolate each source.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "analog-electronics-case-criterion-4",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical circuit identifiability without claiming foundry silicon yield, EMC/ESD certification, or clinical patient-isolation approval.",
           "points": 0,
           "levels": []
         }
