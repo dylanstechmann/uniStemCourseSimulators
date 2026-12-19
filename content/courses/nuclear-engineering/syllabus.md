@@ -1,6 +1,6 @@
 # Nuclear Engineering: Neutron Transport & Reactor Physics
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 First-principles quantitative nuclear engineering linking nuclear binding and reaction $Q$-values, Bateman decay chains, microscopic/macroscopic neutron cross sections, elastic moderation, Fick's-law diffusion, bare and reflected criticality balances, point reactor kinetics, reactivity feedback, xenon/samarium poisoning, Way–Wigner decay heat, gamma/neutron shielding with buildup, introductory 1D fuel-pin thermal margins, NRT displacement damage, and coupled core–shielding trade-offs across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Nuclear Binding Energy, Mass Defect, Reaction Q-Values, Thresholds & Bateman Decay Chains](modules/01-binding-energy-q-values-decay-chains.md) | 6 | 4 |
-| 2 | [Neutron Interactions, Cross Sections, Mean Free Path & 1/v Reaction Rates](modules/02-neutron-cross-sections-flux-reaction-rates.md) | 6 | 4 |
-| 3 | [Neutron Moderation, Elastic Scattering Kinematics, Logarithmic Decrement & Slowing-Down Density](modules/03-neutron-moderation-slowing-down.md) | 6 | 4 |
-| 4 | [One-Speed Neutron Transport vs. Fick's-Law Diffusion, Extrapolation Distance & Diffusion Length](modules/04-neutron-transport-ficks-diffusion.md) | 6 | 4 |
-| 5 | [Reactor Criticality I: Four-Factor & Six-Factor Formulas and One-Group Bare Core Buckling](modules/05-reactor-criticality-four-six-factor-bare-cores.md) | 6 | 4 |
-| 6 | [Reactor Criticality II: Reflected Cores, Reflector Savings & Two-Group Neutron Balance](modules/06-reflected-cores-two-group-balance.md) | 6 | 4 |
-| 7 | [Point Reactor Kinetics: Delayed Neutrons, Inhour Equation, Prompt-Jump Approximation & Reactivity Units](modules/07-point-reactor-kinetics-inhour-prompt-jump.md) | 6 | 4 |
-| 8 | [Reactivity Feedback & Xenon-135 / Samarium-149 Fission-Product Poisoning](modules/08-reactivity-feedback-xenon-samarium-poisoning.md) | 6 | 4 |
-| 9 | [Decay Heat Generation, Shutdown Cooling Energy Budgets & Fuel Burnup Depletion Balances](modules/09-decay-heat-shutdown-cooling-burnup.md) | 6 | 4 |
-| 10 | [Photon & Neutron Radiation Attenuation, Mass Attenuation Coefficients & Point-Kernel Buildup Factors](modules/10-photon-neutron-attenuation-buildup.md) | 6 | 4 |
-| 11 | [Core Thermal Limits: Axial Cosine Heat Flux, 1D Fuel-Pin Conduction & Coolant Enthalpy Rise](modules/11-core-thermal-limits-pin-conduction.md) | 6 | 4 |
-| 12 | [Radiation-Material Damage Metrics: NRT-DPA Scaling & Transmutation Gas Budgets](modules/12-radiation-material-damage-dpa-transmutation.md); [Virtual Lab: Synthetic Criticality, Inhour Kinetics & Gamma-Shielding Reconciliation](labs/nuclear-kinetics-shielding-lab.md) | 12 | 8 |
+| 1 | [Nuclear Binding Energy, Mass Defect, Reaction Q-Values, Thresholds & Bateman Decay Chains](modules/01-binding-energy-q-values-decay-chains.md) | 7 | 5 |
+| 2 | [Neutron Interactions, Cross Sections, Mean Free Path & 1/v Reaction Rates](modules/02-neutron-cross-sections-flux-reaction-rates.md) | 7 | 5 |
+| 3 | [Neutron Moderation, Elastic Scattering Kinematics, Logarithmic Decrement & Slowing-Down Density](modules/03-neutron-moderation-slowing-down.md) | 7 | 5 |
+| 4 | [One-Speed Neutron Transport vs. Fick's-Law Diffusion, Extrapolation Distance & Diffusion Length](modules/04-neutron-transport-ficks-diffusion.md) | 7 | 5 |
+| 5 | [Reactor Criticality I: Four-Factor & Six-Factor Formulas and One-Group Bare Core Buckling](modules/05-reactor-criticality-four-six-factor-bare-cores.md) | 7 | 5 |
+| 6 | [Reactor Criticality II: Reflected Cores, Reflector Savings & Two-Group Neutron Balance](modules/06-reflected-cores-two-group-balance.md) | 7 | 5 |
+| 7 | [Point Reactor Kinetics: Delayed Neutrons, Inhour Equation, Prompt-Jump Approximation & Reactivity Units](modules/07-point-reactor-kinetics-inhour-prompt-jump.md) | 7 | 5 |
+| 8 | [Reactivity Feedback & Xenon-135 / Samarium-149 Fission-Product Poisoning](modules/08-reactivity-feedback-xenon-samarium-poisoning.md) | 7 | 5 |
+| 9 | [Decay Heat Generation, Shutdown Cooling Energy Budgets & Fuel Burnup Depletion Balances](modules/09-decay-heat-shutdown-cooling-burnup.md) | 7 | 5 |
+| 10 | [Photon & Neutron Radiation Attenuation, Mass Attenuation Coefficients & Point-Kernel Buildup Factors](modules/10-photon-neutron-attenuation-buildup.md) | 7 | 5 |
+| 11 | [Core Thermal Limits: Axial Cosine Heat Flux, 1D Fuel-Pin Conduction & Coolant Enthalpy Rise](modules/11-core-thermal-limits-pin-conduction.md) | 7 | 5 |
+| 12 | [Radiation-Material Damage Metrics: NRT-DPA Scaling & Transmutation Gas Budgets](modules/12-radiation-material-damage-dpa-transmutation.md); [Virtual Lab: Synthetic Criticality, Inhour Kinetics & Gamma-Shielding Reconciliation](labs/nuclear-kinetics-shielding-lab.md) | 13 | 9 |
 | 13 | [Coupled Neutronic, Thermal & Shielding Multi-Constraint Trade-Offs](modules/13-coupled-neutronic-thermal-shielding-tradeoffs.md); [Coupled Core–Shielding Multi-Constraint Audit Project Guide (Optional, Ungraded)](assignments/core-shielding-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Multi-Physics Physical Limits in a Synthetic Core–Shield System](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Nuclear Systems](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants across numeric, data interpretation, multiple-select, and single-choice items), 68 retrieval cards, 1 synthetic CSV criticality/kinetics/shielding virtual lab (`labs/nuclear-kinetics-shielding-lab.md`), 1 optional core–shielding audit project guide (`assignments/core-shielding-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants across numeric, data interpretation, multiple-select, and single-choice items), 80 retrieval cards, 1 synthetic CSV criticality/kinetics/shielding virtual lab (`labs/nuclear-kinetics-shielding-lab.md`), 1 optional core–shielding audit project guide (`assignments/core-shielding-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

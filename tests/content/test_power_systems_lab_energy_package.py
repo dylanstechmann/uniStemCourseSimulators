@@ -1,4 +1,4 @@
-"""Electrical Power, Microgrids & Facility Energy Systems 0.1.0 validation, provenance, CSV & recalculations."""
+"""Electrical Power, Microgrids & Facility Energy Systems 0.2.0 validation, provenance, CSV & recalculations."""
 
 from __future__ import annotations
 
@@ -109,6 +109,26 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     dmax_5 = math.pi - d0_5
     dcr_5 = math.acos((0.800 * (dmax_5 - d0_5)) / 1.600 + math.cos(dmax_5))
 
+    w60 = 2.0 * math.pi * 60.0
+    qc_1d = 300_000.0 * (math.tan(math.acos(0.750)) - math.tan(math.acos(0.960)))
+    cdelta_1d = (qc_1d / (3.0 * w60 * (480.0**2))) * 1.0e6
+    eta_max_2d = ((1500.0 * 0.850) / (1500.0 * 0.850 + 2.0 * math.sqrt(2.70 * 18.75))) * 100.0
+    vr_3d = 230.0 / math.cos(w60 * math.sqrt(0.980e-3 * 11.8e-9) * 350.0)
+    tanphi_4d = math.tan(math.acos(0.850))
+    pmax_4d = ((1.02**2) / (2.0 * 0.200)) * (math.sqrt(1.0 + tanphi_4d**2) - tanphi_4d) * 100.0
+    d0_5d = math.asin(0.750 / 1.500)
+    dmax_5d = math.pi - math.asin(0.750 / 1.250)
+    dcr_5d = math.acos((0.750 * (dmax_5d - d0_5d) + 1.250 * math.cos(dmax_5d)) / 1.250)
+    tcr_5d = math.sqrt((4.0 * 4.50 * (dcr_5d - d0_5d)) / (w60 * 0.750))
+    m_real_6d = (1.0 / (1.0 - 0.750)) / (1.0 + 0.800 / (((1.0 - 0.750) ** 2) * 40.0))
+    p1_7d = 175.0 * (0.0065 / (0.0035 + 0.0065))
+    i_batt_8d = (500.0 - math.sqrt(500.0**2 - 4.0 * 0.200 * 96_000.0)) / (2.0 * 0.200)
+    e_pv_9d = (60.0 * 10.0) / (0.920 * 0.940 * 0.950)
+    ibase_10d = 50.0 / (math.sqrt(3.0) * 13.8)
+    islg_10d = (3.00 / abs(complex(3.0 * 0.050, 0.180 + 0.180 + 0.090))) * ibase_10d
+    hr_11d = math.sqrt(24.5 / 0.900)
+    qh_min_13d = 0.850 * (1200.0 - 360.0 / 0.450)
+
     t1_10 = 0.15 * (0.14 / (8.0**0.02 - 1.0))
     t2_10 = 0.30 * (0.14 / (6.0**0.02 - 1.0))
 
@@ -121,6 +141,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
             240.0 * (math.tan(math.acos(0.750)) - math.tan(math.acos(0.950))),
             "",
         ),
+        f"{CID}-1:shunt-cap-delta-uf": (cdelta_1d, ""),
         f"{CID}-2:pu-base-conversion": (
             0.080 * (50.0 / 15.0) * ((13.8 / 13.2) ** 2),
             "",
@@ -129,6 +150,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
             math.sqrt(3.20 / 12.80) * 1000.0 * 0.900,
             "kW",
         ),
+        f"{CID}-2:xfmr-peak-eff-exact": (eta_max_2d, "%"),
         f"{CID}-3:feeder-voltage-drop-pct": (
             (3.20 * 1.80 + 1.50 * 2.40) / (12.47**2) * 100.0,
             "%",
@@ -137,10 +159,13 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
             (138.0**2) / math.sqrt(1.05e-3 / 11.2e-9),
             "",
         ),
+        f"{CID}-3:ferranti-hyperbolic-rise": (vr_3d, ""),
         f"{CID}-4:dc-power-flow": ((0.120 / 0.200) * 100.0, ""),
         f"{CID}-4:nr-angle-step": (-0.800 / (1.0 / 0.250), "rad"),
+        f"{CID}-4:pv-nose-collapse-limit": (pmax_4d, ""),
         f"{CID}-5:swing-acceleration": ((120.0 * math.pi / (2.0 * 4.00)) * 0.800, ""),
         f"{CID}-5:eac-critical-clearing": (dcr_5, "rad"),
+        f"{CID}-5:critical-clearing-time": (tcr_5d, "s"),
         f"{CID}-6:buck-inductor-ripple": (
             ((48.0 - 12.0) * 0.250) / (100e3 * 45.0e-6),
             "A",
@@ -149,28 +174,34 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
             (0.50 * (0.50**2) * 16.0) / (2.0 * 50e3) * 1e6,
             "",
         ),
+        f"{CID}-6:nonideal-boost-gain": (m_real_6d, ""),
         f"{CID}-7:spwm-dc-bus-min": (
             (2.0 * math.sqrt(2.0) / math.sqrt(3.0)) * (480.0 / 0.900),
             "V",
         ),
         f"{CID}-7:droop-frequency-shift": (60.00 - 0.0050 * 80.0, "Hz"),
+        f"{CID}-7:parallel-droop-sharing": (p1_7d, "kW"),
         f"{CID}-8:pv-fill-factor": ((34.4 * 9.80) / (42.0 * 10.5), ""),
         f"{CID}-8:battery-thevenin-eff": (
             ((512.0 - 120.0 * 0.160) / 512.0) * 100.0,
             "%",
         ),
+        f"{CID}-8:battery-const-power-current": (i_batt_8d, "A"),
         f"{CID}-9:microgrid-autonomy-hours": (
             (1600.0 * 0.800 * 0.950 * 0.940) / 42.0,
             "h",
         ),
         f"{CID}-9:nminus1-shed-kw": (150.0 - 120.0, "kW"),
+        f"{CID}-9:roundtrip-pv-recharge": (e_pv_9d, ""),
         f"{CID}-10:three-phase-fault-mva": (50.0 / 0.125, ""),
         f"{CID}-10:relay-cti-margin": (t2_10 - t1_10, "s"),
+        f"{CID}-10:slg-fault-with-zf": (islg_10d, ""),
         f"{CID}-11:thd-true-pf": (
             0.960 / math.sqrt(1.0 + (math.hypot(24.0, 18.0) / 100.0) ** 2),
             "",
         ),
         f"{CID}-11:fault-loop-touch-v": ((277.0 / 0.554) * 0.080, "V"),
+        f"{CID}-11:cap-parallel-resonance-order": (hr_11d, ""),
         f"{CID}-12:mg02-vdrop": (
             feeder_vdrop_pct(
                 float(mg02["v_ll_kv"]),
@@ -193,6 +224,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         ),
         f"{CID}-13:chp-euf-pct": (((420.0 + 540.0) / 1200.0) * 100.0, "%"),
         f"{CID}-13:chp-exergy-rate": (420.0 + 540.0 * (1.0 - 298.0 / 400.0), "kW"),
+        f"{CID}-13:chp-fesr-breakeven-heat": (qh_min_13d, "kW"),
         f"{CID}-project-guide:rehearsal-vdrop": (
             feeder_vdrop_pct(
                 float(ra["v_ll_kv"]),
@@ -402,7 +434,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_power_systems_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -410,8 +442,25 @@ def test_power_systems_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
     assert len({q["type"] for q in BANK.values()}) >= 4
+    assert {qid for qid, q in BANK.items() if q["type"] == "numeric"} == set(expected_numeric_map())
+    lesson_qids = {
+        qid
+        for m in MANIFEST["modules"]
+        for lesson in m["lessons"]
+        for qid in lesson["question_ids"]
+    }
+    lesson_cids = {
+        cid
+        for m in MANIFEST["modules"]
+        for lesson in m["lessons"]
+        for cid in lesson["card_ids"]
+    }
+    assert lesson_qids == set(BANK)
+    assert lesson_cids == {c["id"] for c in CARDS}
+    for assess in MANIFEST["assessments"]:
+        assert sum(BANK[qid]["points"] for qid in assess["question_ids"]) == assess["points"]
 
     variant_items = [q for q in BANK.values() if q.get("randomization", {}).get("seeded")]
     assert len(variant_items) == 15

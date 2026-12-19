@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "power-systems-lab-energy-1-card-5",
+      "lesson_id": "power-systems-lab-energy-1",
+      "front": "Balanced 3-phase 2ω cancellation and Δ-vs-Y capacitor sizing",
+      "back": "Because 1 + exp(+j120°) + exp(-j120°) = 0, balanced 3-phase instantaneous power is constant (p_3ph = P_3ph). At fixed Q_C and V_LL, C_Y = Q_C / (ω V_LL²) while C_Δ = C_Y / 3 = Q_C / (3 ω V_LL²) because each delta leg sees full V_LL.",
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "power-systems-lab-energy-2-card-1",
       "lesson_id": "power-systems-lab-energy-2",
       "front": "Three-phase per-unit impedance base Z_b",
@@ -77,6 +87,16 @@
       "lesson_id": "power-systems-lab-energy-2",
       "front": "Maximum transformer efficiency loading",
       "back": "Peak efficiency occurs where constant core loss equals variable copper loss: x_opt = sqrt(P_core / P_Cu,fl).",
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-2-card-5",
+      "lesson_id": "power-systems-lab-energy-2",
+      "front": "Closed-form peak transformer efficiency and Steinmetz second-order VR",
+      "back": "Setting d(1/η)/dx = 0 proves x_opt = sqrt(P_core / P_Cu,fl) and η_max = (S cos θ) / (S cos θ + 2 sqrt(P_core P_Cu,fl)). Exact phasor VR adds the second-order quadrature term (1/2) I_pu² (X_pu cos θ - R_pu sin θ)².",
       "objective_ids": [
         "power-systems-lab-energy-2-objective-3"
       ],
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "power-systems-lab-energy-3-card-5",
+      "lesson_id": "power-systems-lab-energy-3",
+      "front": "Exact hyperbolic long-line ABCD parameters and lossless Ferranti law",
+      "back": "Solving Telegrapher's ODEs gives A = D = cosh(γl), B = Z_c sinh(γl), C = (1/Z_c) sinh(γl). In the lossless limit (γ = jβ = jω sqrt(L' C')), A = cos(βl) and open-circuit Ferranti voltage is |V_R| = |V_S| / cos(βl).",
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "power-systems-lab-energy-4-card-1",
       "lesson_id": "power-systems-lab-energy-4",
       "front": "Bus admittance matrix Y_bus assembly",
@@ -163,6 +193,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "power-systems-lab-energy-4-card-5",
+      "lesson_id": "power-systems-lab-energy-4",
+      "front": "Two-bus AC voltage-collapse nose limit and Jacobian singularity",
+      "back": "Eliminating δ on a lossless link X yields |V_2|⁴ + (2 X Q_L - |V_1|²)|V_2|² + X²(P_L² + Q_L²) = 0. Setting its discriminant to zero proves P_max = (|V_1|² / (2X)) (sqrt(1 + tan²φ) - tan φ), where det(J) = 0.",
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "power-systems-lab-energy-5-card-1",
       "lesson_id": "power-systems-lab-energy-5",
       "front": "Synchronous speed and power-angle curve",
@@ -197,6 +237,16 @@
       "lesson_id": "power-systems-lab-energy-5",
       "front": "Equal-Area Criterion (EAC) critical clearing",
       "back": "First-swing stability holds when accelerating area A_acc <= available post-fault decelerating area A_dec up to delta_max.",
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-5-card-5",
+      "lesson_id": "power-systems-lab-energy-5",
+      "front": "Bolted-fault critical clearing time t_cr and swing frequency f_n",
+      "back": "During a bolted 3-phase fault (P_e = 0), constant acceleration α_0 = ω_s P_m / (2H) integrates to t_cr = sqrt(4 H (δ_cr - δ_0) / (ω_s P_m)). Small-signal electromechanical oscillation frequency is f_n = (1 / 2π) sqrt(ω_s P_s / (2H)).",
       "objective_ids": [
         "power-systems-lab-energy-5-objective-3"
       ],
@@ -243,6 +293,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "power-systems-lab-energy-6-card-5",
+      "lesson_id": "power-systems-lab-energy-6",
+      "front": "Non-ideal boost gain ceiling and hard-switching loss scaling",
+      "back": "Inductor resistance R_L reduces CCM boost gain to M(D) = [1 / (1 - D)] / [1 + R_L / ((1 - D)² R)], peaking at M_max = (1/2) sqrt(R / R_L) when D = 1 - sqrt(R_L / R). Hard-switching loss scales linearly with frequency: P_sw = (1/2) V_sw I_sw (t_r + t_f) f_s.",
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "power-systems-lab-energy-7-card-1",
       "lesson_id": "power-systems-lab-energy-7",
       "front": "Three-phase SPWM vs. SVPWM voltage floor",
@@ -283,6 +343,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "power-systems-lab-energy-7-card-5",
+      "lesson_id": "power-systems-lab-energy-7",
+      "front": "Amplitude-invariant vs. power-invariant dq0 power and SVPWM 1/6 injection",
+      "back": "With v_q = 0, amplitude-invariant Park scaling (v_d = V_phi,pk) gives P = (3/2) v_d i_d, Q = -(3/2) v_d i_q, whereas power-invariant scaling (v_d = V_LL,rms) gives P = v_d i_d, Q = -v_d i_q. Injecting (1/6) sin(3θ) lifts linear VSI voltage ceiling by 2 / sqrt(3) ≈ 1.1547.",
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "power-systems-lab-energy-8-card-1",
       "lesson_id": "power-systems-lab-energy-8",
       "front": "Solar PV fill factor FF",
@@ -317,6 +387,16 @@
       "lesson_id": "power-systems-lab-energy-8",
       "front": "C-rate and DoD cycle-life trade-off",
       "back": "C_rate = I / Q_nom (h^-1); bounding DoD < 100% reduces single-cycle usable kWh to slow electrode degradation.",
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-8-card-5",
+      "lesson_id": "power-systems-lab-energy-8",
+      "front": "Constant-power Thévenin battery root and Peukert capacity derating",
+      "back": "Serving fixed terminal power P_t yields stable current root I = [V_oc - sqrt(V_oc² - 4 R_int P_t)] / (2 R_int) with ceiling P_t,max = V_oc² / (4 R_int). Peukert's law models high-rate diffusion fade as Q_eff(I) = Q_ref (I_ref / I)^(k - 1).",
       "objective_ids": [
         "power-systems-lab-energy-8-objective-3"
       ],
@@ -363,6 +443,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "power-systems-lab-energy-9-card-5",
+      "lesson_id": "power-systems-lab-energy-9",
+      "front": "Multi-stage round-trip recharge budget and greedy priority shedding",
+      "back": "Restoring storage after serving nighttime AC energy E_AC requires E_in,req = E_AC / (η_chg η_dis η_inv) (also divided by η_rec if AC-coupled). Under strictly ordered penalties w_1 >> w_2 > w_3, KKT optimality saturates Tier-3 shedding before touching Tier 2.",
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "power-systems-lab-energy-10-card-1",
       "lesson_id": "power-systems-lab-energy-10",
       "front": "Symmetrical three-phase fault MVA and current",
@@ -403,6 +493,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "power-systems-lab-energy-10-card-5",
+      "lesson_id": "power-systems-lab-energy-10",
+      "front": "Fortescue diagonalization, 3 Z_f SLG impedance, and minimum upstream TDS",
+      "back": "Similarity transform Z_012 = A⁻¹ Z_abc A decouples transposed lines. In an SLG fault, fault impedance enters as 3 Z_f in I_a,SLG = 3 V_f / (Z_1 + Z_2 + Z_0 + 3 Z_f) (complex modulus). Minimum upstream dial is TDS_2,min = [t_1(I_f,max) + CTI] / [A / (M_2^p - 1) + B].",
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "power-systems-lab-energy-11-card-1",
       "lesson_id": "power-systems-lab-energy-11",
       "front": "Current THD_I and total RMS current",
@@ -439,6 +539,16 @@
       "back": "I_ef = V_LN / |Z_s| and V_touch ~ I_ef |Z_PE|; low Z_s ensures fast protective clearing and bounded I^2*t thermal energy.",
       "objective_ids": [
         "power-systems-lab-energy-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-11-card-5",
+      "lesson_id": "power-systems-lab-energy-11",
+      "front": "Harmonic sequence modulo-3 rule and capacitor parallel resonance h_r",
+      "back": "Balanced harmonics map by order modulo 3: 3k + 1 (positive), 3k + 2 (negative), 3k (zero/triplen, summing to 3 I_3k in neutral). Shunt capacitor Q_C resonates in parallel with source S_sc at harmonic order h_r = sqrt(S_sc / Q_C).",
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -517,6 +627,16 @@
       "lesson_id": "power-systems-lab-energy-13",
       "front": "Absorption vs. electric chiller coupling",
       "back": "Waste heat Q_h driving COP_abs displaces electric chiller load by W_saved = Q_h * (COP_abs / COP_e).",
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "power-systems-lab-energy-13-card-5",
+      "lesson_id": "power-systems-lab-energy-13",
+      "front": "FESR thermal breakeven threshold and log-mean stream exergy",
+      "back": "Positive CHP fuel savings (FESR > 0) require η_e/η_e,ref + η_h/η_h,ref > 1, setting minimum utilized heat Q_h,min = η_h,ref (Q_fuel - W_e/η_e,ref). Sensible heat cooled from T_sup to T_ret carries Carnot exergy Q_h (1 - T_0 / T_lm) with T_lm = (T_sup - T_ret) / ln(T_sup / T_ret).",
       "objective_ids": [
         "power-systems-lab-energy-13-objective-3"
       ],

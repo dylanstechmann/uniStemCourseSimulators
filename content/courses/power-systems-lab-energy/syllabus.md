@@ -1,6 +1,6 @@
 # Electrical Power, Microgrids & Facility Energy Systems
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative electrical power, power-electronics, microgrid dispatch, protection coordination, and facility thermal-energy recovery modeling across synthetic networks.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Single-Phase and Balanced Three-Phase AC Power](modules/01-single-and-three-phase-ac-power.md) | 6 | 4 |
-| 2 | [Per-Unit Normalization and Power Transformers](modules/02-per-unit-and-transformers.md) | 6 | 4 |
-| 3 | [Transmission Lines and Distribution Feeder Models](modules/03-transmission-feeder-models.md) | 6 | 4 |
-| 4 | [Bus Admittance and Power-Flow Analysis](modules/04-power-flow-analysis.md) | 6 | 4 |
-| 5 | [Synchronous Machines and Transient Rotor-Angle Stability](modules/05-synchronous-machines-stability.md) | 6 | 4 |
-| 6 | [Power Electronics I: Non-Isolated DC–DC Converters](modules/06-power-electronics-dcdc-converters.md) | 6 | 4 |
-| 7 | [Power Electronics II: Three-Phase PWM Inverters, dq0 Decoupling, and Droop Control](modules/07-inverters-dq0-droop-control.md) | 6 | 4 |
-| 8 | [Solar Photovoltaic and Electrochemical Storage Systems](modules/08-solar-pv-and-battery-storage.md) | 6 | 4 |
-| 9 | [Microgrid Dispatch, N-1 Autonomy, and Load-Shedding Ledgers](modules/09-microgrid-dispatch-and-autonomy.md) | 6 | 4 |
-| 10 | [Symmetrical Faults, Sequence Networks, and Overcurrent Coordination](modules/10-faults-and-protection-coordination.md) | 6 | 4 |
-| 11 | [Power Quality, Harmonics, Grounding, and Fault-Loop Protection](modules/11-power-quality-harmonics-grounding.md) | 6 | 4 |
+| 1 | [Single-Phase and Balanced Three-Phase AC Power](modules/01-single-and-three-phase-ac-power.md) | 7 | 5 |
+| 2 | [Per-Unit Normalization and Power Transformers](modules/02-per-unit-and-transformers.md) | 7 | 5 |
+| 3 | [Transmission Lines and Distribution Feeder Models](modules/03-transmission-feeder-models.md) | 7 | 5 |
+| 4 | [Bus Admittance and Power-Flow Analysis](modules/04-power-flow-analysis.md) | 7 | 5 |
+| 5 | [Synchronous Machines and Transient Rotor-Angle Stability](modules/05-synchronous-machines-stability.md) | 7 | 5 |
+| 6 | [Power Electronics I: Non-Isolated DC–DC Converters](modules/06-power-electronics-dcdc-converters.md) | 7 | 5 |
+| 7 | [Power Electronics II: Three-Phase PWM Inverters, dq0 Decoupling, and Droop Control](modules/07-inverters-dq0-droop-control.md) | 7 | 5 |
+| 8 | [Solar Photovoltaic and Electrochemical Storage Systems](modules/08-solar-pv-and-battery-storage.md) | 7 | 5 |
+| 9 | [Microgrid Dispatch, N-1 Autonomy, and Load-Shedding Ledgers](modules/09-microgrid-dispatch-and-autonomy.md) | 7 | 5 |
+| 10 | [Symmetrical Faults, Sequence Networks, and Overcurrent Coordination](modules/10-faults-and-protection-coordination.md) | 7 | 5 |
+| 11 | [Power Quality, Harmonics, Grounding, and Fault-Loop Protection](modules/11-power-quality-harmonics-grounding.md) | 7 | 5 |
 | 12 | [Virtual Lab: Three-Phase Feeder, Inverter Efficiency, and Outage-Reserve Reconciliation](labs/power-microgrid-dispatch-lab.md) | 6 | 4 |
-| 13 | [Facility Thermal-Energy Recovery, CHP Cogeneration, and HVAC Coupling](modules/12-facility-chp-thermal-coupling.md); [Microgrid & Facility Energy-Budget Reconciliation Project Guide (Optional, Ungraded)](assignments/microgrid-energy-budget-project-guide.md) | 12 | 8 |
+| 13 | [Facility Thermal-Energy Recovery, CHP Cogeneration, and HVAC Coupling](modules/12-facility-chp-thermal-coupling.md); [Microgrid & Facility Energy-Budget Reconciliation Project Guide (Optional, Ungraded)](assignments/microgrid-energy-budget-project-guide.md) | 13 | 9 |
 | 14 | [Coupled Microgrid Sizing and Energy-Loss Trade-Off Synthesis](modules/13-coupled-microgrid-sizing-tradeoffs.md); [Case Analysis: Fault-Margin, Power-Quality, and Energy-Adequacy Identifiability](modules/14-fault-margin-energy-adequacy-case.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 16 modules/lessons, 96 public practice items (numeric, data interpretation, multiple-select, single-choice, and structured), 64 retrieval cards, 1 synthetic microgrid dispatch CSV lab (`labs/power-microgrid-dispatch-lab.md`), 1 optional energy-budget project guide (`assignments/microgrid-energy-budget-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 16 modules/lessons (including 12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering confounders), 108 public practice items (numeric, data interpretation, multiple-select, single-choice, and structured; 15 seeded authored-variants-v1 items), 76 retrieval cards, 1 synthetic microgrid dispatch CSV lab (`labs/power-microgrid-dispatch-lab.md`), 1 optional energy-budget project guide (`assignments/microgrid-energy-budget-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

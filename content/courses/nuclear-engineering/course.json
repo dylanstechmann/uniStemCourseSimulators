@@ -6,7 +6,7 @@
   "domain": "Nuclear engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Nuclear Engineering course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV criticality/kinetics/shielding virtual lab, 1 optional coupled core-shielding project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Nuclear Engineering course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV criticality/kinetics/shielding virtual lab, 1 optional coupled core-shielding project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 22.01 / 22.05 / 22.06 / Lamarsh-Baratta / Duderstadt-Hamilton quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics (fixing an odd KaTeX delimiter in module 07, the reflector-savings arctan argument in module 06, and the post-shutdown xenon peak-time formula in module 08); added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative nuclear-engineering:case rubric while preserving partial, unreviewed, formative-only status."
     ]
   },
   "prerequisites": {
@@ -661,13 +662,15 @@
             "nuclear-engineering-1:threshold-bateman-table",
             "nuclear-engineering-1:binding-decay-select",
             "nuclear-engineering-1:semf-asymmetry",
-            "nuclear-engineering-1:partial-decay-branch"
+            "nuclear-engineering-1:partial-decay-branch",
+            "nuclear-engineering-1:semf-beta-stability-z"
           ],
           "card_ids": [
             "nuclear-engineering-1-card-1",
             "nuclear-engineering-1-card-2",
             "nuclear-engineering-1-card-3",
-            "nuclear-engineering-1-card-4"
+            "nuclear-engineering-1-card-4",
+            "nuclear-engineering-1-card-5"
           ]
         }
       ]
@@ -697,13 +700,15 @@
             "nuclear-engineering-2:eta-maxwell-table",
             "nuclear-engineering-2:cross-section-facts",
             "nuclear-engineering-2:capture-fission-alpha",
-            "nuclear-engineering-2:survival-prob"
+            "nuclear-engineering-2:survival-prob",
+            "nuclear-engineering-2:doppler-width-ev"
           ],
           "card_ids": [
             "nuclear-engineering-2-card-1",
             "nuclear-engineering-2-card-2",
             "nuclear-engineering-2-card-3",
-            "nuclear-engineering-2-card-4"
+            "nuclear-engineering-2-card-4",
+            "nuclear-engineering-2-card-5"
           ]
         }
       ]
@@ -732,13 +737,15 @@
             "nuclear-engineering-3:moderation-metrics-table",
             "nuclear-engineering-3:moderation-select",
             "nuclear-engineering-3:lethargy-definition",
-            "nuclear-engineering-3:uniform-energy-pdf"
+            "nuclear-engineering-3:uniform-energy-pdf",
+            "nuclear-engineering-3:epithermal-resonance-escape"
           ],
           "card_ids": [
             "nuclear-engineering-3-card-1",
             "nuclear-engineering-3-card-2",
             "nuclear-engineering-3-card-3",
-            "nuclear-engineering-3-card-4"
+            "nuclear-engineering-3-card-4",
+            "nuclear-engineering-3-card-5"
           ]
         }
       ]
@@ -767,13 +774,15 @@
             "nuclear-engineering-4:diffusion-table",
             "nuclear-engineering-4:diffusion-boundaries-select",
             "nuclear-engineering-4:partial-currents",
-            "nuclear-engineering-4:fick-minus-sign"
+            "nuclear-engineering-4:fick-minus-sign",
+            "nuclear-engineering-4:slab-leakage-fraction"
           ],
           "card_ids": [
             "nuclear-engineering-4-card-1",
             "nuclear-engineering-4-card-2",
             "nuclear-engineering-4-card-3",
-            "nuclear-engineering-4-card-4"
+            "nuclear-engineering-4-card-4",
+            "nuclear-engineering-4-card-5"
           ]
         }
       ]
@@ -802,13 +811,15 @@
             "nuclear-engineering-5:buckling-table",
             "nuclear-engineering-5:criticality-factors-select",
             "nuclear-engineering-5:slab-buckling",
-            "nuclear-engineering-5:minimum-buckling-shape"
+            "nuclear-engineering-5:minimum-buckling-shape",
+            "nuclear-engineering-5:optimal-cylinder-height"
           ],
           "card_ids": [
             "nuclear-engineering-5-card-1",
             "nuclear-engineering-5-card-2",
             "nuclear-engineering-5-card-3",
-            "nuclear-engineering-5-card-4"
+            "nuclear-engineering-5-card-4",
+            "nuclear-engineering-5-card-5"
           ]
         }
       ]
@@ -837,13 +848,15 @@
             "nuclear-engineering-6:two-group-table",
             "nuclear-engineering-6:reflector-two-group-select",
             "nuclear-engineering-6:two-group-ratio",
-            "nuclear-engineering-6:reflector-thickness-rule"
+            "nuclear-engineering-6:reflector-thickness-rule",
+            "nuclear-engineering-6:two-group-flux-ratio"
           ],
           "card_ids": [
             "nuclear-engineering-6-card-1",
             "nuclear-engineering-6-card-2",
             "nuclear-engineering-6-card-3",
-            "nuclear-engineering-6-card-4"
+            "nuclear-engineering-6-card-4",
+            "nuclear-engineering-6-card-5"
           ]
         }
       ]
@@ -872,13 +885,15 @@
             "nuclear-engineering-7:kinetics-units-table",
             "nuclear-engineering-7:kinetics-select",
             "nuclear-engineering-7:negative-step-jump",
-            "nuclear-engineering-7:prompt-supercritical-period"
+            "nuclear-engineering-7:prompt-supercritical-period",
+            "nuclear-engineering-7:multigroup-effective-lambda"
           ],
           "card_ids": [
             "nuclear-engineering-7-card-1",
             "nuclear-engineering-7-card-2",
             "nuclear-engineering-7-card-3",
-            "nuclear-engineering-7-card-4"
+            "nuclear-engineering-7-card-4",
+            "nuclear-engineering-7-card-5"
           ]
         }
       ]
@@ -907,13 +922,15 @@
             "nuclear-engineering-8:poisoning-table",
             "nuclear-engineering-8:feedback-poison-select",
             "nuclear-engineering-8:overmoderated-sign",
-            "nuclear-engineering-8:xenon-peak-cause"
+            "nuclear-engineering-8:xenon-peak-cause",
+            "nuclear-engineering-8:xenon-peak-time-h"
           ],
           "card_ids": [
             "nuclear-engineering-8-card-1",
             "nuclear-engineering-8-card-2",
             "nuclear-engineering-8-card-3",
-            "nuclear-engineering-8-card-4"
+            "nuclear-engineering-8-card-4",
+            "nuclear-engineering-8-card-5"
           ]
         }
       ]
@@ -943,13 +960,15 @@
             "nuclear-engineering-9:decay-energy-table",
             "nuclear-engineering-9:decay-burnup-select",
             "nuclear-engineering-9:constant-power-flux",
-            "nuclear-engineering-9:way-wigner-domain"
+            "nuclear-engineering-9:way-wigner-domain",
+            "nuclear-engineering-9:fissile-depletion-fraction"
           ],
           "card_ids": [
             "nuclear-engineering-9-card-1",
             "nuclear-engineering-9-card-2",
             "nuclear-engineering-9-card-3",
-            "nuclear-engineering-9-card-4"
+            "nuclear-engineering-9-card-4",
+            "nuclear-engineering-9-card-5"
           ]
         }
       ]
@@ -979,13 +998,15 @@
             "nuclear-engineering-10:shielding-table",
             "nuclear-engineering-10:attenuation-select",
             "nuclear-engineering-10:neutron-gamma-layering",
-            "nuclear-engineering-10:hvl-count"
+            "nuclear-engineering-10:hvl-count",
+            "nuclear-engineering-10:compton-edge-energy"
           ],
           "card_ids": [
             "nuclear-engineering-10-card-1",
             "nuclear-engineering-10-card-2",
             "nuclear-engineering-10-card-3",
-            "nuclear-engineering-10-card-4"
+            "nuclear-engineering-10-card-4",
+            "nuclear-engineering-10-card-5"
           ]
         }
       ]
@@ -1014,13 +1035,15 @@
             "nuclear-engineering-11:pin-drops-table",
             "nuclear-engineering-11:thermal-limits-select",
             "nuclear-engineering-11:radius-independence",
-            "nuclear-engineering-11:zero-extrapolation-fz"
+            "nuclear-engineering-11:zero-extrapolation-fz",
+            "nuclear-engineering-11:clad-hotspot-elevation"
           ],
           "card_ids": [
             "nuclear-engineering-11-card-1",
             "nuclear-engineering-11-card-2",
             "nuclear-engineering-11-card-3",
-            "nuclear-engineering-11-card-4"
+            "nuclear-engineering-11-card-4",
+            "nuclear-engineering-11-card-5"
           ]
         }
       ]
@@ -1049,13 +1072,15 @@
             "nuclear-engineering-12:dpa-helium-table",
             "nuclear-engineering-12:damage-select",
             "nuclear-engineering-12:nrt-piecewise-threshold",
-            "nuclear-engineering-12:elastic-recoil-scaling"
+            "nuclear-engineering-12:elastic-recoil-scaling",
+            "nuclear-engineering-12:pka-mean-nrt-damage"
           ],
           "card_ids": [
             "nuclear-engineering-12-card-1",
             "nuclear-engineering-12-card-2",
             "nuclear-engineering-12-card-3",
-            "nuclear-engineering-12-card-4"
+            "nuclear-engineering-12-card-4",
+            "nuclear-engineering-12-card-5"
           ]
         }
       ]
@@ -1256,9 +1281,10 @@
         "nuclear-engineering-1:threshold-bateman-table",
         "nuclear-engineering-1:binding-decay-select",
         "nuclear-engineering-1:semf-asymmetry",
-        "nuclear-engineering-1:partial-decay-branch"
+        "nuclear-engineering-1:partial-decay-branch",
+        "nuclear-engineering-1:semf-beta-stability-z"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "nuclear-engineering-2-practice",
@@ -1279,9 +1305,10 @@
         "nuclear-engineering-2:eta-maxwell-table",
         "nuclear-engineering-2:cross-section-facts",
         "nuclear-engineering-2:capture-fission-alpha",
-        "nuclear-engineering-2:survival-prob"
+        "nuclear-engineering-2:survival-prob",
+        "nuclear-engineering-2:doppler-width-ev"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "nuclear-engineering-3-practice",
@@ -1302,9 +1329,10 @@
         "nuclear-engineering-3:moderation-metrics-table",
         "nuclear-engineering-3:moderation-select",
         "nuclear-engineering-3:lethargy-definition",
-        "nuclear-engineering-3:uniform-energy-pdf"
+        "nuclear-engineering-3:uniform-energy-pdf",
+        "nuclear-engineering-3:epithermal-resonance-escape"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-4-practice",
@@ -1325,9 +1353,10 @@
         "nuclear-engineering-4:diffusion-table",
         "nuclear-engineering-4:diffusion-boundaries-select",
         "nuclear-engineering-4:partial-currents",
-        "nuclear-engineering-4:fick-minus-sign"
+        "nuclear-engineering-4:fick-minus-sign",
+        "nuclear-engineering-4:slab-leakage-fraction"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-5-practice",
@@ -1348,9 +1377,10 @@
         "nuclear-engineering-5:buckling-table",
         "nuclear-engineering-5:criticality-factors-select",
         "nuclear-engineering-5:slab-buckling",
-        "nuclear-engineering-5:minimum-buckling-shape"
+        "nuclear-engineering-5:minimum-buckling-shape",
+        "nuclear-engineering-5:optimal-cylinder-height"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-6-practice",
@@ -1371,9 +1401,10 @@
         "nuclear-engineering-6:two-group-table",
         "nuclear-engineering-6:reflector-two-group-select",
         "nuclear-engineering-6:two-group-ratio",
-        "nuclear-engineering-6:reflector-thickness-rule"
+        "nuclear-engineering-6:reflector-thickness-rule",
+        "nuclear-engineering-6:two-group-flux-ratio"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-7-practice",
@@ -1394,9 +1425,10 @@
         "nuclear-engineering-7:kinetics-units-table",
         "nuclear-engineering-7:kinetics-select",
         "nuclear-engineering-7:negative-step-jump",
-        "nuclear-engineering-7:prompt-supercritical-period"
+        "nuclear-engineering-7:prompt-supercritical-period",
+        "nuclear-engineering-7:multigroup-effective-lambda"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "nuclear-engineering-8-practice",
@@ -1417,9 +1449,10 @@
         "nuclear-engineering-8:poisoning-table",
         "nuclear-engineering-8:feedback-poison-select",
         "nuclear-engineering-8:overmoderated-sign",
-        "nuclear-engineering-8:xenon-peak-cause"
+        "nuclear-engineering-8:xenon-peak-cause",
+        "nuclear-engineering-8:xenon-peak-time-h"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "nuclear-engineering-9-practice",
@@ -1440,9 +1473,10 @@
         "nuclear-engineering-9:decay-energy-table",
         "nuclear-engineering-9:decay-burnup-select",
         "nuclear-engineering-9:constant-power-flux",
-        "nuclear-engineering-9:way-wigner-domain"
+        "nuclear-engineering-9:way-wigner-domain",
+        "nuclear-engineering-9:fissile-depletion-fraction"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "nuclear-engineering-10-practice",
@@ -1463,9 +1497,10 @@
         "nuclear-engineering-10:shielding-table",
         "nuclear-engineering-10:attenuation-select",
         "nuclear-engineering-10:neutron-gamma-layering",
-        "nuclear-engineering-10:hvl-count"
+        "nuclear-engineering-10:hvl-count",
+        "nuclear-engineering-10:compton-edge-energy"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-11-practice",
@@ -1486,9 +1521,10 @@
         "nuclear-engineering-11:pin-drops-table",
         "nuclear-engineering-11:thermal-limits-select",
         "nuclear-engineering-11:radius-independence",
-        "nuclear-engineering-11:zero-extrapolation-fz"
+        "nuclear-engineering-11:zero-extrapolation-fz",
+        "nuclear-engineering-11:clad-hotspot-elevation"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-12-practice",
@@ -1509,9 +1545,10 @@
         "nuclear-engineering-12:dpa-helium-table",
         "nuclear-engineering-12:damage-select",
         "nuclear-engineering-12:nrt-piecewise-threshold",
-        "nuclear-engineering-12:elastic-recoil-scaling"
+        "nuclear-engineering-12:elastic-recoil-scaling",
+        "nuclear-engineering-12:pka-mean-nrt-damage"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-13-lab",
@@ -1689,10 +1726,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Nuclear Engineering course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled core-shielding project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "summary": "Deepened 12 core readings (modules 01-12) with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114), 12 retrieval cards (68 -> 80), and a deepened nuclear-engineering:case rubric. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All cores, cross sections, flux traces, thermal resistances, buildup coefficients, and radiation-damage parameters are synthetic teaching models rather than experimental measurements.",
     "Reactor operating authorization, NRC or international regulatory licensing, operational startup/scram/control-rod recipes, isotopic enrichment or weapons-proliferation design, human biological radiation dosing, clinical radiotherapy, and commercial facility distribution are explicitly out of scope.",

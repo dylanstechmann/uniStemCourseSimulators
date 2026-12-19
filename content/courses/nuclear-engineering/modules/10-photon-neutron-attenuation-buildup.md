@@ -1,47 +1,80 @@
 # Photon and Neutron Radiation Attenuation, Mass Attenuation Coefficients, and Point-Kernel Buildup Factors
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
-## 1. Photon Interaction Mechanisms and Exponential Attenuation
+## 1. Photon Interaction Mechanisms and Attenuation Coefficients
 
 High-energy photons (gamma rays and X-rays) traverse matter with zero electric charge and interact via three principal mechanisms:
-1. **Photoelectric absorption ($\tau_{\text{pe}}$):** Dominates at low photon energy ($E_\gamma \lesssim 0.1\text{ MeV}$ in heavy elements) and scales strongly with absorber atomic number as $\sim Z^{4\text{–}5} / E_\gamma^3$.
-2. **Compton incoherent scattering ($\sigma_C$):** Dominates intermediate energies ($\sim 0.2\text{–}3\text{ MeV}$), scattering off atomic electrons with cross section per atom proportional to $Z$, so mass attenuation $\mu_C/\rho \propto Z/A \approx 0.4\text{–}0.5\text{ cm}^2/\text{g}$ is nearly material-independent.
-3. **Pair production ($\kappa_{\text{pp}}$):** Requires photon energy above threshold $2 m_e c^2 = 1.022\text{ MeV}$ near a nuclear Coulomb field and scales roughly as $Z^2 \ln(E_\gamma)$.
+1. **Photoelectric absorption ($\tau_{\text{pe}}$):** Dominates at low photon energy ($E_\gamma \lesssim 0.1\text{ MeV}$ in heavy elements), ejecting a tightly bound inner-shell electron with atomic cross section scaling steeply as $\sim Z^{4\text{–}5} / E_\gamma^{3\text{–}3.5}$.
+2. **Compton incoherent scattering ($\sigma_C$):** Dominates intermediate energies ($\sim 0.2\text{–}3\text{ MeV}$), scattering off atomic electrons with atomic cross section proportional to $Z$, making mass attenuation $\mu_C/\rho \propto Z/A \approx 0.4\text{–}0.5\text{ cm}^2/\text{g}$ nearly independent of absorber identity.
+3. **Pair production ($\kappa_{\text{pp}}$):** Converts a photon into an electron–positron pair inside a nuclear Coulomb field strictly above threshold $E_\gamma > 2 m_e c^2 = 1.022\text{ MeV}$, scaling approximately as $Z^2 \ln(E_\gamma)$.
 
-Summing probabilities defines the total **linear attenuation coefficient** $\mu = \tau_{\text{pe}} + \sigma_C + \kappa_{\text{pp}}$ ($\text{cm}^{-1}$), and dividing by absorber density $\rho$ yields the **mass attenuation coefficient** $\mu/\rho$ ($\text{cm}^2/\text{g}$), which is invariant to physical density compression or phase. For a narrow, well-collimated monoenergetic photon beam passing through slab thickness $x$, uncollided intensity decays exponentially:
+Summing linear interaction probabilities per unit path length yields the total **linear attenuation coefficient** $\mu = \tau_{\text{pe}} + \sigma_C + \kappa_{\text{pp}}$ ($\text{cm}^{-1}$), while dividing by absorber density $\rho$ gives the density-invariant **mass attenuation coefficient** $\mu/\rho$ ($\text{cm}^2/\text{g}$). For a homogeneous mixture or alloy with elemental mass fractions $w_i$, mass attenuation obeys **Bragg's additivity rule**:
 
-$$I_{\text{uncoll}}(x) = I_0\,e^{-\mu x} = I_0\,e^{-(\mu/\rho)(\rho x)},$$
+$$\left(\frac{\mu}{\rho}\right)_{\text{mix}} = \sum_i w_i \left(\frac{\mu}{\rho}\right)_i, \qquad \mu_{\text{mix}} = \rho_{\text{mix}}\left(\frac{\mu}{\rho}\right)_{\text{mix}}.$$
 
-where $\mu x$ is the dimensionless number of mean free paths (mfp). Two standard thickness metrics follow immediately: the **half-value layer** ($\text{HVL} = \ln(2) / \mu$) and **tenth-value layer** ($\text{TVL} = \ln(10) / \mu$). For homogeneous mixtures or compounds with elemental weight fractions $w_i$, mass attenuation coefficients obey Bragg's additivity rule:
+## 2. First-Principles Derivations
 
-$$\left(\frac{\mu}{\rho}\right)_{\text{mix}} = \sum_i w_i \left(\frac{\mu}{\rho}\right)_i.$$
+### 2.1 Relativistic Compton Kinematics, Compton Edge, and Klein–Nishina Scaling
 
-## 2. Broad-Beam Scattering and Point-Kernel Buildup Factors
+Consider an incident photon of energy $E_\gamma$ and momentum $p_\gamma = E_\gamma / c$ scattering through angle $\theta$ off a stationary free electron (rest energy $m_e c^2 = 0.5110\text{ MeV}$), emerging with energy $E'_\gamma$ and recoil electron momentum $\mathbf{p}_e$ and total energy $E_e = \sqrt{p_e^2 c^2 + m_e^2 c^4}$. Conserving relativistic four-momentum gives:
 
-In realistic bulk shielding slabs (broad-beam geometry), photons undergoing Compton scattering are deflected at small angles rather than removed completely, reaching the far side of the shield alongside uncollided photons. Consequently, uncollided $e^{-\mu x}$ strictly *underpredicts* transmitted flux or energy fluence!
+$$E_\gamma + m_e c^2 = E'_\gamma + E_e \quad \Longrightarrow \quad E_e^2 = \left(E_\gamma - E'_\gamma + m_e c^2\right)^2,$$
+$$p_e^2 c^2 = \left(\mathbf{p}_\gamma - \mathbf{p}'_\gamma\right)^2 c^2 = E_\gamma^2 + (E'_\gamma)^2 - 2 E_\gamma E'_\gamma \cos\theta.$$
 
-Point-kernel shielding corrects for scattered radiation using a multiplicative **buildup factor** $B(E_\gamma, \mu x) \ge 1$:
+Subtracting the second equation from the first and enforcing $E_e^2 - p_e^2 c^2 = m_e^2 c^4$ cancels $E_\gamma^2$, $(E'_\gamma)^2$, and $m_e^2 c^4$ identically:
 
-$$\phi_{\text{tot}}(x) = \phi_0\,B(E_\gamma, \mu x)\,e^{-\mu x},$$
+$$2 m_e c^2 (E_\gamma - E'_\gamma) = 2 E_\gamma E'_\gamma (1 - \cos\theta).$$
 
-and for an isotropic point source emitting $S$ photons/s at distance $r$ inside an attenuating medium of thickness $r$:
+Defining the dimensionless photon energy parameter $\alpha_\gamma = E_\gamma / (m_e c^2)$ solves directly for the **scattered photon energy** and the **recoil electron kinetic energy** $T_e(\theta) = E_\gamma - E'_\gamma(\theta)$:
 
-$$\phi_{\text{tot}}(r) = \frac{S}{4\pi r^2}\,B(E_\gamma, \mu r)\,e^{-\mu r}.$$
+$$E'_\gamma(\theta) = \frac{E_\gamma}{1 + \alpha_\gamma (1 - \cos\theta)}, \qquad T_e(\theta) = E_\gamma\,\frac{\alpha_\gamma(1 - \cos\theta)}{1 + \alpha_\gamma(1 - \cos\theta)}.$$
 
-Two simple analytical parametrizations represent buildup in introductory calculations:
-- **Linear buildup:** $B(\mu x) \approx 1 + \alpha_{\text{lin}} \mu x$ (approximate for moderate optical depths).
-- **Taylor two-exponential form:** $B(\mu x) = A\,e^{-\alpha_1 \mu x} + (1 - A)\,e^{-\alpha_2 \mu x}$ (preserving $B(0) = 1$ exactly while matching deep-penetration data).
+Two hallmark experimental limits appear at $180^\circ$ backscatter ($\theta = \pi$, $1 - \cos\theta = 2$):
+- The scattered photon drops to $E'_\gamma(\pi) = \frac{E_\gamma}{1 + 2\alpha_\gamma}$, which for high-energy photons ($\alpha_\gamma \gg 1$) approaches the universal **backscatter ceiling** $E'_\gamma(\pi) \to m_e c^2 / 2 = 0.2555\text{ MeV}$ regardless of how large $E_\gamma$ is!
+- The recoil electron receives its maximum kinetic energy—the **Compton edge**:
+  $$T_{e,\max} = E_\gamma - E'_\gamma(\pi) = E_\gamma\,\frac{2\alpha_\gamma}{1 + 2\alpha_\gamma}.$$
 
-Notice a key distinction between **energy-absorption** and **attenuation**: $\mu$ governs *removal* of primary photons from the beam, whereas the **mass energy-absorption coefficient** $\mu_{\text{en}}/\rho < \mu/\rho$ governs local kinetic energy deposited in matter by secondary electrons, excluding energy carried away by scattered photons or bremsstrahlung.
+Quantum electrodynamics yields the **Klein–Nishina** differential scattering cross section per electron ($r_e = 2.818 \times 10^{-13}\text{ cm}$ is the classical electron radius):
 
-## 3. Fast Neutron Attenuation and Removal Cross Sections
+$$\frac{d\sigma_C}{d\Omega} = \frac{r_e^2}{2}\left(\frac{E'_\gamma}{E_\gamma}\right)^2\left(\frac{E'_\gamma}{E_\gamma} + \frac{E_\gamma}{E'_\gamma} - \sin^2\theta\right).$$
 
-Unlike photons, fast fission neutrons ($E \sim 1\text{–}10\text{ MeV}$) must first be slowed down by inelastic scattering (heavy nuclei) and elastic scattering (hydrogenous materials) before thermal capture occurs. In thick hydrogenous shields backed by high-$Z$ pre-shields, fast-neutron attenuation is modeled empirically via an effective **macroscopic removal cross section** $\Sigma_R$ ($\text{cm}^{-1}$), where roughly $\Sigma_R \approx (0.6\text{–}0.75)\,\Sigma_t$ at fission energies for non-hydrogenous metals coupled to sufficient hydrogen:
+Integrating over solid angle gives two key asymptotic regimes: as $\alpha_\gamma \to 0$, $E'_\gamma / E_\gamma \to 1$ and $\sigma_C$ recovers the symmetric **Thomson cross section** $\sigma_T = \frac{8\pi}{3} r_e^2 = 0.6652\text{ b/electron}$; as $\alpha_\gamma \gg 1$, scattering peaks strongly forward and total $\sigma_C$ falls smoothly as $\pi r_e^2\,\frac{\ln(2\alpha_\gamma) + 1/2}{\alpha_\gamma}$.
 
-$$\phi_{\text{fast}}(x) \approx \phi_{\text{fast},0}\,e^{-\Sigma_R x}.$$
+### 2.2 Uncollided Point-Kernel Flux vs. Taylor and Berger Buildup Factors
 
-Because radiative $(n,\gamma)$ capture of slowed neutrons inside hydrogen or steel emits secondary capture gamma rays ($2.2\text{ MeV}$ in ${}^1\text{H}$, $\sim 7.6\text{ MeV}$ in ${}^{56}\text{Fe}$), effective multi-layer shields sequence heavy inelastic/gamma-attenuating layers with hydrogenous/borated layers.
+For a narrow, perfectly collimated beam where any single interaction removes a photon from the detector, differential attenuation $dI = -\mu I\,dx$ integrates to exponential survival $I_{\text{uncoll}}(x) = I_0 e^{-\mu x}$ across optical depth $\mu x$ mean free paths (mfp), defining the **half-value layer** $\text{HVL} = \ln(2)/\mu$ and **tenth-value layer** $\text{TVL} = \ln(10)/\mu$. For an isotropic point source emitting $S$ photons/s inside an infinite medium, combining inverse-square geometric dilution with exponential survival gives the uncollided flux:
+
+$$\phi_{\text{uncoll}}(r) = \frac{S}{4\pi r^2}\,e^{-\mu r}.$$
+
+In realistic **broad-beam** bulk shields, however, Compton-scattered photons deflect at small forward angles and still reach the detector with degraded energy. Because $\phi_{\text{uncoll}}$ discards all scattered photons, it systematically underpredicts transmitted flux and energy deposition. Point-kernel shielding restores the scattered contribution through a dimensionless **buildup factor** $B(E_\gamma, \mu r) \equiv \phi_{\text{tot}} / \phi_{\text{uncoll}} \ge 1$:
+
+$$\phi_{\text{tot}}(r) = \frac{S}{4\pi r^2}\,B(E_\gamma, \mu r)\,e^{-\mu r}, \qquad T_{\text{broad}}(x) = B(E_\gamma, \mu x)\,e^{-\mu x}.$$
+
+Three standard analytical parametrizations represent buildup across optical thickness $\mu x$:
+- **Linear buildup:** $B(\mu x) = 1 + \alpha_{\text{lin}} \mu x$ (simple low-$\mu x$ estimate).
+- **Berger two-parameter form:** $B(\mu x) = 1 + a\,\mu x\,e^{b \mu x}$ (captures exponential multiple-scatter growth cleanly).
+- **Taylor two-exponential form:** $B(\mu x) = A\,e^{-\alpha_1 \mu x} + (1 - A)\,e^{-\alpha_2 \mu x}$, guaranteeing $B(0) = 1$ identically while turning broad-beam integration over distributed volume sources into elementary sums of exponential integrals $E_n\!\left((1 + \alpha_k)\mu x\right)$!
+
+Crucially, separate photon removal ($\mu/\rho$) from local kinetic energy deposition via the **mass energy-absorption coefficient** $\mu_{\text{en}}/\rho$: because Compton scattering carries away average scattered photon energy $\langle E'_\gamma \rangle$ and radiative bremsstrahlung escapes high-$Z$ targets, $\mu_{\text{en}}/\rho < \mu/\rho$ strictly in the Compton and pair-production regimes.
+
+### 2.3 Fast-Neutron Removal Cross Section Shielding
+
+Unlike photons, fast fission neutrons ($E \sim 1\text{–}10\text{ MeV}$) have very small capture cross sections and must lose energy via inelastic scattering in heavy nuclei plus elastic moderation in hydrogen before thermal absorption occurs. In a composite shield where a heavy layer of thickness $x$ is backed by sufficient hydrogenous thickness ($\gtrsim 40\text{–}60\text{ cm}$ water equivalent), any fast neutron experiencing a large-angle elastic or inelastic collision in the heavy layer is rapidly thermalized and captured inside the hydrogenous backing, acting effectively as "removed" from the penetrating fast beam. This defines the empirical **macroscopic removal cross section** $\Sigma_R$ ($\text{cm}^{-1}$):
+
+$$\phi_{\text{fast}}(x) \approx \phi_{\text{fast},0}\,e^{-\Sigma_R x}, \qquad \Sigma_R \approx (0.60\text{–}0.75)\,\Sigma_{t,\text{fast}}, \qquad \frac{\Sigma_R}{\rho} \approx 0.206\,A^{-1/3} Z^{-0.294}\ \text{cm}^2/\text{g}\ \ (Z > 8).$$
+
+Because thermal neutron capture in hydrogen ($2.22\text{ MeV}$ gamma) and iron ($\sim 7.6\text{ MeV}$ gamma) generates penetrating secondary photons, layered shielding pairs inner heavy inelastic/gamma attenuation with borated hydrogenous layers (${}^{10}\text{B}(n,\alpha){}^7\text{Li}$ emits only a soft $0.48\text{ MeV}$ gamma) and an outer high-$Z$ gamma layer.
+
+## 3. Quantitative Scaling & Regime Comparison
+
+| Radiation / Energy Regime | Dominant Interaction | Scaling with $Z$ and $E$ | Shielding Metric & Buildup Behavior |
+| --- | --- | --- | --- |
+| Low-$E$ photons ($< 0.1\text{ MeV}$) | Photoelectric absorption | $\tau_{\text{pe}}/\rho \propto Z^{3\text{–}4} E^{-3}$ | Very short HVL in high-$Z$ shields; $B \approx 1$ (little scatter) |
+| Mid-$E$ photons ($0.2\text{–}3\text{ MeV}$) | Compton scattering | $\mu/\rho \propto Z/A \approx \text{const}$ | Mass thickness ($\text{g/cm}^2$) dominates; large buildup $B \gg 1$ |
+| High-$E$ photons ($> 3\text{ MeV}$) | Pair production ($> 1.022\text{ MeV}$) | $\kappa_{\text{pp}}/\rho \propto Z \ln E$ | High-$Z$ regains advantage; $0.511\text{ MeV}$ annihilation gammas |
+| Fast neutrons ($1\text{–}10\text{ MeV}$) | Inelastic (heavy) + elastic (H) | $\Sigma_R / \rho \propto A^{-1/3}$ | Heavy inelastic pre-shield + H moderator needed |
+| Thermal neutrons ($< 0.5\text{ eV}$) | Radiative capture / $(n,\alpha)$ | Nuclide-specific (${}^{10}\text{B}$, ${}^6\text{Li}$, $\text{Cd}$) | Borated layers suppress $2.2\text{–}7.6\text{ MeV}$ capture gammas |
 
 ## 4. Worked Example: Synthetic Alloy Shield Attenuation, HVL, and Taylor Buildup
 
@@ -57,8 +90,13 @@ Consider a synthetic gamma shield alloy of density $\rho = 8.00\text{ g/cm}^3$ c
    - Uncollided transmission: $e^{-4.896} = 7.476 \times 10^{-3}$.
    - Taylor buildup factor:
      $$B(4.896) = 8.00\,e^{+0.0600 \times 4.896} + (1 - 8.00)\,e^{-0.0800 \times 4.896} = 8.00(1.3415) - 7.00(0.6759) = 10.732 - 4.731 = 6.000.$$
-   - Broad-beam transmission ratio: $T_{\text{broad}} = B\,e^{-\mu x} = 6.000 \times 7.476 \times 10^{-3} = 0.04486$ (nearly $6\times$ larger than uncollided transmission!).
+   - Broad-beam transmission ratio: $T_{\text{broad}} = B\,e^{-\mu x} = 6.000 \times 7.476 \times 10^{-3} = 0.04486$ (nearly $6\times$ larger than uncollided transmission).
 
-## 5. Model Assumptions and Scope Boundaries
+## 5. Model Breakdown & Engineering Confounders
 
-Point-kernel buildup factors apply to infinite or thick homogeneous slabs of single-material equivalence and neglect complex streaming ducts, backscatter from external walls, and secondary bremsstrahlung from high-energy electrons. All attenuation coefficients and Taylor parameters above are synthetic teaching inputs; human biological radiation dosimetry, medical radiotherapy, regulatory exposure limits, and licensed shield certification are explicitly excluded from this course.
+- **Multi-layer buildup non-commutativity:** Stacking a high-$Z$ slab and a low-$Z$ slab does not obey simple multiplicative buildup $B_1 B_2$; placing lead *after* water absorbs low-energy Compton-scattered photons from water cleanly, whereas reversing the order allows broad scatter buildup inside the outer water layer.
+- **Radiation streaming ducts and penetrations:** Small straight air ducts or pipe chases bypass exponential slab attenuation completely, creating intense local streaming beams that require 3D Monte Carlo or line-of-sight albedo transport.
+- **Finite-medium boundary loss and secondary bremsstrahlung:** Tabulated infinite-medium buildup factors slightly overpredict transmission for thin finite slabs lacking backscatter behind the detector, while high-energy electrons ($> 3\text{ MeV}$) in high-$Z$ shields generate secondary bremsstrahlung photons not captured by simple Compton buildup.
+- **Polychromatic spectra and beam hardening:** Real fission-product gamma sources span multiple lines; as softer photons attenuate preferentially, the surviving beam hardens (effective $\mu$ decreases with depth), causing naive single-energy HVL extrapolations to underpredict deep-penetration flux.
+
+All attenuation coefficients and Taylor parameters above are synthetic teaching inputs; human biological radiation dosimetry, medical radiotherapy, regulatory exposure limits, and licensed shield certification remain strictly excluded from this course.

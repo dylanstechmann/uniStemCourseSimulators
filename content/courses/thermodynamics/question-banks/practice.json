@@ -283,6 +283,38 @@
       }
     },
     {
+      "id": "thermodynamics-1:vapor-void-fraction",
+      "type": "numeric",
+      "prompt": "A saturated two-phase mixture of synthetic fluid SynthFluid-1 at P = 0.600 MPa (v_f = 0.00110 m³/kg, v_g = 0.3157 m³/kg) has a vapor mass quality of x = 0.0500. From the extensive-volume lever rule, derive the vapor volume (void) fraction α_g = V_g / V_total = (x v_g) / [(1 - x) v_f + x v_g] and compute α_g. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.9379084967320261,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute vapor volume per kg mixture x v_g and divide by total mixture specific volume (1 - x) v_f + x v_g.",
+        "solution": "x v_g = 0.0500 × 0.3157 = 0.015785 m³/kg and (1 - x) v_f = 0.9500 × 0.00110 = 0.001045 m³/kg, giving total v = 0.016830 m³/kg and α_g = 0.015785 / 0.016830 = 0.9379 (93.79% vapor by volume despite 5% vapor by mass).",
+        "lesson_ids": [
+          "thermodynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "thermodynamics-2:vdw-pressure-mpa",
       "type": "numeric",
       "prompt": "Synthetic gas SynthGas-2 (Tc = 200.0 K, Pc = 5.00 MPa) is modeled by van der Waals EOS (a = 233.32 kPa*m^6/kmol^2, b = 0.04157 m^3/kmol) at T = 280.0 K and molar volume 0.400 m^3/kmol (Ru = 8.31446 kPa*m^3/(kmol*K)). Calculate P_vdW in MPa. Enter value and unit.",
@@ -563,6 +595,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-2:vdw-reduced-pressure",
+      "type": "numeric",
+      "prompt": "Imposing the van der Waals critical inflection conditions (∂P/∂v̄)_T = (∂²P/∂v̄²)_T = 0 gives v̄_c = 3 R_u T_c / (8 P_c) and the parameter-free reduced equation P_r = 8 T_r / (3 v_r - 1) - 3 / v_r². For synthetic gas SynthGas-2 (T_c = 200.0 K, P_c = 5.00 MPa, R_u = 8.31446 kJ/(kmol·K)) at T = 250.0 K and molar volume v̄ = 0.250 m³/kmol, calculate the reduced pressure P_r. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.2479602939691434,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find v̄_c = 3 R_u T_c / (8 P_c) using P_c = 5000 kPa, then compute T_r = T / T_c, v_r = v̄ / v̄_c, and P_r = 8 T_r / (3 v_r - 1) - 3 / v_r².",
+        "solution": "v̄_c = 3 × 8.31446 × 200.0 / (8 × 5000.0) = 0.12472 m³/kmol, so v_r = 0.250 / 0.12472 = 2.0045 and T_r = 250.0 / 200.0 = 1.250. Thus P_r = 10.0 / (6.0136 - 1) - 3 / (2.0045)² = 1.9946 - 0.7466 = 1.2480.",
+        "lesson_ids": [
+          "thermodynamics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
         ]
       }
     },
@@ -855,6 +919,42 @@
       }
     },
     {
+      "id": "thermodynamics-3:polytropic-heat-transfer",
+      "type": "numeric",
+      "prompt": "Combining the closed-system First Law Q = ΔU + W_b with Mayer's relation c_p - c_v = R_spec along a quasi-equilibrium polytropic path P V^n = C for a constant-specific-heat ideal gas gives Q = m c_n (T_2 - T_1), where c_n = c_v (n - k) / (n - 1). For m = 1.50 kg of synthetic ideal gas (c_v = 0.720 kJ/(kg·K), k = 1.400) expanding along P V^1.25 = C from T_1 = 520.0 K to T_2 = 360.0 K, compute the heat transfer Q into the gas. Enter value and unit (e.g., kJ).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 103.67999999999994,
+        "unit": "kJ",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate c_n = c_v (n - k) / (n - 1) first (note c_n < 0 when 1 < n < k), then multiply by m (T_2 - T_1).",
+        "solution": "c_n = 0.720 × (1.25 - 1.400) / (1.25 - 1.00) = -0.432 kJ/(kg·K), so Q = 1.50 × (-0.432) × (360.0 - 520.0) = +103.68 kJ (positive heat enters during expansion to keep n < k).",
+        "lesson_ids": [
+          "thermodynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "thermodynamics-4:nozzle-exit-velocity",
       "type": "numeric",
       "prompt": "Synthetic steam enters a steady adiabatic nozzle at h1 = 3150.0 kJ/kg, V1 = 50.0 m/s and exits at h2 = 2900.0 kJ/kg (negligible elevation change). Calculate the exit velocity V2 in m/s. Enter value and unit.",
@@ -1140,6 +1240,41 @@
       }
     },
     {
+      "id": "thermodynamics-4:choked-nozzle-velocity",
+      "type": "numeric",
+      "prompt": "A synthetic ideal gas (R_spec = 0.287 kJ/(kg·K), k = 1.400) accelerates isentropically from stagnation reservoir conditions T_0 = 600.0 K and P_0 = 800.0 kPa through a converging nozzle to a sonic (choked, M = 1) throat. Using the steady-flow energy equation T* = 2 T_0 / (k + 1) and local sonic velocity V* = sqrt(k R_spec T*) (with R_spec in J/(kg·K)), calculate the choked throat velocity V*. Enter value and unit (e.g., m/s).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 448.2186966202994,
+        "unit": "m/s",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Find T* = 2 T_0 / (k + 1), convert R_spec = 287.0 J/(kg·K), and evaluate V* = sqrt(k R_spec T*).",
+        "solution": "T* = 2 × 600.0 / 2.400 = 500.0 K, so V* = sqrt(1.400 × 287.0 × 500.0) = sqrt(200900) = 448.2 m/s.",
+        "lesson_ids": [
+          "thermodynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "thermodynamics-5:carnot-efficiency",
       "type": "numeric",
       "prompt": "A synthetic reversible Carnot heat engine operates between a source at TH = 1000.0 K and a sink at TL = 300.0 K. Calculate its thermal efficiency eta_th,rev (dimensionless fraction). Enter the dimensionless number only.",
@@ -1412,6 +1547,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-5:carnot-isothermal-work",
+      "type": "numeric",
+      "prompt": "An internally reversible Carnot cycle executes two isotherms and two adiabats on m = 0.500 kg of synthetic ideal gas (R_spec = 0.287 kJ/(kg·K)) between reservoirs T_H = 800.0 K and T_L = 320.0 K with isothermal expansion ratio V_2 / V_1 = 3.00. Using the adiabatic symmetry identity V_3 / V_4 = V_2 / V_1 to obtain W_net = m R_spec (T_H - T_L) ln(V_2 / V_1), calculate the net work delivered per cycle. Enter value and unit (e.g., kJ).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 75.6724144434594,
+        "unit": "kJ",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate Q_H = m R_spec T_H ln(V_2/V_1) and Q_L = m R_spec T_L ln(V_2/V_1), then take W_net = Q_H - Q_L.",
+        "solution": "W_net = 0.500 × 0.287 × (800.0 - 320.0) × ln(3.00) = 68.88 × 1.0986 = 75.67 kJ.",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
         ]
       }
     },
@@ -1697,6 +1868,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-6:polytropic-comp-eta",
+      "type": "numeric",
+      "prompt": "Integrating the differential compressor relation dh = v dP / η_p,c for a constant-specific-heat ideal gas (k = 1.400) across pressure ratio r_p = 12.0 with small-stage polytropic efficiency η_p,c = 0.880 yields T_2a / T_1 = r_p^[(k - 1) / (k η_p,c)]. Compute the resulting overall isentropic compressor efficiency η_C = (r_p^[(k - 1)/k] - 1) / (r_p^[(k - 1)/(k η_p,c)] - 1). Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.8333503976682295,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute exponent (k - 1)/k = 0.28571 and polytropic exponent (k - 1)/(k η_p,c) = 0.32468, then take (12^0.28571 - 1) / (12^0.32468 - 1).",
+        "solution": "r_p^((k-1)/k) - 1 = 12.0^(0.28571) - 1 = 1.0340 and r_p^((k-1)/(k η_p,c)) - 1 = 12.0^(0.32468) - 1 = 1.2407, giving η_C = 1.0340 / 1.2407 = 0.8334 (strictly below η_p,c = 0.880 due to the compressor preheat penalty).",
+        "lesson_ids": [
+          "thermodynamics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
         ]
       }
     },
@@ -1988,6 +2191,42 @@
       }
     },
     {
+      "id": "thermodynamics-7:closed-system-exergy",
+      "type": "numeric",
+      "prompt": "A rigid tank contains m = 2.00 kg of synthetic ideal gas (c_v = 0.718 kJ/(kg·K), R_spec = 0.287 kJ/(kg·K)) at T_1 = 600.0 K and P_1 = 500.0 kPa in an environment at dead state T_0 = 300.0 K and P_0 = 100.0 kPa. Using the closed-system physical exergy formula φ = c_v (T_1 - T_0) + P_0 (v_1 - v_0) - T_0 [c_v ln(T_1 / T_0) + R_spec ln(v_1 / v_0)] with v = R_spec T / P, calculate total non-flow exergy Φ = m φ. Enter value and unit (e.g., kJ).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 186.65745864350504,
+        "unit": "kJ",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute v_1 = R_spec T_1 / P_1 and v_0 = R_spec T_0 / P_0 in m³/kg, evaluate Δu, P_0 (v_1 - v_0), and T_0 Δs in kJ/kg, then multiply φ by m = 2.00 kg.",
+        "solution": "v_1 = 0.3444 m³/kg and v_0 = 0.8610 m³/kg (v_1/v_0 = 0.400). Δu = 215.40 kJ/kg, P_0 (v_1 - v_0) = -51.66 kJ/kg, and T_0 Δs = 300.0 × [0.718 ln(2) + 0.287 ln(0.4)] = 70.41 kJ/kg. Thus φ = 215.40 - 51.66 - 70.41 = 93.33 kJ/kg and Φ = 2.00 × 93.33 = 186.66 kJ.",
+        "lesson_ids": [
+          "thermodynamics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "thermodynamics-8:ofwh-extraction-y",
       "type": "numeric",
       "prompt": "In a synthetic ideal regenerative Rankine cycle with one open feedwater heater at P6 = 1.00 MPa, feedwater enters the OFWH at h2 = 193.00 kJ/kg and exits as saturated liquid at h3 = 762.80 kJ/kg, while extracted turbine vapor enters at h6 = 2820.0 kJ/kg. Calculate the extraction mass fraction y. Enter the dimensionless fraction only.",
@@ -2260,6 +2499,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-8:rankine-mean-temp-eta",
+      "type": "numeric",
+      "prompt": "In an internally reversible Rankine vapor power cycle rejecting heat isothermally at condenser temperature T_cond = 320.0 K, synthetic working fluid enters the boiler at h_2 = 205.0 kJ/kg, s_2 = 0.680 kJ/(kg·K) and exits superheated at h_3 = 3420.0 kJ/kg, s_3 = 6.780 kJ/(kg·K). Compute the thermodynamic mean temperature of heat addition T̄_H = (h_3 - h_2) / (s_3 - s_2) and the resulting ideal Rankine thermal efficiency η_th = 1 - T_cond / T̄_H. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.39284603421461894,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find T̄_H = (h_3 - h_2) / (s_3 - s_2) in kelvin, then evaluate η_th = 1 - T_cond / T̄_H.",
+        "solution": "T̄_H = (3420.0 - 205.0) / (6.780 - 0.680) = 3215.0 / 6.100 = 527.05 K, giving η_th = 1 - 320.0 / 527.05 = 0.3928 (39.28%).",
+        "lesson_ids": [
+          "thermodynamics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
         ]
       }
     },
@@ -2554,6 +2825,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-9:brayton-optimal-rp",
+      "type": "numeric",
+      "prompt": "Maximizing actual cold-air-standard Brayton net specific work w_net = c_p [η_T T_3 (1 - r_p^(-(k-1)/k)) - (T_1 / η_C)(r_p^((k-1)/k) - 1)] with respect to pressure ratio r_p gives r_p,opt = (η_C η_T T_3 / T_1)^[k / (2 (k - 1))]. For T_1 = 300.0 K, T_3 = 1400.0 K, k = 1.400, η_C = 0.850, and η_T = 0.880, calculate r_p,opt. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 8.914349617231895,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate η_C η_T (T_3 / T_1) and raise it to the exponent k / [2 (k - 1)] = 1.400 / 0.800 = 1.75.",
+        "solution": "η_C η_T (T_3 / T_1) = 0.850 × 0.880 × (1400.0 / 300.0) = 3.4907, so r_p,opt = (3.4907)^1.75 = 8.914.",
+        "lesson_ids": [
+          "thermodynamics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
         ]
       }
     },
@@ -2855,6 +3158,42 @@
       }
     },
     {
+      "id": "thermodynamics-10:throttling-exergy-loss",
+      "type": "numeric",
+      "prompt": "In a synthetic vapor-compression refrigeration cycle (ṁ = 0.150 kg/s, dead state T_0 = 300.0 K), saturated liquid refrigerant leaves the condenser at h_3 = 108.0 kJ/kg, s_3 = 0.390 kJ/(kg·K) and throttles isenthalpically (h_4 = h_3) to evaporator pressure where h_f = 36.0 kJ/kg, h_fg = 200.0 kJ/kg, s_f = 0.145 kJ/(kg·K), and s_fg = 0.775 kJ/(kg·K). Compute the flashed quality x_4, exit entropy s_4, and Gouy-Stodola throttling exergy destruction rate Ẋ_dest,valve = T_0 ṁ (s_4 - s_3). Enter value and unit (e.g., kW).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.5299999999999963,
+        "unit": "kW",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": 2,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute x_4 = (h_3 - h_f) / h_fg and s_4 = s_f + x_4 s_fg, then evaluate Ẋ_dest = T_0 ṁ (s_4 - s_3).",
+        "solution": "x_4 = (108.0 - 36.0) / 200.0 = 0.360, s_4 = 0.145 + 0.360 × 0.775 = 0.4240 kJ/(kg·K), and Ẋ_dest,valve = 300.0 × 0.150 × (0.4240 - 0.390) = 1.530 kW.",
+        "lesson_ids": [
+          "thermodynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "thermodynamics-11:clapeyron-slope",
       "type": "numeric",
       "prompt": "Synthetic fluid SynthFluid-11 at T = 360.0 K has latent enthalpy h_fg = 340.0 kJ/kg, vf = 0.00120 m^3/kg, and vg = 0.3000 m^3/kg. Using the exact Clapeyron equation, calculate the saturation slope (dP/dT)_sat in kPa/K. Enter the bare number in kPa/K.",
@@ -3127,6 +3466,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-11:vdw-inversion-temp",
+      "type": "numeric",
+      "prompt": "Setting the Joule-Thomson coefficient μ_JT = (1/c_p) [T (∂v̄/∂T)_P - v̄] = 0 for a van der Waals gas proves the inversion curve T_inv(v̄) = (27 T_c / 4) (1 - b / v̄)². For synthetic gas SynthGas-11 with critical temperature T_c = 150.0 K at a state where covolume ratio b / v̄ = 0.200, calculate the local Joule-Thomson inversion temperature T_inv. Enter value and unit (e.g., K).",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 648.0000000000001,
+        "unit": "K",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute maximum zero-density inversion ceiling T_inv,max = 6.75 T_c, then multiply by (1 - b / v̄)².",
+        "solution": "T_inv,max = 6.75 × 150.0 = 1012.5 K; at b / v̄ = 0.200, T_inv = 1012.5 × (0.800)² = 648.0 K.",
+        "lesson_ids": [
+          "thermodynamics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
         ]
       }
     },
@@ -3421,6 +3794,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-12:adiabatic-saturation-w1",
+      "type": "numeric",
+      "prompt": "Unsaturated synthetic moist air at P = 100.0 kPa and T_1 = 35.0 °C (h_g1 = 2564.6 kJ/kg_v) enters an insulated adiabatic saturator and exits saturated (φ_2 = 1.00) at T_2 = 22.0 °C (P_g2 = 2.645 kPa, h_f2 = 92.3 kJ/kg_v, h_fg2 = 2448.7 kJ/kg_v). Using c_p,a = 1.005 kJ/(kg_a·K) and the steady-flow adiabatic saturation balance ω_1 = [c_p,a (T_2 - T_1) + ω_2 h_fg2] / (h_g1 - h_f2) with ω_2 = 0.622 P_g2 / (P - P_g2), calculate the inlet humidity ratio ω_1 in kg_v/kg_a. Enter the numeric value in kg_v/kg_a only.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.011453009677460976,
+        "unit": "",
+        "tolerance": 0.0002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute saturated exit humidity ratio ω_2 = 0.622 P_g2 / (P - P_g2) first, then substitute into ω_1 = [c_p,a (T_2 - T_1) + ω_2 h_fg2] / (h_g1 - h_f2).",
+        "solution": "ω_2 = 0.622 × 2.645 / (100.0 - 2.645) = 0.01690 kg_v/kg_a; numerator = 1.005 × (-13.0) + 0.01690 × 2448.7 = -13.065 + 41.380 = 28.315 kJ/kg_a; ω_1 = 28.315 / (2564.6 - 92.3) = 0.01145 kg_v/kg_a.",
+        "lesson_ids": [
+          "thermodynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering thermodynamics derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, or dataset imported."
         ]
       }
     },

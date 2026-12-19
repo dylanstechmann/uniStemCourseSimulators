@@ -1,60 +1,102 @@
 # Gas Power Cycles: Otto, Diesel, and Brayton with Regeneration, Intercooling, and Reheat
 
-**Course:** Engineering Thermodynamics (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no engine calibration, combustor tuning, or gas-turbine operation claims.
+**Course:** Engineering Thermodynamics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no engine calibration, combustor tuning, or gas-turbine operation claims.
 
-## 1. Air-Standard Assumptions for Gas Power Cycles
+## 1. Air-Standard Assumptions and Cycle Metrics
 
-Internal-combustion reciprocating engines and gas turbines operate as open systems that induct air, burn fuel, and exhaust combustion gases. To isolate cycle thermodynamics analytically, **air-standard assumptions** replace open combustion with a closed cycle of a fixed mass of ideal air undergoing **internally reversible** processes where combustion is modeled as external heat addition and exhaust is modeled as heat rejection to ambient:
-- **Cold-air-standard assumptions** further assume constant specific heats evaluated at ambient $300\text{ K}$ ($c_p = 1.005\text{ kJ/(kg}\cdot\text{K)}$, $c_v = 0.718\text{ kJ/(kg}\cdot\text{K)}$, $k = 1.400$).
+To analyze reciprocating engines and gas turbines analytically, **air-standard assumptions** replace open combustion with a closed internally reversible cycle of ideal air with external heat addition and rejection; **cold-air-standard assumptions** fix specific heats at $300\text{ K}$ ($c_p = 1.005$, $c_v = 0.718\text{ kJ/(kg}\cdot\text{K)}$, $k = 1.400$). Alongside $\eta_{\text{th}}$, engineers track **mean effective pressure** $\text{MEP} = w_{\text{net}}/(v_{\max} - v_{\min})$ (reciprocating cycles) and **back-work ratio** $\text{BWR} = w_{\text{comp}}/w_{\text{turb}}$ (typically $40\text{–}60\%$ in gas turbines because gas compression requires large $\int v\,\text{d}P$ work).
 
-Two key performance metrics characterize gas cycles alongside thermal efficiency $\eta_{\text{th}}$: **mean effective pressure** $\text{MEP} = w_{\text{net}} / (v_{\max} - v_{\min})$ (for reciprocating cycles) and **back-work ratio** $\text{BWR} = w_{\text{comp}} / w_{\text{turb}}$ (for Brayton cycles, typically $40\text{–}60\%$ because compressing a gas requires far more work than pumping an incompressible liquid).
+## 2. Brayton Modifications: Regeneration, Intercooling, and Reheat
 
-## 2. Ideal Otto and Diesel Cycles
+Three modifications shape gas-turbine performance:
+- **Regeneration:** When $T_{4a} > T_{2a}$, a counterflow exchanger with effectiveness $\epsilon = \frac{T_5 - T_{2a}}{T_{4a} - T_{2a}}$ lowers $q_{\text{in}} = c_p(T_3 - T_5)$ without altering $w_{\text{net}}$ (ignoring pressure drops); if $T_{2a} > T_{4a}$ at high $r_p$, regeneration cools compressed air and reduces $\eta_{\text{th}}$.
+- **Intercooling:** Splitting compression across $\sqrt{r_p}$ stages with cooling back to $T_1$ cuts compressor work (raising $w_{\text{net}}$) while lowering $T_2$—which lowers $\eta_{\text{th}}$ unless paired with regeneration.
+- **Reheat:** Splitting turbine expansion with reheating back to $T_3$ boosts $w_t$ and exhaust $T_4$, likewise pairing synergistically with regeneration.
 
-The **ideal Otto cycle** models spark-ignition reciprocating cycles via four closed internally reversible steps: (1→2) isentropic compression through **compression ratio** $r = V_1/V_2$, (2→3) constant-volume heat addition $q_{\text{in}} = c_v(T_3 - T_2)$, (3→4) isentropic expansion, and (4→1) constant-volume heat rejection $q_{\text{out}} = c_v(T_4 - T_1)$. Under cold-air-standard assumptions:
+## 3. First-Principles Derivation
 
-$$\eta_{\text{th,Otto}} = 1 - \frac{1}{r^{k-1}}.$$
+### A. Air-Standard Otto ($\eta = 1 - r^{1 - k}$) and Diesel Cutoff-Ratio Penalty
 
-Thermal efficiency rises monotonically with compression ratio $r$ and specific heat ratio $k$, bounded in real spark-ignition engines by autoignition (knock) limits on $T_2$.
+In the **ideal cold-air-standard Otto cycle**, $1\text{ kg}$ undergoes isentropic compression (1→2) across $r \equiv V_1/V_2$, isochoric heating (2→3, $q_{\text{in}} = c_v(T_3 - T_2)$), isentropic expansion (3→4) across $r$, and isochoric heat rejection (4→1, $q_{\text{out}} = c_v(T_4 - T_1)$). Isentropic relations give $T_2/T_1 = T_3/T_4 = r^{k - 1}$, so $T_4/T_1 = T_3/T_2$:
 
-The **ideal Diesel cycle** models compression-ignition engines by replacing constant-volume combustion with **constant-pressure** heat addition (2→3), parameterized by the **cutoff ratio** $r_c = V_3 / V_2 = T_3 / T_2$:
+$$\eta_{\text{th,Otto}} = 1 - \frac{c_v\,(T_4 - T_1)}{c_v\,(T_3 - T_2)} = 1 - \frac{T_1\,(T_4/T_1 - 1)}{T_2\,(T_3/T_2 - 1)} = 1 - \frac{T_1}{T_2} = 1 - r^{1 - k}.$$
 
-$$\eta_{\text{th,Diesel}} = 1 - \frac{1}{r^{k-1}} \left[\frac{r_c^k - 1}{k(r_c - 1)}\right].$$
+In the **ideal Diesel cycle**, constant-pressure heat addition (2→3, $q_{\text{in}} = c_p(T_3 - T_2)$) spans **cutoff ratio** $r_c \equiv V_3/V_2 = T_3/T_2 > 1$, leaving expansion ratio $V_4/V_3 = r / r_c$:
 
-Observe the bracketed factor carefully: for every $r_c > 1$, $\frac{r_c^k - 1}{k(r_c - 1)} > 1$, so at the *same* compression ratio $r$, $\eta_{\text{th,Otto}} > \eta_{\text{th,Diesel}}$. Why do compression-ignition engines still achieve higher practical efficiency? Because compressing air alone without premixed fuel avoids knock and allows much higher $r$ ($14\text{–}22$ vs. $8\text{–}11$). As $r_c \to 1$, the Diesel expression recovers the Otto efficiency.
+$$T_2 = T_1\,r^{k - 1}, \qquad T_3 = r_c\,r^{k - 1}\,T_1, \qquad T_4 = T_3 \left(\frac{r_c}{r}\right)^{k - 1} = r_c^k\,T_1.$$
 
-## 3. Ideal and Modified Brayton Gas-Turbine Cycles
+Substituting $q_{\text{in}} = k c_v T_1 r^{k - 1}(r_c - 1)$ and $q_{\text{out}} = c_v T_1(r_c^k - 1)$ yields:
 
-The **ideal Brayton cycle** executes four steady-flow steps across pressure ratio $r_p = P_2 / P_1$: (1→2) isentropic compressor, (2→3) isobaric heat addition ($q_{\text{in}} = c_p(T_3 - T_2)$), (3→4) isentropic turbine, and (4→1) isobaric heat rejection. Under cold-air-standard assumptions:
+$$\eta_{\text{th,Diesel}} = 1 - \frac{r_c^k - 1}{k\,r^{k - 1}\,(r_c - 1)} = 1 - r^{1 - k}\left\{\frac{r_c^k - 1}{k\,(r_c - 1)}\right\}.$$
 
-$$\eta_{\text{th,Brayton}} = 1 - \frac{1}{r_p^{(k-1)/k}}.$$
+Strict convexity of $f(r_c) = r_c^k$ ($k > 1$) forces $\frac{r_c^k - 1}{r_c - 1} > f'(1) = k$ for every $r_c > 1$, proving $\eta_{\text{th,Diesel}} < \eta_{\text{th,Otto}}$ at equal $r$ (**cutoff-ratio penalty**), with $\lim_{r_c \to 1} \eta_{\text{th,Diesel}} = \eta_{\text{th,Otto}}$. Real compression-ignition engines still achieve higher efficiency because compressing air alone eliminates premixed knock, allowing $r \approx 14\text{–}22$ versus $8\text{–}11$.
 
-Notice two critical limits:
-1. At fixed turbine inlet temperature $T_3$ and compressor inlet $T_1$, **maximum net specific work** $w_{\text{net}}$ occurs at the intermediate pressure ratio where $T_2 = T_4$, namely $r_{p,\text{opt}} = (T_3 / T_1)^{k/[2(k-1)]}$, whereas $\eta_{\text{th}}$ keeps rising with $r_p$ until $T_2 \to T_3$ (where $w_{\text{net}} \to 0$).
-2. **Actual Brayton irreversibilities** ($\eta_C < 1, \eta_T < 1$) sharply penalize $w_{\text{net}}$ because of the high back-work ratio; below a minimum turbine/compressor efficiency threshold, net cycle work drops to zero!
+### B. Brayton Cycle, Optimal Pressure Ratio $r_{p,\text{opt}}$, and Back-Work Ratio
 
-Three modifications improve Brayton efficiency and specific work:
-- **Regeneration (recuperation):** When turbine exhaust $T_4$ exceeds compressor exit $T_2$ ($T_4 > T_2$, typically at low-to-moderate $r_p$), a counterflow regenerator with effectiveness $\epsilon = \frac{h_5 - h_2}{h_4 - h_2}$ preheats compressed air before the combustor, lowering $q_{\text{in}} = c_p(T_3 - T_5)$. If $T_2 > T_4$ (very high $r_p$), a regenerator actually cools the compressor discharge and *hurts* efficiency!
-- **Multi-stage compression with intercooling:** Splitting compression across $\sqrt{r_p}$ stages and cooling back to $T_1$ between stages reduces total compressor work (because $v\,\text{d}P$ work scales with temperature), raising $w_{\text{net}}$ while *lowering* $T_2$ (which lowers $\eta_{\text{th}}$ unless paired with regeneration!).
-- **Multi-stage expansion with reheat:** Splitting turbine expansion and reheating back to $T_3$ boosts turbine work and exhaust temperature $T_4$, likewise pairing synergistically with regeneration.
+For the **ideal cold-air-standard Brayton cycle** across $r_p \equiv P_2/P_1$ with $\gamma \equiv (k - 1)/k$, isentropic steps give $T_{2s} = T_1 r_p^\gamma$ and $T_{4s} = T_3 r_p^{-\gamma}$, yielding:
+
+$$\eta_{\text{th,Brayton}} = 1 - \frac{T_{4s} - T_1}{T_3 - T_{2s}} = 1 - r_p^{-(k - 1)/k}.$$
+
+Including actual efficiencies $\eta_C$ and $\eta_T$ gives $T_{2a} = T_1 + \frac{T_1}{\eta_C}(r_p^\gamma - 1)$ and $T_{4a} = T_3 - \eta_T T_3(1 - r_p^{-\gamma})$. Writing $x \equiv r_p^\gamma$, net specific work is:
+
+$$w_{\text{net}}(x) = c_p \left\{\eta_T T_3\,(1 - x^{-1}) - \frac{T_1}{\eta_C}\,(x - 1)\right\}.$$
+
+Setting $\text{d}w_{\text{net}}/\text{d}x = 0$ derives the **maximum-net-work pressure ratio**:
+
+$$\frac{\eta_T T_3}{x^2} - \frac{T_1}{\eta_C} = 0 \implies x_{\text{opt}}^2 = \eta_C \eta_T \frac{T_3}{T_1} \implies r_{p,\text{opt}} = \left(\eta_C \eta_T \frac{T_3}{T_1}\right)^{k / \{2(k - 1)\}}.$$
+
+For an ideal cycle ($\eta_C = \eta_T = 1$), $r_{p,\text{opt,ideal}} = (T_3/T_1)^{k/\{2(k-1)\}}$ where $T_{2s} = T_{4s} = \sqrt{T_1 T_3}$; $\text{d}^2 w_{\text{net}}/\text{d}x^2 = -2 c_p \eta_T T_3 / x^3 < 0$ verifies a global maximum. The **back-work ratio** simplifies cleanly to:
+
+$$\text{BWR} = \frac{w_c}{w_t} = \frac{(T_1/\eta_C)(r_p^\gamma - 1)}{\eta_T T_3(1 - r_p^{-\gamma})} = \frac{r_p^\gamma}{\eta_C \eta_T\,(T_3/T_1)}.$$
+
+Net work collapses to zero ($\text{BWR} = 1$) once $r_p^\gamma = \eta_C \eta_T (T_3/T_1)$, explaining extreme sensitivity of gas turbines to turbomachinery efficiency.
+
+### C. Regeneration Condition ($T_{4a} > T_{2a}$) and Multi-Stage Synergy
+
+A counterflow regenerator transfers heat from hot turbine exhaust into compressed air only when $T_{4a} > T_{2a}$, requiring:
+
+$$T_3\,\{1 - \eta_T\,(1 - r_p^{-\gamma})\} > T_1\,\left\{1 + \frac{r_p^{\gamma} - 1}{\eta_C}\right\}.$$
+
+For an ideal cycle ($\eta_C = \eta_T = 1$), $T_{4s} > T_{2s} \iff T_3 r_p^{-\gamma} > T_1 r_p^{\gamma} \iff r_p < (T_3/T_1)^{k/\{2(k-1)\}} = r_{p,\text{opt,ideal}}$: remarkably, the ideal regeneration cutoff coincides *exactly* with the maximum-work pressure ratio! With a perfect regenerator ($\epsilon = 1$, so $T_5 = T_{4s}$), combustor heat input falls to $q_{\text{in}} = c_p(T_3 - T_{4s}) = w_t$, giving:
+
+$$\eta_{\text{th,Brayton,regen}} = \frac{w_t - w_c}{w_t} = 1 - \text{BWR}_{\text{ideal}} = 1 - \frac{T_1}{T_3}\,r_p^{(k - 1)/k}.$$
+
+Notice the complete reversal of pressure-ratio scaling: while simple Brayton efficiency *rises* with $r_p$, ideal regenerative efficiency *falls* with $r_p$ and approaches the Carnot limit $1 - T_1/T_3$ as $r_p \to 1$ (where $w_{\text{net}} \to 0$). In real cycles ($\eta_C, \eta_T < 1$, $\epsilon < 1$), efficiency peaks at a modest optimum pressure ratio—well below the simple-Brayton optimum—where high turbine exhaust temperature $T_{4a}$ and low compressor discharge $T_{2a}$ maximize heat recovery.
+
+This also proves why **intercooling** and **reheat** exhibit profound synergy with regeneration: by themselves, intercooling lowers $T_{2a}$ and reheat raises $T_{4a}$, both widening the external combustion-heat demand if no regenerator is installed; once a regenerator is present, however, a colder $T_{2a}$ and hotter $T_{4a}$ expand the regenerative temperature span $(T_{4a} - T_{2a})$, enabling simultaneous gains in both $w_{\text{net}}$ and $\eta_{\text{th}}$ while approaching the isothermal-compression / isothermal-expansion **Ericsson cycle** limit $\eta_{\text{Ericsson}} = 1 - T_1/T_3$ as stage count grows!
+
+## Quantitative Scaling & Regime Comparison
+
+| Gas Cycle | Parameters | Ideal Efficiency | Practical Ceiling | Primary Improvement Lever |
+| --- | --- | --- | --- | --- |
+| Ideal Otto | $r, k$ | $1 - r^{1 - k}$ | Autoignition knock ($r \approx 8\text{–}11$) | Higher $r$, lean high-$k$ charge |
+| Ideal Diesel | $r, r_c, k$ | $1 - r^{1 - k}\frac{r_c^k - 1}{k(r_c - 1)}$ | Peak pressure; $r \approx 14\text{–}22$ | Shorter cutoff $r_c$ + high $r$ |
+| Simple Brayton | $r_p, T_3/T_1, k$ | $1 - r_p^{-(k - 1)/k}$ | High BWR; $w_{\text{net}}$ peaks at $r_{p,\text{opt}}$ | Higher $T_3$, high $r_p$ |
+| Regenerative Brayton | $r_p, T_3/T_1, \epsilon, \eta_C, \eta_T$ | $1 - (T_1/T_3)r_p^{(k-1)/k}$ ($\epsilon = 1$) | Requires $T_{4a} > T_{2a}$ (moderate $r_p$) | Intercooling + reheat widen $T_{4a} - T_{2a}$ |
+| Combined Brayton–Rankine | $r_p, T_3$ + HRSG | $\eta_B + \eta_R - \eta_B \eta_R$ | High $T_{4a}$ drives Rankine superheat | Moderate $r_p$ maximizes combined $\eta$ |
 
 ## 4. Worked Example: Actual Regenerative Brayton Cycle (`SynthBrayton-9`)
 
-A cold-air-standard gas turbine ($c_p = 1.005\text{ kJ/(kg}\cdot\text{K)}$, $k = 1.400$) operates between $T_1 = 300.0\text{ K}$ ($P_1 = 100.0\text{ kPa}$) and $T_3 = 1350.0\text{ K}$ with pressure ratio $r_p = 8.00$. Component isentropic efficiencies are $\eta_C = 0.850$ and $\eta_T = 0.880$, and a regenerator has effectiveness $\epsilon = 0.780$.
+A cold-air-standard gas turbine ($c_p = 1.005\text{ kJ/(kg}\cdot\text{K)}$, $k = 1.400$) operates between $T_1 = 300.0\text{ K}$ ($P_1 = 100.0\text{ kPa}$) and $T_3 = 1350.0\text{ K}$ at $r_p = 8.00$, $\eta_C = 0.850$, $\eta_T = 0.880$, and $\epsilon = 0.780$.
 
-1. **Compressor exit ($T_{2a}$):**
-   $$T_{2s} = 300.0 (8.00)^{0.28571} = 543.43\text{ K}, \qquad T_{2a} = 300.0 + \frac{543.43 - 300.0}{0.850} = 586.39\text{ K}.$$
-2. **Turbine exit ($T_{4a}$):**
-   $$T_{4s} = 1350.0 (8.00)^{-0.28571} = 745.26\text{ K}, \qquad T_{4a} = 1350.0 - 0.880(1350.0 - 745.26) = 817.83\text{ K}.$$
-   Since $T_{4a} = 817.83\text{ K} > 586.39\text{ K} = T_{2a}$, regeneration is thermodynamically valid!
-3. **Regenerator air exit ($T_5$):**
-   $$T_5 = T_{2a} + \epsilon (T_{4a} - T_{2a}) = 586.39 + 0.780(817.83 - 586.39) = 766.91\text{ K}.$$
-4. **Work, back-work ratio, heat input, and thermal efficiency:**
-   $$w_c = 1.005(586.39 - 300.0) = 287.82\text{ kJ/kg}, \qquad w_t = 1.005(1350.0 - 817.83) = 534.83\text{ kJ/kg}.$$
-   $$w_{\text{net}} = 534.83 - 287.82 = 247.01\text{ kJ/kg}, \qquad \text{BWR} = \frac{287.82}{534.83} = 0.5382 \text{ (53.82\%)}.$$
-   $$q_{\text{in}} = 1.005(1350.0 - 766.91) = 586.01\text{ kJ/kg}, \qquad \eta_{\text{th}} = \frac{247.01}{586.01} = 0.4215 \text{ (42.15\%)}.$$
-   (Without regeneration, $q_{\text{in}} = 1.005(1350.0 - 586.39) = 767.43\text{ kJ/kg}$ and $\eta_{\text{th}} = 32.19\%$.)
+1. **Optimal pressure ratio check:**
+   $$r_{p,\text{opt}} = \left(0.850 \times 0.880 \times \frac{1350.0}{300.0}\right)^{1.75} = (3.366)^{1.75} = 8.362,$$
+   placing $r_p = 8.00$ near peak specific work.
+2. **Compressor and turbine exits:**
+   $$T_{2s} = 300.0\,(8.00)^{0.28571} = 543.43\text{ K}, \qquad T_{2a} = 300.0 + \frac{543.43 - 300.0}{0.850} = 586.39\text{ K},$$
+   $$T_{4s} = 1350.0\,(8.00)^{-0.28571} = 745.26\text{ K}, \qquad T_{4a} = 1350.0 - 0.880(1350.0 - 745.26) = 817.83\text{ K}.$$
+   Since $T_{4a} = 817.83\text{ K} > 586.39\text{ K} = T_{2a}$, regeneration is valid.
+3. **Regenerator exit, work, BWR, and efficiency:**
+   $$T_5 = 586.39 + 0.780(817.83 - 586.39) = 766.91\text{ K}, \qquad w_c = 287.82\text{ kJ/kg}, \qquad w_t = 534.83\text{ kJ/kg},$$
+   $$w_{\text{net}} = 247.01\text{ kJ/kg}, \qquad \text{BWR} = 0.5382\text{ (53.82\%)}, \qquad q_{\text{in}} = 586.01\text{ kJ/kg}, \qquad \eta_{\text{th}} = 0.4215\text{ (42.15\%)}.$$
+   Without regeneration, $q_{\text{in}} = 767.43\text{ kJ/kg}$ and $\eta_{\text{th}} = 32.19\%$ ($+9.96$ percentage-point regeneration gain).
 
-## 5. Model Boundaries and Non-Operational Scope
+## 5. Model Breakdown & Engineering Confounders
 
-Air-standard cycles neglect fuel mass addition, variable combustion-product specific heats, combustor pressure drops, and turbine-blade cooling bleed flows. Real gas turbines also face surge/choke aerodynamic limits not captured by 0D cycle points. All parameters above are synthetic teaching inputs; no engine timing, fuel injection, or turbomachinery operating procedure is provided.
+Cold-air-standard cycles diverge from real hardware across four confounders:
+1. **Variable $k(T)$ and exhaust composition:** Hot combustion gases drop from $k \approx 1.40$ to $\approx 1.30$, cutting cycle efficiencies by $4\text{–}8$ percentage points.
+2. **Combustor/regenerator pressure drops:** A $4\text{–}6\%$ $\Delta P/P$ lowers turbine expansion ratio $r_{p,t} < r_{p,c}$, heavily penalizing $w_{\text{net}}$ at high BWR.
+3. **Blade-cooling bleed:** High-$T_3$ turbines divert $10\text{–}20\%$ of compressor air for blade cooling, reducing combustor flow and adding mixing entropy.
+4. **Finite-rate combustion and compressor maps:** Real engines follow Dual pressure-limited combustion, and turbomachinery $\eta_C, \eta_T$ degrade off-design near surge or choke boundaries.
+
+All parameters above are synthetic teaching inputs; no engine timing, fuel injection, or turbomachinery operating procedure is provided.

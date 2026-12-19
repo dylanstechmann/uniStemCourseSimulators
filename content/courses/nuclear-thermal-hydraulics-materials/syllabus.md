@@ -1,6 +1,6 @@
 # Nuclear Thermal-Hydraulics, Shielding & Fuel Materials
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative upper-division nuclear engineering linking single- and two-phase coolant hydraulics, drift-flux void closure, two-phase pressure drop, subcooled and saturated flow boiling, boiling-crisis DNBR margins, subchannel mixing, natural-circulation decay-heat loops, multi-layer removal-diffusion shielding and capture gammas, neutron activation kinetics, point-defect rate theory, void swelling and embrittlement, zirconium cladding oxidation/hydriding, and oxide fuel thermal conductivity integrals and fission-gas release across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Single-Phase Core Hydraulics, Friction Losses, and Rod-Bundle Hydraulic Diameter](modules/01-single-phase-rod-bundle-hydraulics.md) | 6 | 4 |
-| 2 | [Two-Phase Flow Kinematics: Quality, Void Fraction, Slip Ratio, and Drift-Flux Closure](modules/02-two-phase-flow-kinematics-drift-flux.md) | 6 | 4 |
-| 3 | [Two-Phase Pressure Drop: Homogeneous Equilibrium, Separated Flow, and Lockhart–Martinelli](modules/03-two-phase-pressure-drop-lockhart-martinelli.md) | 6 | 4 |
-| 4 | [Subcooled and Saturated Flow Boiling: Onset of Nucleate Boiling, Thom, and Chen Superposition](modules/04-flow-boiling-regimes-chen-thom.md) | 6 | 4 |
-| 5 | [Boiling Crisis: Departure from Nucleate Boiling (DNB), Dryout, and DNBR Thermal Margins](modules/05-boiling-crisis-chf-dnbr-margins.md) | 6 | 4 |
-| 6 | [Subchannel Enthalpy Mixing and Natural-Circulation Decay-Heat Loops](modules/06-subchannel-mixing-natural-circulation.md) | 6 | 4 |
-| 7 | [Coupled Multi-Layer Shielding: Removal-Diffusion Neutrons and Secondary Capture Gammas](modules/07-coupled-multilayer-shielding-capture-gammas.md) | 6 | 4 |
-| 8 | [Neutron Activation Kinetics, Burnup Correction, and Shutdown Decay Inventory](modules/08-neutron-activation-kinetics-shutdown-inventory.md) | 6 | 4 |
-| 9 | [Radiation Damage Microstructure: Cascade Efficiency, Point-Defect Rate Theory, and Sink Strength](modules/09-radiation-damage-kinetics-rate-theory.md) | 6 | 4 |
-| 10 | [Irradiation Swelling, Irradiation Creep, and Embrittlement in Structural Alloys](modules/10-irradiation-swelling-creep-embrittlement.md) | 6 | 4 |
-| 11 | [Cladding Corrosion, Oxidation Kinetics, and Hydrogen Pickup Embrittlement](modules/11-cladding-oxidation-hydriding-embrittlement.md) | 6 | 4 |
-| 12 | [Oxide Fuel Thermal Performance: Conductivity Integral, Restructuring, and Fission-Gas Release](modules/12-oxide-fuel-conductivity-restructuring-fgr.md); [Virtual Lab: Synthetic Two-Phase Loop, DNBR, and Fuel-Cladding Trace Reconciliation](labs/thermal-hydraulics-materials-lab.md) | 12 | 8 |
+| 1 | [Single-Phase Core Hydraulics, Friction Losses, and Rod-Bundle Hydraulic Diameter](modules/01-single-phase-rod-bundle-hydraulics.md) | 7 | 5 |
+| 2 | [Two-Phase Flow Kinematics: Quality, Void Fraction, Slip Ratio, and Drift-Flux Closure](modules/02-two-phase-flow-kinematics-drift-flux.md) | 7 | 5 |
+| 3 | [Two-Phase Pressure Drop: Homogeneous Equilibrium, Separated Flow, and Lockhart–Martinelli](modules/03-two-phase-pressure-drop-lockhart-martinelli.md) | 7 | 5 |
+| 4 | [Subcooled and Saturated Flow Boiling: Onset of Nucleate Boiling, Thom, and Chen Superposition](modules/04-flow-boiling-regimes-chen-thom.md) | 7 | 5 |
+| 5 | [Boiling Crisis: Departure from Nucleate Boiling (DNB), Dryout, and DNBR Thermal Margins](modules/05-boiling-crisis-chf-dnbr-margins.md) | 7 | 5 |
+| 6 | [Subchannel Enthalpy Mixing and Natural-Circulation Decay-Heat Loops](modules/06-subchannel-mixing-natural-circulation.md) | 7 | 5 |
+| 7 | [Coupled Multi-Layer Shielding: Removal-Diffusion Neutrons and Secondary Capture Gammas](modules/07-coupled-multilayer-shielding-capture-gammas.md) | 7 | 5 |
+| 8 | [Neutron Activation Kinetics, Burnup Correction, and Shutdown Decay Inventory](modules/08-neutron-activation-kinetics-shutdown-inventory.md) | 7 | 5 |
+| 9 | [Radiation Damage Microstructure: Cascade Efficiency, Point-Defect Rate Theory, and Sink Strength](modules/09-radiation-damage-kinetics-rate-theory.md) | 7 | 5 |
+| 10 | [Irradiation Swelling, Irradiation Creep, and Embrittlement in Structural Alloys](modules/10-irradiation-swelling-creep-embrittlement.md) | 7 | 5 |
+| 11 | [Cladding Corrosion, Oxidation Kinetics, and Hydrogen Pickup Embrittlement](modules/11-cladding-oxidation-hydriding-embrittlement.md) | 7 | 5 |
+| 12 | [Oxide Fuel Thermal Performance: Conductivity Integral, Restructuring, and Fission-Gas Release](modules/12-oxide-fuel-conductivity-restructuring-fgr.md); [Virtual Lab: Synthetic Two-Phase Loop, DNBR, and Fuel-Cladding Trace Reconciliation](labs/thermal-hydraulics-materials-lab.md) | 13 | 9 |
 | 13 | [Coupled Thermal-Hydraulic, Shielding, and Fuel-Materials Design Margins](modules/14-coupled-thermal-hydraulics-shielding-materials.md); [Coupled Thermal-Hydraulic & Fuel-Materials Screening Project Guide (Optional, Ungraded)](assignments/th-materials-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Multi-Physics Physical Limits](modules/15-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination and Parameter Identifiability](modules/16-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants across numeric items), 68 retrieval cards, 1 synthetic CSV thermal-hydraulics and materials virtual lab (`labs/thermal-hydraulics-materials-lab.md`), 1 optional coupled thermal-hydraulics & fuel-materials screening project guide (`assignments/th-materials-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV thermal-hydraulics and materials virtual lab (`labs/thermal-hydraulics-materials-lab.md`), 1 optional coupled thermal-hydraulics & fuel-materials screening project guide (`assignments/th-materials-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

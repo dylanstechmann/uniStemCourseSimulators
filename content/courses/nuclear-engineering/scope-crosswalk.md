@@ -1,6 +1,6 @@
 # Nuclear Engineering Scope Crosswalk
 
-This crosswalk covers `nuclear-engineering` version `0.1.0` (14 proposed weeks, 17 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST, BNL NNDC, and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or nuclear safety/regulatory qualification.
+This crosswalk covers `nuclear-engineering` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6D deepened modules 01–12 on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling/regime tables, model-breakdown/engineering-confounder diagnostics, 12 new derivation-level numeric practice items, 12 new retrieval cards, and a deepened `nuclear-engineering:case` rubric). It is an AI-assisted comparison against official public MIT OpenCourseWare, NIST, BNL NNDC, and OpenStax comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or nuclear safety/regulatory qualification.
 
 ## Comparator boundaries
 

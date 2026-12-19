@@ -282,6 +282,38 @@
       }
     },
     {
+      "id": "nuclear-thermal-hydraulics-materials-1:triangular-lattice-dh",
+      "type": "numeric",
+      "prompt": "A synthetic triangular-pitch (hexagonal) fuel rod bundle has center-to-center pitch P = 11.4 mm and cladding outer diameter D = 9.00 mm. From the equilateral unit-cell geometry A_f = (sqrt(3)/4) P^2 - (pi/8) D^2 and P_w = (pi/2) D, yielding D_h = D [(2 sqrt(3) / pi)(P/D)^2 - 1], calculate the interior subchannel hydraulic diameter D_h in mm. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.922378499781355,
+        "unit": "",
+        "tolerance": 0.04,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate P/D = 11.4 / 9.00 = 1.2667, then substitute into D_h = D [(2 sqrt(3) / pi)(P/D)^2 - 1].",
+        "solution": "P/D = 1.2667, (2 sqrt(3) / pi)(P/D)^2 = 1.7692, so D_h = 9.00 × 0.7692 = 6.922 mm.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-thermal-hydraulics-materials-2:slip-void-fraction",
       "type": "numeric",
       "prompt": "A synthetic steam-water channel operates at flow quality x = 0.120, saturated liquid density rho_f = 740.0 kg/m^3, vapor density rho_g = 36.0 kg/m^3, and slip ratio S = 1.80. Calculate the void fraction alpha. Enter the dimensionless value only.",
@@ -556,6 +588,38 @@
       }
     },
     {
+      "id": "nuclear-thermal-hydraulics-materials-2:drift-flux-effective-slip",
+      "type": "numeric",
+      "prompt": "Upward two-phase flow in a synthetic vertical boiling channel operates at mass flux G = 1800 kg/(m^2·s), actual flow quality x = 0.120, rho_f = 740.0 kg/m^3, and rho_g = 36.0 kg/m^3, obeying Zuber-Findlay drift-flux closure with C_0 = 1.15 and V_gj = 0.25 m/s. Compute the drift-flux void fraction alpha = j_g / (C_0 j + V_gj) and then the resulting effective slip ratio S_eff = v_g / v_f = [x/(1-x)] (rho_f/rho_g) [(1-alpha)/alpha]. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.6872474747474742,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find j_g = G x / rho_g and j_f = G (1-x) / rho_f, solve alpha = j_g / [C_0 (j_g + j_f) + V_gj], then compute S_eff = (j_g/alpha) / [j_f/(1-alpha)].",
+        "solution": "j_g = 6.000 m/s, j_f = 2.141 m/s, j = 8.141 m/s; alpha = 6.000 / [1.15(8.141) + 0.25] = 0.6242; S_eff = 1.6872.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-thermal-hydraulics-materials-3:hem-accel-dp",
       "type": "numeric",
       "prompt": "Under the Homogeneous Equilibrium Model (HEM), coolant enters a heated channel at saturated liquid (x_in = 0) and exits at x_out = 0.140 with mass flux G = 2200 kg/(m^2*s), rho_f = 740.0 kg/m^3, and rho_g = 36.0 kg/m^3. Calculate the acceleration pressure drop in kPa. Enter the numerical value only.",
@@ -826,6 +890,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear thermal-hydraulics and materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-3:separated-accel-dp",
+      "type": "numeric",
+      "prompt": "Saturated liquid enters a heated vertical synthetic channel (x_in = 0, alpha_in = 0) at mass flux G = 2400 kg/(m^2·s) and exits at flow quality x_out = 0.200 and separated void fraction alpha_out = 0.720, with rho_f = 740.0 kg/m^3 and rho_g = 36.0 kg/m^3. Using the separated-flow momentum-flux relation dp_acc = G^2 [x_out^2 / (alpha_out rho_g) + (1 - x_out)^2 / ((1 - alpha_out) rho_f) - 1 / rho_f], compute the accelerational pressure drop in kPa. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 18.8966108966109,
+        "unit": "",
+        "tolerance": 0.12,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exit momentum-flux specific volume v'_out = x^2/(alpha rho_g) + (1-x)^2/((1-alpha) rho_f), subtract inlet 1/rho_f, multiply by G^2, and divide by 1000 for kPa.",
+        "solution": "v'_out = 0.0400/25.92 + 0.6400/207.2 = 0.004632 m^3/kg; v_in = 0.001351 m^3/kg; dp_acc = (2400^2)(0.003281) / 1000 = 18.897 kPa.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1106,6 +1202,38 @@
       }
     },
     {
+      "id": "nuclear-thermal-hydraulics-materials-4:onb-tangency-superheat",
+      "type": "numeric",
+      "prompt": "A synthetic pressurized-water subchannel operates at T_sat = 618.0 K with surface tension sigma = 5.40 × 10⁻³ N/m, specific-volume change v_fg = 2.64 × 10⁻² m^3/kg, latent heat h_fg = 1.150 × 10⁶ J/kg, liquid thermal conductivity k_f = 0.480 W/(m·K), and local wall heat flux q'' = 1.20 × 10⁶ W/m^2. Using the Davis-Anderson / Bergles-Rohsenow thermal-sublayer tangency criterion dT_sat,ONB = sqrt[(8 sigma T_sat v_fg q'') / (h_fg k_f)], calculate the wall superheat required for onset of nucleate boiling in K. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.2378247400001834,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute all SI values directly into dT_sat,ONB = sqrt[(8 sigma T_sat v_fg q'') / (h_fg k_f)].",
+        "solution": "Numerator = 8 × 5.40 × 10⁻³ × 618.0 × 2.64 × 10⁻² × 1.20 × 10⁶ = 8.457 × 10⁵; denominator = 5.520 × 10⁵; dT_sat,ONB = sqrt(1.5322) = 1.2378 K.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-thermal-hydraulics-materials-5:local-dnbr",
       "type": "numeric",
       "prompt": "A synthetic pressurized-water channel (m_dot = 0.350 kg/s, h_fg = 1.150 MJ/kg, inlet quality x_in = -0.150) integrates 90.0 kW of pin heat up to elevation z_1 where local heat flux is q'' = 1.30 MW/m^2. Using synthetic CHF correlation q''_CHF = 2.70 * (1 - 1.80 * x_e) [MW/m^2], calculate the local DNBR at z_1. Enter the dimensionless value only.",
@@ -1376,6 +1504,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear thermal-hydraulics and materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-5:tong-nonuniform-dnbr",
+      "type": "numeric",
+      "prompt": "A symmetric cosine-heated synthetic channel of active height H = 3.60 m (z from -1.80 to +1.80 m) has peak linear heat rate q'_0 = 36.0 kW/m, mass flow rate m_dot = 0.340 kg/s, latent heat h_fg = 1.150 MJ/kg, and inlet equilibrium quality x_in = -0.150. Evaluate equilibrium quality x_e(z_1) at elevation z_1 = +0.60 m above midplane via x_e(z) = x_in + [q'_0 H / (pi m_dot h_fg)] [1 + sin(pi z / H)]. Given uniform-flux q''_CHF,u(z_1) = 2.65 × (1 - 1.80 x_e(z_1)) MW/m^2, local heat flux q''(z_1) = 1.25 MW/m^2, and Tong axial-memory factor F_Tong(z_1) = 1.12, calculate the non-uniform local DNBR_nu(z_1) = q''_CHF,u(z_1) / [F_Tong(z_1) q''(z_1)]. Enter the dimensionless value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.8647160435886097,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Note sin(pi × 0.60 / 3.60) = sin(pi/6) = 0.500. Compute x_e(z_1) with consistent W and J units, evaluate q''_CHF,u, then divide by F_Tong × q''.",
+        "solution": "x_e(+0.60 m) = -0.150 + [129.6 kW / (pi × 391.0 kW)] × 1.500 = 0.00826; q''_CHF,u = 2.6106 MW/m^2; DNBR_nu = 2.6106 / (1.12 × 1.25) = 1.8647.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1662,6 +1822,38 @@
       }
     },
     {
+      "id": "nuclear-thermal-hydraulics-materials-6:subchannel-asymptotic-dh",
+      "type": "numeric",
+      "prompt": "Two identical parallel subchannels (m_dot_1 = m_dot_2 = 0.320 kg/s) enter at equal enthalpy (dh(0) = 0) with uniform linear heat rates q'_1 = 42.0 kW/m and q'_2 = 26.0 kW/m and inter-subchannel turbulent mixing rate W'_12 = 0.100 kg/(m·s). Using the exact exponential relaxation solution dh(z) = [(q'_1 - q'_2) / (2 W'_12)] [1 - exp(-2 W'_12 z / m_dot)], calculate the enthalpy difference dh(z) in kJ/kg at axial elevation z = 2.40 m. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 62.149587188125615,
+        "unit": "",
+        "tolerance": 0.25,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute asymptotic dh_inf = (q'_1 - q'_2) / (2 W'_12) in kJ/kg and relaxation length L_mix = m_dot / (2 W'_12) in m, then evaluate dh_inf [1 - exp(-z / L_mix)].",
+        "solution": "dh_inf = 16.0 / 0.200 = 80.0 kJ/kg; L_mix = 0.320 / 0.200 = 1.600 m; z / L_mix = 1.500; dh(2.40 m) = 80.0 × (1 - exp(-1.500)) = 62.150 kJ/kg.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-thermal-hydraulics-materials-7:two-layer-removal",
       "type": "numeric",
       "prompt": "An incident fast-neutron flux of 5.00×10¹¹ cm^-2*s^-1 strikes a two-layer shield consisting of t_1 = 24.0 cm steel (Sigma_R1 = 0.160 cm^-1) followed by t_2 = 60.0 cm borated water (Sigma_R2 = 0.105 cm^-1). Calculate the transmitted fast-neutron flux in cm^-2*s^-1. Enter the numerical value only (e.g. 2.13×10⁷).",
@@ -1932,6 +2124,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear thermal-hydraulics and materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-7:exponential-source-capture-gamma",
+      "type": "numeric",
+      "prompt": "A synthetic metallic shield slab of thickness t = 12.0 cm has gamma attenuation coefficient mu = 0.350 cm⁻¹ and effective buildup factor B_cap = 2.00, containing an exponentially decaying volumetric capture-gamma source S_gamma(x) = S_0 exp(-kappa x) with S_0 = 4.00 × 10⁸ cm⁻³·s⁻¹ and neutron decay constant kappa = 0.150 cm⁻¹. Using the 1D slab self-absorption integral phi_cap(t) = B_cap S_0 [exp(-kappa t) - exp(-mu t)] / (mu - kappa), compute the exit capture-gamma flux divided by 10⁸ (in units of 10⁸ cm⁻²·s⁻¹). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.0121324560443545,
+        "unit": "",
+        "tolerance": 0.04,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exp(-0.150 × 12.0) = exp(-1.80) and exp(-0.350 × 12.0) = exp(-4.20), divide their difference by (0.350 - 0.150) = 0.200, and multiply by B_cap S_0 / 10⁸ = 8.00.",
+        "solution": "exp(-1.80) = 0.16530, exp(-4.20) = 0.01500; difference = 0.15030; phi_cap / 10⁸ = 8.00 × (0.15030 / 0.200) = 6.0121.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2210,6 +2434,38 @@
       }
     },
     {
+      "id": "nuclear-thermal-hydraulics-materials-8:decay-power-crossover",
+      "type": "numeric",
+      "prompt": "At shutdown (t_c = 0), a synthetic activated steel plate contains two independent decay-heat contributors: a short-lived bulk nuclide with initial volumetric decay power P_1(0) = 0.800 W/cm^3 and decay constant lambda_1 = 2.00 × 10⁻⁵ s⁻¹, and a long-lived trace impurity with P_2(0) = 0.0250 W/cm^3 and lambda_2 = 4.00 × 10⁻⁷ s⁻¹. Using the crossover identity P_1(0) exp(-lambda_1 t_cross) = P_2(0) exp(-lambda_2 t_cross), compute the post-shutdown cooling time t_cross in hours at which the long-lived impurity overtakes the short-lived nuclide. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 49.11757231859022,
+        "unit": "",
+        "tolerance": 0.25,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve t_cross = ln[P_1(0) / P_2(0)] / (lambda_1 - lambda_2) in seconds, then divide by 3600 to obtain hours.",
+        "solution": "ln(0.800 / 0.0250) = ln(32) = 3.4657; lambda_1 - lambda_2 = 1.960 × 10⁻⁵ s⁻¹; t_cross = 1.768 × 10⁵ s = 49.12 h.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-thermal-hydraulics-materials-9:arc-dpa-rate",
       "type": "numeric",
       "prompt": "A synthetic structural steel (E_d = 40.0 eV, c_arc = 0.280, b_arc = 0.560) receives NRT damage rate D_dot_NRT = 5.00×10⁻⁷ dpa/s at damage energy T_d = 24.0 keV (24,000 eV). Using arc-dpa efficiency xi = (1 - c_arc)/(2*T_d/E_d)^b_arc + c_arc, calculate surviving defect production rate K_0 = xi * D_dot_NRT in 10^-7 dpa/s (multiply dpa/s by 1×10⁷). Enter the numerical value only.",
@@ -2484,6 +2740,38 @@
       }
     },
     {
+      "id": "nuclear-thermal-hydraulics-materials-9:sink-vs-recomb-fraction",
+      "type": "numeric",
+      "prompt": "In a steady-state point-defect chemical rate-theory balance with dimensionless recombination parameter eta = 4 K_iv K_0 / (D_i D_v k_i^2 k_v^2) = 12.5, the fraction of surviving freely migrating Frenkel pairs absorbed at microstructural sinks is f_sink = (2 / eta) [sqrt(1 + eta) - 1]. Calculate the complementary fraction of surviving defects annihilated by mutual bulk recombination, f_rec = 1 - f_sink. Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.5721224617320373,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt(1 + 12.5) - 1 = sqrt(13.5) - 1, multiply by 2 / 12.5 to get f_sink, then compute f_rec = 1 - f_sink.",
+        "solution": "sqrt(13.5) - 1 = 2.67423; f_sink = (2 / 12.5)(2.67423) = 0.4279; f_rec = 1 - 0.4279 = 0.5721.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-thermal-hydraulics-materials-10:void-swelling-pct",
       "type": "numeric",
       "prompt": "A synthetic structural alloy has incubation threshold dpa_0 = 10.0 and steady void swelling slope S_0 = 0.250 %/dpa. Calculate cumulative volumetric swelling dV/V_0 in % at 28.0 dpa. Enter the value and unit.",
@@ -2754,6 +3042,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear thermal-hydraulics and materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-10:brailsford-bullough-peak-swelling",
+      "type": "numeric",
+      "prompt": "Under the sink-dominated Brailsford-Bullough void swelling rate derivation, the fractional volumetric swelling rate per surviving dpa is dS/d(dpa) = [(Z_i^d - Z_v^d) rho_d k_c^2] / [(Z_i^d rho_d + k_c^2)(Z_v^d rho_d + k_c^2)] × f_sink. For a synthetic irradiated alloy with dislocation density rho_d = 2.00 × 10¹⁴ m⁻², cavity sink strength k_c^2 = 1.60 × 10¹⁴ m⁻², dislocation bias capture factors Z_i^d = 1.08 and Z_v^d = 1.00, and sink survival fraction f_sink = 0.650, calculate the instantaneous swelling rate in %/dpa (i.e. 100 × dS/d(dpa)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.2293144208037838,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Cancel the common 10¹⁴ m⁻² factor by working with rho_d = 2.00 and k_c^2 = 1.60, compute the bias-sink fraction, multiply by f_sink = 0.650, and multiply by 100 for %/dpa.",
+        "solution": "Numerator = 0.08 × 2.00 × 1.60 = 0.256; denominator = (2.16 + 1.60)(2.00 + 1.60) = 3.76 × 3.60 = 13.536; dS/d(dpa) = (0.256 / 13.536) × 0.650 = 0.012293 = 1.2293 %/dpa.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3036,6 +3356,38 @@
       }
     },
     {
+      "id": "nuclear-thermal-hydraulics-materials-11:nonisothermal-double-sided-ecr",
+      "type": "numeric",
+      "prompt": "A synthetic ruptured zirconium cladding tube of wall thickness t_clad = 570 μm experiences double-sided parabolic steam oxidation across two consecutive isothermal plateaus with K_delta,0 = 1.60 × 10⁷ μm^2/s, Q_ox = 1.45 × 10⁵ J/mol, R = 8.31446 J/(mol·K), and R_PB = 1.56: first T_1 = 1200.0 K for t_1 = 300.0 s, followed by T_2 = 1320.0 K for t_2 = 200.0 s. Using parabolic integral additivity delta_ox = sqrt[k_p(T_1) t_1 + k_p(T_2) t_2] on each surface, calculate total double-sided Equivalent Cladding Reacted ECR_2 = [2 delta_ox / (R_PB t_clad)] × 100% in percent. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 20.361682699210366,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_p(T) = K_delta,0 exp(-Q_ox / (R T)) at both 1200 K and 1320 K, sum k_p(T_1) t_1 + k_p(T_2) t_2, take the square root for single-side delta_ox, and apply ECR_2 = 2 delta_ox / (R_PB t_clad) × 100%.",
+        "solution": "k_p(1200 K) t_1 = 2317 μm^2; k_p(1320 K) t_2 = 5878 μm^2; delta_ox = sqrt(8195) = 90.53 μm; ECR_2 = (2 × 90.53) / (1.56 × 570) × 100% = 20.36%.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-thermal-hydraulics-materials-12:phonon-centerline-k",
       "type": "numeric",
       "prompt": "A synthetic oxide fuel pellet (porosity p = 0.050, Maxwell-Eucken factor f_p = (1 - p)/(1 + 1.5*p), A = 0.0420 m*K/W, B = 2.20×10⁻⁴ m/W, C = 0) operates at surface temperature T_s = 680.0 K and linear heat rate q' = 32,000 W/m. Using the Kirchhoff phonon conductivity integral, calculate fuel centerline temperature T_cl in K. Enter the value and unit.",
@@ -3310,6 +3662,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear thermal-hydraulics and materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-12:annular-pellet-centerline",
+      "type": "numeric",
+      "prompt": "A restructured synthetic oxide fuel pellet develops a central void of fractional radius zeta = R_v / R_f = 0.250, modifying the Kirchhoff conductivity integral to int(T_s to T_cl) k_f(T) dT = [q' / (4 pi)] g(zeta) with annular geometry factor g(zeta) = 1 - [2 zeta^2 / (1 - zeta^2)] ln(1 / zeta). Using phonon-only conductivity k_f(T) = f_p / (A + B T) with A = 0.0420 m·K/W, B = 2.20 × 10⁻⁴ m/W, porosity p = 0.050 (f_p = (1 - p)/(1 + 1.5 p)), surface temperature T_s = 680.0 K, and linear heat rate q' = 38,000 W/m, compute the inner-void peak fuel temperature T_cl in K. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1417.8090587054162,
+        "unit": "",
+        "tolerance": 3.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute f_p = 0.950 / 1.075 = 0.88372 and g(0.250) = 1 - (0.125 / 0.9375) ln(4), then solve T_cl = [(A + B T_s) exp(B q' g(zeta) / (4 pi f_p)) - A] / B.",
+        "solution": "g(0.250) = 0.81516; exponent = (2.20 × 10⁻⁴ × 38000 × 0.81516) / (4 pi × 0.88372) = 0.61370; T_cl = [0.19160 × exp(0.61370) - 0.0420] / (2.20 × 10⁻⁴) = 1417.8 K.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear thermal-hydraulics and materials derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

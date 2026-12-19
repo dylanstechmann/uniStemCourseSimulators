@@ -1,6 +1,6 @@
 # Engineering Thermodynamics
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative Year 2 engineering thermodynamics connecting equilibrium $P\text{-}v\text{-}T$ property surfaces, real-gas compressibility and cubic equations of state, closed- and steady-flow First Law balances, Second Law entropy generation and Gouy–Stodola exergy destruction, vapor and gas power cycles, refrigeration cycles, Maxwell property relations, psychrometrics, reacting combustion exergy, and phase/chemical equilibrium across synthetic models.
 
@@ -19,28 +19,28 @@ Recommended sequence: General Chemistry II (`general-chemistry-2`) and Calculus 
 
 ## Proposed 14-week schedule
 
-This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts (102 items total), and retrieval card counts (68 cards total).
+This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts (114 items total), and retrieval card counts (80 cards total).
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Thermodynamic Systems, Equilibrium, P-v-T Surfaces & Quality Interpolation](modules/01-systems-pvt-quality.md) | 6 | 4 |
-| 2 | [Ideal Gas vs. Real-Gas Compressibility (Z), van der Waals & Cubic EOS Bounds](modules/02-real-gas-eos-compressibility.md) | 6 | 4 |
-| 3 | [Closed-System First Law, Moving-Boundary Work, Polytropic Processes & Internal Energy](modules/03-closed-system-first-law.md) | 6 | 4 |
-| 4 | [Steady-Flow Control-Volume First Law: Nozzles, Turbines, Compressors, Throttling & Heat Exchangers](modules/04-steady-flow-control-volumes.md) | 6 | 4 |
-| 5 | [Second Law, Kelvin-Planck & Clausius Statements, Carnot Cycle & Clausius Inequality](modules/05-second-law-carnot-clausius.md) | 6 | 4 |
-| 6 | [Entropy Balances, T ds Relations, Isentropic Efficiencies & Entropy Generation](modules/06-entropy-tds-isentropic-efficiency.md) | 6 | 4 |
-| 7 | [Exergy (Availability), Reversible Work, Irreversibility & Gouy-Stodola Theorem](modules/07-exergy-availability-gouy-stodola.md) | 6 | 4 |
-| 8 | [Vapor Power Cycles: Ideal/Actual Rankine, Superheat, Reheat & Regeneration](modules/08-vapor-power-rankine-cycles.md) | 6 | 4 |
-| 9 | [Gas Power Cycles: Otto, Diesel & Brayton with Regeneration, Intercooling & Reheat](modules/09-gas-power-otto-diesel-brayton.md) | 6 | 4 |
-| 10 | [Refrigeration & Heat Pump Cycles: Vapor-Compression COP, Cascade & Absorption Boundaries](modules/10-refrigeration-heat-pump-cycles.md) | 6 | 4 |
-| 11 | [Thermodynamic Property Relations: Maxwell Relations, Clapeyron, Joule-Thomson & Departures](modules/11-property-relations-maxwell-departures.md) | 6 | 4 |
-| 12 | [Non-Reacting Gas Mixtures & Psychrometrics: Dalton, Amagat & Adiabatic Saturation](modules/12-gas-mixtures-psychrometrics.md); [Virtual Lab: Multi-Device First-Law, Second-Law & Exergy Reconciliation](labs/thermodynamics-cycle-exergy-lab.md) | 12 | 8 |
+| 1 | [Thermodynamic Systems, Equilibrium, P-v-T Surfaces & Quality Interpolation](modules/01-systems-pvt-quality.md) | 7 | 5 |
+| 2 | [Ideal Gas vs. Real-Gas Compressibility (Z), van der Waals & Cubic EOS Bounds](modules/02-real-gas-eos-compressibility.md) | 7 | 5 |
+| 3 | [Closed-System First Law, Moving-Boundary Work, Polytropic Processes & Internal Energy](modules/03-closed-system-first-law.md) | 7 | 5 |
+| 4 | [Steady-Flow Control-Volume First Law: Nozzles, Turbines, Compressors, Throttling & Heat Exchangers](modules/04-steady-flow-control-volumes.md) | 7 | 5 |
+| 5 | [Second Law, Kelvin-Planck & Clausius Statements, Carnot Cycle & Clausius Inequality](modules/05-second-law-carnot-clausius.md) | 7 | 5 |
+| 6 | [Entropy Balances, T ds Relations, Isentropic Efficiencies & Entropy Generation](modules/06-entropy-tds-isentropic-efficiency.md) | 7 | 5 |
+| 7 | [Exergy (Availability), Reversible Work, Irreversibility & Gouy-Stodola Theorem](modules/07-exergy-availability-gouy-stodola.md) | 7 | 5 |
+| 8 | [Vapor Power Cycles: Ideal/Actual Rankine, Superheat, Reheat & Regeneration](modules/08-vapor-power-rankine-cycles.md) | 7 | 5 |
+| 9 | [Gas Power Cycles: Otto, Diesel & Brayton with Regeneration, Intercooling & Reheat](modules/09-gas-power-otto-diesel-brayton.md) | 7 | 5 |
+| 10 | [Refrigeration & Heat Pump Cycles: Vapor-Compression COP, Cascade & Absorption Boundaries](modules/10-refrigeration-heat-pump-cycles.md) | 7 | 5 |
+| 11 | [Thermodynamic Property Relations: Maxwell Relations, Clapeyron, Joule-Thomson & Departures](modules/11-property-relations-maxwell-departures.md) | 7 | 5 |
+| 12 | [Non-Reacting Gas Mixtures & Psychrometrics: Dalton, Amagat & Adiabatic Saturation](modules/12-gas-mixtures-psychrometrics.md); [Virtual Lab: Multi-Device First-Law, Second-Law & Exergy Reconciliation](labs/thermodynamics-cycle-exergy-lab.md) | 13 | 9 |
 | 13 | [Reacting Mixtures: Enthalpy of Formation, Adiabatic Flame Temperature & Combustion Exergy](modules/13-reacting-mixtures-combustion-exergy.md); [Integrative Thermodynamic Cycle Screening & Exergy Design Project Guide (Optional, Ungraded)](assignments/thermodynamic-cycle-project-guide.md) | 12 | 8 |
 | 14 | [Phase & Chemical-Reaction Equilibrium: Chemical Potential, Fugacity & K_p(T) van 't Hoff](modules/14-phase-chemical-equilibrium.md); [Cumulative Synthesis & Model-Identifiability Case Analysis](modules/15-cumulative-synthesis-identifiability.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (across `numeric`, `data_interpretation`, `single_choice`, `multiple_select`, and `structured` formats, with `authored-variants-v1` variants on key quantitative items), 68 retrieval cards, 1 synthetic CSV cycle/exergy virtual lab (`labs/thermodynamics-cycle-exergy-lab.md`), 1 optional integrative cycle screening project guide (`assignments/thermodynamic-cycle-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics), 114 public practice items (across `numeric`, `data_interpretation`, `single_choice`, `multiple_select`, and `structured` formats, with 17 seeded `authored-variants-v1` variants on key quantitative items), 80 retrieval cards, 1 synthetic CSV cycle/exergy virtual lab (`labs/thermodynamics-cycle-exergy-lab.md`), 1 optional integrative cycle screening project guide (`assignments/thermodynamic-cycle-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

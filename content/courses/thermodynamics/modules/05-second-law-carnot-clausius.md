@@ -1,61 +1,102 @@
 # Second Law, Kelvin-Planck and Clausius Statements, Carnot Cycle, and Clausius Inequality
 
-**Course:** Engineering Thermodynamics (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no power-plant, refrigerator, or commercial heat-pump engineering claims.
+**Course:** Engineering Thermodynamics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no power-plant, refrigerator, or commercial heat-pump engineering claims.
 
 ## 1. Directional Asymmetry and the Two Classical Statements
 
-Countless processes conserve energy under the First Law yet never occur spontaneously: a hot metal block cools toward room temperature without spontaneously reheating from ambient air, and shaft work dissipates completely into internal energy via friction without reversing to lift the shaft weight back up. The **Second Law of Thermodynamics** codifies this directional asymmetry through two logically equivalent postulates:
-- **Kelvin–Planck statement:** It is impossible for any device operating on a cycle to receive heat from a single thermal reservoir and produce a net amount of work ($W_{\text{net}} = Q_H$ with $Q_L = 0$ is impossible). A cyclic heat engine must reject nonzero heat $Q_L > 0$ to a lower-temperature sink.
-- **Clausius statement:** It is impossible to construct a cyclic device whose sole effect is to transfer heat from a lower-temperature body to a higher-temperature body. Moving heat uphill in temperature requires external work (or equivalent high-grade thermal input).
-
-Violation of either statement implies violation of the other: coupling a hypothetical Kelvin–Planck violator ($W = Q_H$) to an ordinary refrigerator would pump heat from $T_L$ to $T_H$ with zero net external work, violating Clausius.
+Processes can conserve energy under the First Law yet remain physically impossible: heat never flows spontaneously from cold to hot, and friction never reverses to lift a shaft weight. The **Second Law of Thermodynamics** codifies directional asymmetry through two equivalent postulates:
+- **Kelvin–Planck statement:** No cyclic device can receive heat from a single thermal reservoir and convert all of it into net work ($W_{\text{net}} = Q_H$ with $Q_L = 0$ is impossible).
+- **Clausius statement:** No cyclic device can have as its sole effect the transfer of heat from a cooler body to a hotter body without work or higher-grade thermal input.
 
 ## 2. Heat Engines, Refrigerators, Heat Pumps, and Reversible Limits
 
-Any cyclic **heat engine** operating between a high-temperature source ($T_H$) and low-temperature sink ($T_L$) converts a fraction of heat input $Q_H$ into net work $W_{\text{net}} = Q_H - Q_L$, characterized by **thermal efficiency**:
+A cyclic **heat engine** between source $T_H$ and sink $T_L$ delivers net work $W_{\text{net}} = Q_H - Q_L$ with **thermal efficiency**:
 
 $$\eta_{\text{th}} = \frac{W_{\text{net}}}{Q_H} = 1 - \frac{Q_L}{Q_H} < 1.$$
 
-Reversed cycles move heat $Q_L$ from the cold space ($T_L$) to the warm space ($T_H$) using net work input $W_{\text{net,in}} = Q_H - Q_L$. Performance is measured by the **coefficient of performance (COP)**, which regularly exceeds $1$:
+Reversed cycles move $Q_L$ from $T_L$ to $T_H$ using net work input $W_{\text{net,in}} = Q_H - Q_L$, rated by **coefficient of performance (COP)**:
 
 $$\text{COP}_R = \frac{Q_L}{W_{\text{net,in}}} = \frac{Q_L}{Q_H - Q_L}, \qquad \text{COP}_{HP} = \frac{Q_H}{W_{\text{net,in}}} = \frac{Q_H}{Q_H - Q_L} = \text{COP}_R + 1.$$
 
-A process is **internally reversible** if no irreversibilities occur inside system boundaries (no friction, unrestrained expansion, mixing of dissimilar streams, or finite-$\Delta T$ internal heat conduction), and **totally reversible** if surroundings also experience zero irreversibilities. **Carnot's two corollaries** prove that:
-1. No cyclic heat engine operating between fixed reservoirs $T_H$ and $T_L$ can exceed the thermal efficiency of a reversible engine operating between the same two reservoirs.
-2. All totally reversible engines operating between the same $T_H$ and $T_L$ have the exact same efficiency, independent of working fluid.
+A process is **internally reversible** if no internal friction, unrestrained expansion, mixing, or finite-$\Delta T$ conduction occurs, and **totally reversible** if surroundings also suffer zero irreversibility. **Carnot's corollaries** show that no engine between fixed $(T_H, T_L)$ exceeds a reversible engine's efficiency, and all totally reversible engines between $(T_H, T_L)$ share the exact same efficiency regardless of working fluid. Defining the Kelvin temperature scale via $(Q_H / Q_L)_{\text{rev}} = T_H / T_L$ sets universal performance ceilings.
 
-Defining the Kelvin thermodynamic temperature scale such that $(Q_H / Q_L)_{\text{rev}} = T_H / T_L$ (with $T$ strictly in kelvin!) yields the **Carnot bounds**:
+## 3. First-Principles Derivation
 
-$$\eta_{\text{th,rev}} = 1 - \frac{T_L}{T_H}, \qquad \text{COP}_{R,\text{rev}} = \frac{T_L}{T_H - T_L}, \qquad \text{COP}_{HP,\text{rev}} = \frac{T_H}{T_H - T_L}.$$
+### A. Equivalence Proof of Kelvin–Planck and Clausius Statements
 
-Any real cycle between $T_H$ and $T_L$ satisfies $\eta_{\text{th}} < \eta_{\text{th,rev}}$ (irreversible) or $\eta_{\text{th}} = \eta_{\text{th,rev}}$ (totally reversible); any claim with $\eta_{\text{th}} > \eta_{\text{th,rev}}$ is physically impossible.
+Prove $\text{KP} \iff \text{Clausius}$ via both contrapositives:
+1. **$\neg\text{KP} \implies \neg\text{Clausius}$:** Suppose a cyclic KP-violator $E^*$ draws $Q_H > 0$ solely from $T_H$ and outputs $W = Q_H$ ($Q_L = 0$). Supply $W$ to an ordinary refrigerator $R$ pulling $Q_L > 0$ from $T_L$ and rejecting $Q_L + Q_H$ to $T_H$. The composite cycle $E^* + R$ requires zero net external work ($W_{\text{net}} = 0$) yet transfers net heat $Q_L$ uphill from $T_L$ to $T_H$—violating Clausius!
+2. **$\neg\text{Clausius} \implies \neg\text{KP}$:** Suppose a cyclic Clausius-violator $C^*$ transfers $Q_L > 0$ spontaneously from $T_L$ to $T_H$ with $W = 0$. Pair $C^*$ with an ordinary engine $E$ absorbing $Q_H > Q_L$ from $T_H$, rejecting $Q_L$ to $T_L$, and producing $W_{\text{net}} = Q_H - Q_L > 0$. Reservoir $T_L$ sees zero net transfer ($Q_L - Q_L = 0$) and cancels out, leaving a cyclic composite $C^* + E$ converting net heat $(Q_H - Q_L)$ from the *single* reservoir $T_H$ completely into work—violating Kelvin–Planck!
 
-## 3. The Clausius Inequality and Origin of Entropy
+### B. Carnot Cycle Efficiency from Two Isotherms and Two Adiabats
 
-Applying Carnot's theorem across an arbitrary cycle exchanging differential heat $\delta Q$ across boundaries at local boundary temperature $T_b$ produces the **Clausius inequality**:
+Consider a closed ideal-gas **Carnot cycle** executing four reversible steps between $T_H$ and $T_L$:
+- **1 → 2 (Isothermal expansion at $T_H$, $\Delta U_{12} = 0$):** $Q_H = W_{12} = m R_{\text{spec}} T_H \ln(V_2 / V_1) > 0$.
+- **2 → 3 (Reversible adiabatic expansion $T_H \to T_L$):** $T_H / T_L = (V_3 / V_2)^{k - 1}$.
+- **3 → 4 (Isothermal compression at $T_L$, $\Delta U_{34} = 0$):** $Q_L = -W_{34} = m R_{\text{spec}} T_L \ln(V_3 / V_4) > 0$.
+- **4 → 1 (Reversible adiabatic compression $T_L \to T_H$):** $T_H / T_L = (V_4 / V_1)^{k - 1}$.
 
-$$\oint \frac{\delta Q}{T_b} \le 0,$$
+Equating the two adiabatic ratios proves $V_3 / V_2 = V_4 / V_1$, which rearranges to:
 
-where equality holds if and only if the cycle is **internally reversible**, and strict inequality ($< 0$) indicates internal irreversibilities. Because $\oint (\delta Q / T)_{\text{int,rev}} = 0$ around every closed loop, the integrand $(\delta Q / T)_{\text{int,rev}}$ is an exact differential of a new thermodynamic state property, **entropy** $S$:
+$$\frac{V_2}{V_1} = \frac{V_3}{V_4} \implies \ln\!\left(\frac{V_2}{V_1}\right) = \ln\!\left(\frac{V_3}{V_4}\right).$$
 
-$$\text{d}S \equiv \left(\frac{\delta Q}{T}\right)_{\text{int,rev}} \quad [\text{kJ/K}].$$
+Dividing $Q_L$ by $Q_H$ cancels $m$, $R_{\text{spec}}$, and the volume logarithm identically, proving the **Carnot efficiency** and net work per cycle:
 
-Thus, the Clausius inequality directly anchors entropy as a state function and distinguishes reversible heat transfer from irreversible entropy generation.
+$$\frac{Q_L}{Q_H} = \frac{T_L}{T_H}, \qquad \eta_{\text{th,rev}} = 1 - \frac{T_L}{T_H}, \qquad W_{\text{net}} = m R_{\text{spec}}\,(T_H - T_L)\,\ln\!\left(\frac{V_2}{V_1}\right).$$
+
+By Carnot's second corollary, every totally reversible engine shares $Q_L/Q_H = T_L/T_H$ regardless of fluid. Reversing the cycle substitutes $(Q_H/Q_L)_{\text{rev}} = T_H/T_L$ directly into the COP definitions:
+
+$$\text{COP}_{R,\text{rev}} = \frac{T_L}{T_H - T_L}, \qquad \text{COP}_{HP,\text{rev}} = \frac{T_H}{T_H - T_L} = \text{COP}_{R,\text{rev}} + 1.$$
+
+### C. Derivation of the Clausius Inequality and Origin of Entropy
+
+Let an arbitrary closed cyclic system $C$ receive differential heat $\delta Q$ across boundary segments at local absolute temperature $T_b$ (which may vary smoothly around the cycle). Supply each element $\delta Q$ from a single external reference reservoir held at constant temperature $T_R$ via an auxiliary reversible Carnot engine $R_{\text{aux}}$ operating between $T_R$ and $T_b$. By the Kelvin thermodynamic temperature definition, $R_{\text{aux}}$ draws $\delta Q_R = \frac{T_R}{T_b}\,\delta Q$ from reservoir $T_R$ and delivers differential work $\delta W_{\text{aux}} = \delta Q_R - \delta Q$.
+
+Now consider the combined cyclic system comprising $C$ and all auxiliary reversible engines. After one complete cycle of $C$ and integral cycles of every auxiliary engine, both internal energies return to their initial states ($\Delta E_{\text{combined}} = 0$). Applying the First Law to the combined boundary—which exchanges heat exclusively with the *single* reservoir $T_R$—shows that total net work output equals total heat drawn from $T_R$:
+
+$$W_{\text{combined}} = W_C + \oint \delta W_{\text{aux}} = \oint \delta Q_R = T_R \oint \frac{\delta Q}{T_b}.$$
+
+The Kelvin–Planck statement forbids any cyclic device interacting with a single reservoir from delivering strictly positive net work, forcing $W_{\text{combined}} \le 0$. Because absolute temperature is strictly positive ($T_R > 0$), dividing both sides by $T_R$ proves the **Clausius inequality**:
+
+$$\oint \frac{\delta Q}{T_b} \le 0.$$
+
+Now suppose cycle $C$ is **internally reversible**. Every step can be run backward with identical magnitude and reversed sign ($\delta Q_{\text{rev,back}} = -\delta Q_{\text{rev}}$), requiring simultaneously $\oint (\delta Q/T) \le 0$ and $-\oint (\delta Q/T) \le 0$. These two inequalities hold together if and only if exact equality holds:
+
+$$\oint \left(\frac{\delta Q}{T}\right)_{\text{int,rev}} = 0.$$
+
+By vector calculus, a differential whose closed-loop integral vanishes around every reversible loop between states $1$ and $2$ must be independent of path—establishing the existence of a new thermodynamic state property, **entropy** $S$:
+
+$$\text{d}S \equiv \left(\frac{\delta Q}{T}\right)_{\text{int,rev}} \quad [\text{kJ/K}], \qquad S_2 - S_1 = \int_1^2 \left(\frac{\delta Q}{T}\right)_{\text{int,rev}}.$$
+
+Any real cycle with internal irreversibilities yields $\oint \delta Q / T_b < 0$, and the deficit $-\oint \delta Q / T_b > 0$ equals total cyclic entropy generation $S_{\text{gen,cycle}}$; any claimed cycle with $\oint \delta Q / T_b > 0$ is physically impossible.
+
+## Quantitative Scaling & Regime Comparison
+
+| Cycle Class / Regime | Efficiency / COP Bound | Scaling with $(T_H, T_L)$ | $\oint \delta Q / T_b$ | Admissibility |
+| --- | --- | --- | --- | --- |
+| Reversible Carnot engine | $\eta = 1 - T_L/T_H$ | $\to 1$ only as $T_L/T_H \to 0$ | $= 0$ | Upper theoretical limit |
+| Irreversible heat engine | $0 \le \eta < 1 - T_L/T_H$ | Degraded by internal $\dot{S}_{\text{gen}}$ & $\Delta T$ | $< 0$ | All real engines |
+| Reversible refrigerator | $\text{COP}_R = T_L / (T_H - T_L)$ | Diverges as $T_H - T_L \to 0$ | $= 0$ | Upper cooling limit |
+| Reversible heat pump | $\text{COP}_{HP} = T_H / (T_H - T_L)$ | Strictly $\ge 1$; $\text{COP}_R + 1$ | $= 0$ | Upper heating limit |
+| Over-Carnot claim | $\eta > \eta_{\text{rev}}$ or $\text{COP} > \text{COP}_{\text{rev}}$ | Violates KP and Clausius | $> 0$ | Physically impossible |
 
 ## 4. Worked Example: Carnot Engine Driving a Synthetic Heat Pump
 
-A synthetic reversible Carnot heat engine operates between a source at $T_H = 900.0\text{ K}$ and ambient sink $T_0 = 300.0\text{ K}$, receiving $\dot{Q}_H = 180.0\text{ kW}$. All shaft power produced by this engine drives a reversible Carnot heat pump maintaining a synthetic chamber at $T_{\text{warm}} = 320.0\text{ K}$ by extracting heat from ambient $T_0 = 300.0\text{ K}$.
+A reversible Carnot engine between $T_H = 900.0\text{ K}$ and $T_0 = 300.0\text{ K}$ receives $\dot{Q}_H = 180.0\text{ kW}$. All shaft power drives a reversible Carnot heat pump maintaining a synthetic chamber at $T_{\text{warm}} = 320.0\text{ K}$ from ambient $T_0 = 300.0\text{ K}$.
 
-1. **Carnot engine efficiency and power output:**
-   $$\eta_{\text{th,rev}} = 1 - \frac{300.0}{900.0} = \frac{2}{3} = 0.6667, \qquad \dot{W}_{\text{net}} = \eta_{\text{th,rev}} \dot{Q}_H = 0.6667 \times 180.0 = 120.0\text{ kW}.$$
-   Heat rejected by the engine to $300.0\text{ K}$ is $\dot{Q}_{0,\text{eng}} = 180.0 - 120.0 = 60.0\text{ kW}$.
-2. **Carnot heat pump COP and heating delivery:**
-   $$\text{COP}_{HP,\text{rev}} = \frac{320.0}{320.0 - 300.0} = \frac{320.0}{20.0} = 16.00.$$
-   With $\dot{W}_{\text{in}} = 120.0\text{ kW}$:
-   $$\dot{Q}_{\text{warm}} = \text{COP}_{HP,\text{rev}} \dot{W}_{\text{in}} = 16.00 \times 120.0 = 1920.0\text{ kW},$$
-   extracting $\dot{Q}_{0,\text{HP}} = 1920.0 - 120.0 = 1800.0\text{ kW}$ from ambient.
-3. **Overall Clausius check:** For the combined reversible system, net entropy change of all three reservoirs is $-\frac{180.0}{900.0} + \frac{1920.0}{320.0} + \frac{60.0 - 1800.0}{300.0} = -0.200 + 6.000 - 5.800 = 0.000\text{ kW/K}$, confirming reversibility. If an actual engine claimed $\dot{W}_{\text{net}} = 130.0\text{ kW}$ from the same $900.0\text{ K} / 300.0\text{ K}$ reservoirs, $\eta_{\text{th}} = 0.7222 > 0.6667$ would violate the Second Law.
+1. **Carnot engine efficiency and power:**
+   $$\eta_{\text{th,rev}} = 1 - \frac{300.0}{900.0} = 0.6667, \qquad \dot{W}_{\text{net}} = 0.6667 \times 180.0 = 120.0\text{ kW}, \qquad \dot{Q}_{0,\text{eng}} = 60.0\text{ kW}.$$
+2. **Carnot heat pump COP and heat delivery:**
+   $$\text{COP}_{HP,\text{rev}} = \frac{320.0}{320.0 - 300.0} = 16.00, \qquad \dot{Q}_{\text{warm}} = 16.00 \times 120.0 = 1920.0\text{ kW},$$
+   extracting $\dot{Q}_{0,\text{HP}} = 1800.0\text{ kW}$ from ambient.
+3. **Clausius check:** Net reservoir entropy change is $-\frac{180.0}{900.0} + \frac{1920.0}{320.0} + \frac{60.0 - 1800.0}{300.0} = -0.200 + 6.000 - 5.800 = 0.000\text{ kW/K}$. Any claimed engine delivering $130.0\text{ kW}$ ($\eta_{\text{th}} = 0.7222 > 0.6667$) violates the Second Law.
 
-## 5. Model Boundaries and Non-Operational Scope
+## 5. Model Breakdown & Engineering Confounders
 
-Carnot limits assume isothermal reservoir heat transfer across infinitesimal temperature differences ($\Delta T \to 0$) and zero cycle time or zero irreversibility—conditions producing zero finite power in endoreversible finite-time heat transfer. Remember always to insert absolute kelvin temperatures ($T\text{ [K]}$) in Carnot ratios; substituting Celsius yields fatal errors. All reservoir parameters above are synthetic teaching inputs; no commercial plant, heat-pump installation, or equipment specification is supplied.
+Carnot bounds and the Clausius inequality are often misapplied under four confounders:
+1. **Zero-power paradox:** Reversible heat transfer requires $\Delta T \to 0$, giving zero finite power across finite conductance $U A$; an endoreversible maximum-power Curzon–Ahlborn engine achieves $\eta_{\text{CA}} = 1 - \sqrt{T_L/T_H} < 1 - T_L/T_H$.
+2. **Variable-temperature sensible reservoirs:** Combustion gases cool as heat leaves; using peak $T_{\max}$ in $1 - T_L/T_{\max}$ overstates the true reversible limit set by entropic mean temperature.
+3. **Celsius/Fahrenheit scale error:** Inserting non-absolute temperatures into Carnot ratios yields invalid efficiencies.
+4. **Boundary placement:** Moving the control boundary inside versus outside a finite-$\Delta T$ wall shifts heat-transfer irreversibility between internal and external accounting.
+
+All reservoir parameters above are synthetic teaching inputs; no commercial plant, heat-pump installation, or equipment specification is supplied.

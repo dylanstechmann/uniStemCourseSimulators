@@ -1,4 +1,4 @@
-"""Nuclear Thermal-Hydraulics, Shielding & Fuel Materials 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Nuclear Thermal-Hydraulics, Shielding & Fuel Materials 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -126,6 +126,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
 
     # M1
     dh1 = (4.0 * (12.8e-3**2 - math.pi * (9.60e-3**2) / 4.0) / (math.pi * 9.60e-3)) * 1000.0
+    dh1_tri = 9.00 * ((2.0 * math.sqrt(3.0) / math.pi) * ((11.4 / 9.00) ** 2) - 1.0)
     re1 = 3000.0 * 0.0120 / 9.20e-5
     f1 = 0.184 * (re1 ** -0.20)
     dp_tot1 = (
@@ -138,31 +139,48 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     jg2 = 2400.0 * 0.150 / 36.0
     jf2 = 2400.0 * 0.850 / 740.0
     a2_df = jg2 / (1.13 * (jg2 + jf2) + 0.22)
+    jg2_s = 1800.0 * 0.120 / 36.0
+    jf2_s = 1800.0 * 0.880 / 740.0
+    a2_s = jg2_s / (1.15 * (jg2_s + jf2_s) + 0.25)
+    seff2 = (0.120 / 0.880) * (740.0 / 36.0) * ((1.0 - a2_s) / a2_s)
 
     # M3
     dp_acc3 = ((2200.0**2) * 0.140 * (1.0 / 36.0 - 1.0 / 740.0)) / 1000.0
+    dp_acc3_sep = (
+        (2400.0**2)
+        * ((0.200**2) / (0.720 * 36.0) + (0.800**2) / (0.280 * 740.0) - 1.0 / 740.0)
+    ) / 1000.0
     xtt_sq3 = ((0.850 / 0.150) ** 1.8) * (36.0 / 740.0) * ((9.00e-5 / 1.80e-5) ** 0.20)
     phi_f2_3 = 1.0 + 20.0 / math.sqrt(xtt_sq3) + 1.0 / xtt_sq3
 
     # M4
     h_db4 = 0.023 * (0.480 / 0.0120) * (3.20e5 ** 0.8) * (0.900 ** 0.4)
     tw4 = 618.0 + 22.65 * (1.44 ** 0.5) * math.exp(-15.5 / 8.70)
+    dt_onb4 = math.sqrt((8.0 * 5.40e-3 * 618.0 * 2.64e-2 * 1.20e6) / (1.150e6 * 0.480))
 
     # M5
     xe5 = -0.150 + 0.090 / (0.350 * 1.150)
     dnbr5 = (2.70 * (1.0 - 1.80 * xe5)) / 1.30
     q_allow5 = (2.50 * (1.0 - 1.80 * 0.080) * ((3000.0 / 2800.0) ** 0.35)) / 1.45
+    xe5_cos = -0.150 + (36.0e3 * 3.60) / (math.pi * 0.340 * 1.150e6) * (
+        1.0 + math.sin(math.pi * 0.60 / 3.60)
+    )
+    dnbr5_nu = (2.65 * (1.0 - 1.80 * xe5_cos)) / (1.12 * 1.25)
 
     # M6
     mdot6 = (
         (2.0 * (780.0**2) * 1.40e-3 * G_ACCEL * 12.0e6 * 7.50) / (4500.0 * 2400.0)
     ) ** (1.0 / 3.0)
     thot6 = 545.0 + 12.0e6 / (mdot6 * 4500.0)
+    dh6_relax = ((42.0 - 26.0) / (2.0 * 0.100)) * (1.0 - math.exp(-2.0 * 0.100 * 2.40 / 0.320))
 
     # M7
     fn7 = 5.00e11 * math.exp(-(0.160 * 24.0 + 0.105 * 60.0))
     s_cap7 = 1.50 * 0.0750 * 3.00e9
     phi_cap7_1e9 = ((s_cap7 * 2.20 / 0.340) * (1.0 - math.exp(-0.340 * 14.0))) / 1.0e9
+    phi_cap7_exp_1e8 = (
+        2.00 * 4.00e8 * (math.exp(-0.150 * 12.0) - math.exp(-0.350 * 12.0)) / (0.350 - 0.150)
+    ) / 1.0e8
 
     # M8
     r0_8 = 9.00e20 * 3.50e-24 * 2.20e14
@@ -172,20 +190,33 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         4.00e11 * math.exp(-1.40e-7 * 8.00e6) * 1.40
         + 2.50e11 * math.exp(-4.00e-8 * 8.00e6) * 2.20
     ) * MEV_TO_J * 1000.0
+    t_cross8_h = (math.log(0.800 / 0.0250) / (2.00e-5 - 4.00e-7)) / 3600.0
 
     # M9
     xi9 = (1.0 - 0.280) / ((2.0 * 24000.0 / 40.0) ** 0.560) + 0.280
     k0_9_1e7 = (xi9 * 5.00e-7) * 1.0e7
     eta9 = (4.0 * 1.00e16 * 1.20e-7) / (2.00e-9 * 4.00e-14 * 1.20e14 * 1.00e14)
     cv9_1e11 = ((1.20e14 * 2.00e-9 / (2.0 * 1.00e16)) * (math.sqrt(1.0 + eta9) - 1.0)) * 1.0e11
+    f_rec9 = 1.0 - (2.0 / 12.5) * (math.sqrt(1.0 + 12.5) - 1.0)
 
     # M10
     sw10 = 0.250 * (28.0 - 10.0)
     eps10 = (2.20e-6 * 150.0 * 28.0 + 8.50e-5 * 150.0 * (sw10 / 100.0)) * 100.0
+    sw_rate10_bb = (
+        100.0
+        * ((1.08 - 1.00) * 2.00e14 * 1.60e14)
+        / ((1.08 * 2.00e14 + 1.60e14) * (1.00 * 2.00e14 + 1.60e14))
+        * 0.650
+    )
 
     # M11
     dox11 = math.sqrt(1.60e7 * math.exp(-1.45e5 / (R_GAS * 1250.0)) * 500.0)
     ecr11 = (110.0 / (1.56 * 570.0)) * 100.0
+    dox11_ni = math.sqrt(
+        1.60e7 * math.exp(-1.45e5 / (R_GAS * 1200.0)) * 300.0
+        + 1.60e7 * math.exp(-1.45e5 / (R_GAS * 1320.0)) * 200.0
+    )
+    ecr11_double = (2.0 * dox11_ni / (1.56 * 570.0)) * 100.0
 
     # M12
     fp12 = (1.0 - 0.050) / (1.0 + 1.5 * 0.050)
@@ -202,6 +233,12 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
             + (1.20e-11 / 4.0) * (2400.0**4 - 700.0**4)
         )
     ) / 1000.0
+    g_zeta12 = 1.0 - (2.0 * (0.250**2) / (1.0 - 0.250**2)) * math.log(1.0 / 0.250)
+    tcl12_ann = (
+        (0.0420 + 2.20e-4 * 680.0)
+        * math.exp((2.20e-4 * 38000.0 * g_zeta12) / (4.0 * math.pi * fp12))
+        - 0.0420
+    ) / 2.20e-4
 
     # M13 (Lab)
     thm02, thm06 = traces["THM02"], traces["THM06"]
@@ -246,28 +283,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:subchannel-dh": (dh1, "mm"),
         f"{CID}-1:channel-dp-kpa": (dp_tot1, ""),
+        f"{CID}-1:triangular-lattice-dh": (dh1_tri, ""),
         f"{CID}-2:slip-void-fraction": (a2, ""),
         f"{CID}-2:drift-flux-alpha": (a2_df, ""),
+        f"{CID}-2:drift-flux-effective-slip": (seff2, ""),
         f"{CID}-3:hem-accel-dp": (dp_acc3, ""),
         f"{CID}-3:chisholm-multiplier": (phi_f2_3, ""),
+        f"{CID}-3:separated-accel-dp": (dp_acc3_sep, ""),
         f"{CID}-4:dittus-boelter-h": (h_db4, ""),
         f"{CID}-4:thom-wall-temp": (tw4, "K"),
+        f"{CID}-4:onb-tangency-superheat": (dt_onb4, ""),
         f"{CID}-5:local-dnbr": (dnbr5, ""),
         f"{CID}-5:allowable-flux-mdnbr": (q_allow5, ""),
+        f"{CID}-5:tong-nonuniform-dnbr": (dnbr5_nu, ""),
         f"{CID}-6:nat-circ-flow": (mdot6, "kg/s"),
         f"{CID}-6:nat-circ-thot": (thot6, "K"),
+        f"{CID}-6:subchannel-asymptotic-dh": (dh6_relax, ""),
         f"{CID}-7:two-layer-removal": (fn7, ""),
         f"{CID}-7:capture-gamma-flux": (phi_cap7_1e9, ""),
+        f"{CID}-7:exponential-source-capture-gamma": (phi_cap7_exp_1e8, ""),
         f"{CID}-8:activation-eoi": (act8_gbq, ""),
         f"{CID}-8:cooling-decay-power": (p_cool8, ""),
+        f"{CID}-8:decay-power-crossover": (t_cross8_h, ""),
         f"{CID}-9:arc-dpa-rate": (k0_9_1e7, ""),
         f"{CID}-9:steady-vacancy-conc": (cv9_1e11, ""),
+        f"{CID}-9:sink-vs-recomb-fraction": (f_rec9, ""),
         f"{CID}-10:void-swelling-pct": (sw10, "%"),
         f"{CID}-10:irradiation-creep-pct": (eps10, "%"),
+        f"{CID}-10:brailsford-bullough-peak-swelling": (sw_rate10_bb, ""),
         f"{CID}-11:parabolic-oxide-um": (dox11, "μm"),
         f"{CID}-11:single-sided-ecr": (ecr11, "%"),
+        f"{CID}-11:nonisothermal-double-sided-ecr": (ecr11_double, ""),
         f"{CID}-12:phonon-centerline-k": (tcl12, "K"),
         f"{CID}-12:full-conductivity-qprime": (qp12_kw, ""),
+        f"{CID}-12:annular-pellet-centerline": (tcl12_ann, ""),
         f"{CID}-13:thm02-alpha": (a_thm02, ""),
         f"{CID}-13:thm06-swelling-pct": (sw06, "%"),
         f"{CID}-14:coupled-tcl": (tcl14, "K"),
@@ -462,7 +511,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_nthm_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -476,7 +525,7 @@ def test_nthm_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     assert set(expected_numeric_map()) == {

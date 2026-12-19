@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "power-systems-lab-energy:case",
-      "prompt": "A synthetic 12.47 kV feeder exhibits Delta V = 1.03% at P = 1.60 MW, Q = 0.80 Mvar, while a plant meter reads true power factor PF_true = 0.850. Explain why neither observation uniquely identifies the physical cause (R vs. X on the feeder; DPF vs. THD_I on the load) and propose two orthogonal perturbations or measurements that break these degeneracies without claiming utility interconnection or energized SOPs.",
+      "prompt": "A synthetic 12.47 kV facility microgrid feeder exhibits linearized voltage drop Delta V = 1.03% at P = 1.60 MW, Q = 0.80 Mvar, a plant power meter reports true power factor PF_true = 0.850 behind upstream short-circuit strength S_sc = 24.5 MVA, and an N-1 inverter-rack outage drops islanded storage from 1800 kWh to 1200 kWh while switching the bus from synchronous utility feed to grid-forming inverter current limits (~1.2 pu). Quantitatively demonstrate why: (1) scalar Delta V leaves feeder resistance R and reactance X confounded along P R + Q X = const (affecting ohmic loss and capacitor-relief leverage differently), (2) scalar PF_true cannot separate inductive displacement DPF from harmonic distortion THD_I = sqrt((DPF / PF_true)^2 - 1) and risks exciting parallel resonance at h_r = sqrt(S_sc / Q_C) if blind shunt capacitors are added, and (3) N-1 fault-current collapse couples protection relay multiples M = I_f / I_pickup to cascaded storage autonomy E_usable / P_crit. Propose orthogonal non-operational model checks that break each degeneracy without claiming PE licensing, utility interconnection, or energized SOPs.",
       "mode": "self-assessment",
       "objective_ids": [
         "power-systems-lab-energy-15-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "power-systems-lab-energy-case-criterion-1",
-          "criterion": "Identifies that Delta V ~ (P R + Q X)/V^2 leaves R and X confounded along a line and proposes varying reactive Q at fixed P to isolate X.",
+          "criterion": "Proves quantitatively that Delta V ~ (P R + Q X) / V_LL^2 confounds R and X along an iso-drop line (yielding distinct I^2 R losses and Q-compensation leverage) and specifies varying reactive injection Delta Q at fixed P so d(Delta V)/dQ ~ X / V_LL isolates X.",
           "points": 0,
           "levels": []
         },
         {
           "id": "power-systems-lab-energy-case-criterion-2",
-          "criterion": "Distinguishes displacement PF from harmonic distortion in PF_true = DPF/sqrt(1 + THD_I^2) and notes parallel LC resonance risk of blind shunt capacitors.",
+          "criterion": "Decomposes PF_true = DPF / sqrt(1 + THD_I^2) to separate fundamental displacement angle from harmonic spectrum (e.g., DPF = 0.980 implies THD_I = 57.4% at PF_true = 0.850) and checks parallel LC resonance order h_r = sqrt(S_sc / Q_C) before sizing shunt capacitance.",
           "points": 0,
           "levels": []
         },
         {
           "id": "power-systems-lab-energy-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic mathematical model identifiability without PE licensing, utility interconnection, or energized SOP claims.",
+          "criterion": "Couples N-1 outage autonomy (discounting surviving nameplate kWh by DoD_max, eta_dis, and eta_inv) with islanded inverter fault-current saturation (~1.2 pu vs. synchronous Thevenin fault MVA), showing how reduced fault multiples M alter inverse-time relay CTI margins.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "power-systems-lab-energy-case-criterion-4",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability without PE licensing, utility interconnection approval, arc-flash PPE specification, commercial tariff advice, or energized SOP claims.",
           "points": 0,
           "levels": []
         }
