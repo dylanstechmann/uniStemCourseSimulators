@@ -299,6 +299,38 @@
       }
     },
     {
+      "id": "power-systems-lab-energy-1:shunt-cap-delta-uf",
+      "type": "numeric",
+      "prompt": "Balanced three-phase synthetic bus SynthCap-1D operates at V_LL = 480.0 V and f = 60.0 Hz, serving P = 300.0 kW at lagging pf_1 = 0.750. A balanced delta-connected shunt capacitor bank raises bus power factor to pf_2 = 0.960 lagging. Using Q_C = P (tan theta_1 - tan theta_2) and C_Delta = Q_C / (3 omega V_LL^2), calculate the required per-phase delta capacitance C_Delta in μF. Enter the bare number in μF.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 679.5520450964123,
+        "unit": "",
+        "tolerance": 3.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Q_C in var from tan(arccos(0.750)) - tan(arccos(0.960)), then divide by 3 × 2π(60.0) × 480.0^2 and convert farads to μF.",
+        "solution": "Q_C = 300,000 × (0.88192 - 0.29167) = 177,075 var. With ω = 376.99 rad/s, C_Delta = 177,075 / (3 × 376.99 × 480.0^2) = 6.796 × 10⁻⁴ F = 679.6 μF per delta leg.",
+        "lesson_ids": [
+          "power-systems-lab-energy-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "power-systems-lab-energy-2:pu-base-conversion",
       "type": "numeric",
       "prompt": "Synthetic transformer SynthXfmr-2A has leakage reactance X_old = 0.080 pu on its nameplate rating of 15.0 MVA, 13.8 kV. Convert this reactance to a common system base of S_b,new = 50.0 MVA and V_b,new = 13.2 kV. Enter the bare number in pu.",
@@ -590,6 +622,38 @@
       }
     },
     {
+      "id": "power-systems-lab-energy-2:xfmr-peak-eff-exact",
+      "type": "numeric",
+      "prompt": "Synthetic three-phase distribution transformer SynthXfmr-2D is rated S_rated = 1.50 MVA (1500 kVA) with constant no-load core loss P_core = 2.70 kW and full-load copper loss P_Cu,fl = 18.75 kW. From the calculus optimality condition P_core = x_opt^2 P_Cu,fl yielding eta_max = (S_rated cos theta) / (S_rated cos theta + 2 sqrt(P_core P_Cu,fl)), compute maximum efficiency eta_max in percent at power factor cos theta = 0.850. Enter the value and unit (%).",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 98.89622125476816,
+        "unit": "%",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate S_rated cos theta = 1275.0 kW and 2 sqrt(2.70 × 18.75) = 14.230 kW, or evaluate x_opt = sqrt(2.70 / 18.75) = 0.3795 first.",
+        "solution": "2 sqrt(2.70 × 18.75) = 14.230 kW and S_rated cos theta = 1275.0 kW, giving eta_max = 1275.0 / (1275.0 + 14.230) × 100% = 98.90% (at x_opt = 0.3795, P_out = 483.8 kW, total loss = 5.40 kW).",
+        "lesson_ids": [
+          "power-systems-lab-energy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "power-systems-lab-energy-3:feeder-voltage-drop-pct",
       "type": "numeric",
       "prompt": "Three-phase distribution feeder SynthLine-3A (V_LL = 12.47 kV, R = 1.80 ohm, X = 2.40 ohm per phase) delivers P = 3.20 MW and Q = 1.50 Mvar at the receiving end. Compute the approximate percent voltage drop in %. Enter the value and unit.",
@@ -873,6 +937,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-3:ferranti-hyperbolic-rise",
+      "type": "numeric",
+      "prompt": "Lossless synthetic 230.0 kV, 60.0 Hz transmission corridor SynthLine-3D has length l = 350.0 km, distributed inductance L' = 0.980 mH/km, and shunt capacitance C' = 11.8 nF/km. With the receiving end open-circuited (I_R = 0) and sending voltage held at V_S = 230.0 kV, apply the exact lossless Telegrapher's solution beta = omega sqrt(L' C') and V_R = V_S / cos(beta l) to find the Ferranti receiving-end line-to-line voltage V_R in kV. Enter the bare number in kV.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 255.26821416051442,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute sqrt(L' C') in s/km using 0.980 × 10⁻³ H/km and 11.8 × 10⁻⁹ F/km, multiply by omega = 2π(60.0) rad/s and l = 350.0 km to obtain beta l in radians, then divide 230.0 by cos(beta l).",
+        "solution": "sqrt(L' C') = 3.4006 × 10⁻⁶ s/km, beta = 376.99 × 3.4006 × 10⁻⁶ = 1.2820 × 10⁻³ rad/km, beta l = 0.4487 rad, cos(0.4487) = 0.9010, so V_R = 230.0 / 0.9010 = 255.3 kV.",
+        "lesson_ids": [
+          "power-systems-lab-energy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1211,6 +1307,38 @@
       }
     },
     {
+      "id": "power-systems-lab-energy-4:pv-nose-collapse-limit",
+      "type": "numeric",
+      "prompt": "Lossless synthetic two-bus transmission link SynthBus-4D (S_base = 100.0 MVA) connects slack Bus 1 (|V_1| = 1.02 pu) to PQ load Bus 2 through series reactance X = 0.200 pu. Bus 2 absorbs active power P_L at constant lagging power factor cos phi = 0.850 (Q_L = P_L tan phi). Using the exact AC voltage-collapse nose limit P_max,pu = (|V_1|^2 / (2 X)) (sqrt(1 + tan^2 phi) - tan phi), calculate maximum transferable active power P_max in MW. Enter the bare number in MW.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 144.8044975813531,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute tan phi = tan(arccos(0.850)) = 0.6197, evaluate (1.02^2 / 0.400) × (sqrt(1 + tan^2 phi) - tan phi) in pu, and multiply by S_base = 100.0 MVA.",
+        "solution": "tan phi = 0.61974 and sqrt(1 + tan^2 phi) - tan phi = 1.17647 - 0.61974 = 0.55673. Thus P_max,pu = (1.0404 / 0.400) × 0.55673 = 1.4480 pu, or 144.8 MW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "power-systems-lab-energy-5:swing-acceleration",
       "type": "numeric",
       "prompt": "Synchronous generator SynthGen-5A (H = 4.00 s, f = 60.0 Hz, omega_s = 120*pi rad/s) delivers P_m = 0.800 pu before a bolted three-phase terminal fault drops electrical output P_e to 0 pu. Compute the initial rotor angular acceleration in rad/s^2. Enter the bare number.",
@@ -1494,6 +1622,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-5:critical-clearing-time",
+      "type": "numeric",
+      "prompt": "Synthetic 60.0 Hz synchronous generator SynthGen-5D (H = 4.50 s) delivers P_m = 0.750 pu through a double-circuit corridor with pre-fault pull-out limit P_max,pre = 1.500 pu. A bolted three-phase terminal fault (P_e,fault = 0) is cleared by opening one circuit, leaving post-fault limit P_max,post = 1.250 pu. Compute delta_0, delta_max = pi - arcsin(P_m / P_max,post), the Equal-Area Criterion critical clearing angle delta_cr, and the exact constant-acceleration critical clearing time t_cr = sqrt(4 H (delta_cr - delta_0) / (omega_s P_m)) in s. Enter the value and unit (s).",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.20378406910781616,
+        "unit": "s",
+        "tolerance": 0.004,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Find delta_0 = arcsin(0.50) = pi/6 rad and delta_max = pi - arcsin(0.60) = 2.4981 rad, solve cos(delta_cr) = (0.750(delta_max - delta_0) + 1.250 cos(delta_max)) / 1.250, then evaluate t_cr with omega_s = 120π rad/s.",
+        "solution": "delta_0 = 0.5236 rad, delta_max = 2.4981 rad, cos(delta_cr) = (1.4809 - 1.0000) / 1.250 = 0.3847 giving delta_cr = 1.1759 rad. With delta_cr - delta_0 = 0.6523 rad, t_cr = sqrt(4 × 4.50 × 0.6523 / (376.99 × 0.750)) = 0.2038 s.",
+        "lesson_ids": [
+          "power-systems-lab-energy-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1785,6 +1947,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-6:nonideal-boost-gain",
+      "type": "numeric",
+      "prompt": "Synthetic CCM boost converter SynthDC-6D includes inductor winding resistance R_L = 0.800 ohm in series with its inductor and supplies resistive load R = 40.0 ohm at duty ratio D = 0.750 (ideal lossless gain 4.00). Neglecting switch and diode drops, use the non-ideal volt-second balance ratio M(D) = [1 / (1 - D)] / [1 + R_L / ((1 - D)^2 R)] to compute the actual conversion ratio M(0.750). Enter the dimensionless bare number.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.0303030303030303,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute (1 - D)^2 R = (0.250)^2 × 40.0 = 2.50 ohm, then divide ideal gain 1 / 0.250 = 4.00 by 1 + R_L / 2.50.",
+        "solution": "(1 - D)^2 R = 0.0625 × 40.0 = 2.50 ohm, so R_L / ((1 - D)^2 R) = 0.800 / 2.50 = 0.320 and M(0.750) = 4.00 / 1.320 = 3.030 (efficiency 75.76%).",
+        "lesson_ids": [
+          "power-systems-lab-energy-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2135,6 +2329,42 @@
       }
     },
     {
+      "id": "power-systems-lab-energy-7:parallel-droop-sharing",
+      "type": "numeric",
+      "prompt": "Two parallel grid-forming inverters SynthGFM-7A and SynthGFM-7B supply an islanded microgrid with identical no-load reference f_0 = 60.00 Hz (P_0 = 0) and static f-P droop slopes m_p,1 = 0.0035 Hz/kW and m_p,2 = 0.0065 Hz/kW. When total active load is P_load = 175.0 kW, enforce steady-state frequency synchronism f_1 = f_2 to calculate the active power P_1 delivered by SynthGFM-7A in kW. Enter the value and unit (kW).",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 113.74999999999999,
+        "unit": "kW",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Equating f_0 - m_p,1 P_1 = f_0 - m_p,2 P_2 gives P_1 / P_2 = m_p,2 / m_p,1, so P_1 = P_load × m_p,2 / (m_p,1 + m_p,2).",
+        "solution": "P_1 = 175.0 × 0.0065 / (0.0035 + 0.0065) = 175.0 × 0.650 = 113.75 kW (SynthGFM-7B carries 61.25 kW at common bus frequency 59.60 Hz).",
+        "lesson_ids": [
+          "power-systems-lab-energy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "power-systems-lab-energy-8:pv-fill-factor",
       "type": "numeric",
       "prompt": "Synthetic PV module SynthPV-8A exhibits V_oc = 42.0 V, I_sc = 10.5 A, V_mpp = 34.4 V, and I_mpp = 9.80 A at STC. Compute its dimensionless fill factor FF. Enter the bare number.",
@@ -2418,6 +2648,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-8:battery-const-power-current",
+      "type": "numeric",
+      "prompt": "Synthetic electrochemical battery rack SynthBatt-8D has open-circuit voltage V_oc = 500.0 V and lumped Thévenin resistance R_int = 0.200 ohm. When delivering regulated constant terminal power P_t = 96.0 kW to a DC-link inverter, solve the exact quadratic power balance P_t = V_oc I - I^2 R_int on the stable high-voltage branch I = [V_oc - sqrt(V_oc^2 - 4 R_int P_t)] / (2 R_int) for discharge current I in A. Enter the value and unit (A).",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 209.56739766575936,
+        "unit": "A",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert P_t = 96,000 W, evaluate the discriminant 500.0^2 - 4 × 0.200 × 96,000 = 173,200 V^2, and take the smaller positive current root.",
+        "solution": "sqrt(250,000 - 76,800) = sqrt(173,200) = 416.17 V, so I = (500.0 - 416.17) / 0.400 = 209.6 A (terminal voltage V_t = 458.1 V, 9.2% above the naive 192.0 A lossless estimate).",
+        "lesson_ids": [
+          "power-systems-lab-energy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2713,6 +2977,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-9:roundtrip-pv-recharge",
+      "type": "numeric",
+      "prompt": "Islanded synthetic microgrid SynthMicro-9D serves a 10.0 h nighttime critical load of P_crit = 60.0 kW solely from storage (discharge efficiency eta_dis = 0.940, inverter efficiency eta_inv = 0.950). The next day, a DC-coupled PV charger replenishes the exact depleted chemical energy at charging efficiency eta_chg = 0.920 (no AC rectifier stage). Using the conservative ledger E_PV,req = (P_crit t_night) / (eta_chg eta_dis eta_inv), compute the minimum PV DC harvest energy E_PV,req in kWh required to restore initial state of charge. Enter the bare number in kWh.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 730.3179317396174,
+        "unit": "",
+        "tolerance": 3.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute nighttime AC energy served (60.0 × 10.0 = 600.0 kWh) and divide by the cascaded DC-to-AC round-trip efficiency 0.920 × 0.940 × 0.950.",
+        "solution": "E_AC = 600.0 kWh and eta_RT = 0.920 × 0.940 × 0.950 = 0.82156, giving E_PV,req = 600.0 / 0.82156 = 730.3 kWh.",
+        "lesson_ids": [
+          "power-systems-lab-energy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3053,6 +3349,38 @@
       }
     },
     {
+      "id": "power-systems-lab-energy-10:slg-fault-with-zf",
+      "type": "numeric",
+      "prompt": "Synthetic 13.8 kV substation bus SynthFault-10D (S_base = 50.0 MVA, pre-fault voltage V_pf = 1.00 pu) has purely reactive sequence Thévenin impedances Z_1 = Z_2 = j0.180 pu and Z_0 = j0.090 pu. A resistive single-line-to-ground (SLG) fault occurs through purely real fault impedance Z_f = 0.050 pu. Using the complex sequence denominator |I_a,SLG,pu| = 3 V_pf / |Z_1 + Z_2 + Z_0 + 3 Z_f| and I_base = S_base / (sqrt(3) V_base), compute the SLG fault current magnitude |I_a,SLG| in kA. Enter the bare number in kA.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 13.23001346630836,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Remember both the factor of 3 on Z_f (3 × 0.050 = 0.150 pu real) and the complex modulus |0.150 + j0.450| before multiplying by I_base = 50.0 / (sqrt(3) × 13.8) kA.",
+        "solution": "Z_sum = 0.150 + j0.450 pu gives |Z_sum| = sqrt(0.150^2 + 0.450^2) = 0.47434 pu, so |I_a,SLG,pu| = 3.00 / 0.47434 = 6.3246 pu. With I_base = 2.0918 kA, |I_a,SLG| = 6.3246 × 2.0918 = 13.23 kA.",
+        "lesson_ids": [
+          "power-systems-lab-energy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "power-systems-lab-energy-11:thd-true-pf",
       "type": "numeric",
       "prompt": "Nonlinear drive load SynthHarm-11A draws fundamental current I_1 = 100.0 A at displacement power factor DPF = 0.960, plus harmonics I_5 = 24.0 A and I_7 = 18.0 A from a pure sinusoidal voltage source. Compute the dimensionless true power factor PF_true. Enter the bare number.",
@@ -3341,6 +3669,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-11:cap-parallel-resonance-order",
+      "type": "numeric",
+      "prompt": "Synthetic 480.0 V bus SynthPQ-11D has inductive upstream three-phase short-circuit capacity S_sc = 24.5 MVA and a shunt power-factor correction capacitor bank rated Q_C = 0.900 Mvar (900 kvar). Using the parallel LC resonance condition h_r X_src = X_C / h_r leading to h_r = sqrt(S_sc / Q_C), calculate the parallel resonant harmonic order h_r. Enter the dimensionless bare number.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.217491947499509,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Keep both S_sc and Q_C in MVA/Mvar and evaluate sqrt(24.5 / 0.900).",
+        "solution": "h_r = sqrt(24.5 / 0.900) = sqrt(27.222) = 5.217, dangerously close to the 5th harmonic of six-pulse drives unless detuned.",
+        "lesson_ids": [
+          "power-systems-lab-energy-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3899,6 +4259,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-13:chp-fesr-breakeven-heat",
+      "type": "numeric",
+      "prompt": "Synthetic CHP unit SynthCHP-12D consumes Q_fuel = 1200 kW of primary fuel to deliver W_e = 360.0 kW electricity and up to 540.0 kW recoverable heat. Reference separate generation has grid electrical efficiency eta_e,ref = 0.450 and standalone boiler efficiency eta_h,ref = 0.850. Setting Fuel Energy Savings Ratio FESR = 0 in W_e / eta_e,ref + Q_h,min / eta_h,ref = Q_fuel, compute the minimum actually utilized thermal power Q_h,min in kW needed to avoid wasting primary fuel relative to separate generation. Enter the value and unit (kW).",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-13-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 340.0,
+        "unit": "kW",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute the separate-generation electrical fuel equivalent W_e / eta_e,ref = 800.0 kW, subtract from Q_fuel = 1200 kW, and multiply the remaining fuel deficit by eta_h,ref = 0.850.",
+        "solution": "W_e / eta_e,ref = 360.0 / 0.450 = 800.0 kW, leaving 1200 - 800.0 = 400.0 kW of fuel that recovered heat must displace. Thus Q_h,min = 400.0 × 0.850 = 340.0 kW.",
+        "lesson_ids": [
+          "power-systems-lab-energy-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic power-systems derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

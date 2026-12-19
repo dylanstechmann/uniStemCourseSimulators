@@ -1,6 +1,6 @@
 # Engineering Thermodynamics Scope Crosswalk
 
-This crosswalk covers `thermodynamics` version `0.1.0` (14 proposed weeks, 17 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, and NIST Chemistry WebBook comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or physical plant validation.
+This crosswalk covers `thermodynamics` version `0.2.0` (14 proposed weeks, 17 modules/lessons, 114 public practice items, 80 retrieval cards, 6 self-assessment Case studio entries; partial, unreviewed, and formative-only). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, and NIST Chemistry WebBook comparator/reference pages checked on 2026-12-14, deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics across core modules 01–12. It does not constitute scientific review, university equivalency, accreditation, or physical plant validation.
 
 ## Comparator boundaries
 

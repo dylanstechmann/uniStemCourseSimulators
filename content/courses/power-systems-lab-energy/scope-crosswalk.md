@@ -1,6 +1,6 @@
 # Electrical Power, Microgrids & Facility Energy Systems Scope Crosswalk
 
-This crosswalk covers `power-systems-lab-energy` version `0.1.0` (14 proposed weeks, 16 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, PVEducation, and NIST comparator/reference pages checked on 2026-12-14. It does not constitute engineering review, electrical licensing, university equivalency, or accreditation.
+This crosswalk covers `power-systems-lab-energy` version `0.2.0` (14 proposed weeks, 16 modules/lessons; 12 core readings deepened on 2026-12-19 with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering confounders; 108 formative practice items and 76 retrieval cards). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, PVEducation, and NIST comparator/reference pages checked on 2026-12-14. It remains partial, unreviewed, and formative-only, and does not constitute engineering review, electrical licensing, university equivalency, or accreditation.
 
 ## Comparator boundaries
 

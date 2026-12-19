@@ -280,6 +280,38 @@
       }
     },
     {
+      "id": "nuclear-engineering-1:semf-beta-stability-z",
+      "type": "numeric",
+      "prompt": "Using the Bethe-Weizsaecker liquid-drop binding energy B(Z, A) = a_V A - a_S A^(2/3) - a_C Z^2 A^(-1/3) - a_A (A - 2 Z)^2 / A (omitting pairing and the small m_n - m_H difference), solve dB/dZ = 0 at fixed mass number A = 140 with synthetic coefficients a_C = 0.714 MeV and a_A = 23.2 MeV to obtain the continuous beta-stability atomic number Z*. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 57.97367144945981,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Differentiate B(Z, A) with respect to Z at constant A to derive Z* = A / [2 + (a_C / (2 a_A)) A^(2/3)].",
+        "solution": "Setting -2 a_C Z A^(-1/3) + 4 a_A (A - 2 Z) / A = 0 gives Z* = 140 / [2 + (0.714 / 46.4) × 140^(2/3)] = 140 / (2 + 0.41489) = 57.97.",
+        "lesson_ids": [
+          "nuclear-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-engineering-2:mixture-mfp",
       "type": "numeric",
       "prompt": "A synthetic 6.00 g/cm^3 composite contains 75.0 wt% heavy species A (M = 180.0 g/mol, sigma_a = 10.0 b, sigma_s = 8.00 b) and 25.0 wt% light species B (M = 16.0 g/mol, sigma_a = 0.040 b, sigma_s = 3.80 b). Using N_A = 6.02214 × 10²³ mol^-1, calculate the neutron mean free path lambda in cm. Enter the value and unit.",
@@ -554,6 +586,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-2:doppler-width-ev",
+      "type": "numeric",
+      "prompt": "In the single-level Breit-Wigner free-gas Doppler broadening model, a synthetic heavy absorber (A = 238) exhibits an isolated capture resonance at E_r = 36.0 eV at fuel temperature T = 900.0 K (k_B = 8.61733 × 10⁻⁵ eV/K). Compute the Doppler width Delta = sqrt(4 E_r k_B T / A) in eV. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.21662091428161243,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate k_B T = 0.07756 eV first, then take sqrt(4 × 36.0 × k_B T / 238).",
+        "solution": "k_B T = 8.61733 × 10⁻⁵ × 900.0 = 0.077556 eV; Delta = sqrt(4 × 36.0 × 0.077556 / 238) = sqrt(0.046925) = 0.2166 eV.",
+        "lesson_ids": [
+          "nuclear-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -847,6 +911,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-3:epithermal-resonance-escape",
+      "type": "numeric",
+      "prompt": "Neutrons slow down across an epithermal lethargy band Delta u = 4.00 in a synthetic weakly absorbing medium with constant effective decrement bar_xi = 0.250, macroscopic scattering cross section Sigma_s = 0.320 cm^-1, and constant absorption cross section Sigma_a = 0.00400 cm^-1 (Sigma_t = Sigma_s + Sigma_a). Using the lethargy-integrated slowing-down balance p = exp(-integral [Sigma_a / (bar_xi Sigma_t)] du), compute the resonance escape probability p. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.8207548082982681,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Sigma_t = 0.3240 cm^-1, multiply the constant integrand Sigma_a / (bar_xi Sigma_t) by Delta u = 4.00, and exponentiate the negative.",
+        "solution": "Exponent = -(0.00400 / (0.250 × 0.3240)) × 4.00 = -0.19753, giving p = exp(-0.19753) = 0.8208.",
+        "lesson_ids": [
+          "nuclear-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1148,6 +1244,38 @@
       }
     },
     {
+      "id": "nuclear-engineering-4:slab-leakage-fraction",
+      "type": "numeric",
+      "prompt": "An infinite planar isotropic source S_p sits at the midplane (x = 0) of a synthetic bare non-multiplying slab with extrapolated half-thickness a_tilde = 30.0 cm and diffusion length L = 20.0 cm. From the finite-slab diffusion flux phi(x) = (S_p L / (2 D)) sinh((a_tilde - x)/L) / cosh(a_tilde/L), evaluate the net leakage fraction f_leak = 2 J(a_tilde) / S_p = 1 / cosh(a_tilde / L) escaping both extrapolated faces. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.4250960349422805,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute dimensionless half-thickness a_tilde / L = 1.50 and evaluate 1 / cosh(1.50).",
+        "solution": "a_tilde / L = 30.0 / 20.0 = 1.50; cosh(1.50) = 2.3524, so f_leak = 1 / 2.3524 = 0.4251 (57.49% absorbed inside the slab).",
+        "lesson_ids": [
+          "nuclear-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-engineering-5:bare-cylinder-keff",
       "type": "numeric",
       "prompt": "A synthetic bare cylindrical core (physical radius R = 48.0 cm, height H = 96.0 cm, extrapolation distance d = 2.00 cm) has eta = 1.720, f = 0.780, p = 0.860, epsilon = 1.035, and migration area M^2 = 70.0 cm^2. Using modified one-group buckling (nu_0 = 2.4048), calculate k_eff. Enter the dimensionless number only.",
@@ -1437,6 +1565,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-5:optimal-cylinder-height",
+      "type": "numeric",
+      "prompt": "A synthetic bare cylindrical core of material buckling B_m^2 = 2.50 × 10⁻³ cm^-2 is optimized to minimize critical extrapolated volume V = pi R_tilde^2 H_tilde subject to (nu_0 / R_tilde)^2 + (pi / H_tilde)^2 = B_m^2 (nu_0 = 2.4048256). Using the Lagrange-multiplier condition H_tilde_opt = sqrt(3) pi / B_m, compute the minimum-volume critical extrapolated height H_tilde_opt. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 108.82796185405306,
+        "unit": "cm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Find B_m = sqrt(2.50 × 10⁻³) = 0.05000 cm^-1 first, then evaluate sqrt(3) × pi / B_m.",
+        "solution": "B_m = 0.05000 cm^-1; radial buckling takes 2/3 of B_m^2 and axial takes 1/3, giving H_tilde_opt = sqrt(3) × pi / 0.05000 = 108.83 cm.",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1734,6 +1896,38 @@
       }
     },
     {
+      "id": "nuclear-engineering-6:two-group-flux-ratio",
+      "type": "numeric",
+      "prompt": "In a bare homogeneous two-group core with geometric buckling B_g^2 = 2.00 × 10⁻³ cm^-2, thermal diffusion coefficient D_2 = 0.350 cm, thermal absorption cross section Sigma_a2 = 0.0840 cm^-1, and fast-to-thermal downscattering cross section Sigma_1to2 = 0.0240 cm^-1, compute the bare-core fast-to-thermal scalar flux ratio phi_1 / phi_2 from the steady thermal group balance (D_2 B_g^2 + Sigma_a2) phi_2 = Sigma_1to2 phi_1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.5291666666666672,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate thermal leakage D_2 B_g^2 = 0.00070 cm^-1, add Sigma_a2 = 0.0840 cm^-1, and divide by Sigma_1to2 = 0.0240 cm^-1.",
+        "solution": "phi_1 / phi_2 = (0.350 × 2.00 × 10⁻³ + 0.0840) / 0.0240 = 0.08470 / 0.0240 = 3.529.",
+        "lesson_ids": [
+          "nuclear-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-engineering-7:prompt-jump-ratio",
       "type": "numeric",
       "prompt": "A synthetic core with effective delayed fraction beta_eff = 0.00650 experiences a step reactivity increase taking k_eff from 1.00000 to 1.00195. Using the prompt-jump approximation, calculate the immediate post-step power ratio P(0^+) / P_0. Enter the dimensionless number only.",
@@ -2006,6 +2200,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-7:multigroup-effective-lambda",
+      "type": "numeric",
+      "prompt": "A synthetic two-precursor-group core has delayed fractions beta_1 = 0.00200 (lambda_1 = 0.0125 s^-1) and beta_2 = 0.00450 (lambda_2 = 0.300 s^-1), giving beta_eff = 0.00650. From the small-reactivity (omega -> 0) limit of the multi-group inhour equation, compute the flux-weighted one-group effective precursor decay constant bar_lambda = beta_eff / sum(beta_i / lambda_i) in s^-1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.037142857142857144,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum mean precursor times beta_1/lambda_1 + beta_2/lambda_2 first, then divide beta_eff by that sum.",
+        "solution": "beta_1/lambda_1 = 0.1600 s and beta_2/lambda_2 = 0.0150 s, summing to 0.1750 s; bar_lambda = 0.00650 / 0.1750 = 0.03714 s^-1.",
+        "lesson_ids": [
+          "nuclear-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2284,6 +2510,40 @@
       }
     },
     {
+      "id": "nuclear-engineering-8:xenon-peak-time-h",
+      "type": "numeric",
+      "prompt": "A synthetic thermal core operating at steady equilibrium flux phi_0 = 5.00 × 10¹³ cm^-2 s^-1 (gamma_I = 0.0640, gamma_X = 0.00250, lambda_I = 2.93 × 10⁻⁵ s^-1, lambda_X = 2.11 × 10⁻⁵ s^-1, sigma_aX = 2.60 × 10⁻¹⁸ cm^2) undergoes rapid shutdown (phi -> 0 at t = 0). From the zero-flux iodine-xenon ODE condition dX/dt = 0, compute the post-shutdown time t_peak when Xe-135 concentration peaks. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 9.263495819750455,
+        "unit": "h",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use (lambda_I - lambda_X) X_inf / (lambda_I I_inf) = (lambda_I - lambda_X)(gamma_I + gamma_X) / [gamma_I (lambda_X + sigma_aX phi_0)] inside t_peak = ln[(lambda_I/lambda_X) / (1 + ratio)] / (lambda_I - lambda_X), then convert seconds to hours.",
+        "solution": "sigma_aX phi_0 = 1.300 × 10⁻⁴ s^-1, ratio = (0.82 × 10⁻⁵ × 0.0665) / (0.0640 × 1.511 × 10⁻⁴) = 0.05639; t_peak = ln(1.3886 / 1.05639) / (0.82 × 10⁻⁵) = 33,349 s = 9.263 h.",
+        "lesson_ids": [
+          "nuclear-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-engineering-9:way-wigner-power",
       "type": "numeric",
       "prompt": "A synthetic core operates at steady thermal power P_0 = 1200 MW for T_0 = 200 days (1.728 × 10⁷ s) before shutting down. Using the Way-Wigner formula, calculate the decay heat power P_d in MW at t_s = 500 s after shutdown. Enter the numerical value only.",
@@ -2554,6 +2814,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-9:fissile-depletion-fraction",
+      "type": "numeric",
+      "prompt": "In a zero-conversion constant-flux burnup balance (dN_5/dt = -sigma_a5 phi N_5 with sigma_a5 = (1 + alpha) sigma_f5), a synthetic fissile nuclide has thermal fission cross section sigma_f5 = 580.0 b, capture-to-fission ratio alpha = 0.170, and steady thermal flux phi = 3.00 × 10¹³ cm^-2 s^-1 over T_0 = 365.0 days (1 d = 86,400 s). Compute the remaining fissile fraction N_5(T_0) / N_5(0). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.5262336896526564,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute sigma_a5 = 1.170 × 580.0 × 10⁻²⁴ cm^2, multiply by fluence phi × T_0, and evaluate exp(-sigma_a5 phi T_0).",
+        "solution": "sigma_a5 = 6.786 × 10⁻²² cm^2; fluence = 3.00 × 10¹³ × 3.1536 × 10⁷ = 9.4608 × 10²⁰ cm^-2; sigma_a5 phi T_0 = 0.64201, so N_5(T_0)/N_5(0) = exp(-0.64201) = 0.5262.",
+        "lesson_ids": [
+          "nuclear-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2853,6 +3145,38 @@
       }
     },
     {
+      "id": "nuclear-engineering-10:compton-edge-energy",
+      "type": "numeric",
+      "prompt": "A monoenergetic E_gamma = 1.250 MeV photon undergoes relativistic Compton scattering off a stationary free electron (m_e c^2 = 0.5110 MeV). From E'_gamma(theta) = E_gamma / [1 + (E_gamma / (m_e c^2)) (1 - cos theta)], calculate the maximum recoil electron kinetic energy T_e,max = E_gamma - E'_gamma(pi) (the Compton edge) in MeV. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.0378611756891398,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate alpha_gamma = 1.250 / 0.5110 = 2.4462 and set theta = pi (1 - cos pi = 2) to find T_e,max = E_gamma × 2 alpha_gamma / (1 + 2 alpha_gamma).",
+        "solution": "2 alpha_gamma = 4.8924; E'_gamma(pi) = 1.250 / 5.8924 = 0.2121 MeV, so T_e,max = 1.250 - 0.2121 = 1.0379 MeV.",
+        "lesson_ids": [
+          "nuclear-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-engineering-11:axial-peaking",
       "type": "numeric",
       "prompt": "A synthetic fuel pin of physical height H = 3.20 m and extrapolated height H_tilde = 3.60 m has a cosine axial flux shape. Calculate its axial nuclear peaking factor F_z = q'_max / q'_avg. Enter the dimensionless number only.",
@@ -3146,6 +3470,40 @@
       }
     },
     {
+      "id": "nuclear-engineering-11:clad-hotspot-elevation",
+      "type": "numeric",
+      "prompt": "A synthetic single-phase fuel pin of active height H = 3.60 m (extrapolated height H_tilde = 4.00 m, outer cladding radius R_o = 4.80 mm) is cooled by upward flow m_dot = 0.360 kg/s (c_p = 4400 J/(kg·K)) with convective heat transfer coefficient h = 28,000 W/(m^2·K). Setting dT_co/dz = 0 for the axial cosine flux profile gives tan(pi z_max / H_tilde) = (2 pi R_o h) H_tilde / (pi m_dot c_p). Compute the cladding outer-surface hot-spot elevation z_max above core midplane. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.7592930072227853,
+        "unit": "m",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert R_o = 0.00480 m, compute the tangent ratio (2 R_o h H_tilde) / (m_dot c_p), take arctan in radians, and multiply by H_tilde / pi.",
+        "solution": "tan(pi z_max / 4.00) = (2 × 0.00480 × 28,000 × 4.00) / (0.360 × 4400) = 1075.2 / 1584.0 = 0.6788; arctan(0.6788) = 0.5963 rad, so z_max = (4.00 / pi) × 0.5963 = 0.7593 m.",
+        "lesson_ids": [
+          "nuclear-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "nuclear-engineering-12:annual-dpa",
       "type": "numeric",
       "prompt": "A synthetic structural alloy is exposed to fast neutron flux phi_fast = 3.20 × 10¹⁴ cm^-2 s^-1 with spectrum-averaged damage cross section bar_sigma_D = 8.50 × 10⁻²² cm^2. Using 1 yr = 3.1536 × 10⁷ s, calculate the annual NRT displacement damage in dpa/yr. Enter the numerical value only.",
@@ -3433,6 +3791,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-12:pka-mean-nrt-damage",
+      "type": "numeric",
+      "prompt": "A monoenergetic E_n = 2.00 MeV neutron scatters elastically and isotropically in the center-of-mass frame off a structural alloy nucleus of mass number A = 56 (E_d = 40.0 eV). Assuming electronic energy loss reduces the mean recoil PKA energy bar_T = [2 A / (A + 1)^2] E_n by a Robinson-Lindhard partition factor f_d = 0.750 (T_dam = f_d bar_T), compute the NRT displacement count nu_NRT = 0.8 T_dam / (2 E_d) produced by this mean-energy PKA. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 517.0821791320407,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute bar_T = (112 / 3249) × 2.00 × 10⁶ eV, multiply by f_d = 0.750 to get T_dam, and evaluate 0.8 T_dam / 80.0.",
+        "solution": "bar_T = 0.034472 × 2.00 × 10⁶ = 68,944 eV; T_dam = 0.750 × 68,944 = 51,708 eV; nu_NRT = (0.8 × 51,708) / (2 × 40.0) = 517.1 displacements.",
+        "lesson_ids": [
+          "nuclear-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear engineering derivation practice item developed with AI assistance for Wave 6D (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

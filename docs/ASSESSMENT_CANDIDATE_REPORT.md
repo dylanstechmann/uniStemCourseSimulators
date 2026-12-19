@@ -61,8 +61,8 @@ No course or candidate is activated by this command. `--check` detects report dr
 | microbiology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | molecular-biology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | nanomedicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| nuclear-engineering | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| nuclear-thermal-hydraulics-materials | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| nuclear-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| nuclear-thermal-hydraulics-materials | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | numerical-methods | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry-2 | 0.1.0 | partial | unreviewed | formative-only | 0 |
@@ -71,7 +71,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | physics-em | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | physics-mechanics | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | physiology | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| power-systems-lab-energy | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| power-systems-lab-energy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | precalculus | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | programming | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | regenerative-medicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -85,7 +85,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | statistics | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | stem-cell-biology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | structural-design-site-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| thermodynamics | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| thermodynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | tissue-engineered-drug-discovery | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | transport | 0.7.0 | partial | unreviewed | formative-only | 0 |
 

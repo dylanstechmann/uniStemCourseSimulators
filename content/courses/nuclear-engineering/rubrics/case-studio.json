@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "nuclear-engineering:case",
-      "prompt": "A synthetic bare core criticality calculation at buckling Bg^2 = 3.00 × 10⁻³ cm^-2 matches k_eff = 1.000, and a single-power fuel-pin observation yields total radial temperature drop dT_total = 600 K at q' = 20.0 kW/m. Explain why neither scalar match uniquely identifies (k_inf, M^2) or (h_gap, k_fuel) and propose two orthogonal perturbations or checks that break the degeneracies without making operational or licensing claims.",
+      "prompt": "A synthetic bare core criticality calculation at geometric buckling Bg^2 = 3.00 × 10⁻³ cm^-2 matches k_eff = 1.000; a single-power fuel-pin observation yields total radial temperature drop dT_total = 600 K at q' = 20.0 kW/m; and a single-thickness gamma shield measurement at x = 14.0 cm gives broad-beam transmission T_gamma = 4.00 × 10⁻³. Explain quantitatively why none of these scalar matches uniquely identifies (k_inf, M^2), (h_gap, k_fuel), or (mu, buildup parameters), quantify the flux-buckling separation between competing parameter pairs when Bg^2 is perturbed (e.g., to 5.00 × 10⁻³ cm^-2), and propose orthogonal multi-geometry, multi-thickness, and variable-radius/flow checks with bounded thermal/shielding uncertainty propagation—without making operational or licensing claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "nuclear-engineering-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "nuclear-engineering-case-criterion-1",
-          "criterion": "Identifies that k_eff = k_inf / (1 + M^2 Bg^2) constrains only a curve in (k_inf, M^2) at fixed Bg^2 and requires perturbing Bg^2 across multiple core dimensions.",
+          "criterion": "Shows algebraically that 1/k_eff = (1/k_inf) + (M^2/k_inf) Bg^2 leaves (k_inf, M^2) collinear at any single Bg^2, and computes the quantitative reactivity separation Delta rho (in pcm) across two distinct core bucklings or radii needed to resolve M^2 above measurement uncertainty.",
           "points": 0,
           "levels": []
         },
         {
           "id": "nuclear-engineering-case-criterion-2",
-          "criterion": "Explains that varying linear heat rate q' tests conduction linearity while varying pellet radius Rf or coolant flow separates Rf-dependent gap drop from Rf-independent fuel conduction drop.",
+          "criterion": "Separates pellet-radius-dependent gap resistance (1/(2 pi R_f h_g)) and convective film resistance (1/(2 pi R_o h)) from radius-independent fuel conduction resistance (1/(4 pi k_f)) using orthogonal coolant-flow, axial hot-spot z_max, and variable-R_f perturbations, while propagating gap-conductance and k_f(T) uncertainty into T_CL.",
           "points": 0,
           "levels": []
         },
         {
           "id": "nuclear-engineering-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic mathematical model identifiability without operational, enrichment, biological-exposure, or regulatory claims.",
+          "criterion": "Demonstrates why a single-thickness broad-beam transmission B(mu x) exp(-mu x) confounds linear attenuation mu with Taylor/Berger buildup parameters, and proposes multi-thickness optical-depth sweeps plus narrow-beam uncollided checks to bound deep-penetration shielding uncertainty.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "nuclear-engineering-case-criterion-4",
+          "criterion": "Keeps every conclusion strictly bounded to synthetic mathematical model identifiability and sensitivity bounds without reactor operational, NRC licensing, enrichment, biological-exposure, or clinical claims.",
           "points": 0,
           "levels": []
         }

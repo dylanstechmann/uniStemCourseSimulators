@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "nuclear-thermal-hydraulics-materials:case",
-      "prompt": "A synthetic drift-flux calculation at mixture flux j = 1.75 m/s (j_g = 1.260 m/s) matches void fraction alpha = 0.55082, and a single-power fuel pellet observation yields T_cl = 1450 K at q' = 32.0 kW/m. Explain why neither single-point match uniquely identifies (C_0, V_gj) or (h_g, f_p) and propose two orthogonal perturbations that break these degeneracies without making operational or licensing claims.",
+      "prompt": "A synthetic coupled thermal-hydraulics and materials audit yields three single-point observations: (1) a drift-flux measurement at mixture flux j = 1.75 m/s (j_g = 1.260 m/s) matches void fraction alpha = 0.55082, (2) an upper-core fuel pin at q' = 32.0 kW/m exhibits T_cl = 1450 K alongside a uniform-flux DNBR = 1.65 at z = +0.60 m, and (3) an irradiated alloy coupon shows 4.00% void swelling at 26.0 dpa under 140 MPa hoop stress. Explain mathematically why each single-point match fails to uniquely identify (C_0, V_gj), (h_g, f_p) plus non-uniform Tong F-factor MDNBR coupling, and (dpa_0, S_0) plus swelling-coupled irradiation creep (B_0, D_0), and design orthogonal quantitative perturbation probes that break each degeneracy and verify coupled safety margins without making operational or regulatory claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "nuclear-thermal-hydraulics-materials-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "nuclear-thermal-hydraulics-materials-case-criterion-1",
-          "criterion": "Explains that j_g/alpha = C_0*j + V_gj constrains only one linear combination at fixed j and requires sweeping total flux j across low and high flow rates.",
+          "criterion": "Quantitatively proves that j_g / alpha = C_0 j + V_gj constrains only one linear combination at fixed j = 1.75 m/s (where DF1: C_0=1.05, V_gj=0.45 m/s and DF2: C_0=1.25, V_gj=0.10 m/s agree identically at alpha = 0.55082 yet diverge by 0.05465 at j = 4.00 m/s), requiring wide-range total-flux sweeps to separate slope C_0 from intercept V_gj.",
           "points": 0,
           "levels": []
         },
         {
           "id": "nuclear-thermal-hydraulics-materials-case-criterion-2",
-          "criterion": "Explains that varying linear heat rate q' and coolant/surface temperature separates linear gap conductance h_g from exponential fuel conductivity integral f_p.",
+          "criterion": "Analyzes MDNBR and fuel conductivity-integral coupling: explains how sweeping linear heat rate q' and coolant temperature separates linear gap conductance h_g (shifting T_s) from exponential porosity/burnup conductivity factor f_p (and annular void relief g(zeta)), while applying Tong's non-uniform axial memory factor F_Tong > 1 above midplane to verify that true MDNBR_nu clears the 1.40 screening bound.",
           "points": 0,
           "levels": []
         },
         {
           "id": "nuclear-thermal-hydraulics-materials-case-criterion-3",
-          "criterion": "Keeps analysis bounded to synthetic mathematical identifiability without NRC licensing, operational scram, enrichment, or biological-exposure claims.",
+          "criterion": "Verifies swelling-creep margin identifiability: demonstrates that a single post-incubation swelling point (4.00% at 26.0 dpa) cannot distinguish incubation dose dpa_0 from steady slope S_0 (diverging sharply at 40 dpa) or separate SIPA compliance B_0 from swelling-coupled creep D_0 in eps_irr = (B_0 dpa + D_0 S) sigma_eq, requiring multi-dose sampling above dpa_0 and multi-stress tests.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "nuclear-thermal-hydraulics-materials-case-criterion-4",
+          "criterion": "Keeps all quantitative margin audits bounded to synthetic textbook mathematical identifiability without NRC licensing, operational shutdown procedures, enrichment design, or human biological exposure claims.",
           "points": 0,
           "levels": []
         }

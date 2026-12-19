@@ -1,4 +1,4 @@
-"""Engineering Thermodynamics 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Engineering Thermodynamics 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -91,42 +91,73 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     traces = {r["record_id"]: r for r in load_csv("labs/cycle-exergy-traces.csv")}
     reh = {r["candidate_id"]: r for r in load_csv("assignments/cycle-design-rehearsal.csv")}
 
+    # Lesson 1 void fraction from lever rule
+    alpha_g_1d = (0.0500 * 0.3157) / (0.9500 * 0.00110 + 0.0500 * 0.3157)
+
     # Lesson 2 vdW
     a_vdw = 233.32
     b_vdw = 0.04157
     p_vdw = (RU * 280.0) / (0.400 - b_vdw) - a_vdw / (0.400**2)
+    vc_2d = 3.0 * RU * 200.0 / (8.0 * 5000.0)
+    vr_2d = 0.250 / vc_2d
+    pr_2d = (8.0 * (250.0 / 200.0)) / (3.0 * vr_2d - 1.0) - 3.0 / (vr_2d**2)
 
     # Lesson 3 polytropic
     t2_poly = 450.0 * ((100.0 / 500.0) ** (0.25 / 1.25))
     wb_poly = (1.20 * R_AIR * (t2_poly - 450.0)) / (1.0 - 1.25)
+    cn_3d = 0.720 * (1.25 - 1.400) / (1.25 - 1.00)
+    q_poly_3d = 1.50 * cn_3d * (360.0 - 520.0)
+
+    # Lesson 4 choked nozzle throat velocity
+    tstar_4d = 2.0 * 600.0 / (K_AIR + 1.0)
+    vstar_4d = math.sqrt(K_AIR * 287.0 * tstar_4d)
+
+    # Lesson 5 Carnot ideal-gas cycle net work
+    wnet_5d = 0.500 * R_AIR * (800.0 - 320.0) * math.log(3.00)
 
     # Lesson 6 compressor
     t2s_6 = 300.0 * (6.0**EXP_AIR)
     t2a_6 = 300.0 + (t2s_6 - 300.0) / 0.800
     sgen_6 = 2.00 * (CP_AIR * math.log(t2a_6 / 300.0) - R_AIR * math.log(6.0))
+    eta_c_6d = (12.0**EXP_AIR - 1.0) / (12.0 ** (EXP_AIR / 0.880) - 1.0)
 
-    # Lesson 7 turbine exergy
+    # Lesson 7 turbine exergy & closed-system non-flow exergy
     sgen_7 = 3.00 * (6.950 - 6.750) - (-60.0 / 420.0)
     xdest_7 = 298.0 * sgen_7
+    v1_7d = R_AIR * 600.0 / 500.0
+    v0_7d = R_AIR * 300.0 / 100.0
+    phi_7d = 2.00 * (
+        CV_AIR * (600.0 - 300.0)
+        + 100.0 * (v1_7d - v0_7d)
+        - 300.0 * (CV_AIR * math.log(600.0 / 300.0) + R_AIR * math.log(v1_7d / v0_7d))
+    )
 
     # Lesson 8 Rankine
     h4a_8 = 3350.0 - 0.850 * (3350.0 - 2120.0)
     eta_8 = ((3350.0 - h4a_8) - (200.0 - 192.0)) / (3350.0 - 200.0)
+    eta_8d = 1.0 - 320.0 / ((3420.0 - 205.0) / (6.780 - 0.680))
 
-    # Lesson 9 Diesel
+    # Lesson 9 Diesel & Brayton optimal pressure ratio
     eta_diesel = 1.0 - (18.0 ** (-0.400)) * ((2.20**1.400 - 1.0) / (1.400 * (2.20 - 1.0)))
+    rp_opt_9d = (0.850 * 0.880 * (1400.0 / 300.0)) ** (K_AIR / (2.0 * (K_AIR - 1.0)))
 
-    # Lesson 10 VCRC
+    # Lesson 10 VCRC & throttling Gouy-Stodola exergy loss
     h2a_10 = 250.0 + (286.0 - 250.0) / 0.800
     cop_10 = (250.0 - 102.0) / (h2a_10 - 250.0)
+    x4_10d = (108.0 - 36.0) / 200.0
+    s4_10d = 0.145 + x4_10d * 0.775
+    xdest_valve_10d = 300.0 * 0.150 * (s4_10d - 0.390)
 
-    # Lesson 11 Clausius-Clapeyron
+    # Lesson 11 Clausius-Clapeyron & vdW inversion temperature
     r_11 = RU / 44.0
     p2_11 = 180.0 * math.exp(-(320.0 / r_11) * (1.0 / 370.0 - 1.0 / 350.0))
+    t_inv_11d = (27.0 / 4.0) * 150.0 * ((1.0 - 0.200) ** 2)
 
-    # Lesson 12 humidity ratio
+    # Lesson 12 humidity ratio & adiabatic saturation
     pv_12 = 0.550 * 4.246
     w_12 = 0.622 * pv_12 / (100.0 - pv_12)
+    w2_12d = 0.622 * 2.645 / (100.0 - 2.645)
+    w1_12d = (CP_AIR * (22.0 - 35.0) + w2_12d * 2448.7) / (2564.6 - 92.3)
 
     # Lesson 13 Lab CSV
     tc2 = traces["TC02"]
@@ -155,28 +186,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         "thermodynamics-1:mixture-quality": ((0.1800 - 0.00110) / (0.3157 - 0.00110), ""),
         "thermodynamics-1:superheated-interp": (2860.0 + 0.625 * (2948.0 - 2860.0), "kJ/kg"),
+        "thermodynamics-1:vapor-void-fraction": (alpha_g_1d, ""),
         "thermodynamics-2:vdw-pressure-mpa": (p_vdw / 1000.0, "MPa"),
         "thermodynamics-2:compressibility-z": ((4500.0 * 0.0450) / (0.250 * 400.0), ""),
+        "thermodynamics-2:vdw-reduced-pressure": (pr_2d, ""),
         "thermodynamics-3:polytropic-work": (wb_poly, "kJ"),
         "thermodynamics-3:isothermal-work": (0.500 * R_AIR * 320.0 * math.log(120.0 / 480.0), "kJ"),
+        "thermodynamics-3:polytropic-heat-transfer": (q_poly_3d, "kJ"),
         "thermodynamics-4:nozzle-exit-velocity": (math.sqrt(50.0**2 + 2000.0 * 250.0), "m/s"),
         "thermodynamics-4:mixing-chamber-h": ((2.40 * 2900.0 + 1.60 * 500.0) / 4.00, "kJ/kg"),
+        "thermodynamics-4:choked-nozzle-velocity": (vstar_4d, "m/s"),
         "thermodynamics-5:carnot-efficiency": (1.0 - 300.0 / 1000.0, ""),
         "thermodynamics-5:carnot-hp-cop": (315.0 / (315.0 - 270.0), ""),
+        "thermodynamics-5:carnot-isothermal-work": (wnet_5d, "kJ"),
         "thermodynamics-6:compressor-t2a": (t2a_6, "K"),
         "thermodynamics-6:compressor-sgen": (sgen_6, "kW/K"),
+        "thermodynamics-6:polytropic-comp-eta": (eta_c_6d, ""),
         "thermodynamics-7:gouy-stodola-xdest": (xdest_7, "kW"),
         "thermodynamics-7:specific-flow-exergy-drop": ((3100.0 - 2600.0) - 298.0 * (6.750 - 6.950), "kJ/kg"),
+        "thermodynamics-7:closed-system-exergy": (phi_7d, "kJ"),
         "thermodynamics-8:ofwh-extraction-y": ((762.80 - 193.00) / (2820.0 - 193.00), ""),
         "thermodynamics-8:actual-rankine-eta": (eta_8, ""),
+        "thermodynamics-8:rankine-mean-temp-eta": (eta_8d, ""),
         "thermodynamics-9:otto-efficiency": (1.0 - (9.50 ** (-0.400)), ""),
         "thermodynamics-9:diesel-efficiency": (eta_diesel, ""),
+        "thermodynamics-9:brayton-optimal-rp": (rp_opt_9d, ""),
         "thermodynamics-10:vcrc-cop": (cop_10, ""),
         "thermodynamics-10:cascade-mass-ratio": (0.250 * (275.0 - 115.0) / (260.0 - 100.0), "kg/s"),
+        "thermodynamics-10:throttling-exergy-loss": (xdest_valve_10d, "kW"),
         "thermodynamics-11:clapeyron-slope": (340.0 / (360.0 * (0.3000 - 0.00120)), ""),
         "thermodynamics-11:clausius-clapeyron-p2": (p2_11, ""),
+        "thermodynamics-11:vdw-inversion-temp": (t_inv_11d, "K"),
         "thermodynamics-12:humidity-ratio": (w_12, ""),
         "thermodynamics-12:apparent-molar-mass": (0.30 * 44.0 + 0.70 * 28.0, ""),
+        "thermodynamics-12:adiabatic-saturation-w1": (w1_12d, ""),
         "thermodynamics-13:tc03-xdest": (float(tc3["t0_k"]) * tc3_sgen, "kW"),
         "thermodynamics-13:tc02-eta-c": (
             (float(tc2["h_out_is_kj_kg"]) - float(tc2["h_in_kj_kg"]))
@@ -382,7 +425,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_thermodynamics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("thermodynamics", "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("thermodynamics", "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -390,7 +433,7 @@ def test_thermodynamics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
 
     item_types = {q["type"] for q in BANK.values()}
     assert item_types == {"numeric", "data_interpretation", "single_choice", "multiple_select", "structured"}

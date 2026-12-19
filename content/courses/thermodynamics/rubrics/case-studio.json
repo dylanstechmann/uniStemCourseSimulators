@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "thermodynamics:case",
-      "prompt": "A synthetic steady turbine test (m_dot = 4.00 kg/s, h1 = 3200.0 kJ/kg, h2s = 2680.0 kJ/kg) records shaft output W_a = 1620.0 kW. Explain why shaft power alone leaves aerodynamic isentropic efficiency confounded with unmeasured casing heat loss, specify an orthogonal state measurement to break the degeneracy, and keep conclusions bounded to non-operational synthetic modeling.",
+      "prompt": "A synthetic steady steam-like turbine test (ṁ = 4.00 kg/s, h_1 = 3200.0 kJ/kg, s_1 = 6.780 kJ/(kg·K), h_2s = 2680.0 kJ/kg, dead state T_0 = 298.0 K) records shaft output Ẇ_a = 1620.0 kW. Two competing models match Ẇ_a identically: Model M1 (purely adiabatic, Q̇_loss = 0, exit s_2a = 6.990 kJ/(kg·K)) and Model M2 (uninsulated casing heat leak Q̇_loss = 80.0 kW at T_b = 420.0 K, exit s_2a = 6.940 kJ/(kg·K)). Quantitatively compare h_2a, aerodynamic isentropic efficiency η_T, entropy generation Ṡ_gen, Gouy-Stodola exergy destruction Ẋ_dest = T_0 Ṡ_gen, and thermal exergy loss Ẋ_loss,Q = (1 - T_0 / T_b) Q̇_loss across M1 and M2; explain how independent outlet state measurements plus real-gas departure checks (Z ≠ 1, h - h*, s - s*, and variable c_p(T)) separate casing heat leak from internal aerodynamic irreversibility; and keep all conclusions bounded to non-operational synthetic modeling.",
       "mode": "self-assessment",
       "objective_ids": [
         "thermodynamics-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "thermo-case-criterion-1",
-          "criterion": "Shows quantitatively how m_dot*(h1 - h2a) = W_a + Q_loss yields eta_T = 0.7788 (adiabatic) versus 0.8173 (80 kW heat loss).",
+          "criterion": "Shows quantitatively how First-Law closure ṁ (h_1 - h_2a) = Ẇ_a + Q̇_loss yields degenerate shaft power Ẇ_a = 1620.0 kW under M1 (h_2a = 2795.0 kJ/kg, η_T = 0.7788) versus M2 (h_2a = 2775.0 kJ/kg, η_T = 0.8173 with Q̇_loss = 80.0 kW).",
           "points": 0,
           "levels": []
         },
         {
           "id": "thermo-case-criterion-2",
-          "criterion": "Specifies independent outlet state measurement (T2 and P2, or vapor quality x2) plus casing heat-flux closure to break degeneracy.",
+          "criterion": "Reconciles Gouy-Stodola exergy destruction and thermal exergy separation across both models: M1 gives Ṡ_gen = 0.840 kW/K, Ẋ_dest = 250.32 kW, and ΔΨ̇ = 1870.32 kW, whereas M2 gives Ṡ_gen = 0.8305 kW/K, Ẋ_dest = 247.48 kW, Ẋ_loss,Q = 23.24 kW, and ΔΨ̇ = 1890.72 kW = Ẇ_a + Ẋ_loss,Q + Ẋ_dest.",
           "points": 0,
           "levels": []
         },
         {
           "id": "thermo-case-criterion-3",
-          "criterion": "Keeps conclusions strictly non-operational without plant commissioning, ASME PTC certification, or clinical/regulatory claims.",
+          "criterion": "Specifies orthogonal measurements—independent outlet (T_2, P_2) or two-phase quality x_2 plus casing surface heat-flux closure—and checks real-gas compressibility (Z ≠ 1), enthalpy/entropy departures (h - h*, s - s*), and variable c_p(T) so EOS bias is not misattributed to blade friction or heat loss.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "thermo-case-criterion-4",
+          "criterion": "Keeps conclusions strictly non-operational within 0D synthetic modeling without boiler/turbine commissioning, ASME PTC performance-test certification, or clinical/FDA/EMA regulatory claims.",
           "points": 0,
           "levels": []
         }

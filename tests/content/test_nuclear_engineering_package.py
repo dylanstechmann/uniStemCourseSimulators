@@ -1,4 +1,4 @@
-"""Nuclear Engineering 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Nuclear Engineering 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -78,6 +78,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     q1 = 0.00215 * U_TO_MEV
     tmax1 = math.log(0.400 / 0.100) / (0.400 - 0.100)
+    zstar1 = 140.0 / (2.0 + (0.714 / (2.0 * 23.2)) * (140.0 ** (2.0 / 3.0)))
 
     # L2
     n_a2 = (0.75 * 6.00 * NA_AVOGADRO) / 180.0
@@ -85,6 +86,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     sig_t2 = n_a2 * 18.0e-24 + n_b2 * 3.84e-24
     mfp2 = 1.0 / sig_t2
     pow2 = (E_R_J * 0.0750 * 4.00e13 * 5.00e6) / 1.0e6
+    doppler2 = math.sqrt(4.0 * 36.0 * 8.61733e-5 * 900.0 / 238.0)
 
     # L3
     alpha_c = (11.0 / 13.0) ** 2
@@ -92,12 +94,14 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     xi_mix3 = (1.000 * 0.120 + xi_c * 0.080) / 0.200
     ncoll3 = math.log(2.0e6 / 0.0253) / xi_mix3
     sdp3 = xi_mix3 * 0.200
+    pesc3 = math.exp(-(0.00400 / (0.250 * (0.320 + 0.00400))) * 4.00)
 
     # L4
     sig_tr4 = 0.00150 + (1.0 - 2.0 / 27.0) * 0.450
     d4 = 1.0 / (3.0 * sig_tr4)
     diff_len4 = math.sqrt(d4 / 0.00150)
     dmilne4 = 0.7104 / sig_tr4
+    f_leak4 = 1.0 / math.cosh(30.0 / 20.0)
 
     # L5
     kinf5 = 1.720 * 0.780 * 0.860 * 1.035
@@ -105,10 +109,12 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     keff5 = kinf5 / (1.0 + 70.0 * bg2_5)
     bm2_5 = (kinf5 - 1.0) / 70.0
     r_sph5 = math.pi / math.sqrt(bm2_5) - 2.0
+    h_opt5 = math.sqrt(3.0) * math.pi / math.sqrt(2.50e-3)
 
     # L6
     albedo6 = (1.0 - 2.0 * 0.850 / 40.0) / (1.0 + 2.0 * 0.850 / 40.0)
     delta6 = math.pi / (2.0 * 0.0350) - math.atan(0.850 / (1.25 * 0.0350 * 40.0)) / 0.0350
+    phi_ratio6 = (0.350 * 2.00e-3 + 0.0840) / 0.0240
 
     # L7
     rho7 = (1.00195 - 1.0) / 1.00195
@@ -116,17 +122,22 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     b7_q = 0.00650 - rho7 + 0.0750 * 4.0e-5
     w0_7 = (-b7_q + math.sqrt(b7_q**2 + 4.0 * 4.0e-5 * 0.0750 * rho7)) / (2.0 * 4.0e-5)
     t_inhour7 = 1.0 / w0_7
+    lbar7 = 0.00650 / (0.00200 / 0.0125 + 0.00450 / 0.300)
 
     # L8
     sx_phi8 = SIGMA_AX_CM2 * 4.00e13
     xe_conc8 = (GAMMA_TOT_XE * 0.0850 * 4.00e13) / (LAMBDA_X_S + sx_phi8)
     xe_pcm8 = 1.0e5 * (SIGMA_AX_CM2 * xe_conc8) / (NU_XE * 0.0850)
     dtemp8 = -2.20 * 350.0 + (-16.0) * 25.0
+    li8 = 2.93e-5
+    x_to_i8 = ((li8 - LAMBDA_X_S) * GAMMA_TOT_XE) / (0.0640 * (LAMBDA_X_S + SIGMA_AX_CM2 * 5.00e13))
+    t_xe_peak8 = math.log((li8 / LAMBDA_X_S) / (1.0 + x_to_i8)) / (li8 - LAMBDA_X_S) / 3600.0
 
     # L9
     t0_9 = 200.0 * 86400.0
     pd9 = 1200.0 * 0.0622 * (500.0 ** (-0.2) - (500.0 + t0_9) ** (-0.2))
     bu9 = (1200.0 * 200.0) / 40.0 / 1000.0
+    depl9 = math.exp(-(1.170 * 580.0e-24) * 3.00e13 * (365.0 * 86400.0))
 
     # L10
     mu10 = 7.50 * (0.60 * 0.0560 + 0.40 * 0.0440)
@@ -134,6 +145,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     mux10 = mu10 * 14.0
     b_tay10 = 7.50 * math.exp(0.055 * mux10) + (1.0 - 7.50) * math.exp(-0.075 * mux10)
     t_broad10 = b_tay10 * math.exp(-mux10)
+    compton_edge10 = 1.250 - 1.250 / (1.0 + 2.0 * (1.250 / 0.5110))
 
     # L11
     arg11 = (math.pi * 3.20) / (2.0 * 3.60)
@@ -148,10 +160,14 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         + qmax11 / (2.0 * math.pi * 0.00410 * 5500.0)
         + qmax11 / (4.0 * math.pi * 2.60)
     )
+    zmax11 = (4.00 / math.pi) * math.atan(
+        (2.0 * math.pi * 0.00480 * 28000.0 * 4.00) / (math.pi * 0.360 * 4400.0)
+    )
 
     # L12
     dpa12 = 8.50e-22 * 3.20e14 * SEC_PER_YR
     nu_nrt12 = (0.8 * 32000.0) / (2.0 * 35.0)
+    pka_nrt12 = (0.8 * 0.750 * (2.0 * 56.0 / (57.0**2)) * 2.00e6) / (2.0 * 40.0)
 
     # L13
     ne02, ne06 = traces["NE02"], traces["NE06"]
@@ -180,28 +196,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:reaction-q-value": (q1, ""),
         f"{CID}-1:bateman-peak-time": (tmax1, "h"),
+        f"{CID}-1:semf-beta-stability-z": (zstar1, ""),
         f"{CID}-2:mixture-mfp": (mfp2, "cm"),
         f"{CID}-2:fission-power-mw": (pow2, ""),
+        f"{CID}-2:doppler-width-ev": (doppler2, ""),
         f"{CID}-3:avg-collisions": (ncoll3, ""),
         f"{CID}-3:sdp-value": (sdp3, "1/cm"),
+        f"{CID}-3:epithermal-resonance-escape": (pesc3, ""),
         f"{CID}-4:diffusion-length": (diff_len4, "cm"),
         f"{CID}-4:milne-extrapolation": (dmilne4, "cm"),
+        f"{CID}-4:slab-leakage-fraction": (f_leak4, ""),
         f"{CID}-5:bare-cylinder-keff": (keff5, ""),
         f"{CID}-5:critical-sphere-radius": (r_sph5, "cm"),
+        f"{CID}-5:optimal-cylinder-height": (h_opt5, "cm"),
         f"{CID}-6:reflector-albedo": (albedo6, ""),
         f"{CID}-6:reflector-savings": (delta6, "cm"),
+        f"{CID}-6:two-group-flux-ratio": (phi_ratio6, ""),
         f"{CID}-7:prompt-jump-ratio": (pj7, ""),
         f"{CID}-7:inhour-period-s": (t_inhour7, "s"),
+        f"{CID}-7:multigroup-effective-lambda": (lbar7, ""),
         f"{CID}-8:xenon-worth-pcm": (xe_pcm8, ""),
         f"{CID}-8:temp-feedback-pcm": (dtemp8, ""),
+        f"{CID}-8:xenon-peak-time-h": (t_xe_peak8, "h"),
         f"{CID}-9:way-wigner-power": (pd9, ""),
         f"{CID}-9:burnup-gwd": (bu9, ""),
+        f"{CID}-9:fissile-depletion-fraction": (depl9, ""),
         f"{CID}-10:alloy-hvl": (hvl10, "cm"),
         f"{CID}-10:broad-beam-trans": (t_broad10, ""),
+        f"{CID}-10:compton-edge-energy": (compton_edge10, ""),
         f"{CID}-11:axial-peaking": (fz11, ""),
         f"{CID}-11:pin-centerline-k": (tmax11, "K"),
+        f"{CID}-11:clad-hotspot-elevation": (zmax11, "m"),
         f"{CID}-12:annual-dpa": (dpa12, ""),
         f"{CID}-12:nrt-displacements": (nu_nrt12, ""),
+        f"{CID}-12:pka-mean-nrt-damage": (pka_nrt12, ""),
         f"{CID}-13:ne02-keff": (ne02_keff, ""),
         f"{CID}-13:ne06-trans-flux": (ne06_tg / 1.0e6, ""),
         f"{CID}-14:coupled-tmax": (tmax14, "K"),
@@ -411,7 +439,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_nuclear_engineering_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -425,7 +453,7 @@ def test_nuclear_engineering_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     expected_sources = {
@@ -495,8 +523,11 @@ def test_nuclear_engineering_package_structure_provenance_and_exclusions():
         re.IGNORECASE,
     )
     for path in sorted(COURSE.rglob("*")):
-        if path.is_file() and path.suffix in {".json", ".csv"} and path.name != "course.json":
-            assert not forbidden_operational.search(path.read_text(encoding="utf-8")), path
+        if path.is_file() and path.suffix in {".json", ".csv", ".md"} and path.name != "course.json":
+            text = path.read_text(encoding="utf-8")
+            assert not forbidden_operational.search(text), path
+            if path.suffix == ".md":
+                assert text.count("$$") % 2 == 0, f"Unbalanced $$ in {path}"
 
 
 @pytest.mark.parametrize("qid,expected", sorted(expected_numeric_map().items()))
