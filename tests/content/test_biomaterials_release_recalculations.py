@@ -103,6 +103,7 @@ def expected_answers():
         p + "first-order-percent": first_order_fraction(0.05, 24) * 100,
         p + "first-order-half-time": bisect(lambda t: first_order_fraction(0.05, t, 400) - 0.5, 1, 50),
         p + "release-exponent": fitted_exponent(1.0, 0.10, 4.0, 0.30),
+        p + "deep-deriv-calc": higuchi_time(1.5e-6, 40.0, 2.0, 0.50 * 40.0 * 0.10) / 3600,
     }
 
 
@@ -119,7 +120,7 @@ def test_release_numeric_inventory_is_exhaustive():
     numeric = {
         key for key, q in BANK.items() if key.startswith("biomaterials-15:") and q["type"] == "numeric"
     }
-    assert numeric == set(EXPECTED) and len(EXPECTED) == 8
+    assert numeric == set(EXPECTED) and len(EXPECTED) == 9
 
 
 def test_release_lesson_statements_match_numerical_models():

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "regenerative-medicine:case",
-      "prompt": "A synthetic vascularized construct yields planar oxygen ceiling L_max = 200 μm and single-time-point day-28 modulus E_net(28) = 55 kPa. Explain why neither scalar measurement uniquely identifies underlying transport or remodeling parameters, and propose two orthogonal non-clinical checks that break the degeneracies.",
+      "prompt": "A multi-scale synthetic vascularized organoid-construct model reports planar oxygen ceiling L_max = 200 μm (two-zone spherical equivalent R_crit = 346.4 μm), single-time-point day-28 composite modulus E_net(28) = 55 kPa, parent-to-daughter microchannel radii violating Murray's cube law (r_0 = 60 μm splitting into two 40 μm branches), and an apparent 30% drop in hollow-fiber solute extraction after fibrous capsule formation. Diagnose why scalar L_max and single-time-point E_net(28) fail parameter identifiability (including hidden vulnerability trough t_min and rim-thickness collapse toward L_max), quantify how the bifurcation and capsule Biot resistance alter wall shear and flux, and propose orthogonal non-clinical discrimination checks.",
       "mode": "self-assessment",
       "objective_ids": [
         "regenerative-medicine-15-objective-1",
@@ -14,25 +14,38 @@
       "rubric": [
         {
           "id": "regenmed-case-criterion-1",
-          "criterion": "Identifies that L_max constrains only D_O2 / Q and proposes acellular diffusivity measurement or boundary C_0 perturbation.",
+          "criterion": "Shows that L_max (and the two-zone spherical cubic) constrains only the ratio D_O2 / Q, explains why viable shell thickness h_rim collapses toward L_max as R grows, and proposes acellular diffusivity or boundary-C_0 perturbation checks.",
           "points": 0,
           "levels": []
         },
         {
           "id": "regenmed-case-criterion-2",
-          "criterion": "Explains that single-time-point E_net(28) conflates k_deg and k_neo and proposes longitudinal sampling or acellular hydrolysis controls.",
+          "criterion": "Explains that single-time-point E_net(28) conflates k_d and k_n and can conceal a deep intermediate Voigt vulnerability trough at t_min = ln((k_d E_0)/(k_n E_neo))/(k_d - k_n); proposes longitudinal modulus sampling plus acellular hydrolysis controls.",
           "points": 0,
           "levels": []
         },
         {
           "id": "regenmed-case-criterion-3",
-          "criterion": "Keeps conclusions strictly within synthetic model identifiability without clinical, dosing, or regulatory claims.",
+          "criterion": "Audits the microchannel bifurcation against Murray's law (r_0^3 = 216000 vs. 2 × 40^3 = 128000 μm^3), diagnosing elevated daughter wall shear stress and pumping dissipation, and separates capsule Biot attenuation (1 + k_m L_c / D_c)^(-1) from axial flow-mixing losses (CL_WM vs. CL_PF).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "regenmed-case-criterion-4",
+          "criterion": "Identifies experimental confounders (e.g., unstirred external boundary layers, HIF-1alpha metabolic shift, Voigt-vs-Reuss delamination, or non-specific polymer adsorption) and proposes an orthogonal non-operational check for each.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "regenmed-case-criterion-5",
+          "criterion": "Maintains strict non-clinical scope boundaries, explicitly separating synthetic parameter identifiability from human dosing, clinical trial outcomes, regulatory approval (FDA/EMA), GMP release, or commercialization.",
           "points": 0,
           "levels": []
         }
       ],
       "limitations": [
-        "Self-assessment checklist only; responses save privately and award no points or grades."
+        "Self-assessment checklist only; responses save privately and award no points, credit, or summative grades.",
+        "All construct parameters, bifurcation geometries, and clearance losses are synthetic non-clinical teaching models."
       ]
     },
     {

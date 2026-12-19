@@ -715,7 +715,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
 
     expected_packages = {
         "biophysics": (
-            "0.1.0",
+            "0.2.0",
             16,
             6,
             [
@@ -725,7 +725,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
             ],
         ),
         "nanomedicine": (
-            "0.1.0",
+            "0.2.0",
             17,
             6,
             [
@@ -733,7 +733,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
                 "assignments/nanocarrier-candidates.csv",
             ],
         ),
-        "biomaterials": ("0.6.0", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
+        "biomaterials": ("0.7.0", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
         "materials-science": ("0.2.0", 14, None, []),
     }
     for course_id, (version, lesson_count, case_count, resources) in expected_packages.items():

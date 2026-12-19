@@ -12,49 +12,63 @@ By the end of this lesson, you should be able to:
 2. Apply the Higuchi square-root model for a drug dispersed above its solubility in a matrix, and the early-time Fickian solution for a slab, including estimating a diffusion coefficient from a release fraction.
 3. Compare zero-order, square-root and first-order profiles, fit a release exponent from two time points, and explain burst release and the limits of exponent-based mechanism claims.
 
-## Reservoirs: zero-order release
+## Reservoirs: steady membrane flux and zero-order release
 
-In a reservoir device, the drug sits in a core, often as excess solid that keeps the inner solution saturated at C_s, behind a polymer membrane of thickness h. If the outside is a **sink**, kept near zero concentration, Fick's first law through the membrane gives a constant flux:
+In a reservoir device, the drug sits in a core, often as excess solid that keeps the inner solution saturated at $C_s$, behind a polymer membrane of thickness $h$. At steady state with a constant partition coefficient $K = C_m(0)/C_s$ at the inner membrane face and a perfect **sink** $C_m(h) = 0$ outside, integrating Fick's first law $J = -D\,dC_m/dx$ across $x \in [0, h]$ produces a linear membrane concentration profile and a constant release rate:
 
-**dM/dt = A D K C_s / h,**
+$$\frac{dM}{dt} = \frac{A D K C_s}{h}, \qquad t_{\text{lag}} = \frac{h^2}{6 D}$$
 
-where A is the membrane area, D the drug's diffusion coefficient in the membrane and K the partition coefficient between membrane and core solution. Constant rate means **zero-order release**: the cumulative amount rises linearly in time.
+where $A$ is the membrane area, $D$ the drug's diffusion coefficient in the membrane, $K$ the membrane–core partition coefficient, and $t_{\text{lag}}$ the transient diffusion lag time required for an initially empty membrane to establish its linear gradient. Constant rate means **zero-order release**: the cumulative amount rises linearly in time.
 
-**Synthetic example.** With A = 2.0 cm², D = 1.0 × 10⁻⁷ cm²/s, K = 0.50, C_s = 10 mg/mL and h = 0.010 cm, the rate is 1.0 × 10⁻⁴ mg/s, or **0.36 mg/h**. A 50 mg load would sustain that rate for at most 50/0.36 = **139 h**, about 5.8 days. In practice the rate falls earlier, once the excess solid dissolves and the core concentration drops below C_s. Release then becomes first-order. A time lag also occurs at the start while the membrane fills, and a burst occurs if drug has already migrated into the membrane during storage.
+**Synthetic example.** With $A = 2.0\text{ cm}^2$, $D = 1.0 \times 10^{-7}\text{ cm}^2/\text{s}$, $K = 0.50$, $C_s = 10\text{ mg/mL}$ and $h = 0.010\text{ cm}$, the rate is $1.0 \times 10^{-4}\text{ mg/s}$, or **0.36 mg/h** (with a brief membrane lag $t_{\text{lag}} = 0.010^2 / (6 \times 10^{-7}) = 167\text{ s} \approx 2.8\text{ min}$). A $50\text{ mg}$ load would sustain that rate for at most $50/0.36$ = **139 h**, about $5.8\text{ days}$. In practice the rate falls earlier, once the excess solid dissolves ($M_{\text{core}} \le V_{\text{core}} C_s$) and the core concentration drops below $C_s$. Release then becomes first-order. A time lag occurs at the start while an empty membrane fills, whereas a burst occurs if drug has already migrated into the membrane during storage.
 
-## Matrices: square-root release
+## Matrices: first-principles Higuchi derivation and square-root release
 
-Disperse the drug through a non-degrading polymer matrix at a loading A_L, well above its solubility C_s in the matrix. Drug near the surface dissolves and diffuses out first, and a depletion front moves inward. Release slows because each new portion must travel farther. The Higuchi model gives the cumulative amount released per unit area as
+Disperse the drug uniformly through a non-degrading planar polymer matrix at total loading $A_L \gg C_s$, where $C_s$ is drug solubility in the matrix. Drug near the surface dissolves and diffuses out first, establishing a moving depletion front at depth $x_f(t)$. Assuming a pseudo-steady linear concentration profile from $C_s$ at $x_f$ to $0$ at the sink surface ($x = 0$), the area-normalized release flux is $J = D C_s / x_f$. Advancing the front by $dx_f$ depletes the suspended excess $(A_L - C_s)$ plus half of the dissolved linear wedge ($\frac{1}{2}C_s$), so cumulative mass released per unit area is $Q(x_f) = (A_L - \frac{1}{2}C_s)\,x_f$. Equating $dQ/dt = J$ separates cleanly:
 
-**Q = √[D (2A_L − C_s) C_s t].**
+$$\left(A_L - \frac{C_s}{2}\right)\frac{dx_f}{dt} = \frac{D C_s}{x_f} \quad \Longrightarrow \quad x_f(t) = \sqrt{\frac{2 D C_s t}{2 A_L - C_s}}$$
 
-**Synthetic example.** With A_L = 50 mg/cm³, C_s = 2.0 mg/cm³ and D = 1.0 × 10⁻⁶ cm²/s, Q is **4.12 mg/cm²** after one day and **8.23 mg/cm²** after four. Quadrupling the time only doubles the release. The model assumes A_L ≫ C_s, a planar geometry, perfect sink conditions, a constant D and a matrix that neither swells nor erodes. It stops applying as the front approaches the centre of the device.
+Substituting $x_f(t)$ back into $Q(x_f)$ yields the **Higuchi equation** and, for a two-sided planar slab of total thickness $L$ (half-thickness $L/2$, total drug per face $Q_\infty = A_L L / 2$), the normalized fractional form $M_t/M_\infty = k_H t^{1/2}$:
 
-**Dissolved drug in a slab.** If the drug is fully dissolved at a uniform initial concentration in a slab of thickness L that releases from both faces, the exact Fickian solution has a simple early-time form:
+$$Q(t) = \sqrt{D\left(2 A_L - C_s\right) C_s t}, \qquad \frac{M_t}{M_\infty} = \frac{Q(t)}{A_L (L/2)} = k_H t^{1/2}, \qquad k_H = \frac{2}{A_L L}\sqrt{D\left(2 A_L - C_s\right) C_s}$$
 
-**M_t/M_∞ ≈ 4√[D t/(π L²)],** valid for M_t/M_∞ below about 0.6.
+**Synthetic example.** With $A_L = 50\text{ mg/cm}^3$, $C_s = 2.0\text{ mg/cm}^3$ and $D = 1.0 \times 10^{-6}\text{ cm}^2/\text{s}$, Q is **4.12 mg/cm²** after one day and **8.23 mg/cm²** after four. Quadrupling the time only doubles the release. For a two-sided slab ($L = 0.20\text{ cm}$, $A_L = 40.0\text{ mg/cm}^3$, $C_s = 2.0\text{ mg/cm}^3$, $D = 1.5 \times 10^{-6}\text{ cm}^2/\text{s}$), half the total load per face is $Q_{50} = 2.00\text{ mg/cm}^2$, reached at $t_{50} = Q_{50}^2 / [D(2A_L - C_s)C_s] = 17,094\text{ s} \approx 4.75\text{ h}$. The model assumes $A_L \gg C_s$, a planar geometry, perfect sink conditions, a constant $D$ and a matrix that neither swells nor erodes. It stops applying as the front approaches the centre of the device.
 
-This again rises as √t. It can be inverted for D. If a synthetic 0.10 cm slab releases 20% of its drug in 1.0 h, then D = π L² (0.20/4)²/t = **2.2 × 10⁻⁸ cm²/s**.
+**Dissolved drug in a slab.** If the drug is fully dissolved at a uniform initial concentration in a slab of thickness $L$ that releases from both faces, the exact Crank Fickian series has a simple early-time form (valid for $M_t/M_\infty \lesssim 0.6$):
+
+$$\frac{M_t}{M_\infty} \approx 4\sqrt{\frac{D t}{\pi L^2}}$$
+
+This again rises as $\sqrt{t}$. It can be inverted for $D$. If a synthetic $0.10\text{ cm}$ slab releases $20\%$ of its drug in $1.0\text{ h}$, then $D = \pi L^2 (0.20/4)^2 / t$ = **2.2 × 10⁻⁸ cm²/s**.
 
 ## First-order release and degradation-linked release
 
-When the driving concentration falls in proportion to the drug remaining, or when release follows a first-order degradation as in the earlier lesson, the cumulative fraction is
+When the driving concentration falls in proportion to the drug remaining, or when release follows a first-order degradation as in the earlier lesson, the cumulative fraction is:
 
-**M_t/M_∞ = 1 − e^(−kt).**
+$$\frac{M_t}{M_\infty} = 1 - e^{-k t}$$
 
-With k = 0.10 h⁻¹, 70% is released after 12 h and the half-time is 6.9 h. The rate is fastest at the start and decays exponentially.
+With $k = 0.10\text{ h}^{-1}$, 70% is released after 12 h and the half-time is 6.9 h. The rate is fastest at the start and decays exponentially.
 
-## Recognizing the shape: release exponents
+## Recognizing the shape: Korsmeyer–Peppas release exponents
 
-A common empirical summary fits the early data, up to about 60% released, to
+A common empirical summary fits the early data, up to about $60\%$ released, to the **Korsmeyer–Peppas power law**:
 
-**M_t/M_∞ = k t^n.**
+$$\frac{M_t}{M_\infty} = k t^n \quad \Longrightarrow \quad \ln\!\left(\frac{M_t}{M_\infty}\right) = \ln k + n \ln t$$
 
-On log–log axes this is a straight line with slope n. For a thin slab, n = 0.5 is consistent with Fickian diffusion, n = 1 with zero-order or swelling-controlled transport, and values between with mixed behaviour. (The diagnostic values differ for cylinders and spheres, about 0.45 and 0.43.)
+On log–log axes this is a straight line with slope $n$. Because diffusion geometry alters the surface-to-volume ratio as the depletion front retreats, the diagnostic exponent values depend explicitly on device geometry:
 
-**Synthetic example.** A slab releases 20% at 1 h and 40% at 4 h. Then n = log(0.40/0.20)/log 4 = **0.50**, consistent with Fickian diffusion.
+### Korsmeyer–Peppas transport exponent diagnostic table
 
-An exponent is a description, not a proof of mechanism. Different mechanisms can give similar exponents, burst release distorts the early points, and fitting beyond 60% biases n downward.
+Valid only over $M_t / M_\infty \le 0.60$ after subtracting any surface burst:
+
+| Device geometry | Fickian diffusion ($n$) | Anomalous / non-Fickian coupled transport | Case-II relaxation / zero-order ($n$) | Super Case-II ($n$) | Key diagnostic caveat |
+| --- | ---: | :---: | ---: | ---: | --- |
+| Thin planar slab | $0.50$ | $0.50 < n < 1.00$ | $1.00$ | $> 1.00$ | Edge release violates 1D assumption unless width $\gg L$ |
+| Long cylinder | $0.45$ | $0.45 < n < 0.89$ | $0.89$ | $> 0.89$ | Radial convergence lowers Fickian slope below $0.50$ |
+| Sphere / microsphere | $0.43$ | $0.43 < n < 0.85$ | $0.85$ | $> 0.85$ | Polydisperse particle-size distributions depress apparent $n$ below $0.43$ |
+
+**Synthetic example.** A slab releases $20\%$ at $1\text{ h}$ and $40\%$ at $4\text{ h}$. Then n = log(0.40/0.20)/log 4 = **0.50**, consistent with Fickian diffusion.
+
+An exponent is a description, not a proof of mechanism. Different mechanisms can give similar exponents, burst release distorts the early points, and fitting beyond $60\%$ biases $n$ downward.
 
 ## Burst release
 

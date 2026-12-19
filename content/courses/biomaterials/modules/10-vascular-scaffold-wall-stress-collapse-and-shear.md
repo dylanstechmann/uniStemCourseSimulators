@@ -10,33 +10,55 @@ By the end of this lesson, you should be able to:
 2. Estimate the external pressure at which a tube buckles, and when a degrading wall falls below a given load.
 3. Compute how narrowing changes flow and wall shear stress, and evaluate what these numbers do and do not show.
 
-## Wall stress: Laplace's law for a thin tube
+## Wall stress: thin-wall Laplace law and thick-wall Lamé correction
 
-For a thin-walled cylinder of mean radius R and wall thickness h under internal pressure P, the circumferential (hoop) stress is
+Cut a cylindrical vascular scaffold of inner radius $r_i$ (mean radius $R$), wall thickness $h$, and axial length $\ell$ longitudinally in half under internal pressure $P$. Balancing the outward pressure force $2 R \ell P$ against the resisting hoop force $2 h \ell \sigma_\theta$ across the two wall faces yields the **thin-wall Laplace hoop stress** (valid when $h/r_i \lesssim 0.1$):
 
-**σ = P R / h.**
+$$\sigma_\theta = \frac{P R}{h}$$
 
-Pressure must be in pascals (1 mmHg = 133.3 Pa). **Synthetic values:** P = 120 mmHg = 15,999 Pa, R = 2.0 mm and h = 0.40 mm give σ = 15,999 × 2.0/0.40 = **80.0 kPa**. With a wall modulus E = 2.0 MPa the strain is σ/E = 0.040. The stress grows in proportion to the radius and falls in proportion to the thickness: a thinner wall, or one that dilates, carries more stress.
+Pressure must be in pascals ($1\text{ mmHg} = 133.322\text{ Pa}$). **Synthetic values:** $P = 120\text{ mmHg} = 15,999\text{ Pa}$, $R = 2.0\text{ mm}$ and $h = 0.40\text{ mm}$ give $\sigma_\theta = 15,999 \times 2.0 / 0.40 =$ **80.0 kPa**. With a wall modulus $E = 2.0\text{ MPa}$ the strain is $\sigma_\theta/E =$ 0.040. The stress grows in proportion to the radius and falls in proportion to the thickness: a thinner wall, or one that dilates, carries more stress.
+
+**Thick-wall Lamé correction.** Many electrospun and cast vascular scaffolds have $h/r_i = 0.20$–$0.50$, where stress varies markedly across the wall thickness. Solving axisymmetric elastic equilibrium $\frac{d\sigma_r}{dr} + \frac{\sigma_r - \sigma_\theta}{r} = 0$ with boundary conditions $\sigma_r(r_i) = -P_i$ and $\sigma_r(r_o) = 0$ (where $r_o = r_i + h$) gives the exact **Lamé circumferential stress** profile and its maximum at the inner lumen ($r = r_i$):
+
+$$\sigma_\theta(r) = \frac{P_i r_i^2}{r_o^2 - r_i^2}\left(1 + \frac{r_o^2}{r^2}\right), \qquad \sigma_{\theta,\max} = \sigma_\theta(r_i) = P_i \frac{r_o^2 + r_i^2}{r_o^2 - r_i^2}$$
+
+At $h/r_i = 0.30$ ($r_i = 2.00\text{ mm}$, $r_o = 2.60\text{ mm}$) under $P_i = 16.0\text{ kPa}$, thin-wall Laplace predicts $P_i r_i / h = 53.3\text{ kPa}$, whereas Lamé gives a peak inner-lumen stress of $16.0 \times (6.76 + 4.00)/(6.76 - 4.00) = 62.4\text{ kPa}$—so thin-wall Laplace underestimates inner-wall peak tension by $14.5\%$.
 
 ## Compliance and pulsatile distension
 
-Pressure changes with each heartbeat. For a pulse pressure of 40 mmHg (5,333 Pa), the radial strain of the same wall is ΔP R/(h E) = 5,333 Pa × (2.0 mm / 0.40 mm) / (2,000,000 Pa) = 0.0133, or **1.33%**, which corresponds to a distension of 3.3% per 100 mmHg. A native artery of this size is typically more distensible than a synthetic tube, and a mismatch in compliance at the junction between graft and artery has been proposed as one contributor to local disturbances of flow and stress; the strength of that evidence varies, and the number above is one input to a comparison, not a verdict.
+Pressure changes with each heartbeat. Define **diametral compliance** $C_d$ as fractional diameter change per unit pulse pressure $\Delta P$, and **compliance mismatch** relative to the native host artery $C_{\text{nat}}$:
+
+$$C_d = \frac{\Delta D / D_0}{\Delta P} \approx \frac{R}{h E}, \qquad \frac{\Delta C}{C_{\text{nat}}} = \frac{C_{\text{nat}} - C_{\text{graft}}}{C_{\text{nat}}}$$
+
+For a pulse pressure of $40\text{ mmHg}$ ($5,333\text{ Pa}$), the radial strain of the $R = 2.0\text{ mm}$, $h = 0.40\text{ mm}$, $E = 2.0\text{ MPa}$ wall is $\Delta P R / (h E) = 5,333\text{ Pa} \times (2.0\text{ mm} / 0.40\text{ mm}) / (2,000,000\text{ Pa}) = 0.0133$, or **1.33%**, which corresponds to a distension of 3.3% per 100 mmHg. A native artery of this size is typically more distensible than a synthetic tube, and a mismatch in compliance ($\Delta C / C_{\text{nat}} \to 1$ for a rigid graft) concentrates suture-line wall stress and disturbs local flow at the anastomosis; the strength of that evidence varies, and the number above is one input to a comparison, not a verdict.
 
 ## Collapse under external load: buckling
 
-A long thin tube loaded by external pressure (from surrounding tissue, for example) can buckle, collapsing its cross-section, at
+A long thin tube loaded by external pressure (from surrounding tissue, for example) can buckle, collapsing its cross-section, at the Levy/Timoshenko critical pressure:
 
-**P_cr = E / (4 (1 − ν²)) × (h/R)³.**
+$$P_{\text{cr}} = \frac{E}{4(1 - \nu^2)}\left(\frac{h}{R}\right)^3$$
 
-With E = 2.0 MPa, ν = 0.3, h/R = 0.2, P_cr = 4,396 Pa = **33.0 mmHg**. The cube makes thickness the strongest lever: halving h to 0.20 mm lowers P_cr by a factor of eight to 4.1 mmHg. During degradation the modulus falls. If E(t) = E₀ e^(−kt) with k = 0.02 per day, the wall can resist an external load of 10 mmHg only while E ≥ 0.607 MPa, which fails at t = ln(E₀/E)/k = ln(2.0/0.607)/0.02 = **59.7 days**. A design that supports a vessel for ten weeks must keep its modulus, and its thickness, above the level that the surrounding load requires until the host wall can take over.
+With $E = 2.0\text{ MPa}$, $\nu = 0.3$, $h/R = 0.2$, $P_{\text{cr}} = 4,396\text{ Pa} =$ **33.0 mmHg**. The cube makes thickness the strongest lever: halving $h$ to $0.20\text{ mm}$ lowers $P_{\text{cr}}$ by a factor of eight to 4.1 mmHg. During degradation the modulus falls. If $E(t) = E_0 e^{-k t}$ with $k = 0.02\text{ day}^{-1}$, the wall can resist an external load of $10\text{ mmHg}$ only while $E \ge$ 0.607 MPa, which fails at $t = \ln(E_0/E)/k = \ln(2.0/0.607)/0.02 =$ **59.7 days**. A design that supports a vessel for ten weeks must keep its modulus, and its thickness, above the level that the surrounding load requires until the host wall can take over.
 
-## Flow and wall shear stress
+## Flow and Poiseuille endothelial wall shear stress
 
-For steady laminar flow in a tube of radius r, the flow driven by a pressure drop ΔP over a length ℓ is Q = π r⁴ ΔP/(8 μ ℓ), and the shear stress the flow exerts on the wall is
+For steady, fully developed, laminar flow of an incompressible Newtonian fluid of viscosity $\mu$ through a cylindrical lumen of radius $r$ driven by pressure drop $\Delta P$ over length $\ell$, integrating the radial momentum balance $\frac{1}{r}\frac{d}{dr}(r\tau_{rz}) = -\frac{\Delta P}{\ell}$ with no-slip $u(r) = 0$ yields the parabolic velocity profile $u(\xi) = \frac{\Delta P}{4\mu\ell}(r^2 - \xi^2)$. Integrating $Q = \int_0^r 2\pi\xi\,u(\xi)\,d\xi$ and evaluating $\tau_w = \mu |du/d\xi|_{\xi=r}$ gives **Hagen–Poiseuille flow** and **endothelial wall shear stress**:
 
-**τ = 4 μ Q / (π r³).**
+$$Q = \frac{\pi r^4 \Delta P}{8\mu\ell}, \qquad \tau_w = \frac{4\mu Q}{\pi r^3}$$
 
-With a synthetic blood-like viscosity μ = 3.5 mPa·s and Q = 4 mL/s, a lumen of radius 2.0 mm has τ = **2.23 Pa**. If tissue growth narrows the radius by 20% to 1.6 mm, then at the same pressure drop the flow falls to (0.8)⁴ = **0.41** of its value, a loss of 59%; if instead the flow is held constant, the shear stress rises by (1/0.8)³ = 1.95 to 4.35 Pa. Both effects are steep because of the high powers of the radius. Low and oscillatory wall shear has been associated with intimal thickening in many studies, and high shear has its own effects, but shear stress is one input among several (injury, inflammation, compliance, the material itself), so a computed value cannot by itself explain why a scaffold narrowed.
+With a synthetic blood-like viscosity $\mu = 3.5\text{ mPa}\cdot\text{s}$ and $Q = 4\text{ mL/s}$, a lumen of radius $2.0\text{ mm}$ has $\tau_w =$ **2.23 Pa**. If tissue growth narrows the radius by $20\%$ to $1.6\text{ mm}$, then at the same pressure drop the flow falls to $(0.8)^4 =$ **0.41** of its value, a loss of $59\%$; if instead the flow is held constant, the shear stress rises by $(1/0.8)^3 =$ 1.95 to 4.35 Pa. Both effects are steep because of the high powers of the radius. Low and oscillatory wall shear has been associated with intimal thickening in many studies, and high shear has its own effects, but shear stress is one input among several (injury, inflammation, compliance, the material itself), so a computed value cannot by itself explain why a scaffold narrowed.
+
+### Quantitative vascular wall-thickness trade-off table
+
+Values below compare dimensionless stress, buckling, and compliance scaling across wall-thickness ratios $h/r_i$ ($\nu = 0.30$):
+
+| Thickness ratio $h/r_i$ | Thin-wall Laplace $\sigma_\theta/P_i$ | Exact Lamé inner $\sigma_{\theta,\max}/P_i$ | Laplace underestimation | Buckling ratio $P_{\text{cr}}/E$ | Compliance scaling $C_d E = r_i/h$ | Mechanical trade-off |
+| ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| $0.05$ | $20.00$ | $20.51$ | $2.5\%$ | $3.43 \times 10^{-5}$ | $20.0$ | High compliance, but extreme wall stress and buckling risk |
+| $0.10$ | $10.00$ | $10.52$ | $5.0\%$ | $2.75 \times 10^{-4}$ | $10.0$ | Thin-wall boundary ($5\%$ error); sensitive to early thinning |
+| $0.20$ | $5.00$ | $5.55$ | $9.8\%$ | $2.20 \times 10^{-3}$ | $5.0$ | $8\times$ stronger buckling resistance than $h/r_i = 0.10$, half the compliance |
+| $0.30$ | $3.33$ | $3.90$ | $14.5\%$ | $7.42 \times 10^{-3}$ | $3.3$ | Thick-wall Lamé needed; stiffer graft increases compliance mismatch |
+| $0.50$ | $2.00$ | $2.60$ | $23.1\%$ | $3.43 \times 10^{-2}$ | $2.0$ | High collapse margin, severe compliance mismatch and diffusion barrier |
 
 ## Common mistakes
 

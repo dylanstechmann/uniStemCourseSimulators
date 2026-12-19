@@ -7023,6 +7023,390 @@
           "Original synthetic biomaterials practice developed with substantial AI assistance for 0.6.0; no external text, figure, problem, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "biomaterials-1:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A smooth synthetic polymer film has an equilibrium water contact angle θ_Y = 72.0° on a flat reference coupon. Surface micro-patterning introduces a Wenzel roughness factor r = 1.80 while maintaining complete liquid penetration into the valleys (cos θ_W = r cos θ_Y). Calculate the apparent Wenzel contact angle θ_W in degrees. Enter a bare number only to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 56.204483352526545,
+        "unit": "",
+        "tolerance": 0.051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute cos(72.0°), multiply by r = 1.80, and take the inverse cosine in degrees.",
+        "solution": "cos θ_W = 1.80 × cos(72.0°) = 1.80 × 0.3090 = 0.5562, so θ_W = arccos(0.5562) = 56.2°. Roughness amplifies intrinsic hydrophilicity (θ_Y < 90°) in the Wenzel regime.",
+        "lesson_ids": [
+          "biomaterials-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-2:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "In a synthetic parallel load-sharing construct, scaffold stiffness decays as K_scaf(t) = K_s0 exp(−k_E t) with K_s0 = 100 N/mm and k_E = 0.060 day⁻¹, while newly deposited tissue contributes K_tis(t) = K_t∞ (1 − exp(−k_g t)) with K_t∞ = 120 N/mm and k_g = 0.020 day⁻¹. Setting dK_tot/dt = 0 gives the time t_min = [1 / (k_E − k_g)] ln[(k_E K_s0) / (k_g K_t∞)] of minimum combined stiffness. Calculate the minimum combined stiffness K_tot(t_min). Report your answer with units (N/mm) to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 69.40355743730593,
+        "unit": "N/mm",
+        "tolerance": 0.051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First solve for t_min in days, then substitute t_min into K_s0 exp(−k_E t_min) + K_t∞ (1 − exp(−k_g t_min)).",
+        "solution": "t_min = [1 / (0.060 − 0.020)] ln(6.0 / 2.4) = 25 × ln(2.5) = 22.91 days. Substituting gives K_scaf = 100 × 2.5^(−1.5) = 25.30 N/mm and K_tis = 120 × (1 − 2.5^(−0.5)) = 44.11 N/mm, so K_tot(t_min) = 69.4 N/mm.",
+        "lesson_ids": [
+          "biomaterials-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-5:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic hydrolytically degrading polymer slab of half-thickness L = 2.4 mm has effective water diffusivity D = 1.6 × 10⁻¹¹ m²/s and first-order ester hydrolysis rate constant k = 3.5 × 10⁻⁶ s⁻¹. Compute the dimensionless erosion Damköhler number Da_e = k L² / D comparing the Fickian diffusion timescale τ_D = L² / D to the reaction timescale 1 / k. Enter a bare number only to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.2599999999999998,
+        "unit": "",
+        "tolerance": 0.0051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert L = 2.4 mm to meters (2.4 × 10⁻³ m), square it, divide by D, and multiply by k.",
+        "solution": "τ_D = (2.4 × 10⁻³)² / (1.6 × 10⁻¹¹) = 3.60 × 10⁵ s, so Da_e = (3.5 × 10⁻⁶) × (3.60 × 10⁵) = 1.26, placing this slab in the transitional bulk-to-surface erosion regime.",
+        "lesson_ids": [
+          "biomaterials-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-6:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic open-cell polymer scaffold (solid modulus E_s = 1200 MPa, Gibson–Ashby constant C = 1.0) is designed to reach effective modulus E_scaf = 75.0 MPa under bending-dominated scaling E_scaf = C E_s (1 − φ)², with characteristic pore scale d_p = 150 μm. Using the Kozeny–Carman relation k = φ³ d_p² / [180 (1 − φ)²], compute the resulting hydraulic permeability k in μm². Report your answer with units (μm^2) to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 843.75,
+        "unit": "μm^2",
+        "tolerance": 0.51,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve (1 − φ)² = E_scaf / E_s to find solid fraction (1 − φ) and porosity φ, then evaluate φ³ d_p² / [180 (1 − φ)²] with d_p in μm.",
+        "solution": "(1 − φ)² = 75.0 / 1200 = 0.0625 gives 1 − φ = 0.250 and φ = 0.750. Then k = (0.750³ × 150²) / (180 × 0.0625) = (0.421875 × 22500) / 11.25 = 843.75 μm² ≈ 844 μm².",
+        "lesson_ids": [
+          "biomaterials-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-7:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "In a synthetic two-protein Vroman exchange model, abundant fast-arriving Protein 1 (c_1 = 40.0 mg/mL, affinity K_1 = 0.20 mL/mg) competes for identical surface sites with lower-abundance, higher-affinity Protein 2 (c_2 = 2.50 mg/mL, affinity K_2 = 12.0 mL/mg). Using the competitive Langmuir equilibrium θ_2 = K_2 c_2 / (1 + K_1 c_1 + K_2 c_2), calculate the equilibrium fractional coverage θ_2 occupied by Protein 2. Enter a bare number only to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.7692307692307693,
+        "unit": "",
+        "tolerance": 0.00051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the dimensionless affinity-concentration products K_1 c_1 and K_2 c_2 first.",
+        "solution": "K_1 c_1 = 0.20 × 40.0 = 8.0 and K_2 c_2 = 12.0 × 2.50 = 30.0, giving θ_2 = 30.0 / (1 + 8.0 + 30.0) = 30 / 39 = 0.769.",
+        "lesson_ids": [
+          "biomaterials-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-8:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic tetrafunctional (f = 4) hydrogel network has measured shear modulus G_phantom = 22.0 kPa at T = 310 K and swollen polymer concentration c = 120 kg/m³ (R = 8.314 J/(mol·K)). Under the phantom network model G_phantom = (1 − 2/f) ν_eff R T, calculate the molar mass between crosslinks M_c = c / ν_eff. Report your answer with units (kg/mol) to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.029109090909092,
+        "unit": "kg/mol",
+        "tolerance": 0.0051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For f = 4, (1 − 2/f) = 0.50. Convert G_phantom to Pa, solve for ν_eff in mol/m³, then compute M_c = c / ν_eff.",
+        "solution": "ν_eff = 22000 / (0.50 × 8.314 × 310) = 17.07 mol/m³, so M_c = 120 / 17.07 = 7.03 kg/mol (half the value an affine model would infer).",
+        "lesson_ids": [
+          "biomaterials-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-9:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A thick synthetic polyester implant starts at M_n0 = 80.0 kDa and begins losing mass once chains fall to critical soluble molar mass M_c = 5.00 kDa. Under acid-trapped autocatalytic hydrolysis, number-average molar mass decays exponentially as M_n(t) = M_n0 exp(−k_auto t) with k_auto = 0.0450 day⁻¹. Calculate the mass-loss onset time t_c = (1 / k_auto) ln(M_n0 / M_c) in days. Enter a bare number only to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 61.613082716439585,
+        "unit": "",
+        "tolerance": 0.051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Take the natural logarithm of the ratio M_n0 / M_c = 16.0 and divide by k_auto.",
+        "solution": "t_c = ln(80.0 / 5.00) / 0.0450 = ln(16.0) / 0.0450 = 2.7726 / 0.0450 = 61.6 days.",
+        "lesson_ids": [
+          "biomaterials-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-10:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A thick-walled synthetic vascular graft has inner lumen radius r_i = 2.00 mm and wall thickness h = 0.60 mm (outer radius r_o = 2.60 mm) under internal pressure P_i = 16.0 kPa. Using the thick-wall Lamé solution σ_θ,max = P_i (r_o² + r_i²) / (r_o² − r_i²), calculate the peak hoop stress at the inner lumen wall in kPa. Enter a bare number only to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 62.37681159420289,
+        "unit": "",
+        "tolerance": 0.051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute r_o² = 6.76 mm² and r_i² = 4.00 mm², then multiply P_i by (r_o² + r_i²) / (r_o² − r_i²).",
+        "solution": "σ_θ,max = 16.0 × (6.76 + 4.00) / (6.76 − 4.00) = 16.0 × (10.76 / 2.76) = 62.4 kPa, which is 17% higher than the thin-wall Laplace estimate P_i r_i / h = 53.3 kPa.",
+        "lesson_ids": [
+          "biomaterials-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-15:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic non-degrading planar matrix slab of total thickness L = 0.20 cm (half-thickness L/2 = 0.10 cm, releasing symmetrically from both faces) carries drug loading A_L = 40.0 mg/cm³ above its matrix solubility C_s = 2.0 mg/cm³, with diffusivity D = 1.5 × 10⁻⁶ cm²/s. Using the Higuchi moving-front relation M_t / M_∞ = Q(t) / [A_L (L/2)] with Q(t) = √[D (2 A_L − C_s) C_s t], calculate the time t_50 required to release 50% of the total drug load. Report your answer with units (h) to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-15-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.748338081671415,
+        "unit": "h",
+        "tolerance": 0.0051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find the mass released per face at 50% release, Q_50 = 0.50 × A_L × (L/2), solve Q_50² = D (2 A_L − C_s) C_s t in seconds, and divide by 3600 s/h.",
+        "solution": "Q_50 = 0.50 × 40.0 × 0.10 = 2.00 mg/cm². Then t_50 = 2.00² / [1.5 × 10⁻⁶ × (80.0 − 2.0) × 2.0] = 4.00 / (2.34 × 10⁻⁴) = 17,094 s = 4.75 h.",
+        "lesson_ids": [
+          "biomaterials-15"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-21:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "In the exact cylindrical Krogh–Erlang solution C(R) = C_0 − [q_v / (4 D)] [2 R² ln(R / r_c) − (R² − r_c²)], a synthetic capillary of radius r_c = 5.0 μm supplies oxygen at wall concentration C_0 = 0.220 mol/m³ into tissue with outer Krogh radius R = 80.0 μm, diffusivity D = 2.0 × 10⁻⁹ m²/s, and volumetric uptake q_v = 0.0250 mol/(m³·s). Calculate the oxygen concentration C(R) at the outer symmetry boundary. Report your answer with units (mol/m³) to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-21-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.12901832611040875,
+        "unit": "mol/m³",
+        "tolerance": 0.00051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert R and r_c to meters, evaluate the geometric factor 2 R² ln(R / r_c) − (R² − r_c²), multiply by q_v / (4 D), and subtract from C_0.",
+        "solution": "With R/r_c = 16.0, 2 R² ln(16) − (R² − r_c²) = 2.911 × 10⁻⁸ m². Multiplying by q_v / (4 D) = 3.125 × 10⁶ mol/m⁵ gives ΔC = 0.0910 mol/m³, so C(R) = 0.220 − 0.0910 = 0.129 mol/m³.",
+        "lesson_ids": [
+          "biomaterials-21"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-22:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic shear-thinning bioink (K = 40.0 Pa·s^0.45, n = 0.45) is extruded at volumetric flow rate Q = 6.00 mm³/s through a cylindrical nozzle of inner radius R = 0.200 mm and length L = 15.0 mm. From the axial momentum balance ΔP = 2 L τ_w / R combined with the Rabinowitsch–Mooney power-law wall shear stress τ_w = K [((3n + 1) / (4n)) (4 Q / (π R³))]^n, calculate the required driving pressure drop ΔP. Report your answer with units (MPa) to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-22-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.14833590412129016,
+        "unit": "MPa",
+        "tolerance": 0.00051,
+        "unit_required": true,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert Q to m³/s and R, L to meters; compute Rabinowitsch γ̇_w, then τ_w = K γ̇_w^n, then ΔP = 2 L τ_w / R in Pa and divide by 10⁶ for MPa.",
+        "solution": "γ̇_w,app = 954.9 s⁻¹, (3n + 1)/(4n) = 1.3056 gives γ̇_w = 1247 s⁻¹, τ_w = 40.0 × 1247^0.45 = 988.9 Pa, and ΔP = 2 × (15.0 / 0.200) × 988.9 Pa = 148,336 Pa = 0.148 MPa.",
+        "lesson_ids": [
+          "biomaterials-22"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomaterials-23:deep-deriv-calc",
+      "type": "numeric",
+      "prompt": "A synthetic hip-stem alloy has ultimate tensile strength σ_uts = 900 MPa and Basquin exponent b = −0.10. Under a fixed alternating stress amplitude σ_a, adding a tensile mean stress σ_m = 180 MPa raises the equivalent completely reversed stress via the modified Goodman relation σ_a,rev = σ_a / (1 − σ_m / σ_uts). Using Basquin scaling N_f ∝ (σ_a,rev)^(1/b), calculate the retained fatigue cycle-life fraction N_f,mean / N_f,R=-1 = (1 − σ_m / σ_uts)^(−1/b). Enter a bare number only to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "biomaterials-23-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.10737418240000006,
+        "unit": "",
+        "tolerance": 0.00051,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 1 − σ_m / σ_uts and raise it to the power −1 / b = 10.",
+        "solution": "1 − 180 / 900 = 0.800, and −1 / b = 10, so N_f,mean / N_f,R=-1 = 0.800¹⁰ = 0.107. A tensile mean stress of 20% UTS slashes cyclic fatigue life nearly tenfold.",
+        "lesson_ids": [
+          "biomaterials-23"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic quantitative derivation item authored with AI assistance for 0.7.0; no external text, figure, problem, or dataset imported."
+        ]
+      }
     }
   ]
 }

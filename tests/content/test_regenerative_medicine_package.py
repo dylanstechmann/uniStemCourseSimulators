@@ -1,4 +1,4 @@
-"""Regenerative Medicine 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Regenerative Medicine 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -121,33 +121,57 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         float(ra["k_neo_per_day"]),
     )
 
+    t_min_2 = math.log((0.150 * 120.0) / (0.050 * 75.0)) / (0.150 - 0.050)
+    phi_3 = 150.0 * math.sqrt(0.500 / 1800.0)
+    alpha_13 = (6.0 * 1800.0 * 0.180) / (0.036 * (500.0**2))
+    lo, hi = 0.0, 1.0
+    for _ in range(80):
+        mid = 0.5 * (lo + hi)
+        if 1.0 - 3.0 * (mid**2) + 2.0 * (mid**3) > alpha_13:
+            lo = mid
+        else:
+            hi = mid
+    xi_13 = 0.5 * (lo + hi)
+
     return {
         f"{CID}-1:fibrotic-gain": ((0.80 * 0.50 * 1.25) / (0.40 * 0.25), ""),
         f"{CID}-1:hyperplasia-recovery": (math.log(5.0) / 0.5365, ""),
+        f"{CID}-1:deep-deriv-calc": ((12.0 / 0.250) + (8.00 - 12.0 / 0.250) * math.exp(-0.250 * 4.00), ""),
         f"{CID}-2:gibson-ashby-modulus": (2500.0 * ((1.0 - 0.85) ** 2), ""),
         f"{CID}-2:dip-time-days": (math.log((0.100 * 90.0) / (0.050 * 45.0)) / (0.100 - 0.050), ""),
+        f"{CID}-2:deep-deriv-calc": (e_net_kpa(120.0, 0.150, t_min_2, 75.0, 0.050), ""),
         f"{CID}-3:planar-lmax": (l_max_um(1800.0, 0.22, 0.02, 0.016), ""),
         f"{CID}-3:thiele-effectiveness": (100.0 * math.sqrt(0.80 / 2000.0), ""),
+        f"{CID}-3:deep-deriv-calc": (math.tanh(phi_3) / phi_3, ""),
         f"{CID}-4:vegf-lambda": (lam_vegf_um(72.0, 0.0020), "μm"),
         f"{CID}-4:poiseuille-ratio": ((16.0 / 8.0) ** 4, ""),
+        f"{CID}-4:deep-deriv-calc": ((60.0**3 - 50.0**3) ** (1.0 / 3.0), ""),
         f"{CID}-5:m2-m1-ratio": ((0.30 + 0.40 * 0.20) / (0.10 + 0.60 * 0.20), ""),
         f"{CID}-5:capsule-flux-fraction": (0.050 / (0.050 + 90.0 / 600.0), ""),
+        f"{CID}-5:deep-deriv-calc": ((720.0 / 24.0) * (1.0 / 0.300 - 1.0), ""),
         f"{CID}-6:cylindrical-wall-shear": (tau_w_pa(0.90, 8.00, 0.250), "Pa"),
         f"{CID}-6:sls-storage-modulus": (15.0 + 25.0 * (4.0 / 5.0), ""),
+        f"{CID}-6:deep-deriv-calc": ((((1.00e-6) ** 3) / 0.0400) ** 0.25 * 1.0e6, ""),
         f"{CID}-7:diffusive-wash-scale": ((1500.0 / 50.0) ** 2, ""),
         f"{CID}-7:dna-clearance-time": (math.log(1.0 / 0.020) / 0.400, "h"),
+        f"{CID}-7:deep-deriv-calc": ((math.log(1.0 / 0.600) / 0.050) - (math.log(1.0 / 0.020) / 0.600), ""),
         f"{CID}-8:power-law-shear-rate": (((3.0 * 0.40 + 1.0) / (4.0 * 0.40)) * (4.0 * 5.00 / (math.pi * (0.250**3))), ""),
         f"{CID}-8:nozzle-pressure-drop": ((2.0 * 12.0 * 420.0 / 0.200) / 1000.0, ""),
+        f"{CID}-8:deep-deriv-calc": ((1050.0 * 9.81 * (0.00200**2)) / (4.0 * 0.000400), ""),
         f"{CID}-9:higuchi-release": (0.120 * math.sqrt(9.00), ""),
         f"{CID}-9:steady-receptor-occupancy": (occ(9.00 / (0.200 * 3.00), 10.0), ""),
+        f"{CID}-9:deep-deriv-calc": (1.0 / math.cosh(math.sqrt((0.0020 * (400.0**2)) / 80.0)), ""),
         f"{CID}-10:hepatic-well-stirred": ((15.0 * 20.0) / (15.0 + 20.0), ""),
         f"{CID}-10:renal-starling-gfr": (0.300 * ((50.0 - 10.0) - (25.0 - 0.0)), ""),
+        f"{CID}-10:deep-deriv-calc": ((20.0 * (1.0 - math.exp(-40.0 / 20.0))) - ((20.0 * 40.0) / (20.0 + 40.0)), ""),
         f"{CID}-11:cable-velocity-scaling": (45.0 / math.sqrt(9.00), ""),
         f"{CID}-11:axon-space-constant": (math.sqrt((0.000450 * 2000.0) / (2.0 * 100.0)) * 10000.0, ""),
+        f"{CID}-11:deep-deriv-calc": (20.0 * math.exp(-0.0350 / math.sqrt(4.00e5 / 1.60e8)), ""),
         f"{CID}-12:rc03-hypoxia-number": (rc03_gamma, ""),
         f"{CID}-12:rc02-net-modulus": (rc02_enet, ""),
         f"{CID}-13:organoid-rcrit": (math.sqrt(6.0 * 1600.0 * (0.20 - 0.02) / 0.012), ""),
         f"{CID}-13:viable-volume-fraction": (1.0 - (0.600**3), ""),
+        f"{CID}-13:deep-deriv-calc": (500.0 * (1.0 - xi_13), ""),
         f"{CID}-project-guide:rehearsal-lmax": (ra_lmax, ""),
         f"{CID}-project-guide:rehearsal-enet": (ra_enet, ""),
         f"{CID}-14:pinhole-permeability": (0.995 * 10.0 + 0.0050 * 8000.0, ""),
@@ -318,7 +342,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_regenerative_medicine_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -327,7 +351,7 @@ def test_regenerative_medicine_package_structure_provenance_and_exclusions():
 
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
     assert len(SOURCE_MAP["modules"]) == 16
 
     variant_count = sum(1 for q in BANK.values() if "randomization" in q)

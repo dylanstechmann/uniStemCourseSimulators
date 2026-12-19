@@ -1,48 +1,87 @@
 # Reaction–Diffusion Coupling, Péclet & Damköhler Numbers, and Morphogen Decay Lengths
 
-**Course:** Biophysics (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no clinical, diagnostic, or experimental protocol claims.
+**Course:** Biophysics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no clinical, diagnostic, or experimental protocol claims.
 
-## 1. Advection–Diffusion–Reaction Balance and Dimensionless Numbers
+## 1. Advection–Diffusion–Reaction Balance in Biological Transport
 
-Biological signaling gradients, oxygen delivery in tissues, and microfluidic assay channels simultaneously involve fluid advection (velocity $v$), molecular diffusion (diffusivity $D$), and first-order biochemical degradation or uptake (rate constant $k$). Along a characteristic domain length $L$, the 1D scalar concentration $c(x, t)$ obeys:
+Biological signaling gradients, microvascular nutrient transport, and microfluidic assays simultaneously involve convective fluid flow (velocity $v$), Brownian diffusion (diffusivity $D$), and first-order biochemical clearance or uptake (rate constant $k$). Along a characteristic domain length $L$, conservation of scalar concentration $C(x, t)$ obeys the 1D advection–diffusion–reaction PDE:
 
-$$\frac{\partial c}{\partial t} + v \frac{\partial c}{\partial x} = D \frac{\partial^2 c}{\partial x^2} - k c.$$
+$$\frac{\partial C}{\partial t} + v \frac{\partial C}{\partial x} = D \frac{\partial^2 C}{\partial x^2} - k C.$$
 
-Nondimensionalizing position by $\tilde{x} = x/L$ and time by the diffusive timescale $\tilde{t} = t D / L^2$ reveals two fundamental dimensionless numbers:
+Three fundamental timescales compete directly: advective transit $\tau_{\text{adv}} = L / v$, diffusive spread $\tau_{\text{diff}} = L^2 / D$, and chemical turnover $\tau_{\text{rxn}} = 1 / k$. Their pairwise ratios govern spatial patterns without needing to re-solve the PDE for every geometry.
 
-1. **Péclet number ($Pe$):** Ratio of advective transport rate to diffusive transport rate:
-   $$Pe = \frac{\tau_{\text{diff}}}{\tau_{\text{adv}}} = \frac{L^2/D}{L/v} = \frac{v L}{D}.$$
-   When $Pe \ll 1$, diffusion homogenizes solutes faster than flow sweeps them downstream; when $Pe \gg 1$, sharp concentration plumes and Taylor–Aris dispersion regimes dominate.
+## 2. First-Principles Derivation: Nondimensionalization & Exact Exponential Decay Roots
 
-2. **Damköhler numbers ($Da_I$, $Da_{II}$):** Ratio of reaction rate to transport rate:
-   $$Da_I = \frac{\tau_{\text{adv}}}{\tau_{\text{rxn}}} = \frac{k L}{v} \quad \text{(advective)}, \qquad Da_{II} = \frac{\tau_{\text{diff}}}{\tau_{\text{rxn}}} = \frac{k L^2}{D} \quad \text{(diffusive)}.$$
-   Notice the identity $Da_{II} = Pe \cdot Da_I$, and notice that the square root of the diffusive Damköhler number is the **Thiele modulus** $\phi = \sqrt{Da_{II}} = L \sqrt{k/D}$. When $Da_{II} \ll 1$, reaction is slow compared with diffusion, so concentration stays nearly uniform across the compartment (reaction-limited regime). When $Da_{II} \gg 1$, molecules decay before crossing $L$, creating steep boundary layers (diffusion-limited regime).
+### 2.1 Nondimensionalization to Péclet and Damköhler Numbers
+In steady state ($\partial C / \partial t = 0$), the governing ODE becomes:
 
-## 2. Steady-State Morphogen and Signaling Gradient Decay Length
+$$v \frac{dC}{dx} - D \frac{d^2 C}{dx^2} + k C = 0.$$
 
-In a stationary fluid ($v = 0$) with localized secretion flux $J_0$ at $x = 0$ and uniform linear degradation $k c$ across a semi-infinite tissue ($x \ge 0$), the steady-state reaction–diffusion equation simplifies to:
+Introduce dimensionless position $\tilde{x} \equiv x / L$ and normalized concentration $\tilde{C}(\tilde{x}) \equiv C(x) / C_0$, where $C_0 = C(0)$ is the boundary concentration scale. By the chain rule, $\frac{dC}{dx} = \frac{C_0}{L}\tilde{C}'$ and $\frac{d^2 C}{dx^2} = \frac{C_0}{L^2}\tilde{C}''$. Substituting into the steady ODE and dividing every term by the diffusive flux scale $D C_0 / L^2$ yields a strictly dimensionless boundary-value equation:
 
-$$D \frac{d^2 c}{dx^2} - k c = 0 \implies c(x) = c_0 \exp\!\left(-\frac{x}{\lambda}\right), \qquad \lambda = \sqrt{\frac{D}{k}}.$$
+$$-\tilde{C}'' + \text{Pe}\,\tilde{C}' + \text{Da}_{II}\,\tilde{C} = 0,$$
 
-Enforcing the boundary flux condition $-D \left.\frac{dc}{dx}\right|_{x=0} = J_0$ links source strength directly to amplitude:
+where the two controlling dimensionless groups emerge naturally:
 
-$$c_0 = \frac{J_0}{\sqrt{D k}} = \frac{J_0 \lambda}{D}.$$
+$$\text{Pe} \equiv \frac{\tau_{\text{diff}}}{\tau_{\text{adv}}} = \frac{v L}{D}, \qquad \text{Da}_{II} \equiv \frac{\tau_{\text{diff}}}{\tau_{\text{rxn}}} = \frac{k L^2}{D}.$$
 
-Observe two non-intuitive scaling laws of the French-flag morphogen gradient model:
-- Increasing diffusivity $D$ fourfold *doubles* the decay length $\lambda$, but at fixed source flux $J_0$ it *halves* the peak boundary concentration $c_0$!
-- Because $\lambda = L / \sqrt{Da_{II}}$, pattern precision across embryos of variable size $L$ requires either $D$ or $k$ (or active feedback sinks) to scale with $L^2$ if relative positional coordinates $x/L$ are preserved.
+The advective Damköhler number $\text{Da}_I \equiv \frac{\tau_{\text{adv}}}{\tau_{\text{rxn}}} = \frac{k L}{v}$ satisfies the exact identity $\text{Da}_{II} = \text{Pe}\cdot\text{Da}_I$, while the **Thiele modulus** $\phi \equiv \sqrt{\text{Da}_{II}} = L\sqrt{k/D}$ measures the ratio of domain length to the pure reaction–diffusion length $\lambda_0 = \sqrt{D/k}$.
 
-## 3. Worked Example: Synthetic Channel Transport & Morphogen Profile
+### 2.2 Characteristic Roots and Exact Downstream / Upstream Decay Lengths
+Because the dimensionless ODE has constant coefficients, substitute the exponential trial solution $\tilde{C}(\tilde{x}) = e^{r \tilde{x}}$ to obtain the characteristic quadratic equation:
 
-Consider a synthetic signaling molecule `SynthMorph-9` with diffusivity $D = 20.0\ \mu\text{m}^2/\text{s}$ and first-order clearance rate $k = 0.080\text{ s}^{-1}$ across a domain of length $L = 120.0\ \mu\text{m}$ with interstitial flow velocity $v = 0.50\ \mu\text{m/s}$.
+$$r^2 - \text{Pe}\,r - \text{Da}_{II} = 0.$$
 
-1. **Péclet number:** $Pe = \frac{0.50 \times 120.0}{20.0} = 3.00$ (moderate advection competing with diffusion).
+Applying the quadratic formula produces two real roots of strictly opposite sign whenever $\text{Da}_{II} > 0$:
+
+$$r_{\pm} = \frac{\text{Pe} \pm \sqrt{\text{Pe}^2 + 4\,\text{Da}_{II}}}{2}, \qquad r_+ > 0, \qquad r_- < 0.$$
+
+The general solution is $\tilde{C}(\tilde{x}) = A e^{r_+ \tilde{x}} + B e^{r_- \tilde{x}}$. Now apply physical boundary conditions on a semi-infinite downstream tissue ($x \ge 0$, flow $v \ge 0$ directed toward $+x$) with fixed concentration $\tilde{C}(0) = 1$ and bounded far-field decay $\lim_{\tilde{x} \to \infty} \tilde{C}(\tilde{x}) = 0$. Boundedness forces $A = 0$ and $B = 1$, leaving a single exact exponential decay profile:
+
+$$C(x) = C_0 \exp\!\left(-\frac{x}{\lambda_{\text{down}}}\right), \qquad \frac{L}{\lambda_{\text{down}}} = -r_- = \frac{\sqrt{\text{Pe}^2 + 4\,\text{Da}_{II}} - \text{Pe}}{2} = \frac{2\,\text{Da}_{II}}{\sqrt{\text{Pe}^2 + 4\,\text{Da}_{II}} + \text{Pe}}.$$
+
+Inspecting the asymptotic limits exposes how flow stretches downstream morphogen reach while compressing upstream spread:
+1. **Diffusion-dominated limit ($\text{Pe} \ll 2\sqrt{\text{Da}_{II}}$, or $v \ll 2\sqrt{D k}$):** $-r_- \to \sqrt{\text{Da}_{II}}$, recovering the stationary **reaction–diffusion decay length**:
+   $$\lambda_0 = \sqrt{\frac{D}{k}}, \qquad C(x) = C_0 e^{-x/\lambda_0}.$$
+   Imposing a fixed secretion flux $-D C'(0) = J_0$ links peak amplitude directly to $J_0$ via $C_0 = \frac{J_0}{\sqrt{D k}} = \frac{J_0 \lambda_0}{D}$: quadrupling $D$ doubles $\lambda_0$ yet *halves* boundary peak $C_0$ at fixed flux!
+2. **Advection-dominated downstream limit ($\text{Pe} \gg 2\sqrt{\text{Da}_{II}}$, or $v \gg 2\sqrt{D k}$):** Expanding $\sqrt{\text{Pe}^2 + 4\,\text{Da}_{II}} \approx \text{Pe} + \frac{2\,\text{Da}_{II}}{\text{Pe}}$ gives $-r_- \to \frac{\text{Da}_{II}}{\text{Pe}} = \text{Da}_I = \frac{k L}{v}$, yielding the pure advective reach $\lambda_{\text{down}} \to \frac{v}{k}$ (distance swept by flow during mean chemical lifetime $1/k$).
+3. **Upstream counter-flow profile ($x \le 0$, $C(-\infty) = 0$):** Boundedness retains only the positive root $r_+$, giving an upstream decay length $\frac{L}{\lambda_{\text{up}}} = r_+ = \frac{\text{Pe} + \sqrt{\text{Pe}^2 + 4\,\text{Da}_{II}}}{2}$. At high flow ($\text{Pe} \gg 2\sqrt{\text{Da}_{II}}$), $\lambda_{\text{up}} \to D / v$ shrinks inversely with velocity as flow sweeps solutes away from the upstream half-space.
+
+On a finite slab $x \in [0, L]$ with fixed concentration $C(0) = C_0$, an impermeable distal boundary $C'(L) = 0$ (no-flux wall), and $v = 0$, retaining both symmetric roots $e^{\pm \phi \tilde{x}}$ enforces $A e^{\phi} - B e^{-\phi} = 0$, yielding the exact hyperbolic cosine concentration profile:
+
+$$C(x) = C_0 \frac{\cosh\!\left[\phi\left(1 - x/L\right)\right]}{\cosh\phi}, \qquad \eta_{\text{eff}} \equiv \frac{\frac{1}{L}\int_0^L k C(x)\,dx}{k C_0} = \frac{\tanh\phi}{\phi}.$$
+
+Here $\eta_{\text{eff}}$ is the **Thiele effectiveness factor**: when $\phi \ll 1$ ($\text{Da}_{II} \ll 1$), $\eta_{\text{eff}} \to 1$ because diffusion rapidly replenishes the entire slab, whereas when $\phi \gg 1$, $\eta_{\text{eff}} \approx 1/\phi$ because biochemical consumption depletes the interior and confines active uptake to a thin boundary layer of thickness $\lambda_0 = L / \phi$. Notice also the scaling challenge in embryonic patterning: maintaining fixed relative positional thresholds $x/L$ across organisms of different sizes $L$ requires keeping $\phi = L/\lambda_0$ constant, meaning $D/k$ must scale as $L^2$ unless feedback mechanisms reshape clearance.
+
+## 3. Quantitative Scaling & Regime Comparison
+
+| Transport–Reaction Regime | Dimensionless Criteria | Spatial Profile / Characteristic Length | Biological / Microfluidic Example |
+| --- | --- | --- | --- |
+| Well-mixed reaction-limited | $\text{Pe} \ll 1,\; \text{Da}_{II} \ll 1$ ($\phi \ll 1$) | Nearly uniform $C(x) \approx C_0$ ($\eta_{\text{eff}} \approx 1$) | Small cytoplasmic metabolite pools ($L \sim 1\ \mu\text{m}$) |
+| Pure morphogen gradient | $\text{Pe} \ll 2\phi,\; \text{Da}_{II} \gg 1$ | $C_0 e^{-x/\lambda_0}$, $\lambda_0 = \sqrt{D/k}$, $C_0 = J_0/\sqrt{Dk}$ | Embryonic Bicoid / Dpp tissue patterning |
+| Advection-stretched plume | $\text{Pe} \gg 2\phi$ (downstream $x > 0$) | $C_0 e^{-k x / v}$, $\lambda_{\text{down}} \approx v / k$ | Interstitial lymph flow, vascular washout |
+| Upstream flow-arrested layer | $\text{Pe} \gg 2\phi$ (upstream $x < 0$) | $C_0 e^{v x / D}$, $\lambda_{\text{up}} \approx D / v$ | Upstream boundary layer in microfluidic channels |
+| Finite-slab diffusion boundary | $v = 0,\; \phi = L\sqrt{k/D} \gg 1$ | Depleted interior; effectiveness $\eta_{\text{eff}} \approx 1/\phi$ | Oxygen penetration into dense spheroids |
+| Scale-invariant patterning | $\lambda_0 / L = \phi^{-1} = \text{const}$ | Requires $D/k \propto L^2$ across embryos | Feedback-regulated morphogen scaling |
+
+## 4. Worked Example: Synthetic Channel Transport & Exact Advection–Diffusion Root
+
+Consider a synthetic signaling molecule `SynthMorph-9` with $D = 20.0\ \mu\text{m}^2/\text{s}$ and first-order clearance $k = 0.080\text{ s}^{-1}$ across domain length $L = 120.0\ \mu\text{m}$ with interstitial flow velocity $v = 0.50\ \mu\text{m/s}$.
+
+1. **Péclet number:** $\text{Pe} = \frac{0.50 \times 120.0}{20.0} = 3.00$ (advection comparable to diffusion).
 2. **Diffusive Damköhler number and Thiele modulus:**
-   $$Da_{II} = \frac{0.080 \times 120.0^2}{20.0} = \frac{1152}{20.0} = 57.6, \qquad \phi = \sqrt{57.6} = 7.589.$$
-3. **Pure reaction–diffusion decay length ($v \to 0$ limit):**
-   $$\lambda = \sqrt{\frac{20.0}{0.080}} = \sqrt{250.0} = 15.81\ \mu\text{m}.$$
-   If a source maintains $c_0 = 80.0\text{ nM}$ at $x = 0$, the concentration at $x = 31.62\ \mu\text{m} = 2\lambda$ falls to $80.0\, e^{-2} = 10.83\text{ nM}$, and the required steady source flux is $J_0 = \sqrt{D k}\,c_0$.
+   $$\text{Da}_{II} = \frac{0.080 \times 120.0^2}{20.0} = 57.6, \qquad \phi = \sqrt{57.6} = 7.589, \qquad \text{Da}_I = \frac{\text{Da}_{II}}{\text{Pe}} = 19.2.$$
+3. **Pure reaction–diffusion limit ($v \to 0$):** $\lambda_0 = \sqrt{20.0 / 0.080} = 15.81\ \mu\text{m}$. At $c_0 = 80.0\text{ nM}$, $c(2\lambda_0) = 80.0\,e^{-2} = 10.83\text{ nM}$, requiring source flux $J_0 = \sqrt{Dk}\,c_0$.
+4. **Exact downstream advection–diffusion–reaction root ($v = 0.50\ \mu\text{m/s}$):**
+   $$r_- = \frac{3.00 - \sqrt{3.00^2 + 4(57.6)}}{2} = \frac{3.00 - \sqrt{239.4}}{2} = -6.236 \implies \lambda_{\text{down}} = \frac{120.0}{6.236} = 19.24\ \mu\text{m}.$$
+   Even modest flow ($\text{Pe} = 3.00$) extends the downstream signaling reach by $21.7\%$ while compressing the upstream reach to $\lambda_{\text{up}} = 120.0 / 9.236 = 12.99\ \mu\text{m}$.
 
-## 4. Model Assumptions and Boundaries
+## 5. Model Breakdown, Experimental Confounders, and Boundaries
 
-The exponential profile $c_0 e^{-x/\lambda}$ assumes 1D planar geometry, constant $D$ and $k$, zero advection, infinite sink at $x \to \infty$, and strictly linear unsaturated clearance (no Michaelis–Menten receptor saturation, which produces power-law rather than exponential tails). All parameters are synthetic teaching models with no tissue-engineering protocol or medical claims.
+### Model Breakdown & Experimental Confounders
+- **Nonlinear Michaelis–Menten or receptor-mediated clearance:** When uptake saturates ($k_{\text{eff}}(C) = V_{\max}/(K_m + C)$) or self-enhanced degradation scales as $k \propto C^n$, profiles transition from exponential to algebraic power-law decay ($C(x) \propto (x + x_0)^{-2}$), yielding robustness to source-flux fluctuations impossible in linear models.
+- **Transient pre-steady-state readout:** Early embryonic patterning often reads concentration before $t \gg k^{-1}$, where the moving diffusive front produces sharper time-dependent thresholds than the steady-state exponential.
+- **Transient receptor binding and hindered tortuous diffusion:** Reversible extracellular-matrix immobilization slows effective macroscopic diffusivity $D_{\text{eff}} = D_{\text{free}} / (1 + K_{\text{bind}})$ and splits fluorescence recovery (FRAP) timescales from microscopic FCS diffusivity.
+- **Taylor–Aris shear dispersion in 2D/3D channels:** Parabolic Poiseuille flow profiles couple radial diffusion with axial shear, augmenting effective axial dispersion to $D_{\text{eff}} = D\left(1 + \frac{\text{Pe}_{\text{channel}}^2}{48}\right)$ in cylindrical tubes and invalidating uniform plug-flow $v$.
+
+All parameters are synthetic teaching models with no tissue-engineering protocol or medical claims.

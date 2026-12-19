@@ -1122,6 +1122,21 @@ BIOMATERIALS_NUMERIC = {
     "biomaterials-23:goodman-safety-factor": 1.0 / (120.0 / 300.0 + 200.0 / 800.0),
     "biomaterials-23:archard-wear-volume": (1.5e-6 * 1800.0 * 3.0e4 / 1.2e9) * 1e9,
     "biomaterials-23:faraday-ion-release": (52.0 * 2.5e-6 / (3 * 96485.0)) * 86400.0 * 1e6,
+    # 2026-12-19 Wave 6B quantitative derivation deepening (0.7.0)
+    "biomaterials-1:deep-deriv-calc": math.degrees(math.acos(1.80 * math.cos(math.radians(72.0)))),
+    "biomaterials-2:deep-deriv-calc": (
+        lambda t: 100.0 * math.exp(-0.060 * t) + 120.0 * (1.0 - math.exp(-0.020 * t))
+    )((1.0 / (0.060 - 0.020)) * math.log((0.060 * 100.0) / (0.020 * 120.0))),
+    "biomaterials-5:deep-deriv-calc": 3.5e-6 * ((2.4e-3) ** 2) / 1.6e-11,
+    "biomaterials-6:deep-deriv-calc": ((1.0 - math.sqrt(75.0 / 1200.0)) ** 3) * (150.0 ** 2) / (180.0 * (75.0 / 1200.0)),
+    "biomaterials-7:deep-deriv-calc": (12.0 * 2.50) / (1.0 + 0.20 * 40.0 + 12.0 * 2.50),
+    "biomaterials-8:deep-deriv-calc": 120.0 / (22000.0 / ((1.0 - 2.0 / 4.0) * 8.314 * 310.0)),
+    "biomaterials-9:deep-deriv-calc": math.log(80.0 / 5.00) / 0.0450,
+    "biomaterials-10:deep-deriv-calc": 16.0 * (2.60 ** 2 + 2.00 ** 2) / (2.60 ** 2 - 2.00 ** 2),
+    "biomaterials-15:deep-deriv-calc": ((0.50 * 40.0 * 0.10) ** 2) / (1.5e-6 * (2.0 * 40.0 - 2.0) * 2.0) / 3600.0,
+    "biomaterials-21:deep-deriv-calc": 0.220 - (0.0250 / (4.0 * 2.0e-9)) * (2.0 * (80.0e-6) ** 2 * math.log(80.0 / 5.0) - ((80.0e-6) ** 2 - (5.0e-6) ** 2)),
+    "biomaterials-22:deep-deriv-calc": (2.0 * 15.0e-3 / 0.200e-3) * (40.0 * (((3 * 0.45 + 1) / (4 * 0.45)) * (4 * 6.0e-9 / (math.pi * (0.200e-3) ** 3))) ** 0.45) / 1e6,
+    "biomaterials-23:deep-deriv-calc": (1.0 - 180.0 / 900.0) ** 10,
 }
 
 
