@@ -896,7 +896,7 @@
             "embedded-systems-8-objective-2",
             "embedded-systems-8-objective-3"
           ],
-          "worked_example": "A 12-bit SAR ADC (SNR_ideal = 74.01 dB) sampling a 25.0 kHz tone with t_j = 5.00 ns hits an aperture-jitter ceiling of SNR_jitter = -20*log10(2*pi*25e3*5×10⁻⁹) = 62.10 dB (ENOB = 10.02 bits), while R_src = 4.5 kOhm, R_sw = 500 ohm, and C_sh = 12 pF require t_acq,min = 60.0 ns * 13*ln(2) = 540.7 ns.",
+          "worked_example": "A 12-bit SAR ADC (SNR_ideal = 74.01 dB) sampling a 25.0 kHz tone with t_j = 5.00 ns hits an aperture-jitter ceiling of SNR_jitter = -20×log10(2×pi×25e3×5×10⁻⁹) = 62.10 dB (ENOB = 10.02 bits), while R_src = 4.5 kOhm, R_sw = 500 ohm, and C_sh = 12 pF require t_acq,min = 60.0 ns × 13×ln(2) = 540.7 ns.",
           "question_ids": [
             "embedded-systems-8:adc-jitter-snr",
             "embedded-systems-8:adc-acq-settling",
@@ -931,7 +931,7 @@
             "embedded-systems-9-objective-2",
             "embedded-systems-9-objective-3"
           ],
-          "worked_example": "Signed 16-bit Q3.12 spans [-8.0, 7.999756] with step 2^-12 = 2.4414×10⁻⁴ (+2.625 encodes as 10,752). A 32-tap MAC requires 5 extra guard bits (36 total bits, exceeding int32_t), and running at f_s = 10.0 kHz with T_d = 15.0 us at crossover f_c = 400 Hz costs 360 * 400 * 65 us = 9.36 deg of phase margin.",
+          "worked_example": "Signed 16-bit Q3.12 spans [-8.0, 7.999756] with step 2^-12 = 2.4414×10⁻⁴ (+2.625 encodes as 10,752). A 32-tap MAC requires 5 extra guard bits (36 total bits, exceeding int32_t), and running at f_s = 10.0 kHz with T_d = 15.0 us at crossover f_c = 400 Hz costs 360 × 400 × 65 us = 9.36 deg of phase margin.",
           "question_ids": [
             "embedded-systems-9:q-phase-margin",
             "embedded-systems-9:q411-encode",
@@ -1071,7 +1071,7 @@
             "embedded-systems-13-objective-2",
             "embedded-systems-13-objective-3"
           ],
-          "worked_example": "Reconciling record ES01 in embedded-firmware-traces.csv confirms f_pwm = 48 MHz / (48 * 1000) = 1000.0 Hz, additive latency 1.20 + 4.50 + 8.00 = 13.70 us, I2C rise time 0.8473 * 2200 * 120 pF = 0.22369 us, and ADC jitter SNR = 70.057 dB, while ES04 reveals a +8.70 us unmodeled stall and ES05 preserves a blank ADC channel.",
+          "worked_example": "Reconciling record ES01 in embedded-firmware-traces.csv confirms f_pwm = 48 MHz / (48 × 1000) = 1000.0 Hz, additive latency 1.20 + 4.50 + 8.00 = 13.70 us, I2C rise time 0.8473 × 2200 × 120 pF = 0.22369 us, and ADC jitter SNR = 70.057 dB, while ES04 reveals a +8.70 us unmodeled stall and ES05 preserves a blank ADC channel.",
           "question_ids": [
             "embedded-systems-13:es02-i2c-tr",
             "embedded-systems-13:es06-jitter-snr",
@@ -1106,7 +1106,7 @@
             "embedded-systems-14-objective-2",
             "embedded-systems-14-objective-3"
           ],
-          "worked_example": "A 3.30 V node on a 2400 mAh cell derated to 85% (2040 mAh) waking every 10.0 s for 25 ms at 18.0 mA plus 0.050 mA*s wake burst and 4.0 uA sleep draws I_avg = 0.05399 mA (37,786 h runtime), with sleep break-even time t_be = 165 uJ / (6.60 mW - 13.2 uW) = 25.05 ms.",
+          "worked_example": "A 3.30 V node on a 2400 mAh cell derated to 85% (2040 mAh) waking every 10.0 s for 25 ms at 18.0 mA plus 0.050 mA·s wake burst and 4.0 uA sleep draws I_avg = 0.05399 mA (37,786 h runtime), with sleep break-even time t_be = 165 uJ / (6.60 mW - 13.2 uW) = 25.05 ms.",
           "question_ids": [
             "embedded-systems-14:duty-cycle-iavg",
             "embedded-systems-14:sleep-breakeven",

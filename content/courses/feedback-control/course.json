@@ -648,7 +648,7 @@
           "id": "feedback-control-1",
           "title": "Physical Plant Modeling, Block Diagrams, and Mason's Gain Formula",
           "reading": "modules/01-physical-modeling-block-diagrams-masons-gain.md",
-          "worked_example": "A synthetic armature DC motor (J = 0.020 kg*m^2, b = 0.040 N*m*s/rad, R_a = 2.0 ohm, K_t = K_e = 0.40) exhibits effective damping b_eff = 0.120 N*m*s/rad, DC velocity gain K_m = 1.667 rad/(s*V), and mechanical time constant tau_m = 0.1667 s; in a two-loop signal-flow graph with nontouching loops L_1 = -0.50 and L_2 = -0.20, Mason's determinant equals Delta = 1.80.",
+          "worked_example": "A synthetic armature DC motor (J = 0.020 kg·m^2, b = 0.040 N·m×s/rad, R_a = 2.0 ohm, K_t = K_e = 0.40) exhibits effective damping b_eff = 0.120 N·m×s/rad, DC velocity gain K_m = 1.667 rad/(s×V), and mechanical time constant tau_m = 0.1667 s; in a two-loop signal-flow graph with nontouching loops L_1 = -0.50 and L_2 = -0.20, Mason's determinant equals Delta = 1.80.",
           "objectives": [
             "feedback-control-1-objective-1",
             "feedback-control-1-objective-2",
@@ -683,7 +683,7 @@
           "id": "feedback-control-2",
           "title": "First- and Second-Order Transient Response, Dominant Poles, and Extra Zeros",
           "reading": "modules/02-first-second-order-transient-response-dominant-poles.md",
-          "worked_example": "A synthetic underdamped loop with w_n = 10.0 rad/s and zeta = 0.600 places dominant poles at -6.00 +/- j8.00 rad/s, producing peak time t_p = pi/8.00 = 0.3927 s, percent overshoot 9.48%, and 2% settling time t_s = 4/6.00 = 0.6667 s; an additional fast LHP pole at -40 rad/s (> 5*sigma) leaves dominant behavior nearly unchanged.",
+          "worked_example": "A synthetic underdamped loop with w_n = 10.0 rad/s and zeta = 0.600 places dominant poles at -6.00 +/- j8.00 rad/s, producing peak time t_p = pi/8.00 = 0.3927 s, percent overshoot 9.48%, and 2% settling time t_s = 4/6.00 = 0.6667 s; an additional fast LHP pole at -40 rad/s (> 5×sigma) leaves dominant behavior nearly unchanged.",
           "objectives": [
             "feedback-control-2-objective-1",
             "feedback-control-2-objective-2",
@@ -718,7 +718,7 @@
           "id": "feedback-control-3",
           "title": "Feedback Architecture, System Type, Steady-State Error Constants, and Disturbance Rejection",
           "reading": "modules/03-steady-state-error-system-type-disturbance-rejection.md",
-          "worked_example": "A synthetic plant G_p(s) = 6.0 / [s*(s + 3.0)] under unity-feedback PI control G_c(s) = 2.0 + 4.0/s yields a Type 2 open-loop with K_a = 8.00 s^-2 (parabolic error 0.125) and zero steady-state offset to an upstream step load disturbance, whereas pure proportional gain leaves offset 1/G_c(0).",
+          "worked_example": "A synthetic plant G_p(s) = 6.0 / [s×(s + 3.0)] under unity-feedback PI control G_c(s) = 2.0 + 4.0/s yields a Type 2 open-loop with K_a = 8.00 s^-2 (parabolic error 0.125) and zero steady-state offset to an upstream step load disturbance, whereas pure proportional gain leaves offset 1/G_c(0).",
           "objectives": [
             "feedback-control-3-objective-1",
             "feedback-control-3-objective-2",
@@ -754,7 +754,7 @@
           "id": "feedback-control-4",
           "title": "BIBO vs. Internal Stability and the Routh-Hurwitz Criterion",
           "reading": "modules/04-routh-hurwitz-stability-internal-stability.md",
-          "worked_example": "For characteristic polynomial P(s) = s^3 + 6*s^2 + 11*s + (6 + K) = 0, the Routh array yields row s^1 pivot (60 - K)/6, establishing strict open-LHP stability for -6 < K < 60; at K = 60, the all-zero s^1 row yields auxiliary polynomial 6*s^2 + 66 = 0 and sustained oscillation frequency w = sqrt(11) = 3.317 rad/s.",
+          "worked_example": "For characteristic polynomial P(s) = s^3 + 6×s^2 + 11×s + (6 + K) = 0, the Routh array yields row s^1 pivot (60 - K)/6, establishing strict open-LHP stability for -6 < K < 60; at K = 60, the all-zero s^1 row yields auxiliary polynomial 6×s^2 + 66 = 0 and sustained oscillation frequency w = sqrt(11) = 3.317 rad/s.",
           "objectives": [
             "feedback-control-4-objective-1",
             "feedback-control-4-objective-2",
@@ -790,7 +790,7 @@
           "id": "feedback-control-5",
           "title": "Root Locus Construction Rules, Asymptotes, Breakaway Points, and Gain Tuning",
           "reading": "modules/05-root-locus-construction-parametric-tuning.md",
-          "worked_example": "For G(s)H(s) = K / [s*(s + 2)*(s + 6)], the real-axis locus spans (-2, 0) and (-inf, -6), asymptotes radiate at 60, 180, and 300 deg from centroid sigma_a = -2.667, breakaway occurs at s_b = -0.903 (K_b = 5.049), and Routh crossings occur at +/- j*3.464 rad/s (K_crit = 96.0).",
+          "worked_example": "For G(s)H(s) = K / [s×(s + 2)×(s + 6)], the real-axis locus spans (-2, 0) and (-inf, -6), asymptotes radiate at 60, 180, and 300 deg from centroid sigma_a = -2.667, breakaway occurs at s_b = -0.903 (K_b = 5.049), and Routh crossings occur at +/- j×3.464 rad/s (K_crit = 96.0).",
           "objectives": [
             "feedback-control-5-objective-1",
             "feedback-control-5-objective-2",
@@ -898,7 +898,7 @@
           "id": "feedback-control-8",
           "title": "Frequency Response, Asymptotic Bode Plots, Gain Margin, and Phase Margin",
           "reading": "modules/08-bode-analysis-gain-phase-margins.md",
-          "worked_example": "For synthetic L(s) = 40 / [s*(s + 2)*(s + 5)], phase crossover occurs at w_pc = sqrt(10) = 3.162 rad/s where |L(j*w_pc)| = 40/70 = 0.5714 (GM = 1.750 or 4.86 dB), and gain crossover sits at w_gc = 2.257 rad/s with PM = 17.25 deg, indicating light damping (zeta ~ 0.17) before lead compensation.",
+          "worked_example": "For synthetic L(s) = 40 / [s×(s + 2)×(s + 5)], phase crossover occurs at w_pc = sqrt(10) = 3.162 rad/s where |L(j×w_pc)| = 40/70 = 0.5714 (GM = 1.750 or 4.86 dB), and gain crossover sits at w_gc = 2.257 rad/s with PM = 17.25 deg, indicating light damping (zeta ~ 0.17) before lead compensation.",
           "objectives": [
             "feedback-control-8-objective-1",
             "feedback-control-8-objective-2",
@@ -934,7 +934,7 @@
           "id": "feedback-control-9",
           "title": "Cauchy Argument Principle and the Nyquist Stability Criterion",
           "reading": "modules/09-nyquist-stability-criterion-encirclements.md",
-          "worked_example": "For open-loop unstable plant G_p(s) = 2.0/(s - 1.0) (P = 1) with proportional gain K > 0, L(jw) traces a counter-clockwise circle through 0 and -2*K; enclosing -1+j0 once counter-clockwise (N = -1) yields Z = N + P = 0 closed-loop RHP poles iff K > 0.50.",
+          "worked_example": "For open-loop unstable plant G_p(s) = 2.0/(s - 1.0) (P = 1) with proportional gain K > 0, L(jw) traces a counter-clockwise circle through 0 and -2×K; enclosing -1+j0 once counter-clockwise (N = -1) yields Z = N + P = 0 closed-loop RHP poles iff K > 0.50.",
           "objectives": [
             "feedback-control-9-objective-1",
             "feedback-control-9-objective-2",
@@ -1219,7 +1219,7 @@
           "id": "feedback-control-16",
           "title": "Case Analysis: Model Discrimination and Parameter Identifiability in Feedback Loops",
           "reading": "modules/15-model-identifiability-case-analysis.md",
-          "worked_example": "Two competing open-loop models around 5.0/s\u2014pure delay tau_d = 0.140 s (M1) vs. filter pole p_f = 5.935 rad/s with scaled gain (M2)\u2014match PM = 49.89 deg identically at w_gc = 5.00 rad/s, yet diverge by 51.9 deg of phase at w = 15.0 rad/s (-210.3 deg vs. -158.4 deg).",
+          "worked_example": "Two competing open-loop models around 5.0/s—pure delay tau_d = 0.140 s (M1) vs. filter pole p_f = 5.935 rad/s with scaled gain (M2)—match PM = 49.89 deg identically at w_gc = 5.00 rad/s, yet diverge by 51.9 deg of phase at w = 15.0 rad/s (-210.3 deg vs. -158.4 deg).",
           "objectives": [
             "feedback-control-16-objective-1",
             "feedback-control-16-objective-2",

@@ -660,7 +660,7 @@
             "computer-architecture-embedded-systems-2-objective-2",
             "computer-architecture-embedded-systems-2-objective-3"
           ],
-          "worked_example": "For synthetic 5-stage pipeline SynthPipe-2X with stage delays (1.50, 1.00, 1.40, 1.80, 0.90) ns and register overhead 0.20 ns, T_pipe,min = 1.80 + 0.20 = 2.00 ns (500.0 MHz). With CPI_base = 1.00, 6.0% load-use stalls (1 cycle), and 20% branches at 90% prediction accuracy (2-cycle EX flush), CPI_eff = 1.00 + 0.06 + 0.20*0.10*2 = 1.100.",
+          "worked_example": "For synthetic 5-stage pipeline SynthPipe-2X with stage delays (1.50, 1.00, 1.40, 1.80, 0.90) ns and register overhead 0.20 ns, T_pipe,min = 1.80 + 0.20 = 2.00 ns (500.0 MHz). With CPI_base = 1.00, 6.0% load-use stalls (1 cycle), and 20% branches at 90% prediction accuracy (2-cycle EX flush), CPI_eff = 1.00 + 0.06 + 0.20×0.10×2 = 1.100.",
           "question_ids": [
             "comp-arch-2:pipeline-fmax",
             "comp-arch-2:effective-cpi",
@@ -695,7 +695,7 @@
             "computer-architecture-embedded-systems-3-objective-2",
             "computer-architecture-embedded-systems-3-objective-3"
           ],
-          "worked_example": "For synthetic SIMD engine VecCore-3X clocked at 500 MHz with 4 FMA lanes (2 FLOP/lane/cycle), P_peak = 0.500 * 4 * 2 = 4.00 GFLOP/s. With memory bandwidth 4.00 GB/s, the ridge point is I* = 4.00 / 4.00 = 1.00 FLOP/byte. A streaming dot product at I = 0.25 FLOP/byte attains min(4.00, 0.25*4.00) = 1.00 GFLOP/s (memory bound).",
+          "worked_example": "For synthetic SIMD engine VecCore-3X clocked at 500 MHz with 4 FMA lanes (2 FLOP/lane/cycle), P_peak = 0.500 × 4 × 2 = 4.00 GFLOP/s. With memory bandwidth 4.00 GB/s, the ridge point is I* = 4.00 / 4.00 = 1.00 FLOP/byte. A streaming dot product at I = 0.25 FLOP/byte attains min(4.00, 0.25×4.00) = 1.00 GFLOP/s (memory bound).",
           "question_ids": [
             "comp-arch-3:roofline-ridge-point",
             "comp-arch-3:attainable-gflops",
@@ -730,7 +730,7 @@
             "computer-architecture-embedded-systems-4-objective-2",
             "computer-architecture-embedded-systems-4-objective-3"
           ],
-          "worked_example": "A 32-bit byte-addressed 16 KiB 2-way cache with 64 B blocks has b = 6 offset bits, S = 16384 / (64*2) = 128 sets (s = 7 index bits), and t = 32 - 7 - 6 = 19 tag bits. With 1.0 ns hit, 4.0% miss rate, and 50.0 ns miss penalty, AMAT = 1.0 + 0.04*50.0 = 3.00 ns.",
+          "worked_example": "A 32-bit byte-addressed 16 KiB 2-way cache with 64 B blocks has b = 6 offset bits, S = 16384 / (64×2) = 128 sets (s = 7 index bits), and t = 32 - 7 - 6 = 19 tag bits. With 1.0 ns hit, 4.0% miss rate, and 50.0 ns miss penalty, AMAT = 1.0 + 0.04×50.0 = 3.00 ns.",
           "question_ids": [
             "comp-arch-4:cache-tag-bits",
             "comp-arch-4:single-level-amat",
@@ -765,7 +765,7 @@
             "computer-architecture-embedded-systems-5-objective-2",
             "computer-architecture-embedded-systems-5-objective-3"
           ],
-          "worked_example": "For MemSys-5X with t_L1 = 1.0 ns, MR_L1 = 0.05, t_L2 = 8.0 ns, MR_L2,local = 0.20, and t_mem = 100.0 ns, global L2 miss rate is 0.05*0.20 = 0.010 and cache AMAT = 1.0 + 0.05*(8.0 + 20.0) = 2.40 ns. A 64-entry TLB with 4 KiB pages reaches 256 KiB, and 260 ns refresh every 7800 ns consumes 3.33% rank availability.",
+          "worked_example": "For MemSys-5X with t_L1 = 1.0 ns, MR_L1 = 0.05, t_L2 = 8.0 ns, MR_L2,local = 0.20, and t_mem = 100.0 ns, global L2 miss rate is 0.05×0.20 = 0.010 and cache AMAT = 1.0 + 0.05×(8.0 + 20.0) = 2.40 ns. A 64-entry TLB with 4 KiB pages reaches 256 KiB, and 260 ns refresh every 7800 ns consumes 3.33% rank availability.",
           "question_ids": [
             "comp-arch-5:two-level-amat",
             "comp-arch-5:tlb-reach-kib",
@@ -800,7 +800,7 @@
             "computer-architecture-embedded-systems-6-objective-2",
             "computer-architecture-embedded-systems-6-objective-3"
           ],
-          "worked_example": "A 400 kbit/s I2C transaction carrying 4 payload bytes (32 bits) needs 9*(4+1)+2 = 47 bit-times, yielding 68.1% goodput and 0.1175 ms duration. At 2000 packets/s, wire rate is 94.0 kbit/s (23.5% bus utilization). Moving 64 B DMA blocks instead of byte ISRs cuts CPU I/O cycles by 40x.",
+          "worked_example": "A 400 kbit/s I2C transaction carrying 4 payload bytes (32 bits) needs 9×(4+1)+2 = 47 bit-times, yielding 68.1% goodput and 0.1175 ms duration. At 2000 packets/s, wire rate is 94.0 kbit/s (23.5% bus utilization). Moving 64 B DMA blocks instead of byte ISRs cuts CPU I/O cycles by 40x.",
           "question_ids": [
             "comp-arch-6:i2c-effective-rate",
             "comp-arch-6:dma-cpu-saving",
@@ -940,7 +940,7 @@
             "computer-architecture-embedded-systems-10-objective-2",
             "computer-architecture-embedded-systems-10-objective-3"
           ],
-          "worked_example": "A 64-slot SPSC ring using 1-sentinel masked indexing with 16-byte slots provides 63*16 = 1008 B usable capacity. With producer rate 19200 B/s and consumer drain 12800 B/s (net fill 6400 B/s), the buffer absorbs bursts for 1008 / 6400 = 0.1575 s (157.5 ms).",
+          "worked_example": "A 64-slot SPSC ring using 1-sentinel masked indexing with 16-byte slots provides 63×16 = 1008 B usable capacity. With producer rate 19200 B/s and consumer drain 12800 B/s (net fill 6400 B/s), the buffer absorbs bursts for 1008 / 6400 = 0.1575 s (157.5 ms).",
           "question_ids": [
             "comp-arch-10:spsc-ring-capacity",
             "comp-arch-10:cas-retry-latency",
@@ -1010,7 +1010,7 @@
             "computer-architecture-embedded-systems-12-objective-2",
             "computer-architecture-embedded-systems-12-objective-3"
           ],
-          "worked_example": "At C_dyn = 0.250 nF, V_DD = 1.80 V, and f_clk = 80.0 MHz, P_dyn = (2.50 × 10⁻¹⁰) * (1.80^2) * (8.0 × 10⁷) = 64.8 mW; scaling via DVFS to 1.20 V and 20.0 MHz cuts P_dyn to 7.20 mW and lowers total 1.0 s cycle energy (with leakage) from 3.897 mJ to 2.488 mJ.",
+          "worked_example": "At C_dyn = 0.250 nF, V_DD = 1.80 V, and f_clk = 80.0 MHz, P_dyn = (2.50 × 10⁻¹⁰) × (1.80^2) × (8.0 × 10⁷) = 64.8 mW; scaling via DVFS to 1.20 V and 20.0 MHz cuts P_dyn to 7.20 mW and lowers total 1.0 s cycle energy (with leakage) from 3.897 mJ to 2.488 mJ.",
           "question_ids": [
             "comp-arch-12:cmos-dynamic-power",
             "comp-arch-12:duty-cycle-battery-hours",
@@ -1045,7 +1045,7 @@
             "computer-architecture-embedded-systems-14-objective-2",
             "computer-architecture-embedded-systems-14-objective-3"
           ],
-          "worked_example": "For TRACE01 (100 MHz -> 10.0 ns/cycle, L1=1 cycle, MR1=0.05, L2=8 cycles, MR2=0.20, mem=100 cycles), AMAT = 1 + 0.05*(8 + 20) = 2.40 cycles = 24.0 ns. Framed I/O uses 4000*100/1000 = 400 kbps (40.0% of 1000 kbps), leaving +0.80 ms deadline slack.",
+          "worked_example": "For TRACE01 (100 MHz -> 10.0 ns/cycle, L1=1 cycle, MR1=0.05, L2=8 cycles, MR2=0.20, mem=100 cycles), AMAT = 1 + 0.05×(8 + 20) = 2.40 cycles = 24.0 ns. Framed I/O uses 4000×100/1000 = 400 kbps (40.0% of 1000 kbps), leaving +0.80 ms deadline slack.",
           "question_ids": [
             "comp-arch-14:trace02-amat-ns",
             "comp-arch-14:trace06-bus-util-pct",
@@ -1115,7 +1115,7 @@
             "computer-architecture-embedded-systems-project-guide-objective-2",
             "computer-architecture-embedded-systems-project-guide-objective-3"
           ],
-          "worked_example": "For separate candidate FW_REF (CPI_base=1.12, bf=0.20, bmr=0.15, pen=3; L1=1.0, MR1=0.05, L2=8.0, MR2=0.20, mem=100; 4000 Hz * 125 b / 1000 kbps; RTA 1/5, 2/10, 6.0+1.5/20; 0.30*44 + 0.70*0.20 at 3.3 V), CPI_eff = 1.210, AMAT = 2.400 ns, U_bus = 50.0%, R_3 = 14.50 ms, and P_avg = 44.02 mW.",
+          "worked_example": "For separate candidate FW_REF (CPI_base=1.12, bf=0.20, bmr=0.15, pen=3; L1=1.0, MR1=0.05, L2=8.0, MR2=0.20, mem=100; 4000 Hz × 125 b / 1000 kbps; RTA 1/5, 2/10, 6.0+1.5/20; 0.30×44 + 0.70×0.20 at 3.3 V), CPI_eff = 1.210, AMAT = 2.400 ns, U_bus = 50.0%, R_3 = 14.50 ms, and P_avg = 44.02 mW.",
           "question_ids": [
             "comp-arch-project-guide:rehearsal-amat",
             "comp-arch-project-guide:rehearsal-rta",

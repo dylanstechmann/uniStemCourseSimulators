@@ -720,7 +720,7 @@
           "id": "robotics-mechatronics-3",
           "title": "Serial Manipulator Forward Kinematics: Standard DH & Product of Exponentials (PoE)",
           "reading": "modules/03-forward-kinematics-dh-poe.md",
-          "worked_example": "For a planar 2R manipulator with L_1 = 0.60 m and L_2 = 0.40 m at q_1 = 30 deg, q_2 = 60 deg, the tip coordinates are x = 0.60*cos(30 deg) + 0.40*cos(90 deg) = 0.5196 m and y = 0.60*sin(30 deg) + 0.40*sin(90 deg) = 0.7000 m, matching the PoE exponential product.",
+          "worked_example": "For a planar 2R manipulator with L_1 = 0.60 m and L_2 = 0.40 m at q_1 = 30 deg, q_2 = 60 deg, the tip coordinates are x = 0.60×cos(30 deg) + 0.40×cos(90 deg) = 0.5196 m and y = 0.60×sin(30 deg) + 0.40×sin(90 deg) = 0.7000 m, matching the PoE exponential product.",
           "objectives": [
             "robotics-mechatronics-3-objective-1",
             "robotics-mechatronics-3-objective-2",
@@ -756,7 +756,7 @@
           "id": "robotics-mechatronics-4",
           "title": "Differential Kinematics: Geometric Jacobians, Manipulability & Singularities",
           "reading": "modules/04-jacobians-manipulability-singularities.md",
-          "worked_example": "For a planar 2R arm with L_1 = 0.50 m, L_2 = 0.40 m at q_2 = pi/3 rad, |det J| = L_1*L_2*|sin(q_2)| = 0.1732 m^2; at q_2 = 0 or pi rad, |det J| vanishes, eliminating radial end-effector velocity capability.",
+          "worked_example": "For a planar 2R arm with L_1 = 0.50 m, L_2 = 0.40 m at q_2 = pi/3 rad, |det J| = L_1×L_2*|sin(q_2)| = 0.1732 m^2; at q_2 = 0 or pi rad, |det J| vanishes, eliminating radial end-effector velocity capability.",
           "objectives": [
             "robotics-mechatronics-4-objective-1",
             "robotics-mechatronics-4-objective-2",
@@ -828,7 +828,7 @@
           "id": "robotics-mechatronics-6",
           "title": "Euler-Lagrange Manipulator Dynamics: Inertia Matrix, Coriolis & Gravity Terms",
           "reading": "modules/06-euler-lagrange-dynamics.md",
-          "worked_example": "For a planar 2R arm (m_1 = 2.0 kg, L_1 = 0.50 m, l_c1 = 0.25 m, I_1 = 0.040 kg*m^2; m_2 = 1.5 kg, L_2 = 0.40 m, l_c2 = 0.20 m, I_2 = 0.020 kg*m^2) at q_2 = pi/2 rad, the diagonal base inertia element is M_11 = 0.6200 kg*m^2 while coupling M_12 = 0.0800 kg*m^2.",
+          "worked_example": "For a planar 2R arm (m_1 = 2.0 kg, L_1 = 0.50 m, l_c1 = 0.25 m, I_1 = 0.040 kg·m^2; m_2 = 1.5 kg, L_2 = 0.40 m, l_c2 = 0.20 m, I_2 = 0.020 kg·m^2) at q_2 = pi/2 rad, the diagonal base inertia element is M_11 = 0.6200 kg·m^2 while coupling M_12 = 0.0800 kg·m^2.",
           "objectives": [
             "robotics-mechatronics-6-objective-1",
             "robotics-mechatronics-6-objective-2",
@@ -864,7 +864,7 @@
           "id": "robotics-mechatronics-7",
           "title": "Electromechanical Actuation: DC/BLDC Motors, Reflected Inertia & Thermal Limits",
           "reading": "modules/07-actuation-reflected-inertia-motors.md",
-          "worked_example": "Matching a load inertia J_L = 0.180 kg*m^2 to a motor rotor J_m = 2.00×10⁻⁴ kg*m^2 yields optimal acceleration gear ratio N_opt = sqrt(0.180 / 2.00×10⁻⁴) = 30.0, giving reflected inertia J_L/N^2 = 2.00×10⁻⁴ kg*m^2 and total motor-shaft inertia J_eff = 4.00×10⁻⁴ kg*m^2.",
+          "worked_example": "Matching a load inertia J_L = 0.180 kg·m^2 to a motor rotor J_m = 2.00×10⁻⁴ kg·m^2 yields optimal acceleration gear ratio N_opt = sqrt(0.180 / 2.00×10⁻⁴) = 30.0, giving reflected inertia J_L/N^2 = 2.00×10⁻⁴ kg·m^2 and total motor-shaft inertia J_eff = 4.00×10⁻⁴ kg·m^2.",
           "objectives": [
             "robotics-mechatronics-7-objective-1",
             "robotics-mechatronics-7-objective-2",
@@ -899,7 +899,7 @@
           "id": "robotics-mechatronics-8",
           "title": "Mechatronic Sensors & Sampled-Data Loops: Encoders, IMUs, Aliasing & ZOH Lag",
           "reading": "modules/08-sensors-encoders-imu-sampled-data.md",
-          "worked_example": "A 2048-PPR optical encoder read in 4x quadrature gives 8192 counts/rev (angular step 7.6699×10⁻⁴ rad/count); sampling a control loop at f_s = 200 Hz (T_s = 5.0 ms) introduces ZOH phase lag phi_ZOH = omega_c * T_s / 2 = 0.125 rad (7.16 deg) at omega_c = 50 rad/s.",
+          "worked_example": "A 2048-PPR optical encoder read in 4x quadrature gives 8192 counts/rev (angular step 7.6699×10⁻⁴ rad/count); sampling a control loop at f_s = 200 Hz (T_s = 5.0 ms) introduces ZOH phase lag phi_ZOH = omega_c × T_s / 2 = 0.125 rad (7.16 deg) at omega_c = 50 rad/s.",
           "objectives": [
             "robotics-mechatronics-8-objective-1",
             "robotics-mechatronics-8-objective-2",
@@ -935,7 +935,7 @@
           "id": "robotics-mechatronics-9",
           "title": "Joint-Space & Task-Space Trajectory Generation: Cubic, Quintic & Trapezoidal Profiles",
           "reading": "modules/09-cubic-quintic-trajectories.md",
-          "worked_example": "A rest-to-rest cubic trajectory moving Delta_q = 1.20 rad over T = 0.80 s reaches midpoint velocity v_max = 1.5 * 1.20 / 0.80 = 2.25 rad/s and initial acceleration a_0 = 6 * 1.20 / 0.64 = 11.25 rad/s^2, whereas a quintic profile peaks at 1.875 * 1.20 / 0.80 = 2.8125 rad/s with zero endpoint jerk step.",
+          "worked_example": "A rest-to-rest cubic trajectory moving Delta_q = 1.20 rad over T = 0.80 s reaches midpoint velocity v_max = 1.5 × 1.20 / 0.80 = 2.25 rad/s and initial acceleration a_0 = 6 × 1.20 / 0.64 = 11.25 rad/s^2, whereas a quintic profile peaks at 1.875 × 1.20 / 0.80 = 2.8125 rad/s with zero endpoint jerk step.",
           "objectives": [
             "robotics-mechatronics-9-objective-1",
             "robotics-mechatronics-9-objective-2",
@@ -971,7 +971,7 @@
           "id": "robotics-mechatronics-10",
           "title": "Model-Based Motion Control: PD+Gravity & Computed-Torque Feedback Linearization",
           "reading": "modules/10-computed-torque-motion-control.md",
-          "worked_example": "To achieve critically damped error convergence (zeta = 1.0) at natural frequency omega_n = 15.0 rad/s in computed-torque control, outer-loop gains are K_p = omega_n^2 = 225 s^-2 and K_v = 2*zeta*omega_n = 30.0 s^-1, independent of configuration-varying M(q) when the inertia model is exact.",
+          "worked_example": "To achieve critically damped error convergence (zeta = 1.0) at natural frequency omega_n = 15.0 rad/s in computed-torque control, outer-loop gains are K_p = omega_n^2 = 225 s^-2 and K_v = 2×zeta×omega_n = 30.0 s^-1, independent of configuration-varying M(q) when the inertia model is exact.",
           "objectives": [
             "robotics-mechatronics-10-objective-1",
             "robotics-mechatronics-10-objective-2",
@@ -1007,7 +1007,7 @@
           "id": "robotics-mechatronics-11",
           "title": "Physical Interaction Control: Impedance, Admittance & Hybrid Force-Position Regulation",
           "reading": "modules/11-impedance-hybrid-force-control.md",
-          "worked_example": "When a Cartesian impedance controller with virtual stiffness K_d = 400 N/m commands virtual equilibrium 0.030 m inside a compliant surface of stiffness K_e = 1200 N/m, steady-state contact force is F = (400*1200)/(400+1200) * 0.030 = 9.00 N and surface deflection is 7.50 mm.",
+          "worked_example": "When a Cartesian impedance controller with virtual stiffness K_d = 400 N/m commands virtual equilibrium 0.030 m inside a compliant surface of stiffness K_e = 1200 N/m, steady-state contact force is F = (400×1200)/(400+1200) × 0.030 = 9.00 N and surface deflection is 7.50 mm.",
           "objectives": [
             "robotics-mechatronics-11-objective-1",
             "robotics-mechatronics-11-objective-2",
@@ -1078,7 +1078,7 @@
           "id": "robotics-mechatronics-13",
           "title": "Virtual Lab: Synthetic Actuator, Reflected-Inertia & EKF Telemetry Reconciliation",
           "reading": "labs/mechatronic-telemetry-ekf-lab.md",
-          "worked_example": "For trace RM01 (gear-sweep: N = 20.0, eta = 0.88, J_m = 1.20×10⁻⁴ kg*m^2, J_L = 0.0480 kg*m^2, K_t = 0.160 N*m/A, R_a = 0.80 Ohm, b_m = 2.0×10⁻⁴ N*m*s/rad, omega_m = 40.0 rad/s, tau_L = 2.20 N*m), J_eff = 2.40×10⁻⁴ kg*m^2, I_pred = 0.83125 A, I^2 R = 0.5528 W, and EKF gain K = 0.050/(0.050+0.050) = 0.5000.",
+          "worked_example": "For trace RM01 (gear-sweep: N = 20.0, eta = 0.88, J_m = 1.20×10⁻⁴ kg·m^2, J_L = 0.0480 kg·m^2, K_t = 0.160 N·m/A, R_a = 0.80 Ohm, b_m = 2.0×10⁻⁴ N·m×s/rad, omega_m = 40.0 rad/s, tau_L = 2.20 N·m), J_eff = 2.40×10⁻⁴ kg·m^2, I_pred = 0.83125 A, I^2 R = 0.5528 W, and EKF gain K = 0.050/(0.050+0.050) = 0.5000.",
           "objectives": [
             "robotics-mechatronics-13-objective-1",
             "robotics-mechatronics-13-objective-2",
@@ -1113,7 +1113,7 @@
           "id": "robotics-mechatronics-14",
           "title": "Coupled Kinematic, Dynamic, Actuator-Thermal & Control-Bandwidth Trade-Offs",
           "reading": "modules/13-coupled-mechatronic-tradeoffs.md",
-          "worked_example": "Increasing gear ratio from N = 25 to N = 50 cuts load-reflected torque and RMS copper loss by 4x, yet doubles required back-EMF voltage K_t * N * omega_L and quadruples motor-rotor inertial torque J_m * N * ddq_L during rapid slews, potentially exceeding a 48 V bus ceiling.",
+          "worked_example": "Increasing gear ratio from N = 25 to N = 50 cuts load-reflected torque and RMS copper loss by 4x, yet doubles required back-EMF voltage K_t × N × omega_L and quadruples motor-rotor inertial torque J_m × N × ddq_L during rapid slews, potentially exceeding a 48 V bus ceiling.",
           "objectives": [
             "robotics-mechatronics-14-objective-1",
             "robotics-mechatronics-14-objective-2",
@@ -1148,7 +1148,7 @@
           "id": "robotics-mechatronics-project-guide",
           "title": "Coupled 2-DOF Manipulator & Mechatronic Drive Audit Project Guide (Optional, Ungraded)",
           "reading": "assignments/mechatronic-drive-audit-project-guide.md",
-          "worked_example": "For separate worked candidate X_DRV (L = 0.50 m, q_2 = 1.000 rad, N = 30.0, eta = 0.90, J_m = 1.60×10⁻⁴ kg*m^2, J_L = 0.250 kg*m^2, K_t = 0.220 N*m/A, R_a = 0.65 Ohm, tau_grav = 25.0 N*m, tau_rms = 18.0 N*m, ddq = 8.0 rad/s^2, dq = 3.0 rad/s), |det J| = 0.21037 m^2, gamma_J = 1.736, tau_m = 1.0384 N*m, P_cu = 5.969 W, and V_req = 22.868 V, clearing all five thresholds.",
+          "worked_example": "For separate worked candidate X_DRV (L = 0.50 m, q_2 = 1.000 rad, N = 30.0, eta = 0.90, J_m = 1.60×10⁻⁴ kg·m^2, J_L = 0.250 kg·m^2, K_t = 0.220 N·m/A, R_a = 0.65 Ohm, tau_grav = 25.0 N·m, tau_rms = 18.0 N·m, ddq = 8.0 rad/s^2, dq = 3.0 rad/s), |det J| = 0.21037 m^2, gamma_J = 1.736, tau_m = 1.0384 N·m, P_cu = 5.969 W, and V_req = 22.868 V, clearing all five thresholds.",
           "objectives": [
             "robotics-mechatronics-project-guide-objective-1",
             "robotics-mechatronics-project-guide-objective-2",
@@ -1220,7 +1220,7 @@
           "id": "robotics-mechatronics-16",
           "title": "Case Analysis: Model Discrimination, Parameter Identifiability & EKF Consistency",
           "reading": "modules/15-model-identifiability-case-analysis.md",
-          "worked_example": "Two synthetic motor-drive models D1 (K_t = 0.200 N*m/A, b_eff = 2.00×10⁻³ N*m*s/rad) and D2 (K_t = 0.220 N*m/A, b_eff = 2.75×10⁻³ N*m*s/rad) produce identical steady current I = 1.500 A at omega_m = 40.0 rad/s and load tau_eff = 0.220 N*m, yet diverge by 0.150 A at omega_m = 100.0 rad/s, proving multi-speed sweeps break collinearity.",
+          "worked_example": "Two synthetic motor-drive models D1 (K_t = 0.200 N·m/A, b_eff = 2.00×10⁻³ N·m×s/rad) and D2 (K_t = 0.220 N·m/A, b_eff = 2.75×10⁻³ N·m×s/rad) produce identical steady current I = 1.500 A at omega_m = 40.0 rad/s and load tau_eff = 0.220 N·m, yet diverge by 0.150 A at omega_m = 100.0 rad/s, proving multi-speed sweeps break collinearity.",
           "objectives": [
             "robotics-mechatronics-16-objective-1",
             "robotics-mechatronics-16-objective-2",

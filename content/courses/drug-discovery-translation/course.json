@@ -648,7 +648,7 @@
           "id": "drug-discovery-translation-1",
           "title": "Target Perturbation, Functional Genetic Screens, and Multiple-Testing Control",
           "reading": "modules/01-target-perturbation-crispr-fdr.md",
-          "worked_example": "In a synthetic arrayed CRISPR screen (m = 500 genes, target q* = 0.10), Target Rank 2 shifts abundance from 100.0 (sd = 6.0) to 25.0 (sd = 4.0), giving LFC = log2(0.25) = -2.00, SSMD = -75.0/sqrt(52) = -10.40, BH ratio (500/2)*3.50×10⁻⁴ = 0.0875 <= 0.10, and Bayesian PPV = 0.6391 at prior pi_1 = 0.040, power = 0.85, and alpha = 0.020.",
+          "worked_example": "In a synthetic arrayed CRISPR screen (m = 500 genes, target q* = 0.10), Target Rank 2 shifts abundance from 100.0 (sd = 6.0) to 25.0 (sd = 4.0), giving LFC = log2(0.25) = -2.00, SSMD = -75.0/sqrt(52) = -10.40, BH ratio (500/2)×3.50×10⁻⁴ = 0.0875 <= 0.10, and Bayesian PPV = 0.6391 at prior pi_1 = 0.040, power = 0.85, and alpha = 0.020.",
           "objectives": [
             "drug-discovery-translation-1-objective-1",
             "drug-discovery-translation-1-objective-2",
@@ -683,7 +683,7 @@
           "id": "drug-discovery-translation-2",
           "title": "High-Throughput Screening (HTS) Assay Quality: Z'-Factor, SSMD, and Plate Normalization",
           "reading": "modules/02-hts-assay-quality-zprime-ssmd.md",
-          "worked_example": "A synthetic 384-well fluorogenic plate (mu_p = 18,000 RFU, sd_p = 720 RFU; mu_n = 2,000 RFU, sd_n = 480 RFU) achieves Z' = 1 - 3*(1200)/16,000 = 0.7750, separation band 12,400 RFU, S/B = 9.00, and SSMD = 18.49; a test well at 6,800 RFU normalizes to 30.0% activity.",
+          "worked_example": "A synthetic 384-well fluorogenic plate (mu_p = 18,000 RFU, sd_p = 720 RFU; mu_n = 2,000 RFU, sd_n = 480 RFU) achieves Z' = 1 - 3×(1200)/16,000 = 0.7750, separation band 12,400 RFU, S/B = 9.00, and SSMD = 18.49; a test well at 6,800 RFU normalizes to 30.0% activity.",
           "objectives": [
             "drug-discovery-translation-2-objective-1",
             "drug-discovery-translation-2-objective-2",
@@ -755,7 +755,7 @@
           "id": "drug-discovery-translation-4",
           "title": "Biophysical Target Engagement: SPR Kinetics, Residence Time, and Mass-Transport Limits",
           "reading": "modules/04-spr-kinetics-residence-time-mass-transport.md",
-          "worked_example": "A synthetic kinase binder (k_on = 4.00×10⁵ M^-1 s^-1, k_off = 2.00×10⁻³ s^-1, R_max = 40.0 RU, k_m = 2.00×10⁸ RU/(M*s)) gives K_D = 5.00 nM, residence time tau = 500 s, k_obs = 0.0120 s^-1 at C = 25.0 nM, and negligible mass-transport ratio k_on*R_max/k_m = 0.080 << 1.",
+          "worked_example": "A synthetic kinase binder (k_on = 4.00×10⁵ M^-1 s^-1, k_off = 2.00×10⁻³ s^-1, R_max = 40.0 RU, k_m = 2.00×10⁸ RU/(M×s)) gives K_D = 5.00 nM, residence time tau = 500 s, k_obs = 0.0120 s^-1 at C = 25.0 nM, and negligible mass-transport ratio k_on×R_max/k_m = 0.080 << 1.",
           "objectives": [
             "drug-discovery-translation-4-objective-1",
             "drug-discovery-translation-4-objective-2",
@@ -790,7 +790,7 @@
           "id": "drug-discovery-translation-5",
           "title": "Isothermal Titration Calorimetry (ITC) and Enthalpy-Entropy Thermodynamics",
           "reading": "modules/05-itc-thermodynamics-enthalpy-entropy.md",
-          "worked_example": "At T = 298.15 K (RT = 2.4790 kJ/mol), a bromodomain ligand (K_D = 200 nM, Delta_H_deg = -42.0 kJ/mol, M_0 = 20.0 uM, n = 1.00) gives Wiseman c = 100, Delta_G_deg = -38.24 kJ/mol, and -T*Delta_S_deg = +3.76 kJ/mol; a 0.50 nM analog with 200 uM competitor (K_D,B = 1.00 uM) shifts to K_D,app = 100.5 nM (c_app = 199).",
+          "worked_example": "At T = 298.15 K (RT = 2.4790 kJ/mol), a bromodomain ligand (K_D = 200 nM, Delta_H_deg = -42.0 kJ/mol, M_0 = 20.0 uM, n = 1.00) gives Wiseman c = 100, Delta_G_deg = -38.24 kJ/mol, and -T×Delta_S_deg = +3.76 kJ/mol; a 0.50 nM analog with 200 uM competitor (K_D,B = 1.00 uM) shifts to K_D,app = 100.5 nM (c_app = 199).",
           "objectives": [
             "drug-discovery-translation-5-objective-1",
             "drug-discovery-translation-5-objective-2",
@@ -860,7 +860,7 @@
           "id": "drug-discovery-translation-7",
           "title": "Multi-Parameter Optimization (MPO): Ligand Efficiency, Lipophilic Efficiency, and Desirability",
           "reading": "modules/07-mpo-ligand-efficiency-lle-mmp.md",
-          "worked_example": "Analog M1 (K_i = 100 nM, N_heavy = 25, logD_74 = 2.00) achieves LE = 0.3819 kcal/(mol*HA) and LLE = 5.00, whereas M2 (K_i = 10.0 nM, N_heavy = 37, logD_74 = 4.60) drops to LE = 0.2949 and LLE = 3.40; equal-weight (0.90, 0.20, 0.60) yields additive MPO 0.567 vs. geometric MPO 0.476.",
+          "worked_example": "Analog M1 (K_i = 100 nM, N_heavy = 25, logD_74 = 2.00) achieves LE = 0.3819 kcal/(mol×HA) and LLE = 5.00, whereas M2 (K_i = 10.0 nM, N_heavy = 37, logD_74 = 4.60) drops to LE = 0.2949 and LLE = 3.40; equal-weight (0.90, 0.20, 0.60) yields additive MPO 0.567 vs. geometric MPO 0.476.",
           "objectives": [
             "drug-discovery-translation-7-objective-1",
             "drug-discovery-translation-7-objective-2",
@@ -930,7 +930,7 @@
           "id": "drug-discovery-translation-9",
           "title": "In-Vitro Hepatocyte Intrinsic Clearance (CL_int) and Hepatic Extraction Models",
           "reading": "modules/09-hepatocyte-clearance-clint-well-stirred.md",
-          "worked_example": "A neutral lead (k_dep = 0.0250 min^-1, C_cell = 1.00×10⁶ cells/mL, f_u,inc = 0.50) has t_1/2 = 27.73 min and CL_int,u = 50.0 uL/(min*10^6 cells); scaled to 2.40×10⁹ cells (120 mL/min) with f_u,b = 0.200 and Q_H = 16.0 mL/min, extraction ratios are E_H,WS = 0.600 and E_H,PT = 0.7769.",
+          "worked_example": "A neutral lead (k_dep = 0.0250 min^-1, C_cell = 1.00×10⁶ cells/mL, f_u,inc = 0.50) has t_1/2 = 27.73 min and CL_int,u = 50.0 uL/(min×10^6 cells); scaled to 2.40×10⁹ cells (120 mL/min) with f_u,b = 0.200 and Q_H = 16.0 mL/min, extraction ratios are E_H,WS = 0.600 and E_H,PT = 0.7769.",
           "objectives": [
             "drug-discovery-translation-9-objective-1",
             "drug-discovery-translation-9-objective-2",
@@ -1000,7 +1000,7 @@
           "id": "drug-discovery-translation-11",
           "title": "Biomarker Analytical Validation and Surrogate-Correlation Pitfalls",
           "reading": "modules/11-biomarker-analytical-validation-surrogates.md",
-          "worked_example": "An ELISA QC (mean = 40.0 ng/mL, sigma_w = 2.40 ng/mL, sigma_b = 3.20 ng/mL) gives CV_intra = 6.00% and CV_tot = 10.0%, with 90.0% spike recovery; in causal mediation (a = -15.0, b = -0.60, c' = -12.0), indirect gain a*b = +9.00 is overwhelmed by direct toxicity c', yielding net tau = -3.00.",
+          "worked_example": "An ELISA QC (mean = 40.0 ng/mL, sigma_w = 2.40 ng/mL, sigma_b = 3.20 ng/mL) gives CV_intra = 6.00% and CV_tot = 10.0%, with 90.0% spike recovery; in causal mediation (a = -15.0, b = -0.60, c' = -12.0), indirect gain a×b = +9.00 is overwhelmed by direct toxicity c', yielding net tau = -3.00.",
           "objectives": [
             "drug-discovery-translation-11-objective-1",
             "drug-discovery-translation-11-objective-2",
@@ -1070,7 +1070,7 @@
           "id": "drug-discovery-translation-13",
           "title": "Virtual Lab: Synthetic HTS, SPR Kinetics, and Hepatocyte CL_int Trace Reconciliation",
           "reading": "labs/assay-trace-reconciliation-lab.md",
-          "worked_example": "In discovery-assay-traces.csv, DD01 yields Z' = 0.7000, SPR K_D = (1.25×10⁻² / 2.50×10⁵)*1×10⁹ = 50.00 nM (tau = 80.0 s), and CL_int,u = (0.0160*1000)/(1.00*0.80) = 20.00 uL/(min*10^6 cells); DD04 flags spr-kd-mismatch (10.00 vs 42.00 nM) and DD05 preserves a blank unrecorded hepatocyte channel.",
+          "worked_example": "In discovery-assay-traces.csv, DD01 yields Z' = 0.7000, SPR K_D = (1.25×10⁻² / 2.50×10⁵)×1×10⁹ = 50.00 nM (tau = 80.0 s), and CL_int,u = (0.0160×1000)/(1.00×0.80) = 20.00 uL/(min×10^6 cells); DD04 flags spr-kd-mismatch (10.00 vs 42.00 nM) and DD05 preserves a blank unrecorded hepatocyte channel.",
           "objectives": [
             "drug-discovery-translation-13-objective-1",
             "drug-discovery-translation-13-objective-2",
