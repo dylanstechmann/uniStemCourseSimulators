@@ -201,6 +201,15 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   await expect(
     page.getByRole("heading", { name: "Worm-like chain (WLC) force" }),
   ).toBeVisible();
+  await page.getByRole("button", { name: "Calculate" }).click();
+  await expect(
+    page.getByRole("img", { name: "Worm-like chain force–extension curve" }),
+  ).toBeVisible();
+  await page.getByText("View sampled curve values").click();
+  await expect(
+    page.getByRole("columnheader", { name: "WLC Force (pN)" }),
+  ).toBeVisible();
+  await expectBasicAccessibility(page);
 
   // Filter study tools by track and calculate a Wave 4 nuclear calculator.
   await page
@@ -235,4 +244,41 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
   await expectBasicAccessibility(page);
 
   expect(writes).toEqual([]);
+});
+
+test("hardware bench schematic renders live from server state with WCAG AA compliance and zero mobile overflow", async ({
+  page,
+}) => {
+  await page.goto("/#/bench/electronic-bench-power-and-opamp-triage");
+  await expect(
+    page.getByRole("heading", {
+      name: "Bench power bring-up & op-amp amplifier fault triage",
+    }),
+  ).toBeVisible({ timeout: 15_000 });
+  await page.getByRole("button", { name: "Start run" }).click();
+  await expect(
+    page.getByRole("img", {
+      name: "Synthetic electronics bench & oscilloscope schematic",
+    }),
+  ).toBeVisible();
+  await expectBasicAccessibility(page);
+
+  // Check mobile viewport has zero horizontal overflow on both Study Tool chart & Bench schematic.
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+
+  await page.goto("/#/tools/wlc-polymer-force");
+  await page.getByRole("button", { name: "Calculate" }).click();
+  await expect(
+    page.getByRole("img", { name: "Worm-like chain force–extension curve" }),
+  ).toBeVisible();
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });

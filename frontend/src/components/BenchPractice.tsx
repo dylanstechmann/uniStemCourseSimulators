@@ -25,11 +25,20 @@ import type {
 
 const PipetteBench3D = lazy(() => import("./PipetteBench3D"));
 const AsepticBench3D = lazy(() => import("./AsepticBench3D"));
+const BenchSchematic = lazy(() => import("./BenchSchematic"));
+
+const SCHEMATIC_PROTOCOLS = new Set([
+  "synthetic-radiation-shielding-interlock-audit",
+  "electronic-bench-power-and-opamp-triage",
+  "bioreactor-dissolved-oxygen-cascade",
+  "scaffold-bioprinting-rheology-and-crosslink-check",
+  "autonomous-liquid-handler-calibration",
+]);
 
 type Mode = "guided" | "practice";
 
 class OptionalSceneBoundary extends Component<
-  { children: ReactNode },
+  { children: ReactNode; label?: string },
   { failed: boolean }
 > {
   state = { failed: false };
@@ -41,8 +50,8 @@ class OptionalSceneBoundary extends Component<
   render() {
     return this.state.failed ? (
       <section className="card" role="status">
-        Optional 3D view unavailable. Continue using the action form,
-        bench-state tables, event log and debrief below.
+        {this.props.label ?? "Optional 3D view"} unavailable. Continue using the
+        action form, bench-state tables, event log and debrief below.
       </section>
     ) : (
       this.props.children
@@ -295,6 +304,20 @@ function ProtocolRunner({ id }: { id: string }) {
           busy={busy}
           onAct={(action) => void submit([...actions, action])}
         />
+      )}
+
+      {run && SCHEMATIC_PROTOCOLS.has(id) && (
+        <OptionalSceneBoundary label="Optional bench schematic">
+          <Suspense
+            fallback={
+              <section className="card" role="status">
+                Loading bench schematic…
+              </section>
+            }
+          >
+            <BenchSchematic run={run} />
+          </Suspense>
+        </OptionalSceneBoundary>
       )}
 
       {run && (

@@ -402,4 +402,44 @@ describe("bench practice", () => {
       }),
     ).toBeNull();
   });
+
+  it("lazy-loads BenchSchematic for hardware and engineering protocols", async () => {
+    const user = userEvent.setup();
+    const opAmpProtocol: BenchProtocol = {
+      ...protocol,
+      id: "electronic-bench-power-and-opamp-triage",
+      title: "Dual-rail bench PSU bring-up and op-amp amplifier fault triage",
+      actions: [
+        { name: "enable_power_rails", label: "Enable rails", params: [] },
+      ],
+    };
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([opAmpProtocol]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(opAmpProtocol);
+    vi.spyOn(api, "benchReplay").mockResolvedValue(
+      run({
+        protocol_id: opAmpProtocol.id,
+        panels: [
+          {
+            title: "Synthetic electronics bench",
+            rows: [
+              ["Bench PSU current limit", "30 mA (configured)"],
+              ["Dual ±12 V rails", "OFF"],
+              ["Quiescent current checked", "no"],
+              ["DC output offset probed", "no"],
+              ["1 kHz test sine (100 mVpk)", "OFF"],
+              ["Oscilloscope output probed", "no"],
+              ["Decoupling/feedback inspected", "no"],
+            ],
+          },
+        ],
+      }),
+    );
+    render(<BenchPractice protocolId={opAmpProtocol.id} />);
+    await user.click(await screen.findByRole("button", { name: "Start run" }));
+    expect(
+      await screen.findByRole("img", {
+        name: "Synthetic electronics bench & oscilloscope schematic",
+      }),
+    ).toBeInTheDocument();
+  });
 });

@@ -26,7 +26,7 @@ The audit retains open work for every package. Cellular Biomechanics, Geroscienc
 
 ## Shared platform
 
-Delivered: guest/account access; version-pinned enrollment; server-backed notes, progress, bookmarks and practice; formative gradebooks; retrieval scheduling; protected graded-assessment infrastructure and appeal/archive handling; public curriculum explorer with **Goal-Driven Degree Tracks** and track filtering; fifteen scientific calculators; and a shared React case studio for all 80 packages.
+Delivered: guest/account access; version-pinned enrollment; server-backed notes, progress, bookmarks and practice; formative gradebooks; retrieval scheduling; protected graded-assessment infrastructure and appeal/archive handling; public curriculum explorer with **Goal-Driven Degree Tracks** and track filtering; forty scientific calculators (with interactive SVG response curves on ten flagship models); and a shared React case studio for all 80 packages.
 
 The case studio supports private drafts, version/prompt snapshots, conflict protection, earlier response history, account export/deletion and read-only archived cases. Historical feature-batch verification is recorded in the linked review reports. Since 2026-10-13 each batch runs the full root, backend and frontend suites; earlier batches recorded "no test suite was run", and the drift they left was repaired in one pass. Platform verification is not course review or protected-exam release approval.
 

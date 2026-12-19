@@ -35,7 +35,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | differential-equations | partial | 25 | 68 | 152 | 86 | 0 | 0 | 0 | 4 | 0 | 0 |
 | digital-electronics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | drug-discovery-translation | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
-| dynamics | partial | 17 | 51 | 102 | 68 | 0 | 1 | 0 | 6 | 0 | 0 |
+| dynamics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | embedded-systems | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | engineering-design-experimental-methods | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | feedback-control | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -55,7 +55,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | materials-science | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
 | mechanical-design | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | mechanics-of-materials | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
-| medicinal-chemistry | partial | 17 | 51 | 102 | 68 | 0 | 1 | 0 | 6 | 0 | 0 |
+| medicinal-chemistry | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | microbiology | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | molecular-biology | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nanomedicine | partial | 17 | 51 | 102 | 54 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -87,18 +87,10 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 80 packages, 1576 lessons, 4532 objectives, 9438 practice items, 0 lesson objectives with no assessment mapping, 2 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 80 packages, 1576 lessons, 4532 objectives, 9438 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the
 assessment's items assesses. A listed outcome means at least one item touches it, not that it is assessed in depth.
 Objectives linked to no outcome are mostly those of the short prototype units; linking them is a judgement for a
 subject-matter reviewer, so this report lists them rather than doing it.
-
-## dynamics
-
-No practice item: `dynamics-8-objective-1`
-
-## medicinal-chemistry
-
-No practice item: `medicinal-chemistry-13-objective-2`

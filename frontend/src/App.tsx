@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "./api";
 import type {
   CourseSummary,
@@ -8,12 +8,29 @@ import type {
   Source,
 } from "./types";
 import { AccountPanel } from "./components/AccountPanel";
-import { BenchPractice } from "./components/BenchPractice";
 import { CourseCatalog } from "./components/CourseCatalog";
 import { CourseWorkspace } from "./components/CourseWorkspace";
-import { InstructorReview } from "./components/InstructorReview";
-import { NotebookView } from "./components/NotebookView";
-import { StudyTools } from "./components/StudyTools";
+
+const BenchPractice = lazy(() =>
+  import("./components/BenchPractice").then((module) => ({
+    default: module.BenchPractice,
+  })),
+);
+const InstructorReview = lazy(() =>
+  import("./components/InstructorReview").then((module) => ({
+    default: module.InstructorReview,
+  })),
+);
+const NotebookView = lazy(() =>
+  import("./components/NotebookView").then((module) => ({
+    default: module.NotebookView,
+  })),
+);
+const StudyTools = lazy(() =>
+  import("./components/StudyTools").then((module) => ({
+    default: module.StudyTools,
+  })),
+);
 
 function currentRoute() {
   return window.location.hash.slice(1) || "/courses";
@@ -317,21 +334,29 @@ export default function App() {
           ) : page === "account" ? (
             <AccountPanel session={session} onSession={setSession} />
           ) : page === "instructor" ? (
-            <InstructorReview />
+            <Suspense fallback={<p role="status">Loading view…</p>}>
+              <InstructorReview />
+            </Suspense>
           ) : page === "tools" ? (
-            <StudyTools toolId={decode(segments[1])} courses={courses} />
+            <Suspense fallback={<p role="status">Loading study tools…</p>}>
+              <StudyTools toolId={decode(segments[1])} courses={courses} />
+            </Suspense>
           ) : page === "bench" ? (
-            <BenchPractice protocolId={decode(segments[1])} />
+            <Suspense fallback={<p role="status">Loading bench practice…</p>}>
+              <BenchPractice protocolId={decode(segments[1])} />
+            </Suspense>
           ) : page === "notebook" ? (
-            <NotebookView
-              hasSession={sessionReady && !!session.user}
-              courses={courses.filter((course) =>
-                currentEnrollments.some(
-                  (enrollment) => enrollment.course_id === course.id,
-                ),
-              )}
-              needsVersionReview={needsNotebookReview}
-            />
+            <Suspense fallback={<p role="status">Loading notes…</p>}>
+              <NotebookView
+                hasSession={sessionReady && !!session.user}
+                courses={courses.filter((course) =>
+                  currentEnrollments.some(
+                    (enrollment) => enrollment.course_id === course.id,
+                  ),
+                )}
+                needsVersionReview={needsNotebookReview}
+              />
+            </Suspense>
           ) : courseId ? (
             <CourseWorkspace
               key={`${courseId}:${archivedVersion || "current"}`}

@@ -533,4 +533,31 @@ describe("materials and chemical engineering tools", () => {
       ),
     ).toBeInTheDocument();
   });
+
+  it("renders an accessible SVG response curve and expandable data table for plotted calculators", async () => {
+    const user = userEvent.setup();
+    render(
+      <StudyTools
+        toolId="wlc-polymer-force"
+        courses={[course("biophysics", "Biophysics")]}
+      />,
+    );
+    expect(
+      screen.queryByRole("img", { name: /Worm-like chain force–extension/i }),
+    ).toBeNull();
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(
+      screen.getByRole("img", {
+        name: "Worm-like chain force–extension curve",
+      }),
+    ).toBeInTheDocument();
+    const summary = screen.getByText("View sampled curve values");
+    await user.click(summary);
+    expect(
+      screen.getByRole("columnheader", { name: "WLC Force (pN)" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("columnheader", { name: "Linear limit (pN)" }),
+    ).toBeInTheDocument();
+  });
 });

@@ -10,6 +10,7 @@ import type {
   StudyToolResult,
 } from "../studyTools";
 import type { CourseSummary } from "../types";
+import { StudyToolChart } from "./StudyToolChart";
 
 export function StudyTools({
   toolId,
@@ -236,6 +237,7 @@ function Calculator({ tool }: { tool: StudyTool }) {
               ) : null;
             })}
         </div>
+        {result && <StudyToolChart tool={tool} input={input} />}
       </form>
       <h3>Model assumptions</h3>
       <p>{tool.assumptions}</p>
