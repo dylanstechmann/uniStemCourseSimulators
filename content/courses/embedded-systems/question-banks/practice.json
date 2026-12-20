@@ -278,6 +278,38 @@
       }
     },
     {
+      "id": "embedded-systems-1:rmw-race-probability",
+      "type": "numeric",
+      "prompt": "A synthetic 100.0 MHz microcontroller updates a shared GPIO output register via non-atomic `ODR |= mask` with a 4-cycle read-modify-write vulnerability window between `LDR` and `STR` (t_vuln = 40.0 ns) at foreground rate R_rmw = 2,000 s⁻¹. An asynchronous ISR modifies another bit of the same ODR register at Poisson rate λ_isr = 500 s⁻¹. Using the cumulative race derivation P_corrupt(T) = 1 - exp(-R_rmw × λ_isr × t_vuln × T), compute the percentage probability that at least one silent ODR corruption occurs during T = 10.0 s (enter value and unit %).",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 32.967995396436066,
+        "unit": "%",
+        "tolerance": 0.25,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute t_vuln = 4 / (100.0 × 10⁶ Hz) = 40.0 ns, form the expected collision count μ = R_rmw × λ_isr × t_vuln × T, and evaluate (1 - exp(-μ)) × 100%.",
+        "solution": "t_vuln = 40.0 ns gives expected collisions μ = 2,000 × 500 × 40.0 × 10⁻⁹ × 10.0 = 0.400, so P_corrupt(10 s) = (1 - exp(-0.400)) × 100% = 32.97%. Using atomic BSRR sets t_vuln = 0 and drives this probability to 0%.",
+        "lesson_ids": [
+          "embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "embedded-systems-2:pll-timer-pwm-arr",
       "type": "numeric",
       "prompt": "A synthetic microcontroller feeds a 12.0 MHz crystal into a PLL with M_div = 4, N_mul = 64, and P_div = 2 (D_bus = 1, K_apb = 1). Using prescaler PSC = 0, compute the required (ARR + 1) period count to generate exact 25.0 kHz edge-aligned PWM. Enter the numerical value only.",
@@ -571,6 +603,38 @@
       }
     },
     {
+      "id": "embedded-systems-2:pwm-quantization-error-pct",
+      "type": "numeric",
+      "prompt": "A synthetic 12.0 MHz crystal drives an integer PLL with M_div = 3, N_mul = 40, and P_div = 2 (f_tim = f_sys = f_ref × N_mul / (M_div × P_div)). A timer with prescaler PSC = 3 generates an edge-aligned PWM carrier targeting f_target = 300.0 kHz by rounding K = ARR + 1 to the nearest integer. Calculate the resulting percentage magnitude frequency quantization error |f_actual - f_target| / f_target × 100% (enter value and unit %).",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.49751243781094673,
+        "unit": "%",
+        "tolerance": 0.015,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find f_tim = 12.0 × 40 / (3 × 2) = 80.0 MHz, divide by (PSC + 1) = 4 to get f_cnt = 20.0 MHz, round K_ideal = f_cnt / f_target to the nearest integer, and compare f_actual = f_cnt / K to 300.0 kHz.",
+        "solution": "f_tim = 80.0 MHz and f_cnt = 20.0 MHz give K_ideal = 20,000 / 300 = 66.667, which rounds to K = 67 (ARR = 66). Thus f_actual = 20,000 / 67 = 298.507 kHz, yielding |298.507 - 300.0| / 300.0 × 100% = 0.498%.",
+        "lesson_ids": [
+          "embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "embedded-systems-3:nvic-worst-latency",
       "type": "numeric",
       "prompt": "A synthetic 80.0 MHz Cortex-M MCU triggers a priority-1 control ISR (12 cycles stacking). Worst-case foreground PRIMASK masking is 480 cycles, uninterruptible bus stall is 6 cycles, and a priority-0 fault ISR runs at most 160 cycles (including entry/exit) once in the window. Compute worst-case latency L_max in microseconds. Enter value and unit.",
@@ -847,6 +911,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-3:nested-irq-stack-depth",
+      "type": "numeric",
+      "prompt": "A synthetic Cortex-M NVIC partitions six interrupt handlers across three active preemption priority levels (sub-priority breaks ties without nesting): Level 0 holds IRQ_A (32 B hardware frame + 88 B local) and IRQ_B (32 B hardware + 56 B local); Level 1 holds IRQ_C (104 B FPU hardware frame + 120 B local) and IRQ_D (32 B hardware + 160 B local); Level 2 holds IRQ_E (32 B hardware + 96 B local) and IRQ_F (32 B hardware + 144 B local). Using the single-active-per-level theorem S_irq,max = sum over levels of max(S_hw + S_local), calculate the exact worst-case Main Stack (MSP) depth in bytes. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 520.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At most one ISR per preemption priority level can be active simultaneously; take the maximum total frame within each level, then sum across levels 0, 1, and 2.",
+        "solution": "Level 0 max = max(120, 88) = 120 B; Level 1 max = max(224, 192) = 224 B; Level 2 max = max(128, 176) = 176 B. Total worst-case MSP depth = 120 + 224 + 176 = 520 bytes.",
+        "lesson_ids": [
+          "embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1144,6 +1240,38 @@
       }
     },
     {
+      "id": "embedded-systems-4:dma-contention-pingpong-size",
+      "type": "numeric",
+      "prompt": "A synthetic 1.60 MSPS 16-bit (2 bytes/sample) ADC streams via circular ping-pong DMA into a shared SRAM bank of peak bandwidth W_bus = 16.0 MB/s. Without bus stalls, CPU half-buffer processing takes t_cpu,0 = 100.0 μs, and worst-case preemption latency adds t_lat = 30.0 μs. Accounting for round-robin bus contention t_cpu,eff = t_cpu,0 / (1 - ρ_bus) where ρ_bus = W_dma / W_bus, find the minimum half-buffer length B (in samples) satisfying B ≥ R_in × (t_lat + t_cpu,eff) and rounded UP to an exact 32-byte D-cache line multiple (16 samples per 32-byte line). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 256.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute W_dma = 1.60 × 10⁶ × 2 = 3.20 MB/s so ρ_bus = 0.20, stretch t_cpu,0 by 1 / (1 - 0.20), add t_lat, multiply by R_in, and round up to a multiple of 16 samples.",
+        "solution": "ρ_bus = 3.20 / 16.0 = 0.200 gives t_cpu,eff = 100.0 / 0.800 = 125.0 μs and t_ISR,max = 30.0 + 125.0 = 155.0 μs. Raw B_min = 1.60 × 155.0 = 248.0 samples; aligning up to 16-sample (32-byte) cache lines yields ceil(248 / 16) × 16 = 256 samples.",
+        "lesson_ids": [
+          "embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "embedded-systems-5:uart-divider-error",
       "type": "numeric",
       "prompt": "A synthetic 24.0 MHz peripheral clock drives an integer-only 16x-oversampling UART targeting 115,200 bps (`f_actual = f_pclk / (16 * DIV)` using nearest integer DIV). Compute the magnitude of the systematic baud-rate error in percent (%). Enter value and unit.",
@@ -1431,6 +1559,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-5:uart-oversample8-drift-bound",
+      "type": "numeric",
+      "prompt": "A synthetic UART link uses 8E1 framing (N_bits = 11, nominal stop-bit center at N_bits - 0.5 = 10.5 bit times) with M_os = 8× oversampling (δ_edge = 1 / 8 = 0.125). The local node targets 115,200 bps from f_pclk = 20.00 MHz using an integer divider DIV rounded to the nearest integer against a zero-error crystal host. Using the cumulative center-margin bound |Δf / f| < (0.5 - δ_edge) / (N_bits - 0.5) minus systematic baud-divisor error |δ_div|, compute the maximum remaining relative local oscillator drift tolerance (enter value and unit %).",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.214105339105336,
+        "unit": "%",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find total ceiling (0.5 - 0.125) / 10.5 = 3.5714%, compute DIV = round(20,000,000 / (8 × 115,200)) = 22, find |δ_div| = |f_actual - 115,200| / 115,200, and subtract.",
+        "solution": "Total drift ceiling is 0.375 / 10.5 = 3.5714%. DIV = round(21.701) = 22 yields f_actual = 113,636.4 bps and |δ_div| = 1.3573%, leaving 3.5714% - 1.3573% = 2.214% oscillator drift margin.",
+        "lesson_ids": [
+          "embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1731,6 +1891,38 @@
       }
     },
     {
+      "id": "embedded-systems-6:i2c-max-capacitance-collapse",
+      "type": "numeric",
+      "prompt": "A synthetic 5.00 V Fast-Mode I2C bus requires t_r ≤ 300.0 ns (t_r = 0.8473 × R_p × C_bus) and limits open-drain driver sink current to I_OL,max = 3.00 mA at V_OL,max = 0.40 V. By equating the static sink floor R_p,min = (V_DD - V_OL,max) / I_OL,max to the RC rise-time ceiling R_p,max = t_r,max / (0.8473 × C_bus), compute the passive pull-up collapse capacitance C_bus,max in picofarads (pF) above which no passive pull-up resistor is feasible. Enter the numerical value in pF only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 230.9125149451711,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set R_p,min = R_p,max to obtain C_bus,max = t_r,max × I_OL,max / (0.8473 × (V_DD - V_OL,max)) and convert farads to picofarads (× 10¹²).",
+        "solution": "R_p,min = (5.00 - 0.40) / 0.00300 = 1533.3 Ω, so C_bus,max = 300.0 × 10⁻⁹ / (0.8473 × 1533.3) = 230.9 pF. Above 230.9 pF, active current-source pull-ups or bus repeaters are required.",
+        "lesson_ids": [
+          "embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "embedded-systems-7:can-sample-point",
       "type": "numeric",
       "prompt": "A synthetic 500 kbps CAN bit is partitioned into N_tq = 16 time quanta with Sync_Seg = 1, Prop_Seg = 5, PS1 = 8, and PS2 = 2. Calculate the sample point percentage (%). Enter value and unit.",
@@ -2018,6 +2210,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-7:can-max-bus-length",
+      "type": "numeric",
+      "prompt": "A synthetic 500 kbps CAN 2.0A bus divides each 2.00 μs bit into 16 time quanta (t_q = 125 ns) with Prop_Seg = 5 Tq (t_prop = 625 ns). Each node's transceiver-plus-controller loop delay is τ_txrx = 110 ns, and the terminated twisted-pair cable has wave speed v_p = 2.00 × 10⁸ m/s (5.00 ns/m). From the non-destructive arbitration round-trip constraint t_prop ≥ 2 × (L_bus / v_p + τ_txrx), compute the maximum physical bus length L_bus,max (enter value and unit m).",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 40.49999999999999,
+        "unit": "m",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Subtract round-trip transceiver delay 2 × τ_txrx from t_prop = 625 ns, divide by 2 for one-way cable flight time τ_bus,max, and multiply by v_p.",
+        "solution": "Round-trip cable budget is 625 - 2(110) = 405 ns, so one-way τ_bus,max = 202.5 ns and L_bus,max = 202.5 × 10⁻⁹ × 2.00 × 10⁸ = 40.5 m.",
+        "lesson_ids": [
+          "embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2313,6 +2539,38 @@
       }
     },
     {
+      "id": "embedded-systems-8:adc-combined-enob",
+      "type": "numeric",
+      "prompt": "A synthetic 14-bit SAR ADC (ideal SQNR = 6.0206 × 14 + 1.761 dB, neglecting thermal noise and harmonic distortion) samples a full-scale f_in = 40.0 kHz sine wave with RMS clock aperture jitter σ_j = 400 ps (4.00 × 10⁻¹⁰ s). Combine quantization and aperture-jitter noise powers incoherently via SNR_tot = -10 × log₁₀(10^(-SQNR/10) + 10^(-SNR_j/10)) and compute the resulting Effective Number of Bits ENOB = (SNR_tot - 1.761) / 6.0206. Enter the numerical value in bits only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.829080086609356,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate SQNR = 86.049 dB and SNR_j = -20 × log₁₀(2π × 40,000 × 400 × 10⁻¹²) = 79.954 dB, sum noise powers, then convert SNR_tot to ENOB.",
+        "solution": "SQNR = 86.049 dB and SNR_j = 79.954 dB combine in power to SNR_tot = 79.000 dB, giving ENOB = (79.000 - 1.761) / 6.0206 = 12.83 bits.",
+        "lesson_ids": [
+          "embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "embedded-systems-9:q-phase-margin",
       "type": "numeric",
       "prompt": "A synthetic fixed-point digital controller runs at f_s = 5.00 kHz (T_s = 200 us) with compute-to-PWM delay T_d = 25.0 us and open-loop crossover f_c = 350 Hz. Calculate the phase-margin loss in degrees due to `T_d + T_s/2`. Enter the numerical value only.",
@@ -2600,6 +2858,43 @@
         "kind": "original",
         "modifications": [
           "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-9:iir-pole-limit-cycle-bound",
+      "type": "numeric",
+      "prompt": "A synthetic first-order recursive control filter y[k] = r × y[k - 1] + x[k] with pole radius r = 0.960 runs in signed 16-bit Q2.13 fixed-point arithmetic (n = 13 fractional bits, where 1.0 fixed-point unit represents 1,000 mV, so Δ_Q = 1,000 × 2⁻¹³ mV) using round-to-nearest rescaling (|e[k]| ≤ Δ_Q / 2). From the impulse-response L₁ limit-cycle bound |e_lc|_max = (Δ_Q / 2) / (1 - r), compute the worst-case zero-input granular limit-cycle deadband amplitude (enter value and unit mV).",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.5258789062499987,
+        "unit": "mV",
+        "tolerance": 0.015,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate half-LSB step Δ_Q / 2 = 1,000 × 2⁻¹⁴ mV = 0.06104 mV and divide by (1 - r) = 0.040.",
+        "solution": "Δ_Q / 2 = 1,000 / 16,384 = 0.061035 mV, and L₁ pole gain 1 / (1 - 0.960) = 25.0 amplifies this into a worst-case deadband of 25.0 × 0.061035 = 1.526 mV (12.5 LSBs).",
+        "lesson_ids": [
+          "embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2895,6 +3190,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-10:rms-hyperbolic-bound-product",
+      "type": "numeric",
+      "prompt": "A synthetic 4-task implicit-deadline RMS set has unequal utilizations U₁ = 0.500, U₂ = 0.120, U₃ = 0.100, and U₄ = 0.060. Although total utilization U = 0.7800 exceeds the Liu-Layland bound U_LL(4) = 0.7568, evaluate the tighter Bini-Buttazzo-Buttazzo Hyperbolic Bound product P_HB = ∏(1 + U_i) for i = 1..4 to verify whether P_HB ≤ 2 guarantees RMS schedulability. Enter the dimensionless product only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.9588800000000004,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply (1 + U₁)(1 + U₂)(1 + U₃)(1 + U₄) = 1.500 × 1.120 × 1.100 × 1.060.",
+        "solution": "P_HB = 1.500 × 1.120 × 1.100 × 1.060 = 1.9589 ≤ 2.000, proving RMS schedulability in O(n) despite U = 0.7800 exceeding U_LL(4) = 0.7568.",
+        "lesson_ids": [
+          "embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3196,6 +3523,40 @@
       }
     },
     {
+      "id": "embedded-systems-11:edf-demand-horizon",
+      "type": "numeric",
+      "prompt": "Consider three independent constrained-deadline (D_i < T_i) sporadic tasks scheduled under preemptive EDF: τ₁ (C₁ = 1.0 ms, D₁ = 4.0 ms, T₁ = 5.0 ms), τ₂ (C₂ = 3.0 ms, D₂ = 7.0 ms, T₂ = 10.0 ms), and τ₃ (C₃ = 5.0 ms, D₃ = 16.0 ms, T₃ = 20.0 ms). From the upper-bound inequality on the Processor Demand Bound Function dbf(t) ≤ t × U + sum((T_i - D_i) × U_i), compute Baruah's finite EDF deadline-test horizon L* = sum((T_i - D_i) × U_i) / (1 - U) (enter value and unit ms).",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.399999999999999,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute U_i = C_i / T_i (0.20, 0.30, 0.25 -> U = 0.75), sum (T_i - D_i) × U_i across the three tasks, and divide by (1 - U) = 0.25.",
+        "solution": "sum((T_i - D_i) × U_i) = 1.0(0.20) + 3.0(0.30) + 4.0(0.25) = 2.10 ms, and 1 - U = 1 - 0.75 = 0.25, giving finite EDF test horizon L* = 2.10 / 0.25 = 8.40 ms.",
+        "lesson_ids": [
+          "embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "embedded-systems-12:wwdg-window-bounds",
       "type": "numeric",
       "prompt": "A synthetic windowed watchdog is clocked by an independent RC oscillator at nominal f_nom = 40.0 kHz with +-25% tolerance (f_min = 30.0 kHz, f_max = 50.0 kHz). The window opens after N_open = 900 ticks and resets after N_close = 3000 ticks. Calculate the earliest safe kick time (t_open,max = N_open / f_min) in milliseconds. Enter value and unit.",
@@ -3487,6 +3848,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic embedded systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "embedded-systems-12:wwdg-min-window-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic RTOS supervisor kicks a windowed watchdog with inter-kick interval spanning [T_min, T_max] = [34.0 ms, 46.0 ms] due to scheduling jitter, while the independent LSI RC watchdog oscillator carries worst-case tolerance ±δ = ±30% (f_min = 0.70 f_nom, f_max = 1.30 f_nom). From the simultaneous non-false-reset inequalities N_open / (f_nom(1 - δ)) < T_min and T_max < N_close / (f_nom(1 + δ)), calculate the strict minimum required counter ratio N_close / N_open = (T_max / T_min) × ((1 + δ) / (1 - δ)). Enter the dimensionless ratio only.",
+      "points": 1,
+      "objective_ids": [
+        "embedded-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.512605042016807,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the upper timeout inequality by the lower window-open inequality so f_nom cancels: N_close / N_open > (46.0 / 34.0) × (1.30 / 0.70).",
+        "solution": "(46.0 / 34.0) × (1.30 / 0.70) = 1.3529 × 1.8571 = 2.513; any counter ratio ≤ 2.513 risks nuisance watchdog resets at opposite oscillator and jitter corners.",
+        "lesson_ids": [
+          "embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic embedded systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

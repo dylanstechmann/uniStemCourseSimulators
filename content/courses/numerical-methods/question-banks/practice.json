@@ -321,6 +321,38 @@
       }
     },
     {
+      "id": "numerical-methods-1:backward-error-forward-bound",
+      "type": "numeric",
+      "prompt": "In IEEE-754 binary64 arithmetic (unit roundoff u = 2^-53), two rounded numbers a = 1.0000040 and b = 1.0000000 each carry independent prior relative perturbations bounded by u. Using the first-principles catastrophic cancellation bound |Δy / y| <= ((|a| + |b|) / |a - b|) u for y = a - b, compute this relative forward error bound scaled by 1×10¹⁰ (i.e., ((|a| + |b|) / |a - b|) × 2^-53 × 1×10¹⁰). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.5551126225356028,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the amplification factor (|a| + |b|) / |a - b| = 2.0000040 / (4.0×10⁻⁶) = 500001, then multiply by u = 2^-53 ≈ 1.110223×10⁻¹⁶ and scale by 1×10¹⁰.",
+        "solution": "Here (|a| + |b|) / |a - b| = 2.0000040 / (4.0×10⁻⁶) = 500001. Multiplying by u = 2^-53 ≈ 1.110223×10⁻¹⁶ yields 5.551126×10⁻¹¹, or 0.555113 when scaled by 1×10¹⁰.",
+        "lesson_ids": [
+          "numerical-methods-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-2:bisection-steps",
       "type": "numeric",
       "prompt": "Bisection starts on bracket [1.0, 3.5] where f(1.0)*f(3.5) < 0. Compute the minimum integer number of bracket halvings n required to guarantee interval width (b_n - a_n) <= 1.0×10⁻⁵. Enter the integer only.",
@@ -621,6 +653,38 @@
       }
     },
     {
+      "id": "numerical-methods-2:steffensen-first-iterate",
+      "type": "numeric",
+      "prompt": "Apply one complete Steffensen acceleration cycle to the contracting fixed-point map g(x) = cos(x) starting from x_0 = 0.7000 rad: evaluate x_1 = cos(x_0), x_2 = cos(x_1), and the Aitken Δ² accelerated iterate x_hat_0 = x_0 - (x_1 - x_0)^2 / (x_2 - 2 x_1 + x_0). Enter the numerical value of x_hat_0 only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.7388612900205007,
+        "unit": "",
+        "tolerance": 0.0002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute x_1 = cos(0.7000) ≈ 0.7648422 and x_2 = cos(x_1) ≈ 0.7214916, then form Δx_0 = x_1 - x_0 and Δ²x_0 = x_2 - 2 x_1 + x_0.",
+        "solution": "With x_1 = 0.7648422 and x_2 = 0.7214916, Δx_0 = +0.0648422 and Δ²x_0 = -0.1081927, giving x_hat_0 = 0.7000 - (0.0648422)^2 / (-0.1081927) = 0.738861 (within 2.2×10⁻⁴ of the fixed point 0.739085).",
+        "lesson_ids": [
+          "numerical-methods-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-3:newton-two-steps",
       "type": "numeric",
       "prompt": "Apply two Newton-Raphson iterations to f(x) = x^3 - 10 = 0 starting from x_0 = 2.0. Compute x_2. Enter the numerical value only.",
@@ -917,6 +981,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic numerical methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-3:modified-newton-mult-root",
+      "type": "numeric",
+      "prompt": "The function f(x) = (x - 2)^3 exp(x - 2) has a root of multiplicity m = 3 at r = 2 (with exact derivative f'(x) = (x - 2)^2 (x + 1) exp(x - 2)). Starting from x_0 = 2.60, apply two steps of multiplicity-scaled modified Newton iteration x_{k+1} = x_k - 3 f(x_k) / f'(x_k) to restore quadratic convergence, and enter the numerical value of x_2 only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.003225806451613,
+        "unit": "",
+        "tolerance": 0.0002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Cancel common factors to obtain 3 f(x) / f'(x) = 3(x - 2) / (x + 1), compute x_1 from x_0 = 2.60, and repeat once more for x_2.",
+        "solution": "Since 3 f(x) / f'(x) = 3(x - 2)/(x + 1), step 1 gives x_1 = 2.60 - 3(0.60)/3.60 = 2.1000, and step 2 gives x_2 = 2.10 - 3(0.10)/3.10 = 2.003226 (quadratic contraction e_2 ≈ e_1^2 / 3).",
+        "lesson_ids": [
+          "numerical-methods-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1238,6 +1334,38 @@
       }
     },
     {
+      "id": "numerical-methods-4:matrix-perturbation-bound",
+      "type": "numeric",
+      "prompt": "Consider the nonsingular 2×2 linear system A x = b with A = [[10, 9], [9, 8]] (det A = -1, so A^-1 = [[-8, 9], [9, -10]]). Compute the infinity-norm condition number κ_∞(A) = ||A||_∞ ||A^-1||_∞, and apply the perturbation theorem ||δx||_∞ / ||x||_∞ <= κ_∞(A) (||δb||_∞ / ||b||_∞) to find the worst-case relative solution error in percent (100 × κ_∞(A) ||δb||_∞ / ||b||_∞) when ||δb||_∞ / ||b||_∞ = 5.0×10⁻⁴. Enter the numerical percentage only (without %).",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 18.05,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the maximum absolute row sums ||A||_∞ and ||A^-1||_∞, multiply them to get κ_∞(A), and scale by 100 × 5.0×10⁻⁴.",
+        "solution": "||A||_∞ = max(10 + 9, 9 + 8) = 19 and ||A^-1||_∞ = max(8 + 9, 9 + 10) = 19, so κ_∞(A) = 361. The worst-case relative error is 361 × 5.0×10⁻⁴ = 0.1805, or 18.05%.",
+        "lesson_ids": [
+          "numerical-methods-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-5:normal-eq-cond",
       "type": "numeric",
       "prompt": "Consider the 3x2 tall matrix A = [[1, 1], [delta, 0], [0, delta]] with delta = 2.0×10⁻⁴. Compute kappa_2(A) = sigma_1 / sigma_2 = sqrt(2 + delta^2) / delta. Enter the numerical value only.",
@@ -1551,6 +1679,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic numerical methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-5:pseudoinverse-min-norm",
+      "type": "numeric",
+      "prompt": "A rank-2 matrix A in R^(3×3) has singular values σ_1 = 4.0, σ_2 = 2.5, and σ_3 = 0, with right-hand side projections onto its left singular vectors u_1^T b = 14.0, u_2^T b = -6.0, and u_3^T b = 5.0. From the SVD Moore-Penrose pseudoinverse derivation x^+ = sum_{i=1}^r (u_i^T b / σ_i) v_i, compute the Euclidean norm ||x^+||_2 of the unique minimum-norm least-squares solution. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.243819034784589,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Because V is orthogonal and the nullspace coordinate y_3 must be set to zero for minimum norm, ||x^+||_2 = sqrt((u_1^T b / σ_1)^2 + (u_2^T b / σ_2)^2); u_3^T b sets the residual norm, not x^+.",
+        "solution": "The active coordinates are y_1 = 14.0 / 4.0 = 3.50 and y_2 = -6.0 / 2.5 = -2.40 (with y_3 = 0), giving ||x^+||_2 = sqrt(3.50^2 + (-2.40)^2) = sqrt(18.01) = 4.2438.",
+        "lesson_ids": [
+          "numerical-methods-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1872,6 +2032,38 @@
       }
     },
     {
+      "id": "numerical-methods-6:cg-steps-for-tolerance",
+      "type": "numeric",
+      "prompt": "An SPD linear system has spectral condition number κ_2(A) = 100. Using the exact Conjugate Gradient Chebyshev energy-norm contraction bound ||e_k||_A / ||e_0||_A <= 2 ((sqrt(κ_2) - 1) / (sqrt(κ_2) + 1))^k, compute the minimum integer number of CG iterations k guaranteed to achieve ||e_k||_A / ||e_0||_A <= 1.0×10⁻⁴. Enter the integer only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 50,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute ρ = (sqrt(100) - 1) / (sqrt(100) + 1) = 9/11, then solve 2 ρ^k <= 1.0×10⁻⁴ by taking ceil(ln(5.0×10⁻⁵) / ln(9/11)).",
+        "solution": "With ρ = (10 - 1)/(10 + 1) = 9/11, solving 2(9/11)^k <= 1.0×10⁻⁴ gives k >= ln(2×10⁴) / ln(11/9) = 49.352, so k = 50 iterations are guaranteed.",
+        "lesson_ids": [
+          "numerical-methods-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-7:divided-diff-cubic",
       "type": "numeric",
       "prompt": "Given tabulated points (0, 2), (1, 4), (2, 12), and (3, 32), compute the third divided difference f[x_0, x_1, x_2, x_3]. Enter the numerical value only.",
@@ -2185,6 +2377,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic numerical methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-7:chebyshev-remainder-bound",
+      "type": "numeric",
+      "prompt": "A degree-5 polynomial P_5 interpolates f(x) = cos(2x) at 6 Chebyshev roots (n + 1 = 6) mapped onto the interval [0, 3]. Combining the Cauchy remainder bound |f(x) - P_5(x)| <= (max |f^(6)| / 6!) × max_{[0,3]} |ω_6(x)| with the rescaled Chebyshev minimax bound max_{[a,b]} |ω_{n+1}| = 2 ((b - a) / 4)^(n+1), compute the guaranteed worst-case error bound scaled by 100 (i.e., bound × 100). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.1640625,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use max |f^(6)(x)| = 2^6 = 64, 6! = 720, and max_{[0,3]} |ω_6(x)| = 2 × (3/4)^6, then multiply by 100.",
+        "solution": "Here max |f^(6)| = 64 and max_{[0,3]} |ω_6| = 2 × (3/4)^6 = 0.355957, giving bound = (64 / 720) × 0.355957 = 0.031641, or 3.1641 when scaled by 100.",
+        "lesson_ids": [
+          "numerical-methods-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2506,6 +2730,38 @@
       }
     },
     {
+      "id": "numerical-methods-8:clamped-spline-bending-energy",
+      "type": "numeric",
+      "prompt": "A clamped C² cubic spline interpolates uniform nodes x = (0, 0.5, 1.0) (h = 0.5) with values y = (0, 1, 0) and symmetric clamped endpoint slopes S'(0) = 1.0 and S'(1) = -1.0 (so M_2 = M_0). Solve the clamped tridiagonal curvature system for M_0 and M_1, then compute the exact Holladay bending energy integral E_bend = ∫_0^1 [S''(x)]^2 dx = sum_{i=0}^1 (h / 3)(M_i^2 + M_i M_{i+1} + M_{i+1}^2). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 112.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use 2 h M_0 + h M_1 = 6((y_1 - y_0)/h - S'(0)) and h M_0 + 4 h M_1 + h M_2 = 6((y_2 - y_1)/h - (y_1 - y_0)/h) with M_2 = M_0 and h = 0.5.",
+        "solution": "The clamped equations yield M_0 + 0.5 M_1 = 6 and M_0 + 2 M_1 = -24, giving M_1 = -20.0 and M_0 = M_2 = +16.0. Integrating piecewise linear curvature gives E_bend = 2 × (0.5 / 3)(256 - 320 + 400) = 112.0 (exceeding the natural-spline minimum 48.0 per Holladay's theorem).",
+        "lesson_ids": [
+          "numerical-methods-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-9:richardson-deriv",
       "type": "numeric",
       "prompt": "Central-difference approximations of f'(x) (leading error O(h^2)) yield D_c(h) = 2.1720 and D_c(h/2) = 2.1540. Compute the Richardson-extrapolated derivative estimate D_R. Enter the numerical value only.",
@@ -2819,6 +3075,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic numerical methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-9:forward-diff-hopt-error",
+      "type": "numeric",
+      "prompt": "For the forward finite difference D_+(h) = (f(x + h) - f(x)) / h with second-derivative bound M_2 = 12.0 and function roundoff bound ε_f = 1.5×10⁻¹⁶, minimizing the total error bound E_+(h) = (M_2 / 2) h + (2 ε_f) / h over h yields optimal step h_opt = 2 sqrt(ε_f / M_2) and minimum attainable error E_min = 2 sqrt(M_2 ε_f). Compute E_min scaled by 1×10⁸ (i.e., E_min × 1×10⁸). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 8.48528137423857,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate E_min = 2 sqrt(M_2 ε_f) with M_2 = 12.0 and ε_f = 1.5×10⁻¹⁶, then multiply by 1×10⁸.",
+        "solution": "At h_opt = 2 sqrt(1.5×10⁻¹⁶ / 12.0) = 7.071×10⁻⁹, truncation and roundoff balance equally to give E_min = 2 sqrt(12.0 × 1.5×10⁻¹⁶) = 8.4853×10⁻⁸, or 8.4853 when scaled by 1×10⁸.",
+        "lesson_ids": [
+          "numerical-methods-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3140,6 +3428,38 @@
       }
     },
     {
+      "id": "numerical-methods-10:gronwall-global-error-bound",
+      "type": "numeric",
+      "prompt": "A second-order explicit Runge-Kutta method (p = 2) integrates an ODE with Lipschitz constant L = 1.50 over [t_0, t_f] = [0, 2.0] using uniform step size h = 0.050 and single-step local truncation error bounded by τ <= C h^3 with C = 0.40. Using the discrete Grönwall global convergence theorem |E_N| <= (C h^2 / L)(exp(L (t_f - t_0)) - 1), compute the guaranteed global error upper bound scaled by 100 (i.e., |E_N| × 100). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.2723691282125116,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (0.40 × 0.050^2 / 1.50) × (exp(3.0) - 1) and multiply by 100.",
+        "solution": "Here C h^2 / L = (0.40 × 0.0025) / 1.50 = 6.6667×10⁻⁴ and exp(3.0) - 1 = 19.0855, giving |E_N| <= 0.012724, or 1.2724 when scaled by 100.",
+        "lesson_ids": [
+          "numerical-methods-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-11:be-amplification",
       "type": "numeric",
       "prompt": "Apply Backward Euler to the stiff test equation y' = lambda y with z = h * lambda = -49.0. Compute the amplification factor R_BE(-49.0). Enter the numerical value only.",
@@ -3457,6 +3777,38 @@
       }
     },
     {
+      "id": "numerical-methods-11:bdf2-stiff-root",
+      "type": "numeric",
+      "prompt": "Applying the two-step BDF2 integrator (3/2) y_{n+1} - 2 y_n + (1/2) y_{n-1} = h λ y_{n+1} to Dahlquist's test equation y' = λ y with dimensionless stiff parameter z = h λ yields the characteristic polynomial (3/2 - z) r^2 - 2 r + 1/2 = 0. For any real z < -1/2, the roots form a complex-conjugate pair with common modulus |r| = 1 / sqrt(3 - 2 z). Compute |r| at z = -24.0. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.14002800840280097,
+        "unit": "",
+        "tolerance": 0.0005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Check that the discriminant 1 + 2 z = -47 < 0 gives complex-conjugate roots, then apply Vieta's product |r|^2 = (1/2) / (3/2 - z) = 1 / (3 - 2 z) at z = -24.0.",
+        "solution": "At z = -24.0, 3 - 2(-24.0) = 51, so |r_{1,2}| = 1 / sqrt(51) = 0.14003 (decaying cleanly to 0 as z -> -∞, proving L-stability).",
+        "lesson_ids": [
+          "numerical-methods-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "numerical-methods-12:steepest-descent-ratio",
       "type": "numeric",
       "prompt": "Steepest descent with exact line search minimizes a strongly convex quadratic f(x) = (1/2) x^T Q x - b^T x whose Hessian has condition number kappa(Q) = 19.0. Compute the Kantorovich single-step error contraction ratio ((kappa - 1)/(kappa + 1))^2. Enter the numerical value only.",
@@ -3770,6 +4122,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic numerical methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-12:armijo-backtracking-alpha",
+      "type": "numeric",
+      "prompt": "Consider minimizing the convex quadratic f(x) = (1/2) x^T Q x with Q = diag(1, 9) from x_0 = [3, 1]^T along steepest descent p_0 = -∇f(x_0) = [-3, -9]^T. From the closed-form quadratic Armijo sufficient-decrease derivation f(x_0 + α p_0) <= f(x_0) + c_1 α g_0^T p_0, the maximum admissible step length is α_max = 2(1 - c_1)(-g_0^T p_0) / (p_0^T Q p_0). Compute α_max for Armijo parameter c_1 = 0.20. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.1951219512195122,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute -g_0^T p_0 = ||g_0||_2^2 = 3^2 + 9^2 = 90 and p_0^T Q p_0 = 1(-3)^2 + 9(-9)^2 = 738, then multiply α_exact = 90/738 by 2(1 - 0.20).",
+        "solution": "Here α_exact = 90 / 738 = 5/41 ≈ 0.12195, so the Armijo upper bound is α_max = 2(0.80)(5/41) = 8/41 = 0.19512.",
+        "lesson_ids": [
+          "numerical-methods-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic numerical methods derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

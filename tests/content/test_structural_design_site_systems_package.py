@@ -1,4 +1,4 @@
-"""Structural Design & Site Civil Systems 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Structural Design & Site Civil Systems 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -124,33 +124,48 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     mu1 = max(1.4 * 120.0, 1.2 * 120.0 + 1.6 * 165.0 + 0.5 * 40.0, 1.2 * 120.0 + 95.0 + 0.5 * 165.0)
     f3_1 = (2400.0 * 12.0 / (3000.0 * 4.0 + 3000.0 * 8.0 + 2400.0 * 12.0)) * (0.085 * 8400.0)
+    beta1 = (540.0 - 315.0) / math.hypot(52.0, 41.0)
 
     # L2
     rb2 = (3.0 / 8.0) * 18.0 * 6.0 + (5.0 / 16.0) * 60.0
     mba2 = 72.0 + (4.0 / 7.0) * 36.0
+    rb2_settle = (3.0 / 8.0) * 22.0 * 6.0 - 3.0 * 22500.0 * 0.015 / (6.0**3)
 
     # L3
     a3 = (2000.0 * 420.0) / (0.85 * 30.0 * 350.0)
     phi_mn3 = 0.90 * 2000.0 * 420.0 * (520.0 - 0.5 * a3) * 1.0e-6
     vc3 = 0.17 * math.sqrt(30.0) * 350.0 * 520.0 * 1.0e-3
     s3 = (142.0 * 420.0 * 520.0) / ((280.0 / 0.75 - vc3) * 1000.0)
+    a3_tr = (3200.0 * 420.0) / (0.85 * 28.0 * 300.0)
+    c3_tr = a3_tr / 0.85
+    eps_t3 = 0.003 * (460.0 - c3_tr) / c3_tr
+    eps_ty3 = 420.0 / E_STEEL_MPA
+    phi3_tr = 0.65 + 0.25 * (eps_t3 - eps_ty3) / (0.005 - eps_ty3)
+    phi_mn3_tr = phi3_tr * 3200.0 * 420.0 * (460.0 - 0.5 * a3_tr) * 1.0e-6
 
     # L4
     fe4 = (math.pi**2) * E_STEEL_MPA / (72.0**2)
     fcr4 = (0.658 ** (345.0 / fe4)) * 345.0
     phi_pn4 = 0.90 * fcr4 * 9200.0 * 1.0e-3
     lw4 = (540.0 * 1000.0) / (0.75 * 0.60 * 480.0 * 0.707 * 8.0)
+    ip4 = 4.0 * (60.0**2 + 80.0**2)
+    rmax4 = math.hypot(120.0 / 4.0 + (120.0 * 250.0) * 60.0 / ip4, (120.0 * 250.0) * 80.0 / ip4)
 
     # L5
     lb5 = math.sqrt(6.0**2 + 4.0**2)
     delta5 = (360.0 * 1000.0 * lb5 * 1000.0) / (E_STEEL_MPA * 3200.0 * ((6.0 / lb5) ** 2))
     tchord5 = (18.0 * (36.0**2) / 8.0) / 15.0
+    kmf5 = 4.0 * 12.0 * E_STEEL_MPA * 1.80e8 / (4200.0**3) / 1000.0
+    d1_5 = 280.0 / kmf5
+    d2_5 = d1_5 / (1.0 - (9600.0 * d1_5) / (280.0 * 4200.0))
 
     # L6
     gam_p6 = 19.2 - GAMMA_W_KN_M3
     qu6 = 1.3 * 15.0 * 25.13 + (17.5 * 1.20) * 12.72 + 0.4 * gam_p6 * 2.60 * 9.70
     qall6 = (qu6 / 3.0) * (2.60**2)
     dh6 = (4000.0 / 1.90) * (0.045 * math.log10(130.0 / 100.0) + 0.30 * math.log10(170.0 / 130.0))
+    dsig6_b = 160.0 * (1.0 - (1.0 + (3.0 / 4.0) ** 2) ** (-1.5))
+    dh6_bouss = (3000.0 / 1.85) * 0.28 * math.log10((90.0 + dsig6_b) / 90.0)
 
     # L7
     ka7 = math.tan(math.radians(45.0 - 16.0)) ** 2
@@ -162,31 +177,51 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     fs_slope7 = (
         6.0 + (19.6 - GAMMA_W_KN_M3) * 2.80 * (math.cos(b7) ** 2) * math.tan(p7)
     ) / (19.6 * 2.80 * math.sin(b7) * math.cos(b7))
+    tanp7 = math.tan(math.radians(28.0))
+    slices7 = [(4.0, 220.0, math.radians(15.0), 12.0), (4.0, 340.0, math.radians(35.0), 18.0)]
+    denom7 = sum(w_i * math.sin(a_i) for _, w_i, a_i, _ in slices7)
+    fs7_bishop = 1.10
+    for _ in range(50):
+        fs7_bishop = sum(
+            (10.0 * b_i + (w_i - u_i * b_i) * tanp7)
+            / (math.cos(a_i) + math.sin(a_i) * tanp7 / fs7_bishop)
+            for b_i, w_i, a_i, u_i in slices7
+        ) / denom7
 
     # L8
     qp8 = ((0.85 * 1.40 + 0.35 * 2.20 + 0.65 * 0.90) / 4.50) * 90.0 * 4.50 / 360.0
     s_scs8 = 25400.0 / 80.0 - 254.0
     ia8 = 0.2 * s_scs8
     vr8 = (((110.0 - ia8) ** 2) / (110.0 - ia8 + s_scs8) / 1000.0) * 45000.0
+    ie8 = 72.0 / (1000.0 * 3600.0)
+    tc8_min = ((60.0**0.6) * (0.040**0.6) / ((ie8**0.4) * (0.015**0.3))) / 60.0
 
     # L9
     rhs9 = 0.40 + 0.85 + (2.0 * 420.0 / 600.0 - 0.30)
     a_ch9 = (1.80 + 2.0 * 0.90) * 0.90
     p_ch9 = 1.80 + 2.0 * 0.90 * math.sqrt(5.0)
     q_ch9 = (1.0 / 0.025) * a_ch9 * ((a_ch9 / p_ch9) ** (2.0 / 3.0)) * math.sqrt(0.0040)
+    a9_gvf = 2.50 * 1.40
+    rh9_gvf = a9_gvf / (2.50 + 2.0 * 1.40)
+    fr2_9 = ((4.20 / a9_gvf) ** 2) / (G_ACC * 1.40)
+    sf9_gvf = (0.018**2) * (4.20**2) / ((a9_gvf**2) * (rh9_gvf ** (4.0 / 3.0)))
+    dy9_mm = ((0.0040 - sf9_gvf) / (1.0 - fr2_9)) * 50.0 * 1000.0
 
     # L10
     q_seep10 = 4.5e-5 * 5.20 * (4.0 / 10.0) * 40.0 * 1000.0
     fs_pipe10 = ((2.68 - 1.0) / 1.68) / (5.20 / (10.0 * 1.80))
+    hmax10 = math.sqrt(0.60**2 + 3.00e-6 * (24.0**2) / (4.0 * 1.20e-4))
 
     # L11
     r3_11 = (65.0 / 110.0) ** 3
     ie11 = r3_11 * 4500.0 + (1.0 - r3_11) * 1800.0
     dtot11 = 9.50 * (1.0 + 2.0 / (1.0 + 50.0 * 0.008)) + 3.50
+    fn11 = (math.pi / (2.0 * (9.00**2))) * math.sqrt(7.20e7 / 1200.0)
 
     # L12
     fs_up12 = (6100.0 + 12.0 * 280.0) / (GAMMA_W_KN_M3 * 3.20 * 216.0)
     r1_12 = 620.0 * 6.00 / 5.40
+    fd12 = 0.5 * 1.80 * 1000.0 * (1.40 * 3.50) * (3.20**2) / 1000.0
 
     # L13
     sg02, sg06 = traces["SG02"], traces["SG06"]
@@ -219,28 +254,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:lrfd-governing-demand": (mu1, "kN*m"),
         f"{CID}-1:elf-top-story-force": (f3_1, "kN"),
+        f"{CID}-1:fosm-reliability-index": (beta1, ""),
         f"{CID}-2:virtual-work-propped-reaction": (rb2, "kN"),
         f"{CID}-2:moment-distribution-interior": (mba2, "kN*m"),
+        f"{CID}-2:flexibility-propped-settlement": (rb2_settle, "kN"),
         f"{CID}-3:rc-whitney-phi-mn": (phi_mn3, "kN*m"),
         f"{CID}-3:rc-stirrup-spacing": (s3, "mm"),
+        f"{CID}-3:transition-zone-phi-mn": (phi_mn3_tr, "kN*m"),
         f"{CID}-4:steel-column-phi-pn": (phi_pn4, "kN"),
         f"{CID}-4:fillet-weld-length": (lw4, "mm"),
+        f"{CID}-4:eccentric-bolt-group-max-force": (rmax4, "kN"),
         f"{CID}-5:braced-frame-drift": (delta5, "mm"),
         f"{CID}-5:diaphragm-chord-force": (tchord5, "kN"),
+        f"{CID}-5:pdelta-amplified-drift": (d2_5, "mm"),
         f"{CID}-6:footing-allowable-bearing": (qall6, "kN"),
         f"{CID}-6:consolidation-settlement-mm": (dh6, "mm"),
+        f"{CID}-6:boussinesq-clay-settlement": (dh6_bouss, "mm"),
         f"{CID}-7:rankine-total-thrust": (pa7, "kN/m"),
         f"{CID}-7:infinite-slope-fs": (fs_slope7, ""),
+        f"{CID}-7:bishop-two-slice-fs": (fs7_bishop, ""),
         f"{CID}-8:rational-peak-discharge": (qp8, "m^3/s"),
         f"{CID}-8:scs-runoff-volume": (vr8, "m^3"),
+        f"{CID}-8:kinematic-sheet-flow-tc": (tc8_min, "min"),
         f"{CID}-9:modified-puls-rhs": (rhs9, "m^3/s"),
         f"{CID}-9:manning-trapezoidal-flow": (q_ch9, "m^3/s"),
+        f"{CID}-9:gvf-backwater-depth-rise": (dy9_mm, "mm"),
         f"{CID}-10:flownet-seepage-rate": (q_seep10, "L/s"),
         f"{CID}-10:piping-safety-factor": (fs_pipe10, ""),
+        f"{CID}-10:dupuit-underdrain-midspan-head": (hmax10, "m"),
         f"{CID}-11:branson-effective-inertia": (ie11, ""),
         f"{CID}-11:long-term-deflection-mm": (dtot11, "mm"),
+        f"{CID}-11:floor-natural-frequency-hz": (fn11, "Hz"),
         f"{CID}-12:hydrostatic-uplift-fs": (fs_up12, ""),
         f"{CID}-12:strap-footing-reaction": (r1_12, "kN"),
+        f"{CID}-12:hydrodynamic-flood-drag-force": (fd12, "kN"),
         f"{CID}-13:sg02-bearing-fs": (sg02_fs, ""),
         f"{CID}-13:sg06-settlement-mm": (sg06_dh, "mm"),
         f"{CID}-14:coupled-footing-settlement": (dh14, "mm"),
@@ -477,7 +524,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_structural_design_site_systems_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["level"] == "Year 4"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -495,9 +542,9 @@ def test_structural_design_site_systems_package_structure_provenance_and_exclusi
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
-    assert sum(1 for q in BANK.values() if q["type"] == "numeric") == 34
+    assert sum(1 for q in BANK.values() if q["type"] == "numeric") == 46
     assert sum(1 for q in BANK.values() if q["type"] == "data_interpretation") == 17
     assert sum(1 for q in BANK.values() if q["type"] == "single_choice") == 34
     assert sum(1 for q in BANK.values() if q["type"] == "multiple_select") == 17

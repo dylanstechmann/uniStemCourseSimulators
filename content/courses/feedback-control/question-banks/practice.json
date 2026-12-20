@@ -282,6 +282,40 @@
       }
     },
     {
+      "id": "feedback-control-1:jacobian-pendulum-pole",
+      "type": "numeric",
+      "prompt": "A synthetic damped rotary arm obeys J d²θ/dt² + b dθ/dt + m g ℓ sin(θ) = τ(t) with inertia J = 0.250 kg·m², damping b = 0.700 N·m·s/rad, and gravity torque coefficient m g ℓ = 4.00 N·m. Linearizing via the Jacobian around static equilibrium θ₀ = 60.0° (cos θ₀ = 0.500, held by steady trim torque τ₀ = m g ℓ sin θ₀), compute the small-signal natural frequency ω_n = √((m g ℓ cos θ₀) / J) in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.8284271247461903,
+        "unit": "rad/s",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Differentiate m g ℓ sin(θ) at θ₀ = 60.0° to obtain effective linearized stiffness k_eff = m g ℓ cos(θ₀), then compute √(k_eff / J).",
+        "solution": "Linearized restoring stiffness is k_eff = 4.00 × cos(60.0°) = 2.00 N·m/rad, yielding ω_n = √(2.00 / 0.250) = √8.00 = 2.828 rad/s.",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "feedback-control-2:second-order-overshoot",
       "type": "numeric",
       "prompt": "A canonical second-order unity-DC-gain system (zero finite zeros) has damping ratio zeta = 0.480 and natural frequency w_n = 12.0 rad/s. Calculate the unit-step percent overshoot (%OS). Enter the value and unit (%).",
@@ -554,6 +588,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-2:rhp-zero-undershoot-pct",
+      "type": "numeric",
+      "prompt": "A synthetic critically damped non-minimum-phase closed-loop transfer function T(s) = ω_n² (1 - s/z) / (s + ω_n)² has repeated pole at -ω_n with ω_n = 9.00 rad/s and a real right-half-plane zero at +z with z = 6.00 rad/s. Using the exact unit-step peak undershoot y(t_min) = 1 - (1 + ω_n/z) exp(-ω_n / (z + ω_n)) attained at t_min = 1 / (z + ω_n), compute the peak percent undershoot 100 × |y(t_min)|. Enter the value and % unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 37.202909023506606,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate ω_n / z = 1.50 and ω_n / (z + ω_n) = 0.600, then compute 100 × ((1 + 1.50) exp(-0.600) - 1).",
+        "solution": "With ω_n / z = 9.00 / 6.00 = 1.50 and exponent -9.00 / 15.0 = -0.600, y(t_min) = 1 - 2.50 × exp(-0.600) = 1 - 1.3720 = -0.3720, giving 37.20% inverse undershoot at t_min = 0.0667 s.",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -832,6 +898,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-3:disturbance-sensitivity-offset",
+      "type": "numeric",
+      "prompt": "A synthetic unity-feedback loop (H = 1) places proportional controller G_c(s) = 3.40 (no integrator) upstream of plant G_p(s) = 15.0 / ((s + 2.0)(s + 3.0)). A constant step load disturbance D_u(s) = 2.40 / s enters at the plant input between G_c and G_p. After verifying closed-loop Hurwitz stability, apply the Final Value Theorem to Y_d(s) = S(s) G_p(s) D_u(s) to compute the dimensionless steady-state output offset y_d,ss.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.631578947368421,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Confirm s² + 5 s + 57 is strictly Hurwitz, then evaluate G_p(0) = 2.50, S(0) = 1 / (1 + G_c(0) G_p(0)), and y_d,ss = S(0) G_p(0) d₀.",
+        "solution": "Characteristic polynomial s² + 5 s + 57 has all roots in the open LHP. At DC, G_p(0) = 15.0 / 6.0 = 2.50 and L(0) = 3.40 × 2.50 = 8.50, so S(0) = 1 / 9.50 and y_d,ss = (2.50 × 2.40) / 9.50 = 0.6316.",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1129,6 +1227,38 @@
       }
     },
     {
+      "id": "feedback-control-4:routh-shifted-alpha-gain",
+      "type": "numeric",
+      "prompt": "A synthetic third-order feedback loop has closed-loop characteristic polynomial P(s) = s³ + 12 s² + 44 s + (48 + K) for positive gain K > 0. Substitute the origin shift s = s̃ - 1.0 and apply the cubic Routh-Hurwitz inequality to calculate the maximum gain K_max keeping all closed-loop poles strictly left of Re(s) = -1.0 (dimensionless).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 192.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Expand P(s̃ - 1) = (s̃ - 1)³ + 12(s̃ - 1)² + 44(s̃ - 1) + 48 + K = s̃³ + a₂ s̃² + a₁ s̃ + a₀ and enforce a₂ a₁ > a₀.",
+        "solution": "Expanding gives P(s̃ - 1) = s̃³ + 9 s̃² + 23 s̃ + (15 + K). The cubic Routh boundary 9 × 23 > 15 + K yields 207 > 15 + K, hence K_max = 192.0.",
+        "lesson_ids": [
+          "feedback-control-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "feedback-control-5:root-locus-centroid",
       "type": "numeric",
       "prompt": "A unity-feedback system has open-loop transfer function G(s)H(s) = K / [s*(s + 3)*(s + 9)]. Calculate the real-axis asymptote centroid sigma_a. Enter the numerical value only.",
@@ -1399,6 +1529,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-5:complex-pole-departure-angle",
+      "type": "numeric",
+      "prompt": "A synthetic open-loop transfer function G(s)H(s) = K (s + 4.0) / (s (s² + 4.0 s + 13.0)) has finite zero z₁ = -4.0, origin pole p₁ = 0, and complex conjugate poles p₂,₃ = -2.0 ± j3.0. Apply the root-locus angle condition φ_dep = 180° + ∠(p₂ - z₁) - ∠(p₂ - p₁) - ∠(p₂ - p₃) to compute the departure angle φ_dep in degrees (in (-180°, 180°]) from p₂ = -2.0 + j3.0 (enter numeric value in degrees).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 22.619864948040444,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute angles of vectors p₂ - z₁ = 2 + j3, p₂ - p₁ = -2 + j3, and p₂ - p₃ = j6 using atan2(Im, Re).",
+        "solution": "∠(2 + j3) = 56.31°, ∠(-2 + j3) = 123.69°, and ∠(j6) = 90.00°, giving φ_dep = 180° + 56.31° - 123.69° - 90.00° = 22.62°.",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1679,6 +1841,38 @@
       }
     },
     {
+      "id": "feedback-control-6:imc-pi-gain-tuning",
+      "type": "numeric",
+      "prompt": "A synthetic first-order-plus-dead-time thermal plant G_p(s) = K_dc exp(-L s) / (τ s + 1) has DC gain K_dc = 1.60, time constant τ = 24.0 s, and transport dead time L = 2.50 s. Using the Internal Model Control (IMC-PI) tuning derivation K_P = τ / (K_dc (λ + L)) with closed-loop filter constant λ = 3.50 s, calculate the proportional gain K_P (dimensionless).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.4999999999999996,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute τ = 24.0 s, K_dc = 1.60, λ = 3.50 s, and L = 2.50 s into K_P = τ / (K_dc (λ + L)).",
+        "solution": "K_P = 24.0 / (1.60 × (3.50 + 2.50)) = 24.0 / 9.60 = 2.500 (with reset time T_i = τ = 24.0 s).",
+        "lesson_ids": [
+          "feedback-control-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "feedback-control-7:lead-max-phase-deg",
       "type": "numeric",
       "prompt": "A synthetic phase-lead compensator has transfer function C_lead(s) = K_c*(s + 2.0)/(s + 18.0). Calculate its maximum achievable phase lead phi_m in degrees. Enter the numerical value only.",
@@ -1951,6 +2145,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-7:lead-crossover-zero-freq",
+      "type": "numeric",
+      "prompt": "A unity-DC-gain phase-lead compensator (T s + 1) / (α T s + 1) must supply maximum phase lead φ_m = 45.0° at target gain crossover frequency ω_m = 8.00 rad/s. Using α = (1 - sin φ_m) / (1 + sin φ_m) and ω_m = 1 / (T √α), calculate the lead zero break frequency z_c = 1 / T = ω_m √α in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.3137084989847607,
+        "unit": "rad/s",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "First compute α = (1 - sin 45°) / (1 + sin 45°) = 0.1716, then multiply ω_m by √α.",
+        "solution": "With sin 45° = 0.7071, α = 0.2929 / 1.7071 = 0.17157 and √α = 0.41421, placing the lead zero at z_c = 8.00 × 0.41421 = 3.314 rad/s (and pole at p_c = 19.31 rad/s).",
+        "lesson_ids": [
+          "feedback-control-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2248,6 +2476,38 @@
       }
     },
     {
+      "id": "feedback-control-8:second-order-exact-pm",
+      "type": "numeric",
+      "prompt": "For the canonical Type 1 open-loop L(s) = ω_n² / (s (s + 2 ζ ω_n)) with closed-loop damping ratio ζ = 0.400, compute the exact phase margin from the gain-crossover derivation PM = arctan(2 ζ / √(√(1 + 4 ζ⁴) - 2 ζ²)) in degrees (enter numeric value in degrees).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 43.11759796024124,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute x = √(1 + 4 ζ⁴) - 2 ζ² first, then evaluate arctan(2 ζ / √x) in degrees.",
+        "solution": "With ζ = 0.400, 4 ζ⁴ = 0.1024 and 2 ζ² = 0.320, so x = √1.1024 - 0.320 = 0.72995 and √x = 0.85437. Thus PM = arctan(0.800 / 0.85437) = 43.12° (compared to the 100 ζ linear rule 40.0°).",
+        "lesson_ids": [
+          "feedback-control-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "feedback-control-9:nyquist-unstable-plant-kmin",
       "type": "numeric",
       "prompt": "An open-loop unstable plant G_p(s) = 3.0 / (s - 2.0) (P = 1 open-loop RHP pole) is placed in unity negative feedback with proportional gain K > 0. Using the Nyquist criterion Z = N + P, find the minimum stabilizing gain K_min. Enter the numerical value only.",
@@ -2535,6 +2795,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-9:nyquist-p2-crossing-freq",
+      "type": "numeric",
+      "prompt": "A synthetic open-loop unstable plant with two RHP poles (P = 2) is compensated by a lead zero so L(s) = K (s + 6.0) / ((s - 1.0)(s - 2.0)) with K > 0. Setting Im(L(jω)) = 0 for ω > 0 to locate the negative-real-axis Nyquist crossing that produces two counter-clockwise encirclements (N = -2, Z = N + P = 0), calculate the phase-crossover frequency ω_pc in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.47213595499958,
+        "unit": "rad/s",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Write L(jω) = K (6 + jω) / ((2 - ω²) - j3ω), multiply numerator and denominator by the complex conjugate, and set the imaginary part to zero.",
+        "solution": "The imaginary part of (6 + jω)((2 - ω²) + j3ω) is ω(2 - ω²) + 18 ω = ω(20 - ω²) = 0, giving ω_pc = √20 = 4.472 rad/s (where L(jω_pc) = -K/3, stabilizing for K > 3.0).",
+        "lesson_ids": [
+          "feedback-control-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2834,6 +3128,38 @@
       }
     },
     {
+      "id": "feedback-control-10:waterbed-peak-lower-bound",
+      "type": "numeric",
+      "prompt": "A synthetic loop with relative degree at least 2 has one open-loop RHP pole at p = +1.50 rad/s. Suppose the controller enforces |S(jω)| <= ε = 0.200 across [0, ω₁] with ω₁ = 5.00 rad/s and rolls off so |S(jω)| ≈ 1 for ω > ω₂ = 20.0 rad/s. Applying Bode's sensitivity integral ∫ ln|S(jω)| dω = π p, calculate the waterbed lower bound on peak sensitivity M_s,min = exp((π p + ω₁ ln(1/ε)) / (ω₂ - ω₁)) (dimensionless).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.3411413561766445,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute π × 1.50 + 5.00 × ln(5.0), divide by (20.0 - 5.00) = 15.0 rad/s, and exponentiate.",
+        "solution": "Numerator = 1.50 π + 5.00 ln(5.0) = 4.7124 + 8.0472 = 12.7596 rad/s. Dividing by 15.0 rad/s gives 0.85064, so M_s,min = exp(0.85064) = 2.341.",
+        "lesson_ids": [
+          "feedback-control-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "feedback-control-11:kalman-controllability-det",
       "type": "numeric",
       "prompt": "A synthetic two-state plant has A = [[-3, 1], [0, 2]] and B = [[1], [2]]. Form the Kalman controllability matrix C = [B, A*B] and calculate det(C). Enter the numerical value only.",
@@ -3121,6 +3447,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-11:matrix-exponential-state-response",
+      "type": "numeric",
+      "prompt": "A synthetic coupled two-state system dx/dt = A x has defective Jordan-block matrix A = [[-2.0, 1.0], [0.0, -2.0]] and initial state x(0) = [1.00, 4.00]^T. Using the exact matrix exponential exp(A t) = exp(-2 t) [[1, t], [0, 1]], compute the first state component x₁(t) at t = 0.500 s (dimensionless).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.103638323514327,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate x₁(t) = exp(-2 t) (x₁(0) + t x₂(0)) at t = 0.500 s.",
+        "solution": "With A = -2 I + N (N² = 0), exp(A t) = exp(-2 t)(I + t N), so x₁(0.500) = exp(-1.00) × (1.00 + 0.500 × 4.00) = 3.00 / e = 1.104.",
+        "lesson_ids": [
+          "feedback-control-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3429,6 +3787,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-12:ackermann-gain-noncanonical",
+      "type": "numeric",
+      "prompt": "A synthetic non-canonical two-state plant has A = [[2.0, 1.0], [0.0, -2.0]] and B = [[1.0], [1.0]]. Assign closed-loop eigenvalues of A - B K to -3.0 and -5.0 (desired polynomial α_c(s) = s² + 8 s + 15). Using Ackermann's formula K = [0, 1] C⁻¹ α_c(A), calculate the first feedback gain entry k₁ of K = [k₁, k₂] (dimensionless).",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Form C = [B, A B], invert C to find bottom row [0, 1] C⁻¹, evaluate α_c(A) = A² + 8 A + 15 I, and multiply.",
+        "solution": "A B = [3, -2]^T so C = [[1, 3], [1, -2]] (det = -5) and [0, 1] C⁻¹ = [0.20, -0.20]. Since A² = 4 I, α_c(A) = [[35, 8], [0, 3]], yielding K = [0.20 × 35, 0.20 × 8 - 0.20 × 3] = [7.0, 1.0], so k₁ = 7.0.",
+        "lesson_ids": [
+          "feedback-control-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback control derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

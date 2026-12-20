@@ -1,6 +1,6 @@
 # Fluid Mechanics
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 First-principles quantitative fluid mechanics spanning fluid continuum properties, Newtonian/non-Newtonian rheology, surface tension, hydrostatics and metacentric stability, Eulerian kinematics and stream functions, Reynolds Transport Theorem integral mass/momentum/angular-momentum balances, Bernoulli and EGL/HGL diagnostics, exact Navier–Stokes laminar solutions, Buckingham Pi similitude, Moody/Colebrook pipe networks, external boundary layers, drag and circulation lift, open-channel specific energy and hydraulic jumps, and 1D isentropic/normal-shock compressible gas dynamics across synthetic models.
 
@@ -19,28 +19,28 @@ Classical Mechanics (`physics-mechanics`) and Calculus II (`calculus-2`) are req
 
 ## Proposed 14-week schedule
 
-This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts (102 items total), and retrieval card counts (68 cards total).
+This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts (114 items total), and retrieval card counts (80 cards total).
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Fluid Continuum Properties, Viscosity, Rheology & Surface Tension](modules/01-fluid-properties-viscosity-capillarity.md) | 6 | 4 |
-| 2 | [Hydrostatics, Manometry, Submerged-Surface Forces & Metacentric Stability](modules/02-hydrostatics-buoyancy-stability.md) | 6 | 4 |
-| 3 | [Fluid Kinematics, Streamlines, Vorticity, Circulation & Stream Functions](modules/03-fluid-kinematics-vorticity-stream-functions.md) | 6 | 4 |
-| 4 | [Reynolds Transport Theorem & Integral Mass and Linear Momentum Balances](modules/04-rtt-integral-mass-momentum.md) | 6 | 4 |
-| 5 | [Integral Angular Momentum, Turbomachinery Euler Equation & Bernoulli/EGL/HGL](modules/05-angular-momentum-bernoulli-egl-hgl.md) | 6 | 4 |
-| 6 | [Differential Continuity, Navier-Stokes Equations & Exact Unidirectional Solutions](modules/06-navier-stokes-exact-laminar-solutions.md) | 6 | 4 |
-| 7 | [Dimensional Analysis, Buckingham Pi Theorem & Dynamic Similitude](modules/07-dimensional-analysis-buckingham-pi-similitude.md) | 6 | 4 |
-| 8 | [Internal Pipe Flow: Moody Chart, Colebrook-White Friction, Minor Losses & Pipe Networks](modules/08-internal-pipe-flow-moody-minor-losses.md) | 6 | 4 |
-| 9 | [External Boundary Layers: Blasius Laminar Solution, Von Karman Momentum Integral & Separation](modules/09-external-boundary-layers-separation.md) | 6 | 4 |
-| 10 | [Flow Around Immersed Bodies: Pressure/Friction Drag, Terminal Velocity & Lift Circulation](modules/10-drag-lift-immersed-bodies.md) | 6 | 4 |
-| 11 | [Open-Channel Flow: Specific Energy, Froude Criticality, Manning Uniform Flow & Hydraulic Jump](modules/11-open-channel-flow-hydraulic-jump.md) | 6 | 4 |
-| 12 | [Compressible Flow: Acoustic Speed, Isentropic Area-Mach Relations & Normal Shocks](modules/12-compressible-isentropic-normal-shocks.md); [Virtual Lab: Synthetic Pipe-Friction, Open-Channel Jump & Normal-Shock Trace Reconciliation](labs/fluid-flow-diagnostics-lab.md) | 12 | 8 |
+| 1 | [Fluid Continuum Properties, Viscosity, Rheology & Surface Tension](modules/01-fluid-properties-viscosity-capillarity.md) | 7 | 5 |
+| 2 | [Hydrostatics, Manometry, Submerged-Surface Forces & Metacentric Stability](modules/02-hydrostatics-buoyancy-stability.md) | 7 | 5 |
+| 3 | [Fluid Kinematics, Streamlines, Vorticity, Circulation & Stream Functions](modules/03-fluid-kinematics-vorticity-stream-functions.md) | 7 | 5 |
+| 4 | [Reynolds Transport Theorem & Integral Mass and Linear Momentum Balances](modules/04-rtt-integral-mass-momentum.md) | 7 | 5 |
+| 5 | [Integral Angular Momentum, Turbomachinery Euler Equation & Bernoulli/EGL/HGL](modules/05-angular-momentum-bernoulli-egl-hgl.md) | 7 | 5 |
+| 6 | [Differential Continuity, Navier-Stokes Equations & Exact Unidirectional Solutions](modules/06-navier-stokes-exact-laminar-solutions.md) | 7 | 5 |
+| 7 | [Dimensional Analysis, Buckingham Pi Theorem & Dynamic Similitude](modules/07-dimensional-analysis-buckingham-pi-similitude.md) | 7 | 5 |
+| 8 | [Internal Pipe Flow: Moody Chart, Colebrook-White Friction, Minor Losses & Pipe Networks](modules/08-internal-pipe-flow-moody-minor-losses.md) | 7 | 5 |
+| 9 | [External Boundary Layers: Blasius Laminar Solution, Von Karman Momentum Integral & Separation](modules/09-external-boundary-layers-separation.md) | 7 | 5 |
+| 10 | [Flow Around Immersed Bodies: Pressure/Friction Drag, Terminal Velocity & Lift Circulation](modules/10-drag-lift-immersed-bodies.md) | 7 | 5 |
+| 11 | [Open-Channel Flow: Specific Energy, Froude Criticality, Manning Uniform Flow & Hydraulic Jump](modules/11-open-channel-flow-hydraulic-jump.md) | 7 | 5 |
+| 12 | [Compressible Flow: Acoustic Speed, Isentropic Area-Mach Relations & Normal Shocks](modules/12-compressible-isentropic-normal-shocks.md); [Virtual Lab: Synthetic Pipe-Friction, Open-Channel Jump & Normal-Shock Trace Reconciliation](labs/fluid-flow-diagnostics-lab.md) | 13 | 9 |
 | 13 | [Coupled Pump-Piping-Cavitation & Multi-Constraint Hydraulic Trade-Offs](modules/13-coupled-pump-piping-cavitation-tradeoffs.md); [Coupled Pump-Loop Hydraulic Feasibility Audit Project Guide (Optional, Ungraded)](assignments/pump-loop-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: End-to-End Multi-Regime Fluid Conservation Audit](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Fluid Systems](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 34 seeded `authored-variants-v1` variants across all numeric items), 68 retrieval cards, 1 synthetic CSV fluid-diagnostics virtual lab (`labs/fluid-flow-diagnostics-lab.md`), 1 optional coupled pump-loop feasibility project guide (`assignments/pump-loop-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder diagnostics), 114 public practice items (with 34 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV fluid-diagnostics virtual lab (`labs/fluid-flow-diagnostics-lab.md`), 1 optional coupled pump-loop feasibility project guide (`assignments/pump-loop-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

@@ -1,6 +1,6 @@
 # Heat and Mass Transfer Scope Crosswalk
 
-This crosswalk covers `heat-mass-transfer` version `0.1.0` (14 proposed weeks, 17 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare, MIT-hosted open textbook, OpenStax, and NIST comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or engineering safety/regulatory qualification.
+This crosswalk covers `heat-mass-transfer` version `0.2.0` (14 proposed weeks, 17 modules/lessons; Wave 6F deepening on 2026-12-19 upgraded core modules 01–12 with first-principles KaTeX derivations, quantitative regime scaling tables, and experimental confounders, adding 12 derivation-level numeric practice items and 12 retrieval cards while preserving `partial`, `unreviewed`, and `formative-only` status). It is an AI-assisted comparison against official public MIT OpenCourseWare, MIT-hosted open textbook, OpenStax, and NIST comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or engineering safety/regulatory qualification.
 
 ## Comparator boundaries
 

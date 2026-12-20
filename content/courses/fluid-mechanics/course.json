@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Fluid Mechanics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV fluid-diagnostics virtual lab, 1 optional coupled pump-loop project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Fluid Mechanics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV fluid-diagnostics virtual lab, 1 optional coupled pump-loop project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-19 (0.2.0): Wave 6F quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.006 / 18.355 / Kundu-Cohen / White rigor), quantitative scaling and regime tables, and experimental-confounder sections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering roughness/minor-loss separation, pump-piping NPSH/cavitation identifiability, and compressible normal-shock checks. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -659,13 +660,15 @@
             "fluid-mechanics-1:rheology-capillary-table",
             "fluid-mechanics-1:knudsen-continuum-regime",
             "fluid-mechanics-1:sutherland-viscosity-trend",
-            "fluid-mechanics-1:fluid-properties-select"
+            "fluid-mechanics-1:fluid-properties-select",
+            "fluid-mechanics-1:rotational-viscometer-torque"
           ],
           "card_ids": [
             "fluid-mechanics-1-card-1",
             "fluid-mechanics-1-card-2",
             "fluid-mechanics-1-card-3",
-            "fluid-mechanics-1-card-4"
+            "fluid-mechanics-1-card-4",
+            "fluid-mechanics-1-card-5"
           ]
         }
       ]
@@ -695,13 +698,15 @@
             "fluid-mechanics-2:hydrostatic-manometry-table",
             "fluid-mechanics-2:hydrostatic-pressure-paradox",
             "fluid-mechanics-2:compressible-isothermal-atmosphere",
-            "fluid-mechanics-2:hydrostatics-stability-select"
+            "fluid-mechanics-2:hydrostatics-stability-select",
+            "fluid-mechanics-2:inclined-gate-center-of-pressure"
           ],
           "card_ids": [
             "fluid-mechanics-2-card-1",
             "fluid-mechanics-2-card-2",
             "fluid-mechanics-2-card-3",
-            "fluid-mechanics-2-card-4"
+            "fluid-mechanics-2-card-4",
+            "fluid-mechanics-2-card-5"
           ]
         }
       ]
@@ -731,13 +736,15 @@
             "fluid-mechanics-3:kinematics-streamfunction-table",
             "fluid-mechanics-3:streamline-pathline-streakline",
             "fluid-mechanics-3:incompressible-strain-trace",
-            "fluid-mechanics-3:kinematics-vorticity-select"
+            "fluid-mechanics-3:kinematics-vorticity-select",
+            "fluid-mechanics-3:rankine-vortex-circulation"
           ],
           "card_ids": [
             "fluid-mechanics-3-card-1",
             "fluid-mechanics-3-card-2",
             "fluid-mechanics-3-card-3",
-            "fluid-mechanics-3-card-4"
+            "fluid-mechanics-3-card-4",
+            "fluid-mechanics-3-card-5"
           ]
         }
       ]
@@ -767,13 +774,15 @@
             "fluid-mechanics-4:rtt-momentum-table",
             "fluid-mechanics-4:rtt-intensive-property",
             "fluid-mechanics-4:moving-cv-relative-velocity",
-            "fluid-mechanics-4:integral-momentum-select"
+            "fluid-mechanics-4:integral-momentum-select",
+            "fluid-mechanics-4:poiseuille-momentum-flux-beta"
           ],
           "card_ids": [
             "fluid-mechanics-4-card-1",
             "fluid-mechanics-4-card-2",
             "fluid-mechanics-4-card-3",
-            "fluid-mechanics-4-card-4"
+            "fluid-mechanics-4-card-4",
+            "fluid-mechanics-4-card-5"
           ]
         }
       ]
@@ -803,13 +812,15 @@
             "fluid-mechanics-5:bernoulli-egl-hgl-table",
             "fluid-mechanics-5:bernoulli-assumptions",
             "fluid-mechanics-5:hgl-egl-nozzle-behavior",
-            "fluid-mechanics-5:angular-momentum-bernoulli-select"
+            "fluid-mechanics-5:angular-momentum-bernoulli-select",
+            "fluid-mechanics-5:euler-impeller-shaft-torque"
           ],
           "card_ids": [
             "fluid-mechanics-5-card-1",
             "fluid-mechanics-5-card-2",
             "fluid-mechanics-5-card-3",
-            "fluid-mechanics-5-card-4"
+            "fluid-mechanics-5-card-4",
+            "fluid-mechanics-5-card-5"
           ]
         }
       ]
@@ -839,13 +850,15 @@
             "fluid-mechanics-6:navier-stokes-poiseuille-table",
             "fluid-mechanics-6:navier-stokes-pressure-gradient",
             "fluid-mechanics-6:couette-zero-shear-location",
-            "fluid-mechanics-6:navier-stokes-exact-select"
+            "fluid-mechanics-6:navier-stokes-exact-select",
+            "fluid-mechanics-6:stokes-startup-wall-shear"
           ],
           "card_ids": [
             "fluid-mechanics-6-card-1",
             "fluid-mechanics-6-card-2",
             "fluid-mechanics-6-card-3",
-            "fluid-mechanics-6-card-4"
+            "fluid-mechanics-6-card-4",
+            "fluid-mechanics-6-card-5"
           ]
         }
       ]
@@ -875,13 +888,15 @@
             "fluid-mechanics-7:similitude-scaling-table",
             "fluid-mechanics-7:buckingham-pi-rank",
             "fluid-mechanics-7:weber-strouhal-roles",
-            "fluid-mechanics-7:similitude-pi-select"
+            "fluid-mechanics-7:similitude-pi-select",
+            "fluid-mechanics-7:froude-reynolds-distortion-ratio"
           ],
           "card_ids": [
             "fluid-mechanics-7-card-1",
             "fluid-mechanics-7-card-2",
             "fluid-mechanics-7-card-3",
-            "fluid-mechanics-7-card-4"
+            "fluid-mechanics-7-card-4",
+            "fluid-mechanics-7-card-5"
           ]
         }
       ]
@@ -911,13 +926,15 @@
             "fluid-mechanics-8:pipe-network-parallel-table",
             "fluid-mechanics-8:entrance-length-laminar-turbulent",
             "fluid-mechanics-8:moody-fully-rough-regime",
-            "fluid-mechanics-8:pipe-flow-moody-select"
+            "fluid-mechanics-8:pipe-flow-moody-select",
+            "fluid-mechanics-8:borda-carnot-expansion-loss"
           ],
           "card_ids": [
             "fluid-mechanics-8-card-1",
             "fluid-mechanics-8-card-2",
             "fluid-mechanics-8-card-3",
-            "fluid-mechanics-8-card-4"
+            "fluid-mechanics-8-card-4",
+            "fluid-mechanics-8-card-5"
           ]
         }
       ]
@@ -947,13 +964,15 @@
             "fluid-mechanics-9:boundary-layer-integral-table",
             "fluid-mechanics-9:momentum-integral-shear",
             "fluid-mechanics-9:adverse-pressure-gradient-separation",
-            "fluid-mechanics-9:boundary-layer-select"
+            "fluid-mechanics-9:boundary-layer-select",
+            "fluid-mechanics-9:blasius-local-wall-shear"
           ],
           "card_ids": [
             "fluid-mechanics-9-card-1",
             "fluid-mechanics-9-card-2",
             "fluid-mechanics-9-card-3",
-            "fluid-mechanics-9-card-4"
+            "fluid-mechanics-9-card-4",
+            "fluid-mechanics-9-card-5"
           ]
         }
       ]
@@ -983,13 +1002,15 @@
             "fluid-mechanics-10:drag-lift-aerodynamics-table",
             "fluid-mechanics-10:bluff-vs-streamlined-drag",
             "fluid-mechanics-10:drag-crisis-mechanism",
-            "fluid-mechanics-10:drag-lift-select"
+            "fluid-mechanics-10:drag-lift-select",
+            "fluid-mechanics-10:elliptic-wing-downwash-speed"
           ],
           "card_ids": [
             "fluid-mechanics-10-card-1",
             "fluid-mechanics-10-card-2",
             "fluid-mechanics-10-card-3",
-            "fluid-mechanics-10-card-4"
+            "fluid-mechanics-10-card-4",
+            "fluid-mechanics-10-card-5"
           ]
         }
       ]
@@ -1019,13 +1040,15 @@
             "fluid-mechanics-11:open-channel-energy-table",
             "fluid-mechanics-11:specific-energy-choking",
             "fluid-mechanics-11:hydraulic-jump-momentum-vs-energy",
-            "fluid-mechanics-11:open-channel-select"
+            "fluid-mechanics-11:open-channel-select",
+            "fluid-mechanics-11:open-channel-choking-bump"
           ],
           "card_ids": [
             "fluid-mechanics-11-card-1",
             "fluid-mechanics-11-card-2",
             "fluid-mechanics-11-card-3",
-            "fluid-mechanics-11-card-4"
+            "fluid-mechanics-11-card-4",
+            "fluid-mechanics-11-card-5"
           ]
         }
       ]
@@ -1055,13 +1078,15 @@
             "fluid-mechanics-12:compressible-nozzle-shock-table",
             "fluid-mechanics-12:choked-nozzle-mass-flux",
             "fluid-mechanics-12:converging-diverging-backpressure",
-            "fluid-mechanics-12:compressible-shock-select"
+            "fluid-mechanics-12:compressible-shock-select",
+            "fluid-mechanics-12:choked-nozzle-mass-flow"
           ],
           "card_ids": [
             "fluid-mechanics-12-card-1",
             "fluid-mechanics-12-card-2",
             "fluid-mechanics-12-card-3",
-            "fluid-mechanics-12-card-4"
+            "fluid-mechanics-12-card-4",
+            "fluid-mechanics-12-card-5"
           ]
         }
       ]
@@ -1265,9 +1290,10 @@
         "fluid-mechanics-1:rheology-capillary-table",
         "fluid-mechanics-1:knudsen-continuum-regime",
         "fluid-mechanics-1:sutherland-viscosity-trend",
-        "fluid-mechanics-1:fluid-properties-select"
+        "fluid-mechanics-1:fluid-properties-select",
+        "fluid-mechanics-1:rotational-viscometer-torque"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "fluid-mechanics-2-practice",
@@ -1288,9 +1314,10 @@
         "fluid-mechanics-2:hydrostatic-manometry-table",
         "fluid-mechanics-2:hydrostatic-pressure-paradox",
         "fluid-mechanics-2:compressible-isothermal-atmosphere",
-        "fluid-mechanics-2:hydrostatics-stability-select"
+        "fluid-mechanics-2:hydrostatics-stability-select",
+        "fluid-mechanics-2:inclined-gate-center-of-pressure"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "fluid-mechanics-3-practice",
@@ -1311,9 +1338,10 @@
         "fluid-mechanics-3:kinematics-streamfunction-table",
         "fluid-mechanics-3:streamline-pathline-streakline",
         "fluid-mechanics-3:incompressible-strain-trace",
-        "fluid-mechanics-3:kinematics-vorticity-select"
+        "fluid-mechanics-3:kinematics-vorticity-select",
+        "fluid-mechanics-3:rankine-vortex-circulation"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-4-practice",
@@ -1334,9 +1362,10 @@
         "fluid-mechanics-4:rtt-momentum-table",
         "fluid-mechanics-4:rtt-intensive-property",
         "fluid-mechanics-4:moving-cv-relative-velocity",
-        "fluid-mechanics-4:integral-momentum-select"
+        "fluid-mechanics-4:integral-momentum-select",
+        "fluid-mechanics-4:poiseuille-momentum-flux-beta"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-5-practice",
@@ -1357,9 +1386,10 @@
         "fluid-mechanics-5:bernoulli-egl-hgl-table",
         "fluid-mechanics-5:bernoulli-assumptions",
         "fluid-mechanics-5:hgl-egl-nozzle-behavior",
-        "fluid-mechanics-5:angular-momentum-bernoulli-select"
+        "fluid-mechanics-5:angular-momentum-bernoulli-select",
+        "fluid-mechanics-5:euler-impeller-shaft-torque"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-6-practice",
@@ -1380,9 +1410,10 @@
         "fluid-mechanics-6:navier-stokes-poiseuille-table",
         "fluid-mechanics-6:navier-stokes-pressure-gradient",
         "fluid-mechanics-6:couette-zero-shear-location",
-        "fluid-mechanics-6:navier-stokes-exact-select"
+        "fluid-mechanics-6:navier-stokes-exact-select",
+        "fluid-mechanics-6:stokes-startup-wall-shear"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-7-practice",
@@ -1403,9 +1434,10 @@
         "fluid-mechanics-7:similitude-scaling-table",
         "fluid-mechanics-7:buckingham-pi-rank",
         "fluid-mechanics-7:weber-strouhal-roles",
-        "fluid-mechanics-7:similitude-pi-select"
+        "fluid-mechanics-7:similitude-pi-select",
+        "fluid-mechanics-7:froude-reynolds-distortion-ratio"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-8-practice",
@@ -1426,9 +1458,10 @@
         "fluid-mechanics-8:pipe-network-parallel-table",
         "fluid-mechanics-8:entrance-length-laminar-turbulent",
         "fluid-mechanics-8:moody-fully-rough-regime",
-        "fluid-mechanics-8:pipe-flow-moody-select"
+        "fluid-mechanics-8:pipe-flow-moody-select",
+        "fluid-mechanics-8:borda-carnot-expansion-loss"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-9-practice",
@@ -1449,9 +1482,10 @@
         "fluid-mechanics-9:boundary-layer-integral-table",
         "fluid-mechanics-9:momentum-integral-shear",
         "fluid-mechanics-9:adverse-pressure-gradient-separation",
-        "fluid-mechanics-9:boundary-layer-select"
+        "fluid-mechanics-9:boundary-layer-select",
+        "fluid-mechanics-9:blasius-local-wall-shear"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-10-practice",
@@ -1472,9 +1506,10 @@
         "fluid-mechanics-10:drag-lift-aerodynamics-table",
         "fluid-mechanics-10:bluff-vs-streamlined-drag",
         "fluid-mechanics-10:drag-crisis-mechanism",
-        "fluid-mechanics-10:drag-lift-select"
+        "fluid-mechanics-10:drag-lift-select",
+        "fluid-mechanics-10:elliptic-wing-downwash-speed"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-11-practice",
@@ -1495,9 +1530,10 @@
         "fluid-mechanics-11:open-channel-energy-table",
         "fluid-mechanics-11:specific-energy-choking",
         "fluid-mechanics-11:hydraulic-jump-momentum-vs-energy",
-        "fluid-mechanics-11:open-channel-select"
+        "fluid-mechanics-11:open-channel-select",
+        "fluid-mechanics-11:open-channel-choking-bump"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-12-practice",
@@ -1518,9 +1554,10 @@
         "fluid-mechanics-12:compressible-nozzle-shock-table",
         "fluid-mechanics-12:choked-nozzle-mass-flux",
         "fluid-mechanics-12:converging-diverging-backpressure",
-        "fluid-mechanics-12:compressible-shock-select"
+        "fluid-mechanics-12:compressible-shock-select",
+        "fluid-mechanics-12:choked-nozzle-mass-flow"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "fluid-mechanics-13-lab",
@@ -1698,10 +1735,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Fluid Mechanics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled pump-loop project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "summary": "Wave 6F quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All fluid properties, channels, pipe networks, wind-tunnel models, pump curves, and shock traces are synthetic teaching models rather than experimental measurements.",
     "Professional-engineer (PE) hydraulic stamping, ASME/API pipeline code certification, spillway/dam safety licensing, aircraft airworthiness qualification, clinical hemodynamic or arterial-flow diagnosis, human/patient dosing, regulatory approval (FDA/EMA), and commercial equipment distribution are explicitly out of scope.",

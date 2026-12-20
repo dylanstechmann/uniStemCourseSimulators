@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Feedback Control Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV step/frequency/delay virtual lab, 1 optional multi-constraint compensator audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Feedback Control Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV step/frequency/delay virtual lab, 1 optional multi-constraint compensator audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.004 / 6.302 / 16.06 / Åström-Murray / Franklin-Powell-Emami-Naeini rigor), quantitative scaling and regime comparison tables, and model-breakdown/physical-confounder sections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering delay-vs-lag Bode identifiability, Bode waterbed / M_s robustness bounds, and observer-bandwidth noise amplification trade-offs. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -660,13 +661,15 @@
             "feedback-control-1:modeling-mason-table",
             "feedback-control-1:block-mason-select",
             "feedback-control-1:thermal-plant-pole",
-            "feedback-control-1:nontouching-loops-def"
+            "feedback-control-1:nontouching-loops-def",
+            "feedback-control-1:jacobian-pendulum-pole"
           ],
           "card_ids": [
             "feedback-control-1-card-1",
             "feedback-control-1-card-2",
             "feedback-control-1-card-3",
-            "feedback-control-1-card-4"
+            "feedback-control-1-card-4",
+            "feedback-control-1-card-5"
           ]
         }
       ]
@@ -695,13 +698,15 @@
             "feedback-control-2:transient-specs-table",
             "feedback-control-2:dominant-poles-select",
             "feedback-control-2:first-order-rise-time",
-            "feedback-control-2:complex-pole-damping"
+            "feedback-control-2:complex-pole-damping",
+            "feedback-control-2:rhp-zero-undershoot-pct"
           ],
           "card_ids": [
             "feedback-control-2-card-1",
             "feedback-control-2-card-2",
             "feedback-control-2-card-3",
-            "feedback-control-2-card-4"
+            "feedback-control-2-card-4",
+            "feedback-control-2-card-5"
           ]
         }
       ]
@@ -730,13 +735,15 @@
             "feedback-control-3:error-constants-table",
             "feedback-control-3:system-type-select",
             "feedback-control-3:sensor-gain-sensitivity",
-            "feedback-control-3:type1-parabola-error"
+            "feedback-control-3:type1-parabola-error",
+            "feedback-control-3:disturbance-sensitivity-offset"
           ],
           "card_ids": [
             "feedback-control-3-card-1",
             "feedback-control-3-card-2",
             "feedback-control-3-card-3",
-            "feedback-control-3-card-4"
+            "feedback-control-3-card-4",
+            "feedback-control-3-card-5"
           ]
         }
       ]
@@ -766,13 +773,15 @@
             "feedback-control-4:routh-quartic-table",
             "feedback-control-4:routh-special-cases-select",
             "feedback-control-4:rhp-root-count-sign",
-            "feedback-control-4:shifted-routh-margin"
+            "feedback-control-4:shifted-routh-margin",
+            "feedback-control-4:routh-shifted-alpha-gain"
           ],
           "card_ids": [
             "feedback-control-4-card-1",
             "feedback-control-4-card-2",
             "feedback-control-4-card-3",
-            "feedback-control-4-card-4"
+            "feedback-control-4-card-4",
+            "feedback-control-4-card-5"
           ]
         }
       ]
@@ -802,13 +811,15 @@
             "feedback-control-5:root-locus-metrics-table",
             "feedback-control-5:root-locus-rules-select",
             "feedback-control-5:departure-angle-complex-pole",
-            "feedback-control-5:gain-magnitude-condition"
+            "feedback-control-5:gain-magnitude-condition",
+            "feedback-control-5:complex-pole-departure-angle"
           ],
           "card_ids": [
             "feedback-control-5-card-1",
             "feedback-control-5-card-2",
             "feedback-control-5-card-3",
-            "feedback-control-5-card-4"
+            "feedback-control-5-card-4",
+            "feedback-control-5-card-5"
           ]
         }
       ]
@@ -838,13 +849,15 @@
             "feedback-control-6:pid-tuning-antiwindup-table",
             "feedback-control-6:pid-architecture-select",
             "feedback-control-6:zn-integral-time",
-            "feedback-control-6:windup-mechanism"
+            "feedback-control-6:windup-mechanism",
+            "feedback-control-6:imc-pi-gain-tuning"
           ],
           "card_ids": [
             "feedback-control-6-card-1",
             "feedback-control-6-card-2",
             "feedback-control-6-card-3",
-            "feedback-control-6-card-4"
+            "feedback-control-6-card-4",
+            "feedback-control-6-card-5"
           ]
         }
       ]
@@ -874,13 +887,15 @@
             "feedback-control-7:lead-lag-design-table",
             "feedback-control-7:lead-lag-tradeoffs-select",
             "feedback-control-7:lag-kv-multiplier",
-            "feedback-control-7:lag-slow-tail-pole"
+            "feedback-control-7:lag-slow-tail-pole",
+            "feedback-control-7:lead-crossover-zero-freq"
           ],
           "card_ids": [
             "feedback-control-7-card-1",
             "feedback-control-7-card-2",
             "feedback-control-7-card-3",
-            "feedback-control-7-card-4"
+            "feedback-control-7-card-4",
+            "feedback-control-7-card-5"
           ]
         }
       ]
@@ -910,13 +925,15 @@
             "feedback-control-8:bode-margins-table",
             "feedback-control-8:bode-asymptotes-select",
             "feedback-control-8:bode-db-factor",
-            "feedback-control-8:bode-slope-phase-rule"
+            "feedback-control-8:bode-slope-phase-rule",
+            "feedback-control-8:second-order-exact-pm"
           ],
           "card_ids": [
             "feedback-control-8-card-1",
             "feedback-control-8-card-2",
             "feedback-control-8-card-3",
-            "feedback-control-8-card-4"
+            "feedback-control-8-card-4",
+            "feedback-control-8-card-5"
           ]
         }
       ]
@@ -946,13 +963,15 @@
             "feedback-control-9:nyquist-encirclement-table",
             "feedback-control-9:nyquist-contour-select",
             "feedback-control-9:nyquist-negative-real-pm",
-            "feedback-control-9:nyquist-detour-double-origin"
+            "feedback-control-9:nyquist-detour-double-origin",
+            "feedback-control-9:nyquist-p2-crossing-freq"
           ],
           "card_ids": [
             "feedback-control-9-card-1",
             "feedback-control-9-card-2",
             "feedback-control-9-card-3",
-            "feedback-control-9-card-4"
+            "feedback-control-9-card-4",
+            "feedback-control-9-card-5"
           ]
         }
       ]
@@ -982,13 +1001,15 @@
             "feedback-control-10:robustness-delay-table",
             "feedback-control-10:sensitivity-tradeoffs-select",
             "feedback-control-10:st-noise-disturbance-split",
-            "feedback-control-10:pade-validity-bound"
+            "feedback-control-10:pade-validity-bound",
+            "feedback-control-10:waterbed-peak-lower-bound"
           ],
           "card_ids": [
             "feedback-control-10-card-1",
             "feedback-control-10-card-2",
             "feedback-control-10-card-3",
-            "feedback-control-10-card-4"
+            "feedback-control-10-card-4",
+            "feedback-control-10-card-5"
           ]
         }
       ]
@@ -1018,13 +1039,15 @@
             "feedback-control-11:state-space-modal-table",
             "feedback-control-11:realization-properties-select",
             "feedback-control-11:observable-cancellation",
-            "feedback-control-11:matrix-exp-definition"
+            "feedback-control-11:matrix-exp-definition",
+            "feedback-control-11:matrix-exponential-state-response"
           ],
           "card_ids": [
             "feedback-control-11-card-1",
             "feedback-control-11-card-2",
             "feedback-control-11-card-3",
-            "feedback-control-11-card-4"
+            "feedback-control-11-card-4",
+            "feedback-control-11-card-5"
           ]
         }
       ]
@@ -1054,13 +1077,15 @@
             "feedback-control-12:pole-placement-observer-table",
             "feedback-control-12:state-feedback-observer-select",
             "feedback-control-12:precompensator-nr-calc",
-            "feedback-control-12:observer-speed-rule"
+            "feedback-control-12:observer-speed-rule",
+            "feedback-control-12:ackermann-gain-noncanonical"
           ],
           "card_ids": [
             "feedback-control-12-card-1",
             "feedback-control-12-card-2",
             "feedback-control-12-card-3",
-            "feedback-control-12-card-4"
+            "feedback-control-12-card-4",
+            "feedback-control-12-card-5"
           ]
         }
       ]
@@ -1263,9 +1288,10 @@
         "feedback-control-1:modeling-mason-table",
         "feedback-control-1:block-mason-select",
         "feedback-control-1:thermal-plant-pole",
-        "feedback-control-1:nontouching-loops-def"
+        "feedback-control-1:nontouching-loops-def",
+        "feedback-control-1:jacobian-pendulum-pole"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "feedback-control-2-practice",
@@ -1286,9 +1312,10 @@
         "feedback-control-2:transient-specs-table",
         "feedback-control-2:dominant-poles-select",
         "feedback-control-2:first-order-rise-time",
-        "feedback-control-2:complex-pole-damping"
+        "feedback-control-2:complex-pole-damping",
+        "feedback-control-2:rhp-zero-undershoot-pct"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "feedback-control-3-practice",
@@ -1309,9 +1336,10 @@
         "feedback-control-3:error-constants-table",
         "feedback-control-3:system-type-select",
         "feedback-control-3:sensor-gain-sensitivity",
-        "feedback-control-3:type1-parabola-error"
+        "feedback-control-3:type1-parabola-error",
+        "feedback-control-3:disturbance-sensitivity-offset"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "feedback-control-4-practice",
@@ -1332,9 +1360,10 @@
         "feedback-control-4:routh-quartic-table",
         "feedback-control-4:routh-special-cases-select",
         "feedback-control-4:rhp-root-count-sign",
-        "feedback-control-4:shifted-routh-margin"
+        "feedback-control-4:shifted-routh-margin",
+        "feedback-control-4:routh-shifted-alpha-gain"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "feedback-control-5-practice",
@@ -1355,9 +1384,10 @@
         "feedback-control-5:root-locus-metrics-table",
         "feedback-control-5:root-locus-rules-select",
         "feedback-control-5:departure-angle-complex-pole",
-        "feedback-control-5:gain-magnitude-condition"
+        "feedback-control-5:gain-magnitude-condition",
+        "feedback-control-5:complex-pole-departure-angle"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "feedback-control-6-practice",
@@ -1378,9 +1408,10 @@
         "feedback-control-6:pid-tuning-antiwindup-table",
         "feedback-control-6:pid-architecture-select",
         "feedback-control-6:zn-integral-time",
-        "feedback-control-6:windup-mechanism"
+        "feedback-control-6:windup-mechanism",
+        "feedback-control-6:imc-pi-gain-tuning"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "feedback-control-7-practice",
@@ -1401,9 +1432,10 @@
         "feedback-control-7:lead-lag-design-table",
         "feedback-control-7:lead-lag-tradeoffs-select",
         "feedback-control-7:lag-kv-multiplier",
-        "feedback-control-7:lag-slow-tail-pole"
+        "feedback-control-7:lag-slow-tail-pole",
+        "feedback-control-7:lead-crossover-zero-freq"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "feedback-control-8-practice",
@@ -1424,9 +1456,10 @@
         "feedback-control-8:bode-margins-table",
         "feedback-control-8:bode-asymptotes-select",
         "feedback-control-8:bode-db-factor",
-        "feedback-control-8:bode-slope-phase-rule"
+        "feedback-control-8:bode-slope-phase-rule",
+        "feedback-control-8:second-order-exact-pm"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "feedback-control-9-practice",
@@ -1447,9 +1480,10 @@
         "feedback-control-9:nyquist-encirclement-table",
         "feedback-control-9:nyquist-contour-select",
         "feedback-control-9:nyquist-negative-real-pm",
-        "feedback-control-9:nyquist-detour-double-origin"
+        "feedback-control-9:nyquist-detour-double-origin",
+        "feedback-control-9:nyquist-p2-crossing-freq"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "feedback-control-10-practice",
@@ -1470,9 +1504,10 @@
         "feedback-control-10:robustness-delay-table",
         "feedback-control-10:sensitivity-tradeoffs-select",
         "feedback-control-10:st-noise-disturbance-split",
-        "feedback-control-10:pade-validity-bound"
+        "feedback-control-10:pade-validity-bound",
+        "feedback-control-10:waterbed-peak-lower-bound"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "feedback-control-11-practice",
@@ -1493,9 +1528,10 @@
         "feedback-control-11:state-space-modal-table",
         "feedback-control-11:realization-properties-select",
         "feedback-control-11:observable-cancellation",
-        "feedback-control-11:matrix-exp-definition"
+        "feedback-control-11:matrix-exp-definition",
+        "feedback-control-11:matrix-exponential-state-response"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "feedback-control-12-practice",
@@ -1516,9 +1552,10 @@
         "feedback-control-12:pole-placement-observer-table",
         "feedback-control-12:state-feedback-observer-select",
         "feedback-control-12:precompensator-nr-calc",
-        "feedback-control-12:observer-speed-rule"
+        "feedback-control-12:observer-speed-rule",
+        "feedback-control-12:ackermann-gain-noncanonical"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "feedback-control-13-lab",
@@ -1696,10 +1733,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Feedback Control Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV loop-identification virtual lab, optional multi-constraint compensator audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "summary": "Wave 6G quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and physical-confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability, waterbed robustness, and observer-noise criteria. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All plants, frequency sweeps, step traces, time delays, state matrices, and compensator parameters are synthetic teaching models rather than experimental measurements.",
     "Physical hardware commissioning, industrial PLC or safety-interlock certification, aerospace flight-control qualification, human or patient closed-loop drug-delivery dosing, FDA/EMA regulatory approval, and commercial controller distribution are explicitly out of scope.",

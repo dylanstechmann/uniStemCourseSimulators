@@ -1,61 +1,96 @@
 # Epigenetic Plasticity and Chromatin Memory: Bivalent Domains, Methylation Fidelity, and X-State
 
-**Course:** Stem Cell Biology (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no clinical, dosing, regulatory, or wet-lab culture claims.
+**Course:** Stem Cell Biology (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no clinical, dosing, regulatory, or wet-lab culture claims.
 
 ## 1. Bivalent Chromatin Poising in Pluripotent Genomes
 
-Even when two cells share identical DNA sequences and similar baseline transcription-factor levels, their responsiveness to inductive signals differs dramatically depending on **chromatin accessibility** and **histone modification memory**. A signature feature of pluripotent stem-cell promoters is **bivalent chromatin**: the simultaneous coexistence of the activating mark **H3K4me3** (trimethylation of histone H3 lysine 4, deposited by Trithorax/COMPASS complexes) and the repressive mark **H3K27me3** (trimethylation of histone H3 lysine 27, deposited by Polycomb repressive complex 2, PRC2) at developmentally poised lineage-specifying loci.
+Cells sharing identical DNA sequences and similar transcription-factor levels still respond differently to inductive cues depending on **chromatin accessibility** and **histone modification memory**. Pluripotent promoters frequently carry **bivalent chromatin**: simultaneous **H3K4me3** (activating mark deposited by Trithorax/COMPASS) and **H3K27me3** (repressive mark deposited by Polycomb repressive complex 2, PRC2). In a three-state promoter model—**active ($A$)**, **bivalent ($B$)**, and **repressed ($R$)**—H3K4me3 primes RNA Polymerase II initiation while H3K27me3 holds elongation in check, keeping basal transcription near zero while lowering the barrier for rapid resolution into $A$ or $R$. By contrast, compacted heterochromatin (DNA methylation + H3K9me3) suppresses reactivation rates $k_{RA}$ by orders of magnitude, producing strong **epigenetic hysteresis**.
 
-In a kinetic three-state chromatin model, each nucleosome array at a lineage promoter transitions among **unmodified ($U$)**, **active ($A$, H3K4me3-dominated)**, **bivalent ($B$, H3K4me3 + H3K27me3 poised)**, and **silenced ($R$, H3K27me3-dominated)** states. Because H3K4me3 recruits RNA Polymerase II initiation machinery while H3K27me3 holds elongation in check, a bivalent locus maintains near-zero steady-state mRNA output while reducing the kinetic transition barrier needed to resolve rapidly into either $A$ (upon inductive activation) or $R$ (upon silencing of alternative lineages).
+## 2. First-Principles Derivation: Stochastic Histone Master Equation, Cooperative Feedback, and Epigenetic Memory Timescales
 
-Quantitatively, if a promoter resolves from bivalent state $B$ into active state $A$ at rate $k_{BA}$ and into stable repression $R$ at rate $k_{BR}$, the **resolving branching probability** toward activation is:
+### 2.1 Two-State and Three-State Histone Markov Master Equations
+
+Model an independent nucleosome switching between unmodified ($U$) and modified ($M$, e.g., H3K27me3) states with writer rate $k_+$ and combined erasure/dilution rate $k_-$. The state probabilities $\mathbf{P}(t) = (P_U, P_M)^\top$ satisfy the **continuous-time Markov master equation**:
+
+$$\frac{d}{dt}\begin{pmatrix} P_U \\ P_M \end{pmatrix} = \begin{pmatrix} -k_+ & k_- \\ k_+ & -k_- \end{pmatrix}\begin{pmatrix} P_U \\ P_M \end{pmatrix} = \mathbf{Q}\mathbf{P}.$$
+
+Using $P_U = 1 - P_M$ gives $\frac{dP_M}{dt} = k_+ - (k_+ + k_-) P_M$. Generator $\mathbf{Q}$ has eigenvalues $\lambda_0 = 0$ and $\lambda_1 = -(k_+ + k_-)$, yielding equilibrium occupancy and transient relaxation:
+
+$$P_M^* = \frac{k_+}{k_+ + k_-}, \qquad P_M(t) = P_M^* + \left[P_M(0) - P_M^*\right]e^{-(k_+ + k_-)t}.$$
+
+For the binary indicator $X(t) \in \{0, 1\}$ at stationarity, $\mathbb{E}[X(\Delta t) \mid X(0) = 1] = P_M^* + (1 - P_M^*) e^{-(k_+ + k_-)\Delta t}$, yielding the exact two-time autocorrelation function:
+
+$$C(\Delta t) = \operatorname{Cov}(X(0), X(\Delta t)) = P_M^*(1 - P_M^*)\,\exp\!\left(-\frac{\Delta t}{\tau_{\text{mem}}}\right), \qquad \tau_{\text{mem}} = \frac{1}{k_+ + k_-}.$$
+
+An independent histone mark therefore forgets its parental state on the turnover scale $\tau_{\text{mem}} = (k_+ + k_-)^{-1}$—under two cell cycles when replication halves histones each S phase ($k_{\text{dil}} \approx \ln(2)/T_{\text{cyc}}$).
+
+For the **three-state bivalent promoter** $(A, B, R)$ resolving from $B \to A$ at rate $k_{BA}$ and $B \to R$ at rate $k_{BR}$ (slow return $k_{AB}, k_{RB} \ll k_{BA}, k_{BR}$), $\frac{dP_B}{dt} = -(k_{BA} + k_{BR})P_B$ and $\frac{dP_A}{dt} = k_{BA} P_B$ integrate from $P_B(0) = 1$ to $P_A(t) = \frac{k_{BA}}{k_{BA} + k_{BR}}[1 - e^{-(k_{BA} + k_{BR})t}]$, proving:
 
 $$P_{\text{act}} = \frac{k_{BA}}{k_{BA} + k_{BR}}, \qquad \tau_{\text{res}} = \frac{1}{k_{BA} + k_{BR}}.$$
 
-Note the contrast with deeply silenced heterochromatin ($R \to A$), where DNA methylation and H3K9me3 compaction can reduce $k_{RA}$ by orders of magnitude, creating strong **epigenetic hysteresis**: pushing a differentiated cell back to pluripotency requires overcoming far higher chromatin barriers than maintaining an already poised pluripotent locus.
+### 2.2 Cooperative Read–Write Positive Feedback and Multi-Generation Memory
 
-## 2. CpG Maintenance Methylation Fidelity and Exponential Memory Decay
+How do differentiated tissues maintain histone silencing across dozens of mitoses despite $50\%$ histone dilution at each S phase? Through **cooperative read–write positive feedback**: the EED subunit of PRC2 binds pre-existing H3K27me3 on neighboring nucleosomes and allosterically stimulates EZH2 to methylate newly incorporated unmodified histones across a domain of $N_{\text{nuc}}$ nucleosomes. Modeling the domain-averaged modified fraction $m \in [0, 1]$ with basal recruitment $k_0$, cooperative read–write feedback $k_{\text{fb}}$, and Hill exponent $n \ge 2$:
 
-While histone marks turn over within hours to a few cell cycles unless reinforced, **5-methylcytosine (5mC) at symmetric CpG dinucleotides** provides durable mitotically heritable memory. During DNA replication (S phase), a fully methylated parental CpG site becomes **hemimethylated** across both daughter duplexes. Maintenance methyltransferase **DNMT1** (guided by UHRF1) restores full methylation with per-division **maintenance fidelity** $f_m \in [0, 1]$, while *de novo* methylation (DNMT3A/3B) acts at rate $f_d \ll 1$ and active TET-mediated or passive replication-coupled demethylation removes marks.
+$$\frac{dm}{dt} = \left(k_0 + k_{\text{fb}}\frac{m^n}{K_m^n + m^n}\right)(1 - m) - k_- m.$$
 
-In the pure passive-loss limit ($f_d = 0$, no active erasure beyond imperfect maintenance), a CpG site initially methylated with probability $M_0$ retains methylation after $n$ cell divisions according to the geometric decay law:
+When cooperative feedback exceeds the bifurcation threshold ($k_{\text{fb}} > k_{\text{fb,crit}}$), the chromatin domain becomes bistable between a low-mark active state $m_-$ and a high-mark silenced state $m_+$. In the underlying $N_{\text{nuc}}$-nucleosome birth–death master equation, stochastic switching between $m_+$ and $m_-$ requires a collective fluctuation across roughly $N_{\text{nuc}}$ coupled nucleosomes; by large-deviation (Wentzell–Freidlin / Kramers) scaling, the epigenetic memory autocorrelation time grows **exponentially with chromatin domain size**:
 
-$$M(n) = M_0 \, f_m^{n}.$$
+$$\tau_{\text{mem}}(N_{\text{nuc}}) \sim \tau_0\,\exp\!\left(\Delta \Phi \, N_{\text{nuc}}\right),$$
 
-Even a subtle drop in maintenance fidelity causes dramatic divergence over dozens of divisions:
-- At high somatic/primed fidelity $f_m = 0.995$, after $n = 50$ divisions $f_m^{50} = 0.995^{50} = 0.7783$ ($77.8\%$ retention).
-- In naive hypomethylation regimes (for example, global erasure when DNMT1/UHRF1 recruitment is suppressed and $f_m$ drops to $0.50$, pure replication dilution), methylation halves every division: $0.50^{10} = 9.77 \times 10^{-4}$ after only 10 divisions.
+where $\Delta \Phi > 0$ is the per-nucleosome epigenetic barrier. Even a modest domain of $N_{\text{nuc}} = 20\text{–}40$ coupled nucleosomes transforms an hour-scale single-nucleosome mark into stable multi-generation cellular memory.
 
-When *de novo* methylation rate $f_d$ per division also operates on unmethylated sites, the single-site Markov transition across one cell cycle is:
+### 2.3 Mitotic CpG Maintenance Methylation Recurrence and Relaxation Constant
 
-$$M_{n+1} = f_m M_n + f_d (1 - M_n) = f_d + (f_m - f_d) M_n,$$
+Symmetric **5-methylcytosine (5mC) at CpG dinucleotides** provides an even more direct mitotic copy mechanism. During S phase, each methylated parental CpG becomes hemimethylated across both daughter duplexes. Maintenance methyltransferase **DNMT1** (guided by UHRF1) restores full methylation with per-division **maintenance fidelity** $f_m \in [0, 1]$, while *de novo* methylation (DNMT3A/3B) methylates unmethylated sites at rate $f_d \in [0, 1]$. The single-site probability $M_n$ after $n$ divisions obeys the affine Markov recurrence:
 
-which converges exponentially (with contraction factor $f_m - f_d$) to the steady-state methylation equilibrium:
+$$M_{n+1} = f_m M_n + f_d (1 - M_n) = f_d + (f_m - f_d) M_n.$$
 
-$$M_\infty = \frac{f_d}{1 - f_m + f_d}.$$
+Setting $M_\infty = f_d + (f_m - f_d) M_\infty$ gives the steady-state equilibrium, and subtracting $M_\infty$ from both sides reveals exact geometric contraction with eigenvalue $\rho = f_m - f_d$:
 
-For example, if $f_m = 0.990$ and $f_d = 0.010$, then $M_\infty = \frac{0.010}{0.010 + 0.010} = 0.500$, whereas if $f_m = 0.995$ and $f_d = 0.020$, $M_\infty = \frac{0.020}{0.005 + 0.020} = 0.800$. Incomplete erasure during reprogramming leaves **residual somatic methylation memory** when $n$ is too small for $(f_m - f_d)^n$ to decay below measurement noise, biasing progeny toward their tissue of origin.
+$$M_\infty = \frac{f_d}{1 - f_m + f_d}, \qquad M_n - M_\infty = (M_0 - M_\infty)(f_m - f_d)^n.$$
+
+In the pure passive-loss limit ($f_d = 0$), $M_\infty = 0$ and $M(n) = M_0 f_m^n$. Writing $(f_m - f_d)^n = \exp(-n / n_{\text{mem}})$ for $f_m > f_d$ defines the exact **mitotic epigenetic memory autocorrelation constant** in cell divisions:
+
+$$n_{\text{mem}} = -\frac{1}{\ln(f_m - f_d)} \approx \frac{1}{(1 - f_m) + f_d} \quad \text{when } (1 - f_m) + f_d \ll 1.$$
+
+At high somatic fidelity ($f_m = 0.995, f_d = 0$), $n_{\text{mem}} = -1/\ln(0.995) = 199.5$ divisions ($f_m^{50} = 0.7783$); under naive global erasure ($f_m = 0.50, f_d = 0$), $n_{\text{mem}} = 1/\ln(2) = 1.44$ divisions ($0.50^{10} = 9.77 \times 10^{-4}$).
 
 ## 3. X-Chromosome Dosage State Across Pluripotency Transitions
 
-In female ($XX$) mammalian pluripotent cells, X-chromosome status serves as a sensitive quantitative readout of chromatin state:
-- **Naive pluripotency ($X_a X_a$):** Both X chromosomes remain transcriptionally active (*XIST* repressed by the naive pluripotency network), giving an X-linked to autosomal median expression ratio near $X{:}A \approx 1.0$ relative to active baseline (or $2\times$ single-X output prior to dosage compensation, depending on normalization).
-- **Primed pluripotency and somatic differentiation ($X_a X_i$):** One X chromosome is coated by *XIST* lncRNA, recruits PRC2/H3K27me3 and CpG island methylation, and becomes transcriptionally silenced ($X_i$), producing monoallelic expression of X-linked genes ($f_{\text{biallelic}} \to 0$ outside escapees) and characteristic Barr-body heterochromatin.
-- **Erosion artifact ($X_a X_e$):** Prolonged maintenance in suboptimal primed states can cause irreversible *XIST* loss and partial reactivation without restoring true naive regulation, creating an epigenetic artifact that compromises lineage differentiation fidelity.
+In female ($XX$) mammalian pluripotent cells, X-chromosome state provides a genome-wide chromatin integrity benchmark:
+- **Naive pluripotency ($X_a X_a$):** Both X chromosomes stay transcriptionally active (*XIST* repressed by the naive core network), maintaining biallelic X-linked expression.
+- **Primed pluripotency and somatic states ($X_a X_i$):** One X chromosome is coated by *XIST* lncRNA, recruits PRC2/H3K27me3 and promoter CpG methylation, and forms silenced Barr-body heterochromatin ($f_{\text{biallelic}} \to 0$ outside escapee loci).
+- **Erosion artifact ($X_a X_e$):** Prolonged maintenance in suboptimal primed states can cause irreversible *XIST* loss and partial derepression without restoring genuine naive regulation, degrading downstream differentiation fidelity.
 
-## 4. Worked Example: Methylation Decay and Steady-State Epigenetic Memory
+## 4. Quantitative Scaling & Regime Comparison Table
 
-Consider synthetic stem-cell locus `SynthEpi-4A` starting at full somatic methylation $M_0 = 0.950$ during a transition where maintenance fidelity is $f_m = 0.960$ and *de novo* methylation rate is $f_d = 0.010$ per cell division:
+| Chromatin / Epigenetic Mechanism | Governing Kinetic Law | Characteristic Memory Time $\tau_{\text{mem}}$ or $n_{\text{mem}}$ | Reversibility / Hysteresis | Primary Diagnostic Readout |
+| --- | --- | --- | --- | --- |
+| Independent single-nucleosome mark | 2-state Markov $dP_M/dt = k_+ P_U - k_- P_M$ | $\tau_{\text{mem}} = (k_+ + k_-)^{-1}$ ($\lesssim 1\text{–}2$ cycles) | Rapidly reversible; no hysteresis | Exponential $C(\Delta t)$ decay |
+| Bivalent poised promoter ($B \to A/R$) | 3-state absorbing/slow-return chain | $\tau_{\text{res}} = (k_{BA} + k_{BR})^{-1}$ | Low activation barrier; rapid fork | $P_{\text{act}} = k_{BA}/(k_{BA} + k_{BR})$ |
+| Cooperative PRC2/H3K27me3 domain | Nonlinear read–write feedback ($N_{\text{nuc}}$ sites) | $\tau_{\text{mem}} \propto \exp(\Delta \Phi \, N_{\text{nuc}})$ | Strong bistable hysteresis | Sharp bimodal domain switching |
+| High-fidelity somatic CpG ($f_m \approx 0.995$) | Affine Markov $M_{n+1} = f_d + (f_m - f_d) M_n$ | $n_{\text{mem}} = -1/\ln(f_m - f_d) \approx 200$ div | Slow somatic memory decay | Residual tissue-of-origin 5mC |
+| Naive replication-coupled demethylation | Pure dilution ($f_m \approx 0.50, f_d \approx 0$) | $n_{\text{mem}} = 1/\ln(2) = 1.44$ div | Global hypomethylation reset | Rapid $2^{-n}$ global 5mC drop |
+| X-chromosome state ($X_a X_a, X_a X_i, X_a X_e$) | Chromosome-wide *XIST* + PRC2 + 5mC lock | Stable across $> 100$ divisions | Irreversible upon $X_a X_e$ erosion | Allelic SNP ratio & *XIST* coating |
 
-1. **Steady-state equilibrium:**
-   $$M_\infty = \frac{f_d}{1 - f_m + f_d} = \frac{0.010}{1 - 0.960 + 0.010} = \frac{0.010}{0.050} = 0.200.$$
-2. **Methylation after $n = 20$ divisions:** Using the exact recurrence solution $M_n = M_\infty + (M_0 - M_\infty)(f_m - f_d)^n$:
-   $$f_m - f_d = 0.960 - 0.010 = 0.950, \qquad 0.950^{20} = 0.35849.$$
+## 5. Worked Example: Methylation Decay, Steady State, and Epigenetic Memory Constant
+
+Consider synthetic stem-cell locus `SynthEpi-4A` starting at somatic methylation $M_0 = 0.950$ during a transition with maintenance fidelity $f_m = 0.960$ and *de novo* methylation rate $f_d = 0.010$ per division:
+
+1. **Steady-state equilibrium and relaxation eigenvalue:**
+   $$M_\infty = \frac{f_d}{1 - f_m + f_d} = \frac{0.010}{1 - 0.960 + 0.010} = \frac{0.010}{0.050} = 0.200, \qquad \rho = f_m - f_d = 0.950.$$
+   The exact mitotic epigenetic memory constant is $n_{\text{mem}} = -1 / \ln(0.950) = 19.50$ cell divisions.
+2. **Methylation after $n = 20$ divisions:** Using $M_n = M_\infty + (M_0 - M_\infty)\rho^n$ with $0.950^{20} = 0.35849$:
    $$M_{20} = 0.200 + (0.950 - 0.200)(0.35849) = 0.200 + 0.750(0.35849) = 0.4689.$$
-3. **Pure passive loss comparison ($f_d = 0, f_m = 0.960$):** Without *de novo* methylation, $M_{20}^{\text{passive}} = 0.950 \times 0.960^{20} = 0.950 \times 0.44200 = 0.4199$.
+3. **Pure passive loss comparison ($f_d = 0, f_m = 0.960$):** Without *de novo* writing, $M_{20}^{\text{passive}} = 0.950 \times 0.960^{20} = 0.950 \times 0.44200 = 0.4199$.
 
-Even after 20 divisions, $M_{20} = 0.4689$ remains more than double the asymptotic floor $M_\infty = 0.200$, illustrating why low-passage reprogrammed cells retain detectable **epigenetic memory** of their starting state.
+Even after 20 divisions ($\approx 1\times n_{\text{mem}}$), $M_{20} = 0.4689$ remains more than double $M_\infty = 0.200$, explaining why low-passage reprogrammed clones retain detectable epigenetic memory of their donor lineage.
 
-## 5. Model Assumptions and Non-Operational Boundaries
+## 6. Model Breakdown & Experimental Confounders
 
-Single-CpG Markov models neglect cooperative neighbor-assisted methylation spreading (histone–DNA cross-talk across CpG islands) and cell-cycle phase heterogeneity. Bivalent poising models simplify multi-subunit chromatin remodeling into lumped first-order rates. All numbers are synthetic mathematical inputs; no laboratory protocols or clinical actions are implied.
+1. **Population-averaging pseudo-bivalency:** Standard bulk ChIP-seq cannot distinguish true simultaneous H3K4me3 + H3K27me3 co-occupancy on the same nucleosome ($B$) from a heterogeneous $50{:}50$ mixture of pure active ($A$) and pure repressed ($R$) cells; sequential re-ChIP or single-cell multi-mark profiling is required to verify true bivalency.
+2. **Bisulfite ambiguity between 5mC and 5hmC:** Conventional sodium bisulfite sequencing reads both 5-methylcytosine (5mC) and TET-oxidized 5-hydroxymethylcytosine (5hmC) as methylated, masking active enzymatic demethylation as artificially high maintenance fidelity $f_m$.
+3. **Neighbor-coupled CpG island spreading:** Independent single-CpG Markov chains neglect cooperative DNMT1/UHRF1 and TET recruitment across dense CpG islands, which sharpens switch-like island methylation compared to single-site geometric decay.
+4. **Asynchronous cell-cycle timing:** Population-averaged methylation vs. elapsed calendar time blurs division number $n$ when subpopulations divide at heterogeneous rates or enter transient $G_0$ quiescence.
+5. **Non-clinical and non-operational boundary:** All chromatin rates, fidelities, and epigenetic trajectories are synthetic mathematical models; no laboratory assay recipe, reprogramming procedure, or clinical diagnostic standard is implied.

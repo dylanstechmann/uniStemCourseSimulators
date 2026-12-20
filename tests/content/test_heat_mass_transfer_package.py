@@ -1,4 +1,4 @@
-"""Heat and Mass Transfer 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Heat and Mass Transfer 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -114,60 +114,99 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     r1_a = 1.0 / (50.0 * 1.50) + 0.060 / (1.50 * 1.50) + 0.080 / (0.200 * 1.50) + 1.0 / (20.0 * 1.50)
     q1_b = (2.0 * math.pi * 5.00 * 0.400 * 120.0) / math.log(0.060 / 0.030)
+    rcr1 = 0.240 / 12.0
+    ratio1_cr = (rcr1 / 0.0080) / (1.0 + math.log(rcr1 / 0.0080))
 
     # L2
     tmax2 = 310.0 + (6.00e5 * 0.025) / 300.0 + (6.00e5 * (0.025 ** 2)) / (2.0 * 25.0)
     m2 = math.sqrt((40.0 * 4.0) / (160.0 * 0.010))
     etaf2 = math.tanh(m2 * 0.080) / (m2 * 0.080)
+    bi_d2 = (100.0 * 0.0040) / 100.0
+    m2_conv = math.sqrt(100.0 / (100.0 * 0.0040))
+    sqrt_bi2 = math.sqrt(bi_d2)
+    epsf2_conv = (1.0 / sqrt_bi2) * (
+        (math.sinh(m2_conv * 0.040) + sqrt_bi2 * math.cosh(m2_conv * 0.040))
+        / (math.cosh(m2_conv * 0.040) + sqrt_bi2 * math.sinh(m2_conv * 0.040))
+    )
 
     # L3
     tau3 = (8000.0 * 450.0 * (0.030 / 6.0)) / 120.0
     t3_a = 300.0 + (700.0 - 300.0) * math.exp(-150.0 / tau3)
     eta3 = 0.030 / (2.0 * math.sqrt(2.00e-6 * 225.0))
     t3_b = 500.0 + (300.0 - 500.0) * math.erf(eta3)
+    zeta1_3 = 0.8603335890193797
+    c1_3 = (4.0 * math.sin(zeta1_3)) / (2.0 * zeta1_3 + math.sin(2.0 * zeta1_3))
+    fo3 = (4.00e-6 * 320.0) / (0.040 ** 2)
+    t3_heisler = 300.0 + (580.0 - 300.0) * c1_3 * math.exp(-(zeta1_3 ** 2) * fo3)
 
     # L4
     t_node4 = (450.0 + 330.0 + 390.0 + 310.0) / 4.0 + (2.00e5 * (0.020 ** 2)) / (4.0 * 20.0)
     bi_dx4 = (150.0 * 0.020) / 15.0
     dt_max4 = ((1.0 / (2.0 * (2.0 + bi_dx4))) * (0.020 ** 2)) / 4.00e-6
+    bi_dx4_corner = (180.0 * 0.020) / 12.0
+    t_corner4 = (
+        410.0 + 390.0 + 2.0 * bi_dx4_corner * 300.0 + (6.00e5 * (0.020 ** 2)) / (2.0 * 12.0)
+    ) / (2.0 * (1.0 + bi_dx4_corner))
 
     # L5
     re5 = (8.00 * 0.400) / 1.60e-5
     h5 = (0.664 * (re5 ** 0.5) * (0.710 ** (1.0 / 3.0)) * 0.0260) / 0.400
     re5_mix = (18.0 * 1.20) / 1.60e-5
     h5_mix = ((0.037 * (re5_mix ** 0.8) - 871.0) * (0.710 ** (1.0 / 3.0)) * 0.0260) / 1.20
+    cf5_rc = 0.560 / (0.5 * 1.15 * (16.0 ** 2))
+    hx5_rc = ((cf5_rc / 2.0) / (0.710 ** (2.0 / 3.0))) * 1.15 * 1007.0 * 16.0
 
     # L6
     re6 = (4.0 * 0.150) / (math.pi * 0.025 * 5.00e-4)
     h6 = (0.023 * (re6 ** 0.8) * (3.50 ** 0.4) * 0.600) / 0.025
     tmo6 = 380.0 - (380.0 - 300.0) * math.exp(-(1200.0 * math.pi * 0.020 * 2.50) / (0.100 * 4180.0))
+    f6_gn = (0.790 * math.log(6500.0) - 1.64) ** (-2.0)
+    nu6_gn = ((f6_gn / 8.0) * (6500.0 - 1000.0) * 5.40) / (
+        1.0 + 12.7 * ((f6_gn / 8.0) ** 0.5) * (5.40 ** (2.0 / 3.0) - 1.0)
+    )
+    h6_gn = (nu6_gn * 0.610) / 0.024
 
     # L7
     ra7 = (9.81 * (1.0 / 320.0) * 40.0 * (0.500 ** 3)) / (1.80e-5 * 2.55e-5)
     nu7 = (0.825 + (0.387 * (ra7 ** (1.0 / 6.0))) / ((1.0 + (0.492 / 0.706) ** (9.0 / 16.0)) ** (8.0 / 27.0))) ** 2
     h7 = (nu7 * 0.0278) / 0.500
     h7_cond = 0.729 * ((960.0 * 959.4 * 9.81 * 2.26e6 * (0.680 ** 3)) / (3.00e-4 * 15.0 * 0.020)) ** 0.25
+    delta7_um = (
+        (
+            (4.0 * 0.680 * 3.00e-4 * 6.0 * 0.040)
+            / (960.0 * (960.0 - 0.600) * 9.81 * 2.26e6)
+        )
+        ** 0.25
+    ) * 1.0e6
 
     # L8
     lmtd8 = ((440.0 - 340.0) - (360.0 - 300.0)) / math.log((440.0 - 340.0) / (360.0 - 300.0))
     q8 = eps_counterflow(4800.0 / 2400.0, 2400.0 / 3600.0) * 2400.0 * (450.0 - 300.0) / 1000.0
+    area8_fouled = (0.720 / (1.0 - 0.720)) * 2800.0 * (1.0 / 1200.0 + 2.50e-4)
 
     # L9
     lmax9 = 2897.8 / 1200.0
     q9_plate = (SIGMA_SB * (900.0 ** 4 - 400.0 ** 4)) / (1.0 / 0.500 + 1.0 / 0.800 - 1.0)
+    q9_n3 = (SIGMA_SB * (900.0 ** 4 - 300.0 ** 4)) / (
+        1.0 / 0.600 + 1.0 / 0.600 - 1.0 + 3.0 * (2.0 / 0.080 - 1.0)
+    )
 
     # L10
     n10_stef = ((50.0 * 2.00e-5) / 0.040) * math.log((1.0 - 0.050) / (1.0 - 0.250))
     phi10 = 0.0030 * math.sqrt(0.800 / 2.00e-6)
     eta10_cat = math.tanh(phi10) / phi10
+    m10_uptake = 2.0 * 18.0 * math.sqrt((2.00e-9 * 1800.0) / math.pi)
 
     # L11
     hm11 = 60.0 / (1200.0 * (1.20 ** (2.0 / 3.0)))
     kl11 = 1.0 / (1.0 / 2.00e-4 + 1.0 / (2.50 * 4.00e-3))
+    sh11_lam = 0.664 * (((0.250 * 0.400) / 1.00e-6) ** 0.5) * ((1.00e-6 / 1.25e-9) ** (1.0 / 3.0))
 
     # L12
     mdot12 = (45.0 * (312.0 - 294.0)) / 2.45e6
     t_life12 = (1000.0 * (2.00e-4 ** 2)) / (8.0 * 2.50e-5 * 0.020)
+    bm12 = 0.400 / (1.0 - 0.400)
+    t_life12_sp = (4.00e-4 ** 2) / ((8.0 * 1.00 * 2.00e-5 / 800.0) * math.log(1.0 + bm12))
 
     # L13
     hm02 = eval_lab_trace(traces["HM02"])
@@ -192,28 +231,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:composite-wall-resistance": (r1_a, "K/W"),
         f"{CID}-1:cylindrical-shell-heat-rate": (q1_b, "W"),
+        f"{CID}-1:critical-radius-heat-loss-ratio": (ratio1_cr, ""),
         f"{CID}-2:slab-generation-tmax": (tmax2, "K"),
         f"{CID}-2:pin-fin-efficiency": (etaf2, ""),
+        f"{CID}-2:convective-tip-fin-effectiveness": (epsf2_conv, ""),
         f"{CID}-3:lumped-sphere-temp": (t3_a, "K"),
         f"{CID}-3:semi-infinite-erf-temp": (t3_b, "K"),
+        f"{CID}-3:heisler-one-term-centerline": (t3_heisler, "K"),
         f"{CID}-4:steady-2d-interior-node": (t_node4, "K"),
         f"{CID}-4:explicit-convective-dt-max": (dt_max4, "s"),
+        f"{CID}-4:convective-corner-node-temp": (t_corner4, "K"),
         f"{CID}-5:laminar-flat-plate-h": (h5, "W/(m^2*K)"),
         f"{CID}-5:mixed-flat-plate-h": (h5_mix, "W/(m^2*K)"),
+        f"{CID}-5:reynolds-colburn-local-h": (hx5_rc, "W/(m^2*K)"),
         f"{CID}-6:dittus-boelter-tube-h": (h6, "W/(m^2*K)"),
         f"{CID}-6:isothermal-wall-outlet-temp": (tmo6, "K"),
+        f"{CID}-6:gnielinski-tube-h": (h6_gn, "W/(m^2*K)"),
         f"{CID}-7:vertical-plate-natural-conv": (h7, "W/(m^2*K)"),
         f"{CID}-7:nusselt-horizontal-condensation": (h7_cond, "W/(m^2*K)"),
+        f"{CID}-7:nusselt-film-thickness-delta": (delta7_um, "μm"),
         f"{CID}-8:counterflow-lmtd": (lmtd8, "K"),
         f"{CID}-8:counterflow-ntu-duty": (q8, "kW"),
+        f"{CID}-8:balanced-counterflow-fouled-area": (area8_fouled, "m^2"),
         f"{CID}-9:wien-peak-wavelength": (lmax9, "μm"),
         f"{CID}-9:two-plate-radiosity-flux": (q9_plate, "W/m^2"),
+        f"{CID}-9:n-shield-radiosity-flux": (q9_n3, "W/m^2"),
         f"{CID}-10:stefan-diffusion-flux": (n10_stef, "mol/(m^2*s)"),
         f"{CID}-10:thiele-effectiveness": (eta10_cat, ""),
+        f"{CID}-10:semi-infinite-cumulative-uptake": (m10_uptake, "mol/m^2"),
         f"{CID}-11:chilton-colburn-hm": (hm11, "m/s"),
         f"{CID}-11:two-film-overall-kl": (kl11, "m/s"),
+        f"{CID}-11:laminar-liquid-sherwood": (sh11_lam, ""),
         f"{CID}-12:wet-bulb-evap-flux": (mdot12, ""),
         f"{CID}-12:droplet-d2-lifetime": (t_life12, "s"),
+        f"{CID}-12:spalding-droplet-d2-lifetime": (t_life12_sp, "s"),
         f"{CID}-13:hm02-h-pred": (hm02["h"], ""),
         f"{CID}-13:hm06-q-pred": (hm06["q"], ""),
         f"{CID}-14:coupled-twall": (twall14, "K"),
@@ -446,7 +497,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_heat_mass_transfer_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -458,7 +509,7 @@ def test_heat_mass_transfer_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_sources = {

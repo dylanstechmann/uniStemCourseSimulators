@@ -1,4 +1,4 @@
-"""Immunology 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Immunology 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -128,31 +128,68 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     g11 = 0.30 + 0.090 * 10.0
     a_crit_11 = (12.0 - math.sqrt(12.0 ** 2 - 4.0 * (g11 ** 2) * (4.0 ** 2))) / (2.0 * g11)
 
+    tr1_d = -(0.040 + 0.060)
+    det1_d = 0.040 * 0.060 + 0.0040
+    td1_d = 2.0 * math.pi / (0.5 * math.sqrt(4.0 * det1_d - tr1_d ** 2))
+    h_base_4d = -2.0 * (0.35 * math.log2(0.35) + 0.15 * math.log2(0.15))
+    h_mut_5d = (0.750 ** 2) / (0.750 ** 2 + 0.500 ** 2)
+    h_wt_5d = (0.250 ** 2) / (0.250 ** 2 + 0.500 ** 2)
+    g50_5d = math.log2(1.0 / 0.0050) / ((4.0 - 1.0) * (h_mut_5d - h_wt_5d))
+    pe_10d = 0.60 * 120.0 / 48.0
+    da_10d = 0.012 * (120.0 ** 2) / 48.0
+    geff_11d = 0.25 + 0.050 * 15.0
+    acrit_11d = (15.0 - math.sqrt(15.0 ** 2 - 4.0 * (geff_11d ** 2) * (6.0 ** 2))) / (2.0 * geff_11d)
+    du_11d = (
+        0.5 * geff_11d * (acrit_11d ** 2)
+        - 15.0 * acrit_11d
+        + 15.0 * 6.0 * math.atan(acrit_11d / 6.0)
+    )
+    deff_12d = 0.50 + 0.025 * 20.0
+    lam_12d = 0.5 * (-(deff_12d + 4.0) + math.sqrt((deff_12d - 4.0) ** 2 + 4.0 * 12.0))
+
     return {
         "immunology-1:prr-occupancy": (15.0 / (15.0 + 10.0), ""),
         "immunology-1:ikba-halflife": (math.log(2.0) / 0.05776, "min"),
+        "immunology-1:nfkb-damped-period": (td1_d, "min"),
         "immunology-2:c3b-amplification": (150.0 * math.exp((0.210 - 0.060) * 16.0), ""),
         "immunology-2:mac-single-hit": (mac_lysis_prob(1.80, 1), ""),
+        "immunology-2:factor-h-critical-threshold": ((0.088 / 0.140 - 0.200) / 0.0045, "nM"),
         "immunology-3:mhc-delta-g": (dg_from_kd_m(2.0e-8), "kJ/mol"),
         "immunology-3:competitive-loading": (4.0 / (1.0 + 4.0 + 5.0), ""),
+        "immunology-3:cheng-prusoff-kd": (148.0 / (1.0 + 52.0 / 16.0), "nM"),
         "immunology-4:combinatorial-vdj": (45.0 * 20.0 * 6.0 * 30.0 * 4.0, ""),
         "immunology-4:diploid-productive": (1.0 - (1.0 - 0.280) ** 2, ""),
+        "immunology-4:tdt-shannon-entropy": (math.log2(1.0e6) + 6.0 * h_base_4d, ""),
         "immunology-5:poisson-shm-p1": (0.50 * math.exp(-0.50), ""),
         "immunology-5:clonal-takeover-ratio": (0.020 * (1.40 ** 12), ""),
+        "immunology-5:gc-takeover-cycles": (g50_5d, ""),
         "immunology-6:bivalent-avidity": (kd_eff_bivalent(25.0, 475.0), "nM"),
         "immunology-6:spr-kobs": (3.0e5 * 40.0e-9 + 0.0060, "1/s"),
+        "immunology-6:fcr-ai-signaling-ratio": ((4.5e4 / 3.2e4) * ((250.0 + 680.0) / (250.0 + 140.0)), ""),
         "immunology-7:tcr-discrimination": (tcr_discrim_ratio(0.50, 1.90, 0.10, 4), ""),
         "immunology-7:agonist-completion": ((0.60 / (0.60 + 0.15)) ** 3, ""),
+        "immunology-7:thymic-selection-survival": ((1.0 - 0.0080) ** 200 - (1.0 - 0.012) ** 200, ""),
         "immunology-8:toggle-rho": (15.0 / (1.20 * 2.50), ""),
         "immunology-8:polarized-ratio": (4.791 / (5.00 / (1.0 + 4.791 ** 2)), ""),
+        "immunology-8:pitchfork-jacobian-eigenvalue": (0.80 * ((2.0 * (1.50 ** 2)) / (1.0 + 1.50 ** 2) - 1.0), ""),
         "immunology-9:ctl-surviving-fraction": (math.exp(-2.0e-5 * 2.5e4 * 3.0), ""),
         "immunology-9:nk-missing-self": ((1.20 * 0.75 - 0.15) / 1.50, ""),
+        "immunology-9:holling-integrated-clearance-time": (
+            (6.0e4 * math.log(1.8e5 / 3.0e4) + (1.8e5 - 3.0e4)) / (2.40 * 1.5e4),
+            "",
+        ),
         "immunology-10:siga-steady-state": ((0.050 * 80.0 * (90.0 / 120.0)) / (0.060 * 0.50), "nM"),
         "immunology-10:chemokine-lambda": (math.sqrt(72.0 / 0.020), "μm"),
+        "immunology-10:barrier-damkohler-attenuation": (
+            math.exp(-0.5 * (math.sqrt(pe_10d ** 2 + 4.0 * da_10d) - pe_10d)),
+            "",
+        ),
         "immunology-11:tolerance-separatrix": (a_crit_11, ""),
         "immunology-11:treg-depletion-shift": (((12.0 / 8.0) - 0.30) / 0.090, ""),
+        "immunology-11:tolerance-potential-barrier": (du_11d, ""),
         "immunology-12:ecrit-threshold": (e_crit_ode(3.20, 0.40, 0.040), ""),
         "immunology-12:r-eff-with-effectors": (3.20 / (0.40 + 0.040 * 90.0), ""),
+        "immunology-12:exact-early-growth-eigenvalue": (lam_12d, ""),
         "immunology-13:elisa-4pl-invert": (elisa_4pl_x(1.70, 0.10, 2.50, 15.0, 1.00), "nM"),
         "immunology-13:flow-comp-x1": (flow_comp_2x2(1150.0, 440.0, 0.20, 0.15)[0], ""),
         "immunology-14:im02-kd-kin": (im02_kd, "nM"),
@@ -322,7 +359,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_immunology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("immunology", "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("immunology", "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["grading_policy"]["categories"] == []
@@ -333,7 +370,7 @@ def test_immunology_package_structure_provenance_and_exclusions():
 
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
     assert len({q["type"] for q in BANK.values()}) == 6
 
     all_card_objs = {oid for c in CARDS for oid in c["objective_ids"]}

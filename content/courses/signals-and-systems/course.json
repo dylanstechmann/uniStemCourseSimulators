@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Signals and Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV spectral/aliasing virtual lab, 1 optional coupled signal-chain project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Signals and Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV spectral/aliasing virtual lab, 1 optional coupled signal-chain project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.003 / Oppenheim-Willsky-Nawab rigor), quantitative scaling and regime tables, and practical signal-chain confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering aliasing-vs-spectral-leakage identifiability, Butterworth order/group-delay trade-offs, and ZOH aperture-droop vs bilinear prewarping diagnostics. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -660,13 +661,15 @@
             "signals-and-systems-1:signal-decomp-table",
             "signals-and-systems-1:signal-classes-select",
             "signals-and-systems-1:dt-frequency-alias",
-            "signals-and-systems-1:shift-scale-order"
+            "signals-and-systems-1:shift-scale-order",
+            "signals-and-systems-1:dt-causal-even-energy"
           ],
           "card_ids": [
             "signals-and-systems-1-card-1",
             "signals-and-systems-1-card-2",
             "signals-and-systems-1-card-3",
-            "signals-and-systems-1-card-4"
+            "signals-and-systems-1-card-4",
+            "signals-and-systems-1-card-5"
           ]
         }
       ]
@@ -695,13 +698,15 @@
             "signals-and-systems-2:system-properties-table",
             "signals-and-systems-2:lti-eigen-select",
             "signals-and-systems-2:memory-vs-causal",
-            "signals-and-systems-2:step-derivative-impulse"
+            "signals-and-systems-2:step-derivative-impulse",
+            "signals-and-systems-2:complex-eigenfunction-mag"
           ],
           "card_ids": [
             "signals-and-systems-2-card-1",
             "signals-and-systems-2-card-2",
             "signals-and-systems-2-card-3",
-            "signals-and-systems-2-card-4"
+            "signals-and-systems-2-card-4",
+            "signals-and-systems-2-card-5"
           ]
         }
       ]
@@ -731,13 +736,15 @@
             "signals-and-systems-3:ct-conv-exp-table",
             "signals-and-systems-3:ct-conv-properties-select",
             "signals-and-systems-3:step-to-impulse",
-            "signals-and-systems-3:conv-total-area"
+            "signals-and-systems-3:conv-total-area",
+            "signals-and-systems-3:bibo-sign-changing-peak"
           ],
           "card_ids": [
             "signals-and-systems-3-card-1",
             "signals-and-systems-3-card-2",
             "signals-and-systems-3-card-3",
-            "signals-and-systems-3-card-4"
+            "signals-and-systems-3-card-4",
+            "signals-and-systems-3-card-5"
           ]
         }
       ]
@@ -766,13 +773,15 @@
             "signals-and-systems-4:dt-lccde-trace-table",
             "signals-and-systems-4:dt-bibo-support-select",
             "signals-and-systems-4:dt-stability-pole-bound",
-            "signals-and-systems-4:fir-vs-iir-structure"
+            "signals-and-systems-4:fir-vs-iir-structure",
+            "signals-and-systems-4:lccde-alternating-l1-norm"
           ],
           "card_ids": [
             "signals-and-systems-4-card-1",
             "signals-and-systems-4-card-2",
             "signals-and-systems-4-card-3",
-            "signals-and-systems-4-card-4"
+            "signals-and-systems-4-card-4",
+            "signals-and-systems-4-card-5"
           ]
         }
       ]
@@ -802,13 +811,15 @@
             "signals-and-systems-5:ctfs-filter-table",
             "signals-and-systems-5:ctfs-symmetry-select",
             "signals-and-systems-5:half-wave-symmetry",
-            "signals-and-systems-5:ctfs-rolloff-smoothness"
+            "signals-and-systems-5:ctfs-rolloff-smoothness",
+            "signals-and-systems-5:triangular-parseval-mse"
           ],
           "card_ids": [
             "signals-and-systems-5-card-1",
             "signals-and-systems-5-card-2",
             "signals-and-systems-5-card-3",
-            "signals-and-systems-5-card-4"
+            "signals-and-systems-5-card-4",
+            "signals-and-systems-5-card-5"
           ]
         }
       ]
@@ -838,13 +849,15 @@
             "signals-and-systems-6:ctft-modulation-table",
             "signals-and-systems-6:ctft-props-select",
             "signals-and-systems-6:ctft-time-scaling",
-            "signals-and-systems-6:ctft-l1-vs-generalized"
+            "signals-and-systems-6:ctft-l1-vs-generalized",
+            "signals-and-systems-6:gaussian-rms-bandwidth"
           ],
           "card_ids": [
             "signals-and-systems-6-card-1",
             "signals-and-systems-6-card-2",
             "signals-and-systems-6-card-3",
-            "signals-and-systems-6-card-4"
+            "signals-and-systems-6-card-4",
+            "signals-and-systems-6-card-5"
           ]
         }
       ]
@@ -874,13 +887,15 @@
             "signals-and-systems-7:dtft-lpf-table",
             "signals-and-systems-7:dtft-dtfs-select",
             "signals-and-systems-7:dtft-ideal-hpf-dc",
-            "signals-and-systems-7:dtfs-coeff-period"
+            "signals-and-systems-7:dtfs-coeff-period",
+            "signals-and-systems-7:dtft-modulated-sinc-energy"
           ],
           "card_ids": [
             "signals-and-systems-7-card-1",
             "signals-and-systems-7-card-2",
             "signals-and-systems-7-card-3",
-            "signals-and-systems-7-card-4"
+            "signals-and-systems-7-card-4",
+            "signals-and-systems-7-card-5"
           ]
         }
       ]
@@ -910,13 +925,15 @@
             "signals-and-systems-8:window-leakage-table",
             "signals-and-systems-8:dft-fft-select",
             "signals-and-systems-8:circular-conv-length",
-            "signals-and-systems-8:dft-duration-resolution"
+            "signals-and-systems-8:dft-duration-resolution",
+            "signals-and-systems-8:hann-scalloping-loss-db"
           ],
           "card_ids": [
             "signals-and-systems-8-card-1",
             "signals-and-systems-8-card-2",
             "signals-and-systems-8-card-3",
-            "signals-and-systems-8-card-4"
+            "signals-and-systems-8-card-4",
+            "signals-and-systems-8-card-5"
           ]
         }
       ]
@@ -946,13 +963,15 @@
             "signals-and-systems-9:sampling-nyquist-table",
             "signals-and-systems-9:sampling-zoh-select",
             "signals-and-systems-9:impulse-comb-scaling",
-            "signals-and-systems-9:nyquist-nonlinear-square"
+            "signals-and-systems-9:nyquist-nonlinear-square",
+            "signals-and-systems-9:zoh-preeq-boost-db"
           ],
           "card_ids": [
             "signals-and-systems-9-card-1",
             "signals-and-systems-9-card-2",
             "signals-and-systems-9-card-3",
-            "signals-and-systems-9-card-4"
+            "signals-and-systems-9-card-4",
+            "signals-and-systems-9-card-5"
           ]
         }
       ]
@@ -982,13 +1001,15 @@
             "signals-and-systems-10:laplace-unilateral-table",
             "signals-and-systems-10:laplace-roc-select",
             "signals-and-systems-10:laplace-pole-zero-cancel",
-            "signals-and-systems-10:laplace-ivt-check"
+            "signals-and-systems-10:laplace-ivt-check",
+            "signals-and-systems-10:unilateral-forced-ivp-value"
           ],
           "card_ids": [
             "signals-and-systems-10-card-1",
             "signals-and-systems-10-card-2",
             "signals-and-systems-10-card-3",
-            "signals-and-systems-10-card-4"
+            "signals-and-systems-10-card-4",
+            "signals-and-systems-10-card-5"
           ]
         }
       ]
@@ -1018,13 +1039,15 @@
             "signals-and-systems-11:z-roc-table",
             "signals-and-systems-11:z-roc-properties-select",
             "signals-and-systems-11:z-complex-conjugate-poles",
-            "signals-and-systems-11:z-fvt-rule"
+            "signals-and-systems-11:z-fvt-rule",
+            "signals-and-systems-11:z-annular-roc-l1-norm"
           ],
           "card_ids": [
             "signals-and-systems-11-card-1",
             "signals-and-systems-11-card-2",
             "signals-and-systems-11-card-3",
-            "signals-and-systems-11-card-4"
+            "signals-and-systems-11-card-4",
+            "signals-and-systems-11-card-5"
           ]
         }
       ]
@@ -1054,13 +1077,15 @@
             "signals-and-systems-12:filter-group-delay-table",
             "signals-and-systems-12:filter-design-select",
             "signals-and-systems-12:bw-octave-slope",
-            "signals-and-systems-12:linear-phase-fir-symmetry"
+            "signals-and-systems-12:linear-phase-fir-symmetry",
+            "signals-and-systems-12:butterworth-order-bound"
           ],
           "card_ids": [
             "signals-and-systems-12-card-1",
             "signals-and-systems-12-card-2",
             "signals-and-systems-12-card-3",
-            "signals-and-systems-12-card-4"
+            "signals-and-systems-12-card-4",
+            "signals-and-systems-12-card-5"
           ]
         }
       ]
@@ -1263,9 +1288,10 @@
         "signals-and-systems-1:signal-decomp-table",
         "signals-and-systems-1:signal-classes-select",
         "signals-and-systems-1:dt-frequency-alias",
-        "signals-and-systems-1:shift-scale-order"
+        "signals-and-systems-1:shift-scale-order",
+        "signals-and-systems-1:dt-causal-even-energy"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-2-practice",
@@ -1286,9 +1312,10 @@
         "signals-and-systems-2:system-properties-table",
         "signals-and-systems-2:lti-eigen-select",
         "signals-and-systems-2:memory-vs-causal",
-        "signals-and-systems-2:step-derivative-impulse"
+        "signals-and-systems-2:step-derivative-impulse",
+        "signals-and-systems-2:complex-eigenfunction-mag"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-3-practice",
@@ -1309,9 +1336,10 @@
         "signals-and-systems-3:ct-conv-exp-table",
         "signals-and-systems-3:ct-conv-properties-select",
         "signals-and-systems-3:step-to-impulse",
-        "signals-and-systems-3:conv-total-area"
+        "signals-and-systems-3:conv-total-area",
+        "signals-and-systems-3:bibo-sign-changing-peak"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-4-practice",
@@ -1332,9 +1360,10 @@
         "signals-and-systems-4:dt-lccde-trace-table",
         "signals-and-systems-4:dt-bibo-support-select",
         "signals-and-systems-4:dt-stability-pole-bound",
-        "signals-and-systems-4:fir-vs-iir-structure"
+        "signals-and-systems-4:fir-vs-iir-structure",
+        "signals-and-systems-4:lccde-alternating-l1-norm"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-5-practice",
@@ -1355,9 +1384,10 @@
         "signals-and-systems-5:ctfs-filter-table",
         "signals-and-systems-5:ctfs-symmetry-select",
         "signals-and-systems-5:half-wave-symmetry",
-        "signals-and-systems-5:ctfs-rolloff-smoothness"
+        "signals-and-systems-5:ctfs-rolloff-smoothness",
+        "signals-and-systems-5:triangular-parseval-mse"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-6-practice",
@@ -1378,9 +1408,10 @@
         "signals-and-systems-6:ctft-modulation-table",
         "signals-and-systems-6:ctft-props-select",
         "signals-and-systems-6:ctft-time-scaling",
-        "signals-and-systems-6:ctft-l1-vs-generalized"
+        "signals-and-systems-6:ctft-l1-vs-generalized",
+        "signals-and-systems-6:gaussian-rms-bandwidth"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-7-practice",
@@ -1401,9 +1432,10 @@
         "signals-and-systems-7:dtft-lpf-table",
         "signals-and-systems-7:dtft-dtfs-select",
         "signals-and-systems-7:dtft-ideal-hpf-dc",
-        "signals-and-systems-7:dtfs-coeff-period"
+        "signals-and-systems-7:dtfs-coeff-period",
+        "signals-and-systems-7:dtft-modulated-sinc-energy"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-8-practice",
@@ -1424,9 +1456,10 @@
         "signals-and-systems-8:window-leakage-table",
         "signals-and-systems-8:dft-fft-select",
         "signals-and-systems-8:circular-conv-length",
-        "signals-and-systems-8:dft-duration-resolution"
+        "signals-and-systems-8:dft-duration-resolution",
+        "signals-and-systems-8:hann-scalloping-loss-db"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-9-practice",
@@ -1447,9 +1480,10 @@
         "signals-and-systems-9:sampling-nyquist-table",
         "signals-and-systems-9:sampling-zoh-select",
         "signals-and-systems-9:impulse-comb-scaling",
-        "signals-and-systems-9:nyquist-nonlinear-square"
+        "signals-and-systems-9:nyquist-nonlinear-square",
+        "signals-and-systems-9:zoh-preeq-boost-db"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-10-practice",
@@ -1470,9 +1504,10 @@
         "signals-and-systems-10:laplace-unilateral-table",
         "signals-and-systems-10:laplace-roc-select",
         "signals-and-systems-10:laplace-pole-zero-cancel",
-        "signals-and-systems-10:laplace-ivt-check"
+        "signals-and-systems-10:laplace-ivt-check",
+        "signals-and-systems-10:unilateral-forced-ivp-value"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-11-practice",
@@ -1493,9 +1528,10 @@
         "signals-and-systems-11:z-roc-table",
         "signals-and-systems-11:z-roc-properties-select",
         "signals-and-systems-11:z-complex-conjugate-poles",
-        "signals-and-systems-11:z-fvt-rule"
+        "signals-and-systems-11:z-fvt-rule",
+        "signals-and-systems-11:z-annular-roc-l1-norm"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-12-practice",
@@ -1516,9 +1552,10 @@
         "signals-and-systems-12:filter-group-delay-table",
         "signals-and-systems-12:filter-design-select",
         "signals-and-systems-12:bw-octave-slope",
-        "signals-and-systems-12:linear-phase-fir-symmetry"
+        "signals-and-systems-12:linear-phase-fir-symmetry",
+        "signals-and-systems-12:butterworth-order-bound"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "signals-and-systems-13-lab",
@@ -1696,10 +1733,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Signals and Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV spectral/aliasing virtual lab, optional coupled signal-chain project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "summary": "Wave 6G quantitative deepening of modules 01-12 with first-principles KaTeX proofs, scaling/regime tables, and signal-chain confounders; +12 derivation-level numeric practice items (102 -> 114, 17 seeded variants preserved), +12 retrieval cards (68 -> 80), and expanded integrative Case studio rubric. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All signals, impulse responses, filter orders, cutoffs, sample traces, and pole locations are synthetic teaching models rather than physical oscilloscope measurements.",
     "RF spectrum licensing, FCC/ITU regulatory compliance, clinical physiological monitoring or ECG/EEG diagnostic cutoffs, human patient dosing, military radar/jamming engineering, and hardware PCB/silicon fabrication tolerances are explicitly out of scope.",

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "structural-design-site-systems:case",
-      "prompt": "A synthetic Terzaghi square-footing check at width B_1 = 2.00 m (D_f = 1.00 m, gamma = 18.0 kN/m^3) gives q_u = 834.3 kPa, and a single 1D oedometer load increment (100 to 180 kPa) settles 42.0 mm. Explain why neither scalar measurement uniquely identifies (c', phi') or (C_r, C_c, sigma'_p), and propose two orthogonal probes that break the degeneracies without claiming PE stamp or permit authority.",
+      "prompt": "A synthetic facility audit exhibits four coupled identifiability and serviceability challenges: (1) a Terzaghi square-footing check at width B_1 = 2.00 m (D_f = 1.00 m, γ = 18.0 kN/m³) gives q_u = 834.3 kPa while a single 1D oedometer increment (100 to 180 kPa) settles 42.0 mm; (2) a single measured story lateral drift Δ_2 = 13.3 mm under lateral shear V = 280 kN and gravity P = 9600 kN confounds elastic frame stiffness k_mf with second-order P-Delta amplification 1 / (1 - θ); (3) a submerged basement cutoff wall faces coupled exit hydraulic gradient i_e = ΔH / (N_d·l_exit) and mat buoyancy U_w = γ_w·h_w·A_mat across potentially anisotropic k_h / k_v strata; and (4) a cracked concrete floor girder exhibits 26.6 mm long-term deflection and 4.75 Hz vibration where Branson stiffness I_e and creep multiplier λ_Δ = ξ / (1 + 50·ρ') both scale total displacement. Explain why scalar observations fail to uniquely identify (c', φ'), (C_r, C_c, σ'_p), (k_mf, θ), anisotropic seepage/uplift margins, and (I_e, λ_Δ), and design orthogonal quantitative probes and audits for each without claiming PE stamp, municipal permit, OSHA shoring, or FEMA floodplain authority.",
       "mode": "self-assessment",
       "objective_ids": [
         "structural-design-site-systems-16-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "structural-design-site-systems-case-criterion-1",
-          "criterion": "Explains that q_u at fixed B_1 constrains only a curve in (c', phi') and requires varying footing width B (or D_f) to isolate 0.4*gamma*N_gamma.",
+          "criterion": "Explains that q_u at fixed B_1 constrains only a curve in (c', φ') and requires varying footing width B (or embedment D_f) to isolate 0.4·γ·N_γ, while incremental oedometer steps bracketing σ'_p plus an unload-reload loop separate recompression C_r from virgin compression C_c.",
           "points": 0,
           "levels": []
         },
         {
           "id": "structural-design-site-systems-case-criterion-2",
-          "criterion": "Shows that incremental oedometer steps bracketing sigma'_p plus an unload-reload loop separate recompression C_r from virgin C_c.",
+          "criterion": "Demonstrates P-Delta drift-vs-stiffness non-uniqueness in Δ_2 = (V / k_mf) / [1 - P / (k_mf·h)] and proposes an orthogonal gravity-load sweep or low-amplitude ambient vibration frequency check to separate first-order elastic stiffness k_mf from stability coefficient θ = P·Δ_1 / (V·h).",
           "points": 0,
           "levels": []
         },
         {
           "id": "structural-design-site-systems-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic parameter identifiability without PE stamping, building permits, or field geotechnical authorization claims.",
+          "criterion": "Audits coupled seepage exit-gradient piping margin FS_pipe = i_c / i_e with i_c = (G_s - 1) / (1 + e) alongside hydrostatic mat uplift FS_up = (W_dead + T_anchor) / (γ_w·h_w·A_mat), noting how high floodwater and stratified anisotropy k_eq = sqrt(k_h·k_v) simultaneously degrade both margins.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "structural-design-site-systems-case-criterion-4",
+          "criterion": "Separates short-term cracked Branson stiffness I_e = (M_cr / M_a)³·I_g + [1 - (M_cr / M_a)³]·I_cr from long-term creep-shrinkage amplification λ_Δ = ξ / (1 + 50·ρ') using staged immediate-vs-sustained deflection histories and checks dynamic floor frequency f_n = [π / (2L²)]·sqrt(EI / m).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "structural-design-site-systems-case-criterion-5",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic parameter identifiability and textbook quantitative audits without PE structural stamping, municipal building permits, OSHA excavation sign-off, or FEMA floodplain certification claims.",
           "points": 0,
           "levels": []
         }

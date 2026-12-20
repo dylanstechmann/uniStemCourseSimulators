@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "stem-cell-biology:case",
-      "prompt": "A synthetic stem-cell line displays strong OCT4/SOX2 bulk expression and bulk lineage entropy H = 1.58 bits across three germ-layer markers, while an aneuploid subclone expands at differential rate delta_r = 0.08 /day from f0 = 0.02. Explain why bulk markers and bulk entropy cannot distinguish true pluripotency from a heterogeneous mixture or selective sweep, and propose two orthogonal verification steps without clinical or wet-lab protocol claims.",
+      "prompt": "A synthetic stem-cell line displays strong bulk OCT4/SOX2 expression and bulk lineage entropy H = 1.58 bits across three germ-layer markers, a monoclonal crypt-drift time tau_fix that drops fourfold after niche compression, an emerging aneuploid subclone expanding at Delta_r = 0.08 /day from f_0 = 0.02 (with bulk karyotyping still reporting < 10% mosaicism at day 15), and single-cell RNA velocity arrows pointing backward along a marker branch whose decay rate gamma shifted twofold. Diagnose why bulk entropy, single-timepoint karyotyping, and global-slope RNA velocity fail kinetic identifiability; distinguish neutral drift (N_eff^2 / lambda_rep and P_fix = 1 / N_eff) from deterministic selective sweeps (Moran p_fix and logit-linear Delta_r); and propose orthogonal non-clinical verification checks without clinical, dosing, regulatory, or wet-lab protocol claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "stem-cell-biology-15-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "stem-cell-biology-case-criterion-1",
-          "criterion": "Applies Shannon entropy concavity to distinguish bulk lineage diversity from single-clone multipotency (Jensen-Shannon excess).",
+          "criterion": "Applies Shannon entropy concavity, Jensen-Shannon mixture excess (Delta_H_mix = sum w_m D_KL(p_m || p_bar)), and finite-clone Miller-Madow bias to separate bulk lineage diversity from single-clone multipotency.",
           "points": 0,
           "levels": []
         },
         {
           "id": "stem-cell-biology-case-criterion-2",
-          "criterion": "Explains how logistic selective sweep takeover masks euploid self-renewal decay and proposes clonal barcoding plus orthogonal functional assays.",
+          "criterion": "Separates neutral clonal drift (1D voter-ring P_fix = 1/N_eff, quadratic tau_fix ~ N_eff^2 / (6 × lambda_rep), replicate variance) from deterministic selective sweeps (Moran p_fix = [1 - exp(-s)] / [1 - exp(-N × s)], longitudinal logit linearity, and euploid self-renewal masking below bulk karyotyping detection ceilings).",
           "points": 0,
           "levels": []
         },
         {
           "id": "stem-cell-biology-case-criterion-3",
-          "criterion": "Keeps interpretation strictly bounded to synthetic mathematical models without clinical, dosing, regulatory, or wet-lab recipe claims.",
+          "criterion": "Audits RNA-velocity phase-portrait confounders (multiple-kinetics gamma/beta breaks, poly-A internal priming, 2D UMAP projection artifacts) and pairs transcriptional trajectories with multi-site CRISPR barcoding (checking MMEJ homoplasy P_coll,1^L_s and editing-window saturation).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "stem-cell-biology-case-criterion-4",
+          "criterion": "Keeps all interpretations strictly bounded to synthetic mathematical models without clinical therapy, human dosing, FDA/EMA regulatory, GMP release, or wet-lab culture recipe claims.",
           "points": 0,
           "levels": []
         }

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "construction-engineering:case",
-      "prompt": "A synthetic square footing (B = 2.50 m) records a single peak edge pressure q_max = 144.0 kPa, while a 4.00 m clay stratum below reaches 50% primary consolidation at t_50 = 0.394 yr. Explain why neither observation uniquely identifies the underlying physical state (load-moment partitioning vs. drainage-path/diffusivity coupling) and propose two orthogonal measurements that break each degeneracy without claiming PE certification or field testing protocols.",
+      "prompt": "A synthetic modular-facility monitoring dossier reports four coupled anomalies: (1) a square footing (B = 2.50 m) records single-edge peak pressure q_max = 144.0 kPa (indistinguishable between concentric P = 900.0 kN and eccentric P = 562.5 kN, M = 140.625 kN·m); (2) a 4.00 m clay stratum reaches 50% primary consolidation at t_50 = 0.394 yr while total observed settlement S_tot = 42.0 mm confounds immediate undrained elastic settlement S_e with 1D consolidation S_c (and single vs. double drainage creates a 4× c_v ambiguity); (3) a 4-bay modular facade closes 11.0 mm out of tolerance despite statistical RSS prediction Δ_RSS = 6.00 mm (four ±3.0 mm modules) alongside asymmetric roof-load redistribution; and (4) Month-4 EVM shows PV = 400,000, AC = 360,000, and EV = 320,000 against BAC = 800,000, appearing under-spent by AC vs. PV while hiding CPI = 0.889 and SPI = 0.800 (EAC_cs = 1,035,000). Quantitatively break every degeneracy—decoupling P vs. M, separating immediate elastic vs. primary consolidation settlement and drainage boundaries, isolating systematic bias and load-path coupling from random RSS tolerance scatter, and separating EVM cost vs. schedule variances—while remaining strictly within synthetic non-PE, non-OSHA teaching boundaries.",
       "mode": "self-assessment",
       "objective_ids": [
         "construction-engineering-15-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "construction-engineering-case-criterion-1",
-          "criterion": "Shows that single-edge q_max leaves vertical load P and overturning moment M = P*e confounded, and uses opposite-edge pressure q_min to decouple P and M.",
+          "criterion": "Shows quantitatively that single-edge q_max = (P / B²)·(1 + 6·e / B) confounds P and M, and uses opposite-edge pressure q_min (144.0 vs. 36.0 kPa) to invert P = (B² / 2)·(q_max + q_min) and M = (B³ / 12)·(q_max - q_min) uniquely.",
           "points": 0,
           "levels": []
         },
         {
           "id": "construction-engineering-case-criterion-2",
-          "criterion": "Demonstrates that t_50 constrains only the ratio H_dr^2 / c_v (4x ambiguity between single and double drainage) and identifies pore-pressure profile or boundary drainage checks.",
+          "criterion": "Separates immediate undrained elastic settlement S_e (occurring instantaneously at t = 0 without pore-pressure drainage) from time-dependent 1D consolidation S_c(t), proves t_50 = 0.197·H_dr² / c_v leaves a 4× ambiguity between single and double drainage (c_v = 2.00 vs. 8.00 m²/yr), and proposes piezometer pore-pressure profiles u_e(z, t) and multi-increment loading to identify H_dr, c_v, and σ'_p.",
           "points": 0,
           "levels": []
         },
         {
           "id": "construction-engineering-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic mathematical identifiability without PE stamps, building permits, or operational field procedures.",
+          "criterion": "Explains why four ±3.0 mm independent modules predict Δ_RSS = sqrt(4 × 9) = 6.00 mm whereas correlated thermal/jig drift or load-path differential settlement adds linearly (Δ_tot = |bias| + Δ_RSS, up to worst-case 12.0 mm), and specifies directional datum surveys plus multi-point reaction checks to separate systematic bias from random scatter.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "construction-engineering-case-criterion-4",
+          "criterion": "Separates cash expenditure (AC vs. PV) from earned progress (EV) by computing CV = -40,000, SV = -80,000, CPI = 0.889, SPI = 0.800, EAC_typ = 900,000, and composite EAC_cs = 1,035,000, and pairs aggregate SPI with CPM float to distinguish critical-path delay from off-critical progress.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "construction-engineering-case-criterion-5",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability without PE stamps, municipal building permits, OSHA compliance plans, forensic legal conclusions, or operational field procedures.",
           "points": 0,
           "levels": []
         }

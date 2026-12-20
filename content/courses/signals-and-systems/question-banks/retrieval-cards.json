@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "signals-and-systems-1-card-5",
+      "lesson_id": "signals-and-systems-1",
+      "front": "Causal DT vs. CT even-odd projection & affine energy scaling",
+      "back": "Self-adjoint projectors P_e, P_o give E_x = E_e + E_o; causal CT has E_e = 0.5 E_x, whereas causal DT keeps origin overlap E_e = (E_x + |x[0]|²)/2. Scaling y(t) = x(a t - b) scales energy as E_y = E_x / |a|.",
+      "objective_ids": [
+        "signals-and-systems-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "signals-and-systems-2-card-1",
       "lesson_id": "signals-and-systems-2",
       "front": "Linearity vs. time-invariance",
@@ -77,6 +87,16 @@
       "lesson_id": "signals-and-systems-2",
       "front": "LTI eigenfunction property",
       "back": "Eternal exp(s*t) produces H(s)*exp(s*t); at s = j*omega, sinusoids scale by |H(j*omega)| and shift by angle H(j*omega).",
+      "objective_ids": [
+        "signals-and-systems-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-2-card-5",
+      "lesson_id": "signals-and-systems-2",
+      "front": "Operator proof of LTI eigenfunctions & linear invertibility",
+      "back": "Commuting shift and linearity directly gives T{e^{st}}(t - τ) = e^{-sτ} T{e^{st}}(t), forcing y(t) = y(0) e^{st} = H(s) e^{st} for every LTI operator; linear invertibility holds iff ker(T) = {0}.",
       "objective_ids": [
         "signals-and-systems-2-objective-3"
       ],
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "signals-and-systems-3-card-5",
+      "lesson_id": "signals-and-systems-3",
+      "front": "Tightness of L1 BIBO norm for sign-changing h(t)",
+      "back": "Choosing bounded input x_opt(t) = B_x sgn(h(-t)) attains y_opt(0) = B_x ||h||_L1 identically, proving ||h||_L1 is the exact L_inf gain and strictly exceeds |H(0)| whenever h(t) changes sign.",
+      "objective_ids": [
+        "signals-and-systems-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "signals-and-systems-4-card-1",
       "lesson_id": "signals-and-systems-4",
       "front": "DT convolution support length",
@@ -163,6 +193,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "signals-and-systems-4-card-5",
+      "lesson_id": "signals-and-systems-4",
+      "front": "LCCDE characteristic roots & zero-input/zero-state bilinearity",
+      "back": "Total LCCDE response y = y_zi + y_zs is linear in initial state y_0 and LTI in x[n] separately; causal BIBO stability holds iff every non-canceled characteristic root satisfies |r_i| < 1.",
+      "objective_ids": [
+        "signals-and-systems-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "signals-and-systems-5-card-1",
       "lesson_id": "signals-and-systems-5",
       "front": "CTFS analysis and synthesis",
@@ -197,6 +237,16 @@
       "lesson_id": "signals-and-systems-5",
       "front": "Gibbs phenomenon overshoot",
       "back": "Near jump discontinuities, CTFS partial sums maintain ~8.95% peak overshoot regardless of harmonic count N.",
+      "objective_ids": [
+        "signals-and-systems-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-5-card-5",
+      "lesson_id": "signals-and-systems-5",
+      "front": "Smoothness-to-decay law & Dirichlet-kernel Gibbs derivation",
+      "back": "If x is C^{p-1} with jump discontinuities in x^{(p)}, integration by parts yields |a_k| = O(|k|^{-(p+1)}) (square O(k⁻¹), triangle O(k⁻²)); Dirichlet kernel D_N yields limit Si(π)/π - 0.5 = 8.95% jump overshoot.",
       "objective_ids": [
         "signals-and-systems-5-objective-3"
       ],
@@ -243,6 +293,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "signals-and-systems-6-card-5",
+      "lesson_id": "signals-and-systems-6",
+      "front": "Gabor-Heisenberg time-bandwidth uncertainty principle",
+      "back": "Cauchy-Schwarz + integration by parts on L² signals proves Δt · Δω >= 1/2, attained uniquely by Gaussian pulses exp(-α t²) (Δt = 1/(2 sqrt(α)), Δω = sqrt(α)); jumps yield Δω = inf.",
+      "objective_ids": [
+        "signals-and-systems-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "signals-and-systems-7-card-1",
       "lesson_id": "signals-and-systems-7",
       "front": "DTFS finite transform & Parseval",
@@ -277,6 +337,16 @@
       "lesson_id": "signals-and-systems-7",
       "front": "Ideal DT low-pass impulse response",
       "back": "H(e^{j*omega}) = 1 on |omega| <= omega_c inverts to h[n] = sin(omega_c*n)/(pi*n) with h[0] = omega_c/pi.",
+      "objective_ids": [
+        "signals-and-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-7-card-5",
+      "lesson_id": "signals-and-systems-7",
+      "front": "DTFS unitary orthogonality & DTFT Dirichlet windowing",
+      "back": "DTFS vectors form a unitary C^N basis with zero Gibbs error; multiplying a sequence by an M-point rectangular window circularly convolves its DTFT with e^{-jω(M-1)/2} sin(ωM/2)/sin(ω/2) (main lobe 4π/M).",
       "objective_ids": [
         "signals-and-systems-7-objective-3"
       ],
@@ -323,6 +393,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "signals-and-systems-8-card-5",
+      "lesson_id": "signals-and-systems-8",
+      "front": "DIT butterfly recurrence & Hann half-bin scalloping loss",
+      "back": "Splitting into even/odd N/2-point DFTs gives butterfly X[k] = E[k] + W_N^k O[k] and M(N) = (N/2) log2(N); 3-Dirichlet Hann cancellation cuts half-bin scalloping loss from 3.92 dB (rect) to 1.42 dB (8/(3π)).",
+      "objective_ids": [
+        "signals-and-systems-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "signals-and-systems-9-card-1",
       "lesson_id": "signals-and-systems-9",
       "front": "Nyquist sampling theorem",
@@ -357,6 +437,16 @@
       "lesson_id": "signals-and-systems-9",
       "front": "Post-sampling anti-aliasing limit",
       "back": "Once out-of-band energy folds into [0, f_s/2], digital filtering cannot separate it from baseband signal.",
+      "objective_ids": [
+        "signals-and-systems-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-9-card-5",
+      "lesson_id": "signals-and-systems-9",
+      "front": "Poisson impulse-train proof, even-zone phase flip & ZOH EQ",
+      "back": "CTFS of Dirac comb proves X_s(jω) = (1/T_s) sum X(j(ω - k ω_s)); aliasing in even Nyquist zones inverts cosine phase; restoring ZOH aperture droop requires inverse-sinc boost -20 log10|sinc(f/f_s)| dB.",
       "objective_ids": [
         "signals-and-systems-9-objective-3"
       ],
@@ -403,6 +493,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "signals-and-systems-10-card-5",
+      "lesson_id": "signals-and-systems-10",
+      "front": "Vertical-strip ROC monotonicity & pre-initial 0⁻ unilateral IVP",
+      "back": "Monotonicity of I_+(σ) and I_-(σ) forces every bilateral Laplace ROC into a pole-free vertical strip σ_+ < Re(s) < σ_-; unilateral integration from 0⁻ captures t = 0 impulses via s X_+(s) - x(0⁻).",
+      "objective_ids": [
+        "signals-and-systems-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "signals-and-systems-11-card-1",
       "lesson_id": "signals-and-systems-11",
       "front": "Bilateral Z-transform ROC geometry",
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "signals-and-systems-11-card-5",
+      "lesson_id": "signals-and-systems-11",
+      "front": "Laurent-series annular ROC & conformal mapping z = exp(s T_s)",
+      "back": "Cauchy-Hadamard root test proves Z-transform ROC is an open annulus R_+ < |z| < R_-; z = exp(s T_s) maps open LHP into |z| < 1 and wraps the jω-axis periodically onto |z| = 1.",
+      "objective_ids": [
+        "signals-and-systems-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "signals-and-systems-12-card-1",
       "lesson_id": "signals-and-systems-12",
       "front": "Butterworth attenuation formula",
@@ -479,6 +589,16 @@
       "back": "An M-tap symmetric FIR filter has exact constant group delay (M - 1)/2 samples = (M - 1)/(2*f_s) s.",
       "objective_ids": [
         "signals-and-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "signals-and-systems-12-card-5",
+      "lesson_id": "signals-and-systems-12",
+      "front": "Butterworth order formula, Type I-IV FIR zeros & bilinear prewarping",
+      "back": "Maximally-flat LHP poles on |s| = ω_c yield N >= ln((10^{As/10}-1)/(10^{Ap/10}-1))/(2 ln(ω_s/ω_p)); symmetric FIR guarantees constant (M-1)/2 delay; bilinear s = (2/T)(1-z⁻¹)/(1+z⁻¹) prewarps Ω = (2/T) tan(ω/2).",
+      "objective_ids": [
+        "signals-and-systems-12-objective-1"
       ],
       "license": "CC-BY-4.0"
     },

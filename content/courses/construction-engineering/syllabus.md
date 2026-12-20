@@ -1,6 +1,6 @@
 # Construction Engineering, Structural Systems & Site Infrastructure
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative civil and construction engineering connecting structural load paths, shallow-foundation bearing capacity, 1D consolidation settlement, reinforced concrete and steel framing, cementitious hydration durability, mass-haul earthwork accounting, site hydrology, building-envelope hygrothermal balances, prefabrication tolerance stacks, rigging stability, CPM scheduling, site utility hydraulics, and earned-value tracking across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Structural Load Paths, Tributary Areas, and Demand-Capacity Combinations](modules/01-load-paths-tributary-areas-demand-combinations.md) | 6 | 4 |
-| 2 | [Geotechnical Foundations I: Effective Stress, Terzaghi Bearing Capacity, and Eccentricity](modules/02-geotechnical-effective-stress-bearing-capacity.md) | 6 | 4 |
-| 3 | [Geotechnical Foundations II: 1D Primary Consolidation Settlement and Infinite-Slope Stability](modules/03-consolidation-settlement-slope-stability.md) | 6 | 4 |
-| 4 | [Reinforced Concrete and Composite Bending: Whitney Stress Block and Shear Equilibrium](modules/04-reinforced-concrete-flexure-shear.md) | 6 | 4 |
-| 5 | [Steel and Timber Framing: Column Buckling, Lateral-Torsional Stability, and Bolted Shear-Bearing](modules/05-steel-timber-buckling-connections.md) | 6 | 4 |
-| 6 | [Cementitious Hydration, Water-to-Cement Porosity Scaling, and Thermal-Shrinkage Cover](modules/06-cementitious-hydration-porosity-durability.md) | 6 | 4 |
-| 7 | [Site Earthwork and Mass-Haul Accounting: Bank-Loose-Compacted Volumes and Haul Moments](modules/07-earthwork-mass-haul-accounting.md) | 6 | 4 |
-| 8 | [Site Hydrology and Drainage Hydraulics: Rational Runoff, SCS Retention, Manning Flow, and Detention](modules/08-site-hydrology-drainage-hydraulics.md) | 6 | 4 |
-| 9 | [Building-Envelope Heat, Moisture, and Ventilation Balances: Thermal Bridges, Dew Point, and ACH](modules/09-building-envelope-hygrothermal-ventilation.md) | 6 | 4 |
-| 10 | [Modular Prefabrication Tolerance Stacks, Rigging Sling Tension, and Crane Stability Margins](modules/10-modular-prefab-tolerances-rigging-cranes.md) | 6 | 4 |
-| 11 | [Critical-Path Scheduling (CPM), Total and Free Float, and Time-Cost Crashing](modules/11-critical-path-scheduling-crashing.md) | 6 | 4 |
-| 12 | [Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM](modules/12-site-utilities-hydraulics-voltage-drop-evm.md); [Virtual Lab: Synthetic Footing Bearing, Concrete Beam Capacity, and Site Runoff Reconciliation](labs/construction-structural-site-lab.md) | 12 | 8 |
+| 1 | [Structural Load Paths, Tributary Areas, and Demand-Capacity Combinations](modules/01-load-paths-tributary-areas-demand-combinations.md) | 7 | 5 |
+| 2 | [Geotechnical Foundations I: Effective Stress, Terzaghi Bearing Capacity, and Eccentricity](modules/02-geotechnical-effective-stress-bearing-capacity.md) | 7 | 5 |
+| 3 | [Geotechnical Foundations II: 1D Primary Consolidation Settlement and Infinite-Slope Stability](modules/03-consolidation-settlement-slope-stability.md) | 7 | 5 |
+| 4 | [Reinforced Concrete and Composite Bending: Whitney Stress Block and Shear Equilibrium](modules/04-reinforced-concrete-flexure-shear.md) | 7 | 5 |
+| 5 | [Steel and Timber Framing: Column Buckling, Lateral-Torsional Stability, and Bolted Shear-Bearing](modules/05-steel-timber-buckling-connections.md) | 7 | 5 |
+| 6 | [Cementitious Hydration, Water-to-Cement Porosity Scaling, and Thermal-Shrinkage Cover](modules/06-cementitious-hydration-porosity-durability.md) | 7 | 5 |
+| 7 | [Site Earthwork and Mass-Haul Accounting: Bank-Loose-Compacted Volumes and Haul Moments](modules/07-earthwork-mass-haul-accounting.md) | 7 | 5 |
+| 8 | [Site Hydrology and Drainage Hydraulics: Rational Runoff, SCS Retention, Manning Flow, and Detention](modules/08-site-hydrology-drainage-hydraulics.md) | 7 | 5 |
+| 9 | [Building-Envelope Heat, Moisture, and Ventilation Balances: Thermal Bridges, Dew Point, and ACH](modules/09-building-envelope-hygrothermal-ventilation.md) | 7 | 5 |
+| 10 | [Modular Prefabrication Tolerance Stacks, Rigging Sling Tension, and Crane Stability Margins](modules/10-modular-prefab-tolerances-rigging-cranes.md) | 7 | 5 |
+| 11 | [Critical-Path Scheduling (CPM), Total and Free Float, and Time-Cost Crashing](modules/11-critical-path-scheduling-crashing.md) | 7 | 5 |
+| 12 | [Site Utility Routing and Earned-Value Tracking: Pipe Head Loss, Feeder Drop, and EVM](modules/12-site-utilities-hydraulics-voltage-drop-evm.md); [Virtual Lab: Synthetic Footing Bearing, Concrete Beam Capacity, and Site Runoff Reconciliation](labs/construction-structural-site-lab.md) | 13 | 9 |
 | 13 | [Coupled Modular Facility Multi-Constraint Trade-Offs: Mass, Envelope, Hydrology, and Schedule](modules/13-coupled-modular-facility-tradeoffs.md); [Optional Project Guide: Coupled Modular Facility Design Audit (Ungraded)](assignments/modular-facility-audit-project-guide.md) | 12 | 8 |
 | 14 | [Case Analysis: Load-Path, Bearing-Capacity, and Settlement Identifiability in Modular Sites](modules/14-load-path-settlement-identifiability-case.md) | 6 | 4 |
 
 ## Assessment and study policy
 
-Current formative inventory: 16 modules/lessons, 96 public practice items (numeric with seeded `authored-variants-v1` variants, data interpretation, multiple-select, and single-choice), 64 retrieval cards, 1 synthetic structural/site CSV lab (`labs/construction-structural-site-lab.md`), 1 optional modular facility audit project guide (`assignments/modular-facility-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory: 16 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and field confounders), 108 public practice items (numeric preserving 16 seeded `authored-variants-v1` variants, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic structural/site CSV lab (`labs/construction-structural-site-lab.md`), 1 optional modular facility audit project guide (`assignments/modular-facility-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

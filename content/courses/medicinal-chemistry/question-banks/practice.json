@@ -340,6 +340,43 @@
       }
     },
     {
+      "id": "medicinal-chemistry-1:vant-hoff-cp-dg",
+      "type": "numeric",
+      "prompt": "A synthetic target-ligand complex exhibits Delta H^o(T_0) = -42.0 kJ/mol and Delta S^o(T_0) = -12.0 J/(mol·K) (-0.0120 kJ/(mol·K)) at reference temperature T_0 = 298.15 K, with constant binding heat-capacity change Delta C_p^o = -1.80 kJ/(mol·K). Using the exact Kirchhoff-Gibbs-Helmholtz integral Delta G^o(T) = Delta H^o(T_0) - T Delta S^o(T_0) + Delta C_p^o [(T - T_0) - T ln(T / T_0)], calculate Delta G^o at T = 310.15 K in kJ/mol. Include the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -37.84923657501401,
+        "unit": "kJ/mol",
+        "tolerance": 0.08,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Keep Delta S^o and Delta C_p^o in kJ/(mol·K) and evaluate (T - T_0) - T ln(T / T_0) for T_0 = 298.15 K and T = 310.15 K.",
+        "solution": "At T = 310.15 K, 12.00 - 310.15 × ln(310.15 / 298.15) = -0.2382 K, so Delta G^o(310.15) = -42.0 - 310.15(-0.0120) + (-1.80)(-0.2382) = -37.85 kJ/mol.",
+        "lesson_ids": [
+          "medicinal-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "medicinal-chemistry-2:ligand-efficiency",
       "type": "numeric",
       "prompt": "A synthetic lead exhibits pK_d = 8.20 and contains N_HA = 26 non-hydrogen (heavy) atoms at T = 298.15 K (R*T*ln(10) = 1.36426 kcal/mol). Calculate its Ligand Efficiency (LE) in kcal/(mol*HA). Enter the numerical value only.",
@@ -652,6 +689,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic medicinal chemistry practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-2:group-efficiency-ge",
+      "type": "numeric",
+      "prompt": "A synthetic fragment core (N_HA = 18, pK_d = 5.40) is elaborated by adding a 5-heavy-atom polar substituent (Delta N_HA = 5) to obtain an analog with N_HA = 23 and pK_d = 7.15 at T = 298.15 K (R T ln(10) / 4.184 = 1.36426 kcal/mol). Calculate the incremental Group Efficiency GE = -Delta Delta G^o / Delta N_HA in kcal/(mol·HA). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.47748645455318356,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Delta pK_d = 7.15 - 5.40 = 1.75, then evaluate GE = 1.36426 × Delta pK_d / Delta N_HA.",
+        "solution": "GE = (1.36426 × 1.75) / 5 = 0.4775 kcal/(mol·HA), exceeding the parent LE and raising overall efficiency.",
+        "lesson_ids": [
+          "medicinal-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -982,6 +1051,41 @@
       }
     },
     {
+      "id": "medicinal-chemistry-3:morrison-tight-ki",
+      "type": "numeric",
+      "prompt": "A synthetic competitive tight-binding inhibitor is assayed at total enzyme concentration [E]_T = 22.0 nM with substrate [S] = 160 μM and K_m = 40.0 μM, yielding an apparent IC50 = 29.4 nM. Using the coupled Morrison tight-binding and Cheng-Prusoff relation IC50 = K_i (1 + [S]/K_m) + [E]_T / 2, calculate the intrinsic competitive inhibition constant K_i in nM. Include the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.6799999999999997,
+        "unit": "nM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "First subtract the enzyme-depletion floor [E]_T / 2 = 11.0 nM from IC50 to find K_i^app, then divide by (1 + [S]/K_m).",
+        "solution": "K_i^app = 29.4 - 22.0 / 2 = 18.4 nM; dividing by (1 + 160 / 40.0) = 5.0 gives K_i = 3.68 nM.",
+        "lesson_ids": [
+          "medicinal-chemistry-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "medicinal-chemistry-4:logd-base",
       "type": "numeric",
       "prompt": "A monoprotic weak base has neutral partition coefficient log P = 3.80 and conjugate-acid pK_a = 8.40. Assuming negligible ion-pair partitioning into octanol, calculate log D_7.4 at pH = 7.40. Enter the numerical value only.",
@@ -1300,6 +1404,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic medicinal chemistry practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-4:ampholyte-logd-ph",
+      "type": "numeric",
+      "prompt": "A synthetic diprotic ampholyte ligand has effective isoelectric partition coefficient log P_iso = 3.10 and macroscopic ionization transitions pK_a1 = 6.40 (cation-to-isoelectric) and pK_a2 = 7.90 (isoelectric-to-anion), with negligible ion-pair octanol partitioning. Using log D(pH) = log P_iso - log10(1 + 10^(pK_a1 - pH) + 10^(pH - pK_a2)), calculate log D at pH = 7.40. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.948866895255286,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate both charge-wing terms 10^(6.40 - 7.40) and 10^(7.40 - 7.90) inside the denominator before taking log10.",
+        "solution": "1 + 10^(-1.00) + 10^(-0.50) = 1 + 0.1000 + 0.3162 = 1.4162, so log D_7.4 = 3.10 - log10(1.4162) = 2.949.",
+        "lesson_ids": [
+          "medicinal-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1634,6 +1770,43 @@
       }
     },
     {
+      "id": "medicinal-chemistry-5:macrocycle-preorg-ddg",
+      "type": "numeric",
+      "prompt": "Macrocyclizing a flexible synthetic inhibitor reduces its isoenergetic solution conformer ensemble from Omega_free = 36 to Omega_macro = 3 at T = 298.15 K (R = 8.31446 × 10⁻³ kJ/(mol·K)) while introducing linker torsional strain Delta E_strain = +1.90 kJ/mol (preserving identical bound contacts). Calculate the net binding free-energy change Delta Delta G^o_macro = Delta E_strain - R T ln(Omega_free / Omega_macro) in kJ/mol. Include the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -4.259976807284151,
+        "unit": "kJ/mol",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute the preorganization entropy saving R T ln(36 / 3) = R T ln(12) at 298.15 K and subtract it from +1.90 kJ/mol.",
+        "solution": "R T ln(12) = 2.4790 × 2.4849 = 6.160 kJ/mol, giving Delta Delta G^o_macro = +1.90 - 6.160 = -4.26 kJ/mol.",
+        "lesson_ids": [
+          "medicinal-chemistry-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "medicinal-chemistry-6:hammett-pka",
       "type": "numeric",
       "prompt": "A substituted aromatic acid series obeys the Hammett relation pK_a = 4.20 - 1.05*sigma. Given para-CF3 substituent constant sigma_p = +0.54, calculate the predicted pK_a. Enter the numerical value only.",
@@ -1950,6 +2123,38 @@
       }
     },
     {
+      "id": "medicinal-chemistry-6:taft-rate-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic aliphatic ester hydrolysis series obeys the two-parameter Taft linear free-energy relationship log10(k / k_0) = rho_star × sigma_star + delta × E_s with polar sensitivity rho_star = +2.10 and steric sensitivity delta = +0.85. For an alpha-substituted analog with polar constant sigma_star = +0.55 and steric parameter E_s = -0.92, calculate the predicted relative rate constant k / k_0. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.360478233180578,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum (+2.10)(+0.55) + (+0.85)(-0.92) to obtain log10(k / k_0), then raise 10 to that power.",
+        "solution": "log10(k / k_0) = 1.155 - 0.782 = +0.373, yielding k / k_0 = 10^(0.373) = 2.360.",
+        "lesson_ids": [
+          "medicinal-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "medicinal-chemistry-7:hansch-optimal-logp",
       "type": "numeric",
       "prompt": "A synthetic series obeys the parabolic Hansch QSAR equation pIC50 = -0.35*(log P)^2 + 1.96*log P + 0.65*sigma + 4.80. Calculate the optimal lipophilicity log P_0 maximizing pIC50 at fixed sigma. Enter the numerical value only.",
@@ -2262,6 +2467,43 @@
         "kind": "original",
         "modifications": [
           "Original synthetic medicinal chemistry practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-7:double-mutant-coupling",
+      "type": "numeric",
+      "prompt": "In a four-compound Free-Wilson double-mutant cycle at T = 298.15 K (R T ln(10) = 5.7080 kJ/mol), the unsubstituted core (H, H) has pK_i = 6.00, single analogs have pK_i(R1, H) = 6.90 and pK_i(H, R2) = 6.70, and the doubly substituted analog exhibits pK_i(R1, R2) = 8.20. Calculate the subsite thermodynamic coupling free energy Delta Delta Delta G^o_int = -R T ln(10) × [pK_i(R1, R2) - pK_i(R1, H) - pK_i(H, R2) + pK_i(H, H)] in kJ/mol (negative indicates favorable synergy). Include the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": -3.4248057014580273,
+        "unit": "kJ/mol",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "First compute non-additivity Delta Delta pK_i = 8.20 - 6.90 - 6.70 + 6.00, then multiply by -R T ln(10).",
+        "solution": "Delta Delta pK_i = +0.60, giving cooperative coupling energy Delta Delta Delta G^o_int = -5.7080 × 0.60 = -3.42 kJ/mol.",
+        "lesson_ids": [
+          "medicinal-chemistry-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2594,6 +2836,41 @@
       }
     },
     {
+      "id": "medicinal-chemistry-8:covalent-ic50-time",
+      "type": "numeric",
+      "prompt": "A synthetic targeted irreversible covalent inhibitor exhibits K_I = 180 nM and k_inact = 2.50 × 10⁻³ s⁻¹ in a substrate-free pre-incubation assay ([I] >> [E]_T). Using the exact hyperbolic time-dependent relation IC50(t) = (K_I × ln 2) / (k_inact × t - ln 2), calculate the apparent IC50(t) in nM at pre-incubation time t = 900 s. Include the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 80.14019754652485,
+        "unit": "nM",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Verify k_inact × t = 2.25 > ln(2) = 0.69315, then evaluate (180 × 0.69315) / (2.25 - 0.69315).",
+        "solution": "IC50(900 s) = (180 × 0.69315) / (2.250 - 0.69315) = 124.77 / 1.5569 = 80.14 nM.",
+        "lesson_ids": [
+          "medicinal-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "medicinal-chemistry-9:sequential-prodrug-active",
       "type": "numeric",
       "prompt": "A self-immolative prodrug activates via consecutive first-order steps P -> I -> A with P(0) = 100 uM, I(0) = A(0) = 0, k_1 = 0.600 h^-1, and k_2 = 1.80 h^-1. Calculate the active species concentration [A](t) at t = 2.00 h in uM. Include the value and unit.",
@@ -2916,6 +3193,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic medicinal chemistry practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-9:bateman-prodrug-cmax",
+      "type": "numeric",
+      "prompt": "In a synthetic open prodrug activation-clearance model starting from [P]_0 = 80.0 μM ([D]_0 = 0), enzymatic activation proceeds at k_act = 1.20 h⁻¹, competing non-productive hydrolysis occurs at k_deg = 0.400 h⁻¹ (so total prodrug decay is k_P = k_act + k_deg = 1.60 h⁻¹ and fractional conversion efficiency is f_conv = k_act / k_P), and active drug clears at k_e = 0.400 h⁻¹. Using the Bateman peak relation [D]_max = f_conv × [P]_0 × (k_e / k_P)^(k_e / (k_P - k_e)), calculate [D]_max in μM. Include the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 37.79763149684619,
+        "unit": "μM",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute f_conv = 1.20 / 1.60 = 0.750 and exponent k_e / (k_P - k_e) = 0.400 / 1.20 = 1/3, then evaluate 0.750 × 80.0 × (0.25)^(1/3).",
+        "solution": "f_conv = 0.750 and k_e / k_P = 0.250 with exponent 1/3, giving [D]_max = 60.0 × 0.250^(1/3) = 37.80 μM.",
+        "lesson_ids": [
+          "medicinal-chemistry-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3244,6 +3556,38 @@
       }
     },
     {
+      "id": "medicinal-chemistry-10:kie-metabolic-switching",
+      "type": "numeric",
+      "prompt": "A synthetic scaffold undergoes parallel CYP450 oxidation through a target benzylic soft spot (k_1 = 0.0540 min⁻¹) and an unblocked competing aromatic site (k_2 = 0.0180 min⁻¹). Selective deuteration imparts an intrinsic primary isotope effect KIE_1 = 7.00 on k_1 while leaving k_2 unchanged. Calculate the observed overall depletion kinetic isotope effect KIE_obs = (k_1 + k_2) / (k_1 / KIE_1 + k_2). Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.8,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute parent total rate k_1 + k_2 = 0.0720 min⁻¹ and deuterated total rate k_1 / 7.00 + k_2, then take their ratio.",
+        "solution": "k_dep,H = 0.0720 min⁻¹ and k_dep,D = 0.007714 + 0.0180 = 0.02571 min⁻¹, yielding KIE_obs = 2.800.",
+        "lesson_ids": [
+          "medicinal-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "medicinal-chemistry-11:herg-selectivity",
       "type": "numeric",
       "prompt": "A basic amine lead exhibits primary target K_i = 4.50 nM and off-target hERG binding K_i,hERG = 2.70 uM (2700 nM). Calculate the hERG selectivity ratio S_hERG = K_i,hERG / K_i. Enter the dimensionless numerical value only.",
@@ -3556,6 +3900,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic medicinal chemistry practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-11:hill-dynamic-span",
+      "type": "numeric",
+      "prompt": "A synthetic colloidal-aggregator screening hit fits a four-parameter Hill inhibition curve theta = [I]^(n_H) / (IC50^(n_H) + [I]^(n_H)) with a steep Hill slope n_H = 2.80. Using the exact dynamic-range identity IC90 / IC10 = 81^(1 / n_H), calculate the 10%-to-90% concentration span ratio (compared with 81 for ideal 1:1 Langmuir binding). Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.803986656673092,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 81^(1 / 2.80) = exp(ln(81) / 2.80).",
+        "solution": "IC90 / IC10 = 81^(1 / 2.80) = 4.804, far steeper than the 81-fold span of reversible 1:1 inhibition.",
+        "lesson_ids": [
+          "medicinal-chemistry-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3878,6 +4254,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic medicinal chemistry practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "medicinal-chemistry-12:bcs-dissolution-number",
+      "type": "numeric",
+      "prompt": "Evaluate the dimensionless BCS Dissolution Number D_n = (3 D_aq C_s t_res) / (rho r_0^2) for a synthetic nonclinical compound model with aqueous diffusivity D_aq = 7.20 × 10⁻⁶ cm²/s, equilibrium solubility C_s = 4.00 × 10⁻⁵ g/cm³ (0.0400 mg/mL), intestinal transit time t_res = 10,800 s, solid density rho = 1.25 g/cm³, and initial spherical particle radius r_0 = 2.00 × 10⁻³ cm (20.0 μm). Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "medicinal-chemistry-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.8662400000000001,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "All inputs are already in consistent cgs units (cm, g, s); evaluate numerator 3 × D_aq × C_s × t_res and divide by rho × r_0^2.",
+        "solution": "Numerator = 9.331 × 10⁻⁶ g/cm and denominator = 1.25 × (4.00 × 10⁻⁶) = 5.000 × 10⁻⁶ g/cm, giving D_n = 1.8662.",
+        "lesson_ids": [
+          "medicinal-chemistry-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic medicinal chemistry derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

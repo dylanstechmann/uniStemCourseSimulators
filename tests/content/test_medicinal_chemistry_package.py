@@ -1,4 +1,4 @@
-"""Medicinal Chemistry 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Medicinal Chemistry 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -158,31 +158,57 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     ic50_m1_17 = 5.0 + 4.0 / 2.0
     delta_17 = abs(25.0 - ic50_m1_17)
 
+    dg_cp1 = -42.0 - T_310 * (-0.0120) + (-1.80) * ((T_310 - T_298) - T_310 * math.log(T_310 / T_298))
+    ge2 = (R_KCAL * T_298 * LN10 * (7.15 - 5.40)) / 5.0
+    ki3_tight = (29.4 - 22.0 / 2.0) / (1.0 + 160.0 / 40.0)
+    logd4_amph = 3.10 - math.log10(1.0 + 10.0 ** (6.40 - 7.40) + 10.0 ** (7.40 - 7.90))
+    ddg5_macro = 1.90 - R_KJ * T_298 * math.log(36.0 / 3.0)
+    taft6 = 10.0 ** (2.10 * 0.55 + 0.85 * (-0.92))
+    dddg7 = -R_KJ * T_298 * LN10 * (8.20 - 6.90 - 6.70 + 6.00)
+    ic50_8 = (180.0 * LN2) / (2.50e-3 * 900.0 - LN2)
+    k_p9 = 1.20 + 0.400
+    cmax9 = (1.20 / k_p9) * 80.0 * ((0.400 / k_p9) ** (0.400 / (k_p9 - 0.400)))
+    kie10 = (0.0540 + 0.0180) / (0.0540 / 7.00 + 0.0180)
+    span11 = 81.0 ** (1.0 / 2.80)
+    dn12 = (3.0 * 7.20e-6 * 4.00e-5 * 10800.0) / (1.25 * (2.00e-3 ** 2))
+
     return {
         f"{CID}-1:dg-from-kd": (dg1, "kJ/mol"),
         f"{CID}-1:tds-from-dh-dg": (tds1b, "kJ/mol"),
+        f"{CID}-1:vant-hoff-cp-dg": (dg_cp1, "kJ/mol"),
         f"{CID}-2:ligand-efficiency": (le2, ""),
         f"{CID}-2:lle-calculation": (lle2, ""),
+        f"{CID}-2:group-efficiency-ge": (ge2, ""),
         f"{CID}-3:cheng-prusoff-ki": (ki3, "nM"),
         f"{CID}-3:residence-time-min": (tau3_min, "min"),
+        f"{CID}-3:morrison-tight-ki": (ki3_tight, "nM"),
         f"{CID}-4:logd-base": (logd4, ""),
         f"{CID}-4:ph-solubility": (sol4, "mg/L"),
+        f"{CID}-4:ampholyte-logd-ph": (logd4_amph, ""),
         f"{CID}-5:eudismic-ddg": (ddg5, "kJ/mol"),
         f"{CID}-5:atropisomer-half-life": (thalf5_h, "h"),
+        f"{CID}-5:macrocycle-preorg-ddg": (ddg5_macro, "kJ/mol"),
         f"{CID}-6:hammett-pka": (pka6, ""),
         f"{CID}-6:fluorine-amine-pka": (ratio6, ""),
+        f"{CID}-6:taft-rate-ratio": (taft6, ""),
         f"{CID}-7:hansch-optimal-logp": (logp0_7, ""),
         f"{CID}-7:sali-activity-cliff": (sali7, ""),
+        f"{CID}-7:double-mutant-coupling": (dddg7, "kJ/mol"),
         f"{CID}-8:kobs-covalent": (kobs8, "1/s"),
         f"{CID}-8:kinact-ki-ratio": (eff8, "M^-1*s^-1"),
+        f"{CID}-8:covalent-ic50-time": (ic50_8, "nM"),
         f"{CID}-9:sequential-prodrug-active": (a9, "μM"),
         f"{CID}-9:linker-peak-time": (tmax9, "h"),
+        f"{CID}-9:bateman-prodrug-cmax": (cmax9, "μM"),
         f"{CID}-10:unbound-clint": (clu10, "μL/(min*mg)"),
         f"{CID}-10:well-stirred-eh": (eh10, ""),
+        f"{CID}-10:kie-metabolic-switching": (kie10, ""),
         f"{CID}-11:herg-selectivity": (sherg11, ""),
         f"{CID}-11:gsh-trapping-fraction": (ftrap11, ""),
+        f"{CID}-11:hill-dynamic-span": (span11, ""),
         f"{CID}-12:pampa-pe": (pe12, "cm/s"),
         f"{CID}-12:kpuu-partition": (kpuu12, ""),
+        f"{CID}-12:bcs-dissolution-number": (dn12, ""),
         f"{CID}-13:mc02-ki": (mc02_ki, "nM"),
         f"{CID}-13:mc06-pe": (mc06_pe, "cm/s"),
         f"{CID}-14:mpo-desirability-score": (mpo14, ""),
@@ -401,7 +427,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -411,12 +437,12 @@ def test_medicinal_chemistry_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert all("course_outcome_ids" in obj for obj in MANIFEST["lesson_objectives"])
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_num_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
     assert set(expected_numeric_map()) == expected_num_ids
-    assert len(expected_num_ids) == 34
+    assert len(expected_num_ids) == 46
     expected_var_keys = {
         (qid, v["id"])
         for qid, q in BANK.items()

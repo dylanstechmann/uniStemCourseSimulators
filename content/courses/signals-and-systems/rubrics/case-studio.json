@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "signals-and-systems:case",
-      "prompt": "A synthetic LTI filter shows identical DC gain 1.0 and identical magnitude |H(j*omega)| across all frequencies under two candidate models H_1(s) = 100/(s + 100) and H_3(s) = (100/(s + 100))*((200 - s)/(200 + s)), while a single-rate FFT at f_s = 1000 Hz shows a single peak at 350 Hz. Explain why neither magnitude-only sweeps nor single-rate captures uniquely identify the model or tone frequency, and propose two orthogonal probes without making hardware or regulatory claims.",
+      "prompt": "Evaluate four coupled synthetic signals-and-systems identifiability and design probes: (1) Candidate CT filters H_1(s) = 100 / (s + 100) and H_3(s) = (100 / (s + 100)) · ((200 - s) / (200 + s)) share identical DC gain 1.0 and identical magnitude |H(jω)| at every frequency; (2) An N = 256-point rectangular-window FFT sampled at f_{s,1} = 1000 Hz (Δf = 3.906 Hz) shows a broadened peak centered near 350.0 Hz (fractional bin k = 89.6), leaving off-bin spectral leakage confounded with aliasing from 1350.0 Hz or 650.0 Hz; (3) An anti-aliasing Butterworth filter at f_s = 2000 Hz must hold passband droop A_p ≤ 0.50 dB at f_p = 300 Hz and reject the first alias image f_img = 1700 Hz by A_s ≥ 45.0 dB (f_c = 420 Hz, comparing orders N = 4 vs. N = 5); and (4) At f_s = 2000 Hz (T = 0.500 ms) and target digital cutoff 500 Hz (ω_c = π/2), separate zero-order-hold aperture droop from bilinear-transform frequency warping. Quantitatively resolve each degeneracy and trade-off using orthogonal probes while keeping all conclusions strictly non-operational.",
       "mode": "self-assessment",
       "objective_ids": [
         "signals-and-systems-16-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "signals-and-systems-case-criterion-1",
-          "criterion": "Explains that RHP all-pass factor (200 - s)/(200 + s) preserves |H(j*omega)| identically across all frequencies and requires phase/group-delay (10.0 ms excess DC delay) or step-undershoot probes to distinguish from H_1(s).",
+          "criterion": "Proves RHP all-pass factor (200 - s)/(200 + s) preserves |H(jω)| identically across all frequencies and resolves H_1 vs. H_3 using phase/group-delay (+10.0 ms excess DC delay) or initial negative step-undershoot probes.",
           "points": 0,
           "levels": []
         },
         {
           "id": "signals-and-systems-case-criterion-2",
-          "criterion": "Demonstrates that single-rate sampling at f_s = 1000 Hz aliases k*1000 +/- 350 Hz identically and requires dual-rate re-sampling (e.g., f_{s,2} = 1100 Hz) to break the folding congruence.",
+          "criterion": "Separates aliasing from spectral leakage quantitatively: dual-rate re-sampling at f_{s,2} = 1100 Hz holds a genuine 350.0 Hz tone fixed while shifting aliased 1350.0 Hz to 250.0 Hz (Δ = 100.0 Hz) and 650.0 Hz to 450.0 Hz; applying a Hann window (-31.5 dB sidelobes, -18 dB/octave roll-off, 4Δf = 15.625 Hz main lobe) and longer capture N verifies whether adjacent-bin energy is off-bin Dirichlet leakage or a second tone.",
           "points": 0,
           "levels": []
         },
         {
           "id": "signals-and-systems-case-criterion-3",
-          "criterion": "Keeps conclusions bounded strictly to synthetic LTI model identifiability without FCC RF licensing, hardware calibration, or clinical ECG/EEG diagnostic claims.",
+          "criterion": "Quantifies the Butterworth anti-aliasing order vs. group-delay trade-off: derives minimum order bound N_min = 3.593 (requiring N ≥ 4) and compares f_c = 420 Hz at N = 4 (D_pb = 0.285 dB, A_AA = 48.58 dB, τ_BW(0) = 0.990 ms) versus N = 5 (D_pb = 0.148 dB, A_AA = 60.72 dB, τ_BW(0) = 1.226 ms, +23.8% DC delay plus sharper delay peaking near f_c).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "signals-and-systems-case-criterion-4",
+          "criterion": "Distinguishes ZOH aperture droop (|sinc(0.25)| = 0.9003, 0.912 dB attenuation, exact 0.250 ms delay at 500 Hz) from bilinear frequency warping (requiring analog prewarping Ω_c = (2/T) tan(π/4) = 4000 rad/s or 636.6 Hz, whereas omitting prewarping shifts the digital -3 dB cutoff down 15.2% to 423.8 Hz).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "signals-and-systems-case-criterion-5",
+          "criterion": "Keeps all conclusions bounded strictly to synthetic LTI model identifiability without FCC RF licensing, hardware calibration, or clinical ECG/EEG diagnostic or human patient dosing claims.",
           "points": 0,
           "levels": []
         }

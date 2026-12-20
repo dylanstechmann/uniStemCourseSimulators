@@ -1,4 +1,4 @@
-"""Fluid Mechanics 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Fluid Mechanics 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -101,46 +101,61 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     tau1 = 0.0480 * 2.40 / 0.00150
     cap1 = (4.0 * 0.0728 / (RHO_WATER * G_ACCEL * 0.00160)) * 1000.0
+    torque1 = (4.0 * math.pi * 0.250 * 30.0 * 0.150 * (0.0400**2) * (0.0440**2)) / (
+        0.0440**2 - 0.0400**2
+    )
 
     # L2
     fr2 = 1000.0 * G_ACCEL * (1.20 + 0.5 * 2.50 * 0.800) * (1.80 * 2.50) / 1000.0
     gm2 = 1.50 / 2.0 + (4.00**2) / (12.0 * 1.50) - 1.20
+    yc2_cp = 1.60 / 0.800 + 3.60 / 2.0
+    ycp2 = yc2_cp + (3.60**2) / (12.0 * yc2_cp)
 
     # L3
     ax3 = 4.00 * (1.0 + 0.250 / 0.500) * (4.00 / 0.500)
     vort3 = 2.0 * 12.0
+    gamma3 = 2.0 * math.pi * 16.0 * (0.250**2)
 
     # L4
     a1_4 = math.pi * 0.160**2 / 4.0
     rx4 = 180000.0 * a1_4 + RHO_WATER * 0.0500 * (0.0500 / a1_4)
     fx4 = RHO_WATER * (math.pi * 0.040**2 / 4.0) * ((22.0 - 8.00) ** 2) * (1.0 - math.cos(math.radians(120.0)))
+    mflux4 = (4.0 / 3.0) * 900.0 * (math.pi * 0.0800**2 / 4.0) * (1.50**2)
 
     # L5
     u2_5 = 150.0 * 0.180
     hi5 = (u2_5 * (u2_5 - 3.20 / math.tan(math.radians(30.0)))) / G_ACCEL
     q5 = 0.980 * (math.pi * 0.075**2 / 4.0) * math.sqrt(2.0 * 32000.0 / (RHO_WATER * (1.0 - 0.5**4)))
+    vr2_5t = 0.0450 / (2.0 * math.pi * 0.160 * 0.0250)
+    vth2_5t = 120.0 * 0.160 - vr2_5t / math.tan(math.radians(30.0))
+    torque5 = RHO_WATER * 0.0450 * 0.160 * vth2_5t
 
     # L6
     q6 = 0.250 * ((1.20 * 0.004) / 2.0 - (0.004**3 / (12.0 * 0.0300)) * (-600.0))
     dp6 = (128.0 * 0.00400 * 2.40 * 1.50e-5) / (math.pi * 0.00800**4)
+    tau6_stokes = (0.0480 * 1.20) / math.sqrt(math.pi * (0.0480 / 960.0) * 2.00)
 
     # L7
     vm7 = 25.0 * 8.00 / 4.00
     fp7 = 18.0 * (1025.0 / 1000.0) * (25.0**3) / 1000.0
+    re_dist7 = (25.0**1.5) * (1.00e-6 / 1.05e-6)
 
     # L8
     f8 = haaland_friction(0.00015 / 0.100, 2.80 * 0.100 / 1.00e-6)
     hl8 = (f8 * (150.0 / 0.100) + 4.50) * (2.80**2 / (2.0 * G_ACCEL))
     re_dh8 = 8.50 * (2.0 * 0.400 * 0.200 / (0.400 + 0.200)) / 1.50e-5
+    hl8_bc = ((1.0 - (0.0800 / 0.160) ** 2) ** 2) * (4.00**2 / (2.0 * G_ACCEL))
 
     # L9
     delta9 = 5.0 * 0.800 / math.sqrt(4.00 * 0.800 / 1.50e-5) * 1000.0
     rel9 = 20.0 * 3.00 / 1.50e-5
     fd9 = 0.5 * 1.20 * (20.0**2) * (3.00 * 1.50) * (0.074 / (rel9**0.2))
+    tau9_bl = 0.5 * RHO_WATER * (1.50**2) * (0.664 / math.sqrt(1.50 * 0.200 / 1.00e-6))
 
     # L10
     vt10 = (2650.0 - RHO_WATER) * G_ACCEL * (80.0e-6**2) / (18.0 * 1.00e-3)
     d10 = 0.5 * 1.225 * (55.0**2) * 18.0 * (0.018 + (0.90**2) / (math.pi * 0.85 * (12.0**2 / 18.0)))
+    wi10 = (45.0 * 0.800) / (math.pi * (12.0**2 / 18.0))
 
     # L11
     a11 = (3.00 + 1.50 * 1.40) * 1.40
@@ -149,10 +164,16 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     fr11 = 7.50 / math.sqrt(G_ACCEL * 0.450)
     y2_11 = 0.5 * 0.450 * (math.sqrt(1.0 + 8.0 * fr11**2) - 1.0)
     hl11 = ((y2_11 - 0.450) ** 3) / (4.0 * 0.450 * y2_11)
+    dz11_choke = (2.00 + (4.20**2) / (2.0 * G_ACCEL * 2.00**2)) - 1.5 * (((4.20**2) / G_ACCEL) ** (1.0 / 3.0))
 
     # L12
     p0_12 = (65.0 * ((1.0 + 0.2 * 1.80**2) ** 3.5)) / 1000.0
     m2_12 = normal_shock_m2(2.20)
+    mdot12_choke = (
+        (450000.0 * 2.50e-3 / math.sqrt(320.0))
+        * math.sqrt(GAMMA_AIR / 287.0)
+        * ((2.0 / (GAMMA_AIR + 1.0)) ** ((GAMMA_AIR + 1.0) / (2.0 * (GAMMA_AIR - 1.0))))
+    )
 
     # L13
     fm02, fm06 = traces["FM02"], traces["FM06"]
@@ -183,28 +204,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:couette-shear-stress": (tau1, "Pa"),
         f"{CID}-1:capillary-rise-mm": (cap1, "mm"),
+        f"{CID}-1:rotational-viscometer-torque": (torque1, "N·m"),
         f"{CID}-2:planar-gate-force": (fr2, "kN"),
         f"{CID}-2:metacentric-height-gm": (gm2, "m"),
+        f"{CID}-2:inclined-gate-center-of-pressure": (ycp2, "m"),
         f"{CID}-3:convective-acceleration": (ax3, "m/s^2"),
         f"{CID}-3:vortex-vorticity": (vort3, "1/s"),
+        f"{CID}-3:rankine-vortex-circulation": (gamma3, "m^2/s"),
         f"{CID}-4:pipe-bend-anchor-force": (rx4, "N"),
         f"{CID}-4:moving-vane-jet-force": (fx4, "N"),
+        f"{CID}-4:poiseuille-momentum-flux-beta": (mflux4, "N"),
         f"{CID}-5:euler-pump-head": (hi5, "m"),
         f"{CID}-5:venturi-flow-rate": (q5, "m^3/s"),
+        f"{CID}-5:euler-impeller-shaft-torque": (torque5, "N·m"),
         f"{CID}-6:couette-poiseuille-flux": (q6, "m^3/s"),
         f"{CID}-6:hagen-poiseuille-dp": (dp6, "Pa"),
+        f"{CID}-6:stokes-startup-wall-shear": (tau6_stokes, "Pa"),
         f"{CID}-7:reynolds-wind-tunnel-speed": (vm7, "m/s"),
         f"{CID}-7:froude-ship-drag": (fp7, "kN"),
+        f"{CID}-7:froude-reynolds-distortion-ratio": (re_dist7, ""),
         f"{CID}-8:haaland-friction-headloss": (hl8, "m"),
         f"{CID}-8:noncircular-hydraulic-diameter": (re_dh8, ""),
+        f"{CID}-8:borda-carnot-expansion-loss": (hl8_bc, "m"),
         f"{CID}-9:blasius-boundary-thickness": (delta9, "mm"),
         f"{CID}-9:turbulent-bl-drag": (fd9, "N"),
+        f"{CID}-9:blasius-local-wall-shear": (tau9_bl, "Pa"),
         f"{CID}-10:stokes-terminal-settling": (vt10, "m/s"),
         f"{CID}-10:finite-wing-induced-drag": (d10, "N"),
+        f"{CID}-10:elliptic-wing-downwash-speed": (wi10, "m/s"),
         f"{CID}-11:manning-channel-discharge": (q11, "m^3/s"),
         f"{CID}-11:hydraulic-jump-loss": (hl11, "m"),
+        f"{CID}-11:open-channel-choking-bump": (dz11_choke, "m"),
         f"{CID}-12:isentropic-stagnation-pressure": (p0_12, "MPa"),
         f"{CID}-12:normal-shock-downstream-mach": (m2_12, ""),
+        f"{CID}-12:choked-nozzle-mass-flow": (mdot12_choke, "kg/s"),
         f"{CID}-13:fm02-head-loss": (fm02_hl, "m"),
         f"{CID}-13:fm06-conjugate-depth": (fm06_y2, "m"),
         f"{CID}-14:coupled-pump-operating-q": (q14, "m^3/s"),
@@ -477,7 +510,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_fluid_mechanics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -485,7 +518,7 @@ def test_fluid_mechanics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["thermodynamics"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_num = expected_numeric_map()

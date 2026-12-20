@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "heat-mass-transfer-1-card-5",
+      "lesson_id": "heat-mass-transfer-1",
+      "front": "Critical-radius resistance minimum proof and peak enhancement ratio",
+      "back": "Setting dR'/dr_o = 0 gives r_cr,cyl = k_ins / h_o with d²R'/dr_o² > 0 (minimum resistance, maximum heat loss); when r_i < r_cr, peak-to-bare heat-loss enhancement is q'_cr / q'_bare = (r_cr / r_i) / (1 + ln(r_cr / r_i)) > 1.",
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "heat-mass-transfer-2-card-1",
       "lesson_id": "heat-mass-transfer-2",
       "front": "Uniform internal heat generation T_max",
@@ -77,6 +87,16 @@
       "lesson_id": "heat-mass-transfer-2",
       "front": "Overall fin-array efficiency eta_o",
       "back": "eta_o = 1 - (A_f/A_t)*(1 - eta_f), giving total array heat rate q_t = eta_o * h * A_t * theta_b.",
+      "objective_ids": [
+        "heat-mass-transfer-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-2-card-5",
+      "lesson_id": "heat-mass-transfer-2",
+      "front": "Plate-fin effectiveness criterion in terms of transverse Biot number Bi_δ",
+      "back": "For a wide plate fin (P / A_c = 1 / δ, δ = t / 2), ε_f = (1 / sqrt(Bi_δ))·tanh(m·L_c) where Bi_δ = h·δ / k; satisfying ε_f > 2 requires Bi_δ ≪ 1 (high k, thin profile, low h), and exact convective-tip loss introduces h / (m·k) = sqrt(Bi_δ).",
       "objective_ids": [
         "heat-mass-transfer-2-objective-3"
       ],
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "heat-mass-transfer-3-card-5",
+      "lesson_id": "heat-mass-transfer-3",
+      "front": "Sturm–Liouville plane-wall eigencondition, C_1 formula, and Fo > 0.2 truncation",
+      "back": "Separating ∂θ/∂Fo = ∂²θ/∂ξ² (ξ = x / L) yields ζ_n·tan(ζ_n) = Bi and C_n = 4·sin(ζ_n) / (2·ζ_n + sin(2·ζ_n)); because ζ_1 < π/2 while ζ_2 > π, higher eigenmodes decay by exp(-(ζ_2² - ζ_1²)·Fo) to < 2% once Fo > 0.2.",
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "heat-mass-transfer-4-card-1",
       "lesson_id": "heat-mass-transfer-4",
       "front": "2D conduction shape factor S",
@@ -163,6 +193,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "heat-mass-transfer-4-card-5",
+      "lesson_id": "heat-mass-transfer-4",
+      "front": "Exterior quarter-cell convective corner balance and FTCS bottleneck",
+      "back": "A 2D exterior convective corner has volume Δx²/4, two Δx/2 conduction faces, and total convective length Δx, yielding steady T_{m,n} = [T_{m-1,n} + T_{m,n-1} + 2·Bi_Δx·T_∞ + q_dot·Δx²/(2·k)] / [2·(1 + Bi_Δx)] and strictest FTCS bound Fo_Δx·(1 + Bi_Δx) ≤ 1/4.",
+      "objective_ids": [
+        "heat-mass-transfer-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "heat-mass-transfer-5-card-1",
       "lesson_id": "heat-mass-transfer-5",
       "front": "Prandtl number & boundary-layer ratio",
@@ -197,6 +237,16 @@
       "lesson_id": "heat-mass-transfer-5",
       "front": "Whitaker sphere correlation",
       "back": "Nu_bar_D = 2 + (0.4*Re_D^0.5 + 0.06*Re_D^(2/3))*Pr^0.4*(mu_inf/mu_s)^0.25, recovering Nu_D -> 2 as Re_D -> 0.",
+      "objective_ids": [
+        "heat-mass-transfer-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-5-card-5",
+      "lesson_id": "heat-mass-transfer-5",
+      "front": "Pohlhausen similarity proof and Reynolds–Colburn shear-to-heat identity",
+      "back": "Integrating θ'' + (Pr/2)·f·θ' = 0 via Blasius f'' yields Nu_x = 0.332·Re_x^(1/2)·Pr^(1/3) and δ / δ_t ≈ Pr^(1/3); equating j_H = St_x·Pr^(2/3) = C_{f,x} / 2 connects local convection directly to wall shear: h_x = τ_{s,x}·c_p / (u_∞·Pr^(2/3)).",
       "objective_ids": [
         "heat-mass-transfer-5-objective-3"
       ],
@@ -243,6 +293,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "heat-mass-transfer-6-card-5",
+      "lesson_id": "heat-mass-transfer-6",
+      "front": "First-principles Poiseuille derivation of Nu_D = 48/11 vs. Graetz 3.657",
+      "back": "Inserting Poiseuille u(r) = 2·u_m·(1 - r²/R²) into constant-dT_m/dx energy balance gives a quartic T(r) profile whose bulk-mean integral yields exact Nu_D = 48/11 ≈ 4.364; uniform T_s forces a Graetz Sturm–Liouville eigenmode with lower asymptotic Nu_D = 3.657.",
+      "objective_ids": [
+        "heat-mass-transfer-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "heat-mass-transfer-7-card-1",
       "lesson_id": "heat-mass-transfer-7",
       "front": "Grashof, Rayleigh & Richardson numbers",
@@ -277,6 +337,16 @@
       "lesson_id": "heat-mass-transfer-7",
       "front": "Nusselt laminar film condensation",
       "back": "h_bar ~ C*[rho_l*(rho_l - rho_v)*g*h'_fg*k_l^3/(mu_l*DeltaT*L)]^(1/4) with C=0.943 (vertical plate) or 0.729 (horizontal tube).",
+      "objective_ids": [
+        "heat-mass-transfer-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-7-card-5",
+      "lesson_id": "heat-mass-transfer-7",
+      "front": "Nusselt film-thickness ODE scaling and turbulent natural-convection Ra^(1/3) law",
+      "back": "Balancing viscous film shear against gravity and latent heat release yields δ(x) = [4·k_l·μ_l·ΔT·x / (ρ_l·(ρ_l - ρ_v)·g·h'_fg)]^(1/4) ∝ x^(1/4) and h̄_L = (4/3)·(k_l / δ(L)) ∝ ΔT^(-1/4); in turbulent natural convection, L-independent h forces Nu_L ∝ Ra_L^(1/3).",
       "objective_ids": [
         "heat-mass-transfer-7-objective-3"
       ],
@@ -323,6 +393,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "heat-mass-transfer-8-card-5",
+      "lesson_id": "heat-mass-transfer-8",
+      "front": "Counterflow vs. parallel-flow asymptotic ε–NTU limits and C_r = 1 sizing",
+      "back": "As NTU → ∞, counterflow reaches ε_cf → 1 (permitting temperature cross T_{c,o} > T_{h,o}), whereas parallel flow caps at 1 / (1 + C_r); by L'Hôpital's rule at C_r = 1, ε_cf = NTU / (1 + NTU), so NTU = ε / (1 - ε) diverges steeply as ε → 1.",
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "heat-mass-transfer-9-card-1",
       "lesson_id": "heat-mass-transfer-9",
       "front": "Wien & Stefan-Boltzmann laws",
@@ -357,6 +437,16 @@
       "lesson_id": "heat-mass-transfer-9",
       "front": "Gray diffuse radiosity & shields",
       "back": "R_surf = (1-epsilon)/(epsilon*A), R_space = 1/(A*F); N equal shields cut parallel-plate flux by (N + 1)^(-1).",
+      "objective_ids": [
+        "heat-mass-transfer-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-9-card-5",
+      "lesson_id": "heat-mass-transfer-9",
+      "front": "Oppenheim radiosity resistances and N-shield attenuation law",
+      "back": "Eliminating G_i from J_i = ε_i·E_{bi} + (1 - ε_i)·G_i and q_i = A_i·(J_i - G_i) yields surface resistance (1 - ε_i)/(ε_i·A_i) in series with space resistance 1/(A_i·F_{ij}); N identical parallel shields add N·(2/ε_s - 1), scaling flux by 1/(N + 1) when ε_s = ε_1 = ε_2.",
       "objective_ids": [
         "heat-mass-transfer-9-objective-3"
       ],
@@ -403,6 +493,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "heat-mass-transfer-10-card-5",
+      "lesson_id": "heat-mass-transfer-10",
+      "front": "Boltzmann erfc wall flux, cumulative Fickian uptake, and finite-slab eigenmode",
+      "back": "Differentiating erfc(z / (2·sqrt(D_AB·t))) gives wall flux N''_{A,s}(t) = (c_{A,s} - c_{A,i})·sqrt(D_AB / (π·t)) and cumulative uptake M''_A(t) = 2·(c_{A,s} - c_{A,i})·sqrt(D_AB·t / π); for finite slabs with Fo_m = D_AB·t / L² > 0.2, one-term decay exp(-(π/2)²·Fo_m) dominates.",
+      "objective_ids": [
+        "heat-mass-transfer-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "heat-mass-transfer-11-card-1",
       "lesson_id": "heat-mass-transfer-11",
       "front": "Sherwood, Schmidt & Lewis numbers",
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "heat-mass-transfer-11-card-5",
+      "lesson_id": "heat-mass-transfer-11",
+      "front": "Concentration boundary-layer thickness ratios and high-Sc liquid scaling",
+      "back": "In laminar forced convection without blowing, δ / δ_c ≈ Sc^(1/3) and δ_t / δ_c ≈ Le^(1/3); because aqueous liquids carry Sc ~ 500–2000 while gases have Sc ~ 0.6–2.5, liquid concentration layers are ~10× thinner than velocity layers, driving large Sh_L.",
+      "objective_ids": [
+        "heat-mass-transfer-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "heat-mass-transfer-12-card-1",
       "lesson_id": "heat-mass-transfer-12",
       "front": "Adiabatic wet-bulb energy balance",
@@ -477,6 +587,16 @@
       "lesson_id": "heat-mass-transfer-12",
       "front": "Droplet D^2 evaporation law",
       "back": "d(D^2)/dt = -8*D_AB*(rho_{v,s} - rho_{v,inf})/rho_l from Sh = 2, making droplet lifetime scale with D_0^2.",
+      "objective_ids": [
+        "heat-mass-transfer-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "heat-mass-transfer-12-card-5",
+      "lesson_id": "heat-mass-transfer-12",
+      "front": "Spalding mass-transfer number B_M and Stefan-flow d²-law constant",
+      "back": "Integrating radial Stefan conservation around a spherical droplet gives ṁ = 4·π·ρ_g·D_AB·R_s·ln(1 + B_M) with B_M = (Y_{v,s} - Y_{v,∞}) / (1 - Y_{v,s}), proving d²(t) = d_0² - K·t where K = (8·ρ_g·D_AB / ρ_l)·ln(1 + B_M) recovers the dilute limit only for B_M ≪ 1.",
       "objective_ids": [
         "heat-mass-transfer-12-objective-3"
       ],
