@@ -31,7 +31,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | circuits-2 | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | computer-architecture-embedded-systems | partial | 16 | 48 | 96 | 64 | 0 | 0 | 0 | 6 | 0 | 0 |
 | construction-engineering | partial | 16 | 48 | 108 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
-| developmental-biology | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| developmental-biology | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | differential-equations | partial | 25 | 68 | 152 | 86 | 0 | 0 | 0 | 4 | 0 | 0 |
 | digital-electronics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | drug-discovery-translation | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -57,7 +57,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | mechanics-of-materials | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | medicinal-chemistry | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | microbiology | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
-| molecular-biology | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| molecular-biology | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nanomedicine | partial | 17 | 51 | 116 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-engineering | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-thermal-hydraulics-materials | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -65,7 +65,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
 | organic-chemistry-2 | partial | 16 | 48 | 96 | 64 | 0 | 0 | 0 | 6 | 0 | 0 |
 | pharmacology | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| physical-chemistry | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| physical-chemistry | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physics-em | partial | 28 | 75 | 177 | 95 | 0 | 0 | 0 | 6 | 0 | 0 |
 | physics-mechanics | partial | 24 | 63 | 143 | 79 | 0 | 0 | 0 | 4 | 0 | 0 |
 | physiology | partial | 28 | 85 | 175 | 103 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -79,7 +79,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | signals-control | partial | 26 | 76 | 151 | 89 | 0 | 0 | 0 | 6 | 0 | 0 |
 | statics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | statics-materials | partial | 25 | 73 | 159 | 91 | 0 | 0 | 0 | 4 | 0 | 0 |
-| statistical-quantum-physics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| statistical-quantum-physics | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | statistics | partial | 31 | 92 | 183 | 108 | 0 | 0 | 0 | 12 | 0 | 0 |
 | stem-cell-biology | partial | 16 | 48 | 108 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | structural-design-site-systems | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -87,7 +87,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 80 packages, 1576 lessons, 4532 objectives, 9776 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 80 packages, 1576 lessons, 4532 objectives, 9824 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

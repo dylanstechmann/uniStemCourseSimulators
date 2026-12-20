@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "developmental-biology:case",
-      "prompt": "A synthetic steady-state morphogen boundary at x_theta = 131.5 um matches C(x) = 80.0 * exp(-x / 63.25), and a single somite block measures S = 216.0 um. Explain why neither scalar match uniquely identifies (D, k) or (v_wf, T_clk) and propose two orthogonal perturbations or time-resolved measurements that break these degeneracies without making clinical or experimental wet-lab claims.",
+      "prompt": "Evaluate three coupled developmental-biology model-identifiability probes across synthetic patterning systems: (1) Two SDD morphogen candidates (M1: D = 36.0 um^2/s, k = 0.00900 s^-1; M2: D = 9.00 um^2/s, k = 0.00225 s^-1) both yield decay length lambda = 63.25 um, boundary x_theta = 131.52 um (at C_0 = 80.0 nM, theta = 10.0 nM), and positional error sigma_x = 5.06 um (at CV_C = 0.080); (2) A synthetic tissue strip of width L = 360.0 um exhibits 6 periodic stripes spaced by Lambda = 60.0 um, leaving autonomous Turing reaction-diffusion confounded with a scaled hierarchical morphogen readout; and (3) A segmented axis displays somite length S = 216.0 um, degenerate between CW1 (v_wf = 2.40 um/min, T_osc = 90.0 min), CW2 (v_wf = 3.60 um/min, T_osc = 60.0 min), and a static spatial threshold. Quantitatively design orthogonal transient, domain-width, and kinetic-perturbation checks (FRAP, positional-error sigma_x and flux-shift tests, L -> 2L scaling, and budding-rate / Hes7-delay tests) that break each degeneracy while keeping all conclusions strictly bounded to synthetic mathematical models.",
       "mode": "self-assessment",
       "objective_ids": [
         "developmental-biology-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "developmental-biology-case-criterion-1",
-          "criterion": "Identifies that steady-state lambda = sqrt(D/k) leaves D and k confounded under proportional rescaling and requires transient FRAP or pulse-chase recovery to isolate D.",
+          "criterion": "Breaks steady-state SDD (D, k) degeneracy and checks positional-error sigma_x perturbations: shows a 20.0 um FRAP spot separates M1 (tau_FRAP = 2.78 s) from M2 (11.11 s, 4.00x ratio), explains that a 2x flux jump shifts exponential SDD by +43.84 um while leaving sigma_x = lambda × CV_C = 5.06 um unchanged (whereas self-enhanced -k_2 × C^2 clearance buffers proximal shifts), and contrasts flux-controlled sensitivities to +10% perturbations in j_0 (+6.32 um), D (+3.41 um), and k (-9.74 um).",
           "points": 0,
           "levels": []
         },
         {
           "id": "developmental-biology-case-criterion-2",
-          "criterion": "Explains that somite length S = v_wf * T_clk constrains only a hyperbola and requires measuring somite budding frequency 1 / T_clk in time to decouple v_wf and T_clk.",
+          "criterion": "Resolves SDD-vs-Turing wavelength scaling identifiability: proves that doubling domain width L from 360.0 to 720.0 um at fixed biochemical parameters inserts new modes in an autonomous Turing instability (12 stripes at preserved Lambda_T = 60.0 um, vanishing below L_min = pi / q_+), whereas a scale-invariant expander-repressor morphogen hierarchy stretches spacing twofold to 120.0 um while conserving 6 stripes.",
           "points": 0,
           "levels": []
         },
         {
           "id": "developmental-biology-case-criterion-3",
-          "criterion": "Keeps all reasoning strictly within synthetic mathematical model identifiability without clinical translation, therapeutic dosing, or regulatory claims.",
+          "criterion": "Separates clock-and-wavefront segmentation from static morphogen thresholds: demonstrates that time-resolved budding frequency 1 / T_osc splits CW1 (0.667 h^-1) from CW2 (1.00 h^-1), shows a -20% Hes7 intron-delay reduction contracts S from 216.0 to 172.8 um while raising segment count over 1080 min from 12 to 15 (+25%—impossible for a static spatial threshold), and notes Doppler compression S = (v_wf × T_osc) / (1 + v_wf / v_phi) when anterior phase waves are present.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "developmental-biology-case-criterion-4",
+          "criterion": "Keeps all reasoning strictly within synthetic mathematical model identifiability without clinical translation, reproductive procedures, therapeutic dosing, wet-lab recipes, or regulatory claims.",
           "points": 0,
           "levels": []
         }

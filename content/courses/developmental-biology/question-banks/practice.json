@@ -278,6 +278,40 @@
       }
     },
     {
+      "id": "developmental-biology-1:mzt-transcript-crossover",
+      "type": "numeric",
+      "prompt": "In synthetic zygote Zyg-1C, an initial maternal mRNA pool M_0 = 640.0 fmol decays exponentially at clearance rate gamma_m = 0.0050 min^-1, while early zygotic transcription ramps exponentially as Z(t) = Z_0 × exp(r_z × t) with Z_0 = 10.0 fmol and r_z = 0.0150 min^-1. Using the maternal-zygotic crossover relation t_x = ln(M_0 / Z_0) / (gamma_m + r_z), compute the crossover time t_x in min. Enter the value and unit (min).",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 207.94415416798358,
+        "unit": "min",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Set M_0 × exp(-gamma_m × t_x) = Z_0 × exp(r_z × t_x) and solve t_x = ln(64.0) / (0.0050 + 0.0150).",
+        "solution": "t_x = ln(640.0 / 10.0) / 0.0200 = 4.1589 / 0.0200 = 207.94 min.",
+        "lesson_ids": [
+          "developmental-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "developmental-biology-2:sdd-boundary-um",
       "type": "numeric",
       "prompt": "In synthetic embryonic field Morph-2A, a morphogen diffuses at D = 20.0 um^2/s with uniform first-order decay k = 0.0050 s^-1 from source C_0 = 160.0 nM. Calculate the French-flag boundary position x_theta in um where concentration reaches threshold theta = 20.0 nM. Enter the value and unit.",
@@ -575,6 +609,40 @@
       }
     },
     {
+      "id": "developmental-biology-2:flux-driven-sdd-boundary",
+      "type": "numeric",
+      "prompt": "A synthetic semi-infinite morphogen field obeys steady-state SDD transport (D = 16.0 um^2/s, k = 0.00250 s^-1) driven by a constant boundary secretion flux j_0 = 24.0 nM·um/s at x = 0. Using the Neumann-flux amplitude C_0 = j_0 / sqrt(D × k) and decay length lambda = sqrt(D / k), calculate the French-flag fate boundary position x_theta in um for threshold theta = 15.0 nM. Enter the value and unit (um or μm).",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 166.35532333438687,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt(D × k) = 0.200 um/s to obtain C_0 = 120.0 nM, compute lambda = sqrt(D / k) = 80.0 um, then compute lambda × ln(C_0 / theta).",
+        "solution": "With C_0 = 24.0 / 0.200 = 120.0 nM and lambda = 80.0 um, x_theta = 80.0 × ln(120.0 / 15.0) = 80.0 × ln(8) = 166.36 um.",
+        "lesson_ids": [
+          "developmental-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "developmental-biology-3:turing-wavelength-um",
       "type": "numeric",
       "prompt": "A synthetic dermal Turing model has Jacobian entries f_u = +0.500 h^-1, f_v = -1.000 h^-1, g_u = +0.900 h^-1, g_v = -0.700 h^-1, activator diffusivity D_u = 4.00 um^2/h, and inhibitor diffusivity D_v = 64.0 um^2/h. Calculate the fastest-growing Turing wavelength Lambda = 2*pi / q_peak in um. Enter the value and unit.",
@@ -866,6 +934,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-3:critical-diffusivity-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic two-species activator-inhibitor system has homogeneous-stable reaction Jacobian entries f_u = +0.400 h^-1, f_v = -1.000 h^-1, g_u = +1.000 h^-1, and g_v = -0.900 h^-1. From the Turing dispersion threshold (d × f_u + g_v)^2 = 4 × d × det(J), compute the exact minimum critical diffusivity ratio d_c = (D_v / D_u)_c required for diffusion-driven spatial instability. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 20.249999999999993,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute det(J) = 0.640 h^-2 and apply d_c = ((f_u × g_v - 2 × f_v × g_u) + 2 × sqrt((-f_v × g_u) × det(J))) / f_u^2.",
+        "solution": "det(J) = -0.360 + 1.000 = 0.640 h^-2 and -f_v × g_u = 1.000 h^-2, so d_c = (1.640 + 2 × 0.800) / 0.160 = 3.240 / 0.160 = 20.25.",
+        "lesson_ids": [
+          "developmental-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1167,6 +1267,38 @@
       }
     },
     {
+      "id": "developmental-biology-4:gap-toggle-bifurcation",
+      "type": "numeric",
+      "prompt": "Consider a symmetric dimensionless mutual-repression gap-gene toggle circuit da/dtau = rho / (1 + b^m) - a and db/dtau = rho / (1 + a^m) - b with Hill repression cooperativity m = 3. Using the pitchfork bifurcation condition rho_c(m) = m / (m - 1)^(1 + 1/m), calculate the critical dimensionless expression gain rho_c(3) above which the symmetric state breaks into two bistable domain attractors. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.1905507889761495,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute m = 3 into rho_c(m) = m / (m - 1)^(1 + 1/m) = 3 / 2^(4/3).",
+        "solution": "At m = 3, a_c* = 2^(-1/3) = 0.7937 and rho_c(3) = 3 / 2^(4/3) = 3 / 2.5198 = 1.1906.",
+        "lesson_ids": [
+          "developmental-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "developmental-biology-5:convergent-extension-width",
       "type": "numeric",
       "prompt": "A synthetic mesodermal sheet of constant thickness has initial length L_0 = 250.0 um and width W_0 = 600.0 um. Area-conserving convergent extension elongates the tissue to L_f = 750.0 um. Calculate the final mediolateral width W_f in um. Enter the value and unit.",
@@ -1464,6 +1596,38 @@
       }
     },
     {
+      "id": "developmental-biology-5:vertex-target-shape-index",
+      "type": "numeric",
+      "prompt": "A synthetic confluent gastrula epithelium is modeled by per-cell vertex energy E_cell = K_A × (A - A_0)^2 + K_P × P^2 + Lambda_eff × P with preferred apical area A_0 = 64.0 um^2, perimeter contractility K_P = 0.500 nN/um, and adhesion-dominated per-cell line tension Lambda_eff = -31.20 nN. Completing the square to identify P_0 = -Lambda_eff / (2 × K_P), compute the dimensionless target shape index p_0 = P_0 / sqrt(A_0). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.9,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute P_0 = -(-31.20) / (2 × 0.500) = 31.20 um and divide by sqrt(A_0) = 8.00 um.",
+        "solution": "P_0 = 31.20 um and sqrt(A_0) = 8.00 um, giving p_0 = 31.20 / 8.00 = 3.90 (above the rigidity transition p_0* ≈ 3.81, placing the sheet in the fluid intercalation regime).",
+        "lesson_ids": [
+          "developmental-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "developmental-biology-6:free-bmp-nm",
       "type": "numeric",
       "prompt": "In synthetic ectoderm model Org-6A, total BMP is B_tot = 30.0 nM, secreted Chordin is C_tot = 26.0 nM, and complex dissociation constant is K_d = 3.00 nM. Solve the mass-action equilibrium quadratic for free BMP concentration [B]_free in nM. Enter the value and unit.",
@@ -1743,6 +1907,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-6:chordin-shuttling-length",
+      "type": "numeric",
+      "prompt": "In a synthetic amphibian dorsal-ventral shuttling field, protected BMP-Chordin complexes diffuse at D_BC = 18.0 um^2/s, spontaneously dissociate at k_off = 0.0010 s^-1, and undergo Tolloid proteolytic cleavage at k_Tld = 0.0040 s^-1. Using the reaction-diffusion shuttling balance lambda_shuttle = sqrt(D_BC / (k_off + k_Tld)), calculate the characteristic shuttling transit length lambda_shuttle in um. Enter the value and unit (um or μm).",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 60.0,
+        "unit": "μm",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Add k_off + k_Tld = 0.0050 s^-1, divide D_BC by that total exit rate, and take the square root.",
+        "solution": "lambda_shuttle = sqrt(18.0 / 0.0050) = sqrt(3600) = 60.0 um.",
+        "lesson_ids": [
+          "developmental-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2034,6 +2232,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-7:cis-inhibition-titration-free",
+      "type": "numeric",
+      "prompt": "In a synthetic Notch-Delta cis-inhibition switch at steady state (0 = beta_N - gamma × N - k_c × N × D and 0 = beta_D - gamma × D - k_c × N × D), basal turnover is gamma = 1.00 h^-1, cis-inactivation rate constant is k_c = 2.00 nM^-1·h^-1, Delta synthesis rate is beta_D = 12.0 nM/h, and Notch synthesis rate is beta_N = 9.00 nM/h. Solve the exact titration quadratic for the steady-state free active Delta concentration D in nM. Enter the value and unit (nM).",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "nM",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Use D - N = (beta_D - beta_N) / gamma = 3.00 nM, substitute N = D - 3.00 into k_c × D^2 + (gamma - k_c × 3.00) × D - beta_D = 0, and take the positive root.",
+        "solution": "The quadratic 2.00 × D^2 - 5.00 × D - 12.0 = 0 factors as (2D + 3)(D - 4) = 0, giving free active Delta D = 4.00 nM (and free Notch N = 1.00 nM, a 4:1 sender bias from a 4:3 synthesis ratio).",
+        "lesson_ids": [
+          "developmental-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2335,6 +2568,40 @@
       }
     },
     {
+      "id": "developmental-biology-8:doppler-somite-length",
+      "type": "numeric",
+      "prompt": "In a synthetic presomitic mesoderm model, the maturation determination wavefront retreats posteriorly at v_wf = 3.00 um/min across cells oscillating with autonomous clock period T_osc = 90.0 min, while a kinematic phase wave sweeps anteriorly at speed v_phi = 12.0 um/min. Apply the Doppler-corrected clock-and-wavefront relation S_Doppler = (v_wf × T_osc) / (1 + v_wf / v_phi) to calculate the resulting somite length in um. Enter the value and unit (um or μm).",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 216.0,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute the naive product v_wf × T_osc = 270.0 um and divide by the Doppler factor 1 + v_wf / v_phi = 1.25.",
+        "solution": "S_Doppler = (3.00 × 90.0) / (1 + 3.00 / 12.0) = 270.0 / 1.25 = 216.0 um.",
+        "lesson_ids": [
+          "developmental-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "developmental-biology-9:shh-dosage-reach",
       "type": "numeric",
       "prompt": "In synthetic limb bud Limb-9A, ZPA Shh amplitude is C_0 = 100.0 nM with decay length lambda_Shh = 150.0 um. If digit IV fate requires cumulative dosage I_IV = C_0 * t_exp * exp(-x / lambda_Shh) >= 250.0 nM*h over exposure time t_exp = 10.0 h, calculate the spatial reach x_IV in um. Enter the value and unit.",
@@ -2626,6 +2893,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-9:advected-shh-exposure-integral",
+      "type": "numeric",
+      "prompt": "A synthetic limb-bud mesenchymal cell begins at x_0 = 0 um adjacent to the ZPA (Shh amplitude C_0 = 100.0 nM, decay length lambda_Shh = 120.0 um) and is displaced anteriorly by tissue growth at velocity u_g = 20.0 um/h over exposure window t_exp = 6.00 h. Using the advected integral exposure I_adv = C_0 × exp(-x_0 / lambda_Shh) × (lambda_Shh / u_g) × (1 - exp(-u_g × t_exp / lambda_Shh)), calculate I_adv in nM·h. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 379.2723352971346,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Pe_g = u_g × t_exp / lambda_Shh = 1.00 and prefactor C_0 × lambda_Shh / u_g = 600.0 nM·h, then multiply by (1 - exp(-1)).",
+        "solution": "With Pe_g = (20.0 × 6.00) / 120.0 = 1.00, I_adv = 600.0 × (1 - 0.3679) = 379.27 nM·h (compared to 600.0 nM·h without advection).",
+        "lesson_ids": [
+          "developmental-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2927,6 +3226,40 @@
       }
     },
     {
+      "id": "developmental-biology-10:mullins-sekerka-splitting-wavelength",
+      "type": "numeric",
+      "prompt": "In a synthetic Laplacian epithelial branching model (dispersion relation sigma(q) = kappa_m × q × (G - c_eq × d_0 × q^2)), the far-field mesenchymal FGF10 gradient is G = 0.0300 nM/um, equilibrium interface concentration is c_eq = 10.0 nM, and effective bending/SHH stabilization length is d_0 = 2.50 um. Calculate the fastest-growing tip-splitting wavelength Lambda_split = 2 × pi × sqrt(3 × c_eq × d_0 / G) in um. Enter the value and unit (um or μm).",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 314.1592653589793,
+        "unit": "μm",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate 3 × c_eq × d_0 / G = 75.0 / 0.0300 = 2500 um^2, take its square root (50.0 um), and multiply by 2 × pi.",
+        "solution": "q* = 1 / 50.0 um^-1 = 0.0200 um^-1, giving Lambda_split = 2 × pi × 50.0 = 314.16 um.",
+        "lesson_ids": [
+          "developmental-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "developmental-biology-11:blastema-effective-rate",
       "type": "numeric",
       "prompt": "A synthetic salamander blastema has maximal proliferation rate r = 0.300 d^-1 and nerve-trophic cutoff eta_c = 0.250 in r_eff = r * max(0, eta - eta_c) / (1 - eta_c). At partial innervation eta = 0.750, calculate r_eff in d^-1. Enter the numerical value only.",
@@ -3218,6 +3551,38 @@
       }
     },
     {
+      "id": "developmental-biology-11:blastema-peak-growth-inflection",
+      "type": "numeric",
+      "prompt": "In synthetic epimorphic limb model SynthRegen-11B, missing segment volume is K = 64.0 mm^3, initial blastema seed volume is V_0 = 4.00 mm^3, maximal proliferation rate is r = 0.360 d^-1, trophic threshold is eta_c = 0.250, and partial innervation is eta = 0.750. First find r_eff = r × (eta - eta_c) / (1 - eta_c), then compute the logistic inflection time t_inf = ln((K - V_0) / V_0) / r_eff (in days) at which volumetric growth rate dV/dt peaks. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 11.283542504592543,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute r_eff = 0.360 × (0.500 / 0.750) = 0.240 d^-1, then evaluate ln(60.0 / 4.00) / 0.240.",
+        "solution": "r_eff = 0.240 d^-1 and (K - V_0) / V_0 = 15.0, giving t_inf = ln(15.0) / 0.240 = 2.7081 / 0.240 = 11.28 days.",
+        "lesson_ids": [
+          "developmental-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "developmental-biology-12:shadow-enhancer-corr",
       "type": "numeric",
       "prompt": "In synthetic cis-regulatory locus CRM-12A, primary enhancer E1 fails under heat stress with p_1 = 0.200 and shadow enhancer E2 fails with p_2 = 0.150. If shared upstream pathway noise induces correlation rho = 0.300, calculate the joint failure probability P_fail = p_1*p_2 + rho*sqrt(p_1*(1-p_1)*p_2*(1-p_2)). Enter the numerical value only.",
@@ -3505,6 +3870,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic developmental biology single-choice item authored on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "developmental-biology-12:boltzmann-and-gate-occupancy",
+      "type": "numeric",
+      "prompt": "A synthetic two-activator cis-regulatory enhancer obeys the thermodynamic partition function P_ON(x, y) = Z_ON / (Z_OFF + Z_ON), where Z_OFF = 1 + x + y + omega_AB × x × y and Z_ON = w_0 × (1 + omega_A × x + omega_B × y + omega_A × omega_B × omega_AB × x × y). Given weak basal RNAP weight w_0 = 0.040, recruitment factors omega_A = 10.0 and omega_B = 10.0, TF-TF cooperativity omega_AB = 4.00, and normalized activator inputs x = 1.00 and y = 1.00, compute P_ON(1, 1). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "developmental-biology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.7063758389261745,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Z_OFF = 1 + 1 + 1 + 4 = 7.00 and Z_ON = 0.040 × (1 + 10 + 10 + 400) = 16.84, then form Z_ON / (Z_OFF + Z_ON).",
+        "solution": "Z_OFF = 7.00 and Z_ON = 0.040 × 421.0 = 16.84, so P_ON(1, 1) = 16.84 / 23.84 = 0.7064.",
+        "lesson_ids": [
+          "developmental-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic developmental biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

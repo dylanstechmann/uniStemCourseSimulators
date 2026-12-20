@@ -1,6 +1,6 @@
 # Developmental Biology
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 First-principles quantitative developmental biology connecting fertilization ionic blocks, cortical calcium waves, cleavage doubling and MZT nucleocytoplasmic titration, morphogen synthesis–diffusion–decay (SDD) gradients, Turing activator–inhibitor instabilities, cooperative Hill gap-gene enhancers, gastrulation convergent extension and EMT bistability, Spemann organizer BMP shuttling, Notch–Delta lateral inhibition, somitogenesis clock-and-wavefront scaling, Hox collinearity, limb-bud ZPA/AER feedback, Murray's law branching morphogenesis, epimorphic blastema regeneration, cis-regulatory evo-devo modularity, and clonal lineage tracing across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Fertilization Ionic Blocks, Cortical Calcium Waves, Cleavage Scaling, and MZT Titration](modules/01-fertilization-cleavage-mzt-kinetics.md) | 6 | 4 |
-| 2 | [Morphogen Synthesis–Diffusion–Decay, Scaling Laws, and French-Flag Positional Precision](modules/02-morphogen-gradients-sdd-french-flag.md) | 6 | 4 |
-| 3 | [Turing Reaction–Diffusion Patterning, Activator–Inhibitor Instabilities, and Pattern Wavelength](modules/03-turing-reaction-diffusion-patterning.md) | 6 | 4 |
-| 4 | [Anterior–Posterior Axis Specification, Cooperative Hill Enhancers, and Gap-Gene Mutual Repression](modules/04-bicoid-gap-genes-maternal-gradients.md) | 6 | 4 |
-| 5 | [Gastrulation Mechanics, Convergent Extension, Differential Adhesion, and EMT Bistability](modules/05-gastrulation-mechanics-emt-switching.md) | 6 | 4 |
-| 6 | [Dorsal–Ventral Polarity, Spemann Organizer BMP Shuttling, and Neural Induction](modules/06-spemann-organizer-bmp-neural-induction.md) | 6 | 4 |
-| 7 | [Lateral Inhibition and Notch–Delta Fine-Grained Neurogenic Patterning](modules/07-lateral-inhibition-notch-delta-neurogenesis.md) | 6 | 4 |
-| 8 | [Somitogenesis Clock-and-Wavefront Segmentation and Hox Collinear Chromatin Opening](modules/08-somitogenesis-clock-wavefront-hox.md) | 6 | 4 |
-| 9 | [Tetrapod Limb-Bud Patterning: ZPA Shh Gradients, AER FGF Feedback, and Digit Spacing](modules/09-limb-bud-zpa-aer-patterning.md) | 6 | 4 |
-| 10 | [Branching Morphogenesis, Tip-Splitting Mechanics, and Murray's Law Vascular Scaling](modules/10-branching-morphogenesis-epithelial-tubulogenesis.md) | 6 | 4 |
-| 11 | [Epimorphic Regeneration, Blastema Proliferation Kinetics, and Positional Memory Scaling](modules/11-epimorphic-regeneration-blastema-scaling.md) | 6 | 4 |
-| 12 | [Cis-Regulatory Modules, Enhancer Pleiotropy, Shadow Buffering, and Evo-Devo Scaling](modules/12-cis-regulatory-evo-devo-modularity.md); [Virtual Lab: Synthetic Morphogen Gradients, Clock-and-Wavefront Somite Traces, and Clonal Barcodes](labs/morphogenesis-lineage-traces-lab.md) | 12 | 8 |
+| 1 | [Fertilization Ionic Blocks, Cortical Calcium Waves, Cleavage Scaling, and MZT Titration](modules/01-fertilization-cleavage-mzt-kinetics.md) | 7 | 5 |
+| 2 | [Morphogen Synthesis–Diffusion–Decay, Scaling Laws, and French-Flag Positional Precision](modules/02-morphogen-gradients-sdd-french-flag.md) | 7 | 5 |
+| 3 | [Turing Reaction–Diffusion Patterning, Activator–Inhibitor Instabilities, and Pattern Wavelength](modules/03-turing-reaction-diffusion-patterning.md) | 7 | 5 |
+| 4 | [Anterior–Posterior Axis Specification, Cooperative Hill Enhancers, and Gap-Gene Mutual Repression](modules/04-bicoid-gap-genes-maternal-gradients.md) | 7 | 5 |
+| 5 | [Gastrulation Mechanics, Convergent Extension, Differential Adhesion, and EMT Bistability](modules/05-gastrulation-mechanics-emt-switching.md) | 7 | 5 |
+| 6 | [Dorsal–Ventral Polarity, Spemann Organizer BMP Shuttling, and Neural Induction](modules/06-spemann-organizer-bmp-neural-induction.md) | 7 | 5 |
+| 7 | [Lateral Inhibition and Notch–Delta Fine-Grained Neurogenic Patterning](modules/07-lateral-inhibition-notch-delta-neurogenesis.md) | 7 | 5 |
+| 8 | [Somitogenesis Clock-and-Wavefront Segmentation and Hox Collinear Chromatin Opening](modules/08-somitogenesis-clock-wavefront-hox.md) | 7 | 5 |
+| 9 | [Tetrapod Limb-Bud Patterning: ZPA Shh Gradients, AER FGF Feedback, and Digit Spacing](modules/09-limb-bud-zpa-aer-patterning.md) | 7 | 5 |
+| 10 | [Branching Morphogenesis, Tip-Splitting Mechanics, and Murray's Law Vascular Scaling](modules/10-branching-morphogenesis-epithelial-tubulogenesis.md) | 7 | 5 |
+| 11 | [Epimorphic Regeneration, Blastema Proliferation Kinetics, and Positional Memory Scaling](modules/11-epimorphic-regeneration-blastema-scaling.md) | 7 | 5 |
+| 12 | [Cis-Regulatory Modules, Enhancer Pleiotropy, Shadow Buffering, and Evo-Devo Scaling](modules/12-cis-regulatory-evo-devo-modularity.md); [Virtual Lab: Synthetic Morphogen Gradients, Clock-and-Wavefront Somite Traces, and Clonal Barcodes](labs/morphogenesis-lineage-traces-lab.md) | 13 | 9 |
 | 13 | [Clonal Lineage Tracing, Brainbow Combinatorial Diversity, and Coupled Patterning Constraints](modules/13-clonal-lineage-tracing-coupled-patterning.md); [Coupled Embryonic Patterning & Lineage Audit Project Guide (Optional, Ungraded)](assignments/patterning-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Multi-Scale Conservation and Scaling Limits in Embryonic Patterning](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Distinguishing SDD Gradients, Turing Wavelengths, and Clock–Wavefront Degeneracies](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants across core numeric items), 68 retrieval cards, 1 synthetic morphogen/somite/lineage CSV virtual lab (`labs/morphogenesis-lineage-traces-lab.md`), 1 optional coupled embryonic patterning project guide (`assignments/patterning-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative practice with unlimited retries and no academic credit.
+Current formative inventory (version `0.2.0`): 17 modules/lessons (with Wave 6I first-principles KaTeX derivations, quantitative scaling/regime comparison tables, and model-breakdown/experimental-confounder subsections across core modules 01–12), 114 public practice items (including 12 derivation-level numeric items added in `0.2.0` and 17 seeded `authored-variants-v1` variants across core numeric items), 80 retrieval cards, 1 synthetic morphogen/somite/lineage CSV virtual lab (`labs/morphogenesis-lineage-traces-lab.md`), 1 optional coupled embryonic patterning project guide (`assignments/patterning-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "statistical-quantum-physics:case",
-      "prompt": "A synthetic specimen exhibits molar heat capacity C_V = 0.1150 J/(mol*K) at T = 10.0 K, while a separate rectangular oxide barrier yields WKB tunneling transmission T = 2.558×10⁻³ at electron energy E = 1.50 eV. Explain why neither single-point match uniquely determines (gamma_e, Theta_D) or (V_0, L) and propose two orthogonal parameter sweeps that break these degeneracies without making cryostat qualification or experimental metrology claims.",
+      "prompt": "Evaluate three coupled statistical-mechanics and quantum-physics identifiability and crossover probes across synthetic models: (1) Two competing cryogenic heat-capacity models (M1: gamma_e = 1.50 × 10⁻³ J/(mol·K²), beta_ph = 1.00 × 10⁻⁴ J/(mol·K⁴), Theta_D = 268.9 K; M2: gamma_e = 3.50 × 10⁻³ J/(mol·K²), beta_ph = 0.80 × 10⁻⁴ J/(mol·K⁴), Theta_D = 289.6 K) both reproduce C_V = 0.1150 J/(mol·K) at T_0 = 10.0 K; (2) Two rectangular oxide tunnel barriers for a free electron (B1: V_0 = 4.00 eV, L = 0.450 nm; B2: V_0 = 5.50 eV, L = 0.3476 nm) both produce thick-barrier WKB transmission T_thick = 2.558 × 10⁻³ at incident energy E_0 = 1.50 eV; and (3) A synthetic dilute monatomic gas (m = 6.6465 × 10⁻²⁷ kg, g_s = 1, n = 2.414 × 10²⁵ m⁻³) and a monovalent metallic electron gas (m = m_e, g_s = 2, n = 8.49 × 10²⁸ m⁻³) are both examined at T = 300 K via the quantum degeneracy parameter n × lambda_th³. Quantitatively resolve the Debye-T³ vs. Sommerfeld-linear heat-capacity separation, the WKB barrier-height/width identifiability sweep, and the canonical-vs-quantum-degenerate crossover diagnostics while keeping all claims strictly bounded to synthetic teaching models without cryostat safety qualification, cleanroom fabrication, or clinical metrology claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "statistical-quantum-physics-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "statistical-quantum-physics-case-criterion-1",
-          "criterion": "Shows that C_V(T_0) = gamma_e*T_0 + beta_ph*T_0^3 defines an affine degeneracy curve at fixed T_0, broken by plotting C_V/T against T^2 across cryogenic temperatures.",
+          "criterion": "Separates Debye T³ phonons from Sommerfeld linear-in-T electrons quantitatively: shows C_V(T_0) = gamma_e × T_0 + beta_ph × T_0³ leaves an affine degeneracy at T_0 = 10.0 K that linearizing C_V / T = gamma_e + beta_ph × T² breaks cleanly at T = 4.0 K (M1: 0.01240 J/(mol·K), C_V/T = 3.10 mJ/(mol·K²) vs. M2: 0.01912 J/(mol·K), C_V/T = 4.78 mJ/(mol·K²), +54.2% separation) and separates electron-phonon crossover temperatures T_star = sqrt(gamma_e / beta_ph) (3.873 K vs. 6.614 K).",
           "points": 0,
           "levels": []
         },
         {
           "id": "statistical-quantum-physics-case-criterion-2",
-          "criterion": "Shows that fixed-energy tunneling T(E_0) constrains L*sqrt(V_0 - E_0) and requires varying incident electron energy E across a wide span to separate V_0 from L.",
+          "criterion": "Resolves WKB barrier-height/width (V_0, L) identifiability via energy-sweep spectroscopy: shows single-point T_thick(1.50 eV) = 2.558 × 10⁻³ leaves B1 and B2 degenerate, whereas raising incident energy to E_1 = 3.00 eV splits transmission by 2.10× (2.983 × 10⁻² vs. 1.421 × 10⁻²) because the logarithmic WKB slope d(-2 × kappa × L)/dE = L × sqrt(2 × m_e) / (hbar × sqrt(V_0 - E)) is 1.458 vs. 0.890 eV⁻¹ at 1.50 eV (and 2.305 vs. 1.126 eV⁻¹ at 3.00 eV).",
           "points": 0,
           "levels": []
         },
         {
           "id": "statistical-quantum-physics-case-criterion-3",
-          "criterion": "Keeps all claims bounded to synthetic mathematical model identifiability without device fabrication, cryostat safety, clinical imaging, or metrology claims.",
+          "criterion": "Quantifies canonical-vs-quantum-degenerate crossover diagnostics using n × lambda_th³: shows the 300 K monatomic gas sits deep in the classical Boltzmann/Sackur–Tetrode regime (n × lambda_th³ = 3.087 × 10⁻⁶ << 1, mu = -0.3280 eV, reaching n × lambda_th³ = 1 only upon cooling to T_deg = 0.0636 K and ideal BEC at T_c = 0.0335 K), whereas 300 K conduction electrons (lambda_th = 4.304 nm, n × lambda_th³ = 6,767 >> 1, T / T_F = 3.67 × 10⁻³) sit deep inside the degenerate Fermi–Dirac sea where Pauli exclusion suppresses electronic C_V by 82.8× below classical 3R/2.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "statistical-quantum-physics-case-criterion-4",
+          "criterion": "Keeps all identifiability and crossover conclusions strictly bounded to synthetic mathematical models without cryostat safety certification, semiconductor cleanroom fabrication recipes, clinical MRI/radiation dosimetry, FDA/EMA regulatory submissions, or experimental metrology claims.",
           "points": 0,
           "levels": []
         }

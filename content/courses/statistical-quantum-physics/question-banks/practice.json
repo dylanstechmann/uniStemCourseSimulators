@@ -290,6 +290,38 @@
       }
     },
     {
+      "id": "statistical-quantum-physics-1:gaussian-equilibrium-width",
+      "type": "numeric",
+      "prompt": "Two identical synthetic Einstein solids, each with M = 1200 independent 1D oscillator modes, exchange energy quanta from a fixed total q_tot = 3600 (so equilibrium sits at q_eq = 1800 per solid). Expanding ln[Omega_A(q_A) × Omega_B(q_tot - q_A)] to second order via Stirling's approximation gives a Gaussian peak of standard deviation sigma_qA = sqrt(q_eq × (q_eq + M) / (2 × M)). Calculate sigma_qA in quanta (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 47.43416490252569,
+        "unit": "",
+        "tolerance": 0.4,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute q_eq = 1800 and M = 1200 into sigma_qA = sqrt(q_eq × (q_eq + M) / (2 × M)).",
+        "solution": "With q_eq = 1800 and M = 1200, sigma_qA = sqrt(1800 × 3000 / 2400) = sqrt(2250) = 47.43 quanta (fractional equilibrium width 2.64%).",
+        "lesson_ids": [
+          "statistical-quantum-physics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statistical-quantum-physics-2:helmholtz-three-level",
       "type": "numeric",
       "prompt": "One mole (N = N_A) of distinguishable three-level defect centers has E_0 = 0 (g_0 = 1), E_1/k_B = 100 K (g_1 = 2), and E_2/k_B = 200 K (g_2 = 1). At T = 100 K, calculate the molar Helmholtz free energy F = -R*T*ln(z_1) in J/mol. Enter the numerical value only.",
@@ -566,6 +598,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-2:canonical-energy-rms",
+      "type": "numeric",
+      "prompt": "A finite synthetic cluster of N = 400 distinguishable, non-interacting two-level centers (each with non-degenerate ground state E_0 = 0 and excited state E_1 = epsilon having characteristic temperature theta = epsilon / k_B = 200 K) is in canonical equilibrium at T = 100 K (beta × epsilon = 2.00). Using the canonical fluctuation–heat-capacity theorem sigma_E = sqrt(k_B × T² × C_V), calculate the dimensionless relative RMS energy fluctuation sigma_E / <E> (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.13591409142295224,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "With excitation probability p = exp(-2) / (1 + exp(-2)), <E> = N × epsilon × p and sigma_E² = N × epsilon² × p × (1 - p), so sigma_E / <E> = sqrt((1 - p) / (N × p)) = exp(beta × epsilon / 2) / sqrt(N).",
+        "solution": "At beta × epsilon = 2.00 and N = 400, sigma_E / <E> = exp(1.00) / sqrt(400) = 2.71828 / 20 = 0.1359 (13.6%).",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -856,6 +920,44 @@
       }
     },
     {
+      "id": "statistical-quantum-physics-3:generalized-equipartition-anharmonic",
+      "type": "numeric",
+      "prompt": "Consider 1.00 mol of classical non-interacting 3D anharmonic oscillators governed by Hamiltonian H = (p_x² + p_y² + p_z²) / (2m) + c × r⁴, where r² = x² + y² + z² and V(r) = c × r⁴ is homogeneous of degree n = 4. Applying the generalized equipartition theorem <x_i × (dH/dx_j)> = delta_ij × k_B × T and Euler's theorem (r · grad V = 4 V), calculate the molar constant-volume heat capacity C_V,m in J/(mol*K).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 18.70754089084479,
+        "unit": "J/(mol*K)",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "temperature": -1,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Kinetic energy gives 3 × (1/2) × R × T, while 4 × <V> = 3 × R × T gives <V> = (3/4) × R × T; sum both and differentiate with respect to T.",
+        "solution": "U_m = (3/2 + 3/4) × R × T = (9/4) × R × T, yielding C_V,m = (9/4) × 8.31446 = 18.71 J/(mol·K).",
+        "lesson_ids": [
+          "statistical-quantum-physics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statistical-quantum-physics-4:thermal-wavelength",
       "type": "numeric",
       "prompt": "Calculate the thermal de Broglie wavelength lambda_th = h / sqrt(2*pi*m*k_B*T) in meters for a monatomic particle of mass m = 6.6465×10⁻²⁷ kg at T = 300 K.",
@@ -1136,6 +1238,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-4:grand-canonical-compressibility-fluct",
+      "type": "numeric",
+      "prompt": "An open synthetic fluid control volume of V = 4.00 × 10⁻²⁴ m³ at T = 300 K has mean particle number <N> = 100 and isothermal compressibility kappa_T = 3.20 × 10⁻⁶ Pa⁻¹ (reduced below the ideal-gas value by short-range repulsion). Using the grand-canonical fluctuation–compressibility theorem sigma_N² = k_B × T × <N>² × kappa_T / V, calculate the dimensionless relative RMS particle-number fluctuation sigma_N / <N> (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.05756350927453954,
+        "unit": "",
+        "tolerance": 0.0006,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide sigma_N² by <N>² to obtain sigma_N / <N> = sqrt(k_B × T × kappa_T / V) directly in SI units.",
+        "solution": "sigma_N / <N> = sqrt(1.380649 × 10⁻²³ × 300 × 3.20 × 10⁻⁶ / (4.00 × 10⁻²⁴)) = sqrt(3.3136 × 10⁻³) = 0.05756 (5.76%, narrower than the 10.0% ideal-gas Poisson spread).",
+        "lesson_ids": [
+          "statistical-quantum-physics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1428,6 +1562,40 @@
       }
     },
     {
+      "id": "statistical-quantum-physics-5:debye-frequency-sound-speed",
+      "type": "numeric",
+      "prompt": "A synthetic monatomic cubic crystal has atomic number density n = 5.00 × 10²⁸ m⁻³ and isotropic effective acoustic sound speed v_s = 3200 m/s across its three acoustic phonon branches. Using the 3D Debye mode-counting cutoff omega_D = v_s × (6 × pi² × n)^(1/3), calculate the Debye temperature Theta_D = hbar × omega_D / k_B in K.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 350.98066305573514,
+        "unit": "K",
+        "tolerance": 2.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute k_D = (6 × pi² × n)^(1/3) first, multiply by v_s to get omega_D, and convert via hbar / k_B.",
+        "solution": "k_D = (6 × pi² × 5.00 × 10²⁸)^(1/3) = 1.4360 × 10¹⁰ m⁻¹, omega_D = 4.5951 × 10¹³ rad/s, and Theta_D = hbar × omega_D / k_B = 350.98 K.",
+        "lesson_ids": [
+          "statistical-quantum-physics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statistical-quantum-physics-6:bec-critical-temp",
       "type": "numeric",
       "prompt": "Calculate the 3D ideal Bose-Einstein condensation critical temperature T_c in Kelvin for spinless bosons of mass m = 1.443×10⁻²⁵ kg at number density n = 1.00×10²⁰ m^-3 (zeta(3/2) = 2.61238).",
@@ -1702,6 +1870,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-6:fermi-degeneracy-pressure",
+      "type": "numeric",
+      "prompt": "A synthetic monovalent metal has free conduction electron density n = 8.49 × 10²⁸ m⁻³ and effective mass m = m_e (spin degeneracy g_s = 2). From the zero-temperature Fermi energy E_F = (hbar² / (2 × m_e)) × (3 × pi² × n)^(2/3), calculate the zero-temperature Pauli degeneracy pressure P_0 = (2/5) × n × E_F in MPa.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 38325.409684662714,
+        "unit": "MPa",
+        "tolerance": 300.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate E_F in joules (1.1285 × 10⁻¹⁸ J = 7.044 eV), compute P_0 = 0.4 × n × E_F in Pa, and divide by 10⁶ to convert to MPa.",
+        "solution": "E_F = 1.1285 × 10⁻¹⁸ J gives P_0 = 0.4 × 8.49 × 10²⁸ × 1.1285 × 10⁻¹⁸ = 3.8325 × 10¹⁰ Pa = 38,325 MPa (38.33 GPa).",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1986,6 +2190,40 @@
       }
     },
     {
+      "id": "statistical-quantum-physics-7:gaussian-wavepacket-broadening",
+      "type": "numeric",
+      "prompt": "A free non-relativistic electron (m = m_e) is prepared in a minimum-uncertainty Gaussian wavepacket with initial spatial standard deviation sigma_0 = 0.250 nm. Using the exact dispersion broadening law sigma_x(t) = sigma_0 × sqrt(1 + (hbar × t / (2 × m_e × sigma_0²))²), calculate its spatial width sigma_x(t) in nm after t = 2.00 fs (2.00 × 10⁻¹⁵ s).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.5262455027555786,
+        "unit": "nm",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "First compute the spreading timescale tau = 2 × m_e × sigma_0² / hbar in seconds, then evaluate sigma_0 × sqrt(1 + (t / tau)²).",
+        "solution": "With tau = 1.0798 fs and t / tau = 1.8523, sigma_x(2.00 fs) = 0.250 × sqrt(1 + 1.8523²) = 0.5262 nm.",
+        "lesson_ids": [
+          "statistical-quantum-physics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statistical-quantum-physics-8:infinite-well-e1",
       "type": "numeric",
       "prompt": "An electron of effective mass m* = 0.20 * m_e is confined in a 1D infinite square well of width L = 6.00 nm. Calculate the ground-state energy E_1 in meV. Enter the numerical value only.",
@@ -2258,6 +2496,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-8:finite-well-ground-state",
+      "type": "numeric",
+      "prompt": "An electron of effective mass m_eff = 0.20 × m_e is bound in a symmetric 1D finite square well of total width L = 2a = 6.00 nm (half-width a = 3.00 nm) and depth V_0 = 250 meV (V = -V_0 for |x| < a, V = 0 for |x| > a). Compute the dimensionless well strength z_0 = (a / hbar) × sqrt(2 × m_eff × V_0), solve the even ground-state transcendental equation tan(z_1) = sqrt(z_0² - z_1²) / z_1 on (0, pi/2), and report the ground-state energy above the well bottom E_1 + V_0 = hbar² × z_1² / (2 × m_eff × a²) in meV (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 31.029235398795837,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find z_0 = (pi/2) × sqrt(V_0 / E_1,inf) = 3.4367, solve tan(z_1) = sqrt(z_0² - z_1²) / z_1 numerically for z_1 in (0, pi/2), and scale E_1 + V_0 = E_1,inf × (2 × z_1 / pi)².",
+        "solution": "z_0 = 3.4367 yields ground-state root z_1 = 1.2108 rad, giving E_1 + V_0 = 52.226 × (2 × 1.2108 / pi)² = 31.03 meV (lowered 40.6% below the infinite well by evanescent penetration).",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2538,6 +2808,40 @@
       }
     },
     {
+      "id": "statistical-quantum-physics-9:coherent-state-displacement",
+      "type": "numeric",
+      "prompt": "A synthetic 1D quantum harmonic oscillator with mass m = 1.6735 × 10⁻²⁷ kg and angular frequency omega = 4.00 × 10¹⁴ rad/s is prepared in a coherent state |alpha> (a|alpha> = alpha|alpha>) having mean energy <H> = 6.50 × hbar × omega (so mean quantum number |alpha|² = 6.00). Using <x(t)> = sqrt(2 × hbar / (m × omega)) × |alpha| × cos(omega × t - phi_0), calculate the peak oscillation amplitude x_max in nm.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.04347963098612102,
+        "unit": "nm",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Extract |alpha| = sqrt(6.00) from <H> / (hbar × omega) - 1/2, evaluate sqrt(2 × hbar / (m × omega)) in meters, multiply by |alpha|, and convert to nm.",
+        "solution": "With |alpha| = sqrt(6.00) = 2.4495 and sqrt(2 × hbar / (m × omega)) = 0.017750 nm, x_max = 0.04348 nm (43.48 pm).",
+        "lesson_ids": [
+          "statistical-quantum-physics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statistical-quantum-physics-10:thick-barrier-trans",
       "type": "numeric",
       "prompt": "An electron (m = m_e) with energy E = 1.50 eV strikes a rectangular barrier of height V_0 = 4.00 eV and width L = 0.45 nm. Calculate the thick-barrier transmission probability T_thick = [16*E*(V_0 - E)/V_0^2] * exp(-2*kappa*L) (dimensionless).",
@@ -2808,6 +3112,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-10:ramsauer-resonance-energy",
+      "type": "numeric",
+      "prompt": "A free electron (m = m_e) is incident above a 1D rectangular potential barrier of height V_0 = 4.00 eV and width L = 0.600 nm. From the exact above-barrier transfer-matrix transmission T(E) = [1 + V_0² × sin²(k_2 × L) / (4 × E × (E - V_0))]⁻¹, calculate the incident electron energy E in eV at the second Ramsauer–Townsend perfect-transmission resonance (k_2 × L = 2 × pi, where T = 1). Enter a bare number in eV.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 8.17811291796375,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set k_2 = 2 × pi / L, compute E - V_0 = hbar² × k_2² / (2 × m_e) in eV, and add V_0 = 4.00 eV.",
+        "solution": "k_2 = 2 × pi / (0.600 nm) gives E - V_0 = h² / (2 × m_e × L²) = 4.178 eV, so the second T = 1 resonance sits at E = 4.00 + 4.178 = 8.178 eV.",
+        "lesson_ids": [
+          "statistical-quantum-physics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3092,6 +3428,38 @@
       }
     },
     {
+      "id": "statistical-quantum-physics-11:hydrogenic-centrifugal-minimum",
+      "type": "numeric",
+      "prompt": "In the 3D hydrogenic radial Schrödinger equation for singly ionized helium He⁺ (Z = 2, infinite-mass Rydberg R_y = 13.6057 eV), an electron with orbital angular momentum l = 2 experiences effective radial potential V_eff(r) = -2 × Z × R_y × a_0 / r + l(l + 1) × R_y × a_0² / r². Setting dV_eff/dr = 0 to locate the radial minimum r_min = l(l + 1) × a_0 / Z, calculate the minimum effective potential energy V_eff(r_min) in eV (include the negative sign; enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -9.070462081996,
+        "unit": "",
+        "tolerance": 0.08,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute r_min = l(l + 1) × a_0 / Z into V_eff(r) to simplify V_eff(r_min) = -Z² × R_y / [l(l + 1)].",
+        "solution": "For Z = 2 and l = 2 (l(l + 1) = 6), r_min = 3 × a_0 and V_eff(r_min) = -4 × 13.6057 / 6 = -9.070 eV (below E_3 = -6.047 eV).",
+        "lesson_ids": [
+          "statistical-quantum-physics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statistical-quantum-physics-12:zeeman-splitting-mev",
       "type": "numeric",
       "prompt": "Calculate the Zeeman energy splitting Delta_E_Z = g * mu_B * B in meV for an electron spin (g = 2.00, mu_B = 5.78838×10⁻⁵ eV/T) in a magnetic field B = 10.0 T. Enter the numerical value only.",
@@ -3362,6 +3730,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-12:degenerate-stark-splitting",
+      "type": "numeric",
+      "prompt": "In the degenerate n = 2 manifold of atomic hydrogen (Z = 1, Bohr radius a_0 = 0.0529177 nm), a uniform static electric field E_field = 5.00 × 10⁶ V/m along z couples |2s> and |2p_0> via dipole matrix element W_12 = <2s|e × E_field × z|2p_0> = -3 × e × a_0 × E_field while leaving diagonal elements zero. Solving the 2×2 degenerate secular determinant det(W - E^(1) × I) = 0, calculate the full first-order linear Stark splitting Delta_E_Stark = E_+^(1) - E_-^(1) = 6 × e × a_0 × E_field in meV (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.5875316327089999,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Since the secular eigenvalues are E_+/-^(1) = +/- 3 × e × a_0 × E_field, the total splitting in eV is simply 6 × a_0(m) × E_field(V/m); multiply by 1000 for meV.",
+        "solution": "Delta_E_Stark = 6 × (5.29177 × 10⁻¹¹ m) × (5.00 × 10⁶ V/m) = 1.5875 × 10⁻³ eV = 1.588 meV.",
+        "lesson_ids": [
+          "statistical-quantum-physics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

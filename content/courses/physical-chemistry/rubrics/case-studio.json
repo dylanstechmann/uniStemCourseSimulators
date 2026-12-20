@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "physical-chemistry:case",
-      "prompt": "A synthetic Eyring kinetic measurement at T_0 = 400.0 K yields Delta G^ddag = 92.0 kJ/mol, and a single IR band is observed at nu_{01} = 2000.0 cm^-1. Explain why neither single-point observation uniquely identifies (Delta H^ddag, Delta S^ddag) or (nu_e, nu_e*x_e), propose two orthogonal variable perturbations that break each degeneracy, and state why model identifiability makes no regulatory, operational, or human dosing claims.",
+      "prompt": "A synthetic physical-chemistry characterization dossier presents four coupled identifiability anomalies: (1) a single-temperature Eyring measurement at T_0 = 400.0 K gives Delta G^ddag = 92.0 kJ/mol (k_TST = 8.075 s⁻¹), consistent with both Model A (Delta H^ddag = 76.0 kJ/mol, Delta S^ddag = -40.0 J/(mol·K)) and Model B (84.0 kJ/mol, -20.0 J/(mol·K)); (2) a single IR fundamental at nu_{01} = 2000.0 cm⁻¹ matches both a harmonic oscillator (nu_e = 2000.0 cm⁻¹, nu_e·x_e = 0) and an anharmonic Morse bond (nu_e = 2030.0 cm⁻¹, nu_e·x_e = 15.0 cm⁻¹); (3) a synthetic reversible n = 2 galvanic cell (M(s) + X_2(g, 1 bar) <-> M²⁺(aq) + 2 X⁻(aq)) in 0.0050 M aqueous MX_2 (I = 0.0150 M, 298.15 K) measures E_cell = +0.8174 V, from which a naive concentration-only Nernst inversion (Q_c = 5.00×10⁻⁷) infers apparent E_app° = +0.6311 V rather than true E° = +0.6200 V; and (4) a synthetic gas-phase equilibrium A <-> B audited across 400–600 K yields van 't Hoff Delta_r H° = -20.0 kJ/mol, Delta_r S° = -15.0 J/(mol·K) (K_vH(500 K) = 20.22), whereas a naive single-state harmonic partition-function calculation assuming g_{0,B}/g_{0,A} = 1 and sigma_B/sigma_A = 1 predicts K_stat(500 K) = 40.45. Quantitatively resolve each degeneracy using multi-temperature Eyring separation, overtone Birge–Sponer vs. harmonic discrimination, Debye–Huckel sqrt(I) extrapolation, and partition-function vs. van 't Hoff consistency checks strictly within synthetic non-operational, non-clinical bounds.",
       "mode": "self-assessment",
       "objective_ids": [
         "physical-chemistry-16-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "physical-chemistry-case-criterion-1",
-          "criterion": "Explains that Delta G^ddag(T_0) = Delta H^ddag - T_0 Delta S^ddag defines a degenerate line at fixed T_0, requiring variable-temperature Eyring regression ln(k/T) vs 1/T.",
+          "criterion": "Diagnoses Eyring enthalpy–entropy compensation: shows Delta G^ddag(400 K) = 92.0 kJ/mol leaves Models A and B indistinguishable at T_0 = 400.0 K (k_TST = 8.075 s⁻¹), while shifting to T_1 = 500.0 K separates k_B = 1577.2 s⁻¹ above k_A = 974.9 s⁻¹ by exp(2000 / (R × 500)) = 1.618 via linear Eyring regression ln(k/T) vs. 1/T.",
           "points": 0,
           "levels": []
         },
         {
           "id": "physical-chemistry-case-criterion-2",
-          "criterion": "Explains that nu_{01} = nu_e - 2*nu_e*x_e leaves anharmonicity confounded with nu_e unless an overtone (nu_{02} = 2*nu_e - 6*nu_e*x_e) or hot-band transition is measured.",
+          "criterion": "Resolves harmonic vs. anharmonic Birge–Sponer identifiability: shows nu_{01} = nu_e - 2 nu_e·x_e = 2000.0 cm⁻¹ confounds harmonic and Morse models until the first overtone nu_{02} = 2 nu_e - 6 nu_e·x_e splits by 30.0 cm⁻¹ (4000.0 vs. 3970.0 cm⁻¹), yielding Morse D_e = 68681.7 cm⁻¹ and D_0 = 67670.4 cm⁻¹ (809.5 kJ/mol), while noting that linear Birge–Sponer overestimates true covalent D_0 due to long-range -C_6/r⁶ softening.",
           "points": 0,
           "levels": []
         },
         {
           "id": "physical-chemistry-case-criterion-3",
-          "criterion": "Keeps conclusions strictly within synthetic mathematical identifiability, excluding plant operation, FDA/EMA approval, commercialization, and human dosing.",
+          "criterion": "Quantifies Debye–Huckel ionic-strength activity bias: proves I = 0.0150 M yields log_10(gamma_pm) = -0.509 × 2 × sqrt(0.0150) = -0.1247 (gamma_pm = 0.7504, gamma_pm³ = 0.4226), explaining the +11.1 mV (+2.14 kJ/mol) upward bias of naive E_app° = +0.6311 V above true E° = +0.6200 V, and specifies extrapolating E_cell + (R T / (2 F)) ln Q_c linearly vs. sqrt(I) -> 0 to recover E°.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "physical-chemistry-case-criterion-4",
+          "criterion": "Audits partition-function vs. van 't Hoff equilibrium consistency: shows the 2.00-fold gap between K_stat(500 K) = 40.45 and K_vH(500 K) = 20.22 corresponds to Delta S_err = R ln 2 = 5.763 J/(mol·K), and checks symmetry number ratio sigma_B/sigma_A, electronic ground-state degeneracy g_0, hindered torsional modes, nonzero Delta_r C_P° van 't Hoff curvature, and real-gas K_phi before altering Delta E_0.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "physical-chemistry-case-criterion-5",
+          "criterion": "Keeps conclusions strictly within synthetic mathematical model identifiability, explicitly excluding chemical plant commissioning, hazardous wet-lab synthesis procedures, FDA/EMA regulatory approval, commercialization, and human dosing claims.",
           "points": 0,
           "levels": []
         }

@@ -33,7 +33,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | circuits-2 | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | computer-architecture-embedded-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | construction-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| developmental-biology | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| developmental-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | digital-electronics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | drug-discovery-translation | 0.1.0 | partial | unreviewed | formative-only | 0 |
@@ -59,7 +59,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | mechanics-of-materials | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | medicinal-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | microbiology | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| molecular-biology | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| molecular-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | nanomedicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | nuclear-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | nuclear-thermal-hydraulics-materials | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -67,7 +67,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | organic-chemistry | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry-2 | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | pharmacology | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| physical-chemistry | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| physical-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | physics-em | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | physics-mechanics | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | physiology | 0.8.0 | partial | unreviewed | formative-only | 0 |
@@ -81,7 +81,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | signals-control | 0.6.1 | partial | unreviewed | formative-only | 0 |
 | statics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.9.0 | partial | unreviewed | formative-only | 0 |
-| statistical-quantum-physics | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| statistical-quantum-physics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | stem-cell-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | structural-design-site-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |

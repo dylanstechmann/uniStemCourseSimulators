@@ -1,4 +1,4 @@
-"""Statistical Mechanics & Quantum Physics 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Statistical Mechanics & Quantum Physics 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -102,41 +102,63 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     s1 = KB_J * math.log(math.comb(12, 4))
     t_ein1 = (2.00e-21 / KB_J) / math.log(1.0 + 100.0 / 50.0)
+    sigma_q1 = math.sqrt(1800.0 * (1800.0 + 1200.0) / (2.0 * 1200.0))
 
     # L2
     z2 = 1.0 + 2.0 * math.exp(-1.0) + math.exp(-2.0)
     f2 = -R_GAS * 100.0 * math.log(z2)
     cv_sch2 = R_GAS * (2.0**2) * (math.exp(-2.0) / (1.0 + math.exp(-2.0)) ** 2)
+    p_exc2 = math.exp(-2.0) / (1.0 + math.exp(-2.0))
+    rel_rms2 = math.sqrt((1.0 - p_exc2) / (400.0 * p_exc2))
 
     # L3
     m_diat = 4.6517e-26
     vmp3 = math.sqrt(2.0 * KB_J * 600.0 / m_diat)
     cv_vib3 = R_GAS * (5.0**2) * (math.exp(5.0) / (math.exp(5.0) - 1.0) ** 2)
+    cv_quartic3 = (9.0 / 4.0) * R_GAS
 
     # L4
     m_he4 = 6.6465e-27
     lam_th4 = H_J / math.sqrt(2.0 * math.pi * m_he4 * KB_J * 300.0)
     s_st4 = R_GAS * (-math.log(2.414e25 * lam_th4**3) + 2.5)
+    rel_n4 = math.sqrt(KB_J * 300.0 * 3.20e-6 / 4.00e-24)
 
     # L5
     u_rad5 = A_RAD * 2.00e-4 * (1500.0**4)
     cv_deb5 = (12.0 * math.pi**4 / 5.0) * R_GAS * (10.0 / 300.0) ** 3
+    theta_d5 = (HBAR_J * 3200.0 / KB_J) * (6.0 * math.pi**2 * 5.00e28) ** (1.0 / 3.0)
 
     # L6
     tc6 = (H_J**2 / (2.0 * math.pi * 1.443e-25 * KB_J)) * (1.00e20 / ZETA_3_2) ** (2.0 / 3.0)
-    ef6_ev = ((HBAR_J**2 / (2.0 * ME)) * (3.0 * math.pi**2 * 8.49e28) ** (2.0 / 3.0)) / E_J
+    ef6_j = (HBAR_J**2 / (2.0 * ME)) * (3.0 * math.pi**2 * 8.49e28) ** (2.0 / 3.0)
+    ef6_ev = ef6_j / E_J
+    p0_mpa6 = (0.4 * 8.49e28 * ef6_j) / 1e6
 
     # L7
     lam7_out_nm = 0.0500 + LAMBDA_C * (1.0 - math.cos(math.pi / 2.0)) * 1e9
     lam_db7_nm = (H_J / math.sqrt(2.0 * ME * 150.0 * E_J)) * 1e9
+    sig0_7 = 0.250e-9
+    sig_t7_nm = (sig0_7 * math.sqrt(1.0 + (HBAR_J * 2.00e-15 / (2.0 * ME * sig0_7**2)) ** 2)) * 1e9
 
     # L8
     e1_well8 = (H_J**2 / (8.0 * (0.20 * ME) * (6.00e-9) ** 2)) / E_J * 1e3
     j_flux8 = 1.00e9 * (HBAR_J * 5.00e9) / ME
+    a8 = 3.00e-9
+    z0_8 = (a8 / HBAR_J) * math.sqrt(2.0 * (0.20 * ME) * (0.250 * E_J))
+    lo8, hi8 = 1e-9, math.pi / 2.0 - 1e-9
+    for _ in range(100):
+        mid8 = 0.5 * (lo8 + hi8)
+        if math.tan(mid8) - math.sqrt(z0_8**2 - mid8**2) / mid8 < 0.0:
+            lo8 = mid8
+        else:
+            hi8 = mid8
+    z1_8 = 0.5 * (lo8 + hi8)
+    e1_fin8_mev = ((HBAR_J * z1_8) ** 2 / (2.0 * (0.20 * ME) * a8**2)) / E_J * 1e3
 
     # L9
     e0_9_mev = (0.5 * HBAR_J * 4.00e14 / E_J) * 1e3
     xrms_2_m = math.sqrt(5.0 * HBAR_J / (2.0 * 1.6735e-27 * 4.00e14))
+    xmax9_nm = math.sqrt(2.0 * HBAR_J / (1.6735e-27 * 4.00e14)) * math.sqrt(6.0) * 1e9
 
     # L10
     kap10 = math.sqrt(2.0 * ME * 2.50 * E_J) / HBAR_J
@@ -145,15 +167,18 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         3.0 * HBAR_J * E_J * 4.00e9
     )
     t10_fn = math.exp(-fn_gamma10)
+    e_res10_ev = 4.00 + ((HBAR_J * (2.0 * math.pi / 0.600e-9)) ** 2 / (2.0 * ME)) / E_J
 
     # L11
     de_he11 = RY_EV * 4.0 * 0.75
     lam_he11 = (H_J * C / (de_he11 * E_J)) * 1e9
     rmp_he11 = A0_NM / 2.0
+    veff_min11_ev = -(2.0**2 * RY_EV) / (2.0 * 3.0)
 
     # L12
     dz12_mev = 2.00 * MUB_EV * 10.0 * 1e3
     e_low12 = 0.200 - math.sqrt(0.180**2 + 0.060**2)
+    stark12_mev = 6.0 * (A0_NM * 1e-9) * 5.00e6 * 1e3
 
     # L13
     sq02, sq06 = traces["SQ02"], traces["SQ06"]
@@ -193,28 +218,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:paramagnet-entropy": (s1, "J/K"),
         f"{CID}-1:einstein-temp": (t_ein1, "K"),
+        f"{CID}-1:gaussian-equilibrium-width": (sigma_q1, ""),
         f"{CID}-2:helmholtz-three-level": (f2, ""),
         f"{CID}-2:schottky-cv": (cv_sch2, "J/(mol*K)"),
+        f"{CID}-2:canonical-energy-rms": (rel_rms2, ""),
         f"{CID}-3:maxwell-vmp": (vmp3, "m/s"),
         f"{CID}-3:vibrational-cv": (cv_vib3, "J/(mol*K)"),
+        f"{CID}-3:generalized-equipartition-anharmonic": (cv_quartic3, "J/(mol*K)"),
         f"{CID}-4:thermal-wavelength": (lam_th4, "m"),
         f"{CID}-4:sackur-tetrode-sm": (s_st4, "J/(mol*K)"),
+        f"{CID}-4:grand-canonical-compressibility-fluct": (rel_n4, ""),
         f"{CID}-5:blackbody-cavity-energy": (u_rad5, "J"),
         f"{CID}-5:debye-t3-cv": (cv_deb5, "J/(mol*K)"),
+        f"{CID}-5:debye-frequency-sound-speed": (theta_d5, "K"),
         f"{CID}-6:bec-critical-temp": (tc6, "K"),
         f"{CID}-6:fermi-energy-ev": (ef6_ev, ""),
+        f"{CID}-6:fermi-degeneracy-pressure": (p0_mpa6, "MPa"),
         f"{CID}-7:compton-wavelength": (lam7_out_nm, "nm"),
         f"{CID}-7:de-broglie-electron": (lam_db7_nm, "nm"),
+        f"{CID}-7:gaussian-wavepacket-broadening": (sig_t7_nm, "nm"),
         f"{CID}-8:infinite-well-e1": (e1_well8, ""),
         f"{CID}-8:probability-current": (j_flux8, "Hz"),
+        f"{CID}-8:finite-well-ground-state": (e1_fin8_mev, ""),
         f"{CID}-9:qho-zero-point": (e0_9_mev, ""),
         f"{CID}-9:qho-n2-xrms": (xrms_2_m, "m"),
+        f"{CID}-9:coherent-state-displacement": (xmax9_nm, "nm"),
         f"{CID}-10:thick-barrier-trans": (t10_thick, ""),
         f"{CID}-10:fowler-nordheim-wkb": (t10_fn, ""),
+        f"{CID}-10:ramsauer-resonance-energy": (e_res10_ev, ""),
         f"{CID}-11:he-plus-lyman-alpha": (lam_he11, "nm"),
         f"{CID}-11:he-plus-1s-rmp": (rmp_he11, "nm"),
+        f"{CID}-11:hydrogenic-centrifugal-minimum": (veff_min11_ev, ""),
         f"{CID}-12:zeeman-splitting-mev": (dz12_mev, ""),
         f"{CID}-12:two-level-exact": (e_low12, ""),
+        f"{CID}-12:degenerate-stark-splitting": (stark12_mev, ""),
         f"{CID}-13:sq02-cv": (sq02_cv, "J/(mol*K)"),
         f"{CID}-13:sq06-tunneling": (sq06_t * 1e4, ""),
         f"{CID}-14:density-purity": (purity14, ""),
@@ -399,7 +436,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_statistical_quantum_physics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -417,7 +454,7 @@ def test_statistical_quantum_physics_package_structure_provenance_and_exclusions
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

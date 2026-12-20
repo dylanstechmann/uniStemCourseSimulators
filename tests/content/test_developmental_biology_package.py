@@ -1,4 +1,4 @@
-"""Developmental Biology 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Developmental Biology 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -67,53 +67,77 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     v_wave1 = 2.0 * math.sqrt(36.0 * 0.250)
     nc_star1 = math.log2((0.080 * 6.40e7) / 625.0)
+    t_cross1 = math.log(640.0 / 10.0) / (0.0050 + 0.0150)
 
     # L2
     lam2 = math.sqrt(20.0 / 0.0050)
     x_th2 = lam2 * math.log(160.0 / 20.0)
     sig_x2 = lam2 * 0.090
+    lam2_flux = math.sqrt(16.0 / 0.00250)
+    c0_2_flux = 24.0 / math.sqrt(16.0 * 0.00250)
+    x_flux2 = lam2_flux * math.log(c0_2_flux / 15.0)
 
     # L3
     q_peak3 = math.sqrt((64.0 * 0.500 + 4.00 * (-0.700)) / (2.0 * 4.00 * 64.0))
     lam_t3 = (2.0 * math.pi) / q_peak3
     disp3 = 64.0 * 0.500 + 4.00 * (-0.700)
+    det3_dc = 0.400 * (-0.900) - (-1.000) * 1.000
+    dc3 = (
+        (0.400 * (-0.900) - 2.0 * (-1.000) * 1.000)
+        + 2.0 * math.sqrt((-(-1.000) * 1.000) * det3_dc)
+    ) / (0.400**2)
 
     # L4
     x_half4 = 80.0 * math.log(120.0 / 15.0)
     w_tr4 = (4.0 * 80.0) / 5.0
+    rho_c4 = 3.0 / (2.0 ** (1.0 + 1.0 / 3.0))
 
     # L5
     wf5 = 600.0 / (750.0 / 250.0)
     rc5 = (30.0 * (3.00 + 9.00)) / (2.0 * (9.00 - 3.00))
+    p0_5 = (-(-31.20) / (2.0 * 0.500)) / math.sqrt(64.0)
 
     # L6
     s6 = 30.0 + 26.0 + 3.00
     b_free6 = 30.0 - 0.5 * (s6 - math.sqrt(s6**2 - 4.0 * 30.0 * 26.0))
     c_req6 = (30.0 - 5.0) + (3.00 * (30.0 - 5.0)) / 5.0
+    lam_shuttle6 = math.sqrt(18.0 / (0.0010 + 0.0040))
 
     # L7
     gain7 = (3.0 / (4.0 * 0.500)) ** 2
     hex7 = ((2.50 / (4.0 * 0.500)) ** 2) / 2.0
+    delta7 = (12.0 - 9.00) / 1.00
+    d_cis7 = (
+        (2.00 * delta7 - 1.00) + math.sqrt((2.00 * delta7 - 1.00) ** 2 + 4.0 * 2.00 * 12.0)
+    ) / (2.0 * 2.00)
 
     # L8
     s8 = 2.60 * 110.0
     t_clk8 = 2.0 * (38.0 + 17.0)
+    s_dopp8 = (3.00 * 90.0) / (1.0 + 3.00 / 12.0)
 
     # L9
     x_iv9 = 150.0 * math.log((100.0 * 10.0) / 250.0)
     ndig9 = 960.0 / 160.0
+    i_adv9 = 100.0 * (120.0 / 20.0) * (1.0 - math.exp(-(20.0 * 6.00) / 120.0))
 
     # L10
     r1_10 = 120.0 * (2.0 ** (-1.0 / 3.0))
     r2_10 = (120.0**3 - 100.0**3) ** (1.0 / 3.0)
+    lam_ms10 = 2.0 * math.pi * math.sqrt((3.0 * 10.0 * 2.50) / 0.0300)
 
     # L11
     r_eff11 = 0.300 * (0.750 - 0.250) / (1.000 - 0.250)
     t_90_11 = (1.0 / 0.300) * math.log((0.90 * (50.0 - 2.50)) / (0.10 * 2.50))
+    r_eff11_inf = 0.360 * (0.750 - 0.250) / (1.000 - 0.250)
+    t_inf11 = math.log((64.0 - 4.00) / 4.00) / r_eff11_inf
 
     # L12
     p_corr12 = 0.200 * 0.150 + 0.300 * math.sqrt(0.200 * 0.800 * 0.150 * 0.850)
     b_allo12 = math.log(27.0 / 3.0) / math.log(45.0 / 15.0)
+    z_off12 = 1.0 + 1.0 + 1.0 + 4.00 * 1.0 * 1.0
+    z_on12 = 0.040 * (1.0 + 10.0 * 1.0 + 10.0 * 1.0 + 10.0 * 10.0 * 4.00 * 1.0 * 1.0)
+    p_and12 = z_on12 / (z_off12 + z_on12)
 
     # L13
     db02, db04 = traces["DB02"], traces["DB04"]
@@ -140,28 +164,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:ca-wave-speed": (v_wave1, ""),
         f"{CID}-1:mzt-cycle-number": (nc_star1, ""),
+        f"{CID}-1:mzt-transcript-crossover": (t_cross1, "min"),
         f"{CID}-2:sdd-boundary-um": (x_th2, "μm"),
         f"{CID}-2:boundary-precision-um": (sig_x2, "μm"),
+        f"{CID}-2:flux-driven-sdd-boundary": (x_flux2, "μm"),
         f"{CID}-3:turing-wavelength-um": (lam_t3, "μm"),
         f"{CID}-3:dispersion-lhs": (disp3, ""),
+        f"{CID}-3:critical-diffusivity-ratio": (dc3, ""),
         f"{CID}-4:hill-boundary-um": (x_half4, "μm"),
         f"{CID}-4:transition-width-um": (w_tr4, "μm"),
+        f"{CID}-4:gap-toggle-bifurcation": (rho_c4, ""),
         f"{CID}-5:convergent-extension-width": (wf5, "μm"),
         f"{CID}-5:apical-wedge-radius": (rc5, "μm"),
+        f"{CID}-5:vertex-target-shape-index": (p0_5, ""),
         f"{CID}-6:free-bmp-nm": (b_free6, "nM"),
         f"{CID}-6:chordin-neural-threshold": (c_req6, "nM"),
+        f"{CID}-6:chordin-shuttling-length": (lam_shuttle6, "μm"),
         f"{CID}-7:notch-loop-gain": (gain7, ""),
         f"{CID}-7:hex-lattice-threshold": (hex7, ""),
+        f"{CID}-7:cis-inhibition-titration-free": (d_cis7, "nM"),
         f"{CID}-8:somite-length-um": (s8, "μm"),
         f"{CID}-8:hes-delay-period": (t_clk8, "min"),
+        f"{CID}-8:doppler-somite-length": (s_dopp8, "μm"),
         f"{CID}-9:shh-dosage-reach": (x_iv9, "μm"),
         f"{CID}-9:digit-ray-count": (ndig9, ""),
+        f"{CID}-9:advected-shh-exposure-integral": (i_adv9, ""),
         f"{CID}-10:murray-symmetric-radius": (r1_10, "μm"),
         f"{CID}-10:murray-asymmetric-radius": (r2_10, "μm"),
+        f"{CID}-10:mullins-sekerka-splitting-wavelength": (lam_ms10, "μm"),
         f"{CID}-11:blastema-effective-rate": (r_eff11, ""),
         f"{CID}-11:blastema-90pct-days": (t_90_11, ""),
+        f"{CID}-11:blastema-peak-growth-inflection": (t_inf11, ""),
         f"{CID}-12:shadow-enhancer-corr": (p_corr12, ""),
         f"{CID}-12:allometric-exponent": (b_allo12, ""),
+        f"{CID}-12:boltzmann-and-gate-occupancy": (p_and12, ""),
         f"{CID}-13:db02-boundary-um": (x_db02, "μm"),
         f"{CID}-13:db04-somite-pred-um": (s_db04, "μm"),
         f"{CID}-14:barcode-collision-prob": (p_coll14, ""),
@@ -328,7 +364,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_developmental_biology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -337,7 +373,7 @@ def test_developmental_biology_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     expected_num = expected_numeric_map()
