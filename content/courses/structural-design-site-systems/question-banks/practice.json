@@ -307,6 +307,38 @@
       }
     },
     {
+      "id": "structural-design-site-systems-1:fosm-reliability-index",
+      "type": "numeric",
+      "prompt": "In a synthetic first-order second-moment (FOSM) structural reliability check, a roof-transfer girder provides normal flexural resistance with mean μ_R = 540.0 kN·m and standard deviation σ_R = 52.0 kN·m against a statistically independent normal load effect with mean μ_Q = 315.0 kN·m and standard deviation σ_Q = 41.0 kN·m. Compute the dimensionless Hasofer–Lind / Cornell reliability index β = (μ_R - μ_Q) / sqrt(σ_R² + σ_Q²). Enter a bare number.",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.397799274350963,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute combined standard deviation σ_g = sqrt(52.0² + 41.0²) and divide mean safety margin (540.0 - 315.0) by σ_g.",
+        "solution": "σ_g = sqrt(2704 + 1681) = sqrt(4385) = 66.22 kN·m; mean safety margin μ_g = 540.0 - 315.0 = 225.0 kN·m; β = 225.0 / 66.22 = 3.398.",
+        "lesson_ids": [
+          "structural-design-site-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "structural-design-site-systems-2:virtual-work-propped-reaction",
       "type": "numeric",
       "prompt": "A uniform propped cantilever beam of span L = 6.00 m (fixed at A, roller at B) carries a uniform downward load w = 18.0 kN/m over the full span plus a downward midspan point load P = 60.0 kN at x = 3.00 m. Using superposition of virtual-work flexibility solutions (R_B,w = 3wL/8, R_B,P = 5P/16), compute the upward roller reaction R_B. Enter value and unit.",
@@ -606,6 +638,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic structural and site-civil conceptual item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-2:flexibility-propped-settlement",
+      "type": "numeric",
+      "prompt": "A prismatic synthetic propped cantilever of span L = 6.00 m and flexural rigidity EI = 22,500 kN·m² (fixed at A, roller at B) carries downward uniform load w = 22.0 kN/m while roller support B settles downward by Δ_s = 15.0 mm (0.0150 m). Using virtual-work flexibility compatibility δ_B0 - R_B·f_BB = Δ_s with δ_B0 = w·L⁴ / (8·EI) and f_BB = L³ / (3·EI), compute the net upward roller reaction R_B. Enter value and unit (kN).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 44.8125,
+        "unit": "kN",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Rearrange compatibility to R_B = (3/8)·w·L - 3·EI·Δ_s / L³, converting Δ_s = 15.0 mm to 0.0150 m.",
+        "solution": "Unsettled roller reaction is (3/8)·22.0·6.00 = 49.50 kN; downward support settlement relieves 3·22,500·0.0150 / 216 = 4.688 kN, leaving R_B = 44.81 kN.",
+        "lesson_ids": [
+          "structural-design-site-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -911,6 +979,42 @@
       }
     },
     {
+      "id": "structural-design-site-systems-3:transition-zone-phi-mn",
+      "type": "numeric",
+      "prompt": "A synthetic singly reinforced rectangular concrete beam has width b = 300 mm, effective depth d = d_t = 460 mm, tension steel A_s = 3200 mm² (f_y = 420 MPa, E_s = 200,000 MPa, ε_ty = 0.00210), and concrete strength f'_c = 28.0 MPa (β_1 = 0.85, ε_cu = 0.0030). Compute Whitney depth a, neutral axis c = a / β_1, net tensile strain ε_t = 0.0030·(d - c) / c, transition factor φ(ε_t) = 0.65 + 0.25·(ε_t - ε_ty) / (0.0050 - ε_ty), and design flexural strength φ·M_n. Enter value and unit (kN·m).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 367.6038924949289,
+        "unit": "kN*m",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Solve a = A_s·f_y / (0.85·f'_c·b) and c = a / 0.85, interpolate φ linearly because 0.00210 < ε_t < 0.0050, and multiply by M_n = A_s·f_y·(d - a/2).",
+        "solution": "a = 188.24 mm, c = 221.45 mm, ε_t = 0.003232, φ = 0.65 + 0.25·(0.001132 / 0.00290) = 0.7475, M_n = 491.75 kN·m, and φ·M_n = 367.6 kN·m.",
+        "lesson_ids": [
+          "structural-design-site-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "structural-design-site-systems-4:steel-column-phi-pn",
       "type": "numeric",
       "prompt": "An AISC-style structural steel column has A_g = 9200 mm^2, F_y = 345 MPa, E = 200,000 MPa, and governing slenderness KL/r = 72.0. Compute the design compressive strength phi_c*P_n (phi_c = 0.90). Enter value and unit.",
@@ -1212,6 +1316,42 @@
       }
     },
     {
+      "id": "structural-design-site-systems-4:eccentric-bolt-group-max-force",
+      "type": "numeric",
+      "prompt": "A synthetic rigid steel bracket uses four identical bolts at centroidal coordinates (x_i, y_i) = (±60.0 mm, ±80.0 mm) and carries downward factored load P_u = 120.0 kN at horizontal eccentricity e = 250.0 mm to the right of the centroid (moment M = P_u·e). Using polar moment of inertia I_p = sum(x_i² + y_i²) and elastic vector superposition R_x = M·y / I_p, R_y = P_u / 4 + M·x / I_p, compute the maximum resultant bolt force R_max on a critical right-side bolt. Enter value and unit (kN).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 96.04686356149273,
+        "unit": "kN",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute I_p = 4·(60² + 80²) = 40,000 mm², add direct shear P_u / 4 and vertical torsional component M·60 / I_p, then combine orthogonally with M·80 / I_p.",
+        "solution": "M = 30,000 kN·mm, I_p = 40,000 mm², R_dy = 30.0 kN, R_ty = 45.0 kN, R_tx = 60.0 kN, giving R_max = sqrt(75.0² + 60.0²) = 96.05 kN.",
+        "lesson_ids": [
+          "structural-design-site-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "structural-design-site-systems-5:braced-frame-drift",
       "type": "numeric",
       "prompt": "A single-bay tension-only diagonal steel braced frame has bay width L_bay = 6.00 m, story height h = 4.00 m, brace area A_b = 3200 mm^2, and E = 200,000 MPa. Neglecting column axial shortening, compute the horizontal roof drift Delta = (V * L_b) / (E * A_b * cos^2(theta)) under lateral force V = 360.0 kN. Enter value and unit.",
@@ -1507,6 +1647,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic structural and site-civil conceptual item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-5:pdelta-amplified-drift",
+      "type": "numeric",
+      "prompt": "A synthetic single-story rigid-girder steel moment frame of height h = 4.20 m (4200 mm) has four identical columns each with I_c = 1.80 × 10⁸ mm⁴ and E = 200,000 MPa. Under factored lateral shear V = 280.0 kN and total story gravity load P = 9600 kN, compute rigid-girder stiffness k_mf = 4·(12·E·I_c / h³), first-order drift Δ_1 = V / k_mf, stability coefficient θ = P·Δ_1 / (V·h), and second-order P-Delta amplified drift Δ_2 = Δ_1 / (1 - θ). Enter value and unit (mm).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 13.30931263858093,
+        "unit": "mm",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate k_mf in kN/mm (divide N/mm by 1000), find Δ_1 = 280.0 / k_mf, then divide by (1 - θ) where θ = P·Δ_1 / (V·h).",
+        "solution": "k_mf = 23.324 kN/mm, Δ_1 = 12.005 mm, θ = (9600·12.005) / (280.0·4200) = 0.09800, and Δ_2 = 12.005 / 0.9020 = 13.31 mm.",
+        "lesson_ids": [
+          "structural-design-site-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1812,6 +1986,40 @@
       }
     },
     {
+      "id": "structural-design-site-systems-6:boussinesq-clay-settlement",
+      "type": "numeric",
+      "prompt": "A synthetic flexible circular tank pad of radius R = 3.00 m applies uniform pressure q_0 = 160.0 kPa above a normally consolidated clay stratum (H_0 = 3.00 m, e_0 = 0.85, C_c = 0.28, σ'_0 = 90.0 kPa) centered at depth z = 4.00 m. Using Boussinesq's centerline vertical stress increment Δσ_z = q_0·{1 - [1 + (R/z)²]^(-3/2)} and 1D consolidation ΔH = [H_0 / (1 + e_0)]·C_c·log10[(σ'_0 + Δσ_z) / σ'_0], compute primary consolidation settlement ΔH. Enter value and unit (mm).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 123.17284603524315,
+        "unit": "mm",
+        "tolerance": 0.6,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate I_z = 1 - (1 + 0.75²)^(-3/2) = 0.488, multiply by 160.0 kPa to get Δσ_z, then apply the 1D NC settlement formula with H_0 = 3000 mm.",
+        "solution": "I_z = 1 - 1.5625^(-1.5) = 0.488, Δσ_z = 78.08 kPa, and ΔH = (3000 / 1.85)·0.28·log10(168.08 / 90.0) = 123.2 mm.",
+        "lesson_ids": [
+          "structural-design-site-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "structural-design-site-systems-7:rankine-total-thrust",
       "type": "numeric",
       "prompt": "A smooth vertical retaining wall of height H = 5.00 m supports horizontal sand backfill (phi' = 32.0 deg, c' = 0) with uniform surface surcharge q_s = 15.0 kPa and a static groundwater table at depth z_w = 3.00 m (gamma_dry = 18.0 kN/m^3 above z_w; gamma_sat = 20.0 kN/m^3 below z_w; gamma_w = 9.81 kN/m^3). Integrate effective Rankine active stress plus hydrostatic water thrust from z = 0 to 5.00 m to compute total lateral thrust P_a per meter of wall. Enter value and unit.",
@@ -2105,6 +2313,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic structural and site-civil conceptual item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-7:bishop-two-slice-fs",
+      "type": "numeric",
+      "prompt": "A synthetic two-slice circular slope failure arc passes through soil with c' = 10.0 kPa and φ' = 28.0 deg. Slice 1 has width b_1 = 4.00 m, weight W_1 = 220 kN/m, base angle α_1 = 15.0 deg, and base pore pressure u_1 = 12.0 kPa; Slice 2 has b_2 = 4.00 m, W_2 = 340 kN/m, α_2 = 35.0 deg, and u_2 = 18.0 kPa. Solve the Simplified Bishop fixed-point recursion FS = sum([c'·b_i + (W_i - u_i·b_i)·tan(φ')] / m_αi) / sum(W_i·sin(α_i)), where m_αi = cos(α_i) + sin(α_i)·tan(φ') / FS, to convergence. Enter the dimensionless FS as a bare number.",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.1482501365470723,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute driving denominator 220·sin(15 deg) + 340·sin(35 deg) = 251.96 kN/m and slice numerators 131.45 and 182.50 kN/m, then iterate m_αi from trial FS ≈ 1.10.",
+        "solution": "At convergence, m_α1 = 1.0858 and m_α2 = 1.0848, yielding FS = (131.45/1.0858 + 182.50/1.0848) / 251.96 = 289.31 / 251.96 = 1.148.",
+        "lesson_ids": [
+          "structural-design-site-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2404,6 +2644,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic structural and site-civil conceptual item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-8:kinematic-sheet-flow-tc",
+      "type": "numeric",
+      "prompt": "A synthetic graded grassed overland apron has flow length L = 60.0 m, Manning roughness n = 0.040 s/m^(1/3), bed slope S_0 = 0.015, and steady effective rainfall excess intensity i_e = 72.0 mm/h (2.00 × 10⁻⁵ m/s). Using the kinematic-wave / Manning overland sheet-flow formula t_c = L^(3/5)·n^(3/5) / [i_e^(2/5)·S_0^(3/10)] (in seconds for SI units), compute time of concentration t_c in minutes. Enter value and unit (min).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.5289795697123685,
+        "unit": "min",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Substitute i_e = 2.00 × 10⁻⁵ m/s in SI to obtain t_c in seconds, then divide by 60 s/min.",
+        "solution": "t_c = (60.0^0.6 · 0.040^0.6) / [(2.00 × 10⁻⁵)^0.4 · 0.015^0.3] = (11.665 · 0.14496) / (0.013195 · 0.28365) = 451.7 s = 7.53 min.",
+        "lesson_ids": [
+          "structural-design-site-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2708,6 +2982,40 @@
       }
     },
     {
+      "id": "structural-design-site-systems-9:gvf-backwater-depth-rise",
+      "type": "numeric",
+      "prompt": "A synthetic rectangular concrete drainage channel (width b = 2.50 m, Manning n = 0.018, bed slope S_0 = 0.0040) conveys Q = 4.20 m³/s in a subcritical M1 backwater zone where local depth is y = 1.40 m (g = 9.81 m/s²). Compute local friction slope S_f = n²·Q² / (A²·R_h^(4/3)), Froude number squared Fr² = V² / (g·y), gradually varied flow slope dy/dx = (S_0 - S_f) / (1 - Fr²), and linearized downstream depth rise Δy = (dy/dx)·Δx across Δx = 50.0 m. Enter value and unit (mm).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 178.1093443191849,
+        "unit": "mm",
+        "tolerance": 1.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute A = 3.50 m², P = 5.30 m, R_h = 0.6604 m, V = 1.20 m/s, Fr² = 0.1049, and S_f = 0.0008113 before evaluating (dy/dx)·50,000 mm.",
+        "solution": "dy/dx = (0.0040 - 0.0008113) / (1 - 0.10485) = 0.003562; over Δx = 50.0 m, Δy = 0.003562 · 50,000 = 178.1 mm.",
+        "lesson_ids": [
+          "structural-design-site-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "structural-design-site-systems-10:flownet-seepage-rate",
       "type": "numeric",
       "prompt": "A 2D isotropic flow net beneath a 40.0 m long excavation cutoff wall has N_f = 4 flow channels and N_d = 10 equipotential drops across hydraulic head difference Delta_H = 5.20 m, with soil hydraulic conductivity k = 4.50×10⁻⁵ m/s. Compute the total seepage inflow Q = k * Delta_H * (N_f / N_d) * L * 1000. Enter value and unit.",
@@ -3005,6 +3313,40 @@
       }
     },
     {
+      "id": "structural-design-site-systems-10:dupuit-underdrain-midspan-head",
+      "type": "numeric",
+      "prompt": "Parallel synthetic perforated foundation subdrains spaced L = 24.0 m apart rest on a horizontal impermeable clay base and maintain constant drain head h_0 = 0.60 m in sandy fill with hydraulic conductivity k = 1.20 × 10⁻⁴ m/s under steady vertical infiltration recharge R = 3.00 × 10⁻⁶ m/s. Using the Dupuit–Forchheimer drawdown parabola h²(x) = h_0² + (R/k)·(L·x - x²), compute the maximum midpoint groundwater elevation h_max at x = L / 2. Enter value and unit (m).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.9899748742132397,
+        "unit": "m",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "At x = L / 2, L·x - x² = L² / 4, so h_max = sqrt(h_0² + R·L² / (4·k)).",
+        "solution": "R·L² / (4·k) = (3.00 × 10⁻⁶ · 576) / (4 · 1.20 × 10⁻⁴) = 3.60 m²; h_max = sqrt(0.36 + 3.60) = sqrt(3.96) = 1.990 m.",
+        "lesson_ids": [
+          "structural-design-site-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "structural-design-site-systems-11:branson-effective-inertia",
       "type": "numeric",
       "prompt": "A cracked reinforced concrete beam has gross moment of inertia I_g = 4500 (x 10^6 mm^4), cracked transformed moment of inertia I_cr = 1800 (x 10^6 mm^4), cracking moment M_cr = 65.0 kN*m, and service applied moment M_a = 110.0 kN*m. Compute Branson's effective moment of inertia I_e in units of 10^6 mm^4. Enter the numerical value only.",
@@ -3294,6 +3636,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic structural and site-civil conceptual item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-11:floor-natural-frequency-hz",
+      "type": "numeric",
+      "prompt": "A synthetic simply supported composite floor girder spans L = 9.00 m with dynamic flexural rigidity EI = 72,000 kN·m² (7.20 × 10⁷ N·m²) and uniform participating mass density m = 1200 kg/m. Using the Euler–Bernoulli fundamental mode formula f_n = [π / (2·L²)]·sqrt(EI / m), calculate the floor fundamental natural frequency f_n. Enter value and unit (Hz).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.750184556155052,
+        "unit": "Hz",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Convert EI to 7.20 × 10⁷ N·m², compute sqrt(EI / m) = sqrt(60,000), and multiply by π / (2·9.00²).",
+        "solution": "sqrt(7.20 × 10⁷ / 1200) = 244.95 m²/s; f_n = [π / (2 · 81.0)] · 244.95 = 4.750 Hz.",
+        "lesson_ids": [
+          "structural-design-site-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3589,6 +3965,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic structural and site-civil conceptual item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-12:hydrodynamic-flood-drag-force",
+      "type": "numeric",
+      "prompt": "A synthetic rectangular concrete floodway pier of width b_p = 1.40 m stands in steady riverine flood flow of depth h_f = 3.50 m (frontal projected area A = b_p·h_f), mean flow velocity v = 3.20 m/s, drag coefficient C_d = 1.80, and water density ρ = 1000 kg/m³. Using the steady Morison drag equation F_d = 0.5·C_d·ρ·A·v², compute the horizontal hydrodynamic drag force F_d on the pier. Enter value and unit (kN).",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 45.1584,
+        "unit": "kN",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute frontal area A = 1.40 · 3.50 = 4.90 m², evaluate 0.5 · 1.80 · 1000 · 4.90 · 3.20² in N, and divide by 1000 for kN.",
+        "solution": "F_d = 0.5 · 1.80 · 1000 · 4.90 · 10.24 = 45,158 N = 45.16 kN.",
+        "lesson_ids": [
+          "structural-design-site-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic structural and site-civil derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

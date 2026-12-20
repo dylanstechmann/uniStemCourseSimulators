@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "fluid-mechanics:case",
-      "prompt": "A synthetic rough pipeline at fixed L/D = 500 matches total head loss K_eff = 14.00 at high Reynolds number, and a short capillary tube yields a single pressure-drop measurement delta_p at flow rate Q. Explain why neither scalar match uniquely identifies (f, sum K_L) or (mu, K_entrance) and propose two orthogonal perturbations that break the degeneracies without claiming PE certification or clinical hemodynamic guidance.",
+      "prompt": "Evaluate three coupled fluid-mechanics identifiability probes across synthetic models: (1) A wholly rough pipeline at fixed L/D = 500 and V = 2.83 m/s matches identical total resistance K_eff = f (L/D) + sum K_L = 14.00 (h_L = 5.715 m) under Model A (f = 0.020, sum K_L = 4.00) and Model B (f = 0.024, sum K_L = 2.00), while a short capillary yields one (Q, Δp) point; (2) A 20 C water pump suction line ((p_atm - p_v)/(ρ g) = 10.111 m) registers NPSH_A = 3.61 m < NPSH_R = 4.20 m under both Hypothesis S1 (static lift z_s = 5.00 m, suction friction h_Ls = 1.50 m) and Hypothesis S2 (z_s = 2.50 m, fouled-strainer loss h_Ls = 4.00 m); and (3) A diverging air nozzle (γ = 1.40, p_01 = 500.0 kPa, M_1 = 2.00) must distinguish a genuine standing normal shock (M_2 = 0.5774, p_02 = 360.4 kPa, Δs = +93.9 J/(kg·K)) from an isentropic or incompressible model breakdown. Quantitatively break each degeneracy with orthogonal probes while keeping conclusions strictly non-operational.",
       "mode": "self-assessment",
       "objective_ids": [
         "fluid-mechanics-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "fluid-mechanics-case-criterion-1",
-          "criterion": "Identifies that K_eff = f*(L/D) + sum K_L traces a collinear line in (f, sum K_L) at fixed L/D and requires varying pipe length L or intermediate pressure taps.",
+          "criterion": "Separates pipe roughness f from minor losses sum K_L quantitatively: probing at L/D = 200 separates Model A (K_eff = 8.00, h_L = 3.266 m) from Model B (K_eff = 6.80, h_L = 2.776 m; Δh_L = 0.490 m), and plotting Δp / Q versus Q separates linear Hagen-Poiseuille viscosity μ from quadratic entrance loss K_ent.",
           "points": 0,
           "levels": []
         },
         {
           "id": "fluid-mechanics-case-criterion-2",
-          "criterion": "Explains that sweeping Q and plotting delta_p / Q versus Q separates linear Hagen-Poiseuille viscous loss from quadratic entrance/fitting losses.",
+          "criterion": "Breaks pump-piping NPSH / cavitation degeneracy by sweeping flow rate Q: halving Q cuts quadratic h_Ls by 4x, lifting NPSH_A by +1.125 m to 4.736 m under S1 (z_s-dominated) versus +3.00 m to 6.611 m under S2 (h_Ls-dominated), and distinguishes suction-side remediation from discharge throttling.",
           "points": 0,
           "levels": []
         },
         {
           "id": "fluid-mechanics-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic mathematical identifiability without PE stamping, pipeline code certification, airworthiness, or clinical claims.",
+          "criterion": "Applies compressible/shock regime checks: verifies Rankine-Hugoniot recovery p_02 / p_01 = 0.7209 (p_02 = 360.4 kPa), static jump p_2 / p_1 = 4.50, and Second-Law entropy rise Δs = -R ln(p_02 / p_01) = +93.9 J/(kg·K), while flagging M > 0.3 as invalidating incompressible Darcy/Bernoulli closure.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "fluid-mechanics-case-criterion-4",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic mathematical identifiability without PE structural/hydraulic stamping, ASME/API piping code certification, aircraft airworthiness clearance, or clinical hemodynamic claims.",
           "points": 0,
           "levels": []
         }

@@ -32,7 +32,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | circuits-1 | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | circuits-2 | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | computer-architecture-embedded-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| construction-engineering | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| construction-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | developmental-biology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | digital-electronics | 0.1.0 | partial | unreviewed | formative-only | 0 |
@@ -41,13 +41,13 @@ No course or candidate is activated by this command. `--check` detects report dr
 | embedded-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | engineering-design-experimental-methods | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | feedback-control | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| fluid-mechanics | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| fluid-mechanics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | gene-therapy | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-1 | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-2 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | genetics | 0.10.1 | partial | unreviewed | formative-only | 0 |
 | geroscience | 0.12.0 | partial | unreviewed | formative-only | 0 |
-| heat-mass-transfer | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| heat-mass-transfer | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | immunology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | instrumentation-and-sensors | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | lab-biosafety | 0.1.0 | partial | unreviewed | formative-only | 0 |
@@ -84,7 +84,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | statistical-quantum-physics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | stem-cell-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| structural-design-site-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| structural-design-site-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | thermodynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | tissue-engineered-drug-discovery | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | transport | 0.7.0 | partial | unreviewed | formative-only | 0 |

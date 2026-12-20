@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "heat-mass-transfer:case",
-      "prompt": "A steady 1D heated wall of thickness Lw = 0.020 m exhibits total unit thermal resistance R''_tot = Lw/kw + 1/h = 0.0250 m^2*K/W, and a wet-surface rig exhibits an observed evaporation rate N''_A. Explain why neither single-condition scalar uniquely identifies (kw, h) or (hm, Le) and propose two orthogonal experimental or geometric perturbations that break the degeneracies without claiming clinical or regulatory device validation.",
+      "prompt": "A steady 1D heated wall of thickness L_w = 0.020 m exhibits total unit thermal resistance R''_tot = L_w / k_w + 1 / h = 0.0250 m²·K/W, a fouled exchanger exhibits degraded U_f = 923.1 W/(m²·K) relative to clean U_c = 1200 W/(m²·K), a quenched slab sits at intermediate Fourier number, and an evaporating wet surface exhibits an observed molar flux N''_A. Diagnose why single-condition scalars fail to uniquely identify (k_w, h), fouling R''_f vs. convective degradation, transient conduction regime, or (h_m, Le), and propose orthogonal analytical perturbations and validity checks without claiming clinical, FDA/EMA, or ASME certification.",
       "mode": "self-assessment",
       "objective_ids": [
         "heat-mass-transfer-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "heat-mass-transfer-case-criterion-1",
-          "criterion": "Explains that a single R''_tot = Lw/kw + 1/h constrains only a one-dimensional curve in (kw, h) and requires varying wall thickness Lw or flow velocity (Wilson plot) to isolate intercept 1/h from slope 1/kw.",
+          "criterion": "Explains that a single R''_tot = L_w / k_w + 1 / h constrains only a one-dimensional curve in (k_w, h) (e.g., splitting M1 vs. M2 cleanly to 0.0450 vs. 0.0350 m²·K/W when L_w increases to 0.060 m) and uses a Wilson plot (1 / U_f vs. u^(-0.8)) to separate velocity-invariant fouling resistance R''_{f,tot} = 2.50 × 10⁻⁴ m²·K/W from turbulent convective degradation 1 / h.",
           "points": 0,
           "levels": []
         },
         {
           "id": "heat-mass-transfer-case-criterion-2",
-          "criterion": "Shows that varying surface temperature/vacuum pressure separates radiative h_rad from convective h, while varying Schmidt/Lewis numbers or boundary-layer velocity separates hm from bulk concentration error.",
+          "criterion": "Audits transient conduction regime boundaries quantitatively: verifies Bi = h·L_c / k < 0.1 for lumped capacitance, Fo = α·t / L² > 0.2 for one-term Sturm–Liouville Heisler truncation (zeta_1·tan(zeta_1) = Bi), and Fo < 0.05 (penetration depth 4·sqrt(α·t) < L) for semi-infinite erfc validity while flagging multi-mode or numerical requirements across 0.05 < Fo < 0.2.",
           "points": 0,
           "levels": []
         },
         {
           "id": "heat-mass-transfer-case-criterion-3",
-          "criterion": "Keeps all claims bounded to synthetic mathematical model identifiability without clinical thermal-ablation, medical-device approval, or pressure-vessel certification claims.",
+          "criterion": "Diagnoses radiation–convection degeneracy via surface-temperature or vacuum sweeps (isolating h_rad = ε·σ·(T_s + T_sur)·(T_s² + T_sur²)) and audits Chilton–Colburn breakdown (h / h_m = ρ·c_p·Le^(2/3)) under non-unity Lewis numbers (Le ≠ 1 separating wet-bulb from adiabatic saturation), high Spalding blowing (B_M > 0.1 requiring ln(1 + B_M) / B_M corrections), or unshielded interfacial radiation.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "heat-mass-transfer-case-criterion-4",
+          "criterion": "Keeps all claims strictly bounded to synthetic mathematical model identifiability without clinical thermal-ablation, medical-device FDA/EMA regulatory, pharmaceutical commercialization, or ASME boiler/pressure-vessel certification claims.",
           "points": 0,
           "levels": []
         }

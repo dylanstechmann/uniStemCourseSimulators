@@ -316,6 +316,42 @@
       }
     },
     {
+      "id": "fluid-mechanics-1:rotational-viscometer-torque",
+      "type": "numeric",
+      "prompt": "A synthetic Newtonian silicone oil (μ = 0.250 Pa·s) fills the finite annular gap between a rotating inner cylinder (R₁ = 0.0400 m, Ω = 30.0 rad/s) and a stationary outer cup (R₂ = 0.0440 m) of wetted length L = 0.150 m. Using the exact concentric-cylinder angular-momentum integral T = 4π μ Ω L R₁² R₂² / (R₂² - R₁²) (neglecting end effects), calculate the resisting shaft torque T (enter value and SI unit, e.g., N·m).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.1303312152289252,
+        "unit": "N·m",
+        "tolerance": 0.0015,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate T = 4π μ Ω L R₁² R₂² / (R₂² - R₁²) directly in SI meters rather than using the thin-gap planar approximation.",
+        "solution": "R₂² - R₁² = 0.0440² - 0.0400² = 3.36×10⁻⁴ m² and R₁² R₂² = 3.0976×10⁻⁶ m⁴, so T = 4π × 0.250 × 30.0 × 0.150 × 3.0976×10⁻⁶ / 3.36×10⁻⁴ = 0.1303 N·m (about 15.2% above the thin-gap approximation 0.1131 N·m).",
+        "lesson_ids": [
+          "fluid-mechanics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "fluid-mechanics-2:planar-gate-force",
       "type": "numeric",
       "prompt": "An inclined rectangular gate (width 1.80 m, slant length 2.50 m, sin(theta) = 0.800) holds water (rho = 1000 kg/m^3) with its top edge at vertical depth 1.20 m below the open surface. Calculate the resultant hydrostatic force on the wetted face (enter value and kN unit).",
@@ -624,6 +660,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic fluid mechanics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-2:inclined-gate-center-of-pressure",
+      "type": "numeric",
+      "prompt": "A rectangular planar gate (width b = 2.40 m, slant length L = 3.60 m) is submerged in static water at inclination sin(θ) = 0.800 with its top edge at vertical depth h_top = 1.60 m below the free surface. From the parallel-axis moment integral y_cp = y_c + I_xxc / (y_c A), calculate the slant center-of-pressure distance y_cp measured down along the gate plane from the free-surface intersection (enter value and unit m).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.08421052631579,
+        "unit": "m",
+        "tolerance": 0.015,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "First convert h_top to slant distance y_top = h_top / sin(θ), find y_c = y_top + L / 2, and simplify I_xxc / (y_c A) = L² / (12 y_c) for a rectangle.",
+        "solution": "y_top = 1.60 / 0.800 = 2.00 m, giving centroid slant y_c = 2.00 + 1.80 = 3.80 m. Then y_cp = 3.80 + 3.60² / (12 × 3.80) = 3.80 + 0.2842 = 4.084 m.",
+        "lesson_ids": [
+          "fluid-mechanics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -951,6 +1021,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic fluid mechanics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-3:rankine-vortex-circulation",
+      "type": "numeric",
+      "prompt": "A synthetic 2D Rankine combined vortex has a solid-body rotational core of radius R_c = 0.250 m turning at angular speed Ω = 16.0 rad/s (axial vorticity ω_z = 2 Ω for r ≤ R_c and ω_z = 0 for r > R_c). Using Stokes' vorticity-circulation theorem Γ = ∬ ω_z dA, compute the circulation Γ around a concentric circular contour of radius r = 0.600 m (enter value and SI unit, e.g., m^2/s).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.283185307179586,
+        "unit": "m^2/s",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Because the outer shell r > R_c is irrotational (ω_z = 0), only the core disk r ≤ R_c contributes to the vorticity area integral.",
+        "solution": "Γ(0.600 m) = (2 Ω)(π R_c²) = 2π × 16.0 × 0.250² = 2π × 1.00 = 6.283 m^2/s, constant for every closed loop enclosing the vortex core.",
+        "lesson_ids": [
+          "fluid-mechanics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1288,6 +1393,42 @@
       }
     },
     {
+      "id": "fluid-mechanics-4:poiseuille-momentum-flux-beta",
+      "type": "numeric",
+      "prompt": "Synthetic laminar oil (ρ = 900 kg/m³) flows steadily through a circular pipe of diameter D = 0.0800 m at cross-sectional average speed V_bar = 1.50 m/s with a fully developed parabolic Poiseuille velocity profile u(r) = 2 V_bar (1 - r² / R²). Applying the derived momentum-flux correction factor β = 4/3, compute the exact axial momentum flux rate M_dot_x = β ρ A V_bar² crossing the pipe outlet (enter value and SI unit N).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 13.571680263507906,
+        "unit": "N",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute pipe cross-sectional area A = π D² / 4 and include the laminar factor β = 4/3 in β ρ A V_bar².",
+        "solution": "A = π × 0.0800² / 4 = 5.0265×10⁻³ m², so M_dot_x = (4/3) × 900 × 5.0265×10⁻³ × 1.50² = 13.57 N (one-third larger than the uniform plug-flow estimate 10.18 N).",
+        "lesson_ids": [
+          "fluid-mechanics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "fluid-mechanics-5:euler-pump-head",
       "type": "numeric",
       "prompt": "A centrifugal water pump impeller (r_2 = 0.180 m, omega = 150 rad/s) receives radial-inlet flow (V_theta1 = 0) and discharges with radial velocity V_r2 = 3.20 m/s from backward-curved blades at beta_2 = 30.0 deg (V_theta2 = omega*r_2 - V_r2/tan(beta_2)). Calculate the ideal Euler pump head H_i (enter value and m unit).",
@@ -1611,6 +1752,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic fluid mechanics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-5:euler-impeller-shaft-torque",
+      "type": "numeric",
+      "prompt": "Synthetic water (ρ = 998 kg/m³) enters a centrifugal pump impeller purely radially (zero inlet pre-swirl, V_θ1 = 0) at volumetric flow rate Q = 0.0450 m³/s. The impeller turns at ω = 120.0 rad/s with exit radius r₂ = 0.160 m, exit passage width b₂ = 0.0250 m, and backward-curved exit blade angle β₂ = 30.0 deg. Using the Euler turbomachinery angular-momentum equation T = m_dot (r₂ V_θ2) with V_θ2 = ω r₂ - V_r2 cot(β₂) and V_r2 = Q / (2π r₂ b₂), calculate the ideal shaft torque T (enter value and SI unit, e.g., N·m).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 115.6793573759466,
+        "unit": "N·m",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find m_dot = ρ Q, tip speed U₂ = ω r₂, radial exit speed V_r2 = Q / (2π r₂ b₂), exit swirl V_θ2 = U₂ - V_r2 / tan(30 deg), and T = m_dot r₂ V_θ2.",
+        "solution": "m_dot = 998 × 0.0450 = 44.91 kg/s, U₂ = 19.20 m/s, V_r2 = 0.0450 / (2π × 0.160 × 0.0250) = 1.7905 m/s, V_θ2 = 19.20 - 1.7905 / tan(30 deg) = 16.099 m/s, giving T = 44.91 × 0.160 × 16.099 = 115.68 N·m.",
+        "lesson_ids": [
+          "fluid-mechanics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1946,6 +2123,42 @@
       }
     },
     {
+      "id": "fluid-mechanics-6:stokes-startup-wall-shear",
+      "type": "numeric",
+      "prompt": "A semi-infinite pool of quiescent synthetic silicone oil (ρ = 960 kg/m³, μ = 0.0480 Pa·s) sits above an infinite flat plate that accelerates impulsively at t = 0 to constant speed U = 1.20 m/s with zero pressure gradient (Stokes' first problem). From the exact similarity solution u / U = erfc(y / (2 sqrt(ν t))), the decaying wall shear stress is τ_w(t) = μ U / sqrt(π ν t). Calculate τ_w at elapsed time t = 2.00 s (enter value and SI unit Pa).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 3.249732001235076,
+        "unit": "Pa",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute kinematic viscosity ν = μ / ρ first, then evaluate τ_w = μ U / sqrt(π ν t).",
+        "solution": "ν = 0.0480 / 960 = 5.00×10⁻⁵ m^2/s, so sqrt(π ν t) = sqrt(π × 5.00×10⁻⁵ × 2.00) = 0.017725 m and τ_w = (0.0480 × 1.20) / 0.017725 = 3.250 Pa.",
+        "lesson_ids": [
+          "fluid-mechanics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "fluid-mechanics-7:reynolds-wind-tunnel-speed",
       "type": "numeric",
       "prompt": "A 1:8 scale vehicle model (L_p / L_m = 8.00) is tested in a pressurized wind tunnel (rho_m / rho_p = 4.00, mu_m = mu_p) to achieve full Reynolds similarity for a prototype speed V_p = 25.0 m/s. Calculate the required model wind-tunnel speed V_m (enter value and m/s unit).",
@@ -2277,6 +2490,38 @@
       }
     },
     {
+      "id": "fluid-mechanics-7:froude-reynolds-distortion-ratio",
+      "type": "numeric",
+      "prompt": "A 1:25 geometrically scaled synthetic hull model (L_p / L_m = 25.0) is tested in a freshwater towing tank (ν_m = 1.00×10⁻⁶ m²/s) at matched Froude number (Fr_m = Fr_p) to represent a seawater prototype (ν_p = 1.05×10⁻⁶ m²/s). Derive and compute the resulting Reynolds distortion ratio Re_p / Re_m = (L_p / L_m)^(3/2) (ν_m / ν_p) between prototype and model (enter the dimensionless ratio only).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 119.04761904761905,
+        "unit": "",
+        "tolerance": 0.8,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Matching Fr requires V_p / V_m = sqrt(L_p / L_m), so Re_p / Re_m = (V_p / V_m)(L_p / L_m)(ν_m / ν_p) = (L_p / L_m)^(3/2)(ν_m / ν_p).",
+        "solution": "(25.0)^(3/2) = 125.0, and multiplying by ν_m / ν_p = 1.00 / 1.05 yields Re_p / Re_m = 125.0 / 1.05 = 119.05.",
+        "lesson_ids": [
+          "fluid-mechanics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "fluid-mechanics-8:haaland-friction-headloss",
       "type": "numeric",
       "prompt": "Water (nu = 1.00×10⁻⁶ m^2/s) flows at V = 2.80 m/s through a D = 0.100 m, L = 150 m pipe (roughness eps = 0.00015 m, minor losses sum K_L = 4.50). Using Haaland's explicit friction formula and g = 9.81 m/s^2, calculate total head loss h_L (enter value and m unit).",
@@ -2594,6 +2839,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic fluid mechanics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-8:borda-carnot-expansion-loss",
+      "type": "numeric",
+      "prompt": "Steady incompressible water flows through a sudden circular pipe expansion from diameter D₁ = 0.0800 m (upstream velocity V₁ = 4.00 m/s) to D₂ = 0.160 m (g = 9.81 m/s²). Using the Borda-Carnot momentum-energy derivation h_L = (1 - A₁ / A₂)² V₁² / (2 g), calculate the irreversible mechanical head loss h_L across the expansion (enter value and SI unit m).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.4587155963302752,
+        "unit": "m",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Recall area ratio A₁ / A₂ = (D₁ / D₂)², not D₁ / D₂, before computing K_L = (1 - A₁ / A₂)² and multiplying by V₁² / (2 g).",
+        "solution": "A₁ / A₂ = (0.0800 / 0.160)² = 0.250, so K_L = (1 - 0.250)² = 0.5625 and h_L = 0.5625 × 4.00² / (2 × 9.81) = 0.4587 m.",
+        "lesson_ids": [
+          "fluid-mechanics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2923,6 +3202,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic fluid mechanics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-9:blasius-local-wall-shear",
+      "type": "numeric",
+      "prompt": "Synthetic water (ρ = 998 kg/m³, ν = 1.00×10⁻⁶ m²/s) flows steadily at freestream speed U_∞ = 1.50 m/s over a smooth zero-pressure-gradient flat plate. At station x = 0.200 m (laminar Re_x = 3.00×10⁵ < 5×10⁵), apply the Blasius similarity wall-shear result C_f,x = 0.664 / sqrt(Re_x) to calculate the local wall shear stress τ_w(x) = (1/2) ρ U_∞² C_f,x (enter value and SI unit Pa).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.361101509851488,
+        "unit": "Pa",
+        "tolerance": 0.015,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Verify Re_x = U_∞ x / ν = 3.00×10⁵, compute C_f,x = 0.664 / sqrt(Re_x), and multiply by dynamic pressure (1/2) ρ U_∞².",
+        "solution": "C_f,x = 0.664 / sqrt(3.00×10⁵) = 1.2123×10⁻³, and dynamic pressure is 0.5 × 998 × 1.50² = 1122.75 Pa, yielding τ_w = 1.361 Pa.",
+        "lesson_ids": [
+          "fluid-mechanics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3258,6 +3573,41 @@
       }
     },
     {
+      "id": "fluid-mechanics-10:elliptic-wing-downwash-speed",
+      "type": "numeric",
+      "prompt": "A synthetic finite wing with an ideal elliptic circulation distribution (span b = 12.0 m, planform area S = 18.0 m²) flies in incompressible steady air at U_∞ = 45.0 m/s with lift coefficient C_L = 0.800. Using Prandtl lifting-line theory w_i = U_∞ C_L / (π AR) where AR = b² / S, calculate the uniform trailing-vortex downwash speed w_i along the wing (enter value and SI unit, e.g., m/s).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.432394487827058,
+        "unit": "m/s",
+        "tolerance": 0.015,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute aspect ratio AR = b² / S first, then evaluate w_i = U_∞ C_L / (π AR).",
+        "solution": "AR = 12.0² / 18.0 = 8.00, so w_i = (45.0 × 0.800) / (π × 8.00) = 4.50 / π = 1.432 m/s (giving induced angle α_i = w_i / U_∞ = 0.0318 rad = 1.82 deg).",
+        "lesson_ids": [
+          "fluid-mechanics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "fluid-mechanics-11:manning-channel-discharge",
       "type": "numeric",
       "prompt": "A trapezoidal concrete-lined canal (bottom width b = 3.00 m, side slopes m = 1.50 H : 1 V, Manning roughness n = 0.014, bed slope S_0 = 0.00090) flows uniformly at normal depth y = 1.40 m. Calculate the SI Manning volumetric discharge Q (enter value and m^3/s unit).",
@@ -3585,6 +3935,40 @@
       }
     },
     {
+      "id": "fluid-mechanics-11:open-channel-choking-bump",
+      "type": "numeric",
+      "prompt": "A horizontal rectangular open channel carries steady subcritical water flow at unit discharge q = 4.20 m²/s and upstream depth y₁ = 2.00 m (g = 9.81 m/s²). Using specific energy E₁ = y₁ + q² / (2 g y₁²) and minimum specific energy E_min = (3/2) (q² / g)^(1/3), calculate the maximum smooth frictionless bed-bump height Δz_b,max = E₁ - E_min before the flow chokes (enter value and SI unit m).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.4007302545220779,
+        "unit": "m",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute E₁ = y₁ + q² / (2 g y₁²), critical depth y_c = (q² / g)^(1/3), E_min = 1.5 y_c, and subtract Δz_b,max = E₁ - E_min.",
+        "solution": "E₁ = 2.00 + 4.20² / (2 × 9.81 × 4.00) = 2.2248 m; y_c = (4.20² / 9.81)^(1/3) = 1.2160 m; E_min = 1.5 × 1.2160 = 1.8240 m; thus Δz_b,max = 2.2248 - 1.8240 = 0.4007 m.",
+        "lesson_ids": [
+          "fluid-mechanics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "fluid-mechanics-12:isentropic-stagnation-pressure",
       "type": "numeric",
       "prompt": "Air (gamma = 1.40) flows steadily at Mach M = 1.80 and static pressure p = 65.0 kPa. Calculate the isentropic stagnation pressure p_0 (enter value and MPa unit).",
@@ -3906,6 +4290,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic fluid mechanics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-12:choked-nozzle-mass-flow",
+      "type": "numeric",
+      "prompt": "Synthetic calorically perfect air (γ = 1.40, R = 287.0 J/(kg·K)) expands isentropically from a stagnation reservoir at p₀ = 450.0 kPa and T₀ = 320.0 K through a choked converging nozzle of sonic throat area A_star = 2.50×10⁻³ m² (M = 1 at throat). Using the derived choked mass-flux relation m_dot_max = (p₀ A_star / sqrt(T₀)) sqrt(γ / R) (2 / (γ + 1))^((γ + 1) / (2(γ - 1))), calculate the choked mass flow rate m_dot_max (enter value and SI unit, e.g., kg/s).",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.541890655739031,
+        "unit": "kg/s",
+        "tolerance": 0.025,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Convert p₀ to Pa (450,000 Pa); for γ = 1.40, the exponent (γ + 1) / (2(γ - 1)) equals 3.0, and (2 / 2.4)³ = 0.57870.",
+        "solution": "p₀ A_star / sqrt(T₀) = 450,000 × 2.50×10⁻³ / sqrt(320.0) = 62.890, sqrt(1.40 / 287.0) = 0.069843, and (2 / 2.4)³ = 0.57870, yielding m_dot_max = 62.890 × 0.069843 × 0.57870 = 2.542 kg/s.",
+        "lesson_ids": [
+          "fluid-mechanics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic fluid mechanics derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

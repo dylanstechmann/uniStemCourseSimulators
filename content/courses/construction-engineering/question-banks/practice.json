@@ -290,6 +290,38 @@
       }
     },
     {
+      "id": "construction-engineering-1:fosm-reliability-index",
+      "type": "numeric",
+      "prompt": "In synthetic girder reliability model SynthFrame-1D, flexural resistance R has mean μ_R = 260.0 kN·m with coefficient of variation V_R = 0.10, while independent combined demand Q has mean μ_Q = 150.0 kN·m with V_Q = 0.20. Compute the First-Order Second-Moment (FOSM) reliability index β = (μ_R - μ_Q) / sqrt(σ_R² + σ_Q²) as a dimensionless number.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.7708599702293313,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate σ_R = μ_R·V_R and σ_Q = μ_Q·V_Q first, then divide the mean margin (μ_R - μ_Q) by sqrt(σ_R² + σ_Q²).",
+        "solution": "σ_R = 260.0 × 0.10 = 26.0 kN·m and σ_Q = 150.0 × 0.20 = 30.0 kN·m. The combined standard deviation is sqrt(26.0² + 30.0²) = sqrt(1576) = 39.70 kN·m, yielding β = (260.0 - 150.0) / 39.70 = 2.771.",
+        "lesson_ids": [
+          "construction-engineering-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "construction-engineering-2:effective-stress",
       "type": "numeric",
       "prompt": "A synthetic soil profile has total unit weight 18.0 kN/m^3 above a static water table at 3.00 m depth and saturated unit weight 20.0 kN/m^3 below it (water unit weight 9.81 kN/m^3). Calculate the vertical effective stress sigma'_v at 5.00 m depth in kPa (enter bare number only).",
@@ -560,6 +592,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-2:rankine-active-overturning",
+      "type": "numeric",
+      "prompt": "A synthetic smooth vertical retaining wall panel of height H = 4.00 m and length L = 5.00 m retains dry cohesionless backfill (φ' = 32.0 deg, c' = 0, γ = 18.0 kN/m³). Derive the Rankine active coefficient K_a = (1 - sin φ') / (1 + sin φ') and integrate triangular active earth pressure to find the total toe overturning moment M_O = (1/6)·K_a·γ·H³·L in kN·m. Enter the value and unit (kN*m).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 294.9681835415697,
+        "unit": "kN*m",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute K_a = (1 - sin 32°)/(1 + sin 32°), active thrust P_a = 0.5·K_a·γ·H²·L, and multiply by lever arm H/3.",
+        "solution": "sin 32° = 0.5299, giving K_a = 0.4701 / 1.5299 = 0.3073. Active thrust is P_a = 0.5 × 0.3073 × 18.0 × 16.0 × 5.00 = 221.2 kN acting at H/3 = 1.333 m, producing overturning moment M_O = 295.0 kN·m.",
+        "lesson_ids": [
+          "construction-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -838,6 +906,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-3:infinite-slope-ru-fs",
+      "type": "numeric",
+      "prompt": "A synthetic cohesive-frictional infinite slope inclined at β = 26.0 deg has effective cohesion c' = 8.0 kPa, friction angle φ' = 34.0 deg, total unit weight γ = 19.5 kN/m³, and planar slip depth z = 3.50 m under Bishop–Morgenstern pore-pressure ratio r_u = u / (γ·z) = 0.25. Using FS = c' / (γ·z·sin β·cos β) + (1 - r_u / cos² β)·(tan φ' / tan β), compute the dimensionless slope factor of safety FS.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.252464381907337,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Remember to divide r_u by cos²(26°) inside the frictional term, and compute driving shear γ·z·sin(26°)·cos(26°) for the cohesive term.",
+        "solution": "Driving shear is 19.5 × 3.50 × sin(26°) × cos(26°) = 26.89 kPa, so the cohesive term is 8.0 / 26.89 = 0.2975. With cos²(26°) = 0.8078, (1 - 0.25 / 0.8078) = 0.6905, and tan(34°)/tan(26°) = 1.3830, giving frictional term 0.9550 and total FS = 1.252.",
+        "lesson_ids": [
+          "construction-engineering-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1128,6 +1228,42 @@
       }
     },
     {
+      "id": "construction-engineering-4:tension-controlled-mn-max",
+      "type": "numeric",
+      "prompt": "A synthetic rectangular reinforced concrete beam has width b = 350 mm, effective depth d = 560 mm, f'_c = 35.0 MPa (β_1 = 0.80), and f_y = 420.0 MPa. Enforcing the tension-controlled strain limit ε_t = 0.005 at ε_cu = 0.003 (giving c / d = 0.375 and a = β_1·c), compute the maximum singly reinforced tension-controlled nominal flexural capacity M_n,0.005 = 0.85·f'_c·b·a·(d - a / 2) in kN·m. Enter the value and unit (kN*m).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 832.6668,
+        "unit": "kN*m",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find c_max = 0.375·d and a_max = β_1·c_max, then evaluate C_c·(d - a_max / 2) and multiply by 10⁻⁶ to convert N·mm to kN·m.",
+        "solution": "c_max = 0.375 × 560 = 210.0 mm and a_max = 0.80 × 210.0 = 168.0 mm. Compressive force C_c = 0.85 × 35.0 × 350 × 168.0 = 1,749,300 N acts with lever arm 560 - 84.0 = 476.0 mm, giving M_n,0.005 = 832.7 kN·m.",
+        "lesson_ids": [
+          "construction-engineering-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "construction-engineering-5:column-pn",
       "type": "numeric",
       "prompt": "A synthetic wide-flange steel column (A_g = 5800 mm^2, r_min = 52.0 mm, E = 200,000 MPa, F_y = 345.0 MPa) has effective length KL = 4680 mm (KL/r = 90.0 <= 113.4). Using the inelastic transition F_cr = (0.658^(F_y/F_e))*F_y, calculate nominal axial capacity P_n in kN. Enter the value and unit.",
@@ -1414,6 +1550,42 @@
       }
     },
     {
+      "id": "construction-engineering-5:eccentric-bolt-shear",
+      "type": "numeric",
+      "prompt": "A synthetic four-bolt bracket group has equal-area bolts at centroid-relative coordinates (x_i, y_i) = (±60.0 mm, ±80.0 mm). A downward vertical load P = 120.0 kN acts at horizontal eccentricity e = 200.0 mm to the right of the centroid (moment M = P·e). Using polar moment J_p = sum(x_i² + y_i²) and elastic vector superposition of direct and torsional shear, compute the resultant shear force R_max on a critical right-side corner bolt in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 81.60882305241266,
+        "unit": "kN",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute J_p = 4·(60² + 80²), add direct vertical shear P/4 to torsional vertical shear M·x/J_p on the right-side bolt, then combine orthogonally with horizontal shear M·|y|/J_p.",
+        "solution": "J_p = 4 × (3600 + 6400) = 40,000 mm² and M = 120.0 × 200.0 = 24,000 kN·mm. Direct vertical shear is 30.0 kN, torsional vertical shear is 24,000 × 60 / 40,000 = 36.0 kN (total V_y = 66.0 kN), and horizontal torsional shear is 24,000 × 80 / 40,000 = 48.0 kN, giving R_max = sqrt(66.0² + 48.0²) = 81.61 kN.",
+        "lesson_ids": [
+          "construction-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "construction-engineering-6:gel-space-ratio",
       "type": "numeric",
       "prompt": "A synthetic cement paste with water-to-cement ratio w/c = 0.44 reaches hydration degree alpha = 0.80. Using Powers' volumetric formula X = 0.68*alpha / (0.32*alpha + w/c), calculate the gel-space ratio X (enter bare dimensionless number).",
@@ -1508,7 +1680,7 @@
     {
       "id": "construction-engineering-6:hydration-durability-table",
       "type": "data_interpretation",
-      "prompt": "Evaluate synthetic concrete mix SynthMix-6 (Abrams A = 95.0 MPa, B = 8.0, w/c = 0.44; restraint K_R = 0.50, E_eff = 18,000 MPa, alpha_T = 1.0 \u00d7 10\u207b\u2075 K\u207b\u00b9, cooling dT = 25.0 K). Enter numeric responses as bare numbers in MPa.",
+      "prompt": "Evaluate synthetic concrete mix SynthMix-6 (Abrams A = 95.0 MPa, B = 8.0, w/c = 0.44; restraint K_R = 0.50, E_eff = 18,000 MPa, alpha_T = 1.0 × 10⁻⁵ K⁻¹, cooling dT = 25.0 K). Enter numeric responses as bare numbers in MPa.",
       "points": 3,
       "objective_ids": [
         "construction-engineering-6-objective-3"
@@ -1686,6 +1858,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-6:fickian-chloride-initiation",
+      "type": "numeric",
+      "prompt": "In synthetic Fickian concrete-cover model SynthMix-6D, chloride concentration obeys C(x, t) = C_s·erfc(x / (2·sqrt(D_eff·t))) with clear cover c_cov = 50.0 mm, effective diffusivity D_eff = 30.0 mm²/yr, and critical depassivation ratio C_crit / C_s = 0.250 (where erfc⁻¹(0.250) = 0.8134). Compute the corrosion-initiation time t_init = c_cov² / (4·D_eff·(erfc⁻¹(C_crit / C_s))²) in years (enter the bare number in yr).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 31.488387878576827,
+        "unit": "",
+        "tolerance": 0.25,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute c_cov = 50.0 mm, D_eff = 30.0 mm²/yr, and η_crit = 0.8134 directly into t_init = c_cov² / (4·D_eff·η_crit²).",
+        "solution": "c_cov² = 2500 mm² and 4 × 30.0 × 0.8134² = 120.0 × 0.6616 = 79.39 mm²/yr, yielding t_init = 2500 / 79.39 = 31.49 yr.",
+        "lesson_ids": [
+          "construction-engineering-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1960,6 +2164,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-7:limit-economic-haul",
+      "type": "numeric",
+      "prompt": "A synthetic linear earthwork corridor has free-haul distance d_free = 150.0 m, overhaul rate c_OH = 0.015 units/(bm³·m), waste disposal cost c_w = 1.65 units/bm³, and imported borrow priced per loose trucked volume at c_b,L = 4.20 units/lm³ for soil with swell factor S_w = 0.25 (1 + S_w = 1.25). Converting borrow cost onto an equivalent bank basis c_b = c_b,L·(1 + S_w), compute the Limit of Economic Haul LEH = d_free + (c_b + c_w) / c_OH in meters. Enter the value and unit (m).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 610.0,
+        "unit": "m",
+        "tolerance": 2.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "First convert loose borrow price to equivalent bank basis c_b = 4.20 × 1.25, then add c_w, divide by c_OH, and add d_free.",
+        "solution": "Equivalent bank borrow cost is c_b = 4.20 × 1.25 = 5.25 units/bm³. Thus LEH = 150.0 + (5.25 + 1.65) / 0.015 = 150.0 + 460.0 = 610.0 m.",
+        "lesson_ids": [
+          "construction-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2242,6 +2480,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-8:detention-orifice-weir-rate",
+      "type": "numeric",
+      "prompt": "A synthetic stormwater detention basin receives inflow I = 0.950 m³/s at water stage h = 1.60 m and drains simultaneously through a bottom orifice (C_d = 0.60, A_o = 0.040 m², centerline at h = 0, g = 9.81 m/s²) and an emergency rectangular weir (C_w = 1.70 m^(1/2)/s, crest length L_w = 1.50 m, crest elevation h_crest = 1.20 m). Using continuity dS/dt = I - (C_d·A_o·sqrt(2·g·h) + C_w·L_w·(h - h_crest)^(3/2)), compute the instantaneous storage accumulation rate dS/dt in m³/s. Enter the value and unit (m^3/s).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.1704268033808709,
+        "unit": "m^3/s",
+        "tolerance": 0.004,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute orifice outflow at full head h = 1.60 m and weir outflow at head above crest h_w = 1.60 - 1.20 = 0.40 m, then subtract their sum from I.",
+        "solution": "O_orif = 0.60 × 0.040 × sqrt(2 × 9.81 × 1.60) = 0.1345 m³/s, and O_weir = 1.70 × 1.50 × (0.40)^(3/2) = 0.6451 m³/s. Total outflow is 0.7796 m³/s, giving dS/dt = 0.950 - 0.7796 = 0.1704 m³/s.",
+        "lesson_ids": [
+          "construction-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2532,6 +2805,38 @@
       }
     },
     {
+      "id": "construction-engineering-9:transient-co2-dilution",
+      "type": "numeric",
+      "prompt": "A well-mixed synthetic meeting room (volume V = 200.0 m³, outdoor CO₂ concentration C_out = 420 ppm, initial C_0 = 420 ppm) operates at air exchange rate ACH = 0.80 h⁻¹ (fresh airflow V_dot = ACH·V) while occupants generate synthetic CO₂ at total rate G = 0.144 m³/h (144 L/h; multiply volume fraction G / V_dot by 10⁶ for ppm). Using C(t) = C_out + (G / V_dot)·(1 - exp(-ACH·t)), calculate the indoor CO₂ concentration at t = 1.50 h in ppm (enter the bare number in ppm).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1048.9252092790182,
+        "unit": "",
+        "tolerance": 4.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate fresh airflow V_dot = 0.80 × 200.0 = 160.0 m³/h, steady excess (G / V_dot) × 10⁶ = 900 ppm, and exponential relaxation factor 1 - exp(-0.80 × 1.50).",
+        "solution": "V_dot = 160.0 m³/h gives steady excess ΔC_ss = (0.144 / 160.0) × 10⁶ = 900.0 ppm. At t = 1.50 h, 1 - exp(-1.20) = 0.6988, so C(1.50) = 420 + 900.0 × 0.6988 = 1048.9 ppm.",
+        "lesson_ids": [
+          "construction-engineering-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "construction-engineering-10:rss-tolerance",
       "type": "numeric",
       "prompt": "A synthetic modular facade run combines three independent +/- 3.0 mm panels, one +/- 4.0 mm seal joint, and one +/- 2.0 mm anchor offset. Calculate the statistical root-sum-square (RSS) stack bound in mm. Enter the value and unit.",
@@ -2814,6 +3119,40 @@
       }
     },
     {
+      "id": "construction-engineering-10:crane-max-pick-radius",
+      "type": "numeric",
+      "prompt": "A synthetic mobile crane provides stabilizing moment M_stab = 4800 kN·m about its outrigger fulcrum, carries boom dead weight W_boom = 90.0 kN at radius r_b = 8.00 m, and lifts a prefabricated module of dynamic weight W_dyn = 140.0 kN. Solving the hyperbolic tipping equilibrium FS_tip = M_stab / (W_dyn·r_boom + W_boom·r_b) >= 1.50, compute the maximum allowable pick radius r_boom,max in meters. Enter the value and unit (m).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 17.714285714285715,
+        "unit": "m",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Find maximum allowable overturning moment M_OT,allow = M_stab / 1.50, subtract boom dead moment W_boom·r_b, and divide by W_dyn.",
+        "solution": "M_OT,allow = 4800 / 1.50 = 3200 kN·m. Subtracting boom moment 90.0 × 8.00 = 720 kN·m leaves 2480 kN·m for the lifted pod, giving r_boom,max = 2480 / 140.0 = 17.71 m.",
+        "lesson_ids": [
+          "construction-engineering-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "construction-engineering-11:cpm-total-float",
       "type": "numeric",
       "prompt": "In a synthetic 6-activity AON schedule (A=4 d -> B=6 d -> D=5 d -> E=3 d -> F=2 d, and parallel A=4 d -> C=4 d -> E=3 d -> F=2 d), calculate the total float TF_C of activity C in days (enter bare number only).",
@@ -3084,6 +3423,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-11:parallel-branch-crash-cost",
+      "type": "numeric",
+      "prompt": "A synthetic CPM network links shared activity A (d = 3 d, slope s_A = 160 units/d, max crash 1 d) into two parallel branches—upper B (d = 8 d, s_B = 70 units/d, max crash 3 d) and lower C (d = 6 d, s_C = 60 units/d, max crash 2 d)—merging into shared activity D (d = 4 d, s_D = 190 units/d, max crash 1 d). Normal duration is 15 days. Using minimum-cut parallel-branch crashing, compute the minimum added direct crash cost (in synthetic cost units, bare number) to compress the project from 15 days down to 11 days.",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 430.0,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Track both branch lengths step by step: crash B alone from 15 to 13 d until C ties, then compare parallel pair (B + C) against shared A and D for 13 to 12 d, and finally update available cuts for 12 to 11 d.",
+        "solution": "Step 1 (15 → 13 d): crash B by 2 d at 70/d = 140 units (both paths tie at 13 d; B has 1 d left). Step 2 (13 → 12 d): cheapest dual-branch cut is B + C at 70 + 60 = 130 units (cheaper than shared A at 160; B is now exhausted). Step 3 (12 → 11 d): shared A at 160 units cuts both branches. Total added cost = 140 + 130 + 160 = 430 units.",
+        "lesson_ids": [
+          "construction-engineering-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3367,6 +3738,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic construction engineering practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "construction-engineering-12:evm-composite-eac",
+      "type": "numeric",
+      "prompt": "At Month 4, synthetic site utility package SynthUtil-12D records BAC = 800,000, PV = 400,000, EV = 320,000, and AC = 360,000 synthetic cost units. Using CPI = EV / AC, SPI = EV / PV, and the composite cost–schedule forecast EAC_cs = AC + (BAC - EV) / (CPI·SPI), calculate EAC_cs in synthetic cost units (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "construction-engineering-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1035000.0,
+        "unit": "",
+        "tolerance": 500.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute CPI = 320,000 / 360,000 and SPI = 320,000 / 400,000, divide remaining work (BAC - EV) by CPI·SPI, and add sunk AC.",
+        "solution": "CPI = 320,000 / 360,000 = 0.8889 (8/9) and SPI = 320,000 / 400,000 = 0.8000, giving CPI·SPI = 0.7111 (32/45). Remaining work 480,000 / (32/45) = 675,000, so EAC_cs = 360,000 + 675,000 = 1,035,000 cost units.",
+        "lesson_ids": [
+          "construction-engineering-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic construction engineering derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

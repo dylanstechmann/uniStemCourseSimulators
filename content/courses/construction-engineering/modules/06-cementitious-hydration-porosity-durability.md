@@ -1,60 +1,90 @@
 # Cementitious Hydration, Water-to-Cement Porosity Scaling, and Thermal–Shrinkage Cover
 
-**Course:** Construction Engineering, Structural Systems & Site Infrastructure (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no ready-mix batch recipe, field curing schedule, or structural certification.
+**Course:** Construction Engineering, Structural Systems & Site Infrastructure (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no ready-mix batch recipe, field curing schedule, or structural certification.
 
-## 1. Hydration Stoichiometry and Powers Gel–Space Ratio
+## 1. Hydration Stoichiometry, Gel–Space Ratio, and Strength Scaling
 
-Portland cement hardens through exothermic hydration reactions between calcium silicates and water, producing calcium silicate hydrate ($\text{C-S-H}$) gel and calcium hydroxide. Complete chemical hydration of ordinary cement requires a water-to-cement mass ratio $(w/c)$ of roughly $0.23\text{–}0.25$, plus roughly $0.19$ by mass of gel-pore water physically bound inside $\text{C-S-H}$ nanopores, totaling a minimum stoichiometric plus gel-water ratio near $w/c \approx 0.42$ for full hydration without external water ingress.
-
-In T. C. Powers' classic volumetric model, each unit mass of cement hydrated to degree $\alpha \in [0, 1]$ generates solid hydration product volume $2.06\, v_c \alpha$ (where specific volume of unhydrated cement is $v_c \approx 0.32\text{ cm}^3/\text{g}$ and water is $1.00\text{ cm}^3/\text{g}$). Neglecting entrapped air, the **gel-space ratio** $X$—the ratio of solid hydration gel volume to the sum of gel volume plus capillary pore space—is:
+Portland cement hardens via exothermic silicate hydration into calcium silicate hydrate ($\text{C-S-H}$) gel and calcium hydroxide. Full hydration needs roughly $0.23\text{–}0.25$ water-to-cement mass ratio ($w/c$) chemically plus $\approx 0.19$ bound inside gel nanopores (total $w/c \approx 0.42$ without external curing water). In T. C. Powers' volumetric model at hydration degree $\alpha \in [0, 1]$, the **gel–space ratio** $X$ relates gel volume to total available hydrated space:
 
 $$X = \frac{0.68\,\alpha}{0.32\,\alpha + (w/c)}.$$
 
-At $\alpha = 1.0$, setting $w/c = 0.40$ gives $X = 0.68 / 0.72 = 0.944$, whereas raising $w/c$ to $0.70$ drops $X$ to $0.68 / 1.02 = 0.667$, leaving large interconnected capillary pores that weaken strength and accelerate fluid permeation.
+Because capillary porosity $p_{\text{cap}}$ rises monotonically with $w/c$, compressive strength $f'_c$ drops steeply via Ryshkewitch porosity scaling, Abrams' law, or Powers' cubic gel–space scaling:
 
-## 2. Abrams Water-to-Cement Law and Exponential Porosity Scaling
+$$f'_c = f_0 \exp(-b\,p_{\text{cap}}), \qquad f'_c = \frac{A}{B^{w/c}}, \qquad f'_c = K_p X^3.$$
 
-Because capillary porosity $p_{\text{cap}}$ rises monotonically with $w/c$ (at fixed degree of hydration $\alpha$), compressive strength $f'_c$ drops exponentially with porosity—a construction-materials manifestation of Ryshkewitch porosity scaling:
+Raising $w/c$ from $0.45$ to $0.60$ cuts 28-day strength by $30\%\text{–}40\%$ while boosting permeability by roughly an order of magnitude.
 
-$$f'_c = f_0 \exp(-b\, p_{\text{cap}}), \qquad f'_c = \frac{A}{B^{w/c}}, \qquad \text{or} \qquad f'_c = K_p X^3.$$
+## 2. Exothermic Temperature Rise, Restrained Stress, and Cover Diffusion
 
-Duff Abrams' empirical law $f'_c = A / B^{w/c}$ (for synthetic positive constants $A, B > 1$) captures the steep penalty of adding excess mixing water for workability: increasing $w/c$ from $0.45$ to $0.60$ at fixed cement hydration can reduce 28-day strength by $30\%\text{–}40\%$ while simultaneously raising permeability by an order of magnitude.
+Hydration enthalpy $H_{\text{hyd}}$ ($\approx 350\text{–}450\text{ kJ/kg}$) drives an **adiabatic temperature rise** in thick pours, and restrained cooling ($\Delta T$) plus drying shrinkage ($\varepsilon_{\text{sh}}$) induce early-age tensile stress:
 
-## 3. Exothermic Hydration Rise, Thermal Strain, and Drying Shrinkage
+$$\Delta T_{\text{ad}} = \frac{m_c H_{\text{hyd}} \alpha}{\rho_{\text{conc}} c_p}, \qquad \sigma_{\text{res}} = K_R E_{\text{eff}}(\alpha_T \Delta T + \varepsilon_{\text{sh}}),$$
 
-Because cement hydration releases exothermic heat $H_{\text{hyd}}$ ($\approx 350\text{–}450\text{ kJ/kg}$ of reacted cement), thick structural pours undergo an **adiabatic temperature rise** bounded by:
+where $m_c$ is cement mass ($\text{kg/m}^3$), $\rho_{\text{conc}} \approx 2400\text{ kg/m}^3$, $c_p \approx 0.90\text{ kJ/(kg}\cdot\text{K)}$, $K_R \in [0, 1]$ is restraint, and $E_{\text{eff}}$ is creep-reduced modulus. Meanwhile, alkaline pore fluid ($\text{pH} \approx 12.5\text{–}13.5$) passivates rebar until carbonation or chloride ingress reaches clear cover $c_{\text{cov}}$ along Fickian square-root scaling $x_d(t) = K_d \sqrt{t} \implies t_{\text{crit}} = (c_{\text{cov}} / K_d)^2$.
 
-$$\Delta T_{\text{ad}} = \frac{m_c\, H_{\text{hyd}}\, \alpha}{\rho_{\text{conc}}\, c_p},$$
+## 3. First-Principles Derivation: Powers Volumetric Balance, Fickian Chloride Error-Function Solution, and Thermal-Cracking Threshold
 
-where $m_c$ is cement content ($\text{kg/m}^3$), $\rho_{\text{conc}}$ is concrete density ($\approx 2400\text{ kg/m}^3$), and $c_p$ is specific heat capacity ($\approx 0.90\text{ kJ/(kg}\cdot\text{K)}$). As the core cools back toward ambient temperature or dries, restrained thermal contraction ($\varepsilon_{\text{th}} = \alpha_T \Delta T$) and drying shrinkage ($\varepsilon_{\text{sh}}$) induce tensile stress if external foundations or embedded rebar restrain free shortening:
+### 3.1 Mass–Volume Conservation Derivation of Gel–Space Ratio and Abrams Scaling
 
-$$\sigma_{\text{res}} = K_R\, E_{\text{eff}}\, (\alpha_T \Delta T + \varepsilon_{\text{sh}}),$$
+Mix $1.00\text{ g}$ of anhydrous cement (specific volume $v_c = 1/\rho_c \approx 0.32\text{ cm}^3/\text{g}$) with $w/c\text{ g}$ of water ($v_w = 1.00\text{ cm}^3/\text{g}$), giving initial paste volume $V_0 = 0.32 + w/c$ ($\text{cm}^3$). When fraction $\alpha$ hydrates:
+- Unhydrated cement occupies $V_{\text{unhyd}} = 0.32(1 - \alpha)$.
+- Chemically bound water ($0.23\alpha\text{ g}$) contracts by $\approx 25\%$ into $0.17\alpha\text{ cm}^3$ (chemical shrinkage $0.06\alpha$), while gel pores hold $0.19\alpha\text{ cm}^3$. Summing reacted cement ($0.32\alpha$), bound water ($0.17\alpha$), and gel pores ($0.19\alpha$) yields hydration gel volume $V_{\text{gel}} = 0.68\alpha$.
+- Remaining **capillary pore volume** equals initial volume minus unhydrated cement and gel:
+  $$V_{\text{cap}} = \left(0.32 + \frac{w}{c}\right) - 0.32(1 - \alpha) - 0.68\alpha = \frac{w}{c} - 0.36\alpha.$$
+  Capillary space vanishes ($V_{\text{cap}} \to 0$) near $w/c \approx 0.36\alpha$ ($0.42$ under sealed self-desiccation).
+- Dividing $V_{\text{gel}}$ by hydrated space $V_{\text{gel}} + V_{\text{cap}} = 0.32\alpha + w/c$ proves Powers' gel–space ratio and capillary porosity:
+  $$X = \frac{0.68\alpha}{0.32\alpha + w/c}, \qquad p_{\text{cap}} = \frac{w/c - 0.36\alpha}{0.32 + w/c}.$$
 
-where $K_R \in [0, 1]$ is the degree of restraint and $E_{\text{eff}}$ is the creep-reduced effective modulus. When $\sigma_{\text{res}}$ exceeds early-age concrete tensile strength $f_{ct}$ ($\approx 0.3\text{–}0.5\sqrt{f'_c}\text{ MPa}$), early-age shrinkage cracking opens pathways to embedded reinforcement.
+Taking logarithms of Powers' cubic law $f'_c = K_p X^3$ and expanding $\ln(0.32\alpha + w/c)$ linearly around a reference mix $w_0$ directly yields Abrams' exponential decay $f'_c \approx A B^{-w/c}$ with local base $\ln B \approx \frac{3}{0.32\alpha + w_0}$, explaining why small additions of mixing water erode strength exponentially.
 
-## 4. Diffusive Ingress Scaling and Concrete Cover Mechanics
+### 3.2 Boltzmann Similarity Solution for Fickian Chloride Ingress
 
-Reinforced concrete relies on high alkaline pore solution ($\text{pH} \approx 12.5\text{–}13.5$) to passivate embedded steel against corrosion. Environmental carbonation ($\text{CO}_2$ neutralization) or chloride penetration follows Fickian diffusion scaling, where the critical threshold penetration front advances approximately with the square root of exposure time $t$:
+In saturated cover concrete facing constant surface chloride $C(0, t) = C_s$ with $C(x, 0) = 0$ ($x > 0$), 1D diffusion obeys $\frac{\partial C}{\partial t} = D_{\text{eff}} \frac{\partial^2 C}{\partial x^2}$. Defining Boltzmann similarity variable $\eta = \frac{x}{2\sqrt{D_{\text{eff}} t}}$, the chain rule ($\partial\eta/\partial t = -\eta/(2t)$, $\partial\eta/\partial x = 1/(2\sqrt{D_{\text{eff}} t})$) transforms the PDE into:
 
-$$x_d(t) = K_d \sqrt{t} \implies t_{\text{crit}} = \left(\frac{c_{\text{cov}}}{K_d}\right)^2,$$
+$$C''(\eta) + 2\eta\, C'(\eta) = 0 \implies C'(\eta) = C_1 e^{-\eta^2}.$$
 
-where $c_{\text{cov}}$ is clear concrete cover over the outermost bar and $K_d \propto \sqrt{D_{\text{eff}}}$ scales with capillary pore connectivity. Because $t_{\text{crit}} \propto c_{\text{cov}}^2$, increasing clear cover from $25\text{ mm}$ to $50\text{ mm}$ quadruples idealized diffusion-initiation time—provided cover concrete does not crack from restrained shrinkage or plastic settlement!
+Integrating from $0$ to $\eta$ and applying $C(0) = C_s$ and $C(\infty) = 0$ (using $\int_0^\infty e^{-s^2}\,ds = \sqrt{\pi}/2$) yields the complementary error-function profile:
 
-## 5. Worked Example: Gel–Space Ratio, Adiabatic Rise, and Cover Scaling
+$$C(x, t) = C_s\,\text{erfc}\!\left(\frac{x}{2\sqrt{D_{\text{eff}} t}}\right), \qquad \text{erfc}(\eta) = \frac{2}{\sqrt{\pi}}\int_\eta^\infty e^{-s^2}\,ds.$$
 
-Evaluate a synthetic structural concrete mixture (`SynthMix-6`) with $w/c = 0.44$, cement mass $m_c = 380\text{ kg/m}^3$, hydration enthalpy $H_{\text{hyd}} = 400\text{ kJ/kg}$, $\rho_{\text{conc}} = 2400\text{ kg/m}^3$, $c_p = 0.90\text{ kJ/(kg}\cdot\text{K)}$, Abrams constants $A = 95.0\text{ MPa}$ and $B = 8.0$, and hydration degree $\alpha = 0.80$.
+Setting $x = c_{\text{cov}}$ and $C = C_{\text{crit}}$ solves exactly for depassivation initiation time:
 
-1. **Powers gel–space ratio:**
-   $$X = \frac{0.68(0.80)}{0.32(0.80) + 0.44} = \frac{0.544}{0.256 + 0.44} = \frac{0.544}{0.696} = 0.7816.$$
-2. **Abrams strength estimate:**
-   $$f'_c = \frac{95.0}{8.0^{0.44}} = \frac{95.0}{2.4967} = 38.05\text{ MPa}.$$
-   If extra water raises $w/c$ to $0.60$, strength drops to $95.0 / 8.0^{0.60} = 95.0 / 3.4822 = 27.28\text{ MPa}$ (a $28.3\%$ loss).
-3. **Adiabatic temperature rise at $\alpha = 0.80$:**
-   $$\Delta T_{\text{ad}} = \frac{380 \times 400 \times 0.80}{2400 \times 0.90} = \frac{121{,}600}{2160} = 56.30\text{ K}.$$
-4. **Restrained thermal tensile stress:** With $\alpha_T = 1.0 \times 10^{-5}\text{ K}^{-1}$, $E_{\text{eff}} = 18{,}000\text{ MPa}$, restraint $K_R = 0.50$, and core-to-ambient cooling $\Delta T = 25.0\text{ K}$:
-   $$\sigma_{\text{res}} = 0.50 \times 18{,}000 \times 1.0 \times 10^{-5} \times 25.0 = 2.25\text{ MPa}.$$
-5. **Cover durability scaling:** For synthetic diffusivity coefficient $K_d = 6.0\text{ mm/yr}^{1/2}$, increasing clear cover from $30.0\text{ mm}$ to $45.0\text{ mm}$ expands initiation time from $(30/6)^2 = 25.0\text{ yr}$ to $(45/6)^2 = 56.25\text{ yr}$ ($2.25\times$ longer).
+$$\eta_{\text{crit}} = \text{erfc}^{-1}\!\left(\frac{C_{\text{crit}}}{C_s}\right) \implies t_{\text{init}} = \frac{c_{\text{cov}}^2}{4 D_{\text{eff}}\,\eta_{\text{crit}}^2},$$
 
-## 6. Model Assumptions and Non-Operational Boundaries
+proving $x_d(t) = K_d \sqrt{t}$ with $K_d = 2\eta_{\text{crit}}\sqrt{D_{\text{eff}}}$ and explaining the $c_{\text{cov}}^2 / D_{\text{eff}}$ durability scaling.
 
-Abrams' law assumes full compaction (no honeycombing air voids) and constant aggregate–paste bond; supplementary cementitious materials (slag, fly ash, silica fume) alter both $H_{\text{hyd}}$ and pore tortuosity $K_d$. Fickian $x_d \propto \sqrt{t}$ fails immediately where cracks bypass cover concrete. All parameters are synthetic teaching quantities; no batch-plant mix design, admixture dosing, or curing-temperature recipe is supplied.
+### 3.3 Coupled Early-Age Thermal Balance, Restraint Compatibility, and Cracking Threshold
+
+During early hydration inside a structural pour of characteristic half-thickness $L_c$ and thermal diffusivity $\kappa_{\text{th}} = k_{\text{conc}} / (\rho_{\text{conc}} c_p)$, core temperature evolves according to the heat equation with volumetric exothermic source $\dot{q}_{\text{hyd}} = m_c H_{\text{hyd}} (d\alpha / dt)$:
+
+$$\rho_{\text{conc}} c_p \frac{\partial T}{\partial t} = k_{\text{conc}} \nabla^2 T + m_c H_{\text{hyd}} \frac{d\alpha}{dt}.$$
+
+Comparing characteristic hydration timescale $\tau_{\text{hyd}}$ against conductive cooling time $\tau_{\text{cool}} = L_c^2 / \kappa_{\text{th}}$ defines the dimensionless Fourier number $\text{Fo} = \kappa_{\text{th}} \tau_{\text{hyd}} / L_c^2$. Thin slabs ($\text{Fo} \gg 1$) shed heat rapidly to ambient air, whereas thick mat foundations and piers ($\text{Fo} \ll 1$) trap heat nearly adiabatically ($\Delta T_{\text{core}} \to \Delta T_{\text{ad}} = m_c H_{\text{hyd}} \alpha / (\rho_{\text{conc}} c_p)$). Subsequently, as core cooling $\Delta T_{\text{drop}} > 0$ and drying shrinkage attempt free contraction $\varepsilon_{\text{free}} = -(\alpha_T \Delta T_{\text{drop}} + \varepsilon_{\text{sh}})$, foundation or reinforcement restraint $K_R$ restricts net shortening to $(1 - K_R)\varepsilon_{\text{free}}$, inducing elastic tensile strain $\varepsilon_{\text{el}} = \varepsilon_{\text{tot}} - \varepsilon_{\text{free}} = -K_R \varepsilon_{\text{free}}$. Incorporating early-age viscoelastic creep through effective modulus $E_{\text{eff}} = E_c / (1 + \varphi_{\text{cr}})$, cracking initiates once $\sigma_{\text{res}}$ exceeds early tensile strength $f_{ct}$:
+
+$$\sigma_{\text{res}} = K_R E_{\text{eff}}(\alpha_T \Delta T_{\text{drop}} + \varepsilon_{\text{sh}}), \qquad \Delta T_{\text{crit}} = \frac{f_{ct}}{K_R E_{\text{eff}} \alpha_T} - \frac{\varepsilon_{\text{sh}}}{\alpha_T}.$$
+
+## 4. Worked Example: Gel–Space Ratio, Adiabatic Rise, and Cover Initiation
+
+Evaluate synthetic mix `SynthMix-6` ($w/c = 0.44$, $m_c = 380\text{ kg/m}^3$, $H_{\text{hyd}} = 400\text{ kJ/kg}$, $\rho_{\text{conc}} = 2400\text{ kg/m}^3$, $c_p = 0.90\text{ kJ/(kg}\cdot\text{K)}$, $A = 95.0\text{ MPa}$, $B = 8.0$, $\alpha = 0.80$).
+
+1. **Powers ratio and strength:** $X = \frac{0.68(0.80)}{0.32(0.80) + 0.44} = 0.7816$, $p_{\text{cap}} = 0.200$, and $f'_c = 95.0 / 8.0^{0.44} = 38.05\text{ MPa}$ (raising $w/c$ to $0.60$ drops $f'_c$ by $28.3\%$ to $27.28\text{ MPa}$).
+2. **Thermal rise, restrained stress, and cracking drop:** $\Delta T_{\text{ad}} = \frac{380(400)(0.80)}{2400(0.90)} = 56.30\text{ K}$. With $\alpha_T = 1.0 \times 10^{-5}\text{ K}^{-1}$, $E_{\text{eff}} = 18{,}000\text{ MPa}$, $K_R = 0.50$, and cooling $\Delta T = 25.0\text{ K}$, $\sigma_{\text{res}} = 2.25\text{ MPa}$. If early tensile strength is $f_{ct} = 2.70\text{ MPa}$ and drying shrinkage is $\varepsilon_{\text{sh}} = 0$, the critical cracking cooling drop is $\Delta T_{\text{crit}} = 2.70 / (0.50 \times 18{,}000 \times 1.0 \times 10^{-5}) = 30.0\text{ K}$, leaving only a $5.0\text{ K}$ thermal safety margin.
+3. **Cover initiation scaling:** With $K_d = 6.0\text{ mm/yr}^{1/2}$, raising $c_{\text{cov}}$ from $30.0\text{ mm}$ to $45.0\text{ mm}$ extends $t_{\text{crit}}$ from $25.0\text{ yr}$ to $56.25\text{ yr}$. Using exact Fickian $\text{erfc}$ diffusion with $D_{\text{eff}} = 30.0\text{ mm}^2/\text{yr}$, $c_{\text{cov}} = 50.0\text{ mm}$, and $C_{\text{crit}}/C_s = 0.250$ ($\eta_{\text{crit}} = 0.8134$), $t_{\text{init}} = 50.0^2 / [4(30.0)(0.8134^2)] = 31.49\text{ yr}$.
+
+## 5. Quantitative Scaling & Regime Comparison Table
+
+| Cementitious Regime | Controlling Parameter | Scaling Relationship | Dominant Strength / Durability Impact |
+| --- | --- | --- | --- |
+| Dense low-$w/c$ paste | $w/c \le 0.40$, high $\alpha$ | $V_{\text{cap}} \to 0$, $X \to 0.94$ | Discontinuous pores; high strength, autogenous shrinkage risk |
+| High-$w/c$ porous paste | $w/c \ge 0.55$ | $f'_c = A B^{-w/c}$, $D_{\text{eff}}$ jumps | Connected capillary pores erode strength and speed ingress |
+| Mass-pour thermal core | Large $m_c H_{\text{hyd}}$, high $K_R$ | $\Delta T_{\text{ad}} \propto m_c \alpha$, $\sigma_{\text{res}} \propto K_R E_{\text{eff}} \alpha_T \Delta T$ | Early-age cracking when $\Delta T_{\text{drop}} > \Delta T_{\text{crit}}$ |
+| Uncracked Fickian cover | Intact concrete, $c_{\text{cov}}$ | $t_{\text{init}} = c_{\text{cov}}^2 / (4 D_{\text{eff}} \eta_{\text{crit}}^2)$ | Quadratic cover payoff ($2\times$ cover yields $4\times$ initiation life) |
+| Cracked cover bypass | Crack width $w_{\text{cr}} > 0.3\text{ mm}$ | Advective short-circuit along crack | Bypasses $c_{\text{cov}}^2$ diffusion barrier directly at rebar |
+
+## 6. Model Breakdown & Field Confounders
+
+Powers' volumetric model, Abrams' law, and constant-$D_{\text{eff}}$ diffusion break down under four field confounders:
+1. **Interfacial transition zone (ITZ) and entrapped air:** Porous halos around coarse aggregates lower composite strength, while poor consolidation voids drop strength $\sim 5\%$ per $1\%$ entrapped air outside Abrams' law.
+2. **Aging diffusivity and chloride binding:** Supplementary cementitious materials (slag, fly ash, silica fume) refine pores over time ($D_{\text{eff}}(t) \propto t^{-m}$), while $\text{C}_3\text{A}$ phases bind chlorides chemically into Friedel's salt.
+3. **Capillary sorption and shrinkage cracks:** Cyclic wetting–drying draws saline water in by capillary convection far faster than diffusion, and early-age restraint cracks short-circuit cover protection locally.
+4. **Non-operational boundaries:** All mix, enthalpy, and diffusivity values (`SynthMix-6`) are synthetic teaching quantities; no ready-mix batch recipe, admixture dosing, or curing schedule is supplied.

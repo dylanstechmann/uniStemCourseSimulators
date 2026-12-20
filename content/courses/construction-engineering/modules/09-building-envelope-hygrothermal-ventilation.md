@@ -1,56 +1,87 @@
 # Building-Envelope Heat, Moisture, and Ventilation Balances: Thermal Bridges, Dew Point, and ACH
 
-**Course:** Construction Engineering, Structural Systems & Site Infrastructure (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no energy-code certification, HVAC commissioning procedure, or indoor-air regulatory claim.
+**Course:** Construction Engineering, Structural Systems & Site Infrastructure (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no energy-code certification, HVAC commissioning procedure, or indoor-air regulatory claim.
 
-## 1. Series Thermal Resistance and Parallel-Path Thermal Bridging
+## 1. Series Resistance, Parallel-Path Bridging, and Dew-Point Interfaces
 
-A modular wall or roof assembly separates conditioned interior air at temperature $T_i$ from exterior air at $T_o$. Under one-dimensional steady conduction through $m$ plane layers of thickness $L_k$ and thermal conductivity $k_k$ ($\text{W/(m}\cdot\text{K)}$), series **thermal resistance** $R$ ($\text{m}^2\cdot\text{K/W}$) sums analogously to electrical resistors:
+A framed building wall separates conditioned indoor air ($T_i$) from exterior air ($T_o$). Under steady 1D conduction through layers of thickness $L_k$ and conductivity $k_k$, series resistance sums with interior/exterior surface films ($R_{si}, R_{so}$), while framing studs spanning area fraction $f_{\text{bridge}}$ create parallel conductance paths:
 
-$$R_{\text{path}} = R_{\text{si}} + \sum_{k=1}^{m} \frac{L_k}{k_k} + R_{\text{so}}, \qquad U_{\text{path}} = \frac{1}{R_{\text{path}}},$$
+$$R_{\text{path}} = R_{si} + \sum_{k=1}^{m} \frac{L_k}{k_k} + R_{so}, \qquad U_{\text{eff}} = (1 - f_{\text{bridge}}) U_{\text{cav}} + f_{\text{bridge}} U_{\text{stud}}, \qquad R_{\text{eff}} = \frac{1}{U_{\text{eff}}}.$$
 
-where $R_{\text{si}}$ and $R_{\text{so}}$ are interior and exterior surface film resistances. However, framed assemblies are not one-dimensional: structural steel or timber studs penetrate insulation bays over area fraction $f_{\text{bridge}}$, creating parallel high-conductance paths. In the parallel-path approximation, effective area-weighted transmittance $U_{\text{eff}}$ sums conductances in parallel:
+Because steel conductivity ($\approx 50\text{ W/(m}\cdot\text{K)}$) exceeds mineral wool ($\approx 0.038\text{ W/(m}\cdot\text{K)}$) by $> 1300\times$, even $f_{\text{bridge}} = 0.10$ of uninsulated metal framing can double $U_{\text{eff}}$ unless continuous exterior insulation breaks the bridge. Along any 1D path, interface temperature $T_m$ at cumulative resistance $R_{i \to m}$ drops linearly:
 
-$$U_{\text{eff}} = (1 - f_{\text{bridge}})\,U_{\text{cav}} + f_{\text{bridge}}\,U_{\text{stud}}, \qquad R_{\text{eff}} = \frac{1}{U_{\text{eff}}}.$$
+$$T_m = T_i - \frac{R_{i \to m}}{R_{\text{path}}}(T_i - T_o), \qquad e_s(T) = 0.6108 \exp\!\left(\frac{17.27\,T}{T + 237.3}\right) \quad [\text{kPa}], \qquad e_v = \text{RH}\cdot e_s(T_i).$$
 
-Because steel conductivity ($k_{\text{steel}} \approx 50\text{ W/(m}\cdot\text{K)}$) exceeds mineral wool insulation ($k_{\text{ins}} \approx 0.038\text{ W/(m}\cdot\text{K)}$) by over $1300\times$, even an uninsulated $f_{\text{bridge}} = 0.10$ steel-stud fraction can double $U_{\text{eff}}$ and cut effective wall $R_{\text{eff}}$ in half unless continuous exterior rigid insulation breaks the thermal bridge!
+If humid indoor air reaches an internal plane where $T_m < T_{\text{dp}}$ ($e_v > e_s(T_m)$), interstitial condensation occurs unless a warm-side vapor control layer blocks diffusion or exterior insulation warms the sheathing above $T_{\text{dp}}$.
 
-## 2. Interface Temperature Profiles and Dew-Point Condensation Planes
+## 2. Coupled Conductive and Ventilation (ACH) Sensible Heat Balance
 
-Just as voltage drops across series resistors, steady temperature drops linearly with cumulative thermal resistance from indoor air $T_i$ to any internal plane $m$ at cumulative resistance $R_{i\to m}$:
+Steady sensible thermal demand couples envelope conduction across exterior surfaces $A_j$ with outdoor air exchange rate $\text{ACH}$ ($\text{h}^{-1}$) across interior volume $V_{\text{room}}$:
 
-$$T_m = T_i - \frac{R_{i\to m}}{R_{\text{path}}}\left(T_i - T_o\right).$$
+$$Q_{\text{cond}} = \left(\sum_j U_{\text{eff},j} A_j\right)(T_i - T_o), \qquad Q_{\text{vent}} = \rho_a c_{p,a}\left(\frac{\text{ACH}\cdot V_{\text{room}}}{3600}\right)(T_i - T_o),$$
 
-To check whether warm humid indoor air diffusing into a cold wall cavity risks interstitial condensation, compare $T_m$ against the indoor air's dew-point temperature $T_{\text{dp}}$. Using the Magnus–Tetens saturation vapor pressure relation $e_s(T)$ ($\text{kPa}$) for temperature $T$ in $^\circ\text{C}$:
+where $\rho_a c_{p,a} \approx 1.20 \times 1005 = 1206\text{ J/(m}^3\cdot\text{K)}$. In tight, super-insulated enclosures, ventilation and uncontrolled infiltration often exceed wall conduction.
 
-$$e_s(T) = 0.6108 \exp\!\left(\frac{17.27\,T}{T + 237.3}\right) \quad [\text{kPa}], \qquad e_v = \text{RH} \cdot e_s(T_i).$$
+## 3. First-Principles Derivation: Series–Parallel Thermal Bounds, Glaser Vapor-Diffusion Profile, and Transient Ventilation Dilution Balance
 
-If the vapor pressure $e_v$ of air reaching plane $m$ exceeds $e_s(T_m)$ (equivalently, $T_m < T_{\text{dp}}$), moisture condenses inside the assembly unless a warm-side vapor retarder limits vapor diffusion or exterior continuous insulation warms the structural sheathing plane above $T_{\text{dp}}$.
+### 3.1 Fourier Conduction Bounds for Thermal Bridging ($U_{\parallel}$ vs. $U_{\perp}$)
 
-## 3. Envelope Heat Balance Coupled with Infiltration / Ventilation (ACH)
+In steady 1D conduction without internal heat generation, Fourier's law $q'' = -k \frac{dT}{dx} = \text{const}$ integrates across each layer $k$ to $\Delta T_k = q'' (L_k / k_k) = q'' R_k$. Summing temperature drops across all layers and boundary convective films proves series resistance addition $R_{\text{path}} = R_{si} + \sum R_k + R_{so}$ and linear temperature division $T_m = T_i - (R_{i \to m}/R_{\text{path}})(T_i - T_o)$.
 
-Total steady-state sensible heating or cooling load across an enclosure of envelope area $A_j$ and interior volume $V_{\text{room}}$ couples conductive transmission ($UA\,\Delta T$) with air exchange rate $\text{ACH}$ (air changes per hour, $\text{h}^{-1}$):
+In a real 2D framed assembly with stud fraction $f$, lateral heat transfer occurs between high-$k$ studs and adjacent sheathing. Two exact variational bounds bracket true effective transmittance $U_{\text{2D}}$:
+1. **Parallel-path (adiabatic-plane) bound $U_{\parallel}$:** assumes zero lateral heat flow between cavity and stud columns, summing conductances in parallel:
+   $$U_{\parallel} = (1 - f) U_{\text{cav}} + f U_{\text{stud}}.$$
+2. **Isothermal-plane bound $U_{\perp}$:** assumes infinite lateral conductance across every layer interface, combining cavity and stud resistances in parallel *within* the framed layer $f$ before summing series sheathing and film layers:
+   $$R_{\perp} = R_{si} + R_{\text{gyp}} + \left(\frac{1 - f}{R_{\text{ins}}} + \frac{f}{R_{\text{stud,layer}}}\right)^{-1} + R_{\text{sheath}} + R_{so}, \qquad U_{\perp} = \frac{1}{R_{\perp}}.$$
 
-$$Q_{\text{cond}} = \left(\sum_j U_{\text{eff},j} A_j\right) (T_i - T_o), \qquad Q_{\text{vent}} = \rho_a c_{p,a} \left(\frac{\text{ACH} \cdot V_{\text{room}}}{3600}\right)(T_i - T_o),$$
+By Jensen's inequality for the convex reciprocal $1/R$, $U_{\parallel} \le U_{\text{2D}} \le U_{\perp}$ holds for every multi-layer assembly: low-conductivity wood studs lie close to $U_{\parallel}$, whereas high-conductivity steel C-studs pull $U_{\text{2D}}$ sharply upward toward $U_{\perp}$! Adding exterior continuous insulation $R_{\text{ext}}$ in series outside the stud plane reduces both bounds simultaneously.
 
-where dry air density $\rho_a \approx 1.20\text{ kg/m}^3$ and specific heat $c_{p,a} \approx 1005\text{ J/(kg}\cdot\text{K)}$ give volumetric heat capacity $\rho_a c_{p,a} \approx 1206\text{ J/(m}^3\cdot\text{K)}$. In tight, well-insulated envelopes, uncontrolled infiltration can dominate total thermal demand.
+### 3.2 Glaser Steady Vapor-Diffusion Condensation Profile
 
-## 4. Worked Example: Stud Thermal Bridging, Condensation Plane, and ACH Load
+Water vapor diffuses across porous building layers obeying Fick's law in partial-pressure form, $g_v = -\delta_p \frac{dp_v}{dx}$, where $\delta_p = \delta_a / \mu$ is layer vapor permeability ($\text{kg/(m}\cdot\text{s}\cdot\text{Pa)}$), $\delta_a \approx 2.0 \times 10^{-10}\text{ kg/(m}\cdot\text{s}\cdot\text{Pa)}$ is still-air permeability, and $\mu$ is the dimensionless vapor-diffusion resistance factor. Defining layer vapor resistance $Z_k = L_k / \delta_{p,k}$ (or equivalent air thickness $s_{d,k} = \mu_k L_k$), steady dry-wall vapor flux $g_v = (p_{v,i} - p_{v,o}) / Z_{\text{tot}}$ creates a piecewise linear vapor-pressure profile at plane $m$:
 
-Evaluate a synthetic modular wall (`SynthEnv-9`, $A_{\text{wall}} = 120.0\text{ m}^2$) separating $T_i = 21.0\,^\circ\text{C}$ ($\text{RH}_i = 50\%$) from winter $T_o = -9.0\,^\circ\text{C}$ ($\Delta T = 30.0\text{ K}$). Film resistances are $R_{\text{si}} = 0.12\text{ m}^2\cdot\text{K/W}$ and $R_{\text{so}} = 0.04\text{ m}^2\cdot\text{K/W}$. The wall comprises $12\text{ mm}$ gypsum ($k = 0.16$), $140\text{ mm}$ cavity mineral wool ($k = 0.035$) bridged over $f_{\text{bridge}} = 0.15$ by timber/composite studs ($k_{\text{stud}} = 0.14$), and $20\text{ mm}$ exterior sheathing ($k = 0.10$).
+$$p_{v,m} = p_{v,i} - \frac{Z_{i \to m}}{Z_{\text{tot}}}(p_{v,i} - p_{v,o}).$$
 
-1. **Cavity path vs. stud path resistance:**
-   - $R_{\text{gyp}} = 0.012 / 0.16 = 0.075$, $R_{\text{ins}} = 0.140 / 0.035 = 4.000$, $R_{\text{sheath}} = 0.020 / 0.10 = 0.200$.
-   - $R_{\text{cav}} = 0.12 + 0.075 + 4.000 + 0.200 + 0.04 = 4.435\text{ m}^2\cdot\text{K/W} \implies U_{\text{cav}} = 0.2255\text{ W/(m}^2\cdot\text{K)}$.
-   - Through the stud ($R_{\text{stud,layer}} = 0.140 / 0.14 = 1.000$): $R_{\text{stud}} = 0.12 + 0.075 + 1.000 + 0.200 + 0.04 = 1.435\text{ m}^2\cdot\text{K/W} \implies U_{\text{stud}} = 0.6969\text{ W/(m}^2\cdot\text{K)}$.
-2. **Parallel-path effective transmittance:**
-   $$U_{\text{eff}} = 0.85(0.2255) + 0.15(0.6969) = 0.1917 + 0.1045 = 0.2962\text{ W/(m}^2\cdot\text{K)},$$
-   raising heat loss by $31.4\%$ above the unbridged cavity value ($Q_{\text{wall}} = 0.2962 \times 120.0 \times 30.0 = 1066\text{ W}$).
-3. **Condensation-plane check at the inner face of exterior sheathing (cavity path):**
-   - Cumulative resistance from indoor air to the sheathing inner face is $R_{i\to s} = 0.12 + 0.075 + 4.000 = 4.195\text{ m}^2\cdot\text{K/W}$.
-   - Interface temperature: $T_s = 21.0 - \frac{4.195}{4.435}(30.0) = 21.0 - 28.38 = -7.38\,^\circ\text{C}$.
-   - Indoor saturation pressure at $21.0\,^\circ\text{C}$: $e_s(21.0) = 0.6108 \exp(17.27 \times 21.0 / 258.3) = 2.486\text{ kPa}$, so indoor $e_v = 0.50 \times 2.486 = 1.243\text{ kPa}$ ($T_{\text{dp}} \approx 10.2\,^\circ\text{C}$). Because $T_s = -7.38\,^\circ\text{C} \ll 10.2\,^\circ\text{C}$, air reaching that cold sheathing face will condense unless blocked by an interior vapor control layer or warmed by exterior continuous insulation.
-4. **Ventilation coupling:** For room volume $V_{\text{room}} = 300.0\text{ m}^3$ at $\text{ACH} = 0.50\text{ h}^{-1}$, $Q_{\text{vent}} = 1206 \times (0.50 \times 300.0 / 3600) \times 30.0 = 1508\text{ W}$.
+Plot $p_{v,m}$ against saturation vapor pressure $p_{\text{sat}}(T_m)$ derived from the linear thermal profile $T_m$. Wherever the dry profile crosses above $p_{\text{sat}}(T_c)$ at cold plane $c$, vapor pressure clamps locally at $p_{\text{sat}}(T_c)$, splitting the wall into an inflow zone ($i \to c$) and outflow drying zone ($c \to o$). Mass balance at plane $c$ yields the exact **Glaser condensation mass flux**:
 
-## 5. Model Assumptions and Non-Operational Boundaries
+$$g_{\text{cond}} = g_{v,\text{in}} - g_{v,\text{out}} = \frac{p_{v,i} - p_{\text{sat}}(T_c)}{Z_{i \to c}} - \frac{p_{\text{sat}}(T_c) - p_{v,o}}{Z_{c \to o}} \quad [\text{kg/(m}^2\cdot\text{s)}].$$
 
-Parallel-path $U_{\text{eff}}$ neglects lateral 2D/3D heat flow inside metal studs and fasteners (isothermal-plane or finite-element methods handle high-conductivity steel bridges more accurately). Steady-state dew-point checks ignore transient moisture buffering, capillary liquid redistribution, and air-leakage convection. All parameters are synthetic; no energy-code permit or HVAC design certification is granted.
+Minimizing $g_{\text{cond}}$ requires either raising warm-side resistance $Z_{i \to c}$ (interior vapor retarder), lowering exterior resistance $Z_{c \to o}$ (vapor-open exterior sheathing), or raising $T_c$ via exterior continuous insulation so $p_{\text{sat}}(T_c)$ stays above $p_{v,c}$.
+
+### 3.3 Steady and Transient Well-Mixed Ventilation Dilution ($\text{ACH}$ and $\text{CO}_2$ Buildup)
+
+Consider a well-mixed interior volume $V$ supplied with fresh outdoor air at volumetric rate $\dot{V} = \text{ACH}\cdot V$ ($\text{m}^3/\text{h}$, with $\text{ACH}$ in $\text{h}^{-1}$) carrying outdoor tracer concentration $C_{\text{out}}$ (e.g., $\text{CO}_2$ volume fraction) alongside steady indoor occupant generation rate $G$ ($\text{m}^3/\text{h}$). Species conservation obeys:
+
+$$V \frac{dC}{dt} = G + \dot{V}(C_{\text{out}} - C) \implies \frac{dC}{dt} + \text{ACH}\cdot C = \text{ACH}\cdot C_{\text{ss}}, \qquad C_{\text{ss}} = C_{\text{out}} + \frac{G}{\dot{V}}.$$
+
+Solving this first-order linear ODE via integrating factor $e^{\text{ACH}\cdot t}$ from initial concentration $C(0) = C_0$ yields the exact transient buildup/decay law:
+
+$$C(t) = C_{\text{ss}} + (C_0 - C_{\text{ss}}) e^{-\text{ACH}\cdot t} = C_{\text{out}} + \frac{G}{\dot{V}}\left(1 - e^{-\text{ACH}\cdot t}\right) + (C_0 - C_{\text{out}})e^{-\text{ACH}\cdot t}.$$
+
+The flushing time constant $\tau = 1 / \text{ACH}$ governs approach to equilibrium: after $t = 3\tau$, $95\%$ of the transient has elapsed, while steady excess $\Delta C_{\text{ss}} = G / (\text{ACH}\cdot V)$ scales inversely with outdoor airflow.
+
+## 4. Worked Example: Stud Bridging, Glaser Plane, and Ventilation Balance
+
+Evaluate synthetic wall `SynthEnv-9` ($A_{\text{wall}} = 120.0\text{ m}^2$, $T_i = 21.0\,^\circ\text{C}$, $\text{RH}_i = 50\%$, $T_o = -9.0\,^\circ\text{C}$, $\Delta T = 30.0\text{ K}$, $R_{si} = 0.12$, $R_{so} = 0.04\text{ m}^2\cdot\text{K/W}$): $12\text{ mm}$ gypsum ($k = 0.16$), $140\text{ mm}$ mineral wool ($k = 0.035$) bridged over $f_{\text{bridge}} = 0.15$ by timber studs ($k_{\text{stud}} = 0.14$), and $20\text{ mm}$ exterior sheathing ($k = 0.10$).
+
+1. **Cavity vs. stud resistance and $U_{\text{eff}}$:** $R_{\text{gyp}} = 0.075$, $R_{\text{ins}} = 4.000$, $R_{\text{stud,layer}} = 1.000$, $R_{\text{sheath}} = 0.200$. Thus $R_{\text{cav}} = 4.435$ ($U_{\text{cav}} = 0.2255$) and $R_{\text{stud}} = 1.435$ ($U_{\text{stud}} = 0.6969\text{ W/(m}^2\cdot\text{K)}$), giving $U_{\parallel} = 0.85(0.2255) + 0.15(0.6969) = 0.2962\text{ W/(m}^2\cdot\text{K)}$ ($+31.4\%$ above unbridged cavity; $Q_{\text{wall}} = 1066\text{ W}$). Notice the isothermal bound gives $R_{\perp} = 0.435 + (0.85/4.0 + 0.15/1.0)^{-1} = 3.194 \implies U_{\perp} = 0.3131\text{ W/(m}^2\cdot\text{K)}$.
+2. **Condensation check at sheathing inner face:** $R_{i \to s} = 4.195 \implies T_s = 21.0 - (4.195/4.435)(30.0) = -7.38\,^\circ\text{C}$. Indoor vapor pressure is $e_v = 0.50 \times 2.486 = 1.243\text{ kPa}$ ($T_{\text{dp}} \approx 10.2\,^\circ\text{C} \gg -7.38\,^\circ\text{C}$), confirming condensation risk without vapor control or exterior insulation.
+3. **Ventilation sensible load and $\text{CO}_2$ buildup:** For $V_{\text{room}} = 300.0\text{ m}^3$ at $\text{ACH} = 0.50\text{ h}^{-1}$, $Q_{\text{vent}} = 1206(0.50 \times 300/3600)(30.0) = 1508\text{ W}$ and flushing time constant $\tau = 2.00\text{ h}$.
+
+## 5. Quantitative Scaling & Regime Comparison Table
+
+| Hygrothermal / Ventilation Regime | Controlling Parameter | Governing Scaling Law | Physical Design Lever |
+| --- | --- | --- | --- |
+| Wood-framed cavity wall | $k_{\text{stud}}/k_{\text{ins}} \approx 3\text{–}4$ | $U_{\text{eff}} \approx U_{\parallel} = (1-f)U_{\text{cav}} + f U_{\text{stud}}$ | Moderate $15\%\text{–}35\%$ bridging penalty |
+| Steel-stud uninsulated wall | $k_{\text{steel}}/k_{\text{ins}} > 1300$ | $U_{\text{2D}} \to U_{\perp}$ (isothermal bound) | Cuts nominal cavity R-value roughly in half without exterior break |
+| Cold-climate vapor diffusion | $p_{v,c} > p_{\text{sat}}(T_c)$ | $g_{\text{cond}} = (p_{v,i} - p_{\text{sat}})/Z_{i\to c} - (p_{\text{sat}} - p_{v,o})/Z_{c\to o}$ | Exterior insulation warms $T_c$; warm-side retarder raises $Z_{i\to c}$ |
+| Tight envelope sensible balance | Low $U_{\text{eff}} A$, finite $\text{ACH}$ | $Q_{\text{vent}} / Q_{\text{cond}} \propto \text{ACH}\cdot V / (U_{\text{eff}} A)$ | Heat-recovery ventilation (HRV) needed once $Q_{\text{vent}} > Q_{\text{cond}}$ |
+| Transient occupied room $\text{CO}_2$ | $\tau = 1/\text{ACH}$, $G / \dot{V}$ | $C(t) = C_{\text{out}} + (G/\dot{V})(1 - e^{-\text{ACH}\cdot t})$ | Higher $\text{ACH}$ lowers both steady excess and equilibration lag |
+
+## 6. Model Breakdown & Field Confounders
+
+1D thermal circuits, Glaser diffusion, and well-mixed $\text{CO}_2$ balances break down under four field confounders:
+1. **Air-leakage moisture convection:** Moist indoor air streaming through tiny electrical-box or rim-joist cracks transports $10\text{–}100\times$ more water into cold cavities than pure Fickian vapor diffusion predicted by Glaser diagrams.
+2. **2D/3D point thermal bridges and solar–longwave radiation:** Balcony slabs, shelf angles, and fastener arrays create 3D heat paths and localized cold interior condensation spots, while daytime solar absorption reverses exterior wall heat flux.
+3. **Hygroscopic buffering, capillary liquid drying, and latent HVAC loads:** Wood and masonry store and wick liquid moisture dynamically (WUFI transient physics), while humid outdoor ventilation air adds latent dehumidification loads absent from sensible $Q_{\text{vent}}$.
+4. **Non-operational boundaries:** All envelope and ventilation parameters (`SynthEnv-9`) are synthetic educational values conferring no energy-code permit, indoor-air certification, or HVAC commissioning authority.

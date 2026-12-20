@@ -339,6 +339,38 @@
       }
     },
     {
+      "id": "heat-mass-transfer-1:critical-radius-heat-loss-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic bare cylindrical wire of radius r_i = 0.0080 m is insulated to its cylindrical critical radius r_cr = k_ins / h_o using polymer of conductivity k_ins = 0.240 W/(m·K) in air with h_o = 12.0 W/(m²·K). Using the derived outer cylindrical resistance R'_tot(r_o) = ln(r_o / r_i) / (2·π·k_ins) + 1 / (2·π·r_o·h_o) relative to bare resistance R'_bare = 1 / (2·π·r_i·h_o), compute the dimensionless peak-to-bare heat-loss ratio q'_cr / q'_bare = (r_cr / r_i) / (1 + ln(r_cr / r_i)). Enter the dimensionless number.",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.3046037109175863,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate r_cr = k_ins / h_o = 0.0200 m, form the radius ratio r_cr / r_i = 2.50, and compute (r_cr / r_i) / (1 + ln(r_cr / r_i)).",
+        "solution": "r_cr = 0.240 / 12.0 = 0.0200 m, giving r_cr / r_i = 2.500. Thus q'_cr / q'_bare = 2.500 / (1 + ln(2.500)) = 2.500 / 1.9163 = 1.3046 (a 30.5% heat-loss increase over the bare wire).",
+        "lesson_ids": [
+          "heat-mass-transfer-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "heat-mass-transfer-2:slab-generation-tmax",
       "type": "numeric",
       "prompt": "A symmetric planar slab of half-thickness L = 0.025 m and k = 25.0 W/(m*K) generates uniform volumetric heat q_dot = 6.00×10⁵ W/m^3 while cooled on both faces by convection h = 300.0 W/(m^2*K) into fluid at T_inf = 310.0 K. Calculate the centerline peak temperature T_max in K. Enter value and unit.",
@@ -656,6 +688,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic heat and mass transfer practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-2:convective-tip-fin-effectiveness",
+      "type": "numeric",
+      "prompt": "A synthetic wide straight rectangular plate fin (width W ≫ t, so P / A_c = 1 / δ) of half-thickness δ = t / 2 = 0.0040 m, length L = 0.040 m, and conductivity k = 100.0 W/(m·K) operates in convective flow with h = 100.0 W/(m²·K). Using transverse Biot number Bi_δ = h·δ / k, fin parameter m = sqrt(h / (k·δ)), and the exact convective-tip solution ε_f = (1 / sqrt(Bi_δ)) · [sinh(m·L) + sqrt(Bi_δ)·cosh(m·L)] / [cosh(m·L) + sqrt(Bi_δ)·sinh(m·L)], compute the dimensionless fin effectiveness ε_f. Enter the dimensionless number.",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 9.513489804733961,
+        "unit": "",
+        "tolerance": 0.08,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Bi_δ = 0.0040, sqrt(Bi_δ) = 0.06325, m = sqrt(250) = 15.811 m⁻¹, and m·L = 0.6325, then evaluate the exact convective-tip effectiveness ratio.",
+        "solution": "Bi_δ = 0.0040 gives 1/sqrt(Bi_δ) = 15.8114 and m·L = 0.63246. The hyperbolic ratio is (0.67547 + 0.06325·1.20676) / (1.20676 + 0.06325·0.67547) = 0.75179 / 1.24948 = 0.60168, yielding ε_f = 15.8114 · 0.60168 = 9.513 (well above the ε_f > 2 criterion).",
+        "lesson_ids": [
+          "heat-mass-transfer-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -985,6 +1049,40 @@
       }
     },
     {
+      "id": "heat-mass-transfer-3:heisler-one-term-centerline",
+      "type": "numeric",
+      "prompt": "A synthetic symmetric plane wall of half-thickness L = 0.040 m and thermal diffusivity α = 4.00 × 10⁻⁶ m²/s starts uniformly at T_i = 580.0 K and is quenched symmetrically in fluid at T_∞ = 300.0 K with Biot number Bi = h·L / k = 1.000. The fundamental root of ζ_1·tan(ζ_1) = Bi is ζ_1 = 0.86033 rad, with Fourier amplitude C_1 = 4·sin(ζ_1) / (2·ζ_1 + sin(2·ζ_1)). Using the one-term Heisler eigenmode approximation at t = 320.0 s (where Fo = α·t / L² = 0.800 > 0.2), compute the centerline temperature T(0, t) in K. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 473.3311432971138,
+        "unit": "K",
+        "tolerance": 0.6,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute C_1 = 4·sin(0.86033) / (2·0.86033 + sin(1.72066)) = 1.1191, then evaluate T(0, t) = T_∞ + (T_i - T_∞)·C_1·exp(-ζ_1²·Fo).",
+        "solution": "Fo = 4.00 × 10⁻⁶ · 320.0 / 0.040² = 0.800 > 0.2, C_1 = 1.11914, and exp(-0.86033² · 0.800) = 0.55314. Thus T(0, 320 s) = 300.0 + 280.0 · 1.11914 · 0.55314 = 473.3 K.",
+        "lesson_ids": [
+          "heat-mass-transfer-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "heat-mass-transfer-4:steady-2d-interior-node",
       "type": "numeric",
       "prompt": "On a steady 2D square grid (Delta_x = Delta_y = 0.020 m, k = 20.0 W/(m*K)) with uniform volumetric generation q_dot = 2.00×10⁵ W/m^3, an interior node has four neighbors at 450.0 K, 330.0 K, 390.0 K, and 310.0 K. Compute the steady nodal temperature T_{m,n} in K. Enter value and unit.",
@@ -1306,6 +1404,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic heat and mass transfer practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-4:convective-corner-node-temp",
+      "type": "numeric",
+      "prompt": "On a steady 2D square finite-difference mesh (Δx = Δy = 0.020 m, k = 12.0 W/(m·K)) with uniform internal heat generation q_dot = 6.00 × 10⁵ W/m³, an exterior quarter-cell convective corner node (m, n) loses heat on both exposed half-faces to fluid at T_∞ = 300.0 K with h = 180.0 W/(m²·K) and conducts from interior neighbors T_{m-1,n} = 410.0 K and T_{m,n-1} = 390.0 K. Using the control-volume corner balance T_{m,n} = [T_{m-1,n} + T_{m,n-1} + 2·Bi_Δx·T_∞ + q_dot·Δx² / (2·k)] / [2·(1 + Bi_Δx)] with Bi_Δx = h·Δx / k, calculate steady nodal temperature T_{m,n} in K. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 380.7692307692308,
+        "unit": "K",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate Bi_Δx = 180.0 · 0.020 / 12.0 = 0.300 and q_dot·Δx² / (2·k) = 10.0 K, then divide the numerator sum by 2·(1 + Bi_Δx) = 2.600.",
+        "solution": "Bi_Δx = 0.300 and q_dot·Δx² / (2·k) = 6.00 × 10⁵ · 0.0004 / 24.0 = 10.0 K. Therefore T_{m,n} = (410.0 + 390.0 + 2·0.300·300.0 + 10.0) / 2.600 = 990.0 / 2.600 = 380.8 K.",
+        "lesson_ids": [
+          "heat-mass-transfer-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1643,6 +1775,42 @@
       }
     },
     {
+      "id": "heat-mass-transfer-5:reynolds-colburn-local-h",
+      "type": "numeric",
+      "prompt": "In synthetic flat-plate forced-convection airflow (ρ = 1.15 kg/m³, c_p = 1007 J/(kg·K), Pr = 0.710, u_∞ = 16.0 m/s), a flush wall-shear sensor records local skin-friction stress τ_{s,x} = 0.560 Pa. Using C_{f,x} = τ_{s,x} / (0.5·ρ·u_∞²) and the Reynolds–Colburn analogy St_x·Pr^(2/3) = C_{f,x} / 2 where St_x = h_x / (ρ·c_p·u_∞), compute the local convective heat transfer coefficient h_x in W/(m²·K). Enter value and unit (e.g., W/(m^2*K)).",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 44.28520054930478,
+        "unit": "W/(m^2*K)",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -3,
+          "temperature": -1
+        }
+      },
+      "feedback": {
+        "hint": "Eliminate C_{f,x} to obtain h_x = τ_{s,x}·c_p / (u_∞·Pr^(2/3)), or compute C_{f,x} = 0.003804 and St_x = 0.002390 step by step.",
+        "solution": "Dynamic pressure is 0.5·1.15·16.0² = 147.2 Pa, so C_{f,x} = 0.003804, St_x = 0.001902 / 0.710^(2/3) = 0.002390, and h_x = 0.002390 · 1.15 · 1007 · 16.0 = 44.29 W/(m²·K).",
+        "lesson_ids": [
+          "heat-mass-transfer-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "heat-mass-transfer-6:dittus-boelter-tube-h",
       "type": "numeric",
       "prompt": "Liquid (m_dot = 0.150 kg/s, mu = 5.00×10⁻⁴ Pa*s, Pr = 3.50, k_f = 0.600 W/(m*K)) flows turbulently through a heated smooth circular tube of diameter D = 0.025 m. Compute the Dittus-Boelter convective coefficient h in W/(m^2*K) using n = 0.4. Enter value and unit.",
@@ -1968,6 +2136,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic heat and mass transfer practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-6:gnielinski-tube-h",
+      "type": "numeric",
+      "prompt": "Synthetic liquid (Pr = 5.40, k_f = 0.610 W/(m·K)) flows in the transitional-turbulent regime at Re_D = 6500 through a smooth circular tube of diameter D = 0.024 m, where Petukhov's smooth Darcy friction factor is f = (0.790·ln(Re_D) - 1.64)⁻². Using Gnielinski's friction-coupled correlation Nu_D = [(f / 8)·(Re_D - 1000)·Pr] / [1 + 12.7·sqrt(f / 8)·(Pr^(2/3) - 1)], compute the internal convection coefficient h = Nu_D·k_f / D in W/(m²·K). Enter value and unit (e.g., W/(m^2*K)).",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1218.2027054086002,
+        "unit": "W/(m^2*K)",
+        "tolerance": 12.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -3,
+          "temperature": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute f = (0.790·ln(6500) - 1.64)⁻² = 0.03566, then substitute f / 8 = 0.004457 into Gnielinski's formula to find Nu_D and h = Nu_D·k_f / D.",
+        "solution": "f = 0.035656 gives f/8 = 0.004457 and sqrt(f/8) = 0.06676. Gnielinski yields Nu_D = (0.004457·5500·5.40) / (1 + 12.7·0.06676·(5.40^(2/3) - 1)) = 132.37 / 2.7618 = 47.93, so h = 47.93·0.610 / 0.024 = 1218.2 W/(m²·K).",
+        "lesson_ids": [
+          "heat-mass-transfer-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2305,6 +2509,40 @@
       }
     },
     {
+      "id": "heat-mass-transfer-7:nusselt-film-thickness-delta",
+      "type": "numeric",
+      "prompt": "Saturated synthetic vapor condenses in a strictly laminar film (Re_δ < 30) onto a vertical isothermal plate of height L = 0.040 m at T_sat - T_s = 6.0 K (ρ_l = 960.0 kg/m³, ρ_v = 0.600 kg/m³, h'_fg = 2.26 × 10⁶ J/kg, k_l = 0.680 W/(m·K), μ_l = 3.00 × 10⁻⁴ Pa·s, g = 9.81 m/s²). Using Nusselt's derived condensate thickness profile δ(L) = [4·k_l·μ_l·(T_sat - T_s)·L / (ρ_l·(ρ_l - ρ_v)·g·h'_fg)]^(1/4), compute the trailing-edge film thickness δ(L) in micrometers (μm). Enter value and unit (μm).",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 55.64975436109407,
+        "unit": "μm",
+        "tolerance": 0.6,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate numerator 4·k_l·μ_l·ΔT·L and denominator ρ_l·(ρ_l - ρ_v)·g·h'_fg in SI units, take the fourth root to get meters, and multiply by 10⁶ for μm.",
+        "solution": "Numerator = 4·0.680·3.00 × 10⁻⁴·6.0·0.040 = 1.9584 × 10⁻⁴; denominator = 960.0·959.4·9.81·2.26 × 10⁶ = 2.0420 × 10¹³. Taking the fourth root gives δ(L) = 5.565 × 10⁻⁵ m = 55.65 μm.",
+        "lesson_ids": [
+          "heat-mass-transfer-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "heat-mass-transfer-8:counterflow-lmtd",
       "type": "numeric",
       "prompt": "In a synthetic counterflow heat exchanger, hot fluid enters at T_{h,i} = 440.0 K and leaves at T_{h,o} = 360.0 K, while cold fluid enters at T_{c,i} = 300.0 K and leaves at T_{c,o} = 340.0 K. Calculate the log-mean temperature difference DeltaT_lm in K. Enter value and unit.",
@@ -2630,6 +2868,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic heat and mass transfer practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-8:balanced-counterflow-fouled-area",
+      "type": "numeric",
+      "prompt": "A synthetic balanced counterflow heat exchanger (C_h = C_c = C_min = 2800 W/K, C_r = 1) must deliver effectiveness ε = 0.720 under service fouling. Clean overall coefficient is U_c = 1200 W/(m²·K) and combined inner-plus-outer fouling adds R''_{f,tot} = 2.50 × 10⁻⁴ m²·K/W. Using the L'Hôpital balanced counterflow limit ε = NTU / (1 + NTU) and fouled conductance 1 / U_f = 1 / U_c + R''_{f,tot}, compute the required heat-transfer area A in m². Enter value and unit (m^2).",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.799999999999999,
+        "unit": "m^2",
+        "tolerance": 0.08,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2
+        }
+      },
+      "feedback": {
+        "hint": "Invert ε = NTU / (1 + NTU) to NTU = ε / (1 - ε), compute required UA = NTU·C_min, and multiply by 1 / U_f = 1 / U_c + R''_{f,tot}.",
+        "solution": "NTU = 0.720 / 0.280 = 2.5714 gives UA = 2.5714 · 2800 = 7200 W/K. Fouled 1 / U_f = 1/1200 + 0.00025 = 0.0010833 m²·K/W (U_f = 923.1 W/(m²·K)), requiring A = 7200 / 923.1 = 7.80 m².",
+        "lesson_ids": [
+          "heat-mass-transfer-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2961,6 +3233,41 @@
       }
     },
     {
+      "id": "heat-mass-transfer-9:n-shield-radiosity-flux",
+      "type": "numeric",
+      "prompt": "Two infinite parallel gray diffuse plates in vacuum at T_1 = 900.0 K (ε_1 = 0.600) and T_2 = 300.0 K (ε_2 = 0.600) are separated by N = 3 thin floating double-sided metallic radiation shields, each with emissivity ε_s = 0.080 on both faces. Using σ = 5.67037 × 10⁻⁸ W/(m²·K⁴) and the Oppenheim N-shield series resistance formula q''_{12,N} = σ·(T_1⁴ - T_2⁴) / [1/ε_1 + 1/ε_2 - 1 + N·(2/ε_s - 1)], calculate the shielded net radiative heat flux q''_{12,3} in W/m². Enter value and unit (W/m^2).",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 494.313869058296,
+        "unit": "W/m^2",
+        "tolerance": 5.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute base resistance 1/0.600 + 1/0.600 - 1 = 2.3333, add 3·(2/0.080 - 1) = 72.0 for the three shields, and divide σ·(900⁴ - 300⁴) by 74.3333.",
+        "solution": "E_{b1} - E_{b2} = 5.67037 × 10⁻⁸ · (900⁴ - 300⁴) = 36,744 W/m². Total dimensionless resistance is 2.3333 + 3·24.0 = 74.3333, cutting flux to q''_{12,3} = 36,744 / 74.3333 = 494.3 W/m².",
+        "lesson_ids": [
+          "heat-mass-transfer-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "heat-mass-transfer-10:stefan-diffusion-flux",
       "type": "numeric",
       "prompt": "Species A diffuses at steady state through stagnant gas B across a L = 0.040 m tube (c = 50.0 mol/m^3, D_AB = 2.00×10⁻⁵ m^2/s) from x_{A,1} = 0.250 to x_{A,2} = 0.050. Calculate the total molar flux N_{A,z} in mol/(m^2*s). Enter value and unit.",
@@ -3282,6 +3589,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic heat and mass transfer practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-10:semi-infinite-cumulative-uptake",
+      "type": "numeric",
+      "prompt": "A thick synthetic polymer slab initially free of solute (c_{A,i} = 0) is exposed at t = 0 to constant surface concentration c_{A,s} = 18.0 mol/m³ with binary diffusivity D_AB = 2.00 × 10⁻⁹ m²/s. Integrating the Boltzmann similarity wall flux N''_{A,s}(t) = (c_{A,s} - c_{A,i})·sqrt(D_AB / (π·t)) yields cumulative species uptake M''_A(t) = 2·(c_{A,s} - c_{A,i})·sqrt(D_AB·t / π). Compute the cumulative molar uptake M''_A after t = 1800.0 s in mol/m². Enter value and unit (mol/m^2).",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.03853708090889985,
+        "unit": "mol/m^2",
+        "tolerance": 0.0004,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -2,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate D_AB·t / π = (2.00 × 10⁻⁹ · 1800.0) / π, take its square root, and multiply by 2·18.0 = 36.0 mol/m³.",
+        "solution": "sqrt(2.00 × 10⁻⁹ · 1800.0 / π) = sqrt(1.1459 × 10⁻⁶) = 1.0705 × 10⁻³ m, so M''_A(1800 s) = 2 · 18.0 · 1.0705 × 10⁻³ = 0.03854 mol/m².",
+        "lesson_ids": [
+          "heat-mass-transfer-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3615,6 +3957,38 @@
       }
     },
     {
+      "id": "heat-mass-transfer-11:laminar-liquid-sherwood",
+      "type": "numeric",
+      "prompt": "A synthetic aqueous stream (kinematic viscosity ν = 1.00 × 10⁻⁶ m²/s, binary solute diffusivity D_AB = 1.25 × 10⁻⁹ m²/s) flows in laminar regime at u_∞ = 0.250 m/s over a flat soluble test plate of length L = 0.400 m. Computing Re_L = u_∞·L / ν and Schmidt number Sc = ν / D_AB, apply the laminar boundary-layer heat–mass analogy Sh_bar_L = 0.664·Re_L^(1/2)·Sc^(1/3) to calculate the dimensionless plate-averaged Sherwood number Sh_bar_L. Enter the dimensionless number.",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1949.2374274021083,
+        "unit": "",
+        "tolerance": 15.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Verify Re_L = 1.00 × 10⁵ < 5 × 10⁵ (laminar) and Sc = 800.0, then evaluate 0.664 · sqrt(1.00 × 10⁵) · 800.0^(1/3).",
+        "solution": "Re_L = 0.250·0.400 / (1.00 × 10⁻⁶) = 1.00 × 10⁵ and Sc = 800.0 (so δ/δ_c ≈ 9.28). Thus Sh_bar_L = 0.664 · 316.23 · 9.2832 = 1949.2.",
+        "lesson_ids": [
+          "heat-mass-transfer-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "heat-mass-transfer-12:wet-bulb-evap-flux",
       "type": "numeric",
       "prompt": "Dry gas at T_inf = 312.0 K blows over an adiabatic wet wick at steady wet-bulb temperature T_w = 294.0 K with h = 45.0 W/(m^2*K) and h_fg = 2.45×10⁶ J/kg. Compute the steady evaporative mass flux m''_evap in kg/(m^2*s) using bare numeric output (enter number only).",
@@ -3932,6 +4306,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic heat and mass transfer practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-12:spalding-droplet-d2-lifetime",
+      "type": "numeric",
+      "prompt": "A synthetic volatile spherical liquid droplet of initial diameter d_0 = 4.00 × 10⁻⁴ m and density ρ_l = 800.0 kg/m³ evaporates quasi-steadily into dry quiescent gas (ρ_g = 1.00 kg/m³, D_AB = 2.00 × 10⁻⁵ m²/s, Y_{v,∞} = 0) with high surface vapor mass fraction Y_{v,s} = 0.400. Computing the Spalding mass-transfer number B_M = (Y_{v,s} - Y_{v,∞}) / (1 - Y_{v,s}) and exact d²-law constant K = (8·ρ_g·D_AB / ρ_l)·ln(1 + B_M), compute the complete evaporation lifetime t_life = d_0² / K in seconds. Enter value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.566092151176974,
+        "unit": "s",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute B_M = 0.400 / 0.600 = 0.6667, ln(1 + B_M) = ln(5/3) = 0.5108, K = 2.00 × 10⁻⁷ · 0.5108 m²/s, and t_life = d_0² / K.",
+        "solution": "B_M = 2/3 gives ln(1 + B_M) = 0.51083 and K = (8·1.00·2.00 × 10⁻⁵ / 800.0)·0.51083 = 1.0217 × 10⁻⁷ m²/s. Thus t_life = (4.00 × 10⁻⁴)² / (1.0217 × 10⁻⁷) = 1.566 s (shorter than the dilute estimate 2.00 s due to Stefan blowing).",
+        "lesson_ids": [
+          "heat-mass-transfer-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer derivation practice item developed with AI assistance for Wave 6F (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

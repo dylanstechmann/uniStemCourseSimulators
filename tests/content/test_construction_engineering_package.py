@@ -1,4 +1,4 @@
-"""Construction Engineering 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Construction Engineering 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -141,13 +141,29 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     rcav9 = 0.12 + 0.012 / 0.16 + 0.140 / 0.035 + 0.020 / 0.10 + 0.04
     rstud9 = 0.12 + 0.012 / 0.16 + 0.140 / 0.14 + 0.020 / 0.10 + 0.04
 
+    ka2_d = (1.0 - math.sin(math.radians(32.0))) / (1.0 + math.sin(math.radians(32.0)))
+    b3_d, p3_d = math.radians(26.0), math.radians(34.0)
+    a4_d = 0.80 * (0.003 / (0.003 + 0.005)) * 560.0
+    jp5_d = 4.0 * (60.0**2 + 80.0**2)
+    m5_d = 120.0 * 200.0
+    cpi12_d = 320000.0 / 360000.0
+    spi12_d = 320000.0 / 400000.0
+
     return {
         f"{CID}-1:factored-moment": ((1.2 * 10.5 + 1.6 * 6.0) * (8.0**2) / 8.0, "kN*m"),
         f"{CID}-1:seismic-base-shear": (0.140 * 1800.0, "kN"),
+        f"{CID}-1:fosm-reliability-index": (
+            (260.0 - 150.0) / math.sqrt((260.0 * 0.10) ** 2 + (150.0 * 0.20) ** 2),
+            "",
+        ),
         f"{CID}-2:effective-stress": (3.0 * 18.0 + 2.0 * (20.0 - 9.81), ""),
         f"{CID}-2:terzaghi-qult": (
             12.0 * 25.1 * 1.3 + (18.5 * 1.2) * 12.7 + 0.5 * 18.5 * 2.5 * 9.7 * 0.8,
             "",
+        ),
+        f"{CID}-2:rankine-active-overturning": (
+            (1.0 / 6.0) * ka2_d * 18.0 * (4.0**3) * 5.0,
+            "kN*m",
         ),
         f"{CID}-3:two-branch-consolidation": (
             (0.045 * 4000.0 / 1.90) * math.log10(135.0 / 90.0)
@@ -155,27 +171,60 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
             "mm",
         ),
         f"{CID}-3:consolidation-t90": (0.848 * (2.0**2) / 2.40, ""),
+        f"{CID}-3:infinite-slope-ru-fs": (
+            8.0 / (19.5 * 3.50 * math.sin(b3_d) * math.cos(b3_d))
+            + (1.0 - 0.25 / (math.cos(b3_d) ** 2)) * (math.tan(p3_d) / math.tan(b3_d)),
+            "",
+        ),
         f"{CID}-4:whitney-mn": (whitney_mn_kn_m(300.0, 520.0, 1500.0, 35.0, 420.0), "kN*m"),
         f"{CID}-4:rc-shear-vn": (
             (0.17 * math.sqrt(35.0) * 300.0 * 520.0 + 142.0 * 420.0 * 520.0 / 200.0) * 1.0e-3,
             "kN",
         ),
+        f"{CID}-4:tension-controlled-mn-max": (
+            0.85 * 35.0 * 350.0 * a4_d * (560.0 - a4_d / 2.0) * 1.0e-6,
+            "kN*m",
+        ),
         f"{CID}-5:column-pn": (fcr5 * 5800.0 * 1.0e-3, "kN"),
         f"{CID}-5:bolt-tearout": (1.2 * 25.0 * 10.0 * 450.0 * 1.0e-3, "kN"),
+        f"{CID}-5:eccentric-bolt-shear": (
+            math.hypot(120.0 / 4.0 + m5_d * 60.0 / jp5_d, m5_d * 80.0 / jp5_d),
+            "kN",
+        ),
         f"{CID}-6:gel-space-ratio": ((0.68 * 0.80) / (0.32 * 0.80 + 0.44), ""),
         f"{CID}-6:adiabatic-rise": ((380.0 * 400.0 * 0.80) / (2400.0 * 0.90), "K"),
+        f"{CID}-6:fickian-chloride-initiation": ((50.0**2) / (4.0 * 30.0 * (0.8134**2)), ""),
         f"{CID}-7:bank-from-compacted": (2200.0 * (18.7 / 17.0), ""),
         f"{CID}-7:overhaul-moment": (1400.0 * (520.0 - 150.0) / 1000.0, ""),
+        f"{CID}-7:limit-economic-haul": (150.0 + (4.20 * 1.25 + 1.65) / 0.015, "m"),
         f"{CID}-8:rational-qp": (rational_qp_m3_s(c8_comp, 72.0, 3.00), "m^3/s"),
         f"{CID}-8:scs-runoff-depth": (((90.0 - 0.2 * s_scs8) ** 2) / (90.0 + 0.8 * s_scs8), "mm"),
+        f"{CID}-8:detention-orifice-weir-rate": (
+            0.950
+            - (
+                0.60 * 0.040 * math.sqrt(2.0 * 9.81 * 1.60)
+                + 1.70 * 1.50 * ((1.60 - 1.20) ** 1.5)
+            ),
+            "m^3/s",
+        ),
         f"{CID}-9:parallel-ueff": (0.85 * (1.0 / rcav9) + 0.15 * (1.0 / rstud9), "W/(m^2*K)"),
         f"{CID}-9:ach-vent-load": (1206.0 * (0.50 * 300.0 / 3600.0) * 30.0, "W"),
+        f"{CID}-9:transient-co2-dilution": (
+            420.0 + ((0.144 / (0.80 * 200.0)) * 1.0e6) * (1.0 - math.exp(-0.80 * 1.50)),
+            "",
+        ),
         f"{CID}-10:rss-tolerance": (math.sqrt(3.0 * (3.0**2) + 4.0**2 + 2.0**2), "mm"),
         f"{CID}-10:sling-tension": ((1.15 * 120.0) / (2.0 * (3.0 / 5.0)), "kN"),
+        f"{CID}-10:crane-max-pick-radius": ((4800.0 / 1.50 - 90.0 * 8.00) / 140.0, "m"),
         f"{CID}-11:cpm-total-float": (7.0, ""),
         f"{CID}-11:cpm-crash-cost": (180.0, ""),
+        f"{CID}-11:parallel-branch-crash-cost": (2.0 * 70.0 + (70.0 + 60.0) + 160.0, ""),
         f"{CID}-12:darcy-headloss": (0.020 * (240.0 / 0.100) * (2.0**2) / (2.0 * 9.81), "m"),
         f"{CID}-12:feeder-vdrop": (2.0 * 40.0 * 120.0 * 0.80e-3, "V"),
+        f"{CID}-12:evm-composite-eac": (
+            360000.0 + (800000.0 - 320000.0) / (cpi12_d * spi12_d),
+            "",
+        ),
         f"{CID}-13:ce02-qmax": (
             footing_qmax(
                 float(ce02["footing_width_b_m"]),
@@ -363,13 +412,13 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_construction_engineering_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
 
     assert {m["module_id"] for m in SOURCE_MAP["modules"]} == {m["id"] for m in MANIFEST["modules"]}
     for sid in EXPECTED_SOURCES:

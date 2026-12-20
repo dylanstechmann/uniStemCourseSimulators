@@ -1,6 +1,6 @@
 # Structural Design & Site Civil Systems
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Upper-division quantitative structural design and site civil engineering connecting ASD/LRFD load combinations and seismic Equivalent Lateral Force (ELF) distributions, Muller-Breslau influence lines and indeterminate beam/frame analysis, reinforced concrete flexural and shear design (Whitney stress block and $V_c + V_s$), structural steel compression buckling (Euler–Johnson $KL/r$) and connections, lateral force-resisting braced and moment frames, Terzaghi shallow-foundation bearing capacity and 1D consolidation settlement, Rankine/Coulomb retaining walls and slope stability, site grading earthwork balancing, Rational and SCS Curve Number stormwater runoff, Modified Puls detention routing and Manning open-channel hydraulics, 2D seepage flow nets and trenching, serviceability monitoring, and coupled facility structural–site trade-offs across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Structural Load Paths, ASD/LRFD Load Combinations & Equivalent Lateral Force](modules/01-load-combinations-seismic-elf.md) | 6 | 4 |
-| 2 | [Influence Lines & Indeterminate Beam/Frame Analysis](modules/02-influence-lines-indeterminate-analysis.md) | 6 | 4 |
-| 3 | [Reinforced Concrete Flexural & Shear Design](modules/03-reinforced-concrete-flexure-shear.md) | 6 | 4 |
-| 4 | [Steel Tension, Compression Buckling & Bolted/Welded Connections](modules/04-steel-buckling-connections.md) | 6 | 4 |
-| 5 | [Lateral Force-Resisting Braced & Moment Frames](modules/05-lateral-braced-moment-frames.md) | 6 | 4 |
-| 6 | [Shallow Foundation Bearing Capacity & 1D Consolidation Settlement](modules/06-shallow-footing-bearing-consolidation.md) | 6 | 4 |
-| 7 | [Retaining Wall Lateral Earth Pressures & Slope Stability](modules/07-retaining-walls-slope-stability.md) | 6 | 4 |
-| 8 | [Site Grading, Cut-Fill Earthwork Balancing & Stormwater Runoff](modules/08-site-grading-stormwater-runoff.md) | 6 | 4 |
-| 9 | [Stormwater Detention Routing & Open-Channel / Culvert Hydraulics](modules/09-detention-routing-channel-hydraulics.md) | 6 | 4 |
-| 10 | [Foundation Seepage, Underdrainage & Utility Trenching](modules/10-seepage-underdrainage-trenching.md) | 6 | 4 |
-| 11 | [Serviceability, Time-Dependent Deflections & Geotechnical Monitoring](modules/11-serviceability-creep-monitoring.md) | 6 | 4 |
-| 12 | [Foundation Uplift, Seismic Hydrodynamic Coupling & Strap/Tie-Beam Transfer](modules/12-uplift-hydrodynamic-tiebeam.md); [Virtual Lab: Structural-Geotechnical Monitoring & Drainage Trace Reconciliation](labs/structural-geotech-monitoring-lab.md) | 12 | 8 |
+| 1 | [Structural Load Paths, ASD/LRFD Load Combinations & Equivalent Lateral Force](modules/01-load-combinations-seismic-elf.md) | 7 | 5 |
+| 2 | [Influence Lines & Indeterminate Beam/Frame Analysis](modules/02-influence-lines-indeterminate-analysis.md) | 7 | 5 |
+| 3 | [Reinforced Concrete Flexural & Shear Design](modules/03-reinforced-concrete-flexure-shear.md) | 7 | 5 |
+| 4 | [Steel Tension, Compression Buckling & Bolted/Welded Connections](modules/04-steel-buckling-connections.md) | 7 | 5 |
+| 5 | [Lateral Force-Resisting Braced & Moment Frames](modules/05-lateral-braced-moment-frames.md) | 7 | 5 |
+| 6 | [Shallow Foundation Bearing Capacity & 1D Consolidation Settlement](modules/06-shallow-footing-bearing-consolidation.md) | 7 | 5 |
+| 7 | [Retaining Wall Lateral Earth Pressures & Slope Stability](modules/07-retaining-walls-slope-stability.md) | 7 | 5 |
+| 8 | [Site Grading, Cut-Fill Earthwork Balancing & Stormwater Runoff](modules/08-site-grading-stormwater-runoff.md) | 7 | 5 |
+| 9 | [Stormwater Detention Routing & Open-Channel / Culvert Hydraulics](modules/09-detention-routing-channel-hydraulics.md) | 7 | 5 |
+| 10 | [Foundation Seepage, Underdrainage & Utility Trenching](modules/10-seepage-underdrainage-trenching.md) | 7 | 5 |
+| 11 | [Serviceability, Time-Dependent Deflections & Geotechnical Monitoring](modules/11-serviceability-creep-monitoring.md) | 7 | 5 |
+| 12 | [Foundation Uplift, Seismic Hydrodynamic Coupling & Strap/Tie-Beam Transfer](modules/12-uplift-hydrodynamic-tiebeam.md); [Virtual Lab: Structural-Geotechnical Monitoring & Drainage Trace Reconciliation](labs/structural-geotech-monitoring-lab.md) | 13 | 9 |
 | 13 | [Coupled Structural-Geotechnical-Hydrologic Facility Trade-Offs](modules/13-coupled-facility-tradeoffs.md); [Integrated Facility Structural-Site Design Audit Project Guide (Optional, Ungraded)](assignments/facility-structural-site-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Multi-System Structural-Geotechnical-Hydrologic Limits](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Parameter Identifiability & Model Discrimination in Structural-Geotechnical Systems](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants across numeric items, plus data interpretation, multiple-select, and single-choice items), 68 retrieval cards, 1 synthetic CSV structural-geotechnical monitoring virtual lab (`labs/structural-geotech-monitoring-lab.md`), 1 optional integrated facility structural-site project guide (`assignments/facility-structural-site-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory: 17 modules/lessons (modules 01–12 deepened to university first-principles KaTeX derivation rigor with quantitative scaling tables and model-breakdown confounders), 114 public practice items (with 17 seeded `authored-variants-v1` variants across numeric items, plus data interpretation, multiple-select, and single-choice items), 80 retrieval cards, 1 synthetic CSV structural-geotechnical monitoring virtual lab (`labs/structural-geotech-monitoring-lab.md`), 1 optional integrated facility structural-site project guide (`assignments/facility-structural-site-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded formative-only practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 
