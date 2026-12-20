@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "biotherapeutic-manufacturing:case",
-      "prompt": "A synthetic Langmuir resin isotherm match at C = 1.00 g/L gives q = 25.0 g/L, and a single-concentration TFF flux reading at C_b = 50.0 g/L gives J = 28.0 L/(m^2*h). Explain why neither scalar observation uniquely identifies (q_max, K_L) or (k_m, C_w), and propose two orthogonal perturbations that break these degeneracies without making regulatory, clinical, or dosing claims.",
+      "prompt": "A synthetic bioprocess audit dossier presents four coupled identifiability and scaling anomalies: (1) a single-point Langmuir match at C = 1.00 g/L gives q = 25.0 g/L (shared by q_max = 75.0 g/L, K_L = 0.50 L/g vs. q_max = 125.0 g/L, K_L = 0.25 L/g) alongside a single-concentration TFF reading J = 28.0 L/(m²·h) at C_b = 50.0 g/L and a single endpoint depth-filtration volume V = 0.600 L at t = 40.0 min on a 0.0020 m² capsule; (2) shortening capture residence time τ from 6.00 min to 3.00 min doubles pore-diffusion LUB/L from 0.20 to 0.40 while a proposed train claims 9.00 LRV by repeating an identical non-orthogonal 4.50 LRV step twice against a resistant subpopulation f_res = 0.00010 (T_res = 0.50); (3) a single-use manifold holdup V_dead = 9.00 L on a 120.0 L pool loses 7.50% unchased; and (4) a QbD dossier reports C_pk = 1.89 from independent CPP quadrature (σ_y = 0.424%) despite positive CPP correlation ρ_12 = +0.50 (g_1·σ_x1 = g_2·σ_x2 = -0.30%) and analytical gage noise σ_gage = 0.20% at μ_y = 97.60% (LSL 95.0%, USL 100.0%). Quantitatively break each degeneracy with orthogonal sweeps (multi-C saturation, multi-C_b TFF flux, time-resolved t/V vs. t and t/V vs. V depth diagnostics, residence-time/orthogonality audits, and correlated CPP + gage C_pk propagation) while remaining strictly bounded to synthetic teaching models with no clinical, regulatory, lot-release, or therapeutic dosing claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "biotherapeutic-manufacturing-16-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "biotherapeutic-manufacturing-case-criterion-1",
-          "criterion": "Identifies that a single-concentration Langmuir match constrains only a curve in (q_max, K_L) and requires multi-concentration saturation measurements.",
+          "criterion": "Proves that single-point Langmuir (q = 25.0 g/L at C = 1.00 g/L) and single-C_b TFF (J = 28.0 L/(m²·h) at 50.0 g/L) leave (q_max, K_L) and (k_m, C_w) non-unique, and specifies orthogonal high-C saturation (separating 60.0 vs. 83.3 g/L at C = 8.00 g/L) and multi-C_b sweeps (e.g., J = 14.0 at 100 g/L isolating k_m = 20.20 L/(m²·h) and C_w = 200.0 g/L).",
           "points": 0,
           "levels": []
         },
         {
           "id": "biotherapeutic-manufacturing-case-criterion-2",
-          "criterion": "Explains that varying bulk retentate concentration C_b across a flux sweep isolates slope -k_m and wall gel concentration C_w.",
+          "criterion": "Explains why a single endpoint depth-filtration volume cannot separate Hermia standard pore constriction (V_max, t/V linear in t) from Ruth cake filtration (α, t/V linear in V) or isolate 1/Q_0 from 1/V_max, requiring time-resolved trajectories across multiple ΔP setpoints to identify blocking index n and cake compressibility s.",
           "points": 0,
           "levels": []
         },
         {
           "id": "biotherapeutic-manufacturing-case-criterion-3",
-          "criterion": "Keeps conclusions strictly bounded to synthetic parameter identifiability without clinical, regulatory BLA/CMC, lot-release, or therapeutic dosing claims.",
+          "criterion": "Couples capture residence-time scaling (halving τ from 6.00 to 3.00 min drops DBC_10% from 80% to 60% of static q_0, inflating cycles and buffer 1.33×) with LRV orthogonality—showing identical non-orthogonal repeats collapse from naive 9.00 LRV to -log10(2.50 × 10⁻⁵) = 4.60 LRV under a 0.01% resistant tail—and quantifies manifold chase recovery V_chase = 18.13 L for 99.0% transfer yield.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biotherapeutic-manufacturing-case-criterion-4",
+          "criterion": "Propagates correlated CPP covariance (+2·ρ_12·g_1·g_2·σ_x1·σ_x2 = +0.090) and analytical gage variance (+0.040) to compute true observed σ_y,obs = sqrt(0.310) = 0.557% and corrected C_pk,obs = 1.44 (versus overly optimistic 1.89 from independent noise-free quadrature), alongside multivariate corner checks.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biotherapeutic-manufacturing-case-criterion-5",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic bioprocess mass-balance and parameter-identifiability teaching models without clinical trial, regulatory BLA/CMC, commercial lot-release, or therapeutic dosing claims.",
           "points": 0,
           "levels": []
         }

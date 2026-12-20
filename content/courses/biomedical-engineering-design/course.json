@@ -6,7 +6,7 @@
   "domain": "Biomedical engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Biomedical Engineering Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV verification-trace virtual lab, 1 optional coupled biomedical instrument verification project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Biomedical Engineering Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV verification-trace virtual lab, 1 optional coupled biomedical instrument verification project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-20 (0.2.0): Wave 6H quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.75 / 2.77 / 20.380 / Slocum / Webster rigor), quantitative scaling and regime comparison tables, and model-breakdown/engineering-confounder subsections; corrected v0.1.0 worked-example arithmetic in M02/M05 and manifest summaries for L2/L3/L4/L5/L8; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering electrode-imbalance CMRR vs. AFE noise identifiability, Pennes perfusion-length/Arrhenius sensitivity, and Gage R&R vs. binomial n-sample verification power. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -662,13 +663,15 @@
             "biomedical-engineering-design-1:v-model-budget-table",
             "biomedical-engineering-design-1:v-model-select",
             "biomedical-engineering-design-1:axiomatic-independence",
-            "biomedical-engineering-design-1:rss-vs-worst-case"
+            "biomedical-engineering-design-1:rss-vs-worst-case",
+            "biomedical-engineering-design-1:correlated-abbe-budget"
           ],
           "card_ids": [
             "biomedical-engineering-design-1-card-1",
             "biomedical-engineering-design-1-card-2",
             "biomedical-engineering-design-1-card-3",
-            "biomedical-engineering-design-1-card-4"
+            "biomedical-engineering-design-1-card-4",
+            "biomedical-engineering-design-1-card-5"
           ]
         }
       ]
@@ -686,7 +689,7 @@
           "id": "biomedical-engineering-design-2",
           "title": "Kinematic Coupling, Exact Constraint & Precision Actuator Sizing",
           "reading": "modules/02-kinematic-coupling-exact-constraint-sizing.md",
-          "worked_example": "In a three-ball 45-degree Maxwell kinematic coupling preloaded with 180 N total axial force, each of the six contacts carries Fn = 180 / (3 × sqrt(2)) = 42.43 N. For a steel ball (R = 6.0 mm) on a flat hardened steel groove (E* = 115.4 GPa), Hertzian peak stress is sigma_max = 1791 MPa and normal deflection is delta = 3.24 um.",
+          "worked_example": "In a three-ball 45-degree Maxwell kinematic coupling preloaded with 180 N total axial force, each of the six contacts carries Fn = 180 / (3 × √2) = 42.43 N. For a steel ball (R = 6.0 mm) on a flat hardened steel groove (E_eff = 115.4 GPa), Hertzian contact radius is a = 118.3 μm, peak stress is p0 = 1448 MPa, normal deflection is δ = 2.332 μm, and local normal stiffness is k_n = 27.29 N/μm.",
           "objectives": [
             "biomedical-engineering-design-2-objective-1",
             "biomedical-engineering-design-2-objective-2",
@@ -698,13 +701,15 @@
             "biomedical-engineering-design-2:kinematic-sizing-table",
             "biomedical-engineering-design-2:exact-constraint-select",
             "biomedical-engineering-design-2:maxwell-vs-kelvin-coupling",
-            "biomedical-engineering-design-2:flexure-stiffness-scaling"
+            "biomedical-engineering-design-2:flexure-stiffness-scaling",
+            "biomedical-engineering-design-2:hertz-contact-stiffness"
           ],
           "card_ids": [
             "biomedical-engineering-design-2-card-1",
             "biomedical-engineering-design-2-card-2",
             "biomedical-engineering-design-2-card-3",
-            "biomedical-engineering-design-2-card-4"
+            "biomedical-engineering-design-2-card-4",
+            "biomedical-engineering-design-2-card-5"
           ]
         }
       ]
@@ -720,7 +725,7 @@
           "id": "biomedical-engineering-design-3",
           "title": "Krogh Cylinder Oxygen Transport & Tissue Diffusion-Reaction Bounds",
           "reading": "modules/03-krogh-cylinder-oxygen-transport.md",
-          "worked_example": "For a synthetic capillary of radius Rc = 4.0 um feeding tissue annulus Rt = 40.0 um with wall concentration C0 = 0.120 mol/m^3, diffusivity D = 2.00×10⁻⁹ m^2/s, and consumption Q0 = 0.080 mol/(m^3·s), the outer-edge concentration drop is 0.08615 mol/m^3, leaving C(Rt) = 0.03385 mol/m^3 and Damkohler number Da = 0.5333.",
+          "worked_example": "For a synthetic capillary of radius Rc = 4.0 μm feeding tissue annulus Rt = 40.0 μm with wall concentration C0 = 0.120 mol/m³, diffusivity D = 2.00 × 10⁻⁹ m²/s, and consumption Q0 = 0.080 mol/(m³·s), the outer-edge concentration drop is 0.05784 mol/m³, leaving C(Rt) = 0.06216 mol/m³, Damkohler number Da = 0.5333, and critical hypoxic radius R_crit = 53.50 μm.",
           "objectives": [
             "biomedical-engineering-design-3-objective-1",
             "biomedical-engineering-design-3-objective-2",
@@ -732,13 +737,15 @@
             "biomedical-engineering-design-3:krogh-sensitivity-table",
             "biomedical-engineering-design-3:krogh-assumptions-select",
             "biomedical-engineering-design-3:krogh-zero-flux-bc",
-            "biomedical-engineering-design-3:krogh-hypoxic-radius"
+            "biomedical-engineering-design-3:krogh-hypoxic-radius",
+            "biomedical-engineering-design-3:krogh-axial-depletion"
           ],
           "card_ids": [
             "biomedical-engineering-design-3-card-1",
             "biomedical-engineering-design-3-card-2",
             "biomedical-engineering-design-3-card-3",
-            "biomedical-engineering-design-3-card-4"
+            "biomedical-engineering-design-3-card-4",
+            "biomedical-engineering-design-3-card-5"
           ]
         }
       ]
@@ -754,7 +761,7 @@
           "id": "biomedical-engineering-design-4",
           "title": "Membrane Separators, Countercurrent Dialyzer KoA & Hollow-Fiber Sizing",
           "reading": "modules/04-membrane-separators-dialyzer-sizing.md",
-          "worked_example": "A synthetic countercurrent hollow-fiber module (KoA = 600 mL/min, Qb = 300 mL/min, Qd = 600 mL/min) yields NTU = 2.00, Cr = 0.500, effectiveness = 0.7852, and solute clearance Cl = 235.6 mL/min. Across 8000 parallel fibers (ri = 100 um, L = 0.25 m, mu = 3.0 mPa·s), blood-side pressure drop is 9.549 kPa.",
+          "worked_example": "A synthetic countercurrent hollow-fiber module (KoA = 600 mL/min, Qb = 300 mL/min, Qd = 600 mL/min) yields NT = 2.00, Z = 0.500, effectiveness = 0.7746, and diffusive clearance K = 232.4 mL/min. Across 8000 parallel fibers (ri = 100 μm, L = 0.250 m, μ = 3.00 mPa·s), blood-side pressure drop is 11.94 kPa and wall shear rate is 795.8 s⁻¹.",
           "objectives": [
             "biomedical-engineering-design-4-objective-1",
             "biomedical-engineering-design-4-objective-2",
@@ -766,13 +773,15 @@
             "biomedical-engineering-design-4:dialyzer-sizing-table",
             "biomedical-engineering-design-4:membrane-transport-select",
             "biomedical-engineering-design-4:poiseuille-radius-fourth",
-            "biomedical-engineering-design-4:ultrafiltration-sieving"
+            "biomedical-engineering-design-4:ultrafiltration-sieving",
+            "biomedical-engineering-design-4:uf-coupled-clearance"
           ],
           "card_ids": [
             "biomedical-engineering-design-4-card-1",
             "biomedical-engineering-design-4-card-2",
             "biomedical-engineering-design-4-card-3",
-            "biomedical-engineering-design-4-card-4"
+            "biomedical-engineering-design-4-card-4",
+            "biomedical-engineering-design-4-card-5"
           ]
         }
       ]
@@ -790,7 +799,7 @@
           "id": "biomedical-engineering-design-5",
           "title": "Biomaterial Cyclic Fatigue, Basquin-Goodman Life & Miner Damage Accumulation",
           "reading": "modules/05-cyclic-fatigue-goodman-miner-damage.md",
-          "worked_example": "A notched Ti-6Al-4V flexure (Kf = 1.40, sigma_e = 320 MPa, sigma_u = 900 MPa) under sigma_a = 110 MPa and sigma_m = 180 MPa achieves modified Goodman safety factor nf = 1 / (1.40×110/320 + 180/900) = 1.468. With Basquin parameters sigma_f' = 1400 MPa and b = -0.095, equivalent stress 192.5 MPa gives Nf = 2.66×10⁸ reversals.",
+          "worked_example": "A notched Ti-6Al-4V flexure (Kf = 1.40, σ_e = 320 MPa, σ_u = 900 MPa) under σ_a = 110 MPa and σ_m = 180 MPa achieves modified Goodman safety factor nf = 1 / (1.40 × 110 / 320 + 180 / 900) = 1.468. With Basquin parameters σ_f' = 1400 MPa and b = -0.095, equivalent stress 192.5 MPa gives Nf = 5.88 × 10⁸ cycles.",
           "objectives": [
             "biomedical-engineering-design-5-objective-1",
             "biomedical-engineering-design-5-objective-2",
@@ -802,13 +811,15 @@
             "biomedical-engineering-design-5:miner-damage-table",
             "biomedical-engineering-design-5:fatigue-design-select",
             "biomedical-engineering-design-5:goodman-vs-soderberg",
-            "biomedical-engineering-design-5:mean-stress-compression"
+            "biomedical-engineering-design-5:mean-stress-compression",
+            "biomedical-engineering-design-5:paris-crack-life"
           ],
           "card_ids": [
             "biomedical-engineering-design-5-card-1",
             "biomedical-engineering-design-5-card-2",
             "biomedical-engineering-design-5-card-3",
-            "biomedical-engineering-design-5-card-4"
+            "biomedical-engineering-design-5-card-4",
+            "biomedical-engineering-design-5-card-5"
           ]
         }
       ]
@@ -837,13 +848,15 @@
             "biomedical-engineering-design-6:sterilization-compat-table",
             "biomedical-engineering-design-6:sterilization-select",
             "biomedical-engineering-design-6:z-value-d-value",
-            "biomedical-engineering-design-6:gamma-crosslink-vs-scission"
+            "biomedical-engineering-design-6:gamma-crosslink-vs-scission",
+            "biomedical-engineering-design-6:arrhenius-exact-aaf"
           ],
           "card_ids": [
             "biomedical-engineering-design-6-card-1",
             "biomedical-engineering-design-6-card-2",
             "biomedical-engineering-design-6-card-3",
-            "biomedical-engineering-design-6-card-4"
+            "biomedical-engineering-design-6-card-4",
+            "biomedical-engineering-design-6-card-5"
           ]
         }
       ]
@@ -872,13 +885,15 @@
             "biomedical-engineering-design-7:isolation-cmrr-table",
             "biomedical-engineering-design-7:isolation-cmrr-select",
             "biomedical-engineering-design-7:drl-loop-purpose",
-            "biomedical-engineering-design-7:mains-capacitive-coupling"
+            "biomedical-engineering-design-7:mains-capacitive-coupling",
+            "biomedical-engineering-design-7:drl-residual-diff-uv"
           ],
           "card_ids": [
             "biomedical-engineering-design-7-card-1",
             "biomedical-engineering-design-7-card-2",
             "biomedical-engineering-design-7-card-3",
-            "biomedical-engineering-design-7-card-4"
+            "biomedical-engineering-design-7-card-4",
+            "biomedical-engineering-design-7-card-5"
           ]
         }
       ]
@@ -895,7 +910,7 @@
           "id": "biomedical-engineering-design-8",
           "title": "Low-Noise Analog Front-Ends, Noise Spectral Integration & ADC Quantization Budgets",
           "reading": "modules/08-low-noise-afe-spectral-adc-budgets.md",
-          "worked_example": "An instrumentation amplifier with en = 12.0 nV/rtHz, in = 0.20 pA/rtHz, source resistance Rs = 25.0 kOhm at 300 K, and 1st-order cutoff f_-3dB = 200 Hz (Bn = 314.16 Hz) exhibits total white spectral density 23.62 nV/rtHz and input-referred RMS noise vn,rms = 0.4186 uV.",
+          "worked_example": "An instrumentation amplifier with en = 12.0 nV/√Hz, in = 0.20 pA/√Hz, source resistance Rs = 25.0 kΩ at 300 K, and 1st-order cutoff f_-3dB = 200 Hz (Bn = 314.16 Hz) exhibits total white spectral density 24.15 nV/√Hz and white input-referred RMS noise vn,white = 0.4280 μV_rms (0.4479 μV_rms with a 15.0 Hz flicker corner over 0.10 to 314.16 Hz).",
           "objectives": [
             "biomedical-engineering-design-8-objective-1",
             "biomedical-engineering-design-8-objective-2",
@@ -907,13 +922,15 @@
             "biomedical-engineering-design-8:afe-adc-table",
             "biomedical-engineering-design-8:afe-noise-select",
             "biomedical-engineering-design-8:flicker-1f-corner",
-            "biomedical-engineering-design-8:antialias-nyquist-margin"
+            "biomedical-engineering-design-8:antialias-nyquist-margin",
+            "biomedical-engineering-design-8:flicker-white-total-noise"
           ],
           "card_ids": [
             "biomedical-engineering-design-8-card-1",
             "biomedical-engineering-design-8-card-2",
             "biomedical-engineering-design-8-card-3",
-            "biomedical-engineering-design-8-card-4"
+            "biomedical-engineering-design-8-card-4",
+            "biomedical-engineering-design-8-card-5"
           ]
         }
       ]
@@ -941,13 +958,15 @@
             "biomedical-engineering-design-9:bioheat-arrhenius-table",
             "biomedical-engineering-design-9:bioheat-select",
             "biomedical-engineering-design-9:skin-depth-freq",
-            "biomedical-engineering-design-9:perfusion-sink-term"
+            "biomedical-engineering-design-9:perfusion-sink-term",
+            "biomedical-engineering-design-9:pennes-transient-temp-rise"
           ],
           "card_ids": [
             "biomedical-engineering-design-9-card-1",
             "biomedical-engineering-design-9-card-2",
             "biomedical-engineering-design-9-card-3",
-            "biomedical-engineering-design-9-card-4"
+            "biomedical-engineering-design-9-card-4",
+            "biomedical-engineering-design-9-card-5"
           ]
         }
       ]
@@ -975,13 +994,15 @@
             "biomedical-engineering-design-10:fmea-budget-table",
             "biomedical-engineering-design-10:fta-fmea-select",
             "biomedical-engineering-design-10:k-out-of-n-voting",
-            "biomedical-engineering-design-10:exponential-memoryless"
+            "biomedical-engineering-design-10:exponential-memoryless",
+            "biomedical-engineering-design-10:weibull-wearout-reliability"
           ],
           "card_ids": [
             "biomedical-engineering-design-10-card-1",
             "biomedical-engineering-design-10-card-2",
             "biomedical-engineering-design-10-card-3",
-            "biomedical-engineering-design-10-card-4"
+            "biomedical-engineering-design-10-card-4",
+            "biomedical-engineering-design-10-card-5"
           ]
         }
       ]
@@ -1010,13 +1031,15 @@
             "biomedical-engineering-design-11:tolerance-gage-table",
             "biomedical-engineering-design-11:metrology-select",
             "biomedical-engineering-design-11:ndc-threshold",
-            "biomedical-engineering-design-11:cp-vs-cpk"
+            "biomedical-engineering-design-11:cp-vs-cpk",
+            "biomedical-engineering-design-11:cpk-lower-confidence-bound"
           ],
           "card_ids": [
             "biomedical-engineering-design-11-card-1",
             "biomedical-engineering-design-11-card-2",
             "biomedical-engineering-design-11-card-3",
-            "biomedical-engineering-design-11-card-4"
+            "biomedical-engineering-design-11-card-4",
+            "biomedical-engineering-design-11-card-5"
           ]
         }
       ]
@@ -1047,13 +1070,15 @@
             "biomedical-engineering-design-12:stack-sampling-table",
             "biomedical-engineering-design-12:stack-sampling-select",
             "biomedical-engineering-design-12:rss-independence-assumption",
-            "biomedical-engineering-design-12:verification-vs-validation"
+            "biomedical-engineering-design-12:verification-vs-validation",
+            "biomedical-engineering-design-12:oc-curve-producer-risk"
           ],
           "card_ids": [
             "biomedical-engineering-design-12-card-1",
             "biomedical-engineering-design-12-card-2",
             "biomedical-engineering-design-12-card-3",
-            "biomedical-engineering-design-12-card-4"
+            "biomedical-engineering-design-12-card-4",
+            "biomedical-engineering-design-12-card-5"
           ]
         }
       ]
@@ -1260,9 +1285,10 @@
         "biomedical-engineering-design-1:v-model-budget-table",
         "biomedical-engineering-design-1:v-model-select",
         "biomedical-engineering-design-1:axiomatic-independence",
-        "biomedical-engineering-design-1:rss-vs-worst-case"
+        "biomedical-engineering-design-1:rss-vs-worst-case",
+        "biomedical-engineering-design-1:correlated-abbe-budget"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "biomedical-engineering-design-2-practice",
@@ -1283,9 +1309,10 @@
         "biomedical-engineering-design-2:kinematic-sizing-table",
         "biomedical-engineering-design-2:exact-constraint-select",
         "biomedical-engineering-design-2:maxwell-vs-kelvin-coupling",
-        "biomedical-engineering-design-2:flexure-stiffness-scaling"
+        "biomedical-engineering-design-2:flexure-stiffness-scaling",
+        "biomedical-engineering-design-2:hertz-contact-stiffness"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "biomedical-engineering-design-3-practice",
@@ -1306,9 +1333,10 @@
         "biomedical-engineering-design-3:krogh-sensitivity-table",
         "biomedical-engineering-design-3:krogh-assumptions-select",
         "biomedical-engineering-design-3:krogh-zero-flux-bc",
-        "biomedical-engineering-design-3:krogh-hypoxic-radius"
+        "biomedical-engineering-design-3:krogh-hypoxic-radius",
+        "biomedical-engineering-design-3:krogh-axial-depletion"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "biomedical-engineering-design-4-practice",
@@ -1329,9 +1357,10 @@
         "biomedical-engineering-design-4:dialyzer-sizing-table",
         "biomedical-engineering-design-4:membrane-transport-select",
         "biomedical-engineering-design-4:poiseuille-radius-fourth",
-        "biomedical-engineering-design-4:ultrafiltration-sieving"
+        "biomedical-engineering-design-4:ultrafiltration-sieving",
+        "biomedical-engineering-design-4:uf-coupled-clearance"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "biomedical-engineering-design-5-practice",
@@ -1352,9 +1381,10 @@
         "biomedical-engineering-design-5:miner-damage-table",
         "biomedical-engineering-design-5:fatigue-design-select",
         "biomedical-engineering-design-5:goodman-vs-soderberg",
-        "biomedical-engineering-design-5:mean-stress-compression"
+        "biomedical-engineering-design-5:mean-stress-compression",
+        "biomedical-engineering-design-5:paris-crack-life"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "biomedical-engineering-design-6-practice",
@@ -1375,9 +1405,10 @@
         "biomedical-engineering-design-6:sterilization-compat-table",
         "biomedical-engineering-design-6:sterilization-select",
         "biomedical-engineering-design-6:z-value-d-value",
-        "biomedical-engineering-design-6:gamma-crosslink-vs-scission"
+        "biomedical-engineering-design-6:gamma-crosslink-vs-scission",
+        "biomedical-engineering-design-6:arrhenius-exact-aaf"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "biomedical-engineering-design-7-practice",
@@ -1398,9 +1429,10 @@
         "biomedical-engineering-design-7:isolation-cmrr-table",
         "biomedical-engineering-design-7:isolation-cmrr-select",
         "biomedical-engineering-design-7:drl-loop-purpose",
-        "biomedical-engineering-design-7:mains-capacitive-coupling"
+        "biomedical-engineering-design-7:mains-capacitive-coupling",
+        "biomedical-engineering-design-7:drl-residual-diff-uv"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "biomedical-engineering-design-8-practice",
@@ -1421,9 +1453,10 @@
         "biomedical-engineering-design-8:afe-adc-table",
         "biomedical-engineering-design-8:afe-noise-select",
         "biomedical-engineering-design-8:flicker-1f-corner",
-        "biomedical-engineering-design-8:antialias-nyquist-margin"
+        "biomedical-engineering-design-8:antialias-nyquist-margin",
+        "biomedical-engineering-design-8:flicker-white-total-noise"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "biomedical-engineering-design-9-practice",
@@ -1444,9 +1477,10 @@
         "biomedical-engineering-design-9:bioheat-arrhenius-table",
         "biomedical-engineering-design-9:bioheat-select",
         "biomedical-engineering-design-9:skin-depth-freq",
-        "biomedical-engineering-design-9:perfusion-sink-term"
+        "biomedical-engineering-design-9:perfusion-sink-term",
+        "biomedical-engineering-design-9:pennes-transient-temp-rise"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "biomedical-engineering-design-10-practice",
@@ -1467,9 +1501,10 @@
         "biomedical-engineering-design-10:fmea-budget-table",
         "biomedical-engineering-design-10:fta-fmea-select",
         "biomedical-engineering-design-10:k-out-of-n-voting",
-        "biomedical-engineering-design-10:exponential-memoryless"
+        "biomedical-engineering-design-10:exponential-memoryless",
+        "biomedical-engineering-design-10:weibull-wearout-reliability"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "biomedical-engineering-design-11-practice",
@@ -1490,9 +1525,10 @@
         "biomedical-engineering-design-11:tolerance-gage-table",
         "biomedical-engineering-design-11:metrology-select",
         "biomedical-engineering-design-11:ndc-threshold",
-        "biomedical-engineering-design-11:cp-vs-cpk"
+        "biomedical-engineering-design-11:cp-vs-cpk",
+        "biomedical-engineering-design-11:cpk-lower-confidence-bound"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "biomedical-engineering-design-12-practice",
@@ -1513,9 +1549,10 @@
         "biomedical-engineering-design-12:stack-sampling-table",
         "biomedical-engineering-design-12:stack-sampling-select",
         "biomedical-engineering-design-12:rss-independence-assumption",
-        "biomedical-engineering-design-12:verification-vs-validation"
+        "biomedical-engineering-design-12:verification-vs-validation",
+        "biomedical-engineering-design-12:oc-curve-producer-risk"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "biomedical-engineering-design-13-lab",
@@ -1693,10 +1730,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Biomedical Engineering Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV verification-trace virtual lab, optional coupled instrument verification project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-20",
+      "summary": "Wave 6H quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability, bioheat/Arrhenius sensitivity, and verification-power criteria. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All geometries, transport coefficients, fatigue parameters, isolation specs, SAR levels, and verification traces are synthetic teaching models rather than experimental bench measurements.",
     "Clinical translation, clinical trial execution, FDA 510(k)/PMA/De Novo or EMA regulatory approval pathways, medical device commercialization/distribution, and human patient dosing or therapeutic delivery protocols are explicitly out of scope.",

@@ -1,4 +1,4 @@
-"""Biotherapeutic Manufacturing 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Biotherapeutic Manufacturing 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -80,17 +80,22 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     ivcd1 = sum(0.5 * (xv1[i] + xv1[i + 1]) * (t1[i + 1] - t1[i]) for i in range(4))
     p1 = 1.0e-3 * 1.25 * ivcd1
     td1 = math.log(2.0) / (math.log(2.50 / 0.40) / 36.0)
+    mu_net1 = 0.0450 - 0.0050
+    dxv1_lp = 0.50 * math.exp(mu_net1 * 96.0) - 0.50
+    p1_lp = 1.0e-3 * (40.0 * dxv1_lp + 1.20 * (dxv1_lp / mu_net1))
 
     # L2
     db2 = 0.022 - (1.0 - 0.96) * 0.060
     fb2 = 500.0 * db2
     mp2 = 1450.0 * 4.20 - 1000.0 * 0.80
+    f_exp2 = ((0.035 * 1000.0 * 2.00) / (0.35 * 250.0)) * math.exp(0.035 * 40.0)
 
     # L3
     kla3 = (0.320 * 25.0) / (0.210 - 0.070)
     nu3 = 1.20e-3 / 1010.0
     eps3 = 85.0 / 1010.0
     eta3 = ((nu3**3 / eps3) ** 0.25) * 1.0e6
+    kla_scale3 = 42.0 * (4.00 ** (0.45 - 0.60))
 
     # L4
     omega4 = 2.0 * math.pi * (5400.0 / 60.0)
@@ -98,42 +103,65 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         2.0 * math.pi * 80.0 * omega4**2 * (0.200**3 - 0.080**3)
     ) / (3.0 * G_ACCEL * math.tan(math.radians(40.0)))
     q2_4 = 180.0 * (sigma4 / 1200.0)
+    d50_scale4 = 0.850 * (5000.0 / 4000.0) * math.sqrt((1200.0 / 900.0) * (1.65 / 1.10))
 
     # L5
     a5 = 1.20 * (2400.0 / 180.0 + 2400.0 / (140.0 * 2.50))
     slope5 = (40.0 / 0.800 - 10.0 / 0.350) / (40.0 - 10.0)
     vmax5 = 1.0 / slope5
+    j_decay5 = 600.0 / (1.0 + (600.0 * 1.50) / 450.0) ** 2
 
     # L6
     nd6 = -math.log(0.250 / 150.0) / (1.0 - 0.040)
     vd6 = nd6 * 80.0
     j6 = 28.0 * math.log(240.0 / 60.0)
+    j_lev6 = (
+        (36.0 / math.log(260.0 / 65.0))
+        * (((1.60 / 0.40) / (0.40 / 0.20)) ** (1.0 / 3.0))
+        * math.log(260.0 / 130.0)
+    )
 
     # L7
     q7 = (85.0 * 0.450 * 2.50) / (1.0 + 0.450 * 2.50)
     uopt7 = math.sqrt(1.80 / 0.0020)
+    q7_shock = (96.0 * 0.500 * 4.00) / (1.0 + 0.500 * 4.00)
+    u_shock7 = 180.0 / (0.38 + q7_shock / 4.00)
 
     # L8
     dbc8 = 2.80 * (56.0 - 0.38 * 2.50) / 2.50
     dp2_8 = 0.090 * (30.0 / 15.0) ** 2
+    v10_8 = (60.0 * 5.00) / 3.00 - (45.0 * math.log(9.0)) / (2.20 * 3.00)
 
     # L9
     margin9 = (4.80 + 5.00 + 5.40) - (8.40 + 6.00)
     t9_min = (4.50 * math.log(10.0)) / 0.230
+    lrv_cap9 = -math.log10((1.0 - 1.0e-4) * ((10.0 ** (-4.50)) ** 2) + 1.0e-4 * (0.50**2))
 
     # L10
     y_tot10 = 0.94 * 0.88 * 0.92 * 0.95
     m_harv10 = 4.50 / y_tot10
     hcp_out10 = 2400.0 / (0.90 / 0.015)
+    t_max10 = 0.0250 / (6.00e-6 * 80.0 * (1.0 - 0.0250))
 
     # L11
     ncyc11 = 8400.0 / (42.0 * 40.0)
     vbuf11 = ncyc11 * 22.0 * 40.0 + 7.0 * 60.0
     vwfi11 = 4800.0 * (1.0 - 1.0 / 12.0)
+    v_chase11 = 9.00 * math.log(9.00 / (120.0 * (1.0 - 0.990)))
 
     # L12
     cpk12 = min((100.0 - 98.2) / (3.0 * 0.45), (98.2 - 95.0) / (3.0 * 0.45))
     y_corner12 = 92.0 - 1.8 * 1.0 - 2.4 * 1.0 - 1.5 * 1.0 - 0.8 * 1.0 - 0.6 * 1.0
+    sigma_y12 = math.sqrt(
+        (-1.50 * 0.20) ** 2
+        + (-1.20 * 0.25) ** 2
+        + 2.0 * 0.50 * (-1.50 * 0.20) * (-1.20 * 0.25)
+        + 0.20**2
+    )
+    cpk_obs12 = min(
+        (100.00 - 97.60) / (3.0 * sigma_y12),
+        (97.60 - 95.00) / (3.0 * sigma_y12),
+    )
 
     # L13
     bm02, bm06 = traces["BM02"], traces["BM06"]
@@ -165,28 +193,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:batch-titer-gl": (p1, "g/L"),
         f"{CID}-1:doubling-time-h": (td1, "h"),
+        f"{CID}-1:luedeking-piret-titer": (p1_lp, "g/L"),
         f"{CID}-2:perfusion-bleed-lh": (fb2, "L/h"),
         f"{CID}-2:fedbatch-mass-g": (mp2, "g"),
+        f"{CID}-2:fedbatch-exp-feed": (f_exp2, "L/h"),
         f"{CID}-3:required-kla": (kla3, "1/h"),
         f"{CID}-3:kolmogorov-eta": (eta3, "μm"),
+        f"{CID}-3:scaleup-tip-speed-kla": (kla_scale3, "1/h"),
         f"{CID}-4:disc-sigma-m2": (sigma4, "m^2"),
         f"{CID}-4:scaled-feed-lh": (q2_4, "L/h"),
+        f"{CID}-4:centrifuge-d50-speed-scaling": (d50_scale4, "μm"),
         f"{CID}-5:depth-area-m2": (a5, "m^2"),
         f"{CID}-5:vmax-bench-l": (vmax5, "L"),
+        f"{CID}-5:standard-blocking-flux-decay": (j_decay5, "L/m^2/h"),
         f"{CID}-6:df-buffer-l": (vd6, "L"),
         f"{CID}-6:film-flux-lmh": (j6, "L/m^2/h"),
+        f"{CID}-6:tff-leveque-flux-scaling": (j_lev6, "L/m^2/h"),
         f"{CID}-7:langmuir-q-gl": (q7, "g/L"),
         f"{CID}-7:van-deemter-uopt": (uopt7, "cm/h"),
+        f"{CID}-7:langmuir-shock-velocity": (u_shock7, "cm/h"),
         f"{CID}-8:dbc10-gl": (dbc8, "g/L"),
         f"{CID}-8:scaled-dp-mpa": (dp2_8, "MPa"),
+        f"{CID}-8:thomas-breakthrough-volume": (v10_8, "L"),
         f"{CID}-9:lrv-margin": (margin9, ""),
         f"{CID}-9:inactivation-time-min": (t9_min, "min"),
+        f"{CID}-9:subpopulation-lrv-cap": (lrv_cap9, ""),
         f"{CID}-10:harvest-mass-kg": (m_harv10, "kg"),
         f"{CID}-10:hcp-out-ppm": (hcp_out10, ""),
+        f"{CID}-10:second-order-aggregation-hold": (t_max10, "h"),
         f"{CID}-11:batch-buffer-l": (vbuf11, "L"),
         f"{CID}-11:inline-wfi-l": (vwfi11, "L"),
+        f"{CID}-11:holdup-chase-volume": (v_chase11, "L"),
         f"{CID}-12:cpk-index": (cpk12, ""),
         f"{CID}-12:rsm-corner-y": (y_corner12, ""),
+        f"{CID}-12:correlated-cpp-cpk": (cpk_obs12, ""),
         f"{CID}-13:bm02-ycent": (bm02_ycent, ""),
         f"{CID}-13:bm06-residual-salt": (bm06_salt, ""),
         f"{CID}-14:coupled-cycles": (ncyc14, ""),
@@ -401,7 +441,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_biotherapeutic_manufacturing_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -414,7 +454,7 @@ def test_biotherapeutic_manufacturing_package_structure_provenance_and_exclusion
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

@@ -15,10 +15,10 @@ No course or candidate is activated by this command. `--check` detects report dr
 | biochemistry | 0.8.0 | partial | unreviewed | formative-only | 11 |
 | bioethics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | biomaterials | 0.7.0 | partial | unreviewed | formative-only | 0 |
-| biomedical-engineering-design | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| biomedical-engineering-design | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | biophysics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | bioreactors | 0.7.2 | partial | unreviewed | formative-only | 0 |
-| biotherapeutic-manufacturing | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| biotherapeutic-manufacturing | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | calculus-1 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | calculus-2 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | calculus-3 | 0.7.0 | partial | unreviewed | formative-only | 0 |
@@ -42,7 +42,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | engineering-design-experimental-methods | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | feedback-control | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | fluid-mechanics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| gene-therapy | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| gene-therapy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-1 | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-2 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | genetics | 0.10.1 | partial | unreviewed | formative-only | 0 |
@@ -86,7 +86,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | stem-cell-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | structural-design-site-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | thermodynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| tissue-engineered-drug-discovery | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| tissue-engineered-drug-discovery | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | transport | 0.7.0 | partial | unreviewed | formative-only | 0 |
 
 ## Candidate inventory

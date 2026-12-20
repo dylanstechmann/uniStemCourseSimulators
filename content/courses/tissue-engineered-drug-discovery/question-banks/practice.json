@@ -281,6 +281,40 @@
       }
     },
     {
+      "id": "tissue-engineered-drug-discovery-1:spheroid-rcrit-um",
+      "type": "numeric",
+      "prompt": "A synthetic 3D multicellular spheroid has effective oxygen diffusivity D = 1.60 × 10^-9 m^2/s, surface oxygen concentration C_0 = 0.210 mol/m^3, and uniform zero-order oxygen consumption V_max = 0.0320 mol/(m^3·s). Using the spherical reaction-diffusion derivation R_crit = sqrt(6 × D × C_0 / V_max), calculate the necrotic-core critical radius R_crit in um. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 250.99800796022265,
+        "unit": "um",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate R_crit = sqrt(6 × D × C_0 / V_max) in meters and multiply by 10^6 to convert to um.",
+        "solution": "R_crit = sqrt(6 × 1.60 × 10^-9 × 0.210 / 0.0320) = sqrt(6.30 × 10^-8) m = 251.0 um.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "tissue-engineered-drug-discovery-2:isometric-flow-ul-min",
       "type": "numeric",
       "prompt": "A synthetic reference liver compartment has V_ref = 1600 mL and Q_ref = 1280 mL/min. To build a microphysiological chip at volume reduction factor alpha_vol = 4.00×10⁴ while matching reference residence time tau = V/Q directly, calculate the required chip flow rate in uL/min. Enter the numerical value only.",
@@ -551,6 +585,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-2:barrier-area-distortion",
+      "type": "numeric",
+      "prompt": "A miniaturized barrier-liver chip scales organ volume down by factor alpha = 1.00 × 10^6. If epithelial barrier surface area scales geometrically (A proportional to alpha^(-2/3)) while perfusion flow follows Kleiber metabolic allometry (Q proportional to alpha^(-3/4)) at fixed permeability P_app, calculate the resulting dimensionless distortion ratio B_chip / B_ref = (P_app × A / Q)_chip / (P_app × A / Q)_ref = alpha^(1/12). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.162277660168379,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute alpha^(-2/3) / alpha^(-3/4) = alpha^(3/4 - 2/3) = alpha^(1/12) for alpha = 10^6.",
+        "solution": "B_chip / B_ref = (10^6)^(1/12) = 10^(1/2) = 3.162.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -842,6 +908,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-3:sphere-effectiveness-factor",
+      "type": "numeric",
+      "prompt": "A synthetic hepatic spheroid of radius R_s = 240 um metabolizes a first-order substrate with rate constant k_1 = 0.0900 s^-1 and effective diffusivity D_eff = 4.00 × 10^-10 m^2/s. Evaluate the spherical Thiele modulus Phi_s = R_s × sqrt(k_1 / D_eff) and calculate the dimensionless spherical effectiveness factor eta_sphere = (3 / Phi_s) × (coth(Phi_s) - 1 / Phi_s). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.6030970912105128,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First convert R_s = 2.40 × 10^-4 m to find Phi_s = 3.600, then compute coth(3.600) = 1 / tanh(3.600) and evaluate eta_sphere.",
+        "solution": "Phi_s = 2.40 × 10^-4 × sqrt(0.0900 / (4.00 × 10^-10)) = 3.600; eta_sphere = (3 / 3.600) × (1.00149 - 0.27778) = 0.6031.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1146,6 +1244,40 @@
       }
     },
     {
+      "id": "tissue-engineered-drug-discovery-4:peclet-mixing-length-mm",
+      "type": "numeric",
+      "prompt": "A rectangular microchannel of width w = 400 um and height h = 120 um is perfused at volumetric flow rate Q = 30.0 uL/min with a macromolecule of diffusivity D = 6.00 × 10^-11 m^2/s. Using the channel Peclet number Pe_h = Q / (w × D), calculate the transverse diffusive mixing length L_mix = Pe_h × h in mm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2499.9999999999995,
+        "unit": "mm",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert Q = 30.0 uL/min to 5.00 × 10^-10 m^3/s, compute Pe_h = Q / (w × D), and multiply by h = 0.120 mm.",
+        "solution": "Pe_h = (5.00 × 10^-10) / (4.00 × 10^-4 × 6.00 × 10^-11) = 20.833; L_mix = 20.833 × 0.120 mm = 2.500 mm.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "tissue-engineered-drug-discovery-5:net-teer-ohm-cm2",
       "type": "numeric",
       "prompt": "A synthetic epithelial barrier grown on a 0.330 cm^2 insert records R_total = 1450 Ohm while the cell-free blank insert records R_blank = 150 Ohm. Calculate net unit-area TEER in Ohm*cm^2. Enter the numerical value only.",
@@ -1420,6 +1552,38 @@
       }
     },
     {
+      "id": "tissue-engineered-drug-discovery-5:cable-teer-inflation",
+      "type": "numeric",
+      "prompt": "A symmetric two-channel microfluidic barrier chip has channel heights h_1 = h_2 = 0.0250 cm, overlapping membrane length L = 1.20 cm, media conductivity kappa_e = 0.0160 S/cm, and true barrier unit-area resistance R_m = 180.0 Ohm·cm^2. From the microchannel cable length constant lambda_c = sqrt(kappa_e × h × R_m / 2), calculate the opposing-port apparent TEER inflation factor TEER_app / TEER_true = (L / (2 × lambda_c)) / tanh(L / (2 × lambda_c)). Enter the dimensionless ratio only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.173630104219688,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute lambda_c = sqrt(0.0160 × 0.0250 × 180.0 / 2) in cm, form u = L / (2 × lambda_c), and evaluate u / tanh(u).",
+        "solution": "lambda_c = sqrt(0.0360) = 0.18974 cm, u = 1.20 / (2 × 0.18974) = 3.1623, giving TEER_app / TEER_true = 3.1623 / tanh(3.1623) = 3.174.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "tissue-engineered-drug-discovery-6:papp-ab",
       "type": "numeric",
       "prompt": "Under sink conditions across a 0.330 cm^2 barrier, a compound dosed apically at C_0 = 12.0 uM (12.0 nmol/cm^3) appears in the basolateral receiver at dQ/dt = 7.92×10⁻⁵ nmol/s. Calculate P_app(A->B) in units of 10^-5 cm/s (e.g. enter 2.0 for 2.0×10⁻⁵ cm/s). Enter the numerical value only.",
@@ -1690,6 +1854,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-6:nonsink-exact-papp",
+      "type": "numeric",
+      "prompt": "In a non-sink Transwell experiment (A_mem = 0.330 cm^2, donor V_d = 0.300 cm^3, receiver V_r = 0.600 cm^3) dosed at C_0 = 15.0 uM, receiver concentration reaches C_r = 2.50 uM after t = 3600 s. Using exact two-compartment equilibration C_eq = V_d × C_0 / (V_d + V_r) and P_app,exact = -(V_d × V_r / ((V_d + V_r) × A_mem × t)) × ln(1 - C_r / C_eq), compute P_app,exact in units of 10^-5 cm/s (enter the bare scaled number, e.g., 11.7 for 11.7 × 10^-5 cm/s).",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 11.669144453871127,
+        "unit": "",
+        "tolerance": 0.08,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find C_eq = 5.00 uM, evaluate -ln(1 - 2.50 / 5.00) = ln(2), multiply by V_d × V_r / ((V_d + V_r) × A_mem × t), and scale by 10^5.",
+        "solution": "C_eq = 5.00 uM, V_d × V_r / (V_d + V_r) = 0.200 cm^3, so P_app,exact = (0.200 × ln(2)) / (0.330 × 3600) = 1.167 × 10^-4 cm/s = 11.67 (× 10^-5 cm/s).",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1987,6 +2183,41 @@
       }
     },
     {
+      "id": "tissue-engineered-drug-discovery-7:crank-sorp-ec50-shift",
+      "type": "numeric",
+      "prompt": "A synthetic lipophilic compound with true unbound potency EC_50,u = 0.250 uM is incubated for t = 3600 s in a PDMS microchannel (wetted area A_wetted = 0.500 cm^2, media volume V_m = 4.00 × 10^-3 cm^3, K_p = 4.00, D_PDMS = 1.50 × 10^-7 cm^2/s) containing serum with bound-to-free media ratio f_b = 1.50. Using the exact Crank semi-infinite penetration depth delta_Crank = 2 × sqrt(D_PDMS × t / pi) to set r_V = A_wetted × delta_Crank / V_m, calculate the shifted apparent nominal EC_50,app = EC_50,u × (1 + K_p × r_V + f_b) in uM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.902645291776237,
+        "unit": "uM",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute delta_Crank = 2 × sqrt(1.50 × 10^-7 × 3600 / pi) in cm, evaluate r_V = 0.500 × delta_Crank / 0.00400, then multiply EC_50,u by (1 + K_p × r_V + f_b).",
+        "solution": "delta_Crank = 0.02622 cm, r_V = 3.278, 1 / f_free = 1 + 4.00 × 3.278 + 1.50 = 15.611, so EC_50,app = 0.250 × 15.611 = 3.903 uM.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "tissue-engineered-drug-discovery-8:wsm-clearance",
       "type": "numeric",
       "prompt": "A synthetic liver MPS chamber is perfused at Q_H = 24.0 uL/min with perfusate unbound fraction f_u = 0.300 and intrinsic clearance CL_int = 120.0 uL/min. Using the well-stirred model, calculate hepatic organ clearance CL_H,WS in uL/min. Enter the numerical value only.",
@@ -2274,6 +2505,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-8:high-extraction-clint-ratio",
+      "type": "numeric",
+      "prompt": "A high-extraction synthetic liver MPS chamber observes steady-state extraction ratio E_H = 0.880 at fixed perfusion Q_H and unbound fraction f_u. Compute the dimensionless ratio of well-stirred inferred intrinsic clearance to parallel-tube inferred intrinsic clearance, CL_int,WS / CL_int,PT = (E_H / (1 - E_H)) / (-ln(1 - E_H)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.458689548788845,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Invert kappa_WS = 0.880 / 0.120 and kappa_PT = -ln(0.120), then divide kappa_WS by kappa_PT.",
+        "solution": "kappa_WS = 7.3333 and kappa_PT = -ln(0.120) = 2.1203, giving CL_int,WS / CL_int,PT = 7.3333 / 2.1203 = 3.459.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2575,6 +2838,38 @@
       }
     },
     {
+      "id": "tissue-engineered-drug-discovery-9:selectivity-margin-90-10",
+      "type": "numeric",
+      "prompt": "A synthetic two-tissue in vitro screen measures unbound functional potency EC_50,u = 0.500 uM (Hill slope n_func = 2.00) in a target module and unbound cytotoxicity IC_50,u = 25.0 uM (Hill slope n_tox = 1.00) in an off-target module over matched incubation duration. Compute the slope-corrected in vitro selectivity window M_90/10 = IC_10,u / EC_90,u = SI_50 × 9^(-(1 / n_func + 1 / n_tox)). Enter the dimensionless ratio only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.8518518518518516,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute SI_50 = 25.0 / 0.500 = 50.0, evaluate exponent -(1/2 + 1/1) = -1.5, and multiply 50.0 by 9^(-1.5) = 1 / 27.",
+        "solution": "EC_90,u = 0.500 × 3 = 1.500 uM and IC_10,u = 25.0 / 9 = 2.778 uM, so M_90/10 = 50.0 / 27.0 = 1.852.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "tissue-engineered-drug-discovery-10:z-prime-value",
       "type": "numeric",
       "prompt": "A synthetic 3D spheroid viability plate records positive control mu_p = 1500 RLU (sigma_p = 60.0 RLU) and negative control mu_n = 300 RLU (sigma_n = 30.0 RLU). Calculate the dimensionless assay Z'-factor. Enter the numerical value only.",
@@ -2866,6 +3161,38 @@
       }
     },
     {
+      "id": "tissue-engineered-drug-discovery-10:edge-drift-zprime",
+      "type": "numeric",
+      "prompt": "In a synthetic 3D spheroid luminescence plate, positive controls have grand mean mu_p = 2000 RLU and intrinsic replicate noise sigma_eps,p = 80.0 RLU, while negative controls have mu_n = 400 RLU and sigma_n = 40.0 RLU (unaffected by edge drift). If fraction w_e = 0.50 of positive-control wells sit on the plate perimeter with systematic evaporative offset Delta_edge = 300.0 RLU, use ANOVA variance decomposition sigma_obs,p = sqrt(sigma_eps,p^2 + w_e × (1 - w_e) × Delta_edge^2) to calculate the observed plate Z'-factor. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.60625,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add edge variance 0.50 × 0.50 × 300^2 = 22500 to 80^2 = 6400 to get sigma_obs,p = 170.0 RLU, then evaluate Z' = 1 - 3 × (sigma_obs,p + sigma_n) / |mu_p - mu_n|.",
+        "solution": "sigma_obs,p = sqrt(6400 + 22500) = 170.0 RLU, so Z' = 1 - 3 × (170.0 + 40.0) / 1600 = 1 - 630 / 1600 = 0.6063.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "tissue-engineered-drug-discovery-11:metabolite-peak-time",
       "type": "numeric",
       "prompt": "A closed-loop two-organ MPS (total fluid volume V_sys = 3000 uL) clears parent drug P at CL_H = 15.0 uL/min and clears downstream metabolite M at CL_M = 45.0 uL/min. Assuming M(0) = 0, calculate the time t_peak in minutes when metabolite concentration peaks. Enter the value and unit.",
@@ -3144,6 +3471,40 @@
       }
     },
     {
+      "id": "tissue-engineered-drug-discovery-11:reservoir-slow-eigenvalue",
+      "type": "numeric",
+      "prompt": "A coupled two-compartment recirculating MPS links a mixing reservoir (V_r = 1000 uL) and a well-stirred hepatic chamber (V_h = 100 uL) at circulation flow Q = 30.0 uL/min with unbound hepatic intrinsic clearance CL_u = 30.0 uL/min. From the 2×2 state matrix A with Tr(A) = -(Q/V_r + (Q + CL_u)/V_h) and det(A) = Q × CL_u / (V_r × V_h), calculate the magnitude of the slow systemic decay eigenvalue |lambda_slow| in min^-1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.01462523408248817,
+        "unit": "min^-1",
+        "tolerance": 0.0003,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute Tr(A) = -0.630 min^-1 and det(A) = 0.00900 min^-2, then evaluate |lambda_slow| = 0.5 × (-Tr(A) - sqrt(Tr(A)^2 - 4 × det(A))).",
+        "solution": "Tr(A) = -(0.030 + 0.600) = -0.630 min^-1, det(A) = 900 / 100000 = 0.00900 min^-2; |lambda_slow| = 0.5 × (0.630 - sqrt(0.3969 - 0.0360)) = 0.01463 min^-1.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "tissue-engineered-drug-discovery-12:ivive-scaled-clint",
       "type": "numeric",
       "prompt": "A synthetic hepatocyte MPS yields apparent clearance CL_int,app = 21.0 uL/(min * 10^6 cells) at incubation free fraction f_u,inc = 0.700. Using synthetic reference hepatocellularity HPGL = 120e6 cells/g and organ mass W_L = 1500 g, compute scaled unbound organ intrinsic clearance CL_int,u,scaled in mL/min. Enter the numerical value only.",
@@ -3414,6 +3775,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic tissue-engineered drug discovery practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "tissue-engineered-drug-discovery-12:ivive-log-variance-fe95",
+      "type": "numeric",
+      "prompt": "A synthetic bottom-up IVIVE sensitivity chain predicts theoretical extraction E_H = 0.250 with independent log-standard deviations sigma_ln(CL_int,app) = 0.20, sigma_ln(f_u,inc) = 0.15, sigma_ln(f_u,p) = 0.25, and sigma_ln(ISEF) = 0.30 (other intrinsic scaling factors fixed), plus flow log-SD sigma_ln(Q_H) = 0.16. Using sigma_ln(CL_H)^2 = (1 - E_H)^2 × sigma_ln(Y)^2 + E_H^2 × sigma_ln(Q_H)^2, calculate the dimensionless 95% multiplicative fold-uncertainty factor FE_95 = exp(1.96 × sigma_ln(CL_H)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "tissue-engineered-drug-discovery-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.9859650990229436,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum sigma_ln(Y)^2 = 0.20^2 + 0.15^2 + 0.25^2 + 0.30^2 = 0.2150, weight by (1 - 0.250)^2 plus 0.250^2 × 0.16^2, take the square root, and exponentiate 1.96 × sigma_ln(CL_H).",
+        "solution": "sigma_ln(Y)^2 = 0.2150; sigma_ln(CL_H)^2 = 0.5625 × 0.2150 + 0.0625 × 0.0256 = 0.12254, so sigma_ln(CL_H) = 0.3501 and FE_95 = exp(1.96 × 0.3501) = 1.986.",
+        "lesson_ids": [
+          "tissue-engineered-drug-discovery-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic tissue-engineered drug discovery derivation practice item developed with AI assistance on 2026-12-20 for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

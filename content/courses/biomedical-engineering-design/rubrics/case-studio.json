@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "biomedical-engineering-design:case",
-      "prompt": "A synthetic bioinstrumentation front-end achieves effective common-mode rejection CMRR_eff = 79.17 dB at electrode impedance mismatch dZe = 2.0 kOhm, and a separate metrology check reports Gage R&R %GRR = 14.0%. Explain why neither scalar measurement uniquely identifies (CMRR_amp, Zin,cm) or (sigma_repeat, sigma_reprod), and propose two orthogonal verification perturbations that resolve the degeneracies without claiming clinical or regulatory validation.",
+      "prompt": "Evaluate three coupled biomedical-engineering-design identifiability and verification probes across synthetic models: (1) Two front-end candidates (M1: CMRR_amp = 95.0 dB, Z_in,cm = 21.69 MΩ; M2: CMRR_amp = 110.0 dB, Z_in,cm = 18.72 MΩ) both measure CMRR_eff = 79.17 dB at electrode mismatch ΔZ_e = 2.0 kΩ, while a single AFE output-noise reading of 0.4280 μV_rms at R_s = 25.0 kΩ (f_-3dB = 200 Hz) confounds amplifier e_n, Johnson thermal noise 4 k_B T R_s, and 1/f flicker; (2) In a conceptual tissue-simulating phantom (k_t = 0.50 W/(m·K), ρ = 1050 kg/m³, SAR = 4.80 W/kg), halving effective perfusion W_b from 3600 to 1800 W/(m³·K) simultaneously widens perfusion length λ_p and doubles ΔT_ss, while a +3.0 K baseline error near 45.0 °C (E_a = 2.80 × 10⁵ J/mol) steeply amplifies Arrhenius Ω; and (3) A pooled metrology check reports %GRR = 14.0%, while an attribute verification plan selects n = 59 (c = 0) for 95%/95% reliability demonstration. Quantitatively diagnose each degeneracy, sensitivity, and verification-power trade-off while keeping all conclusions strictly bounded to synthetic pre-clinical engineering models.",
       "mode": "self-assessment",
       "objective_ids": [
         "biomedical-engineering-design-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "biomedical-engineering-design-case-criterion-1",
-          "criterion": "Explains that 1/CMRR_eff = 1/CMRR_amp + dZe/Zin,cm leaves internal amplifier rejection and common-mode input impedance confounded at a single dZe, requiring dZe = 0 and stepped series resistor sweeps.",
+          "criterion": "Resolves electrode-imbalance CMRR vs. AFE noise identifiability quantitatively: shows 1/CMRR_eff = 1/CMRR_amp + ΔZ_e/Z_in,cm requires shorting ΔZ_e = 0 (separating M1 vs. M2 by 15.0 dB) and stepping ΔZ_e to 10.0 kΩ (66.40 dB vs. 65.39 dB, Δ = 1.00 dB), while shorting R_s = 0 (dropping white noise from 0.4280 to 0.2127 μV_rms) and sweeping low-frequency PSD isolates amplifier e_n and 1/f corner f_c from source Johnson noise.",
           "points": 0,
           "levels": []
         },
         {
           "id": "biomedical-engineering-design-case-criterion-2",
-          "criterion": "Explains that pooled %GRR confounds equipment repeatability (sigma_repeat) with operator reproducibility (sigma_reprod), requiring a crossed multi-operator ANOVA design.",
+          "criterion": "Quantifies Pennes perfusion-length and Arrhenius Ω sensitivity: shows halving W_b from 3600 to 1800 W/(m³·K) expands λ_p = √(k_t/W_b) by √2 (11.79 mm to 16.67 mm) and doubles steady elevation ΔT_ss (1.400 K to 2.800 K, raising Arrhenius rate by 1.62× above 37 °C), while d(ln Ω)/dT = E_a/(R T²) ≈ 0.333 K⁻¹ near 45.0 °C multiplies Ω by 2.69× for a +3.0 K shift.",
           "points": 0,
           "levels": []
         },
         {
           "id": "biomedical-engineering-design-case-criterion-3",
-          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability without clinical trial, FDA/EMA regulatory, commercialization, or human dosing claims.",
+          "criterion": "Evaluates Gage R&R vs. binomial n-sample verification power: explains why pooled %GRR = 14.0% (exceeding 10%) requires crossed multi-operator ANOVA to separate σ_repeat from σ_reprod before trusting variable C_pk or tolerance intervals (e.g., n = 30 with k₁ = 2.209), and shows that a c = 0, n = 59 attribute plan incurs 44.73% producer risk at 1.0% AQL (versus 23.84% at n = 93, c = 1) while remaining blind to continuous safety margin.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "biomedical-engineering-design-case-criterion-4",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic mathematical model identifiability and benchtop engineering verification without FDA 510(k)/PMA, IEC 60601, ISO 13485, clinical trial, commercialization, or human patient dosing claims.",
           "points": 0,
           "levels": []
         }

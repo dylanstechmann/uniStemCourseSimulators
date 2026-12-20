@@ -1,6 +1,6 @@
 # Tissue-Engineered Systems for Drug Discovery
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative Year 4 biomedical engineering connecting 2D vs. 3D media-to-cell dilution and receptor depletion, organ-on-a-chip allometric and residence-time scaling, 3D hydrogel Damkohler and Thiele oxygen diffusion limits, microfluidic Poiseuille wall shear stress and Peclet transport, TEER and Randles barrier impedance, apparent permeability $P_{\text{app}}$ and efflux polarity, PDMS hydrophobic sorption free-fraction corrections, well-stirred vs. parallel-tube hepatic clearance models, Hill concentration–response selectivity, HTS $Z'$-factor and SSMD assay quality control, multi-organ recirculating loop coupling, conceptual IVIVE scaling bounds, synthetic MPS trace reconciliation, and parameter identifiability case analysis. Original, unreviewed, and formative-only.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [2D Monolayer vs. 3D Tissue-Engineered Assay Architectures and Microphysiological Relevance](modules/01-2d-vs-3d-tissue-assay-architectures.md) | 6 | 4 |
-| 2 | [Organ-on-a-Chip Allometric Scaling and Compartment Residence Time Matching](modules/02-allometric-residence-time-scaling.md) | 6 | 4 |
-| 3 | [3D Hydrogel and Spheroid Transport: Damkohler Number, Thiele Modulus, and Oxygen Limits](modules/03-hydrogel-damkohler-thiele-diffusion.md) | 6 | 4 |
-| 4 | [Microfluidic Channel Flow, Poiseuille Wall Shear Stress, and Peclet Transport](modules/04-microfluidic-shear-peclet-transport.md) | 6 | 4 |
-| 5 | [TEER and Barrier Impedance: Series Resistance Modeling and Paracellular Integrity](modules/05-teer-barrier-impedance-modeling.md) | 6 | 4 |
-| 6 | [Transwell and MPS Barrier Transport: Apparent Permeability, Mass Balance, and Efflux Polarity](modules/06-barrier-permeability-efflux-mass-balance.md) | 6 | 4 |
-| 7 | [PDMS Hydrophobic Sorption, Free-Fraction Shifts, and Alternative Chip Polymers](modules/07-pdms-sorption-free-fraction-corrections.md) | 6 | 4 |
-| 8 | [Hepatic Clearance Models: Well-Stirred vs. Parallel-Tube and Intrinsic Clearance Scaling](modules/08-hepatic-clearance-well-stirred-parallel-tube.md) | 6 | 4 |
-| 9 | [Concentration-Response Curves, Hill Kinetics, and Functional Selectivity Windows](modules/09-concentration-response-hill-selectivity.md) | 6 | 4 |
-| 10 | [High-Throughput Screening Assay Quality: Z'-Factor, Signal-to-Background, and SSMD](modules/10-hts-assay-quality-z-prime-qc.md) | 6 | 4 |
-| 11 | [Multi-Organ MPS Coupling and Recirculating Compartment Mass Balances](modules/11-multi-organ-mps-recirculating-coupling.md) | 6 | 4 |
-| 12 | [In Vitro-In Vivo Extrapolation (IVIVE) Scaling and Conceptual Extrapolation Limits](modules/12-ivive-scaling-extrapolation-limits.md); [Virtual Lab: Synthetic MPS Shear, Permeability, PDMS Sorption, and Z'-Factor Reconciliation](labs/mps-assay-trace-lab.md) | 12 | 8 |
+| 1 | [2D Monolayer vs. 3D Tissue-Engineered Assay Architectures and Microphysiological Relevance](modules/01-2d-vs-3d-tissue-assay-architectures.md) | 7 | 5 |
+| 2 | [Organ-on-a-Chip Allometric Scaling and Compartment Residence Time Matching](modules/02-allometric-residence-time-scaling.md) | 7 | 5 |
+| 3 | [3D Hydrogel and Spheroid Transport: Damkohler Number, Thiele Modulus, and Oxygen Limits](modules/03-hydrogel-damkohler-thiele-diffusion.md) | 7 | 5 |
+| 4 | [Microfluidic Channel Flow, Poiseuille Wall Shear Stress, and Peclet Transport](modules/04-microfluidic-shear-peclet-transport.md) | 7 | 5 |
+| 5 | [TEER and Barrier Impedance: Series Resistance Modeling and Paracellular Integrity](modules/05-teer-barrier-impedance-modeling.md) | 7 | 5 |
+| 6 | [Transwell and MPS Barrier Transport: Apparent Permeability, Mass Balance, and Efflux Polarity](modules/06-barrier-permeability-efflux-mass-balance.md) | 7 | 5 |
+| 7 | [PDMS Hydrophobic Sorption, Free-Fraction Shifts, and Alternative Chip Polymers](modules/07-pdms-sorption-free-fraction-corrections.md) | 7 | 5 |
+| 8 | [Hepatic Clearance Models: Well-Stirred vs. Parallel-Tube and Intrinsic Clearance Scaling](modules/08-hepatic-clearance-well-stirred-parallel-tube.md) | 7 | 5 |
+| 9 | [Concentration-Response Curves, Hill Kinetics, and Functional Selectivity Windows](modules/09-concentration-response-hill-selectivity.md) | 7 | 5 |
+| 10 | [High-Throughput Screening Assay Quality: Z'-Factor, Signal-to-Background, and SSMD](modules/10-hts-assay-quality-z-prime-qc.md) | 7 | 5 |
+| 11 | [Multi-Organ MPS Coupling and Recirculating Compartment Mass Balances](modules/11-multi-organ-mps-recirculating-coupling.md) | 7 | 5 |
+| 12 | [In Vitro-In Vivo Extrapolation (IVIVE) Scaling and Conceptual Extrapolation Limits](modules/12-ivive-scaling-extrapolation-limits.md); [Virtual Lab: Synthetic MPS Shear, Permeability, PDMS Sorption, and Z'-Factor Reconciliation](labs/mps-assay-trace-lab.md) | 13 | 9 |
 | 13 | [Coupled Multi-Constraint MPS Design Trade-Offs: Oxygen, Shear, Sorption, and Throughput](modules/13-coupled-mps-design-tradeoffs.md); [MPS Assay-Qualification Multi-Constraint Audit Project Guide (Optional, Ungraded)](assignments/mps-qualification-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Coupled Transport, Sorption, Clearance, and Assay Quality](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Parameter Identifiability and Artifact Diagnostics in Synthetic MPS Models](modules/15-mps-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants), 68 retrieval cards, 1 synthetic CSV MPS-trace virtual lab (`labs/mps-assay-trace-lab.md`), 1 optional MPS assay-qualification project guide (`assignments/mps-qualification-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime comparison tables, and model-breakdown/confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV MPS-trace virtual lab (`labs/mps-assay-trace-lab.md`), 1 optional MPS assay-qualification project guide (`assignments/mps-qualification-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including an expanded quantitative identifiability and IVIVE log-variance diagnostic case). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

@@ -304,6 +304,38 @@
       }
     },
     {
+      "id": "gene-therapy-1:wlc-capsid-bending-energy",
+      "type": "numeric",
+      "prompt": "In synthetic capsid-mechanics model SynthCap-1D, a double-stranded DNA genome of contour length L = 1564 nm (4600 bp at 0.34 nm/bp) and persistence length l_p = 50.0 nm is spooled at effective curvature radius R_eff = 9.50 nm inside an icosahedral cavity. Using the worm-like chain elastic bending energy F_bend / (k_B T) = l_p · L / (2 · R_eff²), calculate the dimensionless elastic bending free-energy penalty F_bend / (k_B T). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 433.2409972299169,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate l_p · L = 50.0 × 1564 = 78200 nm² and divide by 2 · R_eff² = 2 × 90.25 = 180.5 nm².",
+        "solution": "F_bend / (k_B T) = (50.0 × 1564) / (2 × 9.50²) = 78200 / 180.5 = 433.2 k_B T.",
+        "lesson_ids": [
+          "gene-therapy-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "gene-therapy-2:langmuir-occupancy",
       "type": "numeric",
       "prompt": "A synthetic vector suspension at free concentration [V] = 15.0 nM binds a model cell-surface receptor with equilibrium dissociation constant K_D = 25.0 nM. Calculate the fractional receptor occupancy theta = [V] / ([V] + K_D). Enter the numerical value only.",
@@ -604,6 +636,38 @@
       }
     },
     {
+      "id": "gene-therapy-2:entry-chain-pi-ratio",
+      "type": "numeric",
+      "prompt": "In synthetic viral-entry kinetic chain SynthEntry-2D, fraction p_bind = 0.45 of input particles bind target surface receptors; bound particles internalize at k_int = 0.18 min⁻¹ versus dissociating at k_off = 0.42 min⁻¹; internalized particles escape endosomes at k_esc = 0.036 min⁻¹ versus lysosomal degradation at k_deg = 0.144 min⁻¹; and fraction p_nuc = 0.28 of escaped particles reach nuclear transcription. Using η_trans = p_bind · [k_int / (k_off + k_int)] · [k_esc / (k_esc + k_deg)] · p_nuc, calculate the physical-to-infectious particle ratio P/I = 1 / η_trans. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 132.27513227513225,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute p_int = 0.18 / 0.60 = 0.300 and p_esc = 0.036 / 0.180 = 0.200, multiply by p_bind = 0.45 and p_nuc = 0.28, then invert.",
+        "solution": "p_int = 0.300 and p_esc = 0.200, giving η_trans = 0.45 × 0.300 × 0.200 × 0.28 = 0.00756 and P/I = 1 / 0.00756 = 132.3 physical particles per infectious event.",
+        "lesson_ids": [
+          "gene-therapy-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "gene-therapy-3:nb-untransduced-frac",
       "type": "numeric",
       "prompt": "A synthetic heterogeneous cell population exhibits overdispersed vector integration described by a Negative Binomial distribution with bulk mean lambda = 1.50 copies/cell and Gamma shape r = 3.0. Calculate the untransduced cell fraction P_NB(0) = (1 + lambda / r)^(-r). Enter the numerical value only.",
@@ -900,6 +964,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic gene-therapy practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-3:poisson-high-copy-tail",
+      "type": "numeric",
+      "prompt": "In synthetic integrating-vector population SynthVCN-3D under homogeneous Poisson transduction at bulk mean copy number λ = 1.80 copies/cell, evaluate the exact high-copy tail fraction P(K ≥ 4) = 1 - exp(-λ) · (1 + λ + λ² / 2 + λ³ / 6) expressed as a percentage. Enter the value and unit (%).",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10.870839470920535,
+        "unit": "%",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum 1 + 1.80 + 1.62 + 0.972 = 5.392, multiply by exp(-1.80) = 0.16530, subtract from 1, and convert to percent.",
+        "solution": "P(K ≤ 3) = exp(-1.80) × (1 + 1.80 + 1.62 + 0.972) = 0.16530 × 5.392 = 0.89129, so P(K ≥ 4) = 1 - 0.89129 = 0.10871 = 10.87%.",
+        "lesson_ids": [
+          "gene-therapy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1208,6 +1304,38 @@
       }
     },
     {
+      "id": "gene-therapy-4:episome-vs-integrated-crossover",
+      "type": "numeric",
+      "prompt": "In synthetic dividing-culture model SynthPersist-4D, an episomal vector starts at E_ep,0 = 40.0 copies/cell and decays at combined degradation-plus-dilution rate k_eff = 0.0310 h⁻¹, while an integrating vector starts at E_int,0 = 2.00 copies/cell and experiences first-order epigenetic silencing at k_sil = 0.0020 h⁻¹ (zero mitotic dilution). Solve E_ep,0 · exp(-k_eff · t_cross) = E_int,0 · exp(-k_sil · t_cross) for the crossover time t_cross in hours. Enter the value and unit (h).",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 103.3011128811721,
+        "unit": "h",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Take natural logs to isolate t_cross = ln(E_ep,0 / E_int,0) / (k_eff - k_sil).",
+        "solution": "t_cross = ln(40.0 / 2.00) / (0.0310 - 0.0020) = ln(20) / 0.0290 = 2.9957 / 0.0290 = 103.3 h.",
+        "lesson_ids": [
+          "gene-therapy-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "gene-therapy-5:duplex-delta-g",
       "type": "numeric",
       "prompt": "A synthetic 19-mer siRNA guide strand hybridizes to target mRNA with dH^o = -135.0 kcal/mol and dS^o = -0.370 kcal/(mol*K). Calculate the standard binding free energy dG^o at T = 310.15 K (37 C) in kcal/mol. Enter the numerical value only.",
@@ -1504,6 +1632,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic gene-therapy practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-5:saturable-risc-steady-state",
+      "type": "numeric",
+      "prompt": "In synthetic RNAi kinetic model SynthRISC-5D, a high-abundance target mRNA is synthesized at α_m = 2.40 nM/min and decays basally at γ_m = 0.040 min⁻¹ (baseline M_0 = 60.0 nM), while loaded Ago2-RISC operates at V_max = k_cat · [E]_T = 1.80 nM/min and K_m = 10.0 nM. Solve the exact saturable Michaelis–Menten steady-state quadratic γ_m · M_ss² + (γ_m · K_m + V_max - α_m) · M_ss - α_m · K_m = 0 for the positive root M_ss in nM. Enter the value and unit (nM).",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 27.122144504490265,
+        "unit": "nM",
+        "tolerance": 0.25,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute a = 0.040, b = 0.040 × 10.0 + 1.80 - 2.40 = -0.20, and c = -24.0 into M_ss = (-b + sqrt(b² - 4ac)) / (2a).",
+        "solution": "The quadratic is 0.040 M_ss² - 0.20 M_ss - 24.0 = 0, giving discriminant 0.04 + 3.84 = 3.88 and M_ss = (0.20 + 1.9698) / 0.080 = 27.12 nM (54.8% knockdown vs. 81.8% predicted by the unsaturated linear approximation).",
+        "lesson_ids": [
+          "gene-therapy-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1812,6 +1972,38 @@
       }
     },
     {
+      "id": "gene-therapy-6:lnp-isoelectric-ph",
+      "type": "numeric",
+      "prompt": "In synthetic LNP charge-balance model SynthLNP-6D, an ionizable lipid with apparent pK_a = 6.35 is complexed with ssRNA at molar charge ratio N/P = 6.00. Setting net particle charge per phosphate q_net(pH) = (N/P) · f_+(pH) - 1 = 0 with f_+(pH) = 1 / (1 + 10^(pH - pK_a)), compute the charge-neutrality (isoelectric) pH_iso = pK_a + log10(N/P - 1). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.048970004336018,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Charge neutrality requires f_+(pH_iso) = 1 / (N/P) = 1/6, so 10^(pH_iso - 6.35) = 5.00.",
+        "solution": "pH_iso = 6.35 + log10(6.00 - 1) = 6.35 + log10(5.00) = 6.35 + 0.6990 = 7.049.",
+        "lesson_ids": [
+          "gene-therapy-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "gene-therapy-7:pam-search-time",
       "type": "numeric",
       "prompt": "A synthetic genome contains N_PAM = 3.0×10⁸ candidate PAM motifs interrogated sequentially by N_RNP = 1000 active Cas9 RNP complexes operating independently in parallel, with mean dwell time tau_PAM = 2.0×10⁻³ s per PAM. Calculate the characteristic search time tau_search = N_PAM * tau_PAM / N_RNP in seconds. Enter the value and unit (s).",
@@ -2116,6 +2308,38 @@
       }
     },
     {
+      "id": "gene-therapy-7:dsb-peak-timing",
+      "type": "numeric",
+      "prompt": "In synthetic Cas9 cleavage–repair kinetic chain SynthDSB-7D, uncut alleles undergo irreversible cleavage at k_cut = 0.120 h⁻¹ into transient double-strand breaks B(t), which resolve across NHEJ, MMEJ, and HDR at combined repair rate k_tot = 0.920 h⁻¹. From the exact transient solution B(t) = [k_cut / (k_tot - k_cut)] · [exp(-k_cut · t) - exp(-k_tot · t)], calculate the peak DSB accumulation time t_peak = ln(k_tot / k_cut) / (k_tot - k_cut) in hours. Enter the value and unit (h).",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.5461024090763,
+        "unit": "h",
+        "tolerance": 0.03,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Set dB/dt = 0 to obtain k_cut · exp(-k_cut · t_peak) = k_tot · exp(-k_tot · t_peak), then compute ln(0.920 / 0.120) / (0.920 - 0.120).",
+        "solution": "t_peak = ln(0.920 / 0.120) / (0.920 - 0.120) = ln(7.6667) / 0.800 = 2.0369 / 0.800 = 2.546 h.",
+        "lesson_ids": [
+          "gene-therapy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "gene-therapy-8:base-editor-clean-edit",
       "type": "numeric",
       "prompt": "A synthetic cytosine base editor window contains one target C (p_t = 0.72) and m = 3 identical bystander C nucleotides each independently edited with probability p_b = 0.20. Calculate the clean bystander-free target editing probability P_clean = p_t * (1 - p_b)^m. Enter the numerical value only.",
@@ -2412,6 +2636,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic gene-therapy practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-8:base-editor-optimal-purity",
+      "type": "numeric",
+      "prompt": "In synthetic base-editor kinetic model SynthBE-8D, the target nucleotide deaminates at rate k_t = 0.60 h⁻¹ while m = 2 adjacent bystander sites each deaminate independently at k_b = 0.075 h⁻¹, giving selectivity ratio ρ = k_t / (m · k_b) = 4.00. Maximizing clean editing yield P_clean(τ) = [1 - exp(-k_t · τ)] · exp(-m · k_b · τ) at optimal exposure τ_opt = ln(1 + ρ) / k_t yields P_clean,max = ρ / (1 + ρ)^(1 + 1/ρ). Calculate P_clean,max. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.5349922439811376,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "With ρ = 0.60 / (2 × 0.075) = 4.00, evaluate 4.00 / 5.00^(1.25).",
+        "solution": "ρ = 4.00 gives τ_opt = ln(5) / 0.60 = 2.682 h and P_clean,max = 4.00 / 5.00^(1.25) = 4.00 / 7.4767 = 0.5350 (53.50%).",
+        "lesson_ids": [
+          "gene-therapy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2716,6 +2972,38 @@
       }
     },
     {
+      "id": "gene-therapy-9:ddpcr-optimal-min-droplets",
+      "type": "numeric",
+      "prompt": "In synthetic digital-PCR design model SynthDD-9D, an assay operates at the Cramér–Rao relative-variance optimum λ* = 1.59362 copies/droplet (solving exp(λ*) · (2 - λ*) = 2), where asymptotic relative standard error is RSE(λ*) = sqrt(exp(λ*) - 1) / (λ* · sqrt(N_tot)). Compute the minimum number of uniform droplets N_min = (exp(λ*) - 1) / (λ*² · RSE_target²) required to reach RSE_target = 0.010 (1.0% relative standard error). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 15441.386523708701,
+        "unit": "",
+        "tolerance": 50.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate exp(1.59362) - 1 = 3.92155 and divide by (1.59362)² × (0.010)² = 0.00025396.",
+        "solution": "At λ* = 1.59362, (exp(λ*) - 1) / λ*² = 3.92155 / 2.53962 = 1.54414, so N_min = 1.54414 / 0.0001 = 15441 droplets.",
+        "lesson_ids": [
+          "gene-therapy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "gene-therapy-10:uv-full-fraction",
       "type": "numeric",
       "prompt": "A purified synthetic AAV sample exhibits UV absorbance ratio R_obs = A_260 / A_280 = 1.170. Using pure empty ratio R_E = 0.600, pure full ratio R_F = 1.350, and 280 nm extinction enhancement alpha = 1.250, calculate the exact full-capsid fraction f_full = (R_obs - R_E) / ((R_obs - R_E) + alpha * (R_F - R_obs)). Enter the numerical value only.",
@@ -3012,6 +3300,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic gene-therapy practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-10:uv-error-propagation-sensitivity",
+      "type": "numeric",
+      "prompt": "In synthetic UV spectral-deconvolution model SynthUV-10D (R_E = 0.600, R_F = 1.350, α = 1.250), a purified capsid sample measures R_obs = 1.200 with ratio uncertainty σ_R = 0.015. Using exact Beer–Lambert differential sensitivity ∂f_full/∂R_obs = α · (R_F - R_E) / [(R_obs - R_E) + α · (R_F - R_obs)]², calculate the propagated full-capsid fraction uncertainty σ_f = |∂f_full/∂R_obs| · σ_R. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.02267573696145124,
+        "unit": "",
+        "tolerance": 0.0008,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the denominator D = (1.200 - 0.600) + 1.250 × (1.350 - 1.200) = 0.7875, evaluate sensitivity 1.250 × 0.750 / D², and multiply by 0.015.",
+        "solution": "Denominator D = 0.600 + 0.1875 = 0.7875; ∂f_full/∂R_obs = 0.9375 / 0.62016 = 1.5117; σ_f = 1.5117 × 0.015 = 0.02268 (±2.27 percentage points).",
+        "lesson_ids": [
+          "gene-therapy-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3316,6 +3636,38 @@
       }
     },
     {
+      "id": "gene-therapy-11:ctl-pulsed-clearance-survival",
+      "type": "numeric",
+      "prompt": "In synthetic adaptive-immunity model SynthCTL-11D, a transient capsid-specific CTL wave decays exponentially as E(t) = E_peak · exp(-δ_E · t) with initial clearance rate k_CTL · E_peak = 0.090 d⁻¹ and effector contraction rate δ_E = 0.075 d⁻¹. Integrating dT/dt = -k_CTL · E(t) · T(t) to t → ∞ yields the asymptotic surviving transduced-cell fraction T_∞ / T_0 = exp(-k_CTL · E_peak / δ_E). Calculate T_∞ / T_0 expressed as a percentage. Enter the value and unit (%).",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 30.119421191220212,
+        "unit": "%",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the dimensionless clearance impulse J_CTL = 0.090 / 0.075 = 1.200 and evaluate 100 × exp(-1.200).",
+        "solution": "J_CTL = 0.090 / 0.075 = 1.200, giving T_∞ / T_0 = exp(-1.200) = 0.3012 = 30.12%.",
+        "lesson_ids": [
+          "gene-therapy-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "gene-therapy-12:ngs-depth-power",
       "type": "numeric",
       "prompt": "Calculate the minimum continuous independent read count n_min = ln(0.05) / ln(1 - p_true) needed to achieve 95% binomial detection power (at least 1 alt read) for a true off-target allele fraction p_true = 0.0020 (0.20%) in an error-free assay. Enter the numerical value only.",
@@ -3612,6 +3964,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic gene-therapy practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "gene-therapy-12:multi-loci-umi-contrast-depth",
+      "type": "numeric",
+      "prompt": "In synthetic off-target panel SynthNGS-12D screening M = 50 candidate loci, untreated mock background error is p_c = 0.0020 and a treated locus carries true excess edit rate Δ = 0.0030 (so p_t = 0.0050 and pooled mean p_bar = 0.0035). Using two-proportion sizing n_arm = 2 · p_bar · (1 - p_bar) · (Z_α + Z_β)² / Δ² with Bonferroni-adjusted two-sided Z_α = 3.291 and 80% power Z_β = 0.842, calculate the required independent UMI molecules per arm n_arm. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "gene-therapy-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 13239.257957722224,
+        "unit": "",
+        "tolerance": 40.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Z_α + Z_β = 4.133, evaluate 2 × 0.0035 × 0.9965 × 4.133², and divide by 0.0030² = 9.0 × 10⁻⁶.",
+        "solution": "2 · p_bar · (1 - p_bar) = 0.0069755 and (3.291 + 0.842)² = 17.0817, so n_arm = 0.11915 / (9.0 × 10⁻⁶) = 13239 independent UMI molecules per arm.",
+        "lesson_ids": [
+          "gene-therapy-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic gene-therapy derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

@@ -284,6 +284,40 @@
       }
     },
     {
+      "id": "biomedical-engineering-design-1:correlated-abbe-budget",
+      "type": "numeric",
+      "prompt": "A synthetic optical slide stage has tip positioning error y = x₁ + L_Abbe × θ, where vertical Abbe offset is L_Abbe = 40.0 mm, translational encoder uncertainty is σ_x = 1.20 μm, guideway pitch uncertainty is σ_θ = 25.0 μrad (25.0 × 10⁻⁶ rad), and shared thermal drift induces correlation ρ = 0.50 between x₁ and θ. Using first-order correlated variance propagation σ_y = √(σ_x² + (L_Abbe × σ_θ)² + 2 × ρ × σ_x × L_Abbe × σ_θ), compute the combined tip standard deviation σ_y in μm. Enter the value and unit (um or μm).",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.9078784028338913,
+        "unit": "um",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Convert L_Abbe × σ_θ = 40.0 × 10³ μm × 25.0 × 10⁻⁶ rad = 1.000 μm, then include the +2 × ρ covariance term.",
+        "solution": "With L_Abbe × σ_θ = 1.000 μm and ρ = 0.50, σ_y = √(1.20² + 1.00² + 2 × 0.50 × 1.20 × 1.00) = √3.64 = 1.908 μm (compared to 1.562 μm if correlation were ignored).",
+        "lesson_ids": [
+          "biomedical-engineering-design-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biomedical-engineering-design-2:hertz-contact-stress",
       "type": "numeric",
       "prompt": "A synthetic three-ball 45-degree Maxwell kinematic coupling uses hardened steel balls (R = 5.0 mm, E = 210 GPa, nu = 0.30) on matching hardened steel vee flats under a centered axial preload of 240 N. Calculate the peak Hertzian compressive contact stress sigma_max in MPa. Enter the value and unit.",
@@ -570,6 +604,41 @@
       }
     },
     {
+      "id": "biomedical-engineering-design-2:hertz-contact-stiffness",
+      "type": "numeric",
+      "prompt": "In a synthetic Maxwell kinematic coupling, a hardened steel sphere of effective radius R_eff = 8.00 mm presses against a flat hardened steel vee-groove (combined contact modulus E_eff = 115.4 GPa) under normal contact load F_n = 60.0 N. From the Hertzian circular contact radius a = (3 × F_n × R_eff / (4 × E_eff))^(1/3), compute the linearized local normal contact stiffness k_n = dF_n/dδ = 2 × E_eff × a in N/μm. Enter the value and unit (N/um or N/μm).",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 33.72365997515139,
+        "unit": "N/um",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute a in meters using R_eff = 0.0080 m and E_eff = 115.4 × 10⁹ Pa, evaluate k_n = 2 × E_eff × a in N/m, and divide by 10⁶ to convert to N/μm.",
+        "solution": "Contact radius is a = (3 × 60.0 × 0.0080 / (4 × 115.4 × 10⁹))^(1/3) = 146.1 μm, giving k_n = 2 × 115.4 × 10⁹ × 1.461 × 10⁻⁴ = 33.72 × 10⁶ N/m = 33.72 N/μm.",
+        "lesson_ids": [
+          "biomedical-engineering-design-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biomedical-engineering-design-3:krogh-outer-conc",
       "type": "numeric",
       "prompt": "In a synthetic Krogh cylinder tissue model (Rc = 5.0 um, Rt = 50.0 um, capillary wall C0 = 0.150 mM, diffusivity D = 2.00×10⁻⁹ m^2/s, zero-order uptake Q0 = 0.080 mol/(m^3*s); note 1 mol/m^3 = 1 mM), calculate the outer tissue concentration C(Rt) in mM. Enter the value and unit.",
@@ -846,6 +915,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biomedical engineering design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-3:krogh-axial-depletion",
+      "type": "numeric",
+      "prompt": "A synthetic perfused bioreactor microchannel of capillary radius R_c = 5.0 μm, outer Krogh tissue radius R_t = 45.0 μm, and length L = 600 μm carries an acellular perfusate at volumetric flow rate Q_cap = 2.00 × 10⁻¹² m³/s with inlet dissolved oxygen C_in = 0.200 mM (0.200 mol/m³). Assuming uniform zero-order tissue consumption Q₀ = 0.060 mol/(m³·s) and no hypoxic starvation along the length, use the steady axial mass balance C(L) = C_in − π × (R_t² − R_c²) × Q₀ × L / Q_cap to compute the outlet capillary oxygen concentration C(L) in mM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.08690266447076743,
+        "unit": "mM",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute annulus cross-sectional area π × ((45.0 × 10⁻⁶)² − (5.0 × 10⁻⁶)²) in m², multiply by Q₀ × L, divide by Q_cap, and subtract from 0.200 mM.",
+        "solution": "Axial uptake drop is π × (2000 × 10⁻¹²) × 0.060 × (600 × 10⁻⁶) / (2.00 × 10⁻¹²) = 0.11310 mM, leaving outlet lumen concentration C(L) = 0.200 − 0.11310 = 0.08690 mM.",
+        "lesson_ids": [
+          "biomedical-engineering-design-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1147,6 +1251,41 @@
       }
     },
     {
+      "id": "biomedical-engineering-design-4:uf-coupled-clearance",
+      "type": "numeric",
+      "prompt": "A synthetic balanced-flow countercurrent hollow-fiber cartridge operates at Q_B = Q_D = 250 mL/min (Z = 1) with mass-transfer-area product K_o A = 500 mL/min, plus net ultrafiltration flow Q_f = 20.0 mL/min for a solute with sieving coefficient S_c = 0.750. First compute balanced-flow diffusive clearance K_diff = Q_B × N_T / (1 + N_T) (where N_T = K_o A / Q_B), then apply the convective-diffusive coupling relation K_tot = K_diff + Q_f × S_c × (1 − K_diff / Q_B) to find total clearance K_tot in mL/min. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 171.66666666666666,
+        "unit": "mL/min",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 3,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate N_T = 2.00 so K_diff = 250 × (2/3) = 166.7 mL/min, then weight Q_f × S_c by the unextracted fraction (1 − K_diff/Q_B) = 1/3.",
+        "solution": "Balanced-flow diffusive clearance is K_diff = 166.67 mL/min (ε = 2/3). Adding convective sieving yields K_tot = 166.67 + 20.0 × 0.750 × (1/3) = 171.67 mL/min.",
+        "lesson_ids": [
+          "biomedical-engineering-design-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biomedical-engineering-design-5:goodman-safety-factor",
       "type": "numeric",
       "prompt": "A notched biomaterial flexure (Kf = 1.40, endurance limit sigma_e = 300 MPa, ultimate tensile strength sigma_u = 900 MPa) operates under alternating stress sigma_a = 100 MPa and mean stress sigma_m = 180 MPa. Calculate the modified Goodman fatigue safety factor nf. Enter the numerical value only.",
@@ -1434,6 +1573,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biomedical engineering design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-5:paris-crack-life",
+      "type": "numeric",
+      "prompt": "A synthetic stainless-steel biomedical flexure contains an initial surface micro-flaw a_i = 0.250 mm (2.50 × 10⁻⁴ m) growing to critical crack length a_c = 4.00 mm (4.00 × 10⁻³ m) under constant-amplitude cyclic stress range Δσ = 150 MPa with geometry factor Y = 1.12. Using Paris-law constants m = 3.00 and C = 1.00 × 10⁻¹¹ m/(cycle·(MPa·√m)³), integrate da/dN = C × (Y × Δσ × √(π × a))^m to compute crack-propagation life N_p in thousands of cycles (N_p / 10³). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 359.30941773866755,
+        "unit": "",
+        "tolerance": 3.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use N_p = (a_i^(1 − m/2) − a_c^(1 − m/2)) / (C × (m/2 − 1) × (Y × Δσ × √π)^m) with a_i and a_c in meters and Δσ in MPa, then divide by 1000.",
+        "solution": "With m = 3.00, a_i^(−0.5) − a_c^(−0.5) = 63.246 − 15.811 = 47.434 m^(−1/2) and (Y × Δσ × √π)³ = (297.77)³ = 2.6403 × 10⁷, giving N_p = 47.434 / (0.5 × 1.00 × 10⁻¹¹ × 2.6403 × 10⁷) = 359.3 × 10³ cycles.",
+        "lesson_ids": [
+          "biomedical-engineering-design-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1733,6 +1904,38 @@
       }
     },
     {
+      "id": "biomedical-engineering-design-6:arrhenius-exact-aaf",
+      "type": "numeric",
+      "prompt": "A synthetic hydrolytically degradable polymer housing exhibits backbone-cleavage activation energy E_a = 65.0 kJ/mol (gas constant R = 8.31446 J/(mol·K)). Using the exact Arrhenius acceleration ratio AAF_Arrh = exp[(E_a / R) × (1 / T_amb − 1 / T_accel)], compute the dimensionless acceleration factor when raising storage temperature from T_amb = 25.0 °C (298.15 K) to T_accel = 55.0 °C (328.15 K). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 10.99168331659259,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert E_a to 65000 J/mol and evaluate the inverse-Kelvin difference (1/298.15 − 1/328.15) before exponentiating.",
+        "solution": "The exponent is (65000 / 8.31446) × (3.3540 × 10⁻³ − 3.0474 × 10⁻³) = 2.3971, giving AAF_Arrh = exp(2.3971) = 10.99 (above the conservative Q₁₀ = 2.0 estimate of 8.00).",
+        "lesson_ids": [
+          "biomedical-engineering-design-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biomedical-engineering-design-7:isolation-leakage-ua",
       "type": "numeric",
       "prompt": "An isolated bioinstrumentation amplifier has stray barrier capacitance C_iso = 95.0 pF across a 240 V rms, 60.0 Hz mains isolation barrier. Calculate the capacitive leakage current I_leak in uA. Enter the value and unit.",
@@ -2007,6 +2210,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biomedical engineering design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-7:drl-residual-diff-uv",
+      "type": "numeric",
+      "prompt": "A synthetic biopotential front-end encounters open-loop mains common-mode interference V_cm,open = 1.20 V rms. An active driven-right-leg (DRL) loop with feedback gain G_DRL = 79.0 attenuates common-mode potential to V_cm,DRL = V_cm,open / (1 + G_DRL). Given intrinsic amplifier CMRR_amp = 100 dB, electrode impedance mismatch ΔZ_e = 6.0 kΩ, and common-mode input impedance Z_in,cm = 15.0 MΩ, compute the worst-case residual input-referred differential interference v_diff,err = V_cm,DRL × (1/CMRR_amp + ΔZ_e/Z_in,cm) in μV. Enter the numerical value in μV only.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.15,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find V_cm,DRL = 1.20 / 80.0 = 0.0150 V and 1/CMRR_eff = 10⁻⁵ + 6.0 × 10³ / (15.0 × 10⁶) = 4.10 × 10⁻⁴, then multiply and express in μV.",
+        "solution": "Closed-loop common-mode voltage is V_cm,DRL = 15.0 mV and inverse effective CMRR is 4.10 × 10⁻⁴, yielding residual interference v_diff,err = 0.0150 × 4.10 × 10⁻⁴ = 6.150 μV.",
+        "lesson_ids": [
+          "biomedical-engineering-design-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2298,6 +2533,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biomedical engineering design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-8:flicker-white-total-noise",
+      "type": "numeric",
+      "prompt": "A synthetic low-frequency instrumentation AFE has white input voltage noise e_n = 10.0 nV/√Hz, 1/f flicker corner frequency f_c = 40.0 Hz, negligible current noise (i_n ≈ 0), and source resistance R_s = 10.0 kΩ at T = 300 K (k_B = 1.380649 × 10⁻²³ J/K). Across a passband with lower cutoff f_L = 0.10 Hz and first-order low-pass cutoff f_-3dB = 100 Hz (equivalent noise bandwidth B_n = (π/2) × f_-3dB, upper flicker limit f_H = B_n), compute total input-referred RMS noise v_n,tot = √((e_n² + 4 × k_B × T × R_s) × B_n + e_n² × f_c × ln(B_n / f_L)) in μV. Enter the numerical value in μV only.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.2667769400427104,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute B_n = 157.08 Hz, add white variance (1.00 × 10⁻¹⁶ + 1.657 × 10⁻¹⁶) × B_n to flicker variance 1.00 × 10⁻¹⁶ × 40.0 × ln(B_n / 0.10), and take the square root in μV.",
+        "solution": "White variance is 4.173 × 10⁻¹⁴ V² and 1/f flicker variance is 2.944 × 10⁻¹⁴ V², summing to 7.117 × 10⁻¹⁴ V² and total input-referred noise v_n,tot = 0.2668 μV (vs. 0.2043 μV white-only).",
+        "lesson_ids": [
+          "biomedical-engineering-design-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2601,6 +2868,40 @@
       }
     },
     {
+      "id": "biomedical-engineering-design-9:pennes-transient-temp-rise",
+      "type": "numeric",
+      "prompt": "A conceptual uniform tissue-simulating phantom (density ρ = 1050 kg/m³, specific heat c_t = 3600 J/(kg·K), volumetric perfusion cooling W_b = 4200 W/(m³·K)) receives uniform step electromagnetic deposition SAR = 6.00 W/kg for duration t = 600 s with negligible conduction gradients (∇²T = 0). From the transient Pennes bioheat ODE ρ × c_t × d(ΔT)/dt + W_b × ΔT = ρ × SAR, compute the conceptual temperature elevation ΔT(600 s) in K. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.729874321451112,
+        "unit": "K",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate perfusion time constant τ_p = ρ × c_t / W_b = 900 s and steady ceiling ΔT_ss = ρ × SAR / W_b = 1.500 K, then compute ΔT_ss × (1 − exp(−t / τ_p)).",
+        "solution": "With τ_p = (1050 × 3600) / 4200 = 900 s and ΔT_ss = (1050 × 6.00) / 4200 = 1.500 K, ΔT(600 s) = 1.500 × (1 − exp(−600 / 900)) = 0.7299 K.",
+        "lesson_ids": [
+          "biomedical-engineering-design-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biomedical-engineering-design-10:series-parallel-rel",
       "type": "numeric",
       "prompt": "A synthetic instrument pairs a series control board (R1 = 0.995) with an active parallel redundant pair of identical pressure sensors (R2 = 0.940 each). Calculate total system reliability R_sys. Enter the numerical value only.",
@@ -2888,6 +3189,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biomedical engineering design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-10:weibull-wearout-reliability",
+      "type": "numeric",
+      "prompt": "Three identical, statistically independent synthetic micro-valves follow a wear-out Weibull lifetime distribution with shape parameter β = 2.00 and characteristic life η = 10000 h. Over a mission duration t = 3000 h, evaluate single-valve reliability R(t) = exp(−(t / η)^β) and compute the exact 2-out-of-3 triple-modular voting system reliability R_2/3 = 3 × R² − 2 × R³. Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.9790516455601097,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute R(3000) = exp(−0.30²) = exp(−0.090) = 0.91393, then substitute into 3 × R² − 2 × R³.",
+        "solution": "Single-valve survival is R = exp(−0.090) = 0.91393, giving 2-out-of-3 voting reliability R_2/3 = 3 × (0.91393)² − 2 × (0.91393)³ = 0.97905.",
+        "lesson_ids": [
+          "biomedical-engineering-design-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3183,6 +3516,38 @@
       }
     },
     {
+      "id": "biomedical-engineering-design-11:cpk-lower-confidence-bound",
+      "type": "numeric",
+      "prompt": "A synthetic verification lot of n = 30 molded cartridges yields sample process capability estimate C_pk_hat = 1.400. Using the Bissell–Zhang asymptotic sampling standard error SE(C_pk_hat) = √(1 / (9 × n) + C_pk_hat² / (2 × (n − 1))) and one-sided 95% standard normal quantile z_0.95 = 1.6449, compute the 95% lower confidence bound C_pk,LCB = C_pk_hat − z_0.95 × SE(C_pk_hat). Enter the dimensionless numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.0814800453678755,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute SE = √(1/270 + 1.96/58) = 0.19364, then subtract 1.6449 × SE from 1.400.",
+        "solution": "Sampling standard error is SE = √(0.003704 + 0.033793) = 0.19364, so C_pk,LCB = 1.400 − 1.6449 × 0.19364 = 1.0815.",
+        "lesson_ids": [
+          "biomedical-engineering-design-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "biomedical-engineering-design-12:rss-stack-sigma",
       "type": "numeric",
       "prompt": "Three independent assembly components along a 1D loop have 1-sigma standard deviations sigma_1 = 0.020 mm, sigma_2 = 0.015 mm, and sigma_3 = 0.025 mm. Calculate the statistical RSS assembly clearance standard deviation sigma_gap in mm. Enter the value and unit.",
@@ -3474,6 +3839,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biomedical engineering design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biomedical-engineering-design-12:oc-curve-producer-risk",
+      "type": "numeric",
+      "prompt": "A zero-failure (c = 0) binomial attribute verification plan uses n = 59 independent synthetic cartridges (sized for R = 0.95 at 95% confidence). If a conforming lot enters inspection at the acceptable quality limit AQL = 1.00% defective (p = 0.0100), use the binomial Operating Characteristic (OC) curve P_a(p) = (1 − p)^n to compute the producer's risk α_prod = 100 × (1 − P_a(p)) in percent. Enter the value and % unit.",
+      "points": 1,
+      "objective_ids": [
+        "biomedical-engineering-design-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 44.73165228376149,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate lot acceptance probability P_a(0.010) = 0.99⁵⁹ = 0.5527, then compute 100 × (1 − P_a).",
+        "solution": "Because P_a(0.010) = (0.99)⁵⁹ = 0.55268, a c = 0 plan at n = 59 falsely rejects a 1% defective lot with producer's risk α_prod = 44.73%.",
+        "lesson_ids": [
+          "biomedical-engineering-design-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic biomedical engineering design derivation practice item developed with AI assistance for Wave 6H (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
