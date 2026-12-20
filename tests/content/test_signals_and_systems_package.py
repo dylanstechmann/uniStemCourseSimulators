@@ -1,4 +1,4 @@
-"""Signals and Systems 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Signals and Systems 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -84,50 +84,68 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     e1 = (6.0**2) / (2.0 * 3.0)
     p1 = (4.0**2) / 2.0 + (3.0**2) / 2.0
+    dt_even1 = 0.5 * ((6.0**2) / (1.0 - 0.5**2) + 6.0**2)
 
     # L2
     i2 = 0.5 * (3.0 * (2.0**2) - 4.0 * 2.0 + 7.0)
     mag2 = 6.0 / math.hypot(3.0, 4.0)
+    eig2 = (25.0 / math.hypot(-1.0 + 4.0, 4.0)) * math.exp(-1.0 * 0.5)
 
     # L3
     y3 = 2.0 * 4.0 * 2.0
     l1_3 = 5.0 / 2.0 - 3.0 / 6.0
+    t0_3 = math.log(2.0) / 4.0
+    f_t0_3 = 1.0 - 3.0 * math.exp(-2.0 * t0_3) + 2.0 * math.exp(-6.0 * t0_3)
+    peak3 = 2.5 * (1.0 - 2.0 * f_t0_3)
 
     # L4
     y4 = sum((2.0**k) * (0.5 ** (3 - k)) for k in range(4))
     yss4 = (2.0 + 1.0) / (1.0 - 0.75 + 0.125)
+    l1_4 = 5.0 / (1.0 - 0.5) + 4.0 / (1.0 + 0.4)
 
     # L5
     a1_5 = (2.0 * 5.0) / math.pi
     p5 = 3.0**2 + 2.0 * (2.0**2 + 1.0**2 + 0.5**2)
+    tri_mse5 = (12.0**2) / 3.0 - 2.0 * ((4.0 * 12.0 / (math.pi**2)) ** 2)
 
     # L6
     e6 = (36.0 * 80.0 * math.pi) / (2.0 * math.pi)
     frac6 = (2.0 / math.pi) * math.atan(math.sqrt(3.0))
+    gauss_dw6 = math.sqrt(12.5)
 
     # L7
     mag7 = 3.0 / math.hypot(1.0, 0.5)
     p7 = 2.0**2 + 2.0 * (1.5**2 + 0.5**2) + (-1.0) ** 2
+    sinc_e7 = (1.0 / (2.0 * math.pi)) * (2.0 * (3.0 * math.pi / 4.0)) * ((7.0 / 2.0) ** 2)
 
     # L8
     f8 = 144.0 * (12800.0 / 1024.0)
     sp8 = (1024.0**2) / (512.0 * math.log2(1024.0))
+    hann_sc8 = -20.0 * math.log10(abs(math.sin(0.5 * math.pi) / (0.5 * math.pi * (1.0 - 0.5**2))))
 
     # L9
     f9 = folded_freq(2150.0, 1200.0)
     zoh9 = math.sin(math.pi / 4.0) / (math.pi / 4.0)
+    zoh_eq9 = -20.0 * math.log10(
+        math.sin(math.pi * 600.0 / 1500.0) / (math.pi * 600.0 / 1500.0)
+    )
 
     # L10
     fvt10 = (15.0 * 4.0) / (2.0 * 5.0)
     h10 = 3.0 * math.exp(4.0 * (-0.25))
+    ivp10 = 6.0 * math.exp(-0.5) - 10.0 * math.exp(-1.0) + 5.0 * math.exp(-1.5)
 
     # L11
     h11 = 0.4 * (0.6**2) + 0.6 * ((-0.4) ** 2)
     dc11 = (0.25 * 4.0) / (1.0 - 0.5 + 0.25)
+    ann_l1_11 = 0.4 / (1.0 - 0.4) + 2.0 * (0.5 / (1.0 - 0.5))
 
     # L12
     att12 = butterworth_att_db(1000.0, 500.0, 4)
     gd12_ms = ((25.0 - 1.0) / 2.0) / 2000.0 * 1000.0
+    bw_ord12 = math.log((10.0 ** (32.0 / 10.0) - 1.0) / (10.0 ** (1.0 / 10.0) - 1.0)) / (
+        2.0 * math.log(1000.0 / 400.0)
+    )
 
     # L13
     ss02, ss03 = traces["SS02"], traces["SS03"]
@@ -156,28 +174,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:ct-exponential-energy": (e1, ""),
         f"{CID}-1:dt-periodic-power": (p1, ""),
+        f"{CID}-1:dt-causal-even-energy": (dt_even1, ""),
         f"{CID}-2:sifting-integral": (i2, ""),
         f"{CID}-2:eigenvalue-gain-mag": (mag2, ""),
+        f"{CID}-2:complex-eigenfunction-mag": (eig2, ""),
         f"{CID}-3:ct-pulse-convolution": (y3, ""),
         f"{CID}-3:ct-bibo-l1-norm": (l1_3, ""),
+        f"{CID}-3:bibo-sign-changing-peak": (peak3, ""),
         f"{CID}-4:dt-conv-value": (y4, ""),
         f"{CID}-4:lccde-step-steady": (yss4, ""),
+        f"{CID}-4:lccde-alternating-l1-norm": (l1_4, ""),
         f"{CID}-5:ctfs-square-a1": (a1_5, "V"),
         f"{CID}-5:ctfs-parseval-power": (p5, ""),
+        f"{CID}-5:triangular-parseval-mse": (tri_mse5, ""),
         f"{CID}-6:ctft-parseval-energy": (e6, ""),
         f"{CID}-6:ctft-esd-cutoff": (frac6, ""),
+        f"{CID}-6:gaussian-rms-bandwidth": (gauss_dw6, "rad/s"),
         f"{CID}-7:dtft-magnitude-pi2": (mag7, ""),
         f"{CID}-7:dtfs-parseval": (p7, ""),
+        f"{CID}-7:dtft-modulated-sinc-energy": (sinc_e7, ""),
         f"{CID}-8:dft-bin-freq": (f8, "Hz"),
         f"{CID}-8:fft-speedup-ratio": (sp8, ""),
+        f"{CID}-8:hann-scalloping-loss-db": (hann_sc8, ""),
         f"{CID}-9:aliased-frequency": (f9, "Hz"),
         f"{CID}-9:zoh-attenuation-db": (zoh9, ""),
+        f"{CID}-9:zoh-preeq-boost-db": (zoh_eq9, ""),
         f"{CID}-10:laplace-final-value": (fvt10, ""),
         f"{CID}-10:bilateral-roc-impulse": (h10, ""),
+        f"{CID}-10:unilateral-forced-ivp-value": (ivp10, ""),
         f"{CID}-11:z-inverse-value": (h11, ""),
         f"{CID}-11:z-dc-gain": (dc11, ""),
+        f"{CID}-11:z-annular-roc-l1-norm": (ann_l1_11, ""),
         f"{CID}-12:butterworth-attenuation-db": (att12, ""),
         f"{CID}-12:fir-linear-phase-delay": (gd12_ms, "ms"),
+        f"{CID}-12:butterworth-order-bound": (bw_ord12, ""),
         f"{CID}-13:ss02-attenuation-db": (ss02_att, ""),
         f"{CID}-13:ss03-alias-hz": (ss03_alias, "Hz"),
         f"{CID}-14:coupled-aa-db": (aa14, ""),
@@ -342,7 +372,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_signals_and_systems_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -350,7 +380,7 @@ def test_signals_and_systems_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["circuits-1"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

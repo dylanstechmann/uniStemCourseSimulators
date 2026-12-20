@@ -1,4 +1,4 @@
-"""Feedback Control Systems 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Feedback Control Systems 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -82,53 +82,83 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     taum1 = 0.026 / beff1
     delta1 = 1.0 - (-0.40 - 0.25) + (-0.40) * (-0.25)
     tmason1 = (2.40 * (1.0 - (-0.25)) + 0.60 * 1.0) / delta1
+    wn1_jac = math.sqrt((4.00 * math.cos(math.radians(60.0))) / 0.250)
 
     # L2
     os2 = 100.0 * math.exp(-math.pi * 0.480 / math.sqrt(1.0 - 0.480**2))
     ts2 = 4.0 / (0.480 * 12.0)
+    os2_under = 100.0 * ((1.0 + 9.00 / 6.00) * math.exp(-9.00 / (6.00 + 9.00)) - 1.0)
 
     # L3
     kv3 = (36.0 * 2.0) / (4.0 * 6.0)
     ess3_ramp = 1.0 / kv3
     kp3 = (15.0 * 2.0) / (3.0 * 5.0)
     ess3_step = 1.0 / (1.0 + kp3)
+    gp3_dc = 15.0 / (2.0 * 3.0)
+    ydss3 = (gp3_dc * 2.40) / (1.0 + 3.40 * gp3_dc)
 
     # L4
     kmax4 = 8.0 * 20.0
     wcross4 = math.sqrt(20.0)
+    # Shift P(s) = s^3 + 12 s^2 + 44 s + (48 + K) by s = s_tilde - 1.0
+    # Expanded coeffs: a2 = 12 - 3 = 9, a1 = 44 - 24 + 3 = 23, a0 = 48 - 44 + 12 - 1 + K = 15 + K
+    kmax4_shift = (12.0 - 3.0) * (44.0 - 24.0 + 3.0) - (48.0 - 44.0 + 12.0 - 1.0)
 
     # L5
     sigma_a5 = -(0.0 + 3.0 + 9.0) / 3.0
     sb5 = -4.0 + math.sqrt(16.0 - 9.0)
+    phidep5 = (
+        180.0
+        + math.degrees(math.atan2(3.0, -2.0 - (-4.0)))
+        - math.degrees(math.atan2(3.0, -2.0 - 0.0))
+        - 90.0
+    )
 
     # L6
     kp6 = 3.0 * (1.0 + 0.20 / 0.80)
     pf6 = 12.0 / 0.200
+    kp6_imc = 24.0 / (1.60 * (3.50 + 2.50))
 
     # L7
     alpha7 = 2.0 / 18.0
     phim7 = math.degrees(math.asin((1.0 - alpha7) / (1.0 + alpha7)))
     wm7 = math.sqrt(2.0 * 18.0)
+    alpha7_lead = (1.0 - math.sin(math.radians(45.0))) / (1.0 + math.sin(math.radians(45.0)))
+    zc7_lead = 8.00 * math.sqrt(alpha7_lead)
 
     # L8
     wpc8 = math.sqrt(3.0 * 4.0)
     gm8 = math.sqrt(12.0 * (12.0 + 9.0) * (12.0 + 16.0)) / 48.0
+    zeta8 = 0.400
+    pm8_exact = math.degrees(
+        math.atan((2.0 * zeta8) / math.sqrt(math.sqrt(1.0 + 4.0 * zeta8**4) - 2.0 * zeta8**2))
+    )
 
     # L9
     kmin9 = 2.0 / 3.0
     ms9 = 1.0 / 0.400
+    # L(s) = K(s + 6)/((s - 1)(s - 2)): Im[(6 + jw)((2 - w^2) + j3w)] = w(2 - w^2 + 18) = 0
+    wpc9_p2 = math.sqrt(2.0 + 6.0 * 3.0)
 
     # L10
     tmax10 = math.radians(56.0) / 7.00
     gmlb10 = 1.60 / (1.60 - 1.0)
+    ms10_wb = math.exp((math.pi * 1.50 + 5.00 * math.log(1.0 / 0.200)) / (20.0 - 5.00))
 
     # L11
     detc11 = 1.0 * 4.0 - (-1.0) * 2.0
     deto11 = 4.0 * (-1.0) - 1.0 * (-6.0)
+    x1_11_jordan = math.exp(-2.0 * 0.500) * (1.00 + 0.500 * 4.00)
 
     # L12
     k1_12 = 4.0**2 + 3.0**2
     l2_12 = 15.0**2
+    # Non-canonical Ackermann: A = [[2, 1], [0, -2]], B = [[1], [1]], alpha_c(s) = s^2 + 8 s + 15
+    c12_mat = [[1.0, 2.0 * 1.0 + 1.0 * 1.0], [1.0, 0.0 * 1.0 + (-2.0) * 1.0]]
+    det_c12 = c12_mat[0][0] * c12_mat[1][1] - c12_mat[0][1] * c12_mat[1][0]
+    e2_cinv = [-c12_mat[1][0] / det_c12, c12_mat[0][0] / det_c12]
+    # A^2 = [[4, 0], [0, 4]], so alpha_c(A) column 0 is [4 + 16 + 15, 0]^T = [35, 0]^T
+    k1_12_ack = e2_cinv[0] * (4.0 + 8.0 * 2.0 + 15.0) + e2_cinv[1] * 0.0
 
     # L13 (Lab)
     fc02, fc06 = traces["FC02"], traces["FC06"]
@@ -162,28 +192,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:motor-time-constant": (taum1, "s"),
         f"{CID}-1:mason-nontouching-gain": (tmason1, ""),
+        f"{CID}-1:jacobian-pendulum-pole": (wn1_jac, "rad/s"),
         f"{CID}-2:second-order-overshoot": (os2, "%"),
         f"{CID}-2:second-order-settling": (ts2, "s"),
+        f"{CID}-2:rhp-zero-undershoot-pct": (os2_under, "%"),
         f"{CID}-3:ramp-steady-state-error": (ess3_ramp, "s"),
         f"{CID}-3:type0-step-error": (ess3_step, ""),
+        f"{CID}-3:disturbance-sensitivity-offset": (ydss3, ""),
         f"{CID}-4:routh-cubic-max-gain": (kmax4, ""),
         f"{CID}-4:routh-boundary-freq": (wcross4, "rad/s"),
+        f"{CID}-4:routh-shifted-alpha-gain": (kmax4_shift, ""),
         f"{CID}-5:root-locus-centroid": (sigma_a5, ""),
         f"{CID}-5:root-locus-breakaway": (sb5, ""),
+        f"{CID}-5:complex-pole-departure-angle": (phidep5, ""),
         f"{CID}-6:series-to-parallel-kp": (kp6, ""),
         f"{CID}-6:derivative-filter-pole": (pf6, "rad/s"),
+        f"{CID}-6:imc-pi-gain-tuning": (kp6_imc, ""),
         f"{CID}-7:lead-max-phase-deg": (phim7, ""),
         f"{CID}-7:lead-center-freq": (wm7, "rad/s"),
+        f"{CID}-7:lead-crossover-zero-freq": (zc7_lead, "rad/s"),
         f"{CID}-8:bode-phase-crossover": (wpc8, "rad/s"),
         f"{CID}-8:bode-gain-margin-linear": (gm8, ""),
+        f"{CID}-8:second-order-exact-pm": (pm8_exact, ""),
         f"{CID}-9:nyquist-unstable-plant-kmin": (kmin9, ""),
         f"{CID}-9:nyquist-dmin-to-ms": (ms9, ""),
+        f"{CID}-9:nyquist-p2-crossing-freq": (wpc9_p2, "rad/s"),
         f"{CID}-10:max-tolerable-delay": (tmax10, "s"),
         f"{CID}-10:ms-guaranteed-gm": (gmlb10, ""),
+        f"{CID}-10:waterbed-peak-lower-bound": (ms10_wb, ""),
         f"{CID}-11:kalman-controllability-det": (detc11, ""),
         f"{CID}-11:kalman-observability-det": (deto11, ""),
+        f"{CID}-11:matrix-exponential-state-response": (x1_11_jordan, ""),
         f"{CID}-12:state-fb-k1": (k1_12, ""),
         f"{CID}-12:observer-l2-gain": (l2_12, ""),
+        f"{CID}-12:ackermann-gain-noncanonical": (k1_12_ack, ""),
         f"{CID}-13:fc02-overshoot": (fc02_os, "%"),
         f"{CID}-13:fc06-delay-pm": (fc06_pm, ""),
         f"{CID}-14:zoh-proportional-kmax": (k_zoh14, ""),
@@ -379,7 +421,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_feedback_control_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -391,7 +433,7 @@ def test_feedback_control_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["circuits-1"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

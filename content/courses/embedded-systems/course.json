@@ -6,7 +6,7 @@
   "domain": "Electrical and computer engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Embedded Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV timing/bus/ADC virtual lab, 1 optional coupled embedded-node audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Embedded Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV timing/bus/ADC virtual lab, 1 optional coupled embedded-node audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.115 / Lee-Seshia / Buttazzo real-time embedded systems rigor), quantitative scaling/regime tables, and hardware/timing confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering RMS-vs-EDF deadline-miss identifiability, priority-inversion vs. DMA/cache jitter separation, and ADC/fixed-point noise-budget diagnostics. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -658,13 +659,15 @@
             "embedded-systems-1:bitfield-bsrr-table",
             "embedded-systems-1:volatile-mmio-select",
             "embedded-systems-1:aperture-end-addr",
-            "embedded-systems-1:cache-mmio-hazard"
+            "embedded-systems-1:cache-mmio-hazard",
+            "embedded-systems-1:rmw-race-probability"
           ],
           "card_ids": [
             "embedded-systems-1-card-1",
             "embedded-systems-1-card-2",
             "embedded-systems-1-card-3",
-            "embedded-systems-1-card-4"
+            "embedded-systems-1-card-4",
+            "embedded-systems-1-card-5"
           ]
         }
       ]
@@ -693,13 +696,15 @@
             "embedded-systems-2:timer-config-table",
             "embedded-systems-2:timer-pwm-select",
             "embedded-systems-2:overflow-16bit",
-            "embedded-systems-2:pfd-window"
+            "embedded-systems-2:pfd-window",
+            "embedded-systems-2:pwm-quantization-error-pct"
           ],
           "card_ids": [
             "embedded-systems-2-card-1",
             "embedded-systems-2-card-2",
             "embedded-systems-2-card-3",
-            "embedded-systems-2-card-4"
+            "embedded-systems-2-card-4",
+            "embedded-systems-2-card-5"
           ]
         }
       ]
@@ -728,13 +733,15 @@
             "embedded-systems-3:tail-chain-table",
             "embedded-systems-3:nvic-critical-select",
             "embedded-systems-3:late-arrival",
-            "embedded-systems-3:nmi-hazard"
+            "embedded-systems-3:nmi-hazard",
+            "embedded-systems-3:nested-irq-stack-depth"
           ],
           "card_ids": [
             "embedded-systems-3-card-1",
             "embedded-systems-3-card-2",
             "embedded-systems-3-card-3",
-            "embedded-systems-3-card-4"
+            "embedded-systems-3-card-4",
+            "embedded-systems-3-card-5"
           ]
         }
       ]
@@ -763,13 +770,15 @@
             "embedded-systems-4:spsc-cache-table",
             "embedded-systems-4:dma-spsc-select",
             "embedded-systems-4:false-sharing-dma",
-            "embedded-systems-4:dma-bus-fraction"
+            "embedded-systems-4:dma-bus-fraction",
+            "embedded-systems-4:dma-contention-pingpong-size"
           ],
           "card_ids": [
             "embedded-systems-4-card-1",
             "embedded-systems-4-card-2",
             "embedded-systems-4-card-3",
-            "embedded-systems-4-card-4"
+            "embedded-systems-4-card-4",
+            "embedded-systems-4-card-5"
           ]
         }
       ]
@@ -798,13 +807,15 @@
             "embedded-systems-5:uart-framing-table",
             "embedded-systems-5:uart-drift-select",
             "embedded-systems-5:uart-oversample-cost",
-            "embedded-systems-5:uart-framing-error"
+            "embedded-systems-5:uart-framing-error",
+            "embedded-systems-5:uart-oversample8-drift-bound"
           ],
           "card_ids": [
             "embedded-systems-5-card-1",
             "embedded-systems-5-card-2",
             "embedded-systems-5-card-3",
-            "embedded-systems-5-card-4"
+            "embedded-systems-5-card-4",
+            "embedded-systems-5-card-5"
           ]
         }
       ]
@@ -833,13 +844,15 @@
             "embedded-systems-6:i2c-window-table",
             "embedded-systems-6:spi-i2c-select",
             "embedded-systems-6:i2c-08473-origin",
-            "embedded-systems-6:spi-mode-mismatch"
+            "embedded-systems-6:spi-mode-mismatch",
+            "embedded-systems-6:i2c-max-capacitance-collapse"
           ],
           "card_ids": [
             "embedded-systems-6-card-1",
             "embedded-systems-6-card-2",
             "embedded-systems-6-card-3",
-            "embedded-systems-6-card-4"
+            "embedded-systems-6-card-4",
+            "embedded-systems-6-card-5"
           ]
         }
       ]
@@ -868,13 +881,15 @@
             "embedded-systems-7:can-stuffing-table",
             "embedded-systems-7:can-protocol-select",
             "embedded-systems-7:can-brp",
-            "embedded-systems-7:can-blocking-term"
+            "embedded-systems-7:can-blocking-term",
+            "embedded-systems-7:can-max-bus-length"
           ],
           "card_ids": [
             "embedded-systems-7-card-1",
             "embedded-systems-7-card-2",
             "embedded-systems-7-card-3",
-            "embedded-systems-7-card-4"
+            "embedded-systems-7-card-4",
+            "embedded-systems-7-card-5"
           ]
         }
       ]
@@ -903,13 +918,15 @@
             "embedded-systems-8:adc-enob-table",
             "embedded-systems-8:adc-mixed-select",
             "embedded-systems-8:antialias-nyquist",
-            "embedded-systems-8:zoh-sinc-null"
+            "embedded-systems-8:zoh-sinc-null",
+            "embedded-systems-8:adc-combined-enob"
           ],
           "card_ids": [
             "embedded-systems-8-card-1",
             "embedded-systems-8-card-2",
             "embedded-systems-8-card-3",
-            "embedded-systems-8-card-4"
+            "embedded-systems-8-card-4",
+            "embedded-systems-8-card-5"
           ]
         }
       ]
@@ -938,13 +955,15 @@
             "embedded-systems-9:q-mac-table",
             "embedded-systems-9:q-format-select",
             "embedded-systems-9:q-step-precision",
-            "embedded-systems-9:control-compute-delay"
+            "embedded-systems-9:control-compute-delay",
+            "embedded-systems-9:iir-pole-limit-cycle-bound"
           ],
           "card_ids": [
             "embedded-systems-9-card-1",
             "embedded-systems-9-card-2",
             "embedded-systems-9-card-3",
-            "embedded-systems-9-card-4"
+            "embedded-systems-9-card-4",
+            "embedded-systems-9-card-5"
           ]
         }
       ]
@@ -973,13 +992,15 @@
             "embedded-systems-10:rms-audit-table",
             "embedded-systems-10:rms-rta-select",
             "embedded-systems-10:cyclic-hyperperiod",
-            "embedded-systems-10:rms-priority-rule"
+            "embedded-systems-10:rms-priority-rule",
+            "embedded-systems-10:rms-hyperbolic-bound-product"
           ],
           "card_ids": [
             "embedded-systems-10-card-1",
             "embedded-systems-10-card-2",
             "embedded-systems-10-card-3",
-            "embedded-systems-10-card-4"
+            "embedded-systems-10-card-4",
+            "embedded-systems-10-card-5"
           ]
         }
       ]
@@ -1008,13 +1029,15 @@
             "embedded-systems-11:edf-stack-table",
             "embedded-systems-11:edf-ipcp-select",
             "embedded-systems-11:unbounded-inversion",
-            "embedded-systems-11:edf-overload"
+            "embedded-systems-11:edf-overload",
+            "embedded-systems-11:edf-demand-horizon"
           ],
           "card_ids": [
             "embedded-systems-11-card-1",
             "embedded-systems-11-card-2",
             "embedded-systems-11-card-3",
-            "embedded-systems-11-card-4"
+            "embedded-systems-11-card-4",
+            "embedded-systems-11-card-5"
           ]
         }
       ]
@@ -1043,13 +1066,15 @@
             "embedded-systems-12:fault-containment-table",
             "embedded-systems-12:fault-select",
             "embedded-systems-12:wwdg-kick-margin",
-            "embedded-systems-12:crc-length-limit"
+            "embedded-systems-12:crc-length-limit",
+            "embedded-systems-12:wwdg-min-window-ratio"
           ],
           "card_ids": [
             "embedded-systems-12-card-1",
             "embedded-systems-12-card-2",
             "embedded-systems-12-card-3",
-            "embedded-systems-12-card-4"
+            "embedded-systems-12-card-4",
+            "embedded-systems-12-card-5"
           ]
         }
       ]
@@ -1250,9 +1275,10 @@
         "embedded-systems-1:bitfield-bsrr-table",
         "embedded-systems-1:volatile-mmio-select",
         "embedded-systems-1:aperture-end-addr",
-        "embedded-systems-1:cache-mmio-hazard"
+        "embedded-systems-1:cache-mmio-hazard",
+        "embedded-systems-1:rmw-race-probability"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "embedded-systems-2-practice",
@@ -1273,9 +1299,10 @@
         "embedded-systems-2:timer-config-table",
         "embedded-systems-2:timer-pwm-select",
         "embedded-systems-2:overflow-16bit",
-        "embedded-systems-2:pfd-window"
+        "embedded-systems-2:pfd-window",
+        "embedded-systems-2:pwm-quantization-error-pct"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-3-practice",
@@ -1296,9 +1323,10 @@
         "embedded-systems-3:tail-chain-table",
         "embedded-systems-3:nvic-critical-select",
         "embedded-systems-3:late-arrival",
-        "embedded-systems-3:nmi-hazard"
+        "embedded-systems-3:nmi-hazard",
+        "embedded-systems-3:nested-irq-stack-depth"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "embedded-systems-4-practice",
@@ -1319,9 +1347,10 @@
         "embedded-systems-4:spsc-cache-table",
         "embedded-systems-4:dma-spsc-select",
         "embedded-systems-4:false-sharing-dma",
-        "embedded-systems-4:dma-bus-fraction"
+        "embedded-systems-4:dma-bus-fraction",
+        "embedded-systems-4:dma-contention-pingpong-size"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-5-practice",
@@ -1342,9 +1371,10 @@
         "embedded-systems-5:uart-framing-table",
         "embedded-systems-5:uart-drift-select",
         "embedded-systems-5:uart-oversample-cost",
-        "embedded-systems-5:uart-framing-error"
+        "embedded-systems-5:uart-framing-error",
+        "embedded-systems-5:uart-oversample8-drift-bound"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-6-practice",
@@ -1365,9 +1395,10 @@
         "embedded-systems-6:i2c-window-table",
         "embedded-systems-6:spi-i2c-select",
         "embedded-systems-6:i2c-08473-origin",
-        "embedded-systems-6:spi-mode-mismatch"
+        "embedded-systems-6:spi-mode-mismatch",
+        "embedded-systems-6:i2c-max-capacitance-collapse"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-7-practice",
@@ -1388,9 +1419,10 @@
         "embedded-systems-7:can-stuffing-table",
         "embedded-systems-7:can-protocol-select",
         "embedded-systems-7:can-brp",
-        "embedded-systems-7:can-blocking-term"
+        "embedded-systems-7:can-blocking-term",
+        "embedded-systems-7:can-max-bus-length"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-8-practice",
@@ -1411,9 +1443,10 @@
         "embedded-systems-8:adc-enob-table",
         "embedded-systems-8:adc-mixed-select",
         "embedded-systems-8:antialias-nyquist",
-        "embedded-systems-8:zoh-sinc-null"
+        "embedded-systems-8:zoh-sinc-null",
+        "embedded-systems-8:adc-combined-enob"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-9-practice",
@@ -1434,9 +1467,10 @@
         "embedded-systems-9:q-mac-table",
         "embedded-systems-9:q-format-select",
         "embedded-systems-9:q-step-precision",
-        "embedded-systems-9:control-compute-delay"
+        "embedded-systems-9:control-compute-delay",
+        "embedded-systems-9:iir-pole-limit-cycle-bound"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-10-practice",
@@ -1457,9 +1491,10 @@
         "embedded-systems-10:rms-audit-table",
         "embedded-systems-10:rms-rta-select",
         "embedded-systems-10:cyclic-hyperperiod",
-        "embedded-systems-10:rms-priority-rule"
+        "embedded-systems-10:rms-priority-rule",
+        "embedded-systems-10:rms-hyperbolic-bound-product"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-11-practice",
@@ -1480,9 +1515,10 @@
         "embedded-systems-11:edf-stack-table",
         "embedded-systems-11:edf-ipcp-select",
         "embedded-systems-11:unbounded-inversion",
-        "embedded-systems-11:edf-overload"
+        "embedded-systems-11:edf-overload",
+        "embedded-systems-11:edf-demand-horizon"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-12-practice",
@@ -1503,9 +1539,10 @@
         "embedded-systems-12:fault-containment-table",
         "embedded-systems-12:fault-select",
         "embedded-systems-12:wwdg-kick-margin",
-        "embedded-systems-12:crc-length-limit"
+        "embedded-systems-12:crc-length-limit",
+        "embedded-systems-12:wwdg-min-window-ratio"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "embedded-systems-13-lab",
@@ -1683,10 +1720,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Embedded Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV firmware trace virtual lab, optional coupled embedded-node project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "summary": "Wave 6G quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and hardware/timing confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All peripheral maps, clock trees, latency traces, I2C/SPI/CAN bus parameters, ADC noise models, and battery budgets are synthetic teaching models rather than physical silicon characterization.",
     "Functional-safety certification (ISO 26262 ASIL, DO-178C, IEC 61508, IEC 62304), clinical medical device FDA/EMA regulatory approval, human patient dosing or stimulation, live mains or high-voltage switching procedures, EMC compliance testing, and commercial product deployment are explicitly out of scope.",

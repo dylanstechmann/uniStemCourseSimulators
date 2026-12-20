@@ -1,4 +1,4 @@
-"""Numerical Methods 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Numerical Methods 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -82,53 +82,74 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     ulp100 = (2.0 ** (6 - 52)) * 1e14
     cond1 = 5000.0 / math.sqrt(5000.0**2 + 1.0)
+    cancel1 = ((1.0000040 + 1.0) / 4.0e-6) * (2.0**-53) * 1.0e10
 
     # L2
     bisect2 = math.ceil(math.log2(2.5 / 1.0e-5))
     r_fp2 = _fixed_point_cube_root(4.0)
     gprime2 = (1.0 / 3.0) * ((4.0 + r_fp2) ** (-2.0 / 3.0))
+    st0 = 0.7000
+    st1 = math.cos(st0)
+    st2 = math.cos(st1)
+    steff2 = st0 - ((st1 - st0) ** 2) / (st2 - 2.0 * st1 + st0)
 
     # L3
     x1_3 = 2.0 - (2.0**3 - 10.0) / (3.0 * 2.0**2)
     x2_3 = x1_3 - (x1_3**3 - 10.0) / (3.0 * x1_3**2)
     sec2_3 = 3.0 - 2.0 * (3.0 - 2.0) / (2.0 - (-3.0))
+    mn1_3 = 2.60 - 3.0 * (2.60 - 2.0) / (2.60 + 1.0)
+    mn2_3 = mn1_3 - 3.0 * (mn1_3 - 2.0) / (mn1_3 + 1.0)
 
     # L4
     flops_lu4 = (2.0 / 3.0) * (600.0**3) / 1.0e8
     chol33_4 = math.sqrt(21.0 - 4.0 - 4.0)
+    pert4 = 100.0 * (max(10.0 + 9.0, 9.0 + 8.0) * max(8.0 + 9.0, 9.0 + 10.0)) * 5.0e-4
 
     # L5
     k_a5 = math.sqrt(2.0 + (2.0e-4) ** 2) / 2.0e-4
     ey5 = math.sqrt(0.40**2 + 0.30**2)
+    pinv5 = math.hypot(14.0 / 4.0, -6.0 / 2.5)
 
     # L6
     rho_j6 = 2.0 / 5.0
     cg_b6 = 2.0 * ((11.0 / 13.0) ** 12)
+    cg_k6 = math.ceil(
+        math.log(1.0e-4 / 2.0) / math.log((math.sqrt(100.0) - 1.0) / (math.sqrt(100.0) + 1.0))
+    )
 
     # L7
     dd7 = (6.0 - 3.0) / 3.0
     cheb7 = 2.0 ** (-5)
+    cheb_rem7 = ((2.0**6) / math.factorial(6)) * (2.0 * ((3.0 / 4.0) ** 6)) * 100.0
 
     # L8
     m1_8 = (-24.0 * 4.0 - 12.0) / 15.0
     hm8 = (5.0 / 384.0) * (0.05**4) * 16.0 * 1e4
+    m1_c8 = -30.0 / 1.5
+    m0_c8 = 6.0 - 0.5 * m1_c8
+    bend8 = 2.0 * (0.5 / 3.0) * (m0_c8**2 + m0_c8 * m1_c8 + m1_c8**2)
 
     # L9
     rich9 = (4.0 * 2.1540 - 2.1720) / 3.0
     xg1, xg2 = 2.0 - 1.0 / math.sqrt(3.0), 2.0 + 1.0 / math.sqrt(3.0)
     gauss9 = (xg1**3 - 2.0 * xg1) + (xg2**3 - 2.0 * xg2)
+    fdiff9 = 2.0 * math.sqrt(12.0 * 1.5e-16) * 1.0e8
 
     # L10
     rk4_10 = _rk4_step(lambda t, y: -y + 2.0 * t, 0.0, 1.0, 0.20)
     hnew10 = 0.90 * 0.10 * ((1.0e-6 / 3.2e-5) ** (1.0 / 5.0))
+    gron10 = (0.40 * (0.050**2) / 1.50) * (math.exp(1.50 * 2.0) - 1.0) * 100.0
 
     # L11
     be11 = 1.0 / (1.0 + 49.0)
     tr11 = (1.0 - 20.0) / (1.0 + 20.0)
+    bdf2_r11 = 1.0 / math.sqrt(3.0 - 2.0 * (-24.0))
 
     # L12
     sd12 = ((19.0 - 1.0) / (19.0 + 1.0)) ** 2
     bfgs12 = 2.0 + 1.0 / 3.0
+    alpha_ex12 = (3.0**2 + 9.0**2) / (1.0 * ((-3.0) ** 2) + 9.0 * ((-9.0) ** 2))
+    armijo12 = 2.0 * (1.0 - 0.20) * alpha_ex12
 
     # L13
     nm02, nm03 = traces["NM02"], traces["NM03"]
@@ -158,28 +179,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:ulp-spacing-bin64": (ulp100, ""),
         f"{CID}-1:rel-cond-number": (cond1, ""),
+        f"{CID}-1:backward-error-forward-bound": (cancel1, ""),
         f"{CID}-2:bisection-steps": (bisect2, ""),
         f"{CID}-2:fixed-point-deriv": (gprime2, ""),
+        f"{CID}-2:steffensen-first-iterate": (steff2, ""),
         f"{CID}-3:newton-two-steps": (x2_3, ""),
         f"{CID}-3:secant-step": (sec2_3, ""),
+        f"{CID}-3:modified-newton-mult-root": (mn2_3, ""),
         f"{CID}-4:lu-flops-scale": (flops_lu4, ""),
         f"{CID}-4:cholesky-diag": (chol33_4, ""),
+        f"{CID}-4:matrix-perturbation-bound": (pert4, ""),
         f"{CID}-5:normal-eq-cond": (k_a5, ""),
         f"{CID}-5:eckart-young-frob": (ey5, ""),
+        f"{CID}-5:pseudoinverse-min-norm": (pinv5, ""),
         f"{CID}-6:jacobi-spectral-radius": (rho_j6, ""),
         f"{CID}-6:cg-energy-bound": (cg_b6, ""),
+        f"{CID}-6:cg-steps-for-tolerance": (cg_k6, ""),
         f"{CID}-7:divided-diff-cubic": (dd7, ""),
         f"{CID}-7:chebyshev-monic-bound": (cheb7, ""),
+        f"{CID}-7:chebyshev-remainder-bound": (cheb_rem7, ""),
         f"{CID}-8:natural-spline-m1": (m1_8, ""),
         f"{CID}-8:hall-meyer-bound": (hm8, ""),
+        f"{CID}-8:clamped-spline-bending-energy": (bend8, ""),
         f"{CID}-9:richardson-deriv": (rich9, ""),
         f"{CID}-9:gauss-2pt-cubic": (gauss9, ""),
+        f"{CID}-9:forward-diff-hopt-error": (fdiff9, ""),
         f"{CID}-10:rk4-single-step": (rk4_10, ""),
         f"{CID}-10:adaptive-step-update": (hnew10, ""),
+        f"{CID}-10:gronwall-global-error-bound": (gron10, ""),
         f"{CID}-11:be-amplification": (be11, ""),
         f"{CID}-11:trapezoidal-ringing": (tr11, ""),
+        f"{CID}-11:bdf2-stiff-root": (bdf2_r11, ""),
         f"{CID}-12:steepest-descent-ratio": (sd12, ""),
         f"{CID}-12:bfgs-hessian-entry": (bfgs12, ""),
+        f"{CID}-12:armijo-backtracking-alpha": (armijo12, ""),
         f"{CID}-13:nm02-emp-order": (nm02_p, ""),
         f"{CID}-13:nm03-cg-bound": (nm03_cg, ""),
         f"{CID}-14:aliasing-freq": (alias14, "Hz"),
@@ -384,7 +417,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_numerical_methods_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -392,7 +425,7 @@ def test_numerical_methods_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["statistics"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_sources = {

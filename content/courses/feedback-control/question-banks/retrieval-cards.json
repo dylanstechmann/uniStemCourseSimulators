@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "feedback-control-1-card-5",
+      "lesson_id": "feedback-control-1",
+      "front": "Jacobian linearization & Cramer's-rule origin of Mason's formula",
+      "back": "Local LTI matrices A = ∂f/∂x, B = ∂f/∂u evaluated at f(x₀, u₀) = 0 hold for small perturbations; Mason's T = (1/Δ) Σ P_k Δ_k is Cramer's rule on (I - A_graph)X = b R where Δ = det(I - A_graph) sums signed nontouching loop products.",
+      "objective_ids": [
+        "feedback-control-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "feedback-control-2-card-1",
       "lesson_id": "feedback-control-2",
       "front": "Canonical second-order poles",
@@ -77,6 +87,16 @@
       "lesson_id": "feedback-control-2",
       "front": "LHP vs. RHP extra zero step effects",
       "back": "An LHP zero adds positive derivative kick increasing overshoot; an RHP zero subtracts derivative kick causing initial inverse undershoot.",
+      "objective_ids": [
+        "feedback-control-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-2-card-5",
+      "lesson_id": "feedback-control-2",
+      "front": "Laplace moment proof of RHP-zero inverse undershoot",
+      "back": "For stable strictly proper T(s) with RHP zero at +z and T(0) = 1, ∫₀^∞ y(t) exp(-z t) dt = T(z)/z = 0 forces y(t) < 0 initially; for T = ω_n²(1 - s/z)/(s + ω_n)², peak undershoot is 1 - (1 + ω_n/z) exp(-ω_n/(z + ω_n)) at t_min = 1/(z + ω_n).",
       "objective_ids": [
         "feedback-control-2-objective-3"
       ],
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "feedback-control-3-card-5",
+      "lesson_id": "feedback-control-3",
+      "front": "FVT open-LHP pole prerequisite & S(s) vs. T(s) disturbance split",
+      "back": "FVT e_ss = lim_{s->0} s E(s) requires every pole of s E(s) strictly in Re(s) < 0; Y = T(R - N_s) + S D_y + S G_p D_u shows high loop gain shrinks S (plant/disturbance) while driving T -> 1 (sensor noise passes unattenuated).",
+      "objective_ids": [
+        "feedback-control-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "feedback-control-4-card-1",
       "lesson_id": "feedback-control-4",
       "front": "Internal stability vs. BIBO of T_yr",
@@ -157,6 +187,16 @@
       "lesson_id": "feedback-control-4",
       "front": "Routh all-zero row auxiliary polynomial",
       "back": "Form A(s) from the preceding nonzero row, replace the zero row with dA/ds, and solve A(s) = 0 for symmetric/j*w boundary roots.",
+      "objective_ids": [
+        "feedback-control-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-4-card-5",
+      "lesson_id": "feedback-control-4",
+      "front": "Cauchy argument foundation of Routh & RHP cancellation failure",
+      "back": "Hurwitz polynomials advance arg P(jω) by +n π via interlaced even/odd Sturm remainders (Routh rows); canceling an unstable plant pole (s - p) in G_c G_p leaves (s - p) in D_cl = N_c N_p + D_c D_p, blowing up T_{y d_u} or T_{u r}.",
       "objective_ids": [
         "feedback-control-4-objective-3"
       ],
@@ -203,6 +243,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "feedback-control-5-card-5",
+      "lesson_id": "feedback-control-5",
+      "front": "Root-locus asymptote Laurent proof & repeated-root breakaway",
+      "back": "Expanding D(s)/N(s) = (s - σ_a)^{n-m} + O(s^{n-m-2}) fixes centroid σ_a = (Σ p_i - Σ z_j)/(n - m) and angles (2k+1)·180°/(n - m); breakaway requires P(s) = P'(s) = 0, equivalent to dK/ds = 0 on valid positive-K segments.",
+      "objective_ids": [
+        "feedback-control-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "feedback-control-6-card-1",
       "lesson_id": "feedback-control-6",
       "front": "Parallel vs. series PID conversion",
@@ -237,6 +287,16 @@
       "lesson_id": "feedback-control-6",
       "front": "Back-calculation integrator anti-windup",
       "back": "dx_I/dt = K_I*e + (1/T_t)*(u_sat - v) discharges excess integral state whenever actuator saturation creates u_sat != v.",
+      "objective_ids": [
+        "feedback-control-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-6-card-5",
+      "lesson_id": "feedback-control-6",
+      "front": "Filtered PID noise cap, anti-windup ODE pole & IMC-PI law",
+      "back": "Derivative pole N/T_d caps high-frequency noise gain at K_P(1 + N); back-calculation shifts the saturated integrator pole from 0 to -1/T_t; IMC-PI sets K_P = τ / (K_dc (λ + L)) and T_i = τ for explicit speed-vs-robustness tuning.",
       "objective_ids": [
         "feedback-control-6-objective-3"
       ],
@@ -283,6 +343,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "feedback-control-7-card-5",
+      "lesson_id": "feedback-control-7",
+      "front": "Phase-lead extremum proof & phase-lag crossover phase budget",
+      "back": "Differentiating tan φ = (1 - α)ω T / (1 + α ω² T²) locates peak lead sin φ_m = (1 - α)/(1 + α) at ω_m = 1/(T √α) with gain 1/√α; placing lag zero z_lag <= ω_gc / 10 keeps crossover phase loss below 5.7° while multiplying DC gain by β.",
+      "objective_ids": [
+        "feedback-control-7-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "feedback-control-8-card-1",
       "lesson_id": "feedback-control-8",
       "front": "Gain crossover and phase margin",
@@ -317,6 +387,16 @@
       "lesson_id": "feedback-control-8",
       "front": "PM-to-damping rule of thumb",
       "back": "For dominant second-order dynamics up to PM ~ 65 deg, effective damping satisfies zeta ~ PM(deg) / 100.",
+      "objective_ids": [
+        "feedback-control-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-8-card-5",
+      "lesson_id": "feedback-control-8",
+      "front": "Exact Type-1 PM-to-ζ derivation & Bode delay margin",
+      "back": "Solving |ω_n² / (jω(jω + 2ζω_n))| = 1 yields PM = arctan(2ζ / √(√(1 + 4ζ⁴) - 2ζ²)) ≈ 100° ζ for ζ <= 0.65; pure delay e^{-s τ_d} leaves ω_gc unchanged and sets exact delay margin τ_max = PM_rad / ω_gc.",
       "objective_ids": [
         "feedback-control-8-objective-3"
       ],
@@ -363,6 +443,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "feedback-control-9-card-5",
+      "lesson_id": "feedback-control-9",
+      "front": "Nyquist D-contour indentation & exclusion-circle M_s bounds",
+      "back": "Indenting right around m origin poles sweeps -m × 180° CW at infinity with Z = N + P; exclusion radius d_min = 1/M_s around -1 + j0 guarantees GM >= M_s/(M_s - 1) and PM >= 2 arcsin(1/(2 M_s)).",
+      "objective_ids": [
+        "feedback-control-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "feedback-control-10-card-1",
       "lesson_id": "feedback-control-10",
       "front": "Sensitivity algebraic identity",
@@ -399,6 +489,16 @@
       "back": "Delay e^{-s*tau_d} leaves |L(jw)| unchanged but cuts PM by (180/pi)*w_gc*tau_d deg; max delay is tau_max = PM_0(rad)/w_gc.",
       "objective_ids": [
         "feedback-control-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-10-card-5",
+      "lesson_id": "feedback-control-10",
+      "front": "Bode waterbed floor, RHP-zero ceiling & small-gain stability",
+      "back": "∫₀^∞ ln|S(jω)| dω = π Σ Re(p_i) forces M_s >= exp((π Σ Re(p_i) + ω₁ ln(1/ε))/(ω₂ - ω₁)); RHP zero z caps ω_gc <= z/2 via Poisson weighting; multiplicative uncertainty W₂ requires ||W₂ T||_∞ < 1.",
+      "objective_ids": [
+        "feedback-control-10-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "feedback-control-11-card-5",
+      "lesson_id": "feedback-control-11",
+      "front": "Cayley-Hamilton Kalman proof & PBH eigenvector modal test",
+      "back": "Cayley-Hamilton reduces exp(A t) to a degree-(n - 1) polynomial in A, proving reachability iff rank(C) = n; PBH shows mode λ is uncontrollable iff a left eigenvector w^T A = λ w^T satisfies w^T B = 0 (dual Av = λ v, Cv = 0 for unobservable).",
+      "objective_ids": [
+        "feedback-control-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "feedback-control-12-card-1",
       "lesson_id": "feedback-control-12",
       "front": "State-feedback pole placement",
@@ -477,6 +587,16 @@
       "lesson_id": "feedback-control-12",
       "front": "Separation Principle",
       "back": "Because the (x, e) closed-loop matrix is block upper-triangular, eigenvalues equal eig(A - B*K) union eig(A - L*C).",
+      "objective_ids": [
+        "feedback-control-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "feedback-control-12-card-5",
+      "lesson_id": "feedback-control-12",
+      "front": "Ackermann Cayley-Hamilton proof & Separation Principle trade-off",
+      "back": "Applying α_c(A - B K) = 0 isolates K = e_n^T C⁻¹ α_c(A); coordinates (x, e = x - x̂) block-triangularize the 2n matrix into eig(A - B K) ∪ eig(A - L C), yet fast observer gains L still amplify sensor noise and can shrink Nyquist margins.",
       "objective_ids": [
         "feedback-control-12-objective-3"
       ],

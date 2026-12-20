@@ -38,9 +38,9 @@ No course or candidate is activated by this command. `--check` detects report dr
 | digital-electronics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | drug-discovery-translation | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | dynamics | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| embedded-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | engineering-design-experimental-methods | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| feedback-control | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| feedback-control | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | fluid-mechanics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | gene-therapy | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-1 | 0.7.1 | partial | unreviewed | formative-only | 0 |
@@ -63,7 +63,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | nanomedicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | nuclear-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | nuclear-thermal-hydraulics-materials | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| numerical-methods | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| numerical-methods | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry-2 | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | pharmacology | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -77,7 +77,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | regenerative-medicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | robotics | 0.8.1 | partial | unreviewed | formative-only | 0 |
 | robotics-mechatronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| signals-and-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| signals-and-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | signals-control | 0.6.1 | partial | unreviewed | formative-only | 0 |
 | statics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.9.0 | partial | unreviewed | formative-only | 0 |

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "embedded-systems:case",
-      "prompt": "A synthetic microcontroller node logs an I2C Fast-Mode rise time t_r = 254.19 ns and a single-frequency ADC SINAD = 68.0 dB at f_in = 5.0 kHz. Explain why neither scalar reading uniquely identifies (R_p, C_bus) or isolates aperture clock jitter from static quantization/thermal noise, and propose two orthogonal physical probes without claiming functional-safety certification.",
+      "prompt": "Evaluate three coupled embedded-systems identifiability probes across synthetic models: (1) A 3-task implicit-deadline node (τ₁: C₁ = 1.00 ms, T₁ = 3.00 ms; τ₂: C₂ = 1.50 ms, T₂ = 5.00 ms; τ₃: C₃ = 2.50 ms, T₃ = 8.00 ms; total U = 0.9458) misses τ₃'s deadline under fixed-priority RMS (exact RTA diverges to 8.50 ms > 8.00 ms) yet is provably schedulable under implicit-deadline EDF (U ≤ 1.00), whereas tightening deadlines to D = (2.50, 4.00, 5.50) ms breaks EDF at L = 5.50 ms (dbf(5.50) = 6.00 ms > 5.50 ms); (2) A priority-1 control task/ISR logs a recurring +18.0 μs worst-case excess latency matching both Hypothesis J1 (18.0 μs priority-inversion mutex blocking or global PRIMASK critical section) and Hypothesis J2 (2.00 MSPS 16-bit DMA consuming 4.00 MB/s on a shared 16.0 MB/s SRAM1 bank, ρ_bus = 0.25, stretching a 54.0 μs memory-bound routine by +18.0 μs plus cache-eviction jitter); and (3) A synthetic node logs I2C Fast-Mode rise time t_r = 254.19 ns alongside a 12-bit SAR ADC (SQNR = 74.01 dB) feeding a Q3.12 fixed-point filter with measured SINAD = 66.12 dB at f_in = 10.0 kHz and a steady-state DC offset. Quantitatively break every degeneracy with orthogonal probes while keeping all conclusions strictly non-operational and non-certification.",
       "mode": "self-assessment",
       "objective_ids": [
         "embedded-systems-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "embedded-systems-case-criterion-1",
-          "criterion": "Explains that t_r = 0.8473 * R_p * C_bus constrains only the R_p * C_bus product, requiring a static V_OL/I_OL sink-current measurement or pull-up swap to separate R_p from C_bus.",
+          "criterion": "Quantitatively separates RMS vs. EDF deadline-miss regimes: verifies U = 0.9458 ≤ 1.00 (EDF schedulable for D_i = T_i), shows exact RMS RTA for τ₃ climbs 2.50 -> 5.00 -> 6.00 -> 7.50 -> 8.50 ms > 8.00 ms, and proves that constrained deadlines D = (2.50, 4.00, 5.50) ms fail EDF because dbf(5.50) = 2(1.00) + 1(1.50) + 1(2.50) = 6.00 ms > 5.50 ms.",
           "points": 0,
           "levels": []
         },
         {
           "id": "embedded-systems-case-criterion-2",
-          "criterion": "Shows that sweeping input tone f_in separates -20 dB/decade aperture jitter SNR_j from frequency-flat quantization/thermal noise.",
+          "criterion": "Separates priority-inversion / PRIMASK masking (J1) from shared-SRAM DMA bus contention and cache-eviction jitter (J2): shows switching to IPCP / selective BASEPRI removes J1 without changing J2, whereas moving DMA ping-pong buffers to an isolated SRAM2 bank (ρ_bus -> 0) collapses the 54.0 / (1 - 0.25) - 54.0 = +18.0 μs contention stretch without touching J1.",
           "points": 0,
           "levels": []
         },
         {
           "id": "embedded-systems-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic algebraic identifiability without ISO 26262, DO-178C, IEC 62304, medical regulatory, or commercial deployment claims.",
+          "criterion": "Breaks I2C R_p × C_bus and ADC / fixed-point noise-budget degeneracies: pairs t_r = 0.8473 × R_p × C_bus with a static V_OL / I_OL sink probe to separate (R_p, C_bus); sweeps f_in 10× (10 kHz -> 100 kHz, dropping total SNR from 66.12 dB to 46.88 dB along a -20 dB/decade slope) to isolate σ_j = 7.20 ns aperture jitter from flat 74.01 dB quantization floor; and switches Q3.12 right-shift truncation (bias -Δ_Q / 2, MSE = Δ_Q² / 3) to round-to-nearest (bias 0, -6.02 dB MSE) to distinguish software truncation drift from analog ADC offset.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "embedded-systems-case-criterion-4",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic textbook model identifiability without ISO 26262 automotive, DO-178C avionics, IEC 62304 / FDA Class III medical-device safety certification, EMC qualification, or commercial deployment claims.",
           "points": 0,
           "levels": []
         }

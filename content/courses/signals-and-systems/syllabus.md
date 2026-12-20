@@ -1,6 +1,6 @@
 # Signals and Systems
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 First-principles quantitative continuous- and discrete-time signals and linear time-invariant systems linking signal energy/power and transformations, linearity/time-invariance/causality and impulse sifting, continuous-time convolution and BIBO stability, discrete-time convolution and difference equations, CTFS/CTFT/DTFS/DTFT Fourier representations and Parseval's theorem, DFT/FFT complexity and spectral windowing, Nyquist sampling and aliasing with zero-order hold reconstruction, bilateral/unilateral Laplace and Z-transforms (ROC and pole–zero stability), continuous/discrete filter frequency response and group delay, and coupled signal-chain trade-offs across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Continuous- and Discrete-Time Signals: Symmetry, Energy/Power, and Transformations](modules/01-ct-dt-signals-energy-power-transformations.md) | 6 | 4 |
-| 2 | [System Properties and Impulse Representation: Linearity, Time-Invariance, Causality, and Eigenfunctions](modules/02-system-properties-linearity-time-invariance.md) | 6 | 4 |
-| 3 | [Continuous-Time LTI Convolution Integral, Impulse Response, and BIBO Stability](modules/03-ct-lti-convolution-bibo-stability.md) | 6 | 4 |
-| 4 | [Discrete-Time LTI Convolution Sum, Difference Equations, and Impulse/Step Response](modules/04-dt-lti-convolution-difference-equations.md) | 6 | 4 |
-| 5 | [Continuous-Time Fourier Series (CTFS): Harmonics, Dirichlet Conditions, Parseval, and Gibbs Phenomenon](modules/05-ct-fourier-series-parseval-gibbs.md) | 6 | 4 |
-| 6 | [Continuous-Time Fourier Transform (CTFT): Properties, Duality, and Energy Spectral Density](modules/06-ct-fourier-transform-properties-duality.md) | 6 | 4 |
-| 7 | [Discrete-Time Fourier Series (DTFS) and Discrete-Time Fourier Transform (DTFT): Periodicity and Parseval](modules/07-dtfs-dtft-periodicity-parseval.md) | 6 | 4 |
-| 8 | [Discrete Fourier Transform (DFT), Cooley–Tukey FFT Complexity, Spectral Leakage, and Windowing](modules/08-dft-fft-spectral-leakage-windowing.md) | 6 | 4 |
-| 9 | [Sampling Theorem, Nyquist Rate, Aliasing, and Zero-Order-Hold Reconstruction](modules/09-nyquist-sampling-aliasing-reconstruction.md) | 6 | 4 |
-| 10 | [Bilateral and Unilateral Laplace Transforms: Region of Convergence, Poles/Zeros, and Causal Stability](modules/10-laplace-transform-roc-pole-zero-stability.md) | 6 | 4 |
-| 11 | [Z-Transform: Region of Convergence, Unit-Circle Stability, Partial Fractions, and Transfer Functions](modules/11-z-transform-roc-unit-circle-stability.md) | 6 | 4 |
-| 12 | [Continuous- and Discrete-Time Filters: Magnitude Scaling, Phase, and Group Delay](modules/12-ct-dt-filters-frequency-response-group-delay.md); [Virtual Lab: Synthetic Impulse-Response, Spectral Windowing, and Aliasing Trace Reconciliation](labs/signals-spectral-aliasing-lab.md) | 12 | 8 |
+| 1 | [Continuous- and Discrete-Time Signals: Symmetry, Energy/Power, and Transformations](modules/01-ct-dt-signals-energy-power-transformations.md) | 7 | 5 |
+| 2 | [System Properties and Impulse Representation: Linearity, Time-Invariance, Causality, and Eigenfunctions](modules/02-system-properties-linearity-time-invariance.md) | 7 | 5 |
+| 3 | [Continuous-Time LTI Convolution Integral, Impulse Response, and BIBO Stability](modules/03-ct-lti-convolution-bibo-stability.md) | 7 | 5 |
+| 4 | [Discrete-Time LTI Convolution Sum, Difference Equations, and Impulse/Step Response](modules/04-dt-lti-convolution-difference-equations.md) | 7 | 5 |
+| 5 | [Continuous-Time Fourier Series (CTFS): Harmonics, Dirichlet Conditions, Parseval, and Gibbs Phenomenon](modules/05-ct-fourier-series-parseval-gibbs.md) | 7 | 5 |
+| 6 | [Continuous-Time Fourier Transform (CTFT): Properties, Duality, and Energy Spectral Density](modules/06-ct-fourier-transform-properties-duality.md) | 7 | 5 |
+| 7 | [Discrete-Time Fourier Series (DTFS) and Discrete-Time Fourier Transform (DTFT): Periodicity and Parseval](modules/07-dtfs-dtft-periodicity-parseval.md) | 7 | 5 |
+| 8 | [Discrete Fourier Transform (DFT), Cooley–Tukey FFT Complexity, Spectral Leakage, and Windowing](modules/08-dft-fft-spectral-leakage-windowing.md) | 7 | 5 |
+| 9 | [Sampling Theorem, Nyquist Rate, Aliasing, and Zero-Order-Hold Reconstruction](modules/09-nyquist-sampling-aliasing-reconstruction.md) | 7 | 5 |
+| 10 | [Bilateral and Unilateral Laplace Transforms: Region of Convergence, Poles/Zeros, and Causal Stability](modules/10-laplace-transform-roc-pole-zero-stability.md) | 7 | 5 |
+| 11 | [Z-Transform: Region of Convergence, Unit-Circle Stability, Partial Fractions, and Transfer Functions](modules/11-z-transform-roc-unit-circle-stability.md) | 7 | 5 |
+| 12 | [Continuous- and Discrete-Time Filters: Magnitude Scaling, Phase, and Group Delay](modules/12-ct-dt-filters-frequency-response-group-delay.md); [Virtual Lab: Synthetic Impulse-Response, Spectral Windowing, and Aliasing Trace Reconciliation](labs/signals-spectral-aliasing-lab.md) | 13 | 9 |
 | 13 | [Coupled Sampling, Anti-Aliasing Attenuation, Group Delay, and Digital Filter Trade-Offs](modules/13-coupled-sampling-filter-budget-tradeoffs.md); [Multi-Constraint Signal-Chain Design & Spectral Audit Project Guide (Optional, Ungraded)](assignments/signal-chain-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Time–Frequency–Transform Duality in a Synthetic Signal Chain](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Pole–Zero Degeneracy, Aliasing Ambiguity, and Model Identifiability in Synthetic LTI Systems](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants), 68 retrieval cards, 1 synthetic CSV spectral/aliasing virtual lab (`labs/signals-spectral-aliasing-lab.md`), 1 optional signal-chain audit project guide (`assignments/signal-chain-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and practical signal-chain confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV spectral/aliasing virtual lab (`labs/signals-spectral-aliasing-lab.md`), 1 optional signal-chain audit project guide (`assignments/signal-chain-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

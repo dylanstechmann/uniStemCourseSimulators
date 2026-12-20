@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "embedded-systems-1-card-5",
+      "lesson_id": "embedded-systems-1",
+      "front": "RMW race probability & APB posted-write drain",
+      "back": "Non-atomic ODR RMW corrupts with P(T) = 1 - exp(-R_rmw × λ_isr × (N_rmw / f_cpu) × T); posted APB flag clears require read-back + DSB before ISR exit to prevent phantom re-entry.",
+      "objective_ids": [
+        "embedded-systems-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "embedded-systems-2-card-1",
       "lesson_id": "embedded-systems-2",
       "front": "PLL clock-tree synthesis",
@@ -79,6 +89,16 @@
       "back": "Up/down mode doubles period to 2*ARR ticks; shadow preload avoids missed compare updates until update event UEV.",
       "objective_ids": [
         "embedded-systems-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-2-card-5",
+      "lesson_id": "embedded-systems-2",
+      "front": "PLL lock balance, ARR rounding error & center PWM bit cost",
+      "back": "PFD lock sets f_out = f_ref × N / (M × P); integer ARR rounding bounds |ε_f| ≤ 1 / (2K - 1); center-aligned PWM at identical carrier frequency yields B_center = B_edge - 1 bit.",
+      "objective_ids": [
+        "embedded-systems-2-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "embedded-systems-3-card-5",
+      "lesson_id": "embedded-systems-3",
+      "front": "Nested MSP stack ceiling & interrupt-storm livelock bound",
+      "back": "At most one ISR per preemption level nests: S_irq,max = sum_p max_{k in level p}(S_hw,k + S_local,k); foreground livelock occurs once U_base + f_storm × C_storm ≥ 1.",
+      "objective_ids": [
+        "embedded-systems-3-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "embedded-systems-4-card-1",
       "lesson_id": "embedded-systems-4",
       "front": "DMA block offload CPU fraction",
@@ -163,6 +193,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "embedded-systems-4-card-5",
+      "lesson_id": "embedded-systems-4",
+      "front": "DMA contention ping-pong bound & cache-line alignment",
+      "back": "Shared-SRAM contention stretches t_cpu,eff = t_cpu,0 / (1 - ρ_bus), requiring B ≥ R_in × (t_lat + t_cpu,eff); aligning buffers to L_c = 32 B lines prevents RX/TX false-sharing corruption.",
+      "objective_ids": [
+        "embedded-systems-4-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "embedded-systems-5-card-1",
       "lesson_id": "embedded-systems-5",
       "front": "UART frame structure & goodput",
@@ -197,6 +237,16 @@
       "lesson_id": "embedded-systems-5",
       "front": "Worst-case data patterns for drift",
       "back": "0x00 and 0xFF provide zero mid-frame transitions, forcing drift to accumulate through the stop bit.",
+      "objective_ids": [
+        "embedded-systems-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-5-card-5",
+      "lesson_id": "embedded-systems-5",
+      "front": "UART center-margin drift & baud-divisor budget split",
+      "back": "Cumulative drift |Δf / f| < (0.5 - δ_edge) / (N_bits - 0.5) must cover both systematic divider error |δ_div| ≤ 1 / (2 × M_frac × DIV) and peer oscillator tolerances; 0xFF hides fast-RX errors from FE.",
       "objective_ids": [
         "embedded-systems-5-objective-3"
       ],
@@ -243,6 +293,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "embedded-systems-6-card-5",
+      "lesson_id": "embedded-systems-6",
+      "front": "SPI MISO round-trip asymmetry & I2C capacitance collapse",
+      "back": "SPI MISO sums outbound SCLK + inbound MISO (T_clk/2 ≥ 2 t_prop + t_co + t_su + t_skew); equating I2C R_p,min = R_p,max yields passive collapse ceiling C_bus,max = t_r,max × I_OL / (0.8473 × (V_DD - V_OL)).",
+      "objective_ids": [
+        "embedded-systems-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "embedded-systems-7-card-1",
       "lesson_id": "embedded-systems-7",
       "front": "CAN bit time quanta & sample point",
@@ -279,6 +339,16 @@
       "back": "Wired-AND signaling lets lowest numeric ID win cleanly while yielding nodes retry with zero data loss; B_m <= 1 frame.",
       "objective_ids": [
         "embedded-systems-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-7-card-5",
+      "lesson_id": "embedded-systems-7",
+      "front": "CAN arbitration bus-length limit & ISO 11898 SJW proof",
+      "back": "Wired-AND arbitration requires t_prop ≥ 2(L_bus / v_p + τ_txrx); 10-bit worst-case edge spacing yields Δf/f ≤ SJW / (20 N_tq) and 13-bit span yields min(PS1, PS2) / (2(13 N_tq - PS2)).",
+      "objective_ids": [
+        "embedded-systems-7-objective-1"
       ],
       "license": "CC-BY-4.0"
     },
@@ -323,6 +393,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "embedded-systems-8-card-5",
+      "lesson_id": "embedded-systems-8",
+      "front": "Uniform quantization integral, jitter ceiling & combined ENOB",
+      "back": "Integrating e²/Δ on [-Δ/2, Δ/2] gives σ_q² = Δ²/12 -> SQNR = 6.0206 N + 1.761 dB; jitter σ_v² = ½(2π f_in A σ_j)² gives SNR_j = -20 log₁₀(2π f_in σ_j); incoherent sources add in noise power.",
+      "objective_ids": [
+        "embedded-systems-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "embedded-systems-9-card-1",
       "lesson_id": "embedded-systems-9",
       "front": "Signed Qm.n range & step",
@@ -359,6 +439,16 @@
       "back": "Delta_phi = 360 deg * f_c * (T_d + T_s/2) combines compute delay T_d with ZOH half-period T_s/2.",
       "objective_ids": [
         "embedded-systems-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-9-card-5",
+      "lesson_id": "embedded-systems-9",
+      "front": "Fixed-point truncation DC bias & IIR limit-cycle deadband",
+      "back": "Arithmetic right-shift truncation adds DC bias -Δ_Q/2 and 4× MSE (Δ_Q²/3 vs Δ_Q²/12 rounding); biquad pole angle sensitivity scales as 1 / (2 r sin θ) and 1st-order limit cycle bounds |e_lc| ≤ (Δ_Q/2)/(1 - r).",
+      "objective_ids": [
+        "embedded-systems-9-objective-1"
       ],
       "license": "CC-BY-4.0"
     },
@@ -403,6 +493,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "embedded-systems-10-card-5",
+      "lesson_id": "embedded-systems-10",
+      "front": "Hyperbolic RMS bound & Joseph-Pandya RTA fixed point",
+      "back": "Equal period ratios g_i = 2^(1/n) minimize RMS utilization to n(2^(1/n) - 1) -> ln 2; hyperbolic ∏(1 + U_i) ≤ 2 dominates Liu-Layland for skewed U_i; monotone RTA converges to least fixed point R_i.",
+      "objective_ids": [
+        "embedded-systems-10-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "embedded-systems-11-card-1",
       "lesson_id": "embedded-systems-11",
       "front": "EDF implicit vs constrained test",
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "embedded-systems-11-card-5",
+      "lesson_id": "embedded-systems-11",
+      "front": "EDF optimality, finite dbf horizon L* & IPCP deadlock proof",
+      "back": "Backward busy-period scan proves EDF optimal up to U ≤ 1 for D_i = T_i; for D_i < T_i check dbf(t) ≤ t up to L* = sum((T_i - D_i) U_i) / (1 - U); IPCP ceiling elevation rules out circular wait.",
+      "objective_ids": [
+        "embedded-systems-11-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "embedded-systems-12-card-1",
       "lesson_id": "embedded-systems-12",
       "front": "Windowed watchdog corner bounds",
@@ -479,6 +589,16 @@
       "back": "Algebraic WWDG/CRC/ECC bounds are teaching models and do not confer ISO 26262 or DO-178C qualification.",
       "objective_ids": [
         "embedded-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "embedded-systems-12-card-5",
+      "lesson_id": "embedded-systems-12",
+      "front": "WWDG ratio collapse, GF(2) CRC burst proof & 1oo2 CCF floor",
+      "back": "WWDG needs N_close / N_open > (T_max / T_min) × ((1 + δ)/(1 - δ)); G(x) of deg r with G(0)=1 catches all bursts ≤ r; dual-channel PFD ≈ βλT_p/2 + ((1 - β)λT_p)²/3 hits a linear common-cause floor.",
+      "objective_ids": [
+        "embedded-systems-12-objective-1"
       ],
       "license": "CC-BY-4.0"
     },

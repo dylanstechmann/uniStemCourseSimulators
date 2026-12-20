@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "feedback-control:case",
-      "prompt": "A synthetic unity-feedback loop around nominal integrator plant L0(s) = 5/s exhibits gain crossover w_gc = 5.00 rad/s and measured phase margin PM = 49.89 deg, which can be matched identically at w_gc by either a pure transport delay tau_d = 0.140 s or an unmodeled first-order sensor filter pole p_f = 5.935 rad/s (with scaled gain). Separately, regressing y against u = -K*y in an unexcited closed loop recovers -1/K rather than the plant. Explain both mathematical degeneracies and propose orthogonal probes without making hardware commissioning or clinical dosing claims.",
+      "prompt": "Evaluate three coupled feedback-control identifiability and robustness probes across synthetic LTI models: (1) A unity-feedback loop around L_0(s) = 5.0/s exhibits gain crossover ω_gc = 5.00 rad/s and measured PM = 49.89°, matched identically at ω_gc by either pure transport delay τ_d = 0.140 s (Model M1) or an unmodeled sensor filter pole p_f = 5.936 rad/s with scaled gain (Model M2), while unexcited closed-loop regression under u = -K y recovers -1/K rather than G_p; (2) An open-loop unstable loop (relative degree >= 2, RHP pole p = +2.00 rad/s) attempts |S(jω)| <= 0.100 over [0, 4.00] rad/s with roll-off by ω_2 = 24.0 rad/s while requesting M_s <= 2.0 and ||W_2 T||_∞ < 1; and (3) On a synthetic double integrator (K = [25, 6], controller poles -3 ± j4), accelerating repeated Luenberger observer poles from -12 (L = [24, 144]^T) to -30 (L = [60, 900]^T) leaves nominal T_yr(s) invariant yet raises sensor-noise transmission sharply. Quantitatively diagnose each degeneracy and trade-off while keeping all conclusions strictly non-operational.",
       "mode": "self-assessment",
       "objective_ids": [
         "feedback-control-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "feedback-control-case-criterion-1",
-          "criterion": "Explains why fixed-controller closed-loop regression identifies -1/K instead of G_p and how external excitation r or gain switching breaks correlation.",
+          "criterion": "Breaks closed-loop and delay-vs-lag identifiability quantitatively: explains why unexcited closed-loop regression identifies -1/K unless external reference excitation r or gain switching is injected, and shows probing at ω = 15.0 rad/s separates M1 (-210.3° phase, -9.54 dB at -20 dB/dec) from M2 (-158.4° phase, -15.90 dB with -40 dB/dec roll-off; 51.9° phase and 6.36 dB magnitude separation).",
           "points": 0,
           "levels": []
         },
         {
           "id": "feedback-control-case-criterion-2",
-          "criterion": "Shows that probing frequencies above w_gc separates linear-in-frequency delay phase (-w*tau_d) from saturating -90 deg filter lag accompanied by -20 dB/dec roll-off.",
+          "criterion": "Applies Bode sensitivity integral and small-gain robustness bounds: derives M_s >= exp((2π + 4.00 ln 10) / 20.0) = 2.170 (d_min <= 0.461, capping guaranteed GM >= 1.855 and PM >= 26.64°), proving M_s <= 2.0 is unattainable without relaxing low-frequency attenuation ε or widening ω_2 while still enforcing |T(jω)| W_2(ω) < 1.",
           "points": 0,
           "levels": []
         },
         {
           "id": "feedback-control-case-criterion-3",
-          "criterion": "Bounds all conclusions to synthetic LTI identifiability without hardware commissioning, PLC safety certification, or clinical dosing claims.",
+          "criterion": "Evaluates the Separation Principle versus observer-bandwidth noise amplification trade-off: shows nominal poles decouple into eig(A - B K) ∪ eig(A - L C) with unchanged T_yr(s), yet pushing observer poles 2.5× faster inflates l_2 by 6.25× (scaling as ω_obs²), magnifying high-frequency sensor-noise injection through u = -K x̂ and eroding Nyquist margins under plant mismatch.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "feedback-control-case-criterion-4",
+          "criterion": "Bounds all conclusions strictly to synthetic LTI identifiability and robustness theory without hardware commissioning, PLC safety certification, aerospace flight qualification, or clinical therapeutic dosing claims.",
           "points": 0,
           "levels": []
         }

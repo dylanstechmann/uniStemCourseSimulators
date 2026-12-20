@@ -279,6 +279,38 @@
       }
     },
     {
+      "id": "signals-and-systems-1:dt-causal-even-energy",
+      "type": "numeric",
+      "prompt": "Consider the causal discrete-time geometric sequence x[n] = 6.0 × (0.5)^n × u[n]. Using the discrete-time orthogonal projection identity E_e = (E_x + |x[0]|²)/2 that accounts for the nonzero origin overlap at n = 0, calculate the normalized energy E_e of the even component x_e[n] = (x[n] + x[-n])/2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 42.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First sum E_x = sum_{n=0}^{inf} 36.0 × (0.25)^n, then apply E_e = 0.5 × (E_x + |x[0]|²) rather than 0.5 × E_x.",
+        "solution": "E_x = 36.0 / (1 - 0.25) = 48.0 and x[0] = 6.0 (|x[0]|² = 36.0). Hence E_e = 0.5 × (48.0 + 36.0) = 42.0 (with E_o = 6.0, summing to 48.0).",
+        "lesson_ids": [
+          "signals-and-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "signals-and-systems-2:sifting-integral",
       "type": "numeric",
       "prompt": "Evaluate the scaled impulse sifting integral I = integral from -2 to 5 of (3*t^2 - 4*t + 7) * delta(2*t - 4) dt. Enter the numerical value only.",
@@ -550,6 +582,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-2:complex-eigenfunction-mag",
+      "type": "numeric",
+      "prompt": "A causal continuous-time LTI system has impulse response h(t) = 25.0 × exp(-4.0 t) × u(t) and is driven by the eternal complex exponential eigenfunction x(t) = exp((-1.0 + j 4.0) t), which lies inside the system convergence domain Re(s) > -4.0. From y(t) = H(s) exp(s t), calculate the output magnitude |y(t)| at t = 0.50 s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.032653298563167,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the complex eigenvalue H(s) = 25.0 / (s + 4.0) at s = -1.0 + j 4.0, then multiply |H(s)| by |exp(s × 0.50)| = exp(-0.50).",
+        "solution": "H(-1 + j4) = 25.0 / (3.0 + j 4.0), so |H(-1 + j4)| = 25.0 / 5.0 = 5.0. Multiplying by |exp((-1 + j4) × 0.5)| = exp(-0.5) gives |y(0.5)| = 5.0 × exp(-0.5) = 3.0327.",
+        "lesson_ids": [
+          "signals-and-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -829,6 +893,38 @@
       }
     },
     {
+      "id": "signals-and-systems-3:bibo-sign-changing-peak",
+      "type": "numeric",
+      "prompt": "A causal continuous-time LTI system has sign-changing impulse response h(t) = (6.0 × exp(-2.0 t) - 12.0 × exp(-6.0 t)) × u(t) and receives an arbitrary bounded input satisfying |x(t)| ≤ 2.50. Using the exact L1 BIBO stability necessity proof, calculate the maximum attainable peak output magnitude |y(0)|_max = 2.50 × integral_0^{inf} |h(t)| dt. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.5710678118654755,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Locate the zero crossing t_0 where 6 exp(-2 t_0) = 12 exp(-6 t_0), split integral |h(t)| dt across (0, t_0) and (t_0, inf), and multiply by B_x = 2.50.",
+        "solution": "Setting h(t_0) = 0 gives exp(4 t_0) = 2 (t_0 = ln(2)/4). Using F(t) = 1 - 3 exp(-2 t) + 2 exp(-6 t), F(t_0) = 1 - sqrt(2) and F(inf) = 1, so ||h||_L1 = 1 - 2(1 - sqrt(2)) = 2 sqrt(2) - 1 = 1.8284 and |y(0)|_max = 2.50 × 1.8284 = 4.5711.",
+        "lesson_ids": [
+          "signals-and-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "signals-and-systems-4:dt-conv-value",
       "type": "numeric",
       "prompt": "A causal discrete-time LTI system with impulse response h[n] = (0.5)^n * u[n] is driven by x[n] = 2^n * (u[n] - u[n - 4]). Calculate y[3]. Enter the numerical value only.",
@@ -1100,6 +1196,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:lccde-alternating-l1-norm",
+      "type": "numeric",
+      "prompt": "A causal discrete-time LTI system under initial rest obeys the second-order LCCDE y[n] + 0.1 y[n - 1] - 0.2 y[n - 2] = 9.0 x[n]. Solve the characteristic equation to find the impulse response h[n], confirm that h[n] alternates sign at every sample, and compute its exact BIBO stability norm ||h||_l1 = sum_{n=0}^{inf} |h[n]|. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 12.857142857142858,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Factor r² + 0.1 r - 0.2 = (r + 0.5)(r - 0.4) = 0, match h[0] = 9.0 and h[1] = -0.9, verify |h[n]| = (-1)^n h[n], and sum the geometric series.",
+        "solution": "Roots r_1 = -0.5 and r_2 = 0.4 give h[n] = (5(-0.5)^n + 4(0.4)^n) u[n]. Because h[2m] > 0 and h[2m+1] < 0 for all m >= 0, ||h||_l1 = sum (-1)^n h[n] = 5/(1 - 0.5) + 4/(1 + 0.4) = 10 + 20/7 = 90/7 = 12.8571.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1389,6 +1517,38 @@
       }
     },
     {
+      "id": "signals-and-systems-5:triangular-parseval-mse",
+      "type": "numeric",
+      "prompt": "An even symmetric periodic triangular wave oscillates linearly between -12.0 V and +12.0 V with continuous O(k⁻²) CTFS odd harmonics a_k = 4 A / (π² k²) (a_k = 0 for even k). Using Parseval's theorem, compute the residual mean-square truncation error power P_err = P_avg - 2 |a_1|² (in V²) remaining in harmonics |k| ≥ 3 when retaining only the fundamental pair k = ±1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.6943537704145726,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Total average power of a symmetric ±A triangular wave is A²/3, and |a_1| = 4 A / π².",
+        "solution": "P_avg = 12.0² / 3 = 48.0 V² and 2 |a_1|² = 2 × (48.0 / π²)² = 4608 / π⁴ = 47.3056 V². Thus P_err = 48.0 - 47.3056 = 0.6944 V².",
+        "lesson_ids": [
+          "signals-and-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "signals-and-systems-6:ctft-parseval-energy",
       "type": "numeric",
       "prompt": "Use Parseval's theorem to compute the normalized signal energy E_inf of x(t) = 6.0 * sin(40.0*pi*t) / (pi*t). Enter the numerical value only.",
@@ -1664,6 +1824,40 @@
       }
     },
     {
+      "id": "signals-and-systems-6:gaussian-rms-bandwidth",
+      "type": "numeric",
+      "prompt": "A Gaussian pulse x(t) = 3.0 × exp(-12.5 t²) (with t in seconds) attains the exact minimum Gabor-Heisenberg time-bandwidth uncertainty product Δt · Δω = 1/2. From its CTFT and energy spectral density |X(jω)|², calculate the exact root-mean-square angular bandwidth Δω (enter value and unit rad/s).",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.5355339059327378,
+        "unit": "rad/s",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "For x(t) = A exp(-α t²), |x(t)|² = A² exp(-2 α t²) gives Δt = 1 / (2 sqrt(α)), and Δt · Δω = 1/2 yields Δω = sqrt(α).",
+        "solution": "With α = 12.5 s⁻², Δt = 1 / (2 sqrt(12.5)) = 0.1414 s and Δω = sqrt(12.5) = 3.5355 rad/s (achieving Δt · Δω = 0.500).",
+        "lesson_ids": [
+          "signals-and-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "signals-and-systems-7:dtft-magnitude-pi2",
       "type": "numeric",
       "prompt": "A causal LTI system has impulse response h[n] = 3.0 * (0.5)^n * u[n]. Evaluate its DTFT magnitude |H(e^{j*pi/2})| at omega = pi/2. Enter the numerical value only.",
@@ -1935,6 +2129,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-7:dtft-modulated-sinc-energy",
+      "type": "numeric",
+      "prompt": "Evaluate the exact infinite-sum l² energy E_inf = sum_{n=-inf}^{inf} |x[n]|² of the modulated discrete-time sinc sequence x[n] = 7.0 × [sin(3 π n / 8) / (π n)] × cos(π n / 2) (with x[0] = 2.625) by applying DTFT modulation and Parseval's theorem over [-π, π]. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 9.1875,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Baseband 7.0 sin(3 π n / 8)/(π n) has boxcar DTFT height 7.0 on [-3π/8, 3π/8]; multiplying by cos(π n / 2) splits it into two disjoint height-3.5 bands of width 3π/4 each inside (-π, π).",
+        "solution": "X(e^{jω}) = 3.5 on [-7π/8, -π/8] U [π/8, 7π/8] (total spectral width 3π/2). By DTFT Parseval, E_inf = (1 / (2π)) × (3π / 2) × 3.5² = 0.75 × 12.25 = 9.1875.",
+        "lesson_ids": [
+          "signals-and-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2218,6 +2444,38 @@
       }
     },
     {
+      "id": "signals-and-systems-8:hann-scalloping-loss-db",
+      "type": "numeric",
+      "prompt": "From the three-term Dirichlet decomposition of the large-N periodic Hann window, normalized main-lobe magnitude at bin offset δ obeys |W_Hann(δ) / W_Hann(0)| = |sin(π δ) / (π δ (1 - δ²))|. Calculate the worst-case half-bin scalloping loss (positive attenuation in dB) at δ = 0.50 bin. Enter the numerical value in dB only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.4236228084370532,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate |sin(π/2) / (π × 0.5 × (1 - 0.25))| = 8 / (3π), then convert to positive attenuation via -20 log10(gain).",
+        "solution": "At δ = 0.50, normalized gain is 1 / (π × 0.5 × 0.75) = 8 / (3π) = 0.84883, giving scalloping loss -20 log10(8 / (3π)) = 1.4236 dB (vs. 3.922 dB for a rectangular window).",
+        "lesson_ids": [
+          "signals-and-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "signals-and-systems-9:aliased-frequency",
       "type": "numeric",
       "prompt": "An unattenuated real cosine x(t) = cos(2*pi*2150*t) is sampled uniformly at f_s = 1200 Hz. Calculate its apparent aliased frequency in [0, f_s/2] in hertz. Enter the value and unit.",
@@ -2497,6 +2755,38 @@
       }
     },
     {
+      "id": "signals-and-systems-9:zoh-preeq-boost-db",
+      "type": "numeric",
+      "prompt": "A zero-order-hold DAC operating at sample rate f_s = 1500 Hz exhibits normalized aperture response |sinc(f / f_s)| = |sin(π f / f_s) / (π f / f_s)|. Calculate the positive digital inverse-sinc pre-equalization gain boost (in dB) required at passband edge f_0 = 600 Hz to restore unity 0 dB overall response. Enter the numerical value in dB only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.4200707695416668,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute f_0 / f_s = 0.40, evaluate sinc(0.40) = sin(0.4 π) / (0.4 π), and take -20 log10(sinc(0.40)).",
+        "solution": "sinc(0.40) = sin(0.4 π) / (0.4 π) = 0.95106 / 1.25664 = 0.75683. The compensating pre-equalization boost is -20 log10(0.75683) = 2.4201 dB.",
+        "lesson_ids": [
+          "signals-and-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "signals-and-systems-10:laplace-final-value",
       "type": "numeric",
       "prompt": "A causal LTI system has transfer function H(s) = 15.0*(s + 4.0) / ((s + 2.0)*(s + 5.0)) and is driven by a unit step x(t) = u(t). Compute the steady-state output y(infinity). Enter the numerical value only.",
@@ -2768,6 +3058,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-10:unilateral-forced-ivp-value",
+      "type": "numeric",
+      "prompt": "Use the unilateral Laplace initial-condition differentiation theorem to solve the forced ODE y''(t) + 5 y'(t) + 6 y(t) = 12 exp(-t) u(t) with pre-initial conditions y(0⁻) = 1.0 and y'(0⁻) = -1.0. Calculate the total response y(t) at t = 0.50 s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.0760403473035263,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Form (s² + 5s + 6) Y_+(s) = (s + 4) + 12 / (s + 1), expand into partial fractions over (s + 1), (s + 2), and (s + 3), invert, and evaluate at t = 0.50 s.",
+        "solution": "Y_+(s) = 6/(s + 1) - 10/(s + 2) + 5/(s + 3) yields y(t) = (6 exp(-t) - 10 exp(-2t) + 5 exp(-3t)) u(t). At t = 0.50 s, y(0.50) = 3.6392 - 3.6788 + 1.1157 = 1.0760.",
+        "lesson_ids": [
+          "signals-and-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3047,6 +3369,38 @@
       }
     },
     {
+      "id": "signals-and-systems-11:z-annular-roc-l1-norm",
+      "type": "numeric",
+      "prompt": "A two-sided, BIBO-stable discrete-time sequence has rational Z-transform X(z) = 2.4 / ((1 + 0.4 z⁻¹)(1 - 2.0 z⁻¹)) with annular ROC 0.4 < |z| < 2.0. Invert X(z) by partial fractions into causal and anti-causal components and compute the exact l¹ norm ||x||_l1 = sum_{n=-inf}^{inf} |x[n]|. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.666666666666667,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute partial fractions A_1/(1 + 0.4 z⁻¹) + A_2/(1 - 2.0 z⁻¹), invert pole -0.4 causally and pole 2.0 anti-causally (-A_2 × 2^n u[-n-1]), and sum absolute values over n >= 0 and n <= -1.",
+        "solution": "A_1 = 0.4 and A_2 = 2.0 give x[n] = 0.4(-0.4)^n u[n] - 2.0(2.0)^n u[-n - 1]. Summing magnitudes yields 0.4/(1 - 0.4) + 2.0 × 0.5/(1 - 0.5) = 2/3 + 2 = 8/3 = 2.6667.",
+        "lesson_ids": [
+          "signals-and-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "signals-and-systems-12:butterworth-attenuation-db",
       "type": "numeric",
       "prompt": "A 4th-order continuous-time Butterworth low-pass filter has -3 dB cutoff f_c = 500 Hz. Compute its stopband attenuation in decibels at f = 1000 Hz. Enter the numerical value only.",
@@ -3320,6 +3674,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-12:butterworth-order-bound",
+      "type": "numeric",
+      "prompt": "A continuous-time Butterworth low-pass filter must exhibit at most A_p = 1.0 dB attenuation at passband edge f_p = 400 Hz and at least A_s = 32.0 dB attenuation at stopband edge f_stop = 1000 Hz. Using the exact order-sizing formula N_min = ln((10^(A_s/10) - 1) / (10^(A_p/10) - 1)) / (2 ln(f_stop / f_p)), compute the continuous lower bound N_min prior to integer ceiling rounding. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.757691026392278,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 10^3.2 - 1 and 10^0.1 - 1, take the natural log of their ratio, and divide by 2 ln(1000 / 400).",
+        "solution": "(10^3.2 - 1) / (10^0.1 - 1) = 1583.893 / 0.258925 = 6117.18; ln(6117.18) / (2 ln(2.5)) = 8.7189 / 1.8326 = 4.7577 (requiring integer order N = 5).",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic signals and systems derivation practice item developed with AI assistance for Wave 6G (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

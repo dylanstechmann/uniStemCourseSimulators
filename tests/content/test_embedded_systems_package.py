@@ -1,4 +1,4 @@
-"""Embedded Systems 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Embedded Systems 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -81,53 +81,75 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     off1 = 11.0 * 4.0
     sz1 = 12.0
+    rmw1 = (1.0 - math.exp(-2000.0 * 500.0 * (4.0 / 100.0e6) * 10.0)) * 100.0
 
     # L2
     ftim2 = 12.0e6 * (64.0 / 4.0) / 2.0
     arr2 = ftim2 / 25.0e3
     fmax2 = 64.0e3 / 2048.0
+    fcnt2_d = (12.0e6 * 40.0 / (3.0 * 2.0)) / 4.0
+    k2_d = round(fcnt2_d / 300.0e3)
+    qerr2 = abs(fcnt2_d / k2_d - 300.0e3) / 300.0e3 * 100.0
 
     # L3
     lmax3 = (480.0 + 6.0 + 160.0 + 12.0) / 80.0
     jrel3 = (6.0 + 160.0) / 80.0
+    msp3 = float(max(32 + 88, 32 + 56) + max(104 + 120, 32 + 160) + max(32 + 96, 32 + 144))
 
     # L4
     udma4 = 100.0 * (500.0e3 / 250.0) * 2.40e-6
     thalf4 = (250.0 / 500.0e3) * 1.0e6
+    rho4 = (1.60e6 * 2.0) / 16.0e6
+    bmin4 = float(math.ceil((1.60e6 * (30.0e-6 + 100.0e-6 / (1.0 - rho4))) / 16.0) * 16)
 
     # L5
     baud5 = 24.0e6 / (16.0 * round(24.0e6 / (16.0 * 115200.0)))
     err5 = abs(baud5 - 115200.0) / 115200.0 * 100.0
     drift5 = (0.5 - 1.0 / 16.0) / 10.5 * 100.0
+    div5_d = round(20.0e6 / (8.0 * 115200.0))
+    err5_d = abs(20.0e6 / (8.0 * div5_d) - 115200.0) / 115200.0
+    rem5 = ((0.5 - 1.0 / 8.0) / (11.0 - 0.5) - err5_d) * 100.0
 
     # L6
     thalf6 = 2.0 * 1.8 + 16.0 + 4.2 + 1.0
     fspi6 = 1.0e3 / (2.0 * thalf6)
     rpmax6 = 300.0e-9 / (I2C_RC_COEFF * 180.0e-12)
+    cmax6 = (300.0e-9 * 3.00e-3) / (I2C_RC_COEFF * (5.00 - 0.40)) * 1.0e12
 
     # L7
     sp7 = (1.0 + 5.0 + 8.0) / 16.0 * 100.0
     df7 = min(2.0 / (20.0 * 16.0), min(8.0, 2.0) / (2.0 * (13.0 * 16.0 - 2.0))) * 100.0
+    lbus7 = (2.0e8 / 2.0) * (5.0 * 125.0e-9 - 2.0 * 110.0e-9)
 
     # L8
     snrj8 = -20.0 * math.log10(2.0 * math.pi * 15.0e3 * 6.0e-9)
     tacq8 = (2800.0 + 400.0) * 15.0e-12 * 13.0 * math.log(2.0) * 1.0e9
+    sqnr8_d = 6.0206 * 14.0 + 1.761
+    snrj8_d = -20.0 * math.log10(2.0 * math.pi * 40.0e3 * 400.0e-12)
+    enob8 = (-10.0 * math.log10(10.0 ** (-sqnr8_d / 10.0) + 10.0 ** (-snrj8_d / 10.0)) - 1.761) / 6.0206
 
     # L9
     dphi9 = 360.0 * 350.0 * (25.0e-6 + 200.0e-6 / 2.0)
     q411_9 = float(round(-3.375 * 2048))
+    elc9 = 1000.0 * (2.0 ** (-13) / 2.0) / (1.0 - 0.960)
 
     # L10
     r3_10 = rta_fixed_point([0.80, 1.00, 2.40], [2.50, 4.00, 10.00], [0.0, 0.0, 0.0], 2)
     ull4_10 = 4.0 * (2.0**0.25 - 1.0)
+    hb10 = (1.0 + 0.500) * (1.0 + 0.120) * (1.0 + 0.100) * (1.0 + 0.060)
 
     # L11
     r2_11 = rta_fixed_point([1.0, 2.2, 4.5], [5.0, 10.0, 25.0], [0.55, 0.75, 0.0], 1)
     h11 = ((10 - 4) // 6 + 1) * 2.0 + ((10 - 7) // 10 + 1) * 3.0
+    u11_d = 1.0 / 5.0 + 3.0 / 10.0 + 5.0 / 20.0
+    lstar11 = (
+        (5.0 - 4.0) * (1.0 / 5.0) + (10.0 - 7.0) * (3.0 / 10.0) + (20.0 - 16.0) * (5.0 / 20.0)
+    ) / (1.0 - u11_d)
 
     # L12
     topen12 = (900.0 / 30000.0) * 1.0e3
     ecc12 = 6.0 + 1.0
+    wratio12 = (46.0 / 34.0) * ((1.0 + 0.30) / (1.0 - 0.30))
 
     # L13
     es02, es06 = traces["ES02"], traces["ES06"]
@@ -154,28 +176,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:mmio-word-offset": (off1, ""),
         f"{CID}-1:struct-sizeof": (sz1, ""),
+        f"{CID}-1:rmw-race-probability": (rmw1, "%"),
         f"{CID}-2:pll-timer-pwm-arr": (arr2, ""),
         f"{CID}-2:pwm-max-freq-11bit": (fmax2, "kHz"),
+        f"{CID}-2:pwm-quantization-error-pct": (qerr2, "%"),
         f"{CID}-3:nvic-worst-latency": (lmax3, "μs"),
         f"{CID}-3:nvic-release-jitter": (jrel3, "μs"),
+        f"{CID}-3:nested-irq-stack-depth": (msp3, ""),
         f"{CID}-4:dma-offload-cpu": (udma4, "%"),
         f"{CID}-4:ping-pong-deadline": (thalf4, "μs"),
+        f"{CID}-4:dma-contention-pingpong-size": (bmin4, ""),
         f"{CID}-5:uart-divider-error": (err5, "%"),
         f"{CID}-5:uart-drift-ceiling": (drift5, "%"),
+        f"{CID}-5:uart-oversample8-drift-bound": (rem5, "%"),
         f"{CID}-6:spi-max-sclk": (fspi6, ""),
         f"{CID}-6:i2c-rp-max": (rpmax6, "Ω"),
+        f"{CID}-6:i2c-max-capacitance-collapse": (cmax6, ""),
         f"{CID}-7:can-sample-point": (sp7, "%"),
         f"{CID}-7:can-osc-tol": (df7, "%"),
+        f"{CID}-7:can-max-bus-length": (lbus7, "m"),
         f"{CID}-8:adc-jitter-snr": (snrj8, ""),
         f"{CID}-8:adc-acq-settling": (tacq8, ""),
+        f"{CID}-8:adc-combined-enob": (enob8, ""),
         f"{CID}-9:q-phase-margin": (dphi9, ""),
         f"{CID}-9:q411-encode": (q411_9, ""),
+        f"{CID}-9:iir-pole-limit-cycle-bound": (elc9, "mV"),
         f"{CID}-10:rms-rta-task3": (r3_10, "ms"),
         f"{CID}-10:liu-layland-4": (ull4_10, ""),
+        f"{CID}-10:rms-hyperbolic-bound-product": (hb10, ""),
         f"{CID}-11:ipcp-rta-task2": (r2_11, "ms"),
         f"{CID}-11:edf-demand-bound": (h11, "ms"),
+        f"{CID}-11:edf-demand-horizon": (lstar11, "ms"),
         f"{CID}-12:wwdg-window-bounds": (topen12, "ms"),
         f"{CID}-12:secded-check-bits": (ecc12, ""),
+        f"{CID}-12:wwdg-min-window-ratio": (wratio12, ""),
         f"{CID}-13:es02-i2c-tr": (es02_tr, ""),
         f"{CID}-13:es06-jitter-snr": (es06_snr, ""),
         f"{CID}-14:duty-cycle-iavg": (iavg14, "mA"),
@@ -359,7 +393,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_embedded_systems_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -372,7 +406,7 @@ def test_embedded_systems_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
