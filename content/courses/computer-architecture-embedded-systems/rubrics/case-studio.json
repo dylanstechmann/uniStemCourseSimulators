@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "computer-architecture-embedded-systems:case",
-      "prompt": "Synthetic controller FaultNode-X15 passes nominal RM utilization (U = 0.620 < 0.7798), yet during burst operation experiences both occasional deadline overruns under DVFS downscaling and stale sensor readings from a volatile DMA buffer. Decompose the coupled cache-WCET, Priority Ceiling, and memory-fence root causes without inventing functional-safety certification claims.",
+      "prompt": "Evaluate three coupled computer-architecture and real-time firmware identifiability probes on synthetic controller FaultNode-X15 (nominal 100.0 MHz RM tasks 0.80/4.0, 2.00/10.0, and 4.40/20.0 ms, U = 0.620 < 0.7798): (1) Roofline memory-vs-compute degeneracy: an embedded SIMD kernel on a 6.40 GFLOP/s, 3.20 GB/s accelerator (ridge point I* = 2.00 FLOP/byte) attains only 1.60 GFLOP/s (25% of peak), matching both Hypothesis R1 (streaming memory-bound I = 0.50 FLOP/byte < I*) and Hypothesis R2 (compute/recurrence-stalled I = 4.00 FLOP/byte > I* with 4× ILP/tail loss); (2) AMAT/TLB vs. CRPD WCET inflation + DMA race: burst operation stretches τ₃ by +1.76 ms (4.40 -> 6.16 ms, pushing exact R₃ to 17.36 ms), matching both Hypothesis W1 (+11.0 ns AMAT/TLB page-walk penalty across 1.60 × 10⁵ accesses) and Hypothesis W2 (44 preemptions by a fast ISR each evicting 80 useful L1 cache lines at BRT = 0.50 μs = +1.76 ms CRPD), alongside priority-inversion latency and stale reads from a `volatile` DMA buffer; and (3) DVFS vs. race-to-sleep energy crossover: with C_dyn = 0.200 nF and P_sleep = 0.20 mW, compare Mode H (1.50 V, 100.0 MHz) vs. Mode L (1.20 V, 80.0 MHz, crossover P_leak* = 65.0 mW) under both nominal load (U_L = 0.775) and 1.40× CPI thrashing (U ≤ 1.00 requires f ≥ 86.8 MHz). Break every degeneracy with orthogonal architectural checks without making functional-safety certification or clinical claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "computer-architecture-embedded-systems-15-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "comp-arch-case-criterion-1",
-          "criterion": "Quantifies how cache-thrashing CPI inflation and DVFS frequency scaling stretch C_i and tighten exact RTA margins.",
+          "criterion": "Breaks Roofline memory-vs-compute degeneracy: verifies I* = 6.40 / 3.20 = 2.00 FLOP/byte and shows that cache tiling or halving precision (fp32 -> fp16, doubling I from 0.50 to 1.00 FLOP/byte) doubles attainable throughput to 3.20 GFLOP/s under R1 while leaving R2 unchanged, whereas widening SIMD lanes without altering I leaves R1 stuck at 1.60 GFLOP/s.",
           "points": 0,
           "levels": []
         },
         {
           "id": "comp-arch-case-criterion-2",
-          "criterion": "Explains why Priority Ceiling Protocol caps blocking to a single critical section and why `volatile` alone fails to replace D-cache invalidation plus a hardware fence.",
+          "criterion": "Separates AMAT/TLB walk inflation (W1) from preemption CRPD (W2) and resolves RTOS/MMIO bugs: shows that 2 MiB superpages collapse m_TLB -> 0 to eliminate W1 (+11.0 ns × 1.60 × 10⁵ = +1.76 ms) without affecting W2, whereas TCM pinning or L1 way-partitioning drives |UCB₃ ∩ ECB_ISR| -> 0 to eliminate W2 (44 × 80 × 0.50 μs = +1.76 ms) without affecting W1; also explains Priority Ceiling single-blocking and why D-cache invalidation + hardware fence (DMB / fence) is required beyond `volatile`.",
           "points": 0,
           "levels": []
         },
         {
           "id": "comp-arch-case-criterion-3",
-          "criterion": "Explicitly distinguishes synthetic cross-layer debugging from functional-safety certification (ISO 26262, DO-178C, IEC 61508) or clinical claims.",
+          "criterion": "Verifies DVFS-vs-race-to-sleep energy crossover P_leak* = 0.20 + (0.200 × 10⁻⁹ × (1.50² - 1.20²) / (12.5 × 10⁻⁹ - 10.0 × 10⁻⁹)) × 10³ = 65.0 mW: shows Mode L (80.0 MHz) wins on energy only when P_leak < 65.0 mW AND nominal U_L = 0.775 holds, whereas 1.40× CPI thrashing raises the utilization floor to 86.8 MHz (breaking 80.0 MHz schedulability) and P_leak > 65.0 mW favors race-to-sleep at 100.0 MHz on both energy and RTA slack.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "comp-arch-case-criterion-4",
+          "criterion": "Explicitly keeps all conclusions within synthetic cross-layer architecture modeling without functional-safety certification claims (ISO 26262, DO-178C, IEC 61508), clinical/medical device validation, or operational hardware signoff.",
           "points": 0,
           "levels": []
         }

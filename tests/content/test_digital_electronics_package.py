@@ -1,4 +1,4 @@
-"""Digital Logic and Computer Interfaces 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Digital Logic and Computer Interfaces 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -6,6 +6,7 @@ import csv
 import json
 import math
 import re
+from itertools import combinations
 from pathlib import Path
 
 import jsonschema
@@ -89,6 +90,53 @@ def eval_interface_candidate(row: dict[str, str]) -> dict[str, float]:
     }
 
 
+def qm_min_literals_exact(n_vars: int, on_set: list[int]) -> int:
+    cubes = {(m, 0) for m in on_set}
+    pis: set[tuple[int, int]] = set()
+    while cubes:
+        next_cubes: set[tuple[int, int]] = set()
+        used: set[tuple[int, int]] = set()
+        cube_list = list(cubes)
+        for i in range(len(cube_list)):
+            for j in range(i + 1, len(cube_list)):
+                b1, m1 = cube_list[i]
+                b2, m2 = cube_list[j]
+                if m1 == m2:
+                    diff = b1 ^ b2
+                    if diff and (diff & (diff - 1)) == 0:
+                        next_cubes.add((b1 & ~diff, m1 | diff))
+                        used.add(cube_list[i])
+                        used.add(cube_list[j])
+        pis |= cubes - used
+        cubes = next_cubes
+    pi_list = sorted(pis)
+    best: int | None = None
+    for k in range(1, len(pi_list) + 1):
+        for comb in combinations(pi_list, k):
+            if all(any((m & ~mask) == (b & ~mask) for b, mask in comb) for m in on_set):
+                cost = sum(n_vars - bin(mask).count("1") for _, mask in comb)
+                if best is None or cost < best:
+                    best = cost
+        if best is not None:
+            break
+    assert best is not None
+    return best
+
+
+def minimize_moore_states(outputs: list[int], transitions: list[tuple[int, int]]) -> int:
+    part = {s: outputs[s] for s in range(len(outputs))}
+    while True:
+        sigs = {
+            s: (part[s], part[transitions[s][0]], part[transitions[s][1]])
+            for s in range(len(outputs))
+        }
+        uniq = sorted(set(sigs.values()))
+        new_part = {s: uniq.index(sigs[s]) for s in range(len(outputs))}
+        if len(set(new_part.values())) == len(set(part.values())):
+            return len(set(part.values()))
+        part = new_part
+
+
 def format_numeric(value: float, unit: str) -> str:
     return f"{value:.12g}" if not unit else f"{value:.12g} {unit}"
 
@@ -131,31 +179,64 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     p_tot16_2 = 0.30 * 50.0 * (1.20**2) * 80.0 * 1.0e-3 + 1.20
     tau17 = (5.00 - 4.00) / math.log((14841.0 * 193.0) / (100.0 * 240.0))
 
+    sqnr1 = 20.0 * 10.0 * math.log10(2.0) + 10.0 * math.log10(1.5)
+    self_dual2 = float(2 ** (2**3))
+    qm_cyclic3 = float(qm_min_literals_exact(4, [0, 1, 5, 6, 7, 8, 10, 14]))
+    vil4 = (3.0 * 1.80 + 2.0 * 0.36) / 8.0
+    g5 = 1.0 * (4.0 / 3.0) * (5.0 / 3.0) * (4.0 / 3.0)
+    dmin5 = 4.0 * ((g5 * 3.0 * 27.0) ** 0.25) + (1.0 + 2.0 + 2.0 + 2.0)
+    pcont6 = 16.0 * 50.0e6 * ((1.80**2) / (120.0 + 80.0)) * 0.60e-9 * 1.0e3
+    speedup7 = (0.25 + 63.0 * 0.35 + 0.30) / (0.25 + (2.0 * 3.0 - 1.0) * 0.45 + 0.20)
+    tau8 = 18.0e-15 / 120.0e-6
+    tres8 = tau8 * math.log(100.0 * SEC_PER_YR * 1.0e-10 * 250.0e6 * 4.0e6) * 1.0e9
+    delta9 = min((4.60 - 3.20) / 2.0, 0.20 + 0.55 - 0.25)
+    fmax9 = 1000.0 / (0.40 + 4.60 + 0.30 + 0.10 - delta9)
+    moore10 = float(
+        minimize_moore_states(
+            [0, 0, 0, 0, 1, 1],
+            [(1, 2), (4, 0), (5, 0), (0, 2), (0, 1), (0, 2)],
+        )
+    )
+    dv_read11 = (1.20 - 0.30) * (1.0 - math.sqrt(2.0 / (2.0 + 1.0)))
+    fpipe12 = 1000.0 / (12.00 / 4.0 + 0.50)
+
     return {
         f"{CID}-1:twos-comp-min": (-(2**9), ""),
         f"{CID}-1:fixed-point-value": (0b10110110 / 16.0, ""),
+        f"{CID}-1:qformat-sqnr-db": (sqnr1, ""),
         f"{CID}-2:minterm-count": (16 - 5, ""),
         f"{CID}-2:sop-minterm-sum": (sum(minterms_l2), ""),
+        f"{CID}-2:self-dual-4var-count": (self_dual2, ""),
         f"{CID}-3:kmap-min-literals": (4.0, ""),
         f"{CID}-3:qm-merge-vars": (2**3, ""),
+        f"{CID}-3:qm-cyclic-min-literals": (qm_cyclic3, ""),
         f"{CID}-4:inverter-vm": (vm4, "V"),
         f"{CID}-4:nor3-pmos-width": (3.0 * 2.25, ""),
+        f"{CID}-4:cmos-vil-matched-v": (vil4, "V"),
         f"{CID}-5:rc-prop-delay-ps": (tphl5, ""),
         f"{CID}-5:dynamic-power-uw": (pdyn5, ""),
+        f"{CID}-5:logical-effort-path-delay": (dmin5, ""),
         f"{CID}-6:barrel-shifter-delay": (0.25 + 5 * 0.18, ""),
         f"{CID}-6:decoder-4to16-count": (5.0, ""),
+        f"{CID}-6:tristate-contention-power-mw": (pcont6, ""),
         f"{CID}-7:rca-16bit-delay": (0.25 + 15 * 0.35 + 0.30, ""),
         f"{CID}-7:cla-16bit-delay": (0.25 + 3 * 0.45 + 0.20, ""),
+        f"{CID}-7:cla-64bit-speedup": (speedup7, ""),
         f"{CID}-8:single-flop-mtbf": (mtbf8, ""),
         f"{CID}-8:aperture-width": (0.28 + 0.17, ""),
+        f"{CID}-8:metastability-min-tres-ns": (tres8, ""),
         f"{CID}-9:sync-fmax-mhz": (1000.0 / tclk9, ""),
         f"{CID}-9:hold-slack-ns": (hold9, ""),
+        f"{CID}-9:useful-skew-fmax-mhz": (fmax9, ""),
         f"{CID}-10:binary-unused-states": ((2**4) - 11, ""),
         f"{CID}-10:moore-internal-fmax": (1000.0 / (0.35 + 1.80 + 0.25), ""),
+        f"{CID}-10:moore-min-states": (moore10, ""),
         f"{CID}-11:ripple-counter-fmax": (1000.0 / (8 * 0.35 + 0.25), ""),
         f"{CID}-11:lfsr-cycle-length": ((2**7) - 1, ""),
+        f"{CID}-11:sram-read-disturb-v": (dv_read11, "V"),
         f"{CID}-12:uart-efficiency-pct": (100.0 * 8.0 / 11.0, ""),
         f"{CID}-12:fsmd-throughput-msps": (1000.0 / (9.0 * 3.70), ""),
+        f"{CID}-12:pipeline-4stage-fmax-mhz": (fpipe12, ""),
         f"{CID}-13:de03-setup-slack": (de03_su, ""),
         f"{CID}-13:de06-mtbf-yr": (de06_mtbf, ""),
         f"{CID}-14:cdc-2flop-mtbf-s": (mtbf14_2flop, ""),
@@ -319,7 +400,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_digital_electronics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -328,7 +409,7 @@ def test_digital_electronics_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, item in BANK.items() if item["type"] == "numeric"}

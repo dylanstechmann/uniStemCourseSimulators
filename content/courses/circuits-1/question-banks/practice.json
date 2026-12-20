@@ -286,6 +286,38 @@
       }
     },
     {
+      "id": "circuits-1-1:lumped-max-frequency",
+      "type": "numeric",
+      "prompt": "A synthetic signal interconnect of length l = 0.0600 m sits on a dielectric substrate with effective relative permittivity eps_eff = 3.61 (propagation velocity v_p = c / sqrt(eps_eff), taking c = 3.00 × 10⁸ m/s). Using the lumped-element boundary l <= lambda / 10 where lambda = v_p / f, calculate the maximum valid lumped operating frequency f_max in MHz (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 263.15789473684214,
+        "unit": "",
+        "tolerance": 1.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First find v_p = c / sqrt(3.61) = c / 1.90, then evaluate f_max = v_p / (10 × l) and divide by 10⁶ to express in MHz.",
+        "solution": "v_p = 3.00 × 10⁸ / 1.90 = 1.579 × 10⁸ m/s and lambda_min = 0.600 m, giving f_max = 1.579 × 10⁸ / 0.600 = 263.2 MHz.",
+        "lesson_ids": [
+          "circuits-1-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "circuits-1-2:loaded-divider-v",
       "type": "numeric",
       "prompt": "An unloaded voltage divider splits V_s = 18.0 V across upper resistor R_1 = 30.0 Ω and lower resistor R_2 = 60.0 Ω. A load resistor R_L = 60.0 Ω is now connected in parallel with R_2. Calculate the loaded output voltage V_L with unit.",
@@ -571,6 +603,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-2:divider-loading-droop-rmin",
+      "type": "numeric",
+      "prompt": "A synthetic resistive voltage divider uses upper resistor R_1 = 12.0 kΩ and lower resistor R_2 = 18.0 kΩ. Using the divider output impedance R_out = R_1 || R_2 and exact fractional loading droop eps_load = (v_oc - v_L) / v_oc = R_out / (R_out + R_L), calculate the minimum load resistance R_L,min in kΩ required to hold loading droop at or below 2.50% (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 280.79999999999995,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute R_out = (12.0 × 18.0) / (12.0 + 18.0) = 7.20 kΩ, then invert R_out / (R_out + R_L) = 0.0250.",
+        "solution": "With R_out = 7.20 kΩ and eps_load = 0.0250, R_L,min = R_out × (1 - 0.0250) / 0.0250 = 7.20 × 39 = 280.8 kΩ.",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -864,6 +928,38 @@
       }
     },
     {
+      "id": "circuits-1-3:nodal-critical-gm",
+      "type": "numeric",
+      "prompt": "A synthetic two-node network (datum 0) has R_1 = 4.00 kΩ from node 1 to datum, R_12 = 2.00 kΩ between nodes 1 and 2, R_2 = 5.00 kΩ from node 2 to datum, and a VCCS injecting i_d = g_m × e_1 into node 2. From the asymmetric 2×2 nodal conductance matrix G(g_m), calculate the critical transconductance g_m,crit in mS at which det(G) = 0 (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.5499999999999998,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Assemble G_11 = 0.75 mS, G_12 = -0.50 mS, G_21 = -0.50 - g_m, G_22 = 0.70 mS, and set G_11 × G_22 - G_12 × G_21 = 0.",
+        "solution": "det(G) = (0.75)(0.70) - (-0.50)(-0.50 - g_m) = 0.275 - 0.50 × g_m = 0, yielding g_m,crit = 0.550 mS.",
+        "lesson_ids": [
+          "circuits-1-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "circuits-1-4:supermesh-current",
       "type": "numeric",
       "prompt": "Two adjacent clockwise meshes 1 and 2 share an upward independent current source I_0 = 3.00 A on their common branch. Mesh 1's outer perimeter contains V_1 = 48.0 V (driving clockwise) and R_1 = 4.00 Ω; mesh 2's outer perimeter contains R_2 = 8.00 Ω and V_2 = 12.0 V (opposing clockwise current). Calculate clockwise mesh current i_2 with unit.",
@@ -1143,6 +1239,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-4:active-mesh-ccvs-current",
+      "type": "numeric",
+      "prompt": "A planar two-mesh circuit (clockwise mesh currents i_1 and i_2) has V_1 = 24.0 V (raising potential clockwise) and R_1 = 4.00 Ω in mesh 1, shared branch resistance R_s = 6.00 Ω between meshes 1 and 2, and R_2 = 8.00 Ω in mesh 2 in series with a CCVS v_d = r_m × i_1 (r_m = 2.00 Ω) that raises potential along clockwise current i_2. Formulate the asymmetric 2×2 mesh matrix R × i_m = v_s and calculate i_2 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.0869565217391304,
+        "unit": "A",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "current": 1
+        }
+      },
+      "feedback": {
+        "hint": "Write KVL for mesh 1 (10 i_1 - 6 i_2 = 24) and mesh 2 (-6 i_1 + 14 i_2 - 2 i_1 = 0), then eliminate i_1.",
+        "solution": "Mesh 2 gives -8 i_1 + 14 i_2 = 0 (i_1 = 1.75 i_2); substituting into mesh 1 gives 11.5 i_2 = 24.0 V, so i_2 = 2.087 A.",
+        "lesson_ids": [
+          "circuits-1-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1436,6 +1566,42 @@
       }
     },
     {
+      "id": "circuits-1-5:superposition-power-crossterm",
+      "type": "numeric",
+      "prompt": "In a linear resistive network driving load resistor R_L = 10.0 Ω from two independent DC sources, activating source 1 alone produces load current i_L^(1) = +1.80 A (P_1 = 32.4 W), while activating source 2 alone produces i_L^(2) = -0.600 A (P_2 = 3.60 W). Accounting for the quadratic cross-term 2 × R_L × i_L^(1) × i_L^(2), calculate the true total power P_tot dissipated in R_L when both sources act together, with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 14.400000000000004,
+        "unit": "W",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Superpose the linear currents first (i_tot = i_L^(1) + i_L^(2)) before squaring: P_tot = R_L × i_tot², never P_1 + P_2.",
+        "solution": "i_tot = 1.80 - 0.600 = 1.20 A, so P_tot = 10.0 × (1.20)² = 14.40 W (compared with naive P_1 + P_2 = 36.0 W; cross-term = -21.6 W).",
+        "lesson_ids": [
+          "circuits-1-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "circuits-1-6:max-power-dc",
       "type": "numeric",
       "prompt": "A linear DC source network has Thevenin equivalent V_th = 24.0 V and R_th = 12.0 Ω. A variable resistive load R_L is adjusted to extract maximum power. Calculate the maximum power delivered to R_L with unit.",
@@ -1719,6 +1885,43 @@
         "kind": "original",
         "modifications": [
           "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-6:quarter-bridge-nonlinearity",
+      "type": "numeric",
+      "prompt": "A synthetic DC Wheatstone quarter-bridge excited by V_s = 10.0 V has fixed arms R_1 = R_2 = R_3 = 120.0 Ω and perturbed sensing arm R_4 = 120.0 × (1 + delta) Ω with delta = +0.100 (R_4 = 132.0 Ω). Using the exact bridge expression v_AB = -V_s × delta / (4 + 2 × delta) rather than the small-perturbation linear approximation -(V_s / 4) × delta = -250 mV, calculate the exact magnitude |v_AB| with unit (in mV).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 238.09523809523836,
+        "unit": "mV",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate |v_AB| = 10.0 × 0.100 / (4 + 2 × 0.100) in volts, then convert to millivolts.",
+        "solution": "|v_AB| = 1.00 / 4.20 = 0.2381 V = 238.1 mV, exhibiting a 4.76% nonlinearity shortfall below the 250.0 mV linear approximation.",
+        "lesson_ids": [
+          "circuits-1-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2012,6 +2215,43 @@
       }
     },
     {
+      "id": "circuits-1-7:feedback-output-resistance",
+      "type": "numeric",
+      "prompt": "A synthetic non-inverting op-amp stage uses R_g = 2.00 kΩ and R_f = 18.0 kΩ (feedback factor beta = R_g / (R_f + R_g) = 0.100) around an op-amp with finite open-loop gain A_0 = 5000, open-loop output resistance r_o = 150 Ω, and r_d -> inf. Using the negative-feedback output-impedance law R_out,cl = r_o / (1 + A_0 × beta), calculate the closed-loop output resistance R_out,cl with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.2994011976047904,
+        "unit": "Ω",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute loop gain L_0 = A_0 × beta = 5000 × 0.100 = 500, then divide r_o by (1 + L_0).",
+        "solution": "With return difference 1 + A_0 × beta = 501, R_out,cl = 150 / 501 = 0.2994 Ω.",
+        "lesson_ids": [
+          "circuits-1-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "circuits-1-8:dc-steady-energy",
       "type": "numeric",
       "prompt": "In DC steady state, a V_s = 24.0 V source in series with R_1 = 4.00 Ω feeds node A, which connects to ground through two parallel branches: C = 100 μF, and R_2 = 8.00 Ω in series with L = 30.0 mH. Calculate total stored electromagnetic energy w_C + w_L with unit (in J).",
@@ -2292,6 +2532,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-8:charge-sharing-energy-loss",
+      "type": "numeric",
+      "prompt": "A synthetic capacitor C_1 = 40.0 μF initially charged to V_0 = 30.0 V is switched in parallel with an initially uncharged capacitor C_2 = 60.0 μF through a series resistor R = 5.00 Ω. Using charge conservation and the resistance-independent energy-loss identity Delta W_loss = (1/2) × [C_1 × C_2 / (C_1 + C_2)] × V_0², calculate the total energy dissipated as heat in R with unit (in J).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.010800000000000002,
+        "unit": "J",
+        "tolerance": 0.0002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute C_ser = (C_1 × C_2) / (C_1 + C_2) = 24.0 μF, then evaluate 0.5 × C_ser × V_0² in joules (R cancels identically).",
+        "solution": "Final voltage is V_f = 12.0 V, W_i = 0.0180 J, W_f = 0.0072 J, and Delta W_loss = 0.5 × 24.0 × 10⁻⁶ × 30.0² = 0.0108 J (10.8 mJ).",
+        "lesson_ids": [
+          "circuits-1-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2599,6 +2875,38 @@
       }
     },
     {
+      "id": "circuits-1-9:rc-partial-step-efficiency",
+      "type": "numeric",
+      "prompt": "A synthetic capacitor C = 50.0 μF pre-charged to v_C(0⁻) = 14.0 V is connected at t = 0 through R = 40.0 Ω to a constant DC source V_f = 22.0 V. From the exact step-charging energy integrals Delta W_C = (1/2) × C × (V_f² - V_i²) and W_R = (1/2) × C × (V_f - V_i)², calculate the dimensionless charging energy efficiency eta = Delta W_C / (Delta W_C + W_R) between 0 and 1 (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8181818181818182,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Simplify Delta W_C / W_s to (V_f + V_i) / (2 × V_f), noting both C and R cancel identically.",
+        "solution": "Delta W_C = 7.20 mJ, W_R = 1.60 mJ, and W_s = 8.80 mJ, yielding eta = (22.0 + 14.0) / (2 × 22.0) = 36 / 44 = 0.8182 (81.8%).",
+        "lesson_ids": [
+          "circuits-1-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "circuits-1-10:rlc-damped-omega",
       "type": "numeric",
       "prompt": "A series RLC circuit has R = 16.0 Ω, L = 20.0 mH, and C = 50.0 μF. Calculate the damped natural angular frequency omega_d with unit (in rad/s).",
@@ -2899,6 +3207,40 @@
       }
     },
     {
+      "id": "circuits-1-10:overdamped-slow-pole-tau",
+      "type": "numeric",
+      "prompt": "A synthetic overdamped series RLC circuit has R = 50.0 Ω, L = 10.0 mH, and C = 100.0 μF (omega_0 = 1000 rad/s, alpha = 2500 s⁻¹, zeta = 2.50 > 1). From the characteristic roots s_{1,2} = -alpha +/- sqrt(alpha² - omega_0²), compute the dominant (slower) exponential decay time constant tau_slow = 1 / |s_1| with unit (in ms).",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.7912878474779195,
+        "unit": "ms",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute the slower pole magnitude |s_1| = alpha - sqrt(alpha² - omega_0²) = omega_0² / (alpha + sqrt(alpha² - omega_0²)), then invert and convert seconds to ms.",
+        "solution": "|s_1| = 2500 - sqrt(2500² - 1000²) = 208.71 s⁻¹, giving tau_slow = 1 / 208.71 = 4.791 ms (nearly 4.8× slower than critical damping 1/omega_0 = 1.00 ms).",
+        "lesson_ids": [
+          "circuits-1-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "circuits-1-11:ac-node-phasor-mag",
       "type": "numeric",
       "prompt": "In sinusoidal steady state at omega = 1000 rad/s, a source phasor V_s = 30.0∠0° V (peak amplitude) feeds node A through R_1 = 20.0 Ω. Node A connects to ground via two parallel branches: L = 40.0 mH, and R_2 = 40.0 Ω in series with C = 25.0 μF. Calculate the peak voltage magnitude |V_A| with unit.",
@@ -3184,6 +3526,43 @@
         "kind": "original",
         "modifications": [
           "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-11:series-resonance-capacitor-q-voltage",
+      "type": "numeric",
+      "prompt": "A synthetic series RLC network with R = 8.00 Ω, L = 25.0 mH, and C = 40.0 μF is driven in sinusoidal steady state at exact resonance omega_0 = 1 / sqrt(L × C) by a voltage source of peak amplitude V_m = 12.0 V. Using complex impedance cancellation Z(j × omega_0) = R and resonant quality-factor magnification |V_C| = Q_0 × V_m = (V_m / R) / (omega_0 × C), calculate the steady-state peak capacitor voltage |V_C| with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 37.5,
+        "unit": "V",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3,
+          "current": -1
+        }
+      },
+      "feedback": {
+        "hint": "Find omega_0 = 1000 rad/s, resonant current I_m = V_m / R = 1.50 A, and reactance |X_C| = 1 / (omega_0 × C) = 25.0 Ω.",
+        "solution": "At omega_0 = 1000 rad/s, Q_0 = (omega_0 × L) / R = 25.0 / 8.00 = 3.125, giving |V_C| = Q_0 × V_m = 3.125 × 12.0 = 37.50 V.",
+        "lesson_ids": [
+          "circuits-1-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3479,6 +3858,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-12:pf-feeder-loss-reduction",
+      "type": "numeric",
+      "prompt": "A synthetic AC feeder of total series resistance R_line = 0.800 Ω supplies an inductive load absorbing constant real power P = 3600 W at regulated load terminal voltage V_rms = 120.0 V. A local shunt capacitor raises load power factor from pf_1 = 0.600 lagging to pf_2 = 0.960 lagging while keeping P and V_rms fixed. Calculate the exact reduction in feeder resistive power loss Delta P_line = P_line,1 - P_line,2 with unit.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1218.7499999999998,
+        "unit": "W",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute I_rms = P / (V_rms × pf) before and after correction, then take R_line × (I_1² - I_2²).",
+        "solution": "I_1 = 50.0 A (P_line,1 = 2000.0 W) drops to I_2 = 31.25 A (P_line,2 = 781.25 W), saving Delta P_line = 1218.75 W (60.9% feeder-loss cut).",
+        "lesson_ids": [
+          "circuits-1-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic circuits-1 derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

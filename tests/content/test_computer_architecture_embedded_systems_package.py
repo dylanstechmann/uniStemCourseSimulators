@@ -1,4 +1,4 @@
-"""Computer Architecture & Embedded Systems 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Computer Architecture & Embedded Systems 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -126,28 +126,54 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         "comp-arch-1:single-cycle-fmax": (1000.0 / (0.20 + 1.60 + 0.80 + 1.40 + 2.00 + 0.30 + 0.20), ""),
         "comp-arch-1:amdahl-speedup": (amdahl_speedup(0.35, 5.0), ""),
+        "comp-arch-1:gustafson-scaled-speedup": (0.15 + 8.0 * (1.0 - 0.15), ""),
         "comp-arch-2:pipeline-fmax": (1000.0 / (max(1.55, 1.05, 1.40, 1.85, 0.90) + 0.15), ""),
         "comp-arch-2:effective-cpi": (1.00 + 0.048 + 0.20 * (1.0 - 0.85) * 2.0, ""),
+        "comp-arch-2:optimal-pipeline-depth": (math.sqrt(6.40 / (0.25 * 0.80 * 0.20)), ""),
         "comp-arch-3:roofline-ridge-point": ((0.600 * 8.0 * 2.0) / 4.80, ""),
         "comp-arch-3:attainable-gflops": (min(9.60, 0.500 * 4.80), ""),
+        "comp-arch-3:simd-tail-utilization": ((26.0 / (8.0 * math.ceil(26.0 / 8.0))) * 100.0, "%"),
         "comp-arch-4:cache-tag-bits": (32.0 - math.log2(65536 / (64 * 4)) - math.log2(64), ""),
         "comp-arch-4:single-level-amat": (1.20 + 0.060 * 45.0, ""),
+        "comp-arch-4:wb-wt-traffic-ratio": ((0.020 * 64.0 * 1.40) / (0.70 * 0.020 * 64.0 + 0.30 * 4.0), ""),
         "comp-arch-5:two-level-amat": (two_level_amat(1.00, 0.040, 6.00, 0.250, 90.0), ""),
         "comp-arch-5:tlb-reach-kib": (128.0 * 4.0, ""),
+        "comp-arch-5:tlb-walk-effective-time": (2.0 + 60.0 + 0.025 * 3.0 * 60.0, ""),
         "comp-arch-6:i2c-effective-rate": (((9 * (6 + 1) + 2) / 400.0e3) * 1e3, "ms"),
         "comp-arch-6:dma-cpu-saving": (((12000.0 / 64.0) * 320.0 / 60.0e6) * 100.0, "%"),
+        "comp-arch-6:bus-md1-queuing-wait": (((6250.0 * 120.0e-6) * 120.0) / (2.0 * (1.0 - 6250.0 * 120.0e-6)), "μs"),
         "comp-arch-7:worst-case-irq-latency": (5.20 + 2.80 + 0.50 + (12.0 + 6.0) / 120.0, "μs"),
         "comp-arch-7:cfg-wcet-cycles": (20.0 + 10.0 * (22.0 + 5.0) + 12.0, ""),
+        "comp-arch-7:crpd-preemption-delay": ((4.0 * 11.0 * 28.0 / 100.0e6) * 1.0e6, "μs"),
         "comp-arch-8:liu-layland-bound": (liu_layland_bound(4), ""),
         "comp-arch-8:exact-rta-response": (exact_rta3(1.0, 4.0, 2.0, 10.0, 4.5, 0.0), "ms"),
+        "comp-arch-8:hyperbolic-rm-product": ((0.50 / 5.0 + 1.0) * (1.80 / 12.0 + 1.0) * (11.0 / 20.0 + 1.0), ""),
         "comp-arch-9:edf-demand-bound": (math.floor((10.0 + 6.0 - 4.0) / 6.0) * 2.0 + math.floor((10.0 + 10.0 - 7.0) / 10.0) * 3.0, "ms"),
         "comp-arch-9:pcp-blocking-rta": (exact_rta3(1.0, 5.0, 2.5, 10.0, 5.0, 1.5), "ms"),
+        "comp-arch-9:edf-check-horizon": (((8.0 - 4.0) * (2.0 / 8.0) + (10.0 - 7.0) * (5.5 / 10.0)) / (1.0 - (2.0 / 8.0 + 5.5 / 10.0)), "ms"),
         "comp-arch-10:spsc-ring-capacity": ((128.0 - 1.0) * 32.0, ""),
         "comp-arch-10:cas-retry-latency": (14.0 + (5.0 - 1.0) * 20.0, ""),
+        "comp-arch-10:spsc-wrap-occupancy": (float((19 - 65521) % 65536), ""),
         "comp-arch-11:q15-step-resolution": ((2.0 ** -12) * 1000.0, ""),
         "comp-arch-11:adc-ideal-snr": (6.02 * 14.0 + 1.76, ""),
+        "comp-arch-11:aperture-jitter-enob": (
+            (
+                -10.0
+                * math.log10(
+                    10.0 ** (-(6.02 * 14.0 + 1.76) / 10.0)
+                    + 10.0 ** (-(-20.0 * math.log10(2.0 * math.pi * 1.0e6 * 25.0e-12)) / 10.0)
+                )
+                - 1.76
+            )
+            / 6.02,
+            "",
+        ),
         "comp-arch-12:cmos-dynamic-power": (0.300e-9 * (1.50 ** 2) * 40.0e6, "W"),
         "comp-arch-12:duty-cycle-battery-hours": (696.0 / (0.04 * 30.0 + 0.96 * 0.200), "h"),
+        "comp-arch-12:dvfs-leakage-crossover": (
+            0.00050 + (0.400e-9 * (1.80 ** 2 - 1.20 ** 2)) / (1.0 / 40.0e6 - 1.0 / 100.0e6),
+            "W",
+        ),
         "comp-arch-14:trace02-amat-ns": (t2_amat, ""),
         "comp-arch-14:trace06-bus-util-pct": (t6_bus, "%"),
         "comp-arch-13:hamming-secded-bits": (5.0 + 1.0, ""),
@@ -300,13 +326,13 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_comparch_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
     assert {oid for c in CARDS for oid in c["objective_ids"]} == {
         o["id"] for o in MANIFEST["lesson_objectives"]
     }

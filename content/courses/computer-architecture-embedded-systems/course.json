@@ -6,7 +6,7 @@
   "domain": "Electrical and computer engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Computer Architecture & Embedded Systems course package across 14 proposed weeks (16 modules/lessons, 96 practice items with seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV timing/cache/bus virtual lab, 1 optional real-time firmware audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Computer Architecture & Embedded Systems course package across 14 proposed weeks (16 modules/lessons, 96 practice items with seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV timing/cache/bus virtual lab, 1 optional real-time firmware audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.004 / 6.823 / Hennessy-Patterson / Buttazzo university rigor), quantitative scaling/regime tables, and microarchitectural/real-time confounder diagnostics; added 12 derivation-level numeric practice items (96 -> 108, preserving all 22 seeded variants), 12 retrieval cards (64 -> 76), and expanded Case studio rubric covering Roofline memory-vs-compute identifiability, AMAT/TLB vs. CRPD WCET inflation separation, and DVFS-vs-race-to-sleep energy crossover checks. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -632,13 +633,15 @@
             "comp-arch-1:isa-cpu-time-table",
             "comp-arch-1:isa-encoding-select",
             "comp-arch-1:critical-path-slack",
-            "comp-arch-1:amdahl-ceiling"
+            "comp-arch-1:amdahl-ceiling",
+            "comp-arch-1:gustafson-scaled-speedup"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-1-card-1",
             "computer-architecture-embedded-systems-1-card-2",
             "computer-architecture-embedded-systems-1-card-3",
-            "computer-architecture-embedded-systems-1-card-4"
+            "computer-architecture-embedded-systems-1-card-4",
+            "computer-architecture-embedded-systems-1-card-5"
           ]
         }
       ]
@@ -667,13 +670,15 @@
             "comp-arch-2:hazard-stall-table",
             "comp-arch-2:forwarding-paths-select",
             "comp-arch-2:load-use-interlock",
-            "comp-arch-2:branch-stage-tradeoff"
+            "comp-arch-2:branch-stage-tradeoff",
+            "comp-arch-2:optimal-pipeline-depth"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-2-card-1",
             "computer-architecture-embedded-systems-2-card-2",
             "computer-architecture-embedded-systems-2-card-3",
-            "computer-architecture-embedded-systems-2-card-4"
+            "computer-architecture-embedded-systems-2-card-4",
+            "computer-architecture-embedded-systems-2-card-5"
           ]
         }
       ]
@@ -702,13 +707,15 @@
             "comp-arch-3:simd-roofline-table",
             "comp-arch-3:ilp-dependences-select",
             "comp-arch-3:loop-carried-bound",
-            "comp-arch-3:tiling-intensity-effect"
+            "comp-arch-3:tiling-intensity-effect",
+            "comp-arch-3:simd-tail-utilization"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-3-card-1",
             "computer-architecture-embedded-systems-3-card-2",
             "computer-architecture-embedded-systems-3-card-3",
-            "computer-architecture-embedded-systems-3-card-4"
+            "computer-architecture-embedded-systems-3-card-4",
+            "computer-architecture-embedded-systems-3-card-5"
           ]
         }
       ]
@@ -737,13 +744,15 @@
             "comp-arch-4:cache-writeback-table",
             "comp-arch-4:three-cs-select",
             "comp-arch-4:conflict-miss-associativity",
-            "comp-arch-4:write-allocate-tradeoff"
+            "comp-arch-4:write-allocate-tradeoff",
+            "comp-arch-4:wb-wt-traffic-ratio"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-4-card-1",
             "computer-architecture-embedded-systems-4-card-2",
             "computer-architecture-embedded-systems-4-card-3",
-            "computer-architecture-embedded-systems-4-card-4"
+            "computer-architecture-embedded-systems-4-card-4",
+            "computer-architecture-embedded-systems-4-card-5"
           ]
         }
       ]
@@ -772,13 +781,15 @@
             "comp-arch-5:dram-tlb-table",
             "comp-arch-5:vm-tlb-select",
             "comp-arch-5:vipt-cache-indexing",
-            "comp-arch-5:dram-row-conflict"
+            "comp-arch-5:dram-row-conflict",
+            "comp-arch-5:tlb-walk-effective-time"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-5-card-1",
             "computer-architecture-embedded-systems-5-card-2",
             "computer-architecture-embedded-systems-5-card-3",
-            "computer-architecture-embedded-systems-5-card-4"
+            "computer-architecture-embedded-systems-5-card-4",
+            "computer-architecture-embedded-systems-5-card-5"
           ]
         }
       ]
@@ -807,13 +818,15 @@
             "comp-arch-6:bus-framing-table",
             "comp-arch-6:bus-protocol-select",
             "comp-arch-6:can-bit-stuffing",
-            "comp-arch-6:dma-coherency-hazard"
+            "comp-arch-6:dma-coherency-hazard",
+            "comp-arch-6:bus-md1-queuing-wait"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-6-card-1",
             "computer-architecture-embedded-systems-6-card-2",
             "computer-architecture-embedded-systems-6-card-3",
-            "computer-architecture-embedded-systems-6-card-4"
+            "computer-architecture-embedded-systems-6-card-4",
+            "computer-architecture-embedded-systems-6-card-5"
           ]
         }
       ]
@@ -842,13 +855,15 @@
             "comp-arch-7:irq-jitter-table",
             "comp-arch-7:wcet-soundness-select",
             "comp-arch-7:tail-chaining-mechanism",
-            "comp-arch-7:timing-anomaly-source"
+            "comp-arch-7:timing-anomaly-source",
+            "comp-arch-7:crpd-preemption-delay"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-7-card-1",
             "computer-architecture-embedded-systems-7-card-2",
             "computer-architecture-embedded-systems-7-card-3",
-            "computer-architecture-embedded-systems-7-card-4"
+            "computer-architecture-embedded-systems-7-card-4",
+            "computer-architecture-embedded-systems-7-card-5"
           ]
         }
       ]
@@ -877,13 +892,15 @@
             "comp-arch-8:rm-schedulability-table",
             "comp-arch-8:rm-assumptions-select",
             "comp-arch-8:harmonic-periods-bound",
-            "comp-arch-8:critical-instant-meaning"
+            "comp-arch-8:critical-instant-meaning",
+            "comp-arch-8:hyperbolic-rm-product"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-8-card-1",
             "computer-architecture-embedded-systems-8-card-2",
             "computer-architecture-embedded-systems-8-card-3",
-            "computer-architecture-embedded-systems-8-card-4"
+            "computer-architecture-embedded-systems-8-card-4",
+            "computer-architecture-embedded-systems-8-card-5"
           ]
         }
       ]
@@ -912,13 +929,15 @@
             "comp-arch-9:blocking-protocol-table",
             "comp-arch-9:pip-vs-pcp-select",
             "comp-arch-9:edf-overload-behavior",
-            "comp-arch-9:deadlock-pcp-property"
+            "comp-arch-9:deadlock-pcp-property",
+            "comp-arch-9:edf-check-horizon"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-9-card-1",
             "computer-architecture-embedded-systems-9-card-2",
             "computer-architecture-embedded-systems-9-card-3",
-            "computer-architecture-embedded-systems-9-card-4"
+            "computer-architecture-embedded-systems-9-card-4",
+            "computer-architecture-embedded-systems-9-card-5"
           ]
         }
       ]
@@ -947,13 +966,15 @@
             "comp-arch-10:spsc-dma-table",
             "comp-arch-10:volatile-vs-fence-select",
             "comp-arch-10:acquire-release-pair",
-            "comp-arch-10:aba-hazard-fix"
+            "comp-arch-10:aba-hazard-fix",
+            "comp-arch-10:spsc-wrap-occupancy"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-10-card-1",
             "computer-architecture-embedded-systems-10-card-2",
             "computer-architecture-embedded-systems-10-card-3",
-            "computer-architecture-embedded-systems-10-card-4"
+            "computer-architecture-embedded-systems-10-card-4",
+            "computer-architecture-embedded-systems-10-card-5"
           ]
         }
       ]
@@ -982,13 +1003,15 @@
             "comp-arch-11:pwm-adc-table",
             "comp-arch-11:qformat-overflow-select",
             "comp-arch-11:enob-interpretation",
-            "comp-arch-11:pwm-freq-res-tradeoff"
+            "comp-arch-11:pwm-freq-res-tradeoff",
+            "comp-arch-11:aperture-jitter-enob"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-11-card-1",
             "computer-architecture-embedded-systems-11-card-2",
             "computer-architecture-embedded-systems-11-card-3",
-            "computer-architecture-embedded-systems-11-card-4"
+            "computer-architecture-embedded-systems-11-card-4",
+            "computer-architecture-embedded-systems-11-card-5"
           ]
         }
       ]
@@ -1017,13 +1040,15 @@
             "comp-arch-12:dvfs-energy-table",
             "comp-arch-12:dvfs-leakage-select",
             "comp-arch-12:race-to-sleep-condition",
-            "comp-arch-12:edp-minimization"
+            "comp-arch-12:edp-minimization",
+            "comp-arch-12:dvfs-leakage-crossover"
           ],
           "card_ids": [
             "computer-architecture-embedded-systems-12-card-1",
             "computer-architecture-embedded-systems-12-card-2",
             "computer-architecture-embedded-systems-12-card-3",
-            "computer-architecture-embedded-systems-12-card-4"
+            "computer-architecture-embedded-systems-12-card-4",
+            "computer-architecture-embedded-systems-12-card-5"
           ]
         }
       ]
@@ -1189,9 +1214,10 @@
         "comp-arch-1:isa-cpu-time-table",
         "comp-arch-1:isa-encoding-select",
         "comp-arch-1:critical-path-slack",
-        "comp-arch-1:amdahl-ceiling"
+        "comp-arch-1:amdahl-ceiling",
+        "comp-arch-1:gustafson-scaled-speedup"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "computer-architecture-embedded-systems-2-practice",
@@ -1212,9 +1238,10 @@
         "comp-arch-2:hazard-stall-table",
         "comp-arch-2:forwarding-paths-select",
         "comp-arch-2:load-use-interlock",
-        "comp-arch-2:branch-stage-tradeoff"
+        "comp-arch-2:branch-stage-tradeoff",
+        "comp-arch-2:optimal-pipeline-depth"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-3-practice",
@@ -1235,9 +1262,10 @@
         "comp-arch-3:simd-roofline-table",
         "comp-arch-3:ilp-dependences-select",
         "comp-arch-3:loop-carried-bound",
-        "comp-arch-3:tiling-intensity-effect"
+        "comp-arch-3:tiling-intensity-effect",
+        "comp-arch-3:simd-tail-utilization"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-4-practice",
@@ -1258,9 +1286,10 @@
         "comp-arch-4:cache-writeback-table",
         "comp-arch-4:three-cs-select",
         "comp-arch-4:conflict-miss-associativity",
-        "comp-arch-4:write-allocate-tradeoff"
+        "comp-arch-4:write-allocate-tradeoff",
+        "comp-arch-4:wb-wt-traffic-ratio"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-5-practice",
@@ -1281,9 +1310,10 @@
         "comp-arch-5:dram-tlb-table",
         "comp-arch-5:vm-tlb-select",
         "comp-arch-5:vipt-cache-indexing",
-        "comp-arch-5:dram-row-conflict"
+        "comp-arch-5:dram-row-conflict",
+        "comp-arch-5:tlb-walk-effective-time"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-6-practice",
@@ -1304,9 +1334,10 @@
         "comp-arch-6:bus-framing-table",
         "comp-arch-6:bus-protocol-select",
         "comp-arch-6:can-bit-stuffing",
-        "comp-arch-6:dma-coherency-hazard"
+        "comp-arch-6:dma-coherency-hazard",
+        "comp-arch-6:bus-md1-queuing-wait"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-7-practice",
@@ -1327,9 +1358,10 @@
         "comp-arch-7:irq-jitter-table",
         "comp-arch-7:wcet-soundness-select",
         "comp-arch-7:tail-chaining-mechanism",
-        "comp-arch-7:timing-anomaly-source"
+        "comp-arch-7:timing-anomaly-source",
+        "comp-arch-7:crpd-preemption-delay"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-8-practice",
@@ -1350,9 +1382,10 @@
         "comp-arch-8:rm-schedulability-table",
         "comp-arch-8:rm-assumptions-select",
         "comp-arch-8:harmonic-periods-bound",
-        "comp-arch-8:critical-instant-meaning"
+        "comp-arch-8:critical-instant-meaning",
+        "comp-arch-8:hyperbolic-rm-product"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-9-practice",
@@ -1373,9 +1406,10 @@
         "comp-arch-9:blocking-protocol-table",
         "comp-arch-9:pip-vs-pcp-select",
         "comp-arch-9:edf-overload-behavior",
-        "comp-arch-9:deadlock-pcp-property"
+        "comp-arch-9:deadlock-pcp-property",
+        "comp-arch-9:edf-check-horizon"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-10-practice",
@@ -1396,9 +1430,10 @@
         "comp-arch-10:spsc-dma-table",
         "comp-arch-10:volatile-vs-fence-select",
         "comp-arch-10:acquire-release-pair",
-        "comp-arch-10:aba-hazard-fix"
+        "comp-arch-10:aba-hazard-fix",
+        "comp-arch-10:spsc-wrap-occupancy"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "computer-architecture-embedded-systems-11-practice",
@@ -1419,9 +1454,10 @@
         "comp-arch-11:pwm-adc-table",
         "comp-arch-11:qformat-overflow-select",
         "comp-arch-11:enob-interpretation",
-        "comp-arch-11:pwm-freq-res-tradeoff"
+        "comp-arch-11:pwm-freq-res-tradeoff",
+        "comp-arch-11:aperture-jitter-enob"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-12-practice",
@@ -1442,9 +1478,10 @@
         "comp-arch-12:dvfs-energy-table",
         "comp-arch-12:dvfs-leakage-select",
         "comp-arch-12:race-to-sleep-condition",
-        "comp-arch-12:edp-minimization"
+        "comp-arch-12:edp-minimization",
+        "comp-arch-12:dvfs-leakage-crossover"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "computer-architecture-embedded-systems-14-lab",
@@ -1599,10 +1636,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, synthetic timing/cache/bus virtual lab, optional real-time firmware audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-20",
+      "summary": "Wave 6J quantitative deepening of core reading modules 01-12 with first-principles KaTeX proofs, quantitative scaling/regime tables, and microarchitectural confounders; expanded formative bank to 108 practice items (+12 derivation-level numeric items, preserving 22 authored variants) and 76 retrieval cards (+12), and deepened Case studio identifiability checks. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All processor timings, cache miss rates, bus traces, real-time task sets, and power profiles are synthetic analytical models rather than physical silicon or HIL oscilloscope measurements.",
     "Functional-safety certification claims (ISO 26262, DO-178C, IEC 61508, ASIL/DAL compliance), clinical/medical device claims, human dosing, PCB layout/fabrication recipes, operational controller tuning targets, and commercialization are explicitly out of scope.",

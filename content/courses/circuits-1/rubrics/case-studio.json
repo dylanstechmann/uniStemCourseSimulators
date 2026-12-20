@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "circuits-1:case",
-      "prompt": "A black-box DC one-port yields V_L = 10.0 V across a single 50.0 Ω load, and a series-RLC network measures Z = 20.0 + j10.0 Ω at a single frequency omega_1 = 1000 rad/s. Explain why neither single-point measurement uniquely identifies (V_th, R_th) or (L, C), and propose two orthogonal probes that break the degeneracies without claiming physical hardware qualification.",
+      "prompt": "A synthetic black-box circuits characterization dossier presents three coupled identifiability anomalies: (1) a DC one-port measures V_L = 10.0 V across a single R_L,1 = 50.0 Ω load, matching passive Model P1 (V_th = 15.0 V, R_th = 25.0 Ω), active VCCS-assisted Model A1 (V_th = 12.0 V, R_th = 10.0 Ω), and active negative-resistance Model A2 (V_th = 8.00 V, R_th = -10.0 Ω); (2) an inverting op-amp stage (R_1 = 2.00 kΩ, R_f = 38.0 kΩ, ideal gain -19.00, 1/beta = 20.0) driving R_L = 2.00 kΩ measures closed-loop gain -18.62 (-2.00% shortfall), matching both finite open-loop gain A_0 = 980 (with r_o = 0), pure resistor-ratio drift (-2.00%), and closed-loop output-resistance loading (R_out,cl = 40.82 Ω); and (3) a series-RLC network measures Z(j × 1000) = 20.0 + j10.0 Ω at omega_1 = 1000 rad/s, satisfied identically by both overdamped Candidate C1 (R = 20.0 Ω, L = 12.0 mH, C = 500 μF, zeta = 2.041) and strongly underdamped Candidate C2 (R = 20.0 Ω, L = 50.0 mH, C = 25.0 μF, zeta = 0.2236, 48.6% step overshoot). Quantitatively design orthogonal multi-load, feedback-ratio/load-toggle, and multi-frequency or step-transient probes that separate each degeneracy while keeping conclusions strictly bounded to ideal lumped mathematical models without UL/IEC safety, live AC mains, or clinical instrumentation claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "circuits-1-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "circuits-1-case-criterion-1",
-          "criterion": "Explains that a single DC load voltage constrains only a line V_th = V_L*(1 + R_th/R_L) and requires a second distinct load (or open-circuit reading) to solve (V_th, R_th).",
+          "criterion": "Diagnoses DC Thevenin vs. active dependent-source identifiability: shows V_L(50 Ω) = 10.0 V constrains only the line V_th = 10.0 × (1 + R_th / 50.0), while adding a second load R_L,2 = 100.0 Ω splits V_L to 12.00 V (P1), 10.91 V (A1), and 8.89 V (A2), uniquely solving (V_th, R_th) and flagging negative port resistance (R_th < 0 when V_L falls as R_L increases) while noting positive-R_th port data still cannot prove whether internal topology is passive or active.",
           "points": 0,
           "levels": []
         },
         {
           "id": "circuits-1-case-criterion-2",
-          "criterion": "Shows that X(omega_1) = omega_1*L - 1/(omega_1*C) leaves (L, C) degenerate along a curve and requires probing at a second distinct frequency omega_2 != omega_1.",
+          "criterion": "Separates finite-A_0 op-amp gain error from output loading and resistor drift: demonstrates that increasing R_f to 78.0 kΩ (1/beta = 40.0) nearly doubles A_0-induced fractional shortfall (-2.00% to -3.92%, G_cl = -37.47) whereas fixed resistor-ratio error stays flat, and raising R_L tenfold (2.00 kΩ to 20.0 kΩ) cuts R_out,cl loading droop tenfold (-2.00% to -0.20%).",
           "points": 0,
           "levels": []
         },
         {
           "id": "circuits-1-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to ideal lumped mathematical identifiability without claiming internal topology proof, UL/IEC compliance, or clinical/operational safety.",
+          "criterion": "Resolves series-RLC (L, C) degeneracy and damping-regime separation: proves X(omega_1) = omega_1 × L - 1 / (omega_1 × C) = +10.0 Ω confounds overdamped C1 (zeta = 2.041, 0% overshoot) with underdamped C2 (zeta = 0.2236, 48.6% overshoot), and breaks the degeneracy either with a second frequency omega_2 = 2000 rad/s (|Z_1| = 30.48 Ω vs. |Z_2| = 82.46 Ω) or a DC step transient test.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "circuits-1-case-criterion-4",
+          "criterion": "Maintains strict non-operational scope boundaries: explicitly separates lumped mathematical port identifiability from internal physical topology proof, UL/IEC safety certification, live AC mains wiring, and clinical bioinstrumentation claims.",
           "points": 0,
           "levels": []
         }

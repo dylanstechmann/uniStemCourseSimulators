@@ -29,13 +29,13 @@ No course or candidate is activated by this command. `--check` detects report dr
 | chemical-engineering-foundations | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | chemical-process-design-scale-up | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | circuits | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| circuits-1 | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| circuits-2 | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| computer-architecture-embedded-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| circuits-1 | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| circuits-2 | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| computer-architecture-embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | construction-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | developmental-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.7.0 | partial | unreviewed | formative-only | 0 |
-| digital-electronics | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| digital-electronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | drug-discovery-translation | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | dynamics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |

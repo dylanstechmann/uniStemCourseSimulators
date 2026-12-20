@@ -278,6 +278,38 @@
       }
     },
     {
+      "id": "digital-electronics-1:qformat-sqnr-db",
+      "type": "numeric",
+      "prompt": "A synthetic 10-bit signed two's-complement Q1.8 fixed-point interface quantizes a full-scale sinusoid (peak amplitude A_fs = 2^9 × Δ, uniform round-to-nearest noise variance Δ^2 / 12). Using the first-principles fixed-point SQNR derivation SQNR_dB = 20 × N × log10(2) + 10 × log10(1.5), compute the theoretical full-scale SQNR in dB (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 61.96691172335305,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 20 × 10 × log10(2) + 10 × log10(1.5) ≈ 6.0206 × 10 + 1.7609.",
+        "solution": "For N = 10 bits, SQNR = 200 × 0.30103 + 1.7609 = 61.97 dB (each bit adds 6.02 dB of dynamic range).",
+        "lesson_ids": [
+          "digital-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "digital-electronics-2:minterm-count",
       "type": "numeric",
       "prompt": "A 4-variable Boolean function F(A,B,C,D) has exactly 5 false rows (maxterms) in its truth table. How many active minterms appear in its canonical Sum-of-Products expansion? Enter the integer only.",
@@ -552,6 +584,38 @@
       }
     },
     {
+      "id": "digital-electronics-2:self-dual-4var-count",
+      "type": "numeric",
+      "prompt": "By Shannon's canonical SOP uniqueness theorem, an n-variable Boolean function is uniquely determined by its 2^n truth-table rows. A self-dual Boolean function satisfies F(~x_1, ..., ~x_n) = ~F(x_1, ..., x_n), pairing every row m_i with its bitwise complement m_(2^n - 1 - i). Compute the exact number of distinct 4-variable self-dual Boolean functions 2^(2^(n - 1)) (enter bare integer).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 256.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For n = 4, the 16 truth-table rows form 8 complementary pairs; choosing 1 bit per pair fixes the other.",
+        "solution": "With 2^(4 - 1) = 8 independent complementary pairs, there are 2^8 = 256 distinct 4-variable self-dual Boolean functions.",
+        "lesson_ids": [
+          "digital-electronics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "digital-electronics-3:kmap-min-literals",
       "type": "numeric",
       "prompt": "Minimize F(A,B,C,D) = sum m(1, 3, 5, 7, 12, 13) + d(9, 11, 15) into minimal SOP form. How many total literals appear in the minimal two-level SOP expression? Enter the integer only.",
@@ -822,6 +886,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-3:qm-cyclic-min-literals",
+      "type": "numeric",
+      "prompt": "Apply Quine-McCluskey tabular consensus and Petrick's covering algebra to the 4-variable cyclic-core Boolean function F(A, B, C, D) = sum m(0, 1, 5, 6, 7, 8, 10, 14) with no don't-cares. Every on-set minterm is covered by exactly two 3-literal prime implicants (8 PIs total, 0 essential PIs). Compute the exact minimum total literal count in an optimal two-level SOP cover (enter bare integer).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 12.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The 8 minterms form an 8-cycle 0-1-5-7-6-14-10-8-0 in Q_4; select alternating non-overlapping pairs via Petrick's POS-to-SOP expansion.",
+        "solution": "The 8 prime implicants {0,1}, {1,5}, {5,7}, {7,6}, {6,14}, {14,10}, {10,8}, {8,0} each contain 3 literals. Petrick's method yields two tied exact minimal covers of 4 disjoint PIs, totaling 4 × 3 = 12 literals.",
+        "lesson_ids": [
+          "digital-electronics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1110,6 +1206,38 @@
       }
     },
     {
+      "id": "digital-electronics-4:cmos-vil-matched-v",
+      "type": "numeric",
+      "prompt": "Using the long-channel square-law unity-gain (dV_out/dV_in = -1) VTC breakpoint derivation for a symmetric matched static CMOS inverter (k_n = k_p, V_tn = |V_tp| = V_t = 0.36 V) operating at supply V_DD = 1.80 V, compute the exact low-input threshold V_IL = (3 × V_DD + 2 × V_t) / 8 in volts (enter value and unit V).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.765,
+        "unit": "V",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute V_DD = 1.80 V and V_t = 0.36 V into V_IL = (3 × V_DD + 2 × V_t) / 8.",
+        "solution": "V_IL = (3 × 1.80 + 2 × 0.36) / 8 = (5.40 + 0.72) / 8 = 6.12 / 8 = 0.765 V (with symmetric V_IH = 1.035 V and rail-to-rail NM_L = NM_H = 0.765 V).",
+        "lesson_ids": [
+          "digital-electronics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "digital-electronics-5:rc-prop-delay-ps",
       "type": "numeric",
       "prompt": "A synthetic CMOS inverter with effective pull-down resistance R_eff = 1500 ohm drives total capacitive load C_L = 80.0 fF (8.0×10⁻¹⁴ F). Compute the 50%-to-50% falling propagation delay t_pHL = ln(2)*R_eff*C_L in picoseconds (enter the bare number).",
@@ -1380,6 +1508,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:logical-effort-path-delay",
+      "type": "numeric",
+      "prompt": "A synthetic 4-stage CMOS logic path cascades an inverter (g_1 = 1, p_1 = 1), a 2-input NAND (g_2 = 4/3, p_2 = 2), a 2-input NOR (g_3 = 5/3, p_3 = 2), and a 2-input NAND (g_4 = 4/3, p_4 = 2) with total branching effort B = 3.0 driving electrical effort H = 27.0. Using the Sutherland-Sproull Logical Effort derivation (F = G × B × H, D_min = N × F^(1/N) + sum p_i), compute the minimum normalized path delay D_min in units of tau_0 (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 22.74391737012344,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute path logical effort G = 1 × (4/3) × (5/3) × (4/3) = 80/27, multiply by B × H = 81 to get F = 240, take F^(1/4), multiply by 4, and add P = 7.",
+        "solution": "G = 80/27 gives F = (80/27) × 3.0 × 27.0 = 240.0, optimal stage effort f* = 240^(1/4) = 3.936, and D_min = 4 × 3.936 + (1 + 2 + 2 + 2) = 22.74 tau_0.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1658,6 +1818,38 @@
       }
     },
     {
+      "id": "digital-electronics-6:tristate-contention-power-mw",
+      "type": "numeric",
+      "prompt": "Two opposing tri-state bus drivers on a W = 16-bit shared bus at V_DD = 1.80 V have on-resistances R_p,on = 120.0 ohm and R_n,on = 80.0 ohm. Enable skew causes worst-case opposite-polarity contention across all 16 lines for t_ov = 0.60 ns at turnaround frequency f_sw = 50.0 MHz. Using P_cont = W × f_sw × (V_DD^2 / (R_p,on + R_n,on)) × t_ov, compute the average total bus contention power in mW (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.776000000000001,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Per-line peak crowbar power is 1.80^2 / 200 = 16.2 mW; multiply by duty factor f_sw × t_ov = 0.03 and by W = 16 lines.",
+        "solution": "Peak power per wire is 3.24 / 200 = 16.2 mW; with duty cycle (50 MHz)(0.60 ns) = 0.030, each wire burns 0.486 mW and the 16-bit bus wastes 16 × 0.486 = 7.776 mW.",
+        "lesson_ids": [
+          "digital-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "digital-electronics-7:rca-16bit-delay",
       "type": "numeric",
       "prompt": "In a 16-bit ripple-carry adder, bit-0 G/P generation takes t_GP = 0.25 ns, each ripple carry stage takes t_carry = 0.35 ns (15 steps from C_1 to C_15), and final MSB sum XOR takes t_sum = 0.30 ns. Compute the critical-path addition delay in ns (enter the bare number).",
@@ -1928,6 +2120,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-7:cla-64bit-speedup",
+      "type": "numeric",
+      "prompt": "Compare a synthetic 64-bit ripple-carry adder (t_RCA = t_GP + 63 × t_carry + t_sum) against a 3-level radix-4 hierarchical carry-lookahead adder (t_CLA = t_GP + (2 × log4(64) - 1) × t_CLA4 + t_XOR) using t_GP = 0.25 ns, t_carry = 0.35 ns, t_sum = 0.30 ns, t_CLA4 = 0.45 ns, and t_XOR = 0.20 ns. Compute the dimensionless speedup ratio t_RCA,64 / t_CLA,64 (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.370370370370368,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate t_RCA,64 = 0.25 + 63 × 0.35 + 0.30 and t_CLA,64 = 0.25 + 5 × 0.45 + 0.20, then take their ratio.",
+        "solution": "t_RCA,64 = 22.60 ns and t_CLA,64 = 0.25 + 5 × 0.45 + 0.20 = 2.70 ns, yielding speedup 22.60 / 2.70 = 8.37×.",
+        "lesson_ids": [
+          "digital-electronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2206,6 +2430,38 @@
       }
     },
     {
+      "id": "digital-electronics-8:metastability-min-tres-ns",
+      "type": "numeric",
+      "prompt": "A cross-coupled CMOS synchronizer flip-flop has differential node capacitance C = 18.0 fF and net small-signal regeneration conductance g_m - G_o = 120.0 μS (so τ = C / (g_m - G_o)), aperture constant T_0 = 0.10 ns, clock frequency f_c = 250.0 MHz, and asynchronous input rate f_d = 4.0 MHz. Using the positive-feedback ODE resolution law t_res,min = τ × ln(MTBF × T_0 × f_c × f_d) with 1 year = 3.1536 × 10⁷ s, compute the minimum resolution time t_res,min in ns required for a synthetic MTBF = 100.0 years (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.007710393899944,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute τ = (18.0 × 10⁻¹⁵ F) / (120.0 × 10⁻⁶ S) = 0.150 ns, evaluate T_0 × f_c × f_d = 1.0 × 10⁵ s⁻¹, multiply by 100 × 3.1536 × 10⁷ s, and take τ × ln(...).",
+        "solution": "τ = 0.150 ns and MTBF × T_0 × f_c × f_d = (3.1536 × 10⁹ s)(1.0 × 10⁵ s⁻¹) = 3.1536 × 10¹⁴, so t_res,min = 0.150 × ln(3.1536 × 10¹⁴) = 0.150 × 33.385 = 5.008 ns.",
+        "lesson_ids": [
+          "digital-electronics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "digital-electronics-9:sync-fmax-mhz",
       "type": "numeric",
       "prompt": "A synchronous path has t_pcq = 0.45 ns, t_pd_logic = 5.40 ns, t_su = 0.35 ns, jitter t_jitter = 0.20 ns, and signed skew t_skew = +0.25 ns (capture clock arrives 0.25 ns after launch clock). Compute maximum clock frequency f_max in MHz (enter the bare number).",
@@ -2476,6 +2732,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-9:useful-skew-fmax-mhz",
+      "type": "numeric",
+      "prompt": "Two consecutive synchronous pipeline stages R_1 -> R_2 -> R_3 share identical flip-flops (t_pcq = 0.40 ns, t_ccq = 0.20 ns, t_su = 0.30 ns, t_h = 0.25 ns, t_jitter = 0.10 ns) with asymmetric combinational paths: Stage 1 has t_pd,1 = 4.60 ns, t_cd,1 = 0.55 ns and Stage 2 has t_pd,2 = 3.20 ns, t_cd,2 = 0.60 ns. Holding R_1 and R_3 at zero skew, an engineer applies optimal positive useful skew +δ* to R_2 bounded by both stage balancing and Stage 1 hold closure: δ* = min((t_pd,1 - t_pd,2) / 2, t_ccq + t_cd,1 - t_h). Compute the resulting maximum operating frequency f_max in MHz (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 204.08163265306123,
+        "unit": "",
+        "tolerance": 0.35,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compare balancing skew (4.60 - 3.20)/2 = 0.70 ns against Stage 1's hold ceiling t_ccq + t_cd,1 - t_h = 0.50 ns; the smaller value caps δ*.",
+        "solution": "Stage 1 hold caps δ* = min(0.70, 0.20 + 0.55 - 0.25) = 0.50 ns. Stage 1 then needs T_clk = 0.40 + 4.60 + 0.30 + 0.10 - 0.50 = 4.90 ns (Stage 2 needs 4.50 ns), giving f_max = 1000 / 4.90 = 204.08 MHz.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2754,6 +3042,38 @@
       }
     },
     {
+      "id": "digital-electronics-10:moore-min-states",
+      "type": "numeric",
+      "prompt": "Apply iterative Moore partition refinement (Π_0 -> Π_1 -> Π_2 ...) to minimize a 6-state Moore FSM with binary input X in {0, 1}, outputs Y(S_0..S_3) = 0 and Y(S_4..S_5) = 1, and next-state transitions (on X=0, on X=1): S_0 -> (S_1, S_2), S_1 -> (S_4, S_0), S_2 -> (S_5, S_0), S_3 -> (S_0, S_2), S_4 -> (S_0, S_1), S_5 -> (S_0, S_2). Compute the exact number of states in the stabilized minimal quotient FSM (enter bare integer).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Start with Π_0 = {{S_0,S_1,S_2,S_3}, {S_4,S_5}}; refine once to separate {S_0,S_3} from {S_1,S_2}, then refine a second time on X=0 targets of S_0 vs. S_3.",
+        "solution": "Π_0 = {A={0,1,2,3}, B={4,5}}. Under Π_0, {1,2} transition to (B,A) while {0,3} stay in (A,A), giving Π_1 = {{0,3}, {1,2}, {4,5}}. Under Π_1, S_0 -> ({1,2},{1,2}) whereas S_3 -> ({0,3},{1,2}), splitting {0,3} into {0} and {3}. Π_2 = {{0}, {3}, {1,2}, {4,5}} stabilizes with 4 minimal states.",
+        "lesson_ids": [
+          "digital-electronics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "digital-electronics-11:ripple-counter-fmax",
       "type": "numeric",
       "prompt": "An 8-bit asynchronous ripple counter cascades flip-flops with t_pcq = 0.35 ns and feeds a destination register with t_su = 0.25 ns (zero extra logic). Compute its maximum valid parallel-readout clock frequency in MHz (enter the bare number).",
@@ -3028,6 +3348,38 @@
       }
     },
     {
+      "id": "digital-electronics-11:sram-read-disturb-v",
+      "type": "numeric",
+      "prompt": "Using the square-law 6T SRAM read-stability current-balance derivation for a synthetic cell operating at V_DD = 1.20 V with V_tn = 0.30 V and pull-down-to-access cell ratio CR = (W/L)_pd / (W/L)_acc = 2.00, compute the peak read-disturb voltage bump ΔV_read = (V_DD - V_tn) × (1 - sqrt(CR / (CR + 1))) on the stored-0 node in volts (enter value and unit V).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.16515307716504654,
+        "unit": "V",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (1.20 - 0.30) × (1 - sqrt(2 / 3)).",
+        "solution": "ΔV_read = 0.90 × (1 - sqrt(2/3)) = 0.90 × (1 - 0.8165) = 0.165 V, which stays safely below V_tn = 0.30 V so the cell retains its stored state during read.",
+        "lesson_ids": [
+          "digital-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "digital-electronics-12:uart-efficiency-pct",
       "type": "numeric",
       "prompt": "A UART link uses 8N1+parity framing: 1 start bit, 8 data bits, 1 even-parity bit, and 1 stop bit (11 wire bits total per frame). Compute the payload framing efficiency in percent (enter the bare number).",
@@ -3298,6 +3650,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-12:pipeline-4stage-fmax-mhz",
+      "type": "numeric",
+      "prompt": "A synthetic feed-forward combinational datapath has total propagation delay T_comb = 12.00 ns and per-stage register overhead t_reg = t_c-q + t_su = 0.50 ns. Using the balanced pipelining throughput-latency law f_pipe(K) = 1 / (T_comb / K + t_reg), compute the maximum clock frequency f_pipe in MHz when partitioned into K = 4 balanced pipeline stages (enter bare number).",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 285.7142857142857,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute T_pipe(4) = 12.00 / 4 + 0.50 = 3.50 ns, then convert to MHz via 1000 / T_pipe.",
+        "solution": "T_pipe(4) = 3.00 + 0.50 = 3.50 ns gives f_pipe = 1000 / 3.50 = 285.71 MHz (3.57× faster than unpipelined 80.0 MHz, while latency rises from 12.50 ns to 14.00 ns).",
+        "lesson_ids": [
+          "digital-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic digital electronics derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

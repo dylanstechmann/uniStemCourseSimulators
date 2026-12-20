@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-2-1-card-5",
+      "lesson_id": "circuits-2-1",
+      "front": "Phasor nodal matrix symmetry & orthogonal multi-frequency RMS",
+      "back": "Passive nodal matrix Y_n(ω) = A Y_b(ω) A^T is complex symmetric (Y_n^T = Y_n, not Hermitian); Z_Th(ω) holds only at one ω; distinct frequencies sum in quadrature: V_rms = sqrt(V_0^2 + sum V_{k,rms}^2).",
+      "objective_ids": [
+        "circuits-2-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-2-2-card-1",
       "lesson_id": "circuits-2-2",
       "front": "Complex power S = P + jQ",
@@ -77,6 +87,16 @@
       "lesson_id": "circuits-2-2",
       "front": "AC maximum power transfer",
       "back": "Unconstrained: Z_L = Z_Th* delivers P_max = V_Th,rms^2 / (4*R_Th). Purely resistive load: R_L = |Z_Th|.",
+      "objective_ids": [
+        "circuits-2-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-2-2-card-5",
+      "lesson_id": "circuits-2-2",
+      "front": "Boucherot's theorem, constrained real match & PFC loss ratio",
+      "back": "Tellegen proves sum S_k = 0 (P and Q conserve separately); purely resistive max power at R_L = |Z_Th| yields P = V_{Th,rms}^2 / (2(R_Th + |Z_Th|)) with η > 50%; raising pf_1 to pf_2 scales feeder loss by (pf_1 / pf_2)^2.",
       "objective_ids": [
         "circuits-2-2-objective-3"
       ],
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-2-3-card-5",
+      "lesson_id": "circuits-2-3",
+      "front": "Balanced three-phase ripple cancellation & negative wattmeter proof",
+      "back": "Double-frequency terms sum to zero via 1 + a + a^2 = 0, making p_{3phi}(t) strictly constant; with common line c, W_1 = V_L I_L cos(θ - 30°) and W_2 = V_L I_L cos(θ + 30°), so W_2 < 0 whenever lagging θ > 60° (pf < 0.5).",
+      "objective_ids": [
+        "circuits-2-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-2-4-card-1",
       "lesson_id": "circuits-2-4",
       "front": "Mutual inductance dot convention",
@@ -163,6 +193,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-2-4-card-5",
+      "lesson_id": "circuits-2-4",
+      "front": "Conductive T-network & shorted-secondary leakage inductance",
+      "back": "Common-ground coupled coils match T-arms L_a = L_1 ∓ M, L_b = L_2 ∓ M, stem L_c = ±M; dead-shorting the lossless secondary yields L_sc = L_1(1 - k^2), giving k = sqrt(1 - L_sc / L_oc).",
+      "objective_ids": [
+        "circuits-2-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-2-5-card-1",
       "lesson_id": "circuits-2-5",
       "front": "Ideal transformer reflection",
@@ -197,6 +237,16 @@
       "lesson_id": "circuits-2-5",
       "front": "Autotransformer power split",
       "back": "Total throughput kVA = conducted power + magnetically transformed power (no galvanic isolation).",
+      "objective_ids": [
+        "circuits-2-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-2-5-card-5",
+      "lesson_id": "circuits-2-5",
+      "front": "Steinmetz peak efficiency & autotransformer VA rating boost",
+      "back": "In the Steinmetz core-loss + leakage T-model, efficiency peaks when variable copper loss I_1^2 R_eq equals constant core loss V_1^2/R_c; an autotransformer boosts VA by a/(a - 1) where a = V_H/V_L, losing galvanic isolation.",
       "objective_ids": [
         "circuits-2-5-objective-3"
       ],
@@ -243,6 +293,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-2-6-card-5",
+      "lesson_id": "circuits-2-6",
+      "front": "Logarithmic decrement & RLC stored-energy envelope decay",
+      "back": "Over m damped cycles, δ = (1/m) ln(x_0 / x_m) = 2πζ / sqrt(1 - ζ^2) inverts to ζ = δ / sqrt(4π^2 + δ^2); cycle-averaged stored energy W(t) decays at twice the amplitude rate: exp(-2αt) with τ_E = 1/(2α).",
+      "objective_ids": [
+        "circuits-2-6-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-2-7-card-1",
       "lesson_id": "circuits-2-7",
       "front": "s-domain inductor with IC",
@@ -279,6 +339,16 @@
       "back": "IVT y(0+) = lim_{s->inf} sY(s) requires strictly proper Y(s); FVT y(inf) = lim_{s->0} sY(s) requires open-LHP poles of sY(s).",
       "objective_ids": [
         "circuits-2-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-2-7-card-5",
+      "lesson_id": "circuits-2-7",
+      "front": "Heaviside complex-pole residue inversion & FVT pole screen",
+      "back": "Complex conjugate pole s = -σ + jω_d with residue k = |k|∠φ inverts to 2|k| exp(-σt) cos(ω_d t + φ) u(t); FVT lim_{s->0} sY(s) is valid only when every pole of sY(s) lies strictly in the open LHP.",
+      "objective_ids": [
+        "circuits-2-7-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -323,6 +393,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-2-8-card-5",
+      "lesson_id": "circuits-2-8",
+      "front": "Pole-zero geometric vector rule & cubic Hurwitz condition",
+      "back": "|H(jω)| = |K| (prod r_zk)/(prod r_pi) and ∠H(jω) = ∠K + sum ψ_k - sum φ_i from vectors ending at jω; cubic s^3 + a_2 s^2 + a_1 s + a_0 is Hurwitz iff a_2, a_1, a_0 > 0 and a_2 a_1 > a_0.",
+      "objective_ids": [
+        "circuits-2-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-2-9-card-1",
       "lesson_id": "circuits-2-9",
       "front": "Bode time-constant form",
@@ -363,6 +443,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-2-9-card-5",
+      "lesson_id": "circuits-2-9",
+      "front": "Second-order Bode peak frequency & exact maximum phase slope",
+      "back": "Peaking exists iff ζ < 1/sqrt(2) at ω_r = ω_0 sqrt(1 - 2ζ^2) with M_r = 1/(2ζ sqrt(1 - ζ^2)); exact max Bode phase slope is ±65.96°/dec at a real corner (vs. ±45°/dec approx.) and -131.9°/(ζ·dec) at a quadratic corner.",
+      "objective_ids": [
+        "circuits-2-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-2-10-card-1",
       "lesson_id": "circuits-2-10",
       "front": "Series & parallel resonance Q",
@@ -397,6 +487,16 @@
       "lesson_id": "circuits-2-10",
       "front": "Coil series-to-parallel conversion",
       "back": "Q_coil = wL/R_s -> R_p = R_s*(1 + Q_coil^2) and L_p = L*(1 + 1/Q_coil^2).",
+      "objective_ids": [
+        "circuits-2-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-2-10-card-5",
+      "lesson_id": "circuits-2-10",
+      "front": "Practical tank frequency shift & reciprocal loaded-Q law",
+      "back": "Finite coil R_s shifts parallel resonance to ω_0 sqrt(1 - 1/Q_0^2) (vanishing if Q_0 <= 1); external shunt load R_ext lowers Q via 1/Q_L = 1/Q_u + ω_0 L / R_ext and widens bandwidth B_L = f_0 / Q_L.",
       "objective_ids": [
         "circuits-2-10-objective-2"
       ],
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-2-11-card-5",
+      "lesson_id": "circuits-2-11",
+      "front": "Sallen-Key gain sensitivity vs. finite op-amp GBW Q-enhancement",
+      "back": "Equal-component S_K^Q = K Q = 3Q - 1 alters Q and DC gain K at fixed ω_0; finite op-amp ω_t preserves DC gain while shifting Δω_0/ω_0 ≈ -(K^2/2)(ω_0/ω_t) downward and boosting ΔQ/Q ≈ +(K^2/2)(ω_0/ω_t).",
+      "objective_ids": [
+        "circuits-2-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-2-12-card-1",
       "lesson_id": "circuits-2-12",
       "front": "Z, Y, h, ABCD two-port matrices",
@@ -479,6 +589,16 @@
       "back": "Series-series adds [Z], parallel-parallel adds [Y] (subject to Brune check), cascade multiplies [ABCD]_1 * [ABCD]_2.",
       "objective_ids": [
         "circuits-2-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-2-12-card-5",
+      "lesson_id": "circuits-2-12",
+      "front": "Tellegen reciprocity, cascade order & symmetric image impedance",
+      "back": "Passive bilateral RLCM two-ports satisfy z_12 = z_21 and det[ABCD] = AD - BC = 1; cascade product [ABCD]_1 [ABCD]_2 does not commute for asymmetric stages; a symmetric (A = D) section has matched image impedance Z_0 = sqrt(B / C).",
+      "objective_ids": [
+        "circuits-2-12-objective-1"
       ],
       "license": "CC-BY-4.0"
     },

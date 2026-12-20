@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Electrical Circuits II course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV three-phase/resonance/Bode virtual lab, 1 optional coupled power-transformer-filter project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Electrical Circuits II course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV three-phase/resonance/Bode virtual lab, 1 optional coupled power-transformer-filter project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of modules 01-12 with first-principles KaTeX derivations (phasor nodal/mesh matrices, AC Thevenin/Norton port theorems and orthogonal multi-frequency RMS sum; Tellegen/Boucherot complex power conservation, conjugate vs. constrained real-load max power transfer and feeder loss ratio; balanced Y/Delta per-phase reduction, sqrt(3)<+/-30 deg proof, constant instantaneous power and two-wattmeter P/Q proof; Faraday coupled-coil flux linkages, positive-definite |k|<=1 energy proof, T-equivalent and shorted-secondary leakage; ideal transformer limit, Steinmetz core-loss/leakage T-model and autotransformer VA boost; generalized 2nd-order RLC ODE, logarithmic decrement and energy-envelope decay; unilateral 0- Laplace element models, Heaviside residue inversion and IVT/FVT proofs; adjugate zero-state/natural decomposition, pole-zero geometric vectors and Hurwitz stability; Bode dB/decade decomposition, exact 2nd-order peak M_r at omega_r and maximum phase slope; exact RLC half-power bandwidth, geometric symmetry and loaded vs. unloaded tank Q_L; passive LC vs. active Sallen-Key nodal proof, Butterworth Q_k pole pairing, gain sensitivity S_K^Q and finite op-amp GBW Q-enhancement; two-port Z/Y/h/ABCD conversions, Tellegen reciprocity, ordered cascade multiplication and image impedance), quantitative regime scaling tables, and bench confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened circuits-2:case identifiability and reciprocity rubric. Remains partial, unreviewed, and formative-only with null workload."
     ]
   },
   "prerequisites": {
@@ -658,13 +659,15 @@
             "circuits-2-1:phasor-node-table",
             "circuits-2-1:ac-superposition-rule",
             "circuits-2-1:susceptance-sign",
-            "circuits-2-1:phasor-laws-select"
+            "circuits-2-1:phasor-laws-select",
+            "circuits-2-1:multifreq-rms-voltage"
           ],
           "card_ids": [
             "circuits-2-1-card-1",
             "circuits-2-1-card-2",
             "circuits-2-1-card-3",
-            "circuits-2-1-card-4"
+            "circuits-2-1-card-4",
+            "circuits-2-1-card-5"
           ]
         }
       ]
@@ -694,13 +697,15 @@
             "circuits-2-2:complex-power-table",
             "circuits-2-2:reactive-sign",
             "circuits-2-2:magnitude-match",
-            "circuits-2-2:ac-power-select"
+            "circuits-2-2:ac-power-select",
+            "circuits-2-2:real-load-max-power"
           ],
           "card_ids": [
             "circuits-2-2-card-1",
             "circuits-2-2-card-2",
             "circuits-2-2-card-3",
-            "circuits-2-2-card-4"
+            "circuits-2-2-card-4",
+            "circuits-2-2-card-5"
           ]
         }
       ]
@@ -729,13 +734,15 @@
             "circuits-2-3:two-wattmeter-table",
             "circuits-2-3:abc-line-phase",
             "circuits-2-3:neutral-current-zero",
-            "circuits-2-3:three-phase-select"
+            "circuits-2-3:three-phase-select",
+            "circuits-2-3:two-wattmeter-neg-pf"
           ],
           "card_ids": [
             "circuits-2-3-card-1",
             "circuits-2-3-card-2",
             "circuits-2-3-card-3",
-            "circuits-2-3-card-4"
+            "circuits-2-3-card-4",
+            "circuits-2-3-card-5"
           ]
         }
       ]
@@ -765,13 +772,15 @@
             "circuits-2-4:coupled-energy-table",
             "circuits-2-4:coupling-bound",
             "circuits-2-4:reflected-reactance-sign",
-            "circuits-2-4:mutual-select"
+            "circuits-2-4:mutual-select",
+            "circuits-2-4:shorted-secondary-leakage"
           ],
           "card_ids": [
             "circuits-2-4-card-1",
             "circuits-2-4-card-2",
             "circuits-2-4-card-3",
-            "circuits-2-4-card-4"
+            "circuits-2-4-card-4",
+            "circuits-2-4-card-5"
           ]
         }
       ]
@@ -801,13 +810,15 @@
             "circuits-2-5:multiwinding-tx-table",
             "circuits-2-5:dot-polarity-ratio",
             "circuits-2-5:autotransformer-kva",
-            "circuits-2-5:ideal-tx-select"
+            "circuits-2-5:ideal-tx-select",
+            "circuits-2-5:autotransformer-va-boost"
           ],
           "card_ids": [
             "circuits-2-5-card-1",
             "circuits-2-5-card-2",
             "circuits-2-5-card-3",
-            "circuits-2-5-card-4"
+            "circuits-2-5-card-4",
+            "circuits-2-5-card-5"
           ]
         }
       ]
@@ -837,13 +848,15 @@
             "circuits-2-6:rlc-step-table",
             "circuits-2-6:continuity-rule",
             "circuits-2-6:crit-damped-form",
-            "circuits-2-6:rlc-transient-select"
+            "circuits-2-6:rlc-transient-select",
+            "circuits-2-6:log-decrement-zeta"
           ],
           "card_ids": [
             "circuits-2-6-card-1",
             "circuits-2-6-card-2",
             "circuits-2-6-card-3",
-            "circuits-2-6-card-4"
+            "circuits-2-6-card-4",
+            "circuits-2-6-card-5"
           ]
         }
       ]
@@ -873,13 +886,15 @@
             "circuits-2-7:laplace-models-table",
             "circuits-2-7:ivt-strict-proper",
             "circuits-2-7:repeated-pole-inverse",
-            "circuits-2-7:laplace-select"
+            "circuits-2-7:laplace-select",
+            "circuits-2-7:laplace-residue-time"
           ],
           "card_ids": [
             "circuits-2-7-card-1",
             "circuits-2-7-card-2",
             "circuits-2-7-card-3",
-            "circuits-2-7-card-4"
+            "circuits-2-7-card-4",
+            "circuits-2-7-card-5"
           ]
         }
       ]
@@ -909,13 +924,15 @@
             "circuits-2-8:tf-pole-zero-table",
             "circuits-2-8:lossless-lc-bibo",
             "circuits-2-8:pole-zero-cancel",
-            "circuits-2-8:tf-stability-select"
+            "circuits-2-8:tf-stability-select",
+            "circuits-2-8:pole-zero-vector-mag"
           ],
           "card_ids": [
             "circuits-2-8-card-1",
             "circuits-2-8-card-2",
             "circuits-2-8-card-3",
-            "circuits-2-8-card-4"
+            "circuits-2-8-card-4",
+            "circuits-2-8-card-5"
           ]
         }
       ]
@@ -945,13 +962,15 @@
             "circuits-2-9:bode-asymptote-table",
             "circuits-2-9:corner-error-3db",
             "circuits-2-9:phase-slope-dec",
-            "circuits-2-9:bode-select"
+            "circuits-2-9:bode-select",
+            "circuits-2-9:bode-resonant-freq"
           ],
           "card_ids": [
             "circuits-2-9-card-1",
             "circuits-2-9-card-2",
             "circuits-2-9-card-3",
-            "circuits-2-9-card-4"
+            "circuits-2-9-card-4",
+            "circuits-2-9-card-5"
           ]
         }
       ]
@@ -982,13 +1001,15 @@
             "circuits-2-10:resonance-exact-table",
             "circuits-2-10:series-vs-parallel-q",
             "circuits-2-10:resonant-phase",
-            "circuits-2-10:resonance-select"
+            "circuits-2-10:resonance-select",
+            "circuits-2-10:loaded-tank-bw-hz"
           ],
           "card_ids": [
             "circuits-2-10-card-1",
             "circuits-2-10-card-2",
             "circuits-2-10-card-3",
-            "circuits-2-10-card-4"
+            "circuits-2-10-card-4",
+            "circuits-2-10-card-5"
           ]
         }
       ]
@@ -1018,13 +1039,15 @@
             "circuits-2-11:scaling-sallenkey-table",
             "circuits-2-11:sk-oscillation-k",
             "circuits-2-11:butterworth-poles-circle",
-            "circuits-2-11:filters-select"
+            "circuits-2-11:filters-select",
+            "circuits-2-11:sallen-key-q-sensitivity"
           ],
           "card_ids": [
             "circuits-2-11-card-1",
             "circuits-2-11-card-2",
             "circuits-2-11-card-3",
-            "circuits-2-11-card-4"
+            "circuits-2-11-card-4",
+            "circuits-2-11-card-5"
           ]
         }
       ]
@@ -1053,13 +1076,15 @@
             "circuits-2-12:twoport-conversion-table",
             "circuits-2-12:ideal-tx-z-absence",
             "circuits-2-12:cascade-order",
-            "circuits-2-12:twoport-select"
+            "circuits-2-12:twoport-select",
+            "circuits-2-12:abcd-cascade-image-z0"
           ],
           "card_ids": [
             "circuits-2-12-card-1",
             "circuits-2-12-card-2",
             "circuits-2-12-card-3",
-            "circuits-2-12-card-4"
+            "circuits-2-12-card-4",
+            "circuits-2-12-card-5"
           ]
         }
       ]
@@ -1263,9 +1288,10 @@
         "circuits-2-1:phasor-node-table",
         "circuits-2-1:ac-superposition-rule",
         "circuits-2-1:susceptance-sign",
-        "circuits-2-1:phasor-laws-select"
+        "circuits-2-1:phasor-laws-select",
+        "circuits-2-1:multifreq-rms-voltage"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-2-2-practice",
@@ -1286,9 +1312,10 @@
         "circuits-2-2:complex-power-table",
         "circuits-2-2:reactive-sign",
         "circuits-2-2:magnitude-match",
-        "circuits-2-2:ac-power-select"
+        "circuits-2-2:ac-power-select",
+        "circuits-2-2:real-load-max-power"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-3-practice",
@@ -1309,9 +1336,10 @@
         "circuits-2-3:two-wattmeter-table",
         "circuits-2-3:abc-line-phase",
         "circuits-2-3:neutral-current-zero",
-        "circuits-2-3:three-phase-select"
+        "circuits-2-3:three-phase-select",
+        "circuits-2-3:two-wattmeter-neg-pf"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-4-practice",
@@ -1332,9 +1360,10 @@
         "circuits-2-4:coupled-energy-table",
         "circuits-2-4:coupling-bound",
         "circuits-2-4:reflected-reactance-sign",
-        "circuits-2-4:mutual-select"
+        "circuits-2-4:mutual-select",
+        "circuits-2-4:shorted-secondary-leakage"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-5-practice",
@@ -1355,9 +1384,10 @@
         "circuits-2-5:multiwinding-tx-table",
         "circuits-2-5:dot-polarity-ratio",
         "circuits-2-5:autotransformer-kva",
-        "circuits-2-5:ideal-tx-select"
+        "circuits-2-5:ideal-tx-select",
+        "circuits-2-5:autotransformer-va-boost"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-6-practice",
@@ -1378,9 +1408,10 @@
         "circuits-2-6:rlc-step-table",
         "circuits-2-6:continuity-rule",
         "circuits-2-6:crit-damped-form",
-        "circuits-2-6:rlc-transient-select"
+        "circuits-2-6:rlc-transient-select",
+        "circuits-2-6:log-decrement-zeta"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-7-practice",
@@ -1401,9 +1432,10 @@
         "circuits-2-7:laplace-models-table",
         "circuits-2-7:ivt-strict-proper",
         "circuits-2-7:repeated-pole-inverse",
-        "circuits-2-7:laplace-select"
+        "circuits-2-7:laplace-select",
+        "circuits-2-7:laplace-residue-time"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-8-practice",
@@ -1424,9 +1456,10 @@
         "circuits-2-8:tf-pole-zero-table",
         "circuits-2-8:lossless-lc-bibo",
         "circuits-2-8:pole-zero-cancel",
-        "circuits-2-8:tf-stability-select"
+        "circuits-2-8:tf-stability-select",
+        "circuits-2-8:pole-zero-vector-mag"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-9-practice",
@@ -1447,9 +1480,10 @@
         "circuits-2-9:bode-asymptote-table",
         "circuits-2-9:corner-error-3db",
         "circuits-2-9:phase-slope-dec",
-        "circuits-2-9:bode-select"
+        "circuits-2-9:bode-select",
+        "circuits-2-9:bode-resonant-freq"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-10-practice",
@@ -1470,9 +1504,10 @@
         "circuits-2-10:resonance-exact-table",
         "circuits-2-10:series-vs-parallel-q",
         "circuits-2-10:resonant-phase",
-        "circuits-2-10:resonance-select"
+        "circuits-2-10:resonance-select",
+        "circuits-2-10:loaded-tank-bw-hz"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-11-practice",
@@ -1493,9 +1528,10 @@
         "circuits-2-11:scaling-sallenkey-table",
         "circuits-2-11:sk-oscillation-k",
         "circuits-2-11:butterworth-poles-circle",
-        "circuits-2-11:filters-select"
+        "circuits-2-11:filters-select",
+        "circuits-2-11:sallen-key-q-sensitivity"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-12-practice",
@@ -1516,9 +1552,10 @@
         "circuits-2-12:twoport-conversion-table",
         "circuits-2-12:ideal-tx-z-absence",
         "circuits-2-12:cascade-order",
-        "circuits-2-12:twoport-select"
+        "circuits-2-12:twoport-select",
+        "circuits-2-12:abcd-cascade-image-z0"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-2-13-lab",
@@ -1696,10 +1733,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Electrical Circuits II course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled AC-power/filter project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-20",
+      "summary": "Wave 6J quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and bench confounders; added 12 derivation-level numeric items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened circuits-2:case identifiability and reciprocity rubric. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All AC buses, three-phase impedances, coupled coils, filter stages, bench traces, and harmonic spectra are synthetic teaching models rather than experimental measurements.",
     "Utility-grid protection relay coordination, NEC/IEEE electrical licensing, high-voltage switching procedures, clinical biomedical device regulatory approval (FDA/EMA/IEC 60601), patient-contact leakage current limits, human physiological stimulation or dosing, and commercial product distribution are explicitly out of scope.",

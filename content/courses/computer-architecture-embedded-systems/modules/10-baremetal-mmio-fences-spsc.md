@@ -1,6 +1,6 @@
 # Bare-Metal Concurrency & MMIO Correctness: Volatile Ordering, Fences, and Lock-Free SPSC
 
-**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
+**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
 
 ## 1. Why `volatile` Is Necessary for MMIO—and Insufficient for Concurrency
 
@@ -34,7 +34,45 @@ When multiple threads/ISRs share a queue, lock-free updates rely on hardware **C
 
 Lock-free pointer-based stacks/queues using `CAS` face the **ABA hazard**: Thread 1 reads `head == A` (with `A->next == B`), gets preempted, Thread 2 pops `A` and `B`, frees or reuses `A`, pushes `A` back as the new `head`, and Thread 1 resumes `CAS(head, A, B)`—succeeding falsely because the pointer bits `A` match even though `B` is freed! Mitigations pair a monotonic **version counter tag** with the pointer (double-width CAS `(ptr, tag)`) or avoid dynamic node reuse via pre-allocated indexed pools.
 
-## 5. Worked Example: Synthetic ISR-to-Task SPSC Ring `RingNode-C10`
+## 5. First-Principles Derivation
+
+### A. Store-Buffer Weak Ordering and Acquire-Release Fence Proofs
+
+Under Sequential Consistency (SC), every memory access appears in a single total global order consistent with each thread's program order ($\xrightarrow{\mathrm{po}}$). Real cores violate SC by buffering writes in per-core FIFO **store buffers** so loads can bypass older buffered stores to different addresses. Consider two canonical axiomatic litmus tests (initial state `x = 0`, `y = 0`):
+
+1. **Store Buffering (`SB`):** Core 0 executes `W(x)=1; R(y)->r1` while Core 1 executes `W(y)=1; R(x)->r2`. Because `W(x)=1` sits locally in Core 0's store buffer while `R(y)` reads shared cache (and symmetrically on Core 1), both cores can observe `r1 == 0 && r2 == 0`—an outcome forbidden by SC! Only a full store-load fence (`DMB SY` / `fence rw,rw`) drains the local store buffer before the load executes, enforcing $\mathrm{W}(x) \xrightarrow{\mathrm{ppo}} \mathrm{R}(y)$.
+2. **Message Passing (`MP`) with Acquire-Release:** Core 0 publishes payload then flag: $\mathrm{W}(\text{data}) \xrightarrow{\mathrm{rel}} \mathrm{W}(\text{flag}=1)$. Core 1 observes flag then payload: $\mathrm{R}(\text{flag}=1) \xrightarrow{\mathrm{acq}} \mathrm{R}(\text{data})$. Define the global happens-before relation $\xrightarrow{\mathrm{hb}}$ as the transitive closure of sequenced-before release/acquire barriers and synchronizes-with edges ($\xrightarrow{\mathrm{sw}}$):
+
+$$\mathrm{W}(\text{data}) \xrightarrow{\mathrm{po+rel}} \mathrm{W}(\text{flag}=1) \xrightarrow{\mathrm{rf\;(sw)}} \mathrm{R}(\text{flag}=1) \xrightarrow{\mathrm{po+acq}} \mathrm{R}(\text{data}) \implies \mathrm{W}(\text{data}) \xrightarrow{\mathrm{hb}} \mathrm{R}(\text{data}).$$
+
+On weakly ordered architectures (ARMv8, RISC-V RVWMO), omitting *either* the producer's `store-release` (`fence rw,w` / `STLR`) or the consumer's `load-acquire` (`fence r,rw` / `LDAR`) breaks the transitive chain, allowing `R(data)` to return stale memory even after observing `flag == 1`.
+
+### B. Lock-Free SPSC Ring-Buffer Wrap-Around Modulo Arithmetic Proof
+
+Let a power-of-two ring buffer of capacity $N = 2^k$ slots maintain two unsigned $w$-bit monotonic counters $H, T \in \{0, 1, \dots, 2^w - 1\}$ ($N \le 2^{w-1}$) incremented modulo $2^w$: the producer writes only $H$ (`H_next = (H + 1) mod 2^w`) and the consumer writes only $T$ (`T_next = (T + 1) mod 2^w`), indexing physical storage by $H \bmod N = H \mathbin{\&} (N - 1)$. Define occupancy in unsigned modular arithmetic:
+
+$$\Delta = (H - T) \bmod 2^w.$$
+
+**Invariant proof:** Initially $H = T = 0 \implies \Delta = 0 \in [0, N]$. Whenever the producer checks $\Delta < N$ before pushing, the new count is $\Delta' = (H + 1 - T) \bmod 2^w = \Delta + 1 \in [1, N]$, even if $H$ wraps across $2^w - 1 \to 0$! Because $N < 2^w$, adding $1 \pmod{2^w}$ preserves the exact integer difference whenever $0 \le \Delta \le N$: if $H < T$ after wrap-around, then $(H - T) \bmod 2^w = 2^w + H - T$, which equals the exact number of unconsumed items wrapped past $2^w$. Symmetrically, the consumer checks $\Delta > 0$ before popping, keeping $\Delta' = \Delta - 1 \in [0, N - 1]$. Consequently, all $N$ slots remain usable with zero sentinel waste and zero ambiguity between empty ($\Delta = 0$) and full ($\Delta = N$). By contrast, storing pre-masked indices $h = H \bmod N$ and $t = T \bmod N$ gives only $N$ distinct differences $(h - t) \bmod N \in \{0, \dots, N - 1\}$ to encode $N + 1$ occupancy states $\{0, \dots, N\}$, forcing 1 sentinel slot by the pigeonhole principle ($N_{\mathrm{usable}} = N - 1$).
+
+### C. MMIO `volatile` vs. Hardware Barrier and Cache-Clean Separation
+
+Compiler preservation and hardware visibility operate in orthogonal architectural planes. For a CPU-to-DMA submission (`data[]` in Normal Write-Back RAM, `DMA_GO` in Device MMIO), total completion requires three ordered stages:
+
+$$\text{RAM writes (compiler barrier)} \;\prec\; \text{D-cache clean (`DC CVAC`)} \;\prec\; \text{Drain fence (`DSB` / `fence w,o`)} \;\prec\; \text{MMIO store (`volatile` `DMA_GO`)}.$$
+
+Because `volatile` acts solely on the compiler's instruction-emission pass, it guarantees zero store-buffer drain and zero cache-line write-back; skipping either cache clean or `DSB`/`fence w,o` exposes an exact visibility race window equal to the store-buffer plus dirty-eviction latency $t_{\mathrm{drain}}$.
+
+### D. Quantitative Scaling & Regime Comparison
+
+| Synchronization Primitive | Ordering / Safety Guarantee | Usable Capacity / Cost | Failure Mode if Misused |
+| --- | --- | --- | --- |
+| `volatile` only | Preserves MMIO instruction emission | $0$ fence cycles | Reorders past normal RAM & misses cache clean |
+| Acquire-release pair | $\mathrm{W}(\text{data}) \xrightarrow{\mathrm{hb}} \mathrm{R}(\text{data})$ across cores | 1 release + 1 acquire barrier | Fails for non-coherent DMA without cache clean |
+| SPSC masked ring ($h, t \in [0, N-1]$) | Wait-free single writer per index | $N - 1$ usable slots (1 sentinel) | Empty/full aliasing if sentinel check omitted |
+| SPSC unsigned counter ($H, T \bmod 2^w$) | Exact $\Delta = (H - T) \bmod 2^w \in [0, N]$ | All $N$ slots usable ($N = 2^k$) | Breaks if $N$ is not a power of two at $2^w$ wrap |
+
+## 6. Worked Example: Synthetic ISR-to-Task SPSC Ring `RingNode-C10`
 
 Evaluate a bare-metal SPSC telemetry ring buffer using the **1-sentinel-slot masked convention** with $N = 64$ total slots and slot payload $W_{\text{slot}} = 16\text{ bytes}$.
 
@@ -43,6 +81,6 @@ Evaluate a bare-metal SPSC telemetry ring buffer using the **1-sentinel-slot mas
    $$t_{\text{overflow}} = \frac{1008\text{ B}}{6400\text{ B/s}} = 0.1575\text{ s} = 157.5\text{ ms}.$$
 3. **CAS contention latency:** Separately, a shared lock-free fault-log counter using `LR`/`SC` has uncontended cost $C_{\text{base}} = 12\text{ cycles}$ and retry penalty $C_{\text{retry}} = 18\text{ cycles}$. With $k = 4$ concurrent cores contending on the same cache line, the 4th-finishing core incurs $12 + 3 \times 18 = 66\text{ cycles}$.
 
-## 6. Model Assumptions and Non-Operational Boundaries
+## 7. Model Breakdown & Microarchitectural Confounders
 
-SPSC correctness assumes strict single-writer ownership per index (`head` by producer, `tail` by consumer) and hardware-coherent cacheable SRAM (or explicit cache clean/invalidate barriers for non-coherent DMA). No vendor microcontroller header file or RTOS kernel source code is provided.
+Idealized SPSC and CAS latency models degrade sharply under **false sharing**: placing producer `head` and consumer `tail` inside the same 64-byte cache line forces continuous MESI cache-line ping-pong invalidations between cores, multiplying effective atomic latency by an order of magnitude unless each index is cache-line padded (`alignas(64)`). Similarly, **LL/SC (`LR`/`SC`) livelock** occurs when two cores repeatedly invalidate each other's reservation granule without backoff, while **DMA cache-line tearing** corrupts adjacent CPU variables whenever a non-cache-line-aligned DMA buffer shares a dirty cache line with unrelated heap/stack variables during cache invalidation. SPSC correctness assumes strict single-writer ownership per index and proper coherency maintenance; no vendor microcontroller header file, RTOS kernel source code, or functional-safety certification claim (no ISO 26262, DO-178C, IEC 61508, or clinical claim) is implied.

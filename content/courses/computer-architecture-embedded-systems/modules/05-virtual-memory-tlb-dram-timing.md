@@ -1,6 +1,6 @@
 # Memory Hierarchy II: Multi-Level AMAT, Virtual Memory, TLB Reach, and DRAM Timing
 
-**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
+**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
 
 ## 1. Multi-Level Cache AMAT: Local vs. Global Miss Rates
 
@@ -51,7 +51,54 @@ $$f_{\text{refresh}} = \frac{t_{\text{RFC}}}{t_{\text{REFI}}},$$
 
 making available DRAM duty cycle $(1 - f_{\text{refresh}})$ and introducing deterministic-looking stall spikes when a periodic refresh collides with a critical real-time memory fetch.
 
-## 5. Worked Example: Synthetic Subsystem `MemSys-V5`
+## 5. First-Principles Derivation
+
+### A. Multi-Level Radix Page-Table Size vs. Flat-Table Savings
+
+Consider a $V$-bit virtual address space with page size $P = 2^p$ bytes and page-table entry (PTE) width $e$ bytes. Each page-table page holds $E = P / e = 2^{p - \log_2 e}$ entries, indexing $b_{\mathrm{lvl}} = \log_2 E$ virtual page number (VPN) bits per level. A flat single-level page table must pre-allocate entries for all $2^{V - p}$ virtual pages regardless of occupancy:
+
+$$M_{\mathrm{flat}} = 2^{V - p} \cdot e.$$
+
+In a balanced two-level radix tree ($V - p = b_1 + b_2$, with $b_2 = \log_2 E$ and $b_1 = V - p - b_2$), the root directory always occupies $2^{b_1} e$ bytes (one page when $b_1 = b_2$), while second-level leaf tables are allocated *only* for the $N_{\mathrm{L2}}$ active virtual regions containing mapped pages:
+
+$$M_{\mathrm{2\text{-}lvl}} = \left(1 + N_{\mathrm{L2}}\right) P, \qquad \text{Savings ratio} = 1 - \frac{M_{\mathrm{2\text{-}lvl}}}{M_{\mathrm{flat}}}.$$
+
+For a sparse embedded process mapping $N_{\mathrm{L2}} = 4$ contiguous segments (text, data, stack, MMIO) in a 32-bit `Sv32` space ($P = 4\text{ KiB}$, $e = 4\text{ B}$, $M_{\mathrm{flat}} = 4096\text{ KiB}$), $M_{\mathrm{2\text{-}lvl}} = 5 \times 4\text{ KiB} = 20\text{ KiB}$—a **$99.51\%$ memory reduction**! Only when a process touches nearly every virtual region ($N_{\mathrm{L2}} \to 2^{b_1}$) does the root page add a slight $1 / 2^{b_1}$ overhead relative to a flat table.
+
+### B. TLB Hit/Miss Effective Access Time and VIPT Aliasing Proof
+
+On every virtual memory reference passing through a serial (non-overlapped) TLB backed by a $k$-level uncached hardware page walk, a TLB hit (probability $1 - m_{\mathrm{TLB}}$) incurs TLB lookup $t_{\mathrm{TLB}}$ followed by one physical memory access $t_{\mathrm{mem}}$. A TLB miss (probability $m_{\mathrm{TLB}}$) incurs $t_{\mathrm{TLB}}$, then $k$ sequential dependent memory reads to traverse levels $1 \dots k$ of the radix tree ($k\,t_{\mathrm{mem}}$), and finally the target data fetch $t_{\mathrm{mem}}$:
+
+$$t_{\mathrm{eff}} = (1 - m_{\mathrm{TLB}})\left(t_{\mathrm{TLB}} + t_{\mathrm{mem}}\right) + m_{\mathrm{TLB}}\left(t_{\mathrm{TLB}} + (k + 1) t_{\mathrm{mem}}\right) = t_{\mathrm{TLB}} + t_{\mathrm{mem}} + m_{\mathrm{TLB}} k\, t_{\mathrm{mem}}.$$
+
+To hide $t_{\mathrm{TLB}}$ behind L1 set indexing via a VIPT cache without synonym aliasing (two virtual addresses mapping to the same physical frame landing in different L1 sets), every set-index bit must come exclusively from the untranslated page-offset field:
+
+$$s + b \le p \iff \log_2\!\left(\frac{C}{B \cdot W}\right) + \log_2 B \le \log_2 P \iff \frac{C}{W} \le P.$$
+
+Thus a $4\text{ KiB}$ page size caps an alias-free VIPT L1 cache at $4\text{ KiB}$ per way (e.g., $32\text{ KiB}$ requires at least $W = 8$ ways).
+
+### C. DRAM Row-Buffer Hit vs. Conflict Latency and Policy Crossover
+
+In a single DRAM bank with open-page row management, let $p_{\mathrm{hit}}$ be the probability that an arriving request targets the currently latched row, and $1 - p_{\mathrm{hit}}$ be the row-conflict probability. Under an **open-page policy**, a hit takes only column access $t_{\mathrm{CL}}$ (identical to $t_{\mathrm{CAS}}$), whereas a conflict must precharge, activate, and read ($t_{\mathrm{RP}} + t_{\mathrm{RCD}} + t_{\mathrm{CL}}$):
+
+$$t_{\mathrm{open}} = p_{\mathrm{hit}}\, t_{\mathrm{CL}} + (1 - p_{\mathrm{hit}})\left(t_{\mathrm{RP}} + t_{\mathrm{RCD}} + t_{\mathrm{CL}}\right) = t_{\mathrm{CL}} + (1 - p_{\mathrm{hit}})\left(t_{\mathrm{RP}} + t_{\mathrm{RCD}}\right).$$
+
+Under a **closed-page policy**, the controller precharges immediately after every burst (hiding $t_{\mathrm{RP}}$ in idle background time when utilization is low), so every request pays $t_{\mathrm{closed}} = t_{\mathrm{RCD}} + t_{\mathrm{CL}}$. Setting $t_{\mathrm{open}} = t_{\mathrm{closed}}$ yields the break-even row-buffer hit probability:
+
+$$t_{\mathrm{CL}} + (1 - p_{\mathrm{hit}}^*)\left(t_{\mathrm{RP}} + t_{\mathrm{RCD}}\right) = t_{\mathrm{RCD}} + t_{\mathrm{CL}} \implies p_{\mathrm{hit}}^* = \frac{t_{\mathrm{RP}}}{t_{\mathrm{RP}} + t_{\mathrm{RCD}}}.$$
+
+When $t_{\mathrm{RP}} = t_{\mathrm{RCD}}$, open-page beats closed-page whenever spatial locality keeps $p_{\mathrm{hit}} > 50\%$, whereas highly multiplexed multi-tasking or random scatter accesses drop $p_{\mathrm{hit}}$ below $p_{\mathrm{hit}}^*$ and favor closed-page management.
+
+### D. Quantitative Scaling & Regime Comparison
+
+| Memory Subsystem Regime | Governing Equation | Sensitivity / Break-Even | Architectural Remedy |
+| --- | --- | --- | --- |
+| Sparse vs. dense page table | $M_{\mathrm{2\text{-}lvl}} = (1 + N_{\mathrm{L2}}) P$ vs. $2^{V-p} e$ | $> 99\%$ savings for sparse tasks | Multi-level radix tree (`Sv32`/`Sv39`) |
+| TLB walk amplification | $t_{\mathrm{eff}} = t_{\mathrm{TLB}} + t_{\mathrm{mem}} + m_{\mathrm{TLB}} k\, t_{\mathrm{mem}}$ | Linear in walk depth $k$ (2–4 levels) | Superpages (`2 MiB`) + page-walk caches |
+| VIPT L1 alias boundary | $C / W \le P$ | Exceeding $P$ allows virtual synonyms | Increase ways $W$ or enforce OS page coloring |
+| DRAM row policy crossover | $p_{\mathrm{hit}}^* = t_{\mathrm{RP}} / (t_{\mathrm{RP}} + t_{\mathrm{RCD}})$ | Conflict adds $t_{\mathrm{RP}} + t_{\mathrm{RCD}}$ ($3\times$ hit) | Bank interleaving + open/closed adaptive policy |
+
+## 6. Worked Example: Synthetic Subsystem `MemSys-V5`
 
 Consider embedded processor `MemSys-V5` with $t_{\text{L1}} = 1.0\text{ ns}$, $\text{MR}_{\text{L1}} = 0.040$, $t_{\text{L2}} = 6.0\text{ ns}$, $\text{MR}_{\text{L2,local}} = 0.250$, and $t_{\text{mem}} = 80.0\text{ ns}$. Its VIPT L1 cache overlaps a $64$-entry TLB ($4\text{ KiB}$ pages) with set indexing ($t_{\text{TLB,hit}} = 0$), while TLB misses occur at $\text{MR}_{\text{TLB}} = 0.0050$ with page-walk penalty $t_{\text{walk}} = 120.0\text{ ns}$. Its LPDDR rank has $t_{\text{RP}} = 15\text{ ns}$, $t_{\text{RCD}} = 15\text{ ns}$, $t_{\text{CAS}} = 15\text{ ns}$, $t_{\text{RFC}} = 260\text{ ns}$, and $t_{\text{REFI}} = 7800\text{ ns}$.
 
@@ -63,6 +110,6 @@ Consider embedded processor `MemSys-V5` with $t_{\text{L1}} = 1.0\text{ ns}$, $\
    $$\text{AMAT}_{\text{eff}} = 0 + 0.0050 \times 120.0 + 2.040 = 0.600 + 2.040 = 2.640\text{ ns}.$$
 3. **DRAM conflict vs. hit and refresh overhead:** A row hit takes $t_{\text{CAS}} = 15.0\text{ ns}$ vs. a row conflict at $15 + 15 + 15 = 45.0\text{ ns}$ ($3.0\times$ slower). Refresh consumes $f_{\text{refresh}} = 260 / 7800 = 0.03333$ ($3.33\%$) of rank time.
 
-## 6. Model Assumptions and Non-Operational Boundaries
+## 7. Model Breakdown & Microarchitectural Confounders
 
-Multi-level AMAT assumes inclusive/exclusive hit independence and treats $t_{\text{mem}}$ as a fixed constant rather than modeling queue buildup under DRAM row conflicts and refresh bursts. Real DDR PHY calibration, electrical signal integrity, and OS kernel memory-allocator code lie outside this analytical model.
+Analytical AMAT and $t_{\mathrm{eff}}$ formulas treat page-table walk accesses as uniform $t_{\mathrm{mem}}$ latencies, whereas real MMUs cache intermediate radix entries inside dedicated Page-Walk Caches and L1/L2 caches—yet under nested virtualization (two-dimensional guest-to-host page walks), a single TLB miss can explode from $k$ accesses to $(k + 1)^2 - 1$ memory reads! In DRAM subsystems, shared bank-group timing constraints (`tFAW`, `tWTR`, read-to-write bus turnaround), temperature-doubled refresh rates above $85\,^\circ\mathrm{C}$ (halving $t_{\mathrm{REFI}}$), and out-of-order FR-FCFS memory-controller reordering create correlated tail spikes invisible to mean-latency formulas. Real DDR PHY calibration, electrical signal integrity, OS kernel memory-allocator source code, and functional-safety certification claims (no ISO 26262, DO-178C, IEC 61508, or clinical claim) lie outside this analytical model.
