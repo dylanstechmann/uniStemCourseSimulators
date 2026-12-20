@@ -1,6 +1,6 @@
 # Pharmacology Scope Crosswalk
 
-This crosswalk covers `pharmacology` version `0.1.0` (14 proposed weeks, 17 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare, IUPHAR/BPS Guide to PHARMACOLOGY, OpenStax, and Chemistry LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical/regulatory qualification.
+This crosswalk covers `pharmacology` version `0.2.0` (14 proposed weeks, 17 modules/lessons; 12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown confounders, 114 practice items with 17 seeded variants, 80 retrieval cards, and an expanded quantitative `pharmacology:case` rubric updated on 2026-12-19). It is an AI-assisted comparison against official public MIT OpenCourseWare, IUPHAR/BPS Guide to PHARMACOLOGY, OpenStax, and Chemistry LibreTexts comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical/regulatory qualification.
 
 ## Comparator boundaries
 

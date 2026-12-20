@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "medicinal-chemistry:case",
-      "prompt": "A synthetic kinase assay at [E]_T = 40.0 nM and [S] = K_m = 20.0 uM measures IC50 = 25.0 nM, and a single-concentration microsomal depletion run at C_prot = 0.50 mg/mL yields t_1/2 = 30.0 min. Explain why neither single-condition readout uniquely identifies (K_i^app, [E]_T depletion, competitive vs. uncompetitive mode) or (CL_int,u, f_u,inc), and propose orthogonal perturbations that break these degeneracies without making clinical, regulatory, synthesis, or dosing claims.",
+      "prompt": "A synthetic kinase assay at [E]_T = 40.0 nM and [S] = K_m = 20.0 μM measures IC50 = 25.0 nM with an apparent Hill slope n_H = 2.4; a single-concentration microsomal depletion run at C_prot = 0.50 mg/mL yields t_1/2 = 30.0 min alongside Caco-2 efflux ratio ER = 4.2 and low aqueous solubility; and an irreversible covalent analog shows a single-timepoint IC50(600 s) = 45.0 nM. Explain quantitatively why none of these single-condition readouts uniquely identifies (1) tight-binding Morrison K_i^app vs. colloidal aggregation or competitive vs. uncompetitive binding, (2) well-stirred hepatic f_u,b CL_int,u extraction vs. solubility/P-gp efflux MPO trade-offs, or (3) covalent k_inact vs. K_I and thiol selectivity S_cov, and propose orthogonal perturbations that break every degeneracy without making clinical, regulatory, synthesis, or dosing claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "medicinal-chemistry-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "medicinal-chemistry-case-criterion-1",
-          "criterion": "Explains that IC50 = K_i^app + [E]_T/2 confounds tight-binding K_i^app with [E]_T/2 at fixed [E]_T and requires diluting [E]_T tenfold to separate tight binders from classical inhibitors.",
+          "criterion": "Quantifies Morrison tight-binding IC50 = K_i^app + [E]_T / 2 and compressed dynamic span (IC90 / IC10 collapsing from 81 toward 9) versus colloidal-aggregation Hill steepness (81^(1 / n_H)), proposing tenfold [E]_T dilution, [S]/K_m perturbation, and 0.01% Triton X-100 detergent-shift controls to separate genuine tight binding from nonspecific aggregation.",
           "points": 0,
           "levels": []
         },
         {
           "id": "medicinal-chemistry-case-criterion-2",
-          "criterion": "Explains that varying [S]/K_m separates competitive from uncompetitive binding while varying C_prot (or equilibrium dialysis f_u,inc) separates true CYP turnover from nonspecific lipid binding.",
+          "criterion": "Distinguishes true CYP turnover CL_int,u from nonspecific microsomal lipid binding f_u,inc by varying C_prot (or measuring equilibrium-dialysis f_u,inc), maps well-stirred f_u,b CL_int,u into flow-limited vs. enzyme-limited E_H regimes, and balances log D_7.4 reduction against BCS D_o/D_n solubility and saturable P-gp efflux ER(C) MPO trade-offs.",
           "points": 0,
           "levels": []
         },
         {
           "id": "medicinal-chemistry-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic biochemical model identifiability without clinical trials, FDA/EMA regulatory submissions, wet-lab synthesis recipes, or human dosing claims.",
+          "criterion": "Shows that single-timepoint covalent IC50(t) = (K_I × ln 2) / (k_inact × t - ln 2) confounds noncovalent recognition K_I with chemical reactivity k_inact, requiring multi-[I] hyperbolic k_obs([I]) fitting, jump-dilution reversibility checks, and thiol selectivity auditing S_cov = (k_inact / K_I) / k_GSH.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "medicinal-chemistry-case-criterion-4",
+          "criterion": "Keeps all conclusions bounded to synthetic nonclinical biochemical identifiability and chemical lead-audit criteria without clinical trials, FDA/EMA regulatory submissions, wet-lab synthesis recipes, or human dosing claims.",
           "points": 0,
           "levels": []
         }

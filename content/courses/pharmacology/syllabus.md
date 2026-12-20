@@ -1,6 +1,6 @@
 # Pharmacology
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 First-principles quantitative pharmacology linking equilibrium receptor-ligand mass action and ligand depletion, Gaddum competitive antagonism and Schild $pA_2$ regression, Black-Leff operational agonism and receptor reserve, ternary allosteric modulation, Hill/$E_{\max}$ sigmoidal pharmacodynamics and Bliss/Loewe interaction indices, pH-partitioning ion trapping, abstract one-compartment and two-compartment mass-balance ODEs ($CL$, $V_d$, $\text{AUC}$, hybrid eigenvalues), intermittent superposition, saturable Michaelis-Menten elimination and free-fraction scaling, reversible and mechanism-based enzyme inhibition DDI ratios, indirect-response turnover PD ($k_{\text{in}}/k_{\text{out}}$) and receptor desensitization, Sheiner effect-compartment coupling, and structural model identifiability across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Receptor-Ligand Occupancy, Mass Action & Ligand Depletion](modules/01-receptor-ligand-occupancy-langmuir.md) | 6 | 4 |
-| 2 | [Competitive Antagonism, Gaddum Balance & Schild pA2 Regression](modules/02-competitive-antagonism-schild-regression.md) | 6 | 4 |
-| 3 | [Black-Leff Operational Agonism, Partial Agonism & Receptor Reserve](modules/03-operational-agonism-receptor-reserve.md) | 6 | 4 |
-| 4 | [Allosteric Modulation & the Ternary Complex Model](modules/04-allosteric-modulation-ternary-complex.md) | 6 | 4 |
-| 5 | [Hill/Emax Sigmoidal Pharmacodynamics & Joint Effect Models](modules/05-hill-emax-sigmoidal-pharmacodynamics.md) | 6 | 4 |
-| 6 | [pH-Partitioning, Henderson-Hasselbalch Ionization & Ion Trapping](modules/06-ph-partitioning-membrane-ion-trapping.md) | 6 | 4 |
-| 7 | [Abstract One-Compartment Mass-Balance ODEs: Clearance, Volume & AUC](modules/07-abstract-one-compartment-pk-odes.md) | 6 | 4 |
-| 8 | [Intermittent Superposition, Accumulation Ratio & First-Order Absorption](modules/08-repeated-input-accumulation-bioavailability.md) | 6 | 4 |
-| 9 | [Two-Compartment Synthetic Mass-Balance ODEs & Bi-Exponential Eigenvalues](modules/09-two-compartment-distribution-eigenvalues.md) | 6 | 4 |
-| 10 | [Saturable Michaelis-Menten Elimination & Unbound Free-Fraction Scaling](modules/10-michaelis-menten-nonlinear-clearance.md) | 6 | 4 |
-| 11 | [Reversible & Mechanism-Based Enzyme Inhibition Interaction Ratios](modules/11-enzyme-inhibition-ddi-ratios.md) | 6 | 4 |
-| 12 | [Indirect-Response Turnover PD (k_in/k_out) & Receptor Desensitization Kinetics](modules/12-indirect-response-desensitization-pd.md); [Virtual Lab: Synthetic Receptor Occupancy, Schild Shift & Two-Compartment Trace Reconciliation](labs/receptor-compartment-trace-lab.md) | 12 | 8 |
+| 1 | [Receptor-Ligand Occupancy, Mass Action & Ligand Depletion](modules/01-receptor-ligand-occupancy-langmuir.md) | 7 | 5 |
+| 2 | [Competitive Antagonism, Gaddum Balance & Schild pA2 Regression](modules/02-competitive-antagonism-schild-regression.md) | 7 | 5 |
+| 3 | [Black-Leff Operational Agonism, Partial Agonism & Receptor Reserve](modules/03-operational-agonism-receptor-reserve.md) | 7 | 5 |
+| 4 | [Allosteric Modulation & the Ternary Complex Model](modules/04-allosteric-modulation-ternary-complex.md) | 7 | 5 |
+| 5 | [Hill/Emax Sigmoidal Pharmacodynamics & Joint Effect Models](modules/05-hill-emax-sigmoidal-pharmacodynamics.md) | 7 | 5 |
+| 6 | [pH-Partitioning, Henderson-Hasselbalch Ionization & Ion Trapping](modules/06-ph-partitioning-membrane-ion-trapping.md) | 7 | 5 |
+| 7 | [Abstract One-Compartment Mass-Balance ODEs: Clearance, Volume & AUC](modules/07-abstract-one-compartment-pk-odes.md) | 7 | 5 |
+| 8 | [Intermittent Superposition, Accumulation Ratio & First-Order Absorption](modules/08-repeated-input-accumulation-bioavailability.md) | 7 | 5 |
+| 9 | [Two-Compartment Synthetic Mass-Balance ODEs & Bi-Exponential Eigenvalues](modules/09-two-compartment-distribution-eigenvalues.md) | 7 | 5 |
+| 10 | [Saturable Michaelis-Menten Elimination & Unbound Free-Fraction Scaling](modules/10-michaelis-menten-nonlinear-clearance.md) | 7 | 5 |
+| 11 | [Reversible & Mechanism-Based Enzyme Inhibition Interaction Ratios](modules/11-enzyme-inhibition-ddi-ratios.md) | 7 | 5 |
+| 12 | [Indirect-Response Turnover PD (k_in/k_out) & Receptor Desensitization Kinetics](modules/12-indirect-response-desensitization-pd.md); [Virtual Lab: Synthetic Receptor Occupancy, Schild Shift & Two-Compartment Trace Reconciliation](labs/receptor-compartment-trace-lab.md) | 13 | 9 |
 | 13 | [Coupled Effect-Compartment (k_e0) & Multi-Constraint Screening Trade-Offs](modules/13-coupled-pkpd-link-model-tradeoffs.md); [Coupled Synthetic PK/PD Screening & Identifiability Project Guide (Optional, Ungraded)](assignments/pkpd-identifiability-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Coupled Receptor, Clearance & Turnover Conservation](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Structural Flip-Flop, Operational Degeneracy & Parameter Identifiability](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants across key numeric items), 68 retrieval cards, 1 synthetic CSV receptor/compartment virtual lab (`labs/receptor-compartment-trace-lab.md`), 1 optional coupled PK/PD screening and identifiability project guide (`assignments/pkpd-identifiability-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime comparison tables, and model-breakdown/confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants across key numeric items), 80 retrieval cards, 1 synthetic CSV receptor/compartment virtual lab (`labs/receptor-compartment-trace-lab.md`), 1 optional coupled PK/PD screening and identifiability project guide (`assignments/pkpd-identifiability-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including an expanded quantitative identifiability and hysteresis diagnostic case). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

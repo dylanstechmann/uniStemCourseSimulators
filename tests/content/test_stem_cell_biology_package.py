@@ -1,4 +1,4 @@
-"""Stem Cell Biology 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Stem Cell Biology 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -168,33 +168,68 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     ppv_seq1 = bayes_ppv(0.050, 0.95, 0.85)
     ppv_seq2 = bayes_ppv(ppv_seq1, 0.90, 0.98)
 
+    # Independent first-principles recalculations for 0.2.0 deepening items
+    kl_1 = sum(
+        p * math.log2(p / q)
+        for p, q in zip([0.70, 0.15, 0.10, 0.05], [0.40, 0.30, 0.20, 0.10], strict=True)
+    )
+    exp_2 = math.exp(0.80 * (0.40 - 0.25) * 10.0)
+    pext_t_2 = (0.25 * (exp_2 - 1.0)) / (0.40 * exp_2 - 0.25)
+    alpha_c_3 = 0.60 * (3.0 / (2.0 ** (2.0 / 3.0)))
+    n_mem_4 = -1.0 / math.log(0.920 - 0.020)
+    f_atp_ox_5 = (30.0 * 0.180) / (2.0 * (1.0 - 0.180) + 30.0 * 0.180)
+    x_erl_6 = 0.200 * 8.00
+    f3_erl_6 = 1.0 - math.exp(-x_erl_6) * (1.0 + x_erl_6 + 0.5 * (x_erl_6**2))
+    c_eff_7 = 1.0 / sum(x * x for x in [0.50, 0.20, 0.15, 0.10, 0.05])
+    theta_k_8 = (5.0 * (16.0 - 5.0)) / (2.0 * 0.20)
+    e_thresh_9 = 12.0 * math.sqrt((2.60 - 0.50) / (0.50 + 3.50 - 2.60))
+    det_j_10 = 0.25 * (-0.60) - (-0.80) * 0.50
+    d_c_10 = ((math.sqrt(det_j_10) + math.sqrt(-(-0.80) * 0.50)) / 0.25) ** 2
+    s_ind_11 = (30.0 / 0.60) * (
+        1.0
+        - (1.80 * math.exp(-0.60 * 1.50) - 0.60 * math.exp(-1.80 * 1.50)) / (1.80 - 0.60)
+    )
+    p_fix_moran_13 = (1.0 - math.exp(-0.040)) / (1.0 - math.exp(-60.0 * 0.040))
+
     return {
         "stem-cell-biology-1:shannon-entropy": (shannon_h([0.50, 0.25, 0.25, 0.00]), ""),
         "stem-cell-biology-1:effective-lineages": (k_eff([0.70, 0.15, 0.10, 0.05]), ""),
+        "stem-cell-biology-1:kl-commitment-divergence": (kl_1, ""),
         "stem-cell-biology-2:extinction-prob": (branch_pext(0.40, 0.25), ""),
         "stem-cell-biology-2:branch-variance": (0.30 + 0.30, ""),
+        "stem-cell-biology-2:finite-time-extinction": (pext_t_2, ""),
         "stem-cell-biology-3:saddle-attractor": (saddle_roots(1.16 / 0.40)[1], ""),
         "stem-cell-biology-3:waddington-barrier": (grn_barrier(2.50), ""),
+        "stem-cell-biology-3:hill-saddle-node-threshold": (alpha_c_3, ""),
         "stem-cell-biology-4:meth-steady-state": (meth_steady(0.970, 0.015), ""),
         "stem-cell-biology-4:meth-after-n-divs": (meth_at_n(0.900, 0.950, 0.0, 15), ""),
+        "stem-cell-biology-4:epigenetic-memory-divisions": (n_mem_4, ""),
         "stem-cell-biology-5:naive-n-star": (n5_main, ""),
         "stem-cell-biology-5:erk-attenuation": (1.0 - 1.0 / 9.0, ""),
+        "stem-cell-biology-5:naive-oxphos-atp-fraction": (f_atp_ox_5, ""),
         "stem-cell-biology-6:competing-conversion": (f6_t, ""),
         "stem-cell-biology-6:division-dilution-ipsc": (1.0 - 0.960**12, ""),
+        "stem-cell-biology-6:erlang-3step-cdf": (f3_erl_6, ""),
         "stem-cell-biology-7:hsc-mature-flux": (flux7, ""),
         "stem-cell-biology-7:hsc-clonal-competition": (sweep_frac(0.050, 0.040, 40.0), ""),
+        "stem-cell-biology-7:simpson-effective-clones": (c_eff_7, ""),
         "stem-cell-biology-8:neutral-fixation-time": (neutral_tau_fix(16, 0.25), ""),
         "stem-cell-biology-8:wnt-niche-depth": (rd_lambda(18.0, 0.020) * math.log(4.0), "μm"),
+        "stem-cell-biology-8:unconditional-absorption-time": (theta_k_8, ""),
         "stem-cell-biology-9:yap-nc-ratio": (yap_nc(0.50, 3.50, 20.0, 10.0, 2), ""),
         "stem-cell-biology-9:clutch-traction": ((8.00 * 4.00 / 16.0) * 1000.0, "Pa"),
+        "stem-cell-biology-9:lineage-stiffness-threshold": (e_thresh_9, ""),
         "stem-cell-biology-10:turing-wavelength": (turing_lambda(2.0, 162.0, 0.040), "μm"),
         "stem-cell-biology-10:thiele-modulus": (150.0 / rd_lambda(25.0, 0.090), ""),
+        "stem-cell-biology-10:turing-critical-diffusivity-ratio": (d_c_10, ""),
         "stem-cell-biology-11:rna-velocity-calc": (rna_vel(1.40, 20.0, 0.50, 32.0), ""),
         "stem-cell-biology-11:crispr-collision": (p_coll_1**2, ""),
+        "stem-cell-biology-11:induction-spliced-transient": (s_ind_11, ""),
         "stem-cell-biology-12:sc03-pext": (branch_pext(float(sc03["p_sym_self"]), float(sc03["q_sym_diff"])), ""),
         "stem-cell-biology-12:sc02-tau-fix": (neutral_tau_fix(int(sc02["n_eff_niches"]), float(sc02["rep_rate_per_day"])), ""),
         "stem-cell-biology-13:sweep-fraction-t": (sweep_frac(0.020, 0.10, 25.0), ""),
         "stem-cell-biology-13:neutral-passage-snvs": (60.0 + 1.5 * 3.2 * 30.0, ""),
+        "stem-cell-biology-13:moran-fixation-probability": (p_fix_moran_13, ""),
         "stem-cell-biology-project-guide:rehearsal-entropy-drift": (shannon_h([float(rd[f"p_state_{i}"]) for i in range(1, 5)]), ""),
         "stem-cell-biology-project-guide:rehearsal-tau-naive": (neutral_tau_fix(int(rn["n_eff_niches"]), float(rn["rep_rate_per_day"])), ""),
         "stem-cell-biology-14:bayes-ppv-marker": (bayes_ppv(0.040, 0.96, 0.88), ""),
@@ -354,13 +389,13 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_stem_cell_biology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
 
     # Check 100% objective coverage in retrieval cards
     card_objs = {oid for c in CARDS for oid in c["objective_ids"]}

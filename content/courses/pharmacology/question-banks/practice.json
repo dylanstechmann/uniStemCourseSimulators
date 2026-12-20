@@ -287,6 +287,40 @@
       }
     },
     {
+      "id": "pharmacology-1:kinetic-relaxation-kobs",
+      "type": "numeric",
+      "prompt": "A synthetic bimolecular receptor-ligand assay obeys pseudo-first-order association kinetics with k_on = 0.025 nM^-1 h^-1 and k_off = 0.15 h^-1 (Kd = 6.0 nM). At buffered free ligand concentration [L] = 18.0 nM, calculate the observed association relaxation rate constant k_obs = k_on × [L] + k_off in h^-1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6,
+        "unit": "h^-1",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Apply the pseudo-first-order relaxation rate k_obs = k_on × [L] + k_off with consistent nM and h^-1 units.",
+        "solution": "k_obs = 0.025 × 18.0 + 0.15 = 0.45 + 0.15 = 0.60 h^-1 (relaxation half-time ln(2)/0.60 = 1.155 h).",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "pharmacology-2:schild-kb",
       "type": "numeric",
       "prompt": "In a synthetic receptor preparation, an orthosteric agonist exhibits EC50 = 12.0 nM alone and EC50' = 120.0 nM in the presence of 45.0 nM competitive antagonist B (with no depression of maximal response). Calculate the antagonist dissociation constant K_B in nM. Enter the value and unit.",
@@ -570,6 +604,38 @@
       }
     },
     {
+      "id": "pharmacology-2:schild-log-dr-shift",
+      "type": "numeric",
+      "prompt": "A synthetic equilibrium competitive antagonist with pA2 = 7.50 follows a unit-slope Schild regression log10(DR - 1) = log10([B]) + pA2 (with [B] in molar units). At antagonist concentration [B] = 100.0 nM (10^-7 M), calculate the exact dimensionless dose ratio DR = EC50' / EC50. Enter the dimensionless value.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 4.16227766016838,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate log10(DR - 1) = -7.0 + 7.50 = 0.50, raise 10 to that power, and add 1.",
+        "solution": "log10(DR - 1) = -7.00 + 7.50 = 0.50, so DR - 1 = 10^0.50 = 3.1623 and DR = 4.1623.",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "pharmacology-3:operational-ec50",
       "type": "numeric",
       "prompt": "In a Black-Leff operational model (n = 1), a synthetic agonist has equilibrium dissociation constant K_A = 180.0 nM and transducer efficacy ratio tau = 8.0. Calculate its operational EC50 in nM. Enter the value and unit.",
@@ -846,6 +912,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-3:operational-hill-ec50",
+      "type": "numeric",
+      "prompt": "A synthetic receptor-transducer system follows the general Black-Leff operational model with cooperative transducer slope n = 2, agonist dissociation constant K_A = 100.0 nM, and transducer ratio tau = 3.0. Using the exact operational potency identity EC50 = K_A / ((2 + tau^n)^(1/n) - 1), calculate EC50 in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 43.166247903554,
+        "unit": "nM",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Compute (2 + tau^2)^(1/2) - 1 = sqrt(11) - 1, then divide K_A by that factor.",
+        "solution": "2 + tau^2 = 2 + 9 = 11, giving sqrt(11) - 1 = 2.3166 and EC50 = 100.0 / 2.3166 = 43.17 nM.",
+        "lesson_ids": [
+          "pharmacology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1133,6 +1234,41 @@
       }
     },
     {
+      "id": "pharmacology-4:allosteric-functional-ec50-ceiling",
+      "type": "numeric",
+      "prompt": "In an operational allosteric ternary complex model (tau_B = 0, n = 1), an orthosteric agonist with K_A = 150.0 nM and tau_A = 1.5 is co-incubated with a saturating concentration ([B] >> K_B) of a silent positive allosteric modulator having alpha = 2.5 and beta = 2.0. Calculate the asymptotic saturating functional potency EC50(infinity) = (K_A / alpha) / (1 + beta × tau_A) in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "nM",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate the binding ceiling K_A / alpha and saturating efficacy beta × tau_A, then compute (K_A / alpha) / (1 + beta × tau_A).",
+        "solution": "K_A / alpha = 150.0 / 2.5 = 60.0 nM and beta × tau_A = 2.0 × 1.5 = 3.0, giving EC50(infinity) = 60.0 / (1 + 3.0) = 15.0 nM.",
+        "lesson_ids": [
+          "pharmacology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "pharmacology-5:hill-effect",
       "type": "numeric",
       "prompt": "A synthetic sigmoidal PD response follows E([C]) = 10.0 + 90.0 * [C]^2.0 / (20.0^2.0 + [C]^2.0). Calculate E in response units at [C] = 40.0 nM. Enter the numerical value only.",
@@ -1407,6 +1543,38 @@
       }
     },
     {
+      "id": "pharmacology-5:hill-inflection-slope",
+      "type": "numeric",
+      "prompt": "A synthetic pharmacodynamic response follows the four-parameter Hill-Emax equation with baseline E_0 = 12.0 units, maximal span Emax = 80.0 units, EC50 = 25.0 nM, and Hill coefficient n_H = 2.5. Calculate the exact semi-log inflection slope dE / d(ln C) at C = EC50 (in response units per natural-log concentration unit). Enter the dimensionless value.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 50.0,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "At the semi-log inflection point f = 0.5 (C = EC50), dE / d(ln C) = n_H × Emax × f(1 - f) = n_H × Emax / 4.",
+        "solution": "dE / d(ln C) at EC50 equals n_H × Emax / 4 = 2.5 × 80.0 / 4 = 50.0 units per ln-concentration unit.",
+        "lesson_ids": [
+          "pharmacology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "pharmacology-6:acid-partition-ratio",
       "type": "numeric",
       "prompt": "A synthetic weak acid (pKa = 4.4) equilibrates passively across a membrane permeable only to neutral HA, separating Chamber 1 (pH 7.4) and Chamber 2 (pH 5.4). Calculate the equilibrium total concentration ratio C_1 / C_2. Enter the numerical value only.",
@@ -1677,6 +1845,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-6:effective-permeability-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic weak acid (pKa = 5.4) equilibrates passively across a membrane with neutral permeability P_u and finite ionized leak ratio P_i / P_u = 0.010 separating Chamber 1 (pH_1 = 5.4) and Chamber 2 (pH_2 = 7.4). Using steady-state balance C_2 / C_1 = P_eff(pH_1) / P_eff(pH_2) with P_eff / P_u = f_un + (P_i / P_u) × (1 - f_un), calculate the dimensionless steady-state accumulation ratio C_2 / C_1. Enter the dimensionless value.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 25.5025,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find f_un,1 = 0.50 and f_un,2 = 1/101, compute P_eff / P_u in each chamber with P_i / P_u = 0.010, and divide P_eff,1 by P_eff,2.",
+        "solution": "P_eff,1 / P_u = 0.50 + 0.010 × 0.50 = 0.505 and P_eff,2 / P_u = (1 + 1.0) / 101 = 0.01980, giving C_2 / C_1 = 0.505 × 50.5 = 25.50 (roughly half the zero-leak limit 50.5).",
+        "lesson_ids": [
+          "pharmacology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1962,6 +2162,41 @@
       }
     },
     {
+      "id": "pharmacology-7:finite-infusion-washout",
+      "type": "numeric",
+      "prompt": "A linear one-compartment synthetic chamber (V = 20.0 L, CL = 4.0 L/h, so k_e = 0.20 h^-1) starts at C(0) = 0 and receives a constant zero-order inflow R_0 = 24.0 mg/h for duration T = 5.0 h, after which inflow stops. Using the exact integrating-factor solution C(t) = (R_0 / CL) × (1 - exp(-k_e × T)) × exp(-k_e × (t - T)), calculate C(8.0 h) in mg/L. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0814907085962258,
+        "unit": "mg/L",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "mass": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute C(5.0 h) = (24.0 / 4.0) × (1 - exp(-1.0)), then multiply by exp(-0.20 × 3.0) for the 3.0 h washout.",
+        "solution": "C_ss = 24.0 / 4.0 = 6.0 mg/L, end-of-inflow C(5.0) = 6.0 × (1 - 0.3679) = 3.7927 mg/L, and washout C(8.0) = 3.7927 × 0.5488 = 2.0815 mg/L.",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "pharmacology-8:accumulation-ratio",
       "type": "numeric",
       "prompt": "Identical synthetic mass impulses are injected into a linear one-compartment chamber (t_1/2 = 6.0 h) at fixed interval Delta_t = 12.0 h. Calculate the steady-state peak accumulation ratio R_acc = C_ss,max / C_0. Enter the numerical value only.",
@@ -2234,6 +2469,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-8:peak-trough-fluctuation-ratio",
+      "type": "numeric",
+      "prompt": "A linear one-compartment synthetic chamber with elimination half-life t_1/2 = 4.0 h (k_e = ln(2) / 4.0 h^-1) receives identical periodic impulses every tau = 6.0 h. At periodic steady state, calculate the dimensionless peak-to-trough concentration ratio C_ss,max / C_ss,min = exp(k_e × tau). Enter the dimensionless value.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.82842712474619,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use C_ss,max / C_ss,min = exp(k_e × tau) = 2^(tau / t_1/2) with tau / t_1/2 = 1.5.",
+        "solution": "k_e × tau = ln(2) × (6.0 / 4.0) = 1.5 × ln(2), giving C_ss,max / C_ss,min = 2^1.5 = 2.8284.",
+        "lesson_ids": [
+          "pharmacology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2514,6 +2781,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-9:biexp-microconstant-k21",
+      "type": "numeric",
+      "prompt": "A bi-exponential central impulse trace follows C_1(t) = A × exp(-alpha × t) + B × exp(-beta × t) with A = 12.0 mg/L, B = 4.0 mg/L, alpha = 1.00 h^-1, and beta = 0.20 h^-1. Using the exact two-compartment macro-to-micro inversion k_21 = (A × beta + B × alpha) / (A + B), recover k_21 in h^-1. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.4,
+        "unit": "h^-1",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute the intercept-weighted average (A × beta + B × alpha) / (A + B) and check that beta < k_21 < alpha.",
+        "solution": "k_21 = (12.0 × 0.20 + 4.0 × 1.00) / (12.0 + 4.0) = 6.40 / 16.0 = 0.40 h^-1 (confirming 0.20 < 0.40 < 1.00).",
+        "lesson_ids": [
+          "pharmacology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2800,6 +3101,38 @@
       }
     },
     {
+      "id": "pharmacology-10:mm-steady-state-elasticity",
+      "type": "numeric",
+      "prompt": "A saturable synthetic chamber obeys Michaelis-Menten elimination with Vmax = 80.0 mg/h and Km = 12.0 mg/L under constant zero-order inflow R_in = 64.0 mg/h. Calculate the dimensionless steady-state relative sensitivity (elasticity) S = d(ln C_ss) / d(ln R_in) = Vmax / (Vmax - R_in). Enter the dimensionless value.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Differentiate C_ss = Km × R_in / (Vmax - R_in) to obtain S = Vmax / (Vmax - R_in) = 1 + C_ss / Km.",
+        "solution": "S = 80.0 / (80.0 - 64.0) = 80.0 / 16.0 = 5.0 (equivalently C_ss = 48.0 mg/L, so 1 + 48.0 / 12.0 = 5.0).",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "pharmacology-11:reversible-aucr",
       "type": "numeric",
       "prompt": "A synthetic substrate is cleared with fraction metabolized f_m = 0.80 through a pathway inhibited reversibly by [I]_u = 6.0 uM (K_i = 2.0 uM). Calculate the static exposure ratio AUCR = AUC'/AUC. Enter the numerical value only.",
@@ -3074,6 +3407,38 @@
       }
     },
     {
+      "id": "pharmacology-11:tdi-combined-aucr",
+      "type": "numeric",
+      "prompt": "A synthetic substrate is cleared with fraction f_m = 0.80 by an enzyme undergoing steady-state mechanism-based inactivation (k_inact = 0.040 min^-1, K_I = 4.0 uM, enzyme turnover k_deg = 0.0040 min^-1) at constant unbound inactivator concentration [I]_u = 4.0 uM, with remaining 1 - f_m = 0.20 cleared via an unaffected parallel pathway. Calculate the dimensionless steady-state exposure ratio AUCR_TDI. Enter the dimensionless value.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.9999999999999996,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate k_obs = k_inact × [I]_u / (K_I + [I]_u), form R_TDI = 1 + k_obs / k_deg, then compute 1 / (f_m / R_TDI + (1 - f_m)).",
+        "solution": "k_obs = 0.040 × 4.0 / 8.0 = 0.020 min^-1, R_TDI = 1 + 0.020 / 0.0040 = 6.0, and AUCR_TDI = 1 / (0.80 / 6.0 + 0.20) = 3.00 (below the ceiling 1 / 0.20 = 5.0).",
+        "lesson_ids": [
+          "pharmacology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "pharmacology-12:idr-steady-state",
       "type": "numeric",
       "prompt": "An indirect-response Model I (inhibition of k_in) has k_in = 12.0 units/h, k_out = 0.30 h^-1, I_max = 0.80, and IC50 = 10.0 nM. Calculate the steady-state response R_ss at constant concentration C = 30.0 nM. Enter the numerical value only.",
@@ -3344,6 +3709,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-12:idr-model4-relaxation-halflife",
+      "type": "numeric",
+      "prompt": "A synthetic indirect-response variable follows Dayneka-Jusko Model IV (stimulation of k_out) with basal loss rate k_out = 0.25 h^-1, Smax = 3.0, and SC50 = 20.0 nM. Under a constant concentration step C = 20.0 nM from baseline, R(t) relaxes exponentially at effective rate k_eff = k_out × H_2(C). Calculate the effective relaxation half-time t_1/2,eff = ln(2) / k_eff in hours. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.1090354888959124,
+        "unit": "h",
+        "tolerance": 0.01,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute H_2(C) = 1 + Smax × C / (SC50 + C), multiply by k_out to get k_eff, then evaluate ln(2) / k_eff.",
+        "solution": "H_2(20.0) = 1 + 3.0 × 0.50 = 2.50, k_eff = 0.25 × 2.50 = 0.625 h^-1, and t_1/2,eff = ln(2) / 0.625 = 1.109 h.",
+        "lesson_ids": [
+          "pharmacology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic pharmacology derivation practice item developed with AI assistance on 2026-12-19 for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

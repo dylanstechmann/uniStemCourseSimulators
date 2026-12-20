@@ -334,6 +334,38 @@
       }
     },
     {
+      "id": "immunology-1:nfkb-damped-period",
+      "type": "numeric",
+      "prompt": "In synthetic linearized NF-κB–IκBα negative-feedback model SynthTLR-1D, the 2×2 Jacobian around steady state has diagonal entries -a = -0.040 min⁻¹ and -γ_deg = -0.060 min⁻¹, with negative-feedback loop gain b·c = 0.0040 min⁻². Using Tr(J) = -(a + γ_deg), det(J) = a·γ_deg + b·c, and damped angular frequency ω_d = 0.5·sqrt(4·det(J) - Tr(J)²), calculate the damped oscillation period T_d = 2π / ω_d in minutes. Enter the value and unit (min).",
+      "points": 1,
+      "objective_ids": [
+        "immunology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 100.61148632539165,
+        "unit": "min",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Tr(J) = -0.100 min⁻¹ and det(J) = 0.0024 + 0.0040 = 0.0064 min⁻², then evaluate ω_d = 0.5·sqrt(0.0256 - 0.0100) and T_d = 2π / ω_d.",
+        "solution": "Tr(J) = -0.100 min⁻¹ and det(J) = 0.0064 min⁻². Since 4·det(J) = 0.0256 > Tr(J)² = 0.0100, ω_d = 0.5·sqrt(0.0156) = 0.06245 rad/min, giving T_d = 2π / 0.06245 = 100.6 min.",
+        "lesson_ids": [
+          "immunology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "immunology-2:c3b-amplification",
       "type": "numeric",
       "prompt": "On a synthetic microbial surface lacking Factor H protection, initial C3b density B0 = 150 sites/cell experiences alternative amplification rate k_amp = 0.210 min⁻¹ and spontaneous decay k_decay = 0.060 min⁻¹. Compute active C3b density (sites/cell) after t = 16.0 min. Enter the bare number only.",
@@ -658,6 +690,38 @@
       }
     },
     {
+      "id": "immunology-2:factor-h-critical-threshold",
+      "type": "numeric",
+      "prompt": "On synthetic complement surface SynthComp-2D, quasi-steady C3b–C3bBb amplification yields k_amp([H]) = α_0 / (k_diss + k_FH·[H]) with catalytic-deposition parameter α_0 = 0.088 min⁻², spontaneous convertase decay k_diss = 0.200 min⁻¹, Factor H decay-acceleration rate constant k_FH = 0.0045 (nM·min)⁻¹, and C3b inactivation rate k_deg = 0.140 min⁻¹. Solve k_amp([H]_crit) = k_deg to find the critical self-protection Factor H concentration [H]_crit in nM. Enter the value and unit (nM).",
+      "points": 1,
+      "objective_ids": [
+        "immunology-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 95.23809523809521,
+        "unit": "nM",
+        "tolerance": 0.6,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Rearrange α_0 / (k_diss + k_FH·[H]_crit) = k_deg to [H]_crit = (α_0 / k_deg - k_diss) / k_FH.",
+        "solution": "α_0 / k_deg = 0.088 / 0.140 = 0.6286 min⁻¹. Subtracting k_diss = 0.200 min⁻¹ gives 0.4286 min⁻¹, and dividing by k_FH = 0.0045 (nM·min)⁻¹ yields [H]_crit = 95.24 nM.",
+        "lesson_ids": [
+          "immunology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "immunology-3:mhc-delta-g",
       "type": "numeric",
       "prompt": "A synthetic peptide binds an MHC Class I allele with equilibrium dissociation constant Kd = 2.0 × 10⁻⁸ M (20.0 nM) at T = 310.0 K (RT = 2.5775 kJ/mol). Calculate the standard binding free energy dG° in kJ/mol. Enter the value and unit.",
@@ -959,6 +1023,38 @@
       }
     },
     {
+      "id": "immunology-3:cheng-prusoff-kd",
+      "type": "numeric",
+      "prompt": "In synthetic competitive MHC Class I binding assay SynthMHC-3D, a labeled reporter peptide R is held at fixed concentration [R] = 52.0 nM with dissociation constant Kd_R = 16.0 nM. An unlabeled candidate peptide P inhibits 50% of reporter occupancy at IC_50 = 148.0 nM. Using the derived Cheng-Prusoff relation Kd_P = IC_50 / (1 + [R] / Kd_R), compute the intrinsic dissociation constant Kd_P in nM. Enter the value and unit (nM).",
+      "points": 1,
+      "objective_ids": [
+        "immunology-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 34.8235294117647,
+        "unit": "nM",
+        "tolerance": 0.25,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the competition factor 1 + [R] / Kd_R = 1 + 52.0 / 16.0 = 4.25, then divide IC_50 = 148.0 nM by 4.25.",
+        "solution": "The reporter competition factor is 1 + 52.0 / 16.0 = 4.25. Dividing IC_50 = 148.0 nM by 4.25 gives intrinsic Kd_P = 34.82 nM.",
+        "lesson_ids": [
+          "immunology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "immunology-4:combinatorial-vdj",
       "type": "numeric",
       "prompt": "A synthetic antigen-receptor genome carries V_H = 45, D_H = 20, J_H = 6 heavy-chain segments and V_L = 30, J_L = 4 light-chain segments. Compute the pure combinatorial germline diversity N_comb (without junctional diversity). Enter the exact integer.",
@@ -1241,6 +1337,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-4:tdt-shannon-entropy",
+      "type": "numeric",
+      "prompt": "Synthetic V(D)J locus SynthVDJ-4D generates N_comb = 1.0 × 10⁶ equally probable heavy-light germline pairings plus L_N = 6 independent TdT N-nucleotide insertions drawn from a GC-biased distribution with p_G = p_C = 0.35 and p_A = p_T = 0.15. Using H_total = log2(N_comb) + L_N·H_base where H_base = -sum(p_b·log2(p_b)), compute total receptor sequence Shannon entropy H_total in bits. Enter the bare number in bits.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 31.219313964708327,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute H_comb = log2(1.0 × 10⁶) = 19.932 bits and H_base = -2·(0.35·log2(0.35) + 0.15·log2(0.15)) = 1.881 bits/nt, then add 6 × H_base.",
+        "solution": "H_comb = 19.932 bits and H_base = 1.8813 bits/nt (below the uniform 2.00 bits/nt bound due to GC bias). Total entropy is 19.932 + 6 × 1.8813 = 31.22 bits.",
+        "lesson_ids": [
+          "immunology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1569,6 +1697,38 @@
       }
     },
     {
+      "id": "immunology-5:gc-takeover-cycles",
+      "type": "numeric",
+      "prompt": "In synthetic germinal center SynthGC-5D, a high-affinity B-cell mutant starts at population ratio N_mut(0)/N_wt(0) = 0.0050 against wild type. Light-zone antigen capture fractions are θ_mut = 0.750 and θ_wt = 0.250, driving Hill Tfh-help shares h_i = θ_i² / (θ_i² + θ_bar²) with competition midpoint θ_bar = 0.500 and dark-zone division bursts D_i = 1.0 + 3.0·h_i (so per-cycle gain ratio is s_mut/s_wt = 2^(D_mut - D_wt)). Compute the exact number of DZ/LZ cycles G_50 required for the mutant to reach parity (N_mut = N_wt). Enter the bare number of cycles.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.175527628493303,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find h_mut = 0.75²/(0.75² + 0.50²) = 9/13 and h_wt = 0.25²/(0.25² + 0.50²) = 1/5, compute ΔD = 3·(h_mut - h_wt), and evaluate G_50 = log2(200) / ΔD.",
+        "solution": "h_mut = 0.6923 and h_wt = 0.2000 give ΔD = 3.0 × 0.4923 = 1.4769 divisions/cycle. Parity from 0.0050 ratio requires G_50 = log2(200) / 1.4769 = 7.6439 / 1.4769 = 5.18 cycles.",
+        "lesson_ids": [
+          "immunology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "immunology-6:bivalent-avidity",
       "type": "numeric",
       "prompt": "A synthetic IgG construct has monovalent Fab affinity Kd_1 = 25.0 nM. On a dense antigen surface providing effective local epitope concentration C_eff = 475.0 nM, compute its apparent bivalent dissociation constant Kd_eff in nM. Enter the value and unit.",
@@ -1866,6 +2026,38 @@
       }
     },
     {
+      "id": "immunology-6:fcr-ai-signaling-ratio",
+      "type": "numeric",
+      "prompt": "Synthetic effector cell SynthAb-6D co-expresses activating FcγRIIIa at density R_act = 4.5 × 10⁴ receptors/cell (Kd_act = 140 nM) and inhibitory FcγRIIb at density R_inh = 3.2 × 10⁴ receptors/cell (Kd_inh = 680 nM). At free immune-complex concentration [C] = 250 nM, compute the receptor-weighted activating-to-inhibitory occupancy ratio R_A/I = (R_act·θ_act) / (R_inh·θ_inh) = (R_act / R_inh)·(([C] + Kd_inh) / ([C] + Kd_act)). Enter the dimensionless ratio only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.3533653846153846,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate R_act / R_inh = 4.5 / 3.2 = 1.40625 and ([C] + Kd_inh) / ([C] + Kd_act) = (250 + 680) / (250 + 140) = 930 / 390, then multiply.",
+        "solution": "R_act / R_inh = 1.40625 and occupancy ratio θ_act / θ_inh = 930 / 390 = 2.3846, giving R_A/I = 1.40625 × 2.3846 = 3.353 (compressed below the low-concentration limit of 6.83 by partial receptor saturation).",
+        "lesson_ids": [
+          "immunology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "immunology-7:tcr-discrimination",
       "type": "numeric",
       "prompt": "A synthetic TCR proofreading chain has N = 4 sequential steps with forward phosphorylation rate k_p = 0.50 s⁻¹, agonist off-rate k_off_ag = 0.10 s⁻¹, and self-peptide off-rate k_off_self = 1.90 s⁻¹. Compute the proofreading discrimination ratio Phi_disc = Phi_4(ag) / Phi_4(self). Enter the dimensionless ratio only.",
@@ -2148,6 +2340,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-7:thymic-selection-survival",
+      "type": "numeric",
+      "prompt": "In synthetic thymic repertoire model SynthTCR-7D, a developing thymocyte encounters M = 200 independent self-pMHC ligands. Each individual encounter exceeds the positive-selection dwell threshold with tail probability S(τ_pos) = 0.012 and exceeds the negative-selection deletion threshold with tail probability S(τ_neg) = 0.0080. Using the exact double-threshold survival law P_surv = [1 - S(τ_neg)]^M - [1 - S(τ_pos)]^M, calculate the probability that the clone survives both positive and negative selection. Enter the dimensionless probability only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.11119103653366387,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 0.992^200 (probability of escaping deletion across all 200 self-peptides) minus 0.988^200 (probability of failing positive selection on all 200).",
+        "solution": "0.992^200 = 0.20060 and 0.988^200 = 0.08941, yielding P_surv = 0.20060 - 0.08941 = 0.1112 (matching the Poisson limit exp(-1.6) - exp(-2.4) = 0.1112).",
+        "lesson_ids": [
+          "immunology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2438,6 +2662,38 @@
       }
     },
     {
+      "id": "immunology-8:pitchfork-jacobian-eigenvalue",
+      "type": "numeric",
+      "prompt": "In synthetic symmetric T-bet/GATA3 toggle switch SynthPolar-8D with Hill cooperativity n = 2, decay rate γ = 0.80 h⁻¹, and dimensionless feedback strength ρ = 4.875 (yielding the exact symmetric fixed point x_s = 1.50 satisfying x_s·(1 + x_s²) = 4.875), compute the unstable anti-symmetric Jacobian eigenvalue λ_+ = γ·(n·x_s^n / (1 + x_s^n) - 1) in h⁻¹. Enter the bare number in h⁻¹.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.3076923076923077,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute x_s² = 2.25, evaluate n·x_s² / (1 + x_s²) = 4.50 / 3.25 = 1.3846, subtract 1, and multiply by γ = 0.80 h⁻¹.",
+        "solution": "With x_s = 1.50 and n = 2, 2·(1.50)² / (1 + 2.25) = 4.50 / 3.25 = 1.3846. Thus λ_+ = 0.80 × (1.3846 - 1.0) = 0.3077 h⁻¹ (> 0, confirming saddle instability).",
+        "lesson_ids": [
+          "immunology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "immunology-9:ctl-surviving-fraction",
       "type": "numeric",
       "prompt": "A synthetic CD8+ CTL population at density E = 2.5 × 10⁴ cells/mL kills target cells in the mass-action regime with rate constant k_eff = 2.0 × 10⁻⁵ mL/(cell·h). Compute the surviving target fraction T(t)/T0 after t = 3.0 h. Enter the dimensionless fraction only.",
@@ -2720,6 +2976,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-9:holling-integrated-clearance-time",
+      "type": "numeric",
+      "prompt": "In synthetic cytotoxicity assay SynthKill-9D, fixed CD8+ CTL density E = 1.5 × 10⁴ cells/mL kills targets under Holling Type II saturation dT/dt = -v_max·E·T / (K_M + T) with v_max = 2.40 targets/(cell·h) and K_M = 6.0 × 10⁴ targets/mL. Using the exact integrated clearance law t = [K_M·ln(T_0 / T) + (T_0 - T)] / (v_max·E), calculate the time t in hours required to reduce target density from T_0 = 1.8 × 10⁵ targets/mL down to T = 3.0 × 10⁴ targets/mL. Enter the bare number in hours (h).",
+      "points": 1,
+      "objective_ids": [
+        "immunology-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 7.152932448713425,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute v_max·E = 3.60 × 10⁴ targets/(mL·h), search term K_M·ln(6.0) = 1.075 × 10⁵, and handling term T_0 - T = 1.50 × 10⁵, then sum and divide by v_max·E.",
+        "solution": "v_max·E = 3.60 × 10⁴ targets/(mL·h). Search time is 6.0 × 10⁴ × ln(6) / (3.60 × 10⁴) = 2.986 h and handling time is 1.50 × 10⁵ / (3.60 × 10⁴) = 4.167 h, giving total t = 7.153 h.",
+        "lesson_ids": [
+          "immunology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3021,6 +3309,38 @@
       }
     },
     {
+      "id": "immunology-10:barrier-damkohler-attenuation",
+      "type": "numeric",
+      "prompt": "A synthetic mucosal barrier SynthMuc-10D of thickness L = 120 μm has antigen diffusivity D = 48.0 μm²/s, inward advective velocity v = 0.60 μm/s toward the epithelium, and sIgA/proteolytic clearance rate k_clear = 0.012 s⁻¹. From Pe = v·L / D, Da_II = k_clear·L² / D, and the steady reaction-advection-diffusion attenuation law c(L)/c(0) = exp(-(sqrt(Pe² + 4·Da_II) - Pe) / 2), compute the epithelial transmission fraction c(L)/c(0). Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.2752100715720879,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First calculate Pe = (0.60 × 120) / 48.0 = 1.50 and Da_II = (0.012 × 14400) / 48.0 = 3.60, then find r_att = (sqrt(2.25 + 14.40) - 1.50) / 2 and exp(-r_att).",
+        "solution": "Pe = 1.50 and Da_II = 3.60 give r_att = (sqrt(16.65) - 1.50) / 2 = (4.0804 - 1.50) / 2 = 1.2902, yielding c(L)/c(0) = exp(-1.2902) = 0.2752.",
+        "lesson_ids": [
+          "immunology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "immunology-11:tolerance-separatrix",
       "type": "numeric",
       "prompt": "In a synthetic bistable tolerance ODE (S_Ag = 0) with r_act = 12.0 units/day, K_A = 4.0 units, basal decay gamma_A = 0.30 day⁻¹, Treg suppression k_Treg = 0.090 (unit·day)⁻¹, and Treg count R = 10.0 units, compute the unstable autoimmune separatrix threshold A_crit (in units). Enter the bare number only.",
@@ -3307,6 +3627,38 @@
       }
     },
     {
+      "id": "immunology-11:tolerance-potential-barrier",
+      "type": "numeric",
+      "prompt": "In synthetic bistable self-tolerance model SynthTol-11D (S_Ag = 0) with r_act = 15.0 units/day, K_A = 6.0 units, γ_A = 0.25 day⁻¹, k_Treg = 0.050 (unit·day)⁻¹, and Treg density R = 15.0 units, compute the effective suppression rate γ_eff, the unstable separatrix A_crit, and the exact quasi-potential barrier height ΔU = 0.5·γ_eff·A_crit² - r_act·A_crit + r_act·K_A·arctan(A_crit / K_A) (with arctan in radians) protecting the tolerant state. Enter the bare number in units²/day.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.2282848100725516,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find γ_eff = 0.25 + 0.050 × 15.0 = 1.00 day⁻¹ and A_crit = (15.0 - sqrt(225.0 - 144.0)) / 2.0 = 3.00 units, then evaluate 0.5·(1.00)·9.0 - 45.0 + 90.0·arctan(0.500).",
+        "solution": "γ_eff = 1.00 day⁻¹ and A_crit = 3.00 units. Substituting into the integrated quasi-potential gives ΔU = 4.50 - 45.00 + 90.0 × 0.46365 = 1.228 units²/day.",
+        "lesson_ids": [
+          "immunology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "immunology-12:ecrit-threshold",
       "type": "numeric",
       "prompt": "In a synthetic target-cell host-pathogen ODE model, the composite infectivity-production ratio is (beta * T0 * p / c) = 3.20 day⁻¹, baseline infected-cell death rate is delta = 0.40 day⁻¹, and effector killing rate is k_E = 0.040 (cell·day)⁻¹. Compute the critical effector density E_crit (in cells) required for R_eff = 1. Enter the bare number only.",
@@ -3589,6 +3941,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic immunology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "immunology-12:exact-early-growth-eigenvalue",
+      "type": "numeric",
+      "prompt": "In synthetic within-host ODE model SynthHost-12D, composite infectivity-production product β·T_0·p = 12.0 day⁻², free-virion clearance c = 4.0 day⁻¹, basal infected-cell death δ = 0.50 day⁻¹, effector killing k_E = 0.025 (cell·day)⁻¹, and effector density E = 20.0 cells (giving δ_eff = δ + k_E·E = 1.00 day⁻¹). Using the exact 2×2 infected-virion Jacobian dominant eigenvalue λ_+ = [-(δ_eff + c) + sqrt((δ_eff - c)² + 4·β·T_0·p)] / 2 without quasi-steady approximation, compute λ_+ in day⁻¹. Enter the bare number in day⁻¹.",
+      "points": 1,
+      "objective_ids": [
+        "immunology-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.274917217635375,
+        "unit": "",
+        "tolerance": 0.015,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "With δ_eff = 1.00 day⁻¹ and c = 4.00 day⁻¹, evaluate [-(5.00) + sqrt((-3.00)² + 48.0)] / 2.",
+        "solution": "δ_eff + c = 5.00 day⁻¹ and (δ_eff - c)² + 4·β·T_0·p = 9.00 + 48.0 = 57.0. Thus λ_+ = (-5.00 + 7.5498) / 2 = 1.275 day⁻¹ (slower than the QSS estimate of 2.00 day⁻¹ due to finite virion lifespan 1/c).",
+        "lesson_ids": [
+          "immunology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic immunology derivation practice item developed with AI assistance for Wave 6E (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

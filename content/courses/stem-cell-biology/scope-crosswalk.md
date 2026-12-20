@@ -1,6 +1,6 @@
 # Stem Cell Biology Scope Crosswalk
 
-This crosswalk covers `stem-cell-biology` version `0.1.0` (14 proposed weeks, 16 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, NIH, and ISSCR link-only comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
+This crosswalk covers `stem-cell-biology` version `0.2.0` (14 proposed weeks, 16 modules/lessons, 108 public practice items with 16 authored variants, 76 retrieval cards, and 6 Case studio self-checks; core readings 01–11 and 12 deepened on 2026-12-19 with MIT 7.28/7.32/20.410-style first-principles KaTeX derivations, quantitative scaling tables, and experimental confounder analyses). It is an AI-assisted comparison against official public MIT OpenCourseWare, OpenStax, NIH, and ISSCR link-only comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or clinical validation.
 
 ## Comparator boundaries
 

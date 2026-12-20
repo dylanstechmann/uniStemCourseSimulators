@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "immunology:case",
-      "prompt": "Two synthetic antibodies share identical dense-plate apparent affinity Kd_eff = 0.1961 nM, and a longitudinal assay shows rising non-neutralizing titer alongside declining viral load. Explain why neither observation uniquely identifies intrinsic Fab affinity or causal clearance mechanism, and propose two orthogonal non-clinical perturbations that break these degeneracies.",
+      "prompt": "A synthetic screening dossier reports four coupled anomalies: (1) two bivalent IgG constructs share identical dense-array apparent affinity Kd_eff = 0.1961 nM (Kd_1 = 10.0 nM at C_eff = 500 nM vs. Kd_1 = 25.0 nM at C_eff = 3162.5 nM); (2) two TCR ligands share identical equilibrium Kd = 1.0 μM yet differ 10-fold in k_off (0.10 s⁻¹ vs. 1.0 s⁻¹ across N = 4 proofreading steps with k_p = 0.50 s⁻¹); (3) a serial 2-fold ELISA dilution series fails recovery linearity near the upper asymptote D while an uncompensated flow channel displays a 25% spillover phantom double-positive population; and (4) rising non-neutralizing antibody titer tracks declining pathogen load in a within-host ODE system. Quantitatively break every identifiability degeneracy using monovalent/sparse-array perturbations, SPR washout kinetics, 4-PL dilution-linearity and M⁻¹/FMO compensation checks, and causal R_eff perturbation tests while remaining strictly within non-clinical synthetic bounds.",
       "mode": "self-assessment",
       "objective_ids": [
         "immunology-15-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "immunology-case-criterion-1",
-          "criterion": "Explains that dense-array Kd_eff = Kd_1^2 / C_eff confounds monovalent affinity with epitope spacing and proposes monovalent Fab or sparse-array titration.",
+          "criterion": "Shows quantitatively that dense-array Kd_eff = Kd_1 / (1 + C_eff / Kd_1) ≈ Kd_1² / C_eff confounds intrinsic Fab affinity with epitope spacing, and proves how monovalent Fab or sparse-array titration (e.g., C_eff = 25.0 nM separating 2.857 nM vs. 12.50 nM) breaks the degeneracy.",
           "points": 0,
           "levels": []
         },
         {
           "id": "immunology-case-criterion-2",
-          "criterion": "Distinguishes passive temporal correlation from causal clearance in R_eff = M_inf / (delta + k_E * E) and proposes selective compartment perturbation or SPR kinetic washout.",
+          "criterion": "Explains kinetic-proofreading vs. equilibrium-Kd identifiability—evaluating Φ_disc = ((k_p + k_off,2)/(k_p + k_off,1))^N = (1.50 / 0.60)^4 = 39.1-fold discrimination at identical Kd—and specifies direct SPR dissociation washout or dwell-time measurement to separate k_off from k_on.",
           "points": 0,
           "levels": []
         },
         {
           "id": "immunology-case-criterion-3",
-          "criterion": "Keeps all interpretations bounded to synthetic mathematical identifiability without clinical trial, human dosing, diagnostic, or wet-lab protocol claims.",
+          "criterion": "Audits ELISA 4-PL dilution-recovery linearity (flagging slope compression and inverse-variance blow-up near asymptotes A and D) alongside 2×2 flow compensation M⁻¹·y and FMO spillover-spreading bounds (σ_1² + s_21²·σ_2²)/Δ² to eliminate phantom double-positive artifacts.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "immunology-case-criterion-4",
+          "criterion": "Distinguishes passive temporal biomarker correlates from causal clearance in R_eff = (β·T_0·p) / [c·(δ + k_E·E)] and exact Jacobian eigenvalue λ_+ by proposing orthogonal compartment perturbations (neutralization vs. effector depletion) that shift R_eff across unity.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "immunology-case-criterion-5",
+          "criterion": "Keeps all interpretations strictly bounded to synthetic mathematical identifiability without clinical trial, human dosing, patient diagnostic cutoffs, FDA/EMA regulatory, or wet-lab protocol claims.",
           "points": 0,
           "levels": []
         }

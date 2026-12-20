@@ -50,7 +50,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Genetics & Genomics](../content/courses/genetics/syllabus.md) | 0.10.1 | 14 | 6 | [Project guide](../content/courses/genetics/assignments/three-point-mapping-project-guide.md) |
 | [Geroscience & Regenerative Biology](../content/courses/geroscience/syllabus.md) | 0.12.0 | 14 | 14 | [Project guide](../content/courses/geroscience/assignments/surrogate-evidence-project-guide.md) |
 | [Heat and Mass Transfer](../content/courses/heat-mass-transfer/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/heat-mass-transfer/assignments/thermal-mass-audit-project-guide.md) |
-| [Immunology](../content/courses/immunology/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/immunology/assignments/immune-assay-design-project-guide.md) |
+| [Immunology](../content/courses/immunology/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/immunology/assignments/immune-assay-design-project-guide.md) |
 | [Instrumentation and Sensors](../content/courses/instrumentation-and-sensors/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/instrumentation-and-sensors/assignments/sensor-daq-audit-project-guide.md) |
 | [Laboratory Safety and Biosafety](../content/courses/lab-biosafety/syllabus.md) | 0.1.0 | 6 | 6 | [Project guide](../content/courses/lab-biosafety/assignments/ipsc-project-biosafety-plan-guide.md) |
 | [Laboratory Measurement and Solution Preparation](../content/courses/lab-measurement/syllabus.md) | 0.1.0 | 6 | 6 | [Project guide](../content/courses/lab-measurement/assignments/reagent-and-assay-qualification-project-guide.md) |
@@ -59,7 +59,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Materials Science](../content/courses/materials-science/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/materials-science/assignments/material-selection-project-guide.md) |
 | [Mechanical Design](../content/courses/mechanical-design/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/mechanical-design/assignments/drivetrain-audit-project-guide.md) |
 | [Mechanics of Materials](../content/courses/mechanics-of-materials/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/mechanics-of-materials/assignments/shaft-beam-pressure-project-guide.md) |
-| [Medicinal Chemistry](../content/courses/medicinal-chemistry/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/medicinal-chemistry/assignments/ligand-mpo-audit-project-guide.md) |
+| [Medicinal Chemistry](../content/courses/medicinal-chemistry/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/medicinal-chemistry/assignments/ligand-mpo-audit-project-guide.md) |
 | [Microbiology](../content/courses/microbiology/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/microbiology/assignments/bioprocess-containment-audit-project-guide.md) |
 | [Molecular Biology](../content/courses/molecular-biology/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/molecular-biology/assignments/gene-circuit-audit-project-guide.md) |
 | [Nanomedicine & Targeted Drug Delivery](../content/courses/nanomedicine/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/nanomedicine/assignments/nanocarrier-design-project-guide.md) |
@@ -68,7 +68,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Numerical Methods for Scientific Computing](../content/courses/numerical-methods/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/numerical-methods/assignments/pde-solver-audit-project-guide.md) |
 | [Organic Chemistry I for Life Sciences](../content/courses/organic-chemistry/syllabus.md) | 0.7.0 | 12 | 11 | [Project guide](../content/courses/organic-chemistry/assignments/aldol-identity-project-guide.md) |
 | [Organic Chemistry II: Synthesis, Catalysis & Spectroscopic Analysis](../content/courses/organic-chemistry-2/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/organic-chemistry-2/assignments/retrosynthesis-audit-project-guide.md) |
-| [Pharmacology](../content/courses/pharmacology/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/pharmacology/assignments/pkpd-identifiability-project-guide.md) |
+| [Pharmacology](../content/courses/pharmacology/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/pharmacology/assignments/pkpd-identifiability-project-guide.md) |
 | [Physical Chemistry](../content/courses/physical-chemistry/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/physical-chemistry/assignments/pchem-reaction-channel-project-guide.md) |
 | [Physics: Electricity & Magnetism](../content/courses/physics-em/syllabus.md) | 0.8.0 | 14 | 13 | [Project guide](../content/courses/physics-em/assignments/series-resonance-project-guide.md) |
 | [Physics: Mechanics for Biomedical Engineers](../content/courses/physics-mechanics/syllabus.md) | 0.7.0 | 14 | 11 | [Project guide](../content/courses/physics-mechanics/assignments/rotor-tradeoff-project-guide.md) |
@@ -85,7 +85,7 @@ This is a personal hobby and learning project developed with substantial AI assi
 | [Statics & Mechanics of Materials](../content/courses/statics-materials/syllabus.md) | 0.9.0 | 14 | 8 | [Project guide](../content/courses/statics-materials/assignments/beam-strength-and-stiffness-project-guide.md) |
 | [Statistical Mechanics & Quantum Physics](../content/courses/statistical-quantum-physics/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/statistical-quantum-physics/assignments/cryo-bandgap-project-guide.md) |
 | [Probability, Biostatistics & Experimental Design](../content/courses/statistics/syllabus.md) | 0.9.1 | 14 | 14 | [Project guide](../content/courses/statistics/assignments/confirmatory-protocol-project-guide.md) |
-| [Stem Cell Biology](../content/courses/stem-cell-biology/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/stem-cell-biology/assignments/lineage-potency-audit-project-guide.md) |
+| [Stem Cell Biology](../content/courses/stem-cell-biology/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/stem-cell-biology/assignments/lineage-potency-audit-project-guide.md) |
 | [Structural Design & Site Civil Systems](../content/courses/structural-design-site-systems/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/structural-design-site-systems/assignments/facility-structural-site-project-guide.md) |
 | [Engineering Thermodynamics](../content/courses/thermodynamics/syllabus.md) | 0.2.0 | 14 | 13 | [Project guide](../content/courses/thermodynamics/assignments/thermodynamic-cycle-project-guide.md) |
 | [Tissue-Engineered Systems for Drug Discovery](../content/courses/tissue-engineered-drug-discovery/syllabus.md) | 0.1.0 | 14 | 13 | [Project guide](../content/courses/tissue-engineered-drug-discovery/assignments/mps-qualification-project-guide.md) |

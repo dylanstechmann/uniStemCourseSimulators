@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "pharmacology:case",
-      "prompt": "A synthetic Bateman curve yields t_max = 1.540 h and matches both (k_a=1.20, k_e=0.30 h^-1) and (0.30, 1.20 h^-1), while a steady-state agonist curve yields EC50 = 10.0 nM and E_asym = 75.0 for both (Emax=100, tau=3.0, K_A=40 nM) and (Emax=125, tau=1.5, K_A=25 nM). Explain why neither single curve identifies parameters uniquely and propose orthogonal perturbations that resolve both degeneracies without clinical claims.",
+      "prompt": "A synthetic Bateman trace yields t_max = 1.540 h and matches both (k_a = 1.20, k_e = 0.30 h^-1) and (0.30, 1.20 h^-1), while a central bi-exponential impulse trace C_1(t) = A exp(-alpha t) + B exp(-beta t) obeys V_c < V_ss < V_beta yet fails to isolate peripheral elimination k_20 when k_20 > 0 is allowed. Separately, a steady-state agonist curve yields EC50 = 10.0 nM and E_asym = 75.0 for both (E_m = 100, tau = 3.0, K_A = 40 nM) and (E_m = 125, tau = 1.5, K_A = 25 nM), and a transient concentration pulse opens a counter-clockwise hysteresis loop in effect magnitude E(t) vs. C(t). Explain quantitatively why each single-channel observation is non-identifiable, distinguish turnover IDR Models I-IV (fixed k_out vs. modulated k_out × H_2(C)) from both effect-compartment k_e0 delay and clockwise two-state desensitization, and propose orthogonal perturbations that resolve every degeneracy without clinical or regulatory claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "pharmacology-16-objective-1",
@@ -14,18 +14,24 @@
       "rubric": [
         {
           "id": "pharmacology-case-criterion-1",
-          "criterion": "Explains Bateman flip-flop symmetry in t_max and normalized shape, showing apparent V/F scales by k_a/k_e and requires direct central impulse injection to isolate k_e.",
+          "criterion": "Explains Bateman flip-flop symmetry in t_max and normalized shape (scaling apparent V/F by k_a / k_e = 4.0) and shows how a central impulse breaks flip-flop while bi-exponential inversion k_21 = (A × beta + B × alpha) / (A + B) and V_beta - V_ss = V_c × k_12 × beta / (k_21 × (k_21 - beta)) uniquely identify a mammillary two-compartment model only under k_20 = 0.",
           "points": 0,
           "levels": []
         },
         {
           "id": "pharmacology-case-criterion-2",
-          "criterion": "Shows that (Emax, tau, K_A) maps onto only two observables (E_asym, EC50) and requires Furchgott irreversible receptor inactivation or orthogonal binding displacement to identify K_A.",
+          "criterion": "Shows that operational (E_m, tau, K_A) maps onto only two single-curve observables (E_asym = E_m × tau / (1 + tau), EC50 = K_A / (1 + tau)) and requires Furchgott irreversible receptor inactivation (1 / [A] = (1 - q) / (q × K_A) + 1 / (q × [A'])) or orthogonal binding displacement to separate tau from K_A.",
           "points": 0,
           "levels": []
         },
         {
           "id": "pharmacology-case-criterion-3",
+          "criterion": "Diagnoses hysteresis loop directionality via the signed loop integral, separating counter-clockwise turnover delay (Models I/III fixed k_out, Model II slowed k_out × H_2 < k_out, Model IV accelerated k_out × H_2 > k_out) from linear k_e0 biophase delay via multi-level input scaling of t_E,max and contrasting against clockwise two-state receptor desensitization (k_eff = k_res + k_des × theta).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "pharmacology-case-criterion-4",
           "criterion": "Keeps conclusions strictly bounded to synthetic mathematical identifiability without clinical, therapeutic, or regulatory claims.",
           "points": 0,
           "levels": []

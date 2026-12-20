@@ -6,7 +6,7 @@
   "domain": "Life sciences",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Stem Cell Biology course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, 1 synthetic clonal-kinetics CSV virtual lab, 1 optional lineage-potency audit project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Stem Cell Biology course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, 1 synthetic clonal-kinetics CSV virtual lab, 1 optional lineage-potency audit project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-11 and 12-genomic-stability-mutation-sweeps) to MIT 7.28/7.32/20.410 quantitative developmental-biology derivation rigor with step-by-step First-Principles Derivation sections, Quantitative Scaling & Regime Comparison tables, and Model Breakdown & Experimental Confounders subsections; added 12 derivation-level numeric practice items (96 -> 108 total, retaining 16 authored-variants-v1 variants), 12 retrieval cards (64 -> 76 total), and a deepened stem-cell-biology:case rubric covering lineage-kinetics identifiability, neutral-drift vs. selective-sweep separation, and RNA-velocity confounders. All third-party comparators and references remain strictly link-only."
     ]
   },
   "prerequisites": {
@@ -317,7 +318,7 @@
     },
     {
       "id": "stem-cell-biology-11-objective-2",
-      "description": "Calculate instantaneous RNA velocity v = beta*u - gamma*s and distinguish transcriptional induction from repression.",
+      "description": "Calculate instantaneous RNA velocity v = beta × u - gamma × s and distinguish transcriptional induction from repression.",
       "bloom": "apply",
       "course_outcome_ids": [
         "stem-cell-biology-outcome-5"
@@ -635,13 +636,15 @@
             "stem-cell-biology-1:mixture-concavity-table",
             "stem-cell-biology-1:potency-hierarchy-select",
             "stem-cell-biology-1:evenness-index",
-            "stem-cell-biology-1:finite-clone-bias"
+            "stem-cell-biology-1:finite-clone-bias",
+            "stem-cell-biology-1:kl-commitment-divergence"
           ],
           "card_ids": [
             "stem-cell-biology-1-card-1",
             "stem-cell-biology-1-card-2",
             "stem-cell-biology-1-card-3",
-            "stem-cell-biology-1-card-4"
+            "stem-cell-biology-1-card-4",
+            "stem-cell-biology-1-card-5"
           ]
         }
       ]
@@ -670,13 +673,15 @@
             "stem-cell-biology-2:branching-table",
             "stem-cell-biology-2:branching-properties",
             "stem-cell-biology-2:critical-survival-decay",
-            "stem-cell-biology-2:doubling-time"
+            "stem-cell-biology-2:doubling-time",
+            "stem-cell-biology-2:finite-time-extinction"
           ],
           "card_ids": [
             "stem-cell-biology-2-card-1",
             "stem-cell-biology-2-card-2",
             "stem-cell-biology-2-card-3",
-            "stem-cell-biology-2-card-4"
+            "stem-cell-biology-2-card-4",
+            "stem-cell-biology-2-card-5"
           ]
         }
       ]
@@ -705,13 +710,15 @@
             "stem-cell-biology-3:toggle-bifurcation-table",
             "stem-cell-biology-3:grn-bistability-select",
             "stem-cell-biology-3:collapse-below-ac",
-            "stem-cell-biology-3:kramers-escape-scaling"
+            "stem-cell-biology-3:kramers-escape-scaling",
+            "stem-cell-biology-3:hill-saddle-node-threshold"
           ],
           "card_ids": [
             "stem-cell-biology-3-card-1",
             "stem-cell-biology-3-card-2",
             "stem-cell-biology-3-card-3",
-            "stem-cell-biology-3-card-4"
+            "stem-cell-biology-3-card-4",
+            "stem-cell-biology-3-card-5"
           ]
         }
       ]
@@ -740,13 +747,15 @@
             "stem-cell-biology-4:bivalent-methylation-table",
             "stem-cell-biology-4:epigenetic-plasticity-select",
             "stem-cell-biology-4:passive-vs-active-erasure",
-            "stem-cell-biology-4:epigenetic-memory-cause"
+            "stem-cell-biology-4:epigenetic-memory-cause",
+            "stem-cell-biology-4:epigenetic-memory-divisions"
           ],
           "card_ids": [
             "stem-cell-biology-4-card-1",
             "stem-cell-biology-4-card-2",
             "stem-cell-biology-4-card-3",
-            "stem-cell-biology-4-card-4"
+            "stem-cell-biology-4-card-4",
+            "stem-cell-biology-4-card-5"
           ]
         }
       ]
@@ -776,13 +785,15 @@
             "stem-cell-biology-5:lif-2i-comparison-table",
             "stem-cell-biology-5:naive-vs-primed-select",
             "stem-cell-biology-5:tcf3-role",
-            "stem-cell-biology-5:primed-state-signature"
+            "stem-cell-biology-5:primed-state-signature",
+            "stem-cell-biology-5:naive-oxphos-atp-fraction"
           ],
           "card_ids": [
             "stem-cell-biology-5-card-1",
             "stem-cell-biology-5-card-2",
             "stem-cell-biology-5-card-3",
-            "stem-cell-biology-5-card-4"
+            "stem-cell-biology-5-card-4",
+            "stem-cell-biology-5-card-5"
           ]
         }
       ]
@@ -812,13 +823,15 @@
             "stem-cell-biology-6:roadblock-attenuation-table",
             "stem-cell-biology-6:stochastic-vs-elite-select",
             "stem-cell-biology-6:erlang-cv",
-            "stem-cell-biology-6:division-rate-lever"
+            "stem-cell-biology-6:division-rate-lever",
+            "stem-cell-biology-6:erlang-3step-cdf"
           ],
           "card_ids": [
             "stem-cell-biology-6-card-1",
             "stem-cell-biology-6-card-2",
             "stem-cell-biology-6-card-3",
-            "stem-cell-biology-6-card-4"
+            "stem-cell-biology-6-card-4",
+            "stem-cell-biology-6-card-5"
           ]
         }
       ]
@@ -848,13 +861,15 @@
             "stem-cell-biology-7:hsc-quiescence-table",
             "stem-cell-biology-7:hsc-hierarchy-select",
             "stem-cell-biology-7:ta-leverage",
-            "stem-cell-biology-7:quiescence-dwell"
+            "stem-cell-biology-7:quiescence-dwell",
+            "stem-cell-biology-7:simpson-effective-clones"
           ],
           "card_ids": [
             "stem-cell-biology-7-card-1",
             "stem-cell-biology-7-card-2",
             "stem-cell-biology-7-card-3",
-            "stem-cell-biology-7-card-4"
+            "stem-cell-biology-7-card-4",
+            "stem-cell-biology-7-card-5"
           ]
         }
       ]
@@ -883,13 +898,15 @@
             "stem-cell-biology-8:crypt-drift-table",
             "stem-cell-biology-8:crypt-niche-select",
             "stem-cell-biology-8:notch-delta-output",
-            "stem-cell-biology-8:multi-founder-fixation"
+            "stem-cell-biology-8:multi-founder-fixation",
+            "stem-cell-biology-8:unconditional-absorption-time"
           ],
           "card_ids": [
             "stem-cell-biology-8-card-1",
             "stem-cell-biology-8-card-2",
             "stem-cell-biology-8-card-3",
-            "stem-cell-biology-8-card-4"
+            "stem-cell-biology-8-card-4",
+            "stem-cell-biology-8-card-5"
           ]
         }
       ]
@@ -918,13 +935,15 @@
             "stem-cell-biology-9:mechano-table",
             "stem-cell-biology-9:mechanosensing-select",
             "stem-cell-biology-9:lineage-stiffness-match",
-            "stem-cell-biology-9:series-spring-limit"
+            "stem-cell-biology-9:series-spring-limit",
+            "stem-cell-biology-9:lineage-stiffness-threshold"
           ],
           "card_ids": [
             "stem-cell-biology-9-card-1",
             "stem-cell-biology-9-card-2",
             "stem-cell-biology-9-card-3",
-            "stem-cell-biology-9-card-4"
+            "stem-cell-biology-9-card-4",
+            "stem-cell-biology-9-card-5"
           ]
         }
       ]
@@ -954,13 +973,15 @@
             "stem-cell-biology-10:organoid-morphogen-table",
             "stem-cell-biology-10:organoid-patterning-select",
             "stem-cell-biology-10:french-flag-tradeoff",
-            "stem-cell-biology-10:turing-diffusivity-exponent"
+            "stem-cell-biology-10:turing-diffusivity-exponent",
+            "stem-cell-biology-10:turing-critical-diffusivity-ratio"
           ],
           "card_ids": [
             "stem-cell-biology-10-card-1",
             "stem-cell-biology-10-card-2",
             "stem-cell-biology-10-card-3",
-            "stem-cell-biology-10-card-4"
+            "stem-cell-biology-10-card-4",
+            "stem-cell-biology-10-card-5"
           ]
         }
       ]
@@ -988,13 +1009,15 @@
             "stem-cell-biology-11:scrna-velocity-barcoding-table",
             "stem-cell-biology-11:manifold-velocity-select",
             "stem-cell-biology-11:steady-state-diagonal",
-            "stem-cell-biology-11:multi-site-excision"
+            "stem-cell-biology-11:multi-site-excision",
+            "stem-cell-biology-11:induction-spliced-transient"
           ],
           "card_ids": [
             "stem-cell-biology-11-card-1",
             "stem-cell-biology-11-card-2",
             "stem-cell-biology-11-card-3",
-            "stem-cell-biology-11-card-4"
+            "stem-cell-biology-11-card-4",
+            "stem-cell-biology-11-card-5"
           ]
         }
       ]
@@ -1058,13 +1081,15 @@
             "stem-cell-biology-13:sweep-takeover-table",
             "stem-cell-biology-13:genomic-sweep-select",
             "stem-cell-biology-13:doublings-per-passage",
-            "stem-cell-biology-13:logit-linearity"
+            "stem-cell-biology-13:logit-linearity",
+            "stem-cell-biology-13:moran-fixation-probability"
           ],
           "card_ids": [
             "stem-cell-biology-13-card-1",
             "stem-cell-biology-13-card-2",
             "stem-cell-biology-13-card-3",
-            "stem-cell-biology-13-card-4"
+            "stem-cell-biology-13-card-4",
+            "stem-cell-biology-13-card-5"
           ]
         }
       ]
@@ -1199,9 +1224,10 @@
         "stem-cell-biology-1:mixture-concavity-table",
         "stem-cell-biology-1:potency-hierarchy-select",
         "stem-cell-biology-1:evenness-index",
-        "stem-cell-biology-1:finite-clone-bias"
+        "stem-cell-biology-1:finite-clone-bias",
+        "stem-cell-biology-1:kl-commitment-divergence"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "stem-cell-biology-2-practice",
@@ -1222,9 +1248,10 @@
         "stem-cell-biology-2:branching-table",
         "stem-cell-biology-2:branching-properties",
         "stem-cell-biology-2:critical-survival-decay",
-        "stem-cell-biology-2:doubling-time"
+        "stem-cell-biology-2:doubling-time",
+        "stem-cell-biology-2:finite-time-extinction"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-3-practice",
@@ -1245,9 +1272,10 @@
         "stem-cell-biology-3:toggle-bifurcation-table",
         "stem-cell-biology-3:grn-bistability-select",
         "stem-cell-biology-3:collapse-below-ac",
-        "stem-cell-biology-3:kramers-escape-scaling"
+        "stem-cell-biology-3:kramers-escape-scaling",
+        "stem-cell-biology-3:hill-saddle-node-threshold"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "stem-cell-biology-4-practice",
@@ -1268,9 +1296,10 @@
         "stem-cell-biology-4:bivalent-methylation-table",
         "stem-cell-biology-4:epigenetic-plasticity-select",
         "stem-cell-biology-4:passive-vs-active-erasure",
-        "stem-cell-biology-4:epigenetic-memory-cause"
+        "stem-cell-biology-4:epigenetic-memory-cause",
+        "stem-cell-biology-4:epigenetic-memory-divisions"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-5-practice",
@@ -1291,9 +1320,10 @@
         "stem-cell-biology-5:lif-2i-comparison-table",
         "stem-cell-biology-5:naive-vs-primed-select",
         "stem-cell-biology-5:tcf3-role",
-        "stem-cell-biology-5:primed-state-signature"
+        "stem-cell-biology-5:primed-state-signature",
+        "stem-cell-biology-5:naive-oxphos-atp-fraction"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-6-practice",
@@ -1314,9 +1344,10 @@
         "stem-cell-biology-6:roadblock-attenuation-table",
         "stem-cell-biology-6:stochastic-vs-elite-select",
         "stem-cell-biology-6:erlang-cv",
-        "stem-cell-biology-6:division-rate-lever"
+        "stem-cell-biology-6:division-rate-lever",
+        "stem-cell-biology-6:erlang-3step-cdf"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-7-practice",
@@ -1337,9 +1368,10 @@
         "stem-cell-biology-7:hsc-quiescence-table",
         "stem-cell-biology-7:hsc-hierarchy-select",
         "stem-cell-biology-7:ta-leverage",
-        "stem-cell-biology-7:quiescence-dwell"
+        "stem-cell-biology-7:quiescence-dwell",
+        "stem-cell-biology-7:simpson-effective-clones"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-8-practice",
@@ -1360,9 +1392,10 @@
         "stem-cell-biology-8:crypt-drift-table",
         "stem-cell-biology-8:crypt-niche-select",
         "stem-cell-biology-8:notch-delta-output",
-        "stem-cell-biology-8:multi-founder-fixation"
+        "stem-cell-biology-8:multi-founder-fixation",
+        "stem-cell-biology-8:unconditional-absorption-time"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-9-practice",
@@ -1383,9 +1416,10 @@
         "stem-cell-biology-9:mechano-table",
         "stem-cell-biology-9:mechanosensing-select",
         "stem-cell-biology-9:lineage-stiffness-match",
-        "stem-cell-biology-9:series-spring-limit"
+        "stem-cell-biology-9:series-spring-limit",
+        "stem-cell-biology-9:lineage-stiffness-threshold"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-10-practice",
@@ -1406,9 +1440,10 @@
         "stem-cell-biology-10:organoid-morphogen-table",
         "stem-cell-biology-10:organoid-patterning-select",
         "stem-cell-biology-10:french-flag-tradeoff",
-        "stem-cell-biology-10:turing-diffusivity-exponent"
+        "stem-cell-biology-10:turing-diffusivity-exponent",
+        "stem-cell-biology-10:turing-critical-diffusivity-ratio"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-11-practice",
@@ -1429,9 +1464,10 @@
         "stem-cell-biology-11:scrna-velocity-barcoding-table",
         "stem-cell-biology-11:manifold-velocity-select",
         "stem-cell-biology-11:steady-state-diagonal",
-        "stem-cell-biology-11:multi-site-excision"
+        "stem-cell-biology-11:multi-site-excision",
+        "stem-cell-biology-11:induction-spliced-transient"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-12-lab",
@@ -1475,9 +1511,10 @@
         "stem-cell-biology-13:sweep-takeover-table",
         "stem-cell-biology-13:genomic-sweep-select",
         "stem-cell-biology-13:doublings-per-passage",
-        "stem-cell-biology-13:logit-linearity"
+        "stem-cell-biology-13:logit-linearity",
+        "stem-cell-biology-13:moran-fixation-probability"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "stem-cell-biology-project-rehearsal-practice",
@@ -1609,10 +1646,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Stem Cell Biology course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, synthetic clonal-kinetics virtual lab, optional lineage-potency audit project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-19",
+      "summary": "Deepened 12 core readings (modules 01-11 and 12) with first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental confounder analyses; added 12 numeric derivation items (108 total, 16 variants preserved), 12 retrieval cards (76 total), and deepened stem-cell-biology:case. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All clones, division probabilities, niche sizes, RNA counts, methylation rates, and candidate parameters are synthetic teaching models rather than physical laboratory measurements.",
     "Theoretical human dosing, clinical cell-therapy trials, patient transplantation decisions, FDA/EMA regulatory approval pathways, GMP cell-bank release, commercialization, and wet-lab culture recipes are explicitly out of scope.",

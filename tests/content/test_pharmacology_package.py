@@ -1,4 +1,4 @@
-"""Pharmacology 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Pharmacology 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -77,53 +77,70 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     b1 = 120.0 * 18.0 / (6.0 + 18.0)
     s1 = 10.0 + 8.0 + 2.0
     rl1 = (s1 - math.sqrt(s1**2 - 4.0 * 10.0 * 8.0)) / 2.0
+    kobs1 = 0.025 * 18.0 + 0.15
 
     # L2
     kb2 = 45.0 / (120.0 / 12.0 - 1.0)
     ki2 = 32.0 / (1.0 + 9.0 / 3.0)
+    dr2 = 1.0 + 10.0 ** (-7.0 + 7.50)
 
     # L3
     ec50_3 = 180.0 / (1.0 + 8.0)
     easym_3 = 100.0 * 1.50 / (1.0 + 1.50)
+    ec50_hill3 = 100.0 / (math.sqrt(2.0 + 3.0**2) - 1.0)
 
     # L4
     kapp4 = 60.0 * (1.0 + 100.0 / 100.0) / (1.0 + 6.0 * 100.0 / 100.0)
     kceil4 = 25.0 / 0.20
+    ec50_ceil4 = (150.0 / 2.5) / (1.0 + 2.0 * 1.5)
 
     # L5
     e5 = 10.0 + 90.0 * (40.0**2) / (20.0**2 + 40.0**2)
     span5 = 81.0 ** (1.0 / 4.0)
+    slope5 = 2.5 * 80.0 / 4.0
 
     # L6
     ratio6 = (1.0 + 10.0 ** (7.4 - 4.4)) / (1.0 + 10.0 ** (5.4 - 4.4))
     fun6 = 1.0 / (1.0 + 10.0 ** (8.4 - 7.4))
+    fun6_c1 = 1.0 / (1.0 + 10.0 ** (5.4 - 5.4))
+    fun6_c2 = 1.0 / (1.0 + 10.0 ** (7.4 - 5.4))
+    peff_ratio6 = (fun6_c1 + 0.010 * (1.0 - fun6_c1)) / (fun6_c2 + 0.010 * (1.0 - fun6_c2))
 
     # L7
     th7 = math.log(2.0) * 40.0 / 5.0
     css7 = 24.0 / 4.0
+    ke7 = 4.0 / 20.0
+    c_wash7 = (24.0 / 4.0) * (1.0 - math.exp(-ke7 * 5.0)) * math.exp(-ke7 * (8.0 - 5.0))
 
     # L8
     racc8 = 1.0 / (1.0 - math.exp(-(math.log(2.0) / 6.0) * 12.0))
     tmax8 = math.log(1.20 / 0.20) / (1.20 - 0.20)
+    pt_ratio8 = math.exp((math.log(2.0) / 4.0) * 6.0)
 
     # L9
     s9 = 0.25 + 0.45 + 0.30
     p9 = 0.25 * 0.30
     alpha9 = 0.5 * (s9 + math.sqrt(s9**2 - 4.0 * p9))
     vss9 = 12.0 * (1.0 + 0.45 / 0.30)
+    k21_9 = (12.0 * 0.20 + 4.0 * 1.00) / (12.0 + 4.0)
 
     # L10
     css10 = 10.0 * 45.0 / (60.0 - 45.0)
     tmm10 = (8.0 * math.log(16.0 / 4.0) + (16.0 - 4.0)) / 4.0
+    elast10 = 80.0 / (80.0 - 64.0)
 
     # L11
     aucr11 = 1.0 / (0.80 / (1.0 + 6.0 / 2.0) + 0.20)
     kobs11 = 0.060 * 2.0 / (4.0 + 2.0)
     ess11 = 0.0050 / (0.0050 + kobs11)
+    kobs11_d = 0.040 * 4.0 / (4.0 + 4.0)
+    aucr11_tdi = 1.0 / (0.80 / (1.0 + kobs11_d / 0.0040) + 0.20)
 
     # L12
     rss12 = 40.0 * (1.0 - 0.80 * 30.0 / (10.0 + 30.0))
     fa12 = 0.030 / (0.030 + 0.12 * 1.0)
+    h2_12 = 1.0 + 3.0 * 20.0 / (20.0 + 20.0)
+    t12_eff12 = math.log(2.0) / (0.25 * h2_12)
 
     # L13
     ph02, ph04 = traces["PH02"], traces["PH04"]
@@ -154,28 +171,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:occupancy-kd": (b1, "nM"),
         f"{CID}-1:ligand-depletion-rl": (rl1, "nM"),
+        f"{CID}-1:kinetic-relaxation-kobs": (kobs1, "h^-1"),
         f"{CID}-2:schild-kb": (kb2, "nM"),
         f"{CID}-2:cheng-prusoff-ki": (ki2, "nM"),
+        f"{CID}-2:schild-log-dr-shift": (dr2, ""),
         f"{CID}-3:operational-ec50": (ec50_3, "nM"),
         f"{CID}-3:partial-agonist-max": (easym_3, ""),
+        f"{CID}-3:operational-hill-ec50": (ec50_hill3, "nM"),
         f"{CID}-4:allosteric-kapp": (kapp4, "nM"),
         f"{CID}-4:allosteric-ceiling-ratio": (kceil4, "nM"),
+        f"{CID}-4:allosteric-functional-ec50-ceiling": (ec50_ceil4, "nM"),
         f"{CID}-5:hill-effect": (e5, ""),
         f"{CID}-5:hill-span-ratio": (span5, ""),
+        f"{CID}-5:hill-inflection-slope": (slope5, ""),
         f"{CID}-6:acid-partition-ratio": (ratio6, ""),
         f"{CID}-6:base-unionized-fraction": (fun6, ""),
+        f"{CID}-6:effective-permeability-ratio": (peff_ratio6, ""),
         f"{CID}-7:one-comp-halflife": (th7, "h"),
         f"{CID}-7:zero-order-css": (css7, "mg/L"),
+        f"{CID}-7:finite-infusion-washout": (c_wash7, "mg/L"),
         f"{CID}-8:accumulation-ratio": (racc8, ""),
         f"{CID}-8:bateman-tmax": (tmax8, "h"),
+        f"{CID}-8:peak-trough-fluctuation-ratio": (pt_ratio8, ""),
         f"{CID}-9:two-comp-eigenvalues": (alpha9, "h^-1"),
         f"{CID}-9:two-comp-vss": (vss9, "L"),
+        f"{CID}-9:biexp-microconstant-k21": (k21_9, "h^-1"),
         f"{CID}-10:mm-steady-state": (css10, "mg/L"),
         f"{CID}-10:mm-decay-time": (tmm10, "h"),
+        f"{CID}-10:mm-steady-state-elasticity": (elast10, ""),
         f"{CID}-11:reversible-aucr": (aucr11, ""),
         f"{CID}-11:tdi-enzyme-fraction": (ess11, ""),
+        f"{CID}-11:tdi-combined-aucr": (aucr11_tdi, ""),
         f"{CID}-12:idr-steady-state": (rss12, ""),
         f"{CID}-12:desensitization-fraction": (fa12, ""),
+        f"{CID}-12:idr-model4-relaxation-halflife": (t12_eff12, "h"),
         f"{CID}-13:ph02-occupancy": (ph02_occ, ""),
         f"{CID}-13:ph04-auc": (ph04_auc, ""),
         f"{CID}-14:effect-peak-time": (tpeak14, "h"),
@@ -353,7 +382,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_pharmacology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -362,7 +391,7 @@ def test_pharmacology_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

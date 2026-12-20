@@ -48,7 +48,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | genetics | 0.10.1 | partial | unreviewed | formative-only | 0 |
 | geroscience | 0.12.0 | partial | unreviewed | formative-only | 0 |
 | heat-mass-transfer | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| immunology | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| immunology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | instrumentation-and-sensors | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | lab-biosafety | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | lab-measurement | 0.1.0 | partial | unreviewed | formative-only | 0 |
@@ -57,7 +57,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | materials-science | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | mechanical-design | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | mechanics-of-materials | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| medicinal-chemistry | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| medicinal-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | microbiology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | molecular-biology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | nanomedicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -66,7 +66,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | numerical-methods | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry-2 | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| pharmacology | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| pharmacology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | physical-chemistry | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | physics-em | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | physics-mechanics | 0.7.0 | partial | unreviewed | formative-only | 0 |
@@ -83,7 +83,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | statics-materials | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | statistical-quantum-physics | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.9.1 | partial | unreviewed | formative-only | 0 |
-| stem-cell-biology | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| stem-cell-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | structural-design-site-systems | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | thermodynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | tissue-engineered-drug-discovery | 0.1.0 | partial | unreviewed | formative-only | 0 |
