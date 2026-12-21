@@ -13,6 +13,7 @@ import {
   type BenchCategory,
 } from "../benchCatalog";
 import HemocytometerField from "./HemocytometerField";
+import { SCHEMATIC_PROTOCOLS } from "./benchSchematics/registry";
 import type {
   BenchAction,
   BenchActionSpec,
@@ -26,14 +27,6 @@ import type {
 const PipetteBench3D = lazy(() => import("./PipetteBench3D"));
 const AsepticBench3D = lazy(() => import("./AsepticBench3D"));
 const BenchSchematic = lazy(() => import("./BenchSchematic"));
-
-const SCHEMATIC_PROTOCOLS = new Set([
-  "synthetic-radiation-shielding-interlock-audit",
-  "electronic-bench-power-and-opamp-triage",
-  "bioreactor-dissolved-oxygen-cascade",
-  "scaffold-bioprinting-rheology-and-crosslink-check",
-  "autonomous-liquid-handler-calibration",
-]);
 
 type Mode = "guided" | "practice";
 

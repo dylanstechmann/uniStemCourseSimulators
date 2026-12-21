@@ -175,6 +175,72 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "lab-biosafety",
     ],
   },
+  {
+    id: "hplc-van-deemter-and-column-triage",
+    title: "RP-HPLC van Deemter & column fault triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "analytical-chemistry",
+      "biotherapeutic-manufacturing",
+      "organic-chemistry-2",
+      "biochemistry",
+      "drug-discovery-translation",
+    ],
+  },
+  {
+    id: "ddpcr-vector-titer-and-contamination-triage",
+    title: "ddPCR vector titer, Poisson λ & contamination triage",
+    category: "cell-culture",
+    courseIds: [
+      "gene-therapy",
+      "molecular-biology",
+      "genetics",
+      "biotherapeutic-manufacturing",
+      "drug-discovery-translation",
+    ],
+  },
+  {
+    id: "tensile-and-rosette-strain-gauge-triage",
+    title: "Tensile bench & 0°/45°/90° strain-rosette triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "mechanics-of-materials",
+      "mechanical-design",
+      "statics",
+      "statics-materials",
+      "materials-science",
+      "structural-design-site-systems",
+    ],
+  },
+  {
+    id: "thermal-hydraulics-loop-and-dnb-margin-triage",
+    title: "Electrically heated thermal-hydraulics loop & DNBR margin triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "nuclear-thermal-hydraulics-materials",
+      "nuclear-engineering",
+      "heat-mass-transfer",
+      "fluid-mechanics",
+      "thermodynamics",
+      "chemical-engineering-foundations",
+      "power-systems-lab-energy",
+    ],
+  },
+  {
+    id: "embedded-pid-and-adc-aliasing-triage",
+    title: "Embedded PID bring-up & ADC anti-aliasing triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "embedded-systems",
+      "feedback-control",
+      "signals-and-systems",
+      "digital-electronics",
+      "computer-architecture-embedded-systems",
+      "robotics-mechatronics",
+      "robotics",
+      "signals-control",
+    ],
+  },
 ];
 
 export function benchCategoryForProtocol(id: string): BenchCategory | null {
