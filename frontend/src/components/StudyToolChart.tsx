@@ -80,6 +80,8 @@ function CurveFigure({
       </div>
       <svg
         className="study-tool-svg"
+        width={WIDTH}
+        height={HEIGHT}
         viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
         role="img"
         aria-labelledby={titleId}
