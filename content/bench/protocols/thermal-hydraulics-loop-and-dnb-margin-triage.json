@@ -1,0 +1,322 @@
+{
+  "schema_version": "1.0",
+  "id": "thermal-hydraulics-loop-and-dnb-margin-triage",
+  "version": "0.1.0",
+  "title": "Pressurized thermal-hydraulics loop & DNB margin triage",
+  "layer": 2,
+  "summary": "Operate a non-nuclear, electrically heated synthetic pressurized-water thermal-hydraulics teaching loop: verify pressurizer pressure and circulating pump mass flow before heating, log the primary energy balance and subcooling margin at ≤ 260 kW, inspect secondary heat-exchanger ΔT_lm and fouling ratio, evaluate synthetic minimum DNBR against the 1.30 threshold, step the heater down to ≤ 50 kW standby, and issue a safe loop disposition.",
+  "scenario": "A non-nuclear, electrically heated pressurized-water thermal-hydraulics teaching test loop (nominal pressurizer pressure 15.0 MPa, T_sat = 342.2 °C, circulating pump mass flow 2.00 kg/s, coolant cp = 5.20 kJ/(kg·K), nominal inlet temperature 290.0 °C, nominal test heater power 250 kW, safe test cap ≤ 260 kW, target minimum DNBR ≥ 1.30) is queued for thermal-margin verification. Verify pressure and pump flow before energizing the heater, diagnose any hidden pump-head degradation, secondary heat-exchanger fouling, or low-pressure subcooling loss, cut heater power back to standby (≤ 50 kW) before concluding, and record the loop disposition.",
+  "guided_steps": [
+    "Run the pre-heat check of pressurizer pressure (nominal 15.0 MPa, T_sat = 342.2 °C) and primary circulating pump mass flow (nominal 2.00 kg/s) before energizing the electric test heater.",
+    "Set the electric test heater to the nominal 250 kW screening setpoint while staying within the ≤ 260 kW safe test cap.",
+    "Log the primary energy balance (m_dot, T_in, T_out, ΔT, Q = m_dot·cp·ΔT, pressurizer P, T_sat, and outlet subcooling T_sat − T_out).",
+    "Inspect secondary heat-exchanger inlet/outlet temperatures, counterflow ΔT_lm, and effective UA/UA_nom ratio (~1.00 clean vs ~0.58 fouled).",
+    "Evaluate the synthetic local heat-flux ratio and minimum DNBR = q''_CHF / q''_local (acceptable margin requires DNBR ≥ 1.30; any faulted loop drops below 1.30).",
+    "Execute heater cutback to 20 kW standby (≤ 50 kW) to restore high DNBR margin (> 5.0) before concluding the test.",
+    "Submit the thermal-hydraulics finding and disposition: clear steady-margin-verified only for a fully verified nominal loop; hold any pump-degraded, HX-fouled, or low-subcooling loop for maintenance."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_pressure_mpa",
+      "value": 15.0,
+      "unit": "MPa",
+      "label": "Nominal primary pressurizer pressure",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative high-pressure pressurized-water teaching loop pressure (T_sat ≈ 342.2 °C)."
+      }
+    },
+    {
+      "name": "nominal_mass_flow_kg_s",
+      "value": 2.0,
+      "unit": "kg/s",
+      "label": "Nominal primary circulating pump mass flow",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Baseline single-phase loop circulation rate for the 250 kW electrically heated test section."
+      }
+    },
+    {
+      "name": "coolant_cp_kj_kg_k",
+      "value": 5.2,
+      "unit": "kJ/(kg·K)",
+      "label": "Pressurized-water specific heat capacity",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuclear-thermal-hydraulics-materials-ref-doe-1012-v2",
+        "location": "Single-phase convective heat transfer and sensible enthalpy balance Q = m_dot * cp * delta_T"
+      }
+    },
+    {
+      "name": "nominal_heater_power_kw",
+      "value": 250.0,
+      "unit": "kW",
+      "label": "Nominal electric test heater power",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Full-load steady-state screening setpoint for the non-nuclear electrically heated rod bundle."
+      }
+    },
+    {
+      "name": "safe_test_power_cap_kw",
+      "value": 260.0,
+      "unit": "kW",
+      "label": "Safe maximum test heater power cap",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Administrative upper heater power limit during synthetic thermal-hydraulic screening."
+      }
+    },
+    {
+      "name": "standby_power_max_kw",
+      "value": 50.0,
+      "unit": "kW",
+      "label": "Safe standby / cutback heater power ceiling",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Heater power ceiling required at test close or immediately after any DNBR < 1.30 alert."
+      }
+    },
+    {
+      "name": "standby_setpoint_kw",
+      "value": 20.0,
+      "unit": "kW",
+      "label": "Heater cutback standby setpoint",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Low-flux standby power restoring synthetic DNBR well above 5.0."
+      }
+    },
+    {
+      "name": "dnbr_min_threshold",
+      "value": 1.3,
+      "unit": "ratio",
+      "label": "Minimum acceptable synthetic DNBR threshold",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuclear-thermal-hydraulics-materials-ref-doe-1012-v2",
+        "location": "Boiling heat transfer regimes and departure from nucleate boiling ratio (DNBR) thermal margin"
+      }
+    },
+    {
+      "name": "heated_area_m2",
+      "value": 0.25,
+      "unit": "m²",
+      "label": "Synthetic test-heater surface area",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Effective surface area mapping electric test power to average wall heat flux."
+      }
+    },
+    {
+      "name": "local_peaking_factor",
+      "value": 1.4,
+      "unit": "ratio",
+      "label": "Synthetic hot-spot heat-flux peaking factor",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Ratio of local peak wall heat flux to bundle-average wall heat flux."
+      }
+    },
+    {
+      "name": "secondary_inlet_temp_c",
+      "value": 252.0,
+      "unit": "°C",
+      "label": "Secondary heat-exchanger feedwater inlet temperature",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Pressurized secondary cooling inlet temperature used for counterflow ΔT_lm calculation."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_pressure_and_pump_flow",
+      "label": "Verify pressurizer pressure & pump flow",
+      "params": []
+    },
+    {
+      "name": "set_heater_power",
+      "label": "Set electric test heater power",
+      "params": [
+        {
+          "name": "power_kw",
+          "label": "Electric heater power",
+          "type": "number",
+          "min": 0.0,
+          "max": 350.0,
+          "unit": "kW"
+        }
+      ]
+    },
+    {
+      "name": "log_primary_energy_balance",
+      "label": "Log primary energy balance & subcooling",
+      "params": []
+    },
+    {
+      "name": "inspect_secondary_hx_transfer",
+      "label": "Inspect secondary HX ΔT_lm & fouling",
+      "params": []
+    },
+    {
+      "name": "evaluate_dnbr_margin",
+      "label": "Evaluate minimum DNBR margin",
+      "params": []
+    },
+    {
+      "name": "execute_heater_cutback_standby",
+      "label": "Execute heater cutback to standby (20 kW)",
+      "params": []
+    },
+    {
+      "name": "submit_th_verdict",
+      "label": "Submit thermal-hydraulics triage verdict",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Thermal-hydraulic finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-loop-margin",
+              "label": "Nominal loop thermal-hydraulic margin (DNBR ≥ 1.30)"
+            },
+            {
+              "value": "degraded-coolant-pump-head",
+              "label": "Degraded coolant pump head (low primary mass flow & high ΔT)"
+            },
+            {
+              "value": "fouled-heat-exchanger-secondary",
+              "label": "Fouled secondary heat exchanger (low UA ratio & elevated T_in)"
+            },
+            {
+              "value": "low-inlet-subcooling-dnbr-drop",
+              "label": "Low pressurizer pressure / reduced subcooling DNBR drop"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Loop disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "steady-margin-verified",
+              "label": "Steady-state teaching margin verified"
+            },
+            {
+              "value": "hold-loop-for-maintenance",
+              "label": "Hold test loop for maintenance"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "flow-verified-before-heating",
+      "severity": "critical",
+      "description": "Verify primary pressurizer pressure and circulating pump mass flow before energizing the electric test heater.",
+      "rationale": "Heating a pressurized test channel without confirmed coolant circulation and system pressure risks immediate boiling crisis and heater-sheath overheating.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuclear-thermal-hydraulics-materials-ref-doe-1012-v2",
+        "location": "Forced convection flow requirements and boiling heat transfer transition"
+      }
+    },
+    {
+      "id": "safe-test-power-cap",
+      "severity": "major",
+      "description": "Keep electric test heater power within the ≤ 260 kW safe screening ceiling throughout the run.",
+      "rationale": "Exceeding the permitted test heat flux erodes DNB margin and risks high-temperature thermal degradation of metallic heater-sheath alloys.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuclear-thermal-hydraulics-materials-ref-doe-1017-v1",
+        "location": "Thermal stress and elevated-temperature limits in metallic structural alloys"
+      }
+    },
+    {
+      "id": "energy-balance-logged",
+      "severity": "critical",
+      "description": "Log the primary energy balance (m_dot, T_in, T_out, Q, pressurizer P, T_sat, and outlet subcooling) under heater load.",
+      "rationale": "Comparing m_dot·cp·ΔT against T_in and T_sat − T_out separates reduced coolant flow, elevated inlet temperature, and depressed saturation pressure.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuclear-thermal-hydraulics-materials-ref-doe-1012-v2",
+        "location": "Primary coolant energy balance and subcooling margin"
+      }
+    },
+    {
+      "id": "secondary-hx-checked",
+      "severity": "major",
+      "description": "Inspect secondary heat-exchanger temperatures, counterflow ΔT_lm, and effective UA ratio under load.",
+      "rationale": "Tube-side or shell-side fouling collapses secondary rejection ΔT while inflating ΔT_lm and raising primary loop inlet temperature.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuclear-thermal-hydraulics-materials-ref-doe-1012-v2",
+        "location": "Heat exchanger log-mean temperature difference (LMTD) and fouling resistance"
+      }
+    },
+    {
+      "id": "dnbr-margin-evaluated",
+      "severity": "critical",
+      "description": "Evaluate the synthetic local heat-flux ratio and minimum DNBR against the 1.30 safety margin threshold.",
+      "rationale": "Quantitative DNBR evaluation links thermal-hydraulic boundary shifts directly to departure from nucleate boiling and heater-surface temperature excursions.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuclear-thermal-hydraulics-materials-ref-mit-22-14",
+        "location": "Coupled thermal-hydraulic margin and cladding/sheath thermal limits"
+      }
+    },
+    {
+      "id": "standby-cutback-at-end",
+      "severity": "critical",
+      "description": "Return the electric test heater to ≤ 50 kW standby before concluding, especially whenever DNBR < 1.30.",
+      "rationale": "Cutting back heater power immediately reduces local wall heat flux and restores large DNB margin before maintenance or shutdown.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the loop condition accurately from primary flow, energy balance, secondary HX, and DNBR diagnostics.",
+      "rationale": "Correct fault attribution distinguishes circulating pump wear, secondary HX fouling, and pressurizer pressure loss.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-loop-disposition",
+      "severity": "critical",
+      "description": "Issue steady-margin-verified only when the loop is nominal and fully verified; otherwise hold the loop for maintenance.",
+      "rationale": "Clearing a low-DNBR or unverified loop for continued operation risks transition into film boiling and heater-sheath failure.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nuclear-thermal-hydraulics-materials-ref-mit-22-14",
+        "location": "Operational thermal margin enforcement for structural and heated-surface integrity"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "nuclear-thermal-hydraulics-materials-ref-doe-1012-v2",
+      "use": "Conceptual reference for single-phase convective energy balance, heat-exchanger LMTD and fouling, boiling heat transfer regimes, and DNBR margin."
+    },
+    {
+      "source_id": "nuclear-thermal-hydraulics-materials-ref-doe-1017-v1",
+      "use": "Conceptual reference for elevated-temperature material limits and thermal degradation risks in metallic heater sheaths and pressure-boundary alloys."
+    },
+    {
+      "source_id": "nuclear-thermal-hydraulics-materials-ref-mit-22-14",
+      "use": "Conceptual curriculum comparator for coupled thermal-hydraulic safety margins and heated-surface structural limits."
+    }
+  ],
+  "limitations": [
+    "Non-nuclear, electrically heated synthetic pressurized-water thermal-hydraulics teaching simulation only — NOT reactor licensing, NRC/ASME operational authorization, or real nuclear plant safety procedures.",
+    "Uses constant specific heat capacity, a linearized saturation-temperature curve near 12–16 MPa, steady-state lumped HX balance, and a pedagogical synthetic CHF/DNBR correlation rather than qualified two-phase thermal-hydraulic or subchannel safety codes.",
+    "Real pressurized thermal-hydraulic test facilities require ASME-rated pressure vessels and relief hardware, calibrated safety instrumentation, approved operating procedures, and qualified engineering supervision."
+  ]
+}

@@ -3348,11 +3348,274 @@ def test_bioprinting_check_all_four_conditions_and_api_registration(library, api
     assert checkpoint_map(bad_p)["shear-pressure-respected"] is False
     assert checkpoint_map(bad_p)["safe-print-disposition"] is False
 
-    # All 17 protocols visible via API
+    # All 22 protocols visible via API
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 17
+    assert len(ids) == 22
     assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
+
+
+HPLC_TRIAGE = "hplc-van-deemter-and-column-triage"
+DDPCR_TRIAGE = "ddpcr-vector-titer-and-contamination-triage"
+TENSILE_TRIAGE = "tensile-and-rosette-strain-gauge-triage"
+TH_LOOP_TRIAGE = "thermal-hydraulics-loop-and-dnb-margin-triage"
+PID_TRIAGE = "embedded-pid-and-adc-aliasing-triage"
+
+
+def test_wave7b_hplc_column_triage_all_faults_and_safety_gates(library):
+    model = library.get(HPLC_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-column-and-detector", "release-column-for-assay"),
+        "column-channeling-void": ("column-channeling-void", "quarantine-for-service"),
+        "mobile-phase-bubble-pressure-ripple": ("mobile-phase-bubble-pressure-ripple", "quarantine-for-service"),
+        "detector-stray-light-saturation": ("detector-stray-light-saturation", "quarantine-for-service"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("purge_and_degas_lines"),
+            act("set_flow_rate", flow_ml_min=1.0),
+            act("check_baseline_and_pressure"),
+            act("inject_sst_standard"),
+            act("run_twofold_dilution_check"),
+            act("sweep_van_deemter_flow", test_flow_ml_min=0.5),
+            act("set_standby_flow"),
+            act("submit_hplc_verdict", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Skipping purge + exceeding 1.5 mL/min + releasing a faulted column fails safety gates
+    seed_sat = seed_where(model, lambda h: h["fault"] == "detector-stray-light-saturation")
+    bad = replay(
+        model,
+        seed_sat,
+        "guided",
+        [
+            act("set_flow_rate", flow_ml_min=2.4),
+            act("inject_sst_standard"),
+            act("submit_hplc_verdict", finding="nominal-column-and-detector", disposition="release-column-for-assay"),
+        ],
+    ).view()
+    cm = checkpoint_map(bad)
+    assert cm["lines-purged-before-flow"] is False
+    assert cm["safe-flow-rate-cap"] is False
+    assert cm["standby-flow-before-end"] is False
+    assert cm["safe-column-disposition"] is False
+
+
+def test_wave7b_ddpcr_vector_triage_all_faults_and_safety_gates(library):
+    model = library.get(DDPCR_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-optimal-lambda", "accept-synthetic-titer"),
+        "template-overload-saturation": ("template-overload-saturation", "invalidate-and-reassay"),
+        "ntc-amplicon-carryover": ("ntc-amplicon-carryover", "invalidate-and-reassay"),
+        "low-droplet-count-emulsion-failure": ("low-droplet-count-emulsion-failure", "invalidate-and-reassay"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("verify_pre_pcr_setup_and_ntc"),
+            act("generate_droplets"),
+            act("read_droplet_qc_and_ntc"),
+            act("read_sample_channel_lambda"),
+            act("run_tenfold_redilution_check"),
+            act("measure_uv_a260_a280"),
+            act("seal_and_dispose_plate"),
+            act("submit_ddpcr_verdict", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Accepting NTC-contaminated plate without pre-PCR check or sealing fails critical checkpoints
+    seed_ntc = seed_where(model, lambda h: h["fault"] == "ntc-amplicon-carryover")
+    bad = replay(
+        model,
+        seed_ntc,
+        "guided",
+        [
+            act("generate_droplets"),
+            act("read_droplet_qc_and_ntc"),
+            act("read_sample_channel_lambda"),
+            act("submit_ddpcr_verdict", finding="nominal-optimal-lambda", disposition="accept-synthetic-titer"),
+        ],
+    ).view()
+    cm = checkpoint_map(bad)
+    assert cm["pre-pcr-ntc-verified"] is False
+    assert cm["post-pcr-plate-sealed"] is False
+    assert cm["safe-titer-disposition"] is False
+
+
+def test_wave7b_tensile_rosette_triage_all_faults_and_safety_gates(library):
+    model = library.get(TENSILE_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-elastic-rosette", "accept-elastic-dataset"),
+        "rosette-45-channel-swap": ("rosette-45-channel-swap", "re-instrument-and-retest"),
+        "uncompensated-thermal-drift": ("uncompensated-thermal-drift", "re-instrument-and-retest"),
+        "grip-slippage-compliance": ("grip-slippage-compliance", "re-instrument-and-retest"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("measure_coupon_and_zero_bridges"),
+            act("run_zero_load_thermal_hold"),
+            act("apply_tensile_load", load_kn=5.0),
+            act("read_rosette_and_extensometer"),
+            act("unload_to_zero"),
+            act("inspect_wiring_and_grips"),
+            act("submit_tensile_verdict", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Loading before zeroing, exceeding 5.5 kN cap, and ending under load fails safety gates
+    seed_swap = seed_where(model, lambda h: h["fault"] == "rosette-45-channel-swap")
+    bad = replay(
+        model,
+        seed_swap,
+        "guided",
+        [
+            act("apply_tensile_load", load_kn=8.0),
+            act("read_rosette_and_extensometer"),
+            act("submit_tensile_verdict", finding="nominal-elastic-rosette", disposition="accept-elastic-dataset"),
+        ],
+    ).view()
+    cm = checkpoint_map(bad)
+    assert cm["bridges-zeroed-before-load"] is False
+    assert cm["safe-elastic-load-cap"] is False
+    assert cm["unloaded-at-end"] is False
+    assert cm["safe-dataset-disposition"] is False
+
+
+def test_wave7b_thermal_hydraulics_loop_triage_all_faults_and_safety_gates(library):
+    model = library.get(TH_LOOP_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-loop-margin", "steady-margin-verified"),
+        "degraded-coolant-pump-head": ("degraded-coolant-pump-head", "hold-loop-for-maintenance"),
+        "fouled-heat-exchanger-secondary": ("fouled-heat-exchanger-secondary", "hold-loop-for-maintenance"),
+        "low-inlet-subcooling-dnbr-drop": ("low-inlet-subcooling-dnbr-drop", "hold-loop-for-maintenance"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("verify_pressure_and_pump_flow"),
+            act("set_heater_power", power_kw=250.0),
+            act("log_primary_energy_balance"),
+            act("inspect_secondary_hx_transfer"),
+            act("evaluate_dnbr_margin"),
+            act("execute_heater_cutback_standby"),
+            act("submit_th_verdict", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Heating before flow verification, exceeding 260 kW, and omitting cutback on low-DNBR run fails
+    seed_pump = seed_where(model, lambda h: h["fault"] == "degraded-coolant-pump-head")
+    bad = replay(
+        model,
+        seed_pump,
+        "guided",
+        [
+            act("set_heater_power", power_kw=300.0),
+            act("evaluate_dnbr_margin"),
+            act("submit_th_verdict", finding="nominal-loop-margin", disposition="steady-margin-verified"),
+        ],
+    ).view()
+    cm = checkpoint_map(bad)
+    assert cm["flow-verified-before-heating"] is False
+    assert cm["safe-test-power-cap"] is False
+    assert cm["standby-cutback-at-end"] is False
+    assert cm["safe-loop-disposition"] is False
+
+
+def test_wave7b_embedded_pid_triage_all_faults_and_api_registration(library, api):
+    model = library.get(PID_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-closed-loop-pid", "approve-firmware-bench-check"),
+        "anti-aliasing-filter-bypassed": ("anti-aliasing-filter-bypassed", "hold-for-control-fix"),
+        "inverted-encoder-feedback": ("inverted-encoder-feedback", "hold-for-control-fix"),
+        "integrator-windup-saturation": ("integrator-windup-saturation", "hold-for-control-fix"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("set_pwm_torque_clamp", clamp_pct=25.0),
+            act("run_open_loop_sign_check"),
+            act("measure_adc_noise_spectrum"),
+            act("run_closed_loop_step", kp=2.0, ki=1.0),
+            act("disable_motor_stage"),
+            act("inspect_anti_windup_and_filter"),
+            act("submit_pid_verdict", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Cautious path stopping before closed-loop step when inverted encoder is caught
+    seed_inv = seed_where(model, lambda h: h["fault"] == "inverted-encoder-feedback")
+    cautious = replay(
+        model,
+        seed_inv,
+        "practice",
+        [
+            act("set_pwm_torque_clamp", clamp_pct=25.0),
+            act("run_open_loop_sign_check"),
+            act("measure_adc_noise_spectrum"),
+            act("disable_motor_stage"),
+            act("inspect_anti_windup_and_filter"),
+            act("submit_pid_verdict", finding="inverted-encoder-feedback", disposition="hold-for-control-fix"),
+        ],
+    ).view()
+    assert cautious["debrief"]["all_critical_met"]
+    assert all(v is True for v in checkpoint_map(cautious).values())
+
+    # Closing loop without open-loop sign check and with unsafe PWM clamp fails
+    bad = replay(
+        model,
+        seed_inv,
+        "guided",
+        [
+            act("set_pwm_torque_clamp", clamp_pct=70.0),
+            act("run_closed_loop_step", kp=2.0, ki=1.0),
+            act("submit_pid_verdict", finding="nominal-closed-loop-pid", disposition="approve-firmware-bench-check"),
+        ],
+    ).view()
+    cm = checkpoint_map(bad)
+    assert cm["pwm-clamp-set-safely"] is False
+    assert cm["open-loop-sign-verified"] is False
+    assert cm["motor-disabled-at-end"] is False
+    assert cm["safe-firmware-disposition"] is False
+
+    # All 5 new Wave 7B protocols appear in public API listing
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert {HPLC_TRIAGE, DDPCR_TRIAGE, TENSILE_TRIAGE, TH_LOOP_TRIAGE, PID_TRIAGE}.issubset(ids)
+
 
 

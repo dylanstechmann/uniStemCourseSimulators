@@ -16,8 +16,11 @@ from .bsc import BiosafetyCabinetSession
 from .cell_count import HemocytometerCount
 from .contamination import ContaminationDiagnosis
 from .cryopreservation import CryopreservationRun
+from .ddpcr_vector_triage import DdpcrVectorTriage
+from .embedded_pid_triage import EmbeddedPidAliasingTriage
 from .engine import ActionRejected, ProtocolInvalid, ProtocolModel, replay
 from .exposure import ExposureResponse
+from .hplc_column_triage import HplcColumnTriage
 from .hpsc_maintenance import HpscMaintenance
 from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
 from .media_prep import SupplementedMediumPreparation
@@ -26,6 +29,8 @@ from .passaging import AdherentPassage
 from .pipette import PipetteVerification
 from .plate_count import AerobicPlateCount
 from .shielding_interlock_audit import SyntheticShieldingInterlockAudit
+from .tensile_rosette_triage import TensileRosetteTriage
+from .thermal_hydraulics_triage import ThermalHydraulicsLoopTriage
 
 MODELS: dict[str, type[ProtocolModel]] = {
     model.protocol_id: model for model in (
@@ -34,6 +39,8 @@ MODELS: dict[str, type[ProtocolModel]] = {
         SupplementedMediumPreparation, AdherentPassage, CryopreservationRun, ContaminationDiagnosis,
         HpscMaintenance, AutonomousLiquidHandlerCalibration, SyntheticShieldingInterlockAudit,
         BioreactorDissolvedOxygenCascade, ElectronicBenchOpAmpTriage, ScaffoldBioprintingCheck,
+        HplcColumnTriage, DdpcrVectorTriage, TensileRosetteTriage,
+        ThermalHydraulicsLoopTriage, EmbeddedPidAliasingTriage,
     )
 }
 
