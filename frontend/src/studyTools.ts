@@ -38,7 +38,9 @@ export type StudyToolId =
   | "numerical-ode-stability-error"
   | "sample-size-confidence-interval"
   | "exponential-logistic-growth"
-  | "bolt-preload-shaft-torsion";
+  | "bolt-preload-shaft-torsion"
+  | "bioethics-dp-fdr-budget"
+  | "biosafety-ach-bigelow-clearance";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -1983,6 +1985,114 @@ export const studyTools: StudyTool[] = [
       "dynamics",
     ],
   },
+  {
+    id: "bioethics-dp-fdr-budget",
+    category: "foundational",
+    title: "Differential privacy & Bayesian FDR budget",
+    description:
+      "Track sequential differential-privacy composition ceilings alongside Bayesian positive predictive value (PPV) and false discovery rate (FDR).",
+    equation:
+      "ε_tot = k ε_q; P_max = e^(ε_tot)/(1 + e^(ε_tot)); PPV = π(1−β) / [π(1−β) + (1−π)α]",
+    assumptions:
+      "Basic sequential pure-DP composition starting from an uninformative 50% membership prior and a single-test two-sided Bayesian PPV/FDR calculation without publication bias or p-hacking inflation. Synthetic governance teaching model only — not legal, HIPAA, GDPR, or IRB compliance advice.",
+    fields: [
+      {
+        id: "epsQuery",
+        label: "Per-query privacy loss εq",
+        initial: "0.35",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 10,
+      },
+      {
+        id: "queries",
+        label: "Sequential queries k",
+        initial: "4",
+        minimum: 1,
+        maximum: 100,
+      },
+      {
+        id: "prior",
+        label: "Prior true-hypothesis prevalence π (0–1)",
+        initial: "0.15",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "power",
+        label: "Statistical power 1 − β (0–1)",
+        initial: "0.8",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "alpha",
+        label: "Significance threshold α (0–1)",
+        initial: "0.05",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+    ],
+    courseIds: ["bioethics", "statistics", "drug-discovery-translation"],
+  },
+  {
+    id: "biosafety-ach-bigelow-clearance",
+    category: "facilities-nuclear",
+    title: "Room ACH clearance & Bigelow thermal decay",
+    description:
+      "Estimate well-mixed room airborne clearance times from air changes per hour (ACH) alongside isothermal Bigelow D-value log-reduction.",
+    equation:
+      "C(t)/C₀ = exp(−ACH·t/60); t_99 = 60 ln(100)/ACH; log₁₀(N/N₀) = −t_hold/D",
+    assumptions:
+      "Assumes ideal instantaneous room mixing (mixing factor K = 1, no dead zones) and isothermal sterilization hold without cold-spot heat-up lag. Synthetic teaching model only — does not replace BMBL, OSHA, institutional biosafety training, or physical biological-indicator autoclave validation.",
+    fields: [
+      {
+        id: "ach",
+        label: "Room air changes per hour ACH (1/h)",
+        initial: "12",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 200,
+      },
+      {
+        id: "roomTimeMin",
+        label: "Airborne clearance elapsed time (min)",
+        initial: "20",
+        minimum: 0,
+        maximum: 600,
+      },
+      {
+        id: "dValueMin",
+        label: "Bigelow decimal reduction time D (min)",
+        initial: "1.8",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 60,
+      },
+      {
+        id: "holdTimeMin",
+        label: "Isothermal sterilization hold time (min)",
+        initial: "15",
+        minimum: 0,
+        maximum: 240,
+      },
+      {
+        id: "initialLogN",
+        label: "Initial bioburden log₁₀(N₀)",
+        initial: "6",
+        minimum: 0,
+        maximum: 15,
+      },
+    ],
+    courseIds: [
+      "lab-biosafety",
+      "microbiology",
+      "biotherapeutic-manufacturing",
+    ],
+  },
 ];
 
 export function studyToolsForCourse(courseId: string): StudyTool[] {
@@ -3193,6 +3303,84 @@ export function calculateStudyTool(
           unit: "",
         });
       }
+      break;
+    }
+    case "bioethics-dp-fdr-budget": {
+      if (!Number.isInteger(values.queries)) {
+        throw new Error(
+          "Sequential queries k must be an integer between 1 and 100.",
+        );
+      }
+      if (values.prior >= 1) {
+        throw new Error(
+          "Prior true-hypothesis prevalence π must be strictly less than 1.",
+        );
+      }
+      const epsTotal = values.epsQuery * values.queries;
+      const expEps = Math.exp(epsTotal);
+      const pMaxPct = (expEps / (1 + expEps)) * 100;
+      const tp = values.prior * values.power;
+      const fp = (1 - values.prior) * values.alpha;
+      const ppvPct = (tp / (tp + fp)) * 100;
+      const fdrPct = 100 - ppvPct;
+      result = [
+        {
+          label: "Total sequential privacy budget εtot",
+          value: epsTotal,
+          unit: "",
+        },
+        {
+          label: "Worst-case DP membership bound Pmax (50% prior)",
+          value: pMaxPct,
+          unit: "%",
+        },
+        {
+          label: "Bayesian positive predictive value PPV",
+          value: ppvPct,
+          unit: "%",
+        },
+        {
+          label: "Bayesian false discovery rate FDR",
+          value: fdrPct,
+          unit: "%",
+        },
+      ];
+      break;
+    }
+    case "biosafety-ach-bigelow-clearance": {
+      const remainingPct =
+        100 * Math.exp(-values.ach * (values.roomTimeMin / 60));
+      const t99Min = (60 * Math.log(100)) / values.ach;
+      const t999Min = (60 * Math.log(1000)) / values.ach;
+      const logReduction = values.holdTimeMin / values.dValueMin;
+      const finalLogN = values.initialLogN - logReduction;
+      result = [
+        {
+          label: "Airborne concentration remaining C(t)/C₀",
+          value: remainingPct,
+          unit: "%",
+        },
+        {
+          label: "Time to 99% room clearance (t₉₉)",
+          value: t99Min,
+          unit: "min",
+        },
+        {
+          label: "Time to 99.9% room clearance (t₉₉.₉)",
+          value: t999Min,
+          unit: "min",
+        },
+        {
+          label: "Isothermal Bigelow log₁₀ reduction",
+          value: logReduction,
+          unit: "log₁₀",
+        },
+        {
+          label: "Post-hold log₁₀ survivors (synthetic)",
+          value: finalLogN,
+          unit: "log₁₀",
+        },
+      ];
       break;
     }
   }

@@ -25,6 +25,18 @@ const PLOTTED_IDS: StudyToolId[] = [
   "numerical-ode-stability-error",
   "scaffold-porosity-modulus",
   "beam-bending-deflection",
+  "bioethics-dp-fdr-budget",
+  "biosafety-ach-bigelow-clearance",
+  "nernst-ghk-membrane",
+  "enzyme",
+  "buffer",
+  "rc",
+  "carnot-rankine-cycle",
+  "pipe-reynolds-darcy",
+  "bolt-preload-shaft-torsion",
+  "adc-quantization-nyquist",
+  "opamp-gain-gbw-margin",
+  "beer-lambert-lod-calibration",
 ];
 
 describe("interactive Study Tool SVG curves", () => {
@@ -76,5 +88,29 @@ describe("interactive Study Tool SVG curves", () => {
     expect(
       buildStudyToolCurve(wlc.tool, { ...wlc.input, extension: "1000" }),
     ).toBeNull();
+    const carnot = defaultsFor("carnot-rankine-cycle");
+    expect(
+      buildStudyToolCurve(carnot.tool, {
+        ...carnot.input,
+        tHot: "250",
+        tCold: "300",
+      }),
+    ).toBeNull();
+  });
+
+  it("renders SQNR fallback curve for ADC tool when S&H RC tau is zero", () => {
+    const { tool, input } = defaultsFor("adc-quantization-nyquist");
+    const sqnr = buildStudyToolCurve(tool, { ...input, sourceTauUs: "0" });
+    expect(sqnr).not.toBeNull();
+    expect(sqnr!.title).toContain("SQNR");
+    expect(sqnr!.series[0].points.length).toBe(21);
+  });
+
+  it("adapts op-amp Bode magnitude curve for inverting topology", () => {
+    const { tool, input } = defaultsFor("opamp-gain-gbw-margin");
+    const inv = buildStudyToolCurve(tool, { ...input, topology: "inverting" });
+    expect(inv).not.toBeNull();
+    expect(inv!.title).toContain("inverting");
+    expect(inv!.markers.length).toBeGreaterThanOrEqual(1);
   });
 });

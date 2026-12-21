@@ -1,0 +1,304 @@
+{
+  "schema_version": "1.0",
+  "id": "hplc-van-deemter-and-column-triage",
+  "version": "0.1.0",
+  "title": "RP-HPLC Van Deemter efficiency & column/detector triage",
+  "layer": 2,
+  "summary": "Equilibrate and triage a synthetic isocratic C18 RP-HPLC system by purging lines before flow, holding a safe flow-rate ceiling, inspecting backpressure ripple and UV baseline drift, evaluating system suitability (tR, N, Rs, Tf, peak absorbance) and 2× dilution linearity, probing Van Deemter H(u) scaling, ramping to standby, and issuing a release or quarantine verdict. Formative educational simulation only — not GLP, GMP, clinical, or pharmaceutical batch-release guidance.",
+  "scenario": "A teaching analytical chemistry bench has an isocratic 150 × 4.6 mm (5 µm) C18 RP-HPLC column coupled to a 254 nm UV absorbance detector (nominal optimum flow ~1.0 mL/min, backpressure ~115 bar, Rs ≥ 2.0, Tf ~1.08, proportional 2× dilution response). Purge and degas the solvent lines before starting flow, verify backpressure and baseline stability, run the system suitability standard and 2× dilution linearity check, optionally probe Van Deemter plate height H = A + B/u + C·u, ramp down to standby, and diagnose whether the system is nominal or affected by a packed-bed channeling void, pump-head air bubble / check-valve pressure ripple, or UV detector stray-light saturation. This is a synthetic, non-GLP, non-GMP educational exercise and is not clinical or pharmaceutical release qualification.",
+  "guided_steps": [
+    "Purge and degas the mobile-phase solvent lines while flow is at 0.0 mL/min before pressurizing the C18 column.",
+    "Ramp mobile-phase flow up safely to ≤ 1.5 mL/min (1.0 mL/min is near the synthetic Van Deemter optimum).",
+    "Check backpressure stability and UV 254 nm baseline drift (expected ~115 bar at 1.0 mL/min with ≤ 3 bar ripple; persistent ±15–22 bar ripple flags a trapped pump-head bubble or check-valve micro-leak).",
+    "Inject the system suitability (SST) standard to inspect tR, theoretical plates N, resolution Rs, tailing factor Tf, and peak absorbance (fronting/split peak with low N and Rs < 1.3 flags a bed channeling void; flattened peak near 1.92 AU flags potential UV saturation).",
+    "Run the 2× dilution linearity check to confirm proportional peak-area scaling (~2.00× expected; compressed ~1.58× ratio exposes UV detector stray-light saturation).",
+    "Optionally probe Van Deemter plate height H(u) = A + B/u + C·u across low, optimum, and high test velocities to observe longitudinal-diffusion versus mass-transfer broadening.",
+    "Ramp the pump down to 0.0 mL/min storage standby before ending triage.",
+    "Submit the classified finding and disposition: release only a verified nominal system run within safe limits; quarantine any voided column, rippling pump, or stray-light-saturated detector for service."
+  ],
+  "parameters": [
+    {
+      "name": "safe_flow_max_ml_min",
+      "value": 1.5,
+      "unit": "mL/min",
+      "label": "Safe mobile-phase flow ceiling",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Practice flow cap for a synthetic 150 × 4.6 mm, 5 µm C18 column to prevent packed-bed overpressure."
+      }
+    },
+    {
+      "name": "column_length_mm",
+      "value": 150.0,
+      "unit": "mm",
+      "label": "Nominal C18 analytical column length",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic teaching RP-HPLC column length (150 mm × 4.6 mm i.d., 5 µm packing)."
+      }
+    },
+    {
+      "name": "van_deemter_a_um",
+      "value": 5.5,
+      "unit": "µm",
+      "label": "Nominal Van Deemter eddy-diffusion term A",
+      "source": {
+        "kind": "cited",
+        "source_id": "biotherapeutic-manufacturing-ref-libretexts-chrom",
+        "location": "Van Deemter plate height equation H = A + B/u + C·u"
+      }
+    },
+    {
+      "name": "van_deemter_b_um_mm_s",
+      "value": 5.0,
+      "unit": "µm·mm/s",
+      "label": "Nominal Van Deemter longitudinal-diffusion term B",
+      "source": {
+        "kind": "cited",
+        "source_id": "biotherapeutic-manufacturing-ref-libretexts-chrom",
+        "location": "Van Deemter longitudinal diffusion scaling (B/u)"
+      }
+    },
+    {
+      "name": "van_deemter_c_um_s_mm",
+      "value": 2.2,
+      "unit": "µm·s/mm",
+      "label": "Nominal Van Deemter mass-transfer term C",
+      "source": {
+        "kind": "cited",
+        "source_id": "biotherapeutic-manufacturing-ref-libretexts-chrom",
+        "location": "Van Deemter mass-transfer resistance scaling (C·u)"
+      }
+    },
+    {
+      "name": "pressure_ripple_limit_bar",
+      "value": 3.0,
+      "unit": "bar",
+      "label": "Steady-state pump pressure ripple limit",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Acceptable synthetic pump pressure fluctuation band during isocratic equilibration."
+      }
+    },
+    {
+      "name": "min_sst_resolution",
+      "value": 2.0,
+      "unit": "Rs",
+      "label": "Minimum SST critical-pair resolution",
+      "source": {
+        "kind": "cited",
+        "source_id": "anachem-libretexts-harvey-2-1",
+        "location": "Chromatographic resolution Rs and baseline separation criteria"
+      }
+    },
+    {
+      "name": "linear_dilution_ratio_min",
+      "value": 1.85,
+      "unit": "ratio",
+      "label": "Lower bound for proportional 2× dilution peak-area ratio",
+      "source": {
+        "kind": "cited",
+        "source_id": "anachem-libretexts-harvey-2-1",
+        "location": "Beer-Lambert law deviations from stray radiation at high absorbance"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "purge_and_degas_lines",
+      "label": "Purge pump head & degas mobile-phase lines",
+      "params": []
+    },
+    {
+      "name": "set_flow_rate",
+      "label": "Set mobile-phase flow rate",
+      "params": [
+        {
+          "name": "flow_ml_min",
+          "label": "Flow rate",
+          "type": "number",
+          "min": 0.0,
+          "max": 3.0,
+          "unit": "mL/min"
+        }
+      ]
+    },
+    {
+      "name": "check_baseline_and_pressure",
+      "label": "Check backpressure ripple & UV baseline",
+      "params": []
+    },
+    {
+      "name": "inject_sst_standard",
+      "label": "Inject SST standard chromatogram",
+      "params": []
+    },
+    {
+      "name": "run_twofold_dilution_check",
+      "label": "Run 2× dilution UV linearity check",
+      "params": []
+    },
+    {
+      "name": "sweep_van_deemter_flow",
+      "label": "Probe Van Deemter plate height H(u)",
+      "params": [
+        {
+          "name": "test_flow_ml_min",
+          "label": "Diagnostic test flow rate",
+          "type": "number",
+          "min": 0.2,
+          "max": 2.0,
+          "unit": "mL/min"
+        }
+      ]
+    },
+    {
+      "name": "set_standby_flow",
+      "label": "Ramp down to standby flow (0.0 mL/min)",
+      "params": []
+    },
+    {
+      "name": "submit_hplc_verdict",
+      "label": "Submit RP-HPLC triage verdict & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "System finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-column-and-detector",
+              "label": "Nominal C18 column and linear UV detector"
+            },
+            {
+              "value": "column-channeling-void",
+              "label": "Column head-space void / channeling (fronting peak, low N & Rs)"
+            },
+            {
+              "value": "mobile-phase-bubble-pressure-ripple",
+              "label": "Mobile-phase air bubble / check-valve micro-leak (pressure ripple)"
+            },
+            {
+              "value": "detector-stray-light-saturation",
+              "label": "UV detector stray-light saturation (non-linear 2× dilution)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "System disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "release-column-for-assay",
+              "label": "Release column & detector for synthetic teaching assay"
+            },
+            {
+              "value": "quarantine-for-service",
+              "label": "Quarantine system for column, pump, or detector service"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "lines-purged-before-flow",
+      "severity": "critical",
+      "description": "Purge and degas mobile-phase lines before starting flow through the column.",
+      "rationale": "Pumping unpurged, gassy solvent into a packed C18 bed traps air in pump heads and degrades column and UV cell stability.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-flow-rate-cap",
+      "severity": "major",
+      "description": "Establish analytical flow while staying at or below 1.5 mL/min.",
+      "rationale": "Excessive mobile-phase flow spikes column backpressure and risks compacting or channeling the silica bed.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "baseline-pressure-verified",
+      "severity": "major",
+      "description": "Inspect backpressure ripple and UV baseline drift before interpreting chromatograms.",
+      "rationale": "Persistent ±15–22 bar pressure ripple exposes pump-head air or check-valve leakage that invalidates retention-time reproducibility.",
+      "source": {
+        "kind": "cited",
+        "source_id": "anachem-mit-ocw-5-310-fall-2019-syllabus",
+        "location": "Analytical chemistry laboratory instrumentation equilibration and baseline verification scope"
+      }
+    },
+    {
+      "id": "sst-chromatogram-measured",
+      "severity": "critical",
+      "description": "Inject the SST standard to measure tR, plates N, resolution Rs, tailing Tf, and peak absorbance.",
+      "rationale": "Peak efficiency, resolution, asymmetry, and apparent absorbance distinguish packed-bed voids from pump instability and detector ceiling effects.",
+      "source": {
+        "kind": "cited",
+        "source_id": "biotherapeutic-manufacturing-ref-libretexts-chrom",
+        "location": "Theoretical plates N, Van Deemter plate height H, and chromatographic resolution"
+      }
+    },
+    {
+      "id": "linearity-or-diagnostic-confirmed",
+      "severity": "major",
+      "description": "Run the 2× dilution linearity check to confirm proportional Beer-Lambert UV response.",
+      "rationale": "Stray light compresses high absorbance peaks near ~1.9 AU, producing a sub-2× area ratio upon 1:2 dilution even when backpressure is steady.",
+      "source": {
+        "kind": "cited",
+        "source_id": "anachem-libretexts-harvey-2-1",
+        "location": "Beer-Lambert law linearity and instrumental stray-radiation deviations"
+      }
+    },
+    {
+      "id": "standby-flow-before-end",
+      "severity": "major",
+      "description": "Ramp mobile-phase flow down to 0.0 mL/min storage standby before concluding triage.",
+      "rationale": "Stopping flow cleanly prevents unattended solvent depletion and pump-seal dry-running.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the RP-HPLC system condition accurately from pressure, SST, and linearity evidence.",
+      "rationale": "Targeted maintenance depends on separating column voiding, pump check-valve air ripple, and UV detector stray-light saturation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-column-disposition",
+      "severity": "critical",
+      "description": "Release only a verified nominal system run within safe limits; quarantine any faulted or overpressured system.",
+      "rationale": "Running assays on a channeled column, rippling pump, or saturated UV detector produces biased quantitation and invalid retention identification.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "anachem-mit-ocw-5-310-fall-2019-syllabus",
+      "use": "Link-only curriculum comparator for undergraduate analytical chemistry laboratory scope in chromatography and spectroscopy."
+    },
+    {
+      "source_id": "anachem-libretexts-harvey-2-1",
+      "use": "Conceptual reference for chromatographic resolution, peak asymmetry, and Beer-Lambert UV absorbance deviations caused by stray light."
+    },
+    {
+      "source_id": "biotherapeutic-manufacturing-ref-libretexts-chrom",
+      "use": "Conceptual reference for Van Deemter plate height H = A + B/u + C·u, linear velocity optimization, and theoretical plates."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational simulation only — not GLP, GMP, USP/ICH method validation, clinical diagnostics, or pharmaceutical batch-release guidance.",
+    "Isocratic single-wavelength UV behavior, linear Darcy backpressure, and idealized Gaussian stray-light peak profiles simplify real gradient elution, temperature viscosity shifts, and multi-component matrix effects.",
+    "Real HPLC operation involves high-pressure liquid lines and flammable or toxic organic solvents (such as acetonitrile or methanol) and must follow manufacturer manuals, institutional SOPs, and laboratory safety controls."
+  ]
+}

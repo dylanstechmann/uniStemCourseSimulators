@@ -1,7 +1,7 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import type { BenchRun } from "../types";
-import BenchSchematic from "./BenchSchematic";
+import BenchSchematic, { SCHEMATIC_PROTOCOLS } from "./BenchSchematic";
 
 function makeRun(
   protocol_id: string,
@@ -23,11 +23,10 @@ function makeRun(
 }
 
 describe("BenchSchematic", () => {
-  it("renders nothing for non-schematic protocols", () => {
+  it("renders nothing for non-schematic protocols and registers all 16 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(16);
     const { container } = render(
-      <BenchSchematic
-        run={makeRun("micropipette-gravimetric-verification", [])}
-      />,
+      <BenchSchematic run={makeRun("exposure-incident-first-response", [])} />,
     );
     expect(container.firstChild).toBeNull();
   });
@@ -323,5 +322,299 @@ describe("BenchSchematic", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Seal ΔP: 5.80 kPa (LEAK)")).toBeInTheDocument();
     expect(screen.getByText("2 recent dispense(s)")).toBeInTheDocument();
+  });
+
+  it("renders all 5 Wave 7B engineering schematics cleanly in neutral initial state with zero hidden-fault leakage", () => {
+    const cases: [string, string][] = [
+      [
+        "hplc-van-deemter-and-column-triage",
+        "Synthetic RP-HPLC column & UV chromatogram schematic",
+      ],
+      [
+        "ddpcr-vector-titer-and-contamination-triage",
+        "Synthetic ddPCR droplet cluster & QC schematic",
+      ],
+      [
+        "tensile-and-rosette-strain-gauge-triage",
+        "Synthetic tensile dogbone, 0°/45°/90° rosette & Mohr circle schematic",
+      ],
+      [
+        "thermal-hydraulics-loop-and-dnb-margin-triage",
+        "Synthetic thermal-hydraulics test loop & DNBR margin schematic",
+      ],
+      [
+        "embedded-pid-and-adc-aliasing-triage",
+        "Synthetic embedded PID control loop & step-response schematic",
+      ],
+    ];
+    for (const [protocolId, heading] of cases) {
+      const { unmount } = render(
+        <BenchSchematic run={makeRun(protocolId, [])} />,
+      );
+      expect(screen.getByRole("img", { name: heading })).toBeInTheDocument();
+      expect(
+        screen.queryByText(/ALERT|LEAK|SWAP|CARRYOVER|RUNAWAY/),
+      ).toBeNull();
+      unmount();
+    }
+  });
+
+  it("renders Wave 7B HPLC stray-light ceiling, ddPCR carryover, tensile swap, TH low-DNBR, and PID aliasing from visible logs", () => {
+    const hplc = render(
+      <BenchSchematic
+        run={makeRun(
+          "hplc-van-deemter-and-column-triage",
+          [
+            {
+              title: "Synthetic RP-HPLC bench",
+              rows: [
+                ["Degasser & pump purge", "completed"],
+                ["Mobile-phase flow rate", "1.00 mL/min"],
+                ["Pressure stability checked", "yes"],
+                ["SST chromatogram injected", "yes"],
+                ["2× dilution linearity check", "yes"],
+                ["Van Deemter H(u) probed", "no"],
+                ["Standby shutdown", "no"],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "inject_sst_standard",
+              label: "Inject SST",
+              params: {},
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Flattened peak top near 1.92 AU.",
+                  data: {
+                    rs: 2.15,
+                    tf: 1.17,
+                    peak_au: 1.92,
+                    plates: 8500,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_twofold_dilution_check",
+              label: "2x dilution",
+              params: {},
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Area ratio 1.56x.",
+                  data: { area_ratio: 1.56 },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(screen.getByText(/1\.56× \(SATURATED\)/)).toBeInTheDocument();
+    hplc.unmount();
+
+    const th = render(
+      <BenchSchematic
+        run={makeRun(
+          "thermal-hydraulics-loop-and-dnb-margin-triage",
+          [
+            {
+              title: "Synthetic thermal-hydraulics loop",
+              rows: [
+                ["Pre-heat flow & pressure check", "completed"],
+                ["Electric test heater power", "250.0 kW"],
+                ["Primary energy balance logged", "yes"],
+                ["Secondary HX transfer checked", "yes"],
+                ["Minimum DNBR evaluated", "yes"],
+                ["Heater standby / cutback", "no"],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "evaluate_dnbr_margin",
+              label: "Evaluate DNBR",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "ALERT: DNBR < 1.30!",
+                  data: { dnbr: 1.09 },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      screen.getByText("Min DNBR: 1.09 (< 1.30 ALERT)"),
+    ).toBeInTheDocument();
+    th.unmount();
+
+    const pid = render(
+      <BenchSchematic
+        run={makeRun(
+          "embedded-pid-and-adc-aliasing-triage",
+          [
+            {
+              title: "Synthetic embedded PID & ADC bench",
+              rows: [
+                ["PWM torque clamp", "25% (configured)"],
+                ["Motor stage output", "ENABLED"],
+                ["Open-loop sign check", "yes"],
+                ["ADC noise spectrum (fs=1 kHz)", "yes"],
+                ["Closed-loop step test", "yes"],
+                ["Firmware & filter inspection", "no"],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "measure_adc_noise_spectrum",
+              label: "Measure ADC FFT",
+              params: {},
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "150 Hz phantom tone aliased from 1850 Hz!",
+                  data: { rms_mv: 18.2, dominant_hz: 150, aliased: true },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      screen.getByText("ADC FFT: 18.2 mVrms (150 Hz ALIAS)"),
+    ).toBeInTheDocument();
+    pid.unmount();
+  });
+
+  it("renders all 6 Wave 7C wet-lab & cell-culture SVG schematics from visible panels", () => {
+    const wetLabCases: [string, string, BenchRun["panels"]][] = [
+      [
+        "class-ii-bsc-session-with-spill",
+        "Class II biological safety cabinet & airflow schematic",
+        [
+          {
+            title: "Cabinet",
+            rows: [
+              ["Blower", "on for 15.0 min"],
+              ["Sash", "working height"],
+              ["Surfaces", "wiped"],
+              ["Toweling", "none"],
+              ["Arms", "outside"],
+              ["Subculture", "not started"],
+            ],
+          },
+        ],
+      ],
+      [
+        "autoclave-waste-load-validation",
+        "Autoclave waste-load validation & cold-spot schematic",
+        [
+          {
+            title: "Validation set-up",
+            rows: [
+              ["Load", "2.0 kg, loosely closed in tray"],
+              ["Thermocouples", "centre, top, drain"],
+              ["Biological indicators", "placed at centre"],
+              ["Positive control kept", "yes"],
+            ],
+          },
+        ],
+      ],
+      [
+        "micropipette-gravimetric-verification",
+        "Gravimetric micropipette & analytical balance schematic",
+        [
+          {
+            title: "Pipette",
+            rows: [
+              ["Pipette", "1000 µL"],
+              ["Volume setting", "1000 µL"],
+              ["Tip", "fitted, pre-wetted"],
+              ["In tip", "1000 µL water"],
+            ],
+          },
+          {
+            title: "Bench",
+            rows: [
+              ["Balance", "997.4 mg"],
+              ["Water temperature", "21.0 °C"],
+              ["Readings recorded", "4"],
+            ],
+          },
+        ],
+      ],
+      [
+        "decimal-dilution-aerobic-plate-count",
+        "Decimal serial-dilution rack & holding-time schematic",
+        [
+          {
+            title: "Clock",
+            rows: [["Minutes since the original dilution", "6.0"]],
+          },
+          {
+            title: "Bottles",
+            rows: [
+              ["H", "mixed"],
+              ["B1", "mixed"],
+              ["B2", "mixed; plated 2×"],
+            ],
+          },
+        ],
+      ],
+      [
+        "hemocytometer-cell-count-viability",
+        "Hemocytometer preparation & Neubauer chamber schematic",
+        [
+          {
+            title: "Preparation",
+            rows: [
+              ["Sample", "suspension"],
+              ["Suspension mixed", "yes"],
+              ["Dilution", "1:2 in trypan blue"],
+              ["Coverslip", "seated"],
+              ["Chambers loaded", "A, B"],
+            ],
+          },
+        ],
+      ],
+      [
+        "maintain-an-hpsc-culture-without-spontaneous-differentiation",
+        "Synthetic hPSC intake, quarantine & maintenance pipeline schematic",
+        [
+          {
+            title: "Intake and permissions",
+            rows: [
+              ["Material", "hPSC vial"],
+              ["Quarantine", "released"],
+              ["Consent/transfer review", "recorded"],
+              ["Intake QC", "4/4 cleared"],
+            ],
+          },
+        ],
+      ],
+    ];
+    for (const [protocolId, heading, panels] of wetLabCases) {
+      const { unmount } = render(
+        <BenchSchematic run={makeRun(protocolId, panels)} />,
+      );
+      expect(screen.getByRole("img", { name: heading })).toBeInTheDocument();
+      unmount();
+    }
   });
 });

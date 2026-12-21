@@ -121,3 +121,58 @@ test("calculator navigation and results fit a narrow screen", async ({
     ),
   ).toBe(true);
 });
+
+test("Wave 7 bioethics and biosafety calculators render accessible SVG curves with zero API writes and no mobile overflow", async ({
+  page,
+}) => {
+  const writes: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/api/") &&
+      !["GET", "HEAD", "OPTIONS"].includes(request.method())
+    ) {
+      writes.push(request.url());
+    }
+  });
+
+  for (const target of [
+    {
+      id: "bioethics-dp-fdr-budget",
+      heading: "Differential privacy & Bayesian FDR budget",
+      svgTitle: "Bayesian PPV & FDR across prior prevalence",
+      tableHeader: "PPV (%)",
+    },
+    {
+      id: "biosafety-ach-bigelow-clearance",
+      heading: "Room ACH clearance & Bigelow thermal decay",
+      svgTitle: "Well-mixed room airborne clearance decay",
+      tableHeader: "Remaining C(t)/C₀ (%)",
+    },
+  ]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`/#/tools/${target.id}`);
+    await expect(
+      page.getByRole("heading", { name: target.heading, exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(
+      page.getByRole("img", { name: target.svgTitle }),
+    ).toBeVisible();
+    await page.getByText("View sampled curve values").click();
+    await expect(
+      page.getByRole("columnheader", { name: target.tableHeader }),
+    ).toBeVisible();
+    const accessibility = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(accessibility.violations).toEqual([]);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  expect(writes).toEqual([]);
+});

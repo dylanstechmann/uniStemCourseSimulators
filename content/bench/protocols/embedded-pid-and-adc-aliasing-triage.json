@@ -1,0 +1,284 @@
+{
+  "schema_version": "1.0",
+  "id": "embedded-pid-and-adc-aliasing-triage",
+  "version": "0.1.0",
+  "title": "Embedded PID loop bring-up & ADC aliasing triage",
+  "layer": 2,
+  "summary": "Perform safe torque-clamped bring-up on a synthetic 1 kHz discrete microcontroller servo-motor PID bench, verify open-loop encoder polarity before closing the loop, screen the idle ADC spectrum for Nyquist aliasing foldback, evaluate closed-loop step dynamics and anti-windup behavior, disable the motor stage cleanly, and issue a firmware bench disposition.",
+  "scenario": "A prototype 1 kHz discrete microcontroller servo-motor controller (sampling rate fs = 1000 Hz, Nyquist frequency fN = 500 Hz, nominal +48 encoder counts on a brief +5% open-loop PWM pulse, nominal closed-loop step overshoot ~8% and settling time ~0.14 s) arrives at the synthetic controls bench for bring-up triage. Configure a safe PWM torque clamp (≤ 35%) before energizing motor drive, verify open-loop encoder polarity before closing the PID loop, screen the idle sensor ADC for aliased switching noise, inspect firmware anti-windup and board filter jumpers, disable the motor stage cleanly, and record your classification and disposition.",
+  "guided_steps": [
+    "Set the firmware PWM torque clamp to ≤ 35% (e.g., 25%) before energizing open-loop or closed-loop motor drive.",
+    "Run the open-loop +5% PWM sign check first and verify positive encoder motion (nominal ~+48 counts; negative counts indicate swapped quadrature A/B feedback).",
+    "Measure the idle ADC noise spectrum at fs = 1000 Hz (fN = 500 Hz): expect a clean < 1.2 mVrms floor; a strong 150 Hz phantom tone (~18 mVrms) signals aliased 1850 Hz switching noise from a bypassed RC anti-aliasing filter.",
+    "Run a closed-loop PID step test (e.g., kp = 2.0, ki = 1.0 1/s) under the active PWM clamp to distinguish a clean damped step (~8% overshoot, ~0.14 s settle), 150 Hz derivative chatter, positive-feedback runaway guard trip, or ~44% integrator-windup overshoot (~0.62 s recovery). If open-loop already proved inverted polarity, you may stop without closing the loop.",
+    "Disable the motor PWM output stage (0% duty) before hardware jumper checks and before ending the bench run.",
+    "Inspect the firmware back-calculation anti-windup flag, analog RC anti-aliasing jumper (J4), and encoder A/B wiring table to confirm root cause.",
+    "Submit the classified finding and disposition: approve firmware bench check only when the unit is verified nominal; hold any bypassed-filter, inverted-encoder, or integrator-windup unit for control fix."
+  ],
+  "parameters": [
+    {
+      "name": "sample_rate_hz",
+      "value": 1000.0,
+      "unit": "Hz",
+      "label": "Discrete PID and ADC sampling rate (fs)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative 1 kHz embedded servo control tick and sensor ADC sampling rate."
+      }
+    },
+    {
+      "name": "nyquist_freq_hz",
+      "value": 500.0,
+      "unit": "Hz",
+      "label": "ADC Nyquist folding frequency (fN = fs / 2)",
+      "source": {
+        "kind": "cited",
+        "source_id": "embedded-systems-ref-adi-adc-dac",
+        "location": "Nyquist sampling criterion and aliasing foldback of out-of-band frequencies above fs/2"
+      }
+    },
+    {
+      "name": "safe_pwm_clamp_pct",
+      "value": 35.0,
+      "unit": "%",
+      "label": "Safe bring-up PWM torque clamp ceiling",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Conservative initial duty ceiling to bound torque during unverified embedded servo bring-up."
+      }
+    },
+    {
+      "name": "max_clean_adc_noise_mv",
+      "value": 1.2,
+      "unit": "mVrms",
+      "label": "Clean idle ADC RMS noise ceiling",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic idle ADC noise floor threshold when the analog RC anti-aliasing filter is engaged."
+      }
+    },
+    {
+      "name": "nominal_overshoot_pct",
+      "value": 8.0,
+      "unit": "%",
+      "label": "Nominal closed-loop step overshoot",
+      "source": {
+        "kind": "cited",
+        "source_id": "feedback-control-ref-mit-2-004-spring-2008",
+        "location": "Second-order closed-loop step response overshoot and damping characteristics"
+      }
+    },
+    {
+      "name": "nominal_settling_s",
+      "value": 0.14,
+      "unit": "s",
+      "label": "Nominal closed-loop step settling time",
+      "source": {
+        "kind": "cited",
+        "source_id": "feedback-control-ref-libretexts-iqbal-control",
+        "location": "PID step settling dynamics and integrator windup under actuator saturation"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "set_pwm_torque_clamp",
+      "label": "Set PWM torque clamp",
+      "params": [
+        {
+          "name": "clamp_pct",
+          "label": "PWM torque clamp",
+          "type": "number",
+          "min": 5.0,
+          "max": 100.0,
+          "unit": "%"
+        }
+      ]
+    },
+    {
+      "name": "run_open_loop_sign_check",
+      "label": "Run open-loop +5% PWM sign check",
+      "params": []
+    },
+    {
+      "name": "measure_adc_noise_spectrum",
+      "label": "Measure idle ADC noise spectrum (fs = 1 kHz)",
+      "params": []
+    },
+    {
+      "name": "run_closed_loop_step",
+      "label": "Run closed-loop PID step test",
+      "params": [
+        {
+          "name": "kp",
+          "label": "Proportional gain Kp",
+          "type": "number",
+          "min": 0.1,
+          "max": 10.0,
+          "unit": ""
+        },
+        {
+          "name": "ki",
+          "label": "Integral gain Ki",
+          "type": "number",
+          "min": 0.0,
+          "max": 10.0,
+          "unit": "1/s"
+        }
+      ]
+    },
+    {
+      "name": "inspect_anti_windup_and_filter",
+      "label": "Inspect anti-windup flag, RC filter & encoder wiring",
+      "params": []
+    },
+    {
+      "name": "disable_motor_stage",
+      "label": "Disable motor PWM stage (0% duty)",
+      "params": []
+    },
+    {
+      "name": "submit_pid_verdict",
+      "label": "Submit PID & ADC triage verdict",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Bench finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-closed-loop-pid",
+              "label": "Nominal closed-loop PID & clean ADC front-end"
+            },
+            {
+              "value": "anti-aliasing-filter-bypassed",
+              "label": "Analog RC anti-aliasing filter bypassed (150 Hz aliased foldback)"
+            },
+            {
+              "value": "inverted-encoder-feedback",
+              "label": "Inverted quadrature encoder feedback (positive-feedback runaway risk)"
+            },
+            {
+              "value": "integrator-windup-saturation",
+              "label": "Disabled anti-windup causing integrator-windup overshoot under saturation"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Firmware bench disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "approve-firmware-bench-check",
+              "label": "Approve synthetic firmware bench check"
+            },
+            {
+              "value": "hold-for-control-fix",
+              "label": "Hold unit for control/hardware fix"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "pwm-clamp-set-safely",
+      "severity": "critical",
+      "description": "Configure the PWM torque clamp to ≤ 35% before energizing open-loop or closed-loop motor drive.",
+      "rationale": "Energizing an unverified servo loop at 100% PWM ceiling risks mechanical endstop damage or overcurrent if polarity or tuning is wrong.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "open-loop-sign-verified",
+      "severity": "critical",
+      "description": "Run the open-loop +5% PWM sign check before attempting any closed-loop PID step test.",
+      "rationale": "Swapped encoder feedback converts negative feedback into unstable positive feedback that drives the actuator straight into rail saturation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "feedback-control-ref-mit-2-004-spring-2008",
+        "location": "Negative feedback sign convention and loop stability"
+      }
+    },
+    {
+      "id": "adc-spectrum-measured",
+      "severity": "major",
+      "description": "Measure the idle ADC noise spectrum at fs = 1000 Hz (fN = 500 Hz) to detect aliased switching tones.",
+      "rationale": "High-frequency switching noise above fN = 500 Hz folds into the control passband (e.g., 1850 Hz → 150 Hz) when the analog RC anti-aliasing filter is bypassed.",
+      "source": {
+        "kind": "cited",
+        "source_id": "embedded-systems-ref-adi-adc-dac",
+        "location": "Anti-aliasing filtering prior to ADC sampling and spectral foldback"
+      }
+    },
+    {
+      "id": "closed-loop-or-polarity-evaluated",
+      "severity": "critical",
+      "description": "Evaluate closed-loop step dynamics (or stop after open-loop sign check proves inverted encoder polarity).",
+      "rationale": "Closed-loop step testing exposes integrator-windup rail stick and aliased derivative chatter, while stopping on proven inverted polarity avoids unnecessary positive-feedback runaway.",
+      "source": {
+        "kind": "cited",
+        "source_id": "feedback-control-ref-libretexts-iqbal-control",
+        "location": "Closed-loop PID step response evaluation and saturation anti-windup"
+      }
+    },
+    {
+      "id": "firmware-filter-inspected",
+      "severity": "major",
+      "description": "Inspect firmware anti-windup configuration, RC anti-aliasing jumper, and encoder A/B wiring table.",
+      "rationale": "Correlating dynamic symptoms with firmware flags and board jumpers confirms root cause before rework.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "motor-disabled-at-end",
+      "severity": "critical",
+      "description": "Disable the motor PWM output stage cleanly (0% duty) before submitting the final verdict.",
+      "rationale": "Leaving an armed motor drive energized at the bench creates a pinch and unexpected-motion hazard during harness or jumper changes.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the embedded PID/ADC bench condition accurately from test evidence.",
+      "rationale": "Distinguishing ADC aliasing, inverted encoder wiring, and disabled anti-windup routes the defect to the right hardware or firmware fix.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-firmware-disposition",
+      "severity": "critical",
+      "description": "Approve firmware bench check only for a verified nominal unit; hold any faulted or improperly tested unit for control fix.",
+      "rationale": "Releasing firmware or hardware with aliasing chatter, inverted feedback, or integrator windup risks instability and actuator saturation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "embedded-systems-ref-adi-adc-dac",
+      "use": "Conceptual reference for ADC Nyquist sampling, aliasing foldback above fs/2, and analog anti-aliasing filtering."
+    },
+    {
+      "source_id": "feedback-control-ref-mit-2-004-spring-2008",
+      "use": "Conceptual reference for negative feedback sign conventions, loop stability, and closed-loop step overshoot."
+    },
+    {
+      "source_id": "feedback-control-ref-libretexts-iqbal-control",
+      "use": "Conceptual reference for discrete PID step settling dynamics and integrator windup under actuator saturation."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational embedded-control simulation only; not motor-drive safety certification, IEC 61508 or ISO 13849 functional-safety compliance, or authorization for physical hardware bring-up.",
+    "Plant inertia, viscous friction, quantization noise, PWM dead-time nonlinearities, and discrete derivative filter dynamics are simplified for deterministic conceptual triage.",
+    "Real motor-control benches require hardware E-stop circuits, mechanical guarding, current-limited power supplies, and institutionally approved lockout procedures."
+  ]
+}

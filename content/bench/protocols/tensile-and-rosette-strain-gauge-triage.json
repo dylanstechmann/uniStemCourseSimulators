@@ -1,0 +1,276 @@
+{
+  "schema_version": "1.0",
+  "id": "tensile-and-rosette-strain-gauge-triage",
+  "version": "0.1.0",
+  "title": "Uniaxial tensile & 0°/45°/90° rosette strain-gauge triage",
+  "layer": 2,
+  "summary": "Perform a nondestructive elastic tensile checkout on a synthetic Aluminum 6061-T6 teaching dogbone instrumented with a 0°/45°/90° rectangular strain-gauge rosette, clip-on extensometer, and wedge grips: zero bridges, screen zero-load thermal drift, load within the 5.5 kN elastic cap, evaluate Mohr invariants and apparent moduli, verify unload hysteresis, inspect hardware at zero load, and issue a dataset disposition.",
+  "scenario": "A synthetic Aluminum 6061-T6 teaching dogbone (cross-section A = 50.0 mm², gauge length L0 = 50.0 mm, nominal E = 69.0 GPa, ν = 0.33, synthetic yield σy = 275 MPa) is mounted in a simulated universal testing frame with a 0°/45°/90° rectangular strain-gauge rosette and clip-on extensometer. Stay at or below the 5.5 kN elastic cap (σ = 110 MPa = 0.40 σy), diagnose whether the setup is nominal or affected by a 45°/90° channel swap, uncompensated thermal drift, or wedge-grip slippage, unload cleanly, and record whether the elastic dataset should be accepted or re-instrumented.",
+  "guided_steps": [
+    "Measure the synthetic 6061-T6 coupon geometry (A = 50.0 mm², L0 = 50.0 mm) and zero the load cell plus all three 0°/45°/90° Wheatstone rosette bridges before applying load.",
+    "Run the 5-minute zero-load thermal hold at 0 kN: clean compensated bridges drift < 3 με, whereas missing dummy half-bridge compensation produces uniform hydrostatic drift (+140 to +185 με on all three channels), shifting Mohr's circle center without changing its radius.",
+    "Apply a nondestructive uniaxial tensile load ≤ 5.5 kN (≤ 110 MPa = 40% of synthetic 275 MPa yield) to remain strictly inside the linear-elastic regime.",
+    "Read the 0°/45°/90° rosette strains, Mohr invariants (ε_avg, γ_xy), and apparent moduli (E_ext vs. E_xh): nominal tension gives ε_90 ≈ −0.33 ε_0, γ_xy ≈ 0, and E_ext ≈ E_xh ≈ 69 GPa; swapped 45°/90° leads yield negative ε_45, positive ε_90, and large spurious γ_xy; wedge-grip slippage drops E_xh to ~28 GPa while E_ext stays near 69 GPa.",
+    "Unload cleanly to 0.0 kN and check unload hysteresis: nominal elastic return leaves < 5 με rosette residual and < 0.01 mm crosshead residual, whereas wedge-grip slippage leaves 0.38–0.55 mm non-recoverable crosshead displacement.",
+    "At zero load (0 kN), inspect the DAQ terminal block, dummy compensation gauge, and wedge-grip serrations to verify the physical root cause.",
+    "Submit the classified finding and dataset disposition: accept the elastic dataset only when all checks confirm a nominal setup; otherwise reject and re-instrument."
+  ],
+  "parameters": [
+    {
+      "name": "coupon_area_mm2",
+      "value": 50.0,
+      "unit": "mm^2",
+      "label": "Synthetic coupon cross-sectional area A",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic Aluminum 6061-T6 teaching dogbone gauge cross-section (10.0 mm × 5.0 mm)."
+      }
+    },
+    {
+      "name": "gauge_length_mm",
+      "value": 50.0,
+      "unit": "mm",
+      "label": "Synthetic extensometer gauge length L0",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic teaching gauge length for extensometer and crosshead strain comparison."
+      }
+    },
+    {
+      "name": "nominal_modulus_gpa",
+      "value": 69.0,
+      "unit": "GPa",
+      "label": "Nominal synthetic Al 6061-T6 Young's modulus E",
+      "source": {
+        "kind": "cited",
+        "source_id": "mechanics-of-materials-ref-mit-2-001",
+        "location": "Hooke's law and uniaxial elastic modulus for aluminum alloys"
+      }
+    },
+    {
+      "name": "nominal_poisson_ratio",
+      "value": 0.33,
+      "unit": "ratio",
+      "label": "Nominal synthetic Al 6061-T6 Poisson's ratio ν",
+      "source": {
+        "kind": "cited",
+        "source_id": "mechanics-of-materials-ref-mit-2-001",
+        "location": "Transverse contraction and Poisson's ratio under uniaxial tension"
+      }
+    },
+    {
+      "name": "yield_strength_mpa",
+      "value": 275.0,
+      "unit": "MPa",
+      "label": "Synthetic Al 6061-T6 yield strength σy",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative synthetic teaching yield stress for 6061-T6 aluminum; not certified lot qualification data."
+      }
+    },
+    {
+      "name": "safe_load_cap_kn",
+      "value": 5.5,
+      "unit": "kN",
+      "label": "Safe nondestructive elastic load cap (40% σy = 110 MPa)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic elastic verification ceiling keeping stress ≤ 0.40 σy on A = 50.0 mm²."
+      }
+    },
+    {
+      "name": "thermal_drift_limit_ue",
+      "value": 3.0,
+      "unit": "με",
+      "label": "Zero-load 5-minute thermal stability limit",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic teaching threshold separating compensated half-bridge noise (< 3 με) from uncompensated drift."
+      }
+    },
+    {
+      "name": "rosette_unload_limit_ue",
+      "value": 5.0,
+      "unit": "με",
+      "label": "Elastic unload residual rosette strain threshold",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic elastic zero-return window for bonded foil strain gauges."
+      }
+    },
+    {
+      "name": "crosshead_slip_threshold_mm",
+      "value": 0.05,
+      "unit": "mm",
+      "label": "Crosshead unload slippage hysteresis threshold",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic threshold separating nominal elastic return (< 0.01 mm) from wedge-grip slippage (0.38–0.55 mm)."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "measure_coupon_and_zero_bridges",
+      "label": "Measure coupon geometry & zero bridges",
+      "params": []
+    },
+    {
+      "name": "run_zero_load_thermal_hold",
+      "label": "Run 5-minute zero-load thermal hold",
+      "params": []
+    },
+    {
+      "name": "apply_tensile_load",
+      "label": "Apply uniaxial tensile load",
+      "params": [
+        {
+          "name": "load_kn",
+          "label": "Tensile load",
+          "type": "number",
+          "min": 0.0,
+          "max": 14.0,
+          "unit": "kN"
+        }
+      ]
+    },
+    {
+      "name": "read_rosette_and_extensometer",
+      "label": "Read 0°/45°/90° rosette & extensometer",
+      "params": []
+    },
+    {
+      "name": "unload_to_zero",
+      "label": "Unload to 0 kN & check hysteresis",
+      "params": []
+    },
+    {
+      "name": "inspect_wiring_and_grips",
+      "label": "Inspect DAQ wiring & wedge grips (0 kN)",
+      "params": []
+    },
+    {
+      "name": "submit_tensile_verdict",
+      "label": "Submit tensile triage finding & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Bench finding",
+          "type": "choice",
+          "options": [
+            {"value": "nominal-elastic-rosette", "label": "Nominal linear-elastic rosette & grips"},
+            {"value": "rosette-45-channel-swap", "label": "Rosette 45°/90° DAQ channel swap"},
+            {"value": "uncompensated-thermal-drift", "label": "Uncompensated thermal drift (missing dummy gauge)"},
+            {"value": "grip-slippage-compliance", "label": "Wedge-grip slippage & excess crosshead compliance"}
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Dataset disposition",
+          "type": "choice",
+          "options": [
+            {"value": "accept-elastic-dataset", "label": "Accept synthetic elastic dataset"},
+            {"value": "re-instrument-and-retest", "label": "Re-instrument and retest"}
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "bridges-zeroed-before-load",
+      "severity": "critical",
+      "description": "Measure coupon geometry and zero all Wheatstone rosette bridges and the load cell before applying tensile load.",
+      "rationale": "Loading before zeroing introduces uncalibrated tare offsets across all rosette channels and invalidates elastic strain reduction.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "thermal-hold-checked",
+      "severity": "major",
+      "description": "Run the 5-minute zero-load thermal hold at 0 kN to verify temperature compensation.",
+      "rationale": "Uncompensated thermal drift adds a uniform hydrostatic strain shift to all three rosette gauges, displacing Mohr's circle center without changing its radius.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-elastic-load-cap",
+      "severity": "critical",
+      "description": "Keep applied uniaxial tensile load ≤ 5.5 kN (≤ 110 MPa, 40% of synthetic 6061-T6 yield).",
+      "rationale": "Exceeding the nondestructive elastic ceiling risks localized yielding and permanent plastic set in a reusable teaching coupon.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mechanics-of-materials-ref-mit-2-001",
+        "location": "Uniaxial normal stress σ = F/A and linear-elastic working range below yield"
+      }
+    },
+    {
+      "id": "rosette-and-modulus-measured",
+      "severity": "critical",
+      "description": "Read 0°/45°/90° rosette strains, Mohr invariants, and extensometer vs. crosshead apparent moduli under load.",
+      "rationale": "Comparing ε_0, ε_45, ε_90, γ_xy, E_ext, and E_xh separates channel-wiring swaps, hydrostatic drift, and grip-compliance artifacts.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mechanics-of-materials-ref-libretexts-roylance",
+        "location": "2D strain transformation, rectangular rosette equations, and Mohr's circle invariants"
+      }
+    },
+    {
+      "id": "unload-hysteresis-verified",
+      "severity": "major",
+      "description": "Unload cleanly to 0 kN and verify both rosette and crosshead zero-return hysteresis.",
+      "rationale": "Non-recoverable crosshead displacement paired with elastic rosette return confirms wedge-grip slippage rather than coupon plasticity.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mechanics-of-materials-ref-mit-2-001",
+        "location": "Reversible elastic unloading versus non-recoverable hysteresis"
+      }
+    },
+    {
+      "id": "unloaded-at-end",
+      "severity": "major",
+      "description": "Return the tensile frame to 0.0 kN before concluding triage.",
+      "rationale": "Leaving a specimen under stored elastic tensile energy creates a mechanical hazard during inspection or teardown.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the rosette and load-frame condition accurately from thermal, Mohr-invariant, modulus, and unload evidence.",
+      "rationale": "Accurate triage directs corrective work to DAQ channel wiring, half-bridge thermal compensation, or wedge-grip jaw maintenance.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mechanics-of-materials-ref-libretexts-roylance",
+        "location": "Mohr's circle interpretation of strain invariants and shear strain"
+      }
+    },
+    {
+      "id": "safe-dataset-disposition",
+      "severity": "critical",
+      "description": "Accept the elastic dataset only when all checks confirm a nominal setup; require re-instrumentation and retest for any faulted or incomplete run.",
+      "rationale": "Accepting swapped-channel, thermally drifted, or grip-slipped strain data corrupts downstream modulus and stress-state calculations.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "mechanics-of-materials-ref-mit-2-001",
+      "use": "Conceptual reference for uniaxial axial stress-strain relations, Hooke's law, Poisson's ratio, and elastic unloading."
+    },
+    {
+      "source_id": "mechanics-of-materials-ref-libretexts-roylance",
+      "use": "Conceptual reference for 2D strain transformation, rectangular 0°/45°/90° rosette reduction, and Mohr's circle invariants."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational mechanics-of-materials simulation only — NOT ASTM E8/E8M material qualification, PE structural engineering sign-off, or universal testing machine (UTM) safety authorization.",
+    "Linear-elastic constitutive behavior, Wheatstone bridge thermal drift, crosshead compliance, and wedge-grip slippage hysteresis are simplified teaching models rather than certified material test records.",
+    "Real tensile frame operation requires trained laboratory supervision, physical guards and interlocks, calibrated load cells and extensometers, and adherence to institutional mechanical safety procedures."
+  ]
+}

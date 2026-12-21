@@ -1,0 +1,271 @@
+{
+  "schema_version": "1.0",
+  "id": "ddpcr-vector-titer-and-contamination-triage",
+  "version": "0.1.0",
+  "title": "Synthetic ddPCR AAV vector titer & contamination triage",
+  "layer": 2,
+  "summary": "Perform a synthetic paper-and-data droplet digital PCR (ddPCR) AAV vector genome titer QC run: verify pre-PCR zone and NTC inclusion, generate emulsion droplets, inspect the 10,000-droplet and NTC contamination gates, evaluate Poisson λ = -ln(1 - k/N) near the Cramér–Rao optimum (λ* ≈ 1.59), run a 10× re-dilution diagnostic and UV A260/A280 cross-check, seal the post-PCR plate for closed-lid disposal, and issue an accept or invalidate-and-reassay disposition.",
+  "scenario": "A synthetic educational AAV viral-vector reference lot (prepared at an initial 1e4× dilution, synthetic partition volume 0.85 nL, expected full-enriched UV A260/A280 ≈ 1.32) is queued for paper-and-data ddPCR genome titer QC. Verify pre-PCR unidirectional workflow and NTC setup before emulsion generation, distinguish a nominal optimal-λ assay from template overload saturation, NTC amplicon carryover, or low-droplet emulsion failure, seal the post-PCR plate before concluding, and record a safe titer disposition. This is a synthetic data-interpretation exercise only—not clinical diagnostics, GMP batch release, or wet-lab viral vector propagation.",
+  "guided_steps": [
+    "Verify unidirectional pre-PCR workspace setup, dedicated barrier tips, and inclusion of a paired no-template control (NTC) well before generating droplets.",
+    "Generate synthetic microfluidic emulsion droplets and complete endpoint cycling before optical reading.",
+    "Read droplet QC and NTC controls: confirm accepted droplet count N ≥ 10,000 and NTC positive droplets k_NTC ≤ 2.",
+    "Read the sample fluorescence channel at 1e4× dilution and evaluate Poisson λ = -ln(1 - k/N) against the Cramér–Rao optimum (λ* ≈ 1.59) and the saturation limit (λ > 5.5, >99.5% positive droplets).",
+    "Run the 10× additional re-dilution diagnostic to verify whether saturation drops cleanly into λ ≈ 0.5–1.5 (confirming template overload) or whether NTC contamination or low droplet count persists.",
+    "Cross-check the synthetic AAV stock aliquot UV A260/A280 absorbance ratio (~1.32 full-enriched synthetic lot).",
+    "Seal the post-PCR ddPCR plate/cartridge for closed-lid disposal before concluding to prevent amplicon aerosol carryover.",
+    "Submit the classified finding and disposition: accept the synthetic titer only when the plate is nominal and verified; invalidate and require formal re-assay for template overload saturation, NTC carryover, or low-droplet emulsion failure."
+  ],
+  "parameters": [
+    {
+      "name": "min_accepted_droplets",
+      "value": 10000,
+      "unit": "droplets",
+      "label": "Minimum accepted droplets QC gate",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard synthetic partition-count QC gate per ddPCR well for reliable Poisson precision."
+      }
+    },
+    {
+      "name": "max_ntc_positive_droplets",
+      "value": 2,
+      "unit": "droplets",
+      "label": "Maximum allowed NTC positive droplets",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic no-template control ceiling to flag PCR amplicon carryover contamination."
+      }
+    },
+    {
+      "name": "optimal_lambda_cramer_rao",
+      "value": 1.59,
+      "unit": "copies/droplet",
+      "label": "Cramér–Rao optimal Poisson λ*",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "location": "Quantitative biomolecular assay analysis and Poisson partitioning statistics"
+      }
+    },
+    {
+      "name": "saturation_lambda_limit",
+      "value": 5.5,
+      "unit": "copies/droplet",
+      "label": "Upper Poisson λ saturation threshold",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Above λ = 5.5 (>99.5% positive droplets), negative-droplet counts become too sparse for reliable quantitation."
+      }
+    },
+    {
+      "name": "droplet_volume_nl",
+      "value": 0.85,
+      "unit": "nL",
+      "label": "Synthetic droplet partition volume",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Nominal microfluidic nanoliter droplet volume used in the synthetic vg/mL calculation."
+      }
+    },
+    {
+      "name": "initial_dilution_factor",
+      "value": 10000,
+      "unit": "x",
+      "label": "Initial sample dilution factor",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic initial 1e4× effective dilution targeting optimal Poisson occupancy."
+      }
+    },
+    {
+      "name": "nominal_uv_a260_a280",
+      "value": 1.32,
+      "unit": "ratio",
+      "label": "Nominal synthetic full-enriched UV A260/A280 ratio",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-libretexts-biotech",
+        "location": "Nucleic acid and protein spectrophotometric A260/A280 characterization"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_pre_pcr_setup_and_ntc",
+      "label": "Verify pre-PCR zone & NTC setup",
+      "params": []
+    },
+    {
+      "name": "generate_droplets",
+      "label": "Generate emulsion droplets & cycle",
+      "params": []
+    },
+    {
+      "name": "read_droplet_qc_and_ntc",
+      "label": "Read droplet count QC & NTC well",
+      "params": []
+    },
+    {
+      "name": "read_sample_channel_lambda",
+      "label": "Read sample channel & Poisson λ",
+      "params": []
+    },
+    {
+      "name": "run_tenfold_redilution_check",
+      "label": "Run 10× re-dilution diagnostic",
+      "params": []
+    },
+    {
+      "name": "measure_uv_a260_a280",
+      "label": "Measure UV A260/A280 cross-check",
+      "params": []
+    },
+    {
+      "name": "seal_and_dispose_plate",
+      "label": "Seal post-PCR plate for closed-lid disposal",
+      "params": []
+    },
+    {
+      "name": "submit_ddpcr_verdict",
+      "label": "Submit ddPCR QC finding & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Assay QC finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-optimal-lambda",
+              "label": "Nominal optimal-λ assay (droplet count & NTC pass)"
+            },
+            {
+              "value": "template-overload-saturation",
+              "label": "Template overload saturation (λ > 5.5, >99.5% positive droplets)"
+            },
+            {
+              "value": "ntc-amplicon-carryover",
+              "label": "NTC amplicon carryover contamination (> 2 positive NTC droplets)"
+            },
+            {
+              "value": "low-droplet-count-emulsion-failure",
+              "label": "Low droplet count emulsion failure (< 10,000 accepted droplets)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Synthetic titer disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "accept-synthetic-titer",
+              "label": "Accept synthetic AAV vector titer"
+            },
+            {
+              "value": "invalidate-and-reassay",
+              "label": "Invalidate assay plate and require formal re-assay"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "pre-pcr-ntc-verified",
+      "severity": "critical",
+      "description": "Verify unidirectional pre-PCR workspace setup and paired NTC well inclusion before generating droplets.",
+      "rationale": "Pre-PCR spatial discipline and mandatory NTC controls are the primary defense against false-positive PCR amplicon carryover.",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-libretexts-biotech",
+        "location": "PCR contamination control and no-template control (NTC) verification"
+      }
+    },
+    {
+      "id": "droplets-generated",
+      "severity": "major",
+      "description": "Generate microfluidic emulsion droplets and complete endpoint cycling.",
+      "rationale": "Partitioning the reaction into thousands of nanoliter droplets is required before Poisson counting.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "droplet-count-and-ntc-checked",
+      "severity": "critical",
+      "description": "Inspect accepted droplet count (≥ 10,000) and NTC positive droplet count (≤ 2).",
+      "rationale": "Low partition counts degrade statistical precision and positive NTC droplets invalidate the entire plate due to carryover.",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "location": "Assay quality gating and statistical control verification"
+      }
+    },
+    {
+      "id": "sample-lambda-measured",
+      "severity": "critical",
+      "description": "Read the sample fluorescence channel and evaluate Poisson λ = -ln(1 - k/N).",
+      "rationale": "Checking positive fraction and λ identifies whether the dilution sits near the Cramér–Rao optimum or is saturated above λ = 5.5.",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-mit-ocw-20-320-syllabus",
+        "location": "Poisson partition occupancy and quantitative biomolecular estimation"
+      }
+    },
+    {
+      "id": "redilution-and-uv-checked",
+      "severity": "major",
+      "description": "Run both the 10× re-dilution diagnostic and the orthogonal UV A260/A280 cross-check.",
+      "rationale": "A 10× dilution diagnostic distinguishes true template saturation from carryover or emulsion failure, while UV A260/A280 cross-checks synthetic capsid nucleic-acid ratio.",
+      "source": {
+        "kind": "cited",
+        "source_id": "gene-therapy-ref-libretexts-biotech",
+        "location": "Serial dilution linearity verification and UV spectrophotometric cross-checks"
+      }
+    },
+    {
+      "id": "post-pcr-plate-sealed",
+      "severity": "major",
+      "description": "Seal the post-PCR ddPCR plate for closed-lid disposal before concluding.",
+      "rationale": "Unsealing post-PCR plates releases concentrated amplicon aerosols that contaminate future NTC wells across the laboratory.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the synthetic ddPCR assay condition accurately from droplet QC, NTC, λ, and re-dilution readouts.",
+      "rationale": "Correct root-cause triage directs remediation to formal higher-dilution re-assay, amplicon decontamination, or fresh droplet generation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-titer-disposition",
+      "severity": "critical",
+      "description": "Accept the synthetic titer only when the plate is nominal and verified; invalidate and re-assay any saturated, contaminated, or low-droplet plate.",
+      "rationale": "Releasing a titer from an overloaded, contaminated, or emulsion-failed plate corrupts downstream vector characterization.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "gene-therapy-ref-mit-ocw-20-320-syllabus",
+      "use": "Conceptual reference for quantitative biomolecular assay analysis and Poisson partitioning statistics."
+    },
+    {
+      "source_id": "gene-therapy-ref-libretexts-biotech",
+      "use": "Conceptual reference for PCR contamination controls, serial dilution linearity, and UV A260/A280 characterization."
+    }
+  ],
+  "limitations": [
+    "Synthetic paper-and-data educational ddPCR & AAV QC model only; not clinical diagnostics, GMP viral-vector batch release, human dosing guidance, or wet-lab viral vector propagation instructions.",
+    "Droplet fluorescence rain, primer-dimer kinetics, DNase pretreatment, ITR secondary-structure bias, and partial-to-empty capsid distributions are idealized.",
+    "Real molecular biology workflows require institutional biosafety training, physical pre-/post-PCR room separation, validated SOPs, and regulated analytical qualification."
+  ]
+}

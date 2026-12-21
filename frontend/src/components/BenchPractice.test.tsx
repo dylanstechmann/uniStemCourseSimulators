@@ -2,6 +2,7 @@ import { render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api, ApiError } from "../api";
+import { benchCatalog, benchProtocolsForCourse } from "../benchCatalog";
 import type { BenchProtocol, BenchRun } from "../types";
 import { BenchPractice } from "./BenchPractice";
 
@@ -441,5 +442,26 @@ describe("bench practice", () => {
         name: "Synthetic electronics bench & oscilloscope schematic",
       }),
     ).toBeInTheDocument();
+  });
+
+  it("registers all 22 bench protocols in benchCatalog with Wave 7 cross-track course links", () => {
+    expect(benchCatalog).toHaveLength(22);
+    expect(
+      benchProtocolsForCourse("analytical-chemistry").map((p) => p.id),
+    ).toContain("hplc-van-deemter-and-column-triage");
+    expect(benchProtocolsForCourse("gene-therapy").map((p) => p.id)).toContain(
+      "ddpcr-vector-titer-and-contamination-triage",
+    );
+    expect(
+      benchProtocolsForCourse("mechanics-of-materials").map((p) => p.id),
+    ).toContain("tensile-and-rosette-strain-gauge-triage");
+    expect(
+      benchProtocolsForCourse("nuclear-thermal-hydraulics-materials").map(
+        (p) => p.id,
+      ),
+    ).toContain("thermal-hydraulics-loop-and-dnb-margin-triage");
+    expect(
+      benchProtocolsForCourse("feedback-control").map((p) => p.id),
+    ).toContain("embedded-pid-and-adc-aliasing-triage");
   });
 });

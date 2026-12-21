@@ -1,0 +1,1567 @@
+import type { BenchRun } from "../../types";
+import {
+  fillFor,
+  latestActionEntry,
+  panelMap,
+  panelRows,
+  parseFirstNumber,
+  strokeFor,
+  type BadgeState,
+  type StatusBadge,
+} from "./shared";
+
+/* 1. Synthetic Radiation-Shielding & Door-Interlock Audit ------------------- */
+
+export function buildShieldingView(run: BenchRun) {
+  const bay = panelMap(run, "Synthetic test-bay status");
+  const meterRaw = bay.get("Active survey meter") ?? "primary (unverified)";
+  const meterVerified = meterRaw.includes("check-source verified");
+  const bgLogged = bay.get("Ambient background logged") === "yes";
+  const interlockRaw = bay.get("Door interlock test") ?? "not tested";
+  const interlockState: BadgeState = interlockRaw.startsWith("PASS")
+    ? "ok"
+    : interlockRaw.startsWith("FAIL")
+      ? "alert"
+      : "neutral";
+  const shutterOpen = bay.get("Synthetic test shutter") === "TEST-OPEN";
+  const lockedOut = (bay.get("Bay lock-out tag") ?? "").startsWith("APPLIED");
+  const limit =
+    parseFirstNumber(bay.get("Boundary rate limit (synthetic)")) ?? 2;
+
+  const surveyMap = new Map<string, { raw: string; rate: number | null }>();
+  for (const [station, val] of panelRows(
+    run,
+    "Active-shutter boundary survey",
+  )) {
+    surveyMap.set(station, { raw: val, rate: parseFirstNumber(val) });
+  }
+
+  const stations: {
+    id: string;
+    label: string;
+    x: number;
+    y: number;
+  }[] = [
+    { id: "north-wall", label: "North wall", x: 250, y: 20 },
+    { id: "east-seam", label: "East seam", x: 430, y: 92 },
+    { id: "viewing-port", label: "Viewing port", x: 250, y: 172 },
+    { id: "control-desk", label: "Control desk", x: 495, y: 162 },
+  ];
+
+  const badges: StatusBadge[] = [
+    {
+      label: `Meter: ${meterRaw}`,
+      state: meterVerified ? "ok" : "warn",
+    },
+    {
+      label: `Interlock: ${interlockRaw.startsWith("PASS") ? "PASS" : interlockRaw.startsWith("FAIL") ? "FAIL" : "untested"}`,
+      state: interlockState,
+    },
+    {
+      label: `Shutter: ${shutterOpen ? "TEST-OPEN" : "CLOSED"}`,
+      state: shutterOpen ? "warn" : "ok",
+    },
+    {
+      label: lockedOut ? "Lock-out: APPLIED" : "Lock-out: not applied",
+      state: lockedOut ? "ok" : "neutral",
+    },
+  ];
+
+  const svg = (
+    <>
+      {/* Shielded bay walls */}
+      <rect
+        x="150"
+        y="52"
+        width="255"
+        height="112"
+        rx="4"
+        fill="#eef3ef"
+        stroke="#44524a"
+        strokeWidth="6"
+      />
+      <text
+        x="277"
+        y="74"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Synthetic shielded test bay
+      </text>
+
+      {/* Source housing & shutter */}
+      <rect
+        x="215"
+        y="90"
+        width="72"
+        height="40"
+        rx="4"
+        fill="#d9e3d9"
+        stroke="#1c2822"
+        strokeWidth="1.5"
+      />
+      <text
+        x="251"
+        y="108"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Synthetic
+      </text>
+      <text x="251" y="121" textAnchor="middle" fontSize="10" fill="#1c2822">
+        source
+      </text>
+
+      {/* Shutter gate */}
+      {shutterOpen ? (
+        <>
+          <polygon
+            points="287,98 398,74 398,146 287,122"
+            fill="#fdf2e3"
+            stroke="#7a4d0b"
+            strokeWidth="1.4"
+            strokeDasharray="5 3"
+          />
+          <text
+            x="345"
+            y="114"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="700"
+            fill="#5d3605"
+          >
+            TEST-OPEN
+          </text>
+        </>
+      ) : (
+        <>
+          <rect
+            x="287"
+            y="92"
+            width="12"
+            height="36"
+            fill="#174b3a"
+            stroke="#103a2d"
+          />
+          <text
+            x="344"
+            y="114"
+            textAnchor="middle"
+            fontSize="11"
+            fontWeight="700"
+            fill="#174b3a"
+          >
+            Shutter CLOSED
+          </text>
+        </>
+      )}
+
+      {/* Entry door + interlock latch */}
+      <rect
+        x="142"
+        y="92"
+        width="16"
+        height="40"
+        fill={fillFor(interlockState)}
+        stroke={strokeFor(interlockState)}
+        strokeWidth="2"
+      />
+      <rect
+        x="18"
+        y="76"
+        width="114"
+        height="68"
+        rx="6"
+        fill={fillFor(interlockState)}
+        stroke={strokeFor(interlockState)}
+        strokeWidth="1.5"
+      />
+      <text
+        x="75"
+        y="97"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Door interlock
+      </text>
+      <text
+        x="75"
+        y="115"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="700"
+        fill={strokeFor(interlockState)}
+      >
+        {interlockState === "ok"
+          ? "PASS (trips)"
+          : interlockState === "alert"
+            ? "FAIL (active!)"
+            : "Not tested"}
+      </text>
+      <text x="75" y="132" textAnchor="middle" fontSize="10" fill="#44524a">
+        {bgLogged ? "Background logged" : "Background pending"}
+      </text>
+
+      {/* Lock-out tag card */}
+      <rect
+        x="18"
+        y="160"
+        width="114"
+        height="42"
+        rx="6"
+        fill={lockedOut ? "#e5f0e8" : "#f1f5f0"}
+        stroke={lockedOut ? "#174b3a" : "#87978d"}
+        strokeWidth="1.5"
+      />
+      <text
+        x="75"
+        y="179"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Bay lock-out tag
+      </text>
+      <text
+        x="75"
+        y="194"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill={lockedOut ? "#103a2d" : "#59685f"}
+      >
+        {lockedOut ? "APPLIED" : "Not applied"}
+      </text>
+
+      {/* 4 Perimeter survey stations */}
+      {stations.map((st) => {
+        const info = surveyMap.get(st.id);
+        const overLimit =
+          info?.rate !== null && info?.rate !== undefined && info.rate > limit;
+        const stState: BadgeState = !info
+          ? "neutral"
+          : overLimit
+            ? "alert"
+            : "ok";
+        return (
+          <g key={st.id}>
+            <rect
+              x={st.x}
+              y={st.y}
+              width="126"
+              height="36"
+              rx="6"
+              fill={fillFor(stState)}
+              stroke={strokeFor(stState)}
+              strokeWidth={overLimit ? "2.2" : "1.4"}
+              strokeDasharray={info ? undefined : "4 3"}
+            />
+            <text
+              x={st.x + 63}
+              y={st.y + 15}
+              textAnchor="middle"
+              fontSize="10.5"
+              fontWeight="700"
+              fill="#1c2822"
+            >
+              {st.label}
+            </text>
+            <text
+              x={st.x + 63}
+              y={st.y + 29}
+              textAnchor="middle"
+              fontSize="10"
+              fontWeight="600"
+              fill={strokeFor(stState)}
+            >
+              {info && info.rate !== null
+                ? `${info.rate.toFixed(3)} u/h${overLimit ? " HIGH!" : ""}`
+                : "Not surveyed"}
+            </text>
+          </g>
+        );
+      })}
+
+      {/* Limit key */}
+      <text x="495" y="40" fontSize="10.5" fontWeight="600" fill="#44524a">
+        Limit: ≤ {limit} units/h
+      </text>
+      <text x="495" y="56" fontSize="10" fill="#59685f">
+        Meter: {meterRaw.split(" ")[0]}
+      </text>
+    </>
+  );
+
+  return {
+    heading: "Synthetic test-bay & perimeter survey schematic",
+    caption:
+      "Displays door-interlock test result, shutter position, lock-out tag, and surveyed boundary stations relative to the synthetic limit.",
+    badges,
+    svg,
+  };
+}
+
+/* 2. Electronic Bench Power-Supply & Op-Amp Triage -------------------------- */
+
+export function buildOpAmpView(run: BenchRun) {
+  const bench = panelMap(run, "Synthetic electronics bench");
+  const limitRaw = bench.get("Bench PSU current limit") ?? "500 mA";
+  const limitMa = parseFirstNumber(limitRaw) ?? 500;
+  const limitConfigured = limitRaw.includes("configured");
+  const railsOn = bench.get("Dual ±12 V rails") === "ENABLED";
+  const sineOn = bench.get("1 kHz test sine (100 mVpk)") === "ACTIVE";
+  const dcProbed = bench.get("DC output offset probed") === "yes";
+  const scopeMeasured = bench.get("Oscilloscope output probed") === "yes";
+
+  const powerEntry = latestActionEntry(run.log, "enable_power_rails");
+  const iqEntry = latestActionEntry(run.log, "measure_quiescent_current");
+  const dcEntry = latestActionEntry(run.log, "probe_dc_offset");
+  const scopeEntry = latestActionEntry(run.log, "measure_scope_output");
+
+  const powerText = powerEntry?.events.map((e) => e.text).join(" ") ?? "";
+  const iqText = iqEntry?.events.map((e) => e.text).join(" ") ?? "";
+  const dcText = dcEntry?.events.map((e) => e.text).join(" ") ?? "";
+  const scopeEvent = scopeEntry?.events.find((e) => e.kind === "readout");
+  const scopeText = scopeEvent?.text ?? "";
+
+  const ccClamp =
+    railsOn &&
+    (powerText.includes("constant-current (CC)") ||
+      powerText.includes("overheated") ||
+      iqText.includes("CC clamp"));
+  const psuState: BadgeState = !railsOn ? "neutral" : ccClamp ? "alert" : "ok";
+
+  let waveKind: "standby" | "clean" | "ringing" | "saturated" | "flat" =
+    "standby";
+  let waveLabel = "Probe scope to view trace";
+  if (scopeMeasured && scopeText) {
+    const ringingMhz = scopeEvent?.data?.ringing_mhz;
+    if (
+      typeof ringingMhz === "number" ||
+      scopeText.includes("sustained high-frequency ringing")
+    ) {
+      waveKind = "ringing";
+      waveLabel =
+        typeof ringingMhz === "number"
+          ? `${ringingMhz} MHz HF ringing!`
+          : "2.4 MHz HF ringing!";
+    } else if (scopeText.includes("pegged") || scopeText.includes("rail")) {
+      waveKind = "saturated";
+      waveLabel = "Pegged near ±11.4 V rail";
+    } else if (scopeText.includes("clean 1 kHz sine")) {
+      waveKind = "clean";
+      const gainVal = scopeEvent?.data?.gain;
+      waveLabel =
+        typeof gainVal === "number"
+          ? `Clean 1 kHz (gain ${gainVal.toFixed(2)}×)`
+          : "Clean 1 kHz sine";
+    } else {
+      waveKind = "flat";
+      waveLabel = "Flat 0.0 V output";
+    }
+  }
+
+  const iqVal = iqEntry?.events.find((e) => e.kind === "readout")?.data?.iq_ma;
+  const dcVal = dcEntry?.events.find((e) => e.kind === "readout")?.data?.vdc_v;
+
+  // Generate SVG polyline for scope screen (box x=435..615, y=44..152, center y=98)
+  const tracePts: string[] = [];
+  const x0 = 442;
+  const w = 166;
+  const yc = 98;
+  for (let i = 0; i <= 80; i += 1) {
+    const u = i / 80;
+    const x = x0 + u * w;
+    let y = yc;
+    if (waveKind === "clean") {
+      y = yc - 32 * Math.sin(u * 4 * Math.PI);
+    } else if (waveKind === "ringing") {
+      y = yc - 14 * Math.sin(u * 4 * Math.PI) - 26 * Math.sin(u * 38 * Math.PI);
+    } else if (waveKind === "saturated") {
+      y = yc - 40;
+    }
+    tracePts.push(`${x.toFixed(1)},${y.toFixed(1)}`);
+  }
+
+  const badges: StatusBadge[] = [
+    {
+      label: `PSU limit: ${limitMa} mA (${limitConfigured ? "set" : "default"})`,
+      state: limitConfigured && limitMa <= 35 ? "ok" : "warn",
+    },
+    {
+      label: `Rails: ${!railsOn ? "OFF" : ccClamp ? "CC CLAMP / FAULT" : "±12 V CV"}`,
+      state: psuState,
+    },
+    {
+      label: `1 kHz sine: ${sineOn ? "ACTIVE" : "OFF"}`,
+      state: sineOn ? "ok" : "neutral",
+    },
+    {
+      label: `Scope: ${waveLabel}`,
+      state:
+        waveKind === "clean"
+          ? "ok"
+          : waveKind === "ringing" || waveKind === "saturated"
+            ? "alert"
+            : "neutral",
+    },
+  ];
+
+  const svg = (
+    <>
+      {/* Dual-rail Bench PSU */}
+      <rect
+        x="18"
+        y="30"
+        width="156"
+        height="156"
+        rx="8"
+        fill={fillFor(psuState)}
+        stroke={strokeFor(psuState)}
+        strokeWidth="1.8"
+      />
+      <text
+        x="96"
+        y="52"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Dual ±12 V PSU
+      </text>
+      <rect x="32" y="62" width="128" height="40" rx="4" fill="#1c2822" />
+      <text
+        x="96"
+        y="80"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="700"
+        fill={ccClamp ? "#ffb4ad" : railsOn ? "#b6d978" : "#c7d4cc"}
+      >
+        {!railsOn ? "OUTPUT OFF" : ccClamp ? "CC CLAMP!" : "±12.0 V CV"}
+      </text>
+      <text x="96" y="95" textAnchor="middle" fontSize="10" fill="#e5f0e8">
+        Ilim: {limitMa} mA
+      </text>
+      <text x="32" y="124" fontSize="10.5" fill="#1c2822" fontWeight="600">
+        Iq:{" "}
+        {typeof iqVal === "number" ? `${iqVal.toFixed(2)} mA` : "not measured"}
+      </text>
+      <text x="32" y="142" fontSize="10.5" fill="#1c2822" fontWeight="600">
+        DC out:{" "}
+        {typeof dcVal === "number"
+          ? `${dcVal >= 0 ? "+" : ""}${dcVal.toFixed(3)} V`
+          : dcProbed
+            ? "probed"
+            : "not probed"}
+      </text>
+      <text x="32" y="164" fontSize="9.5" fill="#44524a">
+        {dcText.includes("SATURATED")
+          ? "Saturated at rail"
+          : ccClamp
+            ? "Rail collapsed"
+            : "Nominal check ready"}
+      </text>
+
+      {/* Supply rail traces to Op-Amp */}
+      <line
+        x1="174"
+        y1="72"
+        x2="262"
+        y2="72"
+        stroke={strokeFor(psuState)}
+        strokeWidth="2"
+        strokeDasharray={railsOn ? undefined : "5 4"}
+      />
+      <line
+        x1="174"
+        y1="146"
+        x2="262"
+        y2="146"
+        stroke={strokeFor(psuState)}
+        strokeWidth="2"
+        strokeDasharray={railsOn ? undefined : "5 4"}
+      />
+      <text x="193" y="66" textAnchor="middle" fontSize="9.5" fill="#44524a">
+        +12 V
+      </text>
+      <text x="193" y="160" textAnchor="middle" fontSize="9.5" fill="#44524a">
+        −12 V
+      </text>
+
+      {/* Op-Amp DUT block */}
+      <rect
+        x="212"
+        y="24"
+        width="184"
+        height="168"
+        rx="8"
+        fill="#ffffff"
+        stroke="#87978d"
+        strokeWidth="1.3"
+      />
+      <text
+        x="304"
+        y="42"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Op-Amp DUT (10×)
+      </text>
+      {/* Op-amp triangle */}
+      <polygon
+        points="266,76 266,142 336,109"
+        fill="#f1f5f0"
+        stroke="#174b3a"
+        strokeWidth="2"
+      />
+      <text x="274" y="96" fontSize="13" fontWeight="700" fill="#1c2822">
+        −
+      </text>
+      <text x="274" y="130" fontSize="13" fontWeight="700" fill="#1c2822">
+        +
+      </text>
+      {/* Feedback path */}
+      <polyline
+        points="250,92 250,62 356,62 356,109 336,109"
+        fill="none"
+        stroke="#245582"
+        strokeWidth="1.6"
+      />
+      <rect
+        x="284"
+        y="55"
+        width="40"
+        height="14"
+        rx="2"
+        fill="#ffffff"
+        stroke="#245582"
+      />
+      <text
+        x="304"
+        y="65"
+        textAnchor="middle"
+        fontSize="9"
+        fontWeight="700"
+        fill="#245582"
+      >
+        Rf 90k
+      </text>
+      {/* Sine generator input */}
+      <line
+        x1="224"
+        y1="126"
+        x2="266"
+        y2="126"
+        stroke={sineOn ? "#174b3a" : "#87978d"}
+        strokeWidth="1.8"
+      />
+      <rect
+        x="220"
+        y="156"
+        width="168"
+        height="26"
+        rx="4"
+        fill={sineOn ? "#e5f0e8" : "#f1f5f0"}
+        stroke={sineOn ? "#174b3a" : "#bccabd"}
+      />
+      <text
+        x="304"
+        y="173"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Gen: 1 kHz 100 mVpk ({sineOn ? "ACTIVE" : "OFF"})
+      </text>
+
+      {/* Output probe lead to oscilloscope */}
+      <line
+        x1="356"
+        y1="109"
+        x2="426"
+        y2="109"
+        stroke="#174b3a"
+        strokeWidth="2"
+      />
+
+      {/* Oscilloscope display */}
+      <rect
+        x="426"
+        y="24"
+        width="196"
+        height="168"
+        rx="8"
+        fill="#1c2822"
+        stroke="#103a2d"
+        strokeWidth="1.8"
+      />
+      <text
+        x="524"
+        y="41"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="700"
+        fill="#e5f0e8"
+      >
+        Oscilloscope Output Trace
+      </text>
+      <rect
+        x="438"
+        y="48"
+        width="172"
+        height="100"
+        rx="4"
+        fill="#10221c"
+        stroke="#3c5e50"
+      />
+      {/* Graticule */}
+      <line
+        x1="438"
+        y1="98"
+        x2="610"
+        y2="98"
+        stroke="#2d4c40"
+        strokeDasharray="3 3"
+      />
+      <line
+        x1="524"
+        y1="48"
+        x2="524"
+        y2="148"
+        stroke="#2d4c40"
+        strokeDasharray="3 3"
+      />
+      <polyline
+        points={tracePts.join(" ")}
+        fill="none"
+        stroke={
+          waveKind === "ringing" || waveKind === "saturated"
+            ? "#ff9a92"
+            : waveKind === "clean"
+              ? "#b6d978"
+              : "#8aa397"
+        }
+        strokeWidth={waveKind === "standby" ? "1.4" : "2.2"}
+        strokeDasharray={waveKind === "standby" ? "5 4" : undefined}
+      />
+      <text
+        x="524"
+        y="172"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="600"
+        fill="#ffffff"
+      >
+        {waveLabel}
+      </text>
+    </>
+  );
+
+  return {
+    heading: "Synthetic electronics bench & oscilloscope schematic",
+    caption:
+      "Mirrors PSU rail/current-limit state, function generator status, and the latest probed DMM/oscilloscope readout.",
+    badges,
+    svg,
+  };
+}
+
+/* 3. Bioreactor Dissolved-Oxygen Cascade ------------------------------------ */
+
+export function buildBioreactorView(run: BenchRun) {
+  const bio = panelMap(run, "Synthetic stirred-tank bioreactor");
+  const zeroCal = bio.get("DO probe zero (N₂) calibrated") === "yes";
+  const spanCal = bio.get("DO probe span (air) calibrated") === "yes";
+  const bpChecked = bio.get("Sparger backpressure checked") === "yes";
+  const rpmRaw = bio.get("Agitation setpoint") ?? "80 rpm";
+  const rpm = parseFirstNumber(rpmRaw) ?? 80;
+  const vvmRaw = bio.get("Sparge aeration setpoint") ?? "0.050 vvm";
+  const vvm = parseFirstNumber(vvmRaw) ?? 0.05;
+
+  const bpEntry = latestActionEntry(run.log, "check_sparger_backpressure");
+  const bpVal = bpEntry?.events.find((e) => e.kind === "readout")?.data
+    ?.backpressure_kpa;
+  const bpElevated =
+    typeof bpVal === "number" &&
+    (bpEntry?.events.some((e) => e.text.includes("ELEVATED")) ?? false);
+
+  const klaEntry = latestActionEntry(run.log, "measure_kla_step");
+  const klaVal = klaEntry?.events.find((e) => e.kind === "readout")?.data
+    ?.kla_per_h;
+
+  const samples = panelRows(run, "Recent DO & viability samples");
+  const latestSampleText = samples.length ? samples[samples.length - 1][1] : "";
+  const doMatch = latestSampleText.match(/DO=(\d+(?:\.\d+)?)%/);
+  const viaMatch = latestSampleText.match(/viability=(\d+(?:\.\d+)?)%/);
+  const latestDo = doMatch ? Number(doMatch[1]) : null;
+  const latestVia = viaMatch ? Number(viaMatch[1]) : null;
+
+  const shearEvent = run.log.some((entry) =>
+    entry.events.some(
+      (ev) => ev.kind === "consequence" && ev.text.includes("shear"),
+    ),
+  );
+
+  const doState: BadgeState =
+    latestDo === null
+      ? "neutral"
+      : latestDo >= 30 && latestDo <= 60
+        ? "ok"
+        : "warn";
+  const calState: BadgeState = zeroCal && spanCal ? "ok" : "warn";
+  const bpState: BadgeState = !bpChecked
+    ? "neutral"
+    : bpElevated
+      ? "alert"
+      : "ok";
+
+  const bubbleCount = Math.max(3, Math.min(10, Math.round(vvm * 45)));
+  const doBarHeight = latestDo !== null ? (latestDo / 100) * 120 : 0;
+
+  const badges: StatusBadge[] = [
+    {
+      label: `DO probe cal: ${zeroCal ? "0%" : "—"} / ${spanCal ? "100%" : "—"}`,
+      state: calState,
+    },
+    {
+      label:
+        typeof bpVal === "number"
+          ? `Sparger ΔP: ${bpVal.toFixed(1)} kPa${bpElevated ? " (ELEVATED)" : ""}`
+          : "Sparger ΔP: not checked",
+      state: bpState,
+    },
+    {
+      label: `Agitation: ${rpm} rpm${shearEvent ? " (shear alert logged)" : ""}`,
+      state: shearEvent ? "alert" : "ok",
+    },
+    {
+      label:
+        latestDo !== null
+          ? `Latest DO: ${latestDo.toFixed(1)}% · Viability: ${latestVia?.toFixed(1) ?? "—"}%`
+          : "DO/viability: not sampled",
+      state: doState,
+    },
+  ];
+
+  const svg = (
+    <>
+      {/* Stirred-tank vessel */}
+      <rect
+        x="165"
+        y="46"
+        width="170"
+        height="144"
+        rx="18"
+        fill="#ffffff"
+        stroke="#44524a"
+        strokeWidth="2.2"
+      />
+      {/* Liquid fill */}
+      <rect x="168" y="84" width="164" height="103" rx="14" fill="#e5f0e8" />
+      {/* Impeller motor & shaft */}
+      <rect
+        x="228"
+        y="16"
+        width="44"
+        height="26"
+        rx="4"
+        fill={shearEvent ? "#fbeae9" : "#d9e3d9"}
+        stroke={shearEvent ? "#9a3029" : "#1c2822"}
+        strokeWidth="1.5"
+      />
+      <text
+        x="250"
+        y="33"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        {rpm} rpm
+      </text>
+      <line
+        x1="250"
+        y1="42"
+        x2="250"
+        y2="152"
+        stroke="#1c2822"
+        strokeWidth="3"
+      />
+      <rect x="218" y="142" width="64" height="10" rx="2" fill="#44524a" />
+
+      {/* Sparger ring & bubbles */}
+      <line
+        x1="215"
+        y1="174"
+        x2="285"
+        y2="174"
+        stroke={strokeFor(bpState)}
+        strokeWidth="4"
+      />
+      {Array.from({ length: bubbleCount }, (_, i) => {
+        const bx = 218 + ((i * 19) % 66);
+        const by = 162 - ((i * 17) % 68);
+        return (
+          <circle
+            key={i}
+            cx={bx}
+            cy={by}
+            r="3"
+            fill="#ffffff"
+            stroke="#245582"
+            strokeWidth="1"
+          />
+        );
+      })}
+
+      {/* Gas sparge inlet pipe on left */}
+      <polyline
+        points="22,174 165,174"
+        fill="none"
+        stroke={strokeFor(bpState)}
+        strokeWidth="2.5"
+      />
+      <rect
+        x="22"
+        y="112"
+        width="126"
+        height="52"
+        rx="6"
+        fill={fillFor(bpState)}
+        stroke={strokeFor(bpState)}
+        strokeWidth="1.5"
+      />
+      <text
+        x="85"
+        y="131"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Sparge inlet ({vvm.toFixed(3)} vvm)
+      </text>
+      <text
+        x="85"
+        y="150"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill={strokeFor(bpState)}
+      >
+        {typeof bpVal === "number"
+          ? `ΔP = ${bpVal.toFixed(1)} kPa${bpElevated ? " HIGH!" : ""}`
+          : "ΔP not checked"}
+      </text>
+
+      {/* DO probe card on left top */}
+      <rect
+        x="22"
+        y="34"
+        width="126"
+        height="64"
+        rx="6"
+        fill={fillFor(calState)}
+        stroke={strokeFor(calState)}
+        strokeWidth="1.5"
+      />
+      <text
+        x="85"
+        y="53"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        DO Probe Status
+      </text>
+      <text x="85" y="71" textAnchor="middle" fontSize="10" fill="#1c2822">
+        Zero (N₂): {zeroCal ? "OK" : "Pending"}
+      </text>
+      <text x="85" y="87" textAnchor="middle" fontSize="10" fill="#1c2822">
+        Span (air): {spanCal ? "OK" : "Pending"}
+      </text>
+
+      {/* Probe rod entering tank */}
+      <line
+        x1="148"
+        y1="64"
+        x2="194"
+        y2="64"
+        stroke="#174b3a"
+        strokeWidth="1.6"
+      />
+      <line
+        x1="194"
+        y1="64"
+        x2="194"
+        y2="146"
+        stroke="#174b3a"
+        strokeWidth="3"
+      />
+
+      {/* Right side: DO% operating-band gauge + kLa telemetry */}
+      <rect
+        x="362"
+        y="26"
+        width="258"
+        height="170"
+        rx="8"
+        fill="#ffffff"
+        stroke="#d9e3d9"
+      />
+      <text x="380" y="48" fontSize="11.5" fontWeight="700" fill="#1c2822">
+        Dissolved Oxygen Gauge
+      </text>
+      {/* Vertical bar frame y=62..182 (120px = 0..100%) */}
+      <rect
+        x="384"
+        y="62"
+        width="38"
+        height="120"
+        rx="4"
+        fill="#f1f5f0"
+        stroke="#87978d"
+      />
+      {/* 30–60% target band: y = 182 - 72 = 110, height = 36 */}
+      <rect x="385" y="110" width="36" height="36" fill="#d3e7d8" />
+      {latestDo !== null && (
+        <rect
+          x="388"
+          y={182 - doBarHeight}
+          width="30"
+          height={doBarHeight}
+          rx="2"
+          fill={strokeFor(doState)}
+        />
+      )}
+      <text x="432" y="70" fontSize="9.5" fill="#59685f">
+        100%
+      </text>
+      <text x="432" y="128" fontSize="9.5" fontWeight="700" fill="#174b3a">
+        30–60% band
+      </text>
+      <text x="432" y="182" fontSize="9.5" fill="#59685f">
+        0%
+      </text>
+
+      {/* Readouts summary */}
+      <text x="498" y="88" fontSize="10.5" fontWeight="700" fill="#1c2822">
+        Latest DO
+      </text>
+      <text
+        x="498"
+        y="106"
+        fontSize="13"
+        fontWeight="700"
+        fill={strokeFor(doState)}
+      >
+        {latestDo !== null ? `${latestDo.toFixed(1)}%` : "—"}
+      </text>
+      <text x="498" y="132" fontSize="10.5" fontWeight="700" fill="#1c2822">
+        Latest kLa
+      </text>
+      <text x="498" y="150" fontSize="12" fontWeight="700" fill="#245582">
+        {typeof klaVal === "number" ? `${klaVal.toFixed(2)} 1/h` : "not run"}
+      </text>
+      <text x="498" y="176" fontSize="10" fill="#44524a">
+        Viability: {latestVia !== null ? `${latestVia.toFixed(1)}%` : "—"}
+      </text>
+    </>
+  );
+
+  return {
+    heading: "Synthetic stirred-tank bioreactor P&ID schematic",
+    caption:
+      "Tracks DO probe two-point calibration, impeller agitation speed, sparger differential pressure, dynamic kLa, and sampled DO against the 30%–60% band.",
+    badges,
+    svg,
+  };
+}
+
+/* 4. Scaffold Bioprinting Rheology & UV Crosslink Check --------------------- */
+
+export function buildBioprinterView(run: BenchRun) {
+  const bench = panelMap(run, "Synthetic extrusion bioprinter bench");
+  const radChecked = bench.get("UV radiometer checked") === "yes";
+  const pressureRaw = bench.get("Extrusion pressure") ?? "60 kPa";
+  const pressure = parseFirstNumber(pressureRaw) ?? 60;
+  const pressureLimitMatch = pressureRaw.match(/≤\s*(\d+(?:\.\d+)?)/);
+  const pressureLimit = pressureLimitMatch
+    ? Number(pressureLimitMatch[1])
+    : 120;
+  const speed = parseFirstNumber(bench.get("Printhead travel speed")) ?? 8;
+  const filamentDone = bench.get("Filament drop/collapse test") === "completed";
+  const latticePrinted = bench.get("Calibration lattice printed") === "yes";
+  const prMeasured = bench.get("Pore printability Pr measured") === "yes";
+  const uvRaw = bench.get("UV crosslink step run") ?? "no";
+  const uvCured = uvRaw.startsWith("yes");
+  const uvDose = parseFirstNumber(uvRaw) ?? 0;
+
+  const radEntry = latestActionEntry(run.log, "verify_uv_radiometer");
+  const radEvent = radEntry?.events.find((e) => e.kind === "readout");
+  const irrVal = radEvent?.data?.irradiance_mw_cm2;
+  const uvLow = radEvent?.text.includes("BELOW SPEC") ?? false;
+
+  const prEntry = latestActionEntry(run.log, "inspect_lattice_pore_index");
+  const prVal = prEntry?.events.find((e) => e.kind === "readout")?.data?.pr;
+  const prNum = typeof prVal === "number" ? prVal : null;
+
+  const pressureOver = pressure > pressureLimit;
+  const prState: BadgeState =
+    !prMeasured || prNum === null
+      ? "neutral"
+      : prNum >= 0.9 && prNum <= 1.1
+        ? "ok"
+        : "alert";
+  const uvState: BadgeState = !radChecked ? "neutral" : uvLow ? "alert" : "ok";
+
+  const badges: StatusBadge[] = [
+    {
+      label: `Extrusion: ${pressure} kPa / ${speed} mm/s`,
+      state: pressureOver ? "alert" : "ok",
+    },
+    {
+      label: `Filament test: ${filamentDone ? "completed" : "pending"}`,
+      state: filamentDone ? "ok" : "neutral",
+    },
+    {
+      label:
+        prMeasured && prNum !== null
+          ? `Pore Pr = ${prNum.toFixed(3)}`
+          : "Pore Pr: not measured",
+      state: prState,
+    },
+    {
+      label:
+        typeof irrVal === "number"
+          ? `365 nm UV: ${irrVal.toFixed(2)} mW/cm²${uvLow ? " (LOW)" : ""}`
+          : "UV radiometer: unchecked",
+      state: uvState,
+    },
+  ];
+
+  // Pore cell corner radius reflects observed Pr only after measurement
+  const poreRx =
+    prMeasured && prNum !== null && prNum < 0.9
+      ? 10
+      : prMeasured && prNum !== null && prNum > 1.1
+        ? 1
+        : 2;
+
+  const svg = (
+    <>
+      {/* Left: Pneumatic extruder head */}
+      <rect
+        x="18"
+        y="24"
+        width="178"
+        height="172"
+        rx="8"
+        fill={pressureOver ? "#fbeae9" : "#ffffff"}
+        stroke={pressureOver ? "#9a3029" : "#87978d"}
+        strokeWidth="1.6"
+      />
+      <text
+        x="107"
+        y="45"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Pneumatic Extruder
+      </text>
+      {/* Syringe barrel + nozzle */}
+      <rect
+        x="86"
+        y="58"
+        width="42"
+        height="58"
+        rx="4"
+        fill="#e5f0e8"
+        stroke="#174b3a"
+        strokeWidth="1.8"
+      />
+      <polygon points="94,116 120,116 111,138 103,138" fill="#44524a" />
+      <text
+        x="107"
+        y="88"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill="#103a2d"
+      >
+        {pressure} kPa
+      </text>
+      <text x="107" y="102" textAnchor="middle" fontSize="9.5" fill="#44524a">
+        limit ≤ {pressureLimit}
+      </text>
+      <text
+        x="107"
+        y="158"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="600"
+        fill="#1c2822"
+      >
+        Travel: {speed} mm/s
+      </text>
+      <text
+        x="107"
+        y="177"
+        textAnchor="middle"
+        fontSize="10"
+        fill={filamentDone ? "#174b3a" : "#59685f"}
+      >
+        Collapse test: {filamentDone ? "done" : "not run"}
+      </text>
+
+      {/* Center: Calibration lattice & Pr microscopy */}
+      <rect
+        x="216"
+        y="24"
+        width="204"
+        height="172"
+        rx="8"
+        fill="#ffffff"
+        stroke={strokeFor(prState)}
+        strokeWidth="1.6"
+      />
+      <text
+        x="318"
+        y="45"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        2-Layer Calibration Lattice
+      </text>
+      {latticePrinted ? (
+        <g>
+          {[0, 1, 2].map((r) =>
+            [0, 1, 2].map((c) => {
+              const jagged = prMeasured && prNum !== null && prNum > 1.1;
+              const cx = 264 + c * 36 + (jagged && (r + c) % 2 === 0 ? 3 : 0);
+              const cy = 62 + r * 30 + (jagged && r === 1 ? -2 : 0);
+              const w = jagged && c === 1 ? 22 : 28;
+              return (
+                <rect
+                  key={`${r}-${c}`}
+                  x={cx}
+                  y={cy}
+                  width={w}
+                  height="22"
+                  rx={poreRx}
+                  fill={fillFor(prState)}
+                  stroke={strokeFor(prState)}
+                  strokeWidth="2.2"
+                  strokeDasharray={jagged ? "5 2" : undefined}
+                />
+              );
+            }),
+          )}
+          <text
+            x="318"
+            y="175"
+            textAnchor="middle"
+            fontSize="10.5"
+            fontWeight="700"
+            fill={strokeFor(prState)}
+          >
+            {prMeasured && prNum !== null
+              ? `Pr = ${prNum.toFixed(3)} (${prNum < 0.9 ? "slumped" : prNum > 1.1 ? "irregular" : "nominal 0.9–1.1"})`
+              : "Printed — measure pore Pr"}
+          </text>
+        </g>
+      ) : (
+        <>
+          <rect
+            x="258"
+            y="64"
+            width="120"
+            height="86"
+            rx="4"
+            fill="#f8faf7"
+            stroke="#87978d"
+            strokeDasharray="6 4"
+          />
+          <text
+            x="318"
+            y="112"
+            textAnchor="middle"
+            fontSize="10.5"
+            fill="#59685f"
+          >
+            No lattice printed yet
+          </text>
+        </>
+      )}
+
+      {/* Right: 365 nm UV LED & Cure Dose */}
+      <rect
+        x="440"
+        y="24"
+        width="182"
+        height="172"
+        rx="8"
+        fill={fillFor(uvState)}
+        stroke={strokeFor(uvState)}
+        strokeWidth="1.6"
+      />
+      <text
+        x="531"
+        y="45"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        365 nm UV Crosslink
+      </text>
+      <rect x="478" y="58" width="106" height="22" rx="4" fill="#245582" />
+      <text
+        x="531"
+        y="73"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill="#ffffff"
+      >
+        UV LED Array
+      </text>
+      {uvCured && (
+        <polygon
+          points="488,80 574,80 594,124 468,124"
+          fill="#d9e7f5"
+          opacity="0.7"
+        />
+      )}
+      <text
+        x="531"
+        y="112"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="700"
+        fill={strokeFor(uvState)}
+      >
+        {typeof irrVal === "number"
+          ? `${irrVal.toFixed(2)} mW/cm²`
+          : "Radiometer unchecked"}
+      </text>
+      <text
+        x="531"
+        y="148"
+        textAnchor="middle"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Delivered dose
+      </text>
+      <text
+        x="531"
+        y="168"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="700"
+        fill={uvCured ? (uvDose >= 300 ? "#174b3a" : "#9a3029") : "#59685f"}
+      >
+        {uvCured ? `${uvDose.toFixed(0)} mJ/cm²` : "Not cured"}
+      </text>
+    </>
+  );
+
+  return {
+    heading: "Synthetic extrusion bioprinter & UV crosslink schematic",
+    caption:
+      "Reflects pneumatic pressure, printed lattice pore morphology after Pr inspection, and measured 365 nm UV irradiance and cure dose.",
+    badges,
+    svg,
+  };
+}
+
+/* 5. Autonomous Liquid-Handler Gravimetric Calibration ---------------------- */
+
+export function buildLiquidHandlerView(run: BenchRun) {
+  const lh = panelMap(run, "Liquid-handler bench");
+  const homed = lh.get("Axes homed") === "yes";
+  const primes = parseFirstNumber(lh.get("Fluid path prime cycles")) ?? 0;
+  const tempRaw = lh.get("Test-water temperature") ?? "not measured";
+  const sealRaw = lh.get("Seal pressure-decay check") ?? "not run";
+  const sealDrop = parseFirstNumber(sealRaw);
+  const sealLimitMatch = sealRaw.match(/≤\s*(\d+(?:\.\d+)?)/);
+  const sealLimit = sealLimitMatch ? Number(sealLimitMatch[1]) : 1.5;
+  const sealChecked = sealRaw !== "not run" && sealDrop !== null;
+  const sealFail = sealChecked && sealDrop > sealLimit;
+  const compRaw =
+    lh.get("Firmware compensation") ?? "scale=1.0000, backlash=0.00 µL";
+  const balRaw = lh.get("Balance display") ?? "0.00 mg (not tared)";
+  const tared = balRaw.includes("(tared)");
+
+  const dispRows = panelRows(run, "Recent gravimetric readings");
+  const points = dispRows
+    .map(([label, val], idx) => {
+      const targetMatch = label.match(/(\d+(?:\.\d+)?)\s*µL/);
+      const mg = parseFirstNumber(val);
+      const target = targetMatch ? Number(targetMatch[1]) : null;
+      return mg !== null && target !== null && target > 0
+        ? { idx: idx + 1, target, mg, relPct: ((mg - target) / target) * 100 }
+        : null;
+    })
+    .filter((p): p is NonNullable<typeof p> => p !== null);
+
+  const sealState: BadgeState = !sealChecked
+    ? "neutral"
+    : sealFail
+      ? "alert"
+      : "ok";
+
+  const badges: StatusBadge[] = [
+    {
+      label: `Axes: ${homed ? "Homed" : "Unhomed"}`,
+      state: homed ? "ok" : "warn",
+    },
+    { label: `Prime cycles: ${primes}`, state: primes >= 2 ? "ok" : "neutral" },
+    {
+      label: sealChecked
+        ? `Seal ΔP: ${sealDrop.toFixed(2)} kPa${sealFail ? " (LEAK)" : ""}`
+        : "Seal check: not run",
+      state: sealState,
+    },
+    { label: `Balance: ${balRaw}`, state: tared ? "ok" : "neutral" },
+  ];
+
+  // Strip chart box: x=380..608, y=56..154 (±10% relative error range around 0%)
+  const chartX = 382;
+  const chartW = 224;
+  const chartMidY = 105;
+  const mapPctY = (pct: number) => {
+    const clamped = Math.max(-10, Math.min(10, pct));
+    return chartMidY - (clamped / 10) * 42;
+  };
+
+  const svg = (
+    <>
+      {/* Left: XYZ Syringe Gantry */}
+      <rect
+        x="18"
+        y="24"
+        width="176"
+        height="172"
+        rx="8"
+        fill="#ffffff"
+        stroke={homed ? "#174b3a" : "#87978d"}
+        strokeWidth="1.6"
+      />
+      <text
+        x="106"
+        y="44"
+        textAnchor="middle"
+        fontSize="11.5"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Syringe Gantry
+      </text>
+      {/* Gantry rail & syringe */}
+      <line x1="34" y1="58" x2="178" y2="58" stroke="#44524a" strokeWidth="3" />
+      <rect
+        x="86"
+        y="54"
+        width="40"
+        height="54"
+        rx="4"
+        fill="#e5f0e8"
+        stroke="#174b3a"
+        strokeWidth="1.6"
+      />
+      <line
+        x1="106"
+        y1="108"
+        x2="106"
+        y2="128"
+        stroke="#1c2822"
+        strokeWidth="2.5"
+      />
+      <text
+        x="106"
+        y="84"
+        textAnchor="middle"
+        fontSize="9.5"
+        fontWeight="700"
+        fill="#103a2d"
+      >
+        {homed ? "HOMED" : "UNHOMED"}
+      </text>
+      <text x="30" y="146" fontSize="10" fontWeight="600" fill="#1c2822">
+        Primes: {primes} · Water: {tempRaw}
+      </text>
+      <text
+        x="30"
+        y="164"
+        fontSize="10"
+        fontWeight="700"
+        fill={strokeFor(sealState)}
+      >
+        Seal:{" "}
+        {sealChecked
+          ? `${sealDrop.toFixed(2)} kPa${sealFail ? " LEAK!" : " OK"}`
+          : "unchecked"}
+      </text>
+      <text x="30" y="182" fontSize="9" fill="#44524a">
+        {compRaw.slice(0, 34)}
+      </text>
+
+      {/* Center: Analytical Balance */}
+      <rect
+        x="208"
+        y="62"
+        width="140"
+        height="134"
+        rx="8"
+        fill={tared ? "#e5f0e8" : "#f1f5f0"}
+        stroke={tared ? "#174b3a" : "#87978d"}
+        strokeWidth="1.6"
+      />
+      <text
+        x="278"
+        y="82"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Analytical Balance
+      </text>
+      {/* Weighing pan */}
+      <rect x="234" y="92" width="88" height="10" rx="3" fill="#44524a" />
+      <rect x="224" y="114" width="108" height="36" rx="4" fill="#1c2822" />
+      <text
+        x="278"
+        y="137"
+        textAnchor="middle"
+        fontSize="12"
+        fontWeight="700"
+        fill="#b6d978"
+      >
+        {balRaw.split(" (")[0]}
+      </text>
+      <text
+        x="278"
+        y="172"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="600"
+        fill="#1c2822"
+      >
+        {tared ? "Tared ready" : "Not tared"}
+      </text>
+      <text x="278" y="186" textAnchor="middle" fontSize="9.5" fill="#44524a">
+        {points.length} recent dispense(s)
+      </text>
+
+      {/* Right: Gravimetric deviation strip chart */}
+      <rect
+        x="362"
+        y="24"
+        width="260"
+        height="172"
+        rx="8"
+        fill="#ffffff"
+        stroke="#d9e3d9"
+      />
+      <text
+        x="492"
+        y="44"
+        textAnchor="middle"
+        fontSize="11"
+        fontWeight="700"
+        fill="#1c2822"
+      >
+        Recent Gravimetric Offset vs Target (%)
+      </text>
+      <rect
+        x={chartX}
+        y="56"
+        width={chartW}
+        height="98"
+        fill="#fbfdfb"
+        stroke="#d9e3d9"
+      />
+      {/* ±2% acceptable reference band */}
+      <rect
+        x={chartX + 1}
+        y={mapPctY(2)}
+        width={chartW - 2}
+        height={mapPctY(-2) - mapPctY(2)}
+        fill="#e5f0e8"
+      />
+      <line
+        x1={chartX}
+        y1={chartMidY}
+        x2={chartX + chartW}
+        y2={chartMidY}
+        stroke="#59685f"
+        strokeDasharray="3 3"
+      />
+      <text x={chartX + 4} y="67" fontSize="8.5" fill="#59685f">
+        +10%
+      </text>
+      <text x={chartX + 4} y="150" fontSize="8.5" fill="#59685f">
+        −10%
+      </text>
+      {points.length > 0 ? (
+        points.map((pt, i) => {
+          const px =
+            chartX +
+            16 +
+            (points.length === 1
+              ? (chartW - 32) / 2
+              : (i / (points.length - 1)) * (chartW - 32));
+          const py = mapPctY(pt.relPct);
+          const outOfBand = Math.abs(pt.relPct) > 2;
+          return (
+            <circle
+              key={pt.idx}
+              cx={px}
+              cy={py}
+              r="4.2"
+              fill={outOfBand ? "#9a3029" : "#174b3a"}
+              stroke="#ffffff"
+              strokeWidth="1.2"
+            />
+          );
+        })
+      ) : (
+        <text x="492" y="109" textAnchor="middle" fontSize="10" fill="#59685f">
+          Record dispenses to plot residuals
+        </text>
+      )}
+      <text x="492" y="176" textAnchor="middle" fontSize="9.5" fill="#44524a">
+        Shaded band = ±2% nominal mass vs target µL
+      </text>
+    </>
+  );
+
+  return {
+    heading: "Synthetic liquid-handler gantry & balance schematic",
+    caption:
+      "Displays axis homing, prime count, seal pressure-decay status, balance tare state, and recent gravimetric residuals.",
+    badges,
+    svg,
+  };
+}
