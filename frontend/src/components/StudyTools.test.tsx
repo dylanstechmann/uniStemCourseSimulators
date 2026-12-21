@@ -497,7 +497,7 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(40\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(42\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
@@ -521,7 +521,7 @@ describe("materials and chemical engineering tools", () => {
     );
 
     const nuclearBtn = screen.getByRole("button", {
-      name: /Facilities, Energy & Nuclear \(10\)/,
+      name: /Facilities, Energy & Nuclear \(11\)/,
     });
     await user.click(nuclearBtn);
     expect(
@@ -529,7 +529,7 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Showing 10 calculators in Facilities, Energy & Nuclear/,
+        /Showing 11 calculators in Facilities, Energy & Nuclear/,
       ),
     ).toBeInTheDocument();
   });

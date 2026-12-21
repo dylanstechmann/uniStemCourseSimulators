@@ -330,7 +330,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(40);
+    expect(studyTools).toHaveLength(42);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -767,7 +767,8 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(40);
+    expect(studyTools).toHaveLength(42);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(80);
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
       expect(validCategories.has(tool.category)).toBe(true);
@@ -1095,5 +1096,37 @@ describe("Wave 5 full-catalog study tools", () => {
     expect(res[3].value).toBeCloseTo(1.89119, 3);
     expect(res[4].value).toBeCloseTo(114.731, 2);
     expect(res[5].value).toBeCloseTo(250 / res[4].value, 4);
+  });
+
+  it("computes bioethics sequential DP ceiling and Bayesian PPV/FDR and rejects non-integer queries or prior >= 1", () => {
+    const res = calculate("bioethics-dp-fdr-budget");
+    const epsTot = 0.35 * 4;
+    const pMaxPct = (Math.exp(epsTot) / (1 + Math.exp(epsTot))) * 100;
+    const ppvPct = ((0.15 * 0.8) / (0.15 * 0.8 + 0.85 * 0.05)) * 100;
+    expect(res[0].value).toBeCloseTo(epsTot, 6);
+    expect(res[1].value).toBeCloseTo(pMaxPct, 4);
+    expect(res[2].value).toBeCloseTo(ppvPct, 4);
+    expect(res[3].value).toBeCloseTo(100 - ppvPct, 4);
+    expect(studyToolsForCourse("bioethics").map((tool) => tool.id)).toContain(
+      "bioethics-dp-fdr-budget",
+    );
+    expect(() =>
+      calculate("bioethics-dp-fdr-budget", { queries: "2.5" }),
+    ).toThrow(/integer/);
+    expect(() => calculate("bioethics-dp-fdr-budget", { prior: "1" })).toThrow(
+      /strictly less than 1/,
+    );
+  });
+
+  it("computes biosafety room ACH clearance times and Bigelow D-value log reduction", () => {
+    const res = calculate("biosafety-ach-bigelow-clearance");
+    expect(res[0].value).toBeCloseTo(100 * Math.exp(-4), 4);
+    expect(res[1].value).toBeCloseTo((60 * Math.log(100)) / 12, 4);
+    expect(res[2].value).toBeCloseTo((60 * Math.log(1000)) / 12, 4);
+    expect(res[3].value).toBeCloseTo(15 / 1.8, 4);
+    expect(res[4].value).toBeCloseTo(6 - 15 / 1.8, 4);
+    expect(
+      studyToolsForCourse("lab-biosafety").map((tool) => tool.id),
+    ).toContain("biosafety-ach-bigelow-clearance");
   });
 });
