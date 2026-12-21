@@ -1,4 +1,4 @@
-"""Physical Chemistry 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Physical Chemistry 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -94,44 +94,67 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     b1 = 5.20e-5 - 0.450 / (R_GAS * 350.0)
     z1 = 1.0 + (b1 * 2.00e6) / (R_GAS * 350.0)
     phi1 = math.exp((-1.20e-4 * 2.50e6) / (R_GAS * 340.0))
+    tb1_inv = 0.450 / (R_GAS * 5.20e-5)
+    u1_inv = math.sqrt(600.0 / (2.0 * tb1_inv))
+    p_inv1 = (0.450 / (5.20e-5**2)) * (4.0 * u1_inv - 3.0 * (u1_inv**2) - 1.0) / 1.0e6
 
     # L2
     du2 = 0.400 * (1.0 / 2.50e-3 - 1.0 / 1.00e-2)
     dh2 = -62.5 + (-24.0 * 350.0) / 1000.0
+    t2_ad2 = 420.0 * (4.00 / 12.0) ** (R_GAS / 20.8)
+    w_ad2 = 1.50 * 20.8 * (t2_ad2 - 420.0) / 1000.0
 
     # L3
     ds_mix3 = -R_GAS * (0.400 * math.log(0.400) + 0.600 * math.log(0.600))
     s_cal3 = (1.80 / 3.0) + 38.0 * math.log(220.0 / 10.0) + 9900.0 / 220.0
+    s_deb3 = (4.0 * (math.pi**4) / 5.0) * R_GAS * ((18.0 / 240.0) ** 3)
 
     # L4
     dg4 = 450.0 * (8.00 / 300.0 + 24.0 * (1.0 / 450.0 - 1.0 / 300.0))
     mu_jt4 = (0.0250 * (4.20e-3 * 320.0 - 1.0)) / 38.0 * 1.0e5
+    dg_cp4 = (
+        (500.0 / 300.0) * 12.00
+        + 42.00 * (1.0 - 500.0 / 300.0)
+        + (-0.0450) * ((500.0 - 300.0) - 500.0 * math.log(500.0 / 300.0))
+    )
 
     # L5
     p_cc5 = 25.0 * math.exp(-(40000.0 / R_GAS) * (1.0 / 350.0 - 1.0 / 320.0))
     gam1_5 = math.exp((2800.0 / (R_GAS * 300.0)) * (0.600**2))
+    dtf5 = (R_GAS * (278.7**2) * 0.07811 / 9950.0) * 0.350
 
     # L6
     k_vh6 = 12.0 * math.exp(-(42000.0 / R_GAS) * (1.0 / 450.0 - 1.0 / 350.0))
     gam_dh6 = 10.0 ** (-0.509 * 4.0 * math.sqrt(0.0200))
+    i_n6 = 0.5 * (0.0050 * 4.0 + 0.0100 * 1.0)
+    gam_n6 = 10.0 ** (-0.509 * 2.0 * math.sqrt(i_n6))
+    qa_n6 = 0.0050 * (0.0100**2) * (gam_n6**3)
+    e_cell6 = 0.620 - (R_GAS * 298.15 / (2.0 * FARADAY)) * math.log(qa_n6)
 
     # L7
     de_pib7 = ((5**2 - 4**2) * H_PLANCK**2) / (8.0 * M_ELECTRON * (1.10e-9) ** 2)
     lam7_nm = (H_PLANCK * C_LIGHT / de_pib7) * 1.0e9
     e1_ev7 = ((H_PLANCK**2) / (8.0 * M_ELECTRON * (0.600e-9) ** 2)) / E_CHARGE
+    unc7 = math.sqrt((2.0**2) * (math.pi**2) / 3.0 - 2.0)
 
     # L8
     k_ho8 = (2.0 * math.pi * C_LIGHT * 1650.0 * 100.0) ** 2 * (7.50 * U_KG)
     kappa8 = math.sqrt(2.0 * M_ELECTRON * (2.50 * E_CHARGE)) / HBAR
     t_tun8 = 16.0 * (1.50 / 4.00) * (1.0 - 1.50 / 4.00) * math.exp(-2.0 * kappa8 * 0.450e-9)
+    kap_ex8 = math.sqrt(2.0 * M_ELECTRON * (1.50 * E_CHARGE)) / HBAR
+    t_ex8 = 1.0 / (
+        1.0 + ((3.50**2) / (4.0 * 2.00 * 1.50)) * (math.sinh(kap_ex8 * 0.200e-9) ** 2)
+    )
 
     # L9
     de_he9 = (2.0**2) * R_H_EV * (1.0 - 1.0 / 4.0)
     e_var9 = -((3.0 - 5.0 / 16.0) ** 2)
+    e2_9 = ((0.150**2) / (0.500 - 2.000) + (0.120**2) / (0.500 - 4.500)) * 1000.0
 
     # L10
     e_anti10 = (-11.0 - (-3.20)) / (1.0 - 0.250)
     ed_but10 = (2.0 * math.sqrt(5.0) - 4.0) * 80.0
+    ed_ring10 = (4.0 + 8.0 * math.cos(2.0 * math.pi / 7.0) - 6.0) * 75.0
 
     # L11
     nu_xe11 = (2.0 * 2400.0 - 4760.0) / 2.0
@@ -140,12 +163,18 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     d0_kj11 = d0_cm11 * H_PLANCK * C_CM_S * N_AVOGADRO / 1000.0
     i11 = H_PLANCK / (8.0 * math.pi**2 * C_LIGHT * 200.0)
     re11_nm = math.sqrt(i11 / (8.00 * U_KG)) * 1.0e9
+    omega11 = 2.0 * math.pi * C_CM_S * 1500.0
+    s_hr11 = (7.00 * U_KG) * omega11 * ((0.0140e-9) ** 2) / (2.0 * HBAR)
+    fc11 = 0.5 * (s_hr11**2) * math.exp(-s_hr11)
 
     # L12
     theta_v12 = (H_PLANCK * C_CM_S * 900.0) / K_BOLTZ
     x12 = theta_v12 / 600.0
     qvib12 = 1.0 / (1.0 - math.exp(-x12))
     cv_vib12 = R_GAS * (x12**2) * math.exp(x12) / ((math.exp(x12) - 1.0) ** 2)
+    m_st12 = 0.04000 / N_AVOGADRO
+    lam_st12 = H_PLANCK / math.sqrt(2.0 * math.pi * m_st12 * K_BOLTZ * 298.15)
+    s_st12 = R_GAS * (math.log((K_BOLTZ * 298.15) / (1.0e5 * (lam_st12**3))) + 2.5)
 
     # L13
     pc02, pc03 = traces["PC02"], traces["PC03"]
@@ -177,28 +206,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:virial-z-factor": (z1, ""),
         f"{CID}-1:fugacity-coeff": (phi1, ""),
+        f"{CID}-1:vdw-jt-inversion-pressure": (p_inv1, "MPa"),
         f"{CID}-2:vdw-isothermal-du": (du2, "J/mol"),
         f"{CID}-2:kirchhoff-dh": (dh2, "kJ/mol"),
+        f"{CID}-2:adiabatic-rev-work": (w_ad2, "kJ"),
         f"{CID}-3:entropy-mixing": (ds_mix3, "J/(mol*K)"),
         f"{CID}-3:calorimetric-entropy": (s_cal3, "J/(mol*K)"),
+        f"{CID}-3:debye-low-t-entropy": (s_deb3, "J/(mol*K)"),
         f"{CID}-4:gibbs-helmholtz-dg": (dg4, "kJ/mol"),
         f"{CID}-4:joule-thomson-bar": (mu_jt4, ""),
+        f"{CID}-4:gibbs-helmholtz-cp-shift": (dg_cp4, "kJ/mol"),
         f"{CID}-5:clausius-clapeyron": (p_cc5, ""),
         f"{CID}-5:margules-gamma": (gam1_5, ""),
+        f"{CID}-5:colligative-cryoscopic-dtf": (dtf5, "K"),
         f"{CID}-6:vant-hoff-k": (k_vh6, ""),
         f"{CID}-6:debye-huckel-gamma": (gam_dh6, ""),
+        f"{CID}-6:nernst-activity-potential": (e_cell6, "V"),
         f"{CID}-7:pib-wavelength": (lam7_nm, "nm"),
         f"{CID}-7:pib-ground-ev": (e1_ev7, ""),
+        f"{CID}-7:pib-uncertainty-product": (unc7, ""),
         f"{CID}-8:ho-force-constant": (k_ho8, "N/m"),
         f"{CID}-8:barrier-tunneling": (t_tun8, ""),
+        f"{CID}-8:exact-barrier-tunneling": (t_ex8, ""),
         f"{CID}-9:hydrogenic-transition": (de_he9, ""),
         f"{CID}-9:variational-ion": (e_var9, ""),
+        f"{CID}-9:pt2-stark-shift": (e2_9, ""),
         f"{CID}-10:lcao-antibonding": (e_anti10, ""),
         f"{CID}-10:huckel-butadiene": (ed_but10, "kJ/mol"),
+        f"{CID}-10:huckel-cyclic-ring-deloc": (ed_ring10, "kJ/mol"),
         f"{CID}-11:morse-d0-kj": (d0_kj11, "kJ/mol"),
         f"{CID}-11:rotational-bond-length": (re11_nm, "nm"),
+        f"{CID}-11:franck-condon-poisson": (fc11, ""),
         f"{CID}-12:qvib-calc": (qvib12, ""),
         f"{CID}-12:cv-vib": (cv_vib12, "J/(mol*K)"),
+        f"{CID}-12:sackur-tetrode-entropy": (s_st12, "J/(mol*K)"),
         f"{CID}-13:pc02-vapor-pressure": (pc02_p2, ""),
         f"{CID}-13:pc03-eyring-k": (pc03_k, "s^-1"),
         f"{CID}-14:mean-free-path": (lam14_nm, "nm"),
@@ -425,7 +466,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_physical_chemistry_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -434,7 +475,7 @@ def test_physical_chemistry_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_num = expected_numeric_map()

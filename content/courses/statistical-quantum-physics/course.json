@@ -6,7 +6,7 @@
   "domain": "Physics",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Statistical Mechanics & Quantum Physics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV cryogenic/spectral/tunneling virtual lab, 1 optional coupled cryogenic bandgap project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Statistical Mechanics & Quantum Physics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV cryogenic/spectral/tunneling virtual lab, 1 optional coupled cryogenic bandgap project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-20 (0.2.0): Wave 6I quantitative deepening of core reading modules 01-12 with step-by-step first-principles KaTeX derivations (MIT 8.04 / 8.05 / 8.044 / Kardar / Griffiths / Schroeder depth), quantitative scaling and regime comparison tables, and model-breakdown/experimental-confounder subsections; reconciled M06 worked-example CODATA arithmetic (T_c = 3.984 × 10⁻⁷ K, E_F = 7.044 eV, T_F = 81,740 K, C_V,el = 0.1506 J/(mol·K)); added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and deepened Case studio criteria covering Debye-T³ vs. Sommerfeld-linear heat-capacity separation, WKB barrier-height/width identifiability, and canonical-vs-quantum-degenerate crossover diagnostics. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -636,7 +637,7 @@
   "workload": {
     "estimated_total_hours": null,
     "estimated_hours_per_week": null,
-    "basis": "Unmeasured partial 0.1.0 formative package; no empirical learner study-time measurement has been performed."
+    "basis": "Unmeasured partial 0.2.0 formative package; no empirical learner study-time measurement has been performed."
   },
   "modules": [
     {
@@ -663,13 +664,15 @@
             "statistical-quantum-physics-1:multiplicity-stirling-table",
             "statistical-quantum-physics-1:microcanonical-select",
             "statistical-quantum-physics-1:negative-temp-meaning",
-            "statistical-quantum-physics-1:stirling-truncation"
+            "statistical-quantum-physics-1:stirling-truncation",
+            "statistical-quantum-physics-1:gaussian-equilibrium-width"
           ],
           "card_ids": [
             "statistical-quantum-physics-1-card-1",
             "statistical-quantum-physics-1-card-2",
             "statistical-quantum-physics-1-card-3",
-            "statistical-quantum-physics-1-card-4"
+            "statistical-quantum-physics-1-card-4",
+            "statistical-quantum-physics-1-card-5"
           ]
         }
       ]
@@ -686,7 +689,7 @@
           "id": "statistical-quantum-physics-2",
           "title": "Canonical Ensemble, Boltzmann Factor, Partition Function & Schottky Anomaly",
           "reading": "modules/02-canonical-ensemble-partition-function.md",
-          "worked_example": "For 1 mol of three-level defect centers (g_0=1 at E_0=0, g_1=2 at E_1/k_B=100 K, g_2=1 at E_2/k_B=200 K) at T = 100 K, z_1 = 1 + 2×e^(-1) + e^(-2) = 1.87109, yielding Helmholtz free energy F = -R×T×ln(z_1) = -520.92 J/mol and internal energy U = 447.20 J/mol.",
+          "worked_example": "For 1 mol of three-level defect centers (g_0 = 1 at E_0 = 0, g_1 = 2 at E_1/k_B = 100 K, g_2 = 1 at E_2/k_B = 200 K) at T = 100 K, z_1 = 1 + 2 × e^(-1) + e^(-2) = 1.87109, yielding Helmholtz free energy F = -R × T × ln(z_1) = -520.92 J/mol and internal energy U = 447.22 J/mol.",
           "objectives": [
             "statistical-quantum-physics-2-objective-1",
             "statistical-quantum-physics-2-objective-2",
@@ -698,13 +701,15 @@
             "statistical-quantum-physics-2:canonical-moments-table",
             "statistical-quantum-physics-2:canonical-select",
             "statistical-quantum-physics-2:energy-derivative",
-            "statistical-quantum-physics-2:high-t-schottky"
+            "statistical-quantum-physics-2:high-t-schottky",
+            "statistical-quantum-physics-2:canonical-energy-rms"
           ],
           "card_ids": [
             "statistical-quantum-physics-2-card-1",
             "statistical-quantum-physics-2-card-2",
             "statistical-quantum-physics-2-card-3",
-            "statistical-quantum-physics-2-card-4"
+            "statistical-quantum-physics-2-card-4",
+            "statistical-quantum-physics-2-card-5"
           ]
         }
       ]
@@ -733,13 +738,15 @@
             "statistical-quantum-physics-3:speeds-equipartition-table",
             "statistical-quantum-physics-3:mb-equipartition-select",
             "statistical-quantum-physics-3:high-t-vib-limit",
-            "statistical-quantum-physics-3:rms-scaling"
+            "statistical-quantum-physics-3:rms-scaling",
+            "statistical-quantum-physics-3:generalized-equipartition-anharmonic"
           ],
           "card_ids": [
             "statistical-quantum-physics-3-card-1",
             "statistical-quantum-physics-3-card-2",
             "statistical-quantum-physics-3-card-3",
-            "statistical-quantum-physics-3-card-4"
+            "statistical-quantum-physics-3-card-4",
+            "statistical-quantum-physics-3-card-5"
           ]
         }
       ]
@@ -756,7 +763,7 @@
           "id": "statistical-quantum-physics-4",
           "title": "Grand Canonical Ensemble, Chemical Potential, Thermal Wavelength & Gibbs Paradox",
           "reading": "modules/04-grand-canonical-chemical-potential.md",
-          "worked_example": "For a spinless monatomic ideal gas of mass m = 6.6465×10⁻²⁷ kg at T = 300 K and n = 2.414×10²⁵ m^-3, thermal de Broglie wavelength is lambda_th = 5.0378×10⁻¹¹ m, degeneracy parameter n×lambda_th^3 = 3.0867×10⁻⁶ << 1, mu = -0.3280 eV, and Sackur-Tetrode entropy S_m = 126.28 J/(mol·K).",
+          "worked_example": "For a spinless monatomic ideal gas of mass m = 6.6465 × 10⁻²⁷ kg at T = 300 K and n = 2.414 × 10²⁵ m⁻³, thermal de Broglie wavelength is lambda_th = 5.0381 × 10⁻¹¹ m, degeneracy parameter n × lambda_th³ = 3.0870 × 10⁻⁶ << 1, mu = -0.3280 eV, and Sackur-Tetrode entropy S_m = 126.28 J/(mol·K).",
           "objectives": [
             "statistical-quantum-physics-4-objective-1",
             "statistical-quantum-physics-4-objective-2",
@@ -768,13 +775,15 @@
             "statistical-quantum-physics-4:grand-canonical-table",
             "statistical-quantum-physics-4:grand-canonical-select",
             "statistical-quantum-physics-4:grand-potential-pv",
-            "statistical-quantum-physics-4:quantum-crossover-condition"
+            "statistical-quantum-physics-4:quantum-crossover-condition",
+            "statistical-quantum-physics-4:grand-canonical-compressibility-fluct"
           ],
           "card_ids": [
             "statistical-quantum-physics-4-card-1",
             "statistical-quantum-physics-4-card-2",
             "statistical-quantum-physics-4-card-3",
-            "statistical-quantum-physics-4-card-4"
+            "statistical-quantum-physics-4-card-4",
+            "statistical-quantum-physics-4-card-5"
           ]
         }
       ]
@@ -803,13 +812,15 @@
             "statistical-quantum-physics-5:planck-debye-table",
             "statistical-quantum-physics-5:planck-debye-select",
             "statistical-quantum-physics-5:ultraviolet-catastrophe",
-            "statistical-quantum-physics-5:debye-exponent-dimension"
+            "statistical-quantum-physics-5:debye-exponent-dimension",
+            "statistical-quantum-physics-5:debye-frequency-sound-speed"
           ],
           "card_ids": [
             "statistical-quantum-physics-5-card-1",
             "statistical-quantum-physics-5-card-2",
             "statistical-quantum-physics-5-card-3",
-            "statistical-quantum-physics-5-card-4"
+            "statistical-quantum-physics-5-card-4",
+            "statistical-quantum-physics-5-card-5"
           ]
         }
       ]
@@ -826,7 +837,7 @@
           "id": "statistical-quantum-physics-6",
           "title": "Bose-Einstein Condensation & Degenerate Fermi-Dirac Electron Gases",
           "reading": "modules/06-bose-einstein-condensation-fermi-gas.md",
-          "worked_example": "For spinless bosons of mass m = 1.443×10⁻²⁵ kg at n = 1.00×10²⁰ m^-3, BEC onset occurs at T_c = 3.986×10⁻⁷ K with condensate fraction 0.6464 at T = 0.5×T_c; for conduction electrons at n = 8.49×10²⁸ m^-3, E_F = 7.052 eV (T_F = 81,840 K) and Sommerfeld C_V,el(300 K) = 0.1504 J/(mol·K).",
+          "worked_example": "For spinless bosons of mass m = 1.443 × 10⁻²⁵ kg at n = 1.00 × 10²⁰ m⁻³, BEC onset occurs at T_c = 3.984 × 10⁻⁷ K with condensate fraction 0.6464 at T = 0.5 × T_c; for conduction electrons at n = 8.49 × 10²⁸ m⁻³, E_F = 7.044 eV (T_F = 81,740 K), P_0 = 38,325 MPa, and Sommerfeld C_V,el(300 K) = 0.1506 J/(mol·K).",
           "objectives": [
             "statistical-quantum-physics-6-objective-1",
             "statistical-quantum-physics-6-objective-2",
@@ -838,13 +849,15 @@
             "statistical-quantum-physics-6:bec-fermi-table",
             "statistical-quantum-physics-6:quantum-gases-select",
             "statistical-quantum-physics-6:fermi-occupation-half",
-            "statistical-quantum-physics-6:bec-pressure-below-tc"
+            "statistical-quantum-physics-6:bec-pressure-below-tc",
+            "statistical-quantum-physics-6:fermi-degeneracy-pressure"
           ],
           "card_ids": [
             "statistical-quantum-physics-6-card-1",
             "statistical-quantum-physics-6-card-2",
             "statistical-quantum-physics-6-card-3",
-            "statistical-quantum-physics-6-card-4"
+            "statistical-quantum-physics-6-card-4",
+            "statistical-quantum-physics-6-card-5"
           ]
         }
       ]
@@ -873,13 +886,15 @@
             "statistical-quantum-physics-7:duality-uncertainty-table",
             "statistical-quantum-physics-7:duality-select",
             "statistical-quantum-physics-7:gaussian-saturation",
-            "statistical-quantum-physics-7:compton-max-angle"
+            "statistical-quantum-physics-7:compton-max-angle",
+            "statistical-quantum-physics-7:gaussian-wavepacket-broadening"
           ],
           "card_ids": [
             "statistical-quantum-physics-7-card-1",
             "statistical-quantum-physics-7-card-2",
             "statistical-quantum-physics-7-card-3",
-            "statistical-quantum-physics-7-card-4"
+            "statistical-quantum-physics-7-card-4",
+            "statistical-quantum-physics-7-card-5"
           ]
         }
       ]
@@ -908,13 +923,15 @@
             "statistical-quantum-physics-8:wells-table",
             "statistical-quantum-physics-8:tise-wells-select",
             "statistical-quantum-physics-8:boundary-continuity",
-            "statistical-quantum-physics-8:node-ordering"
+            "statistical-quantum-physics-8:node-ordering",
+            "statistical-quantum-physics-8:finite-well-ground-state"
           ],
           "card_ids": [
             "statistical-quantum-physics-8-card-1",
             "statistical-quantum-physics-8-card-2",
             "statistical-quantum-physics-8-card-3",
-            "statistical-quantum-physics-8-card-4"
+            "statistical-quantum-physics-8-card-4",
+            "statistical-quantum-physics-8-card-5"
           ]
         }
       ]
@@ -943,13 +960,15 @@
             "statistical-quantum-physics-9:qho-superposition-table",
             "statistical-quantum-physics-9:ladder-select",
             "statistical-quantum-physics-9:qho-level-spacing",
-            "statistical-quantum-physics-9:superposition-frequency"
+            "statistical-quantum-physics-9:superposition-frequency",
+            "statistical-quantum-physics-9:coherent-state-displacement"
           ],
           "card_ids": [
             "statistical-quantum-physics-9-card-1",
             "statistical-quantum-physics-9-card-2",
             "statistical-quantum-physics-9-card-3",
-            "statistical-quantum-physics-9-card-4"
+            "statistical-quantum-physics-9-card-4",
+            "statistical-quantum-physics-9-card-5"
           ]
         }
       ]
@@ -978,13 +997,15 @@
             "statistical-quantum-physics-10:tunneling-table",
             "statistical-quantum-physics-10:tunneling-wkb-select",
             "statistical-quantum-physics-10:thick-vs-exact-error",
-            "statistical-quantum-physics-10:stm-width-sensitivity"
+            "statistical-quantum-physics-10:stm-width-sensitivity",
+            "statistical-quantum-physics-10:ramsauer-resonance-energy"
           ],
           "card_ids": [
             "statistical-quantum-physics-10-card-1",
             "statistical-quantum-physics-10-card-2",
             "statistical-quantum-physics-10-card-3",
-            "statistical-quantum-physics-10-card-4"
+            "statistical-quantum-physics-10-card-4",
+            "statistical-quantum-physics-10-card-5"
           ]
         }
       ]
@@ -1013,13 +1034,15 @@
             "statistical-quantum-physics-11:hydrogenic-angmom-table",
             "statistical-quantum-physics-11:central-potential-select",
             "statistical-quantum-physics-11:centrifugal-barrier",
-            "statistical-quantum-physics-11:radial-nodes-count"
+            "statistical-quantum-physics-11:radial-nodes-count",
+            "statistical-quantum-physics-11:hydrogenic-centrifugal-minimum"
           ],
           "card_ids": [
             "statistical-quantum-physics-11-card-1",
             "statistical-quantum-physics-11-card-2",
             "statistical-quantum-physics-11-card-3",
-            "statistical-quantum-physics-11-card-4"
+            "statistical-quantum-physics-11-card-4",
+            "statistical-quantum-physics-11-card-5"
           ]
         }
       ]
@@ -1048,13 +1071,15 @@
             "statistical-quantum-physics-12:spin-perturbation-table",
             "statistical-quantum-physics-12:spin-pt-select",
             "statistical-quantum-physics-12:pauli-eigenvalues",
-            "statistical-quantum-physics-12:avoided-crossing-gap"
+            "statistical-quantum-physics-12:avoided-crossing-gap",
+            "statistical-quantum-physics-12:degenerate-stark-splitting"
           ],
           "card_ids": [
             "statistical-quantum-physics-12-card-1",
             "statistical-quantum-physics-12-card-2",
             "statistical-quantum-physics-12-card-3",
-            "statistical-quantum-physics-12-card-4"
+            "statistical-quantum-physics-12-card-4",
+            "statistical-quantum-physics-12-card-5"
           ]
         }
       ]
@@ -1255,9 +1280,10 @@
         "statistical-quantum-physics-1:multiplicity-stirling-table",
         "statistical-quantum-physics-1:microcanonical-select",
         "statistical-quantum-physics-1:negative-temp-meaning",
-        "statistical-quantum-physics-1:stirling-truncation"
+        "statistical-quantum-physics-1:stirling-truncation",
+        "statistical-quantum-physics-1:gaussian-equilibrium-width"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-2-practice",
@@ -1278,9 +1304,10 @@
         "statistical-quantum-physics-2:canonical-moments-table",
         "statistical-quantum-physics-2:canonical-select",
         "statistical-quantum-physics-2:energy-derivative",
-        "statistical-quantum-physics-2:high-t-schottky"
+        "statistical-quantum-physics-2:high-t-schottky",
+        "statistical-quantum-physics-2:canonical-energy-rms"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-3-practice",
@@ -1301,9 +1328,10 @@
         "statistical-quantum-physics-3:speeds-equipartition-table",
         "statistical-quantum-physics-3:mb-equipartition-select",
         "statistical-quantum-physics-3:high-t-vib-limit",
-        "statistical-quantum-physics-3:rms-scaling"
+        "statistical-quantum-physics-3:rms-scaling",
+        "statistical-quantum-physics-3:generalized-equipartition-anharmonic"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-4-practice",
@@ -1324,9 +1352,10 @@
         "statistical-quantum-physics-4:grand-canonical-table",
         "statistical-quantum-physics-4:grand-canonical-select",
         "statistical-quantum-physics-4:grand-potential-pv",
-        "statistical-quantum-physics-4:quantum-crossover-condition"
+        "statistical-quantum-physics-4:quantum-crossover-condition",
+        "statistical-quantum-physics-4:grand-canonical-compressibility-fluct"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-5-practice",
@@ -1347,9 +1376,10 @@
         "statistical-quantum-physics-5:planck-debye-table",
         "statistical-quantum-physics-5:planck-debye-select",
         "statistical-quantum-physics-5:ultraviolet-catastrophe",
-        "statistical-quantum-physics-5:debye-exponent-dimension"
+        "statistical-quantum-physics-5:debye-exponent-dimension",
+        "statistical-quantum-physics-5:debye-frequency-sound-speed"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-6-practice",
@@ -1370,9 +1400,10 @@
         "statistical-quantum-physics-6:bec-fermi-table",
         "statistical-quantum-physics-6:quantum-gases-select",
         "statistical-quantum-physics-6:fermi-occupation-half",
-        "statistical-quantum-physics-6:bec-pressure-below-tc"
+        "statistical-quantum-physics-6:bec-pressure-below-tc",
+        "statistical-quantum-physics-6:fermi-degeneracy-pressure"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-7-practice",
@@ -1393,9 +1424,10 @@
         "statistical-quantum-physics-7:duality-uncertainty-table",
         "statistical-quantum-physics-7:duality-select",
         "statistical-quantum-physics-7:gaussian-saturation",
-        "statistical-quantum-physics-7:compton-max-angle"
+        "statistical-quantum-physics-7:compton-max-angle",
+        "statistical-quantum-physics-7:gaussian-wavepacket-broadening"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-8-practice",
@@ -1416,9 +1448,10 @@
         "statistical-quantum-physics-8:wells-table",
         "statistical-quantum-physics-8:tise-wells-select",
         "statistical-quantum-physics-8:boundary-continuity",
-        "statistical-quantum-physics-8:node-ordering"
+        "statistical-quantum-physics-8:node-ordering",
+        "statistical-quantum-physics-8:finite-well-ground-state"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-9-practice",
@@ -1439,9 +1472,10 @@
         "statistical-quantum-physics-9:qho-superposition-table",
         "statistical-quantum-physics-9:ladder-select",
         "statistical-quantum-physics-9:qho-level-spacing",
-        "statistical-quantum-physics-9:superposition-frequency"
+        "statistical-quantum-physics-9:superposition-frequency",
+        "statistical-quantum-physics-9:coherent-state-displacement"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-10-practice",
@@ -1462,9 +1496,10 @@
         "statistical-quantum-physics-10:tunneling-table",
         "statistical-quantum-physics-10:tunneling-wkb-select",
         "statistical-quantum-physics-10:thick-vs-exact-error",
-        "statistical-quantum-physics-10:stm-width-sensitivity"
+        "statistical-quantum-physics-10:stm-width-sensitivity",
+        "statistical-quantum-physics-10:ramsauer-resonance-energy"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-11-practice",
@@ -1485,9 +1520,10 @@
         "statistical-quantum-physics-11:hydrogenic-angmom-table",
         "statistical-quantum-physics-11:central-potential-select",
         "statistical-quantum-physics-11:centrifugal-barrier",
-        "statistical-quantum-physics-11:radial-nodes-count"
+        "statistical-quantum-physics-11:radial-nodes-count",
+        "statistical-quantum-physics-11:hydrogenic-centrifugal-minimum"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-12-practice",
@@ -1508,9 +1544,10 @@
         "statistical-quantum-physics-12:spin-perturbation-table",
         "statistical-quantum-physics-12:spin-pt-select",
         "statistical-quantum-physics-12:pauli-eigenvalues",
-        "statistical-quantum-physics-12:avoided-crossing-gap"
+        "statistical-quantum-physics-12:avoided-crossing-gap",
+        "statistical-quantum-physics-12:degenerate-stark-splitting"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statistical-quantum-physics-13-lab",
@@ -1688,10 +1725,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Statistical Mechanics & Quantum Physics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled cryogenic bandgap project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-20",
+      "summary": "Wave 6I quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/experimental-confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio criteria covering Debye-T³ vs. Sommerfeld-linear separation, WKB barrier-height/width identifiability, and canonical-vs-quantum-degenerate crossover diagnostics. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All specimen heat capacities, quantum wells, tunnel barriers, spin couplings, and semiconductor parameters are synthetic teaching models rather than experimental laboratory measurements.",
     "Cryogenic liquid handling, superconducting magnet quench safety certification, semiconductor cleanroom fabrication recipes, clinical MRI/X-ray imaging or human biological radiation dosimetry, FDA/EMA regulatory submissions, and commercial hardware distribution are explicitly out of scope.",

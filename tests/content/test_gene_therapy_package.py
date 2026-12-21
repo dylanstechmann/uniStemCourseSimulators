@@ -1,4 +1,4 @@
-"""Gene Therapy 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Gene Therapy 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -84,54 +84,70 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     fpack1 = (290 + 580 + 130 + 3120 + 250 + 125) / 4700.0
     intact1 = math.exp(-450.0 / 300.0)
+    wlc1 = (50.0 * 1564.0) / (2.0 * 9.50**2)
 
     # L2
     occ2 = 15.0 / (15.0 + 25.0)
     ftrans2 = 100.0 * (1.0 - math.exp(-160.0 * 0.0075))
+    pi2 = 1.0 / (0.45 * (0.18 / (0.42 + 0.18)) * (0.036 / (0.036 + 0.144)) * 0.28)
 
     # L3
     nb0_3 = (1.0 + 1.50 / 3.0) ** (-3.0)
     h3 = -(0.50 * math.log(0.50) + 0.30 * math.log(0.30) + 0.20 * math.log(0.20))
     d1_3 = math.exp(h3)
+    tail3 = 100.0 * (1.0 - math.exp(-1.80) * (1.0 + 1.80 + (1.80**2) / 2.0 + (1.80**3) / 6.0))
 
     # L4
     t12_4 = LN2 / (0.0050 + LN2 / 36.0)
     ecopy4 = 50.0 * math.exp(-(0.0020 + LN2 / 48.0) * 168.0)
+    tcross4 = math.log(40.0 / 2.00) / (0.0310 - 0.0020)
 
     # L5
     dg5 = -135.0 - T_BODY_K * (-0.370)
     kcl5 = (2.00 * 0.60) / 10.0
     kd5 = 100.0 * kcl5 / (0.040 + kcl5)
+    b5 = 0.040 * 10.0 + 1.80 - 2.40
+    mss5 = (-b5 + math.sqrt(b5**2 + 4.0 * 0.040 * (2.40 * 10.0))) / (2.0 * 0.040)
 
     # L6
     fp6 = 1.0 / (1.0 + 10.0 ** (5.5 - 6.3))
     np6 = 6.0 * (1.32e-3 / 330.0) * 1.0e6
+    phiso6 = 6.35 + math.log10(6.00 - 1.0)
 
     # L7
     t_search7 = (3.0e8 * 2.0e-3) / 1000.0
     khdr7 = 0.45 * 0.80 * 1.00
     fhdr7 = khdr7 / (0.64 + 0.20 + khdr7)
+    tpeak7 = math.log(0.920 / 0.120) / (0.920 - 0.120)
 
     # L8
     pclean8 = 0.72 * ((1.0 - 0.20) ** 3)
     fold8 = 100.0 / (4.0 + 96.0 / (1.0 + 4.0**2))
+    rho8 = 0.60 / (2.0 * 0.075)
+    pmax8 = rho8 / ((1.0 + rho8) ** (1.0 + 1.0 / rho8))
 
     # L9
     conc9 = (-math.log(9000.0 / 20000.0)) / 8.0e-4
     qeff9 = 100.0 * (10.0 ** (1.0 / 3.450) - 1.0)
+    lam_opt9 = 1.5936242600400401
+    nmin9 = (math.exp(lam_opt9) - 1.0) / ((lam_opt9**2) * (0.010**2))
 
     # L10
     ff10 = f_full_uv(1.170)
     mass10 = 5 * 81.0 + 5 * 65.0 + 50 * 60.0 + 4500 * 0.330
+    denom10 = (1.200 - 0.600) + 1.250 * (1.350 - 1.200)
+    sigf10 = (1.250 * (1.350 - 0.600) / (denom10**2)) * 0.015
 
     # L11
     a_inn11 = (24.0**2) / (24.0**2 + 12.0**2)
     tx11 = 1.0 - 0.75 * a_inn11
     ftrans11 = 100.0 * (1.0 - math.exp(-(30.0 / (30.0 + 90.0)) * 1.60))
+    tsurv11 = 100.0 * math.exp(-0.090 / 0.075)
 
     # L12
     nmin12 = math.log(0.05) / math.log(1.0 - 0.0020)
     pup12 = 1.0 - (0.05 ** (1.0 / (18000.0 / 6.0)))
+    narm12 = 2.0 * 0.0035 * (1.0 - 0.0035) * ((3.291 + 0.842) ** 2) / (0.0030**2)
 
     # L13
     gt02, gt06 = traces["GT02"], traces["GT06"]
@@ -161,28 +177,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:cassette-fill-ratio": (fpack1, ""),
         f"{CID}-1:oversize-intact-yield": (intact1, ""),
+        f"{CID}-1:wlc-capsid-bending-energy": (wlc1, ""),
         f"{CID}-2:langmuir-occupancy": (occ2, ""),
         f"{CID}-2:moi-transduced-fraction": (ftrans2, "%"),
+        f"{CID}-2:entry-chain-pi-ratio": (pi2, ""),
         f"{CID}-3:nb-untransduced-frac": (nb0_3, ""),
         f"{CID}-3:shannon-effective-clones": (d1_3, ""),
+        f"{CID}-3:poisson-high-copy-tail": (tail3, "%"),
         f"{CID}-4:episomal-halflife": (t12_4, "h"),
         f"{CID}-4:episomal-copy-decay": (ecopy4, ""),
+        f"{CID}-4:episome-vs-integrated-crossover": (tcross4, "h"),
         f"{CID}-5:duplex-delta-g": (dg5, ""),
         f"{CID}-5:risc-knockdown-pct": (kd5, "%"),
+        f"{CID}-5:saturable-risc-steady-state": (mss5, "nM"),
         f"{CID}-6:lnp-protonation-fraction": (fp6, ""),
         f"{CID}-6:np-amine-micromoles": (np6, "μmol"),
+        f"{CID}-6:lnp-isoelectric-ph": (phiso6, ""),
         f"{CID}-7:pam-search-time": (t_search7, "s"),
         f"{CID}-7:hdr-branching-fraction": (fhdr7, ""),
+        f"{CID}-7:dsb-peak-timing": (tpeak7, "h"),
         f"{CID}-8:base-editor-clean-edit": (pclean8, ""),
         f"{CID}-8:crispri-fold-repression": (fold8, "fold"),
+        f"{CID}-8:base-editor-optimal-purity": (pmax8, ""),
         f"{CID}-9:ddpcr-concentration": (conc9, ""),
         f"{CID}-9:qpcr-efficiency-pct": (qeff9, "%"),
+        f"{CID}-9:ddpcr-optimal-min-droplets": (nmin9, ""),
         f"{CID}-10:uv-full-fraction": (ff10, ""),
         f"{CID}-10:full-capsid-mass-kda": (mass10, ""),
+        f"{CID}-10:uv-error-propagation-sensitivity": (sigf10, ""),
         f"{CID}-11:cpg-transcription-factor": (tx11, ""),
         f"{CID}-11:nab-attenuated-transduction": (ftrans11, "%"),
+        f"{CID}-11:ctl-pulsed-clearance-survival": (tsurv11, "%"),
         f"{CID}-12:ngs-depth-power": (nmin12, ""),
         f"{CID}-12:umi-upper-bound": (pup12, ""),
+        f"{CID}-12:multi-loci-umi-contrast-depth": (narm12, ""),
         f"{CID}-13:gt02-ddpcr-lambda": (lam_gt02, ""),
         f"{CID}-13:gt06-full-fraction": (ff_gt06, ""),
         f"{CID}-14:coupled-vcn-pos": (vcn14, ""),
@@ -376,7 +404,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_gene_therapy_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -384,7 +412,7 @@ def test_gene_therapy_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_num_ids = set(expected_numeric_map())

@@ -1,6 +1,6 @@
 # Memory Hierarchy I: Direct-Mapped and Set-Associative Caches, AMAT, and Write-Back
 
-**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
+**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
 
 ## 1. Principle of Locality and Cache Geometry Decomposition
 
@@ -52,7 +52,46 @@ $$\text{Bytes per access} = \text{MR} \cdot B \cdot (1 + f_{\text{dirty}}).$$
 
 In real-time embedded systems, write-back caches also complicate DMA coherency: if a CPU writes a buffer in a write-back D-cache and triggers DMA without flushing (cleaning) the dirty cache lines, the DMA engine reads stale RAM!
 
-## 5. Worked Example: Synthetic Cache `CacheSys-L1`
+## 5. First-Principles Derivation
+
+### A. Set-Associative Cache Address Partitioning and Tag-SRAM Scaling
+
+Let physical memory be byte-addressed with $A$-bit addresses spanning $2^A$ bytes, partitioned into disjoint cache lines of $B = 2^b$ consecutive bytes. Because every cache line starts on a $B$-byte boundary, the lowest $b = \log_2 B$ address bits uniquely index the byte within the line without ambiguity. The remaining $A - b$ bits form the **physical block number** $\mathrm{PBN} = \lfloor \mathrm{addr} / B \rfloor$. Organizing $N_{\mathrm{blocks}} = C / B$ lines into $S = C / (B \cdot W) = 2^s$ congruence sets of $W$ ways maps each $\mathrm{PBN}$ deterministically to set index $\mathrm{idx} = \mathrm{PBN} \bmod S$, consuming the next $s = \log_2 S = \log_2 C - \log_2 B - \log_2 W$ bits. Because two distinct blocks mapped to the same set share identical index bits, their remaining upper bits—the tag $\mathrm{tag} = \lfloor \mathrm{PBN} / S \rfloor$—must differ; therefore, the minimum tag width required for lossless block identification is:
+
+$$t = A - s - b = A - \log_2\!\left(\frac{C}{W}\right).$$
+
+Observe that $t$ depends on the ratio $C / W$ (bytes per way) and is completely invariant to block size $B$ at fixed capacity $C$ and associativity $W$: doubling $B$ shifts 1 bit from $s$ to $b$ while keeping $s + b = \log_2(C/W)$ fixed, which cuts the number of tag entries $N_{\mathrm{blocks}} = C/B$ in half and shrinks tag SRAM overhead proportionally.
+
+### B. Recursive Multi-Level AMAT via Total Expectation
+
+Let the latency of a memory access $L$ be a random variable conditioned on hit/miss outcomes across a two-level hierarchy (`L1` backed by `L2` and main memory `mem`). On an `L1` hit (probability $1 - m_{L1}$), access completes in $t_{L1}$. On an `L1` miss (probability $m_{L1}$), the request probes `L2` in $t_{L2}$; if `L2` misses conditionally with local miss probability $m_{L2} = P(\text{L2 miss} \mid \text{L1 miss})$, an additional main-memory penalty $t_{\mathrm{mem}}$ accrues. Applying the law of total expectation yields:
+
+$$\mathrm{AMAT} = \mathbb{E}[L] = (1 - m_{L1}) t_{L1} + m_{L1} \left\{ t_{L1} + (1 - m_{L2}) t_{L2} + m_{L2} (t_{L2} + t_{\mathrm{mem}}) \right\} = t_{L1} + m_{L1} \left(t_{L2} + m_{L2} t_{\mathrm{mem}}\right).$$
+
+Expanding the inner term isolates the three additive latency budgets—L1 lookup ($t_{L1}$), L2 lookup ($m_{L1} t_{L2}$), and off-chip memory stall ($m_{L1} m_{L2} t_{\mathrm{mem}}$)—showing why lowering $m_{L1}$ reduces both L2 and DRAM contributions simultaneously, whereas shrinking $t_{\mathrm{mem}}$ only scales the global miss term $m_{L1} m_{L2}$.
+
+### C. Write-Back vs. Write-Through Memory-Traffic Bandwidth Ratio
+
+Compare average downstream bytes moved per CPU memory access under write-through without write-allocate (`WT-NWA`) versus write-back with write-allocate (`WB-WA`). Let $f_{\mathrm{st}}$ be the fraction of memory accesses that are stores of word width $w_{\mathrm{st}}$ bytes, $\mathrm{MR}$ be the overall cache miss rate (for reads under `WT-NWA` with read fraction $1 - f_{\mathrm{st}}$, and for all accesses under `WB-WA`), $B$ be the cache line size, and $f_{\mathrm{dirty}}$ be the fraction of evicted lines that are dirty:
+
+$$Q_{\mathrm{WT}} = (1 - f_{\mathrm{st}})\,\mathrm{MR}_{\mathrm{rd}} B + f_{\mathrm{st}} w_{\mathrm{st}}, \qquad Q_{\mathrm{WB}} = \mathrm{MR}\, B (1 + f_{\mathrm{dirty}}).$$
+
+Taking the downstream traffic ratio $\mathcal{R}_{\mathrm{WB/WT}} = Q_{\mathrm{WB}} / Q_{\mathrm{WT}}$ reveals the exact write-policy crossover condition. When read and write miss rates are comparable ($\mathrm{MR}_{\mathrm{rd}} \approx \mathrm{MR}$), write-back moves strictly less memory traffic than write-through ($\mathcal{R}_{\mathrm{WB/WT}} < 1$) if and only if:
+
+$$\mathrm{MR}\, B (f_{\mathrm{st}} + f_{\mathrm{dirty}}) < f_{\mathrm{st}} w_{\mathrm{st}} \iff \mathrm{MR} < \frac{f_{\mathrm{st}} w_{\mathrm{st}}}{B (f_{\mathrm{st}} + f_{\mathrm{dirty}})}.$$
+
+With strong write locality (small $\mathrm{MR}$), repeated writes coalesce in L1 so $\mathcal{R}_{\mathrm{WB/WT}} \ll 1$; conversely, streaming write-once buffers with high miss rates ($\mathrm{MR}$ large) make `WB-WA` fetch entire $B$-byte lines before overwriting them, inverting the ratio unless non-temporal streaming stores bypass the cache.
+
+### D. Quantitative Scaling & Regime Comparison
+
+| Cache Regime / Design Knob | Exact Mathematical Relationship | Primary Benefit | Secondary Cost / Trade-Off |
+| --- | --- | --- | --- |
+| Higher associativity ($W \uparrow$, fixed $C, B$) | $s \downarrow 1$, $t \uparrow 1$ per $2\times W$ | Suppresses conflict misses | $W$ parallel tag comparators + hit-mux delay |
+| Larger block size ($B \uparrow$, fixed $C, W$) | $b \uparrow 1$, $s \downarrow 1$, $t$ unchanged | Lowers compulsory misses & tag SRAM | Higher refill penalty & false sharing / pollution |
+| Write-back vs. write-through | $\mathcal{R}_{\mathrm{WB/WT}} = \frac{\mathrm{MR}\,B(1+f_{\mathrm{dirty}})}{(1-f_{\mathrm{st}})\mathrm{MR}_{\mathrm{rd}}B + f_{\mathrm{st}}w_{\mathrm{st}}}$ | Coalesces repeated store bursts | Dirty evictions & explicit DMA cache-clean ops |
+| Two-level hierarchy (`L1+L2`) | $\mathrm{AMAT} = t_{L1} + m_{L1}(t_{L2} + m_{L2} t_{\mathrm{mem}})$ | Shields core from high $t_{\mathrm{mem}}$ | Extra area, inclusion/coherence complexity |
+
+## 6. Worked Example: Synthetic Cache `CacheSys-L1`
 
 Evaluate an L1 data cache with $A = 32\text{-bit}$ physical addresses, capacity $C = 32\text{ KiB} = 32768\text{ B}$, block size $B = 64\text{ B}$, and $W = 4$-way set associativity using write-back (1 valid + 1 dirty bit per line, ignoring LRU bits).
 
@@ -66,6 +105,6 @@ Evaluate an L1 data cache with $A = 32\text{-bit}$ physical addresses, capacity 
 4. **Write-back traffic:** At $2.00 \times 10^{8}\text{ accesses/s}$ and dirty-eviction fraction $f_{\text{dirty}} = 0.40$:
    $$\text{Bandwidth} = (2.00 \times 10^{8}) \times 0.050 \times 64\text{ B} \times (1 + 0.40) = 8.96 \times 10^{8}\text{ B/s} = 896.0\text{ MB/s}.$$
 
-## 6. Model Assumptions and Non-Operational Boundaries
+## 7. Model Breakdown & Microarchitectural Confounders
 
-AMAT treats misses as non-overlapping blocking events, neglecting non-blocking Miss Status Holding Registers (MSHRs) and hardware prefetching that hide partial miss latency in out-of-order cores. Conversely, worst-case execution time analysis in real-time cores cannot rely on average miss rates and must bound conflict/capacity misses deterministically or lock critical lines/use tightly coupled scratchpad memory. All cache configurations above are synthetic analytical models with no SRAM layout or silicon signoff instructions.
+Simple blocking AMAT treats misses as serialized, isolated events, ignoring non-blocking Miss Status Holding Registers (MSHRs), critical-word-first refill, and stride hardware prefetchers that overlap memory-level parallelism (MLP) in out-of-order cores. Conversely, in real-time embedded systems, **cache thrashing** on power-of-two array strides (aliasing onto one set), pseudo-LRU replacement pathologies, and write-buffer stall cascades during bursty write-through stores cause tail latencies orders of magnitude worse than average AMAT—explaining why deterministic firmware prefers locked ways or Tightly Coupled Memory (TCM). All cache configurations above are synthetic analytical models with no SRAM layout, silicon signoff, or functional-safety certification claim (no ISO 26262, DO-178C, IEC 61508, or clinical claim).

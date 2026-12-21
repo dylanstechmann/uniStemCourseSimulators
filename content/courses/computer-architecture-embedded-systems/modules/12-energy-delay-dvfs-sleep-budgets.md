@@ -1,6 +1,6 @@
 # Energy-Delay Budgeting, Dynamic Voltage-Frequency Scaling, and Sleep Duty-Cycle Lifetime
 
-**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
+**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
 
 ## 1. CMOS Dynamic Switching Power vs. Static Leakage
 
@@ -42,7 +42,61 @@ $$T_{\text{life}} = \frac{C_{\text{batt}}}{I_{\text{avg}}} \quad [\text{h}].$$
 
 When $d_{\text{act}} \ll 1$, sleep current $I_{\text{sleep}}$ often dominates total energy: at $d_{\text{act}} = 0.005$ ($0.5\%$), reducing $I_{\text{act}}$ from $20\text{ mA}$ to $10\text{ mA}$ saves $0.050\text{ mA}$ average, whereas reducing $I_{\text{sleep}}$ from $200\,\mu\text{A}$ ($0.200\text{ mA}$) to $10\,\mu\text{A}$ saves $0.189\text{ mA}$ average—nearly $4\times$ more impact!
 
-## 4. Worked Example: Synthetic Low-Power Node `PowerNode-E12`
+## 4. First-Principles Derivation
+
+### A. CMOS Cubic Dynamic Power-Frequency Scaling ($P_{\mathrm{dyn}} \propto f^3$)
+
+When a CMOS inverter charges load capacitance $C$ from $0$ to $V_{DD}$ through a PMOS pull-up transistor, the supply delivers total charge $Q = C V_{DD}$ and draws energy $E_{\mathrm{rail}} = \int_{0}^{\infty} V_{DD}\,i(t)\,dt = V_{DD} \int_{0}^{V_{DD}} C\,dv = C V_{DD}^2$. Half of this energy ($\frac{1}{2} C V_{DD}^2$) dissipates as heat in the PMOS channel during the $0 \to 1$ transition, and the remaining $\frac{1}{2} C V_{DD}^2$ stored on $C$ dissipates in the NMOS channel during the $1 \to 0$ discharge—independent of transistor resistance! With average $0 \to 1$ switching probability $\alpha$ per clock cycle at frequency $f$, dynamic power is $P_{\mathrm{dyn}} = \alpha C V_{DD}^2 f = C_{\mathrm{dyn}} V_{DD}^2 f$.
+
+In the velocity-saturated (or linear-regime) CMOS timing approximation where threshold voltage $V_{\mathrm{th}} \ll V_{DD}$, maximum safe clock frequency scales approximately linearly with supply voltage ($f \propto V_{DD}$, or $V_{DD} = \kappa f$). Substituting $V_{DD} = \kappa f$ into $P_{\mathrm{dyn}}$ yields the famous **cubic power–frequency law**:
+
+$$P_{\mathrm{dyn}}(f) = C_{\mathrm{dyn}} (\kappa f)^2 f = C_{\mathrm{dyn}} \kappa^2 f^3 \propto f^3, \qquad E_{\mathrm{dyn}}(f) = C_{\mathrm{dyn}} \kappa^2 N_{\mathrm{cyc}} f^2 \propto f^2.$$
+
+Consequently, cutting both frequency and voltage in half reduces dynamic power by $8\times$ and reduces dynamic energy per fixed-cycle task by $4\times$.
+
+### B. Energy-Delay Product ($\mathrm{EDP}$) Minimization
+
+For a fixed $N_{\mathrm{cyc}}$-cycle workload running at $(V, f)$ with delay $T = N_{\mathrm{cyc}} / f$ and negligible leakage, dynamic energy is $E = C_{\mathrm{dyn}} V^2 N_{\mathrm{cyc}}$, giving:
+
+$$\mathrm{EDP} = E \cdot T = \frac{C_{\mathrm{dyn}} V^2 N_{\mathrm{cyc}}^2}{f(V)}.$$
+
+Using the Sakurai–Newton alpha-power CMOS frequency model $f(V) = k_f (V - V_{\mathrm{th}})^{\beta} / V$ (with velocity-saturation index $\beta \in [1, 2]$; $\beta = 1$ in deep submicron short-channel devices, $\beta = 2$ in ideal long-channel quadratic MOSFETs), $\mathrm{EDP}(V) \propto V^3 / (V - V_{\mathrm{th}})^{\beta}$. Setting $d(\mathrm{EDP})/dV = 0$:
+
+$$\frac{3 V^2 (V - V_{\mathrm{th}})^{\beta} - \beta V^3 (V - V_{\mathrm{th}})^{\beta - 1}}{(V - V_{\mathrm{th}})^{2\beta}} = 0 \implies 3(V - V_{\mathrm{th}}) = \beta V \implies V_{\mathrm{EDP}}^* = \frac{3}{3 - \beta} V_{\mathrm{th}}.$$
+
+For long-channel $\beta = 2$, $V_{\mathrm{EDP}}^* = 3 V_{\mathrm{th}}$; for short-channel $\beta = 1$, $V_{\mathrm{EDP}}^* = 1.5 V_{\mathrm{th}}$, demonstrating mathematically why scaling $V_{DD}$ too close to $V_{\mathrm{th}}$ causes delay $T$ to explode faster than $V^2$ falls, worsening $\mathrm{EDP}$.
+
+### C. Race-to-Sleep vs. DVFS Crossover Condition with Leakage Power
+
+Compare executing $N_{\mathrm{cyc}}$ cycles within frame period $T_{\mathrm{cyc}}$ under two operating points that both return to deep sleep ($P_{\mathrm{sleep}}$) upon completion:
+- **Mode H (race-to-sleep):** high point $(V_H, f_H)$, active duration $t_H = N_{\mathrm{cyc}} / f_H$, leakage $P_{\mathrm{leak},H}$.
+- **Mode L (DVFS):** lower point $(V_L, f_L)$ with $V_L < V_H$ and $f_L < f_H$, active duration $t_L = N_{\mathrm{cyc}} / f_L > t_H$, leakage $P_{\mathrm{leak},L}$.
+
+For each mode $m \in \{H, L\}$, total cycle energy is $E_m = C_{\mathrm{dyn}} V_m^2 N_{\mathrm{cyc}} + (P_{\mathrm{leak},m} - P_{\mathrm{sleep}}) t_m + P_{\mathrm{sleep}} T_{\mathrm{cyc}}$. When active static/bias overhead is approximately constant across active modes ($P_{\mathrm{leak},H} \approx P_{\mathrm{leak},L} = P_{\mathrm{leak}}$, e.g., always-on PLL, crystal oscillator, and regulator quiescent draw), setting $E_H = E_L$ solves for the exact **leakage crossover threshold** $P_{\mathrm{leak}}^*$:
+
+$$C_{\mathrm{dyn}} \left(V_H^2 - V_L^2\right) N_{\mathrm{cyc}} = \left(P_{\mathrm{leak}}^* - P_{\mathrm{sleep}}\right)\left(\frac{N_{\mathrm{cyc}}}{f_L} - \frac{N_{\mathrm{cyc}}}{f_H}\right) \implies P_{\mathrm{leak}}^* = P_{\mathrm{sleep}} + \frac{C_{\mathrm{dyn}}\left(V_H^2 - V_L^2\right)}{\frac{1}{f_L} - \frac{1}{f_H}}.$$
+
+- If $P_{\mathrm{leak}} < P_{\mathrm{leak}}^*$, **DVFS (Mode L) wins** because quadratic dynamic savings outweigh the extra time spent burning $P_{\mathrm{leak}}$.
+- If $P_{\mathrm{leak}} > P_{\mathrm{leak}}^*$, **race-to-sleep (Mode H) wins** because shutting down static/analog bias rails early saves more energy than lowering $V_{DD}^2$.
+
+### D. Duty-Cycled Battery Lifetime with Wakeup Transition Overhead
+
+Accounting for finite wakeup/sleep transition energy $E_{\mathrm{wake}} = V_{DD} Q_{\mathrm{wake}}$ (PLL lock, flash charge-pump startup, and context restore) occurring once per period $T_{\mathrm{cyc}}$, the exact average current draw over a full cycle is:
+
+$$I_{\mathrm{avg}} = \frac{I_{\mathrm{act}} t_{\mathrm{act}} + I_{\mathrm{sleep}}(T_{\mathrm{cyc}} - t_{\mathrm{act}} - t_{\mathrm{wake}}) + Q_{\mathrm{wake}}}{T_{\mathrm{cyc}}}, \qquad T_{\mathrm{life}} = \frac{C_{\mathrm{batt}}}{I_{\mathrm{avg}}}.$$
+
+Moreover, entering deep sleep only saves net energy over staying in light idle ($P_{\mathrm{idle}}$) when sleep duration exceeds the **break-even sleep time** $t_{\mathrm{BE}} = E_{\mathrm{wake}} / (P_{\mathrm{idle}} - P_{\mathrm{sleep}})$.
+
+### E. Quantitative Scaling & Regime Comparison
+
+| Power Management Strategy | Governing Scaling / Threshold | Optimal Operating Regime | Failure / Suboptimal Trap |
+| --- | --- | --- | --- |
+| Frequency-only scaling (fixed $V_{DD}$) | $E_{\mathrm{task}} = C_{\mathrm{dyn}} V^2 N_{\mathrm{cyc}} + P_{\mathrm{leak}} N_{\mathrm{cyc}}/f$ | Thermal-cap throttling only | Strictly *increases* total task energy |
+| Joint DVFS ($V \propto f$) | $P_{\mathrm{dyn}} \propto f^3$, $E_{\mathrm{dyn}} \propto f^2$ | Low active leakage ($P_{\mathrm{leak}} < P_{\mathrm{leak}}^*$) | Scaling $V \to V_{\mathrm{th}}$ blows up $\mathrm{EDP}$ & deadlines |
+| Race-to-sleep (high $f_H$, deep sleep) | Wins iff $P_{\mathrm{leak}} > P_{\mathrm{sleep}} + \frac{C_{\mathrm{dyn}}(V_H^2 - V_L^2)}{1/f_L - 1/f_H}$ | High active bias/leakage + low $P_{\mathrm{sleep}}$ | Wasted wakeup energy if $t_{\mathrm{sleep}} < t_{\mathrm{BE}}$ |
+| Ultra-low duty cycling ($d_{\mathrm{act}} \ll 1$) | $I_{\mathrm{avg}} \approx d_{\mathrm{act}} I_{\mathrm{act}} + I_{\mathrm{sleep}} + Q_{\mathrm{wake}}/T_{\mathrm{cyc}}$ | Periodic sensing nodes | Unchecked $I_{\mathrm{sleep}}$ or leaky GPIO pull-ups |
+
+## 5. Worked Example: Synthetic Low-Power Node `PowerNode-E12`
 
 Evaluate `PowerNode-E12` with effective switched capacitance $C_{\text{dyn}} = 0.250\text{ nF}$ ($2.50 \times 10^{-10}\text{ F}$) executing a $N_{\text{cyc}} = 4.00 \times 10^{6}$ cycle workload every $T_{\text{cyc}} = 1.00\text{ s}$ period. Compare two operating modes:
 - **Mode H (High-V, race-to-sleep):** $V_{DD} = 1.80\text{ V}$, $f_{\text{clk}} = 80.0\text{ MHz}$, $P_{\text{leak}} = 12.0\text{ mW}$, deep sleep $P_{\text{sleep}} = 0.060\text{ mW}$.
@@ -59,6 +113,6 @@ Evaluate `PowerNode-E12` with effective switched capacitance $C_{\text{dyn}} = 0
    DVFS saves $36.2\%$ energy per cycle while still finishing well inside $1.00\text{ s}$.
 3. **Battery lifetime example:** If a duty-cycled system draws $I_{\text{act}} = 40.0\text{ mA}$ for $d_{\text{act}} = 0.050$ ($5.0\%$) and $I_{\text{sleep}} = 0.100\text{ mA}$ for $95.0\%$, then $I_{\text{avg}} = 0.05(40.0) + 0.95(0.100) = 2.095\text{ mA}$. On a derated $1047.5\text{ mAh}$ cell, $T_{\text{life}} = 1047.5 / 2.095 = 500.0\text{ h}$.
 
-## 5. Model Assumptions and Non-Operational Boundaries
+## 6. Model Breakdown & Microarchitectural Confounders
 
-Energy models assume zero DC-DC converter efficiency variation across load currents, constant temperature leakage, and instantaneous wakeup/PLL-lock transitions. Battery lifetime ignores Peukert rate-capacity nonlinearities, self-discharge, and cold-temperature voltage sag. No power-IC schematic or battery certification claim is provided.
+First-order CMOS power and battery models break down across four coupled hardware effects: **exponential thermal runaway** in subthreshold leakage ($I_{\mathrm{leak}} \propto e^{-q V_{\mathrm{th}} / (n k_B T)}$ doubles roughly every $10\text{–}15\,^\circ\mathrm{C}$ rise in junction temperature), **DC-DC buck converter light-load efficiency drop** (a $92\%$-efficient converter at $50\text{ mA}$ can fall below $40\%$ at $50\,\mu\mathrm{A}$ unless pulse-frequency modulation activates), **memory-bound DVFS insensitivity** (lowering CPU clock frequency slows compute cycles proportionally while off-chip DRAM latency stays constant in nanoseconds, altering $t_{\mathrm{act}}$ sublinearly), and **nonlinear Peukert discharge / cell self-discharge** that erodes multi-year coin-cell runtimes under pulsed RF/sensor loads. No power-IC schematic, battery certification, or functional-safety claim (no ISO 26262, DO-178C, IEC 61508, or clinical claim) is implied.

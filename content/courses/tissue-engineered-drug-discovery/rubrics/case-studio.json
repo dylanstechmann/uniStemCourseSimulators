@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "tissue-engineered-drug-discovery:case",
-      "prompt": "A synthetic liver MPS at Q_H = 20.0 uL/min observes extraction E_H = 0.600, and a barrier chip measures TEER_eff = 200 Ohm*cm^2. Explain why neither scalar measurement uniquely identifies (well-stirred vs. parallel-tube CL_int) or (TEER_intact vs. pinhole defect f_gap), and propose two orthogonal perturbations or checks that break the degeneracies without making clinical, human-dosing, or regulatory claims.",
+      "prompt": "A synthetic liver MPS at Q_H = 20.0 uL/min observes extraction E_H = 0.600 (and a second high-extraction substrate hits E_H = 0.880), a PDMS potency assay reports nominal EC_50,nom = 8.00 uM at polymer ratio r_V = 2.0, a microfluidic barrier chip measures TEER_eff = 200 Ohm·cm^2 across an L = 1.20 cm channel, and a bottom-up IVIVE chain carries multiplicative log-uncertainties across f_u,inc, f_u,p, and ISEF. Explain quantitatively why each single-channel scalar readout is structurally non-identifiable—separating (1) well-stirred vs. parallel-tube CL_int at moderate and high extraction, (2) PDMS Crank sorption right-shift vs. true unbound potency EC_50,u, (3) intact TEER vs. edge-pinhole shunt f_gap and microchannel cable-length distortion lambda_c, and (4) capacity-limited vs. flow-limited IVIVE log-variance propagation and systematic AFE underprediction bias—and propose orthogonal perturbations that break every degeneracy without patient-dosing, clinical-study, regulatory-authorization, or commercialization claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "tissue-engineered-drug-discovery-16-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "tissue-engineered-drug-discovery-case-criterion-1",
-          "criterion": "Shows that matching E_H = 0.600 at one Q_H admits both WSM (f_u*CL_int = 30.0 uL/min) and PTM (18.33 uL/min), and halving Q_H separates them (0.750 vs. 0.840).",
+          "criterion": "Shows that matching E_H = 0.600 at Q_H = 20.0 uL/min admits both WSM (f_u × CL_int = 30.0 uL/min) and PTM (18.33 uL/min), halving Q_H separates them to 0.750 vs. 0.840, and at high extraction E_H = 0.880 inverted CL_int diverges 3.46-fold between kappa_WS = E_H / (1 - E_H) and kappa_PT = -ln(1 - E_H).",
           "points": 0,
           "levels": []
         },
         {
           "id": "tissue-engineered-drug-discovery-case-criterion-2",
-          "criterion": "Explains that single-frequency TEER confounds intact junction tightness with edge-pinhole shunts f_gap, requiring size-selective paracellular tracers or multi-frequency EIS.",
+          "criterion": "Quantifies PDMS sorption vs. true potency identifiability via EC_50,app = EC_50,u × (1 + K_p × r_V + f_b) and Crank depth delta_Crank(t) = 2 × sqrt(D_PDMS × t / pi), showing that switching from PDMS (r_V = 2.0) to COC (r_V = 0.10) collapses a K_p = 4.5 lipophile's EC_50,nom from 8.00 uM to 1.160 uM while leaving a non-sorbing weak binder unchanged.",
           "points": 0,
           "levels": []
         },
         {
           "id": "tissue-engineered-drug-discovery-case-criterion-3",
-          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability without clinical-study, patient-dosing, regulatory-authorization, or commercialization claims.",
+          "criterion": "Explains that single-frequency TEER confounds intact junction tightness with edge-pinhole shunts near f_1/2 = R_gap / TEER_intact and microchannel cable-equation current crowding (L / (2 × lambda_c)) / tanh(L / (2 × lambda_c)), requiring multi-frequency Randles EIS and dual-size paracellular tracers to resolve.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "tissue-engineered-drug-discovery-case-criterion-4",
+          "criterion": "Propagates independent log-variances across f_u,inc, f_u,p, ISEF, and HPGL through sigma_ln(CL_H)^2 = (1 - E_H)^2 × sigma_ln(Y)^2 + E_H^2 × sigma_ln(Q_H)^2 into FE_95 = exp(1.96 × sigma_ln(CL_H)), contrasting low-E_H biological sensitivity against high-E_H flow dominance and separating systematic AFE = eta × delta_CYP × f_free bias from random AAFE scatter.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "tissue-engineered-drug-discovery-case-criterion-5",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability and sensitivity budgets without clinical-study, patient-dosing, regulatory-authorization, or commercialization claims.",
           "points": 0,
           "levels": []
         }

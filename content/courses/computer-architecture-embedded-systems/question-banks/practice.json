@@ -304,6 +304,38 @@
       }
     },
     {
+      "id": "comp-arch-1:gustafson-scaled-speedup",
+      "type": "numeric",
+      "prompt": "A synthetic embedded vision pipeline runs on an s = 8-lane accelerator within a fixed frame budget where the serial frame-orchestration fraction measured on the parallel run is α = 0.15 (15.0% of parallel wall-clock time). Using Gustafson's scaled-workload speedup derivation S_G = α + s × (1 - α), compute the scaled speedup factor (enter the dimensionless bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.95,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute α = 0.15 and s = 8 into S_G = α + s × (1 - α).",
+        "solution": "S_G = 0.15 + 8 × (1 - 0.15) = 0.15 + 6.80 = 6.95. Unlike Amdahl's fixed-work bound, Gustafson scales parallel work linearly with s at fixed wall-clock frame time.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "comp-arch-2:pipeline-fmax",
       "type": "numeric",
       "prompt": "Synthetic 5-stage pipeline SynthPipe-P2A has combinational stage delays IF = 1.55 ns, ID = 1.05 ns, EX = 1.40 ns, MEM = 1.85 ns, WB = 0.90 ns, and inter-stage pipeline register overhead t_reg = 0.15 ns. Calculate the maximum pipeline clock frequency in MHz (enter the bare number).",
@@ -617,6 +649,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-2:optimal-pipeline-depth",
+      "type": "numeric",
+      "prompt": "A synthetic processor datapath has total unpipelined combinational logic delay T_0 = 6.40 ns and per-stage latch overhead t_L = 0.20 ns. Pipeline hazards follow CPI(K) = 1 + β × γ × K with aggregate hazard rate β = 0.25 per instruction and stage-flush fraction γ = 0.80. Using the optimal-depth derivation K* = sqrt(T_0 / (β × γ × t_L)), compute the continuous optimal pipeline depth K* in stages (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 12.649110640673516,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate the product β × γ × t_L in ns, divide T_0 = 6.40 ns by that denominator, and take the square root.",
+        "solution": "β × γ × t_L = 0.25 × 0.80 × 0.20 = 0.040 ns, so K* = sqrt(6.40 / 0.040) = sqrt(160) = 12.65 stages. Deepening past K* increases latch and branch-flush penalties faster than stage logic shrinks.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -938,6 +1002,38 @@
       }
     },
     {
+      "id": "comp-arch-3:simd-tail-utilization",
+      "type": "numeric",
+      "prompt": "A synthetic 256-bit SIMD DSP core processes M = 26 single-precision sensor channels across N_lanes = 8 parallel vector lanes using predicated remainder masking on the final vector iteration. Using the vector-lane efficiency derivation η_vec = M / (N_lanes × ceil(M / N_lanes)), compute the effective SIMD lane utilization percentage (enter value and unit %).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 81.25,
+        "unit": "%",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find ceil(26 / 8) = 4 vector iterations (32 total lane slots) and divide 26 useful elements by 32.",
+        "solution": "ceil(26 / 8) = 4 iterations consume 4 × 8 = 32 lane slots, leaving 6 masked idle lanes on the tail iteration: η_vec = (26 / 32) × 100% = 81.25%.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "comp-arch-4:cache-tag-bits",
       "type": "numeric",
       "prompt": "CacheSys-4A uses 32-bit byte-addressed physical addresses with 64 KiB total data capacity, 64-byte cache blocks, and 4-way set associativity. Calculate the number of tag bits per cache line (enter the integer bare number).",
@@ -1255,6 +1351,38 @@
       }
     },
     {
+      "id": "comp-arch-4:wb-wt-traffic-ratio",
+      "type": "numeric",
+      "prompt": "Compare a write-back write-allocate (WB-WA) L1 cache against a write-through no-write-allocate (WT-NWA) L1 cache with line size B = 64 B, store word width w_st = 4 B, store access fraction f_st = 0.30, uniform miss rate MR = MR_rd = 0.020, and dirty-eviction fraction f_dirty = 0.40. Using Q_WB = MR × B × (1 + f_dirty) and Q_WT = (1 - f_st) × MR_rd × B + f_st × w_st, compute the downstream memory-traffic ratio Q_WB / Q_WT (enter the dimensionless bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.8549618320610686,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute Q_WB = 0.020 × 64 × 1.40 bytes/access and Q_WT = 0.70 × 0.020 × 64 + 0.30 × 4 bytes/access, then form Q_WB / Q_WT.",
+        "solution": "Q_WB = 1.792 B/access and Q_WT = 0.896 + 1.200 = 2.096 B/access, giving Q_WB / Q_WT = 1.792 / 2.096 = 0.8550 (write-back cuts downstream memory traffic by 14.5% at 2.0% miss rate).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "comp-arch-5:two-level-amat",
       "type": "numeric",
       "prompt": "Memory subsystem MemSys-5A has L1 hit time 1.00 ns, L1 miss rate 4.00%, L2 hit time 6.00 ns, local L2 miss rate 25.0%, and DRAM miss penalty 90.0 ns. Compute the two-level cache AMAT in nanoseconds (enter the bare number).",
@@ -1542,6 +1670,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-5:tlb-walk-effective-time",
+      "type": "numeric",
+      "prompt": "A synthetic 64-bit embedded MMU uses a k = 3-level radix page table backed by an uncached hardware page walker and a serial TLB with lookup latency t_TLB = 2.0 ns, physical memory access latency t_mem = 60.0 ns, and TLB miss rate m_TLB = 0.025 (2.5%). Using t_eff = t_TLB + t_mem + m_TLB × k × t_mem, compute the effective virtual memory access time t_eff in ns (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 66.5,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Each TLB miss triggers k = 3 dependent page-table reads of t_mem = 60.0 ns each before the target memory fetch.",
+        "solution": "t_eff = 2.0 + 60.0 + 0.025 × 3 × 60.0 = 62.0 + 4.50 = 66.50 ns.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1867,6 +2027,38 @@
       }
     },
     {
+      "id": "comp-arch-6:bus-md1-queuing-wait",
+      "type": "numeric",
+      "prompt": "A synthetic shared peripheral interconnect services fixed-duration bus frames of service time S = 120.0 μs arriving as a Poisson stream at aggregate rate λ = 6,250 frames/s (bus utilization ρ = λ × S). Using the M/D/1 queuing derivation W_q = ρ × S / (2 × (1 - ρ)), compute the mean queuing wait time W_q before bus grant in μs (enter value and unit μs).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 180.0,
+        "unit": "μs",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute bus utilization ρ = 6,250 × 120.0 × 10⁻⁶ = 0.750, then substitute ρ and S = 120.0 μs into W_q = ρ × S / (2 × (1 - ρ)).",
+        "solution": "ρ = 6,250 × 0.000120 = 0.750, so W_q = (0.750 × 120.0) / (2 × 0.250) = 90.0 / 0.500 = 180.0 μs (1.5× the raw frame transmission time).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "comp-arch-7:worst-case-irq-latency",
       "type": "numeric",
       "prompt": "On 120.0 MHz node IntNode-7A, hardware interrupt entry requires 12 sync+stack cycles plus up to 6 instruction-drain cycles. Critical-section masking adds 5.20 us, a higher-priority ISR adds 2.80 us, and flash/DMA contention adds 0.50 us. Compute worst-case interrupt latency in us (enter value and unit, e.g., us).",
@@ -2184,6 +2376,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-7:crpd-preemption-delay",
+      "type": "numeric",
+      "prompt": "During static WCET analysis of a synthetic direct-mapped L1 cache, low-priority control task τ_i holds 18 Useful Cache Blocks (UCB_i), of which 11 blocks intersect the Evicting Cache Blocks (ECB_j) touched by a preempting high-priority sensor ISR τ_j (|UCB_i ∩ ECB_j| = 11). If each cache-line block reload takes BRT = 28 cycles on a 100.0 MHz core and τ_j preempts τ_i at most 4 times during τ_i's response window, compute the cumulative CRPD time overhead added to τ_i in μs (enter value and unit μs).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 12.32,
+        "unit": "μs",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute per-preemption CRPD γ_ij = |UCB_i ∩ ECB_j| × BRT in cycles, multiply by 4 preemptions, and divide by f_clk = 100.0 MHz (10.0 ns/cycle).",
+        "solution": "Per preemption, γ_ij = 11 × 28 = 308 cycles = 3.08 μs. Across 4 preemptions, cumulative CRPD equals 4 × 3.08 = 12.32 μs.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2509,6 +2733,38 @@
       }
     },
     {
+      "id": "comp-arch-8:hyperbolic-rm-product",
+      "type": "numeric",
+      "prompt": "A synthetic 3-task implicit-deadline Rate Monotonic task set has execution times and periods τ_1 = (0.50 ms, 5.0 ms), τ_2 = (1.80 ms, 12.0 ms), and τ_3 = (11.0 ms, 20.0 ms), giving total utilization U = 0.800 > U_LL(3) = 0.7798 (Liu-Layland inconclusive). Evaluate the Bini-Buttazzo Hyperbolic Bound product P_H = (U_1 + 1) × (U_2 + 1) × (U_3 + 1) to test O(n) RM schedulability (enter the dimensionless bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.96075,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute individual utilizations U_1 = 0.10, U_2 = 0.15, U_3 = 0.55, add 1 to each, and multiply the three factors.",
+        "solution": "P_H = (1.10) × (1.15) × (1.55) = 1.96075 ≤ 2.00, proving RM schedulability in O(n) time even though U = 0.800 exceeds Liu-Layland's 0.7798 bound.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "comp-arch-9:edf-demand-bound",
       "type": "numeric",
       "prompt": "Two constrained-deadline periodic tasks run under EDF: Task A (C_A = 2.0 ms, D_A = 4.0 ms, T_A = 6.0 ms) and Task B (C_B = 3.0 ms, D_B = 7.0 ms, T_B = 10.0 ms). Compute the processor demand bound h(t) at t = 10.0 ms in ms (enter value and unit).",
@@ -2806,6 +3062,38 @@
       }
     },
     {
+      "id": "comp-arch-9:edf-check-horizon",
+      "type": "numeric",
+      "prompt": "A synthetic 2-task constrained-deadline EDF task set has τ_1 = (C_1 = 2.0 ms, D_1 = 4.0 ms, T_1 = 8.0 ms) and τ_2 = (C_2 = 5.5 ms, D_2 = 7.0 ms, T_2 = 10.0 ms), with total utilization U = 0.800 < 1.00. Using Baruah's finite demand-check horizon L* = (1 / (1 - U)) × sum_i ((T_i - D_i) × U_i), compute the upper deadline-testing horizon L* in ms (enter value and unit ms).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 13.25,
+        "unit": "ms",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute U_1 = 0.25 and U_2 = 0.55 (U = 0.80), weight each (T_i - D_i) by U_i, sum them, and divide by (1 - U) = 0.20.",
+        "solution": "(T_1 - D_1) × U_1 + (T_2 - D_2) × U_2 = 4.0 × 0.25 + 3.0 × 0.55 = 1.00 + 1.65 = 2.65 ms; dividing by (1 - 0.80) = 0.20 gives L* = 13.25 ms (far shorter than the 40.0 ms hyperperiod).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "comp-arch-10:spsc-ring-capacity",
       "type": "numeric",
       "prompt": "Bare-metal ring buffer RingNode-10A uses the 1-sentinel-slot masked indexing convention (`(head + 1) & (N - 1) == tail` for full) with N = 128 total slots and 32-byte payloads per slot. Compute its maximum usable payload capacity in bytes (enter the integer bare number).",
@@ -3076,6 +3364,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-10:spsc-wrap-occupancy",
+      "type": "numeric",
+      "prompt": "A synthetic lock-free SPSC ring buffer of capacity N = 64 slots uses free-running unsigned 16-bit monotonic counters (modulus 2¹⁶ = 65,536) for producer head H and consumer tail T. Immediately after counter wrap-around, the producer reads H = 19 while the consumer holds T = 65,521. Using unsigned modular subtraction Δ = (H - T) mod 2¹⁶, compute the exact number of unread items currently buffered in the ring (enter the bare integer).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 34.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (19 - 65,521) mod 65,536 = (65,536 - 65,521) + 19.",
+        "solution": "Δ = (19 - 65,521) mod 65,536 = 15 + 19 = 34 unread items (well inside the N = 64 usable slot capacity without any wrap-around ambiguity).",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3367,6 +3687,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-11:aperture-jitter-enob",
+      "type": "numeric",
+      "prompt": "A synthetic 14-bit ideal SAR ADC (SQNR = 6.02 × 14 + 1.76 = 86.04 dB) samples a full-scale sinusoid at input frequency f_in = 1.00 MHz with RMS clock aperture jitter σ_j = 25.0 ps (25.0 × 10⁻¹² s). Combining quantization noise and aperture-jitter SNR_jit = -20 × log₁₀(2π × f_in × σ_j) in linear power via SNR_tot = -10 × log₁₀(10^(-SQNR/10) + 10^(-SNR_jit/10)), compute the resulting ENOB ceiling (SNR_tot - 1.76) / 6.02 in bits (enter the bare number).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 12.275787992887127,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute SNR_jit = -20 × log₁₀(2π × 10⁶ × 25.0 × 10⁻¹²) = 76.08 dB, sum linear noise powers with SQNR = 86.04 dB, and convert SNR_tot to ENOB.",
+        "solution": "SNR_jit = -20 × log₁₀(1.5708 × 10⁻⁴) = 76.08 dB dominates over SQNR = 86.04 dB, yielding SNR_tot = 75.66 dB and ENOB = (75.66 - 1.76) / 6.02 = 12.28 bits.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3696,6 +4048,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic computer-architecture and embedded-systems practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "comp-arch-12:dvfs-leakage-crossover",
+      "type": "numeric",
+      "prompt": "A synthetic embedded core with effective switched capacitance C_dyn = 0.400 nF (0.400 × 10⁻⁹ F) and deep-sleep retention power P_sleep = 0.50 mW (0.00050 W) compares Mode H (V_H = 1.80 V, f_H = 100.0 MHz) against Mode L (V_L = 1.20 V, f_L = 40.0 MHz), assuming equal active leakage P_leak in both modes. Using the exact race-to-sleep vs. DVFS crossover derivation P_leak* = P_sleep + C_dyn × (V_H² - V_L²) / (1/f_L - 1/f_H), compute the break-even active leakage power P_leak* in W above which race-to-sleep uses less total energy (enter value and unit W).",
+      "points": 1,
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.0485,
+        "unit": "W",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute C_dyn × (1.80² - 1.20²) = 0.720 × 10⁻⁹ J/cycle, divide by (1 / 40.0 MHz - 1 / 100.0 MHz) = 15.0 × 10⁻⁹ s/cycle, and add P_sleep = 0.00050 W.",
+        "solution": "Dynamic energy saved per cycle is 0.400 × 10⁻⁹ × 1.80 = 0.720 nJ/cycle over an extra 15.0 ns/cycle, giving 0.0480 W + 0.00050 W = 0.0485 W (48.5 mW). Above 48.5 mW active leakage, race-to-sleep saves more energy than DVFS.",
+        "lesson_ids": [
+          "computer-architecture-embedded-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic computer-architecture derivation practice item developed with AI assistance for Wave 6J (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

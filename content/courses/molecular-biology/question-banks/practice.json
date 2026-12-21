@@ -308,6 +308,40 @@
       }
     },
     {
+      "id": "molecular-biology-1:salt-corrected-tm",
+      "type": "numeric",
+      "prompt": "In synthetic duplex model SynthOligo-1D (N_bp = 21 bp, non-self-complementary), 1.0 M reference parameters are dH = -164.0 kcal/mol and dS(1 M) = -0.440 kcal/(mol·K) at total strand concentration C_T = 2.0 uM (R = 1.987 × 10⁻³ kcal/(mol·K)). Applying the SantaLucia monovalent salt entropy correction dS([M⁺]) = dS(1 M) + 0.368 × 10⁻³ · (N_bp - 1) · ln([M⁺]) in kcal/(mol·K) at [M⁺] = 0.050 M, calculate the salt-corrected melting temperature Tm in kelvin. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 334.09571499669437,
+        "unit": "K",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "temperature": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute dS_salt = 0.368 × 10⁻³ × 20 × ln(0.050) and R · ln(C_T / 4) with C_T = 2.0 × 10⁻⁶ M, add both to dS(1 M), then divide dH by the sum.",
+        "solution": "dS_salt = 0.00736 × (-2.9957) = -0.02205 kcal/(mol·K) and R · ln(5.0 × 10⁻⁷) = -0.02883 kcal/(mol·K), giving denominator -0.49088 kcal/(mol·K) and Tm = -164.0 / (-0.49088) = 334.10 K.",
+        "lesson_ids": [
+          "molecular-biology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "molecular-biology-2:boltzmann-nuc-occ",
       "type": "numeric",
       "prompt": "A synthetic genomic locus has effective dimensionless histone concentration c_eff = 0.050 and intrinsic nucleosome wrapping free energy dG = -4.00 kB T. Calculate the equilibrium nucleosome occupancy probability P_occ. Enter the dimensionless fraction only.",
@@ -610,6 +644,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic molecular biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-2:collaborative-tf-occupancy",
+      "type": "numeric",
+      "prompt": "On synthetic nucleosome-wrapped promoter SynthChrom-2D, exposing two distinct transcription-factor motifs inside the same nucleosome half-footprint has equilibrium site-exposure constant K_acc = 0.0100. Two non-interacting factors A and B have naked-DNA dissociation constants K_d,A = 10.0 nM and K_d,B = 10.0 nM at nuclear concentrations [A] = 50.0 nM and [B] = 190.0 nM. Using the collaborative partition function Z = 1 + K_acc · (1 + [A]/K_d,A) · (1 + [B]/K_d,B), calculate the fractional chromatin occupancy of factor A, theta_A = K_acc · ([A]/K_d,A) · (1 + [B]/K_d,B) / Z. Enter the dimensionless fraction only.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.45454545454545453,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate a = [A]/K_d,A = 5.0 and b = [B]/K_d,B = 19.0, form Z = 1 + 0.0100 × 6.0 × 20.0, and divide 0.0100 × 5.0 × 20.0 by Z.",
+        "solution": "With a = 5.0 and b = 19.0, Z = 1 + 0.0100 × 6.0 × 20.0 = 2.20 and numerator = 0.0100 × 5.0 × 20.0 = 1.00, yielding theta_A = 1.00 / 2.20 = 0.4545 (nearly 10-fold higher than solo occupancy 0.0472).",
+        "lesson_ids": [
+          "molecular-biology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -918,6 +984,38 @@
       }
     },
     {
+      "id": "molecular-biology-3:lagging-polymerase-min-speed",
+      "type": "numeric",
+      "prompt": "In synthetic replisome model SynthFork-3D, a replication fork advances at v_fork = 1200 bp/min and generates lagging-strand Okazaki fragments of length L_Ok = 240 nt. Each Okazaki cycle incurs a fixed non-elongation overhead tau_prime + tau_switch = 4.50 s (0.0750 min) for RNA priming, clamp loading, and handover. Using the steady-state Okazaki kinetic balance v_lag,min = v_fork / [1 - (tau_prime + tau_switch) · v_fork / L_Ok], calculate the minimum lagging-strand polymerase speed v_lag,min in bp/min required to prevent progressive ssDNA loop growth. Enter the numerical value in bp/min only.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1920.0,
+        "unit": "",
+        "tolerance": 10.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the Okazaki period tau_Ok = 240 / 1200 = 0.200 min, subtract 0.0750 min overhead to get remaining elongation time, and divide 240 nt by that time.",
+        "solution": "Overhead fraction phi_oh = 0.0750 × 1200 / 240 = 0.375, leaving 0.125 min for 240 nt elongation and giving v_lag,min = 1200 / (1 - 0.375) = 1920 bp/min.",
+        "lesson_ids": [
+          "molecular-biology-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "molecular-biology-4:steady-lesion-load",
       "type": "numeric",
       "prompt": "A synthetic genome contains 1.50 × 10⁹ susceptible purines undergoing depurination at rate k_dam = 3.00 × 10⁻¹² /s, cleared by AP-endonuclease BER at rate k_rep = 5.00 × 10⁻³ /s. Calculate the steady-state unrepaired lesion count L_ss per cell. Enter the number only.",
@@ -1218,6 +1316,38 @@
       }
     },
     {
+      "id": "molecular-biology-4:mm-lesion-saturation-load",
+      "type": "numeric",
+      "prompt": "In synthetic DNA-repair kinetics model SynthBER-4D, acute oxidative stress creates base lesions at constant genome-wide flux R_dam = 36.0 lesions/min while saturable glycosylase repair obeys dL/dt = R_dam - V_max · L / (K_M + L) with V_max = 48.0 lesions/min and K_M = 120.0 lesions. Calculate the exact steady-state unrepaired lesion count L_ss = K_M · R_dam / (V_max - R_dam). Enter the numerical count in lesions only.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 360.0,
+        "unit": "",
+        "tolerance": 2.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply K_M = 120.0 by R_dam = 36.0 and divide by the remaining repair headroom V_max - R_dam = 48.0 - 36.0.",
+        "solution": "L_ss = (120.0 × 36.0) / (48.0 - 36.0) = 4320 / 12.0 = 360.0 lesions (4-fold higher than the unsaturated linear estimate 90.0 lesions).",
+        "lesson_ids": [
+          "molecular-biology-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "molecular-biology-5:boltzmann-repression-fc",
       "type": "numeric",
       "prompt": "In a weak-promoter statistical-mechanical model with N_NS = 4.6 × 10⁶ bp, a repressor at copy number R = 230 binds the operator with specific advantage 14.0 kB T. Calculate the repression fold-change FC_rep. Enter the dimensionless fraction only.",
@@ -1514,6 +1644,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic molecular biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-5:mcclure-tau-isomerization",
+      "type": "numeric",
+      "prompt": "On synthetic bacterial promoter SynthInit-5D, RNA polymerase closed-complex association equilibrium constant is K_B = 0.0400 nM⁻¹ and forward closed-to-open isomerization rate is k_2 = 0.0800 s⁻¹. At free polymerase concentration [P_free] = 50.0 nM, use the McClure two-step initiation relation tau_obs = 1 / k_2 + 1 / (K_B · k_2 · [P_free]) to calculate the mean open-complex formation time tau_obs in seconds. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 18.75,
+        "unit": "s",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate the isomerization ceiling 1 / k_2 = 12.50 s and the binding term 1 / (0.0400 × 0.0800 × 50.0) separately, then sum them.",
+        "solution": "1 / k_2 = 12.50 s and K_B · [P_free] = 2.00 gives binding term 12.50 / 2.00 = 6.25 s, so tau_obs = 12.50 + 6.25 = 18.75 s.",
+        "lesson_ids": [
+          "molecular-biology-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1824,6 +1988,38 @@
       }
     },
     {
+      "id": "molecular-biology-6:jacobson-stockmayer-loop-ratio",
+      "type": "numeric",
+      "prompt": "In synthetic chromatin-looping model SynthLoop-6D, the enhancer-promoter Jacobson-Stockmayer cyclization factor obeys J(L) = A · L^(-3/2) · exp(-c / L) with bending-stiffness scale c = 450.0 bp. First determine the optimal loop length L_opt = (2/3) · c that maximizes J(L), and then calculate the dimensionless contact ratio J(L_opt) / J(1500.0 bp). Enter the dimensionless ratio only.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 3.3674536613258046,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find L_opt = (2/3) × 450.0 = 300.0 bp, then evaluate (1500.0 / 300.0)^(3/2) · exp(-450.0 / 300.0 + 450.0 / 1500.0).",
+        "solution": "L_opt = 300.0 bp, so J(300) / J(1500) = 5^(1.5) × exp(-1.50 + 0.30) = 11.1803 × exp(-1.20) = 3.367.",
+        "lesson_ids": [
+          "molecular-biology-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "molecular-biology-7:splice-info-bits",
       "type": "numeric",
       "prompt": "At a synthetic splice-site position with uniform background q_b = 0.25 for each base, an alignment shows probabilities (p_A = 0.75, p_C = 0.25, p_G = 0.00, p_U = 0.00). Calculate the position information content I_i in bits. Enter the number only, in bits.",
@@ -2120,6 +2316,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic molecular biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-7:cotranscriptional-window-inclusion",
+      "type": "numeric",
+      "prompt": "In synthetic cotranscriptional splicing model SynthSplice-7D, an alternative exon is followed by a downstream intron of length L_int = 3600 nt before a strong competing 3' splice site emerges, and upstream spliceosome commitment proceeds at k_sp = 0.0120 s⁻¹. When RNAP II elongation slows from v_fast = 60.0 nt/s to v_slow = 20.0 nt/s, use the window-of-opportunity law P_inc(v) = 1 - exp(-k_sp · L_int / v) to calculate the absolute gain in exon-inclusion probability dP_inc = P_inc(v_slow) - P_inc(v_fast). Enter the dimensionless difference only.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.37142713492190915,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute window durations t_fast = 3600 / 60.0 = 60.0 s and t_slow = 3600 / 20.0 = 180.0 s, then evaluate exp(-k_sp · t_fast) - exp(-k_sp · t_slow).",
+        "solution": "k_sp · t_fast = 0.720 gives P_inc(60) = 1 - exp(-0.720) = 0.5132; k_sp · t_slow = 2.160 gives P_inc(20) = 1 - exp(-2.160) = 0.8847; gain dP_inc = 0.3714.",
+        "lesson_ids": [
+          "molecular-biology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2430,6 +2658,41 @@
       }
     },
     {
+      "id": "molecular-biology-8:cerna-titration-steady-state",
+      "type": "numeric",
+      "prompt": "In synthetic coupled miRNA-mRNA-ceRNA titration model SynthCeRNA-8D (purely stoichiometric co-degradation, beta = 0), target M_1 (alpha_1 = 5.00 nM/h) and sponge M_2 (alpha_2 = 15.0 nM/h) share basal decay gamma = 0.200 h⁻¹ and silencing conductance g = k_cat / K_M = 2.00 nM⁻¹·h⁻¹ with a limiting miRNA pool (alpha_E = 12.0 nM/h, gamma_E = 0.200 h⁻¹). Solve the exact steady-state quadratic (gamma_E / g) · x² + (gamma_E · gamma / g + alpha_1 + alpha_2 - alpha_E) · x - alpha_E · gamma = 0 for x = g · E > 0, then calculate free target steady-state concentration M_1 = alpha_1 / (gamma + x) in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 10.037267940212699,
+        "unit": "nM",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Substitute gamma_E / g = 0.100, alpha_tot - alpha_E = 8.00, and alpha_E · gamma = 2.40 into 0.100 · x² + 8.020 · x - 2.40 = 0, take the positive root x, and evaluate 5.00 / (0.200 + x).",
+        "solution": "The positive root of 0.100 · x² + 8.020 · x - 2.40 = 0 is x = (-8.020 + 8.0796) / 0.200 = 0.2981 h⁻¹, giving M_1 = 5.00 / (0.200 + 0.2981) = 10.04 nM.",
+        "lesson_ids": [
+          "molecular-biology-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "molecular-biology-9:polysome-count",
       "type": "numeric",
       "prompt": "A synthetic 360-codon mRNA has 330 fast codons (dwell 0.050 s each) and 30 rare codons (dwell 0.250 s each). At steady translation initiation current J = 0.500 proteins/s, calculate the mean number of ribosomes <N_rib> translating the transcript simultaneously. Enter the number only.",
@@ -2726,6 +2989,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic molecular biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-9:hopfield-proofreading-selectivity",
+      "type": "numeric",
+      "prompt": "In synthetic ribosome decoding model SynthRib-9D, a cognate ternary complex has initial off-rate k_-1,cog = 5.0 s⁻¹, GTPase activation k_p = 20.0 s⁻¹, proofreading rejection k_rej,cog = 2.0 s⁻¹, and accommodation k_acc = 18.0 s⁻¹. A near-cognate complex shares identical k_1, k_p, and k_acc (at equal tRNA concentration) but dissociates 50-fold faster at both steps (k_-1,near = 250.0 s⁻¹ and k_rej,near = 100.0 s⁻¹). Using the exact steady-state Hopfield-Ninio kinetic proofreading selectivity S = 1 / f_err = [(k_-1,near + k_p) / (k_-1,cog + k_p)] · [(k_rej,near + k_acc) / (k_rej,cog + k_acc)], calculate the dimensionless selectivity ratio S. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-9-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 63.720000000000006,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute first-stage selectivity (250.0 + 20.0) / (5.0 + 20.0) = 10.8 and proofreading-stage selectivity (100.0 + 18.0) / (2.0 + 18.0) = 5.9, then multiply.",
+        "solution": "Stage 1 gives 270.0 / 25.0 = 10.8 and stage 2 gives 118.0 / 20.0 = 5.9, yielding total selectivity S = 10.8 × 5.9 = 63.72 (surpassing the 50-fold equilibrium bound even at finite forward rates).",
+        "lesson_ids": [
+          "molecular-biology-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3034,6 +3329,40 @@
       }
     },
     {
+      "id": "molecular-biology-10:nar-speedup-halftime",
+      "type": "numeric",
+      "prompt": "In synthetic negative-autoregulation circuit SynthNAR-10D, a repressor degrades at gamma = 0.0400 min⁻¹ and locks onto steady state X_ss = K = 25.0 nM via strong step autorepression from maximal synthesis beta_max = 5.00 nM/min (unrepressed ceiling X_max = beta_max / gamma = 125.0 nM). Starting from X(0) = 0, use the exact rising half-time t_1/2,NAR = (1 / gamma) · ln[X_max / (X_max - X_ss / 2)] to calculate t_1/2,NAR in minutes. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.634012891445659,
+        "unit": "min",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "With X_max = 125.0 nM and X_ss / 2 = 12.5 nM, evaluate (1 / 0.0400) · ln(125.0 / 112.5).",
+        "solution": "t_1/2,NAR = 25.0 × ln(10 / 9) = 25.0 × 0.10536 = 2.634 min (6.58-fold faster than simple regulation ln(2) / 0.0400 = 17.33 min).",
+        "lesson_ids": [
+          "molecular-biology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "molecular-biology-11:telegraph-fano",
       "type": "numeric",
       "prompt": "A two-state telegraph promoter switches with k_on = 0.050 /min, k_off = 1.95 /min, k_tx = 8.00 /min, and mRNA decay gamma_m = 0.500 /min. Calculate the exact steady-state mRNA Fano factor F_m = sigma^2 / mu. Enter the dimensionless number only.",
@@ -3330,6 +3659,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic molecular biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-11:negbin-burst-zero-prob",
+      "type": "numeric",
+      "prompt": "In synthetic bursting locus SynthNB-11D (bursting limit k_off >> k_on, gamma_m), dimensionless burst frequency is a = k_on / gamma_m = 1.50 bursts per mRNA lifetime and mean geometric burst size is b = k_tx / k_off = 4.00 mRNAs/burst (giving mean mu_m = a · b = 6.00 mRNAs/cell and Fano factor F_m = 1 + b = 5.00). Using the Negative Binomial steady-state distribution derived from the telegraph generating function, calculate the probability P(0) = (1 + b)^(-a) that a cell contains zero transcripts. Enter the dimensionless probability only.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.08944271909999159,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute b = 4.00 and a = 1.50 into P(0) = (1 + b)^(-a) = 5.00^(-1.50).",
+        "solution": "P(0) = 5.00^(-1.50) = 1 / (5 × sqrt(5)) = 0.08944 (36-fold more zero-mRNA cells than the Poisson prediction exp(-6) = 0.00248 at the same mean).",
+        "lesson_ids": [
+          "molecular-biology-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3636,6 +3997,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic molecular biology practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "molecular-biology-12:crispr-selectivity-collapse",
+      "type": "numeric",
+      "prompt": "In synthetic non-clinical CRISPRi targeting model SynthGuide-12D at T = 310 K (RT = 0.616 kcal/mol), an on-target promoter has K_d,0 = 0.500 nM and an off-target locus carries mismatch penalty ddG_mm = 2.464 kcal/mol. At free dCas9 concentration C = 10.0 nM, use the equilibrium occupancy selectivity ratio S_eff(C) = theta_on / theta_off = [K_d(off) + C] / (K_d,0 + C) with K_d(off) = K_d,0 · exp(ddG_mm / RT) to calculate S_eff(10.0 nM). Enter the dimensionless ratio only.",
+      "points": 1,
+      "objective_ids": [
+        "molecular-biology-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.552292858721154,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute ddG_mm / RT = 2.464 / 0.616 = 4.00, find K_d(off) = 0.500 × exp(4.00), then divide K_d(off) + 10.0 by 0.500 + 10.0.",
+        "solution": "S_off = exp(4.00) = 54.598 gives K_d(off) = 27.30 nM, so S_eff(10.0 nM) = (27.30 + 10.0) / (0.500 + 10.0) = 3.552 (down from 54.6 due to on-target saturation).",
+        "lesson_ids": [
+          "molecular-biology-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic molecular biology derivation practice item developed with AI assistance for Wave 6I (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

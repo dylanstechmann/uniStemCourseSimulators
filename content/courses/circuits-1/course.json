@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Electrical Circuits I course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV multi-domain circuits virtual lab, 1 optional coupled power-interface project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Electrical Circuits I course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV multi-domain circuits virtual lab, 1 optional coupled power-interface project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of core modules 01-12 with first-principles KaTeX derivations (Maxwell-to-lumped asymptotics/incidence-matrix Tellegen theorem, series-parallel duality/divider output impedance/Kennelly Delta-Y proof, SPD nodal matrix/supernode MNA/active singularity, Euler planar formula/SPD mesh matrix/duality, operator superposition/power cross-term/test-source Thevenin proof, maximum-power calculus/power-efficiency parabola/Wheatstone linearization, finite-A_0 op-amp gain/feedback impedance scaling/CMRR sensitivity, stored-energy integrals/continuity proof/charge-sharing loss paradox, integrating-factor RC-RL/Thevenin tau/step-charging efficiency, second-order RLC closed-form steps/critical-damping optimality, Euler phasor lifting/resonant Q_0 peaking, and double-frequency AC power/RMS orthogonality/conjugate matching/feeder I^2 R loss scaling), quantitative regime scaling tables, and bench confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened circuits-1:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
     ]
   },
   "prerequisites": {
@@ -657,13 +658,15 @@
             "circuits-1-1:tellegen-audit-table",
             "circuits-1-1:lumped-assumptions-select",
             "circuits-1-1:kcl-kvl-degrees",
-            "circuits-1-1:wavelength-breakdown"
+            "circuits-1-1:wavelength-breakdown",
+            "circuits-1-1:lumped-max-frequency"
           ],
           "card_ids": [
             "circuits-1-1-card-1",
             "circuits-1-1-card-2",
             "circuits-1-1-card-3",
-            "circuits-1-1-card-4"
+            "circuits-1-1-card-4",
+            "circuits-1-1-card-5"
           ]
         }
       ]
@@ -692,13 +695,15 @@
             "circuits-1-2:bridge-delta-wye-table",
             "circuits-1-2:divider-parallel-select",
             "circuits-1-2:current-divider-choice",
-            "circuits-1-2:wye-to-delta-balanced"
+            "circuits-1-2:wye-to-delta-balanced",
+            "circuits-1-2:divider-loading-droop-rmin"
           ],
           "card_ids": [
             "circuits-1-2-card-1",
             "circuits-1-2-card-2",
             "circuits-1-2-card-3",
-            "circuits-1-2-card-4"
+            "circuits-1-2-card-4",
+            "circuits-1-2-card-5"
           ]
         }
       ]
@@ -727,13 +732,15 @@
             "circuits-1-3:nodal-matrix-table",
             "circuits-1-3:nodal-rules-select",
             "circuits-1-3:dependent-source-units",
-            "circuits-1-3:ground-choice-invariance"
+            "circuits-1-3:ground-choice-invariance",
+            "circuits-1-3:nodal-critical-gm"
           ],
           "card_ids": [
             "circuits-1-3-card-1",
             "circuits-1-3-card-2",
             "circuits-1-3-card-3",
-            "circuits-1-3-card-4"
+            "circuits-1-3-card-4",
+            "circuits-1-3-card-5"
           ]
         }
       ]
@@ -750,7 +757,7 @@
           "id": "circuits-1-4",
           "title": "Planar Mesh Analysis, Supermeshes, Source Transformation, and Duality",
           "reading": "modules/04-mesh-analysis-supermeshes-duality.md",
-          "worked_example": "In a two-mesh circuit sharing an upward 2.00 A source (mesh 1: 30.0 V and 5.00 Ω; mesh 2: 10.0 Ω and opposing 10.0 V), constraint i_2 - i_1 = 2.00 A and outer supermesh KVL 5.00×i_1 + 10.0×i_2 = 20.0 V yield i_1 = 0.00 A, i_2 = 2.00 A, and 24.0 V across the current source.",
+          "worked_example": "In a two-mesh circuit sharing an upward 2.00 A source in series with 3.00 Ω (mesh 1: 30.0 V and 5.00 Ω; mesh 2: 10.0 Ω and opposing 10.0 V), constraint i_2 - i_1 = 2.00 A and outer supermesh KVL 5.00×i_1 + 10.0×i_2 = 20.0 V yield i_1 = 0.00 A, i_2 = 2.00 A, and 36.0 V across the current source (satisfying Tellegen power balance -72.0 + 12.0 + 40.0 + 20.0 = 0.00 W).",
           "objectives": [
             "circuits-1-4-objective-1",
             "circuits-1-4-objective-2",
@@ -762,13 +769,15 @@
             "circuits-1-4:mesh-duality-table",
             "circuits-1-4:mesh-supermesh-select",
             "circuits-1-4:nonplanar-choice",
-            "circuits-1-4:duality-pair"
+            "circuits-1-4:duality-pair",
+            "circuits-1-4:active-mesh-ccvs-current"
           ],
           "card_ids": [
             "circuits-1-4-card-1",
             "circuits-1-4-card-2",
             "circuits-1-4-card-3",
-            "circuits-1-4-card-4"
+            "circuits-1-4-card-4",
+            "circuits-1-4-card-5"
           ]
         }
       ]
@@ -797,13 +806,15 @@
             "circuits-1-5:thevenin-norton-table",
             "circuits-1-5:superposition-thevenin-select",
             "circuits-1-5:negative-rth-meaning",
-            "circuits-1-5:zero-source-shortcut"
+            "circuits-1-5:zero-source-shortcut",
+            "circuits-1-5:superposition-power-crossterm"
           ],
           "card_ids": [
             "circuits-1-5-card-1",
             "circuits-1-5-card-2",
             "circuits-1-5-card-3",
-            "circuits-1-5-card-4"
+            "circuits-1-5-card-4",
+            "circuits-1-5-card-5"
           ]
         }
       ]
@@ -831,13 +842,15 @@
             "circuits-1-6:bridge-port-table",
             "circuits-1-6:power-transfer-select",
             "circuits-1-6:fixed-load-rth-trap",
-            "circuits-1-6:bridge-balance-condition"
+            "circuits-1-6:bridge-balance-condition",
+            "circuits-1-6:quarter-bridge-nonlinearity"
           ],
           "card_ids": [
             "circuits-1-6-card-1",
             "circuits-1-6-card-2",
             "circuits-1-6-card-3",
-            "circuits-1-6-card-4"
+            "circuits-1-6-card-4",
+            "circuits-1-6-card-5"
           ]
         }
       ]
@@ -866,13 +879,15 @@
             "circuits-1-7:opamp-feedback-table",
             "circuits-1-7:opamp-properties-select",
             "circuits-1-7:difference-amp-ratio",
-            "circuits-1-7:saturation-check"
+            "circuits-1-7:saturation-check",
+            "circuits-1-7:feedback-output-resistance"
           ],
           "card_ids": [
             "circuits-1-7-card-1",
             "circuits-1-7-card-2",
             "circuits-1-7-card-3",
-            "circuits-1-7-card-4"
+            "circuits-1-7-card-4",
+            "circuits-1-7-card-5"
           ]
         }
       ]
@@ -901,13 +916,15 @@
             "circuits-1-8:storage-equiv-table",
             "circuits-1-8:energy-storage-select",
             "circuits-1-8:inductor-integral-law",
-            "circuits-1-8:capacitor-power-sign"
+            "circuits-1-8:capacitor-power-sign",
+            "circuits-1-8:charge-sharing-energy-loss"
           ],
           "card_ids": [
             "circuits-1-8-card-1",
             "circuits-1-8-card-2",
             "circuits-1-8-card-3",
-            "circuits-1-8-card-4"
+            "circuits-1-8-card-4",
+            "circuits-1-8-card-5"
           ]
         }
       ]
@@ -936,13 +953,15 @@
             "circuits-1-9:zir-zsr-table",
             "circuits-1-9:first-order-select",
             "circuits-1-9:tau-scaling-choice",
-            "circuits-1-9:pulse-continuity"
+            "circuits-1-9:pulse-continuity",
+            "circuits-1-9:rc-partial-step-efficiency"
           ],
           "card_ids": [
             "circuits-1-9-card-1",
             "circuits-1-9-card-2",
             "circuits-1-9-card-3",
-            "circuits-1-9-card-4"
+            "circuits-1-9-card-4",
+            "circuits-1-9-card-5"
           ]
         }
       ]
@@ -971,13 +990,15 @@
             "circuits-1-10:parallel-rlc-table",
             "circuits-1-10:rlc-regimes-select",
             "circuits-1-10:series-critical-r",
-            "circuits-1-10:overdamped-slope-sign"
+            "circuits-1-10:overdamped-slope-sign",
+            "circuits-1-10:overdamped-slow-pole-tau"
           ],
           "card_ids": [
             "circuits-1-10-card-1",
             "circuits-1-10-card-2",
             "circuits-1-10-card-3",
-            "circuits-1-10-card-4"
+            "circuits-1-10-card-4",
+            "circuits-1-10-card-5"
           ]
         }
       ]
@@ -1007,13 +1028,15 @@
             "circuits-1-11:phasor-admittance-table",
             "circuits-1-11:phasor-impedance-select",
             "circuits-1-11:capacitive-reactance-limit",
-            "circuits-1-11:thevenin-ac-form"
+            "circuits-1-11:thevenin-ac-form",
+            "circuits-1-11:series-resonance-capacitor-q-voltage"
           ],
           "card_ids": [
             "circuits-1-11-card-1",
             "circuits-1-11-card-2",
             "circuits-1-11-card-3",
-            "circuits-1-11-card-4"
+            "circuits-1-11-card-4",
+            "circuits-1-11-card-5"
           ]
         }
       ]
@@ -1043,13 +1066,15 @@
             "circuits-1-12:complex-power-table",
             "circuits-1-12:ac-power-select",
             "circuits-1-12:rms-vs-peak-pmax",
-            "circuits-1-12:reactive-power-meaning"
+            "circuits-1-12:reactive-power-meaning",
+            "circuits-1-12:pf-feeder-loss-reduction"
           ],
           "card_ids": [
             "circuits-1-12-card-1",
             "circuits-1-12-card-2",
             "circuits-1-12-card-3",
-            "circuits-1-12-card-4"
+            "circuits-1-12-card-4",
+            "circuits-1-12-card-5"
           ]
         }
       ]
@@ -1249,9 +1274,10 @@
         "circuits-1-1:tellegen-audit-table",
         "circuits-1-1:lumped-assumptions-select",
         "circuits-1-1:kcl-kvl-degrees",
-        "circuits-1-1:wavelength-breakdown"
+        "circuits-1-1:wavelength-breakdown",
+        "circuits-1-1:lumped-max-frequency"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-2-practice",
@@ -1272,9 +1298,10 @@
         "circuits-1-2:bridge-delta-wye-table",
         "circuits-1-2:divider-parallel-select",
         "circuits-1-2:current-divider-choice",
-        "circuits-1-2:wye-to-delta-balanced"
+        "circuits-1-2:wye-to-delta-balanced",
+        "circuits-1-2:divider-loading-droop-rmin"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-3-practice",
@@ -1295,9 +1322,10 @@
         "circuits-1-3:nodal-matrix-table",
         "circuits-1-3:nodal-rules-select",
         "circuits-1-3:dependent-source-units",
-        "circuits-1-3:ground-choice-invariance"
+        "circuits-1-3:ground-choice-invariance",
+        "circuits-1-3:nodal-critical-gm"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-4-practice",
@@ -1318,9 +1346,10 @@
         "circuits-1-4:mesh-duality-table",
         "circuits-1-4:mesh-supermesh-select",
         "circuits-1-4:nonplanar-choice",
-        "circuits-1-4:duality-pair"
+        "circuits-1-4:duality-pair",
+        "circuits-1-4:active-mesh-ccvs-current"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-5-practice",
@@ -1341,9 +1370,10 @@
         "circuits-1-5:thevenin-norton-table",
         "circuits-1-5:superposition-thevenin-select",
         "circuits-1-5:negative-rth-meaning",
-        "circuits-1-5:zero-source-shortcut"
+        "circuits-1-5:zero-source-shortcut",
+        "circuits-1-5:superposition-power-crossterm"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-6-practice",
@@ -1364,9 +1394,10 @@
         "circuits-1-6:bridge-port-table",
         "circuits-1-6:power-transfer-select",
         "circuits-1-6:fixed-load-rth-trap",
-        "circuits-1-6:bridge-balance-condition"
+        "circuits-1-6:bridge-balance-condition",
+        "circuits-1-6:quarter-bridge-nonlinearity"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-7-practice",
@@ -1387,9 +1418,10 @@
         "circuits-1-7:opamp-feedback-table",
         "circuits-1-7:opamp-properties-select",
         "circuits-1-7:difference-amp-ratio",
-        "circuits-1-7:saturation-check"
+        "circuits-1-7:saturation-check",
+        "circuits-1-7:feedback-output-resistance"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-8-practice",
@@ -1410,9 +1442,10 @@
         "circuits-1-8:storage-equiv-table",
         "circuits-1-8:energy-storage-select",
         "circuits-1-8:inductor-integral-law",
-        "circuits-1-8:capacitor-power-sign"
+        "circuits-1-8:capacitor-power-sign",
+        "circuits-1-8:charge-sharing-energy-loss"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-9-practice",
@@ -1433,9 +1466,10 @@
         "circuits-1-9:zir-zsr-table",
         "circuits-1-9:first-order-select",
         "circuits-1-9:tau-scaling-choice",
-        "circuits-1-9:pulse-continuity"
+        "circuits-1-9:pulse-continuity",
+        "circuits-1-9:rc-partial-step-efficiency"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-1-10-practice",
@@ -1456,9 +1490,10 @@
         "circuits-1-10:parallel-rlc-table",
         "circuits-1-10:rlc-regimes-select",
         "circuits-1-10:series-critical-r",
-        "circuits-1-10:overdamped-slope-sign"
+        "circuits-1-10:overdamped-slope-sign",
+        "circuits-1-10:overdamped-slow-pole-tau"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-1-11-practice",
@@ -1479,9 +1514,10 @@
         "circuits-1-11:phasor-admittance-table",
         "circuits-1-11:phasor-impedance-select",
         "circuits-1-11:capacitive-reactance-limit",
-        "circuits-1-11:thevenin-ac-form"
+        "circuits-1-11:thevenin-ac-form",
+        "circuits-1-11:series-resonance-capacitor-q-voltage"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "circuits-1-12-practice",
@@ -1502,9 +1538,10 @@
         "circuits-1-12:complex-power-table",
         "circuits-1-12:ac-power-select",
         "circuits-1-12:rms-vs-peak-pmax",
-        "circuits-1-12:reactive-power-meaning"
+        "circuits-1-12:reactive-power-meaning",
+        "circuits-1-12:pf-feeder-loss-reduction"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "circuits-1-13-lab",
@@ -1682,10 +1719,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Electrical Circuits I course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional power-interface project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-20",
+      "summary": "Wave 6J quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and bench confounders; added 12 derivation-level numeric items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened circuits-1:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All circuits, component values, transient traces, and power-interface candidates are synthetic teaching models rather than physical bench measurements.",
     "Hardware prototyping authorization, UL/IEC regulatory compliance, mains power wiring procedures, PCB layout/EMI certification, clinical medical-device design or human dosing, and commercial manufacturing are explicitly out of scope.",

@@ -1,6 +1,6 @@
 # Tissue-Engineered Systems for Drug Discovery Scope Crosswalk
 
-This crosswalk covers `tissue-engineered-drug-discovery` version `0.1.0` (14 proposed weeks, 17 modules/lessons). It is an AI-assisted comparison against official public MIT OpenCourseWare and NIH comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or regulatory qualification.
+This crosswalk covers `tissue-engineered-drug-discovery` version `0.2.0` (14 proposed weeks, 17 modules/lessons; 12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown confounders, 114 practice items with 17 seeded variants, 80 retrieval cards, and an expanded quantitative `tissue-engineered-drug-discovery:case` rubric updated on 2026-12-20). It is an AI-assisted comparison against official public MIT OpenCourseWare and NIH comparator/reference pages checked on 2026-12-14. It does not constitute scientific review, university equivalency, accreditation, or regulatory qualification.
 
 ## Comparator boundaries
 

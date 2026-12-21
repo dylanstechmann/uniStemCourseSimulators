@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "circuits-2:case",
-      "prompt": "A synthetic series RLC black box exhibits purely resistive terminal impedance Z(j10000) = 10.0 + j0 Ohm at w_0 = 10000 rad/s, and a separate active filter magnitude sweep matches a first-order zero corner at w_z = 1000 rad/s across all frequencies. Explain why neither measurement uniquely identifies (L, C) or LHP-vs-RHP zero placement, and propose two orthogonal probes that resolve the degeneracies without claiming physical hardware calibration or regulatory compliance.",
+      "prompt": "Evaluate three coupled synthetic linear-circuit identifiability and reciprocity probes: (1) Loaded-vs-unloaded Q and RLC identifiability: a parallel tank (C = 200 pF, nominal L = 50.0 µH, f_0 = 1.592 MHz) exhibits measured -3 dB bandwidth B_L = 39.79 kHz (Q_meas = 40.0, net R_tot = 20.0 kΩ), matched identically on a single sweep by either Model A (low-loss coil R_s = 2.50 Ω, Q_u = 200, R_p = 100.0 kΩ loaded by external R_ext = 25.0 kΩ) or Model B (unloaded lossy coil R_s = 12.5 Ω, Q_u = 40.0, R_p = 20.0 kΩ, R_ext infinite), while a series RLC black box with Z(j10000) = 10.0 + j0 Ω leaves (L, C) degenerate; (2) Sallen-Key sensitivity vs. op-amp GBW peaking and zero phase: an equal-component Sallen-Key stage (nominal f_0 = 10.0 kHz, K = 2.500, Q_nom = 2.000) measures Q_meas = 2.169 (+8.46%), consistent with either +1.56% feedback-resistor gain drift (K = 2.539, sensitivity S_K^Q = K Q = 5.00) or finite op-amp unity-gain bandwidth f_t = 200 kHz (which shifts Q_eff = 2.169 while pulling f_0 downward by -13.1% to 8.688 kHz), alongside a separate magnitude sweep matching a zero corner at ω_z = 1000 rad/s; and (3) Two-port ABCD cascade reciprocity: cascading passive L-section M1 (R_s = 20.0 Ω, R_p = 80.0 Ω, [ABCD]_1 = [[1.25, 20.0 Ω], [0.0125 S, 1.00]], det = 1) with active unilateral voltage stage M2 (R_in = 100 Ω, A_v = 2.00, R_o = 20.0 Ω, [ABCD]_2 = [[0.500, 10.0 Ω], [0.00500 S, 0.100]], det = 0). Quantitatively diagnose every degeneracy and reciprocity check without claiming hardware calibration, utility licensing, or clinical regulatory compliance.",
       "mode": "self-assessment",
       "objective_ids": [
         "circuits-2-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "circuits-2-case-criterion-1",
-          "criterion": "Explains that w_0 = 1/sqrt(LC) constrains only the LC product along a hyperbola, requiring an off-resonance reactance or -3 dB bandwidth probe to determine Q = (1/R)*sqrt(L/C) and isolate L and C.",
+          "criterion": "Separates loaded-vs-unloaded tank Q and series RLC (L, C) identifiability quantitatively: uses 1/Q_L = 1/Q_u + ω_0 L / R_ext to show that stepping external shunt R_ext (or open-circuiting R_ext and extrapolating 1/Q_L vs. 1/R_ext to 0) recovers intercept Q_u = 200 (Model A, DC R_s = 2.50 Ω) vs. Q_u = 40.0 (Model B, DC R_s = 12.5 Ω), and explains that an off-resonance reactance or -3 dB bandwidth probe breaks the series RLC LC = ω_0^-2 hyperbola via Q = (1/R) sqrt(L/C).",
           "points": 0,
           "levels": []
         },
         {
           "id": "circuits-2-case-criterion-2",
-          "criterion": "Shows that (1 + jw/w_z) and (1 - jw/w_z) yield identical Bode magnitudes, so measuring Bode phase (or initial step undershoot) is required to separate minimum-phase from non-minimum-phase zeros.",
+          "criterion": "Distinguishes equal-component Sallen-Key gain-sensitivity drift from finite op-amp GBW Q-enhancement and separates LHP from RHP zeros: shows resistor-ratio drift preserves f_0 = 10.00 kHz while shifting DC gain to K(0) = 2.539 (S_K^Q = 3Q - 1 = 5.00), whereas finite GBW (f_t = 200 kHz) preserves K(0) = 2.500 while pulling f_0 downward to 8.688 kHz (-13.1%) alongside Q_eff = 2.169 (+8.46%); explains that Bode phase (+45° vs. -45° at ω_z) or step undershoot separates LHP (1 + jω/ω_z) from RHP (1 - jω/ω_z) zeros.",
           "points": 0,
           "levels": []
         },
         {
           "id": "circuits-2-case-criterion-3",
-          "criterion": "Bounds all conclusions to synthetic LTI parameter identifiability without utility-grid, clinical-device, or regulatory certification claims.",
+          "criterion": "Performs quantitative two-port ABCD cascade reciprocity and order audits: verifies det([ABCD]_1) = 1.000 (reciprocal passive L-section) vs. det([ABCD]_2) = 0 (non-reciprocal active stage, z_12 = 0), proves cascade determinant det(M1 M2) = det(M2 M1) = 0 ≠ 1 breaks reciprocity, and demonstrates non-commutativity by contrasting M1 M2 = [[0.725, 14.5 Ω], [0.01125 S, 0.225]] (Z_in = 64.44 Ω, V_2/V_1 = 0.9195 into 40 Ω) against M2 M1 = [[0.750, 20.0 Ω], [0.00750 S, 0.200]] (Z_in = 100.0 Ω, V_2/V_1 = 0.8000).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "circuits-2-case-criterion-4",
+          "criterion": "Bounds all identifiability and reciprocity conclusions strictly to synthetic LTI network models without physical instrument calibration, NEC/IEEE licensing, utility protection, or FDA/IEC 60601 clinical device certification claims.",
           "points": 0,
           "levels": []
         }

@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-1-1-card-5",
+      "lesson_id": "circuits-1-1",
+      "front": "Dielectric lumped-frequency limit & generalized Tellegen orthogonality",
+      "back": "On a substrate with v_p = c / sqrt(eps_eff), the l <= lambda / 10 lumped ceiling is f_max = c / (10 × l × sqrt(eps_eff)); orthogonality of ker(A) and im(A^T) guarantees v^(1)^T i^(2) = 0 across any two instants or identical-graph networks.",
+      "objective_ids": [
+        "circuits-1-1-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-1-2-card-1",
       "lesson_id": "circuits-1-2",
       "front": "Loaded voltage divider",
@@ -83,6 +93,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-1-2-card-5",
+      "lesson_id": "circuits-1-2",
+      "front": "Divider output impedance droop & Kennelly Delta-Y proof",
+      "back": "A voltage divider has output impedance R_out = R_1 || R_2, giving exact fractional loading droop eps_load = R_out / (R_out + R_L); Kennelly Delta-Y formulas follow by equating all three open-terminal pairwise resistances.",
+      "objective_ids": [
+        "circuits-1-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-1-3-card-1",
       "lesson_id": "circuits-1-3",
       "front": "Nodal matrix G*e = i_s",
@@ -117,6 +137,16 @@
       "lesson_id": "circuits-1-3",
       "front": "Datum invariance",
       "back": "Shifting the 0 V reference node shifts all node potentials equally without changing any branch voltage difference or current.",
+      "objective_ids": [
+        "circuits-1-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-3-card-5",
+      "lesson_id": "circuits-1-3",
+      "front": "Passive SPD uniqueness vs. active nodal singularity",
+      "back": "Connected passive networks yield symmetric positive-definite G = A × G_b × A^T (e^T G e = sum G_b v_b² > 0), guaranteeing a unique DC solution; asymmetric dependent sources can drive det(G) -> 0 at a critical gain g_m,crit.",
       "objective_ids": [
         "circuits-1-3-objective-3"
       ],
@@ -163,6 +193,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-1-4-card-5",
+      "lesson_id": "circuits-1-4",
+      "front": "Euler planar mesh count & exact matrix duality",
+      "back": "For connected planar graphs (n - b + f = 2, f = m + 1), interior meshes count m = b - n + 1 = dim(ker(A)), and mesh matrix R = M × R_b × M^T is the exact dual of G = A × G_b × A^T under M(G) = A(G*).",
+      "objective_ids": [
+        "circuits-1-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-1-5-card-1",
       "lesson_id": "circuits-1-5",
       "front": "Superposition scope",
@@ -203,6 +243,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-1-5-card-5",
+      "lesson_id": "circuits-1-5",
+      "front": "Quadratic power cross-term & superposition proof of Thevenin",
+      "back": "Superposing currents gives p = R × (i_1 + i_2)² = p_1 + p_2 + 2 × R × i_1 × i_2 (power never superposes); substituting load current i_ext = -i_ab and superposing internal sources with i_ext proves v_ab = V_th - R_th × i_ab.",
+      "objective_ids": [
+        "circuits-1-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-1-6-card-1",
       "lesson_id": "circuits-1-6",
       "front": "DC maximum power transfer",
@@ -237,6 +287,16 @@
       "lesson_id": "circuits-1-6",
       "front": "Wheatstone bridge port",
       "back": "Null balance holds at R_1*R_4 = R_2*R_3; detector port resistance is R_th,AB = (R_1 || R_2) + (R_3 || R_4).",
+      "objective_ids": [
+        "circuits-1-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-6-card-5",
+      "lesson_id": "circuits-1-6",
+      "front": "Power-efficiency parabola & quarter-bridge nonlinearity",
+      "back": "Normalized load power obeys P_L / P_max = 4 × eta_th × (1 - eta_th), peaking at eta_th = 50%; a perturbed quarter-bridge obeys v_AB = -V_s × delta / (4 + 2 × delta), with fractional nonlinearity |delta| / |2 + delta|.",
       "objective_ids": [
         "circuits-1-6-objective-3"
       ],
@@ -283,6 +343,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-1-7-card-5",
+      "lesson_id": "circuits-1-7",
+      "front": "Negative-feedback impedance scaling & resistor-mismatch CMRR",
+      "back": "Series-shunt negative feedback scales non-inverting R_in,cl = r_d × (1 + A_0 × beta) and slashes R_out,cl = r_o / (1 + A_0 × beta); relative resistor ratio mismatch eps limits difference-amp CMRR to (1 + K) / |eps|.",
+      "objective_ids": [
+        "circuits-1-7-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-1-8-card-1",
       "lesson_id": "circuits-1-8",
       "front": "Capacitor and inductor laws",
@@ -319,6 +389,16 @@
       "back": "Parallel C adds (C_eq = sum C_k); series L adds (L_eq = sum L_k); series C and parallel L combine reciprocally.",
       "objective_ids": [
         "circuits-1-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-8-card-5",
+      "lesson_id": "circuits-1-8",
+      "front": "Two-capacitor charge-sharing energy loss",
+      "back": "Connecting charged C_1 (V_0) to uncharged C_2 through any R > 0 conserves charge to V_f = C_1 × V_0 / (C_1 + C_2) and dissipates exactly Delta W_loss = (1/2) × [C_1 × C_2 / (C_1 + C_2)] × V_0² in R, independent of R.",
+      "objective_ids": [
+        "circuits-1-8-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -363,6 +443,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-1-9-card-5",
+      "lesson_id": "circuits-1-9",
+      "front": "Integrating-factor solution & pre-charged RC step efficiency",
+      "back": "Multiplying dx/dt + x/tau = u/tau by exp(t/tau) derives ZIR + ZSR convolution directly; step-charging C from V_i to V_f through any R > 0 gives efficiency eta = (V_f + V_i) / (2 × V_f) (50% from rest, -> 100% for small steps).",
+      "objective_ids": [
+        "circuits-1-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-1-10-card-1",
       "lesson_id": "circuits-1-10",
       "front": "Series vs. parallel RLC damping",
@@ -399,6 +489,16 @@
       "back": "From zero initial state, step overshoot peaks at t_p = pi / omega_d with value V_s*(1 + exp(-alpha*pi/omega_d)).",
       "objective_ids": [
         "circuits-1-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-10-card-5",
+      "lesson_id": "circuits-1-10",
+      "front": "Critical-damping optimality proof & overshoot law",
+      "back": "For overdamped zeta > 1, the slow pole |s_1| = omega_0 / (zeta + sqrt(zeta² - 1)) < omega_0 strictly slows decay compared with zeta = 1, while any zeta < 1 overshoots by M_p = exp(-pi × zeta / sqrt(1 - zeta²)).",
+      "objective_ids": [
+        "circuits-1-10-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "circuits-1-11-card-5",
+      "lesson_id": "circuits-1-11",
+      "front": "Series resonance quality factor & reactive voltage magnification",
+      "back": "At omega_0 = 1 / sqrt(L × C), series reactance cancels (|Z| = R, I_m = V_m / R), magnifying both |V_L| and |V_C| by Q_0 = omega_0 × L / R = 1 / (2 × zeta_ser) above the source amplitude V_m.",
+      "objective_ids": [
+        "circuits-1-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "circuits-1-12-card-1",
       "lesson_id": "circuits-1-12",
       "front": "Complex power S",
@@ -479,6 +589,16 @@
       "back": "Maximum real power transfers when Z_L = conj(Z_th): P_max = |V_th,rms|^2 / (4*R_th) = V_m,th^2 / (8*R_th).",
       "objective_ids": [
         "circuits-1-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "circuits-1-12-card-5",
+      "lesson_id": "circuits-1-12",
+      "front": "Double-frequency AC power & inverse-square feeder loss scaling",
+      "back": "Instantaneous AC power p(t) = P × [1 + cos(2 × phi)] + Q × sin(2 × phi) oscillates at 2 × omega; at fixed P and V_rms, feeder resistive loss scales as P_line = P² × R_line / (V_rms² × pf²).",
+      "objective_ids": [
+        "circuits-1-12-objective-2"
       ],
       "license": "CC-BY-4.0"
     },

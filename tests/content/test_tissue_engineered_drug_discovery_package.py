@@ -1,4 +1,4 @@
-"""Tissue-Engineered Systems for Drug Discovery 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Tissue-Engineered Systems for Drug Discovery 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -100,46 +100,66 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     rmc_1 = 150.0 / 0.300
     c_free_1 = 0.5 * ((25.0 - 5.0 - 15.0) + math.sqrt((25.0 - 5.0 - 15.0) ** 2 + 4.0 * 5.0 * 25.0))
+    r_crit_1 = math.sqrt(6.0 * 1.60e-9 * 0.210 / 0.0320) * 1.0e6
 
     # L2
     q_h2 = (1600.0 / 4.0e4) * 1.0e3 / (1600.0 / 1280.0)
     q_allo2 = 1280.0 * 1.0e3 * ((4.0e4) ** (-0.75))
+    b_dist_2 = (1.0e6) ** (1.0 / 12.0)
 
     # L3
     da_3 = (0.0080 * (150.0e-6) ** 2) / (1.50e-9 * 0.200)
     phi_3 = 200.0e-6 * math.sqrt(0.090 / 4.00e-10)
     eta_3 = math.tanh(phi_3) / phi_3
+    phi_s_3 = 240.0e-6 * math.sqrt(0.0900 / 4.00e-10)
+    eta_sph_3 = (3.0 / phi_s_3) * (1.0 / math.tanh(phi_s_3) - 1.0 / phi_s_3)
 
     # L4
     q4_si = 18.0 * 1.0e-9 / 60.0
     tau_4 = (6.0 * 0.00080 * q4_si) / (500.0e-6 * (100.0e-6) ** 2)
     pe_4 = q4_si / (500.0e-6 * 5.00e-10)
+    l_mix_4_mm = ((30.0 * 1.0e-9 / 60.0) / (400.0e-6 * 6.00e-11)) * 0.120
 
     # L5
     teer_5 = (1450.0 - 150.0) * 0.330
     teer_eff_5 = 1.0 / (0.99 / 1200.0 + 0.01 / 2.50)
+    lam_c_5 = math.sqrt(0.0160 * 0.0250 * 180.0 / 2.0)
+    u_5 = 1.20 / (2.0 * lam_c_5)
+    teer_infl_5 = u_5 / math.tanh(u_5)
 
     # L6
     p_ab_6 = 7.92e-5 / (0.330 * 12.0)
     p_ba_6 = 2.772e-4 / (0.330 * 12.0)
     er_6 = p_ba_6 / p_ab_6
+    c_eq_6 = (0.300 * 15.0) / (0.300 + 0.600)
+    p_exact_6_1e5 = (
+        -((0.300 * 0.600) / ((0.300 + 0.600) * 0.330 * 3600.0))
+        * math.log(1.0 - 2.50 / c_eq_6)
+        * 1.0e5
+    )
 
     # L7
     f_free_7 = 1.0 / (1.0 + 3.00 * 5.00)
     delta_7_um = math.sqrt(2.0 * 2.00e-7 * 7200.0) * 1.0e4
+    d_crank_7 = 2.0 * math.sqrt(1.50e-7 * 3600.0 / math.pi)
+    ec50_app_7 = 0.250 * (1.0 + 4.00 * ((0.500 * d_crank_7) / 4.00e-3) + 1.50)
 
     # L8
     kappa_8 = (0.300 * 120.0) / 24.0
     cl_ws_8 = 24.0 * kappa_8 / (1.0 + kappa_8)
     e_pt_8 = 1.0 - math.exp(-kappa_8)
+    clint_ratio_8 = (0.880 / (1.0 - 0.880)) / (-math.log(1.0 - 0.880))
 
     # L9
     ec50_true_9 = 0.200 * 6.00
     resp_9 = 12.0 + (92.0 - 12.0) * (2.40**1.5) / (1.20**1.5 + 2.40**1.5)
+    m_90_10_9 = (25.0 / 0.500) * (9.0 ** (-(1.0 / 2.00 + 1.0 / 1.00)))
 
     # L10
     zp_10 = 1.0 - 3.0 * (60.0 + 30.0) / abs(1500.0 - 300.0)
     ssmd_10 = (1500.0 - 300.0) / math.sqrt(60.0**2 + 30.0**2)
+    sig_obs_p_10 = math.sqrt(80.0**2 + 0.50 * 0.50 * (300.0**2))
+    zp_edge_10 = 1.0 - 3.0 * (sig_obs_p_10 + 40.0) / abs(2000.0 - 400.0)
 
     # L11
     k_p11 = 15.0 / 3000.0
@@ -150,10 +170,16 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         * (0.750 * k_p11 / (k_m11 - k_p11))
         * (math.exp(-k_p11 * t_peak11) - math.exp(-k_m11 * t_peak11))
     )
+    tr_11 = -(30.0 / 1000.0 + (30.0 + 30.0) / 100.0)
+    det_11 = (30.0 * 30.0) / (1000.0 * 100.0)
+    lam_slow_mag_11 = -0.5 * (tr_11 + math.sqrt(tr_11**2 - 4.0 * det_11))
 
     # L12
     cl_int_u_12 = (21.0 / 0.700) * 120.0 * 1500.0 / 1000.0
     cl_h_12 = 1500.0 * (0.060 * cl_int_u_12) / (1500.0 + 0.060 * cl_int_u_12)
+    sig_y2_12 = 0.20**2 + 0.15**2 + 0.25**2 + 0.30**2
+    sig_clh_12 = math.sqrt((1.0 - 0.250) ** 2 * sig_y2_12 + (0.250**2) * (0.16**2))
+    fe95_12 = math.exp(1.96 * sig_clh_12)
 
     # L13
     m02 = eval_lab_row(traces["MPS02"])
@@ -179,28 +205,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:media-cell-ratio": (rmc_1, ""),
         f"{CID}-1:ligand-depletion-cfree": (c_free_1, "nM"),
+        f"{CID}-1:spheroid-rcrit-um": (r_crit_1, "um"),
         f"{CID}-2:isometric-flow-ul-min": (q_h2, ""),
         f"{CID}-2:allometric-flow-ul-min": (q_allo2, ""),
+        f"{CID}-2:barrier-area-distortion": (b_dist_2, ""),
         f"{CID}-3:slab-damkohler": (da_3, ""),
         f"{CID}-3:slab-effectiveness": (eta_3, ""),
+        f"{CID}-3:sphere-effectiveness-factor": (eta_sph_3, ""),
         f"{CID}-4:wall-shear-pa": (tau_4, "Pa"),
         f"{CID}-4:peclet-transverse": (pe_4, ""),
+        f"{CID}-4:peclet-mixing-length-mm": (l_mix_4_mm, "mm"),
         f"{CID}-5:net-teer-ohm-cm2": (teer_5, ""),
         f"{CID}-5:pinhole-teer-collapse": (teer_eff_5, ""),
+        f"{CID}-5:cable-teer-inflation": (teer_infl_5, ""),
         f"{CID}-6:papp-ab": (p_ab_6 * 1.0e5, ""),
         f"{CID}-6:efflux-ratio": (er_6, ""),
+        f"{CID}-6:nonsink-exact-papp": (p_exact_6_1e5, ""),
         f"{CID}-7:pdms-free-fraction": (f_free_7, ""),
         f"{CID}-7:sorp-penetration-um": (delta_7_um, "um"),
+        f"{CID}-7:crank-sorp-ec50-shift": (ec50_app_7, "uM"),
         f"{CID}-8:wsm-clearance": (cl_ws_8, ""),
         f"{CID}-8:ptm-extraction": (e_pt_8, ""),
+        f"{CID}-8:high-extraction-clint-ratio": (clint_ratio_8, ""),
         f"{CID}-9:unbound-ec50": (ec50_true_9, "uM"),
         f"{CID}-9:hill-response": (resp_9, ""),
+        f"{CID}-9:selectivity-margin-90-10": (m_90_10_9, ""),
         f"{CID}-10:z-prime-value": (zp_10, ""),
         f"{CID}-10:ssmd-value": (ssmd_10, ""),
+        f"{CID}-10:edge-drift-zprime": (zp_edge_10, ""),
         f"{CID}-11:metabolite-peak-time": (t_peak11, "min"),
         f"{CID}-11:metabolite-peak-conc": (c_mpeak11, ""),
+        f"{CID}-11:reservoir-slow-eigenvalue": (lam_slow_mag_11, "min^-1"),
         f"{CID}-12:ivive-scaled-clint": (cl_int_u_12, ""),
         f"{CID}-12:ivive-wsm-organ-cl": (cl_h_12, ""),
+        f"{CID}-12:ivive-log-variance-fe95": (fe95_12, ""),
         f"{CID}-13:mps02-tau-w": (float(m02["tau_w"]), ""),
         f"{CID}-13:mps04-true-papp": (float(m04["p_app"]) * 1.0e5, ""),
         f"{CID}-14:coupled-tau": (tau_14, ""),
@@ -394,7 +432,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_tissue_engineered_drug_discovery_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -408,7 +446,7 @@ def test_tissue_engineered_drug_discovery_package_structure_provenance_and_exclu
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     expected_num = expected_numeric_map()

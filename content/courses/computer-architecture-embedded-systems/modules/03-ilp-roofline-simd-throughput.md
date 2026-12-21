@@ -1,6 +1,6 @@
 # Instruction-Level Parallelism, Roofline Arithmetic Intensity, and SIMD Throughput
 
-**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
+**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
 
 ## 1. Superscalar Issue Width and Dataflow Critical-Path Bounds
 
@@ -46,7 +46,50 @@ $$I^* = \frac{P_{\text{peak}}}{B_{\text{mem}}} \quad \left[\frac{\text{FLOP}}{\t
 
 Loop tiling (blocking) keeps reused matrix tiles or stencil windows inside L1/L2 cache or scratchpad SRAM, reducing $Q_{\text{bytes}}$ moved across off-chip memory and shifting $I$ rightward past $I^*$.
 
-## 4. Worked Example: Synthetic DSP Accelerator `VecCore-R3`
+## 4. First-Principles Derivation
+
+### A. Superscalar Issue Width vs. Dataflow Dependency-Graph ILP Ceiling
+
+Represent a dynamic instruction window as a directed acyclic graph (DAG) $G = (V, E)$ where each node $v \in V$ represents an operation of execution latency $\ell(v)$ cycles and each directed edge $(u \to v) \in E$ represents a true RAW data dependence (after register renaming eliminates false WAR and WAW anti-/output dependences). Let total work be $W_{\mathrm{tot}} = |V|$ instructions and let the longest weighted path (critical-path span) be $L_{\mathrm{crit}} = \max_{\pi \in G} \sum_{v \in \pi} \ell(v)$ cycles. On a $W$-wide superscalar machine, total completion cycles $T_W$ must satisfy both the issue-width work bound $T_W \ge W_{\mathrm{tot}} / W$ and the sequential span bound $T_W \ge L_{\mathrm{crit}}$:
+
+$$T_W \ge \max\!\left(\frac{W_{\mathrm{tot}}}{W},\; L_{\mathrm{crit}}\right) \implies \mathrm{IPC} = \frac{W_{\mathrm{tot}}}{T_W} \le \min\!\left(W,\; \frac{W_{\mathrm{tot}}}{L_{\mathrm{crit}}}\right).$$
+
+The ratio $\mathrm{ILP}_{\mathrm{avg}} = W_{\mathrm{tot}} / L_{\mathrm{crit}}$ is the intrinsic parallelism ceiling of the dependence graph. Widening issue width $W$ beyond $\mathrm{ILP}_{\mathrm{avg}}$ adds quadratic wakeup/select CAM complexity ($\propto W^2$) without shortening $L_{\mathrm{crit}}$. Inside loops with recurrence cycle latency $\Delta_{\mathrm{rec}}$ spanning $d$ iterations, unrolling by $U$ cannot beat the recurrence initiation bound $\mathrm{II}_{\min} = \lceil \Delta_{\mathrm{rec}} / d \rceil$ unless algebraic associativity (e.g., splitting one scalar accumulator into $k$ independent partial sums) breaks the dependence cycle.
+
+### B. Derivation of the Williams–Waterman–Patterson Roofline Bound
+
+Consider a kernel performing $W_{\mathrm{ops}}$ arithmetic operations while transferring at least $Q_{\mathrm{bytes}}$ bytes across a target memory interface of peak sustained bandwidth $\mathrm{BW}$. The hardware cannot retire operations faster than peak compute time $t_{\mathrm{comp}} = W_{\mathrm{ops}} / P_{\mathrm{peak}}$, nor move required bytes faster than traffic time $t_{\mathrm{mem}} = Q_{\mathrm{bytes}} / \mathrm{BW}$. Under best-case full compute-memory overlap (perfect latency hiding), total runtime is bounded below by the larger of the two:
+
+$$T_{\mathrm{exec}} \ge \max\!\left(t_{\mathrm{comp}},\; t_{\mathrm{mem}}\right) = \max\!\left(\frac{W_{\mathrm{ops}}}{P_{\mathrm{peak}}},\; \frac{Q_{\mathrm{bytes}}}{\mathrm{BW}}\right).$$
+
+Dividing $W_{\mathrm{ops}}$ by $T_{\mathrm{exec}}$ and substituting operational (arithmetic) intensity $I = W_{\mathrm{ops}} / Q_{\mathrm{bytes}}$ yields the exact Roofline upper envelope:
+
+$$P(I) = \frac{W_{\mathrm{ops}}}{T_{\mathrm{exec}}} \le \frac{W_{\mathrm{ops}}}{\max\!\left(\frac{W_{\mathrm{ops}}}{P_{\mathrm{peak}}},\; \frac{Q_{\mathrm{bytes}}}{\mathrm{BW}}\right)} = \min\!\left(P_{\mathrm{peak}},\; I \cdot \mathrm{BW}\right).$$
+
+Setting the two branches equal determines the unique ridge-point operational intensity $I^*$:
+
+$$P_{\mathrm{peak}} = I^* \cdot \mathrm{BW} \implies I^* = \frac{P_{\mathrm{peak}}}{\mathrm{BW}}.$$
+
+For a blocked $N \times N$ matrix-matrix multiply tiled into $b \times b$ blocks resident in L1/SRAM ($3b^2 \cdot s_{\mathrm{el}} \le C_{\mathrm{L1}}$, element size $s_{\mathrm{el}}$ bytes), each tile performs $2b^3$ FLOPs while transferring $3b^2 s_{\mathrm{el}}$ bytes, giving $I_{\mathrm{tile}} = 2b / (3 s_{\mathrm{el}}) \propto \sqrt{C_{\mathrm{L1}} / s_{\mathrm{el}}}$—explaining why cache capacity sets the maximum attainable arithmetic intensity.
+
+### C. SIMD Vector-Lane Tail-Efficiency Loss
+
+Let a vector loop process $M = q N_{\mathrm{lanes}} + r$ elements ($q = \lfloor M / N_{\mathrm{lanes}} \rfloor$, remainder $r \in \{0, \dots, N_{\mathrm{lanes}} - 1\}$). Under predicated/masked SIMD execution, the remainder consumes one full vector issue slot with $N_{\mathrm{lanes}} - r$ idle lanes, yielding fractional lane efficiency:
+
+$$\eta_{\mathrm{vec}}(M, N_{\mathrm{lanes}}) = \frac{M}{N_{\mathrm{lanes}} \lceil M / N_{\mathrm{lanes}} \rceil} = \frac{q N_{\mathrm{lanes}} + r}{(q + \mathbf{1}_{r > 0}) N_{\mathrm{lanes}}}.$$
+
+Under an unmasked scalar cleanup loop (1 element/cycle instead of $N_{\mathrm{lanes}}$), the cleanup consumes $r$ cycles while the body takes $q$ cycles, giving effective SIMD speedup $S_{\mathrm{SIMD}} = M / (q + r)$—which collapses sharply for short embedded state vectors ($M \lesssim 2 N_{\mathrm{lanes}}$) because each remainder element costs $N_{\mathrm{lanes}}\times$ as many cycles as a vectorized element!
+
+### D. Quantitative Scaling & Regime Comparison
+
+| Execution Regime | Governing Bound | Effect of Doubling SIMD Width $N_{\mathrm{lanes}}$ | Effect of Doubling Memory $\mathrm{BW}$ |
+| --- | --- | --- | --- |
+| Memory-bound ($I < I^*$) | $P = I \cdot \mathrm{BW}$ | $1.0\times$ (zero speedup; $I^*$ doubles) | $2.0\times$ (until $I \ge I^*_{\mathrm{new}}$) |
+| Compute-bound ($I > I^*$) | $P = P_{\mathrm{peak}}$ | Up to $2.0\times$ (if $I$ stays $\ge 2 I^*$) | $1.0\times$ (bandwidth already slack) |
+| Dependence-bound loop | $\mathrm{IPC} \le W_{\mathrm{tot}}/L_{\mathrm{crit}}$, $\mathrm{II} \ge \lceil\Delta_{\mathrm{rec}}/d\rceil$ | Zero without recurrence breaking | Zero (ALU latency chain dominates) |
+| Short-vector SIMD ($M \approx N_{\mathrm{lanes}} + 1$) | $\eta_{\mathrm{vec}} = M / (N_{\mathrm{lanes}}\lceil M/N_{\mathrm{lanes}}\rceil)$ | Can drop $\eta_{\mathrm{vec}}$ toward $0.50$ | Minimal unless streaming-bound |
+
+## 5. Worked Example: Synthetic DSP Accelerator `VecCore-R3`
 
 Consider embedded vector processor `VecCore-R3` clocked at $f_{\text{clk}} = 400.0\text{ MHz}$ ($0.400\text{ GHz}$) with $1$ core, $1$ SIMD FMA pipeline ($\text{ops}_{\text{inst}} = 2$), and $N_{\text{lanes}} = 4$ single-precision float lanes (`128-bit` SIMD), connected to off-chip memory delivering sustained bandwidth $B_{\text{mem}} = 3.20\text{ GB/s}$.
 
@@ -61,6 +104,6 @@ Consider embedded vector processor `VecCore-R3` clocked at $f_{\text{clk}} = 400
    $$P_{\text{att}}(I_B) = \min(3.20,\; 2.00 \times 3.20) = 3.20\text{ GFLOP/s}.$$
    If a non-FMA scalar baseline reached $0.40\text{ GFLOP/s}$, tiled SIMD achieves an $8.0\times$ speedup on Kernel B, whereas Kernel A remains capped at $2.0\times$ unless data types shrink (`fp16` doubles $I_A$ to $0.50\text{ FLOP/byte}$, doubling $P_{\text{att}}$ to $1.60\text{ GFLOP/s}$).
 
-## 5. Model Assumptions and Non-Operational Boundaries
+## 6. Model Breakdown & Microarchitectural Confounders
 
-The naive Roofline model assumes zero cache conflict misses beyond compulsory cold traffic, perfect compute/memory overlap (infinite latency hiding), and full SIMD lane occupancy without control divergence or alignment penalties. Real kernels frequently sit below the ideal Roofline envelope due to branch mispredictions, stride-induced bank conflicts, or synchronization barriers. All hardware specifications above are synthetic analytical models; no compiler flag recipe or commercial processor benchmark claim is implied.
+The naive Roofline model assumes zero cache conflict misses beyond compulsory traffic, perfect compute/memory overlap (no serialization between load misses and FMA issue), and uniform unit-stride SIMD loads without lane divergence. In practice, non-contiguous gather/scatter strides fetch whole cache lines while consuming single elements (multiplying real $Q_{\mathrm{bytes}}$ and depressing effective $I$ below algorithmic $I$), write-allocate caches add hidden read-for-ownership traffic on streaming stores (requiring $1.5\times$ the expected DRAM bytes on `AXPY`-style loops), and floating-point non-associativity prevents compilers from auto-splitting reduction chains without explicit reassociation. All hardware specifications above are synthetic analytical models; no compiler flag recipe, commercial processor benchmark, or functional-safety certification claim (no ISO 26262, DO-178C, IEC 61508, or clinical claim) is implied.

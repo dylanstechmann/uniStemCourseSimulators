@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "digital-electronics-1-card-5",
+      "lesson_id": "digital-electronics-1",
+      "front": "Signed overflow proof (V = c_{N-1} xor c_N) & Q-format SQNR",
+      "back": "Decomposing MSB addition yields S - (A + B + c_0) = 2^N (c_N - c_{N-1}), proving zero wraparound iff c_{N-1} = c_N; unbiased N-bit fixed-point rounding gives variance Δ^2/12 and full-scale SQNR ≈ 6.02 N + 1.76 dB.",
+      "objective_ids": [
+        "digital-electronics-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "digital-electronics-2-card-1",
       "lesson_id": "digital-electronics-2",
       "front": "Boolean distributivity & duality",
@@ -83,6 +93,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "digital-electronics-2-card-5",
+      "lesson_id": "digital-electronics-2",
+      "front": "Shannon expansion uniqueness & Post completeness for NAND/NOR",
+      "back": "Recursive Shannon expansion f = ~x f_0 + x f_1 proves canonical SOP/POS uniqueness (2^(2^n) functions; 2^(2^(n-1)) self-dual); NAND/NOR are functionally complete because each escapes all 5 Post clones (T_0, T_1, M, S, L).",
+      "objective_ids": [
+        "digital-electronics-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "digital-electronics-3-card-1",
       "lesson_id": "digital-electronics-3",
       "front": "Prime vs. essential prime implicants",
@@ -117,6 +137,16 @@
       "lesson_id": "digital-electronics-3",
       "front": "Dual POS minimization",
       "back": "Minimize off-set F_OFF + F_DC as minimal SOP, then apply De Morgan's law to invert into minimal POS.",
+      "objective_ids": [
+        "digital-electronics-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-3-card-5",
+      "lesson_id": "digital-electronics-3",
+      "front": "Gray hypercube adjacency, Petrick covering & PI scaling",
+      "back": "Gray steps flip 1 bit (G(j) xor G(j+1) = 2^t), mapping 2^k K-map boxes to k-subcubes; Petrick's POS-to-SOP solves cyclic cores exactly, while worst-case PIs scale as Θ(3^n / sqrt(n)).",
       "objective_ids": [
         "digital-electronics-3-objective-3"
       ],
@@ -163,6 +193,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "digital-electronics-4-card-5",
+      "lesson_id": "digital-electronics-4",
+      "front": "Matched CMOS unity-gain VTC breakpoints & regenerative gain",
+      "back": "For k_n = k_p and V_tn = |V_tp| = V_t, dV_out/dV_in = -1 gives V_IL = (3 V_DD + 2 V_t)/8 and V_IH = (5 V_DD - 2 V_t)/8; transition gain A_v = -8 / ((λ_n + λ_p)(V_DD - 2 V_t)) ensures signal restoration.",
+      "objective_ids": [
+        "digital-electronics-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "digital-electronics-5-card-1",
       "lesson_id": "digital-electronics-5",
       "front": "First-order RC propagation delay",
@@ -199,6 +239,16 @@
       "back": "Short-circuit current flows briefly while V_Tn < V_in < V_DD - |V_Tp|; static leakage P_stat = I_leak * V_DD.",
       "objective_ids": [
         "digital-electronics-5-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-5-card-5",
+      "lesson_id": "digital-electronics-5",
+      "front": "Elmore wire O(L^2), Logical Effort optimum & leakage swing",
+      "back": "Distributed wire delay is (1/2) r_0 c_0 L^2 (linearized by repeaters); Logical Effort minimizes D = N F^(1/N) + P at equal stage effort f* = F^(1/N) ≈ 3.59–4; leakage scales as exp(-V_t / (n V_T)).",
+      "objective_ids": [
+        "digital-electronics-5-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -243,6 +293,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "digital-electronics-6-card-5",
+      "lesson_id": "digital-electronics-6",
+      "front": "k-way decoder tree count & tri-state contention power",
+      "back": "A radix-k tree for N outputs has depth log_k N and (N - 1)/(k - 1) blocks; overlapping opposite tri-state drivers dissipate P_cont = W × f_sw × (V_DD^2 / (R_p,on + R_n,on)) × t_ov.",
+      "objective_ids": [
+        "digital-electronics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "digital-electronics-7-card-1",
       "lesson_id": "digital-electronics-7",
       "front": "Ripple-carry vs. CLA delay",
@@ -283,6 +343,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "digital-electronics-7-card-5",
+      "lesson_id": "digital-electronics-7",
+      "front": "Associative prefix-carry CLA, Wallace tree depth & static-1 consensus",
+      "back": "Prefix operator (G_H, P_H) o (G_L, P_L) = (G_H + P_H G_L, P_H P_L) enables 2 log_r N - 1 CLA depth; Wallace 3:2 compression takes ~1.71 ln(N/2) levels; adding consensus AB bridges static-1 glitches.",
+      "objective_ids": [
+        "digital-electronics-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "digital-electronics-8-card-1",
       "lesson_id": "digital-electronics-8",
       "front": "Bistable equilibrium & latches",
@@ -317,6 +387,16 @@
       "lesson_id": "digital-electronics-8",
       "front": "Single-flop MTBF",
       "back": "MTBF = exp(t_r / tau) / (T_0 * f_c * f_d); removing intermediate logic expands t_r and multiplies MTBF exponentially.",
+      "objective_ids": [
+        "digital-electronics-8-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-8-card-5",
+      "lesson_id": "digital-electronics-8",
+      "front": "Positive-feedback metastability ODE & inverted MTBF resolution time",
+      "back": "Cross-coupled differential mode solves dv_d/dt = +v_d / τ with τ = C / (g_m - G_o), yielding MTBF = exp(t_res / τ) / (T_0 f_c f_d) and minimum settling time t_res,min = τ × ln(MTBF × T_0 f_c f_d).",
       "objective_ids": [
         "digital-electronics-8-objective-3"
       ],
@@ -363,6 +443,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "digital-electronics-9-card-5",
+      "lesson_id": "digital-electronics-9",
+      "front": "Setup-vs-hold skew duality & useful-skew cycle borrowing",
+      "back": "Positive capture-minus-launch skew helps setup (-t_skew) and hurts hold (+t_skew); optimal useful skew between stages is δ* = min((t_pd,1 - t_pd,2)/2, t_ccq + t_cd,1 - t_h).",
+      "objective_ids": [
+        "digital-electronics-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "digital-electronics-10-card-1",
       "lesson_id": "digital-electronics-10",
       "front": "Moore vs. Mealy outputs",
@@ -399,6 +489,16 @@
       "back": "Adding an output flip-flop after Mealy output logic recovers Moore glitch immunity at 1 cycle extra latency.",
       "objective_ids": [
         "digital-electronics-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-10-card-5",
+      "lesson_id": "digital-electronics-10",
+      "front": "Moore-Mealy splitting bound & partition-refinement minimization",
+      "back": "Splitting a Mealy FSM into Moore bounds |S_Moore| ≤ |Ω| × |S_Mealy|; iterative k-equivalence refinement Π_0 -> Π_1 -> ... stabilizes in at most |S| - 1 steps to a unique minimal quotient FSM.",
+      "objective_ids": [
+        "digital-electronics-10-objective-1"
       ],
       "license": "CC-BY-4.0"
     },
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "digital-electronics-11-card-5",
+      "lesson_id": "digital-electronics-11",
+      "front": "GF(2) primitive LFSRs, 6T SRAM read-disturb & K-LUT capacity",
+      "back": "Primitive GF(2) polynomials give 2^n - 1 LFSR states; 6T read disturb ΔV_read = (V_DD - V_tn)(1 - sqrt(CR/(CR+1))) demands CR > 1 while write needs PR < 1; K-LUTs hold 2^K config bits.",
+      "objective_ids": [
+        "digital-electronics-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "digital-electronics-12-card-1",
       "lesson_id": "digital-electronics-12",
       "front": "FSMD datapath-control split",
@@ -479,6 +589,16 @@
       "back": "A frame of F = 1 + D + P + S bits yields efficiency D/F and limits relative clock error to < 0.5/(F - 0.5).",
       "objective_ids": [
         "digital-electronics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "digital-electronics-12-card-5",
+      "lesson_id": "digital-electronics-12",
+      "front": "Pipelining saturation law & UART oversampling drift ceiling",
+      "back": "Balanced K-stage pipelining obeys f_pipe = 1 / (T_comb/K + t_reg) (saturating at 1/t_reg while latency grows +K t_reg); O_s-oversampled UART bounds combined clock drift by (0.5 - 1/(2 O_s)) / (F - 0.5).",
+      "objective_ids": [
+        "digital-electronics-12-objective-2"
       ],
       "license": "CC-BY-4.0"
     },

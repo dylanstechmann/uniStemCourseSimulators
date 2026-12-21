@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "computer-architecture-embedded-systems-1-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-1",
+      "front": "Amdahl vs. Gustafson & RISC bitfield entropy",
+      "back": "Amdahl caps fixed-work speedup at 1 / (1 - p), whereas Gustafson scales parallel work at constant wall time: S_G = α + s × (1 - α); fixed W-bit RISC pays W - H entropy overhead for O(1) decode alignment.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-1-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "computer-architecture-embedded-systems-2-card-1",
       "lesson_id": "computer-architecture-embedded-systems-2",
       "front": "5-stage pipeline clock period",
@@ -79,6 +89,16 @@
       "back": "CPI_eff = CPI_base + f_lu * s_lu + f_br * (1 - p_hit) * p_mispred.",
       "objective_ids": [
         "computer-architecture-embedded-systems-2-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-2-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-2",
+      "front": "Optimal pipeline depth K* & bypass MUX break-even",
+      "back": "Balancing logic delay T_0, latch t_L, and hazard CPI = 1 + β × γ × K yields K* = sqrt(T_0 / (β × γ × t_L)); bypass forwarding wins iff Δt_mux / T_p < ΔCPI_nofwd / (CPI_fwd + ΔCPI_nofwd).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-2-objective-1"
       ],
       "license": "CC-BY-4.0"
     },
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "computer-architecture-embedded-systems-3-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-3",
+      "front": "DAG ILP ceiling & Roofline max-time derivation",
+      "back": "Superscalar IPC ≤ min(W, W_tot / L_crit); bounding T_exec ≥ max(W_ops / P_peak, Q_bytes / BW) yields P ≤ min(P_peak, I × BW) with ridge point I* = P_peak / BW.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "computer-architecture-embedded-systems-4-card-1",
       "lesson_id": "computer-architecture-embedded-systems-4",
       "front": "Cache address bit split",
@@ -157,6 +187,16 @@
       "lesson_id": "computer-architecture-embedded-systems-4",
       "front": "Write-back traffic and DMA hazard",
       "back": "Each miss moves B*(1 + f_dirty) bytes; dirty CPU lines must be cleaned before non-coherent DMA reads RAM.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-4-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-4",
+      "front": "Tag invariance to B & WB vs. WT traffic crossover",
+      "back": "Tag width t = A - log₂(C / W) depends only on bytes per way C / W; write-back beats write-through traffic iff MR < (f_st × w_st) / (B × (f_st + f_dirty)).",
       "objective_ids": [
         "computer-architecture-embedded-systems-4-objective-3"
       ],
@@ -203,6 +243,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "computer-architecture-embedded-systems-5-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-5",
+      "front": "Multi-level page walk t_eff & DRAM policy break-even",
+      "back": "Serial TLB + k-level uncached walk gives t_eff = t_TLB + t_mem + m_TLB × k × t_mem; open-page DRAM beats closed-page iff row hit rate p_hit > t_RP / (t_RP + t_RCD).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-5-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "computer-architecture-embedded-systems-6-card-1",
       "lesson_id": "computer-architecture-embedded-systems-6",
       "front": "I2C transaction bit count",
@@ -237,6 +287,16 @@
       "lesson_id": "computer-architecture-embedded-systems-6",
       "front": "DMA bus contention and coherency",
       "back": "DMA steals interconnect master cycles and requires D-cache clean/invalidate on non-coherent SRAM.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-6-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-6-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-6",
+      "front": "Shared-bus M/D/1 wait, DMA blocking & Little's Law FIFO",
+      "back": "M/D/1 queuing wait W_q = ρ × S / (2 × (1 - ρ)) blows up as ρ → 1; DMA burst blocking is B_DMA = L_burst × T_beat + T_arb; zero-overrun RX FIFO depth requires D_min = ceil(λ_peak × W_max).",
       "objective_ids": [
         "computer-architecture-embedded-systems-6-objective-3"
       ],
@@ -283,6 +343,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "computer-architecture-embedded-systems-7-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-7",
+      "front": "Abstract-interpretation WCET join & CRPD preemption term",
+      "back": "Cache must-analysis joins via set intersection with max LRU age to keep IPET sound; preemption by τ_j adds CRPD bound γ_ij = |UCB_i ∩ ECB_j| × BRT per preemption.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "computer-architecture-embedded-systems-8-card-1",
       "lesson_id": "computer-architecture-embedded-systems-8",
       "front": "Liu-Layland RM utilization bound",
@@ -319,6 +389,16 @@
       "back": "R_i^(k+1) = C_i + sum_{j in hp(i)} ceil(R_i^(k)/T_j)*C_j, converged iff R_i <= D_i.",
       "objective_ids": [
         "computer-architecture-embedded-systems-8-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-8-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-8",
+      "front": "Bini-Buttazzo Hyperbolic Bound & RTA monotonicity",
+      "back": "RM is O(n)-schedulable if Π(U_i + 1) ≤ 2, strictly dominating Liu-Layland; monotone RTA operator W_i(t) from R_i^(0) = C_i never overshoots the minimal fixed point R_i*.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-8-objective-1"
       ],
       "license": "CC-BY-4.0"
     },
@@ -363,6 +443,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "computer-architecture-embedded-systems-9-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-9",
+      "front": "EDF check horizon L* & Baker's Stack Resource Policy",
+      "back": "Constrained EDF checks dbf(t) ≤ t only at deadlines up to L* = (1 / (1 - U)) × sum((T_i - D_i) × U_i); SRP preemption levels extend single-blocking and deadlock freedom to EDF on one shared stack.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-9-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "computer-architecture-embedded-systems-10-card-1",
       "lesson_id": "computer-architecture-embedded-systems-10",
       "front": "What `volatile` guarantees—and omits",
@@ -399,6 +489,16 @@
       "back": "Contention adds (k-1)*C_retry cycles; pairing a version tag `(ptr, tag)` defeats recycled-address ABA hazards.",
       "objective_ids": [
         "computer-architecture-embedded-systems-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-10-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-10",
+      "front": "Acquire-release happens-before & SPSC unsigned wrap-around",
+      "back": "Store-release + load-acquire close the MP happens-before chain across weak store buffers; unsigned w-bit counters satisfy Δ = (H - T) mod 2^w ∈ [0, N] cleanly across wrap-around using all N slots.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-10-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "computer-architecture-embedded-systems-11-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-11",
+      "front": "Aperture-jitter SNR ceiling & L-tap MAC guard bits",
+      "back": "Clock jitter σ_j caps SNR_jit = -20 × log₁₀(2π × f_in × σ_j) (-20 dB/dec in f_in); an L-tap Q_m.n MAC requires g = ceil(log₂ L) accumulator guard bits to prevent intermediate overflow.",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "computer-architecture-embedded-systems-12-card-1",
       "lesson_id": "computer-architecture-embedded-systems-12",
       "front": "CMOS dynamic power vs. energy",
@@ -479,6 +589,16 @@
       "back": "I_avg = d_act * I_act + (1 - d_act) * I_sleep; at low duty cycle, sleep current often dominates battery life.",
       "objective_ids": [
         "computer-architecture-embedded-systems-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "computer-architecture-embedded-systems-12-card-5",
+      "lesson_id": "computer-architecture-embedded-systems-12",
+      "front": "Cubic CMOS scaling, EDP optimum & DVFS leakage crossover",
+      "back": "With V ∝ f, P_dyn ∝ f³ and E_dyn ∝ f²; EDP minimizes at V* = (3 / (3 - β)) × V_th; race-to-sleep beats DVFS iff active leakage exceeds P_leak* = P_sleep + C_dyn × (V_H² - V_L²) / (1/f_L - 1/f_H).",
+      "objective_ids": [
+        "computer-architecture-embedded-systems-12-objective-2"
       ],
       "license": "CC-BY-4.0"
     },

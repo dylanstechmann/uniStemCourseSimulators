@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "molecular-biology:case",
-      "prompt": "A synthetic perturbation study reports a 5-fold drop in RNA-seq TPM for Locus-Z alongside unchanged DESeq2 size-factor normalized counts, and a 4-fold drop in steady-state mRNA for Locus-W while nascent transcription rate remains constant. Explain why associative steady-state ratios fail to identify direct transcriptional repression and propose two orthogonal counterfactual checks without inventing clinical claims.",
+      "prompt": "A synthetic perturbation audit dossier presents four coupled identifiability anomalies: (1) Locus-Z shows a 5-fold drop in RNA-seq TPM (250 to 50) while DESeq2 median-of-ratios normalized counts stay invariant (1000 vs. 1020); (2) Locus-W shows a 4-fold drop in steady-state mRNA (80.0 to 20.0 molecules/cell) while nascent transcription rate stays constant at alpha_m = 8.00 molecules/min; (3) at Locus-V (basal mean mu_m = 12.0 mRNAs/cell, Fano factor F_m = 5.00, burst frequency a = 3.00, burst size b = 4.00, gamma_m = 0.100 min⁻¹), two perturbations P1 and P2 both cut mean mRNA 3-fold to 4.00 mRNAs/cell, yet P1 keeps F_m = 5.00 while P2 drops F_m to 2.33; and (4) observational data show strong negative correlation between a candidate ncRNA and Locus-U alongside an overexpressed CRISPRi dCas9 perturbation at C = 100.0 nM (K_d,0 = 0.500 nM, mismatch K_d(off) = 24.6 nM, S_off = 49.2). Quantitatively resolve transcriptional-vs.-posttranscriptional identifiability, telegraph burst-size/frequency Fano separation, and causal perturbation vs. associative correlation confounding using orthogonal counterfactual checks strictly within non-clinical synthetic bounds.",
       "mode": "self-assessment",
       "objective_ids": [
         "molecular-biology-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "molecular-biology-case-criterion-1",
-          "criterion": "Diagnoses TPM compositional library-depth artifacts versus DESeq2 median-of-ratios size-factor stability at Locus-Z.",
+          "criterion": "Diagnoses compositional TPM denominator expansion at Locus-Z (5-fold TPM drop with invariant DESeq2 counts) versus genuine 4-fold post-transcriptional decay acceleration at Locus-W (gamma_m rising from 0.100 to 0.400 min⁻¹, cutting t_1/2 from 6.93 to 1.73 min at constant nascent alpha_m = 8.00 molecules/min).",
           "points": 0,
           "levels": []
         },
         {
           "id": "molecular-biology-case-criterion-2",
-          "criterion": "Separates transcriptional initiation changes (alpha_m) from post-transcriptional decay acceleration (gamma_m) at Locus-W using nascent RNA vs. steady-state balance.",
+          "criterion": "Separates telegraph burst frequency from burst size at Locus-V: proves P1 preserves F_m = 1 + b = 5.00 by cutting burst frequency a three-fold (3.00 to 1.00, lifting Negative Binomial zero-mRNA fraction P(0) = (1 + b)^(-a) from 0.0080 to 0.200), whereas P2 preserves a = 3.00 while cutting burst size b three-fold (4.00 to 1.33, F_m = 2.33, P(0) = 0.0787), showing bulk mean RNA alone cannot distinguish promoter-opening from initiation-rate control.",
           "points": 0,
           "levels": []
         },
         {
           "id": "molecular-biology-case-criterion-3",
-          "criterion": "Keeps causal audit conclusions bounded to synthetic mechanistic models without clinical, diagnostic, or wet-lab protocol claims.",
+          "criterion": "Distinguishes causal perturbation from associative correlation and saturating off-target confounding at Locus-U: computes occupancy selectivity collapse S_eff(100 nM) = (24.6 + 100)/(0.500 + 100) = 1.24 (80.3% off-target silencing) and specifies orthogonal interventional checks (titrating dCas9 into K_d,0 << C << K_d(off), nascent-vs.-steady-state pulse chase, and seed-mismatch or synonymous rescue).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "molecular-biology-case-criterion-4",
+          "criterion": "Keeps all causal audit conclusions strictly bounded to synthetic mechanistic models without human dosing, clinical diagnostic cutoffs, FDA/EMA regulatory pathways, or wet-lab protocol recipes.",
           "points": 0,
           "levels": []
         }

@@ -1,4 +1,4 @@
-"""Electrical Circuits II 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Electrical Circuits II 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -84,6 +84,9 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     vth1 = abs(30.0 * (8.0 - 6.0j) / ((4.0 + 3.0j) + (8.0 - 6.0j)))
     yeq1 = (1.0 / 25.0) + 1.0 / (1j * 1000.0 * 0.020) + 1j * 1000.0 * 50.0e-6
     zeq1 = abs(1.0 / yeq1)
+    vr1_rms1 = (20.0 * 6.0 / math.hypot(6.0, 800.0 * 0.010)) / math.sqrt(2.0)
+    vr2_rms1 = (15.0 * 6.0 / math.hypot(6.0, 2400.0 * 0.010)) / math.sqrt(2.0)
+    vrms1 = math.sqrt(12.0**2 + vr1_rms1**2 + vr2_rms1**2)
 
     # L2
     w60 = 2.0 * math.pi * 60.0
@@ -91,55 +94,79 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
         4000.0 * (math.tan(math.acos(0.800)) - math.tan(math.acos(0.960)))
     ) / (w60 * 240.0**2) * 1.0e6
     pmax2 = (100.0**2) / (4.0 * 8.00)
+    zth2_real = abs(6.0 + 8.0j)
+    pmax_real2 = (120.0**2) / (2.0 * (6.0 + zth2_real))
 
     # L3
     il3 = (208.0 / math.sqrt(3.0)) / abs((18.0 + 24.0j) / 3.0)
     p3ph3 = (480.0**2 * 12.0) / (12.0**2 + 9.0**2)
+    p3_tw = 5400.0 + (-900.0)
+    q3_tw = math.sqrt(3.0) * (5400.0 - (-900.0))
+    pf3_tw = p3_tw / math.hypot(p3_tw, q3_tw)
 
     # L4
     ldiff4 = 4.0 * 0.500 * math.sqrt(40.0 * 90.0)
     m4 = 0.600 * math.sqrt(20.0e-3 * 45.0e-3)
     zin4 = abs((4.0 + 1j * 500.0 * 20.0e-3) + (500.0 * m4) ** 2 / (6.0 + 10.0 + 1j * 500.0 * 45.0e-3))
+    lsc4 = 50.0 * (1.0 - (48.0**2) / (50.0 * 80.0))
 
     # L5
     n5 = math.sqrt(5.0 / 180.0)
     rref5 = 10.0 / (0.500**2)
     i1_5 = 120.0 / (40.0 + rref5)
     pl5 = i1_5**2 * rref5
+    sauto5 = 12.0 * (300.0 / (300.0 - 240.0))
 
     # L6
     w0_6 = 1.0 / math.sqrt(10.0e-3 * 1.0e-6)
     alpha6 = 1.0 / (2.0 * 250.0 * 1.0e-6)
     wd6 = math.sqrt(w0_6**2 - alpha6**2)
     rcrit6 = 2.0 * math.sqrt(40.0e-3 / 10.0e-6)
+    delta6 = math.log(16.0 / 1.60) / 4.0
+    zeta6 = delta6 / math.sqrt(4.0 * math.pi**2 + delta6**2)
 
     # L7
     i7 = (2.0 + 8.0 * 0.100) * math.exp(-5.0 * 0.100)
     vo7 = (12.0 * 5.0) / 20.0
+    vres7 = math.exp(-3.0 * 0.200) * (20.0 * math.cos(4.0 * 0.200) + 10.0 * math.sin(4.0 * 0.200))
 
     # L8
     dcg8 = (120.0 * 5.0) / 50.0
     kmax8 = 6.0 * 12.0
+    hvec8 = (
+        50.0
+        * math.hypot(4.0, 4.0)
+        / (math.hypot(2.0, 4.0) * 3.0 * math.hypot(3.0, 8.0))
+    )
 
     # L9
     h9 = 20.0 * (1.0 + 1j * 100.0 / 100.0) / ((1.0 + 1j * 100.0 / 10.0) * (1.0 + 1j * 100.0 / 1000.0))
     bdb9 = 20.0 * math.log10(abs(h9))
     mr9 = 1.0 / (2.0 * 0.20 * math.sqrt(1.0 - 0.20**2))
     mr9_db = 20.0 * math.log10(mr9)
+    wr9 = 5000.0 * math.sqrt(1.0 - 2.0 * 0.300**2)
 
     # L10
     bw10 = 10.0 / (2.0 * math.pi * 20.0e-3)
     w0_10 = 1.0 / math.sqrt(25.0e-6 * 100.0e-12)
     qcoil10 = w0_10 * 25.0e-6 / 2.0
     rp10 = 2.0 * (1.0 + qcoil10**2)
+    w0_10l = 1.0 / math.sqrt(50.0e-6 * 200.0e-12)
+    qcoil10l = w0_10l * 50.0e-6 / 2.50
+    rp10l = 2.50 * (1.0 + qcoil10l**2)
+    rtot10l = (rp10l * 25.0e3) / (rp10l + 25.0e3)
+    bwl10 = 1.0 / (2.0 * math.pi * rtot10l * 200.0e-12)
 
     # L11
     f0_11 = 1.0 / (2.0 * math.pi * 10.0e3 * 15.915e-9)
     bw_att11 = 1.0 / math.sqrt(1.0 + 4.0**4)
+    q2_11 = 1.0 / (2.0 * math.cos(3.0 * math.pi / 8.0))
+    skq11 = (3.0 - 1.0 / q2_11) * q2_11
 
     # L12
     b12 = (40.0 * 50.0 - 30.0**2) / 30.0
     zin12 = (2.0 * 40.0 + 30.0) / (0.050 * 40.0 + 1.25)
+    z0_12 = math.sqrt((20.0 + 20.0 * (1.0 + 20.0 / 80.0)) / (1.0 / 80.0))
 
     # L13
     ck02, ck06 = traces["CK02"], traces["CK06"]
@@ -170,28 +197,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:thevenin-mag": (vth1, "V"),
         f"{CID}-1:parallel-zeq": (zeq1, "Ω"),
+        f"{CID}-1:multifreq-rms-voltage": (vrms1, "V"),
         f"{CID}-2:shunt-pfc-uf": (c_pfc2, ""),
         f"{CID}-2:max-power-conjugate": (pmax2, "W"),
+        f"{CID}-2:real-load-max-power": (pmax_real2, "W"),
         f"{CID}-3:delta-to-y-line-current": (il3, "A"),
         f"{CID}-3:three-phase-active-power": (p3ph3, "W"),
+        f"{CID}-3:two-wattmeter-neg-pf": (pf3_tw, ""),
         f"{CID}-4:series-aiding-opposing": (ldiff4, ""),
         f"{CID}-4:linear-tx-zin": (zin4, "Ω"),
+        f"{CID}-4:shorted-secondary-leakage": (lsc4, ""),
         f"{CID}-5:matching-turns-ratio": (n5, ""),
         f"{CID}-5:ideal-tx-load-power": (pl5, "W"),
+        f"{CID}-5:autotransformer-va-boost": (sauto5, ""),
         f"{CID}-6:parallel-rlc-wd": (wd6, "rad/s"),
         f"{CID}-6:series-rlc-crit-r": (rcrit6, "Ω"),
+        f"{CID}-6:log-decrement-zeta": (zeta6, ""),
         f"{CID}-7:laplace-ic-current": (i7, "A"),
         f"{CID}-7:laplace-fvt-limit": (vo7, "V"),
+        f"{CID}-7:laplace-residue-time": (vres7, "V"),
         f"{CID}-8:tf-dc-gain": (dcg8, ""),
         f"{CID}-8:routh-gain-limit": (kmax8, ""),
+        f"{CID}-8:pole-zero-vector-mag": (hvec8, ""),
         f"{CID}-9:bode-exact-mag-db": (bdb9, ""),
         f"{CID}-9:bode-quad-peak-db": (mr9_db, ""),
+        f"{CID}-9:bode-resonant-freq": (wr9, "rad/s"),
         f"{CID}-10:series-res-bw-hz": (bw10, "Hz"),
         f"{CID}-10:coil-rp-conversion": (rp10, "Ω"),
+        f"{CID}-10:loaded-tank-bw-hz": (bwl10, "Hz"),
         f"{CID}-11:sallen-key-f0": (f0_11, "Hz"),
         f"{CID}-11:butterworth-order-att": (bw_att11, ""),
+        f"{CID}-11:sallen-key-q-sensitivity": (skq11, ""),
         f"{CID}-12:t-network-abcd-b": (b12, "Ω"),
         f"{CID}-12:terminated-zin": (zin12, "Ω"),
+        f"{CID}-12:abcd-cascade-image-z0": (z0_12, "Ω"),
         f"{CID}-13:ck02-p3phi": (p3_ck02, "W"),
         f"{CID}-13:ck06-q": (q_ck06, ""),
         f"{CID}-14:harmonic-avg-power": (p14, "W"),
@@ -413,7 +452,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_circuits_2_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -421,7 +460,7 @@ def test_circuits_2_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["signals-and-systems"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

@@ -1,6 +1,6 @@
 # Fixed-Point Q-Format Arithmetic, ADC Quantization SNR, and Timer PWM Resolution
 
-**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
+**Course:** Computer Engineering: Architecture, Real-Time Firmware & Hardware Interfaces (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic analytical reading with no hardware certification, clinical, or operational fabrication claims.
 
 ## 1. Signed Two's-Complement $Q_{m.n}$ Fixed-Point Representation
 
@@ -40,7 +40,60 @@ $$f_{\text{PWM}} = \frac{f_{\text{tim}}}{\text{ARR} + 1}, \qquad B_{\text{PWM}} 
 
 Notice the strict conservation trade-off: for a fixed timer clock $f_{\text{tim}}$, raising $f_{\text{PWM}}$ forces smaller $\text{ARR} + 1$, which **reduces** duty-cycle resolution $B_{\text{PWM}}$! For instance, at $f_{\text{tim}} = 64.0\text{ MHz}$, demanding a $250.0\text{ kHz}$ PWM carrier limits $\text{ARR} + 1 = 256$ counts ($8.0\text{ bits}$ of duty resolution, $0.391\%$ step).
 
-## 4. Worked Example: Synthetic Mixed-Signal Interface `SigNode-Q11`
+## 4. First-Principles Derivation
+
+### A. First-Principles Proof of Ideal Quantization SQNR ($6.02 N + 1.76\text{ dB}$)
+
+For a uniform mid-tread $N$-bit quantizer with LSB step $q = V_{\mathrm{FS}} / 2^N$ excited by a busy non-clipping full-scale sinusoid $v(t) = (V_{\mathrm{FS}}/2)\sin(2\pi f_{\mathrm{in}} t)$, the rounding error $e = Q(v) - v$ is modeled as uniformly distributed on $[-q/2, +q/2]$ with probability density $p(e) = 1/q$. Its mean is zero and its mean-square error (quantization noise power) is obtained by direct integration:
+
+$$\sigma_q^2 = \int_{-q/2}^{+q/2} e^2 \cdot \frac{1}{q}\,de = \frac{1}{q} \left[\frac{e^3}{3}\right]_{-q/2}^{+q/2} = \frac{1}{3q}\left(\frac{q^3}{8} + \frac{q^3}{8}\right) = \frac{q^2}{12}.$$
+
+The full-scale sinusoid has mean-square signal power $P_{\mathrm{sig}} = V_{\mathrm{sig,rms}}^2 = (V_{\mathrm{FS}}/2)^2 / 2 = (2^N q)^2 / 8$. Taking the power ratio in decibels yields the classic Bennett–Widrow quantization law:
+
+$$\mathrm{SQNR}_{\mathrm{dB}} = 10 \log_{10}\!\left(\frac{P_{\mathrm{sig}}}{\sigma_q^2}\right) = 10 \log_{10}\!\left(\frac{2^{2N} q^2 / 8}{q^2 / 12}\right) = 20 N \log_{10}(2) + 10 \log_{10}(1.5) \approx 6.0206 N + 1.7609\text{ dB}.$$
+
+Every additional ideal ADC bit improves dynamic range by $6.02\text{ dB}$ ($4\times$ noise-power reduction).
+
+### B. Aperture-Jitter Noise Floor and Combined ENOB Ceiling
+
+Suppose the ADC sample-and-hold switch closes with random timing jitter $\delta t$ of zero mean and RMS standard deviation $\sigma_j$. For input sinusoid $v(t) = A\sin(2\pi f_{\mathrm{in}} t)$, a small timing error induces voltage error $\delta v \approx (dv/dt)\,\delta t = 2\pi f_{\mathrm{in}} A \cos(2\pi f_{\mathrm{in}} t)\,\delta t$. Taking the time-and-ensemble mean square (using $\langle \cos^2 \rangle = 1/2$ and independence of $\delta t$) gives jitter noise variance $\sigma_{\mathrm{jit}}^2 = \frac{1}{2}(2\pi f_{\mathrm{in}} A \sigma_j)^2$. Dividing signal power $A^2 / 2$ by $\sigma_{\mathrm{jit}}^2$ yields the aperture-jitter SNR ceiling:
+
+$$\mathrm{SNR}_{\mathrm{jit}} = 10 \log_{10}\!\left(\frac{A^2 / 2}{\frac{1}{2}(2\pi f_{\mathrm{in}} A \sigma_j)^2}\right) = -20 \log_{10}\!\left(2\pi f_{\mathrm{in}} \sigma_j\right).$$
+
+Notice that $\mathrm{SNR}_{\mathrm{jit}}$ is independent of bit depth $N$ and falls at $-20\text{ dB/decade}$ with input frequency $f_{\mathrm{in}}$! Combining uncorrelated quantization noise power and aperture-jitter noise power in linear ratios gives total effective SNR and the combined ENOB ceiling:
+
+$$\mathrm{SNR}_{\mathrm{tot}} = -10 \log_{10}\!\left(10^{-\mathrm{SQNR}_{\mathrm{dB}}/10} + 10^{-\mathrm{SNR}_{\mathrm{jit}}/10}\right), \qquad \mathrm{ENOB}_{\mathrm{ceil}} = \frac{\mathrm{SNR}_{\mathrm{tot}} - 1.76}{6.02}.$$
+
+### C. Fixed-Point $Q_{m.n}$ Multiply-Accumulate (MAC) Overflow Guard-Bit Formula
+
+Consider an $L$-tap FIR filter or dot product $y = \sum_{k=0}^{L-1} h_k x_k$ accumulating $L$ signed products, each formed by multiplying a $Q_{m_1.n_1}$ coefficient by a $Q_{m_2.n_2}$ sample. Because each product satisfies $|h_k x_k| \le 2^{m_1} \cdot 2^{m_2} = 2^{m_1 + m_2}$, the triangle inequality bounds the worst-case accumulated magnitude across all $L$ taps by:
+
+$$|y| = \left|\sum_{k=0}^{L-1} h_k x_k\right| \le \sum_{k=0}^{L-1} |h_k x_k| \le L \cdot 2^{m_1 + m_2}.$$
+
+To guarantee **zero intermediate accumulator overflow** regardless of input sign patterns, the accumulator must reserve extra headroom bits $g$ (guard bits) above the single-product integer width ($m_1 + m_2 + 1$ bits, including the $(-2^{m_1})(-2^{m_2}) = +2^{m_1+m_2}$ corner) satisfying $2^g \ge L$:
+
+$$g = \left\lceil \log_2 L \right\rceil \quad \text{guard bits}, \qquad W_{\mathrm{acc,min}} = 1 + (m_1 + m_2 + 1) + \lceil \log_2 L \rceil + (n_1 + n_2).$$
+
+For a 64-tap `Q15 × Q15` filter ($L = 64$, single product in `Q1.30`, 32 bits), $g = \lceil \log_2 64 \rceil = 6$ guard bits are required, explaining why embedded DSP cores provide 40-bit hardware MAC accumulators (`8` guard bits protecting up to $2^8 = 256$ full-scale taps).
+
+### D. Hardware Timer PWM Resolution–Bandwidth Trade-Off
+
+For an edge-aligned up-counter of period $K = \mathrm{ARR} + 1$ ticks clocked at $f_{\mathrm{tim}}$, eliminating $K$ between $f_{\mathrm{PWM}} = f_{\mathrm{tim}} / K$ and $B_{\mathrm{PWM}} = \log_2 K$ gives the exact **resolution–bandwidth invariant**:
+
+$$f_{\mathrm{PWM}} \cdot 2^{B_{\mathrm{PWM}}} = f_{\mathrm{tim}} \implies B_{\mathrm{PWM}} = \log_2\!\left(\frac{f_{\mathrm{tim}}}{f_{\mathrm{PWM}}}\right).$$
+
+Switching from edge-aligned to **center-aligned (up-down) symmetric PWM** (favored in motor drives to cancel odd switching harmonics) takes $2\,\mathrm{ARR}$ ticks per carrier period at the same $f_{\mathrm{PWM}}$, cutting distinct duty steps in half and costing exactly **1.0 bit** of duty resolution: $B_{\mathrm{center}} = B_{\mathrm{edge}} - 1$.
+
+### E. Quantitative Scaling & Regime Comparison
+
+| Signal-Chain Subsystem | Governing Conservation / Noise Law | Scaling Sensitivity | Primary Engineering Lever |
+| --- | --- | --- | --- |
+| Ideal ADC quantization | $\mathrm{SQNR} = 6.02 N + 1.76\text{ dB}$ | $+6.02\text{ dB}$ per extra bit | Oversampling ($+3.01\text{ dB}$ per $2\times$ OSR) |
+| Aperture clock jitter | $\mathrm{SNR}_{\mathrm{jit}} = -20\log_{10}(2\pi f_{\mathrm{in}} \sigma_j)$ | $-20\text{ dB/dec}$ in $f_{\mathrm{in}}$ or $\sigma_j$ | Low-phase-noise dedicated crystal clock |
+| Fixed-point $L$-tap MAC | $g = \lceil \log_2 L \rceil$ guard bits | $+1$ guard bit per $2\times$ taps | 40/64-bit accumulator + saturating rounding |
+| Timer PWM generation | $f_{\mathrm{PWM}} \cdot 2^{B_{\mathrm{PWM}}} = f_{\mathrm{tim}}$ | $-1\text{ bit}$ per $2\times f_{\mathrm{PWM}}$ or center-mode | Higher timer PLL clock or dithering |
+
+## 5. Worked Example: Synthetic Mixed-Signal Interface `SigNode-Q11`
 
 Consider `SigNode-Q11` pairing a `12-bit` unipolar ADC ($V_{\text{ref}} = 3.30\text{ V}$) with a `Q3.12` fixed-point scaling path and a hardware PWM timer driven at $f_{\text{tim}} = 72.0\text{ MHz}$ with $\text{ARR} = 1799$.
 
@@ -52,6 +105,6 @@ Consider `SigNode-Q11` pairing a `12-bit` unipolar ADC ($V_{\text{ref}} = 3.30\t
 3. **PWM carrier frequency and resolution:** With $\text{ARR} + 1 = 1800$ counts:
    $$f_{\text{PWM}} = \frac{72.0\text{ MHz}}{1800} = 40.0\text{ kHz}, \qquad B_{\text{PWM}} = \log_2(1800) = 10.814\text{ bits}.$$
 
-## 5. Model Assumptions and Non-Operational Boundaries
+## 6. Model Breakdown & Microarchitectural Confounders
 
-Quantization SNR assumes a full-scale coherent sine input spanning all $2^N$ codes without clipping, zero DNL/INL missing codes, and white quantization noise. Fixed-point models assume deterministic rounding/saturation modes. Analog anti-aliasing filter component values, MOSFET gate drivers, and power-stage PCB schematics are excluded.
+The white-noise quantization assumption ($\sigma_q^2 = q^2 / 12$) breaks down sharply for low-amplitude DC or coherent sub-harmonic inputs where quantization error concentrates into **periodic spurious tones** rather than white noise (producing IIR **limit-cycle oscillations** when fixed-point truncation biases feedback integrators by $-q/2$ per sample). Real SAR ADCs also lose ENOB from incomplete sample-and-hold RC settling when source impedance is high, integral/differential nonlinearity (`INL`/`DNL`), and power-supply switching noise coupled from adjacent PWM drivers; meanwhile, PWM power-stage dead-time insertion truncates narrow duty pulses and introduces nonlinear output distortion near $0\%$ and $100\%$. Analog anti-aliasing filter component values, MOSFET gate drivers, power-stage PCB schematics, and functional-safety certification claims (no ISO 26262, DO-178C, IEC 61508, or clinical claim) are excluded.

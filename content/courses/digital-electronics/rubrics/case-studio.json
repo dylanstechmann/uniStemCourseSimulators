@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "digital-electronics:case",
-      "prompt": "Two synthetic register-to-register interface models C1 and C2 both exhibit T_clk,min = 8.00 ns (f_max = 125.0 MHz) when t_pcq + t_su = 0.80 ns, and both report total power P_tot = 7.00 mW at f_op = 100 MHz. Explain why neither scalar match uniquely identifies (t_pd_logic, t_skew) or (alpha*C_eff, P_leak), and propose two orthogonal perturbations that break these degeneracies without claiming foundry sign-off or hardware certification.",
+      "prompt": "Evaluate three coupled digital-electronics identifiability and scaling diagnostics across synthetic models: (1) Two register-to-register interface candidates C1 (t_pd,logic = 7.20 ns, t_skew = 0.00 ns) and C2 (t_pd,logic = 7.60 ns, t_skew = +0.40 ns) both exhibit T_clk,min = 8.00 ns (f_max = 125.0 MHz) when t_pcq + t_su = 0.80 ns, yet share t_ccq + t_cd,logic = 0.70 ns and t_h = 0.30 ns; (2) A two-point CDC synchronizer sweep records MTBF = 100 s at (f_c = 240 MHz, t_res = 4.00 ns) and MTBF = 14,841 s at (f_c = 193 MHz, t_res = 5.00 ns) while nominal supply droop threatens to double regeneration constant τ = C / (g_m - G_o); and (3) Both C1 and C2 report lumped power P_tot = 7.00 mW at f_op = 100 MHz (V_DD = 1.80 V), while a T_comb = 12.00 ns datapath (t_reg = 0.50 ns) is compared under K = 4 balanced pipelining versus a 4-stage CMOS Logical Effort chain (G = 80/27, B = 3.0, H = 27.0, P = 7.0). Quantitatively separate every degeneracy with orthogonal probes and scaling bounds without claiming foundry sign-off or hardware certification.",
       "mode": "self-assessment",
       "objective_ids": [
         "digital-electronics-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "digital-electronics-case-criterion-1",
-          "criterion": "Explains that T_clk,min = t_pcq + t_pd_logic + t_su - t_skew leaves (t_pd_logic, t_skew) degenerate at fixed f_max and must be broken via hold-slack measurement (where t_skew enters with opposite sign) or controlled capture-clock skew sweeps.",
+          "criterion": "Separates setup-vs-hold signed clock-skew duality: proves T_clk,min = t_pcq + t_pd,logic + t_su - t_skew leaves (t_pd,logic, t_skew) degenerate at 8.00 ns, while hold slack Δt_h = t_ccq + t_cd,logic - (t_h + t_skew) reverses the sign of +t_skew to split C1 (+0.400 ns) from C2 (0.000 ns) and caps useful-skew borrowing at t_ccq + t_cd,logic - t_h = 0.40 ns.",
           "points": 0,
           "levels": []
         },
         {
           "id": "digital-electronics-case-criterion-2",
-          "criterion": "Explains that measuring P_tot(f) across multiple clock frequencies at fixed V_DD isolates dynamic slope alpha*C_eff*V_DD^2 from zero-frequency leakage P_leak, while V_DD variation tests quadratic voltage scaling.",
+          "criterion": "Quantifies metastability MTBF exponent sensitivity: extracts τ = (5.00 - 4.00) / ln((14,841 × 193) / (100 × 240)) = 0.209 ns from the log(MTBF × f_c) slope independently of T_0 and f_d, and shows that doubling τ under near-threshold droop halves t_res / τ at t_res = 5.00 ns (23.91 -> 11.96), collapsing MTBF by exp(11.96) ≈ 1.56 × 10⁵×.",
           "points": 0,
           "levels": []
         },
         {
           "id": "digital-electronics-case-criterion-3",
-          "criterion": "Keeps all claims bounded to synthetic algebraic model identifiability without ASIC sign-off, DO-254/IEC 61508 safety certification, regulatory medical clearance, hardware deployment, or clinical device claims.",
+          "criterion": "Diagnoses dynamic-vs-leakage power and Logical Effort / pipelining saturation: uses multi-frequency and V_DD sweeps to separate slope α × C_eff × V_DD^2 from intercept P_leak; verifies K = 4 pipelining raises f_pipe from 80.0 MHz to 285.71 MHz (3.57×) while latency climbs 12.50 -> 14.00 ns (saturating at 1 / t_reg = 2.00 GHz) and Logical Effort yields f* = 240^(1/4) = 3.936, D_min = 22.74 τ_0.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "digital-electronics-case-criterion-4",
+          "criterion": "Keeps all claims bounded strictly to synthetic algebraic model identifiability without ASIC sign-off, foundry PDK verification, DO-254/IEC 61508 safety certification, regulatory medical clearance, hardware deployment, or clinical device claims.",
           "points": 0,
           "levels": []
         }

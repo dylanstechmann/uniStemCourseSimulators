@@ -1,4 +1,4 @@
-"""Molecular Biology 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Molecular Biology 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -106,32 +106,77 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     ra, rb = rehearsal["R_ALPHA"], rehearsal["R_BETA"]
 
     mm_root = (-(0.200 * 10.0 + 8.00 - 6.00) + math.sqrt((0.200 * 10.0 + 8.00 - 6.00) ** 2 + 4.0 * 0.200 * 60.0)) / (2.0 * 0.200)
+    cerna_a = 0.200 / 2.00
+    cerna_b = cerna_a * 0.200 + (5.00 + 15.0) - 12.0
+    cerna_c = -12.0 * 0.200
+    cerna_x = (-cerna_b + math.sqrt(cerna_b**2 - 4.0 * cerna_a * cerna_c)) / (2.0 * cerna_a)
+    loop_opt = (2.0 / 3.0) * 450.0
 
     return {
         "molecular-biology-1:duplex-tm": (tm_k(-152.0, -0.420, 4.0), "K"),
         "molecular-biology-1:superhelical-density": ((470.0 - 5250.0 / 10.5) / (5250.0 / 10.5), ""),
+        "molecular-biology-1:salt-corrected-tm": (
+            -164.0 / (-0.440 + 0.368e-3 * (21 - 1) * math.log(0.050) + R_KCAL * math.log((2.0e-6) / 4.0)),
+            "K",
+        ),
         "molecular-biology-2:boltzmann-nuc-occ": (1.0 / (1.0 + (1.0 / 0.050) * math.exp(-4.00)), ""),
         "molecular-biology-2:apparent-kd-chromatin": (1.50 * (1.0 + math.exp(5.00)), "nM"),
+        "molecular-biology-2:collaborative-tf-occupancy": (
+            (0.0100 * (50.0 / 10.0) * (1.0 + 190.0 / 10.0))
+            / (1.0 + 0.0100 * (1.0 + 50.0 / 10.0) * (1.0 + 190.0 / 10.0)),
+            "",
+        ),
         "molecular-biology-3:min-s-phase": (1.80e8 / (2.0 * 2500.0 * 1800.0), "min"),
         "molecular-biology-3:telomere-divisions": ((10500.0 - 3300.0) / 60.0, ""),
+        "molecular-biology-3:lagging-polymerase-min-speed": (
+            1200.0 / (1.0 - (0.0750 * 1200.0) / 240.0),
+            "",
+        ),
         "molecular-biology-4:steady-lesion-load": ((3.00e-12 * 1.50e9) / 5.00e-3, ""),
         "molecular-biology-4:dsb-hr-fraction": (0.90 / (0.60 + 0.90), ""),
+        "molecular-biology-4:mm-lesion-saturation-load": ((120.0 * 36.0) / (48.0 - 36.0), ""),
         "molecular-biology-5:boltzmann-repression-fc": (fc_rep(230.0, 14.0), ""),
         "molecular-biology-5:pause-elongation-speed": (2400.0 / (2400.0 / 80.0 + 5.0 * 0.40 * 15.0), ""),
+        "molecular-biology-5:mcclure-tau-isomerization": (
+            (1.0 / 0.0800) + 1.0 / (0.0400 * 0.0800 * 50.0),
+            "s",
+        ),
         "molecular-biology-6:hill-dynamic-span": (81.0 ** (1.0 / 4.0), ""),
         "molecular-biology-6:condensate-c-in": ((30.0 * 20.0) / (1.0 + 0.025 * (30.0 - 1.0)), "nM"),
+        "molecular-biology-6:jacobson-stockmayer-loop-ratio": (
+            ((1500.0 / loop_opt) ** 1.5) * math.exp(-450.0 / loop_opt + 450.0 / 1500.0),
+            "",
+        ),
         "molecular-biology-7:splice-info-bits": (0.75 * math.log2(3.0), ""),
         "molecular-biology-7:mrna-decay-time": (120.0 * math.exp(-0.080 * 15.0), ""),
+        "molecular-biology-7:cotranscriptional-window-inclusion": (
+            (1.0 - math.exp(-0.0120 * 3600.0 / 20.0)) - (1.0 - math.exp(-0.0120 * 3600.0 / 60.0)),
+            "",
+        ),
         "molecular-biology-8:risc-linear-repression": (0.150 / (0.150 + 3.00 * 0.150), ""),
         "molecular-biology-8:mm-risc-steady-state": (mm_root, "nM"),
+        "molecular-biology-8:cerna-titration-steady-state": (5.00 / (0.200 + cerna_x), "nM"),
         "molecular-biology-9:polysome-count": (0.500 * (330.0 * 0.050 + 30.0 * 0.250), ""),
         "molecular-biology-9:tasep-jmax": (25.0 / ((math.sqrt(16.0) + 1.0) ** 2), ""),
+        "molecular-biology-9:hopfield-proofreading-selectivity": (
+            ((250.0 + 20.0) / (5.0 + 20.0)) * ((100.0 + 18.0) / (2.0 + 18.0)),
+            "",
+        ),
         "molecular-biology-10:c1ffl-delay": ((1.0 / 0.080) * math.log(120.0 / (120.0 - 60.0)), "min"),
         "molecular-biology-10:toggle-jacobian-slope": ((2.0 * 4.0) / (1.0 + 4.0), ""),
+        "molecular-biology-10:nar-speedup-halftime": (
+            (1.0 / 0.0400) * math.log(125.0 / (125.0 - 12.5)),
+            "min",
+        ),
         "molecular-biology-11:telegraph-fano": (fano_telegraph(0.050, 1.95, 8.00, 0.500), ""),
         "molecular-biology-11:extrinsic-fraction": (0.5 * 0.140, ""),
+        "molecular-biology-11:negbin-burst-zero-prob": ((1.0 + 4.00) ** (-1.50), ""),
         "molecular-biology-12:crispr-offtarget-kd": (crispri_kd(0.400, 3.08), "nM"),
         "molecular-biology-12:cas9-cleavage-prob": (0.300 / (0.300 + 5.70), ""),
+        "molecular-biology-12:crispr-selectivity-collapse": (
+            (crispri_kd(0.500, 2.464) + 10.0) / (0.500 + 10.0),
+            "",
+        ),
         "molecular-biology-13:qpcr-eff-from-slope": (10.0 ** (1.0 / 3.80) - 1.0, ""),
         "molecular-biology-13:chip-enrichment": ((240.0 / 1.20e7) / (80.0 / 1.60e7), ""),
         "molecular-biology-14:mb02-crispri-ftx": (
@@ -324,7 +369,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 def test_molecular_biology_package_structure_provenance_and_exclusions():
     assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (
         "molecular-biology",
-        "0.1.0",
+        "0.2.0",
         "partial",
     )
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -334,10 +379,10 @@ def test_molecular_biology_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert len({q["type"] for q in BANK.values()}) >= 4
     variant_questions = [q for q in BANK.values() if "randomization" in q]
-    assert len(variant_questions) >= 25
+    assert len(variant_questions) == 30
     assert {c["id"] for c in CARDS} and {o["id"] for o in MANIFEST["lesson_objectives"]} <= {
         oid for c in CARDS for oid in c["objective_ids"]
     }

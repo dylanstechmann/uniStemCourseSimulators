@@ -1,4 +1,4 @@
-"""Biomedical Engineering Design 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Biomedical Engineering Design 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -84,57 +84,86 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     rss1 = math.hypot(2.50 * 0.060, 1.80 * 0.050)
     z1 = (12.40 - 11.80) / math.hypot(0.150, 0.080)
+    abbe1 = 40.0e3 * 25.0e-6
+    corr_abbe1 = math.sqrt(1.20**2 + abbe1**2 + 2.0 * 0.50 * 1.20 * abbe1)
 
     # L2
     e_star2 = 1.0 / ((1.0 - 0.30**2) / 210e9 + (1.0 - 0.30**2) / 210e9)
     fn2 = 240.0 / (3.0 * math.sqrt(2.0))
     smax2 = (1.0 / math.pi) * ((6.0 * fn2 * e_star2**2) / (0.0050**2)) ** (1.0 / 3.0) / 1.0e6
     trq2 = (450.0 * 0.0040) / (2.0 * math.pi * 0.80) + 1.50e-4 * 120.0
+    a_hertz2 = (3.0 * 60.0 * 0.0080 / (4.0 * 115.4e9)) ** (1.0 / 3.0)
+    kn2 = (2.0 * 115.4e9 * a_hertz2) / 1.0e6
 
     # L3
     rc3, rt3, c03, d3, q03 = 5.0e-6, 50.0e-6, 0.150, 2.00e-9, 0.080
     c_rt3 = c03 + (q03 / (4.0 * d3)) * (rt3**2 - rc3**2) - (q03 * rt3**2 / (2.0 * d3)) * math.log(rt3 / rc3)
     da3 = (0.100 * (60.0e-6) ** 2) / (2.50e-9 * 0.120)
+    c_ax3 = 0.200 - (math.pi * ((45.0e-6) ** 2 - (5.0e-6) ** 2) * 0.060 * 600.0e-6) / 2.00e-12
 
     # L4
     nt4, cr4 = 750.0 / 300.0, 300.0 / 500.0
     eps4 = (1.0 - math.exp(-nt4 * (1.0 - cr4))) / (1.0 - cr4 * math.exp(-nt4 * (1.0 - cr4)))
     cl4 = 300.0 * eps4
     dp4_kpa = (8.0 * 3.0e-3 * 0.250 * 5.00e-6) / (10000.0 * math.pi * (1.00e-4) ** 4) / 1000.0
+    nt4_uf = 500.0 / 250.0
+    kdiff4_uf = 250.0 * nt4_uf / (1.0 + nt4_uf)
+    ktot4_uf = kdiff4_uf + 20.0 * 0.750 * (1.0 - kdiff4_uf / 250.0)
 
     # L5
     nf5 = 1.0 / ((1.40 * 100.0) / 300.0 + 180.0 / 900.0)
     seq5 = (1.30 * 110.0) / (1.0 - 180.0 / 900.0)
     nf_basq5 = 0.5 * (seq5 / 1200.0) ** (1.0 / -0.090)
+    np5_kcyc = (
+        ((0.250e-3) ** (-0.5) - (4.00e-3) ** (-0.5))
+        / (1.00e-11 * 0.5 * (1.12 * 150.0 * math.sqrt(math.pi)) ** 3)
+        / 1000.0
+    )
 
     # L6
     f0_6 = 12.0 * 10.0 ** ((126.1 - 121.1) / 10.0)
     t_test6 = 1095.0 / (2.0 ** ((60.0 - 20.0) / 10.0))
+    aaf_arrh6 = math.exp((65000.0 / R_GAS) * (1.0 / 298.15 - 1.0 / 328.15))
 
     # L7
     il7 = 2.0 * math.pi * 60.0 * 240.0 * 95.0e-12 * 1.0e6
     cmrr7 = eval_cmrr_eff(100.0, 4.0, 16.0)
+    vdiff_drl7 = (1.20 / (1.0 + 79.0)) * (10.0 ** (-100.0 / 20.0) + 6.0e3 / 15.0e6) * 1.0e6
 
     # L8
     sv8 = (15.0e-9) ** 2 + 4.0 * KB * T_AMB * 30.0e3 + (0.30e-12 * 30.0e3) ** 2
     vn8 = math.sqrt(sv8 * 0.5 * math.pi * 250.0) * 1.0e6
     enob8 = (86.04 - 1.76) / 6.02
+    bn8_f = 0.5 * math.pi * 100.0
+    vn_tot8 = (
+        math.sqrt(
+            ((10.0e-9) ** 2 + 4.0 * KB * T_AMB * 10.0e3) * bn8_f
+            + ((10.0e-9) ** 2) * 40.0 * math.log(bn8_f / 0.10)
+        )
+        * 1.0e6
+    )
 
     # L9
     sar9 = (0.90 * 120.0**2) / (2.0 * 1050.0)
     dt9 = (1050.0 * 4.80) / 3600.0
+    tau9 = (1050.0 * 3600.0) / 4200.0
+    dt_trans9 = ((1050.0 * 6.00) / 4200.0) * (1.0 - math.exp(-600.0 / tau9))
 
     # L10
     rsys10 = 0.995 * (1.0 - (1.0 - 0.940) ** 2)
     ptop10 = (0.015 * 0.040) + 0.0050 - (0.015 * 0.040 * 0.0050)
+    rw10 = math.exp(-((3000.0 / 10000.0) ** 2.0))
+    r23_weib10 = 3.0 * (rw10**2) - 2.0 * (rw10**3)
 
     # L11
     cpk11 = min((5.20 - 5.04) / (3.0 * 0.040), (5.04 - 4.80) / (3.0 * 0.040))
     grr11 = 100.0 * math.hypot(0.060, 0.080) / math.sqrt(1.25**2 + 0.060**2 + 0.080**2)
+    cpk_lcb11 = 1.400 - 1.6449 * math.sqrt(1.0 / (9.0 * 30.0) + (1.400**2) / (2.0 * 29.0))
 
     # L12
     sig12 = math.sqrt(0.020**2 + 0.015**2 + 0.025**2)
     n_samp12 = math.ceil(math.log(1.0 - 0.95) / math.log(0.95))
+    oc_alpha12 = 100.0 * (1.0 - (1.0 - 0.010) ** 59)
 
     # L13
     bm02, bm03 = traces["BM02"], traces["BM03"]
@@ -161,28 +190,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:rss-error-budget": (rss1, "mL/min"),
         f"{CID}-1:design-margin-z": (z1, ""),
+        f"{CID}-1:correlated-abbe-budget": (corr_abbe1, "um"),
         f"{CID}-2:hertz-contact-stress": (smax2, "MPa"),
         f"{CID}-2:leadscrew-torque-nm": (trq2, "N*m"),
+        f"{CID}-2:hertz-contact-stiffness": (kn2, "N/um"),
         f"{CID}-3:krogh-outer-conc": (c_rt3, "mM"),
         f"{CID}-3:krogh-damkohler": (da3, ""),
+        f"{CID}-3:krogh-axial-depletion": (c_ax3, "mM"),
         f"{CID}-4:dialyzer-clearance": (cl4, "mL/min"),
         f"{CID}-4:fiber-pressure-drop": (dp4_kpa, ""),
+        f"{CID}-4:uf-coupled-clearance": (ktot4_uf, "mL/min"),
         f"{CID}-5:goodman-safety-factor": (nf5, ""),
         f"{CID}-5:basquin-cycles": (nf_basq5 / 1.0e6, ""),
+        f"{CID}-5:paris-crack-life": (np5_kcyc, ""),
         f"{CID}-6:f0-lethality-min": (f0_6, "min"),
         f"{CID}-6:arrhenius-aging-days": (t_test6, ""),
+        f"{CID}-6:arrhenius-exact-aaf": (aaf_arrh6, ""),
         f"{CID}-7:isolation-leakage-ua": (il7, "uA"),
         f"{CID}-7:effective-cmrr-db": (cmrr7, ""),
+        f"{CID}-7:drl-residual-diff-uv": (vdiff_drl7, ""),
         f"{CID}-8:afe-rms-noise-uv": (vn8, ""),
         f"{CID}-8:adc-enob": (enob8, ""),
+        f"{CID}-8:flicker-white-total-noise": (vn_tot8, ""),
         f"{CID}-9:sar-w-kg": (sar9, "W/kg"),
         f"{CID}-9:pennes-dt-ss": (dt9, "K"),
+        f"{CID}-9:pennes-transient-temp-rise": (dt_trans9, "K"),
         f"{CID}-10:series-parallel-rel": (rsys10, ""),
         f"{CID}-10:fta-cutset-prob": (ptop10, ""),
+        f"{CID}-10:weibull-wearout-reliability": (r23_weib10, ""),
         f"{CID}-11:cpk-index": (cpk11, ""),
         f"{CID}-11:gage-rr-pct": (grr11, ""),
+        f"{CID}-11:cpk-lower-confidence-bound": (cpk_lcb11, ""),
         f"{CID}-12:rss-stack-sigma": (sig12, "mm"),
         f"{CID}-12:zero-failure-sample-n": (float(n_samp12), ""),
+        f"{CID}-12:oc-curve-producer-risk": (oc_alpha12, "%"),
         f"{CID}-13:bm02-cmrr-eff": (bm02_cmrr, ""),
         f"{CID}-13:bm03-grr-pct": (bm03_grr, ""),
         f"{CID}-14:coupled-ileak-ua": (il14, "uA"),
@@ -369,7 +410,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_biomedical_engineering_design_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -386,7 +427,7 @@ def test_biomedical_engineering_design_package_structure_provenance_and_exclusio
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     assert set(expected_numeric_map()) == {
