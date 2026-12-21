@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "engineering-design-experimental-methods:case",
-      "prompt": "A synthetic Resolution IV 2^(4-1) experiment (I = +ABCD) observes a large aliased contrast [AB]_1 = E_AB + E_CD = +10.0, while a single-operator repeatability check reports sigma_repeat = 0.015 mm without testing multiple operators. Explain why neither dataset uniquely identifies (E_AB, E_CD) or (sigma_repeat, sigma_reprod) and propose two orthogonal experimental perturbations that break the degeneracies without making clinical, regulatory, or commercial claims.",
+      "prompt": "A synthetic prototype V&V audit encounters four coupled experimental identifiability challenges: (1) a Resolution IV 2^(4-1) design (I = +ABCD) yields aliased contrast [AB]_1 = E_AB + E_CD = +10.0 while a parallel Resolution III 2^(5-2) screen (I = ABD = ACE = BCDE) reports [A] = +12.0; (2) a single-operator repeatability check reports sigma_repeat = 0.015 mm alongside an unblocked two-level screening trial suffering day-to-day ambient drift; (3) a 4-part linear tolerance stack-up reports passing centered statistical RSS (T_RSS = 0.250 mm <= 0.300 mm) despite uncompensated part mean shifts summing to +0.120 mm (against T_WC = 0.450 mm); and (4) a single-time reliability check at t = 1000 h reports R(1000) = 0.900 without discriminating Weibull wear-out (beta > 1) from infant mortality (beta < 1). Diagnose each mathematical non-identifiability or model-breakdown trap quantitatively, specify orthogonal experimental or analytical probes (selective vs. full foldover, crossed multi-operator MSA and RCBD blocking power gain, mean-shifted tolerance/C_pm audit, and multi-time/multi-stress Weibull-Arrhenius allocation) that break each degeneracy, and keep conclusions strictly bounded away from clinical, regulatory, PE-certification, or commercial release claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "engineering-design-experimental-methods-16-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "engineering-design-experimental-methods-case-criterion-1",
-          "criterion": "Explains that I = +ABCD constrains only the sum E_AB + E_CD and requires reversing an odd subset of letters (e.g., D -> -D, yielding I = -ABCD) rather than full all-factor foldover.",
+          "criterion": "Distinguishes Resolution IV (I = +ABCD, requiring odd-subset/single-factor foldover such as D -> -D to flip I = -ABCD and isolate E_AB, E_CD) from Resolution III (I = ABD = ACE = BCDE, where full all-factor foldover flips odd-length words to separate main effect A from BD + CE).",
           "points": 0,
           "levels": []
         },
         {
           "id": "engineering-design-experimental-methods-case-criterion-2",
-          "criterion": "Identifies that single-operator replicates measure repeatability only and proposes a crossed multi-operator blind measurement study to separate sigma_reprod.",
+          "criterion": "Identifies that single-operator replicates estimate sigma_repeat only (requiring a blind crossed multi-operator study for sigma_reprod) and quantifies how RCBD blocking extracts nuisance batch variance SS_block from MS_E to raise ANOVA F-ratios and reduce required two-sample power size n = 2*(z_{1-alpha/2} + z_{1-beta})^2 * sigma_E^2 / delta^2.",
           "points": 0,
           "levels": []
         },
         {
           "id": "engineering-design-experimental-methods-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic experimental model identifiability without clinical trials, FDA/EMA regulatory approval, human dosing, or commercial release claims.",
+          "criterion": "Explains why pure centered RSS (T_RSS = 0.250 mm) understates assembly nonconformance under non-centered mean shifts (+0.120 mm, shifting effective stack to 0.370 mm > 0.300 mm toward T_WC = 0.450 mm) and proposes modified RSS / Monte Carlo propagation plus C_pk and Taguchi C_pm target-centering checks.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "engineering-design-experimental-methods-case-criterion-4",
+          "criterion": "Shows that a single-time survival point R(1000) = 0.900 lies on infinitely many (beta, eta) curves and specifies multi-time log-log Weibull hazard-slope fitting ln(-ln R(t)) = beta*ln(t) - beta*ln(eta) (plus >= 3 temperature tiers if extrapolating via Arrhenius) to discriminate wear-out (beta > 1) from infant mortality (beta < 1).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "engineering-design-experimental-methods-case-criterion-5",
+          "criterion": "Keeps conclusions bounded to synthetic experimental model identifiability and mathematical V&V screening without clinical trials, FDA/EMA regulatory approval, PE licensure certification, human dosing, or commercial release claims.",
           "points": 0,
           "levels": []
         }

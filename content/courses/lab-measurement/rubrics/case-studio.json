@@ -4,11 +4,14 @@
   "cases": [
     {
       "id": "lab-measurement:case",
-      "prompt": "You must prepare 500 mL of a 50 mM HEPES buffer at pH 7.40 for cell work at 37 °C, then use it to make a six-point standard curve for a protein assay. Write the preparation and verification plan: what you weigh and why, how you make up to volume, how you set and check the pH, which instruments you check before use and against what, and how you design and verify the standard curve.",
+      "prompt": "You must prepare 500 mL of a 50 mM HEPES buffer at pH 7.40 for cell work at 37 °C, then use it to make a six-point standard curve for a protein assay. Write an end-to-end quantitative preparation and verification plan: (1) compute the weighed mass with hydrate/purity corrections, check it against the balance's minimum weight (accounting for the √2 tare-difference variance factor when weighing by difference), and explain why partial molar volume requires making up to the calibration mark after pH adjustment; (2) verify the analytical balance with a check weight and the micropipette gravimetrically using the force-balance Z(T) factor, separating systematic trueness error from repeatability CV; (3) calibrate the pH meter with bracketing buffers, evaluate its Nernst slope percentage, estimate the buffer's Van Slyke buffer capacity relative to its peak at pH = pKa, and separate electrode ATC from buffer d(pKa)/dT temperature shift; and (4) design the six standards as a parallel series to avoid serial quadrature/systematic error compounding, choose a matched reagent blank, target the Ringbom working absorbance window away from the stray-light ceiling, inspect OLS residuals alongside inverse prediction uncertainty s_(x0), and plan dilution for any unknown above the top standard.",
       "mode": "self-assessment",
       "objective_ids": [
         "lab-measurement-1-objective-2",
         "lab-measurement-1-objective-4",
+        "lab-measurement-2-objective-4",
+        "lab-measurement-3-objective-4",
+        "lab-measurement-4-objective-1",
         "lab-measurement-5-objective-3",
         "lab-measurement-5-objective-4",
         "lab-measurement-6-objective-3"
@@ -16,31 +19,31 @@
       "rubric": [
         {
           "id": "lab-measurement-case-criterion-1",
-          "criterion": "Computes the mass from C × V × M with the correct molar mass and assay, and checks it against the balance's minimum weight",
+          "criterion": "Computes solid mass from C × V × M with hydrate and purity corrections, verifies it exceeds the balance minimum weight (accounting for √2 repeatability scaling under weighing by difference), and accounts for non-additive solute volume by making up to the mark only after dissolution and pH adjustment",
           "points": 0,
           "levels": []
         },
         {
           "id": "lab-measurement-case-criterion-2",
-          "criterion": "Dissolves in less than the final volume, adjusts pH before making up to volume, and records the temperature of adjustment",
+          "criterion": "Verifies the balance with a logged check weight and evaluates micropipettes gravimetrically via the temperature-dependent force-balance Z(T) factor, distinguishing systematic trueness bias from repeatability CV",
           "points": 0,
           "levels": []
         },
         {
           "id": "lab-measurement-case-criterion-3",
-          "criterion": "Calibrates the pH meter with bracketing buffers and accepts or rejects it against stated slope and offset limits",
+          "criterion": "Calibrates the pH meter with bracketing buffers (including pH 10.01 for a 7.40 target), accepts or rejects against slope and offset limits, evaluates Van Slyke buffer capacity near pKa, and separates Nernst electrode ATC from buffer d(pKa)/dT temperature drift",
           "points": 0,
           "levels": []
         },
         {
           "id": "lab-measurement-case-criterion-4",
-          "criterion": "Checks the balance with a check weight and the pipettes by a recent gravimetric record before use",
+          "criterion": "Prepares the six-point standard curve as a parallel dilution series to avoid geometric systematic and √k quadrature compounding, uses a matched reagent blank, and operates within the Ringbom optimal absorbance window well below the stray-light ceiling",
           "points": 0,
           "levels": []
         },
         {
           "id": "lab-measurement-case-criterion-5",
-          "criterion": "Designs standards by a parallel series spanning the expected range, uses a matched blank, inspects residuals and plans dilution of samples above the top standard",
+          "criterion": "Inspects OLS residual patterns rather than relying on correlation alone, notes how inverse prediction uncertainty s_(x0) grows away from the calibration centroid, and dilutes any above-range unknown into the verified linear window rather than extrapolating",
           "points": 0,
           "levels": []
         }

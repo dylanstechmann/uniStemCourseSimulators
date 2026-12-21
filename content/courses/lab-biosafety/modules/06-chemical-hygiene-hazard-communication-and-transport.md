@@ -72,6 +72,64 @@ Both use **triple packaging**: a leak-proof (Category A: watertight) primary rec
 
 Classifying a material, choosing packaging and marking a package are tasks for trained, certified shippers working under their institution's procedures. This lesson explains what the categories and packaging layers are for. It does not make anyone qualified to ship.
 
+## First-principles derivation
+
+Two fundamental conservation balances underpin chemical hygiene at the wet bench: mass balance of volatile chemical vapors in ventilated rooms, and first-law calorimetry of exothermic acid or base dilution. Both models below are synthetic educational illustrations and never substitute for industrial-hygiene monitoring, safety data sheets, or institutional chemical hygiene plans.
+
+### 1. Steady-state well-mixed vapor box model versus PEL and STEL
+
+Consider an open vessel of volatile solvent or fixative releasing vapor at constant mass generation rate $G$ (in $\text{mg/min}$) into a room of volume $V$ supplied with clean ventilation air at volumetric exhaust rate $Q_{\text{vent}}$ (in $\text{m}^3/\text{min}$). Accounting for imperfect room mixing via a dimensionless **mixing factor** $K_{\text{mix}} \in (0.1, 1]$ (lower when airflow short-circuits past the breathing zone), vapor mass balance in the room is
+
+$$
+V\frac{dC}{dt} = G - Q_{\text{vent}}\,K_{\text{mix}}\,C
+$$
+
+At steady state ($dC/dt = 0$), the room vapor mass concentration settles at
+
+$$
+C_{\text{ss}} = \frac{G}{Q_{\text{vent}}\,K_{\text{mix}}}
+$$
+
+Because occupational exposure limits (such as OSHA Permissible Exposure Limits, PELs, and Short-Term Exposure Limits, STELs) are frequently expressed in volumetric parts per million ($\text{ppm}$), converting $C_{\text{ss}}$ (in $\text{mg/m}^3$) at $25\,^\circ\text{C}$ and $1\text{ atm}$ (ideal-gas molar volume $V_m = 24.45\text{ L/mol}$) for a chemical of molar mass $M$ (in $\text{g/mol}$) yields
+
+$$
+C_{\text{ppm}} = C_{\text{ss}}\cdot\frac{24.45}{M}
+$$
+
+Notice two critical hygiene lessons in this equation. First, poor room mixing ($K_{\text{mix}} = 0.25\text{--}0.50$) doubles to quadruples the breathing-zone concentration above the naive well-mixed value $G / Q_{\text{vent}}$. Second, because general room ventilation dilutes vapors *after* they enter the workspace, even modest open-bench evaporation ($G \sim 100\text{--}500\text{ mg/min}$) can exceed single-digit-ppm PEL or STEL thresholds—whereas capturing the source inside a certified **chemical fume hood** removes vapor locally before it mixes into room air.
+
+### 2. Acid and base dilution heat-release temperature rise
+
+Diluting concentrated strong acids (such as sulfuric acid) or dissolving strong bases (such as $\text{NaOH}$ pellets) releases substantial enthalpy of hydration/dilution $|\Delta H_{\text{dil}}|$ (in $\text{J/mol}$). Applying the first law of thermodynamics to an approximately adiabatic rapid mixing of $n$ moles of reagent into a local solution mass $m$ with specific heat capacity $c_p$ gives the temperature rise:
+
+$$
+q = |\Delta H_{\text{dil}}|\,n = m\,c_p\,\Delta T \implies \Delta T = \frac{|\Delta H_{\text{dil}}|\,n}{m\,c_p}
+$$
+
+Compare the two mixing orders for $n = 0.50\text{ mol}$ of concentrated $\text{H}_2\text{SO}_4$ (synthetic illustrative $|\Delta H_{\text{dil}}| \approx 75\text{ kJ/mol}$):
+
+- **Acid added slowly to water.** Adding acid into $500\text{ g}$ of stirred water ($m \approx 550\text{ g}$, $c_p \approx 4.18\text{ J/(g}\cdot\text{K)}$) spreads $37.5\text{ kJ}$ across the entire water reservoir, giving a manageable bulk rise $\Delta T = 37500 / (550 \times 4.18) \approx 16.3\,^\circ\text{C}$.
+- **Water poured onto concentrated acid.** Because less-dense water floats atop dense sulfuric acid ($1.84\text{ g/mL}$), heat release concentrates in a tiny interfacial layer ($m_{\text{local}} \sim 100\text{ g}$ with lower acid-rich $c_p \approx 2.5\text{ J/(g}\cdot\text{K)}$), driving a local spike $\Delta T \approx 37500 / (100 \times 2.5) = 150\,^\circ\text{C}$—far past the boiling point of water, causing violent flash boiling and corrosive spatter.
+
+## Quantitative scaling and regime comparison
+
+The table below compares steady-state room vapor levels ($M = 80.0\text{ g/mol}$, $G = 180\text{ mg/min}$, synthetic solvent) and exothermic dilution heating across laboratory regimes:
+
+| Scenario (synthetic teaching model) | Flow / mass parameter | Mixing $K_{\text{mix}}$ or heat capacity $m c_p$ | Predicted $C_{\text{ppm}}$ or $\Delta T$ | Chemical-hygiene interpretation |
+| --- | --- | --- | --- | --- |
+| Ideal room dilution ($Q_{\text{vent}} = 12\text{ m}^3/\text{min}$) | $Q_{\text{vent}} = 12.0\text{ m}^3/\text{min}$ | $K_{\text{mix}} = 1.00$ | $4.58\text{ ppm}$ | Underestimates real breathing-zone concentration |
+| Realistic lab mixing ($Q_{\text{vent}} = 12\text{ m}^3/\text{min}$) | $Q_{\text{vent}} = 12.0\text{ m}^3/\text{min}$ | $K_{\text{mix}} = 0.50$ | $9.17\text{ ppm}$ | Doubles concentration; poor-mixing pockets even higher |
+| Poorly ventilated bench ($Q_{\text{vent}} = 4\text{ m}^3/\text{min}$) | $Q_{\text{vent}} = 4.0\text{ m}^3/\text{min}$ | $K_{\text{mix}} = 0.30$ | $45.8\text{ ppm}$ | High risk of exceeding PEL/STEL; local capture required |
+| Acid slowly into bulk water ($0.50\text{ mol}$) | $m = 550\text{ g}$ | $m c_p = 2.30\text{ kJ/K}$ | $\Delta T \approx +16.3\,^\circ\text{C}$ | Controlled heating; cool before volumetric mark |
+| Water poured onto dense acid (interfacial layer) | $m_{\text{local}} = 100\text{ g}$ | $m c_p = 0.25\text{ kJ/K}$ | $\Delta T \approx +150\,^\circ\text{C}$ | Exceeds boiling point; violent spatter hazard |
+
+## Model breakdown and operational confounders
+
+- **Near-field breathing-zone plumes.** Even when whole-room steady-state $C_{\text{ss}}$ appears well below an $8\text{ h}$ PEL, leaning directly over an open bottle places the worker's nose inside an undiluted near-field plume $10\text{--}100\times$ higher than $C_{\text{ss}}$, violating short-term and ceiling limits within seconds.
+- **Temperature-dependent vapor pressure.** Evaporation rate $G$ scales roughly exponentially with liquid temperature (Clausius–Clapeyron); warming a fixative or solvent on a hotplate or inside an incubator can multiply $G$ severalfold over room-temperature estimates.
+- **Chemical incompatibilities and secondary reactions.** Calorimetry of simple dilution does not capture reactive hazards—such as mixing oxidizers with organics, bleach with acids (chlorine gas), or sodium azide with heavy-metal plumbing (shock-sensitive metal azides); SDS Section 7 and Section 10 must always be checked before mixing reagents.
+- **Educational scope boundary.** These simplified mass and energy balances explain the physics behind fume-hood capture and safe dilution order; real exposure monitoring, PEL/STEL compliance, chemical-hygiene plans, and dangerous-goods shipping remain governed by OSHA regulations, institutional safety officers, and certified shippers.
+
 ## Common mistakes
 
 - Treating the CHP as a binder on a shelf rather than the procedures you follow.

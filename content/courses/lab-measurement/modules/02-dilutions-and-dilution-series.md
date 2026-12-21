@@ -40,6 +40,77 @@ A transfer that loses liquid systematically is just as bad. Delivering 98 µL in
 
 Three habits keep serial series honest: mix each tube thoroughly before taking from it, use a fresh tip for every transfer, and check pipettes regularly, as in the [gravimetric verification protocol](#/bench/micropipette-gravimetric-verification).
 
+## First-principles derivation
+
+Both single dilutions and multi-step dilution series obey exact solute-mole conservation coupled with multiplicative error propagation across consecutive liquid transfers.
+
+### 1. Solute conservation across geometric serial dilutions
+
+At step $i$ of a dilution series, an aliquot of volume $v_i$ drawn from tube $i - 1$ (concentration $C_{i-1}$) is mixed with diluent of volume $d_i$ to reach total mixed volume $V_i = v_i + d_i$ (assuming dilute-solution volume additivity). Conservation of solute moles (or viable colony-forming units in expectation) requires $C_i V_i = C_{i-1} v_i$, so
+
+$$
+C_i = C_{i-1}\,\frac{v_i}{V_i} = C_{i-1}\,r_i = \frac{C_{i-1}}{f_i}
+$$
+
+where $r_i = v_i / V_i < 1$ is the step dilution ratio (fraction carried forward) and $f_i = V_i / v_i = 1 / r_i > 1$ is the step dilution factor. Unrolling this recurrence from the undiluted stock $C_0$ across $k$ consecutive transfers gives the geometric dilution law:
+
+$$
+C_k = C_0 \prod_{i=1}^{k} \frac{v_i}{V_i} = C_0\,r^k = \frac{C_0}{f^k}
+$$
+
+where the last two equalities hold for a uniform step ratio $r = v/V$ (factor $f = V/v$). When a plate receives volume $V_{\text{plate}}$ from tube $k$ and yields $N_{\text{col}}$ colonies, solving the mass balance $N_{\text{col}} = C_k V_{\text{plate}} = C_0 r^k V_{\text{plate}}$ recovers the back-calculation formula $C_0 = N_{\text{col}} / (V_{\text{plate}}\,r^k)$.
+
+### 2. Quadrature propagation of multiplicative random pipetting error
+
+Because $C_k$ is a product and quotient of $2k$ volumetric deliveries ($k$ transfers $v_1,\dots,v_k$ and $k$ final tube volumes $V_1,\dots,V_k$), taking the natural logarithm linearizes the error structure:
+
+$$
+\ln C_k = \ln C_0 + \sum_{i=1}^{k} \ln v_i - \sum_{i=1}^{k} \ln V_i
+$$
+
+Taking the first-order differential around the nominal values gives
+
+$$
+\frac{d C_k}{C_k} = \frac{d C_0}{C_0} + \sum_{i=1}^{k} \left(\frac{d v_i}{v_i} - \frac{d V_i}{V_i}\right)
+$$
+
+When $C_0$ is treated as fixed and each step's random transfer fluctuation $\delta v_i / v_i$ (standard deviation $\delta v / v$) and final-volume fluctuation $\delta V_i / V_i$ (standard deviation $\delta V / V$) are mutually independent with zero mean, the cross terms average to zero and variances add:
+
+$$
+\frac{\delta C_k}{C_k} = \sqrt{\sum_{i=1}^{k}\left[\left(\frac{\delta v_i}{v_i}\right)^2 + \left(\frac{\delta V_i}{V_i}\right)^2\right]} = \sqrt{k\left[\left(\frac{\delta v}{v}\right)^2 + \left(\frac{\delta V}{V}\right)^2\right]}
+$$
+
+Notice a subtle refinement when tubes are pre-filled with independent diluent volume $d_i$ so that $V_i = v_i + d_i$ shares the same delivery $v_i$ in numerator and denominator. Differentiating $\ln\!\left(\frac{v_i}{v_i + d_i}\right)$ with respect to $v_i$ and $d_i$ yields $\frac{\partial \ln r_i}{\partial \ln v_i} = \frac{d_i}{v_i + d_i} = 1 - r_i$ and $\frac{\partial \ln r_i}{\partial \ln d_i} = -(1 - r_i)$, multiplying the quadrature sum by $(1 - r)$. In a $1{:}10$ series ($r = 0.1$), $(1 - r) = 0.90$, whereas in a $1{:}2$ series ($r = 0.5$), $(1 - r) = 0.50$, meaning small-step serial dilutions partially self-damp transfer variance in $v_i$ because extra sample volume also enlarges total tube volume $V_i$. In the dilute-aliquot limit ($r \ll 1$), $(1 - r) \to 1$ and the independent $(v, V)$ formula above is recovered directly.
+
+### 3. Systematic transfer bias and tip carryover compounding
+
+Unlike zero-mean random noise (which grows as $\sqrt{k}$), a constant systematic relative bias $\epsilon$ per step has identical sign at every transfer and compounds exponentially:
+
+$$
+\frac{C_k^{\text{sys}}}{C_{k,\text{nom}}} = (1 + \epsilon)^k \implies \frac{\Delta C_k}{C_{k,\text{nom}}} = (1 + \epsilon)^k - 1 = k\epsilon + \frac{k(k - 1)}{2}\epsilon^2 + \cdots
+$$
+
+When the same pipette delivers $v(1 + \epsilon_v)$ into an exact pre-filled diluent volume $d$, the realized step ratio is $r_{\text{actual}} = \frac{v(1+\epsilon_v)}{d + v(1+\epsilon_v)} = r\,\frac{1+\epsilon_v}{1 + r\epsilon_v}$. For $\epsilon_v = -0.02$ ($98\,\mu\text{L}$ instead of $100\,\mu\text{L}$ into $900\,\mu\text{L}$), $r_{\text{actual}} = 98/998 = 0.0982$ ($-1.80\%$ per step rather than $-2.00\%$). Conversely, if a reused tip retains residual carryover volume $v_c$ from tube $i - 1$ when transferring from tube $i$ (where $C_{i-1} = f C_i$), the effective solute delivered into tube $i + 1$ rises by $(v C_i + v_c C_{i-1}) / (v C_i) = 1 + f(v_c/v)$—so even $1\%$ volume retention in a $10$-fold series adds roughly $+10\%$ systematic positive bias at every single step, multiplying into $(1.10)^5 \approx 1.61\times$ or more by tube 5.
+
+## Quantitative scaling and regime comparison
+
+The table below compares serial and parallel designs for reaching $10^{-6}$ or spanning a $16$-fold calibration window, assuming per-step random error $\delta v/v = 1.0\%$, $\delta V/V = 0.5\%$, and systematic bias $\epsilon = +1.0\%$ per step (synthetic model):
+
+| Dilution strategy | Steps $k$ | Step factor $f$ | Total dilution | Random RSD $\delta C_k / C_k$ | Systematic bias $(1+\epsilon)^k - 1$ | Practical bench trade-off |
+| --- | --- | --- | --- | --- | --- | --- |
+| Parallel direct (calibration) | $1$ | $16$ | $6.25\times 10^{-2}$ | $1.12\%$ | $+1.00\%$ | Zero compounding; needs minimum reliable pipette volume |
+| Two-step intermediate + parallel | $2$ | $100 \times 100$ | $10^{-4}$ | $1.58\%$ | $+2.01\%$ | Balances pipetting floor against small step count |
+| Standard decimal serial | $6$ | $10$ | $10^{-6}$ | $2.74\%$ | $+6.15\%$ | Standard microbiology range; tip change mandatory |
+| Twofold serial to $10^{-6}$ | $20$ | $2$ | $9.54\times 10^{-7}$ | $5.00\%$ (or $2.50\%$ coupled) | $+22.0\%$ | Extreme systematic drift; avoid for deep dilutions |
+| Parallel direct to $10^{-6}$ | $1$ | $10^6$ | $10^{-6}$ | Infeasible | Infeasible | Requires $1\,\text{nL}$ into $1\text{ L}$ or $1\,\mu\text{L}$ into $1000\text{ L}$ |
+
+## Model breakdown and bench confounders
+
+- **Incomplete mixing and stratification.** Conservation $C_i = C_{i-1} r_i$ assumes uniform mixing before each transfer. Dense stocks (glycerol enzymes, concentrated sucrose) sink to tube bottoms; aspirating without vortexing injects unpredictable jumps that cannot be averaged out.
+- **Discrete Poisson variance at low counts.** Continuous back-calculation breaks down at small colony counts because discrete cell arrival carries Poisson RSD $1/\sqrt{N_{\text{col}}}$ ($50\%$ at $4$ colonies), explaining why FDA BAM Chapter 3 restricts countable plates to $25\text{--}250$ (or $30\text{--}300$ in teaching practice).
+- **Wall adsorption and clumping.** At dilutions beyond $10^{-5}$, proteins adsorb to tube walls and clumped cells grow as single colonies, undercounting viable concentration unless validated buffer additives are used.
+- **Growth or osmotic lysis during delays.** Cells held in nutrient broth divide while cells in pure water lyse; isotonic buffered diluent and prompt plating preserve constant cell numbers.
+
 ## Common mistakes
 
 - Reading "1:10" as one part plus ten parts when the protocol meant one part in ten.

@@ -2172,6 +2172,198 @@
         "significant_figures": null,
         "dimensions": null
       }
+    },
+    {
+      "id": "lab-biosafety-1:layered-barrier-ccf",
+      "type": "numeric",
+      "prompt": "In a synthetic fault-tree risk model, three containment barriers have independent failure probabilities p₁ = 0.12, p₂ = 0.050 and p₃ = 0.10, and share a common-cause failure probability of P_CCF = 0.00125. Using P_sys = P_CCF + (1 − P_CCF) p₁ p₂ p₃, what is the overall system failure probability in percent? Give percent. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-1-objective-3"
+      ],
+      "feedback": {
+        "hint": "Compute the independent product p₁ × p₂ × p₃ first, combine with P_CCF using P_CCF + (1 − P_CCF) × p₁ p₂ p₃, and multiply by 100 for percent.",
+        "solution": "Independent product = 0.12 × 0.050 × 0.10 = 0.000600; P_sys = 0.00125 + 0.99875 × 0.000600 = 0.001849 = 0.185%.",
+        "lesson_ids": [
+          "lab-biosafety-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M synthetic derivation-level biosafety practice developed with substantial AI assistance on 2026-12-21; no external problem imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.185,
+        "unit": "",
+        "tolerance": 4.646989898292722e-05,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-biosafety-2:room-ach-clearance",
+      "type": "numeric",
+      "prompt": "In a synthetic well-mixed room ventilated at ACH = 12.0 h⁻¹ with zero ongoing particle generation after a transient aerosol release, use C(t) = C₀ e^(−ACH·t) to calculate how many minutes are needed for airborne concentration to fall by 99.9% (to 0.1% of C₀). Give minutes. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-2-objective-1"
+      ],
+      "feedback": {
+        "hint": "Solve e^(−ACH·t) = 0.001 using the natural logarithm ln(1000) / ACH in hours, then multiply by 60 to convert to minutes.",
+        "solution": "t = ln(1000) / 12.0 h⁻¹ × 60 min/h = 6.9078 / 12.0 × 60 = 34.5 min.",
+        "lesson_ids": [
+          "lab-biosafety-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M synthetic derivation-level biosafety practice developed with substantial AI assistance on 2026-12-21; no external problem imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 34.5,
+        "unit": "",
+        "tolerance": 0.008666008188708049,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-biosafety-3:hepa-two-stage-lrv",
+      "type": "numeric",
+      "prompt": "In a synthetic two-stage HEPA exhaust model at the 0.3 µm most penetrating particle size, stage 1 has efficiency η₁ = 99.97% (0.9997) and stage 2 has efficiency η₂ = 99.99% (0.9999) with no bypass leak. Using P_tot = (1 − η₁)(1 − η₂), what is the combined log-reduction value LRV_tot = −log₁₀(P_tot)? Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-3-objective-2"
+      ],
+      "feedback": {
+        "hint": "Convert each efficiency to penetration (1 − η), multiply them to get P_tot, and take −log₁₀(P_tot).",
+        "solution": "P_tot = (3.0 × 10⁻⁴)(1.0 × 10⁻⁴) = 3.0 × 10⁻⁸; LRV_tot = −log₁₀(3.0 × 10⁻⁸) = 7.52.",
+        "lesson_ids": [
+          "lab-biosafety-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M synthetic derivation-level biosafety practice developed with substantial AI assistance on 2026-12-21; no external problem imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 7.52,
+        "unit": "",
+        "tolerance": 0.0018889385964952037,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-biosafety-4:bigelow-z-cold-spot",
+      "type": "numeric",
+      "prompt": "In a synthetic thermal-death model, biological indicator spores have D_ref = 1.80 min at T_ref = 121.0 °C and z = 10.0 °C. If trapped air produces a cold spot at T = 117.0 °C inside a waste bag, use D(T) = D_ref × 10^((T_ref − T)/z) to find the hold time in minutes needed at 117.0 °C for a twelve-log reduction (12 × D(T)). Give minutes. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-4-objective-4"
+      ],
+      "feedback": {
+        "hint": "Lower temperature increases D(T): evaluate (T_ref − T)/z = +0.40, compute D(117.0 °C) = 1.80 × 10^0.40, then multiply by 12.",
+        "solution": "D(117.0 °C) = 1.80 × 10^0.40 = 4.521 min; 12 × 4.521 = 54.3 min (more than 2.5 times longer than the 21.6 min needed at 121.0 °C).",
+        "lesson_ids": [
+          "lab-biosafety-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M synthetic derivation-level biosafety practice developed with substantial AI assistance on 2026-12-21; no external problem imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 54.3,
+        "unit": "",
+        "tolerance": 0.013639543323097017,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-biosafety-5:cumulative-exposure-prob",
+      "type": "numeric",
+      "prompt": "In a synthetic occupational risk model, a manual sharp-handling task carries an independent per-procedure exposure probability of p = 0.00250 (0.250%). Over n = 120 procedures in a year, use P_cum = 1 − (1 − p)ⁿ to find the cumulative probability of at least one exposure incident in percent. Give percent. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-5-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute the zero-incident probability (1 − 0.00250)^120, subtract it from 1, and multiply by 100.",
+        "solution": "(1 − 0.00250)^120 = 0.7405; P_cum = (1 − 0.7405) × 100 = 25.9%.",
+        "lesson_ids": [
+          "lab-biosafety-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M synthetic derivation-level biosafety practice developed with substantial AI assistance on 2026-12-21; no external problem imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 25.9,
+        "unit": "",
+        "tolerance": 0.006505785857609811,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-biosafety-6:vapor-box-steady-state",
+      "type": "numeric",
+      "prompt": "In a synthetic chemical-hygiene box model, an open vessel evaporates a volatile solvent (M = 80.0 g/mol) at G = 180 mg/min into a room with exhaust ventilation Q_vent = 12.0 m³/min and mixing factor K_mix = 0.500. Using C_ss = G/(Q_vent K_mix) and C_ppm = C_ss × 24.45 / M (at 25 °C and 1 atm), what is the steady-state vapor concentration in ppm? Give ppm. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-biosafety-6-objective-1"
+      ],
+      "feedback": {
+        "hint": "Divide G by (Q_vent × K_mix) to get C_ss in mg/m³, then multiply by 24.45 / M.",
+        "solution": "C_ss = 180 / (12.0 × 0.500) = 30.0 mg/m³; C_ppm = 30.0 × 24.45 / 80.0 = 9.17 ppm.",
+        "lesson_ids": [
+          "lab-biosafety-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M synthetic derivation-level biosafety practice developed with substantial AI assistance on 2026-12-21; no external problem imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 9.17,
+        "unit": "",
+        "tolerance": 0.0023033998576942844,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
     }
   ]
 }

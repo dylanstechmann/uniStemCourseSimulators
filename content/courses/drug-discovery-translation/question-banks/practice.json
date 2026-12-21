@@ -278,6 +278,38 @@
       }
     },
     {
+      "id": "drug-discovery-translation-1:two-stage-rescue-ppv",
+      "type": "numeric",
+      "prompt": "In a synthetic two-stage target-validation funnel, candidate genes carry prior causality probability pi_1 = 0.020. The primary CRISPR screen has power 1 - beta_1 = 0.80 and false-positive rate alpha_1 = 0.020, and primary hits enter an independent orthogonal cDNA rescue assay with sensitivity 1 - beta_2 = 0.90 and false-positive rate alpha_2 = 0.050. Using sequential Bayesian odds updating O_post = (pi_1/(1 - pi_1)) * ((1 - beta_1)/alpha_1) * ((1 - beta_2)/alpha_2), calculate the two-stage posterior positive predictive value PPV_2 (dimensionless fraction between 0 and 1). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.9362808842652796,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute prior odds O_0 = 0.020/0.980, multiply by LR_1 = 0.80/0.020 and LR_2 = 0.90/0.050, then evaluate O_post / (1 + O_post).",
+        "solution": "O_0 = 0.020/0.980 = 1/49, LR_1 = 40, LR_2 = 18, so O_post = 720/49 = 14.694 and PPV_2 = 720/769 = 0.9363.",
+        "lesson_ids": [
+          "drug-discovery-translation-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "drug-discovery-translation-2:hts-z-prime",
       "type": "numeric",
       "prompt": "A synthetic 384-well biochemical HTS assay has positive control mean 14,000 RFU (sd = 750 RFU) and negative control mean 2,000 RFU (sd = 450 RFU). Calculate the dimensionless Z'-factor. Enter the numerical value only.",
@@ -569,6 +601,38 @@
       }
     },
     {
+      "id": "drug-discovery-translation-2:zprime-from-sb-cv",
+      "type": "numeric",
+      "prompt": "A synthetic homogeneous fluorescence-polarization HTS assay achieves signal-to-background ratio S/B = mu_p / mu_n = 3.00, with positive-control coefficient of variation CV_p = sigma_p / mu_p = 0.050 (5.0%) and negative-control coefficient of variation CV_n = sigma_n / mu_n = 0.070 (7.0%). Using the dimensionless relation Z' = 1 - 3*(CV_p*(S/B) + CV_n)/|S/B - 1|, calculate the Z'-factor. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6699999999999999,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute CV_p = 0.050, CV_n = 0.070, and S/B = 3.00 into Z' = 1 - 3*(CV_p*(S/B) + CV_n)/(S/B - 1).",
+        "solution": "Z' = 1 - 3*(0.050*3.00 + 0.070)/(3.00 - 1.00) = 1 - 3*(0.220)/2.00 = 1 - 0.330 = 0.6700.",
+        "lesson_ids": [
+          "drug-discovery-translation-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "drug-discovery-translation-3:hill-slope-ratio",
       "type": "numeric",
       "prompt": "In a detergent-free biochemical assay, a primary hit transitions from 20% inhibition at C_20 = 0.800 uM to 80% inhibition at C_80 = 3.20 uM. Calculate the fitted 4PL Hill slope n_H. Enter the numerical value only.",
@@ -856,6 +920,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic drug discovery and translational science practice item developed with AI assistance on 2026-12-15; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-3:inner-filter-transmission",
+      "type": "numeric",
+      "prompt": "In a synthetic fluorescence-intensity assay with zero target binding, a chromophoric compound obeys inner-filter attenuation I_obs / I_0 = 10^(-(eps_ex*b_ex + eps_em*b_em)*C / 2). At compound concentration C = 20.0 uM (2.00×10⁻⁵ M), effective path lengths are b_ex = b_em = 0.500 cm and molar extinction coefficients are eps_ex = 3.00×10⁴ M^-1 cm^-1 and eps_em = 1.00×10⁴ M^-1 cm^-1. Calculate the apparent percent inhibition 100*(1 - I_obs/I_0) (%) produced purely by optical inner-filter quenching. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 36.90426555198067,
+        "unit": "%",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the base-10 exponent (eps_ex*b_ex + eps_em*b_em)*C/2 first, then evaluate 100*(1 - 10^(-exponent)).",
+        "solution": "Exponent = (15,000 + 5,000)*(2.00×10⁻⁵)/2 = 0.200; I_obs/I_0 = 10^(-0.200) = 0.6310, giving apparent inhibition 100*(1 - 0.6310) = 36.90%.",
+        "lesson_ids": [
+          "drug-discovery-translation-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1155,6 +1251,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic drug discovery and translational science practice item developed with AI assistance on 2026-12-15; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-4:spr-rebinding-apparent-koff",
+      "type": "numeric",
+      "prompt": "In a synthetic SPR dissociation phase (C = 0) near an empty sensor surface (R << R_max), a binder with intrinsic k_on = 6.00×10⁵ M^-1 s^-1 and intrinsic k_off = 3.00×10⁻³ s^-1 is assayed on an over-immobilized chip with R_max = 450 RU and convective mass-transport coefficient k_m = 1.80×10⁸ RU/(M*s). Using the two-compartment rebinding relation k_off,app = k_off / (1 + k_on*R_max/k_m), calculate the apparent dissociation rate constant k_off,app in 1/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.0012000000000000001,
+        "unit": "1/s",
+        "tolerance": 5e-05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "First calculate MTL_0 = k_on*R_max/k_m, then divide k_off by (1 + MTL_0).",
+        "solution": "MTL_0 = (6.00×10⁵ * 450) / (1.80×10⁸) = 1.50; k_off,app = (3.00×10⁻³) / (1 + 1.50) = 0.00120 1/s (1.20×10⁻³ s^-1).",
+        "lesson_ids": [
+          "drug-discovery-translation-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1460,6 +1590,43 @@
       }
     },
     {
+      "id": "drug-discovery-translation-5:itc-buffer-protonation-dh",
+      "type": "numeric",
+      "prompt": "A synthetic ITC binding titration is performed at pH 7.4 and 298.15 K in two buffers with distinct ionization enthalpies: Buffer 1 (Delta_H_ion,1 = +4.00 kJ/mol) measures Delta_H_obs,1 = -32.0 kJ/mol, while Buffer 2 (Delta_H_ion,2 = +48.0 kJ/mol) measures Delta_H_obs,2 = -10.0 kJ/mol. Using the protonation-linkage relation Delta_H_obs = Delta_H_bind + n_H+ * Delta_H_ion, calculate the intrinsic buffer-independent binding enthalpy Delta_H_bind in kJ/mol. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": -34.0,
+        "unit": "kJ/mol",
+        "tolerance": 0.25,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2,
+          "amount": -1
+        }
+      },
+      "feedback": {
+        "hint": "Find the protonation slope n_H+ = (Delta_H_obs,2 - Delta_H_obs,1) / (Delta_H_ion,2 - Delta_H_ion,1), then solve for the intercept Delta_H_bind.",
+        "solution": "n_H+ = (-10.0 - (-32.0)) / (48.0 - 4.00) = 22.0 / 44.0 = +0.500; Delta_H_bind = -32.0 - 0.500*(4.00) = -34.0 kJ/mol.",
+        "lesson_ids": [
+          "drug-discovery-translation-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "drug-discovery-translation-6:cheng-prusoff-ki",
       "type": "numeric",
       "prompt": "In an enzyme assay with [E]_T << K_i_app, substrate [S] = 150 uM, and K_m = 30.0 uM, a pure competitive inhibitor exhibits IC50 = 250 nM. Calculate its intrinsic inhibition constant K_i in nM. Enter the value and unit.",
@@ -1760,6 +1927,41 @@
       }
     },
     {
+      "id": "drug-discovery-translation-6:mixed-inhibition-ic50",
+      "type": "numeric",
+      "prompt": "In a synthetic rapid-equilibrium enzyme assay ([E]_T << K_i, K_i') operated at substrate concentration [S] = 100 uM and K_m = 50.0 uM, a reversible mixed inhibitor binds free enzyme E with K_i = 25.0 nM and enzyme-substrate complex ES with K_i' = 75.0 nM. Using the generalized Cheng-Prusoff equation IC50 = (K_m + [S]) / (K_m/K_i + [S]/K_i'), calculate the expected IC50 in nM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 45.00000000000001,
+        "unit": "nM",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Use [S]/K_m = 2.00 in IC50 = (1 + [S]/K_m) / (1/K_i + ([S]/K_m)/K_i').",
+        "solution": "IC50 = (50.0 + 100.0) / (50.0/25.0 + 100.0/75.0) = 150.0 / (2.00 + 1.3333) = 150.0 / 3.3333 = 45.0 nM.",
+        "lesson_ids": [
+          "drug-discovery-translation-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "drug-discovery-translation-7:ligand-efficiency-le",
       "type": "numeric",
       "prompt": "At 298.15 K (RT*ln(10) = 1.364 kcal/mol), a lead molecule has pIC50 = 7.50 and N_heavy = 30 non-hydrogen heavy atoms. Calculate its Ligand Efficiency LE in kcal/(mol*heavy atom). Enter the numerical value only.",
@@ -2052,6 +2254,38 @@
       }
     },
     {
+      "id": "drug-discovery-translation-7:henderson-hasselbalch-lle",
+      "type": "numeric",
+      "prompt": "A synthetic monoprotic basic lead has neutral partition coefficient logP = 4.20, basic pK_a = 8.40, and competitive affinity K_i = 50.0 nM. Using the Henderson-Hasselbalch distribution relation logD_74 = logP - log10(1 + 10^(pK_a - 7.40)) (neglecting ion-pair partitioning), calculate its Lipophilic Ligand Efficiency LLE = pK_i - logD_74 at pH 7.40. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 4.1424226808222055,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute pK_i = 9 - log10(50.0) and logD_74 = 4.20 - log10(1 + 10^1), then subtract.",
+        "solution": "pK_i = 9 - 1.6990 = 7.3010; logD_74 = 4.20 - log10(11) = 4.20 - 1.0414 = 3.1586; LLE = 7.3010 - 3.1586 = 4.1424.",
+        "lesson_ids": [
+          "drug-discovery-translation-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "drug-discovery-translation-8:caco2-papp-cms",
       "type": "numeric",
       "prompt": "In a Transwell Caco-2 monolayer (area A = 1.20 cm^2, initial donor C_0 = 10.0 uM = 1.00×10⁻⁸ mol/cm^3), steady-state apical-to-basolateral flux is dQ/dt = 0.0960 pmol/s (9.60×10⁻¹⁴ mol/s). Calculate P_app in cm/s. Enter the value and unit.",
@@ -2328,6 +2562,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic drug discovery and translational science practice item developed with AI assistance on 2026-12-15; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-8:nonsink-papp-inversion",
+      "type": "numeric",
+      "prompt": "In a synthetic passive PAMPA permeation experiment (membrane area A = 0.500 cm^2, donor volume V_D = 0.300 cm^3, receiver volume V_R = 0.300 cm^3, initial donor C_0 = 20.0 uM, equilibrium C_eq = V_D*C_0/(V_D + V_R) = 10.0 uM) with 100% mass-balance recovery, donor depletion invalidates linear sink assumptions: at t = 3,600 s, receiver concentration reaches C_R = 5.00 uM. Using the exact non-sink relation P_app = -(V_D*V_R / ((V_D + V_R)*A*t)) * ln(1 - C_R / C_eq), calculate P_app in cm/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 5.776226504666211e-05,
+        "unit": "cm/s",
+        "tolerance": 1.5e-06,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Compute V_D*V_R/(V_D + V_R) = 0.150 cm^3, divide by A*t = 1,800 cm^2*s, and multiply by -ln(1 - 0.500) = ln(2).",
+        "solution": "P_app = (0.150 / (0.500 * 3600)) * ln(2) = (8.333×10⁻⁵) * 0.69315 = 5.776×10⁻⁵ cm/s.",
+        "lesson_ids": [
+          "drug-discovery-translation-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2621,6 +2890,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic drug discovery and translational science practice item developed with AI assistance on 2026-12-15; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-9:km-saturation-apparent-kdep",
+      "type": "numeric",
+      "prompt": "In a synthetic suspended hepatocyte substrate-depletion assay, a CYP substrate has Michaelis constant K_m = 2.00 uM and true linear-regime depletion rate constant k_true = V_max / K_m = 0.0400 min^-1 (measured at [S]_0 << K_m). If the incubation is instead initiated at [S]_0 = 6.00 uM, use the instantaneous Michaelis-Menten depletion relation k_app = k_true / (1 + [S]_0 / K_m) to calculate the initial apparent depletion rate constant k_app in 1/min. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.01,
+        "unit": "1/min",
+        "tolerance": 0.0004,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Divide k_true by (1 + [S]_0 / K_m).",
+        "solution": "[S]_0 / K_m = 6.00 / 2.00 = 3.00, so k_app = 0.0400 / (1 + 3.00) = 0.0100 1/min.",
+        "lesson_ids": [
+          "drug-discovery-translation-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2919,6 +3222,41 @@
       }
     },
     {
+      "id": "drug-discovery-translation-10:turnover-shifted-kd-eff",
+      "type": "numeric",
+      "prompt": "In a synthetic continuous-perfusion cellular model, a slow-off inhibitor with k_on = 2.00×10⁵ M^-1 s^-1 and k_off = 4.00×10⁻⁴ s^-1 (intrinsic K_D = 2.00 nM) engages an intracellular target turning over at first-order rate k_deg = 1.60×10⁻³ s^-1. Using the coupled steady-state turnover relation K_D,eff = (k_off + k_deg) / k_on, calculate the steady-state unbound concentration C_u (in nM) required to maintain fractional occupancy theta_ss = 0.750. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "nM",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -3,
+          "amount": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute K_D,eff = (k_off + k_deg)/k_on in nM, then solve C_u = K_D,eff * theta_ss / (1 - theta_ss).",
+        "solution": "K_D,eff = (2.00×10⁻³ / 2.00×10⁵) * 10⁹ = 10.0 nM; for theta_ss = 0.750, C_u = 10.0 * (0.750 / 0.250) = 30.0 nM.",
+        "lesson_ids": [
+          "drug-discovery-translation-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "drug-discovery-translation-11:biomarker-total-cv",
       "type": "numeric",
       "prompt": "An ELISA quality-control lysate (mean = 50.0 ng/mL) exhibits intra-run SD sigma_w = 3.00 ng/mL and inter-run SD sigma_b = 4.00 ng/mL. Calculate total intermediate precision CV_tot (%). Enter the value and unit.",
@@ -3210,6 +3548,38 @@
       }
     },
     {
+      "id": "drug-discovery-translation-11:biomarker-attenuation-slope",
+      "type": "numeric",
+      "prompt": "In a synthetic preclinical translational study, true pathway biomarker B_true has biological standard deviation sigma_B = 12.0 ng/mL and drives a cellular functional endpoint with true causal slope b = 2.50 units/(ng/mL). If the immunoassay adds independent analytical error with standard deviation sigma_eta = 9.00 ng/mL (B_obs = B_true + eta), use the errors-in-variables attenuation law b_att = b * sigma_B^2 / (sigma_B^2 + sigma_eta^2) to calculate the expected attenuated OLS regression slope b_att in units/(ng/mL). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.6,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the analytical reliability ratio sigma_B^2 / (sigma_B^2 + sigma_eta^2) and multiply by b.",
+        "solution": "Reliability ratio = 144 / (144 + 81) = 144 / 225 = 0.640; b_att = 2.50 * 0.640 = 1.60.",
+        "lesson_ids": [
+          "drug-discovery-translation-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "drug-discovery-translation-12:cluster-icc",
       "type": "numeric",
       "prompt": "A nested preclinical assay measures N = 5 independent cell-passage batches per arm with m = 6 technical wells per batch, yielding batch variance sigma_b^2 = 36.0 and within-batch well variance sigma_w^2 = 64.0. Calculate the intraclass correlation coefficient (ICC). Enter the numerical value only.",
@@ -3497,6 +3867,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic drug discovery and translational science practice item developed with AI assistance on 2026-12-15; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "drug-discovery-translation-12:optimal-cluster-allocation",
+      "type": "numeric",
+      "prompt": "A preclinical discovery group allocates a fixed budget B = N*(c_b + m*c_w) across N independent biological batches and m technical wells per batch. Each biological batch costs c_b = 90.0 resource units, each technical well costs c_w = 10.0 resource units, and pilot variance decomposition measures intraclass correlation rho = ICC = 0.360. Using the optimal cluster allocation formula m* = sqrt((c_b / c_w) * (1 - rho) / rho), calculate the optimal number of technical wells per biological batch m* that minimizes Var(Y_bar). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "drug-discovery-translation-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 4.0,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate sqrt((90.0 / 10.0) * (0.640 / 0.360)).",
+        "solution": "c_b/c_w = 9.00 and (1 - 0.360)/0.360 = 16/9, so m* = sqrt(9.00 * 16/9) = sqrt(16) = 4.00.",
+        "lesson_ids": [
+          "drug-discovery-translation-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic drug discovery and translational science derivation-level practice item developed with AI assistance on 2026-12-21 for version 0.2.0; no external problem, prose, code, or dataset imported."
         ]
       }
     },

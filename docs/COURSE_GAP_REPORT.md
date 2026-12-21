@@ -11,7 +11,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | analytical-chemistry | partial | 16 | 48 | 108 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | autonomous-labs-automation | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biochemistry | partial | 48 | 106 | 317 | 182 | 0 | 0 | 0 | 6 | 0 | 0 |
-| bioethics | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| bioethics | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biomaterials | partial | 26 | 69 | 162 | 101 | 0 | 0 | 0 | 4 | 0 | 0 |
 | biomedical-engineering-design | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | biophysics | partial | 16 | 48 | 108 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -22,7 +22,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | calculus-3 | partial | 25 | 67 | 161 | 86 | 0 | 0 | 0 | 5 | 0 | 0 |
 | cell-biology | partial | 45 | 69 | 183 | 96 | 0 | 0 | 0 | 4 | 0 | 0 |
 | cell-culture-practice | partial | 8 | 40 | 96 | 32 | 0 | 0 | 0 | 10 | 0 | 0 |
-| cell-culture-stem-cell-lab | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| cell-culture-stem-cell-lab | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | cellular-biomechanics | partial | 24 | 64 | 131 | 79 | 0 | 0 | 0 | 7 | 0 | 0 |
 | chemical-engineering-foundations | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
 | chemical-process-design-scale-up | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
@@ -34,10 +34,10 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | developmental-biology | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | differential-equations | partial | 25 | 68 | 152 | 86 | 0 | 0 | 0 | 4 | 0 | 0 |
 | digital-electronics | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| drug-discovery-translation | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| drug-discovery-translation | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | dynamics | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | embedded-systems | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| engineering-design-experimental-methods | partial | 17 | 51 | 102 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
+| engineering-design-experimental-methods | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | feedback-control | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | fluid-mechanics | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | gene-therapy | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -48,8 +48,8 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | heat-mass-transfer | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | immunology | partial | 16 | 48 | 108 | 76 | 0 | 0 | 0 | 6 | 0 | 0 |
 | instrumentation-and-sensors | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
-| lab-biosafety | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
-| lab-measurement | partial | 7 | 24 | 64 | 26 | 0 | 0 | 0 | 4 | 0 | 0 |
+| lab-biosafety | partial | 7 | 24 | 70 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
+| lab-measurement | partial | 7 | 24 | 70 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
 | linear-algebra | partial | 22 | 62 | 133 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
 | materials-engineering-fabrication | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
 | materials-science | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
@@ -87,7 +87,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 80 packages, 1576 lessons, 4532 objectives, 9968 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 80 packages, 1576 lessons, 4532 objectives, 10028 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

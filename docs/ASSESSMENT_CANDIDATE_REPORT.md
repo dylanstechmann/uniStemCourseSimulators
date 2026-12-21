@@ -13,7 +13,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | analytical-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | autonomous-labs-automation | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | biochemistry | 0.8.0 | partial | unreviewed | formative-only | 11 |
-| bioethics | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| bioethics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | biomaterials | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | biomedical-engineering-design | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | biophysics | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -24,7 +24,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | calculus-3 | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | cell-biology | 0.62.1 | partial | unreviewed | formative-only | 15 |
 | cell-culture-practice | 0.5.0 | partial | unreviewed | formative-only | 0 |
-| cell-culture-stem-cell-lab | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| cell-culture-stem-cell-lab | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | cellular-biomechanics | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | chemical-engineering-foundations | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | chemical-process-design-scale-up | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -36,10 +36,10 @@ No course or candidate is activated by this command. `--check` detects report dr
 | developmental-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | differential-equations | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | digital-electronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| drug-discovery-translation | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| drug-discovery-translation | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | dynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| engineering-design-experimental-methods | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| engineering-design-experimental-methods | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | feedback-control | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | fluid-mechanics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | gene-therapy | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -50,8 +50,8 @@ No course or candidate is activated by this command. `--check` detects report dr
 | heat-mass-transfer | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | immunology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | instrumentation-and-sensors | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| lab-biosafety | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| lab-measurement | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| lab-biosafety | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| lab-measurement | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | linear-algebra | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | materials-engineering-fabrication | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | materials-science | 0.2.0 | partial | unreviewed | formative-only | 0 |

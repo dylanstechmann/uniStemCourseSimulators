@@ -59,6 +59,70 @@ What is left after the controls is the **residual risk**, which must be brought 
 
 Throughout, BMBL emphasizes **risk communication**: the people doing the work should help make the assessment and understand its conclusions, which is part of a positive culture of safety.
 
+## First-principles derivation
+
+Although BMBL biological risk assessment is qualitative in practice, its core concepts—multiplicative risk prioritization, layered independent controls, and concentration-volume aerosol scaling—rest on three straightforward quantitative models (used here with purely synthetic parameters for teaching, never as operational exposure predictions).
+
+### 1. Multiplicative likelihood–consequence scoring versus expected loss
+
+In quantitative risk analysis, the expected loss $E[\mathcal{L}]$ from an adverse event is the product of event probability $P$ and conditional severity $S$:
+
+$$
+E[\mathcal{L}] = P \cdot S
+$$
+
+When $P$ and $S$ span orders of magnitude, a qualitative risk matrix maps probability onto an ordinal likelihood tier $L \in \{1,\dots,5\}$ and consequence onto a severity tier $C \in \{1,\dots,5\}$, combining them multiplicatively as $R = L \times C$. Taking logarithms shows why a product preserves priority ranking across orders of magnitude whereas an additive sum $L + C$ fails:
+
+$$
+\log E[\mathcal{L}] = \log P + \log S \quad \text{versus} \quad R = L \times C
+$$
+
+Under an additive rule ($L + C$), a frequent trivial nuisance ($L = 5, C = 1 \implies 6$) ties with a moderately likely severe exposure ($L = 3, C = 3 \implies 6$); under $R = L \times C$, the severe task scores $9$ while the nuisance scores $5$, directing engineering controls to the higher-consequence failure first. Even so, ordinal $1\text{--}5$ products remain *rankings*, not cardinal probabilities.
+
+### 2. Swiss-Cheese fault-tree barriers and the common-cause failure floor
+
+Layering $k$ containment safeguards (for example, sealed centrifuge cups, a certified biosafety cabinet, and PPE) behaves like an AND-gate in a fault tree: an exposure occurs only if *every* barrier fails simultaneously. When barrier failure events are statistically independent with per-task failure probabilities $p_1, p_2, \dots, p_k$, the combined system failure probability multiplies:
+
+$$
+P_{\text{sys,indep}} = \prod_{i=1}^{k} p_i
+$$
+
+Three independent barriers each failing $5\%$ of the time ($p_i = 0.05$) would drop independent system failure to $0.05^3 = 1.25 \times 10^{-4}$ ($0.0125\%$). Real laboratories rarely achieve pure independence because barriers share **common-cause failure (CCF)** modes—such as bypassing an SOP under time pressure, building-wide power loss, or uncalibrated equipment. Adding a shared common-cause failure probability $P_{\text{CCF}}$ yields a floor that additional weak layers cannot break:
+
+$$
+P_{\text{sys}} = P_{\text{CCF}} + \left(1 - P_{\text{CCF}}\right)\prod_{i=1}^{k} p_i
+$$
+
+When $P_{\text{CCF}} = 0.00125$ ($0.125\%$) and $\prod p_i = 0.00060$ ($0.060\%$), $P_{\text{sys}} = 0.00185$ ($0.185\%$)—over three times higher than the naive independent product. Eliminating or substituting the hazard at the top of the hierarchy of controls reduces both terms at once, whereas adding redundant administrative reminders leaves $P_{\text{CCF}}$ untouched.
+
+### 3. Aerosol release source-term mass balance
+
+For an energetic manipulation (centrifugation, sonication, or vigorous vortexing) applied to suspension volume $V$ at agent concentration $C$ with synthetic respirable aerosolization fraction $f_{\text{aero}}$, the expected number of aerosolized organisms released at the source is
+
+$$
+N_{\text{aero}} = C \cdot V \cdot f_{\text{aero}}
+$$
+
+Placing the operation inside a primary containment barrier with capture efficiency $\eta_{\text{bar}}$ leaves an escaped source term $N_{\text{esc}} = (1 - \eta_{\text{bar}})\,C\,V\,f_{\text{aero}}$. Because $C$ routinely spans $10^3$ to $10^{10}\text{ organisms/mL}$ across laboratory workflows, reducing culture volume $V$ and working at the lowest feasible titer lowers $N_{\text{aero}}$ proportionally before any cabinet or PPE is even invoked.
+
+## Quantitative scaling and regime comparison
+
+The table below illustrates how layered-control failure and synthetic aerosol source terms scale across control regimes (synthetic teaching values only, not field measurements):
+
+| Control regime (synthetic model) | Independent product $\prod p_i$ | Common-cause floor $P_{\text{CCF}}$ | Combined failure $P_{\text{sys}}$ | Relative source escape $N_{\text{esc}} / N_{\text{aero}}$ | Dominant risk driver |
+| --- | --- | --- | --- | --- | --- |
+| Open bench, PPE only ($p_1 = 0.10$) | $10.0\%$ | $1.0\%$ | $10.9\%$ | $1.00$ | No engineering barrier against aerosols |
+| Uncertified BSC + PPE ($p_1 = 0.15, p_2 = 0.10$) | $1.50\%$ | $0.50\%$ | $1.99\%$ | $0.15$ | Compromised airflow and shared procedural bypass |
+| Sealed cups + certified BSC + PPE ($0.05, 0.02, 0.10$) | $0.010\%$ | $0.15\%$ | $0.16\%$ | $10^{-4}$ | Common-cause human or facility failure floor |
+| Hazard reduction ($100\times$ lower $C \cdot V$) + certified BSC | $0.010\%$ | $0.15\%$ | $0.16\%$ | $10^{-6}$ | Lowest residual risk; hierarchy top applied first |
+
+## Model breakdown and operational confounders
+
+- **Ordinal matrix compression and tie distortion.** Two tasks with identical $L \times C = 6$ ($2 \times 3$ versus $3 \times 2$) can carry vastly different societal or clinical consequences; high-consequence, low-probability hazards cannot be traded linearly against minor frequent incidents and require explicit institutional escalation thresholds.
+- **Hidden dependency between barriers.** A fatigued worker who skips checking centrifuge O-rings is also more likely to work too fast at the cabinet sash or omit surface disinfection; correlated human errors inflate $P_{\text{CCF}}$ far above the independent $\prod p_i$ estimate.
+- **Threshold infectious-dose nonlinearity.** Source-term mass balance $N_{\text{aero}} = C V f_{\text{aero}}$ counts released particles, not infection probability; real host infection follows nonlinear dose–response behavior modulated by particle size distribution, mucosal deposition, strain virulence, and host immunity.
+- **Educational scope boundary.** These synthetic equations clarify *why* BMBL prioritizes hazard reduction, layered independent barriers, and regular review; they do not compute real clinical infection risk, replace institutional biosafety training, or authorize work with any biological agent.
+
 ## Common mistakes
 
 - Equating an agent's Risk Group with the required Biosafety Level, without assessing the procedure.

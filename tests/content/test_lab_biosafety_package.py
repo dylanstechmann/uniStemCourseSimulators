@@ -1,7 +1,9 @@
-"""Laboratory Safety and Biosafety 0.1.0: recomputed keys, stated source facts, schedule, project route and grading.
+"""Laboratory Safety and Biosafety 0.2.0: recomputed keys, stated source facts, schedule, project route and grading.
 
-Numeric keys are recomputed here (probability × consequence, Q = v × A, C₁V₁ = C₂V₂, N = N₀ × 10^(−t/D) with heating
-lag) or checked against the paragraph of the federal text the item cites. Same-AI checks, not human review.
+Numeric keys are recomputed here (probability × consequence, fault-tree common-cause floor, well-mixed ACH room
+clearance, Q = v × A, two-stage HEPA LRV, C₁V₁ = C₂V₂, N = N₀ × 10^(−t/D) with heating lag and Bigelow z-scaling,
+repeated-exposure cumulative risk, steady-state vapor box model) or checked against the paragraph of the federal text
+the item cites. Same-AI checks, not human review.
 """
 
 from __future__ import annotations
@@ -19,9 +21,11 @@ ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/lab-biosafety"
 MANIFEST = json.loads((COURSE / "course.json").read_text(encoding="utf-8"))
 BANK = {q["id"]: q for q in json.loads((COURSE / "question-banks/practice.json").read_text(encoding="utf-8"))["questions"]}
+CARDS = json.loads((COURSE / "question-banks/retrieval-cards.json").read_text(encoding="utf-8"))["cards"]
 CASES = json.loads((COURSE / "rubrics/case-studio.json").read_text(encoding="utf-8"))["cases"]
 READINGS = {lesson["id"]: (COURSE / lesson["reading"]).read_text(encoding="utf-8")
             for module in MANIFEST["modules"] for lesson in module["lessons"]}
+SYLLABUS = (COURSE / "syllabus.md").read_text(encoding="utf-8")
 CROSSWALK = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
 REGISTRY = {s["id"]: s for s in json.loads((ROOT / "content/sources/registry.json").read_text(encoding="utf-8"))["sources"]}
 
@@ -56,6 +60,22 @@ KEYS = {
     "project:rehearsal-inflow": (100 * 5.0 * 10.0 / 12, 100 * 5.0 * 10.0),
     "project:rehearsal-bleach": (500 * 5000 / 75000, 500 * 5000 / 7500),
     "project:rehearsal-autoclave": (20 + 12 * 1.5, 12 * 1.5),
+    # Wave 6M synthetic derivation-level additions (one per core module).
+    "1:layered-barrier-ccf": (
+        (0.00125 + (1 - 0.00125) * 0.12 * 0.050 * 0.10) * 100,
+        0.12 * 0.050 * 0.10 * 100,  # ignoring common-cause failure floor
+    ),
+    "2:room-ach-clearance": (math.log(1000) / 12.0 * 60.0, math.log10(1000) / 12.0 * 60.0),  # log10 instead of ln
+    "3:hepa-two-stage-lrv": (
+        -math.log10((1 - 0.9997) * (1 - 0.9999)),
+        -math.log10(1 - 0.9997),  # single stage only
+    ),
+    "4:bigelow-z-cold-spot": (
+        12 * 1.80 * 10 ** ((121.0 - 117.0) / 10.0),
+        12 * 1.80 * 10 ** ((117.0 - 121.0) / 10.0),  # reversed temperature sign
+    ),
+    "5:cumulative-exposure-prob": ((1 - (1 - 0.00250) ** 120) * 100, 120 * 0.00250 * 100),  # linear sum n*p
+    "6:vapor-box-steady-state": ((180.0 / (12.0 * 0.500)) * 24.45 / 80.0, (180.0 / 12.0) * 24.45 / 80.0),  # no K_mix
 }
 
 
@@ -141,3 +161,28 @@ def test_sources_and_comparator():
     comparator = REGISTRY["absa-cbsp-examination-content"]
     assert comparator["reuse_mode"] == "link-only-comparator" and not comparator["permissions"]["quotation"]
     stated(CROSSWALK, "agent-run comparison", "Absent by design", "establishes no equivalence, eligibility, credit or endorsement")
+
+
+def test_wave_6m_deepening_inventory_and_derivations():
+    assert MANIFEST["version"] == "0.2.0"
+    assert f"Version: {MANIFEST['version']}." in SYLLABUS
+    assert len(BANK) == 70
+    numeric = [q for q in BANK.values() if q["type"] == "numeric"]
+    sig = sum(1 for q in numeric if q["solution_spec"]["significant_figures"])
+    assert len(numeric) == 29 and sig == 11
+    assert f"Of the {len(numeric)} numerical answers, 0 require units, {sig} check significant figures" in " ".join(
+        MANIFEST["limitations"]
+    )
+    assert len(CARDS) == 32
+    assert len(CASES) == 6
+    for i in range(1, 7):
+        text = READINGS[f"lab-biosafety-{i}"]
+        dd = text.count("$$")
+        assert dd >= 6 and dd % 2 == 0
+        assert r"\right](" not in text
+        stated(text, "## First-principles derivation", "## Quantitative scaling and regime comparison",
+               "## Model breakdown and operational confounders")
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(BANK[qid]["points"] for qid in assessment["question_ids"])
+

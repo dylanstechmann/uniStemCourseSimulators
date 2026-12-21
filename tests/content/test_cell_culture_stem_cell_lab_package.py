@@ -1,4 +1,4 @@
-"""Cell-Culture and Stem-Cell Laboratory Concepts 0.1.0 validation, provenance & independent recalculations."""
+"""Cell-Culture and Stem-Cell Laboratory Concepts 0.2.0 validation, provenance & independent recalculations."""
 
 from __future__ import annotations
 
@@ -89,50 +89,68 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     re1 = (AIR_RHO * 0.35 * 0.080) / AIR_MU
     t99_1 = (0.45 / 0.090) * math.log(100.0)
+    lrv1 = -math.log10(2.0e-4 + (1.0 - 2.0e-4) * ((1.0 - 0.9997) ** 2))
 
     # L2
     cv2 = (216.0 / 4.0) * 2.0 * 1.0e4 / 1.0e6
     nreq2 = 1.0 / (0.050 ** 2)
+    quad_cv2 = math.sqrt(1.0 / 250.0 + 0.025 ** 2 + 0.020 ** 2) * 100.0
 
     # L3
     td3 = (78.0 - 12.0) / math.log2(1.6e6 / 2.0e5)
     vseed3 = (2.50e4 * 9.60 * 6.0) / 1.20e6
+    td_plate3 = (80.0 - 8.0) / math.log2(2.40e6 / (0.75 * 2.00e5))
 
     # L4
     ph4 = PKA_PRIME + math.log10(26.0 / (KH_CO2 * 0.0469))
     bic4 = KH_CO2 * 0.0500 * (10.0 ** (7.40 - PKA_PRIME))
+    ph_alt_lac4 = PKA_PRIME + math.log10((26.0 - 8.0) / (KH_CO2 * 0.050 * (0.850 - 0.0620)))
 
     # L5
     rmax5 = 1.0e4 * math.sqrt(6.0 * DO2_CM2_S * (0.200 - 0.020) / 6.00e-2)
     tau5 = (6.0 * 8.0e-4 * 2.50e-7) / (0.010 * (4.00e-4) ** 2)
+    rcrit5 = math.sqrt(195.0 ** 2 - rmax5 ** 2)
 
     # L6
     fc6 = 2.0 ** (-((21.4 - 18.2) - (26.4 - 18.2)))
     eff6 = (10.0 ** (-1.0 / (-3.45)) - 1.0) * 100.0
+    pfaffl6 = ((10.0 ** (-1.0 / (-3.65))) ** 6.0) / ((10.0 ** (-1.0 / (-3.40))) ** 1.0)
 
     # L7
     ppv7 = (MYCO_SE * 0.020) / (MYCO_SE * 0.020 + (1.0 - MYCO_SP) * (1.0 - 0.020))
     tanabe7 = (2.0 * 22.0) / (25.0 + 27.0)
+    lr_pos7 = MYCO_SE / (1.0 - MYCO_SP)
+    odds2_7 = (lr_pos7 ** 2) * (0.010 / (1.0 - 0.010))
+    ppv2_7 = odds2_7 / (1.0 + odds2_7)
 
     # L8
     bvh8 = 0.25 + (1.0 - 0.25) * (300.0 / 1200.0)
     bopt8 = math.sqrt(0.18 / 0.080)
+    beta8 = 0.15 / (1.50 ** 2)
+    cryo_off8 = math.exp(-0.15 / 4.50 - beta8 * 4.50) * 100.0
 
     # L9
     pdl9 = 14.5 + math.log2(4.0) + math.log2(8.0)
     rr9 = (9.0 / 10.0) / (1.0 / 10.0)
+    or9_w = (12.0 * 14.0) / (4.0 * 2.0)
+    se_ln_or9 = math.sqrt(1.0 / 12.0 + 1.0 / 4.0 + 1.0 / 2.0 + 1.0 / 14.0)
+    or_lcl9 = math.exp(math.log(or9_w) - 1.96 * se_ln_or9)
 
     # L10
     circ10 = (4.0 * math.pi * 1.25) / (4.50 ** 2)
     fres10 = ((28.0 - 22.0) / 320.0) * 100.0
+    mreq10 = float(math.ceil(math.log(0.05) / math.log(1.0 - 0.15)))
 
     # L11
     tautip11 = (4.0 * 8.00e-4 * 1.50e-6) / (math.pi * (4.00e-4) ** 3)
     ncells11 = 0.64 * ((120.0 / 15.0) ** 3)
+    katt11 = -math.log(1.0 - 0.45 / 0.90) / 2.0
+    t90_11 = math.log(10.0) / katt11
 
     # L12
     zp12 = 1.0 - (3.0 * (3.0 + 2.0)) / abs(85.0 - 15.0)
     ucl12 = 22.0 + 3.0 * (1.60 / math.sqrt(4.0))
+    cv_rep12 = math.sqrt(6.0 ** 2 + (12.0 ** 2) / 4.0)
 
     # L13 (Lab)
     cc02 = traces["CC02"]
@@ -158,28 +176,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:reynolds-downflow": (re1, ""),
         f"{CID}-1:aerosol-purge-t99": (t99_1, "s"),
+        f"{CID}-1:bypass-leak-log-reduction": (lrv1, ""),
         f"{CID}-2:viable-conc-millions": (cv2, ""),
         f"{CID}-2:poisson-required-counts": (nreq2, ""),
+        f"{CID}-2:quadrature-total-cv-pct": (quad_cv2, "%"),
         f"{CID}-3:lag-doubling-time": (td3, "h"),
         f"{CID}-3:seeding-volume-ml": (vseed3, "mL"),
+        f"{CID}-3:plating-corrected-doubling-time": (td_plate3, "h"),
         f"{CID}-4:bicarbonate-ph": (ph4, "pH"),
         f"{CID}-4:required-bicarbonate-mm": (bic4, "mM"),
+        f"{CID}-4:altitude-lactate-ph": (ph_alt_lac4, "pH"),
         f"{CID}-5:normoxic-radius-um": (rmax5, "μm"),
         f"{CID}-5:parallel-plate-shear": (tau5, "Pa"),
+        f"{CID}-5:hypoxic-core-radius-um": (rcrit5, "μm"),
         f"{CID}-6:qpcr-fold-change": (fc6, ""),
         f"{CID}-6:qpcr-efficiency-pct": (eff6, "%"),
+        f"{CID}-6:pfaffl-from-slopes": (pfaffl6, ""),
         f"{CID}-7:mycoplasma-bayes-ppv": (ppv7, ""),
         f"{CID}-7:str-tanabe-score": (tanabe7, ""),
+        f"{CID}-7:serial-mycoplasma-ppv": (ppv2_7, ""),
         f"{CID}-8:boyle-vant-hoff-ratio": (bvh8, ""),
         f"{CID}-8:optimal-cooling-rate": (bopt8, ""),
+        f"{CID}-8:off-optimum-cryo-survival-pct": (cryo_off8, "%"),
         f"{CID}-9:cumulative-pdl-ledger": (pdl9, ""),
         f"{CID}-9:lot-relative-risk": (rr9, ""),
+        f"{CID}-9:woolf-or-lower-ci": (or_lcl9, ""),
         f"{CID}-10:colony-circularity": (circ10, ""),
         f"{CID}-10:residual-diff-pct": (fres10, "%"),
+        f"{CID}-10:required-fov-count": (mreq10, ""),
         f"{CID}-11:pipette-tip-shear": (tautip11, "Pa"),
         f"{CID}-11:cells-per-clump": (ncells11, ""),
+        f"{CID}-11:attachment-t90-hours": (t90_11, "h"),
         f"{CID}-12:z-prime-factor": (zp12, ""),
         f"{CID}-12:shewhart-ucl": (ucl12, "h"),
+        f"{CID}-12:replicated-total-cv-pct": (cv_rep12, "%"),
         f"{CID}-13:cc02-td": (cc02_td, "h"),
         f"{CID}-13:cc03-rmax-um": (cc03_rmax, "μm"),
         f"{CID}-14:coupled-rho-o2": (rho14, ""),
@@ -356,7 +386,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_cell_culture_stem_cell_lab_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -369,8 +399,10 @@ def test_cell_culture_stem_cell_lab_package_structure_provenance_and_exclusions(
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    main_case = next(c for c in CASES if c["id"] == f"{CID}:case")
+    assert len(main_case["rubric"]) == 7 and all(r["points"] == 0 for r in main_case["rubric"])
 
     # Completeness of numeric, variant, and DI maps
     actual_numeric = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

@@ -1,7 +1,7 @@
 # Virtual Lab: Synthetic Culture-QC Trace Reconciliation (Growth, Buffering, Oxygen Diffusion, and Bayesian Mycoplasma)
 
 **Activity type:** synthetic-data quantitative reconciliation with public, ungraded formative checks.
-**Course package:** Cell-Culture and Stem-Cell Laboratory Concepts (partial version 0.1.0; unreviewed and formative-only).
+**Course package:** Cell-Culture and Stem-Cell Laboratory Concepts (partial version 0.2.0; unreviewed and formative-only).
 **Data status:** every passage density, bicarbonate setpoint, oxygen consumption rate, aggregate radius, and mycoplasma posterior in [culture-qc-traces.csv](/api/v1/courses/cell-culture-stem-cell-lab/resources/labs/culture-qc-traces.csv) is original synthetic teaching data (`data_status = synthetic-original`). Nothing here represents real stem-cell lines, diagnostic reports, or clinical lot release.
 
 ## 1. Investigation Question and Learning Objectives

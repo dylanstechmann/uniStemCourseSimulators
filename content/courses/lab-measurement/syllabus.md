@@ -1,6 +1,6 @@
 # Laboratory Measurement and Solution Preparation
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Prepare solutions and dilution series, measure volume and mass with checked instruments, calibrate and use pH meters and spectrophotometers, and rehearse real bench procedures before doing them in a laboratory. This is layer 0 of the wet-lab practice track described in the repository's wet-lab practice plan: the measurement skills every later laboratory package assumes.
 
@@ -19,7 +19,7 @@ General Chemistry I recommended; algebra and the mole concept are assumed. This 
 
 ## Proposed six-week schedule
 
-This is a proposed scope, not a measured or reviewed schedule. Each week has one reading with a worked example, a formative practice set and retrieval cards. Weeks 2 and 3 add a bench-practice simulation.
+This is a proposed scope, not a measured or reviewed schedule. Each week has one reading with first-principles derivations, quantitative regime-scaling tables, bench confounders, and a worked example, paired with a formative practice set and retrieval cards. Weeks 2 and 3 add a bench-practice simulation.
 
 | Week | Readings and activities |
 | --- | --- |

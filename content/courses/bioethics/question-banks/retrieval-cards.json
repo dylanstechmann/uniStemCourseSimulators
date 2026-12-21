@@ -43,6 +43,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "bioethics-1-card-5",
+      "lesson_id": "bioethics-1",
+      "front": "EVPI, expected regret & harm-aversion switching",
+      "back": "EVPI = sum_s p(s)*max_a U(a,s) - max_a E[U(a)] equals minimum expected regret E[R(a*,s)]; policy preference flips at harm weight lambda* = (E[B(a_2)] - E[B(a_1)]) / (E[H(a_2)] - E[H(a_1)]).",
+      "objective_ids": [
+        "bioethics-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "bioethics-2-card-1",
       "lesson_id": "bioethics-2",
       "front": "Joint effective consent comprehension",
@@ -77,6 +87,16 @@
       "lesson_id": "bioethics-2",
       "front": "Autonomous vs. nominal enrollment",
       "back": "E_auto = E_nom * (1 - u_inert) discounts passive opt-out sign-ups driven by default inertia without comprehension.",
+      "objective_ids": [
+        "bioethics-2-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "bioethics-2-card-5",
+      "lesson_id": "bioethics-2",
+      "front": "Multi-round teach-back & Fréchet-Hoeffding bounds",
+      "back": "After k teach-back rounds at recovery r, residual failure decays as f_{j,k} = f_{j,0}*(1 - r)^k; under arbitrary domain correlation, joint comprehension satisfies max(0, 1 - sum f_j) <= C_eff <= min_j c_j.",
       "objective_ids": [
         "bioethics-2-objective-2"
       ],
@@ -123,6 +143,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "bioethics-3-card-5",
+      "lesson_id": "bioethics-3",
+      "front": "Covariance blocking proof & sequential expected N",
+      "back": "Paired variance Var(X_1 - X_2) = 2*sigma^2*(1 - rho) cuts required n by (1 - rho); pre-specified O'Brien-Fleming interim stopping at N_1 gives E[N] = p_stop*N_1 + (1 - p_stop)*N_max while preserving alpha.",
+      "objective_ids": [
+        "bioethics-3-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "bioethics-4-card-1",
       "lesson_id": "bioethics-4",
       "front": "Ioannidis Bayesian PPV with bias u",
@@ -159,6 +189,16 @@
       "back": "Observed positive share f_obs = (q_1*p_sig)/(q_1*p_sig + q_0*(1-p_sig)) inflates when q_1 >> q_0.",
       "objective_ids": [
         "bioethics-4-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "bioethics-4-card-5",
+      "lesson_id": "bioethics-4",
+      "front": "Multi-team winner's curse & zero-alpha bias floor",
+      "back": "With n_teams racing at u = 0, PPV_comp = R*(1 - beta^n) / [R*(1 - beta^n) + 1 - (1 - alpha)^n]; under persistent bias u > 0, even alpha -> 0 leaves PPV capped at [(1-beta)+u*beta]*R / ([(1-beta)+u*beta]*R + u).",
+      "objective_ids": [
+        "bioethics-4-objective-1"
       ],
       "license": "CC-BY-4.0"
     },
@@ -203,6 +243,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "bioethics-5-card-5",
+      "lesson_id": "bioethics-5",
+      "front": "Hardy-Weinberg SNP entropy & skewness attack (t-closeness)",
+      "back": "Single-locus HWE entropy H_SNP(q) = 2*H_2(q) - 2*q*(1 - q) peaks at 1.50 bits when q = 0.50; t-closeness bounds D_TV(P_{S|E}, P_S) <= t to block skewness leaks that pass l-diversity.",
+      "objective_ids": [
+        "bioethics-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "bioethics-6-card-1",
       "lesson_id": "bioethics-6",
       "front": "Epsilon-differential privacy guarantee",
@@ -237,6 +287,16 @@
       "lesson_id": "bioethics-6",
       "front": "Sequential composition",
       "back": "Answering k independent eps_j-DP queries consumes total privacy budget eps_tot = sum eps_j.",
+      "objective_ids": [
+        "bioethics-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "bioethics-6-card-5",
+      "lesson_id": "bioethics-6",
+      "front": "DP posterior odds bound & advanced composition",
+      "back": "An eps-DP output caps adversary posterior membership at e^eps*pi / (e^eps*pi + 1 - pi); over k queries with slack delta', advanced composition scales as sqrt(2*k*ln(1/delta'))*eps_q + k*eps_q*(e^{eps_q} - 1).",
       "objective_ids": [
         "bioethics-6-objective-2"
       ],
@@ -283,6 +343,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "bioethics-7-card-5",
+      "lesson_id": "bioethics-7",
+      "front": "Chouldechova odds-ratio law & Kleinberg score identity",
+      "back": "At equal PPV, (FPR_B/TPR_B)/(FPR_A/TPR_A) = [p_B/(1-p_B)] / [p_A/(1-p_A)]; for calibrated scores, p_g*E[S|Y=1,g] + (1-p_g)*E[S|Y=0,g] = p_g forces class-balance breakdown when p_A != p_B.",
+      "objective_ids": [
+        "bioethics-7-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "bioethics-8-card-1",
       "lesson_id": "bioethics-8",
       "front": "Off-target chimera leakage bound",
@@ -319,6 +389,16 @@
       "back": "Independent progenitor binomial bounds underestimate tissue fraction if early off-target cells proliferate clonally.",
       "objective_ids": [
         "bioethics-8-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "bioethics-8-card-5",
+      "lesson_id": "bioethics-8",
+      "front": "Minimum chimera attenuation & non-compensatory triggers",
+      "back": "Meeting leakage cap alpha_gov across N_seed cells requires kappa_min = p_col / [1 - (1 - alpha_gov)^(1/N_seed)] ~ N_seed*p_col/alpha_gov; max-ratio triggers stop low scores in other domains from diluting a hard breach.",
+      "objective_ids": [
+        "bioethics-8-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -363,6 +443,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "bioethics-9-card-5",
+      "lesson_id": "bioethics-9",
+      "front": "Coupled selection-discounting harm & PGT probability",
+      "back": "With selection s_sel and discount delta, persistence gamma = delta*(1 - s_sel) gives H_cum(inf) = h_0/(1 - gamma); PGT finds an unaffected embryo with probability 1 - (1 - p_unaff)^n_emb without germline editing.",
+      "objective_ids": [
+        "bioethics-9-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "bioethics-10-card-1",
       "lesson_id": "bioethics-10",
       "front": "Common-mode barrier breakdown",
@@ -399,6 +489,16 @@
       "back": "Tiered access and non-actionable surrogates reduce E[L] while preserving beneficial scientific reproducibility.",
       "objective_ids": [
         "bioethics-10-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "bioethics-10-card-5",
+      "lesson_id": "bioethics-10",
+      "front": "Beta-factor redundancy floor & tail-risk scaling",
+      "back": "Under beta-factor coupling, P_sys(m) = beta_cm*p_0 + (1 - beta_cm*p_0)*[(1 - beta_cm)*p_0]^m plateaus at beta_cm*p_0 as m -> inf; rare-event std sqrt(p)*C penalizes catastrophic C far more steeply than linear E[L] = p*C.",
+      "objective_ids": [
+        "bioethics-10-objective-2"
       ],
       "license": "CC-BY-4.0"
     },
@@ -443,6 +543,16 @@
       "license": "CC-BY-4.0"
     },
     {
+      "id": "bioethics-11-card-5",
+      "lesson_id": "bioethics-11",
+      "front": "Prioritarian marginal weight ratio & ICER Pareto frontier",
+      "back": "Under Atkinson welfare, marginal priority for group 2 over group 1 equals (u_1/u_2)^eta; ICER = Delta C / Delta E prunes strictly and extendedly dominated allocations before equity weighting.",
+      "objective_ids": [
+        "bioethics-11-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
       "id": "bioethics-12-card-1",
       "lesson_id": "bioethics-12",
       "front": "ARR vs. RRR distortion",
@@ -479,6 +589,16 @@
       "back": "Preclinical and surrogate improvements do not establish human clinical efficacy without independent functional validation.",
       "objective_ids": [
         "bioethics-12-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "bioethics-12-card-5",
+      "lesson_id": "bioethics-12",
+      "front": "Sequential replication Bayes odds & inverse-ARR uncertainty",
+      "back": "Independent replications update odds by O_post = O_0 * [(1-beta)/alpha]^{k_+} * [beta/(1-alpha)]^{k_-}; inverse-ARR uncertainty scales as sigma_NNT ~ sigma_ARR / ARR^2 and diverges if ARR CI crosses zero.",
+      "objective_ids": [
+        "bioethics-12-objective-2"
       ],
       "license": "CC-BY-4.0"
     },

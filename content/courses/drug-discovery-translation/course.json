@@ -6,7 +6,7 @@
   "domain": "Biomedical science",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-15 (0.1.0): Initial AI-assisted original Drug Discovery and Translational Science course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV HTS/SPR/hepatocyte trace virtual lab, 1 optional coupled preclinical discovery-triage project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-15 (0.1.0): Initial AI-assisted original Drug Discovery and Translational Science course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV HTS/SPR/hepatocyte trace virtual lab, 1 optional coupled preclinical discovery-triage project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-21 (0.2.0): Quantitative deepening across all 12 core reading modules (01-12) with step-by-step first-principles derivations, quantitative scaling and regime comparison tables, model breakdown and experimental confounder subsections, and v0.1.0 arithmetic/notation reconciliations (including Module 03 C_80/C_20 span ratio fix); added 12 derivation-level numeric practice items (102 -> 114, preserving exact 17 authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded quantitative triage identifiability probes in drug-discovery-translation:case (preserving 6 cases, formative-only zero-point rubrics, unreviewed status, partial maturity, null workload, and strict non-clinical/non-dosing exclusions)."
     ]
   },
   "prerequisites": {
@@ -660,13 +661,15 @@
             "drug-discovery-translation-1:screen-fdr-table",
             "drug-discovery-translation-1:target-screen-select",
             "drug-discovery-translation-1:rescue-validation-logic",
-            "drug-discovery-translation-1:paired-vs-unpaired-ssmd"
+            "drug-discovery-translation-1:paired-vs-unpaired-ssmd",
+            "drug-discovery-translation-1:two-stage-rescue-ppv"
           ],
           "card_ids": [
             "drug-discovery-translation-1-card-1",
             "drug-discovery-translation-1-card-2",
             "drug-discovery-translation-1-card-3",
-            "drug-discovery-translation-1-card-4"
+            "drug-discovery-translation-1-card-4",
+            "drug-discovery-translation-1-card-5"
           ]
         }
       ]
@@ -695,13 +698,15 @@
             "drug-discovery-translation-2:hts-metrics-table",
             "drug-discovery-translation-2:hts-qc-select",
             "drug-discovery-translation-2:z-vs-zprime-drop",
-            "drug-discovery-translation-2:bscore-assumption-fail"
+            "drug-discovery-translation-2:bscore-assumption-fail",
+            "drug-discovery-translation-2:zprime-from-sb-cv"
           ],
           "card_ids": [
             "drug-discovery-translation-2-card-1",
             "drug-discovery-translation-2-card-2",
             "drug-discovery-translation-2-card-3",
-            "drug-discovery-translation-2-card-4"
+            "drug-discovery-translation-2-card-4",
+            "drug-discovery-translation-2-card-5"
           ]
         }
       ]
@@ -731,13 +736,15 @@
             "drug-discovery-translation-3:aggregation-counterscreen-table",
             "drug-discovery-translation-3:pains-aggregation-select",
             "drug-discovery-translation-3:hill-1-span",
-            "drug-discovery-translation-3:inner-filter-artifact"
+            "drug-discovery-translation-3:inner-filter-artifact",
+            "drug-discovery-translation-3:inner-filter-transmission"
           ],
           "card_ids": [
             "drug-discovery-translation-3-card-1",
             "drug-discovery-translation-3-card-2",
             "drug-discovery-translation-3-card-3",
-            "drug-discovery-translation-3-card-4"
+            "drug-discovery-translation-3-card-4",
+            "drug-discovery-translation-3-card-5"
           ]
         }
       ]
@@ -767,13 +774,15 @@
             "drug-discovery-translation-4:spr-transport-table",
             "drug-discovery-translation-4:spr-kinetics-select",
             "drug-discovery-translation-4:spr-kinetic-vs-eq-mismatch",
-            "drug-discovery-translation-4:spr-rebinding-fix"
+            "drug-discovery-translation-4:spr-rebinding-fix",
+            "drug-discovery-translation-4:spr-rebinding-apparent-koff"
           ],
           "card_ids": [
             "drug-discovery-translation-4-card-1",
             "drug-discovery-translation-4-card-2",
             "drug-discovery-translation-4-card-3",
-            "drug-discovery-translation-4-card-4"
+            "drug-discovery-translation-4-card-4",
+            "drug-discovery-translation-4-card-5"
           ]
         }
       ]
@@ -802,13 +811,15 @@
             "drug-discovery-translation-5:itc-displacement-table",
             "drug-discovery-translation-5:itc-thermodynamics-select",
             "drug-discovery-translation-5:low-c-itc-regime",
-            "drug-discovery-translation-5:enthalpy-entropy-comp"
+            "drug-discovery-translation-5:enthalpy-entropy-comp",
+            "drug-discovery-translation-5:itc-buffer-protonation-dh"
           ],
           "card_ids": [
             "drug-discovery-translation-5-card-1",
             "drug-discovery-translation-5-card-2",
             "drug-discovery-translation-5-card-3",
-            "drug-discovery-translation-5-card-4"
+            "drug-discovery-translation-5-card-4",
+            "drug-discovery-translation-5-card-5"
           ]
         }
       ]
@@ -837,13 +848,15 @@
             "drug-discovery-translation-6:potency-schild-table",
             "drug-discovery-translation-6:cheng-morrison-select",
             "drug-discovery-translation-6:assay-enzyme-floor",
-            "drug-discovery-translation-6:active-site-titration"
+            "drug-discovery-translation-6:active-site-titration",
+            "drug-discovery-translation-6:mixed-inhibition-ic50"
           ],
           "card_ids": [
             "drug-discovery-translation-6-card-1",
             "drug-discovery-translation-6-card-2",
             "drug-discovery-translation-6-card-3",
-            "drug-discovery-translation-6-card-4"
+            "drug-discovery-translation-6-card-4",
+            "drug-discovery-translation-6-card-5"
           ]
         }
       ]
@@ -872,13 +885,15 @@
             "drug-discovery-translation-7:mpo-mmp-table",
             "drug-discovery-translation-7:mpo-efficiency-select",
             "drug-discovery-translation-7:lipophilic-trap-diagnosis",
-            "drug-discovery-translation-7:lelp-penalty-direction"
+            "drug-discovery-translation-7:lelp-penalty-direction",
+            "drug-discovery-translation-7:henderson-hasselbalch-lle"
           ],
           "card_ids": [
             "drug-discovery-translation-7-card-1",
             "drug-discovery-translation-7-card-2",
             "drug-discovery-translation-7-card-3",
-            "drug-discovery-translation-7-card-4"
+            "drug-discovery-translation-7-card-4",
+            "drug-discovery-translation-7-card-5"
           ]
         }
       ]
@@ -907,13 +922,15 @@
             "drug-discovery-translation-8:efflux-uwl-table",
             "drug-discovery-translation-8:permeability-select",
             "drug-discovery-translation-8:sink-condition-violation",
-            "drug-discovery-translation-8:low-recovery-bias"
+            "drug-discovery-translation-8:low-recovery-bias",
+            "drug-discovery-translation-8:nonsink-papp-inversion"
           ],
           "card_ids": [
             "drug-discovery-translation-8-card-1",
             "drug-discovery-translation-8-card-2",
             "drug-discovery-translation-8-card-3",
-            "drug-discovery-translation-8-card-4"
+            "drug-discovery-translation-8-card-4",
+            "drug-discovery-translation-8-card-5"
           ]
         }
       ]
@@ -942,13 +959,15 @@
             "drug-discovery-translation-9:perfusion-extraction-table",
             "drug-discovery-translation-9:clearance-select",
             "drug-discovery-translation-9:km-saturation-bias",
-            "drug-discovery-translation-9:fu-inc-purpose"
+            "drug-discovery-translation-9:fu-inc-purpose",
+            "drug-discovery-translation-9:km-saturation-apparent-kdep"
           ],
           "card_ids": [
             "drug-discovery-translation-9-card-1",
             "drug-discovery-translation-9-card-2",
             "drug-discovery-translation-9-card-3",
-            "drug-discovery-translation-9-card-4"
+            "drug-discovery-translation-9-card-4",
+            "drug-discovery-translation-9-card-5"
           ]
         }
       ]
@@ -977,13 +996,15 @@
             "drug-discovery-translation-10:occupancy-kinetics-table",
             "drug-discovery-translation-10:occupancy-select",
             "drug-discovery-translation-10:serum-shift-interpretation",
-            "drug-discovery-translation-10:turnover-caps-residence"
+            "drug-discovery-translation-10:turnover-caps-residence",
+            "drug-discovery-translation-10:turnover-shifted-kd-eff"
           ],
           "card_ids": [
             "drug-discovery-translation-10-card-1",
             "drug-discovery-translation-10-card-2",
             "drug-discovery-translation-10-card-3",
-            "drug-discovery-translation-10-card-4"
+            "drug-discovery-translation-10-card-4",
+            "drug-discovery-translation-10-card-5"
           ]
         }
       ]
@@ -1012,13 +1033,15 @@
             "drug-discovery-translation-11:surrogate-mediation-table",
             "drug-discovery-translation-11:biomarker-select",
             "drug-discovery-translation-11:parallelism-failure",
-            "drug-discovery-translation-11:lloq-acceptance-rule"
+            "drug-discovery-translation-11:lloq-acceptance-rule",
+            "drug-discovery-translation-11:biomarker-attenuation-slope"
           ],
           "card_ids": [
             "drug-discovery-translation-11-card-1",
             "drug-discovery-translation-11-card-2",
             "drug-discovery-translation-11-card-3",
-            "drug-discovery-translation-11-card-4"
+            "drug-discovery-translation-11-card-4",
+            "drug-discovery-translation-11-card-5"
           ]
         }
       ]
@@ -1047,13 +1070,15 @@
             "drug-discovery-translation-12:cluster-winners-table",
             "drug-discovery-translation-12:design-rigor-select",
             "drug-discovery-translation-12:power-halving-effect",
-            "drug-discovery-translation-12:experimental-unit-id"
+            "drug-discovery-translation-12:experimental-unit-id",
+            "drug-discovery-translation-12:optimal-cluster-allocation"
           ],
           "card_ids": [
             "drug-discovery-translation-12-card-1",
             "drug-discovery-translation-12-card-2",
             "drug-discovery-translation-12-card-3",
-            "drug-discovery-translation-12-card-4"
+            "drug-discovery-translation-12-card-4",
+            "drug-discovery-translation-12-card-5"
           ]
         }
       ]
@@ -1254,9 +1279,10 @@
         "drug-discovery-translation-1:screen-fdr-table",
         "drug-discovery-translation-1:target-screen-select",
         "drug-discovery-translation-1:rescue-validation-logic",
-        "drug-discovery-translation-1:paired-vs-unpaired-ssmd"
+        "drug-discovery-translation-1:paired-vs-unpaired-ssmd",
+        "drug-discovery-translation-1:two-stage-rescue-ppv"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "drug-discovery-translation-2-practice",
@@ -1277,9 +1303,10 @@
         "drug-discovery-translation-2:hts-metrics-table",
         "drug-discovery-translation-2:hts-qc-select",
         "drug-discovery-translation-2:z-vs-zprime-drop",
-        "drug-discovery-translation-2:bscore-assumption-fail"
+        "drug-discovery-translation-2:bscore-assumption-fail",
+        "drug-discovery-translation-2:zprime-from-sb-cv"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-3-practice",
@@ -1300,9 +1327,10 @@
         "drug-discovery-translation-3:aggregation-counterscreen-table",
         "drug-discovery-translation-3:pains-aggregation-select",
         "drug-discovery-translation-3:hill-1-span",
-        "drug-discovery-translation-3:inner-filter-artifact"
+        "drug-discovery-translation-3:inner-filter-artifact",
+        "drug-discovery-translation-3:inner-filter-transmission"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-4-practice",
@@ -1323,9 +1351,10 @@
         "drug-discovery-translation-4:spr-transport-table",
         "drug-discovery-translation-4:spr-kinetics-select",
         "drug-discovery-translation-4:spr-kinetic-vs-eq-mismatch",
-        "drug-discovery-translation-4:spr-rebinding-fix"
+        "drug-discovery-translation-4:spr-rebinding-fix",
+        "drug-discovery-translation-4:spr-rebinding-apparent-koff"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-5-practice",
@@ -1346,9 +1375,10 @@
         "drug-discovery-translation-5:itc-displacement-table",
         "drug-discovery-translation-5:itc-thermodynamics-select",
         "drug-discovery-translation-5:low-c-itc-regime",
-        "drug-discovery-translation-5:enthalpy-entropy-comp"
+        "drug-discovery-translation-5:enthalpy-entropy-comp",
+        "drug-discovery-translation-5:itc-buffer-protonation-dh"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-6-practice",
@@ -1369,9 +1399,10 @@
         "drug-discovery-translation-6:potency-schild-table",
         "drug-discovery-translation-6:cheng-morrison-select",
         "drug-discovery-translation-6:assay-enzyme-floor",
-        "drug-discovery-translation-6:active-site-titration"
+        "drug-discovery-translation-6:active-site-titration",
+        "drug-discovery-translation-6:mixed-inhibition-ic50"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-7-practice",
@@ -1392,9 +1423,10 @@
         "drug-discovery-translation-7:mpo-mmp-table",
         "drug-discovery-translation-7:mpo-efficiency-select",
         "drug-discovery-translation-7:lipophilic-trap-diagnosis",
-        "drug-discovery-translation-7:lelp-penalty-direction"
+        "drug-discovery-translation-7:lelp-penalty-direction",
+        "drug-discovery-translation-7:henderson-hasselbalch-lle"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-8-practice",
@@ -1415,9 +1447,10 @@
         "drug-discovery-translation-8:efflux-uwl-table",
         "drug-discovery-translation-8:permeability-select",
         "drug-discovery-translation-8:sink-condition-violation",
-        "drug-discovery-translation-8:low-recovery-bias"
+        "drug-discovery-translation-8:low-recovery-bias",
+        "drug-discovery-translation-8:nonsink-papp-inversion"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "drug-discovery-translation-9-practice",
@@ -1438,9 +1471,10 @@
         "drug-discovery-translation-9:perfusion-extraction-table",
         "drug-discovery-translation-9:clearance-select",
         "drug-discovery-translation-9:km-saturation-bias",
-        "drug-discovery-translation-9:fu-inc-purpose"
+        "drug-discovery-translation-9:fu-inc-purpose",
+        "drug-discovery-translation-9:km-saturation-apparent-kdep"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-10-practice",
@@ -1461,9 +1495,10 @@
         "drug-discovery-translation-10:occupancy-kinetics-table",
         "drug-discovery-translation-10:occupancy-select",
         "drug-discovery-translation-10:serum-shift-interpretation",
-        "drug-discovery-translation-10:turnover-caps-residence"
+        "drug-discovery-translation-10:turnover-caps-residence",
+        "drug-discovery-translation-10:turnover-shifted-kd-eff"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-11-practice",
@@ -1484,9 +1519,10 @@
         "drug-discovery-translation-11:surrogate-mediation-table",
         "drug-discovery-translation-11:biomarker-select",
         "drug-discovery-translation-11:parallelism-failure",
-        "drug-discovery-translation-11:lloq-acceptance-rule"
+        "drug-discovery-translation-11:lloq-acceptance-rule",
+        "drug-discovery-translation-11:biomarker-attenuation-slope"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-12-practice",
@@ -1507,9 +1543,10 @@
         "drug-discovery-translation-12:cluster-winners-table",
         "drug-discovery-translation-12:design-rigor-select",
         "drug-discovery-translation-12:power-halving-effect",
-        "drug-discovery-translation-12:experimental-unit-id"
+        "drug-discovery-translation-12:experimental-unit-id",
+        "drug-discovery-translation-12:optimal-cluster-allocation"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "drug-discovery-translation-13-lab",
@@ -1687,10 +1724,15 @@
       "version": "0.1.0",
       "date": "2026-12-15",
       "summary": "Initial AI-assisted original Drug Discovery and Translational Science course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV assay-trace virtual lab, optional preclinical discovery-triage project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-21",
+      "summary": "Deepened all 12 core preclinical reading modules with first-principles KaTeX derivations, quantitative regime tables, and experimental confounder analyses; reconciled v0.1.0 worked-example typos; added 12 derivation-level numeric practice items (102 -> 114, keeping 17 variants), 12 retrieval cards (68 -> 80), and quantitative identifiability criteria in the Case studio entry. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All assay windows, SPR rate constants, calorimetric heats, permeability fluxes, hepatocyte depletion slopes, and candidate parameters are synthetic teaching models rather than empirical laboratory measurements.",
     "Human clinical trial design or execution (Phase I-III), FDA/EMA regulatory approval pathways (IND, NDA, BLA), drug distribution or commercialization, and theoretical or practical in-vivo regimen calculations are strictly out of scope.",

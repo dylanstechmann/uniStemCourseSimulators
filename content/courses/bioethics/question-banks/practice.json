@@ -304,6 +304,38 @@
       }
     },
     {
+      "id": "bioethics-1:harm-aversion-evpi",
+      "type": "numeric",
+      "prompt": "In a synthetic two-state research-governance decision with state probabilities p_1 = 0.65 (benign) and p_2 = 0.35 (artifact hazard), staged review a_1 yields net utilities U(a_1, s_1) = 42 and U(a_1, s_2) = 22, whereas accelerated release a_2 yields U(a_2, s_1) = 78 and U(a_2, s_2) = -26. Using EVPI = sum_s p(s)*max_a U(a, s) - max_a E[U(a)], compute the Expected Value of Perfect Information (EVPI) of learning the true hazard state prior to policy selection. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 16.800000000000004,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute E[U(a_1)], E[U(a_2)], and the ex-post oracle average 0.65*max(42, 78) + 0.35*max(22, -26), then subtract max_a E[U(a)].",
+        "solution": "E[U(a_1)] = 35.0 and E[U(a_2)] = 41.6, so max_a E[U(a)] = 41.6. Under perfect state information, expected utility is 0.65*78 + 0.35*22 = 58.4, yielding EVPI = 58.4 - 41.6 = 16.8 (equal to a_2's expected regret 0.35*48 = 16.8).",
+        "lesson_ids": [
+          "bioethics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "bioethics-2:joint-comprehension",
       "type": "numeric",
       "prompt": "A synthetic informed-consent assessment tests four independent domains with individual pass probabilities 0.90, 0.85, 0.80, and 0.95. Compute the joint effective comprehension rate C_eff across all four domains. Enter the numerical value only.",
@@ -621,6 +653,38 @@
       }
     },
     {
+      "id": "bioethics-2:iterative-teachback-joint",
+      "type": "numeric",
+      "prompt": "A synthetic informed-consent protocol evaluates m = 3 independent domains with baseline failure probabilities f_1 = 0.30, f_2 = 0.25, and f_3 = 0.20. Participants complete k = 2 rounds of active teach-back, where each round independently resolves fraction r = 0.50 of remaining failure so that f_{j,2} = f_j*(1 - r)^2. Compute the post-remediation joint effective comprehension rate C_eff,2 = prod_j (1 - f_{j,2}) across all three domains. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.8238281249999999,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply each initial failure probability by (1 - 0.50)^2 = 0.25, convert to domain pass rates 1 - f_{j,2}, and multiply all three.",
+        "solution": "Post-round-2 failure rates are 0.075, 0.0625, and 0.050, giving pass rates 0.925, 0.9375, and 0.950; joint comprehension is 0.925 * 0.9375 * 0.950 = 0.8238.",
+        "lesson_ids": [
+          "bioethics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "bioethics-3:power-sample-size",
       "type": "numeric",
       "prompt": "A balanced two-arm synthetic animal study targets standardized effect size d = 0.70 at two-sided alpha = 0.05 (z_0.975 = 1.960) and 80% power (z_0.80 = 0.8416). Compute the unrounded continuous sample size n_arm per arm using n = 2*(z_alpha + z_beta)^2 / d^2. Enter the numerical value only.",
@@ -917,6 +981,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic bioethics single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-3:expected-sequential-animals",
+      "type": "numeric",
+      "prompt": "An unblocked single-stage synthetic animal study requires N_unblocked = 60 total animals for 80% power. Adding littermate blocking (intra-block correlation rho = 0.40) lowers maximum enrollment to N_max = 36 total animals. Pairing this with a pre-specified O'Brien-Fleming interim analysis at N_1 = 18 animals (preserving overall alpha = 0.05) halts early with probability p_stop = 0.40, giving expected count E[N] = p_stop*N_1 + (1 - p_stop)*N_max. Compute the combined fractional animal reduction (N_unblocked - E[N]) / N_unblocked relative to the unblocked baseline. Enter the numerical value only (between 0 and 1).",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.52,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First calculate E[N] = 0.40*18 + 0.60*36, then compute (60 - E[N]) / 60.",
+        "solution": "E[N] = 7.2 + 21.6 = 28.8 expected animals; fractional reduction relative to N_unblocked = 60 is (60 - 28.8) / 60 = 0.520 (52.0% savings).",
+        "lesson_ids": [
+          "bioethics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1238,6 +1334,38 @@
       }
     },
     {
+      "id": "bioethics-4:competing-teams-ppv",
+      "type": "numeric",
+      "prompt": "Suppose n_teams = 5 independent research groups simultaneously test the same exploratory hypothesis with pre-study odds R = 0.15, per-study significance alpha = 0.05, statistical power 1 - beta = 0.80 (beta = 0.20), and zero analytical bias (u = 0). If the claim enters the literature whenever at least one team obtains a positive result, compute the competing-teams positive predictive value PPV_comp = R*(1 - beta^5) / [R*(1 - beta^5) + 1 - (1 - alpha)^5]. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.3986271538364276,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 1 - 0.20^5 for multi-team discovery probability and 1 - 0.95^5 for multi-team false-positive inflation.",
+        "solution": "With 1 - 0.20^5 = 0.99968 and 1 - 0.95^5 = 0.22622, PPV_comp = (0.15 * 0.99968) / (0.15 * 0.99968 + 0.22622) = 0.14995 / 0.37617 = 0.3986.",
+        "lesson_ids": [
+          "bioethics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "bioethics-5:snp-shannon-bits",
       "type": "numeric",
       "prompt": "A synthetic genomic panel measures 30 independent SNPs, each observed at genotype probability p_j = 0.45. Compute the total Shannon self-information I_SNP in bits (enter the numerical value only).",
@@ -1551,6 +1679,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic bioethics single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-5:hwe-snp-entropy-panel",
+      "type": "numeric",
+      "prompt": "A synthetic panel contains M = 20 independent biallelic SNPs in Hardy-Weinberg equilibrium, each with minor allele frequency q = 0.30 (genotype probabilities p_AA = 0.49, p_Aa = 0.42, p_aa = 0.09). Compute the total expected Shannon identifying entropy H_panel = M * H_SNP(0.30) in bits, where H_SNP(q) = -sum_g p_g * log_2(p_g). Enter the numerical value only (in bits).",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 26.851635969227708,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate H_SNP = -(0.49*log_2(0.49) + 0.42*log_2(0.42) + 0.09*log_2(0.09)) and multiply by 20.",
+        "solution": "Each locus contributes H_SNP(0.30) = 1.3426 bits, so 20 independent loci provide H_panel = 20 * 1.3426 = 26.85 bits (exceeding log_2(10^8) = 26.58 bits).",
+        "lesson_ids": [
+          "bioethics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1872,6 +2032,38 @@
       }
     },
     {
+      "id": "bioethics-6:dp-posterior-membership-bound",
+      "type": "numeric",
+      "prompt": "An adversary begins with prior probability pi = 0.50 that a target individual belongs to a synthetic case biobank cohort. The repository answers k = 4 independent sequential Laplace queries, each satisfying eps_q = 0.35-differential privacy (cumulative pure privacy loss eps_tot = k * eps_q). Using the exact Bayesian membership ceiling P_max(in | y) = (exp(eps_tot) * pi) / (exp(eps_tot) * pi + 1 - pi), calculate the tightest upper bound on posterior membership probability after all four queries. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8021838885585817,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute eps_tot = 4 * 0.35 = 1.40, then evaluate 1 / (1 + exp(-1.40)) for pi = 0.50.",
+        "solution": "Sequential composition gives eps_tot = 1.40 and exp(1.40) = 4.0552, capping posterior membership at 4.0552 / 5.0552 = 0.8022 (80.22%).",
+        "lesson_ids": [
+          "bioethics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "bioethics-7:chouldechova-fpr",
       "type": "numeric",
       "prompt": "A calibrated classifier achieves PPV_B = 0.80 and TPR_B = 0.85 on a subgroup with base rate p_B = 0.35. Compute the mathematically implied false positive rate FPR_B using Chouldechova's identity. Enter the numerical value only.",
@@ -2168,6 +2360,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic bioethics single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-7:equalized-odds-ppv-divergence",
+      "type": "numeric",
+      "prompt": "To enforce strict equalized odds across two subgroups with unequal base rates (p_A = 0.15 and p_B = 0.40), a synthetic classifier is tuned to identical error rates TPR_A = TPR_B = 0.80 and FPR_A = FPR_B = 0.10. Using Bayes' theorem PPV_g = p_g*TPR_g / [p_g*TPR_g + (1 - p_g)*FPR_g], compute the forced calibration disparity |PPV_B - PPV_A|. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.25673940949935825,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute PPV_A for p_A = 0.15 and PPV_B for p_B = 0.40 separately, then take |PPV_B - PPV_A|.",
+        "solution": "PPV_A = 0.120 / (0.120 + 0.085) = 0.5854 and PPV_B = 0.320 / (0.320 + 0.060) = 0.8421, forcing calibration disparity |PPV_B - PPV_A| = 0.2567.",
+        "lesson_ids": [
+          "bioethics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2472,6 +2696,38 @@
       }
     },
     {
+      "id": "bioethics-8:lineage-attenuation-minimum",
+      "type": "numeric",
+      "prompt": "A synthetic lineage-restricted chimera model seeds N_seed = 300 donor progenitors, each having unattenuated off-target CNS colonization probability p_col = 2.00×10⁻³. Governance limits require cumulative off-target leakage probability P_leak = 1 - (1 - p_col / kappa)^N_seed <= alpha_gov = 0.0050 (0.50%). Compute the exact minimum attenuation factor kappa_min = p_col / [1 - (1 - alpha_gov)^(1 / N_seed)] required to meet this ceiling. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 119.70074937600569,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 - 0.995^(1/300) first, then divide 2.00×10⁻³ by that per-progenitor ceiling.",
+        "solution": "Per-progenitor ceiling is 1 - 0.995^(1/300) = 1.6708×10⁻⁵, yielding exact kappa_min = 2.00×10⁻³ / (1.6708×10⁻⁵) = 119.70 (close to the small-ceiling estimate 300 * 0.002 / 0.005 = 120).",
+        "lesson_ids": [
+          "bioethics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "bioethics-9:off-target-accumulation",
       "type": "numeric",
       "prompt": "A nuclease exhibits independent off-target cleavage probability p_off = 2.50×10⁻⁴ at each of L = 80 candidate homologous genomic sites. Compute the probability P_any-off of at least one unintended off-target edit. Enter the numerical value only.",
@@ -2768,6 +3024,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic bioethics single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-9:coupled-selection-harm-horizon",
+      "type": "numeric",
+      "prompt": "A synthetic heritable off-target variant carries unit first-generation harm h_0 = 1.00, per-generation purifying selection clearance s_sel = 0.08, and ethical intergenerational weight delta = 0.90, yielding effective persistence gamma = delta*(1 - s_sel). Using H_cum(T) / h_0 = (1 - gamma^T) / (1 - gamma), compute the cumulative discounted intergenerational harm ratio over T = 15 generations relative to a single-generation somatic error. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5.471243624187364,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute gamma = 0.90 * 0.92 = 0.828, then evaluate (1 - 0.828^15) / (1 - 0.828).",
+        "solution": "With gamma = 0.828 and gamma^15 = 0.05901, H_cum(15) / h_0 = (1 - 0.05901) / 0.172 = 5.471.",
+        "lesson_ids": [
+          "bioethics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3089,6 +3377,38 @@
       }
     },
     {
+      "id": "bioethics-10:beta-factor-redundancy-floor",
+      "type": "numeric",
+      "prompt": "A conceptual biosecurity governance system stacks m = 3 oversight barriers, each with baseline failure probability p_0 = 0.050 and beta-factor common-mode coupling beta_cm = 0.080 (so p_cm = beta_cm * p_0 and each barrier's independent failure rate is (1 - beta_cm)*p_0). Compute the fraction of total system failure risk attributable to the common-mode floor, p_cm / P_sys(3), where P_sys(3) = p_cm + (1 - p_cm)*[(1 - beta_cm)*p_0]^3. Enter the numerical value only (between 0 and 1).",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.9763368517727657,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute p_cm = 0.0040 and independent layer failure 0.0460, evaluate P_sys(3), then divide p_cm by P_sys(3).",
+        "solution": "p_cm = 0.0040 and (0.0460)^3 = 9.7336×10⁻⁵, so P_sys(3) = 0.0040 + 0.9960*(9.7336×10⁻⁵) = 4.0969×10⁻³; common-mode share is 0.0040 / 0.0040969 = 0.9763 (97.63%).",
+        "lesson_ids": [
+          "bioethics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "bioethics-11:atkinson-ede",
       "type": "numeric",
       "prompt": "Two equal-weight populations (w_1 = w_2 = 0.50) receive subgroup research utilities u_1 = 0.84 and u_2 = 0.56. Compute the Atkinson equally distributed equivalent U_EDE for inequality aversion eta = 2 (harmonic mean). Enter the numerical value only.",
@@ -3385,6 +3705,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic bioethics single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-11:atkinson-geometric-inequality",
+      "type": "numeric",
+      "prompt": "Two equal-weight populations (w_1 = w_2 = 0.50) receive synthetic research-access utilities u_1 = 0.90 and u_2 = 0.40 (utilitarian mean u_bar = 0.650). Using the Nash geometric social welfare limit U_EDE(1) = sqrt(u_1 * u_2), calculate the Atkinson inequality loss A(1) = 1 - U_EDE(1) / u_bar at inequality aversion eta = 1. Enter the numerical value only (as a proportion between 0 and 1).",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.07692307692307687,
+        "unit": "",
+        "tolerance": 0.002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute U_EDE(1) = sqrt(0.90 * 0.40) = 0.600, then evaluate 1 - 0.600 / 0.650.",
+        "solution": "U_EDE(1) = sqrt(0.36) = 0.600 and u_bar = 0.650, giving Atkinson inequality loss A(1) = 1 - 0.600 / 0.650 = 0.07692 (7.69%).",
+        "lesson_ids": [
+          "bioethics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3702,6 +4054,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic bioethics single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "bioethics-12:sequential-replication-credibility",
+      "type": "numeric",
+      "prompt": "An exploratory regenerative-biology claim begins with prior plausibility P(T) = 0.08 (prior odds O_0 = 0.08 / 0.92). Three independent tests at alpha = 0.05 and power 1 - beta = 0.80 (beta = 0.20) produce k_+ = 2 positive confirmations and k_- = 1 null replication. Using Bayesian odds updating O_post = O_0 * [(1 - beta)/alpha]^2 * [beta/(1 - alpha)] and P_post = O_post / (1 + O_post), calculate the updated posterior credibility P(T | 2 Pos, 1 Null). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "bioethics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8241448692152917,
+        "unit": "",
+        "tolerance": 0.003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute O_0 = 0.08/0.92, positive LR = 0.80/0.05 = 16, and negative LR = 0.20/0.95, multiply O_0 * 16^2 * (0.20/0.95), then convert odds to probability.",
+        "solution": "O_post = (0.08/0.92) * 256 * (0.20/0.95) = 4.6865, yielding posterior credibility P_post = 4.6865 / 5.6865 = 0.8241 (82.41%).",
+        "lesson_ids": [
+          "bioethics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M synthetic bioethics derivation item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },

@@ -4,49 +4,53 @@
   "cases": [
     {
       "id": "lab-biosafety:case",
-      "prompt": "Your laboratory will start culturing primary human fibroblasts from skin biopsies and transducing them with a lentiviral vector. Write the risk assessment and control plan: hazards, containment level, cabinet and centrifuge practice, disinfectant and waste handling, the occupational health program, and what happens after an exposure.",
+      "prompt": "Your laboratory will start culturing primary human fibroblasts from skin biopsies and transducing them with a lentiviral vector, including occasional small-volume aldehyde fixation of fixed samples. Write a comprehensive educational risk assessment and control plan (strictly as a synthetic learning exercise, not an employer training record, regulatory sign-off, medical guidance, or operational pathogen protocol): (1) separate the human primary tissue and viral vector hazards, rank tasks multiplicatively, evaluate aerosol source-term scaling N_aero = C × V × f_aero, and identify shared common-cause failure modes that set a floor under layered barriers; (2) justify BSL-2 as the minimum containment level, explain why closed doors and negative-pressure differential containment cannot replace primary containment (using room ACH clearance times and orifice-flow intuition), and specify cabinet and sealed-rotor centrifuge practices; (3) verify certified Class II cabinet operation, sash-height face-velocity sensitivity v_2 = Q/(W h_2), and why HEPA filtration cannot remove volatile aldehyde vapors; (4) choose a hypochlorite dilution with contact time noting pH-dependent HOCl speciation and organic-soil demand, plus a validated autoclave waste cycle accounting for core heat-up lag and Bigelow cold-spot z-value sensitivity; (5) connect repeated-procedure cumulative incident probability P_cum = 1 − (1 − p)^n to 29 CFR 1910.1030 safer-sharps evaluation, hepatitis B vaccination timing, and immediate post-exposure first steps; and (6) place volatile fixative work under a chemical fume hood (citing steady-state vapor dilution C_ss = G/(Q_vent K_mix) and SDS sections) and route the entire plan through the biosafety officer and Institutional Biosafety Committee before any work begins.",
       "mode": "self-assessment",
       "objective_ids": [
+        "lab-biosafety-1-objective-3",
         "lab-biosafety-1-objective-4",
         "lab-biosafety-2-objective-4",
+        "lab-biosafety-3-objective-3",
         "lab-biosafety-4-objective-3",
+        "lab-biosafety-4-objective-4",
         "lab-biosafety-5-objective-1",
-        "lab-biosafety-5-objective-4"
+        "lab-biosafety-5-objective-4",
+        "lab-biosafety-6-objective-1"
       ],
       "rubric": [
         {
           "id": "lab-biosafety-case-criterion-1",
-          "criterion": "Identifies the human primary material and the viral vector as separate hazards and ranks the procedures",
+          "criterion": "Separates primary human tissue and viral vector hazards, ranks procedures multiplicatively with aerosol source-term scaling (C × V × f_aero), applies controls in hierarchy order, and flags common-cause failure modes that cap layered-barrier reliability",
           "points": 0,
           "levels": []
         },
         {
           "id": "lab-biosafety-case-criterion-2",
-          "criterion": "Sets BSL-2 as the minimum, with open work in a certified Class II cabinet and sealed centrifuge cups opened in it",
+          "criterion": "Sets BSL-2 as the minimum with all open work in a certified Class II cabinet and sealed centrifuge cups loaded and opened inside it, noting sash-height velocity sensitivity (Q = v W h), HEPA gasket-leak sensitivity, and why room ACH clearance cannot substitute for primary containment",
           "points": 0,
           "levels": []
         },
         {
           "id": "lab-biosafety-case-criterion-3",
-          "criterion": "Chooses a disinfectant with a stated concentration and contact time and a validated waste method",
+          "criterion": "Specifies fresh hypochlorite preparation and contact time (accounting for organic soil and HOCl pH speciation) alongside a validated waste autoclave cycle accounting for core lag, Bigelow cold-spot sensitivity, and biological indicators",
           "points": 0,
           "levels": []
         },
         {
           "id": "lab-biosafety-case-criterion-4",
-          "criterion": "Covers the exposure control plan, training, hepatitis B vaccination and the immediate exposure response",
+          "criterion": "Covers the 29 CFR 1910.1030 exposure control plan, training, safer-sharps evaluation motivated by repeated-procedure cumulative risk 1 − (1 − p)^n, hepatitis B vaccination within 10 working days, and immediate wash-contain-report exposure response without offering medical advice",
           "points": 0,
           "levels": []
         },
         {
           "id": "lab-biosafety-case-criterion-5",
-          "criterion": "Routes the plan through the biosafety officer and Institutional Biosafety Committee before work begins",
+          "criterion": "Separates volatile chemical fixation into a functioning chemical fume hood (citing vapor box dilution C_ss = G/(Q_vent K_mix) and SDS sections 2, 4, 7 and 8), assigns any regulated shipping to trained shippers, and routes the plan to the biosafety officer and Institutional Biosafety Committee before work begins",
           "points": 0,
           "levels": []
         }
       ],
       "limitations": [
-        "A zero-point self-check; it is not a grade, an approved plan or a competency record."
+        "A zero-point educational self-check; it is not a grade, employer safety training, regulatory certification, medical advice, an approved biosafety plan or a competency record."
       ]
     },
     {

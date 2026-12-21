@@ -62,6 +62,69 @@ Adding 500 mL of water to 4.38 g of NaCl does not give 500 mL of 0.150 M solutio
 
 Small amounts are hard to weigh accurately. Ten millilitres of a 50 µM solution of a compound with M = 400 g/mol needs 50 × 10⁻⁶ × 0.010 × 400 = 2.0 × 10⁻⁴ g, which is 0.200 mg, below the minimum weight a typical analytical balance can deliver to 1% (the [weighing lesson](04-balances-and-weighing.md) explains minimum weight). Instead, make 1 mL of a 10 mM stock, which needs 4.00 mg, and dilute it 200-fold as the [dilution lesson](02-dilutions-and-dilution-series.md) describes. Concentrated stocks (10× buffers, 1000× antibiotics, 10 mM drug solutions) also save time and reduce the number of separate weighings that can go wrong.
 
+## First-principles derivation
+
+All concentration definitions rearrange two conservation relations for a homogeneous solution of total volume $V$, total mass $m_{\text{sol}} = \rho V$, solute amount $n_s$, solute molar mass $M_s$, and solute mass $m_s = n_s M_s$.
+
+### 1. Exact conversions among molarity, molality, and mass fraction
+
+Let the solute mass fraction be $w = m_s / m_{\text{sol}}$ (so $37.0\%\text{ w/w}$ acid has $w = 0.370$). With solution density $\rho$ in $\text{g/mL}$ ($1000\,\rho$ in $\text{g/L}$) and $M_s$ in $\text{g/mol}$, the solute mass in $1\text{ L}$ of solution is $1000\,\rho\,w$, so molarity $c = n_s / V$ is
+
+$$
+c = \frac{1000\,\rho\,w}{M_s}
+$$
+
+To obtain temperature-independent **molality** $b = n_s / m_{\text{solv}}$ (moles of solute per kilogram of pure solvent), subtract solute mass $c M_s$ from the total mass $1000\,\rho$ of $1\text{ L}$ of solution and convert grams to kilograms:
+
+$$
+b = \frac{c}{\rho - c M_s / 1000} = \frac{1000\,c}{1000\,\rho - c M_s} = \frac{1000\,w}{(1 - w)\,M_s}
+$$
+
+In dilute water ($c M_s \ll 1000\,\rho$, $\rho \approx 1.00\text{ g/mL}$), $b \approx c$. For concentrated solutes with large molar mass, solvent displacement is substantial: $1.00\text{ M}$ aqueous sucrose ($M_s = 342.30\text{ g/mol}$, $\rho = 1.127\text{ g/mL}$) holds $1127 - 342.3 = 784.7\text{ g}$ of water per litre, giving $b = 1.00 / 0.7847 = 1.27\text{ mol/kg}$ ($+27\%$ above $c$).
+
+### 2. Hydrate stoichiometry and purity error propagation
+
+If a bottle contains a hydrate of true molar mass $M_{\text{hyd}} = M_{\text{anh}} + \nu M_{\text{H}_2\text{O}}$ and true assay $p$, while the preparer weighs $m = c_{\text{target}} V M_{\text{nom}} / p_{\text{nom}}$ using nominal values $M_{\text{nom}}$ and $p_{\text{nom}}$, then each mole of hydrate delivers one mole of anhydrous solute and the realized concentration is
+
+$$
+c_{\text{actual}} = \frac{p\,m}{M_{\text{hyd}}\,V} = c_{\text{target}}\left(\frac{p}{p_{\text{nom}}}\right)\left(\frac{M_{\text{nom}}}{M_{\text{hyd}}}\right), \qquad \frac{\Delta c}{c_{\text{target}}} = \frac{p\,M_{\text{nom}}}{p_{\text{nom}}\,M_{\text{hyd}}} - 1
+$$
+
+When hydrate identity is right ($M_{\text{nom}} = M_{\text{hyd}}$, $p_{\text{nom}} = p$), independent standard uncertainties in mass $u(m)$, flask volume $u(V)$, and assay $u(p)$ propagate via the differential of $\ln c = \ln m + \ln p - \ln M_{\text{hyd}} - \ln V$:
+
+$$
+\frac{u(c)}{c} = \sqrt{\left(\frac{u(m)}{m}\right)^2 + \left(\frac{u(V)}{V}\right)^2 + \left(\frac{u(p)}{p}\right)^2}
+$$
+
+Omitting seven waters of hydration from $\text{MgSO}_4\cdot 7\text{H}_2\text{O}$ shifts $c$ by $(120.37/246.47) - 1 = -51.2\%$, swamping the $\sim 0.1\text{--}0.5\%$ random error of Class A glassware and an analytical balance.
+
+### 3. Partial molar volume and non-additivity
+
+At constant temperature and pressure, total volume $V(n_1, n_2)$ is homogeneous of degree $1$ in the mole numbers of solvent ($n_1$) and solute ($n_2$). By Euler's theorem, $V$ depends on **partial molar volumes** $\bar{V}_i = (\partial V / \partial n_i)_{T,P,n_{j\neq i}}$ rather than pure molar volumes $V_i^{\circ}$:
+
+$$
+V = n_1 \bar{V}_1 + n_2 \bar{V}_2 = \left(n_1 V_1^{\circ} + n_2 V_2^{\circ}\right) + \Delta V_{\text{mix}}
+$$
+
+Pouring a fixed volume $V_{\text{target}}$ of solvent onto $n_2$ moles of solid yields $V_{\text{actual}} = V_{\text{target}} + n_2 \bar{V}_2 + n_1(\bar{V}_1 - V_1^{\circ})$, scaling concentration by $V_{\text{target}} / V_{\text{actual}}$. Mixing $50\text{ mL}$ ethanol with $50\text{ mL}$ water contracts to roughly $96.4\text{ mL}$ ($\Delta V_{\text{mix}} \approx -3.6\%$), whereas dissolving $342.3\text{ g}$ sucrose into $1.00\text{ L}$ water expands the mixture by $\sim 212\text{ mL}$, dropping true molarity to $0.825\text{ M}$.
+
+## Quantitative scaling and regime comparison
+
+| Regime (aqueous, $20\,^\circ\text{C}$) | Molarity $c$ (mol/L) | Density $\rho$ (g/mL) | Molality $b$ (mol/kg) | $b / c$ departure | Dominant preparation error source |
+| --- | --- | --- | --- | --- | --- |
+| Physiological saline ($\text{NaCl}$, $M = 58.44$) | $0.150$ | $1.004$ | $0.151$ | $+0.5\%$ | Flask tolerance and temperature |
+| Concentrated brine ($\text{NaCl}$, $M = 58.44$) | $2.00$ | $1.077$ | $2.08$ | $+4.2\%$ | Adding full solvent instead of QS to mark |
+| Concentrated sucrose ($M = 342.30$) | $1.00$ | $1.127$ | $1.27$ | $+27.4\%$ | Large partial molar volume ($\sim 212\text{ mL/mol}$) |
+| Low-mass stock ($50\,\mu\text{M}$, $10\text{ mL}$) | $5.0\times 10^{-5}$ | $0.998$ | $5.0\times 10^{-5}$ | $+0.2\%$ | Balance minimum-weight floor ($u(m)/m \gg 10\%$) |
+| Concentrated $\text{HCl}$ ($37.0\%\text{ w/w}$) | $12.0$ | $1.18$ | $16.1$ | $+34.2\%$ | Reading $\%\text{ w/w}$ as $\%\text{ w/v}$, omitting density |
+
+## Model breakdown and bench confounders
+
+- **Hygroscopic drift and efflorescence.** Deliquescent salts ($\text{CaCl}_2$) absorb moisture and raise actual $M_{\text{hyd}}$, whereas heptahydrates ($\text{MgSO}_4\cdot 7\text{H}_2\text{O}$) can lose crystal water in dry air. Desiccated storage, lot certificates, or titration standardization are required for exact stoichiometry.
+- **Thermal expansion during exothermic dissolution.** Because $c = n_s / V(T)$ shifts with liquid thermal expansion ($\alpha \approx 2.1\times 10^{-4}\text{ K}^{-1}$ for water, $\sim 1.1\times 10^{-3}\text{ K}^{-1}$ for ethanol), bringing a hot acid or base dilution to the mark before cooling to $20\,^\circ\text{C}$ leaves the cooled solution systematically concentrated.
+- **Wall adsorption at sub-micromolar stocks.** Hydrophobic drugs and peptides adsorb onto glass or plastic below $\sim 1\,\mu\text{M}$, lowering free concentration below gravimetric $m/(MV)$; concentrated stocks or low-binding tubes limit loss.
+- **Active impurities.** Dividing by assay $p < 1$ corrects solute moles but leaves $(1 - p)$ mass of water, salts, or degradants that can alter ionic strength or assay background.
+
 ## Common mistakes
 
 - Using the molar mass of the anhydrous compound for a hydrate.

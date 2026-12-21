@@ -53,6 +53,54 @@ Exposures are emergencies with a short window for action. The standard requires 
 
 The [exposure-response simulation](#/bench/exposure-incident-first-response) rehearses these steps for a needlestick, a cut or an eye splash, chosen at random.
 
+## First-principles derivation
+
+Occupational exposure standards and universal precautions reflect two quantitative realities: short high-intensity exposures can dominate a shift-long average, and tiny per-procedure accident probabilities compound inexorably over repeated laboratory tasks. Both equations below are educational exposure models only—never clinical risk estimates or medical guidance.
+
+### 1. Cumulative occupational exposure and time-weighted average (TWA)
+
+When an occupational airborne or dermal stressor varies in concentration $C(t)$ across a reference work shift of duration $T$ (commonly $T = 8\text{ h}$ in occupational hygiene frameworks), the cumulative integrated dose is $\int_0^T C(t)\,dt$ and the **time-weighted average (TWA)** is the time-normalized mean:
+
+$$
+\text{TWA} = \frac{1}{T}\int_0^T C(t)\,dt = \frac{1}{T}\sum_{i=1}^{m} C_i\,t_i
+$$
+
+where $C_i$ is the average concentration during task interval $t_i$ and $\sum_{i=1}^m t_i = T$. Suppose a laboratory worker performs a $1.0\text{ h}$ high-exposure task at $C_1 = 24\text{ units}$ and spends the remaining $7.0\text{ h}$ at $C_2 = 0.5\text{ units}$; the $8\text{ h}$ TWA is $(24 \times 1.0 + 0.5 \times 7.0)/8.0 = 3.44\text{ units}$, dominated almost entirely ($87\%$) by the single hour of high exposure. Because a low $8\text{ h}$ TWA can still hide an acutely hazardous $15\text{ min}$ peak—and because a *single* percutaneous bloodborne inoculation has no "safe" time-averaged threshold—occupational programs pair TWA monitoring with short-term/ceiling limits for chemicals and zero-tolerance sharps engineering controls for bloodborne pathogens.
+
+### 2. Repeated-exposure cumulative incident probability
+
+Suppose a single handling step (such as capping a needle manually or aspirating primary blood without a containment barrier) carries a small, independent per-procedure accident probability $p$. The probability of avoiding an incident on one manipulation is $1 - p$, and across $n$ independent manipulations the probability of experiencing *zero* incidents is $(1 - p)^n$. Therefore, the cumulative probability $P_{\text{cum}}(n)$ of suffering **at least one** exposure incident across $n$ procedures is
+
+$$
+P_{\text{cum}}(n) = 1 - (1 - p)^n
+$$
+
+Using the identity $(1 - p)^n = \exp\!\left(n\ln(1 - p)\right)$ and the first-order expansion $\ln(1 - p) \approx -p$ for $p \ll 1$ gives the Poisson rare-event approximation:
+
+$$
+P_{\text{cum}}(n) \approx 1 - e^{-n p}
+$$
+
+This equation exposes a dangerous bench illusion. A per-task sharps error probability of $p = 0.002$ ($0.2\%$, or $1$ in $500$) sounds reassuring on any single afternoon, yet repeated $n = 250$ times over a year yields $P_{\text{cum}} = 1 - (0.998)^{250} = 39.4\%$—nearly a two-in-five chance of at least one exposure. Replacing glass and conventional needles with needleless transfers or safety-engineered sharps that cut $p$ tenfold (to $p = 0.0002$) slashes annual $P_{\text{cum}}$ to $4.9\%$, proving quantitatively why 29 CFR 1910.1030 mandates evaluating safer engineering devices every year rather than relying on individual vigilance alone.
+
+## Quantitative scaling and regime comparison
+
+The table below shows how cumulative incident probability $P_{\text{cum}}(n) = 1 - (1 - p)^n$ scales with per-procedure risk $p$ and annual procedure count $n$ (synthetic teaching numbers):
+
+| Per-procedure probability $p$ | $n = 10$ procedures | $n = 50$ procedures | $n = 250$ procedures | Typical bench control comparison |
+| --- | --- | --- | --- | --- |
+| $0.010$ ($1.0\%$) | $9.56\%$ | $39.5\%$ | $91.9\%$ | Unsafe habit (e.g., manual two-handed recapping) |
+| $0.0020$ ($0.20\%$) | $1.98\%$ | $9.53\%$ | $39.4\%$ | Unshielded sharps used with caution alone |
+| $0.0010$ ($0.10\%$) | $1.00\%$ | $4.88\%$ | $22.1\%$ | Administrative SOP without engineered sharps |
+| $0.00010$ ($0.01\%$) | $0.10\%$ | $0.50\%$ | $2.47\%$ | Engineered safety sharps + BSC + plasticware substitution |
+
+## Model breakdown and operational confounders
+
+- **Non-independence from fatigue, rushing, and clustering.** The binomial derivation assumes identical, independent probability $p$ on every trial. In real laboratories, end-of-day fatigue, unfamiliar equipment, or hurrying before a centrifuge deadline increases $p$ sharply in bursts, causing exposures to cluster rather than occur uniformly.
+- **Exposure incident versus seroconversion probability.** $P_{\text{cum}}$ models only the probability of a physical exposure event (such as a needlestick or splash), *not* the conditional probability of infection given an exposure—which depends on agent, viral load, inoculation depth, hollow-bore versus solid sharp, vaccination status (such as HBV immunity), and prompt post-exposure medical evaluation.
+- **Unrecognized sub-visible splashes and micro-abrasions.** Universal precautions cover intact gloves and eye protection because tiny mucous-membrane droplets or torn glove tips often go unnoticed at the bench, meaning self-reported incident counts systematically underestimate true exposure frequency.
+- **Educational scope boundary.** Nothing in these mathematical models constitutes clinical risk counseling, medical advice, employer compliance certification, or a substitute for immediate occupational-health evaluation after any real exposure.
+
 ## Common mistakes
 
 - Treating a "screened" or commercially sourced human cell line as free of risk.

@@ -1,4 +1,4 @@
-"""Drug Discovery & Translational Science 0.1.0 validation, provenance, CSV & independent recalculations."""
+"""Drug Discovery & Translational Science 0.2.0 validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -93,50 +93,67 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     lfc1 = math.log2(18.0 / 144.0)
     ppv1 = (0.80 * 0.025) / (0.80 * 0.025 + 0.020 * 0.975)
+    o_post1 = (0.020 / (1.0 - 0.020)) * (0.80 / 0.020) * (0.90 / 0.050)
+    ppv2_1 = o_post1 / (1.0 + o_post1)
 
     # L2
     zp2 = 1.0 - 3.0 * (750.0 + 450.0) / (14000.0 - 2000.0)
     act2 = 100.0 * (5600.0 - 2000.0) / (14000.0 - 2000.0)
+    zp_sb2 = 1.0 - 3.0 * (0.050 * 3.00 + 0.070) / abs(3.00 - 1.00)
 
     # L3
     nh3 = math.log(16.0) / math.log(3.20 / 0.800)
     purity3 = (80.0 * 0.90) / (80.0 * 0.90 + 160.0 * 0.05 + 60.0 * 0.05) * 100.0
+    if_inh3 = 100.0 * (1.0 - 10.0 ** (-(3.00e4 * 0.500 + 1.00e4 * 0.500) * 20.0e-6 / 2.0))
 
     # L4
     kd4 = (3.00e-3 / 2.50e5) * 1.0e9
     kobs4 = 2.50e5 * 40.0e-9 + 3.00e-3
+    koff_app4 = 3.00e-3 / (1.0 + (6.00e5 * 450.0) / 1.80e8)
 
     # L5
     dg5 = RT_STD_KJ * math.log(1.00e-7)
     c5 = (1.00 * 25.0) / 0.100
+    n_h5 = (-10.0 - (-32.0)) / (48.0 - 4.00)
+    dh_bind5 = -32.0 - n_h5 * 4.00
 
     # L6
     ki6 = 250.0 / (1.0 + 150.0 / 30.0)
     ic50_morr6 = 3.00 * (1.0 + 4.00) + 50.0 / 2.0
+    ic50_mix6 = (50.0 + 100.0) / (50.0 / 25.0 + 100.0 / 75.0)
 
     # L7
     le7 = (LE_FACTOR * 7.50) / 30.0
     lle7 = (9.0 - math.log10(25.0)) - 2.40
+    logd_hh7 = 4.20 - math.log10(1.0 + 10.0 ** (8.40 - 7.40))
+    lle_hh7 = (9.0 - math.log10(50.0)) - logd_hh7
 
     # L8
     papp8 = 9.60e-14 / (1.20 * 1.00e-8)
     rmb8 = (0.500 * 7.60 + 1.50 * 0.230) / (0.500 * 10.0) * 100.0
+    c_eq8 = (0.300 * 20.0) / (0.300 + 0.300)
+    papp_ns8 = -(0.300 * 0.300 / ((0.300 + 0.300) * 0.500 * 3600.0)) * math.log(1.0 - 5.00 / c_eq8)
 
     # L9
     cl9 = (0.0240 * 1000.0) / (1.00 * 0.60)
     thalf9 = math.log(2.0) / 0.0240
+    kapp9 = 0.0400 / (1.0 + 6.00 / 2.00)
 
     # L10
     occ10 = 24.0 / (24.0 + 6.00)
     ctot10 = 24.0 / 0.120
+    kd_eff10 = ((4.00e-4 + 1.60e-3) / 2.00e5) * 1.0e9
+    cu_turn10 = kd_eff10 * (0.750 / (1.0 - 0.750))
 
     # L11
     cv11 = math.hypot(3.00, 4.00) / 50.0 * 100.0
     spike11 = (46.0 - 14.0) / 40.0 * 100.0
+    b_att11 = 2.50 * (12.0**2) / (12.0**2 + 9.00**2)
 
     # L12
     icc12 = 36.0 / (36.0 + 64.0)
     se12 = math.sqrt(36.0 / 5.0 + 64.0 / 30.0)
+    m_star12 = math.sqrt((90.0 / 10.0) * (1.0 - 0.360) / 0.360)
 
     # L13 (Lab)
     dd02, dd03 = traces["DD02"], traces["DD03"]
@@ -165,28 +182,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:crispr-lfc": (lfc1, ""),
         f"{CID}-1:bayesian-ppv": (ppv1, ""),
+        f"{CID}-1:two-stage-rescue-ppv": (ppv2_1, ""),
         f"{CID}-2:hts-z-prime": (zp2, ""),
         f"{CID}-2:plate-percent-activity": (act2, "%"),
+        f"{CID}-2:zprime-from-sb-cv": (zp_sb2, ""),
         f"{CID}-3:hill-slope-ratio": (nh3, ""),
         f"{CID}-3:triage-funnel-purity": (purity3, "%"),
+        f"{CID}-3:inner-filter-transmission": (if_inh3, "%"),
         f"{CID}-4:spr-kd-nm": (kd4, "nM"),
         f"{CID}-4:spr-kobs-rate": (kobs4, "1/s"),
+        f"{CID}-4:spr-rebinding-apparent-koff": (koff_app4, "1/s"),
         f"{CID}-5:itc-gibbs-energy": (dg5, "kJ/mol"),
         f"{CID}-5:itc-wiseman-c": (c5, ""),
+        f"{CID}-5:itc-buffer-protonation-dh": (dh_bind5, "kJ/mol"),
         f"{CID}-6:cheng-prusoff-ki": (ki6, "nM"),
         f"{CID}-6:morrison-ic50-floor": (ic50_morr6, "nM"),
+        f"{CID}-6:mixed-inhibition-ic50": (ic50_mix6, "nM"),
         f"{CID}-7:ligand-efficiency-le": (le7, ""),
         f"{CID}-7:lipophilic-lle": (lle7, ""),
+        f"{CID}-7:henderson-hasselbalch-lle": (lle_hh7, ""),
         f"{CID}-8:caco2-papp-cms": (papp8, "cm/s"),
         f"{CID}-8:transwell-mass-balance": (rmb8, "%"),
+        f"{CID}-8:nonsink-papp-inversion": (papp_ns8, "cm/s"),
         f"{CID}-9:hepatocyte-cl-int-u": (cl9, ""),
         f"{CID}-9:depletion-half-life": (thalf9, "min"),
+        f"{CID}-9:km-saturation-apparent-kdep": (kapp9, "1/min"),
         f"{CID}-10:equilibrium-occupancy": (occ10, ""),
         f"{CID}-10:serum-shifted-total": (ctot10, "nM"),
+        f"{CID}-10:turnover-shifted-kd-eff": (cu_turn10, "nM"),
         f"{CID}-11:biomarker-total-cv": (cv11, "%"),
         f"{CID}-11:spike-recovery": (spike11, "%"),
+        f"{CID}-11:biomarker-attenuation-slope": (b_att11, ""),
         f"{CID}-12:cluster-icc": (icc12, ""),
         f"{CID}-12:true-cluster-se": (se12, ""),
+        f"{CID}-12:optimal-cluster-allocation": (m_star12, ""),
         f"{CID}-13:dd02-z-prime": (dd02_zp, ""),
         f"{CID}-13:dd03-cl-int-u": (dd03_cl, ""),
         f"{CID}-14:coupled-ki-nm": (ki14, "nM"),
@@ -352,7 +381,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_drug_discovery_translation_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -365,7 +394,9 @@ def test_drug_discovery_translation_package_structure_provenance_and_exclusions(
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["biotherapeutic-manufacturing"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(CASES[0]["rubric"]) == 6
+    assert all(crit["points"] == 0 for case in CASES for crit in case["rubric"])
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

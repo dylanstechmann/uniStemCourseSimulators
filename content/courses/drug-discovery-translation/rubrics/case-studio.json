@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "drug-discovery-translation:case",
-      "prompt": "A synthetic equilibrium binding titration at C_u = 20.0 nM yields fractional target occupancy theta = 0.500, and an in-vitro hepatocyte depletion assay yields k_dep = 0.0200 min^-1 at C_cell = 1.00 x 10^6 cells/mL. Explain why neither single measurement uniquely identifies (k_on, k_off) or (CL_int_u, f_u_inc) and propose two orthogonal preclinical perturbations that break the degeneracies without making clinical efficacy or regulatory claims.",
+      "prompt": "A synthetic preclinical discovery package reports four ambiguous assay observations: (1) equilibrium target binding at C_u = 20.0 nM yields occupancy theta = 0.500; (2) suspended hepatocyte depletion at C_cell = 1.00×10⁶ cells/mL yields k_dep = 0.0200 min^-1 alongside a near-unity isolated perfusion extraction E_H = 0.94; (3) an enzyme screen at [E]_T = 40.0 nM yields IC50 = 24.0 nM with steep Hill slope n_H = 1.85 in a low-prevalence library (pi_1 = 0.010); and (4) a noisy proximal biomarker (sigma_eta = sigma_B) shows positive target modulation while functional cellular viability drops. Diagnose each mathematical non-identifiability or artifact degeneracy quantitatively—covering (k_on, k_off), (CL_int_u, f_u_inc) and flow-limited E_H masking, Morrison tight-binding floor vs. colloidal aggregation / PAINS false-positive inflation, and errors-in-variables attenuation plus opposing causal mediation—and propose orthogonal preclinical perturbations that resolve each degeneracy without making efficacy projection, regulatory, or in-vivo regimen claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "drug-discovery-translation-16-objective-1",
@@ -14,19 +14,37 @@
       "rubric": [
         {
           "id": "drug-discovery-translation-case-criterion-1",
-          "criterion": "Identifies that equilibrium occupancy theta = C_u / (C_u + K_D) constrains only the ratio K_D = k_off / k_on and requires time-resolved SPR association/dissociation across concentrations (with k_on*R_max << k_m) to resolve k_on and k_off individually.",
+          "criterion": "Identifies that equilibrium occupancy theta = C_u / (C_u + K_D) constrains only the ratio K_D = k_off / k_on (20.0 nM) and requires time-resolved SPR association/dissociation across concentrations (with mass-transport ratio k_on*R_max/k_m << 1) to resolve k_on, k_off, and residence time tau = 1/k_off individually.",
           "points": 0,
           "levels": []
         },
         {
           "id": "drug-discovery-translation-case-criterion-2",
-          "criterion": "Explains that substrate depletion k_dep = C_cell * f_u_inc * CL_int_u / 1000 constrains only the product f_u_inc * CL_int_u and requires independent equilibrium dialysis or matrix-dilution titration to measure f_u_inc.",
+          "criterion": "Explains that substrate depletion k_dep = C_cell * f_u_inc * CL_int_u / 1000 identifies only the product f_u_inc * CL_int_u while flow-limited extraction E_H = 0.94 (elasticity 1 - E_H = 0.06) masks intrinsic turnover differences, requiring independent equilibrium dialysis or matrix-dilution titration for f_u_inc and lower-clearance/linear-regime kinetics to separate intrinsic stability from nonspecific binding.",
           "points": 0,
           "levels": []
         },
         {
           "id": "drug-discovery-translation-case-criterion-3",
-          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability and preclinical assay interpretation without regulatory licensing, clinical efficacy, or in-vivo exposure claims.",
+          "criterion": "Distinguishes a Morrison tight-binding floor (IC50 = K_i_app + [E]_T/2 = 24.0 nM leaving only K_i_app = 4.0 nM above the 20.0 nM floor, which also steepens apparent n_H toward 2) from colloidal aggregation (which collapses potency with R_det > 5 in 0.01% Triton X-100) using active-site titration, varying [E]_T, and detergent/catalase PAINS controls.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "drug-discovery-translation-case-criterion-4",
+          "criterion": "Quantifies how low prior hit prevalence (pi_1 = 0.010) depresses single-stage PPV under PAINS/aggregation noise and shows how orthogonal counter-screens or cDNA rescue multiply posterior odds via O_post = O_0 * LR_1 * LR_2 to suppress false positives.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "drug-discovery-translation-case-criterion-5",
+          "criterion": "Diagnoses biomarker-to-endpoint slope attenuation (b_att = b * sigma_B^2 / (sigma_B^2 + sigma_eta^2) = 0.50*b when sigma_eta = sigma_B) and causal mediation decomposition tau = c' + a*b where off-target toxicity c' < -a*b causes net functional harm despite favorable proximal biomarker movement.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "drug-discovery-translation-case-criterion-6",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic mathematical model identifiability and preclinical assay interpretation without regulatory licensing, efficacy projection, prescribing, medical advice, or in-vivo regimen claims.",
           "points": 0,
           "levels": []
         }

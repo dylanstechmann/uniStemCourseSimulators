@@ -2121,6 +2121,201 @@
         "significant_figures": 3,
         "dimensions": null
       }
+    },
+    {
+      "id": "lab-measurement-1:molality-conversion",
+      "type": "numeric",
+      "prompt": "An aqueous sucrose solution (M = 342.30 g/mol) has molarity c = 1.50 mol/L and density ρ = 1.197 g/mL at 20 °C. Using b = 1000 c / (1000 ρ − c M), what is its molality in mol/kg of water? Give mol/kg. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-measurement-1-objective-1"
+      ],
+      "feedback": {
+        "hint": "Find the mass of 1 L of solution (1197 g), subtract the mass of 1.50 mol of sucrose to get solvent mass in kg, then divide moles by solvent mass.",
+        "solution": "1 L of solution weighs 1197 g and holds 1.50 × 342.30 = 513.45 g sucrose, leaving 683.55 g (0.68355 kg) water; b = 1.50 / 0.68355 = 2.19 mol/kg.",
+        "lesson_ids": [
+          "lab-measurement-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M derivation-level bench-measurement practice developed with substantial AI assistance on 2026-12-21; no external problem, dataset or figure imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.19,
+        "unit": "",
+        "tolerance": 0.0005501031285005979,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-measurement-2:quadrature-transfer-diluent",
+      "type": "numeric",
+      "prompt": "In a five-step serial dilution (k = 5), each step has independent random relative standard uncertainties of δv/v = 1.20% on the transferred aliquot and δV/V = 0.900% on the final tube volume. Using δC_k / C_k = √(k [(δv/v)² + (δV/V)²]), what is the combined relative standard uncertainty of the fifth tube in percent? Give percent. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-measurement-2-objective-4"
+      ],
+      "feedback": {
+        "hint": "Combine the transfer and final-volume relative errors in quadrature for one step first, then multiply by √5.",
+        "solution": "Per step: √(1.20² + 0.900²) = √2.25 = 1.50%. Over k = 5 independent steps: 1.50 × √5 = 3.35%.",
+        "lesson_ids": [
+          "lab-measurement-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M derivation-level bench-measurement practice developed with substantial AI assistance on 2026-12-21; no external problem, dataset or figure imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 3.35,
+        "unit": "",
+        "tolerance": 0.0008414819545557091,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-measurement-3:z-factor-custom-air",
+      "type": "numeric",
+      "prompt": "At a high-altitude laboratory where air density is ρ_a = 0.000950 g/mL and water density at 22.0 °C is ρ_w = 0.99777 g/mL (steel calibration weights ρ_c = 8.00 g/mL), a pipette set to 500 µL delivers a mean mass of 496.2 mg. Compute Z = (1/(ρ_w − ρ_a))(1 − ρ_a/ρ_c) and find the pipette's systematic trueness error ((V̄ − 500)/500 × 100) in percent, keeping the sign. Give percent. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-measurement-3-objective-4",
+        "lab-measurement-3-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute Z from the force balance first, convert 496.2 mg to microlitres via V̄ = m × Z, then take (V̄ − 500)/500 × 100.",
+        "solution": "Z = (1/(0.99777 − 0.000950))(1 − 0.000950/8.00) = 1.00307 µL/mg; V̄ = 496.2 × 1.00307 = 497.72 µL; systematic error = (497.72 − 500)/500 × 100 = −0.455%.",
+        "lesson_ids": [
+          "lab-measurement-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M derivation-level bench-measurement practice developed with substantial AI assistance on 2026-12-21; no external problem, dataset or figure imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": -0.455,
+        "unit": "",
+        "tolerance": 0.00011429083263368587,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-measurement-4:tare-difference-min-weight",
+      "type": "numeric",
+      "prompt": "An analytical balance has a single-reading repeatability of σ = 0.0600 mg. Weighing a hygroscopic reagent by difference (gross minus tare across two independent readings) gives net standard deviation σ_net = √2 σ. Using coverage factor k = 2 and required relative tolerance U_req = 0.200% (0.00200), what is the minimum transferable mass m_min = k σ_net / U_req in milligrams? Give mg. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-measurement-4-objective-1",
+        "lab-measurement-4-objective-3"
+      ],
+      "feedback": {
+        "hint": "First multiply σ by √2 for the two independent readings, then divide k σ_net by 0.00200.",
+        "solution": "σ_net = √2 × 0.0600 = 0.08485 mg; m_min = 2 × 0.08485 / 0.00200 = 84.9 mg.",
+        "lesson_ids": [
+          "lab-measurement-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M derivation-level bench-measurement practice developed with substantial AI assistance on 2026-12-21; no external problem, dataset or figure imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 84.9,
+        "unit": "",
+        "tolerance": 0.02132591580351633,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-measurement-5:van-slyke-buffer-capacity",
+      "type": "numeric",
+      "prompt": "A monoprotic buffer has total concentration C_tot = 150 mmol/L and pKa = 7.20. Neglecting water autoprotolysis, use the Van Slyke equation β = (ln 10) C_tot K_a [H⁺] / (K_a + [H⁺])² (with [H⁺]/K_a = 10^(pKa − pH)) to calculate the buffer capacity β at pH = 7.80, in mmol/L per pH unit. Give mmol/L per pH unit. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-measurement-5-objective-3"
+      ],
+      "feedback": {
+        "hint": "Set u = [H⁺]/K_a = 10^(7.20 − 7.80) = 10^(−0.60), then compute (ln 10) × C_tot × u / (1 + u)².",
+        "solution": "u = 10^(−0.60) = 0.2512; u/(1 + u)² = 0.1605; β = (ln 10) × 150 × 0.1605 = 55.4 mmol/L per pH unit (down from 86.3 at pH = pKa).",
+        "lesson_ids": [
+          "lab-measurement-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M derivation-level bench-measurement practice developed with substantial AI assistance on 2026-12-21; no external problem, dataset or figure imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 55.4,
+        "unit": "",
+        "tolerance": 0.01391585083056307,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
+    },
+    {
+      "id": "lab-measurement-6:stray-light-apparent-absorbance",
+      "type": "numeric",
+      "prompt": "A spectrophotometer has stray-light fraction α = 0.0200 (2.00%). For a concentrated sample whose true Beer–Lambert absorbance is A = 2.00, use A_app = −log₁₀((10^(−A) + α)/(1 + α)) to find the apparent absorbance reported by the instrument. Keep full precision in intermediate calculations. Enter the number only, to three significant figures.",
+      "points": 1,
+      "objective_ids": [
+        "lab-measurement-6-objective-2",
+        "lab-measurement-6-objective-1"
+      ],
+      "feedback": {
+        "hint": "Compute T_true = 10^(−2.00) = 0.0100, form T_app = (0.0100 + 0.0200)/(1 + 0.0200), then take −log₁₀(T_app).",
+        "solution": "T_app = (0.0100 + 0.0200)/1.0200 = 0.02941; A_app = −log₁₀(0.02941) = 1.53, compressed nearly 24% below the true value of 2.00.",
+        "lesson_ids": [
+          "lab-measurement-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Wave 6M derivation-level bench-measurement practice developed with substantial AI assistance on 2026-12-21; no external problem, dataset or figure imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.53,
+        "unit": "",
+        "tolerance": 0.00038431862402096566,
+        "unit_required": false,
+        "significant_figures": 3,
+        "dimensions": null
+      }
     }
   ]
 }

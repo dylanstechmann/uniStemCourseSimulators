@@ -297,6 +297,38 @@
       }
     },
     {
+      "id": "cell-culture-stem-cell-lab-1:bypass-leak-log-reduction",
+      "type": "numeric",
+      "prompt": "Two intact 99.97% HEPA filter stages operate in series inside a synthetic biosafety cabinet, but a perimeter seal defect allows a volumetric bypass leak fraction f_leak = 0.00020 (0.020%) to circumvent both stages unfiltered. Using P_eff = f_leak + (1 - f_leak)*P_tot, calculate the resulting effective log-reduction value LRV = -log10(P_eff). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.6987746548472153,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute intact P_tot = (1 - 0.9997)^2, substitute into P_eff = f_leak + (1 - f_leak)*P_tot, then evaluate -log10(P_eff).",
+        "solution": "Intact P_tot = 9.00×10⁻⁸, so P_eff = 2.00×10⁻⁴ + (0.9998)(9.00×10⁻⁸) = 2.001×10⁻⁴ and LRV = -log10(2.001×10⁻⁴) = 3.699 (down from 7.046 intact).",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "cell-culture-stem-cell-lab-2:viable-conc-millions",
       "type": "numeric",
       "prompt": "A synthetic single-cell suspension mixed with Trypan Blue (total dilution factor D = 2.0) yields 216 viable cells across k = 4 large 1 mm^2 hemocytometer squares (depth 0.10 mm). Calculate the original viable-cell concentration in millions of cells/mL (10^6 cells/mL). Enter the numerical value only.",
@@ -584,6 +616,39 @@
         "kind": "original",
         "modifications": [
           "Original synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-2:quadrature-total-cv-pct",
+      "type": "numeric",
+      "prompt": "A synthetic hemocytometer viable count tallies N_live = 250 single cells while independent pipetting dilution uncertainty is 2.5% (0.025) and coverglass chamber-depth tolerance is 2.0% (0.020). Propagate all three independent relative variances in quadrature to find the total relative concentration uncertainty CV_Cv in percent (%). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-2-objective-2",
+        "cell-culture-stem-cell-lab-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 7.088723439378914,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate CV_Cv = sqrt(1/N_live + (sigma_D/D)^2 + (sigma_h/h)^2) and multiply by 100%.",
+        "solution": "1/250 = 0.00400, 0.025^2 = 0.000625, and 0.020^2 = 0.000400 sum to 0.005025; sqrt(0.005025) = 0.07089, or 7.09%.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -885,6 +950,41 @@
       }
     },
     {
+      "id": "cell-culture-stem-cell-lab-3:plating-corrected-doubling-time",
+      "type": "numeric",
+      "prompt": "A synthetic culture is seeded with N_0 = 2.00×10⁵ viable cells, of which plating efficiency eta_attach = 0.75 successfully attach before a post-passage lag t_lag = 8.0 h. Harvesting at elapsed time t = 80.0 h yields N_f = 2.40×10⁶ viable cells. Calculate the true lag- and attachment-corrected exponential doubling time t_d in hours (h). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-3-objective-1",
+        "cell-culture-stem-cell-lab-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 18.0,
+        "unit": "h",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute effective initial attached biomass N_0,eff = eta_attach * N_0, find true doublings log2(N_f / N_0,eff), and divide (t - t_lag) by Delta_PDL_true.",
+        "solution": "N_0,eff = 0.75 * 2.00×10⁵ = 1.50×10⁵ cells, giving N_f / N_0,eff = 16.0 (Delta_PDL_true = 4.00) over 80.0 - 8.0 = 72.0 h, so t_d = 72.0 / 4.00 = 18.0 h.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "cell-culture-stem-cell-lab-4:bicarbonate-ph",
       "type": "numeric",
       "prompt": "A synthetic medium containing 26.0 mM HCO3- is equilibrated at 37 C with CO2 partial pressure p_CO2 = 0.0469 atm (use pK_a' = 6.10 and K_H = 30.0 mM/atm). Calculate the equilibrium pH. Enter the value and unit (e.g., 7.35 pH).",
@@ -1175,6 +1275,39 @@
         "kind": "original",
         "modifications": [
           "Original synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-4:altitude-lactate-ph",
+      "type": "numeric",
+      "prompt": "A synthetic bicarbonate medium starts at [HCO3-] = 26.0 mM inside a humidified 37 C incubator (P_H2O = 0.0620 atm, K_H = 30.0 mM/atm, pK_a' = 6.10) operating at high-altitude barometric pressure P_atm = 0.850 atm and dry gas setpoint f_CO2 = 0.050. After metabolic glycolysis consumes 8.0 mM of bicarbonate via 1:1 lactic-acid neutralization, calculate the resulting equilibrium pH. Enter the value and unit (pH).",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-4-objective-1",
+        "cell-culture-stem-cell-lab-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 7.282655028558069,
+        "unit": "pH",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute humidified p_CO2 = f_CO2 * (P_atm - P_H2O) and remaining [HCO3-] = 26.0 - 8.0 mM, then apply Henderson-Hasselbalch.",
+        "solution": "p_CO2 = 0.050 * (0.850 - 0.0620) = 0.0394 atm, [CO2(aq)] = 30.0 * 0.0394 = 1.182 mM, [HCO3-] = 18.0 mM, and pH = 6.10 + log10(18.0 / 1.182) = 7.283 pH.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1478,6 +1611,41 @@
       }
     },
     {
+      "id": "cell-culture-stem-cell-lab-5:hypoxic-core-radius-um",
+      "type": "numeric",
+      "prompt": "A synthetic spherical hPSC aggregate of radius R = 195.0 um respires uniformly at zero-order rate q_O2 = 6.00×10⁻² mM/s with tissue diffusivity D_O2 = 2.00×10⁻⁵ cm^2/s, surface oxygen C_0 = 0.200 mM, and hypoxic threshold C_crit = 0.020 mM (confirming C(0) > 0 everywhere). Using the parabolic spherical Krogh/Fick profile, calculate the hypoxic-core radius r_crit (where C(r_crit) = C_crit) in micrometers (um). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-5-objective-2",
+        "cell-culture-stem-cell-lab-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 44.99999999999992,
+        "unit": "μm",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute R_max^2 = 10^8 * 6 * D_O2 * (C_0 - C_crit) / q_O2 in um^2, verify C(0) > 0, and solve r_crit = sqrt(R^2 - R_max^2).",
+        "solution": "R_max^2 = 36000 um^2 (R_max = 189.7 um) and C(0) = 0.00988 mM > 0; thus r_crit = sqrt(195.0^2 - 36000) = sqrt(2025) = 45.0 um.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "cell-culture-stem-cell-lab-6:qpcr-fold-change",
       "type": "numeric",
       "prompt": "In a synthetic pluripotency RT-qPCR assay (assuming 100% efficiency), sample C_q values are 21.4 (OCT4) and 18.2 (GAPDH), while differentiated control C_q values are 26.4 (OCT4) and 18.2 (GAPDH). Calculate the relative fold change 2^(-Delta_Delta_Cq) of OCT4 in the sample vs. control. Enter the numerical value only.",
@@ -1765,6 +1933,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-6:pfaffl-from-slopes",
+      "type": "numeric",
+      "prompt": "In a synthetic RT-qPCR assay, standard curves yield target slope m_t = -3.65 and reference slope m_r = -3.40. A stem-cell sample exhibits Delta_Cq,t = Cq,t,ctrl - Cq,t,samp = 6.0 cycles and Delta_Cq,r = Cq,r,ctrl - Cq,r,samp = 1.0 cycle. First derive each amplification factor (1 + E = 10^(-1/m)), then calculate the efficiency-corrected Pfaffl fold change FC_Pfaffl. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 22.37267786129067,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate 1 + E_t = 10^(1/3.65) and 1 + E_r = 10^(1/3.40), then compute (1 + E_t)^6.0 / (1 + E_r)^1.0.",
+        "solution": "1 + E_t = 1.8792 and 1 + E_r = 1.9684, giving FC_Pfaffl = (1.8792)^6.0 / 1.9684 = 44.04 / 1.9684 = 22.37 (compared with naive 2^5 = 32.0).",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2060,6 +2260,38 @@
       }
     },
     {
+      "id": "cell-culture-stem-cell-lab-7:serial-mycoplasma-ppv",
+      "type": "numeric",
+      "prompt": "A routine synthetic cell bank with prior mycoplasma prevalence pi_0 = 0.010 tests positive on an initial assay (Se = 0.960, Sp = 0.990) and subsequently tests positive on an independent orthogonal confirmatory assay with identical Se = 0.960 and Sp = 0.990. Calculate the updated posterior probability PPV_2 (as a dimensionless fraction between 0 and 1) after both positive results. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.9893719806763285,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use likelihood-ratio odds updating Odds_2 = (Se / (1 - Sp))^2 * (pi_0 / (1 - pi_0)), then convert via PPV_2 = Odds_2 / (1 + Odds_2).",
+        "solution": "LR_+ = 0.960 / 0.010 = 96.0; Odds_0 = 0.010 / 0.990, so Odds_2 = 96.0^2 * (0.010 / 0.990) = 93.09 and PPV_2 = 93.09 / 94.09 = 0.9894.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "cell-culture-stem-cell-lab-8:boyle-vant-hoff-ratio",
       "type": "numeric",
       "prompt": "A synthetic cell has osmotically inactive volume fraction v_b = 0.25 and isotonic osmolality Pi_0 = 300 mOsm/kg. Using the Boyle-van 't Hoff equation at hypertonic non-permeating osmolality Pi = 1200 mOsm/kg, calculate the equilibrium normalized volume V / V_0. Enter the numerical value only.",
@@ -2347,6 +2579,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-8:off-optimum-cryo-survival-pct",
+      "type": "numeric",
+      "prompt": "A synthetic two-factor cryopreservation envelope S(B) = exp(-alpha/B - beta*B) has slow-cooling parameter alpha = 0.15 C/min and achieves peak survival at optimal cooling rate B* = 1.50 C/min. First derive beta from B* = sqrt(alpha/beta), then calculate the post-thaw survival percentage S(B) in percent (%) when cooling occurs 3 times too fast at B = 4.50 C/min. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 71.65313105737893,
+        "unit": "%",
+        "tolerance": 0.3,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve beta = alpha / (B*)^2, evaluate exp(-alpha/B - beta*B) at B = 4.50 C/min, and multiply by 100%.",
+        "solution": "beta = 0.15 / 1.50^2 = 0.06667 min/C; at B = 4.50 C/min, exponent = -0.15/4.50 - 0.06667*4.50 = -1/3, giving S = exp(-1/3) * 100% = 71.65%.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2642,6 +2906,38 @@
       }
     },
     {
+      "id": "cell-culture-stem-cell-lab-9:woolf-or-lower-ci",
+      "type": "numeric",
+      "prompt": "A multi-table synthetic lot-join audit across 32 independent vessels records a = 12 positive and b = 4 negative vessels exposed to suspect reagent lot MX-21, versus c = 2 positive and d = 14 negative unexposed vessels. Using OR = (a*d)/(b*c), Woolf standard error SE(ln OR) = sqrt(1/a + 1/b + 1/c + 1/d), and z = 1.96, calculate the 95% lower confidence bound OR_LCL = exp(ln(OR) - 1.96*SE(ln OR)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.2549944303373555,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute OR = 21.0, SE(ln OR) = sqrt(1/12 + 1/4 + 1/2 + 1/14), and exponentiate ln(21.0) - 1.96 * SE.",
+        "solution": "OR = 168 / 8 = 21.0 (ln OR = 3.0445) and SE(ln OR) = sqrt(0.9048) = 0.9512; OR_LCL = exp(3.0445 - 1.96 * 0.9512) = 3.255 (> 1).",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "cell-culture-stem-cell-lab-10:colony-circularity",
       "type": "numeric",
       "prompt": "A segmented phase-contrast hPSC colony has area A = 1.25 mm^2 and perimeter P = 4.50 mm. Calculate its dimensionless isoperimetric circularity C = 4*pi*A / P^2. Enter the numerical value only.",
@@ -2929,6 +3225,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-10:required-fov-count",
+      "type": "numeric",
+      "prompt": "In a large synthetic hPSC culture dish, a fraction p_fov = 0.15 of non-overlapping microscopy fields contain an atypical differentiated patch. Under independent random sampling, what minimum integer number of fields m_req must be inspected so the false-negative miss probability P_miss = (1 - p_fov)^m does not exceed 0.05 (guaranteeing at least 95% detection)? Enter the integer value only.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 19.0,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve (1 - 0.15)^m <= 0.05 via m >= ln(0.05) / ln(0.85) and round up to the next integer.",
+        "solution": "m >= ln(0.05) / ln(0.85) = -2.9957 / -0.1625 = 18.43, so rounding up gives m_req = 19 fields.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3232,6 +3560,40 @@
       }
     },
     {
+      "id": "cell-culture-stem-cell-lab-11:attachment-t90-hours",
+      "type": "numeric",
+      "prompt": "Seeded synthetic hPSC clumps follow first-order matrix attachment kinetics f_att(t) = f_inf * (1 - exp(-k_att * t)) with asymptotic plateau f_inf = 0.90. An intermediate assay at t = 2.0 h measures f_att(2.0 h) = 0.45 (half of plateau). First solve for k_att, then calculate the time t_90 in hours (h) required to reach 90% of the asymptotic plateau (f_att = 0.81). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.643856189774725,
+        "unit": "h",
+        "tolerance": 0.08,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "From 0.45 / 0.90 = 0.50 = 1 - exp(-2*k_att), find k_att = ln(2) / 2.0 h^-1, then solve t_90 = ln(10) / k_att.",
+        "solution": "k_att = ln(2) / 2.0 = 0.3466 h^-1, so t_90 = ln(10) / k_att = 2.0 * log2(10) = 6.64 h.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "cell-culture-stem-cell-lab-12:z-prime-factor",
       "type": "numeric",
       "prompt": "A synthetic marker assay yields positive-control mean mu_p = 85.0 (SD sigma_p = 3.0) and negative-control mean mu_n = 15.0 (SD sigma_n = 2.0). Calculate the dimensionless assay screening Z'-factor. Enter the numerical value only.",
@@ -3521,6 +3883,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "cell-culture-stem-cell-lab-12:replicated-total-cv-pct",
+      "type": "numeric",
+      "prompt": "A synthetic pluripotency assay exhibits independent biological culture-to-culture variability CV_bio = 6.0% and single-read analytical measurement variability CV_assay = 12.0%. When m = 4 independent technical assay replicates are averaged per biological culture, calculate the resulting culture-level relative variability CV_rep in percent (%). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "cell-culture-stem-cell-lab-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 8.48528137423857,
+        "unit": "%",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Technical replicate averaging divides analytical variance by m while biological variance stays fixed: CV_rep = sqrt(CV_bio^2 + CV_assay^2 / m).",
+        "solution": "CV_rep = sqrt(6.0^2 + 12.0^2 / 4) = sqrt(36.0 + 36.0) = sqrt(72.0) = 8.49%.",
+        "lesson_ids": [
+          "cell-culture-stem-cell-lab-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original Wave 6M derivation-level synthetic cell-culture and stem-cell laboratory concepts practice item developed with AI assistance on 2026-12-21 (version 0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

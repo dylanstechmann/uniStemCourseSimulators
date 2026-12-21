@@ -1,8 +1,8 @@
 # Bioethics in Regenerative and Translational Science
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
-Rigorous conceptual and quantitative bioethics linking Belmont, Helsinki, and principlist decision models, informed-consent comprehension bounds, animal-research 3Rs power and harm-benefit analysis, Bayesian false-discovery rate and publication-bias audits, genomic $k$-anonymity and re-identification entropy, $\varepsilon$-differential privacy utility trade-offs, algorithmic fairness parity and Chouldechova calibration impossibility bounds, stem-cell/organoid/chimera oversight margins, somatic vs. germline editing risk propagation, dual-use biosecurity (DURC) risk-benefit modeling, distributive equity (Atkinson $U_{\text{EDE}}$, Gini), and responsible uncertainty communication across synthetic models.
+Rigorous conceptual and quantitative bioethics linking Belmont, Helsinki, and principlist decision models (EVPI, harm-aversion switching, minimax regret, and normalized moral uncertainty), informed-consent comprehension bounds (iterative teach-back, Fréchet–Hoeffding correlation bounds, and log-odds framing distortion), animal-research 3Rs power, covariance blocking, and O'Brien–Fleming sequential reduction, Bayesian false-discovery rate (FPRP), competing-team winner's curse, multiplicity, and publication-bias audits, genomic $k$-anonymity, entropy $\ell$-diversity, $t$-closeness, and Hardy–Weinberg Shannon re-identification entropy, $\varepsilon$- and $(\varepsilon, \delta)$-differential privacy proofs, posterior membership bounds, and composition trade-offs, algorithmic fairness parity, Chouldechova/Kleinberg calibration impossibility, and Bayes cost thresholds, stem-cell/organoid/chimera attenuation inversion, clonal expansion, and non-compensatory oversight triggers, somatic vs. germline editing off-target accumulation, Wright–Fisher drift, PGT bounds, and coupled selection-discounted intergenerational harm, dual-use biosecurity (DURC) $\beta$-factor common-mode floors and tail-dispersion risk modeling, distributive equity (Atkinson $U_{\text{EDE}}$ limits, prioritarian weights, ICER Pareto frontiers, Gini, and polygenic portability), and responsible uncertainty communication (inverse-ARR propagation and sequential Bayesian replication) across synthetic models.
 
 ## Prerequisites
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Ethical Frameworks, Principlism, Belmont/Helsinki Foundations, and Quantitative Decision Models](modules/01-principlism-belmont-helsinki-decision-models.md) | 6 | 4 |
-| 2 | [Informed Consent, Comprehension Metrics, Framing Bias, and Decision Capacity](modules/02-informed-consent-comprehension-information-entropy.md) | 6 | 4 |
-| 3 | [Animal Research Ethics, the 3Rs Framework, Statistical Power, and Harm-Benefit Analysis](modules/03-animal-research-3rs-power-harm-benefit.md) | 6 | 4 |
-| 4 | [Research Integrity, Bayesian False-Discovery Rate, Multiplicity, and Publication Bias](modules/04-research-integrity-bayesian-fdr-publication-bias.md) | 6 | 4 |
-| 5 | [Genomic Data Privacy: k-Anonymity, l-Diversity, and Re-Identification Entropy](modules/05-genomic-privacy-k-anonymity-reidentification-entropy.md) | 6 | 4 |
-| 6 | [Differential Privacy and Biobank Utility-Privacy Trade-Offs](modules/06-differential-privacy-biobanks-utility-tradeoffs.md) | 6 | 4 |
-| 7 | [Algorithmic Fairness in Biomedical Models: Parity, Calibration, and Impossibility Bounds](modules/07-algorithmic-fairness-parity-calibration-impossibility.md) | 6 | 4 |
-| 8 | [Stem-Cell, Organoid, and Chimera Ethics: Moral Status, Neural Complexity, and Governance Thresholds](modules/08-stem-cell-organoid-chimera-governance.md) | 6 | 4 |
-| 9 | [Somatic vs. Germline Gene Editing: Heritability, Off-Target Propagation, and Intergenerational Governance](modules/09-somatic-vs-germline-gene-editing-risk-propagation.md) | 6 | 4 |
-| 10 | [Dual-Use Research of Concern (DURC) and Biosecurity Risk-Benefit Modeling](modules/10-dual-use-biosecurity-durc-risk-benefit.md) | 6 | 4 |
-| 11 | [Distributive Justice, Scarce Resource Allocation, and Equitable Access Models](modules/11-distributive-justice-equitable-access-allocation.md) | 6 | 4 |
-| 12 | [Responsible Scientific Communication, Hype Audits, and Uncertainty Reporting](modules/12-biotech-communication-hype-evidence-ladders.md); [Virtual Lab: Synthetic Privacy, Algorithmic Fairness, and Publication-Bias Trace Reconciliation](labs/bioethics-governance-audit-lab.md) | 12 | 8 |
+| 1 | [Ethical Frameworks, Principlism, Belmont/Helsinki Foundations, and Quantitative Decision Models](modules/01-principlism-belmont-helsinki-decision-models.md) | 7 | 5 |
+| 2 | [Informed Consent, Comprehension Metrics, Framing Bias, and Decision Capacity](modules/02-informed-consent-comprehension-information-entropy.md) | 7 | 5 |
+| 3 | [Animal Research Ethics, the 3Rs Framework, Statistical Power, and Harm-Benefit Analysis](modules/03-animal-research-3rs-power-harm-benefit.md) | 7 | 5 |
+| 4 | [Research Integrity, Bayesian False-Discovery Rate, Multiplicity, and Publication Bias](modules/04-research-integrity-bayesian-fdr-publication-bias.md) | 7 | 5 |
+| 5 | [Genomic Data Privacy: k-Anonymity, l-Diversity, and Re-Identification Entropy](modules/05-genomic-privacy-k-anonymity-reidentification-entropy.md) | 7 | 5 |
+| 6 | [Differential Privacy and Biobank Utility-Privacy Trade-Offs](modules/06-differential-privacy-biobanks-utility-tradeoffs.md) | 7 | 5 |
+| 7 | [Algorithmic Fairness in Biomedical Models: Parity, Calibration, and Impossibility Bounds](modules/07-algorithmic-fairness-parity-calibration-impossibility.md) | 7 | 5 |
+| 8 | [Stem-Cell, Organoid, and Chimera Ethics: Moral Status, Neural Complexity, and Governance Thresholds](modules/08-stem-cell-organoid-chimera-governance.md) | 7 | 5 |
+| 9 | [Somatic vs. Germline Gene Editing: Heritability, Off-Target Propagation, and Intergenerational Governance](modules/09-somatic-vs-germline-gene-editing-risk-propagation.md) | 7 | 5 |
+| 10 | [Dual-Use Research of Concern (DURC) and Biosecurity Risk-Benefit Modeling](modules/10-dual-use-biosecurity-durc-risk-benefit.md) | 7 | 5 |
+| 11 | [Distributive Justice, Scarce Resource Allocation, and Equitable Access Models](modules/11-distributive-justice-equitable-access-allocation.md) | 7 | 5 |
+| 12 | [Responsible Scientific Communication, Hype Audits, and Uncertainty Reporting](modules/12-biotech-communication-hype-evidence-ladders.md); [Virtual Lab: Synthetic Privacy, Algorithmic Fairness, and Publication-Bias Trace Reconciliation](labs/bioethics-governance-audit-lab.md) | 13 | 9 |
 | 13 | [Coupled Multi-Constraint Ethical Trade-Offs: Privacy, Fairness, Power, and Biosecurity](modules/13-coupled-ethics-governance-tradeoffs.md); [Coupled Translational Governance Audit Project Guide (Optional, Ungraded)](assignments/translational-governance-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Multi-Constraint Ethical Audits in Translational Research](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Normative and Statistical Model Identifiability in Bioethics](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 34 seeded `authored-variants-v1` variants across numeric items), 68 retrieval cards, 1 synthetic CSV governance trace virtual lab (`labs/bioethics-governance-audit-lab.md`), 1 optional translational governance audit project guide (`assignments/translational-governance-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory: 17 modules/lessons, 114 public practice items (with 34 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV governance trace virtual lab (`labs/bioethics-governance-audit-lab.md`), 1 optional translational governance audit project guide (`assignments/translational-governance-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

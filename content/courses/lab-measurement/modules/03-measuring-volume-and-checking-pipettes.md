@@ -59,6 +59,83 @@ where ρ_water depends on temperature, ρ_air ≈ 0.0012 g/mL, and ρ_weights = 
 
 Whether the pipette passes depends on acceptance limits, which a laboratory takes from its SOP, the manufacturer or ISO 8655 for the pipette's size and volume. The [bench practice](#/bench/micropipette-gravimetric-verification) simulation uses practice limits of ±0.8% systematic and 0.3% random at 1000 µL. A pipette that fails either limit is taken out of use, then adjusted or serviced and checked again.
 
+## First-principles derivation
+
+Gravimetric pipette calibration translates an electronic balance reading $m$ into a true delivered volume $V$ by applying Archimedes' principle to both the dispensed water and the balance's internal reference weights.
+
+### 1. Force-balance derivation of the ISO 8655 gravimetric $Z$-factor
+
+An analytical balance is adjusted against stainless-steel reference weights of conventional density $\rho_c = 8.0\text{ g/mL}$ (equivalently $8000\text{ kg/m}^3$) immersed in laboratory air of density $\rho_a \approx 0.0012\text{ g/mL}$ ($1.2\text{ kg/m}^3$). When the balance display reads an apparent mass $m$, the net downward force exerted on the pan equals the weight minus the buoyant upthrust of a reference mass $m$ displacing air volume $m/\rho_c$:
+
+$$
+F_{\text{ref}} = m\,g - \rho_a\left(\frac{m}{\rho_c}\right)g = m\left(1 - \frac{\rho_a}{\rho_c}\right)g
+$$
+
+Now dispense a volume $V$ of pure water at temperature $T$ with density $\rho_w(T)$ into a tared vessel. Its true mass is $\rho_w(T)\,V$, and it displaces an identical volume $V$ of air, so its net downward force on the pan is
+
+$$
+F_{\text{water}} = \rho_w(T)\,V\,g - \rho_a\,V\,g = \left(\rho_w(T) - \rho_a\right)V\,g
+$$
+
+Equating $F_{\text{water}} = F_{\text{ref}}$ and cancelling gravitational acceleration $g$ gives the exact balance equilibrium condition:
+
+$$
+\left(\rho_w(T) - \rho_a\right)V = m\left(1 - \frac{\rho_a}{\rho_c}\right)
+$$
+
+Solving for $V$ defines the ISO 8655 gravimetric conversion factor $Z(T)$:
+
+$$
+V = m \cdot Z(T), \qquad Z(T) = \frac{1}{\rho_w(T) - \rho_a}\left(1 - \frac{\rho_a}{\rho_c}\right)
+$$
+
+Notice the two distinct physical corrections inside $Z(T)$: (1) water is less dense than $1.0000\text{ g/mL}$ at room temperature ($1/\rho_w(20\,^\circ\text{C}) \approx 1.00180\text{ }\mu\text{L/mg}$), and (2) water displaces much more air per gram than steel weights, adding another $+0.00105\text{ }\mu\text{L/mg}$ of net buoyancy correction so that $Z(20\,^\circ\text{C}) \approx 1.0029\text{ }\mu\text{L/mg}$.
+
+### 2. Systematic trueness error versus random repeatability CV
+
+From $n$ replicate gravimetric deliveries $V_1, \dots, V_n$ at nominal setting $V_0$, the sample mean $\bar{V}$ and sample standard deviation $s_V$ separate the two orthogonal error components:
+
+$$
+e_s = \frac{\bar{V} - V_0}{V_0}, \qquad s_V = \sqrt{\frac{1}{n - 1}\sum_{i=1}^{n}(V_i - \bar{V})^2}, \qquad \text{CV} = \frac{s_V}{\bar{V}}
+$$
+
+Because the standard error of the sample mean scales as $\text{SE}(\bar{V}) = s_V / \sqrt{n}$, increasing the number of replicates $n$ narrows the confidence interval around $\bar{V}$ and sharpens the estimate of $e_s$, yet it leaves the true systematic offset $e_s$ untouched. In a single delivery drawn randomly from a pipette with bias $e_s$ and relative repeatability $\text{CV}$, the root-mean-square total relative error is $\sqrt{e_s^2 + \text{CV}^2}$, which is why qualification checks enforce separate acceptance ceilings on $|e_s|$ and $\text{CV}$.
+
+### 3. Thermal expansion sensitivity of $Z(T)$ and the air cushion
+
+Differentiating $\ln Z(T)$ with respect to temperature $T$ (holding $\rho_a$ and $\rho_c$ nearly constant over a few kelvin) links $Z$-factor drift directly to water's volumetric thermal expansion coefficient $\alpha_w(T) = -\frac{1}{\rho_w}\frac{d\rho_w}{dT}$:
+
+$$
+\frac{1}{Z}\frac{dZ}{dT} = -\frac{1}{\rho_w - \rho_a}\frac{d\rho_w}{dT} \approx \alpha_w(T)
+$$
+
+Between $20\,^\circ\text{C}$ and $25\,^\circ\text{C}$, $\alpha_w$ rises from $0.021\%\text{ per }^\circ\text{C}$ to $0.026\%\text{ per }^\circ\text{C}$—meaning a $5\,^\circ\text{C}$ error in recording water temperature introduces roughly a $0.12\%$ systematic error in $Z$. A far larger thermal effect hits the **air cushion** inside an air-displacement pipette: treating the trapped air pocket of volume $V_{\text{air}}$ as an ideal gas at constant pressure gives
+
+$$
+\frac{\Delta V_{\text{air}}}{V_{\text{air}}} = \frac{\Delta T}{T} \approx \frac{\Delta T}{295\text{ K}} \approx 0.34\%\text{ per }^\circ\text{C}
+$$
+
+When a warm hand heats the pipette barrel by $3\,^\circ\text{C}$ relative to cold liquid, thermal expansion of the dead air cushion pushes out roughly $1\%$ extra volume (or shifts the aspiration stroke by several percent if $V_{\text{air}} > V_0$), far exceeding the water-density shift.
+
+## Quantitative scaling and regime comparison
+
+The table below shows how water density $\rho_w(T)$, gravimetric $Z(T)$ (at $\rho_a = 0.0012\text{ g/mL}$, $\rho_c = 8.0\text{ g/mL}$), thermal sensitivity, and relative low-end error scale across operating regimes:
+
+| Operating condition | Water density $\rho_w$ (g/mL) | $Z(T)$ ($\mu\text{L/mg}$) | Thermal sensitivity $\frac{1}{Z}\frac{dZ}{dT}$ | Bias if treating $\text{mg}$ as $\mu\text{L}$ | Dominant error driver |
+| --- | --- | --- | --- | --- | --- |
+| Cool lab ($15.0\,^\circ\text{C}$) | $0.99910$ | $1.0020$ | $+0.015\%/\,^\circ\text{C}$ | $-0.20\%$ | Buoyancy ($\sim 0.11\%$) exceeds density deficit |
+| Standard reference ($20.0\,^\circ\text{C}$) | $0.99821$ | $1.0029$ | $+0.021\%/\,^\circ\text{C}$ | $-0.29\%$ | Balanced density ($0.18\%$) and buoyancy ($0.11\%$) |
+| Warm bench ($25.0\,^\circ\text{C}$) | $0.99705$ | $1.0040$ | $+0.026\%/\,^\circ\text{C}$ | $-0.40\%$ | Water expansion + accelerated evaporation |
+| Hot room ($30.0\,^\circ\text{C}$) | $0.99565$ | $1.0054$ | $+0.030\%/\,^\circ\text{C}$ | $-0.54\%$ | Evaporation loss during micro-volume weighing |
+| High altitude ($20.0\,^\circ\text{C}$, $\rho_a = 0.00095$) | $0.99821$ | $1.0026$ | $+0.021\%/\,^\circ\text{C}$ | $-0.26\%$ | Reduced air buoyancy lowers $Z$ by $0.022\%$ |
+
+## Model breakdown and bench confounders
+
+- **Evaporation drift at micro-volumes.** At $10\text{--}20\,\mu\text{L}$, losing $0.05\text{ mg}$ of water before balance stabilization mimics a $-0.25\%$ to $-0.50\%$ under-delivery; evaporation traps and timed blank corrections are required for small-volume checks.
+- **Liquid density and hydrostatic head.** Air-displacement pipettes assume aqueous density ($\sim 1.0\text{ g/mL}$). Dense liquids (glycerol, chloroform) stretch the air cushion downward and under-deliver; positive-displacement pipettes avoid this by eliminating the air cushion.
+- **Volatile solvent vapor pressure.** Acetone, methanol, and ethanol evaporate into the air cushion during aspiration, forcing droplets out of the tip; pre-wetting plus reverse or positive-displacement pipetting restores control.
+- **Tip fit and worn O-rings.** A leaking collar or worn piston seal breaks air-cushion conservation, inflating $\text{CV}$ and causing erratic negative drift that no $Z(T)$ factor can correct.
+
 ## Common mistakes
 
 - Pouring a solution out of a TC flask and treating the poured volume as exact.

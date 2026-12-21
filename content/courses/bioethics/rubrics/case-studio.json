@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "bioethics:case",
-      "prompt": "A synthetic translational literature reports PPV = 0.8000 at alpha = 0.05 and power = 0.80, while a synthetic resource allocation achieves utilitarian mean u_bar = 0.650. Explain why neither scalar match uniquely identifies (R, u) or subgroup utilities (u_1, u_2) and propose two orthogonal perturbations or checks that break these degeneracies without claiming IRB, clinical trial, or regulatory authority.",
+      "prompt": "A synthetic translational governance audit reports five single-point scalar summaries: (1) a literature stream reports PPV = 0.8000 at alpha = 0.05 and power = 0.80; (2) an access allocation reports utilitarian mean u_bar = 0.650; (3) a biobank claims k = 5-anonymity while releasing k_q = 6 sequential Laplace queries at eps_q = 0.35 each; (4) a diagnostic classifier claims simultaneous calibration and equalized odds across subgroups with base rates p_A = 0.15 and p_B = 0.40 alongside a press headline touting 40% relative risk reduction (RRR) without disclosing baseline risk p_0; and (5) a three-barrier DURC protocol quotes independent breach risk P_ind = 2.00×10⁻⁴ without common-mode modeling. Diagnose the structural degeneracy or violation in each channel—(R, u) PPV level curves, equal-mean Atkinson/Gini dispersion, k-anonymity homogeneity/skewness leaks versus cumulative DP composition budget exhaustion (eps_tot = 2.10 raising adversary membership posterior to 89.1%), Chouldechova impossibility and relative-vs-absolute consent/communication distortion, and beta-factor correlated-failure dominance—and propose orthogonal analytical checks for each strictly as synthetic models without claiming IRB, clinical-ethics consultation, clinical trial, or regulatory authority.",
       "mode": "self-assessment",
       "objective_ids": [
         "bioethics-16-objective-1",
@@ -14,19 +14,37 @@
       "rubric": [
         {
           "id": "bioethics-case-criterion-1",
-          "criterion": "Explains that PPV(R, u) = c traces a non-unique level curve at fixed alpha = 0.05 and requires perturbing alpha (e.g., 0.05 -> 0.005) or auditing pre-registration to separate low-bias priors from high-bias inflation.",
+          "criterion": "Explains that PPV(R, u) = 0.8000 traces a non-unique level curve at fixed alpha = 0.05 and requires perturbing alpha (e.g., 0.05 -> 0.005) or auditing pre-registration to separate low-bias priors from high-bias inflation capped by the u*(1 - alpha) floor.",
           "points": 0,
           "levels": []
         },
         {
           "id": "bioethics-case-criterion-2",
-          "criterion": "Shows that evaluating Atkinson U_EDE across eta in {0, 1, 2} and checking minimum subgroup utility breaks equal-mean utilitarian degeneracies cleanly.",
+          "criterion": "Shows that evaluating Atkinson U_EDE(eta) across eta in {0, 1, 2}, checking pairwise Gini dispersion, and inspecting minimum subgroup utility min_i u_i break equal-mean utilitarian degeneracies cleanly.",
           "points": 0,
           "levels": []
         },
         {
           "id": "bioethics-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic model identifiability without clinical trial execution, FDA/EMA regulatory, human dosing, or IRB approval claims.",
+          "criterion": "Diagnoses both privacy failure modes: k = 5-anonymity still allows homogeneity and skewness leaks without entropy l-diversity and t-closeness, while k_q = 6 sequential queries at eps_q = 0.35 exhaust eps_tot = 2.10 and lift worst-case membership posterior from 0.50 to 1 / (1 + exp(-2.10)) = 0.891, requiring explicit equivalence-class diversity and composition-budget audits.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "bioethics-case-criterion-4",
+          "criterion": "Applies Chouldechova's identity to prove simultaneous calibration and equalized odds are algebraically impossible when p_A = 0.15 != p_B = 0.40 (proposing subgroup confusion-matrix disaggregation and ascertainment checks) and shows why omitting baseline p_0 and ARR distorts consent and communication by factor 1/p_0.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "bioethics-case-criterion-5",
+          "criterion": "Diagnoses correlated-failure breakdown in the three-barrier DURC claim by introducing beta-factor common-mode coupling (showing P_sys plateaus at beta_cm*p_0 regardless of added identical barriers) alongside tail-dispersion SD(L) checks beyond linear E[L].",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "bioethics-case-criterion-6",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic mathematical governance identifiability without clinical trial execution, FDA/EMA regulatory clearance, human dosing, clinical ethics consultation, or institutional IRB/IACUC/IBC authorization claims.",
           "points": 0,
           "levels": []
         }

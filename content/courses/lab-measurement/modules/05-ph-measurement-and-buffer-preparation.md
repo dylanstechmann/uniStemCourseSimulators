@@ -49,6 +49,83 @@ Temperature enters in two separate ways, and they are easy to confuse.
 
 So adjust a buffer's pH at the temperature where it will be used, or correct for the known shift, and record the temperature with the pH.
 
+## First-principles derivation
+
+Designing a buffer that holds its pH under load and at the intended working temperature rests on three linked physical equations: ionic activity in the Henderson–Hasselbalch relation, the Van Slyke buffer-capacity derivative, and the Nernst plus van 't Hoff temperature derivatives.
+
+### 1. Activity versus concentration in the Henderson–Hasselbalch equation
+
+Thermodynamically, pH is defined from the hydrogen-ion **activity** $a_{\text{H}^+} = \gamma_{\text{H}^+}[\text{H}^+]$ rather than molar concentration alone, and the true acid dissociation constant $K_a^{\circ}$ is an activity ratio:
+
+$$
+K_a^{\circ} = \frac{a_{\text{H}^+}\,a_{\text{A}^-}}{a_{\text{HA}}} = a_{\text{H}^+}\left(\frac{[\text{A}^-]}{[\text{HA}]}\right)\left(\frac{\gamma_{\text{A}^-}}{\gamma_{\text{HA}}}\right)
+$$
+
+Taking $-\log_{10}$ of both sides separates the stoichiometric concentration ratio from the activity-coefficient shift:
+
+$$
+\text{pH} = \text{p}K_a^{\circ} + \log_{10}\!\left(\frac{[\text{A}^-]}{[\text{HA}]}\right) + \log_{10}\!\left(\frac{\gamma_{\text{A}^-}}{\gamma_{\text{HA}}}\right) = \text{p}K_a^{\prime} + \log_{10}\!\left(\frac{[\text{A}^-]}{[\text{HA}]}\right)
+$$
+
+Here $\text{p}K_a^{\prime} = \text{p}K_a^{\circ} + \log_{10}(\gamma_{\text{A}^-}/\gamma_{\text{HA}})$ is the **conditional (apparent) $\text{p}K_a$** at ionic strength $I = \frac{1}{2}\sum_i c_i z_i^2$. By the extended Debye–Hückel approximation at $25\,^\circ\text{C}$, $\log_{10}\gamma_i \approx -0.509\,z_i^2\sqrt{I}/(1 + \sqrt{I})$. For the second dissociation of phosphate ($\text{H}_2\text{PO}_4^- \rightleftharpoons \text{HPO}_4^{2-} + \text{H}^+$), the squared charge increases from $z^2 = 1$ to $z^2 = 4$, so $\log_{10}(\gamma_{\text{HPO}_4^{2-}}/\gamma_{\text{H}_2\text{PO}_4^-}) \approx -3 \times 0.509\,\sqrt{I}/(1+\sqrt{I})$. At $I = 0.20\text{ M}$ (typical of a $0.10\text{ M}$ phosphate buffer), this drops $\text{p}K_{a2}^{\prime}$ by roughly $0.45$ units below its infinite-dilution value $\text{p}K_{a2}^{\circ} = 7.20$—explaining quantitatively why a Henderson–Hasselbalch recipe made from tabulated $\text{p}K_a^{\circ}$ lands close to the target yet always requires measurement and adjustment with a calibrated pH meter.
+
+### 2. Van Slyke buffer capacity $\beta$ and its maximum at $\text{pH} = \text{p}K_a$
+
+Buffer capacity $\beta$ is defined as the moles per litre of strong base $C_b$ needed to raise solution pH by one infinitesimal unit: $\beta = d C_b / d\text{pH}$. For a monoprotic weak acid of total concentration $C_{\text{tot}} = [\text{HA}] + [\text{A}^-]$ titrated with strong base of concentration $C_b$, charge balance gives $C_b + [\text{H}^+] = [\text{A}^-] + [\text{OH}^-]$, while mass balance and $K_a = [\text{H}^+][\text{A}^-]/[\text{HA}]$ give $[\text{A}^-] = C_{\text{tot}} K_a / (K_a + [\text{H}^+])$. Thus:
+
+$$
+C_b = C_{\text{tot}}\,\frac{K_a}{K_a + [\text{H}^+]} + \frac{K_w}{[\text{H}^+]} - [\text{H}^+]
+$$
+
+Differentiating with respect to $\text{pH}$ via the chain rule $\frac{d}{d\text{pH}} = \frac{d[\text{H}^+]}{d\text{pH}}\frac{d}{d[\text{H}^+]} = -(\ln 10)\,[\text{H}^+]\frac{d}{d[\text{H}^+]}$ (with $\ln 10 \approx 2.303$) yields the **Van Slyke equation**:
+
+$$
+\beta = \frac{d C_b}{d\text{pH}} = 2.303\left(C_{\text{tot}}\,\frac{K_a[\text{H}^+]}{(K_a + [\text{H}^+])^2} + [\text{H}^+] + [\text{OH}^-]\right)
+$$
+
+In the practical buffering window ($3 < \text{pH} < 11$), the water terms $[\text{H}^+] + [\text{OH}^-]$ are negligible compared with $C_{\text{tot}}$. Writing $u = [\text{H}^+]/K_a = 10^{\text{p}K_a - \text{pH}}$ simplifies the buffer term to $\beta \approx (\ln 10)\,C_{\text{tot}}\,\frac{u}{(1 + u)^2}$. Setting $\frac{d}{du}\!\left[\frac{u}{(1+u)^2}\right] = \frac{1 - u}{(1+u)^3} = 0$ locates the unique peak at $u = 1$ ($\text{pH} = \text{p}K_a$), where $\frac{u}{(1+u)^2} = \frac{1}{4}$:
+
+$$
+\beta_{\max} = \frac{\ln 10}{4}\,C_{\text{tot}} \approx 0.576\,C_{\text{tot}}
+$$
+
+One pH unit away from $\text{p}K_a$ ($u = 10$ or $u = 0.1$), $\frac{u}{(1+u)^2} = \frac{10}{121} \approx 0.0826$, so $\beta$ drops to $33.1\%$ of $\beta_{\max}$; two units away ($u = 100$), $\beta$ collapses to $3.9\%$ of $\beta_{\max}$—the quantitative reason behind the bench rule that a buffer is effective only within $\text{p}K_a \pm 1$.
+
+### 3. Nernst electrode slope and van 't Hoff buffer $\text{p}K_a$ temperature drift
+
+A glass pH electrode responds to the transmembrane chemical potential difference of $\text{H}^+$ according to the Nernst equation around its isopotential point $\text{pH}_{\text{iso}} \approx 7.00$:
+
+$$
+E(T) = E_0 - S(T)\,(\text{pH} - \text{pH}_{\text{iso}}), \qquad S(T) = \frac{R T \ln 10}{F}
+$$
+
+Because $S(T)$ is strictly proportional to absolute temperature $T$ in kelvin ($R = 8.3145\text{ J mol}^{-1}\text{ K}^{-1}$, $F = 96485\text{ C mol}^{-1}$), automatic temperature compensation (ATC) simply scales the slope by $T / 298.15\text{ K}$ when converting measured millivolts to pH. Separately, the buffer's own acid-dissociation equilibrium shifts with temperature according to the van 't Hoff relation:
+
+$$
+\frac{d\text{p}K_a}{dT} = -\frac{\Delta H_{\text{ion}}^{\circ}}{(\ln 10)\,R T^2}
+$$
+
+Primary amine buffers such as Tris have a large positive ionization enthalpy ($\Delta H_{\text{ion}}^{\circ} \approx +47.5\text{ kJ/mol}$), producing a steep drift $d\text{p}K_a / dT \approx -0.028\text{ K}^{-1}$, whereas phosphate ($\Delta H_{\text{ion}}^{\circ} \approx +4\text{ kJ/mol}$) shifts by only $\approx -0.0028\text{ K}^{-1}$ (tenfold less). Because ATC only knows $S(T)$ and cannot know $\Delta H_{\text{ion}}^{\circ}$ of your buffer, ATC never compensates for chemical $\text{p}K_a$ drift.
+
+## Quantitative scaling and regime comparison
+
+The table below shows how Van Slyke buffer capacity (for $C_{\text{tot}} = 0.100\text{ mol/L}$) decays away from $\text{p}K_a$, alongside temperature-sensitivity scaling for common biological buffers (synthetic/reference values):
+
+| Offset $|\text{pH} - \text{p}K_a|$ | Acid/base ratio $u = 10^{\text{p}K_a - \text{pH}}$ | Capacity $\beta$ (mmol/L per pH) | Share of $\beta_{\max}$ | Acid/base perturbation for $\Delta\text{pH} = 0.10$ | Bench assessment |
+| --- | --- | --- | --- | --- | --- |
+| $0.0$ | $1.00$ | $57.6$ | $100.0\%$ | $\approx 5.8\text{ mmol/L}$ | Optimal buffer centre ($\beta_{\max} = 0.576\,C_{\text{tot}}$) |
+| $0.5$ | $0.316$ or $3.16$ | $42.0$ | $73.0\%$ | $\approx 4.2\text{ mmol/L}$ | Strong buffering on both sides |
+| $1.0$ | $0.100$ or $10.0$ | $19.0$ | $33.1\%$ | $\approx 1.9\text{ mmol/L}$ | Practical edge of useful range ($\text{p}K_a \pm 1$) |
+| $1.5$ | $0.0316$ or $31.6$ | $6.84$ | $11.9\%$ | $\approx 0.68\text{ mmol/L}$ | Weak; rapid drift on one side |
+| $2.0$ | $0.0100$ or $100$ | $2.26$ | $3.9\%$ | $\approx 0.23\text{ mmol/L}$ | Unbuffered; choose a different buffer species |
+
+## Model breakdown and bench confounders
+
+- **Liquid-junction potential and Tris-silver precipitation.** Standard $\text{Ag/AgCl}$ reference junctions precipitate $\text{Ag}_2\text{O}$ or $\text{Ag}$–Tris complexes when used in Tris or protein-rich buffers, clogging the porous frit and producing a drifting liquid-junction potential ($E_j$) that mimics an offset shift and sluggish response. Double-junction or calomel-style electrodes prevent Tris clogging.
+- **Alkaline (sodium) error and acid error.** Above $\text{pH} \approx 11$ in high-$\text{Na}^+$ solutions, ordinary silicate glass responds partially to $\text{Na}^+$ ions, reporting a pH systematically lower than the true value. Below $\text{pH} \approx 1$, hydration-layer saturation causes slight positive error.
+- **Dilution shift of concentrated stocks.** Making a $10\times$ phosphate buffer at pH $7.40$ and diluting it $10$-fold changes ionic strength $I$ by an order of magnitude; because $\gamma_{\text{HPO}_4^{2-}}/\gamma_{\text{H}_2\text{PO}_4^-}$ moves closer to $1$ upon dilution, the diluted $1\times$ buffer typically shifts *upward* by $0.1\text{--}0.2\text{ pH}$ units relative to the $10\times$ stock. Always verify final pH at working ($1\times$) concentration and temperature.
+- **Dissolved $\text{CO}_2$ in weakly buffered alkaline solutions.** Alkaline calibration standards (pH $10.01$) and low-concentration buffers absorb atmospheric $\text{CO}_2$ to form carbonic acid, steadily pulling their pH downward—which is why pH $10$ standards must be poured fresh and discarded after calibration.
+
 ## Common mistakes
 
 - Calibrating once a week, or with old or contaminated buffers.
