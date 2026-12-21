@@ -33,7 +33,7 @@ See [the audit](docs/CURRENT_STATE_AUDIT.md), [quality standard](docs/CONTENT_QU
 
 | Course | Domain | Status |
 | --- | --- | --- |
-| [Agriculture, Construction and Closed-Loop Habitats (partial interdisciplinary survey)](content/courses/agriculture-construction-habitats/course.json) | Agricultural, construction and habitat systems | partial (twenty-three-route survey) |
+| [Agriculture, Construction and Closed-Loop Habitats (partial interdisciplinary survey)](content/courses/agriculture-construction-habitats/course.json) | Agricultural, construction and habitat systems | partial (twenty-three-route interdisciplinary survey) |
 | [Analog Electronics](content/courses/analog-electronics/course.json) | Electrical engineering | partial |
 | [Analytical Chemistry](content/courses/analytical-chemistry/course.json) | Chemistry | partial |
 | [Autonomous Laboratories, Liquid Handling & Closed-Loop Experimentation](content/courses/autonomous-labs-automation/course.json) | Autonomous labs and robotics | partial |
