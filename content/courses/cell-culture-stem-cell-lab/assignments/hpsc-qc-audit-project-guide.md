@@ -1,6 +1,6 @@
 # Coupled hPSC Lab-QC Multi-Constraint Audit Project Guide (Optional, Ungraded)
 
-**Status:** open, optional, and ungraded (partial Cell-Culture and Stem-Cell Laboratory Concepts 0.1.0; unreviewed and formative-only). Five milestone self-checks in **Case studio** (`cell-culture-stem-cell-lab:project-m1-growth-buffering` through `cell-culture-stem-cell-lab:project-m5-limits-scope`) save private responses locally; nothing is submitted, collected, or graded.
+**Status:** open, optional, and ungraded (partial Cell-Culture and Stem-Cell Laboratory Concepts 0.2.0; unreviewed and formative-only). Five milestone self-checks in **Case studio** (`cell-culture-stem-cell-lab:project-m1-growth-buffering` through `cell-culture-stem-cell-lab:project-m5-limits-scope`) save private responses locally; nothing is submitted, collected, or graded.
 **Data resources:**
 - Rehearsal table: [hpsc-qc-rehearsal.csv](/api/v1/courses/cell-culture-stem-cell-lab/resources/assignments/hpsc-qc-rehearsal.csv) (`R_QC_1`, `R_QC_2`)
 - Project candidate table: [hpsc-qc-candidates.csv](/api/v1/courses/cell-culture-stem-cell-lab/resources/assessment-specs/hpsc-qc-candidates.csv) (`P_C1`, `P_C2`, `P_C3`, `P_C4`)

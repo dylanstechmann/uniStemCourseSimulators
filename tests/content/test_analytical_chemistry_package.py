@@ -1,4 +1,4 @@
-"""Analytical Chemistry 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Analytical Chemistry 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -105,14 +105,35 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
 
     ip_11 = 2.686e5 * (1.0 ** 1.5) * 0.0400 * math.sqrt(9.00e-6) * 1.50e-6 * math.sqrt(0.160)
 
+    ws_u2_1 = 0.040**2 + 0.030**2 + 0.020**2
+    ws_nu_1 = (ws_u2_1**2) / ((0.040**4) / 4.0 + (0.030**4) / 9.0)
+    ols_sx0_2 = (0.400 / 4.00) * math.sqrt(
+        1.0 / 4.0 + 1.0 / 5.0 + ((36.0 - 24.0) ** 2) / ((4.00**2) * 40.0)
+    )
+    edta_pm_3 = -math.log10(math.sqrt(4.00e-3 / (0.0520 * 0.200 * (10.0**14.80))))
+    t_ringbom_4 = 10.0 ** (-1.500)
+    ringbom_rsd_4 = 100.0 * 0.0030 / (-t_ringbom_4 * math.log(t_ringbom_4))
+    boltz_sens_5 = ((1239.84 / 280.0) / (kb_ev * 6500.0)) * 1.50
+    ernst_deg_6 = math.degrees(math.acos(math.exp(-2.50 / 3.60)))
+    orbitrap_r200_7 = (450.00 / 0.0150) * math.sqrt(450.00 / 200.0)
+    purnell_lreq_8 = (
+        16.0 * (1.50**2) * ((1.08 / 0.08) ** 2) * ((4.00 / 3.00) ** 2) * 6.00 / 1000.0
+    )
+    giddings_s_9 = 20.0 * math.exp(-2.0 * 20.0 / 80.0)
+    joule_dt_10 = (0.800 * (40000.0**2) * (5.00e-5**2)) / (4.0 * 0.600)
+    ise_drift_11 = 100.0 * (10.0 ** (2.0 * 2.00 / 59.16) - 1.0)
+    horwitz_12 = 2.0 ** (1.0 - 0.5 * math.log10(1.00e-5))
+
     return {
         "analytical-chemistry-1:lod-calc": (3.0 * 0.0060 / 3.00, "μM"),
         "analytical-chemistry-1:combined-rel-unc": (math.sqrt(1.50**2 + 2.00**2 + 1.00**2), ""),
+        "analytical-chemistry-1:welch-satterthwaite-dof": (ws_nu_1, ""),
         "analytical-chemistry-2:std-add-conc": ((30.0 / (50.0 - 30.0)) * 5.00, "μM"),
         "analytical-chemistry-2:internal-std-conc": (
             (4500.0 / 3000.0) * 20.0 / ((3000.0 / 4000.0) / (10.0 / 20.0)),
             "μM",
         ),
+        "analytical-chemistry-2:ols-inverse-sx0": (ols_sx0_2, "μM"),
         "analytical-chemistry-3:edta-log-kf-prime": (
             math.log10(0.0120 * 0.400 * (10.0**16.50)),
             "",
@@ -121,39 +142,49 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
             (2.0 * 0.200 + 1.0 * 0.800) / 3.0,
             "V",
         ),
+        "analytical-chemistry-3:edta-eq-pm": (edta_pm_3, ""),
         "analytical-chemistry-4:stray-light-app": (
             -math.log10((10.0 ** (-2.00) + 0.015) / 1.015),
             "",
         ),
         "analytical-chemistry-4:stern-volmer-kq": (((2.50 - 1.0) / 0.0200) / 5.00, ""),
+        "analytical-chemistry-4:ringbom-rel-conc-error": (ringbom_rsd_4, ""),
         "analytical-chemistry-5:boltzmann-ratio": (
             2.0 * math.exp(-(1239.84 / 300.0) / (kb_ev * 6200.0)) * 1e4,
             "",
         ),
         "analytical-chemistry-5:ms-resolving-power": (74.9264 / (74.9312 - 74.9216), ""),
+        "analytical-chemistry-5:boltzmann-temp-sensitivity": (boltz_sens_5, ""),
         "analytical-chemistry-6:atr-penetration": (dp_6, "μm"),
         "analytical-chemistry-6:qnmr-conc": (8.00 * (450.0 / 200.0) * (2.0 / 3.0), "mM"),
+        "analytical-chemistry-6:ernst-angle-qnmr": (ernst_deg_6, ""),
         "analytical-chemistry-7:ppm-mass-error": (
             ((400.18440 - 400.18240) / 400.18240) * 1e6,
             "",
         ),
         "analytical-chemistry-7:esi-matrix-factor": (7.80e5 / 1.20e6, ""),
+        "analytical-chemistry-7:orbitrap-resolving-power-scaling": (orbitrap_r200_7, ""),
         "analytical-chemistry-8:u-opt-calc": (math.sqrt(3200.0 / 2.00e-3) / 1000.0, ""),
         "analytical-chemistry-8:plates-from-peak": (5.545 * (12.00 / 0.240) ** 2, ""),
+        "analytical-chemistry-8:purnell-required-length": (purnell_lreq_8, ""),
         "analytical-chemistry-9:gradient-k-star": (18.0 / (1.50 * 0.60 * 4.00), ""),
         "analytical-chemistry-9:peak-apex-cmax": (
             (0.300 * math.sqrt(14400.0)) / (math.sqrt(2.0 * math.pi) * 0.750 * 4.00),
             "μM",
         ),
+        "analytical-chemistry-9:giddings-singlet-peaks": (giddings_s_9, ""),
         "analytical-chemistry-10:ce-migration-time": (
             (0.450 * 0.550) / (8.00e-8 * 15000.0),
             "s",
         ),
         "analytical-chemistry-10:taylor-deff": (d_eff_10 * 1e7, ""),
+        "analytical-chemistry-10:joule-heating-delta-t": (joule_dt_10, ""),
         "analytical-chemistry-11:randles-sevcik-ip": (ip_11 * 1e6, "μA"),
         "analytical-chemistry-11:nicolsky-bias": (100.0 * (5.00e-3 * 1.00e-2 / 2.00e-4), ""),
+        "analytical-chemistry-11:ise-voltage-drift-error": (ise_drift_11, ""),
         "analytical-chemistry-12:gy-mass-scaling": (540.0 / (3.00**3), "g"),
         "analytical-chemistry-12:spike-recovery": (100.0 * (17.50 - 8.40) / 10.00, ""),
+        "analytical-chemistry-12:horwitz-rsd-trace": (horwitz_12, ""),
         "analytical-chemistry-13:ac02-lod": (ac02_lod, "μM"),
         "analytical-chemistry-13:ac06-csa": (ac06_csa, "μM"),
         "analytical-chemistry-project-guide:rehearsal-lod": (ra_lod, "μM"),
@@ -354,7 +385,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_analytical_chemistry_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -362,11 +393,12 @@ def test_analytical_chemistry_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["statistics"]
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
     assert len({q["type"] for q in BANK.values()}) >= 4
     variant_items = [q for q in BANK.values() if q.get("randomization", {}).get("seeded")]
     assert len(variant_items) == 16
     assert all(q["randomization"]["generator_id"] == "authored-variants-v1" for q in variant_items)
+    assert all(c["points"] == 0 for case in CASES for c in case["rubric"])
 
     # Verify source-map covers every module with expected link-only IDs.
     assert SOURCE_MAP["course_id"] == CID

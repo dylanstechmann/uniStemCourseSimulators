@@ -307,6 +307,42 @@
       }
     },
     {
+      "id": "mechanical-design-1:octahedral-shear-stress",
+      "type": "numeric",
+      "prompt": "At an interior constrained point of a synthetic forged steel block, the 3D principal stresses are sigma_1 = 210.0 MPa, sigma_2 = 90.0 MPa, and sigma_3 = -30.0 MPa. Using the deviatoric stress invariant J_2 = (1/6)[(sigma_1 - sigma_2)^2 + (sigma_2 - sigma_3)^2 + (sigma_3 - sigma_1)^2] and tau_oct = sqrt((2/3) J_2), calculate the octahedral shear stress tau_oct in MPa. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 97.97958971132712,
+        "unit": "MPa",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Subtract hydrostatic mean stress sigma_m = (210 + 90 - 30)/3 = 90.0 MPa to obtain deviatoric principals (120, 0, -120) MPa, compute J_2 = (s_1^2 + s_2^2 + s_3^2)/2, and evaluate tau_oct = sqrt(2 J_2 / 3).",
+        "solution": "Mean stress is sigma_m = 90.0 MPa, giving deviatoric principals s = (120, 0, -120) MPa and J_2 = (120^2 + 0^2 + (-120)^2)/2 = 14,400 MPa^2. Thus tau_oct = sqrt((2/3) × 14,400) = sqrt(9600) = 97.98 MPa.",
+        "lesson_ids": [
+          "mechanical-design-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanical-design-2:von-mises-sf",
       "type": "numeric",
       "prompt": "A synthetic ductile alloy component (S_y = 420 MPa) carries plane stress sigma_x = 180 MPa, sigma_y = -60 MPa, and tau_xy = 90 MPa. Calculate the distortion-energy (von Mises) yield safety factor n_vM. Enter the numerical value only.",
@@ -594,6 +630,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanical design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-2:modified-mohr-sf",
+      "type": "numeric",
+      "prompt": "A synthetic brittle gray cast-iron housing (S_ut = 220 MPa, S_uc = 770 MPa) carries principal stresses sigma_1 = 80.0 MPa, sigma_2 = 0 MPa, and sigma_3 = -280 MPa (so |sigma_3 / sigma_1| > 1). Using the fourth-quadrant Modified Mohr criterion ((S_uc - S_ut)/(S_uc S_ut)) sigma_1 - sigma_3 / S_uc = 1 / n_MM, calculate the Modified Mohr safety factor n_MM. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.6041666666666667,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Confirm |sigma_3 / sigma_1| = 3.5 > 1, compute 1/n_MM = ((770 - 220)/(770 × 220)) × 80 - (-280)/770, and invert.",
+        "solution": "1/n_MM = (550 / 169,400) × 80 + 280 / 770 = 0.2597 + 0.3636 = 0.6234, giving n_MM = 1.604 (compared with more conservative Coulomb-Mohr n_CM = 1.375).",
+        "lesson_ids": [
+          "mechanical-design-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -889,6 +957,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanical design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-3:griffith-energy-release-rate",
+      "type": "numeric",
+      "prompt": "A thick synthetic steel plate (E = 210 GPa, Poisson ratio nu = 0.30, plane-strain fracture toughness K_Ic = 60.0 MPa·sqrt(m)) satisfies small-scale-yielding plane-strain conditions. Using the Griffith-Irwin equivalence G_Ic = (1 - nu^2) K_Ic^2 / E, calculate the critical elastic energy release rate G_Ic in kJ/m^2. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 15.6,
+        "unit": "kJ/m^2",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Convert K_Ic = 60.0 × 10⁶ Pa·sqrt(m) and E = 210 × 10⁹ Pa to obtain G_Ic in J/m^2, then divide by 1000 to report kJ/m^2.",
+        "solution": "G_Ic = (1 - 0.30^2) × (60.0 × 10⁶)^2 / (210 × 10⁹) = 0.91 × 3.60 × 10¹⁵ / (2.10 × 10¹¹) = 15,600 J/m^2 = 15.60 kJ/m^2.",
+        "lesson_ids": [
+          "mechanical-design-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1192,6 +1295,38 @@
       }
     },
     {
+      "id": "mechanical-design-4:neuber-fatigue-notch-factor",
+      "type": "numeric",
+      "prompt": "A synthetic medium-strength steel shaft has a stepped fillet of root radius r = 1.60 mm, geometric stress concentration K_t = 2.40, and Neuber material constant sqrt(a) = 0.145 mm^(1/2). Using Neuber's notch-sensitivity formula q = 1 / (1 + sqrt(a/r)) and K_f = 1 + q (K_t - 1), calculate the fatigue stress concentration factor K_f. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.256019287192215,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute sqrt(r) = sqrt(1.60), evaluate q = 1 / (1 + 0.145 / sqrt(1.60)), and compute K_f = 1 + q × (2.40 - 1).",
+        "solution": "sqrt(1.60) = 1.2649 mm^(1/2), giving q = 1 / (1 + 0.145 / 1.2649) = 0.8972 and K_f = 1 + 0.8972 × 1.40 = 2.256.",
+        "lesson_ids": [
+          "mechanical-design-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanical-design-5:goodman-sf",
       "type": "numeric",
       "prompt": "A synthetic notched steel link (K_f = 1.50, corrected S_e = 240 MPa, S_ut = 750 MPa) carries nominal alternating stress 110 MPa and nominal mean stress 85.0 MPa. Scaling both nominal components by K_f, calculate the modified Goodman fatigue safety factor n_f. Enter the numerical value only.",
@@ -1479,6 +1614,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanical design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-5:goodman-langer-crossover-mean",
+      "type": "numeric",
+      "prompt": "A synthetic ductile steel component has corrected endurance limit S_e = 240 MPa, yield strength S_y = 540 MPa, and ultimate tensile strength S_ut = 780 MPa. Solving the Modified Goodman line (sigma_a/S_e + sigma_m/S_ut = 1) simultaneously with the Langer first-cycle yield line (sigma_a + sigma_m = S_y), calculate the crossover mean stress sigma_m* in MPa above which static yielding governs over infinite-life fatigue. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 433.3333333333333,
+        "unit": "MPa",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Substitute sigma_a = S_y - sigma_m into sigma_a/S_e + sigma_m/S_ut = 1 to obtain sigma_m* = S_ut (S_y - S_e) / (S_ut - S_e).",
+        "solution": "sigma_m* = 780 × (540 - 240) / (780 - 240) = 780 × 300 / 540 = 433.33 MPa (corresponding to sigma_a* = 106.67 MPa).",
+        "lesson_ids": [
+          "mechanical-design-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1780,6 +1951,40 @@
       }
     },
     {
+      "id": "mechanical-design-6:dunkerley-critical-speed",
+      "type": "numeric",
+      "prompt": "A synthetic rotating steel shaft has bare-shaft fundamental critical speed omega_s = 600 rad/s and carries two mounted gears whose isolated single-mass critical speeds on the massless shaft are omega_11 = 320 rad/s and omega_22 = 280 rad/s. Using Dunkerley's lower-bound trace formula 1/omega_D^2 = 1/omega_s^2 + 1/omega_11^2 + 1/omega_22^2, calculate the lower-bound first critical speed omega_D in rad/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 198.81656804733726,
+        "unit": "rad/s",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Add the inverse-square frequencies (1/600^2 + 1/320^2 + 1/280^2) and take the inverse square root.",
+        "solution": "1/omega_D^2 = 2.778 × 10⁻⁶ + 9.766 × 10⁻⁶ + 1.276 × 10⁻⁵ = 2.530 × 10⁻⁵ s^2/rad^2, yielding omega_D = 198.8 rad/s.",
+        "lesson_ids": [
+          "mechanical-design-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanical-design-7:power-screw-raising-torque",
       "type": "numeric",
       "prompt": "A synthetic square-thread power screw lifts an axial load F = 12.0 kN with mean thread diameter d_m = 30.0 mm, lead l = 6.00 mm, thread friction f = 0.14, collar friction f_c = 0.10, and mean collar diameter d_c = 42.0 mm. Calculate the total raising torque T_R in N*m. Enter the value and unit.",
@@ -2075,6 +2280,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanical design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-7:power-screw-efficiency",
+      "type": "numeric",
+      "prompt": "A synthetic square-thread power screw has mean diameter d_m = 28.0 mm, axial lead l = 6.0 mm, thread friction coefficient f = 0.12, and thrust collar mean diameter d_c = 40.0 mm with collar friction f_c = 0.08. From the helix-equilibrium raising-torque equation, calculate the overall mechanical lifting efficiency e = F l / (2 pi T_R) as a dimensionless decimal ratio between 0 and 1. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.22433699892671785,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide raising torque by F to obtain T_R/F = (d_m/2)(l + pi f d_m)/(pi d_m - f l) + f_c d_c / 2 in mm, then evaluate e = l / (2 pi (T_R/F)).",
+        "solution": "T_R/F = 14.0 × (6.0 + pi × 0.12 × 28.0) / (pi × 28.0 - 0.12 × 6.0) + 0.08 × 20.0 = 2.657 + 1.600 = 4.257 mm, giving e = 6.0 / (2 pi × 4.257) = 0.2243 (22.43%, strictly below 50% as required for self-locking).",
+        "lesson_ids": [
+          "mechanical-design-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2380,6 +2617,41 @@
       }
     },
     {
+      "id": "mechanical-design-8:weld-group-polar-moment",
+      "type": "numeric",
+      "prompt": "A synthetic bracket is joined to a rigid plate by two parallel vertical equal-leg fillet welds of length d = 100.0 mm spaced horizontally by b = 80.0 mm (total weld length L = 200.0 mm, unit polar moment J_u = d (3 b^2 + d^2) / 6). The bracket carries an in-plane downward shear V = 30.0 kN at horizontal eccentricity e = 180.0 mm right of the weld centroid. Calculate the peak resultant throat force per unit weld length f at the critical right-hand weld corner in N/mm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 812.6731811624811,
+        "unit": "N/mm",
+        "tolerance": 3.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute J_u = 100(3 × 80^2 + 100^2)/6, M = 30,000 × 180 N·mm, direct shear f_y' = V/L, and secondary components f_y'' = M(b/2)/J_u and f_x'' = M(d/2)/J_u, then take sqrt((f_x'')^2 + (f_y' + f_y'')^2).",
+        "solution": "J_u = 486,667 mm^3 and M = 5.40 × 10⁶ N·mm. Direct shear is f_y' = 150.0 N/mm downward; at right-hand corners (x = 40, y = +/-50 mm), f_y'' = 443.84 N/mm downward and f_x'' = 554.79 N/mm, giving f = sqrt(554.79^2 + (150.0 + 443.84)^2) = 812.7 N/mm.",
+        "lesson_ids": [
+          "mechanical-design-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanical-design-9:spring-shear-stress",
       "type": "numeric",
       "prompt": "A synthetic helical compression spring has wire diameter d = 4.00 mm and mean coil diameter D = 32.0 mm. Under an axial load F = 480 N, calculate the peak inner-coil shear stress in MPa using the Bergstrasser curvature factor K_B = (4C + 2)/(4C - 3). Enter the value and unit.",
@@ -2678,6 +2950,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanical design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-9:spring-surge-frequency",
+      "type": "numeric",
+      "prompt": "A synthetic fixed-fixed steel helical compression spring has wire diameter d = 4.00 mm, mean coil diameter D = 32.0 mm, N_a = 10 active coils, shear modulus G = 79.3 GPa, and density rho = 7850 kg/m^3. Using the 1D wave-equation expression f_n = (d / (2 pi D^2 N_a)) sqrt(G / (2 rho)), calculate the fundamental axial surge natural frequency f_n in Hz. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 139.72268855806115,
+        "unit": "Hz",
+        "tolerance": 0.8,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Convert d = 0.00400 m, D = 0.0320 m, and G = 79.3 × 10⁹ Pa into consistent SI units before evaluating f_n.",
+        "solution": "sqrt(G / (2 rho)) = sqrt(79.3 × 10⁹ / 15,700) = 2247.4 m/s and d / (2 pi D^2 N_a) = 0.004 / (2 pi × 0.032^2 × 10) = 0.06217 m⁻¹, giving f_n = 139.7 Hz.",
+        "lesson_ids": [
+          "mechanical-design-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2985,6 +3291,40 @@
       }
     },
     {
+      "id": "mechanical-design-10:weibull-bearing-life-reliability",
+      "type": "numeric",
+      "prompt": "A synthetic cylindrical roller bearing (load exponent a = 10/3, dynamic rating C_10 = 68.0 kN) carries an equivalent radial load P = 11.5 kN at n = 960 rpm. Using the three-parameter Weibull reliability factor a_1 = x_0 + (theta - x_0) [ln(1/R)]^(1/b) with x_0 = 0.02, theta = 4.459, and b = 1.483 for survival reliability R = 0.98, calculate the adjusted bearing life L_2 = a_1 L_10 in hours (h). Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-10-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2204.193862942108,
+        "unit": "h",
+        "tolerance": 12.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": 1
+        }
+      },
+      "feedback": {
+        "hint": "First compute L_10 = (10⁶ / (60 × 960)) × (68.0 / 11.5)^(10/3) in hours, then compute a_1 = 0.02 + 4.439 × [ln(1 / 0.98)]^(1 / 1.483) and multiply.",
+        "solution": "L_10 = 17.361 × (5.9130)^(10/3) = 6490.5 h and a_1(0.98) = 0.02 + 4.439 × (0.02020)^(0.6743) = 0.3396, yielding L_2 = 0.3396 × 6490.5 = 2204.2 h.",
+        "lesson_ids": [
+          "mechanical-design-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanical-design-11:agma-bending-stress",
       "type": "numeric",
       "prompt": "A synthetic steel spur pinion (module m_t = 3.00 mm, Z_p = 24 teeth, face width b = 36.0 mm) transmits P = 18.0 kW at 1200 rpm. Using K_o = 1.25, K_v = 1.18, K_s = 1.00, K_H = 1.15, K_B = 1.00, and bending geometry factor J = 0.34, calculate the AGMA tooth root bending stress in MPa. Enter the value and unit.",
@@ -3288,6 +3628,42 @@
       }
     },
     {
+      "id": "mechanical-design-11:hertzian-gear-geometry-i",
+      "type": "numeric",
+      "prompt": "A synthetic external steel-on-steel spur gearset (pressure angle phi = 20 degrees, pinion teeth Z_p = 20, gear teeth Z_g = 60, pinion pitch diameter d_p = 80.0 mm, face width b = 35.0 mm, C_p = 191 sqrt(MPa)) transmits tangential load W_t = 6000 N with unity operating factors (K_o = K_v = K_s = K_H = Z_R = 1.0). From the Hertzian cylinder-contact derivation I = (cos(phi) sin(phi) / 2) (m_G / (m_G + 1)), calculate the pitch-point Hertzian contact stress sigma_c in MPa. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 805.3702674826544,
+        "unit": "MPa",
+        "tolerance": 3.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find gear ratio m_G = Z_g / Z_p = 3.0, compute I = 0.5 cos(20 deg) sin(20 deg) (3/4), and evaluate sigma_c = 191 sqrt(W_t / (d_p b I)).",
+        "solution": "m_G = 3.0 gives I = 0.5 × 0.93969 × 0.34202 × 0.75 = 0.12052, so sigma_c = 191 × sqrt(6000 / (80.0 × 35.0 × 0.12052)) = 191 × 4.2166 = 805.4 MPa.",
+        "lesson_ids": [
+          "mechanical-design-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanical-design-12:clutch-uniform-wear",
       "type": "numeric",
       "prompt": "A synthetic single-plate double-sided annular clutch (N = 2 friction pairs, f = 0.32, clamping force F = 4500 N, r_i = 55.0 mm, r_o = 95.0 mm) is evaluated after run-in using the uniform-wear model. Calculate its torque capacity in N*m. Enter the value and unit.",
@@ -3585,6 +3961,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanical design practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanical-design-12:clutch-lockup-energy",
+      "type": "numeric",
+      "prompt": "A driving flywheel of inertia I_1 = 1.80 kg·m^2 initially rotating at omega_1 = 150.0 rad/s engages through a dry friction clutch with a stationary driven rotor of inertia I_2 = 1.20 kg·m^2 (omega_2 = 0) with zero external torques during lock-up. Using the engagement energy integral E_c = (1/2) [I_1 I_2 / (I_1 + I_2)] (omega_1 - omega_2)^2, calculate the frictional thermal energy dissipated during lock-up in kJ. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "mechanical-design-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.100000000000001,
+        "unit": "kJ",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute reduced inertia I_eff = I_1 I_2 / (I_1 + I_2), evaluate E_c = 0.5 I_eff (omega_1 - omega_2)^2 in J, and divide by 1000 for kJ.",
+        "solution": "I_eff = (1.80 × 1.20) / (1.80 + 1.20) = 0.720 kg·m^2, giving E_c = 0.5 × 0.720 × 150.0^2 = 8100 J = 8.10 kJ (matching angular-momentum lock-up speed omega_f = 90.0 rad/s).",
+        "lesson_ids": [
+          "mechanical-design-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanical design derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

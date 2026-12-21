@@ -1,4 +1,4 @@
-"""Bioethics 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Bioethics 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -133,31 +133,63 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     m1_17 = ppv(0.25, 0.005, 0.80, 0.0)
     m2_17 = ppv(r2_17, 0.005, 0.80, 0.40)
 
+    evpi_1 = (0.65 * 78.0 + 0.35 * 22.0) - max(
+        0.65 * 42.0 + 0.35 * 22.0, 0.65 * 78.0 + 0.35 * (-26.0)
+    )
+    tb_2 = (1.0 - 0.30 * (0.50**2)) * (1.0 - 0.25 * (0.50**2)) * (1.0 - 0.20 * (0.50**2))
+    seq_3 = (60.0 - (0.40 * 18.0 + 0.60 * 36.0)) / 60.0
+    comp_4 = (0.15 * (1.0 - 0.20**5)) / (0.15 * (1.0 - 0.20**5) + (1.0 - 0.95**5))
+    hwe_5 = 20.0 * (-(0.49 * math.log2(0.49) + 0.42 * math.log2(0.42) + 0.09 * math.log2(0.09)))
+    eps_tot_6 = 4.0 * 0.35
+    dp_post_6 = (math.exp(eps_tot_6) * 0.50) / (math.exp(eps_tot_6) * 0.50 + 0.50)
+    ppv7_eq_a = (0.15 * 0.80) / (0.15 * 0.80 + 0.85 * 0.10)
+    ppv7_eq_b = (0.40 * 0.80) / (0.40 * 0.80 + 0.60 * 0.10)
+    kappa_8 = 2.0e-3 / (1.0 - (1.0 - 0.0050) ** (1.0 / 300.0))
+    gamma_9 = 0.90 * (1.0 - 0.08)
+    harm_9 = (1.0 - gamma_9**15) / (1.0 - gamma_9)
+    p_cm_10 = 0.080 * 0.050
+    p_sys_10 = p_cm_10 + (1.0 - p_cm_10) * ((0.920 * 0.050) ** 3)
+    atk_11 = 1.0 - math.sqrt(0.90 * 0.40) / 0.650
+    o_post_12 = (0.08 / 0.92) * ((0.80 / 0.05) ** 2) * (0.20 / 0.95)
+    cred_12 = o_post_12 / (1.0 + o_post_12)
+
     return {
         f"{CID}-1:expected-utility": (0.70 * 50.0 + 0.30 * 10.0, ""),
         f"{CID}-1:moral-uncertainty-ec": (0.45 * 0.70 + 0.55 * 0.88, ""),
+        f"{CID}-1:harm-aversion-evpi": (evpi_1, ""),
         f"{CID}-2:joint-comprehension": (0.90 * 0.85 * 0.80 * 0.95, ""),
         f"{CID}-2:teach-back-domain": (1.0 - (1.0 - 0.72) * (1.0 - 0.65), ""),
+        f"{CID}-2:iterative-teachback-joint": (tb_2, ""),
         f"{CID}-3:power-sample-size": (2.0 * (z_sum**2) / (0.70**2), ""),
         f"{CID}-3:3rs-efficiency-ratio": (eta3_2 / eta3_1, ""),
+        f"{CID}-3:expected-sequential-animals": (seq_3, ""),
         f"{CID}-4:ioannidis-ppv-bias": (ppv(0.20, 0.05, 0.80, 0.15), ""),
         f"{CID}-4:fwer-inflation": (1.0 - (0.95**10), ""),
+        f"{CID}-4:competing-teams-ppv": (comp_4, ""),
         f"{CID}-5:snp-shannon-bits": (-30.0 * math.log2(0.45), ""),
         f"{CID}-5:collision-probability": (1.0 - (1.0 - (0.35**18)) ** 99999, ""),
+        f"{CID}-5:hwe-snp-entropy-panel": (hwe_5, ""),
         f"{CID}-6:laplace-noise-std": (dp_std(1500.0, 0.40), ""),
         f"{CID}-6:dp-snr": (0.120 / dp_std(1500.0, 0.40), ""),
+        f"{CID}-6:dp-posterior-membership-bound": (dp_post_6, ""),
         f"{CID}-7:chouldechova-fpr": (fpr7_b, ""),
         f"{CID}-7:demographic-parity-gap": (abs(ppr7_b - ppr7_a), ""),
+        f"{CID}-7:equalized-odds-ppv-divergence": (abs(ppv7_eq_b - ppv7_eq_a), ""),
         f"{CID}-8:chimera-leakage-prob": (1.0 - (1.0 - 2.0e-5) ** 250, ""),
         f"{CID}-8:oversight-weighted-score": (0.40 * 0.15 + 0.35 * 0.78 + 0.25 * 0.20, ""),
+        f"{CID}-8:lineage-attenuation-minimum": (kappa_8, ""),
         f"{CID}-9:off-target-accumulation": (1.0 - (1.0 - 2.5e-4) ** 80, ""),
         f"{CID}-9:intergenerational-harm": ((1.0 - (0.90**8)) / (1.0 - 0.90), ""),
+        f"{CID}-9:coupled-selection-harm-horizon": (harm_9, ""),
         f"{CID}-10:common-mode-breach": (0.002 + 0.998 * (0.05 * 0.04 * 0.10), ""),
         f"{CID}-10:durc-expected-loss": (0.006 * 100.0 + 0.008 * 250.0, ""),
+        f"{CID}-10:beta-factor-redundancy-floor": (p_cm_10 / p_sys_10, ""),
         f"{CID}-11:atkinson-ede": (u_ede_eta2(0.84, 0.56), ""),
         f"{CID}-11:portability-decay": (0.180 * math.exp(-2.40 * 0.25), ""),
+        f"{CID}-11:atkinson-geometric-inequality": (atk_11, ""),
         f"{CID}-12:rrr-vs-arr": ((0.032 - 0.020) / 0.032, ""),
         f"{CID}-12:hype-inflation-ratio": (0.72 / 0.24, ""),
+        f"{CID}-12:sequential-replication-credibility": (cred_12, ""),
         f"{CID}-13:bg02-ppv": (bg02_ppv, ""),
         f"{CID}-13:bg03-dp-std-scaled": (bg03_std_scaled, ""),
         f"{CID}-14:coupled-ppv": (ppv(0.45, 0.05, 0.86, 0.06), ""),
@@ -386,7 +418,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_bioethics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -396,14 +428,14 @@ def test_bioethics_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert len(SOURCE_MAP["modules"]) == 17
 
     numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
     di_ids = {qid for qid, q in BANK.items() if q["type"] == "data_interpretation"}
     ms_ids = {qid for qid, q in BANK.items() if q["type"] == "multiple_select"}
     sc_ids = {qid for qid, q in BANK.items() if q["type"] == "single_choice"}
-    assert len(numeric_ids) == 34 and len(di_ids) == 17
+    assert len(numeric_ids) == 46 and len(di_ids) == 17
     assert len(ms_ids) == 17 and len(sc_ids) == 34
     assert set(expected_numeric_map()) == numeric_ids
     assert set(expected_di_map()) == di_ids

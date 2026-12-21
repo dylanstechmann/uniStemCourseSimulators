@@ -6,7 +6,7 @@
   "domain": "Chemistry",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Analytical Chemistry course package across 14 proposed weeks (16 modules/lessons, 96 practice items with seeded authored variants, 64 retrieval cards, 1 synthetic CSV calibration/chromatography virtual lab, 1 optional integrative method-screening project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Analytical Chemistry course package across 14 proposed weeks (16 modules/lessons, 96 practice items with seeded authored variants, 64 retrieval cards, 1 synthetic CSV calibration/chromatography virtual lab, 1 optional integrative method-screening project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-21 (0.2.0): Wave 6L quantitative deepening of core modules 01-12 with first-principles KaTeX derivations (GUM covariance & Welch-Satterthwaite nu_eff/Currie L_C-L_D, OLS centroid orthogonality/s_(x0)/Gauss-Markov WLS/SA additive-bias propagation, exact charge-mass balance/Gran/extended Debye-Huckel activity/EDTA equivalence pM/proton-coupled asymmetric redox, polychromatic Jensen concavity/Ringbom T_opt = e^(-1)/steady-state dynamic+static Stern-Volmer, Boltzmann thermal sensitivity/Saha mass-action EIE derivative/Doppler FWHM/isobaric variance, truncated Michelson sinc ILS/complex-Snell ATR evanescent decay/Bloch steady-state Ernst angle, TOF-Orbitrap-FT-ICR R(m/z) scaling/multinomial isotope generating functions/Rayleigh ESI competition, Gaussian plate widths/van Deemter-Knox-Kozeny-Carman pressure scaling/Purnell inversion & k_(2,opt)' = 2, LSS gradient elution integral/charge-balanced ion-exchange stoichiometry/peak dilution/Giddings Poisson singlet yield, Helmholtz-Smoluchowski EOF/cylindrical Joule Delta T_max/Taylor-Aris plate height & counter-EOF resolution, Nernst voltage-drift error/Laplace-transform Cottrell & Anson chronocoulometry/Randles-Sevcik vs. adsorption & iR_u, nested cost-optimal n_a*/binomial-to-Gy d^3 scaling/Horwitz reproducibility trumpet & TOST equivalence), quantitative regime scaling tables, and experimental confounders; fixed v0.1.0 IC mass-action stoichiometry typo in module 09 and minor worked-example rounding in modules 03, 05, 06, and 12; added 12 derivation-level numeric practice items (96 -> 108, preserving 16 seeded variants), 12 retrieval cards (64 -> 76), and deepened analytical-chemistry:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
     ]
   },
   "prerequisites": {
@@ -631,13 +632,15 @@
             "analytical-chemistry-1:blank-subtraction-table",
             "analytical-chemistry-1:merit-select",
             "analytical-chemistry-1:lod-type-errors",
-            "analytical-chemistry-1:shared-systematic-ratio"
+            "analytical-chemistry-1:shared-systematic-ratio",
+            "analytical-chemistry-1:welch-satterthwaite-dof"
           ],
           "card_ids": [
             "analytical-chemistry-1-card-1",
             "analytical-chemistry-1-card-2",
             "analytical-chemistry-1-card-3",
-            "analytical-chemistry-1-card-4"
+            "analytical-chemistry-1-card-4",
+            "analytical-chemistry-1-card-5"
           ]
         }
       ]
@@ -666,13 +669,15 @@
             "analytical-chemistry-2:matrix-suppression-di",
             "analytical-chemistry-2:wls-ols-select",
             "analytical-chemistry-2:variable-vol-std-add",
-            "analytical-chemistry-2:is-failure"
+            "analytical-chemistry-2:is-failure",
+            "analytical-chemistry-2:ols-inverse-sx0"
           ],
           "card_ids": [
             "analytical-chemistry-2-card-1",
             "analytical-chemistry-2-card-2",
             "analytical-chemistry-2-card-3",
-            "analytical-chemistry-2-card-4"
+            "analytical-chemistry-2-card-4",
+            "analytical-chemistry-2-card-5"
           ]
         }
       ]
@@ -694,20 +699,22 @@
             "analytical-chemistry-3-objective-2",
             "analytical-chemistry-3-objective-3"
           ],
-          "worked_example": "For synthetic metal M^2+ with log K_f = 16.50, alpha_M = 0.250, and pH 8.00 alpha_Y4- = 5.40 × 10⁻³, conditional K_f' = 4.269 × 10¹³ (log K_f' = 13.63), giving free [M] = 1.08 × 10⁻⁸ M at 5.00 mM equivalence. Two Gran points (5.00 mL, pH 4.30) and (10.00 mL, pH 4.78) yield K_a = 1.69 × 10⁻⁵ M and V_e = 19.81 mL.",
+          "worked_example": "For synthetic metal M^2+ with log K_f = 16.50, alpha_M = 0.250, and pH 8.00 alpha_Y4- = 5.40 × 10⁻³, conditional K_f' = 4.269 × 10¹³ (log K_f' = 13.63), giving free [M] = 1.08 × 10⁻⁸ M at 5.00 mM equivalence. Two Gran points (5.00 mL, pH 4.30) and (10.00 mL, pH 4.78) yield K_a = 1.69 × 10⁻⁵ M and V_e = 19.80 mL.",
           "question_ids": [
             "analytical-chemistry-3:edta-log-kf-prime",
             "analytical-chemistry-3:redox-eq-potential",
             "analytical-chemistry-3:gran-plot-di",
             "analytical-chemistry-3:equilibria-select",
             "analytical-chemistry-3:diprotic-alpha",
-            "analytical-chemistry-3:asymmetric-redox"
+            "analytical-chemistry-3:asymmetric-redox",
+            "analytical-chemistry-3:edta-eq-pm"
           ],
           "card_ids": [
             "analytical-chemistry-3-card-1",
             "analytical-chemistry-3-card-2",
             "analytical-chemistry-3-card-3",
-            "analytical-chemistry-3-card-4"
+            "analytical-chemistry-3-card-4",
+            "analytical-chemistry-3-card-5"
           ]
         }
       ]
@@ -736,13 +743,15 @@
             "analytical-chemistry-4:two-comp-uvvis",
             "analytical-chemistry-4:uvvis-fluor-select",
             "analytical-chemistry-4:static-vs-dynamic",
-            "analytical-chemistry-4:fluor-dilute-limit"
+            "analytical-chemistry-4:fluor-dilute-limit",
+            "analytical-chemistry-4:ringbom-rel-conc-error"
           ],
           "card_ids": [
             "analytical-chemistry-4-card-1",
             "analytical-chemistry-4-card-2",
             "analytical-chemistry-4-card-3",
-            "analytical-chemistry-4-card-4"
+            "analytical-chemistry-4-card-4",
+            "analytical-chemistry-4-card-5"
           ]
         }
       ]
@@ -764,20 +773,22 @@
             "analytical-chemistry-5-objective-2",
             "analytical-chemistry-5-objective-3"
           ],
-          "worked_example": "For a 310.0 nm atomic transition (E_j = 3.9995 eV, g_j/g_0 = 3.0), raising temperature from 2500 K to 6500 K increases Boltzmann ratio N_j/N_0 from 2.59 × 10⁻⁸ to 2.38 × 10⁻³ (92000x). With Saha constant S(T) = 4.50 × 10¹⁵ cm^-3 and n_e = 1.50 × 10¹⁵ cm^-3, ionized fraction is 0.750.",
+          "worked_example": "For a 310.0 nm atomic transition (E_j = 3.9995 eV, g_j/g_0 = 3.0), raising temperature from 2500 K to 6500 K increases Boltzmann ratio N_j/N_0 from 2.60 × 10⁻⁸ to 2.38 × 10⁻³ (91500x). With Saha constant S(T) = 4.50 × 10¹⁵ cm^-3 and n_e = 1.50 × 10¹⁵ cm^-3, ionized fraction is 0.750.",
           "question_ids": [
             "analytical-chemistry-5:boltzmann-ratio",
             "analytical-chemistry-5:ms-resolving-power",
             "analytical-chemistry-5:saha-isobar-di",
             "analytical-chemistry-5:atomic-select",
             "analytical-chemistry-5:saha-eie-effect",
-            "analytical-chemistry-5:icp-oes-temperature"
+            "analytical-chemistry-5:icp-oes-temperature",
+            "analytical-chemistry-5:boltzmann-temp-sensitivity"
           ],
           "card_ids": [
             "analytical-chemistry-5-card-1",
             "analytical-chemistry-5-card-2",
             "analytical-chemistry-5-card-3",
-            "analytical-chemistry-5-card-4"
+            "analytical-chemistry-5-card-4",
+            "analytical-chemistry-5-card-5"
           ]
         }
       ]
@@ -806,13 +817,15 @@
             "analytical-chemistry-6:ftir-qnmr-di",
             "analytical-chemistry-6:vib-qnmr-select",
             "analytical-chemistry-6:ftir-snr-scans",
-            "analytical-chemistry-6:qnmr-primary-advantage"
+            "analytical-chemistry-6:qnmr-primary-advantage",
+            "analytical-chemistry-6:ernst-angle-qnmr"
           ],
           "card_ids": [
             "analytical-chemistry-6-card-1",
             "analytical-chemistry-6-card-2",
             "analytical-chemistry-6-card-3",
-            "analytical-chemistry-6-card-4"
+            "analytical-chemistry-6-card-4",
+            "analytical-chemistry-6-card-5"
           ]
         }
       ]
@@ -841,13 +854,15 @@
             "analytical-chemistry-7:ms-isotope-di",
             "analytical-chemistry-7:ms-select",
             "analytical-chemistry-7:mass-defect-isobars",
-            "analytical-chemistry-7:maldi-vs-esi-charge"
+            "analytical-chemistry-7:maldi-vs-esi-charge",
+            "analytical-chemistry-7:orbitrap-resolving-power-scaling"
           ],
           "card_ids": [
             "analytical-chemistry-7-card-1",
             "analytical-chemistry-7-card-2",
             "analytical-chemistry-7-card-3",
-            "analytical-chemistry-7-card-4"
+            "analytical-chemistry-7-card-4",
+            "analytical-chemistry-7-card-5"
           ]
         }
       ]
@@ -876,13 +891,15 @@
             "analytical-chemistry-8:purnell-di",
             "analytical-chemistry-8:chrom-select",
             "analytical-chemistry-8:golay-no-eddy",
-            "analytical-chemistry-8:k-diminishing-return"
+            "analytical-chemistry-8:k-diminishing-return",
+            "analytical-chemistry-8:purnell-required-length"
           ],
           "card_ids": [
             "analytical-chemistry-8-card-1",
             "analytical-chemistry-8-card-2",
             "analytical-chemistry-8-card-3",
-            "analytical-chemistry-8-card-4"
+            "analytical-chemistry-8-card-4",
+            "analytical-chemistry-8-card-5"
           ]
         }
       ]
@@ -911,13 +928,15 @@
             "analytical-chemistry-9:lss-ic-di",
             "analytical-chemistry-9:gc-lc-ic-select",
             "analytical-chemistry-9:gc-temp-prog",
-            "analytical-chemistry-9:ic-selectivity-eluent"
+            "analytical-chemistry-9:ic-selectivity-eluent",
+            "analytical-chemistry-9:giddings-singlet-peaks"
           ],
           "card_ids": [
             "analytical-chemistry-9-card-1",
             "analytical-chemistry-9-card-2",
             "analytical-chemistry-9-card-3",
-            "analytical-chemistry-9-card-4"
+            "analytical-chemistry-9-card-4",
+            "analytical-chemistry-9-card-5"
           ]
         }
       ]
@@ -946,13 +965,15 @@
             "analytical-chemistry-10:ce-eof-di",
             "analytical-chemistry-10:ce-micro-select",
             "analytical-chemistry-10:ce-elution-order",
-            "analytical-chemistry-10:taylor-radius-scaling"
+            "analytical-chemistry-10:taylor-radius-scaling",
+            "analytical-chemistry-10:joule-heating-delta-t"
           ],
           "card_ids": [
             "analytical-chemistry-10-card-1",
             "analytical-chemistry-10-card-2",
             "analytical-chemistry-10-card-3",
-            "analytical-chemistry-10-card-4"
+            "analytical-chemistry-10-card-4",
+            "analytical-chemistry-10-card-5"
           ]
         }
       ]
@@ -981,13 +1002,15 @@
             "analytical-chemistry-11:cottrell-cv-di",
             "analytical-chemistry-11:electro-select",
             "analytical-chemistry-11:ise-valence-exponent",
-            "analytical-chemistry-11:cottrell-short-long"
+            "analytical-chemistry-11:cottrell-short-long",
+            "analytical-chemistry-11:ise-voltage-drift-error"
           ],
           "card_ids": [
             "analytical-chemistry-11-card-1",
             "analytical-chemistry-11-card-2",
             "analytical-chemistry-11-card-3",
-            "analytical-chemistry-11-card-4"
+            "analytical-chemistry-11-card-4",
+            "analytical-chemistry-11-card-5"
           ]
         }
       ]
@@ -1009,20 +1032,22 @@
             "analytical-chemistry-12-objective-2",
             "analytical-chemistry-12-objective-3"
           ],
-          "worked_example": "With field sampling SD 6.00% and analytical SD 1.50%, 1 sample x 9 injections yields 6.021% SE whereas 4 samples x 2 injections yields 3.046% SE. Grinding particles from 2.00 mm to 0.500 mm cuts Gy's required mass 64x from 400 g to 6.25 g. Spiking 10.0 μM onto 12.4 μM reading 21.1 μM gives 87.0% recovery.",
+          "worked_example": "With field sampling SD 6.00% and analytical SD 1.50%, 1 sample x 9 injections yields 6.021% SE whereas 4 samples x 2 injections yields 3.047% SE. Grinding particles from 2.00 mm to 0.500 mm cuts Gy's required mass 64x from 400 g to 6.25 g. Spiking 10.0 μM onto 12.4 μM reading 21.1 μM gives 87.0% recovery.",
           "question_ids": [
             "analytical-chemistry-12:gy-mass-scaling",
             "analytical-chemistry-12:spike-recovery",
             "analytical-chemistry-12:sampling-variance-di",
             "analytical-chemistry-12:qaqc-select",
             "analytical-chemistry-12:qaqc-structured",
-            "analytical-chemistry-12:ingamells-cost"
+            "analytical-chemistry-12:ingamells-cost",
+            "analytical-chemistry-12:horwitz-rsd-trace"
           ],
           "card_ids": [
             "analytical-chemistry-12-card-1",
             "analytical-chemistry-12-card-2",
             "analytical-chemistry-12-card-3",
-            "analytical-chemistry-12-card-4"
+            "analytical-chemistry-12-card-4",
+            "analytical-chemistry-12-card-5"
           ]
         }
       ]
@@ -1188,9 +1213,10 @@
         "analytical-chemistry-1:blank-subtraction-table",
         "analytical-chemistry-1:merit-select",
         "analytical-chemistry-1:lod-type-errors",
-        "analytical-chemistry-1:shared-systematic-ratio"
+        "analytical-chemistry-1:shared-systematic-ratio",
+        "analytical-chemistry-1:welch-satterthwaite-dof"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-2-practice",
@@ -1211,9 +1237,10 @@
         "analytical-chemistry-2:matrix-suppression-di",
         "analytical-chemistry-2:wls-ols-select",
         "analytical-chemistry-2:variable-vol-std-add",
-        "analytical-chemistry-2:is-failure"
+        "analytical-chemistry-2:is-failure",
+        "analytical-chemistry-2:ols-inverse-sx0"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-3-practice",
@@ -1234,9 +1261,10 @@
         "analytical-chemistry-3:gran-plot-di",
         "analytical-chemistry-3:equilibria-select",
         "analytical-chemistry-3:diprotic-alpha",
-        "analytical-chemistry-3:asymmetric-redox"
+        "analytical-chemistry-3:asymmetric-redox",
+        "analytical-chemistry-3:edta-eq-pm"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-4-practice",
@@ -1257,9 +1285,10 @@
         "analytical-chemistry-4:two-comp-uvvis",
         "analytical-chemistry-4:uvvis-fluor-select",
         "analytical-chemistry-4:static-vs-dynamic",
-        "analytical-chemistry-4:fluor-dilute-limit"
+        "analytical-chemistry-4:fluor-dilute-limit",
+        "analytical-chemistry-4:ringbom-rel-conc-error"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-5-practice",
@@ -1280,9 +1309,10 @@
         "analytical-chemistry-5:saha-isobar-di",
         "analytical-chemistry-5:atomic-select",
         "analytical-chemistry-5:saha-eie-effect",
-        "analytical-chemistry-5:icp-oes-temperature"
+        "analytical-chemistry-5:icp-oes-temperature",
+        "analytical-chemistry-5:boltzmann-temp-sensitivity"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-6-practice",
@@ -1303,9 +1333,10 @@
         "analytical-chemistry-6:ftir-qnmr-di",
         "analytical-chemistry-6:vib-qnmr-select",
         "analytical-chemistry-6:ftir-snr-scans",
-        "analytical-chemistry-6:qnmr-primary-advantage"
+        "analytical-chemistry-6:qnmr-primary-advantage",
+        "analytical-chemistry-6:ernst-angle-qnmr"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-7-practice",
@@ -1326,9 +1357,10 @@
         "analytical-chemistry-7:ms-isotope-di",
         "analytical-chemistry-7:ms-select",
         "analytical-chemistry-7:mass-defect-isobars",
-        "analytical-chemistry-7:maldi-vs-esi-charge"
+        "analytical-chemistry-7:maldi-vs-esi-charge",
+        "analytical-chemistry-7:orbitrap-resolving-power-scaling"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-8-practice",
@@ -1349,9 +1381,10 @@
         "analytical-chemistry-8:purnell-di",
         "analytical-chemistry-8:chrom-select",
         "analytical-chemistry-8:golay-no-eddy",
-        "analytical-chemistry-8:k-diminishing-return"
+        "analytical-chemistry-8:k-diminishing-return",
+        "analytical-chemistry-8:purnell-required-length"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-9-practice",
@@ -1372,9 +1405,10 @@
         "analytical-chemistry-9:lss-ic-di",
         "analytical-chemistry-9:gc-lc-ic-select",
         "analytical-chemistry-9:gc-temp-prog",
-        "analytical-chemistry-9:ic-selectivity-eluent"
+        "analytical-chemistry-9:ic-selectivity-eluent",
+        "analytical-chemistry-9:giddings-singlet-peaks"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-10-practice",
@@ -1395,9 +1429,10 @@
         "analytical-chemistry-10:ce-eof-di",
         "analytical-chemistry-10:ce-micro-select",
         "analytical-chemistry-10:ce-elution-order",
-        "analytical-chemistry-10:taylor-radius-scaling"
+        "analytical-chemistry-10:taylor-radius-scaling",
+        "analytical-chemistry-10:joule-heating-delta-t"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-11-practice",
@@ -1418,9 +1453,10 @@
         "analytical-chemistry-11:cottrell-cv-di",
         "analytical-chemistry-11:electro-select",
         "analytical-chemistry-11:ise-valence-exponent",
-        "analytical-chemistry-11:cottrell-short-long"
+        "analytical-chemistry-11:cottrell-short-long",
+        "analytical-chemistry-11:ise-voltage-drift-error"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analytical-chemistry-12-practice",
@@ -1441,9 +1477,10 @@
         "analytical-chemistry-12:sampling-variance-di",
         "analytical-chemistry-12:qaqc-select",
         "analytical-chemistry-12:qaqc-structured",
-        "analytical-chemistry-12:ingamells-cost"
+        "analytical-chemistry-12:ingamells-cost",
+        "analytical-chemistry-12:horwitz-rsd-trace"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "analytical-chemistry-13-lab",
@@ -1598,10 +1635,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Analytical Chemistry course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, synthetic calibration/chromatography virtual lab, optional method-screening project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-21",
+      "summary": "Wave 6L quantitative deepening of modules 01-12 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders; reconciled module 09 IC mass-action stoichiometry and minor worked-example rounding; added 12 derivation-level numeric practice items (96 -> 108, preserving 16 variants), 12 retrieval cards (64 -> 76), and deepened analytical-chemistry:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All analytes, signals, spectra, chromatograms, candidate parameters, and QC records are synthetic teaching models rather than physical laboratory measurements.",
     "Clinical diagnostic cutoffs, human dosing, FDA/EMA/ICH regulatory method validation, GMP lot-release testing, distribution, commercialization, and operational instrument SOP recipes are explicitly out of scope.",

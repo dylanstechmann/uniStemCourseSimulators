@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Mechanical Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV reliability virtual lab, 1 optional coupled drivetrain project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Mechanical Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV reliability virtual lab, 1 optional coupled drivetrain project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.72 / 2.75 / Shigley-Budynas-Nisbett / Norton / Juvinall rigor), quantitative scaling and regime comparison tables, and field/tribology confounder subsections; reconciled v0.1.0 worked-example rounding typos; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering DE-Goodman fatigue vs. critical-speed shaft identifiability, bolted-joint separation vs. bearing L10 trade-offs, and AGMA bending-vs.-contact mode separation. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -648,7 +649,7 @@
           "id": "mechanical-design-1",
           "title": "Load Paths, Combined Stress States, Principal Stresses & Stress Concentration",
           "reading": "modules/01-load-paths-combined-stress-principal-stresses.md",
-          "worked_example": "A 40.0 mm solid steel shaft carries steady axial tension 30.0 kN, bending moment 600 N·m, and torque 700 N·m. At the extreme tensile fiber, sigma_x = 119.37 MPa and tau_xy = 55.70 MPa, giving Mohr circle center 59.68 MPa, radius 81.66 MPa, principal stress sigma_1 = 141.3 MPa, and sigma_2 = -21.98 MPa.",
+          "worked_example": "A 40.0 mm solid steel shaft carries steady axial tension 30.0 kN, bending moment 600 N·m, and torque 700 N·m. At the extreme tensile fiber, sigma_x = 119.37 MPa and tau_xy = 55.70 MPa, giving Mohr circle center 59.68 MPa, radius 81.64 MPa, principal stress sigma_1 = 141.32 MPa, sigma_3 = -21.96 MPa, and octahedral shear tau_oct = 72.35 MPa.",
           "objectives": [
             "mechanical-design-1-objective-1",
             "mechanical-design-1-objective-2",
@@ -660,13 +661,15 @@
             "mechanical-design-1:stress-transformation-table",
             "mechanical-design-1:stress-principles-select",
             "mechanical-design-1:mohr-orientation",
-            "mechanical-design-1:kt-net-section"
+            "mechanical-design-1:kt-net-section",
+            "mechanical-design-1:octahedral-shear-stress"
           ],
           "card_ids": [
             "mechanical-design-1-card-1",
             "mechanical-design-1-card-2",
             "mechanical-design-1-card-3",
-            "mechanical-design-1-card-4"
+            "mechanical-design-1-card-4",
+            "mechanical-design-1-card-5"
           ]
         }
       ]
@@ -696,13 +699,15 @@
             "mechanical-design-2:failure-theories-table",
             "mechanical-design-2:static-criteria-select",
             "mechanical-design-2:pure-torsion-ratio",
-            "mechanical-design-2:ductile-vs-brittle-choice"
+            "mechanical-design-2:ductile-vs-brittle-choice",
+            "mechanical-design-2:modified-mohr-sf"
           ],
           "card_ids": [
             "mechanical-design-2-card-1",
             "mechanical-design-2-card-2",
             "mechanical-design-2-card-3",
-            "mechanical-design-2-card-4"
+            "mechanical-design-2-card-4",
+            "mechanical-design-2-card-5"
           ]
         }
       ]
@@ -720,7 +725,7 @@
           "id": "mechanical-design-3",
           "title": "Linear Elastic Fracture Mechanics (LEFM) & Paris Law Crack Growth",
           "reading": "modules/03-fracture-mechanics-lefm-paris-crack-growth.md",
-          "worked_example": "A structural plate (K_Ic = 54.0 MPa×sqrt(m), Y = 1.12) under sigma = 240 MPa has critical edge crack a_c = (54.0/(1.12×240))^2 / pi = 12.84 mm. With Paris parameters C = 1.5×10⁻¹¹ m/cycle/(MPa×sqrt(m))^3 and m = 3.0 under Delta_sigma = 150 MPa from a_i = 1.20 mm to 12.0 mm, fatigue crack propagation life is N_f = 1.132×10⁵ cycles.",
+          "worked_example": "A structural plate (K_Ic = 54.0 MPa·sqrt(m), E = 210 GPa, nu = 0.30, Y = 1.12) under sigma = 240 MPa has critical edge crack a_c = (54.0/(1.12×240))^2 / pi = 12.85 mm and G_Ic = 12.64 kJ/m^2. With Paris parameters C = 1.5×10⁻¹¹ m/cycle/(MPa·sqrt(m))^3 and m = 3.0 under Delta_sigma = 150 MPa from a_i = 1.20 mm to 12.0 mm, fatigue crack propagation life is N_f = 9.968×10⁴ cycles.",
           "objectives": [
             "mechanical-design-3-objective-1",
             "mechanical-design-3-objective-2",
@@ -732,13 +737,15 @@
             "mechanical-design-3:lefm-paris-table",
             "mechanical-design-3:lefm-concepts-select",
             "mechanical-design-3:units-and-half-length",
-            "mechanical-design-3:alloy-tradeoff"
+            "mechanical-design-3:alloy-tradeoff",
+            "mechanical-design-3:griffith-energy-release-rate"
           ],
           "card_ids": [
             "mechanical-design-3-card-1",
             "mechanical-design-3-card-2",
             "mechanical-design-3-card-3",
-            "mechanical-design-3-card-4"
+            "mechanical-design-3-card-4",
+            "mechanical-design-3-card-5"
           ]
         }
       ]
@@ -756,7 +763,7 @@
           "id": "mechanical-design-4",
           "title": "High-Cycle Fatigue I: S-N Basquin Curves, Marin Modifying Factors & Notch Sensitivity",
           "reading": "modules/04-fatigue-marin-factors-notch-sensitivity.md",
-          "worked_example": "A machined steel shaft (S_ut = 700 MPa, S_e' = 350 MPa, d = 30.0 mm) at 99% reliability (k_e = 0.814) has k_a = 4.51×(700)^(-0.265) = 0.7950, k_b = (30/7.62)^(-0.107) = 0.8635, and k_c = k_d = 1, giving S_e = 195.6 MPa. At a fillet with K_t = 2.20 and q = 0.80, K_f = 1.960.",
+          "worked_example": "A machined steel shaft (S_ut = 700 MPa, S_e' = 350 MPa, d = 30.0 mm) at 99% reliability (k_e = 0.814) has k_a = 4.51×(700)^(-0.265) = 0.7947, k_b = (30/7.62)^(-0.107) = 0.8636, and k_c = k_d = 1, giving S_e = 195.5 MPa. At a fillet with K_t = 2.20 and q = 0.80, K_f = 1.960.",
           "objectives": [
             "mechanical-design-4-objective-1",
             "mechanical-design-4-objective-2",
@@ -768,13 +775,15 @@
             "mechanical-design-4:marin-fatigue-table",
             "mechanical-design-4:fatigue-factors-select",
             "mechanical-design-4:load-factor-shear",
-            "mechanical-design-4:notch-radius-effect"
+            "mechanical-design-4:notch-radius-effect",
+            "mechanical-design-4:neuber-fatigue-notch-factor"
           ],
           "card_ids": [
             "mechanical-design-4-card-1",
             "mechanical-design-4-card-2",
             "mechanical-design-4-card-3",
-            "mechanical-design-4-card-4"
+            "mechanical-design-4-card-4",
+            "mechanical-design-4-card-5"
           ]
         }
       ]
@@ -804,13 +813,15 @@
             "mechanical-design-5:goodman-miner-table",
             "mechanical-design-5:mean-stress-select",
             "mechanical-design-5:goodman-equiv-stress",
-            "mechanical-design-5:soderberg-vs-goodman"
+            "mechanical-design-5:soderberg-vs-goodman",
+            "mechanical-design-5:goodman-langer-crossover-mean"
           ],
           "card_ids": [
             "mechanical-design-5-card-1",
             "mechanical-design-5-card-2",
             "mechanical-design-5-card-3",
-            "mechanical-design-5-card-4"
+            "mechanical-design-5-card-4",
+            "mechanical-design-5-card-5"
           ]
         }
       ]
@@ -827,7 +838,7 @@
           "id": "mechanical-design-6",
           "title": "Power Transmission Shafts: DE-Goodman Sizing, Keyway Concentration & Rayleigh-Ritz Critical Speed",
           "reading": "modules/06-shaft-design-de-goodman-critical-speed.md",
-          "worked_example": "For a rotating steel shaft (n = 1.80, M_a = 300 N·m, T_m = 400 N·m, K_f = 1.60, K_fs = 1.30, S_e = 250 MPa, S_ut = 740 MPa), DE-Goodman yields d = [(16×1.80/pi)×(2×1.60×300e3/250 + sqrt(3)×1.30×400e3/740)]^(1/3) = 35.80 mm. For two lumped discs with static deflections 0.15 mm and 0.22 mm (10 kg and 15 kg), Rayleigh gives omega_n = 224.2 rad/s (2141 rpm).",
+          "worked_example": "For a rotating steel shaft (n = 1.80, M_a = 300 N·m, T_m = 400 N·m, K_f = 1.60, K_fs = 1.30, S_e = 250 MPa, S_ut = 740 MPa), DE-Goodman yields d = [(16×1.80/pi)×(2×1.60×300,000/250 + sqrt(3)×1.30×400,000/740)]^(1/3) = 35.92 mm. For two lumped discs with static deflections 0.15 mm and 0.22 mm (10 kg and 15 kg), Rayleigh gives omega_R = 222.5 rad/s (2125 rpm).",
           "objectives": [
             "mechanical-design-6-objective-1",
             "mechanical-design-6-objective-2",
@@ -839,13 +850,15 @@
             "mechanical-design-6:shaft-sizing-table",
             "mechanical-design-6:shaft-design-select",
             "mechanical-design-6:critical-speed-scaling",
-            "mechanical-design-6:keyway-placement"
+            "mechanical-design-6:keyway-placement",
+            "mechanical-design-6:dunkerley-critical-speed"
           ],
           "card_ids": [
             "mechanical-design-6-card-1",
             "mechanical-design-6-card-2",
             "mechanical-design-6-card-3",
-            "mechanical-design-6-card-4"
+            "mechanical-design-6-card-4",
+            "mechanical-design-6-card-5"
           ]
         }
       ]
@@ -862,7 +875,7 @@
           "id": "mechanical-design-7",
           "title": "Power Screws, Threaded Fasteners, Joint Stiffness & Preload Separation",
           "reading": "modules/07-power-screws-bolted-joints-preload-stiffness.md",
-          "worked_example": "A square-thread jack (F = 10.0 kN, d_m = 25.0 mm, lead l = 5.0 mm, f = 0.15, collar d_c = 36.0 mm, f_c = 0.12) requires raising torque T_R = 27.14 + 21.60 = 48.74 N·m. In a bolted flange with k_b = 400 kN/mm and k_m = 1200 kN/mm (C = 0.250) preloaded to F_i = 40.0 kN under P = 20.0 kN, bolt force rises to 45.0 kN and separation factor is n_0 = 2.667.",
+          "worked_example": "A square-thread jack (F = 10.0 kN, d_m = 25.0 mm, lead l = 5.0 mm, f = 0.15, collar d_c = 36.0 mm, f_c = 0.12) requires raising torque T_R = 26.97 + 21.60 = 48.57 N·m (overall efficiency 16.39%). In a bolted flange with k_b = 400 kN/mm and k_m = 1200 kN/mm (C = 0.250) preloaded to F_i = 40.0 kN under P = 20.0 kN, bolt force rises to 45.0 kN and separation factor is n_0 = 2.667.",
           "objectives": [
             "mechanical-design-7-objective-1",
             "mechanical-design-7-objective-2",
@@ -874,13 +887,15 @@
             "mechanical-design-7:bolted-screw-table",
             "mechanical-design-7:fasteners-select",
             "mechanical-design-7:acme-vs-square",
-            "mechanical-design-7:bolt-stiffness-design"
+            "mechanical-design-7:bolt-stiffness-design",
+            "mechanical-design-7:power-screw-efficiency"
           ],
           "card_ids": [
             "mechanical-design-7-card-1",
             "mechanical-design-7-card-2",
             "mechanical-design-7-card-3",
-            "mechanical-design-7-card-4"
+            "mechanical-design-7-card-4",
+            "mechanical-design-7-card-5"
           ]
         }
       ]
@@ -909,13 +924,15 @@
             "mechanical-design-8:eccentric-weld-table",
             "mechanical-design-8:bolt-weld-select",
             "mechanical-design-8:centroid-definition",
-            "mechanical-design-8:weld-throat-direction"
+            "mechanical-design-8:weld-throat-direction",
+            "mechanical-design-8:weld-group-polar-moment"
           ],
           "card_ids": [
             "mechanical-design-8-card-1",
             "mechanical-design-8-card-2",
             "mechanical-design-8-card-3",
-            "mechanical-design-8-card-4"
+            "mechanical-design-8-card-4",
+            "mechanical-design-8-card-5"
           ]
         }
       ]
@@ -932,7 +949,7 @@
           "id": "mechanical-design-9",
           "title": "Helical Compression & Extension Springs: Curvature Correction, Buckling & Fatigue",
           "reading": "modules/09-helical-springs-wahl-buckling-fatigue.md",
-          "worked_example": "A steel helical compression spring (d = 3.50 mm, D = 28.0 mm, C = 8.00, N_a = 12, G = 79.3 GPa) under F = 350 N has K_B = (32+2)/(32-3) = 1.1724, peak inner-coil shear tau = 683.4 MPa, spring rate k = 5.653 N/mm, and squared-and-ground buckling limit L_0 < 5.26 × D = 147.3 mm.",
+          "worked_example": "A steel helical compression spring (d = 3.50 mm, D = 28.0 mm, C = 8.00, N_a = 12, G = 79.3 GPa, rho = 7850 kg/m^3) under F = 350 N has K_B = (32+2)/(32-3) = 1.1724, peak inner-coil shear tau = 682.4 MPa, spring rate k = 5.647 N/mm, surge frequency f_n = 133.1 Hz, and squared-and-ground buckling limit L_0 < 5.26 × D = 147.3 mm.",
           "objectives": [
             "mechanical-design-9-objective-1",
             "mechanical-design-9-objective-2",
@@ -944,13 +961,15 @@
             "mechanical-design-9:spring-design-table",
             "mechanical-design-9:spring-concepts-select",
             "mechanical-design-9:extension-spring-failure",
-            "mechanical-design-9:series-springs"
+            "mechanical-design-9:series-springs",
+            "mechanical-design-9:spring-surge-frequency"
           ],
           "card_ids": [
             "mechanical-design-9-card-1",
             "mechanical-design-9-card-2",
             "mechanical-design-9-card-3",
-            "mechanical-design-9-card-4"
+            "mechanical-design-9-card-4",
+            "mechanical-design-9-card-5"
           ]
         }
       ]
@@ -980,13 +999,15 @@
             "mechanical-design-10:bearing-hydro-table",
             "mechanical-design-10:bearing-concepts-select",
             "mechanical-design-10:reliability-scaling",
-            "mechanical-design-10:hydrodynamic-wedge"
+            "mechanical-design-10:hydrodynamic-wedge",
+            "mechanical-design-10:weibull-bearing-life-reliability"
           ],
           "card_ids": [
             "mechanical-design-10-card-1",
             "mechanical-design-10-card-2",
             "mechanical-design-10-card-3",
-            "mechanical-design-10-card-4"
+            "mechanical-design-10-card-4",
+            "mechanical-design-10-card-5"
           ]
         }
       ]
@@ -1003,7 +1024,7 @@
           "id": "mechanical-design-11",
           "title": "Spur & Helical Gears: Involute Kinematics, AGMA Bending Stress & Pitting Contact Stress",
           "reading": "modules/11-agma-gear-bending-and-contact-stress.md",
-          "worked_example": "A 20-tooth module m = 4.0 mm steel pinion (d_p = 80.0 mm, b = 40.0 mm) transmits 20.0 kW at 1000 rpm (T = 191.0 N·m, W_t = 4775 N, V = 4.189 m/s). With Ko = 1.25, Kv = 1.15, Ks = 1.0, KH = 1.12, KB = 1.0, J = 0.33, I = 0.110, and Cp = 191 sqrt(MPa), AGMA bending stress is 145.4 MPa and pitting contact stress is 837.3 MPa.",
+          "worked_example": "A 20-tooth module m = 4.0 mm steel pinion (d_p = 80.0 mm, b = 40.0 mm) transmits 20.0 kW at 1000 rpm (T = 191.0 N·m, W_t = 4775 N, V = 4.189 m/s). With Ko = 1.25, Kv = 1.15, Ks = 1.0, KH = 1.12, KB = 1.0, J = 0.33, I = 0.110, and Cp = 191 sqrt(MPa), AGMA bending stress is 145.6 MPa and pitting contact stress is 892.6 MPa.",
           "objectives": [
             "mechanical-design-11-objective-1",
             "mechanical-design-11-objective-2",
@@ -1015,13 +1036,15 @@
             "mechanical-design-11:agma-gear-table",
             "mechanical-design-11:gear-concepts-select",
             "mechanical-design-11:hunting-tooth-concept",
-            "mechanical-design-11:helical-advantage"
+            "mechanical-design-11:helical-advantage",
+            "mechanical-design-11:hertzian-gear-geometry-i"
           ],
           "card_ids": [
             "mechanical-design-11-card-1",
             "mechanical-design-11-card-2",
             "mechanical-design-11-card-3",
-            "mechanical-design-11-card-4"
+            "mechanical-design-11-card-4",
+            "mechanical-design-11-card-5"
           ]
         }
       ]
@@ -1039,7 +1062,7 @@
           "id": "mechanical-design-12",
           "title": "Clutches, Brakes & Precision Tolerance Stack-Ups (Worst-Case & RSS)",
           "reading": "modules/12-clutches-brakes-and-tolerance-stack-ups.md",
-          "worked_example": "A single-plate clutch (N = 2 friction faces, f = 0.30, F = 4000 N, r_i = 50 mm, r_o = 90 mm) delivers uniform-wear torque T = 0.5×2×0.30×4000×(0.090 + 0.050) = 168.0 N·m (vs. 173.7 N·m uniform pressure). A 4-part stack (+/-0.10, 0.05, 0.05, 0.05 mm) has worst-case +/-0.250 mm and RSS +/-0.132 mm.",
+          "worked_example": "A single-plate clutch (N = 2 friction faces, f = 0.30, F = 4000 N, r_i = 50 mm, r_o = 90 mm) delivers uniform-wear torque T = 0.5×2×0.30×4000×(0.090 + 0.050) = 168.0 N·m (vs. 172.6 N·m uniform pressure). A 4-part stack (+/-0.10, 0.05, 0.05, 0.05 mm) has worst-case +/-0.250 mm and RSS +/-0.132 mm.",
           "objectives": [
             "mechanical-design-12-objective-1",
             "mechanical-design-12-objective-2",
@@ -1051,13 +1074,15 @@
             "mechanical-design-12:clutch-tolerance-table",
             "mechanical-design-12:clutch-tol-select",
             "mechanical-design-12:optimal-clutch-radius-ratio",
-            "mechanical-design-12:rss-vs-wc-cost"
+            "mechanical-design-12:rss-vs-wc-cost",
+            "mechanical-design-12:clutch-lockup-energy"
           ],
           "card_ids": [
             "mechanical-design-12-card-1",
             "mechanical-design-12-card-2",
             "mechanical-design-12-card-3",
-            "mechanical-design-12-card-4"
+            "mechanical-design-12-card-4",
+            "mechanical-design-12-card-5"
           ]
         }
       ]
@@ -1259,9 +1284,10 @@
         "mechanical-design-1:stress-transformation-table",
         "mechanical-design-1:stress-principles-select",
         "mechanical-design-1:mohr-orientation",
-        "mechanical-design-1:kt-net-section"
+        "mechanical-design-1:kt-net-section",
+        "mechanical-design-1:octahedral-shear-stress"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-2-practice",
@@ -1282,9 +1308,10 @@
         "mechanical-design-2:failure-theories-table",
         "mechanical-design-2:static-criteria-select",
         "mechanical-design-2:pure-torsion-ratio",
-        "mechanical-design-2:ductile-vs-brittle-choice"
+        "mechanical-design-2:ductile-vs-brittle-choice",
+        "mechanical-design-2:modified-mohr-sf"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-3-practice",
@@ -1305,9 +1332,10 @@
         "mechanical-design-3:lefm-paris-table",
         "mechanical-design-3:lefm-concepts-select",
         "mechanical-design-3:units-and-half-length",
-        "mechanical-design-3:alloy-tradeoff"
+        "mechanical-design-3:alloy-tradeoff",
+        "mechanical-design-3:griffith-energy-release-rate"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-4-practice",
@@ -1328,9 +1356,10 @@
         "mechanical-design-4:marin-fatigue-table",
         "mechanical-design-4:fatigue-factors-select",
         "mechanical-design-4:load-factor-shear",
-        "mechanical-design-4:notch-radius-effect"
+        "mechanical-design-4:notch-radius-effect",
+        "mechanical-design-4:neuber-fatigue-notch-factor"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-5-practice",
@@ -1351,9 +1380,10 @@
         "mechanical-design-5:goodman-miner-table",
         "mechanical-design-5:mean-stress-select",
         "mechanical-design-5:goodman-equiv-stress",
-        "mechanical-design-5:soderberg-vs-goodman"
+        "mechanical-design-5:soderberg-vs-goodman",
+        "mechanical-design-5:goodman-langer-crossover-mean"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-6-practice",
@@ -1374,9 +1404,10 @@
         "mechanical-design-6:shaft-sizing-table",
         "mechanical-design-6:shaft-design-select",
         "mechanical-design-6:critical-speed-scaling",
-        "mechanical-design-6:keyway-placement"
+        "mechanical-design-6:keyway-placement",
+        "mechanical-design-6:dunkerley-critical-speed"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-7-practice",
@@ -1397,9 +1428,10 @@
         "mechanical-design-7:bolted-screw-table",
         "mechanical-design-7:fasteners-select",
         "mechanical-design-7:acme-vs-square",
-        "mechanical-design-7:bolt-stiffness-design"
+        "mechanical-design-7:bolt-stiffness-design",
+        "mechanical-design-7:power-screw-efficiency"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-8-practice",
@@ -1420,9 +1452,10 @@
         "mechanical-design-8:eccentric-weld-table",
         "mechanical-design-8:bolt-weld-select",
         "mechanical-design-8:centroid-definition",
-        "mechanical-design-8:weld-throat-direction"
+        "mechanical-design-8:weld-throat-direction",
+        "mechanical-design-8:weld-group-polar-moment"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-9-practice",
@@ -1443,9 +1476,10 @@
         "mechanical-design-9:spring-design-table",
         "mechanical-design-9:spring-concepts-select",
         "mechanical-design-9:extension-spring-failure",
-        "mechanical-design-9:series-springs"
+        "mechanical-design-9:series-springs",
+        "mechanical-design-9:spring-surge-frequency"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-10-practice",
@@ -1466,9 +1500,10 @@
         "mechanical-design-10:bearing-hydro-table",
         "mechanical-design-10:bearing-concepts-select",
         "mechanical-design-10:reliability-scaling",
-        "mechanical-design-10:hydrodynamic-wedge"
+        "mechanical-design-10:hydrodynamic-wedge",
+        "mechanical-design-10:weibull-bearing-life-reliability"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-11-practice",
@@ -1489,9 +1524,10 @@
         "mechanical-design-11:agma-gear-table",
         "mechanical-design-11:gear-concepts-select",
         "mechanical-design-11:hunting-tooth-concept",
-        "mechanical-design-11:helical-advantage"
+        "mechanical-design-11:helical-advantage",
+        "mechanical-design-11:hertzian-gear-geometry-i"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-12-practice",
@@ -1512,9 +1548,10 @@
         "mechanical-design-12:clutch-tolerance-table",
         "mechanical-design-12:clutch-tol-select",
         "mechanical-design-12:optimal-clutch-radius-ratio",
-        "mechanical-design-12:rss-vs-wc-cost"
+        "mechanical-design-12:rss-vs-wc-cost",
+        "mechanical-design-12:clutch-lockup-energy"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "mechanical-design-13-lab",
@@ -1692,10 +1729,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Mechanical Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV reliability virtual lab, optional coupled drivetrain project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-21",
+      "summary": "Wave 6K quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and field/tribology confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All component geometries, material strengths, S-N parameters, bearing ratings, gear factors, and tolerances are synthetic teaching models rather than certified lot test data.",
     "Professional Engineer (PE) stamping, engineering licensure, ASME/ISO/AGMA/SAE code qualification, production release, operational CNC/welding/heat-treatment recipes, and clinical/medical implant dosing or FDA/EMA regulatory approval are explicitly out of scope.",

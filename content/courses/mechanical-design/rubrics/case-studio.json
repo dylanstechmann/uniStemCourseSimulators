@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "mechanical-design:case",
-      "prompt": "Two fatigue models (M1: K_f=1.60, S_e=320 MPa; M2: K_f=1.20, S_e=200 MPa; S_ut=600 MPa) match n_f = 1.111 identically at (sigma_a=100, sigma_m=150 MPa), and two bolted-joint models match F_b = 56.0 kN at P = 24.0 kN. Explain why neither scalar match uniquely identifies (K_f, S_e) or (F_i, C) and propose two orthogonal analytical checks that break the degeneracies without claiming PE sign-off or product certification.",
+      "prompt": "Evaluate three coupled mechanical-design identifiability and failure-mode probes across synthetic models: (1) Two fatigue models (M1: K_f = 1.60, S_e = 320 MPa; M2: K_f = 1.20, S_e = 200 MPa; S_ut = 600 MPa) match n_f = 1.111 identically at (sigma_a = 100, sigma_m = 150 MPa), while upgrading a d = 36.0 mm rotating steel shaft (M_a = 300 N·m, T_m = 400 N·m, K_f = 1.60, K_fs = 1.30) from Grade A (S_e = 250, S_ut = 740 MPa) to Grade B (S_e = 350, S_ut = 1000 MPa) raises DE-Goodman n_f from 1.812 to 2.514 (+38.8%) yet leaves Rayleigh critical speed omega_R = 222.5 rad/s (2125 rpm) unchanged; (2) Two bolted-joint models (J1: F_i = 50.0 kN, C = 0.25; J2: F_i = 46.4 kN, C = 0.40) match F_b = 56.0 kN at P = 24.0 kN, while enlarging pinion pitch diameter d_p by +20% at fixed torque simultaneously shifts both flange separation n_sep and ball-bearing L_10 life; and (3) A +25% tangential load step on a 20-tooth metric spur pinion (m_t = 4.0 mm, d_p = 80.0 mm, b = 40.0 mm) drives AGMA root bending stress sigma_b from 145.6 to 182.0 MPa (+25.0%) versus Hertzian pitting contact stress sigma_c from 892.6 to 997.9 MPa (+11.8%). Quantitatively break each degeneracy and separate governing design levers without claiming PE sign-off, ASME/AGMA qualification, or FDA/medical certification.",
       "mode": "self-assessment",
       "objective_ids": [
         "mechanical-design-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "mechanical-design-case-criterion-1",
-          "criterion": "Explains that a single (sigma_a, sigma_m) Goodman check constrains only one curve in (K_f, S_e) and requires sweeping stress ratio R or testing unnotched (K_t = 1) specimens.",
+          "criterion": "Breaks DE-Goodman fatigue vs. critical-speed shaft identifiability: shows that sweeping stress ratio R to pure reversed bending (150, 0 MPa) separates M1 (n_f = 1.333) from M2 (n_f = 1.111) by 20% (or unnotched K_t = 1 testing isolates S_e), and explains why steel alloying boosts DE-Goodman n_f (+38.8%) without changing E-controlled Rayleigh/Dunkerley whirling speed, whereas raising diameter +12% lifts both n_f (1.405x) and omega_R (1.254x).",
           "points": 0,
           "levels": []
         },
         {
           "id": "mechanical-design-case-criterion-2",
-          "criterion": "Shows that measuring F_b(P) at >= 2 external loads below separation recovers stiffness fraction C as slope dF_b/dP and preload F_i as intercept F_b(0).",
+          "criterion": "Separates bolted-joint preload/stiffness degeneracy and bearing L_10 trade-offs: shows that probing F_b(P) at P = 48.0 kN splits J1 (62.0 kN, separation P_0 = 66.7 kN) from J2 (65.6 kN, P_0 = 77.3 kN, +60% higher cyclic bolt amplitude) to recover slope C = dF_b/dP and intercept F_i = F_b(0), and contrasts coupled pitch-diameter leverage (+20% d_p cuts W_t by 16.7%, lifting ball-bearing L_10 by 1.728x and flange n_sep by +20%) against localized levers (preload F_i or catalog rating C_10).",
           "points": 0,
           "levels": []
         },
         {
           "id": "mechanical-design-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic mathematical identifiability without PE licensure, code certification, operational recipes, or clinical claims.",
+          "criterion": "Separates AGMA root-bending vs. Hertzian pitting failure modes quantitatively: explains linear bending scaling (sigma_b proportional to W_t / (b m_t), +25.0% jump) versus square-root contact scaling (sigma_c proportional to sqrt(W_t / (d_p b)), +11.8% jump and quadratic pitting load margin S_H^2), and shows why increasing module m_t at fixed pitch diameter d_p relieves root bending directly without lowering pitch-point Hertzian pitting stress.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "mechanical-design-case-criterion-4",
+          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical identifiability and textbook machine-element screening without Professional Engineer (PE) licensure, ASME/AGMA/ISO commercial code certification, operational fabrication recipes, or clinical/medical device claims.",
           "points": 0,
           "levels": []
         }

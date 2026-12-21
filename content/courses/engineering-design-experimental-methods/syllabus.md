@@ -1,6 +1,6 @@
 # Engineering Design and Experimental Methods
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative engineering design methodology and experimental verification linking stakeholder needs framing, QFD weighting, Suh's Axiomatic Independence, Pugh controlled convergence, Pareto trade-offs, Buckingham $\Pi$ similitude scaling, GUM Type A/B uncertainty and correlated RSS propagation, Monte Carlo nonlinear error budgets, crossed Gage R&R measurement system analysis, $2^k$ full and $2^{k-p}$ fractional factorial DOE with aliasing/foldover, Response Surface Methodology (CCD and canonical stationary points), Taguchi robust parameter design and $S/N$ ratios, Shewhart SPC ($\bar{X}$–$R$, ARL, $C_p/C_{pk}$), Weibull reliability and Arrhenius accelerated testing, and multi-constraint prototype V&V audits across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Engineering Needs Framing, Functional Decomposition, Axiomatic Independence, and QFD Weighting](modules/01-needs-framing-functional-decomposition.md) | 6 | 4 |
-| 2 | [Concept Generation, Pugh Controlled Convergence, Weighted Decision Matrices, and Pareto Trade-Offs](modules/02-concept-selection-pugh-tradeoffs.md) | 6 | 4 |
-| 3 | [Dimensional Analysis, Buckingham Pi-Theorem, Similitude Scaling, and Prototype Distortion](modules/03-dimensional-scaling-similitude-prototyping.md) | 6 | 4 |
-| 4 | [GUM Measurement Uncertainty: Type A/B Components, Sensitivity Coefficients, and Correlated RSS Propagation](modules/04-measurement-uncertainty-gum-rss.md) | 6 | 4 |
-| 5 | [Monte Carlo Uncertainty Propagation, Nonlinear Bias, and First-Order vs. Second-Order Error Budgets](modules/05-monte-carlo-tolerance-uncertainty-propagation.md) | 6 | 4 |
-| 6 | [Measurement System Analysis (MSA): Crossed Gage R&R, Precision-to-Tolerance, and Discrimination Ratio](modules/06-measurement-system-analysis-gage-rr.md) | 6 | 4 |
-| 7 | [Two-Level Full Factorial Designs (2^k): Yates Contrasts, Main Effects, Interactions, and ANOVA](modules/07-two-level-full-factorial-doe.md) | 6 | 4 |
-| 8 | [Fractional Factorial Designs (2^{k-p}): Defining Relations, Generators, Aliasing, and Resolution](modules/08-fractional-factorials-confounding-aliasing.md) | 6 | 4 |
-| 9 | [Response Surface Methodology (RSM): Steepest Ascent, Central Composite Designs, and Canonical Optimization](modules/09-response-surface-ccd-steepest-ascent.md) | 6 | 4 |
-| 10 | [Taguchi Robust Parameter Design: Quality Loss Functions, Orthogonal Arrays, and Signal-to-Noise Ratios](modules/10-taguchi-robust-design-sn-ratios.md) | 6 | 4 |
-| 11 | [Statistical Process Control (SPC): Shewhart Xbar-R/s Charts, ARL, and Process Capability (Cp, Cpk)](modules/11-statistical-process-control-capability.md) | 6 | 4 |
-| 12 | [Reliability Engineering: Weibull Hazard Scaling, Redundancy, FMEA RPN, and Accelerated Life Testing](modules/12-reliability-weibull-fmea-testing.md); [Virtual Lab: Synthetic 2^3 Factorial, Gage R&R, and Weibull-Test Trace Reconciliation](labs/experimental-doe-msa-lab.md) | 12 | 8 |
+| 1 | [Engineering Needs Framing, Functional Decomposition, Axiomatic Independence, and QFD Weighting](modules/01-needs-framing-functional-decomposition.md) | 7 | 5 |
+| 2 | [Concept Generation, Pugh Controlled Convergence, Weighted Decision Matrices, and Pareto Trade-Offs](modules/02-concept-selection-pugh-tradeoffs.md) | 7 | 5 |
+| 3 | [Dimensional Analysis, Buckingham Pi-Theorem, Similitude Scaling, and Prototype Distortion](modules/03-dimensional-scaling-similitude-prototyping.md) | 7 | 5 |
+| 4 | [GUM Measurement Uncertainty: Type A/B Components, Sensitivity Coefficients, and Correlated RSS Propagation](modules/04-measurement-uncertainty-gum-rss.md) | 7 | 5 |
+| 5 | [Monte Carlo Uncertainty Propagation, Nonlinear Bias, and First-Order vs. Second-Order Error Budgets](modules/05-monte-carlo-tolerance-uncertainty-propagation.md) | 7 | 5 |
+| 6 | [Measurement System Analysis (MSA): Crossed Gage R&R, Precision-to-Tolerance, and Discrimination Ratio](modules/06-measurement-system-analysis-gage-rr.md) | 7 | 5 |
+| 7 | [Two-Level Full Factorial Designs (2^k): Yates Contrasts, Main Effects, Interactions, and ANOVA](modules/07-two-level-full-factorial-doe.md) | 7 | 5 |
+| 8 | [Fractional Factorial Designs (2^{k-p}): Defining Relations, Generators, Aliasing, and Resolution](modules/08-fractional-factorials-confounding-aliasing.md) | 7 | 5 |
+| 9 | [Response Surface Methodology (RSM): Steepest Ascent, Central Composite Designs, and Canonical Optimization](modules/09-response-surface-ccd-steepest-ascent.md) | 7 | 5 |
+| 10 | [Taguchi Robust Parameter Design: Quality Loss Functions, Orthogonal Arrays, and Signal-to-Noise Ratios](modules/10-taguchi-robust-design-sn-ratios.md) | 7 | 5 |
+| 11 | [Statistical Process Control (SPC): Shewhart Xbar-R/s Charts, ARL, and Process Capability (Cp, Cpk)](modules/11-statistical-process-control-capability.md) | 7 | 5 |
+| 12 | [Reliability Engineering: Weibull Hazard Scaling, Redundancy, FMEA RPN, and Accelerated Life Testing](modules/12-reliability-weibull-fmea-testing.md); [Virtual Lab: Synthetic 2^3 Factorial, Gage R&R, and Weibull-Test Trace Reconciliation](labs/experimental-doe-msa-lab.md) | 13 | 9 |
 | 13 | [Coupled Design-Metrology-Reliability Multi-Constraint Trade-Offs and Experimental Protocol Rigor](modules/13-coupled-design-metrology-reliability-tradeoffs.md); [Prototype Verification & Validation (V&V) Audit Project Guide (Optional, Ungraded)](assignments/prototype-vv-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: End-to-End Design, DOE, Uncertainty, and Reliability Audit](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Experimental Confounding, Aliasing, and Variance-Component Identifiability](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants across numeric items), 68 retrieval cards, 1 synthetic CSV factorial/Gage R&R/Weibull virtual lab (`labs/experimental-doe-msa-lab.md`), 1 optional prototype V&V audit project guide (`assignments/prototype-vv-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory: 17 modules/lessons, 114 public practice items (including 12 derivation-level v0.2.0 numeric items and 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV factorial/Gage R&R/Weibull virtual lab (`labs/experimental-doe-msa-lab.md`), 1 optional prototype V&V audit project guide (`assignments/prototype-vv-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit or professional-engineering (PE) certification.
 
 ## Scope exclusions and limitations
 

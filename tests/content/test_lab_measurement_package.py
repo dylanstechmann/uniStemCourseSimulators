@@ -1,8 +1,9 @@
-"""Laboratory Measurement 0.1.0: recomputed keys, stated numbers, schedule, project route, comparator and grading.
+"""Laboratory Measurement 0.2.0: recomputed keys, stated numbers, schedule, project route, comparator and grading.
 
-Each numeric key is recomputed here from its formula (C × V × M, C₁V₁ = C₂V₂, the Tanaka water-density formula and
-the buoyancy factor Z, the Nernst slope, Henderson–Hasselbalch, Beer–Lambert, least squares), not read from the item.
-Same-AI checks, not human review.
+Each numeric key is recomputed here from its formula (C × V × M, molarity-to-molality conversion, C₁V₁ = C₂V₂,
+serial-dilution quadrature propagation, the Tanaka water-density formula and the buoyancy factor Z, tare-difference
+minimum weight, the Nernst slope, Henderson–Hasselbalch, Van Slyke buffer capacity, Beer–Lambert, stray-light
+ceiling, least squares), not read from the item. Same-AI checks, not human review.
 """
 
 from __future__ import annotations
@@ -94,6 +95,19 @@ KEYS = {
     "project:rehearsal-pipette": ((99.12 * 1.0035 - 100) / 100 * 100, (99.12 - 100) / 100 * 100),  # no Z
     "project:rehearsal-slope": ((166.9 - 0.8) / 2.99 / 59.16 * 100, (166.9 - 0.8) / 3.00 / 59.16 * 100),
     "project:rehearsal-dilution": ((0.215 + 0.0002) / 0.6183 * 4, (0.215 + 0.0002) / 0.6183 * 5),
+    # Wave 6M derivation-level additions (one per core module).
+    "1:molality-conversion": (1.50 / (1.197 - 1.50 * 342.30 / 1000), 1.50 / 1.197),  # omitting solute mass
+    "2:quadrature-transfer-diluent": (math.sqrt(5 * (1.20 ** 2 + 0.900 ** 2)), 1.20 * math.sqrt(5)),  # dropping V error
+    "3:z-factor-custom-air": (
+        (496.2 * (1 / (0.99777 - 0.000950)) * (1 - 0.000950 / 8.00) - 500) / 500 * 100,
+        (496.2 / 0.99777 - 500) / 500 * 100,  # density only, no air buoyancy
+    ),
+    "4:tare-difference-min-weight": (2 * math.sqrt(2) * 0.0600 / 0.00200, 2 * 0.0600 / 0.00200),  # omitting sqrt(2)
+    "5:van-slyke-buffer-capacity": (
+        math.log(10) * 150.0 * (10 ** (7.20 - 7.80)) / (1 + 10 ** (7.20 - 7.80)) ** 2,
+        math.log(10) / 4 * 150.0,  # peak capacity at pH = pKa
+    ),
+    "6:stray-light-apparent-absorbance": (-math.log10((10 ** (-2.00) + 0.0200) / (1 + 0.0200)), 2.00),  # no stray light
 }
 
 
@@ -274,3 +288,22 @@ def test_bench_links_and_comparator():
     assert comparator["reuse_mode"] == "link-only-comparator" and not comparator["permissions"]["adaptation"]
     assert registry["fda-bam-chapter-3-aerobic-plate-count"]["mapped_courses"] == ["lab-measurement"]
     assert re.search(r"no OCW (text|material)", (SYLLABUS + comparator["third_party_notes"]), re.IGNORECASE)
+
+
+def test_wave_6m_deepening_inventory_and_derivations():
+    assert MANIFEST["version"] == "0.2.0"
+    assert len(BANK) == 70
+    assert len([q for q in BANK.values() if q["type"] == "numeric"]) == 44
+    assert len(CARDS) == 32
+    assert len(CASES) == 6
+    for i in range(1, 7):
+        text = READINGS[f"lab-measurement-{i}"]
+        dd = text.count("$$")
+        assert dd >= 6 and dd % 2 == 0
+        assert r"\right](" not in text
+        stated(text, "## First-principles derivation", "## Quantitative scaling and regime comparison",
+               "## Model breakdown and bench confounders")
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(BANK[qid]["points"] for qid in assessment["question_ids"])
+

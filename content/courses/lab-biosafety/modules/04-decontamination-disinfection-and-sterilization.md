@@ -78,6 +78,90 @@ Validating a waste cycle is practised in the [autoclave validation simulation](#
 
 Practical points for waste in autoclave bags: close bags loosely so steam can enter, and carry them in a leak-proof tray or pan. Decide by testing whether water must be added. Never overload the chamber.
 
+## First-principles derivation
+
+Chemical disinfection and moist-heat sterilization both obey first-order inactivation kinetics modified by solution chemistry (hypochlorous acid speciation) and temperature-dependent lethality (Bigelow $D$- and $z$-values). The parameter values below are synthetic teaching illustrations, not validated institutional cycle settings.
+
+### 1. Chick–Watson chemical disinfection kinetics
+
+In the idealized **Chick–Watson model**, the rate of microbial inactivation is proportional to surviving population $N(t)$ and a power $n$ of active disinfectant concentration $C$:
+
+$$
+\frac{dN}{dt} = -k\,C^n\,N \implies \ln\!\left(\frac{N(t)}{N_0}\right) = -k\,C^n\,t
+$$
+
+Converting to base-10 log reductions gives
+
+$$
+\log_{10}\!\left(\frac{N_0}{N(t)}\right) = \frac{k\,C^n\,t}{\ln 10}
+$$
+
+When the dilution coefficient $n \approx 1$, killing depends directly on the concentration–time product $C \cdot t$: halving active concentration doubles the required wet contact time, and evaporating ethanol ($t \to 0$) or organic soil that chemically consumes $C(t)$ over time collapses the effective $\int C(t)\,dt$ exposure before target log reduction is reached.
+
+### 2. Hypochlorous acid ($\text{HOCl}$ / $\text{OCl}^-$) pH speciation
+
+Sodium hypochlorite ($\text{NaOCl}$) dissociates in water into a weak-acid equilibrium between neutral **hypochlorous acid** ($\text{HOCl}$) and the **hypochlorite anion** ($\text{OCl}^-$), with $\text{p}K_a \approx 7.53$ at $25\,^\circ\text{C}$:
+
+$$
+\text{HOCl} \rightleftharpoons \text{H}^+ + \text{OCl}^-, \qquad K_a = \frac{[\text{H}^+][\text{OCl}^-]}{[\text{HOCl}]} = 10^{-7.53}
+$$
+
+By mass balance on total free available chlorine $C_{\text{FAC}} = [\text{HOCl}] + [\text{OCl}^-]$, the fraction present as neutral $\text{HOCl}$ is
+
+$$
+f_{\text{HOCl}} = \frac{[\text{HOCl}]}{[\text{HOCl}] + [\text{OCl}^-]} = \frac{1}{1 + 10^{\text{pH} - \text{p}K_a}}
+$$
+
+Because neutral $\text{HOCl}$ penetrates negatively charged microbial membranes far more readily than anionic $\text{OCl}^-$, $f_{\text{HOCl}}$ governs microbicidal speed. Commercial bleach is stabilized at $\text{pH} \approx 11.5$ ($f_{\text{HOCl}} \approx 0.01\%$) so it stores slowly without degrading; diluting it in water shifts pH down toward $7.5\text{--}8.5$, raising active $\text{HOCl}$ by hundreds- to thousands-fold (e.g., $50.0\%$ at $\text{pH} = 7.53$ versus $9.7\%$ at $\text{pH} = 8.50$). Crucially, lowering pH below $\sim 4$ drives the separate equilibrium $\text{HOCl} + \text{H}^+ + \text{Cl}^- \rightleftharpoons \text{Cl}_2(\text{g}) + \text{H}_2\text{O}$, releasing toxic chlorine gas—the exact chemical reason bleach is **never** mixed with acids or acidic cleaners.
+
+### 3. Bigelow thermal death kinetics ($D$-value, $z$-value, and $F_0$ with lag)
+
+In moist-heat sterilization at constant temperature $T$, first-order spore inactivation is parameterized by the decimal reduction time $D(T)$:
+
+$$
+N(t) = N_0\,10^{-t / D(T)}
+$$
+
+Because thermal denaturation accelerates exponentially with temperature, the **Bigelow $z$-value** is defined as the temperature change (typically $z \approx 10\,^\circ\text{C}$ for *Geobacillus stearothermophilus* spores) that shifts $D(T)$ by a factor of $10$:
+
+$$
+D(T) = D_{\text{ref}}\,10^{(T_{\text{ref}} - T)/z}
+$$
+
+When load temperature $T(t)$ rises slowly during a cycle, cumulative lethality is expressed as equivalent minutes at reference temperature $T_{\text{ref}} = 121.1\,^\circ\text{C}$ ($F_0$):
+
+$$
+F_0 = \int_0^{t_{\text{cycle}}} 10^{(T(t) - T_{\text{ref}})/z}\,dt
+$$
+
+For a conservative design ignoring sub-plateau heating credit while accounting for core heat-up lag $t_{\text{lag}}$, reaching a target sterility assurance level $\text{SAL}$ from initial spore load $N_0$ requires chamber dwell time
+
+$$
+t_{\text{chamber}} \ge t_{\text{lag}} + D(T_{\text{core}})\,\log_{10}\!\left(\frac{N_0}{\text{SAL}}\right)
+$$
+
+Even a modest $4\,^\circ\text{C}$ cold spot ($117\,^\circ\text{C}$ instead of $121\,^\circ\text{C}$ with $z = 10\,^\circ\text{C}$) multiplies $D$ by $10^{0.4} = 2.51\times$, extending a $24\text{ min}$ twelve-log kill to $60.3\text{ min}$—proving mathematically why air-pocket removal and core thermocouple validation are essential for waste autoclaving.
+
+## Quantitative scaling and regime comparison
+
+The table below compares hypochlorite pH speciation ($\text{p}K_a = 7.53$) and Bigelow thermal kill times ($D_{121} = 2.0\text{ min}$, $z = 10\,^\circ\text{C}$, $12$-log target from $N_0 = 10^6$ to $\text{SAL} = 10^{-6}$):
+
+| Regime (synthetic model) | Key state ($\text{pH}$ or $T$) | Active fraction $f_{\text{HOCl}}$ or $D(T)$ | $12$-log hold time or reactivity | Bench operational implication |
+| --- | --- | --- | --- | --- |
+| Undiluted commercial bleach | $\text{pH} = 11.5$ | $f_{\text{HOCl}} = 0.01\%$ | Stable stock; slow at high pH | Dilute fresh before use; never mix with acid |
+| Mildly alkaline working bleach | $\text{pH} = 8.5$ | $f_{\text{HOCl}} = 9.7\%$ | Active disinfectant; lower corrosion | Common tap-water dilution regime |
+| Near-neutral working bleach | $\text{pH} = 7.53$ | $f_{\text{HOCl}} = 50.0\%$ | Fast kill; degrades rapidly | Remake frequently per SOP |
+| Severe autoclave air-pocket cold spot | $T = 115\,^\circ\text{C}$ | $D = 7.96\text{ min}$ | $95.5\text{ min}$ | Standard $30\text{--}45\text{ min}$ cycle fails validation |
+| Nominal steam plateau | $T = 121\,^\circ\text{C}$ | $D = 2.00\text{ min}$ | $24.0\text{ min}$ (+ core lag) | Validated baseline for waste cycles |
+| Elevated steam cycle | $T = 134\,^\circ\text{C}$ | $D = 0.10\text{ min}$ | $1.20\text{ min}$ (+ core lag) | Rapid sterilization for heat-tolerant hard goods |
+
+## Model breakdown and operational confounders
+
+- **Organic soil demand and biofilm shielding.** Blood, serum, and dense broth react immediately with $\text{HOCl}$ via oxidation and chloramine formation, slashing free available chlorine $C(t)$ before organisms are killed; absorbing spills and pre-cleaning gross soil are prerequisites for Chick–Watson kinetics to hold.
+- **Trapped air and non-condensable gases in autoclaves.** At a given chamber gauge pressure, an air–steam mixture has a lower water-vapor partial pressure—and therefore a lower condensation temperature—than pure saturated steam, while air blankets also block latent-heat transfer into dense bags. Tightly sealed autoclave bags trap air and create persistent cold spots invisible to the chamber drain sensor.
+- **Tailing and biphasic survival curves.** Real microbial populations often deviate from pure log-linear death at low survivor counts due to clumping, surface crevices, or spore heterogeneity, which is why biological indicator validation supersedes calculation alone.
+- **Educational scope boundary.** All $D$-values, $z$-values, and $f_{\text{HOCl}}$ figures are teaching models; real disinfectant dilutions, EPA-registered contact times, and autoclave waste cycles must follow institutional SOPs and validated biological-indicator protocols.
+
 ## Common mistakes
 
 - Spraying 70% ethanol and wiping it off at once, before any contact time.

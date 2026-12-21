@@ -1,4 +1,4 @@
-"""Engineering Design & Experimental Methods 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Engineering Design & Experimental Methods 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -73,52 +73,68 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     t1 = 0.45 * 9 + 0.35 * 3 + 0.20 * 3
     i1 = math.log2(1.0 / (2.0 / 5.0))
+    sem1 = (4.0 / math.hypot(4.0, 3.0)) * (4.0 / math.hypot(0.0, 4.0))
 
     # L2
     u2 = 0.50 * ((320.0 - 100.0) / 300.0) + 0.30 * ((6.0 - 2.4) / 4.0) + 0.20 * ((50.0 - 20.0) / 40.0)
     dw2 = (0.760 - 0.680) / (0.250 + 0.150)
+    ub2_rev = 0.60 * ((60.0 - 20.0) / (80.0 - 20.0)) + 0.40 * ((100.0 - 40.0) / (100.0 - 40.0))
 
     # L3
     vm3 = 2.20 * 5.0
     dpp3 = 64.0 * ((1.50 / 6.00) ** 2)
+    re_dist3 = 9.0 ** 1.5
 
     # L4
     uc4 = math.sqrt((2.00 * 0.050) ** 2 + (10.0 * 0.015) ** 2 + 2.0 * (2.00 * 0.050) * (10.0 * 0.015) * 0.60)
     uc4_2 = math.hypot(0.080 / math.sqrt(16.0), 0.030 / math.sqrt(3.0))
+    nu_eff4 = (math.hypot(0.080, 0.060) ** 4) / ((0.080 ** 4) / 4.0)
 
     # L5
     bias5 = 0.5 * 2.0 * (0.20 ** 2)
     se5 = 1.50 / math.sqrt(2500.0)
+    stack_ratio5 = (0.050 + 0.100 + 0.100 + 0.200) / math.sqrt(
+        0.050 ** 2 + 0.100 ** 2 + 0.100 ** 2 + 0.200 ** 2
+    )
 
     # L6
     sgrr6 = math.hypot(0.015, 0.020)
     pct6 = 100.0 * (6.0 * sgrr6) / 1.500
     ndc6 = float(math.floor(1.41 * (0.090 / sgrr6)))
+    sreprod6 = math.sqrt((0.000260 - 0.000100) / 2.0 + (0.003160 - 0.000260) / (10.0 * 2.0))
 
     # L7
     ca7 = -12.0 + 20.0 - 16.0 + 28.0
     ea7 = ca7 / 2.0
     ssa7 = (ca7 ** 2) / 4.0
+    n_pow7 = float(math.ceil(2.0 * ((1.96 + 0.84) ** 2) * (2.50 ** 2) / (2.00 ** 2)))
 
     # L8
     runs8 = float(2 ** (6 - 2))
     words8 = float((2 ** 3) - 1)
+    ebd8 = (14.0 - (-2.0)) / 2.0
 
     # L9
     dx2_9 = (1.5 / 3.0) * 1.0
     alpha9 = 8.0 ** 0.25
+    tr9 = -2.0 + 1.0
+    det9 = (-2.0) * 1.0 - (4.0 / 2.0) ** 2
+    lmax9 = 0.5 * (tr9 + math.sqrt(tr9 ** 2 - 4.0 * det9))
 
     # L10
     el10 = (100.0 / (4.0 ** 2)) * ((21.0 - 20.0) ** 2 + 0.50 ** 2)
     sn10 = -10.0 * math.log10((2.0 ** 2 + 4.0 ** 2) / 2.0)
+    el_adj10 = 2.00 * (40.0 ** 2) * ((1.00 / 50.0) ** 2)
 
     # L11
     cp11 = (10.12 - 9.88) / (6.0 * 0.025)
     cpk11 = min((10.12 - 10.03) / (3.0 * 0.025), (10.03 - 9.88) / (3.0 * 0.025))
+    cpm11 = (10.300 - 9.700) / (6.0 * math.hypot(0.060, 10.080 - 10.000))
 
     # L12
     r12 = math.exp(-((1500.0 / 3000.0) ** 2.0))
     b10_12 = 5000.0 * ((-math.log(0.90)) ** (1.0 / 2.5))
+    rtmr12 = 0.980 * (3.0 * (0.900 ** 2) - 2.0 * (0.900 ** 3))
 
     # L13
     ed02, ed03 = traces["ED02"], traces["ED03"]
@@ -150,28 +166,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:qfd-importance": (t1, ""),
         f"{CID}-1:axiomatic-info": (i1, ""),
+        f"{CID}-1:axiomatic-semangularity": (sem1, ""),
         f"{CID}-2:weighted-utility": (u2, ""),
         f"{CID}-2:weight-sensitivity": (dw2, ""),
+        f"{CID}-2:minmax-rank-reversal": (ub2_rev, ""),
         f"{CID}-3:reynolds-velocity": (vm3, "m/s"),
         f"{CID}-3:euler-pressure": (dpp3, ""),
+        f"{CID}-3:froude-reynolds-distortion": (re_dist3, ""),
         f"{CID}-4:gum-correlated-rss": (uc4, "W"),
         f"{CID}-4:type-ab-combine": (uc4_2, "N"),
+        f"{CID}-4:welch-satterthwaite-dof": (nu_eff4, ""),
         f"{CID}-5:second-order-bias": (bias5, ""),
         f"{CID}-5:mc-standard-error": (se5, "mm"),
+        f"{CID}-5:rss-vs-worstcase-stack": (stack_ratio5, ""),
         f"{CID}-6:grr-pct-tolerance": (pct6, ""),
         f"{CID}-6:grr-ndc": (ndc6, ""),
+        f"{CID}-6:anova-reproducibility-sigma": (sreprod6, "mm"),
         f"{CID}-7:factorial-effect": (ea7, ""),
         f"{CID}-7:factorial-ss": (ssa7, ""),
+        f"{CID}-7:two-sample-power-n": (n_pow7, ""),
         f"{CID}-8:fraction-runs": (runs8, ""),
         f"{CID}-8:defining-words-count": (words8, ""),
+        f"{CID}-8:foldover-dealias-interaction": (ebd8, ""),
         f"{CID}-9:steepest-ascent-step": (dx2_9, ""),
         f"{CID}-9:ccd-alpha": (alpha9, ""),
+        f"{CID}-9:canonical-eigenvalue-saddle": (lmax9, ""),
         f"{CID}-10:taguchi-loss": (el10, ""),
         f"{CID}-10:sn-smaller-better": (sn10, ""),
+        f"{CID}-10:two-step-recentered-loss": (el_adj10, ""),
         f"{CID}-11:process-cp": (cp11, ""),
         f"{CID}-11:process-cpk": (cpk11, ""),
+        f"{CID}-11:taguchi-cpm-capability": (cpm11, ""),
         f"{CID}-12:weibull-survival": (r12, ""),
         f"{CID}-12:weibull-b10": (b10_12, "h"),
+        f"{CID}-12:tmr-k-out-of-n-reliability": (rtmr12, ""),
         f"{CID}-13:ed02-pct-tol": (ed02_pct, ""),
         f"{CID}-13:ed03-reliability": (ed03_rel, ""),
         f"{CID}-14:coupled-gum-ratio": (ru14, ""),
@@ -356,7 +384,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_engineering_design_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -364,8 +392,9 @@ def test_engineering_design_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physics-mechanics"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    assert all(c["points"] == 0 for case in CASES for c in case["rubric"])
 
     numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
     assert numeric_ids == set(expected_numeric_map())

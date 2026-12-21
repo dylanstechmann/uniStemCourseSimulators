@@ -1,6 +1,6 @@
 # Organic Chemistry II: Synthesis, Catalysis & Spectroscopic Analysis
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative second-semester organic chemistry extending reactivity and structure to conjugated $\pi$-systems, Woodward–Hoffmann pericyclic selection rules, frontier molecular orbitals, aromatic Frost circles and Hammett linear free-energy relationships, coupled spectroscopic elucidation, chemoselective redox and carbonyl/enolate synthesis, transition-metal cross-coupling electron counting, heteroaromatic reactivity, protecting-group orthogonality, atom-economy/PMI accounting, and retrosynthetic disconnection logic.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Conjugated Dienes, Hückel Molecular Orbitals & Kinetic vs. Thermodynamic Control](modules/01-conjugated-dienes-huckel-mo-control.md) | 6 | 4 |
-| 2 | [Pericyclic Reactions I: Electrocyclic Ring Opening/Closing & Woodward–Hoffmann Rules](modules/02-pericyclic-electrocyclic-woodward-hoffmann.md) | 6 | 4 |
-| 3 | [Pericyclic Reactions II: Diels–Alder FMO Gaps, Endo Selectivity & Sigmatropic Shifts](modules/03-pericyclic-diels-alder-sigmatropic.md) | 6 | 4 |
-| 4 | [Aromaticity, Frost Circles, EAS Directing Effects & Hammett Linear Free-Energy Relationships](modules/04-aromaticity-frost-hammett-lfer.md) | 6 | 4 |
-| 5 | [Coupled Spectroscopic Elucidation: DBE, IR, Mass Spectrometry & 1D/2D NMR Trees](modules/05-coupled-spectroscopic-elucidation.md) | 6 | 4 |
-| 6 | [Alcohols, Ethers, Epoxides & Chemoselective Redox Bookkeeping](modules/06-alcohols-ethers-epoxides-redox.md) | 6 | 4 |
-| 7 | [Aldehydes, Ketones, Acetals, Imines & Wittig / HWE Stereocontrol](modules/07-aldehydes-ketones-acetals-wittig-hwe.md) | 6 | 4 |
-| 8 | [Carboxylic Acid Derivatives, Leaving-Group pKa Ladders & Transacylation Equilibria](modules/08-carboxylic-acid-derivatives-transacylation.md) | 6 | 4 |
-| 9 | [Enolate Equilibria, Aldol / Claisen Condensations & Robinson Annulation](modules/09-enolates-aldol-claisen-robinson.md) | 6 | 4 |
-| 10 | [Organometallics & Transition-Metal Cross-Coupling Catalysis](modules/10-organometallics-cross-coupling-catalysis.md) | 6 | 4 |
-| 11 | [Amines, Diazonium Chemistry & Heterocyclic Reactivity](modules/11-amines-diazonium-heterocycles.md) | 6 | 4 |
-| 12 | [Protecting-Group Orthogonality, Chemoselective FGI & Quantitative Synthesis Metrics](modules/12-protecting-groups-green-metrics.md); [Retrosynthetic Disconnection Logic: Synthons, Umpolung & Convergent Scaling](modules/13-retrosynthetic-disconnection-logic.md) | 12 | 8 |
+| 1 | [Conjugated Dienes, Hückel Molecular Orbitals & Kinetic vs. Thermodynamic Control](modules/01-conjugated-dienes-huckel-mo-control.md) | 7 | 5 |
+| 2 | [Pericyclic Reactions I: Electrocyclic Ring Opening/Closing & Woodward–Hoffmann Rules](modules/02-pericyclic-electrocyclic-woodward-hoffmann.md) | 7 | 5 |
+| 3 | [Pericyclic Reactions II: Diels–Alder FMO Gaps, Endo Selectivity & Sigmatropic Shifts](modules/03-pericyclic-diels-alder-sigmatropic.md) | 7 | 5 |
+| 4 | [Aromaticity, Frost Circles, EAS Directing Effects & Hammett Linear Free-Energy Relationships](modules/04-aromaticity-frost-hammett-lfer.md) | 7 | 5 |
+| 5 | [Coupled Spectroscopic Elucidation: DBE, IR, Mass Spectrometry & 1D/2D NMR Trees](modules/05-coupled-spectroscopic-elucidation.md) | 7 | 5 |
+| 6 | [Alcohols, Ethers, Epoxides & Chemoselective Redox Bookkeeping](modules/06-alcohols-ethers-epoxides-redox.md) | 7 | 5 |
+| 7 | [Aldehydes, Ketones, Acetals, Imines & Wittig / HWE Stereocontrol](modules/07-aldehydes-ketones-acetals-wittig-hwe.md) | 7 | 5 |
+| 8 | [Carboxylic Acid Derivatives, Leaving-Group pKa Ladders & Transacylation Equilibria](modules/08-carboxylic-acid-derivatives-transacylation.md) | 7 | 5 |
+| 9 | [Enolate Equilibria, Aldol / Claisen Condensations & Robinson Annulation](modules/09-enolates-aldol-claisen-robinson.md) | 7 | 5 |
+| 10 | [Organometallics & Transition-Metal Cross-Coupling Catalysis](modules/10-organometallics-cross-coupling-catalysis.md) | 7 | 5 |
+| 11 | [Amines, Diazonium Chemistry & Heterocyclic Reactivity](modules/11-amines-diazonium-heterocycles.md) | 7 | 5 |
+| 12 | [Protecting-Group Orthogonality, Chemoselective FGI & Quantitative Synthesis Metrics](modules/12-protecting-groups-green-metrics.md); [Retrosynthetic Disconnection Logic: Synthons, Umpolung & Convergent Scaling](modules/13-retrosynthetic-disconnection-logic.md) | 13 | 9 |
 | 13 | [Virtual Lab: Coupled Spectroscopy & Catalytic-Yield Mass-Balance Reconciliation](labs/organic-spectroscopy-catalysis-lab.md); [Integrative Retrosynthetic Route & Mass-Efficiency Audit Project Guide (Optional, Ungraded)](assignments/retrosynthesis-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Synthesis & Structural-Ambiguity Audit](modules/15-cumulative-synthesis-structural-audit.md) | 6 | 4 |
 
 ## Assessment and study policy
 
-Current formative inventory: 16 modules/lessons, 96 public practice items (numeric, data interpretation, multiple-select, single-choice, and structured), 64 retrieval cards, 1 synthetic multi-spectrum/catalysis CSV lab (`labs/organic-spectroscopy-catalysis-lab.md`), 1 optional integrative retrosynthetic audit project guide (`assignments/retrosynthesis-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory: 16 modules/lessons, 108 public practice items (numeric, data interpretation, multiple-select, single-choice, and structured), 76 retrieval cards, 1 synthetic multi-spectrum/catalysis CSV lab (`labs/organic-spectroscopy-catalysis-lab.md`), 1 optional integrative retrosynthetic audit project guide (`assignments/retrosynthesis-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

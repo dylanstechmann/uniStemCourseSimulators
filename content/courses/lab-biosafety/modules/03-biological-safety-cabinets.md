@@ -61,6 +61,64 @@ Every cabinet must be field-certified, to NSF/ANSI 49 Annex F, by experienced, q
 
 **UV lamps.** BMBL says UV lamps should not be used as the sole disinfection method in a BSC. If they are installed, they need regular cleaning and checking with a UV meter, and replacing when output falls below 40 µW/cm². Unshielded lamps must be off when the room is occupied, and the sash is closed while the lamp is on.
 
+## First-principles derivation
+
+Biological safety cabinet performance rests on volumetric continuity across the front sash opening, plenum recirculation mass balance, and particle capture across HEPA filter stages.
+
+### 1. Continuity equation and sash-opening velocity sensitivity
+
+Treating room air entering the front aperture of width $W$ and height $h$ as steady incompressible flow, volumetric inflow is $Q = v A = v W h$. Holding blower exhaust flow $Q$ fixed while raising the sash from certified height $h_1$ to $h_2$ lowers protective face velocity inversely with height:
+
+$$
+v_2 = \frac{Q}{W\,h_2} = v_1\,\frac{h_1}{h_2}, \qquad \frac{v_2 - v_1}{v_1} = \frac{h_1 - h_2}{h_2}
+$$
+
+Raising an $8.0\text{ in}$ certified sash to $10.0\text{ in}$ cuts inflow speed by $20\%$ (from $100$ to $80\text{ lfm}$); doubling it to $16.0\text{ in}$ drops velocity to $50\text{ lfm}$, where ordinary arm movement sweeps cabinet air into the breathing zone.
+
+### 2. Class II Type A2 exhaust and recirculation mass balance
+
+At steady state, room air entering the front grille ($Q_{\text{in}}$) equals air exhausted through the exhaust HEPA filter ($Q_{\text{exh}}$). The internal blower circulates a larger plenum flow $Q_{\text{tot}}$ split into recirculated fraction $f_{\text{rec}} \approx 0.70$ and exhaust fraction $f_{\text{exh}} = 1 - f_{\text{rec}} \approx 0.30$:
+
+$$
+Q_{\text{exh}} = Q_{\text{in}} = f_{\text{exh}}\,Q_{\text{tot}}, \qquad Q_{\text{rec}} = \frac{f_{\text{rec}}}{f_{\text{exh}}}\,Q_{\text{in}} \approx \frac{7}{3}\,Q_{\text{in}}
+$$
+
+Because HEPA filters do not trap gases or vapors, volatile vapor evaporating at mass rate $G_{\text{vap}}$ passes straight through both filters, accumulating in the plenum to steady-state concentration $C_{\text{plenum}} = G_{\text{vap}} / Q_{\text{exh}}$—over $3\times$ higher than under total exhaust—and discharging into the room unless canopy-exhausted outdoors.
+
+### 3. Single-stage and two-stage HEPA penetration at MPPS
+
+HEPA media show an efficiency minimum at the **most penetrating particle size (MPPS)** near $0.3\,\mu\text{m}$. With single-stage penetration $P_1 = 1 - \eta_1$ ($\le 3.0\times 10^{-4}$ for $\eta_1 = 99.97\%$), two series HEPA stages multiply penetrations and add log-reduction values ($\text{LRV} = -\log_{10} P$):
+
+$$
+P_{\text{tot}} = (1 - \eta_1)(1 - \eta_2), \qquad \text{LRV}_{\text{tot}} = -\log_{10} P_{\text{tot}} = \text{LRV}_1 + \text{LRV}_2
+$$
+
+If a gasket defect allows even a $0.1\%$ bypass leak ($f_{\text{leak}} = 10^{-3}$) around a single HEPA filter, effective penetration jumps to
+
+$$
+P_{\text{eff}} = f_{\text{leak}} + (1 - f_{\text{leak}})(1 - \eta_1) \approx f_{\text{leak}} + P_1
+$$
+
+raising penetration from $3.0\times 10^{-4}$ ($\text{LRV} = 3.52$) to $1.3\times 10^{-3}$ ($\text{LRV} = 2.89$), showing why NSF/ANSI 49 leak-scanning after installation or relocation is mandatory.
+
+## Quantitative scaling and regime comparison
+
+| Cabinet / filter state ($4.0\text{ ft}$ A2, $Q = 267\text{ cfm}$) | Area $A$ or stages | Face velocity $v$ or $P$ | Shift vs. nominal | Containment consequence |
+| --- | --- | --- | --- | --- |
+| Certified A2 sash ($8.0\text{ in}$) | $2.67\text{ ft}^2$ | $100\text{ lfm}$ | Nominal | Meets A2 personnel protection |
+| Raised sash ($10.0\text{ in}$) | $3.33\text{ ft}^2$ | $80\text{ lfm}$ | $-20\%$ | Below minimum; alarm triggers |
+| Raised sash ($12.0\text{ in}$) | $4.00\text{ ft}^2$ | $66.7\text{ lfm}$ | $-33\%$ | High breach risk from arm motion |
+| Intact HEPA ($99.97\%$ at $0.3\,\mu\text{m}$) | $1$ stage | $P = 3.0\times 10^{-4}$ ($\text{LRV} = 3.52$) | Nominal | Standard Class I / II exhaust |
+| HEPA with $0.1\%$ gasket bypass | $1$ stage + leak | $P_{\text{eff}} = 1.3\times 10^{-3}$ ($\text{LRV} = 2.89$) | $4.3\times$ escape | Fails scan; remove from service |
+| Dual series HEPA ($99.97\%$ + $99.99\%$) | $2$ stages | $P_{\text{tot}} = 3.0\times 10^{-8}$ ($\text{LRV} = 7.52$) | $10^4\times$ lower | Redundant Class III exhaust |
+
+## Model breakdown and operational confounders
+
+- **Blocked grilles and wakes.** Arms or supplies resting on the front intake grille divert airflow into turbulent vortices that pull work-zone aerosols outward even when panel monitors read normal.
+- **Open flames inside cabinets.** Bunsen-burner thermal plumes disrupt laminar downflow, damage HEPA seals, and create explosion risks in recirculating cabinets.
+- **Filter loading and motor drift.** Dust accumulation raises pressure drop and lowers flow over time, requiring annual NSF/ANSI 49 field certification.
+- **Educational scope boundary.** These flow balances illustrate containment physics only; real BSC selection, installation, and certification require accredited certifiers and institutional biosafety approval.
+
 ## Common mistakes
 
 - Using a laminar-flow clean bench for infectious work because it "has a HEPA filter".

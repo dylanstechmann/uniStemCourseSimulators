@@ -1,6 +1,6 @@
 # Analytical Chemistry
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Quantitative chemical measurement and instrumentation science covering figures of merit, uncertainty propagation, regression and standard-addition calibration, wet-chemical equilibria, molecular and atomic spectroscopy, mass spectrometry, chromatographic and electrophoretic separations, electroanalysis, particulate sampling QA/QC, and analytical-claim identifiability across synthetic models.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Analytical Figures of Merit, Detection Limits, and Uncertainty Propagation](modules/01-figures-of-merit-uncertainty.md) | 6 | 4 |
-| 2 | [Calibration Frameworks: OLS, Weighted Least Squares, Internal Standards, and Standard Additions](modules/02-calibration-ols-wls-standard-addition.md) | 6 | 4 |
-| 3 | [Gravimetric and Titrimetric Equilibria: Gran Plots, Conditional EDTA Constants, and Redox End-Points](modules/03-gravimetric-titrimetric-gran-edta-redox.md) | 6 | 4 |
-| 4 | [UV-Vis and Fluorescence Spectroscopy: Polychromatic Deconvolution, Stray Light, and Stern-Volmer Quenching](modules/04-uvvis-fluorescence-inner-filter-stern-volmer.md) | 6 | 4 |
-| 5 | [Atomic Spectroscopy (AAS, ICP-OES, ICP-MS): Boltzmann Excitation, Saha Ionization, and Spectral Interference](modules/05-atomic-spectroscopy-saha-boltzmann-icp.md) | 6 | 4 |
-| 6 | [Vibrational (FTIR/Raman) and Quantitative NMR Spectroscopy: Resolution, ATR Penetration, and Relaxation Budgets](modules/06-vibrational-ftir-raman-qnmr-t1.md) | 6 | 4 |
-| 7 | [Mass Spectrometry: Resolving Power, Exact Mass Defect, Isotopic Binomials, and Ionization Matrix Suppression](modules/07-mass-spectrometry-resolving-power-isotopes.md) | 6 | 4 |
-| 8 | [Chromatographic Theory: Retention, Plate Height, van Deemter/Golay Equations, and Purnell Resolution](modules/08-chromatographic-theory-van-deemter-purnell.md) | 6 | 4 |
-| 9 | [Gas, Reversed-Phase Liquid, and Ion Chromatography: Gradient Elution, Peak Capacity, and Detector SNR](modules/09-gc-rphplc-ic-gradient-peak-capacity.md) | 6 | 4 |
-| 10 | [Electrophoretic and Microfluidic Separations: Electroosmotic Mobility, Joule Heating, and Taylor Dispersion](modules/10-electrophoresis-microfluidics-eof-taylor.md) | 6 | 4 |
-| 11 | [Electroanalytical Chemistry: Potentiometry, Cyclic Voltammetry, and Cottrell Chronoamperometry](modules/11-electroanalytical-potentiometry-cv-cottrell.md) | 6 | 4 |
-| 12 | [Sampling Statistics, Gy's Particulate Variance, QA/QC Recovery, and Control Limits](modules/12-sampling-gy-qaqc-control-limits.md) | 6 | 4 |
+| 1 | [Analytical Figures of Merit, Detection Limits, and Uncertainty Propagation](modules/01-figures-of-merit-uncertainty.md) | 7 | 5 |
+| 2 | [Calibration Frameworks: OLS, Weighted Least Squares, Internal Standards, and Standard Additions](modules/02-calibration-ols-wls-standard-addition.md) | 7 | 5 |
+| 3 | [Gravimetric and Titrimetric Equilibria: Gran Plots, Conditional EDTA Constants, and Redox End-Points](modules/03-gravimetric-titrimetric-gran-edta-redox.md) | 7 | 5 |
+| 4 | [UV-Vis and Fluorescence Spectroscopy: Polychromatic Deconvolution, Stray Light, and Stern-Volmer Quenching](modules/04-uvvis-fluorescence-inner-filter-stern-volmer.md) | 7 | 5 |
+| 5 | [Atomic Spectroscopy (AAS, ICP-OES, ICP-MS): Boltzmann Excitation, Saha Ionization, and Spectral Interference](modules/05-atomic-spectroscopy-saha-boltzmann-icp.md) | 7 | 5 |
+| 6 | [Vibrational (FTIR/Raman) and Quantitative NMR Spectroscopy: Resolution, ATR Penetration, and Relaxation Budgets](modules/06-vibrational-ftir-raman-qnmr-t1.md) | 7 | 5 |
+| 7 | [Mass Spectrometry: Resolving Power, Exact Mass Defect, Isotopic Binomials, and Ionization Matrix Suppression](modules/07-mass-spectrometry-resolving-power-isotopes.md) | 7 | 5 |
+| 8 | [Chromatographic Theory: Retention, Plate Height, van Deemter/Golay Equations, and Purnell Resolution](modules/08-chromatographic-theory-van-deemter-purnell.md) | 7 | 5 |
+| 9 | [Gas, Reversed-Phase Liquid, and Ion Chromatography: Gradient Elution, Peak Capacity, and Detector SNR](modules/09-gc-rphplc-ic-gradient-peak-capacity.md) | 7 | 5 |
+| 10 | [Electrophoretic and Microfluidic Separations: Electroosmotic Mobility, Joule Heating, and Taylor Dispersion](modules/10-electrophoresis-microfluidics-eof-taylor.md) | 7 | 5 |
+| 11 | [Electroanalytical Chemistry: Potentiometry, Cyclic Voltammetry, and Cottrell Chronoamperometry](modules/11-electroanalytical-potentiometry-cv-cottrell.md) | 7 | 5 |
+| 12 | [Sampling Statistics, Gy's Particulate Variance, QA/QC Recovery, and Control Limits](modules/12-sampling-gy-qaqc-control-limits.md) | 7 | 5 |
 | 13 | [Virtual Lab: Synthetic Standard-Addition, van Deemter, and Spike-Recovery Reconciliation](labs/analytical-calibration-chromatography-lab.md); [Integrative Analytical Method-Screening & Multi-Criterion Validation Project Guide (Optional, Ungraded)](assignments/method-validation-project-guide.md) | 12 | 8 |
 | 14 | [Coupled Instrument Selection and Multi-Analyte Error Budgeting](modules/13-coupled-instrument-selection-error-budgeting.md); [Case Analysis: Analytical-Claim Identifiability and Experimental Controls](modules/14-analytical-claim-identifiability-case.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 16 modules/lessons, 96 public practice items (numeric, data interpretation, structured, multiple-select, and single-choice), 64 retrieval cards, 1 synthetic calibration/chromatography CSV virtual lab (`labs/analytical-calibration-chromatography-lab.md`), 1 optional method-screening project guide (`assignments/method-validation-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory: 16 modules/lessons, 108 public practice items (numeric, data interpretation, structured, multiple-select, and single-choice; 16 seeded authored variants), 76 retrieval cards, 1 synthetic calibration/chromatography CSV virtual lab (`labs/analytical-calibration-chromatography-lab.md`), 1 optional method-screening project guide (`assignments/method-validation-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (including the deepened 4-probe `analytical-chemistry:case` identifiability rubric). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

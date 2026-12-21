@@ -1,4 +1,4 @@
-"""Engineering Dynamics 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Engineering Dynamics 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -89,19 +89,28 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     v1 = math.sqrt(4.0**2 + 2.0 * (6.0 * 5.0 - 0.40 * 5.0**2))
     a1 = math.sqrt(2.70**2 + (12.0**2 / 40.0) ** 2)
+    s_drag1 = math.log(12.0 / 3.0) / 0.0500
 
     # L2
     ar2 = 2.40 - 0.80 * 3.0**2
     at2 = 0.80 * 2.0 + 2.0 * 1.50 * 3.0
+    aa2_compound = 4.50 / 6.0
 
     # L3
     v3 = math.sqrt(120.0 * G_ACCEL * math.tan(math.radians(22.0)))
     n3 = 1.50 * (2.0 * 2.00 * 4.0)
+    th3_max = math.radians(15.0)
+    vmax3 = math.sqrt(
+        90.0 * G_ACCEL * (math.sin(th3_max) + 0.350 * math.cos(th3_max))
+        / (math.cos(th3_max) - 0.350 * math.sin(th3_max))
+    )
 
     # L4
     fnet4 = 5.00 * G_ACCEL * (math.sin(math.radians(30.0)) - 0.200 * math.cos(math.radians(30.0)))
     d4 = (fnet4 + math.sqrt(fnet4**2 + 2.0 * 1400.0 * fnet4 * 1.80)) / 1400.0
     pin4 = (800.0 * (G_ACCEL + 1.20) * 3.50 / 0.84) / 1000.0
+    xstar4 = math.sqrt(24.0 / (2.0 * 3.00))
+    w0_4 = math.sqrt((12.0 * 3.00 * xstar4**2 - 2.0 * 24.0) / 2.50)
 
     # L5
     van5 = 6.00 * math.cos(math.radians(30.0))
@@ -110,32 +119,43 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     van5_p = vbn5_p - 0.750 * van5
     va5_p = math.sqrt(van5_p**2 + vat5**2)
     v2_5 = 2.40 * (0.90 / 0.45)
+    dv5_rocket = 2400.0 * math.log(600.0 / 240.0)
 
     # L6
     wbc6 = (12.0 * 0.200) / (0.500 * math.cos(math.radians(30.0)))
     vg6 = (2.40 / (0.40 + 0.16)) * 0.40
+    ri_a_x6, ri_a_y6 = -4.80 / 4.00, 3.60 / 4.00
+    rbi6 = math.hypot(0.40 - ri_a_x6, 1.50 - ri_a_y6)
 
     # L7
     ac7 = math.sqrt((2.00 - 5.00**2 * 0.40) ** 2 + (2.0 * 5.00 * 1.60) ** 2)
     at7 = math.sqrt((2.0 * 2.40) ** 2 + (1.80**2 / 0.30) ** 2)
+    acurv7 = math.hypot(-(3.00**2) * 0.600, 2.0 * 3.00 * 2.00 + 2.00**2 / 0.400)
 
     # L8
     io8 = (1.0 / 3.0) * 3.00 * 0.80**2 + 0.5 * 4.00 * 0.20**2 + 4.00 * 0.80**2
     mh8 = 8.00 * (0.10 / 0.40) ** 2
     ih8 = 0.5 * 8.00 * 0.40**2 - mh8 * (0.5 * 0.10**2 + 0.20**2)
+    imax8 = 0.5 * (0.580 + 0.300) + math.hypot(0.5 * (0.580 - 0.300), 0.110)
 
     # L9
     ag9 = (2.0 / 3.0) * G_ACCEL * math.sin(math.radians(25.0))
     oy9 = 0.25 * 6.00 * G_ACCEL
+    mus9_min = ((2.0 / 5.0) / (1.0 + 2.0 / 5.0)) * math.tan(math.radians(35.0))
 
     # L10
     w10 = math.sqrt(3.0 * G_ACCEL / 1.50)
     wc10 = (0.50 * 8.00 * 1.20) / ((1.0 / 3.0) * 4.00 * 1.20**2 + 0.50 * 1.20**2)
+    io10_loss = (1.0 / 3.0) * 3.60 * 1.20**2
+    itot10_loss = io10_loss + 0.800 * 0.800**2
+    w10_loss = (0.800 * 7.00 * 0.800) / itot10_loss
+    dt10_loss = 0.5 * 0.800 * 7.00**2 - 0.5 * itot10_loss * w10_loss**2
 
     # L11
     m11 = 0.0450 * 120.0 * 2.50
     ixz11 = 2.0 * 0.50 * 0.25**2 * math.sin(math.radians(30.0)) * math.cos(math.radians(30.0))
     rb11 = (ixz11 * 40.0**2) / 0.80
+    lam11_dz = 6.00 * math.sqrt((2.00 - 1.20) * (3.60 - 2.00) / (1.20 * 3.60))
 
     # L12
     wn12 = math.sqrt(1600.0 / 4.00)
@@ -143,6 +163,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     wd12 = wn12 * math.sqrt(1.0 - z12**2)
     del12 = 0.25 * math.log(18.0 / 4.50)
     zeta12 = del12 / math.sqrt(4.0 * math.pi**2 + del12**2)
+    x2_12_coulomb = 60.0 - 2.0 * (4.0 * 0.0800 * 4.00 * G_ACCEL / 800.0) * 1000.0
 
     # L13
     dy02, dy06 = traces["DY02"], traces["DY06"]
@@ -176,28 +197,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:vdv-rectilinear": (v1, "m/s"),
         f"{CID}-1:path-total-accel": (a1, "m/s^2"),
+        f"{CID}-1:quadratic-drag-stopping-distance": (s_drag1, "m"),
         f"{CID}-2:polar-radial-accel": (ar2, "m/s^2"),
         f"{CID}-2:polar-transverse-accel": (at2, "m/s^2"),
+        f"{CID}-2:compound-pulley-accel-ratio": (aa2_compound, "m/s^2"),
         f"{CID}-3:banked-curve-speed": (v3, "m/s"),
         f"{CID}-3:slotted-arm-normal": (n3, "N"),
+        f"{CID}-3:banked-curve-vmax-friction": (vmax3, "m/s"),
         f"{CID}-4:spring-incline-compression": (d4, "m"),
         f"{CID}-4:hoist-motor-power": (pin4, "kW"),
+        f"{CID}-4:potential-well-small-omega": (w0_4, "rad/s"),
         f"{CID}-5:oblique-impact-speed": (va5_p, "m/s"),
         f"{CID}-5:angular-momentum-orbit": (v2_5, "m/s"),
+        f"{CID}-5:rocket-tsiolkovsky-dv": (dv5_rocket, "m/s"),
         f"{CID}-6:slider-crank-omega": (wbc6, "rad/s"),
         f"{CID}-6:ic-wheel-top-speed": (vg6, "m/s"),
+        f"{CID}-6:ic-vector-distance": (rbi6, "m"),
         f"{CID}-7:coriolis-magnitude": (ac7, "m/s^2"),
         f"{CID}-7:rolling-wheel-top-accel": (at7, "m/s^2"),
+        f"{CID}-7:curved-slot-rotating-accel": (acurv7, "m/s^2"),
         f"{CID}-8:composite-pendulum-inertia": (io8, "kg*m^2"),
         f"{CID}-8:disk-with-cutout-inertia": (ih8, "kg*m^2"),
+        f"{CID}-8:principal-inertia-max": (imax8, "kg*m^2"),
         f"{CID}-9:rolling-incline-accel": (ag9, "m/s^2"),
         f"{CID}-9:rod-release-pin-force": (oy9, "N"),
+        f"{CID}-9:rolling-min-static-friction": (mus9_min, ""),
         f"{CID}-10:hinged-rod-swing-omega": (w10, "rad/s"),
         f"{CID}-10:eccentric-bar-impact-omega": (wc10, "rad/s"),
+        f"{CID}-10:eccentric-impact-ke-loss": (dt10_loss, "J"),
         f"{CID}-11:gyro-steady-precession-moment": (m11, "N*m"),
         f"{CID}-11:dynamic-unbalance-reaction": (rb11, "N"),
+        f"{CID}-11:dzhanibekov-growth-rate": (lam11_dz, ""),
         f"{CID}-12:damped-natural-freq": (wd12, "rad/s"),
         f"{CID}-12:log-decrement-zeta": (zeta12, ""),
+        f"{CID}-12:coulomb-decay-peak-x2": (x2_12_coulomb, "mm"),
         f"{CID}-13:dy02-coriolis": (acor_dy02, "m/s^2"),
         f"{CID}-13:dy06-x3-mm": (x3_dy06, "mm"),
         f"{CID}-14:forced-amplitude-mm": (x14, "mm"),
@@ -498,7 +531,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_dynamics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -506,7 +539,7 @@ def test_dynamics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["statics"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_sources = {

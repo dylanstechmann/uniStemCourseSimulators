@@ -1,37 +1,102 @@
 # Particle Equilibrium in 2D & 3D, Cables, Linear Springs, and Free-Body Diagrams
 
-**Course:** Engineering Statics (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no PE structural certification, building-code compliance, or construction-approval claims.
+**Course:** Engineering Statics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no PE structural certification, building-code compliance, or construction-approval claims.
 
 ## 1. Free-Body Diagrams and Concurrent Equilibrium Equations
 
-A body modeled as a particle has negligible spatial extent compared with the geometry of the system, so all applied forces act concurrently through a single point. Because concurrent forces generate zero net moment about that point, rotational balance is identically satisfied and static equilibrium reduces to vanishing resultant force:
+A body idealized as a **particle** has negligible spatial extent compared with the surrounding load geometry, so every applied force passes concurrently through a single point. Because concurrent forces produce zero moment about their intersection point, rotational balance holds identically and static equilibrium reduces to vanishing resultant force:
 
 $$\sum \mathbf{F} = \mathbf{0} \implies \sum F_x = 0, \quad \sum F_y = 0 \quad (\text{2D}), \qquad \sum F_x = 0, \quad \sum F_y = 0, \quad \sum F_z = 0 \quad (\text{3D}).$$
 
-Every reliable statics solution begins by drawing an explicit **free-body diagram (FBD)** of the isolated particle. Cutting every supporting cable, link, or spring removes the physical surroundings and replaces each severed connection with its force vector acting on the particle. Flexible cables can carry only axial tension ($T \ge 0$) directed away from the particle; if solving equilibrium produces a negative cable tension, the assumed geometry cannot sustain that load without going slack.
+Every disciplined statics solution starts with an explicit **free-body diagram (FBD)** of the isolated particle. Conceptually slicing through every attached cable, rod, or spring detaches the particle from its surroundings and exposes each severed connection as a signed force vector acting *on* the particle. Flexible cables sustain axial **tension only** ($T \ge 0$), always pulling away from the isolated node; if solving equilibrium returns a negative cable tension, the assumed geometry cannot support that load without the cable going slack.
 
 ## 2. Smooth Pulleys and Linear Elastic Springs
 
-An ideal frictionless pulley redirects a continuous light rope without changing its tensile magnitude. Summing moments about the pulley's frictionless axle shows that tension $T$ on the incoming span equals tension $T$ on the outgoing span, even across angled redirects.
+An ideal massless, frictionless pulley redirects a continuous light cord without altering its tensile magnitude. Balancing moments about the frictionless axle confirms that incoming tension $T_1$ equals outgoing tension $T_2$ regardless of the wrap angle.
 
-Linear elastic springs couple force magnitude to geometry through Hooke's law:
+Linear elastic springs couple force magnitude directly to geometric displacement via Hooke's law:
 
 $$F_s = k\,\Delta L = k\,(L - L_0),$$
 
-where $k$ is the spring stiffness ($\text{N/m}$), $L_0$ is the unstretched free length, and $L$ is the deformed length under load. When a particle moves significantly under load, equilibrium equations must be evaluated in the **deformed** geometric configuration rather than the initial unstretched state.
+where $k$ is the spring stiffness ($\text{N/m}$), $L_0$ is the unstretched length, and $L$ is the deformed length under static load. Whenever spring stretch significantly alters cable angles, equilibrium must be enforced in the **deformed** geometric configuration rather than the unloaded layout.
 
-## 3. Three-Dimensional Concurrent Systems
+## 3. First-Principles Derivation: Concurrent Linear Solvability, Tension Cones, and Shallow-Cable Nonlinearity
 
-In 3D particle systems—such as an aerial sensor pod suspended by three cables—three scalar equations ($\sum F_x = 0, \sum F_y = 0, \sum F_z = 0$) allow solving at most three unknown scalar magnitudes. Symmetry simplifies coupled algebra whenever anchor coordinates share equal elevation angles and regular azimuthal spacing around the load axis.
+### 3.1 Quasi-Static Reduction and Linear 3D Cable-Tension Solvability
 
-## 4. Worked Example: Synthetic Ring, Cable, and Spring Balance
+From Newton's second law $\sum \mathbf{F} = m\mathbf{a}$ for a body of mass $m$, static equilibrium corresponds to the quasi-static limit $\mathbf{a} = \mathbf{0}$, meaning external loads are applied slowly enough that inertial forces $m\mathbf{a}$ are negligible relative to static reactions. Suppose a 3D concurrent node (such as an aerial sensor pod suspended by three cables anchored at $A_1, A_2, A_3$) carries a known external load vector $\mathbf{P}$ alongside unknown cable tensions $t_1, t_2, t_3$ directed along unit vectors $\hat{\mathbf{u}}_1, \hat{\mathbf{u}}_2, \hat{\mathbf{u}}_3$ pointing from the node toward each anchor. Writing $\sum \mathbf{F} = \mathbf{0}$ in matrix form produces a $3 \times 3$ linear system:
+
+$$U\,\mathbf{t} = -\mathbf{P}, \qquad U = \begin{bmatrix} u_{1x} & u_{2x} & u_{3x} \\ u_{1y} & u_{2y} & u_{3y} \\ u_{1z} & u_{2z} & u_{3z} \end{bmatrix}, \qquad \mathbf{t} = \begin{bmatrix} t_1 \\ t_2 \\ t_3 \end{bmatrix}.$$
+
+By linear algebra and the geometric interpretation of a $3 \times 3$ determinant as the scalar triple product, a unique algebraic solution $\mathbf{t} = -U^{-1}\mathbf{P}$ exists if and only if
+
+$$\det(U) = \hat{\mathbf{u}}_1 \cdot (\hat{\mathbf{u}}_2 \times \hat{\mathbf{u}}_3) \neq 0.$$
+
+Geometrically, $\det(U)$ equals the signed volume of the parallelepiped spanned by the three unit direction vectors. If all three cables lie in a single common plane—even if they point in distinct directions inside that plane—then $\det(U) = 0$ and the system cannot resist any force component normal to that plane. Furthermore, algebraic invertibility alone is insufficient for flexible cables: physical realizability requires the **unilateral tension inequality** $t_i \ge 0$ for every cable $i \in \{1, 2, 3\}$. Thus the external load $-\mathbf{P}$ must lie inside the positive simplicial cone generated by $\{\hat{\mathbf{u}}_1, \hat{\mathbf{u}}_2, \hat{\mathbf{u}}_3\}$. By Cramer's rule, the tension in cable $1$ is
+
+$$t_1 = -\frac{\mathbf{P} \cdot (\hat{\mathbf{u}}_2 \times \hat{\mathbf{u}}_3)}{\hat{\mathbf{u}}_1 \cdot (\hat{\mathbf{u}}_2 \times \hat{\mathbf{u}}_3)},$$
+
+with cyclic permutations for $t_2$ and $t_3$. Whenever $\mathbf{P}$ rotates across the plane spanned by cables $2$ and $3$, the numerator changes sign, $t_1$ hits zero, and cable $1$ goes slack—reducing the active structural system to two cables.
+
+### 3.2 Frictionless Pulley Tension Continuity Proof
+
+Consider a continuous flexible rope wrapped over a circular frictionless sheave of radius $R$. Isolate an infinitesimal rope arc of angular span $d\theta$ carrying tensions $T(\theta)$ and $T(\theta) + dT$ at its ends and radial normal force $dN$ from the smooth groove (with zero tangential friction $dF = 0$). Resolving forces along the tangent direction at the midpoint of the arc gives
+
+$$(T + dT)\cos\!\left(\frac{d\theta}{2}\right) - T\cos\!\left(\frac{d\theta}{2}\right) = 0 \implies dT = 0.$$
+
+Integrating across the entire contact arc proves $T(\theta) = \text{constant}$ along any continuous frictionless pulley run, while radial balance yields $dN = (2T + dT)\sin(d\theta/2) = T\,d\theta$, showing that the pulley axle still sustains a nonzero vector resultant force equal to the vector sum of the incoming and outgoing tensions.
+
+### 3.3 Nonlinear Geometric Stiffness of Shallow Taut Cables
+
+A deceptively simple particle-equilibrium configuration exposes one of the strongest nonlinearities in engineering mechanics. Suppose a vertical load $W$ hangs at the midpoint of a symmetric massless cable anchored between two level rigid supports separated by horizontal span $2L$ (half-span $L$ on each side). Let the midpoint deflect vertically downward by sag $\delta > 0$, making an elevation angle $\theta$ with the horizontal such that
+
+$$\sin\theta = \frac{\delta}{\sqrt{L^2 + \delta^2}}, \qquad \cos\theta = \frac{L}{\sqrt{L^2 + \delta^2}}, \qquad \tan\theta = \frac{\delta}{L}.$$
+
+Isolating the loaded midpoint particle, horizontal equilibrium gives $T_L\cos\theta = T_R\cos\theta \implies T_L = T_R = T$, and vertical equilibrium yields the exact tension law:
+
+$$2T\sin\theta = W \implies T = \frac{W}{2\sin\theta} = \frac{W}{2}\sqrt{1 + \left(\frac{L}{\delta}\right)^2}.$$
+
+In the shallow-sag regime ($\delta \ll L$), expanding the square root via the binomial series $(1 + \epsilon)^{1/2} = 1 + \frac{1}{2}\epsilon + O(\epsilon^2)$ with $\epsilon = (\delta/L)^2$ yields
+
+$$T = \frac{WL}{2\delta}\sqrt{1 + \left(\frac{\delta}{L}\right)^2} = \frac{WL}{2\delta}\left[1 + \frac{1}{2}\left(\frac{\delta}{L}\right)^2 + \cdots\right].$$
+
+Two striking physical consequences emerge immediately:
+1. **Hyperbolic tension blow-up:** No finite horizontal tension can hold a loaded cable completely straight ($\delta \to 0 \implies T \to \infty$). Reducing sag from $10\%$ of half-span to $1\%$ multiplies tension tenfold.
+2. **Cubic nonlinear geometric stiffness:** If the cable is initially unstretched with length $L_0 = L$ and axial stiffness $EA/L$ (where $E$ is elastic modulus and $A$ is cross-sectional area), the deformed half-length is $\sqrt{L^2 + \delta^2} \approx L + \frac{\delta^2}{2L}$, giving axial elongation $\Delta\ell \approx \frac{\delta^2}{2L}$ and Hookean tension $T = \frac{EA}{L}\Delta\ell \approx \frac{EA\delta^2}{2L^2}$. Substituting into $W \approx \frac{2T\delta}{L}$ gives a **cubic** load-deflection law:
+
+$$W(\delta) \approx \frac{EA}{L^3}\,\delta^3 \implies \delta \approx L\left(\frac{W}{EA}\right)^{1/3}.$$
+
+Notice that the tangent vertical stiffness $dW/d\delta = 3EA\delta^2/L^3$ vanishes at $\delta = 0$ for an un-prestressed wire, whereas applying initial pretension $T_0$ introduces a finite linear **geometric stiffness** $W(\delta) \approx \frac{2T_0}{L}\delta + \frac{EA}{L^3}\delta^3$, so $k_{\text{geom}} = \frac{2T_0}{L}$.
+
+## 4. Quantitative Scaling and Regime Comparison
+
+| Shallow-Cable / 3D Regime | Geometric Parameter | Exact Tension Ratio $T / W$ | Shallow Approx. $L/(2\delta)$ | Relative Approx. Error | Mechanical Behavior |
+| --- | --- | ---: | ---: | ---: | --- |
+| Steep V-sling ($\theta = 45^\circ$) | $\delta / L = 1.000$ | $0.7071$ | $0.5000$ | $-29.3\%$ | Low tension; exact trig mandatory |
+| Moderate sag ($\theta = 26.6^\circ$) | $\delta / L = 0.500$ | $1.1180$ | $1.0000$ | $-10.6\%$ | Tension exceeds load $W$; moderate lateral pull |
+| Typical rigging ($\theta = 11.3^\circ$) | $\delta / L = 0.200$ | $2.5495$ | $2.5000$ | $-1.94\%$ | High horizontal anchor reaction ($2.50\,W$) |
+| Shallow guy cable ($\theta = 2.86^\circ$) | $\delta / L = 0.050$ | $10.0125$ | $10.0000$ | $-0.125\%$ | $10\times$ amplification; sensitive to anchor slip |
+| Ultra-taut wire ($\theta = 0.57^\circ$) | $\delta / L = 0.010$ | $50.0025$ | $50.0000$ | $-0.005\%$ | Extreme tension ($50\times W$); geometric stiffness dominates |
+| Coplanar 3D cables ($\det U = 0$) | Out-of-plane angle $\to 0$ | $\to \infty$ | Diverges | Singular | Zero out-of-plane equilibrium capacity |
+
+## 5. Worked Example: Synthetic Ring, Cable, and Spring Balance
 
 Suppose a $1000\text{ N}$ synthetic instrument package hangs vertically from a small ring $A$ restrained by a horizontal linear spring ($k = 2000\text{ N/m}$, unstretched length $L_0 = 0.50\text{ m}$) pulling left and an anchored cable rising to the right along a $3$-horizontal to $4$-vertical slope ($\sin\theta = 4/5$, $\cos\theta = 3/5$):
 
 1. **Isolate ring $A$:** Draw $W = 1000\text{ N}$ downward, spring force $F_s$ pulling left ($-x$), and cable tension $T$ pulling up-right along $(3/5\,\hat{\mathbf{i}} + 4/5\,\hat{\mathbf{j}})$.
-2. **Vertical force balance:** $\sum F_y = T\,(4/5) - 1000 = 0 \implies T = 1250\text{ N} > 0$ (valid tension).
-3. **Horizontal force balance and spring stretch:** $\sum F_x = T\,(3/5) - F_s = 0 \implies F_s = 1250(0.60) = 750\text{ N}$. Applying Hooke's law gives $\Delta L = F_s / k = 750 / 2000 = 0.375\text{ m}$, so the stretched spring length is $0.875\text{ m}$.
+2. **Vertical force balance:** $\sum F_y = T\,(4/5) - 1000 = 0 \implies T = 1250\text{ N} > 0$, confirming valid positive tension.
+3. **Horizontal force balance and spring stretch:** $\sum F_x = T\,(3/5) - F_s = 0 \implies F_s = 1250(0.60) = 750\text{ N}$. Applying Hooke's law gives $\Delta L = F_s / k = 750 / 2000 = 0.375\text{ m}$, so the deformed spring length is $L = L_0 + \Delta L = 0.875\text{ m}$.
+4. **Shallow-cable comparison:** If instead the same $1000\text{ N}$ weight hung from the midpoint of a symmetric $10.0\text{ m}$ span ($L = 5.00\text{ m}$) sagging only $\delta = 0.250\text{ m}$ ($\delta/L = 0.050$), each half-cable would sustain $T = 500\sqrt{1 + 20^2} = 10{,}012.5\text{ N}$—eight times higher than the $3\text{–}4\text{–}5$ suspension above.
 
-## 5. Model Assumptions and Scope Boundaries
+## 6. Model Breakdown, Physical Confounders, and Scope Boundaries
 
-Particle equilibrium neglects member bending stiffness, cable self-weight catenary sag, pulley bearing friction, and dynamic oscillation. All numerical examples are synthetic teaching models and provide no rigging certification, equipment load-chart approval, or PE structural sign-off.
+### 6.1 Model Breakdown and Physical Confounders
+
+- **Catenary self-weight sag:** Massless straight-line cables ignore cable weight $w_c$ per unit length; heavy steel spans follow hyperbolic cosine catenaries $y(x) = a\cosh(x/a)$ where tension varies with elevation.
+- **Unilateral slackening and snap loads:** If dynamic gusts or shifted weights drive one cable outside the positive tension cone ($t_i < 0$), the cable slacks abruptly and transfers load violently onto remaining lines.
+- **Sheave and axle friction:** Real pulleys exhibit bearing friction and rope bending hysteresis, causing $T_{\text{out}} \neq T_{\text{in}}$ (typically $2\%$–$6\%$ loss per sheave) and invalidating the exact frictionless continuity proof.
+- **Deformed-geometry spring coupling:** When spring elongation $\Delta L$ is comparable to the frame spacing, equilibrium angles shift nonlinearly with load, requiring coupled iterative solution rather than fixed-angle linear algebra.
+
+### 6.2 Scope Boundaries
+
+All numerical examples, springs, and cable tensions above are synthetic rigid-particle educational models. Elastic axial stress, cable breaking strength, and safety factors belong to `mechanics-of-materials`; nothing here provides rigging certification, crane load-chart approval, or PE structural sign-off.

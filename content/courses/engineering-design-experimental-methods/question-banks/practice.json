@@ -278,6 +278,38 @@
       }
     },
     {
+      "id": "engineering-design-experimental-methods-1:axiomatic-semangularity",
+      "type": "numeric",
+      "prompt": "A decoupled 2x2 Axiomatic Design sensitivity matrix [A] has tolerance-normalized entries A_11 = 4.0, A_12 = 0.0, A_21 = 3.0, and A_22 = 4.0. Using Suh's Semangularity formula S = (|A_11| / ||a_1||_2) * (|A_22| / ||a_2||_2), where ||a_j||_2 is the Euclidean norm of column j of [A], compute S. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute column norms ||a_1||_2 = sqrt(4.0^2 + 3.0^2) and ||a_2||_2 = sqrt(0.0^2 + 4.0^2), then multiply |A_jj| / ||a_j||_2.",
+        "solution": "Column norms are ||a_1||_2 = 5.0 and ||a_2||_2 = 4.0, giving S = (4.0/5.0)*(4.0/4.0) = 0.800 (matching Reangularity R = 0.800 for this triangular 2x2 design).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "engineering-design-experimental-methods-2:weighted-utility",
       "type": "numeric",
       "prompt": "A synthetic candidate C_1 is scored on three normalized criteria with fixed anchor bounds: stiffness (w=0.50, larger-is-better on [100, 400] N/mm, achieved 320 N/mm), mass (w=0.30, smaller-is-better on [2.0, 6.0] kg, achieved 2.4 kg), and settling time (w=0.20, smaller-is-better on [10, 50] ms, achieved 20 ms). Compute weighted utility U_1. Enter the numerical value only.",
@@ -565,6 +597,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering design & experimental methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-2:minmax-rank-reversal",
+      "type": "numeric",
+      "prompt": "Two Pareto-optimal concepts A = (80, 40) and B = (60, 100) are scored on two larger-is-better criteria with weights w_1 = 0.60 and w_2 = 0.40 under local min-max normalization (initially U_A = 0.600 > U_B = 0.400). Adding a strictly dominated third concept C = (20, 40) expands criterion 1 bounds to [20, 80] while criterion 2 bounds remain [40, 100]. Compute the new weighted utility U_B of concept B after C enters the pool. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Recompute s_B1 = (60 - 20)/(80 - 20) on the expanded criterion 1 range while s_B2 stays 1.0, then evaluate 0.60*s_B1 + 0.40*s_B2.",
+        "solution": "s_B1 shifts from 0 to 40/60 = 0.6667 while s_B2 = 1.000, so U_B jumps to 0.60(2/3) + 0.40(1.0) = 0.800 (reversing rank over U_A = 0.600 purely from adding a dominated decoy).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -862,6 +926,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering design & experimental methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-3:froude-reynolds-distortion",
+      "type": "numeric",
+      "prompt": "A 1:9 geometrically scaled spillway model (L_m / L_p = 1/9) is tested in water with unchanged fluid properties (nu_m = nu_p) under Earth gravity (g_m = g_p) by matching Froude number Fr_m = Fr_p. Derive the resulting Reynolds-number distortion ratio Re_p / Re_m = (L_p / L_m)^(3/2) between full scale and model. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 27.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Froude similarity gives V_m / V_p = sqrt(L_m / L_p) = 1/3; substitute into Re_p / Re_m = (V_p L_p) / (V_m L_m).",
+        "solution": "With V_p / V_m = 3 and L_p / L_m = 9, Re_p / Re_m = 3 * 9 = 9^(3/2) = 27.0.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1169,6 +1265,38 @@
       }
     },
     {
+      "id": "engineering-design-experimental-methods-4:welch-satterthwaite-dof",
+      "type": "numeric",
+      "prompt": "A synthetic force measurement combines an uncorrelated Type A repeatability component u_A = 0.080 N from n = 5 independent replicates (nu_A = 4) with a Type B calibration certificate component u_B = 0.060 N assumed to have infinite degrees of freedom (nu_B -> infinity), both with unit sensitivity c_A = c_B = 1. Using the Welch-Satterthwaite formula nu_eff = u_c^4 / sum[(c_i * u_i)^4 / nu_i], compute nu_eff prior to integer truncation. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 9.765625000000002,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First find u_c = sqrt(0.080^2 + 0.060^2) = 0.100 N; the Type B term contributes 0 to the denominator as nu_B -> infinity.",
+        "solution": "u_c = 0.100 N gives nu_eff = 0.100^4 / (0.080^4 / 4) = 4 * (10/8)^4 = 9.766 (truncated to 9 df for Student-t coverage).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "engineering-design-experimental-methods-5:second-order-bias",
       "type": "numeric",
       "prompt": "A synthetic quadratic sensor follows y = 2.0*x + 1.0*x^2 (so d^2y/dx^2 = 2.0). If x is normally distributed around mu_x = 3.0 with standard uncertainty u(x) = 0.20, compute the second-order expectation shift delta_E[y] = 0.5 * (d^2y/dx^2) * u(x)^2 above the nominal value y(3.0). Enter the numerical value only.",
@@ -1458,6 +1586,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering design & experimental methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-5:rss-vs-worstcase-stack",
+      "type": "numeric",
+      "prompt": "A linear 4-part mechanical gap stack-up g = x_1 + x_2 + x_3 - x_4 has independent symmetric component half-tolerances t_1 = 0.050 mm, t_2 = 0.100 mm, t_3 = 0.100 mm, and t_4 = 0.200 mm (all |c_i| = 1). Compute the tolerance-compression ratio T_WC / T_RSS, where T_WC = sum(|c_i| * t_i) and T_RSS = sqrt(sum(c_i^2 * t_i^2)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.8,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the linear sum T_WC and quadrature root T_RSS separately in mm, then divide T_WC by T_RSS.",
+        "solution": "T_WC = 0.450 mm and T_RSS = sqrt(0.0025 + 0.0100 + 0.0100 + 0.0400) = sqrt(0.0625) = 0.250 mm, giving T_WC / T_RSS = 0.450 / 0.250 = 1.800 (strictly below the equal-tolerance ceiling sqrt(4) = 2.0).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1753,6 +1913,40 @@
       }
     },
     {
+      "id": "engineering-design-experimental-methods-6:anova-reproducibility-sigma",
+      "type": "numeric",
+      "prompt": "A balanced crossed Gage R&R ANOVA study measures p = 10 parts across o = 3 operators with r = 2 replicates per cell, yielding mean squares MS_E = 0.000100 mm^2, MS_PO = 0.000260 mm^2, and MS_O = 0.003160 mm^2. Using unbiased random-effects variance components sigma_PO^2 = (MS_PO - MS_E) / r and sigma_O^2 = (MS_O - MS_PO) / (p * r), compute total reproducibility standard deviation sigma_reprod = sqrt(sigma_O^2 + sigma_PO^2) in mm. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.015,
+        "unit": "mm",
+        "tolerance": 0.0005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute sigma_PO^2 by dividing (MS_PO - MS_E) by r = 2 and sigma_O^2 by dividing (MS_O - MS_PO) by p*r = 20, then take sqrt(sigma_O^2 + sigma_PO^2).",
+        "solution": "sigma_PO^2 = 0.000080 mm^2 and sigma_O^2 = 0.002900 / 20 = 0.000145 mm^2, so sigma_reprod = sqrt(0.000225) = 0.0150 mm.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "engineering-design-experimental-methods-7:factorial-effect",
       "type": "numeric",
       "prompt": "An unreplicated 2^2 factorial experiment yields responses y(-1,-1)=12.0, y(+1,-1)=20.0, y(-1,+1)=16.0, and y(+1,+1)=28.0. Compute the main effect estimate E_A = y_bar(A+) - y_bar(A-). Enter the numerical value only.",
@@ -2044,6 +2238,38 @@
       }
     },
     {
+      "id": "engineering-design-experimental-methods-7:two-sample-power-n",
+      "type": "numeric",
+      "prompt": "An engineer sizes a balanced two-level screening experiment to detect a mean effect delta = 2.00 mm against run-to-run noise sigma = 2.50 mm at two-sided alpha = 0.05 (z_{1-alpha/2} = 1.96) and 80% power (z_{1-beta} = 0.84). Using n_per = 2 * (z_{1-alpha/2} + z_{1-beta})^2 * sigma^2 / delta^2, compute the minimum integer number of independent runs per factor level (rounding up to the next integer). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 25.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum z_{1-alpha/2} + z_{1-beta} = 2.80, square it, multiply by 2 * (2.50 / 2.00)^2, and round up to the next integer.",
+        "solution": "n_per = 2 * (2.80)^2 * (6.25 / 4.00) = 24.50, which rounds up to 25 independent runs per level (50 total runs).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "engineering-design-experimental-methods-8:fraction-runs",
       "type": "numeric",
       "prompt": "A screening study investigates k = 6 factors using a 2^(6-2) quarter-fraction factorial without center points or replicates. How many experimental runs are required? Enter the integer numerical value only.",
@@ -2330,6 +2556,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering design & experimental methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-8:foldover-dealias-interaction",
+      "type": "numeric",
+      "prompt": "A Resolution IV 2^(4-1) half-fraction with defining relation I = +ABCD estimates the aliased two-factor contrast [AC]_1 = E_AC + E_BD = +14.0 units. A selective single-factor foldover reversing factor B (B -> -B, yielding I = -ABCD) estimates [AC]_2 = E_AC - E_BD = -2.0 units. Solve the de-aliasing linear system for the isolated two-factor interaction effect E_BD. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Subtract the second block equation (E_AC - E_BD = -2.0) from the first (E_AC + E_BD = +14.0) and divide by 2.",
+        "solution": "E_BD = ([AC]_1 - [AC]_2) / 2 = (14.0 - (-2.0)) / 2 = +8.0 units (while E_AC = +6.0 units).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2625,6 +2883,38 @@
       }
     },
     {
+      "id": "engineering-design-experimental-methods-9:canonical-eigenvalue-saddle",
+      "type": "numeric",
+      "prompt": "A second-order Central Composite Design response surface has coded quadratic terms -2.0*x_1^2 + 1.0*x_2^2 + 4.0*x_1*x_2, forming symmetric matrix B with B_11 = -2.0, B_22 = +1.0, and off-diagonal B_12 = B_21 = b_12 / 2 = +2.0. Compute the larger (positive) canonical eigenvalue lambda_max of B characterizing ascent curvature along the saddle ridge. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Solve det(B - lambda*I) = lambda^2 - tr(B)*lambda + det(B) = 0 using B_12 = +2.0 (half of b_12 = 4.0).",
+        "solution": "tr(B) = -1.0 and det(B) = (-2.0)(1.0) - 2.0^2 = -6.0, giving lambda^2 + lambda - 6 = (lambda + 3)(lambda - 2) = 0, so lambda_max = +2.0.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "engineering-design-experimental-methods-10:taguchi-loss",
       "type": "numeric",
       "prompt": "A precision bracket has target thickness m = 20.0 mm, customer tolerance delta_0 = 4.0 mm, and failure/rework cost A_0 = $100.00. A production setting exhibits mean mu = 21.0 mm and standard deviation sigma = 0.50 mm. Compute expected quadratic quality loss E[L] in dollars per unit. Enter the numerical value only.",
@@ -2912,6 +3202,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering design & experimental methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-10:two-step-recentered-loss",
+      "type": "numeric",
+      "prompt": "A mechanical spring has target force m = 40.0 N and quadratic loss coefficient k = 2.00 $/N^2. Across outer noise runs, a robust setting produces mean mu = 50.0 N and standard deviation sigma = 1.00 N. Assuming proportional linear scaling (constant coefficient of variation sigma / mu) when Step 2 adjustment shifts the mean from 50.0 N to target m = 40.0 N, compute the expected post-adjustment quality loss E[L_adj] = k * m^2 * (sigma / mu)^2 in dollars per unit. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.28,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Under proportional scaling, sigma_adj = (m / mu) * sigma = (40.0 / 50.0) * 1.00 = 0.80 N, then evaluate k * sigma_adj^2.",
+        "solution": "CV = 1.00 / 50.0 = 0.020, so sigma_adj = 40.0 * 0.020 = 0.80 N and E[L_adj] = 2.00 * 0.80^2 = 1.28 dollars/unit.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3207,6 +3529,38 @@
       }
     },
     {
+      "id": "engineering-design-experimental-methods-11:taguchi-cpm-capability",
+      "type": "numeric",
+      "prompt": "A statistically in-control machining process has print specification limits LSL = 9.700 mm and USL = 10.300 mm (target T = 10.000 mm), short-term standard deviation sigma = 0.060 mm, and process mean mu = 10.080 mm. Compute the Taguchi process capability index C_pm = (USL - LSL) / (6 * sqrt(sigma^2 + (mu - T)^2)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-11-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.0000000000000018,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the RMS deviation from target sqrt(0.060^2 + 0.080^2) = 0.100 mm, then divide USL - LSL = 0.600 mm by 6 times that RMS value.",
+        "solution": "sqrt(sigma^2 + (mu - T)^2) = sqrt(0.060^2 + 0.080^2) = 0.100 mm, yielding C_pm = 0.600 / (6 * 0.100) = 1.000 (stricter than C_pk = 1.222).",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "engineering-design-experimental-methods-12:weibull-survival",
       "type": "numeric",
       "prompt": "A synthetic bearing population follows a Weibull life distribution with shape beta = 2.00 and characteristic life eta = 3000 h. Compute the reliability R(t) at t = 1500 h. Enter the numerical value only.",
@@ -3496,6 +3850,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering design & experimental methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "engineering-design-experimental-methods-12:tmr-k-out-of-n-reliability",
+      "type": "numeric",
+      "prompt": "A triple-modular-redundant (2-out-of-3) sensor voting subsystem has three independent identical channels each with reliability R = 0.900 at mission time t, placed in series with an independent single-point voter module of reliability R_voter = 0.980. Compute the exact system reliability R_sys = R_voter * (3*R^2 - 2*R^3). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "engineering-design-experimental-methods-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.95256,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First evaluate 2-out-of-3 voting reliability R_{2/3} = 3(0.900)^2 - 2(0.900)^3 = 0.972, then multiply by the series voter reliability 0.980.",
+        "solution": "R_{2/3} = 2.430 - 1.458 = 0.972, and placing the single-point voter in series yields R_sys = 0.980 * 0.972 = 0.95256.",
+        "lesson_ids": [
+          "engineering-design-experimental-methods-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering design & experimental methods derivation-level practice item developed with AI assistance on 2026-12-21 (v0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

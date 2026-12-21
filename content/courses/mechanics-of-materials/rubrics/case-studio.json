@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "mechanics-of-materials:case",
-      "prompt": "A synthetic pin-ended strut of known cross-sectional area A and second moment of area I matches a measured Euler buckling load P_cr = 180.0 kN at length L = 2.50 m, and a single surface strain-gauge measurement along the axis gives eps_0 = +450 microstrain under combined axial and bending load. Explain why neither scalar measurement uniquely identifies (E, K) or (P_ax, M_bend) separately, and propose two orthogonal mechanical tests or gauge placements that break these degeneracies cleanly without making code-qualification or clinical claims.",
+      "prompt": "Evaluate three coupled solid-mechanics identifiability probes across synthetic models: (1) A 0/45/90-degree surface strain rosette on a steel plate (E = 200.0 GPa, ν = 0.30, α = 12.0×10⁻⁶ K⁻¹) reads (ε₀ = +620, ε₄₅ = +410, ε₉₀ = +200) microstrain—explain why uniform thermal drift ΔT = +20 K (+240 microstrain per gauge) shifts mean strain ε_avg and apparent plane-stress σ₁ from 80.9 MPa to 149.5 MPa without altering shear strain γ_xy = 0 or strain-circle radius R_ε = 210 microstrain, and propose an orthogonal reference measurement to separate thermal from hydrostatic strain; (2) A pressurized steel conduit (r_i = 80.0 mm, t = 20.0 mm, r_i/t = 4.0 < 10, p = 30.0 MPa) shows outer-wall hoop stress 106.7 MPa versus exact Lamé inner-bore hoop stress 136.7 MPa (+13.9% above naive inner-radius membrane p r_i/t = 120.0 MPa and +28.1% above the outer gauge stress)—explain why exterior strain gauges alone fail to detect inner-bore yielding and radial compression σ_r(r_i) = -30.0 MPa; and (3) A synthetic strut (known A, I, L = 2.50 m) buckles at 180.0 kN below its ideal pinned Euler load (250.0 kN), while a single surface axial gauge reads +450 microstrain under combined axial-bending load—quantitatively separate (E, K) stiffness-fixity ratio, eccentric secant bending growth (e), and intermediate-slenderness tangent-modulus softening (E_t < E) using orthogonal probes while keeping conclusions strictly non-operational.",
       "mode": "self-assessment",
       "objective_ids": [
         "mechanics-of-materials-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "mechanics-of-materials-case-criterion-1",
-          "criterion": "Identifies that P_cr = pi^2 * E * I / (K * L)^2 depends only on the ratio E / K^2, requiring an independent axial tension or bending-stiffness measurement to isolate E from boundary-condition factor K.",
+          "criterion": "Separates strain-rosette thermal drift from mechanical hydrostatic tension quantitatively: proves uniform ε_th = α ΔT translates Mohr's strain circle horizontally (+240 microstrain -> +68.6 MPa spurious plane-stress shift at ΔT = +20 K) while leaving γ_xy and R_ε invariant, and prescribes an unstressed half-bridge dummy gauge or independent temperature channel before applying plane-stress Hooke's law.",
           "points": 0,
           "levels": []
         },
         {
           "id": "mechanics-of-materials-case-criterion-2",
-          "criterion": "Explains that placing paired axial strain gauges on opposite extreme fibers (top and bottom at +/- c) separates uniform axial strain (mean) from flexural curvature strain (half-difference).",
+          "criterion": "Evaluates thin-wall vs thick-wall pressure-vessel error quantitatively at r_i/t = 4.0 < 10: contrasts Lamé inner-bore hoop stress (136.7 MPa, σ_r = -30.0 MPa) against outer-wall stress (106.7 MPa) and naive inner-radius membrane stress (120.0 MPa), showing why exterior gauges must be paired with Lamé radial-gradient inversion to avoid unconservative inner-wall yield checks.",
           "points": 0,
           "levels": []
         },
         {
           "id": "mechanics-of-materials-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic mathematical model identifiability without ASME/AISC code stamping, clinical/implant approval, or commercial release claims.",
+          "criterion": "Separates buckling knockdown and axial-bending degeneracies cleanly: isolates E from boundary factor K in P_cr = π² E I / (K L)² via an independent tension or three-point bending stiffness test; separates secant load eccentricity e (via Southwell plot v_max/P vs v_max and opposite-fiber +/- c paired strain gauges decoupling P_ax and M_bend) from inelastic tangent-modulus softening E_t < E (via coupon proportional-limit check and Euler-Johnson transition λ_t).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "mechanics-of-materials-case-criterion-4",
+          "criterion": "Keeps all conclusions strictly bounded to synthetic mathematical model identifiability without ASME Boiler and Pressure Vessel Code stamping, AISC/PE structural sign-offs, clinical/implant regulatory clearance, or commercial release claims.",
           "points": 0,
           "levels": []
         }

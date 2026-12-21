@@ -57,6 +57,61 @@ The standard practices are the everyday habits. The main ones in BMBL's list are
 
 **Facilities.** BSL-2 adds self-closing, lockable doors, a handwashing sink near the exit, and vacuum lines protected by liquid disinfectant traps and in-line HEPA filters. Windows that open are not recommended.
 
+## First-principles derivation
+
+Secondary facility barriers—especially room ventilation and directional inward airflow across closed doors—govern how rapidly an accidental airborne release clears and whether contaminated air escapes into corridors. Both follow conservation of mass and incompressible fluid mechanics (shown here as idealized educational models, not facility commissioning designs).
+
+### 1. Well-mixed room airborne clearance via air changes per hour (ACH)
+
+Consider a laboratory room of air volume $V_{\text{room}}$ supplied with clean, particle-free air at volumetric flow rate $Q$ (and exhausted at the same rate) immediately after a brief aerosol release produces an initial uniform airborne concentration $C_0$, with zero ongoing generation. Defining the **air changes per hour** as $\text{ACH} = Q / V_{\text{room}}$ (in $\text{h}^{-1}$), particle mass conservation across the room volume gives a first-order linear differential equation:
+
+$$
+V_{\text{room}}\frac{dC}{dt} = -Q\,C \implies \frac{dC}{C} = -\frac{Q}{V_{\text{room}}}\,dt = -\text{ACH}\,dt
+$$
+
+Integrating from $t = 0$ ($C = C_0$) to time $t$ yields exponential airborne clearance:
+
+$$
+C(t) = C_0\,e^{-\text{ACH}\cdot t}
+$$
+
+Solving for the wait time needed to achieve $99\%$ removal ($C / C_0 = 0.01$) and $99.9\%$ removal ($C / C_0 = 0.001$) gives
+
+$$
+t_{99} = \frac{\ln(100)}{\text{ACH}} \approx \frac{4.605}{\text{ACH}}, \qquad t_{99.9} = \frac{\ln(1000)}{\text{ACH}} \approx \frac{6.908}{\text{ACH}}
+$$
+
+Because real room air rarely mixes instantaneously—supply diffusers and exhaust grilles create dead zones and short-circuiting—ventilation engineers introduce a dimensionless **mixing factor** $K_{\text{mix}} \in (0.1, 1]$ (where $K_{\text{mix}} = 1$ is ideal mixing and $K_{\text{mix}} \approx 0.3\text{--}0.5$ represents realistic laboratory mixing), replacing $\text{ACH}$ with $K_{\text{mix}}\,\text{ACH}$ and lengthening clearance times by $1 / K_{\text{mix}}$. Notice also that even at $12\text{ ACH}$ under ideal mixing, $99.9\%$ airborne removal still requires $6.908 / 12 \times 60 = 34.5\text{ min}$—which is why primary containment at the source (a biosafety cabinet or sealed rotor) is infinitely superior to relying on room ventilation after an open-bench spill.
+
+### 2. Negative-pressure differential orifice airflow across door gaps
+
+When a laboratory is held at negative gauge pressure $\Delta P = P_{\text{corridor}} - P_{\text{lab}} > 0$ relative to the adjacent corridor, air is driven *inward* through the door undercut and perimeter leakage area $A$. Treating the gap as a sharp-edged orifice in incompressible flow of air density $\rho \approx 1.20\text{ kg/m}^3$, Bernoulli's equation sets the ideal jet speed $v_{\text{ideal}} = \sqrt{2\Delta P / \rho}$, and applying an empirical discharge coefficient $C_d \approx 0.60\text{--}0.65$ yields the volumetric infiltration rate:
+
+$$
+Q_{\text{in}} = C_d\,A\sqrt{\frac{2\Delta P}{\rho}}
+$$
+
+Two practical facility rules follow immediately from the square-root scaling $Q_{\text{in}} \propto A\sqrt{\Delta P}$: (1) propping open a laboratory door expands $A$ from $\sim 0.02\text{ m}^2$ (perimeter gap) to $\sim 2.0\text{ m}^2$ (full doorway)—a $100$-fold jump—collapsing $\Delta P$ toward zero so hallway drafts easily reverse flow outward; and (2) quadrupling $\Delta P$ only doubles infiltration velocity, so self-closing, tight-fitting doors preserve directional containment far more efficiently than oversized exhaust fans.
+
+## Quantitative scaling and regime comparison
+
+The table below illustrates well-mixed room airborne clearance times ($K_{\text{mix}} = 1$) and door-gap inward flow ($C_d = 0.65$, $A = 0.020\text{ m}^2$, $\rho = 1.20\text{ kg/m}^3$) across synthetic facility ventilation regimes:
+
+| Ventilation / pressure regime (synthetic) | Room $\text{ACH}$ ($\text{h}^{-1}$) | Ideal $t_{99}$ (min) | Ideal $t_{99.9}$ (min) | Door $\Delta P$ (Pa) | Inward gap flow $Q_{\text{in}}$ (L/s) | Operational implication |
+| --- | --- | --- | --- | --- | --- | --- |
+| General office / under-ventilated room | $4$ | $69.1$ | $103.6$ | $0$ | $0$ | Slow decay; no directional containment |
+| Typical BSL-2 teaching lab (closed door) | $6$ | $46.1$ | $69.1$ | $2.5$ | $26.5$ | Standard baseline; primary containment mandatory |
+| High-turnover research lab | $12$ | $23.0$ | $34.5$ | $5.0$ | $37.5$ | Faster purge after spill; still $>30\text{ min}$ for $99.9\%$ |
+| Enhanced negative-pressure suite | $15$ | $18.4$ | $27.6$ | $12.5$ | $59.3$ | Strong inward door sweep when closed |
+| Door propped open ($A = 2.0\text{ m}^2$) | $12$ | $23.0$ | $34.5$ | $\approx 0$ | Uncontrolled | Directional containment lost; hallway eddies enter/exit |
+
+## Model breakdown and operational confounders
+
+- **Poor room mixing and stagnant pockets.** Lab benches, freezers, and shelving create recirculation eddies where local air turnover is far slower than whole-room $Q / V_{\text{room}}$ ($K_{\text{mix}} \ll 1$), extending true post-spill settling and clearance times well beyond ideal $t_{99.9}$.
+- **Gravitational settling versus airborne suspension.** The pure dilution ODE assumes neutrally buoyant fine aerosols ($\lesssim 5\,\mu\text{m}$). Larger droplets ($> 10\text{--}50\,\mu\text{m}$) fall out onto benchtops and floors within seconds to minutes, shifting the hazard from airborne inhalation to surface-fomite transfer requiring chemical decontamination.
+- **Transient door-opening wakes.** Walking through a doorway at $1\text{ m/s}$ drags a turbulent wake behind the body that momentarily overwhelms a $2.5\text{--}5\text{ Pa}$ pressure differential and exchanges air across the threshold, reinforcing why aerosol-generating procedures belong inside primary containment rather than on open benches.
+- **Educational scope boundary.** Real BSL-2 facility commissioning, HVAC balancing, and post-spill re-entry intervals are set by institutional biosafety officers, facility engineers, and applicable codes—not by idealized textbook formulas.
+
 ## Common mistakes
 
 - Wearing gloves to answer the door or the phone, or wearing a lab coat to the cafeteria.

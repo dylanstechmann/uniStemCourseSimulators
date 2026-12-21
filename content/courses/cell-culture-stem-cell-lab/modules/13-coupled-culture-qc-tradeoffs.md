@@ -1,6 +1,6 @@
 # Coupled Multi-Constraint Culture-QC Trade-Offs (Growth, pH, $\text{O}_2$, Identity, and Cryo)
 
-**Course:** Cell-Culture and Stem-Cell Laboratory Concepts (partial version 0.1.0; unreviewed and formative-only). **Status:** original quantitative instructional reading; provides no biomanufacturing release rule or clinical process specification.
+**Course:** Cell-Culture and Stem-Cell Laboratory Concepts (partial version 0.2.0; unreviewed and formative-only). **Status:** original quantitative instructional reading; provides no biomanufacturing release rule or clinical process specification.
 
 ## 1. Simultaneous Five-Domain Feasibility Envelope
 
@@ -14,10 +14,10 @@ Real stem-cell culture maintenance rarely fails along a single isolated variable
 ## 2. Decoupled vs. Tightly Coupled Control Levers
 
 Identifying which levers act orthogonally prevents "whack-a-mole" failures when resolving a single constraint violation:
-- **Aggregate hypoxia ($\rho_{O_2} > 1.00$):** Adjusting trituration bore/passes to reduce $R_{\text{agg}$ or raising gas-phase $p_{O_2}$ (increasing $C_0$) directly lowers $\rho_{O_2}$ **without perturbing $\text{pH}$, $P_{\text{res}$, or $R_{\text{thaw}}$**.
+- **Aggregate hypoxia ($\rho_{O_2} > 1.00$):** Adjusting trituration bore/passes to reduce $R_{\text{agg}}$ or raising gas-phase $p_{O_2}$ (increasing $C_0$) directly lowers $\rho_{O_2}$ **without perturbing $\text{pH}$, $P_{\text{res}}$, or $R_{\text{thaw}}$**.
 - **Buffer drift ($\text{pH}$ out of range):** Tuning $[\text{HCO}_3^-]$ or $p_{\text{CO}_2}$ restores Henderson–Hasselbalch $\text{pH}$ independently of cooling rate $B$ and oxygen diffusion, though altering $\text{NaHCO}_3$ slightly shifts basal osmolality.
-- **Cryo recovery ($R_{\text{thaw}} < 0.70$):** Moving cooling rate $B$ toward $B^* = \sqrt{\alpha/\beta}$ maximizes $R_{\text{thaw}$ when $S_{\max} \ge 0.70$; if $B$ already sits near $B^*$, further changing $B$ cannot rescue a high-injury ($\alpha\beta$ too large) formulation.
-- **Prior prevalence ($\pi$):** Even an accurate assay ($	ext{Se}=0.960, \text{Sp}=0.990$) fails the $P_{\text{res}} \le 5.00 \times 10^{-3}$ bound once incoming cohort prevalence $\pi$ exceeds $\sim 0.111$; only upstream quarantine or orthogonal repeat testing reduces residual risk.
+- **Cryo recovery ($R_{\text{thaw}} < 0.70$):** Moving cooling rate $B$ toward $B^* = \sqrt{\alpha/\beta}$ maximizes $R_{\text{thaw}}$ when $S_{\max} \ge 0.70$; if $B$ already sits near $B^*$, further changing $B$ cannot rescue a high-injury ($\alpha\beta$ too large) formulation.
+- **Prior prevalence ($\pi$):** Even an accurate assay ($\text{Se}=0.960, \text{Sp}=0.990$) fails the $P_{\text{res}} \le 5.00 \times 10^{-3}$ bound once incoming cohort prevalence $\pi$ exceeds $\sim 0.111$; only upstream quarantine or orthogonal repeat testing reduces residual risk.
 
 ## 3. Worked Example: Five-Channel Synthetic Concept Audit
 
@@ -30,4 +30,4 @@ Evaluate a candidate with $N_0 = 20{,}000$, $N_f = 160{,}000$ over $66.0\text{ h
 
 ## 4. Model Assumptions and Scope Boundaries
 
-Treating the five domains as algebraically separable ignores secondary couplings such as acidic pH slowing $t_d$ or hypoxic stress altering $q_{O_2}}$. All thresholds are synthetic pedagogical exercises.
+Treating the five domains as algebraically separable ignores secondary couplings such as acidic pH slowing $t_d$ or hypoxic stress altering $q_{O_2}$. All thresholds are synthetic pedagogical exercises.

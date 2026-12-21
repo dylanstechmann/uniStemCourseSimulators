@@ -1,6 +1,6 @@
 # Case Analysis: Model Discrimination and Parameter Identifiability in Synthetic Cell-Culture Assays
 
-**Course:** Cell-Culture and Stem-Cell Laboratory Concepts (partial version 0.1.0; unreviewed and formative-only). **Status:** original quantitative instructional reading; provides no clinical diagnostic rule or regulatory validation claim.
+**Course:** Cell-Culture and Stem-Cell Laboratory Concepts (partial version 0.2.0; unreviewed and formative-only). **Status:** original quantitative instructional reading; provides no clinical diagnostic rule or regulatory validation claim.
 
 ## 1. Why Single-Point Matches Are Non-Identifiable
 

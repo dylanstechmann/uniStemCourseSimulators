@@ -6,7 +6,7 @@
   "domain": "Life sciences laboratory",
   "level": "Year 1",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "Original readings, worked examples, practice and cards developed with substantial AI assistance on 2026-10-30 as layer 0 of the wet-lab practice track (docs/WET_LAB_PRACTICE_PLAN.md)."
+      "Original readings, worked examples, practice and cards developed with substantial AI assistance on 2026-10-30 as layer 0 of the wet-lab practice track (docs/WET_LAB_PRACTICE_PLAN.md).",
+      "2026-12-21 (0.2.0): Wave 6M quantitative deepening of core modules 01–06 with first-principles KaTeX derivations (molarity/molality/mass-fraction conversions, hydrate stoichiometry & partial molar volume; geometric serial dilution quadrature & carryover; ISO 8655 Z(T) force balance & thermal expansion; differential air buoyancy, USP-style minimum weight & √2 tare-difference variance; Henderson–Hasselbalch activity shift, Van Slyke buffer capacity β & Nernst/van 't Hoff temperature drift; Beer–Lambert photon attenuation, stray-light ceiling, Ringbom optimum & OLS inverse uncertainty s_(x0)), quantitative regime-scaling tables, and bench confounders; added 6 derivation-level numeric practice items (64 -> 70; 38 -> 44 numeric; 35 -> 41 sigfig), 6 retrieval cards (26 -> 32), and deepened lab-measurement:case self-check rubric. Remains partial, unreviewed, and formative-only."
     ]
   },
   "prerequisites": {
@@ -355,13 +356,15 @@
             "lab-measurement-1:make-to-volume",
             "lab-measurement-1:ph-before-volume",
             "lab-measurement-1:stock-reason",
-            "lab-measurement-1:unit-statements"
+            "lab-measurement-1:unit-statements",
+            "lab-measurement-1:molality-conversion"
           ],
           "card_ids": [
             "lab-measurement-1-card-1",
             "lab-measurement-1-card-2",
             "lab-measurement-1-card-3",
-            "lab-measurement-1-card-4"
+            "lab-measurement-1-card-4",
+            "lab-measurement-1-card-5"
           ]
         }
       ]
@@ -395,13 +398,15 @@
             "lab-measurement-2:parallel-volume",
             "lab-measurement-2:ratio-ambiguity",
             "lab-measurement-2:plate-choice",
-            "lab-measurement-2:series-statements"
+            "lab-measurement-2:series-statements",
+            "lab-measurement-2:quadrature-transfer-diluent"
           ],
           "card_ids": [
             "lab-measurement-2-card-1",
             "lab-measurement-2-card-2",
             "lab-measurement-2-card-3",
-            "lab-measurement-2-card-4"
+            "lab-measurement-2-card-4",
+            "lab-measurement-2-card-5"
           ]
         }
       ]
@@ -435,13 +440,15 @@
             "lab-measurement-3:precise-inaccurate",
             "lab-measurement-3:reverse",
             "lab-measurement-3:technique-errors",
-            "lab-measurement-3:verdict"
+            "lab-measurement-3:verdict",
+            "lab-measurement-3:z-factor-custom-air"
           ],
           "card_ids": [
             "lab-measurement-3-card-1",
             "lab-measurement-3-card-2",
             "lab-measurement-3-card-3",
-            "lab-measurement-3-card-4"
+            "lab-measurement-3-card-4",
+            "lab-measurement-3-card-5"
           ]
         }
       ]
@@ -474,13 +481,15 @@
             "lab-measurement-4:check-weight",
             "lab-measurement-4:warm-object",
             "lab-measurement-4:difference-when",
-            "lab-measurement-4:setup-statements"
+            "lab-measurement-4:setup-statements",
+            "lab-measurement-4:tare-difference-min-weight"
           ],
           "card_ids": [
             "lab-measurement-4-card-1",
             "lab-measurement-4-card-2",
             "lab-measurement-4-card-3",
-            "lab-measurement-4-card-4"
+            "lab-measurement-4-card-4",
+            "lab-measurement-4-card-5"
           ]
         }
       ]
@@ -513,13 +522,15 @@
             "lab-measurement-5:calibration-verdict",
             "lab-measurement-5:atc",
             "lab-measurement-5:storage",
-            "lab-measurement-5:buffer-statements"
+            "lab-measurement-5:buffer-statements",
+            "lab-measurement-5:van-slyke-buffer-capacity"
           ],
           "card_ids": [
             "lab-measurement-5-card-1",
             "lab-measurement-5-card-2",
             "lab-measurement-5-card-3",
-            "lab-measurement-5-card-4"
+            "lab-measurement-5-card-4",
+            "lab-measurement-5-card-5"
           ]
         }
       ]
@@ -552,13 +563,15 @@
             "lab-measurement-6:above-range",
             "lab-measurement-6:residuals",
             "lab-measurement-6:new-curve",
-            "lab-measurement-6:spectro-statements"
+            "lab-measurement-6:spectro-statements",
+            "lab-measurement-6:stray-light-apparent-absorbance"
           ],
           "card_ids": [
             "lab-measurement-6-card-1",
             "lab-measurement-6-card-2",
             "lab-measurement-6-card-3",
-            "lab-measurement-6-card-4"
+            "lab-measurement-6-card-4",
+            "lab-measurement-6-card-5"
           ]
         }
       ]
@@ -621,9 +634,10 @@
         "lab-measurement-1:make-to-volume",
         "lab-measurement-1:ph-before-volume",
         "lab-measurement-1:stock-reason",
-        "lab-measurement-1:unit-statements"
+        "lab-measurement-1:unit-statements",
+        "lab-measurement-1:molality-conversion"
       ],
-      "points": 12
+      "points": 13
     },
     {
       "id": "lab-measurement-2-practice",
@@ -650,9 +664,10 @@
         "lab-measurement-2:parallel-volume",
         "lab-measurement-2:ratio-ambiguity",
         "lab-measurement-2:plate-choice",
-        "lab-measurement-2:series-statements"
+        "lab-measurement-2:series-statements",
+        "lab-measurement-2:quadrature-transfer-diluent"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "lab-measurement-3-practice",
@@ -678,9 +693,10 @@
         "lab-measurement-3:precise-inaccurate",
         "lab-measurement-3:reverse",
         "lab-measurement-3:technique-errors",
-        "lab-measurement-3:verdict"
+        "lab-measurement-3:verdict",
+        "lab-measurement-3:z-factor-custom-air"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "lab-measurement-4-practice",
@@ -704,9 +720,10 @@
         "lab-measurement-4:check-weight",
         "lab-measurement-4:warm-object",
         "lab-measurement-4:difference-when",
-        "lab-measurement-4:setup-statements"
+        "lab-measurement-4:setup-statements",
+        "lab-measurement-4:tare-difference-min-weight"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "lab-measurement-5-practice",
@@ -731,9 +748,10 @@
         "lab-measurement-5:calibration-verdict",
         "lab-measurement-5:atc",
         "lab-measurement-5:storage",
-        "lab-measurement-5:buffer-statements"
+        "lab-measurement-5:buffer-statements",
+        "lab-measurement-5:van-slyke-buffer-capacity"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "lab-measurement-6-practice",
@@ -759,9 +777,10 @@
         "lab-measurement-6:above-range",
         "lab-measurement-6:residuals",
         "lab-measurement-6:new-curve",
-        "lab-measurement-6:spectro-statements"
+        "lab-measurement-6:spectro-statements",
+        "lab-measurement-6:stray-light-apparent-absorbance"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "lab-measurement-project-rehearsal-practice",
@@ -819,10 +838,10 @@
   "accessibility": {
     "language": "en",
     "reading_format": "markdown",
-    "math_format": "unicode-text",
+    "math_format": "latex-with-text-alternative",
     "diagram_policy": "The package contains no diagrams; any added diagram requires a text description and license tracking.",
     "known_issues": [
-      "Unicode equations require structured mathematical alternatives and assistive-technology review."
+      "LaTeX and Unicode equations require structured mathematical alternatives and assistive-technology review."
     ],
     "review_status": "unreviewed"
   },
@@ -831,12 +850,17 @@
       "version": "0.1.0",
       "date": "2026-10-30",
       "summary": "New package, layer 0 of the wet-lab practice track: six original readings (concentration and solution preparation, dilution series, volume measurement and pipette checks, balances, pH measurement and buffers, spectrophotometry and standard curves) with 60 practice items, 24 retrieval cards one self-check case, and an optional reagent and assay qualification project (guide, four rehearsal items, two cards and five Case studio milestones), linked to the gravimetric pipette and plate-count bench simulations. Compared by topic with the MIT OCW 5.310 Fall 2019 syllabus and calendar. Partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-21",
+      "summary": "Wave 6M quantitative deepening of core modules 01–06 with first-principles KaTeX derivations, quantitative regime-scaling tables, and bench confounders; added 6 derivation-level numeric practice items (64 -> 70; 38 -> 44 numeric; 35 -> 41 significant-figure checks), 6 retrieval cards (26 -> 32), and deepened lab-measurement:case self-check rubric. Partial, unreviewed and formative-only."
     }
   ],
   "limitations": [
     "A six-week foundation module, not a semester course; the schedule is proposed, not measured, and has not been reviewed by a laboratory instructor.",
-    "Practice items are short formative checks of about ten per lesson. They test calculations and decisions, not hand skill, which only bench work under supervision can train.",
-    "Of the 38 numerical answers, 0 require units, 35 check significant figures and 0 check dimensions.",
+    "Practice items are short formative checks of about ten to twelve per lesson. They test calculations and decisions, not hand skill, which only bench work under supervision can train.",
+    "Of the 44 numerical answers, 0 require units, 41 check significant figures and 0 check dimensions.",
     "Acceptance limits for pipettes, balances and pH electrodes are examples or practice values; real limits come from each laboratory's SOPs, manufacturers and standards such as ISO 8655, which were not read.",
     "All data are synthetic. Buffer pKa values, the Tris temperature coefficient and the NADH extinction coefficient are rounded standard values used for illustration."
   ],

@@ -1,6 +1,6 @@
 # Precalculus and Quantitative Foundations
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 First-principles quantitative precalculus linking function domains, difference quotients, coordinate transformations, and inverse mappings; linear, piecewise, and absolute-value tolerance models; quadratic optimization, polynomial division, and complex conjugate roots; rational asymptotes and sign-chart inequalities; exponential scaling, logarithms, and log-linearization; unit-circle and sinusoidal modeling, inverse trigonometric principal branches, and analytic identities; oblique triangle laws, 2D vectors, polar/parametric curves, and De Moivre's Theorem; conic sections, matrix systems, partial fractions, sequences/series, the Binomial Theorem, mathematical induction, coupled multi-constraint trade-offs, and precalculus algebraic limits and continuity foundations.
 
@@ -23,24 +23,24 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Functions, Domains, Difference Quotients, Transformations & Inverse Mappings](modules/01-functions-transformations-inverses.md) | 6 | 4 |
-| 2 | [Linear Models, Piecewise Functions, Absolute-Value Inequalities & Average Rates of Change](modules/02-linear-piecewise-rates-inequalities.md) | 6 | 4 |
-| 3 | [Quadratic Optimization, Polynomial Division, Remainder/Factor Theorems & Complex Roots](modules/03-polynomials-division-complex-roots.md) | 6 | 4 |
-| 4 | [Rational Functions, Vertical/Horizontal/Slant Asymptotes, Holes & Sign-Chart Inequalities](modules/04-rational-functions-asymptotes-inequalities.md) | 6 | 4 |
-| 5 | [Exponential Growth/Decay, Continuous Compounding, Logarithmic Laws & Log-Linearization](modules/05-exponentials-logarithms-scaling.md) | 6 | 4 |
-| 6 | [Radian Measure, Unit-Circle Trigonometry, Reference Angles & Arc-Sector Kinematics](modules/06-radian-unit-circle-trigonometry.md) | 6 | 4 |
-| 7 | [Sinusoidal Modeling, Phase Shifts, Damped-Oscillation Envelopes & Inverse Trigonometric Principal Branches](modules/07-sinusoidal-modeling-inverse-trig.md) | 6 | 4 |
-| 8 | [Analytic Trigonometric Identities, Sum-Difference/Double-Angle Proofs & General Trigonometric Equations](modules/08-trig-identities-equations.md) | 6 | 4 |
-| 9 | [Oblique Triangles (Laws of Sines & Cosines), 2D Vectors, Dot Products & Orthogonal Projections](modules/09-oblique-triangles-vectors-projections.md) | 6 | 4 |
-| 10 | [Polar Coordinates, Parametric Equations, Complex Polar Form & De Moivre's Theorem](modules/10-polar-parametric-de-moivre.md) | 6 | 4 |
-| 11 | [Conic Sections (Parabolas, Ellipses, Hyperbolas), Eccentricity, Matrix Systems & Partial Fractions](modules/11-conics-matrices-partial-fractions.md) | 6 | 4 |
-| 12 | [Arithmetic/Geometric Sequences, Finite/Infinite Series, Binomial Theorem & Mathematical Induction](modules/12-sequences-series-binomial-induction.md); [Virtual Lab: Synthetic Function, Exponential & Harmonic Signal Trace Reconciliation](labs/function-signal-traces-lab.md) | 12 | 8 |
+| 1 | [Functions, Domains, Difference Quotients, Transformations & Inverse Mappings](modules/01-functions-transformations-inverses.md) | 7 | 5 |
+| 2 | [Linear Models, Piecewise Functions, Absolute-Value Inequalities & Average Rates of Change](modules/02-linear-piecewise-rates-inequalities.md) | 7 | 5 |
+| 3 | [Quadratic Optimization, Polynomial Division, Remainder/Factor Theorems & Complex Roots](modules/03-polynomials-division-complex-roots.md) | 7 | 5 |
+| 4 | [Rational Functions, Vertical/Horizontal/Slant Asymptotes, Holes & Sign-Chart Inequalities](modules/04-rational-functions-asymptotes-inequalities.md) | 7 | 5 |
+| 5 | [Exponential Growth/Decay, Continuous Compounding, Logarithmic Laws & Log-Linearization](modules/05-exponentials-logarithms-scaling.md) | 7 | 5 |
+| 6 | [Radian Measure, Unit-Circle Trigonometry, Reference Angles & Arc-Sector Kinematics](modules/06-radian-unit-circle-trigonometry.md) | 7 | 5 |
+| 7 | [Sinusoidal Modeling, Phase Shifts, Damped-Oscillation Envelopes & Inverse Trigonometric Principal Branches](modules/07-sinusoidal-modeling-inverse-trig.md) | 7 | 5 |
+| 8 | [Analytic Trigonometric Identities, Sum-Difference/Double-Angle Proofs & General Trigonometric Equations](modules/08-trig-identities-equations.md) | 7 | 5 |
+| 9 | [Oblique Triangles (Laws of Sines & Cosines), 2D Vectors, Dot Products & Orthogonal Projections](modules/09-oblique-triangles-vectors-projections.md) | 7 | 5 |
+| 10 | [Polar Coordinates, Parametric Equations, Complex Polar Form & De Moivre's Theorem](modules/10-polar-parametric-de-moivre.md) | 7 | 5 |
+| 11 | [Conic Sections (Parabolas, Ellipses, Hyperbolas), Eccentricity, Matrix Systems & Partial Fractions](modules/11-conics-matrices-partial-fractions.md) | 7 | 5 |
+| 12 | [Arithmetic/Geometric Sequences, Finite/Infinite Series, Binomial Theorem & Mathematical Induction](modules/12-sequences-series-binomial-induction.md); [Virtual Lab: Synthetic Function, Exponential & Harmonic Signal Trace Reconciliation](labs/function-signal-traces-lab.md) | 13 | 9 |
 | 13 | [Coupled Algebraic, Exponential, Trigonometric & Conic Multi-Constraint Trade-Offs](modules/13-coupled-precalculus-tradeoffs.md); [Multi-Constraint Trajectory & Signal Envelope Audit Project Guide (Optional, Ungraded)](assignments/trajectory-envelope-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Secant Difference Quotients, Algebraic Limits & Continuity Foundations](modules/14-limits-continuity-cumulative-synthesis.md); [Case Analysis: Model Discrimination & Parameter Identifiability in Precalculus Systems](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons, 102 public practice items (with 17 seeded `authored-variants-v1` variants), 68 retrieval cards, 1 synthetic CSV function/signal virtual lab (`labs/function-signal-traces-lab.md`), 1 optional trajectory-envelope audit project guide (`assignments/trajectory-envelope-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory: 17 modules/lessons (with deepened first-principles derivations, scaling tables, and numerical-pitfall analyses across core modules 1–12), 114 public practice items (with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV function/signal virtual lab (`labs/function-signal-traces-lab.md`), 1 optional trajectory-envelope audit project guide (`assignments/trajectory-envelope-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

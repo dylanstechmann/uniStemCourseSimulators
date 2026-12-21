@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Engineering Dynamics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV inertial/impact/vibration virtual lab, 1 optional coupled rotor-pendulum-isolator project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Engineering Dynamics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV inertial/impact/vibration virtual lab, 1 optional coupled rotor-pendulum-isolator project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core modules 01-12 with first-principles KaTeX derivations (Frenet-Serret path coordinates/curvature/quadratic drag, rotating polar basis/Coriolis/compound pulley constraints, projected n-t and polar kinetics/banked-curve friction envelope/Kepler equal-area law, line-integral work-energy/curl-free potentials/stability curvature/dissipation, multi-particle impulse-momentum/oblique reduced-mass energy loss/variable-mass rocket & conveyor flow, planar rigid-body velocity/algebraic IC proof/curved rolling constraints, Transport Theorem/5-term Coriolis/curved-slot relative normal, inertia tensor/Steiner parallel-axis proof/planar principal-axis rotation, planar Newton-Euler/center of percussion/rolling-slip mu_s threshold, Konig kinetic-energy decomposition/eccentric impact loss/rolling-race universality, 3D H_G = I_G omega/Euler equations/steady precession vs. nutation/Dzhanibekov intermediate-axis instability proof, and SDOF free damped roots/exact log-decrement spacing/Coulomb dry-friction linear-envelope decay & deadband arrest), quantitative regime scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened dynamics:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
     ]
   },
   "prerequisites": {
@@ -658,13 +659,15 @@
             "dynamics-1:nt-curvature-table",
             "dynamics-1:kinematics-select",
             "dynamics-1:inflection-normal",
-            "dynamics-1:vdv-exponential"
+            "dynamics-1:vdv-exponential",
+            "dynamics-1:quadratic-drag-stopping-distance"
           ],
           "card_ids": [
             "dynamics-1-card-1",
             "dynamics-1-card-2",
             "dynamics-1-card-3",
-            "dynamics-1-card-4"
+            "dynamics-1-card-4",
+            "dynamics-1-card-5"
           ]
         }
       ]
@@ -693,13 +696,15 @@
             "dynamics-2:polar-pulley-table",
             "dynamics-2:polar-pulley-select",
             "dynamics-2:pulley-constraint-ratio",
-            "dynamics-2:cylindrical-pitch"
+            "dynamics-2:cylindrical-pitch",
+            "dynamics-2:compound-pulley-accel-ratio"
           ],
           "card_ids": [
             "dynamics-2-card-1",
             "dynamics-2-card-2",
             "dynamics-2-card-3",
-            "dynamics-2-card-4"
+            "dynamics-2-card-4",
+            "dynamics-2-card-5"
           ]
         }
       ]
@@ -728,13 +733,15 @@
             "dynamics-3:nt-polar-kinetics-table",
             "dynamics-3:kinetics-select",
             "dynamics-3:conical-pendulum-angle",
-            "dynamics-3:linear-drag-terminal"
+            "dynamics-3:linear-drag-terminal",
+            "dynamics-3:banked-curve-vmax-friction"
           ],
           "card_ids": [
             "dynamics-3-card-1",
             "dynamics-3-card-2",
             "dynamics-3-card-3",
-            "dynamics-3-card-4"
+            "dynamics-3-card-4",
+            "dynamics-3-card-5"
           ]
         }
       ]
@@ -763,13 +770,15 @@
             "dynamics-4:work-energy-table",
             "dynamics-4:energy-select",
             "dynamics-4:normal-force-zero-work",
-            "dynamics-4:potential-stability"
+            "dynamics-4:potential-stability",
+            "dynamics-4:potential-well-small-omega"
           ],
           "card_ids": [
             "dynamics-4-card-1",
             "dynamics-4-card-2",
             "dynamics-4-card-3",
-            "dynamics-4-card-4"
+            "dynamics-4-card-4",
+            "dynamics-4-card-5"
           ]
         }
       ]
@@ -798,13 +807,15 @@
             "dynamics-5:impact-table",
             "dynamics-5:impulse-impact-select",
             "dynamics-5:oblique-tangent-conservation",
-            "dynamics-5:variable-impulse-average"
+            "dynamics-5:variable-impulse-average",
+            "dynamics-5:rocket-tsiolkovsky-dv"
           ],
           "card_ids": [
             "dynamics-5-card-1",
             "dynamics-5-card-2",
             "dynamics-5-card-3",
-            "dynamics-5-card-4"
+            "dynamics-5-card-4",
+            "dynamics-5-card-5"
           ]
         }
       ]
@@ -833,13 +844,15 @@
             "dynamics-6:ic-bar-table",
             "dynamics-6:ic-kinematics-select",
             "dynamics-6:rolling-ic-accel-trap",
-            "dynamics-6:planetary-gear-carrier"
+            "dynamics-6:planetary-gear-carrier",
+            "dynamics-6:ic-vector-distance"
           ],
           "card_ids": [
             "dynamics-6-card-1",
             "dynamics-6-card-2",
             "dynamics-6-card-3",
-            "dynamics-6-card-4"
+            "dynamics-6-card-4",
+            "dynamics-6-card-5"
           ]
         }
       ]
@@ -868,13 +881,15 @@
             "dynamics-7:rotating-frame-table",
             "dynamics-7:coriolis-select",
             "dynamics-7:rolling-contact-accel",
-            "dynamics-7:four-bar-normal-accel"
+            "dynamics-7:four-bar-normal-accel",
+            "dynamics-7:curved-slot-rotating-accel"
           ],
           "card_ids": [
             "dynamics-7-card-1",
             "dynamics-7-card-2",
             "dynamics-7-card-3",
-            "dynamics-7-card-4"
+            "dynamics-7-card-4",
+            "dynamics-7-card-5"
           ]
         }
       ]
@@ -903,13 +918,15 @@
             "dynamics-8:inertia-composite-table",
             "dynamics-8:inertia-select",
             "dynamics-8:gyration-scaling",
-            "dynamics-8:parallel-axis-reference"
+            "dynamics-8:parallel-axis-reference",
+            "dynamics-8:principal-inertia-max"
           ],
           "card_ids": [
             "dynamics-8-card-1",
             "dynamics-8-card-2",
             "dynamics-8-card-3",
-            "dynamics-8-card-4"
+            "dynamics-8-card-4",
+            "dynamics-8-card-5"
           ]
         }
       ]
@@ -938,13 +955,15 @@
             "dynamics-9:rolling-slip-table",
             "dynamics-9:planar-kinetics-select",
             "dynamics-9:moment-point-validity",
-            "dynamics-9:tipping-vs-sliding"
+            "dynamics-9:tipping-vs-sliding",
+            "dynamics-9:rolling-min-static-friction"
           ],
           "card_ids": [
             "dynamics-9-card-1",
             "dynamics-9-card-2",
             "dynamics-9-card-3",
-            "dynamics-9-card-4"
+            "dynamics-9-card-4",
+            "dynamics-9-card-5"
           ]
         }
       ]
@@ -973,13 +992,15 @@
             "dynamics-10:energy-impact-table",
             "dynamics-10:rb-energy-momentum-select",
             "dynamics-10:center-of-percussion",
-            "dynamics-10:rolling-race-inertia"
+            "dynamics-10:rolling-race-inertia",
+            "dynamics-10:eccentric-impact-ke-loss"
           ],
           "card_ids": [
             "dynamics-10-card-1",
             "dynamics-10-card-2",
             "dynamics-10-card-3",
-            "dynamics-10-card-4"
+            "dynamics-10-card-4",
+            "dynamics-10-card-5"
           ]
         }
       ]
@@ -1008,13 +1029,15 @@
             "dynamics-11:euler-3d-table",
             "dynamics-11:3d-euler-select",
             "dynamics-11:product-of-inertia-symmetry",
-            "dynamics-11:spinning-cone-alpha"
+            "dynamics-11:spinning-cone-alpha",
+            "dynamics-11:dzhanibekov-growth-rate"
           ],
           "card_ids": [
             "dynamics-11-card-1",
             "dynamics-11-card-2",
             "dynamics-11-card-3",
-            "dynamics-11-card-4"
+            "dynamics-11-card-4",
+            "dynamics-11-card-5"
           ]
         }
       ]
@@ -1043,13 +1066,15 @@
             "dynamics-12:sdof-free-table",
             "dynamics-12:free-vib-select",
             "dynamics-12:critical-damping-fastest",
-            "dynamics-12:static-deflection-fn"
+            "dynamics-12:static-deflection-fn",
+            "dynamics-12:coulomb-decay-peak-x2"
           ],
           "card_ids": [
             "dynamics-12-card-1",
             "dynamics-12-card-2",
             "dynamics-12-card-3",
-            "dynamics-12-card-4"
+            "dynamics-12-card-4",
+            "dynamics-12-card-5"
           ]
         }
       ]
@@ -1250,9 +1275,10 @@
         "dynamics-1:nt-curvature-table",
         "dynamics-1:kinematics-select",
         "dynamics-1:inflection-normal",
-        "dynamics-1:vdv-exponential"
+        "dynamics-1:vdv-exponential",
+        "dynamics-1:quadratic-drag-stopping-distance"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-2-practice",
@@ -1273,9 +1299,10 @@
         "dynamics-2:polar-pulley-table",
         "dynamics-2:polar-pulley-select",
         "dynamics-2:pulley-constraint-ratio",
-        "dynamics-2:cylindrical-pitch"
+        "dynamics-2:cylindrical-pitch",
+        "dynamics-2:compound-pulley-accel-ratio"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-3-practice",
@@ -1296,9 +1323,10 @@
         "dynamics-3:nt-polar-kinetics-table",
         "dynamics-3:kinetics-select",
         "dynamics-3:conical-pendulum-angle",
-        "dynamics-3:linear-drag-terminal"
+        "dynamics-3:linear-drag-terminal",
+        "dynamics-3:banked-curve-vmax-friction"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-4-practice",
@@ -1319,9 +1347,10 @@
         "dynamics-4:work-energy-table",
         "dynamics-4:energy-select",
         "dynamics-4:normal-force-zero-work",
-        "dynamics-4:potential-stability"
+        "dynamics-4:potential-stability",
+        "dynamics-4:potential-well-small-omega"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-5-practice",
@@ -1342,9 +1371,10 @@
         "dynamics-5:impact-table",
         "dynamics-5:impulse-impact-select",
         "dynamics-5:oblique-tangent-conservation",
-        "dynamics-5:variable-impulse-average"
+        "dynamics-5:variable-impulse-average",
+        "dynamics-5:rocket-tsiolkovsky-dv"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-6-practice",
@@ -1365,9 +1395,10 @@
         "dynamics-6:ic-bar-table",
         "dynamics-6:ic-kinematics-select",
         "dynamics-6:rolling-ic-accel-trap",
-        "dynamics-6:planetary-gear-carrier"
+        "dynamics-6:planetary-gear-carrier",
+        "dynamics-6:ic-vector-distance"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-7-practice",
@@ -1388,9 +1419,10 @@
         "dynamics-7:rotating-frame-table",
         "dynamics-7:coriolis-select",
         "dynamics-7:rolling-contact-accel",
-        "dynamics-7:four-bar-normal-accel"
+        "dynamics-7:four-bar-normal-accel",
+        "dynamics-7:curved-slot-rotating-accel"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-8-practice",
@@ -1411,9 +1443,10 @@
         "dynamics-8:inertia-composite-table",
         "dynamics-8:inertia-select",
         "dynamics-8:gyration-scaling",
-        "dynamics-8:parallel-axis-reference"
+        "dynamics-8:parallel-axis-reference",
+        "dynamics-8:principal-inertia-max"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-9-practice",
@@ -1434,9 +1467,10 @@
         "dynamics-9:rolling-slip-table",
         "dynamics-9:planar-kinetics-select",
         "dynamics-9:moment-point-validity",
-        "dynamics-9:tipping-vs-sliding"
+        "dynamics-9:tipping-vs-sliding",
+        "dynamics-9:rolling-min-static-friction"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-10-practice",
@@ -1457,9 +1491,10 @@
         "dynamics-10:energy-impact-table",
         "dynamics-10:rb-energy-momentum-select",
         "dynamics-10:center-of-percussion",
-        "dynamics-10:rolling-race-inertia"
+        "dynamics-10:rolling-race-inertia",
+        "dynamics-10:eccentric-impact-ke-loss"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-11-practice",
@@ -1480,9 +1515,10 @@
         "dynamics-11:euler-3d-table",
         "dynamics-11:3d-euler-select",
         "dynamics-11:product-of-inertia-symmetry",
-        "dynamics-11:spinning-cone-alpha"
+        "dynamics-11:spinning-cone-alpha",
+        "dynamics-11:dzhanibekov-growth-rate"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-12-practice",
@@ -1503,9 +1539,10 @@
         "dynamics-12:sdof-free-table",
         "dynamics-12:free-vib-select",
         "dynamics-12:critical-damping-fastest",
-        "dynamics-12:static-deflection-fn"
+        "dynamics-12:static-deflection-fn",
+        "dynamics-12:coulomb-decay-peak-x2"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "dynamics-13-lab",
@@ -1683,10 +1720,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Engineering Dynamics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled rotor-isolator project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-21",
+      "summary": "Wave 6K quantitative deepening of modules 01-12 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened dynamics:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All bodies, inertia tensors, coefficients of restitution, damping ratios, isolator stiffnesses, and motion traces are synthetic teaching models rather than experimental measurements.",
     "Physical hardware certification, industrial machine-safety qualification, vehicle crashworthiness compliance, autonomous robot or flight-control approval, and clinical biomechanics human dosing or clinical trials are explicitly out of scope.",

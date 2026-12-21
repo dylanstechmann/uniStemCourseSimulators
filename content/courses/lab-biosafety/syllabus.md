@@ -1,6 +1,6 @@
 # Laboratory Safety and Biosafety
 
-**Maturity: partial. Version: 0.1.0.**
+**Maturity: partial. Version: 0.2.0.**
 
 Assess biological risk, apply Biosafety Level 1 and 2 practices, select and use biological safety cabinets, decontaminate and sterilize with verification, work safely with human materials and hazardous chemicals, and respond to exposures. This is layer 1 of the wet-lab practice track: the safety foundation the cell-culture and molecular layers assume.
 
@@ -19,7 +19,7 @@ Laboratory Measurement and Foundations of Cell and Molecular Biology recommended
 
 ## Proposed six-week schedule
 
-This is a proposed scope, not a measured or reviewed schedule.
+This is a proposed scope, not a measured or reviewed schedule. Each core reading combines paraphrased US federal guidance with synthetic first-principles quantitative models (risk barrier floors, room ACH clearance, cabinet airflow and HEPA penetration, chemical and thermal inactivation kinetics, cumulative exposure probability, and vapor/dilution balances), regime-scaling tables, and operational confounders. All quantitative parameters are purely synthetic educational illustrations.
 
 | Week | Readings and activities |
 | --- | --- |
