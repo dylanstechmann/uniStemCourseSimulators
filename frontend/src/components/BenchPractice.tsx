@@ -303,7 +303,10 @@ function ProtocolRunner({ id }: { id: string }) {
         <OptionalSceneBoundary label="Optional bench schematic">
           <Suspense
             fallback={
-              <section className="card" role="status">
+              <section
+                className="card bench-schematic bench-schematic-fallback"
+                role="status"
+              >
                 Loading bench schematic…
               </section>
             }

@@ -1563,6 +1563,7 @@ footer {
   background: var(--white);
   border: 1px solid var(--line);
   border-radius: 10px;
+  contain: layout style paint;
 }
 
 .chart-header {
@@ -1632,6 +1633,14 @@ footer {
   max-width: 100%;
 }
 
+.study-tool-svg {
+  aspect-ratio: 640 / 260;
+}
+
+.bench-schematic-svg {
+  aspect-ratio: 640 / 220;
+}
+
 .chart-markers {
   margin-top: 0.55rem;
 }
@@ -1671,6 +1680,13 @@ footer {
 
 .bench-schematic {
   margin-bottom: 1rem;
+  contain: layout style paint;
+}
+
+.bench-schematic-fallback {
+  min-block-size: 14rem;
+  display: flex;
+  align-items: center;
 }
 
 .bench-schematic-header {

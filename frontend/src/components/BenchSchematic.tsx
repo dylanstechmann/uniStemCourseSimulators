@@ -1,61 +1,21 @@
-import { useId } from "react";
+import { lazy, Suspense, useId, type ComponentType } from "react";
 import type { BenchRun } from "../types";
 import {
-  buildBioprinterView,
-  buildBioreactorView,
-  buildLiquidHandlerView,
-  buildOpAmpView,
-  buildShieldingView,
-} from "./benchSchematics/hardwareViews";
-import { SCHEMATIC_PROTOCOLS } from "./benchSchematics/registry";
+  SCHEMATIC_GROUP_BY_PROTOCOL,
+  SCHEMATIC_PROTOCOLS,
+  type SchematicGroup,
+} from "./benchSchematics/registry";
 import type { SchematicView } from "./benchSchematics/shared";
-import {
-  buildDdpcrView,
-  buildEmbeddedPidView,
-  buildHplcView,
-  buildTensileRosetteView,
-  buildThermalHydraulicsView,
-} from "./benchSchematics/wave7EngineeringViews";
-import {
-  buildAutoclaveView,
-  buildBscSpillView,
-  buildHemocytometerView,
-  buildHpscMaintenanceView,
-  buildPipetteView,
-  buildSerialDilutionView,
-} from "./benchSchematics/wetLabViews";
 
 export { SCHEMATIC_PROTOCOLS };
 
-const VIEW_BUILDERS: Record<string, (run: BenchRun) => SchematicView> = {
-  "synthetic-radiation-shielding-interlock-audit": buildShieldingView,
-  "electronic-bench-power-and-opamp-triage": buildOpAmpView,
-  "bioreactor-dissolved-oxygen-cascade": buildBioreactorView,
-  "scaffold-bioprinting-rheology-and-crosslink-check": buildBioprinterView,
-  "autonomous-liquid-handler-calibration": buildLiquidHandlerView,
-  "hplc-van-deemter-and-column-triage": buildHplcView,
-  "ddpcr-vector-titer-and-contamination-triage": buildDdpcrView,
-  "tensile-and-rosette-strain-gauge-triage": buildTensileRosetteView,
-  "thermal-hydraulics-loop-and-dnb-margin-triage": buildThermalHydraulicsView,
-  "embedded-pid-and-adc-aliasing-triage": buildEmbeddedPidView,
-  "class-ii-bsc-session-with-spill": buildBscSpillView,
-  "autoclave-waste-load-validation": buildAutoclaveView,
-  "micropipette-gravimetric-verification": buildPipetteView,
-  "decimal-dilution-aerobic-plate-count": buildSerialDilutionView,
-  "hemocytometer-cell-count-viability": buildHemocytometerView,
-  "maintain-an-hpsc-culture-without-spontaneous-differentiation":
-    buildHpscMaintenanceView,
-};
+type BuilderMap = Record<string, (run: BenchRun) => SchematicView>;
 
-export default function BenchSchematic({ run }: { run: BenchRun }) {
+function SchematicFrame({ view }: { view: SchematicView }) {
   const uid = useId();
   const headingId = `bench-schematic-heading-${uid}`;
   const svgTitleId = `bench-schematic-title-${uid}`;
-
-  const builder = VIEW_BUILDERS[run.protocol_id];
-  if (!builder) return null;
-
-  const { heading, caption, badges, svg } = builder(run);
+  const { heading, caption, badges, svg } = view;
 
   return (
     <section className="card bench-schematic" aria-labelledby={headingId}>
@@ -65,6 +25,8 @@ export default function BenchSchematic({ run }: { run: BenchRun }) {
       </div>
       <svg
         className="bench-schematic-svg"
+        width={640}
+        height={220}
         viewBox="0 0 640 220"
         role="img"
         aria-labelledby={svgTitleId}
@@ -100,5 +62,105 @@ export default function BenchSchematic({ run }: { run: BenchRun }) {
       )}
       <p className="muted schematic-caption">{caption}</p>
     </section>
+  );
+}
+
+function makeGroupComponent(
+  builders: BuilderMap,
+): ComponentType<{ run: BenchRun }> {
+  return function GroupSchematic({ run }: { run: BenchRun }) {
+    const builder = builders[run.protocol_id];
+    if (!builder) return null;
+    return <SchematicFrame view={builder(run)} />;
+  };
+}
+
+const HardwareSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/hardwareViews");
+  return {
+    default: makeGroupComponent({
+      "synthetic-radiation-shielding-interlock-audit": mod.buildShieldingView,
+      "electronic-bench-power-and-opamp-triage": mod.buildOpAmpView,
+      "bioreactor-dissolved-oxygen-cascade": mod.buildBioreactorView,
+      "scaffold-bioprinting-rheology-and-crosslink-check":
+        mod.buildBioprinterView,
+      "autonomous-liquid-handler-calibration": mod.buildLiquidHandlerView,
+    }),
+  };
+});
+
+const Wave7EngineeringSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave7EngineeringViews");
+  return {
+    default: makeGroupComponent({
+      "hplc-van-deemter-and-column-triage": mod.buildHplcView,
+      "ddpcr-vector-titer-and-contamination-triage": mod.buildDdpcrView,
+      "tensile-and-rosette-strain-gauge-triage": mod.buildTensileRosetteView,
+      "thermal-hydraulics-loop-and-dnb-margin-triage":
+        mod.buildThermalHydraulicsView,
+      "embedded-pid-and-adc-aliasing-triage": mod.buildEmbeddedPidView,
+    }),
+  };
+});
+
+const WetLabCoreSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wetLabCoreViews");
+  return {
+    default: makeGroupComponent({
+      "class-ii-bsc-session-with-spill": mod.buildBscSpillView,
+      "autoclave-waste-load-validation": mod.buildAutoclaveView,
+      "micropipette-gravimetric-verification": mod.buildPipetteView,
+      "decimal-dilution-aerobic-plate-count": mod.buildSerialDilutionView,
+      "hemocytometer-cell-count-viability": mod.buildHemocytometerView,
+      "maintain-an-hpsc-culture-without-spontaneous-differentiation":
+        mod.buildHpscMaintenanceView,
+    }),
+  };
+});
+
+const WetLabCultureSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wetLabCultureViews");
+  return {
+    default: makeGroupComponent({
+      "aseptic-medium-change-with-hidden-contamination":
+        mod.buildAsepticChangeView,
+      "diagnose-a-contaminated-culture-from-clues":
+        mod.buildCultureDiagnosisView,
+      "exposure-incident-first-response": mod.buildExposureResponseView,
+      "filter-sterilize-and-qc-a-supplemented-medium": mod.buildMediaPrepView,
+      "freeze-and-thaw-with-viability-outcomes": mod.buildCryopreservationView,
+      "passage-an-adherent-line-to-a-target-density": mod.buildPassagingView,
+    }),
+  };
+});
+
+const GROUP_COMPONENTS: Record<
+  SchematicGroup,
+  ComponentType<{ run: BenchRun }>
+> = {
+  hardware: HardwareSchematic,
+  "wave7-engineering": Wave7EngineeringSchematic,
+  "wetlab-core": WetLabCoreSchematic,
+  "wetlab-culture": WetLabCultureSchematic,
+};
+
+export default function BenchSchematic({ run }: { run: BenchRun }) {
+  const group = SCHEMATIC_GROUP_BY_PROTOCOL[run.protocol_id];
+  if (!group) return null;
+  const GroupView = GROUP_COMPONENTS[group];
+
+  return (
+    <Suspense
+      fallback={
+        <section
+          className="card bench-schematic bench-schematic-fallback"
+          role="status"
+        >
+          Loading bench schematic…
+        </section>
+      }
+    >
+      <GroupView run={run} />
+    </Suspense>
   );
 }

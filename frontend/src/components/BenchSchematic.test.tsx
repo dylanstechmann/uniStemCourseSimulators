@@ -23,15 +23,15 @@ function makeRun(
 }
 
 describe("BenchSchematic", () => {
-  it("renders nothing for non-schematic protocols and registers all 16 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(16);
+  it("renders nothing for unknown protocols and registers all 22 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(22);
     const { container } = render(
-      <BenchSchematic run={makeRun("exposure-incident-first-response", [])} />,
+      <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
     expect(container.firstChild).toBeNull();
   });
 
-  it("renders shielding test bay with interlock fail and over-limit seam station from visible state", () => {
+  it("renders shielding test bay with interlock fail and over-limit seam station from visible state", async () => {
     render(
       <BenchSchematic
         run={makeRun("synthetic-radiation-shielding-interlock-audit", [
@@ -58,7 +58,7 @@ describe("BenchSchematic", () => {
       />,
     );
     expect(
-      screen.getByRole("img", {
+      await screen.findByRole("img", {
         name: "Synthetic test-bay & perimeter survey schematic",
       }),
     ).toBeInTheDocument();
@@ -67,7 +67,7 @@ describe("BenchSchematic", () => {
     expect(screen.getByText("Lock-out: APPLIED")).toBeInTheDocument();
   });
 
-  it("renders op-amp bench oscilloscope ringing and PSU CC clamp from visible log events", () => {
+  it("renders op-amp bench oscilloscope ringing and PSU CC clamp from visible log events", async () => {
     render(
       <BenchSchematic
         run={makeRun(
@@ -106,14 +106,14 @@ describe("BenchSchematic", () => {
       />,
     );
     expect(
-      screen.getByRole("img", {
+      await screen.findByRole("img", {
         name: "Synthetic electronics bench & oscilloscope schematic",
       }),
     ).toBeInTheDocument();
     expect(screen.getByText("Scope: 2.4 MHz HF ringing!")).toBeInTheDocument();
   });
 
-  it("renders a clean 1 kHz sine trace even when readout text mentions zero HF ringing", () => {
+  it("renders a clean 1 kHz sine trace even when readout text mentions zero HF ringing", async () => {
     render(
       <BenchSchematic
         run={makeRun(
@@ -152,12 +152,12 @@ describe("BenchSchematic", () => {
       />,
     );
     expect(
-      screen.getByText("Scope: Clean 1 kHz (gain 10.04×)"),
+      await screen.findByText("Scope: Clean 1 kHz (gain 10.04×)"),
     ).toBeInTheDocument();
     expect(screen.queryByText(/HF ringing!/)).toBeNull();
   });
 
-  it("renders bioreactor DO gauge, sparger fouling alert, and kLa readout", () => {
+  it("renders bioreactor DO gauge, sparger fouling alert, and kLa readout", async () => {
     render(
       <BenchSchematic
         run={makeRun(
@@ -214,7 +214,7 @@ describe("BenchSchematic", () => {
       />,
     );
     expect(
-      screen.getByRole("img", {
+      await screen.findByRole("img", {
         name: "Synthetic stirred-tank bioreactor P&ID schematic",
       }),
     ).toBeInTheDocument();
@@ -225,7 +225,7 @@ describe("BenchSchematic", () => {
     ).toBeInTheDocument();
   });
 
-  it("renders extrusion bioprinter lattice Pr and UV irradiance status", () => {
+  it("renders extrusion bioprinter lattice Pr and UV irradiance status", async () => {
     render(
       <BenchSchematic
         run={makeRun(
@@ -278,7 +278,7 @@ describe("BenchSchematic", () => {
       />,
     );
     expect(
-      screen.getByRole("img", {
+      await screen.findByRole("img", {
         name: "Synthetic extrusion bioprinter & UV crosslink schematic",
       }),
     ).toBeInTheDocument();
@@ -286,7 +286,7 @@ describe("BenchSchematic", () => {
     expect(screen.getByText("360 mJ/cm²")).toBeInTheDocument();
   });
 
-  it("renders autonomous liquid-handler gantry, seal leak, and gravimetric strip chart", () => {
+  it("renders autonomous liquid-handler gantry, seal leak, and gravimetric strip chart", async () => {
     render(
       <BenchSchematic
         run={makeRun("autonomous-liquid-handler-calibration", [
@@ -316,7 +316,7 @@ describe("BenchSchematic", () => {
       />,
     );
     expect(
-      screen.getByRole("img", {
+      await screen.findByRole("img", {
         name: "Synthetic liquid-handler gantry & balance schematic",
       }),
     ).toBeInTheDocument();
@@ -324,7 +324,7 @@ describe("BenchSchematic", () => {
     expect(screen.getByText("2 recent dispense(s)")).toBeInTheDocument();
   });
 
-  it("renders all 5 Wave 7B engineering schematics cleanly in neutral initial state with zero hidden-fault leakage", () => {
+  it("renders all 5 Wave 7B engineering schematics cleanly in neutral initial state with zero hidden-fault leakage", async () => {
     const cases: [string, string][] = [
       [
         "hplc-van-deemter-and-column-triage",
@@ -351,7 +351,9 @@ describe("BenchSchematic", () => {
       const { unmount } = render(
         <BenchSchematic run={makeRun(protocolId, [])} />,
       );
-      expect(screen.getByRole("img", { name: heading })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("img", { name: heading }),
+      ).toBeInTheDocument();
       expect(
         screen.queryByText(/ALERT|LEAK|SWAP|CARRYOVER|RUNAWAY/),
       ).toBeNull();
@@ -359,7 +361,7 @@ describe("BenchSchematic", () => {
     }
   });
 
-  it("renders Wave 7B HPLC stray-light ceiling, ddPCR carryover, tensile swap, TH low-DNBR, and PID aliasing from visible logs", () => {
+  it("renders Wave 7B HPLC stray-light ceiling, ddPCR carryover, tensile swap, TH low-DNBR, and PID aliasing from visible logs", async () => {
     const hplc = render(
       <BenchSchematic
         run={makeRun(
@@ -416,7 +418,7 @@ describe("BenchSchematic", () => {
         )}
       />,
     );
-    expect(screen.getByText(/1\.56× \(SATURATED\)/)).toBeInTheDocument();
+    expect(await screen.findByText(/1\.56× \(SATURATED\)/)).toBeInTheDocument();
     hplc.unmount();
 
     const th = render(
@@ -456,7 +458,7 @@ describe("BenchSchematic", () => {
       />,
     );
     expect(
-      screen.getByText("Min DNBR: 1.09 (< 1.30 ALERT)"),
+      await screen.findByText("Min DNBR: 1.09 (< 1.30 ALERT)"),
     ).toBeInTheDocument();
     th.unmount();
 
@@ -497,12 +499,12 @@ describe("BenchSchematic", () => {
       />,
     );
     expect(
-      screen.getByText("ADC FFT: 18.2 mVrms (150 Hz ALIAS)"),
+      await screen.findByText("ADC FFT: 18.2 mVrms (150 Hz ALIAS)"),
     ).toBeInTheDocument();
     pid.unmount();
   });
 
-  it("renders all 6 Wave 7C wet-lab & cell-culture SVG schematics from visible panels", () => {
+  it("renders all 6 Wave 7C wet-lab & cell-culture SVG schematics from visible panels", async () => {
     const wetLabCases: [string, string, BenchRun["panels"]][] = [
       [
         "class-ii-bsc-session-with-spill",
@@ -613,7 +615,186 @@ describe("BenchSchematic", () => {
       const { unmount } = render(
         <BenchSchematic run={makeRun(protocolId, panels)} />,
       );
-      expect(screen.getByRole("img", { name: heading })).toBeInTheDocument();
+      expect(
+        await screen.findByRole("img", { name: heading }),
+      ).toBeInTheDocument();
+      unmount();
+    }
+  });
+
+  it("renders all 6 Wave 8B wet-lab culture, media & response schematics cleanly from visible panels without leaking hidden state", async () => {
+    const wave8Cases: [string, string, BenchRun["panels"]][] = [
+      [
+        "aseptic-medium-change-with-hidden-contamination",
+        "Aseptic medium change & clean-to-dirty BSC schematic",
+        [
+          {
+            title: "Cabinet",
+            rows: [
+              ["Critical zone", "ISO 5 (Class 100)"],
+              ["Interior", "70% ethanol"],
+              ["UV lamp", "not used"],
+            ],
+          },
+          {
+            title: "Inside the cabinet",
+            rows: [
+              ["Target flask", "work center"],
+              ["Fresh medium bottle A", "clean side"],
+            ],
+          },
+          {
+            title: "Culture",
+            rows: [["Target flask", "clear at this point"]],
+          },
+        ],
+      ],
+      [
+        "diagnose-a-contaminated-culture-from-clues",
+        "Five-flask contamination, mycoplasma & STR triage schematic",
+        [
+          {
+            title: "Synthetic closed-flask observations",
+            rows: [
+              ["Flask P", "closed; inspection pending"],
+              ["Flask Q", "closed; inspection pending"],
+              ["Flask R", "closed; inspection pending"],
+              ["Flask S", "closed; inspection pending"],
+              ["Flask T", "closed; inspection pending"],
+            ],
+          },
+          {
+            title: "Containment and dispositions",
+            rows: [
+              ["Flask P", "quarantined; disposition: pending; source: pending"],
+              [
+                "Flask Q",
+                "not quarantined; disposition: pending; source: pending",
+              ],
+            ],
+          },
+        ],
+      ],
+      [
+        "exposure-incident-first-response",
+        "BSL-2 exposure first-response sequence schematic",
+        [
+          {
+            title: "Response so far",
+            rows: [
+              ["Clock since incident", "4.0 min"],
+              ["Washed", "yes"],
+              ["Eye flushed", "no"],
+              ["Material secured", "yes"],
+              ["Supervisor told", "yes"],
+              ["Occupational health", "no"],
+              ["Route documented", "no"],
+              ["Source identified", "no"],
+              ["Incident record", "no"],
+            ],
+          },
+        ],
+      ],
+      [
+        "filter-sterilize-and-qc-a-supplemented-medium",
+        "Supplemented medium filtration, inventory & QC schematic",
+        [
+          {
+            title: "Supply review",
+            rows: [["Labels and storage histories", "not inspected"]],
+          },
+          {
+            title: "Composition",
+            rows: [
+              ["Basal medium", "450 mL"],
+              ["Serum", "50 mL (10% final)"],
+              ["Glutamine", "5 mL stock; 2 mM final"],
+              ["Final volume", "505 mL"],
+            ],
+          },
+          {
+            title: "Pre-filtration QC",
+            rows: [
+              ["pH", "7.320"],
+              ["Osmolality", "295.000 mOsm/kg"],
+            ],
+          },
+          {
+            title: "Filtration",
+            rows: [
+              ["Selected filter", "0.22 µm PES; lot FIL-01"],
+              ["Integrity", "bubble-point pass"],
+              ["Receiver", "Labelled receiver B"],
+              ["Recovered", "495 mL"],
+            ],
+          },
+        ],
+      ],
+      [
+        "freeze-and-thaw-with-viability-outcomes",
+        "Cryopreservation thermal workflow, recovery & bank schematic",
+        [
+          {
+            title: "Synthetic harvest",
+            rows: [
+              ["Displayed pre-freeze viability", "95.0%"],
+              ["Harvest/count recorded", "yes"],
+            ],
+          },
+          {
+            title: "Cooling and storage",
+            rows: [
+              ["Cooling", "controlled-rate; 1 °C/min"],
+              ["Initial hold", "-80 °C for 24 h"],
+              ["Nitrogen phase", "vapor"],
+            ],
+          },
+          {
+            title: "Bank location",
+            rows: [
+              ["Address", "D1 / R2 / B3 / A4"],
+              ["Tier", "working"],
+            ],
+          },
+        ],
+      ],
+      [
+        "passage-an-adherent-line-to-a-target-density",
+        "Adherent passage, viable count & target-density schematic",
+        [
+          {
+            title: "Culture",
+            rows: [
+              ["Displayed confluence", "80%"],
+              ["Entered confluence", "80%"],
+              ["Disposition", "passage"],
+            ],
+          },
+          {
+            title: "Harvest",
+            rows: [
+              ["Wash", "DPBS without Ca/Mg; 5 mL"],
+              ["Detachment", "95% displayed; 95% entered"],
+            ],
+          },
+          {
+            title: "Synthetic counting panel",
+            rows: [
+              ["Dilution", "1:2"],
+              ["Recorded viable concentration", "1.2e+06 cells/mL"],
+              ["Recorded viability", "96%"],
+            ],
+          },
+        ],
+      ],
+    ];
+    for (const [protocolId, heading, panels] of wave8Cases) {
+      const { unmount } = render(
+        <BenchSchematic run={makeRun(protocolId, panels)} />,
+      );
+      expect(
+        await screen.findByRole("img", { name: heading }),
+      ).toBeInTheDocument();
       unmount();
     }
   });

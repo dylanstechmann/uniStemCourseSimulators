@@ -1,21 +1,35 @@
-export const SCHEMATIC_PROTOCOLS = new Set([
+export type SchematicGroup =
+  "hardware" | "wave7-engineering" | "wetlab-core" | "wetlab-culture";
+
+export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 hardware & engineering schematics (5)
-  "synthetic-radiation-shielding-interlock-audit",
-  "electronic-bench-power-and-opamp-triage",
-  "bioreactor-dissolved-oxygen-cascade",
-  "scaffold-bioprinting-rheology-and-crosslink-check",
-  "autonomous-liquid-handler-calibration",
+  "synthetic-radiation-shielding-interlock-audit": "hardware",
+  "electronic-bench-power-and-opamp-triage": "hardware",
+  "bioreactor-dissolved-oxygen-cascade": "hardware",
+  "scaffold-bioprinting-rheology-and-crosslink-check": "hardware",
+  "autonomous-liquid-handler-calibration": "hardware",
   // Wave 7B engineering & bioanalytical schematics (5)
-  "hplc-van-deemter-and-column-triage",
-  "ddpcr-vector-titer-and-contamination-triage",
-  "tensile-and-rosette-strain-gauge-triage",
-  "thermal-hydraulics-loop-and-dnb-margin-triage",
-  "embedded-pid-and-adc-aliasing-triage",
-  // Wave 7C wet-lab & cell-culture schematics (6)
-  "class-ii-bsc-session-with-spill",
-  "autoclave-waste-load-validation",
-  "micropipette-gravimetric-verification",
-  "decimal-dilution-aerobic-plate-count",
-  "hemocytometer-cell-count-viability",
-  "maintain-an-hpsc-culture-without-spontaneous-differentiation",
-]);
+  "hplc-van-deemter-and-column-triage": "wave7-engineering",
+  "ddpcr-vector-titer-and-contamination-triage": "wave7-engineering",
+  "tensile-and-rosette-strain-gauge-triage": "wave7-engineering",
+  "thermal-hydraulics-loop-and-dnb-margin-triage": "wave7-engineering",
+  "embedded-pid-and-adc-aliasing-triage": "wave7-engineering",
+  // Wave 7C wet-lab core schematics (6)
+  "class-ii-bsc-session-with-spill": "wetlab-core",
+  "autoclave-waste-load-validation": "wetlab-core",
+  "micropipette-gravimetric-verification": "wetlab-core",
+  "decimal-dilution-aerobic-plate-count": "wetlab-core",
+  "hemocytometer-cell-count-viability": "wetlab-core",
+  "maintain-an-hpsc-culture-without-spontaneous-differentiation": "wetlab-core",
+  // Wave 8B wet-lab culture, media & incident-response schematics (6)
+  "aseptic-medium-change-with-hidden-contamination": "wetlab-culture",
+  "diagnose-a-contaminated-culture-from-clues": "wetlab-culture",
+  "exposure-incident-first-response": "wetlab-culture",
+  "filter-sterilize-and-qc-a-supplemented-medium": "wetlab-culture",
+  "freeze-and-thaw-with-viability-outcomes": "wetlab-culture",
+  "passage-an-adherent-line-to-a-target-density": "wetlab-culture",
+};
+
+export const SCHEMATIC_PROTOCOLS = new Set(
+  Object.keys(SCHEMATIC_GROUP_BY_PROTOCOL),
+);
