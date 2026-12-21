@@ -1,4 +1,4 @@
-"""Mechanical Design 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Mechanical Design 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -129,16 +129,22 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     sig1_1 = 0.5 * (140.0 - 20.0) + math.hypot(0.5 * (140.0 + 20.0), 60.0)
     peak_1_2 = 1.65 * (32.0 * 320.0 * 1000.0) / (math.pi * 32.0**3)
+    j2_1_3 = (1.0 / 6.0) * (
+        (210.0 - 90.0) ** 2 + (90.0 - (-30.0)) ** 2 + ((-30.0) - 210.0) ** 2
+    )
+    tau_oct_1_3 = math.sqrt((2.0 / 3.0) * j2_1_3)
 
     # L2
     nvm_2 = 420.0 / math.sqrt(180.0**2 - 180.0 * (-60.0) + (-60.0) ** 2 + 3.0 * 90.0**2)
     ncm_2 = 1.0 / (90.0 / 240.0 - (-180.0) / 720.0)
+    nmm_2_3 = 1.0 / (((770.0 - 220.0) / (770.0 * 220.0)) * 80.0 - (-280.0) / 770.0)
 
     # L3
     ac_3 = ((48.0 / (1.12 * 260.0)) ** 2 / math.pi) * 1000.0
     nf_3 = (0.0015 ** (-0.5) - 0.0120 ** (-0.5)) / (
         0.5 * 2.0e-11 * (1.12 * 160.0 * math.sqrt(math.pi)) ** 3
     )
+    gic_3_3 = ((1.0 - 0.30**2) * (60.0e6) ** 2 / 210.0e9) / 1000.0
 
     # L4
     se_4 = (4.51 * 780.0**-0.265) * ((32.0 / 7.62) ** -0.107) * 0.897 * (0.5 * 780.0)
@@ -146,10 +152,12 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     a_b4 = (fs_4**2) / 215.0
     b_b4 = -math.log10(fs_4 / 215.0) / 3.0
     n_b4 = ((1.0 + 0.82 * 1.40) * 145.0 / a_b4) ** (1.0 / b_b4)
+    kf_4_3 = 1.0 + (2.40 - 1.0) / (1.0 + 0.145 / math.sqrt(1.60))
 
     # L5
     nf_5 = 1.0 / ((1.50 * 110.0) / 240.0 + (1.50 * 85.0) / 750.0)
     n2_5 = (1.0 - 2.0e4 / 5.0e4) * 2.0e5
+    sm_star_5_3 = 780.0 * (540.0 - 240.0) / (780.0 - 240.0)
 
     # L6
     d_6 = (
@@ -158,6 +166,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     ) ** (1.0 / 3.0)
     y1_6, y2_6 = 0.18e-3, 0.25e-3
     wn_6 = math.sqrt(G_ACC * (12.0 * y1_6 + 18.0 * y2_6) / (12.0 * y1_6**2 + 18.0 * y2_6**2))
+    wd_6_3 = (600.0**-2 + 320.0**-2 + 280.0**-2) ** -0.5
 
     # L7
     tr_7 = (
@@ -166,6 +175,10 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     ) / 1000.0
     c_7 = 450.0 / (450.0 + 1350.0)
     n0_7 = 48.0 / ((1.0 - c_7) * 24.0)
+    tr_per_f_7_3 = (
+        14.0 * ((6.0 + math.pi * 0.12 * 28.0) / (math.pi * 28.0 - 0.12 * 6.0)) + 0.08 * 20.0
+    )
+    eff_7_3 = 6.0 / (2.0 * math.pi * tr_per_f_7_3)
 
     # L8
     sum_r2_8 = 4.0 * (80.0**2 + 60.0**2)
@@ -174,26 +187,35 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     iu_8 = 2.0 * (120.0**3) / 12.0
     f_weld8 = math.hypot(45000.0 / 240.0, (5.40e6 * 60.0) / iu_8)
     hmin_8 = (f_weld8 / 140.0) / 0.707
+    ju_8_3 = 100.0 * (3.0 * 80.0**2 + 100.0**2) / 6.0
+    m_8_3 = 30000.0 * 180.0
+    fweld_8_3 = math.hypot(m_8_3 * 50.0 / ju_8_3, 30000.0 / 200.0 + m_8_3 * 40.0 / ju_8_3)
 
     # L9
     c_9 = 32.0 / 4.0
     kb_9 = (4.0 * c_9 + 2.0) / (4.0 * c_9 - 3.0)
     tau_9 = kb_9 * (8.0 * 480.0 * 32.0) / (math.pi * 4.0**3)
     k_9 = (4.0**4 * 79300.0) / (8.0 * 32.0**3 * 10.0)
+    fn_9_3 = (0.004 / (2.0 * math.pi * 0.032**2 * 10.0)) * math.sqrt(79.3e9 / (2.0 * 7850.0))
 
     # L10
     c10_10 = 4.20 * ((60.0 * 1450.0 * 12000.0) / 1.0e6) ** (1.0 / 3.0)
     tf_10 = (2.0 * math.pi**2 * 0.025 * 30.0 * 0.025**3 * 0.050) / 4.0e-5
+    a1_10_3 = 0.02 + (4.459 - 0.02) * (math.log(1.0 / 0.98)) ** (1.0 / 1.483)
+    l2_10_3 = a1_10_3 * (1.0e6 / (60.0 * 960.0)) * (68.0 / 11.5) ** (10.0 / 3.0)
 
     # L11
     t_11 = (30000.0 * 18.0) / (math.pi * 1200.0)
     wt_11 = (2000.0 * t_11) / 72.0
     sigb_11 = wt_11 * 1.25 * 1.18 * (1.0 / (36.0 * 3.0)) * (1.15 / 0.34)
     sigc_11 = CP_STEEL * math.sqrt(wt_11 * 1.25 * 1.18 * (1.15 / (72.0 * 36.0 * 0.108)))
+    i_11_3 = (0.5 * math.cos(math.radians(20.0)) * math.sin(math.radians(20.0))) * (3.0 / 4.0)
+    sigc_11_3 = CP_STEEL * math.sqrt(6000.0 / (80.0 * 35.0 * i_11_3))
 
     # L12
     twear_12 = 0.5 * 2 * 0.32 * 4500.0 * (0.095 + 0.055)
     trss_12 = math.sqrt(0.12**2 + 0.06**2 + 0.08**2 + 0.06**2)
+    ec_12_3 = (0.5 * (1.80 * 1.20 / (1.80 + 1.20)) * 150.0**2) / 1000.0
 
     # L13
     md02_m = eval_lab_row(traces["MD02"])
@@ -227,28 +249,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:principal-stress-1": (sig1_1, "MPa"),
         f"{CID}-1:notch-bending-peak": (peak_1_2, "MPa"),
+        f"{CID}-1:octahedral-shear-stress": (tau_oct_1_3, "MPa"),
         f"{CID}-2:von-mises-sf": (nvm_2, ""),
         f"{CID}-2:coulomb-mohr-sf": (ncm_2, ""),
+        f"{CID}-2:modified-mohr-sf": (nmm_2_3, ""),
         f"{CID}-3:critical-crack-mm": (ac_3, "mm"),
         f"{CID}-3:paris-cycles": (nf_3, ""),
+        f"{CID}-3:griffith-energy-release-rate": (gic_3_3, "kJ/m^2"),
         f"{CID}-4:marin-endurance": (se_4, "MPa"),
         f"{CID}-4:basquin-notched-life": (n_b4, ""),
+        f"{CID}-4:neuber-fatigue-notch-factor": (kf_4_3, ""),
         f"{CID}-5:goodman-sf": (nf_5, ""),
         f"{CID}-5:miner-remaining-cycles": (n2_5, ""),
+        f"{CID}-5:goodman-langer-crossover-mean": (sm_star_5_3, "MPa"),
         f"{CID}-6:de-goodman-diameter": (d_6, "mm"),
         f"{CID}-6:rayleigh-critical-speed": (wn_6, "rad/s"),
+        f"{CID}-6:dunkerley-critical-speed": (wd_6_3, "rad/s"),
         f"{CID}-7:power-screw-raising-torque": (tr_7, "N*m"),
         f"{CID}-7:bolt-separation-sf": (n0_7, ""),
+        f"{CID}-7:power-screw-efficiency": (eff_7_3, ""),
         f"{CID}-8:eccentric-bolt-force": (fcrit_8, "kN"),
         f"{CID}-8:fillet-weld-leg": (hmin_8, "mm"),
+        f"{CID}-8:weld-group-polar-moment": (fweld_8_3, "N/mm"),
         f"{CID}-9:spring-shear-stress": (tau_9, "MPa"),
         f"{CID}-9:spring-rate": (k_9, "N/mm"),
+        f"{CID}-9:spring-surge-frequency": (fn_9_3, "Hz"),
         f"{CID}-10:ball-bearing-c10": (c10_10, "kN"),
         f"{CID}-10:petroff-torque": (tf_10, "N*m"),
+        f"{CID}-10:weibull-bearing-life-reliability": (l2_10_3, "h"),
         f"{CID}-11:agma-bending-stress": (sigb_11, "MPa"),
         f"{CID}-11:agma-contact-stress": (sigc_11, "MPa"),
+        f"{CID}-11:hertzian-gear-geometry-i": (sigc_11_3, "MPa"),
         f"{CID}-12:clutch-uniform-wear": (twear_12, "N*m"),
         f"{CID}-12:rss-tolerance-band": (trss_12, "mm"),
+        f"{CID}-12:clutch-lockup-energy": (ec_12_3, "kJ"),
         f"{CID}-13:md02-goodman": (md02_m["nf_goodman"], ""),
         f"{CID}-13:md03-separation": (md03_m["n_sep"], ""),
         f"{CID}-14:coupled-sigma-c": (sigc_14, "MPa"),
@@ -435,7 +469,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_mechanical_design_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -448,7 +482,7 @@ def test_mechanical_design_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     expected_sources = {

@@ -333,6 +333,40 @@
       }
     },
     {
+      "id": "dynamics-1:quadratic-drag-stopping-distance",
+      "type": "numeric",
+      "prompt": "A synthetic test sled enters a fluid braking trough at initial speed v_0 = 12.0 m/s under purely quadratic deceleration a(v) = -0.0500 × v^2 (drag parameter c = 0.0500 m^-1). Using the separated kinematic identity v × dv/ds = a(v), calculate the distance s required to slow to v = 3.00 m/s. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 27.72588722239781,
+        "unit": "m",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Separate v × dv/ds = -c × v^2 into dv/v = -c × ds and integrate from v_0 = 12.0 m/s to v = 3.00 m/s.",
+        "solution": "s = (1 / c) × ln(v_0 / v) = (1 / 0.0500) × ln(12.0 / 3.00) = 20.0 × ln(4) = 27.73 m.",
+        "lesson_ids": [
+          "dynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "dynamics-2:polar-radial-accel",
       "type": "numeric",
       "prompt": "A synthetic collar slides along a rotating arm with r = 0.80 m, r_dot = 1.50 m/s, r_ddot = 2.40 m/s^2, and theta_dot = 3.00 rad/s. Calculate the radial acceleration component a_r = r_ddot - r*theta_dot^2. Enter the value and unit.",
@@ -658,6 +692,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering dynamics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-2:compound-pulley-accel-ratio",
+      "type": "numeric",
+      "prompt": "In a synthetic two-cable compound pulley hoist with coordinates measured downward from a fixed ceiling, taut cable 1 satisfies 3 × s_P + s_B = L_1 (linking movable pulley P to counterweight B) and taut cable 2 satisfies 2 × s_A - s_P = L_2 (linking load A hanging below P to movable pulley P). If counterweight B accelerates downward at a_B = 4.50 m/s^2, calculate the upward acceleration magnitude |a_A| of load A. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.75,
+        "unit": "m/s^2",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Differentiate both cable length invariants twice to obtain 3 × a_P + a_B = 0 and 2 × a_A - a_P = 0, then eliminate a_P.",
+        "solution": "a_P = -a_B / 3 = -1.50 m/s^2 (upward), so a_A = a_P / 2 = -0.750 m/s^2, giving magnitude |a_A| = 0.750 m/s^2.",
+        "lesson_ids": [
+          "dynamics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -993,6 +1062,41 @@
       }
     },
     {
+      "id": "dynamics-3:banked-curve-vmax-friction",
+      "type": "numeric",
+      "prompt": "A synthetic point-mass test sled rounds a horizontal circular turn of radius rho = 90.0 m banked inward at theta = 15.0 deg with static lateral friction coefficient mu_s = 0.350 (take g = 9.81 m/s^2). Using the banked-curve slip-speed envelope, calculate the maximum no-slip speed v_max before outward skidding begins. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 24.536683044029306,
+        "unit": "m/s",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "With impending outward skid, friction mu_s × N acts down the bank, giving v_max = sqrt(rho × g × (tan(theta) + mu_s) / (1 - mu_s × tan(theta))).",
+        "solution": "tan(15.0 deg) = 0.26795, so (0.26795 + 0.350) / (1 - 0.350 × 0.26795) = 0.68190 and v_max = sqrt(90.0 × 9.81 × 0.68190) = 24.54 m/s.",
+        "lesson_ids": [
+          "dynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "dynamics-4:spring-incline-compression",
       "type": "numeric",
       "prompt": "A 5.00 kg block is released from rest d = 1.80 m up a 30.0 deg rough incline (mu_k = 0.200, g = 9.81 m/s^2) and stops momentarily after compressing an initially unstretched 1400 N/m spring by delta. Calculate maximum compression delta. Enter the value and unit.",
@@ -1318,6 +1422,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering dynamics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-4:potential-well-small-omega",
+      "type": "numeric",
+      "prompt": "A synthetic 2.50 kg particle moves in a 1D conservative potential V(x) = 3.00 × x^4 - 24.0 × x^2 (in J, with x in m). Locate the positive stable equilibrium x* > 0 satisfying dV/dx = 0 and d^2V/dx^2 > 0, then calculate the small-oscillation angular frequency omega_0 = sqrt(V''(x*) / m) about x*. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 6.196773353931867,
+        "unit": "rad/s",
+        "tolerance": 0.05,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Solve V'(x) = 12.0 × x^3 - 48.0 × x = 0 for x* > 0, evaluate curvature V''(x*) = 36.0 × x^2 - 48.0, and take sqrt(V''(x*) / m).",
+        "solution": "Setting 12.0 × x × (x^2 - 4) = 0 gives x* = 2.00 m (stable, V''(2.00) = 96.0 N/m > 0), yielding omega_0 = sqrt(96.0 / 2.50) = 6.197 rad/s.",
+        "lesson_ids": [
+          "dynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1651,6 +1789,41 @@
       }
     },
     {
+      "id": "dynamics-5:rocket-tsiolkovsky-dv",
+      "type": "numeric",
+      "prompt": "A synthetic variable-mass stage in gravity-free, drag-free space has initial mass m_0 = 600 kg, final burnout mass m_f = 240 kg, and constant relative exhaust speed v_e = 2400 m/s. Using the control-volume variable-mass rocket equation Delta v = v_e × ln(m_0 / m_f), calculate the ideal velocity increment Delta v. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2199.097756497972,
+        "unit": "m/s",
+        "tolerance": 5.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate the mass ratio m_0 / m_f = 600 / 240 = 2.50 and multiply its natural logarithm by v_e = 2400 m/s.",
+        "solution": "Delta v = 2400 × ln(600 / 240) = 2400 × 0.91629 = 2199 m/s.",
+        "lesson_ids": [
+          "dynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "dynamics-6:slider-crank-omega",
       "type": "numeric",
       "prompt": "In a planar slider-crank mechanism, crank AB (L_AB = 0.200 m) is horizontal and rotates CCW at omega_AB = 12.0 rad/s (so v_B = 2.40 m/s upward). Connecting rod BC (L_BC = 0.500 m) slopes downward to horizontal slider C at phi = 30.0 deg below horizontal. Calculate angular speed |omega_BC| of rod BC. Enter the value and unit.",
@@ -1974,6 +2147,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering dynamics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-6:ic-vector-distance",
+      "type": "numeric",
+      "prompt": "A synthetic rigid lamina moves in the x-y plane with counterclockwise angular velocity omega = +4.00 k_hat rad/s while reference point A has velocity v_A = (3.60 i_hat + 4.80 j_hat) m/s. Using the algebraic instantaneous-center proof r_I/A = (omega × v_A) / omega^2, calculate the distance r_B/I from a second lamina point B at r_B/A = (0.40 i_hat + 1.50 j_hat) m to the instantaneous center I. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.7088007490635062,
+        "unit": "m",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute r_I/A = (-v_Ay / omega) i_hat + (v_Ax / omega) j_hat, then form r_B/I = r_B/A - r_I/A and take its Euclidean norm.",
+        "solution": "r_I/A = (-1.20 i_hat + 0.90 j_hat) m, so r_B/I = (1.60 i_hat + 0.60 j_hat) m and r_B/I = sqrt(1.60^2 + 0.60^2) = 1.709 m.",
+        "lesson_ids": [
+          "dynamics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2307,6 +2514,41 @@
       }
     },
     {
+      "id": "dynamics-7:curved-slot-rotating-accel",
+      "type": "numeric",
+      "prompt": "A synthetic turntable rotates counterclockwise at constant Omega = 3.00 rad/s (Omega_dot = 0) about fixed pivot O while a collar slides along a curved slot machined into the turntable with local relative radius of curvature rho_rel = 0.400 m. At the instant the collar passes r = 0.600 m moving purely radially outward at constant relative speed v_rel = 2.00 m/s with the slot curving toward +e_theta (so a_rel = +(v_rel^2 / rho_rel) e_theta), calculate total absolute acceleration magnitude |a_P|. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 22.653035116734358,
+        "unit": "m/s^2",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Combine radial centripetal a_r = -Omega^2 × r with transverse Coriolis plus relative path normal a_theta = 2 × Omega × v_rel + v_rel^2 / rho_rel.",
+        "solution": "a_r = -9.00 × 0.600 = -5.40 m/s^2 and a_theta = 12.00 + 10.00 = 22.00 m/s^2, giving |a_P| = sqrt((-5.40)^2 + 22.00^2) = 22.65 m/s^2.",
+        "lesson_ids": [
+          "dynamics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "dynamics-8:composite-pendulum-inertia",
       "type": "numeric",
       "prompt": "A compound pendulum consists of a slender uniform rod (m_r = 3.00 kg, L = 0.80 m) pinned at end O, with a uniform solid disk (m_d = 4.00 kg, R = 0.20 m) welded concentrically at its far end (disk center at d = 0.80 m from O). Calculate total mass moment of inertia I_O about pivot O. Enter the value and unit.",
@@ -2632,6 +2874,41 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering dynamics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-8:principal-inertia-max",
+      "type": "numeric",
+      "prompt": "A synthetic planar rigid plate has centroidal mass moments of inertia I_xx = 0.580 kg·m^2, I_yy = 0.300 kg·m^2, and scalar product of inertia P_xy = 0.110 kg·m^2 in the x-y plane. Using the principal-axis rotation transformation eigenvalue formula, calculate the larger in-plane principal mass moment of inertia I_max. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.6180449381476485,
+        "unit": "kg*m^2",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": 2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate I_max = (I_xx + I_yy) / 2 + sqrt(((I_xx - I_yy) / 2)^2 + P_xy^2).",
+        "solution": "Average = 0.440 kg·m^2, half-difference = 0.140 kg·m^2, Mohr radius = sqrt(0.140^2 + 0.110^2) = 0.1780 kg·m^2, giving I_max = 0.6180 kg·m^2.",
+        "lesson_ids": [
+          "dynamics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2967,6 +3244,38 @@
       }
     },
     {
+      "id": "dynamics-9:rolling-min-static-friction",
+      "type": "numeric",
+      "prompt": "A synthetic homogeneous solid sphere (inertia shape factor beta = k_G^2 / R^2 = 2/5) is released from rest on an inclined plane angled at theta = 35.0 deg above horizontal. Using the pure-rolling threshold inequality mu_s,min = [beta / (1 + beta)] × tan(theta), calculate the minimum static friction coefficient mu_s,min required to prevent slipping (enter a dimensionless bare number).",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.2000592966313456,
+        "unit": "",
+        "tolerance": 0.004,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute beta = 2/5 into beta / (1 + beta) = 2/7 and multiply by tan(35.0 deg).",
+        "solution": "mu_s,min = (2/7) × tan(35.0 deg) = 0.28571 × 0.70021 = 0.2001.",
+        "lesson_ids": [
+          "dynamics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "dynamics-10:hinged-rod-swing-omega",
       "type": "numeric",
       "prompt": "A uniform slender rod (m = 4.00 kg, L = 1.50 m) is pivoted at one end O and released from rest in the horizontal position (g = 9.81 m/s^2). Using rigid-body work-energy, calculate its angular speed omega when it passes through the vertical position. Enter the value and unit.",
@@ -3288,6 +3597,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering dynamics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-10:eccentric-impact-ke-loss",
+      "type": "numeric",
+      "prompt": "A synthetic uniform slender rod (mass m_r = 3.60 kg, length L = 1.20 m, hinged at fixed top pin O) hangs at rest when a clay lump (m_c = 0.800 kg, v_c = 7.00 m/s) strikes horizontally at the center of percussion d = (2/3) × L = 0.800 m and sticks (e = 0). Using angular-momentum conservation about O and Konig's rotational kinetic energy, calculate the mechanical kinetic energy lost Delta T_loss during impact. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 15.120000000000001,
+        "unit": "J",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "mass": 1,
+          "length": 2,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find I_O = (1/3) × m_r × L^2, conserve H_O to get omega' = (m_c × v_c × d) / (I_O + m_c × d^2), then subtract 0.5 × (I_O + m_c × d^2) × (omega')^2 from T_1 = 0.5 × m_c × v_c^2.",
+        "solution": "I_O = 1.728 kg·m^2, I_tot = 2.240 kg·m^2, omega' = 4.48 / 2.240 = 2.000 rad/s; T_1 = 19.60 J and T_2 = 4.48 J, so Delta T_loss = 15.12 J.",
+        "lesson_ids": [
+          "dynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3625,6 +3970,38 @@
       }
     },
     {
+      "id": "dynamics-11:dzhanibekov-growth-rate",
+      "type": "numeric",
+      "prompt": "A synthetic torque-free asymmetric rigid body has principal centroidal inertias I_1 = 1.20 kg·m^2, I_2 = 2.00 kg·m^2, and I_3 = 3.60 kg·m^2, and spins nominally about its intermediate axis (axis 2) at Omega_0 = 6.00 rad/s. Using the linearized Dzhanibekov instability growth rate lambda = Omega_0 × sqrt[(I_2 - I_1)(I_3 - I_2) / (I_1 × I_3)], calculate lambda in s^-1 (enter a bare number).",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.265986323710904,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the inertia-difference product (I_2 - I_1)(I_3 - I_2) = 0.80 × 1.60, divide by I_1 × I_3 = 4.32, take the square root, and multiply by Omega_0 = 6.00.",
+        "solution": "lambda = 6.00 × sqrt(1.28 / 4.32) = 6.00 × 0.54433 = 3.266 s^-1.",
+        "lesson_ids": [
+          "dynamics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "dynamics-12:damped-natural-freq",
       "type": "numeric",
       "prompt": "A synthetic SDOF mass-spring-damper has m = 4.00 kg, stiffness k = 1600 N/m, and viscous damping c = 32.0 N*s/m. Calculate its damped circular natural frequency omega_d. Enter the value and unit.",
@@ -3942,6 +4319,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering dynamics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-12:coulomb-decay-peak-x2",
+      "type": "numeric",
+      "prompt": "A synthetic horizontal SDOF block-spring oscillator (m = 4.00 kg, k = 800 N/m, g = 9.81 m/s^2) slides with dry Coulomb friction mu_k = mu_s = 0.0800 (zero viscous damping) after release from rest at initial displacement x_0 = 60.0 mm. Using the Coulomb linear-envelope decay Delta x_cycle = 4 × mu_k × m × g / k, calculate the positive peak displacement x_2 after 2 full oscillation cycles. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 28.607999999999997,
+        "unit": "mm",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate deadband shift x_d = mu_k × m × g / k in mm, confirm each peak exceeds x_d, and subtract 2 × (4 × x_d) from x_0 = 60.0 mm.",
+        "solution": "x_d = (0.0800 × 4.00 × 9.81 / 800) × 1000 = 3.924 mm, so Delta x_cycle = 15.696 mm and x_2 = 60.0 - 2 × 15.696 = 28.61 mm (> x_d).",
+        "lesson_ids": [
+          "dynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic dynamics derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

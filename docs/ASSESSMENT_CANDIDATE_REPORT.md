@@ -37,7 +37,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | differential-equations | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | digital-electronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | drug-discovery-translation | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| dynamics | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| dynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | engineering-design-experimental-methods | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | feedback-control | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -55,8 +55,8 @@ No course or candidate is activated by this command. `--check` detects report dr
 | linear-algebra | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | materials-engineering-fabrication | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | materials-science | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| mechanical-design | 0.1.0 | partial | unreviewed | formative-only | 0 |
-| mechanics-of-materials | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| mechanical-design | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| mechanics-of-materials | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | medicinal-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | microbiology | 0.1.0 | partial | unreviewed | formative-only | 0 |
 | molecular-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -79,7 +79,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | robotics-mechatronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | signals-and-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | signals-control | 0.6.1 | partial | unreviewed | formative-only | 0 |
-| statics | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| statics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | statistical-quantum-physics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.9.1 | partial | unreviewed | formative-only | 0 |

@@ -1,4 +1,4 @@
-"""Engineering Statics 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Engineering Statics 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -106,10 +106,16 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     proj1 = (400.0 * 4.0 + (-300.0) * 3.0 + 500.0 * 12.0) / math.hypot(
         math.hypot(4.0, 3.0), 12.0
     )
+    ca1_d = math.cos(math.radians(50.0))
+    cb1_d = math.cos(math.radians(60.0))
+    cg1_d = -math.sqrt(1.0 - ca1_d * ca1_d - cb1_d * cb1_d)
+    fpar1_d = 900.0 * (ca1_d * (2.0 / 3.0) + cb1_d * (1.0 / 3.0) + cg1_d * (-2.0 / 3.0))
+    fperp1_d = math.sqrt(900.0**2 - fpar1_d**2)
 
     # L2
     tac2 = 900.0 * math.sin(math.radians(60.0))
     dx2 = (600.0 * (3.0 / 4.0)) / 1500.0
+    t_shallow2 = 0.5 * 480.0 * math.sqrt(1.0 + (6.00 / 0.250) ** 2)
 
     # L3
     mom3 = (
@@ -119,33 +125,61 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     )
     mom3_mag = math.sqrt(sum(c * c for c in mom3))
     mom3_axis = mom3[0] * (2.0 / 3.0) + mom3[1] * (2.0 / 3.0) + mom3[2] * (-1.0 / 3.0)
+    r3_ap = (1.0, -2.0, 3.0)
+    f3_d = (180.0, 240.0, -300.0)
+    u3_d = (2.0 / 3.0, -2.0 / 3.0, 1.0 / 3.0)
+    rx_f3 = (
+        r3_ap[1] * f3_d[2] - r3_ap[2] * f3_d[1],
+        r3_ap[2] * f3_d[0] - r3_ap[0] * f3_d[2],
+        r3_ap[0] * f3_d[1] - r3_ap[1] * f3_d[0],
+    )
+    ux_f3 = (
+        u3_d[1] * f3_d[2] - u3_d[2] * f3_d[1],
+        u3_d[2] * f3_d[0] - u3_d[0] * f3_d[2],
+        u3_d[0] * f3_d[1] - u3_d[1] * f3_d[0],
+    )
+    dskew3 = abs(sum(a * b for a, b in zip(u3_d, rx_f3))) / math.sqrt(sum(c * c for c in ux_f3))
 
     # L4
     xbar4 = (2.0 * 6.0 * 3.0 + 0.5 * 6.0 * 6.0 * 4.0) / (2.0 * 6.0 + 0.5 * 6.0 * 6.0)
     pitch4 = (300.0 * 150.0 + 400.0 * 200.0) / (300.0**2 + 400.0**2)
+    rxm4 = (
+        0.0 * 120.0 - 400.0 * 150.0,
+        400.0 * 240.0 - 300.0 * 120.0,
+        300.0 * 150.0 - 0.0 * 240.0,
+    )
+    dc4 = math.sqrt(sum(c * c for c in rxm4)) / (300.0**2 + 400.0**2)
 
     # L5
     by5 = (3.0 * 4.0 * 2.0 + 8.0 * 6.0) / 4.0
     flink5 = (300.0 * 0.40) / 0.25
+    nb5_d = (12.0 * 3.00) / (4.00 * math.sin(math.radians(18.0)))
 
     # L6
     mo6 = math.hypot(2.0 * 400.0, 1.5 * 400.0)
     td6 = (600.0 * 2.0) / 4.0
+    len_cd6 = math.sqrt((-1.20) ** 2 + (-1.50) ** 2 + 1.60**2)
+    tcd6_d = (600.0 * 0.75) / (1.50 * (1.60 / len_cd6) - 0.25 * (-1.50 / len_cd6))
 
     # L7
     fad7 = (60.0 / 2.0) * (math.hypot(4.0, 3.0) / 3.0)
     ay7 = (90.0 * 8.0) / 12.0
     fef7 = (ay7 * 8.0 - 90.0 * 4.0) / 3.0
+    ffc7_d = (36.0 * 3.0) * math.hypot(3.0, 1.5) / (6.0 * 1.5)
 
     # L8
     # sum Fx = 450 + 0.6*(Ta - Tb) = 0 -> Tb - Ta = 750
     # sum Fz = -1200 - 0.8*(Ta + 2*Tb) = 0 -> Ta + 2*Tb = -1500 -> 3*Ta = -3000 -> |Ta| = 1000
     tad8 = abs((-1500.0 - 2.0 * 750.0) / 3.0)
     bars8 = 3 * 8 - 6
+    # Asymmetric tripod: uA=(0.8,0,-0.6), uB=(0,0.8,-0.6), uC=(-2/7,-3/7,-6/7), P=(520,0,-1560)
+    # Elimination: Fa=(5/14)*Fc - 650, Fb=(15/28)*Fc -> -(39/28)*Fc = 1170 -> |Fc| = 840
+    fdc8_d = abs(-((1560.0 - 0.6 * 650.0) * 28.0) / 39.0)
 
     # L9
     tbd9 = ((1200.0 / 2.0) * 2.0) / 1.5
     fjaw9 = (80.0 * 0.180) / 0.030
+    fout9_d = 180.0 / (2.0 * math.tan(math.radians(12.0)))
 
     # L10
     by10 = (6.0 * 8.0 * 4.0 + 12.0 * 2.0) / 8.0
@@ -155,14 +189,18 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     m2_10 = ay10 * 2.0 - 6.0 * 2.0 * 1.0
     mmax10 = m2_10 + 0.5 * v2_plus10 * (x_zero10 - 2.0)
     mwall10 = (0.5 * 12.0 * 5.0) * ((2.0 / 3.0) * 5.0)
+    mtri10_d = (12.0 * 9.00**2) / (9.0 * math.sqrt(3.0))
 
     # L11
     pmin11 = min(0.35 * 500.0, (500.0 * 0.40) / 1.25)
     t2_11 = 200.0 * math.exp(0.28 * 1.5 * math.pi)
+    lam11_d = math.atan(0.0120 / (2.0 * math.pi * 0.0250))
+    mraise11_d = 8000.0 * 0.0250 * math.tan(lam11_d + math.atan(0.180))
 
     # L12
     ybar12 = (20.0 * 100.0 * 50.0 + 120.0 * 20.0 * 110.0) / (20.0 * 100.0 + 120.0 * 20.0)
     vol12 = 2.0 * math.pi * 0.50 * (math.pi * 0.20**2)
+    ycp12_d = 3.50 + (3.00**2) / (12.0 * 3.50)
 
     # L13
     st02_m = eval_lab_trace(traces["ST02"])
@@ -193,28 +231,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:3d-resultant-mag": (mag1, "N"),
         f"{CID}-1:axis-projection": (proj1, "N"),
+        f"{CID}-1:cosines-transverse-projection": (fperp1_d, "N"),
         f"{CID}-2:cable-tension-2d": (tac2, "N"),
         f"{CID}-2:spring-elongation": (dx2, "m"),
+        f"{CID}-2:shallow-cable-tension": (t_shallow2, "N"),
         f"{CID}-3:3d-moment-mag": (mom3_mag, "N*m"),
         f"{CID}-3:axis-moment-scalar": (mom3_axis, "N*m"),
+        f"{CID}-3:skew-axis-moment-distance": (dskew3, "m"),
         f"{CID}-4:trapezoid-centroid": (xbar4, "m"),
         f"{CID}-4:wrench-pitch": (pitch4, "m"),
+        f"{CID}-4:wrench-central-axis-offset": (dc4, "m"),
         f"{CID}-5:overhang-roller-reaction": (by5, "kN"),
         f"{CID}-5:bellcrank-link-force": (flink5, "N"),
+        f"{CID}-5:inclined-roller-sensitivity": (nb5_d, "kN"),
         f"{CID}-6:3d-fixed-moment-mag": (mo6, "N*m"),
         f"{CID}-6:hinged-plate-cable": (td6, "N"),
+        f"{CID}-6:3d-ball-socket-cable-tension": (tcd6_d, "N"),
         f"{CID}-7:truss-joint-diagonal": (fad7, "kN"),
         f"{CID}-7:truss-section-chord": (fef7, "kN"),
+        f"{CID}-7:ritter-section-diagonal": (ffc7_d, "kN"),
         f"{CID}-8:space-tripod-force": (tad8, "N"),
         f"{CID}-8:space-truss-bars": (float(bars8), ""),
+        f"{CID}-8:space-truss-asymmetric-leg": (fdc8_d, "N"),
         f"{CID}-9:a-frame-tie-tension": (tbd9, "N"),
         f"{CID}-9:pliers-mechanical-advantage": (fjaw9, "N"),
+        f"{CID}-9:toggle-clamp-output-force": (fout9_d, "N"),
         f"{CID}-10:beam-max-moment": (mmax10, "kN*m"),
         f"{CID}-10:cantilever-triangular-moment": (mwall10, "kN*m"),
+        f"{CID}-10:triangular-beam-peak-moment": (mtri10_d, "kN*m"),
         f"{CID}-11:slip-vs-tip-threshold": (pmin11, "N"),
         f"{CID}-11:capstan-belt-tension": (t2_11, "N"),
+        f"{CID}-11:power-screw-raising-torque": (mraise11_d, "N*m"),
         f"{CID}-12:t-section-centroid": (ybar12, "mm"),
         f"{CID}-12:pappus-torus-volume": (vol12, "m^3"),
+        f"{CID}-12:submerged-gate-center-pressure": (ycp12_d, "m"),
         f"{CID}-13:st02-diagonal-force": (st02_m["fdiag"], "kN"),
         f"{CID}-13:st06-capstan-t2": (st06_m["t2"], "kN"),
         f"{CID}-14:parallel-axis-t-ix": (ix14, "cm^4"),
@@ -395,7 +445,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_statics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -403,7 +453,7 @@ def test_statics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

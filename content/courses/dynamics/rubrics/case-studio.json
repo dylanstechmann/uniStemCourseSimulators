@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "dynamics:case",
-      "prompt": "A synthetic 20.0 kg SDOF isolator exhibits steady displacement amplitude X = 4.704 mm at excitation omega = 30.0 rad/s under harmonic force F_0 = 50.0 N, and a cylindrical roller exits an inclined drop with speed slightly below sqrt(2*g*h). Explain why neither single-point observation uniquely identifies (k, zeta) or (I_G, mu_k), and propose two orthogonal dynamical probes that break the degeneracies without claiming physical hardware qualification.",
+      "prompt": "A synthetic mechanical-dynamics identifiability dossier presents three coupled ambiguities: (1) a 20.0 kg SDOF isolator exhibits steady displacement amplitude X = 4.704 mm at excitation omega = 30.0 rad/s under F_0 = 50.0 N (confounding pairs in (k, zeta) space), and in a separate free-decay test at k = 8000 N/m (omega_n = 20.00 rad/s) from x_0 = 40.0 mm its first positive peak lands at x_1 = 24.0 mm, matching both pure linear viscous Model V1 (delta = 0.5108, zeta = 0.08103, T_d = 0.3152 s) and pure dry Coulomb friction Model C1 (Delta x_cycle = 16.0 mm, mu_k = 0.1631, deadband x_d = 4.00 mm, T_n = 0.3142 s); (2) a 4.00 kg cylindrical roller (outer radius R = 0.250 m) descending vertical height h = 2.40 m (m × g × h = 94.18 J, frictionless speed 6.862 m/s) exits with translational speed v_G = 5.200 m/s (T_trans = 54.08 J), confounding a pure-rolling thick shell Model R1 (beta = k_G^2 / R^2 = 0.7414, I_G = 0.1854 kg·m^2, omega = 20.80 rad/s, zero energy loss) with a slipping solid cylinder Model R2 (beta = 0.500, I_G = 0.1250 kg·m^2); and (3) an axisymmetric flywheel rotor (I_a = 0.0500 kg·m^2, I_t = 0.0300 kg·m^2) spinning horizontally (theta = 90 deg) precesses at omega_p = 3.00 rad/s under M = 15.0 N·m (constraining only I_a × omega_s = 5.00 kg·m^2/s) while an impulsive tap excites superimposed theta(t) nutation at omega_nut ≈ I_a × omega_s / I_t = 166.7 rad/s. Design quantitative orthogonal probes that separate viscous from Coulomb damping, isolate rolling inertia from kinetic-friction slip energy deficits, and decouple steady gyroscopic precession from nutation and spin inertia—without claiming physical hardware certification, vehicle crashworthiness, or clinical biomechanics qualification.",
       "mode": "self-assessment",
       "objective_ids": [
         "dynamics-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "dynamics-case-criterion-1",
-          "criterion": "Explains that a single steady amplitude X(omega_1) constrains only a curve in (k, c) space and requires sweeping omega across omega_n (phi = 90 deg) plus free-decay log decrement to separate k and zeta.",
+          "criterion": "Resolves forced (k, zeta) and viscous-vs.-Coulomb free-decay identifiability: explains that X(omega_1) constrains only a curve in (k, c) space (broken by sweeping omega across omega_n where phi = 90 deg), and separates Model V1 from Model C1 via multi-cycle peak progression—V1 predicts constant peak ratio x_2 = 14.40 mm, x_3 = 8.64 mm (straight line on ln(x_k) vs. k) with lengthened period T_d = 0.3152 s, whereas C1 predicts linear arithmetic drop x_2 = 8.00 mm and finite deadband arrest within |x| <= 4.00 mm after 2.5 cycles at unshifted period T_n = 0.3142 s.",
           "points": 0,
           "levels": []
         },
         {
           "id": "dynamics-case-criterion-2",
-          "criterion": "Shows that measuring angular rate omega alongside center speed v_G tests the no-slip relation v_G = omega*R to distinguish rotational inertia I_G from sliding friction loss.",
+          "criterion": "Performs quantitative rolling-vs.-slipping kinetic-energy discrepancy checks: shows that pairing angular rate omega with v_G tests both the kinematic no-slip condition v_G = omega × R (20.80 rad/s for R1) and the Konig energy balance m × g × h - (0.5 × m × v_G^2 + 0.5 × I_G × omega^2)—for example, measuring omega = 17.60 rad/s on solid cylinder R2 gives T_rot = 19.36 J and exposes a 20.74 J slip-dissipation deficit, distinguishing kinetic friction loss from elevated inertia beta.",
           "points": 0,
           "levels": []
         },
         {
           "id": "dynamics-case-criterion-3",
-          "criterion": "Keeps conclusions strictly within synthetic mathematical model identifiability without physical machine certification, crashworthiness, or clinical biomechanics claims.",
+          "criterion": "Separates steady gyroscopic precession from transient nutation and spin-inertia confounding: demonstrates that M = I_a × omega_s × omega_p identifies only the angular-momentum product 5.00 kg·m^2/s (requiring an independent tachometer omega_s or inertia test to separate I_a and omega_s), while high-frequency spectral/time-series tracking of theta(t) bobbing at omega_nut ≈ 166.7 rad/s (26.5 Hz) versus slow steady azimuth drift omega_p = 3.00 rad/s (0.477 Hz) plus off-90-deg (I_a - I_t) × omega_p^2 × cos(theta) checks isolates I_t and avoids nutation aliasing.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "dynamics-case-criterion-4",
+          "criterion": "Maintains strict non-operational scope boundaries: keeps all conclusions confined to synthetic classical-mechanics mathematical model identifiability with zero rotorcraft/machinery operational sign-offs, industrial certification, automotive crashworthiness, or clinical biomechanics claims.",
           "points": 0,
           "levels": []
         }

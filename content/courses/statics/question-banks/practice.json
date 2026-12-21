@@ -307,6 +307,42 @@
       }
     },
     {
+      "id": "statics-1:cosines-transverse-projection",
+      "type": "numeric",
+      "prompt": "A 3D cable force of magnitude 900 N has coordinate direction angles alpha = 50.0 deg and beta = 60.0 deg, with obtuse third angle gamma > 90 deg (Fz < 0). Using cos^2(alpha) + cos^2(beta) + cos^2(gamma) = 1 to recover F and orthogonal projection onto unit strut axis u_a = (2/3, 1/3, -2/3), calculate the transverse component magnitude |F_perp| perpendicular to u_a in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 169.51457805788885,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find cos(gamma) = -sqrt(1 - cos^2(50 deg) - cos^2(60 deg)), form F, compute F_parallel = F . u_a, and evaluate sqrt(900^2 - F_parallel^2).",
+        "solution": "cos(gamma) = -0.5804 gives F = (578.5, 450.0, -522.3) N, F_parallel = 883.89 N, and |F_perp| = sqrt(900^2 - 883.89^2) = 169.51 N.",
+        "lesson_ids": [
+          "statics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statics-2:cable-tension-2d",
       "type": "numeric",
       "prompt": "A 900 N synthetic instrumentation pod hangs in static equilibrium from a ring supported by cable AB angled 30.0 deg above the negative x-axis and cable AC angled 60.0 deg above the positive x-axis. Calculate the tension in cable AC in N. Enter the value and unit.",
@@ -604,6 +640,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-2:shallow-cable-tension",
+      "type": "numeric",
+      "prompt": "A 480 N synthetic telemetry housing hangs at the midpoint of a massless symmetric cable anchored between two level rigid posts spaced 12.0 m apart (half-span L = 6.00 m). Under load, the midpoint sags vertically by delta = 0.250 m below the horizontal anchor line. Using exact concurrent equilibrium T = (W / 2) sqrt(1 + (L / delta)^2), calculate the tension T in each cable half in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 5764.99783174287,
+        "unit": "N",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute sin(theta) = delta / sqrt(L^2 + delta^2) with L = 6.00 m and delta = 0.250 m, then divide W / 2 by sin(theta).",
+        "solution": "L / delta = 24.0 gives T = 240 sqrt(1 + 576) = 240 sqrt(577) = 5765.00 N (versus 5760.0 N from the shallow-angle approximation).",
+        "lesson_ids": [
+          "statics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -911,6 +983,40 @@
       }
     },
     {
+      "id": "statics-3:skew-axis-moment-distance",
+      "type": "numeric",
+      "prompt": "Force F = (180 i + 240 j - 300 k) N acts through point P(2.00, -1.00, 3.00) m. An offset hinge axis passes through point A(1.00, 1.00, 0.00) m along direction vector d = (2 i - 2 j + 1 k) m. Using the scalar triple product M_a = u_a . (r_AP x F) and skew-line geometry d_skew = |M_a| / |u_a x F|, calculate the shortest perpendicular distance d_skew between the hinge axis and the line of action of F in m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.0986275727656292,
+        "unit": "m",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Form u_a = (2, -2, 1)/3 and r_AP = P - A = (1, -2, 3) m, evaluate |M_a| = |u_a . (r_AP x F)|, then divide by |u_a x F|.",
+        "solution": "r_AP x F = (-120, 840, 600) N m gives |M_a| = 440.0 N m; u_a x F = (120, 260, 280) N has magnitude 400.50 N, so d_skew = 440.0 / 400.50 = 1.0986 m.",
+        "lesson_ids": [
+          "statics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statics-4:trapezoid-centroid",
       "type": "numeric",
       "prompt": "A synthetic 6.00 m beam supports a linearly varying trapezoidal load rising from w(0) = 2.00 kN/m at the left end (x = 0) to w(6) = 8.00 kN/m at the right end (x = 6.00 m). Calculate the distance x_bar from the left end to the resultant force's line of action in m. Enter the value and unit.",
@@ -1204,6 +1310,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-4:wrench-central-axis-offset",
+      "type": "numeric",
+      "prompt": "A 3D force-couple system reduced at origin O has resultant force R = (300 i + 0 j + 400 k) N and couple M_O = (240 i + 150 j + 120 k) N m. Applying Poinsot's central-axis wrench reduction r_c = (R x M_O) / |R|^2, calculate the perpendicular distance d_c = |r_c| from origin O to the central wrench axis in m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.38418745424597095,
+        "unit": "m",
+        "tolerance": 0.003,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Compute R x M_O, divide by |R|^2 = 250,000 N^2 to get r_c, and take its Euclidean norm (equivalently |M_perp| / |R|).",
+        "solution": "R x M_O = (-60,000, 60,000, 45,000) N^2 m gives r_c = (-0.24, 0.24, 0.18) m and d_c = sqrt(0.1476) = 0.3842 m.",
+        "lesson_ids": [
+          "statics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1511,6 +1651,42 @@
       }
     },
     {
+      "id": "statics-5:inclined-roller-sensitivity",
+      "type": "numeric",
+      "prompt": "A horizontal rigid beam of span L = 4.00 m is supported by a frictionless pin at A(0, 0) and an inclined smooth roller at B(4.00, 0) m whose normal reaction line N_B tilts at shallow elevation angle alpha = 18.0 deg above the negative x-axis toward pin A (so N_Bx = -N_B cos(alpha) and N_By = +N_B sin(alpha)). A downward vertical load P = 12.0 kN acts at x = 3.00 m. Using the constraint Jacobian moment balance N_B L sin(alpha) = P x_P, calculate the roller reaction magnitude N_B in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 29.12461179749811,
+        "unit": "kN",
+        "tolerance": 0.1,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Sum moments about pin A(0, 0): only the vertical component N_B sin(18.0 deg) has a nonzero lever arm L = 4.00 m about A.",
+        "solution": "N_B = (12.0 x 3.00) / (4.00 sin(18.0 deg)) = 9.00 / 0.3090 = 29.12 kN, illustrating reaction amplification near concurrency.",
+        "lesson_ids": [
+          "statics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statics-6:3d-fixed-moment-mag",
       "type": "numeric",
       "prompt": "A 3D structural bracket is cantilevered from a fixed wall at origin O(0, 0, 0) and terminates at B(1.50, 2.00, 0.00) m, where a vertical load F = -400 k N acts. Calculate the magnitude of the wall reaction moment |M_O| in N*m. Enter the value and unit.",
@@ -1814,6 +1990,42 @@
       }
     },
     {
+      "id": "statics-6:3d-ball-socket-cable-tension",
+      "type": "numeric",
+      "prompt": "A uniform synthetic hatch plate weighing W = 600 N (center of gravity at (1.00, 0.75, 0) m) is hinged along the x-axis at A(0.30, 0, 0) and B(1.70, 0, 0) m. A restraining cable runs from an elevated corner lug at C(2.00, 1.50, 0.25) m to wall anchor D(0.80, 0.00, 1.85) m. Summing moments about the x-axis (M_x = 0) to eliminate all hinge reactions, calculate the cable tension T_CD in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 405.4054054054055,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Normalize CD = D - C = (-1.20, -1.50, 1.60) m (length 2.50 m), then enforce sum(M_x) = (y_C u_z - z_C u_y) T_CD - y_W W = 0.",
+        "solution": "u_CD = (-0.48, -0.60, 0.64) gives lever factor 1.50(0.64) - 0.25(-0.60) = 1.11 m, so T_CD = (600 x 0.75) / 1.11 = 405.41 N.",
+        "lesson_ids": [
+          "statics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statics-7:truss-joint-diagonal",
       "type": "numeric",
       "prompt": "A symmetric planar truss spans 8.00 m from pin A(0, 0) to roller B(8.00, 0), with bottom mid-node C(4.00, 0) and apex D(4.00, 3.00) m. A single 60.0 kN downward vertical load acts at C. Calculate the magnitude of the compressive force in inclined member AD in kN. Enter the value and unit.",
@@ -2096,6 +2308,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-7:ritter-section-diagonal",
+      "type": "numeric",
+      "prompt": "A planar pitched roof truss of span 12.0 m has horizontal bottom chord nodes A(0, 0), B(3, 0), C(6, 0), D(9, 0), E(12, 0) m and a linearly rising top chord through A(0, 0), F(3, 1.50) m, and apex G(6, 3.00) m (descending symmetrically to E). Pin A and roller E support downward loads of 36.0 kN at B and 48.0 kN at C. Using Ritter's method of sections through bars FG, FC, and BC with moment center at chord intersection A(0, 0), calculate the axial force magnitude |F_FC| in diagonal FC in kN. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 40.24922359499622,
+        "unit": "kN",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Isolate the left cut segment (A, B, F) and sum moments about A(0, 0): both cut chords FG and BC and reaction A_y pass through A, leaving only the 36.0 kN load at B and diagonal FC.",
+        "solution": "Diagonal FC has unit vector (2, -1)/sqrt(5) along F(3, 1.5) to C(6, 0), giving lever arm 6/sqrt(5) m about A; sum(M_A) = -36.0(3.0) - F_FC(6/sqrt(5)) = 0 yields |F_FC| = 18 sqrt(5) = 40.25 kN (compression).",
+        "lesson_ids": [
+          "statics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2394,6 +2642,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-8:space-truss-asymmetric-leg",
+      "type": "numeric",
+      "prompt": "An asymmetric 3D space-truss tripod has apex D(0, 0, 6.00) m supported by three straight struts anchored at ball-and-socket pins A(8.00, 0, 0), B(0, 8.00, 0), and C(-2.00, -3.00, 0) m. An external load P = (520 i + 0 j - 1560 k) N acts at apex D. Solving the 3 x 3 concurrent equilibrium system at D, calculate the axial force magnitude |F_DC| in strut DC in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 840.0,
+        "unit": "N",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Form unit vectors from D: u_DA = (4/5, 0, -3/5), u_DB = (0, 4/5, -3/5), and u_DC = (-2/7, -3/7, -6/7); express F_DA and F_DB in terms of F_DC from x and y balance, then substitute into z balance.",
+        "solution": "F_DA = (5/14) F_DC - 650 and F_DB = (15/28) F_DC; substituting into sum(F_z) = 0 gives -(39/28) F_DC = 1170, so F_DC = -840.0 N (840.0 N compression).",
+        "lesson_ids": [
+          "statics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2701,6 +2985,42 @@
       }
     },
     {
+      "id": "statics-9:toggle-clamp-output-force",
+      "type": "numeric",
+      "prompt": "A synthetic symmetric toggle press joins two equal rigid links AB and BC at central knee pin B, with pin A fixed to the frame and pin C connected to a frictionless horizontal sliding ram along line AC. At the working stroke, each link is inclined at alpha = 12.0 deg to horizontal line AC. When an actuator pushes knee pin B perpendicularly toward line AC with F_in = 180 N, calculate the horizontal clamping force F_out exerted by ram C in N. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 423.41670985306087,
+        "unit": "N",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Use either pin B vertical equilibrium (2 C sin(alpha) = F_in) plus ram horizontal balance (F_out = C cos(alpha)) or virtual work to obtain F_out = F_in / (2 tan(alpha)).",
+        "solution": "F_out = 180 / (2 tan(12.0 deg)) = 90 / 0.21256 = 423.42 N (ideal mechanical advantage 2.35).",
+        "lesson_ids": [
+          "statics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statics-10:beam-max-moment",
       "type": "numeric",
       "prompt": "A simply supported 8.00 m beam (pin A at x = 0, roller B at x = 8.00 m) carries a downward uniform distributed load w = 6.00 kN/m across the entire span and a downward point load P = 12.0 kN at x = 2.00 m. Calculate the maximum positive bending moment M_max in kN*m. Enter the value and unit.",
@@ -3000,6 +3320,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-10:triangular-beam-peak-moment",
+      "type": "numeric",
+      "prompt": "A simply supported beam of span L = 9.00 m (pin at A(0), roller at B(9.00 m)) carries a linearly increasing downward triangular load w(x) = w_0 (x / L) rising from 0 at A to w_0 = 12.0 kN/m at B. Using dV/dx = -w(x) and dM/dx = V(x) to locate V(x_peak) = 0, calculate the maximum sagging bending moment M_max in kN m. Enter the value and unit (kN*m).",
+      "points": 1,
+      "objective_ids": [
+        "statics-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 62.35382907247959,
+        "unit": "kN*m",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Find R_A = w_0 L / 6, integrate V(x) = R_A - w_0 x^2 / (2 L) to locate x_peak = L / sqrt(3), and integrate V(x) from 0 to x_peak (yielding w_0 L^2 / (9 sqrt(3))).",
+        "solution": "R_A = 18.0 kN gives V(x) = 18.0 - (2/3) x^2, zero at x_peak = 5.196 m, where M_max = (12.0 x 81.0) / (9 sqrt(3)) = 62.35 kN m.",
+        "lesson_ids": [
+          "statics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3307,6 +3663,42 @@
       }
     },
     {
+      "id": "statics-11:power-screw-raising-torque",
+      "type": "numeric",
+      "prompt": "A synthetic square-threaded jackscrew has mean thread radius r_m = 0.0250 m, lead L = 0.0120 m per revolution, and dry static thread friction coefficient mu_s = 0.180 (self-locking since lead angle lambda < phi_s). Neglecting collar friction, apply M_raise = W r_m tan(lambda + phi_s) to calculate the minimum torque required to initiate upward lifting of axial load W = 8000 N in N m. Enter the value and unit (N*m).",
+      "points": 1,
+      "objective_ids": [
+        "statics-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 51.993841175225285,
+        "unit": "N*m",
+        "tolerance": 0.2,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Compute lead angle lambda = atan(L / (2 pi r_m)) and friction angle phi_s = atan(mu_s), then evaluate W r_m tan(lambda + phi_s).",
+        "solution": "lambda = 4.369 deg and phi_s = 10.204 deg give tan(14.573 deg) = 0.2600, so M_raise = 8000(0.0250)(0.2600) = 51.99 N m.",
+        "lesson_ids": [
+          "statics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "statics-12:t-section-centroid",
       "type": "numeric",
       "prompt": "A symmetric T-shaped cross section consists of a vertical web (20.0 mm wide by 100.0 mm tall, base at y = 0) topped by a horizontal flange (120.0 mm wide by 20.0 mm tall, spanning y = 100.0 to 120.0 mm). Calculate the centroid height y_bar above the base in mm. Enter the value and unit.",
@@ -3600,6 +3992,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic engineering statics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statics-12:submerged-gate-center-pressure",
+      "type": "numeric",
+      "prompt": "A flat rectangular submerged sluice gate of width b = 2.00 m and slant length H = 3.00 m is inclined at alpha = 60.0 deg below a freshwater free surface, with its top edge at slant distance y_1 = 2.00 m down the gate plane from the waterline (so centroid lies at y_bar = 3.50 m). Using y_cp = y_bar + I_bar_xx / (y_bar A) with I_bar_xx = b H^3 / 12, calculate the slant distance y_cp from the waterline to the center of pressure in m. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "statics-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.7142857142857144,
+        "unit": "m",
+        "tolerance": 0.005,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Notice that I_bar_xx / (y_bar A) reduces to H^2 / (12 y_bar) independently of fluid density, width b, and inclination angle alpha.",
+        "solution": "y_cp = 3.50 + 3.00^2 / (12 x 3.50) = 3.50 + 0.2143 = 3.7143 m along the inclined gate plane.",
+        "lesson_ids": [
+          "statics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic engineering statics derivation practice item developed with AI assistance for Wave 6K (0.2.0) on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },

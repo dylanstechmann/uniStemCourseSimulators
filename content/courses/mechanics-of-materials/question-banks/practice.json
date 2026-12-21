@@ -299,6 +299,38 @@
       }
     },
     {
+      "id": "mechanics-of-materials-1:lame-first-parameter",
+      "type": "numeric",
+      "prompt": "A synthetic isotropic elastic alloy has Young's modulus E = 180.0 GPa and Poisson's ratio ν = 0.30. Using the isotropic elasticity identity λ = E ν / [(1 + ν)(1 - 2ν)], calculate Lamé's first parameter λ in GPa. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 103.84615384615384,
+        "unit": "",
+        "tolerance": 0.4,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate λ = E ν / [(1 + ν)(1 - 2ν)] directly in GPa, or cross-check via λ = K - (2/3) G.",
+        "solution": "λ = (180.0 × 0.30) / (1.30 × 0.40) = 54.0 / 0.52 = 103.85 GPa (matching K - 2G/3 = 150.00 - 46.15 = 103.85 GPa).",
+        "lesson_ids": [
+          "mechanics-of-materials-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanics-of-materials-2:stepped-bar-elongation",
       "type": "numeric",
       "prompt": "A stepped steel bar (E = 200.0 GPa) is anchored at a left wall and consists of Segment 1 (L_1 = 0.80 m, A_1 = 600 mm^2) followed by Segment 2 (L_2 = 1.20 m, A_2 = 400 mm^2). Rightward axial pulls P_B = 50.0 kN at the junction and P_C = 70.0 kN at the free right tip act simultaneously. Calculate total tip displacement delta_C in mm. Enter the value and unit.",
@@ -598,6 +630,40 @@
       }
     },
     {
+      "id": "mechanics-of-materials-2:tapered-frustum-elongation",
+      "type": "numeric",
+      "prompt": "A synthetic solid aluminum circular frustum (E = 70.0 GPa, length L = 1.40 m) tapers linearly in diameter from d₁ = 40.0 mm at the fixed base to d₂ = 20.0 mm at the free tip under axial tension P = 85.0 kN. Using exact axial integration δ = 4 P L / (π E d₁ d₂), calculate the total axial elongation δ (enter value and unit, e.g., mm).",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.7056340325622212,
+        "unit": "mm",
+        "tolerance": 0.02,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Substitute P = 85,000 N, L = 1400 mm, E = 70,000 MPa, d₁ = 40.0 mm, and d₂ = 20.0 mm into δ = 4 P L / (π E d₁ d₂).",
+        "solution": "δ = 4 × 85,000 × 1400 / (π × 70,000 × 40.0 × 20.0) = 2.706 mm (25% larger than the naive arithmetic-mean-area shortcut 2.165 mm).",
+        "lesson_ids": [
+          "mechanics-of-materials-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanics-of-materials-3:hollow-shaft-twist",
       "type": "numeric",
       "prompt": "A hollow steel drive shaft (G = 77.0 GPa, length L = 2.40 m, outer radius r_o = 40.0 mm, inner radius r_i = 28.0 mm) transmits steady power P = 220 kW at 1500 rpm. Calculate the total angle of twist phi in radians. Enter the value and unit.",
@@ -889,6 +955,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanics of materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-3:bredt-closed-tube-twist",
+      "type": "numeric",
+      "prompt": "A closed thin-walled rectangular aluminum tube (G = 26.0 GPa, length L = 1.80 m) has centerline width b_m = 100.0 mm (top and bottom wall thickness t₁ = 4.0 mm) and centerline height h_m = 60.0 mm (left and right wall thickness t₂ = 2.5 mm). Under pure torque T = 1.20 kN·m, apply Bredt's second theorem φ = [T L / (4 G A_m²)] ∮ (ds / t) to calculate the total twist angle φ (enter value and unit, e.g., rad).",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.05653846153846154,
+        "unit": "rad",
+        "tolerance": 0.0008,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute enclosed median area A_m = b_m × h_m and contour integral ∮(ds/t) = 2 b_m / t₁ + 2 h_m / t₂ in consistent SI meters.",
+        "solution": "A_m = 0.0060 m², ∮(ds/t) = 2(0.100)/0.0040 + 2(0.060)/0.0025 = 50.0 + 48.0 = 98.0, so φ = (1200 × 1.80 × 98.0) / (4 × 26.0×10⁹ × 3.60×10⁻⁵) = 0.05654 rad.",
+        "lesson_ids": [
+          "mechanics-of-materials-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1192,6 +1290,42 @@
       }
     },
     {
+      "id": "mechanics-of-materials-4:t-beam-plastic-moment",
+      "type": "numeric",
+      "prompt": "A synthetic elastic-perfectly-plastic steel T-beam (σ_y = 250.0 MPa) consists of a top flange (160.0 mm wide by 20.0 mm thick) and a vertical web (20.0 mm thick by 180.0 mm tall below the flange, total depth 200.0 mm). Locate the equal-area plastic neutral axis (PNA) and calculate the fully plastic hinge moment M_p (enter value and unit, e.g., kN·m).",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 88.5,
+        "unit": "kN·m",
+        "tolerance": 0.5,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 2,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Total area is A = 3200 + 3600 = 6800 mm², so A/2 = 3400 mm² puts the PNA inside the web at y_PNA = 170.0 mm above the base; sum first moments of both yielded half-areas about y_PNA to get Z and M_p = σ_y Z.",
+        "solution": "Below PNA: 3400 mm² at lever 85.0 mm (289,000 mm³). Above PNA: 20×10 mm² web strip at 5.0 mm plus 160×20 mm² flange at 20.0 mm (65,000 mm³). Thus Z = 354,000 mm³ and M_p = 250.0 × 354,000 × 10⁻⁶ = 88.50 kN·m.",
+        "lesson_ids": [
+          "mechanics-of-materials-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanics-of-materials-5:ibeam-web-shear",
       "type": "numeric",
       "prompt": "A symmetric wide-flange steel I-beam (total depth h = 300 mm, flange width b_f = 150 mm, flange thickness t_f = 16.0 mm, web thickness t_w = 10.0 mm) carries vertical shear V = 180 kN. Compute the exact Jourawski shear stress tau_max at the neutral axis in MPa. Enter the value and unit.",
@@ -1489,6 +1623,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanics of materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-5:c-channel-shear-center-distance",
+      "type": "numeric",
+      "prompt": "A thin-walled symmetric C-channel of uniform wall thickness t = 6.0 mm has horizontal flange centerline width b_f = 90.0 mm and vertical web centerline height h = 180.0 mm. Using the thin-wall centerline second moment I_z = t h³ / 12 + 2 b_f t (h / 2)², derive and calculate the shear center distance e measured behind the web centerline (enter value and unit, e.g., mm).",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 33.75,
+        "unit": "mm",
+        "tolerance": 0.25,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Apply e = b_f² h² t / (4 I_z), which simplifies for uniform thin walls to e = 3 b_f² / (6 b_f + h).",
+        "solution": "I_z = 6(180)³/12 + 2(90)(6)(90)² = 1.1664×10⁷ mm⁴, giving e = 90² × 180² × 6 / (4 × 1.1664×10⁷) = 3(90)² / (540 + 180) = 33.75 mm.",
+        "lesson_ids": [
+          "mechanics-of-materials-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1796,6 +1964,38 @@
       }
     },
     {
+      "id": "mechanics-of-materials-6:unsymmetric-neutral-axis-angle",
+      "type": "numeric",
+      "prompt": "A rectangular steel bar (width b = 60.0 mm along principal axis z, depth h = 120.0 mm along principal axis y) carries a bending moment vector M inclined at θ = 20.0 degrees counterclockwise from the positive z-axis (M_z = M cos θ, M_y = M sin θ). Using tan β = (I_z / I_y) tan θ, calculate the neutral-axis inclination angle β in degrees from the positive z-axis. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 55.51602037994012,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "For a rectangle of width b and depth h, I_z / I_y = (b h³ / 12) / (h b³ / 12) = (h / b)².",
+        "solution": "I_z / I_y = (120 / 60)² = 4.00, so tan β = 4.00 × tan(20.0°) = 1.4559 and β = arctan(1.4559) = 55.52° (tilted 35.5° past M toward the weak axis).",
+        "lesson_ids": [
+          "mechanics-of-materials-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanics-of-materials-7:cylinder-volume-expansion",
       "type": "numeric",
       "prompt": "A closed thin-walled cylindrical steel pressure tank (E = 200.0 GPa, nu = 0.30, inner radius r = 450 mm, wall thickness t = 9.0 mm, length L = 2.50 m) is pressurized internally to p = 3.20 MPa. Calculate the internal volume increase Delta V in liters (L). Enter the value and unit.",
@@ -2091,6 +2291,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanics of materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-7:lame-thick-wall-inner-hoop",
+      "type": "numeric",
+      "prompt": "A thick-walled cylindrical vessel (inner radius r_i = 100.0 mm, wall thickness t = 25.0 mm, outer radius r_o = 125.0 mm, r_i / t = 4.0 < 10) holds internal gauge pressure p = 24.0 MPa with zero exterior pressure. Using Lamé's thick-walled cylinder solution σ_θ(r_i) = p (r_o² + r_i²) / (r_o² - r_i²), calculate the exact inner-bore hoop stress σ_θ(r_i) (enter value and unit, e.g., MPa).",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 109.33333333333333,
+        "unit": "MPa",
+        "tolerance": 0.4,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate (r_o² + r_i²) / (r_o² - r_i²) with r_i = 100.0 mm and r_o = 125.0 mm, then multiply by p = 24.0 MPa.",
+        "solution": "σ_θ(r_i) = 24.0 × (15,625 + 10,000) / (15,625 - 10,000) = 24.0 × (41 / 9) = 109.33 MPa (13.9% higher than naive inner-radius membrane p r_i / t = 96.0 MPa).",
+        "lesson_ids": [
+          "mechanics-of-materials-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2398,6 +2634,38 @@
       }
     },
     {
+      "id": "mechanics-of-materials-8:principal-plane-angle-deg",
+      "type": "numeric",
+      "prompt": "A plane-stress surface element has σ_x = +140.0 MPa, σ_y = +20.0 MPa, and τ_xy = +45.0 MPa. Using tan(2θ_p) = 2 τ_xy / (σ_x - σ_y) and verifying which root maximizes σ_x', calculate the acute counterclockwise rotation angle θ_p1 (in degrees, between 0 and 90) from the x-axis to the maximum principal stress axis σ₁. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-8-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 18.43494882292201,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute 2θ_p = arctan[2 τ_xy / (σ_x - σ_y)] and check σ_x'(θ_p) = σ_avg + [(σ_x - σ_y)/2] cos(2θ_p) + τ_xy sin(2θ_p) to verify it gives σ₁.",
+        "solution": "tan(2θ_p) = 90 / 120 = 0.75, so 2θ_p1 = 36.87° and θ_p1 = 18.43°; checking σ_x'(18.43°) = 80 + 60(0.8) + 45(0.6) = +155.0 MPa confirms σ₁.",
+        "lesson_ids": [
+          "mechanics-of-materials-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanics-of-materials-9:rect-rosette-gamma",
       "type": "numeric",
       "prompt": "A rectangular 0/45/90-degree strain rosette bonded to a free surface records eps_a = 420 microstrain, eps_b = 580 microstrain, and eps_c = -140 microstrain. Calculate the maximum principal strain eps_1 in microstrain. Enter the numerical value only.",
@@ -2689,6 +2957,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanics of materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-9:plane-stress-out-of-plane-strain",
+      "type": "numeric",
+      "prompt": "A 0/45/90-degree rectangular strain rosette bonded to the traction-free outer surface (σ_z = 0) of an isotropic aluminum plate (ν = 0.33) records ε₀ = +540 microstrain, ε₄₅ = +310 microstrain, and ε₉₀ = +160 microstrain. Using plane-stress elasticity ε_z = -[ν / (1 - ν)] (ε_x + ε_y), calculate the magnitude of the out-of-plane thickness contraction strain |ε_z| in microstrain. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 344.77611940298516,
+        "unit": "",
+        "tolerance": 1.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum the orthogonal in-plane strains ε_x + ε_y = ε₀ + ε₉₀ (notice ε₄₅ drops out by rotational invariance) and multiply by ν / (1 - ν).",
+        "solution": "ε_x + ε_y = 540 + 160 = 700 microstrain, so ε_z = -(0.33 / 0.67) × 700 = -344.8 microstrain and |ε_z| = 344.8 microstrain.",
+        "lesson_ids": [
+          "mechanics-of-materials-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3031,6 +3331,40 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanics of materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-10:macaulay-partial-udl-deflection",
+      "type": "numeric",
+      "prompt": "A uniform cantilever beam (length L = 4.00 m, flexural rigidity EI = 12.0 MN·m²) is clamped at x = 0 and carries a downward uniform distributed load q₀ = 8.00 kN/m strictly over the outer half 2.00 m ≤ x ≤ 4.00 m. Using Macaulay singularity functions (or moment-area integration), calculate the magnitude of the downward tip deflection |v(L)| (enter value and unit, e.g., mm).",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 18.222222222222218,
+        "unit": "mm",
+        "tolerance": 0.15,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Integrate EI v''(x) = -M_A + R_A x - (q₀/2)<x - L/2>² twice with v(0) = v'(0) = 0, giving |v(L)| = (41 / 384) q₀ L⁴ / (EI).",
+        "solution": "|v(L)| = (41 / 384) × (8.00 × 4.00⁴) / 12,000 m = (41 / 384) × (2048 / 12,000) m = 0.01822 m = 18.22 mm.",
+        "lesson_ids": [
+          "mechanics-of-materials-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3388,6 +3722,40 @@
       }
     },
     {
+      "id": "mechanics-of-materials-11:castigliano-stepped-cantilever",
+      "type": "numeric",
+      "prompt": "A stepped steel cantilever beam (total length L = 3.00 m) has flexural rigidity 2 EI₀ = 24.0 MN·m² along its clamped inner half (0 ≤ x ≤ 1.50 m) and EI₀ = 12.0 MN·m² along its outer half (1.50 m ≤ x ≤ 3.00 m), carrying a downward tip force P = 20.0 kN at x = 3.00 m. Applying Castigliano's second theorem δ = ∫ [M / EI(x)] (∂M / ∂P) dx, calculate the downward tip deflection δ (enter value and unit, e.g., mm).",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 8.4375,
+        "unit": "mm",
+        "tolerance": 0.08,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": 1
+        }
+      },
+      "feedback": {
+        "hint": "Measure u = L - x from the tip so M(u) = -P u and ∂M/∂P = -u; split the integral over [0, L/2] with EI₀ and [L/2, L] with 2 EI₀ to obtain δ = (3 / 16) P L³ / (EI₀).",
+        "solution": "δ = (P / EI₀) [L³ / 24 + 7 L³ / 48] = (3 / 16) × (20.0 × 27.0) / 12,000 m = 0.0084375 m = 8.438 mm.",
+        "lesson_ids": [
+          "mechanics-of-materials-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "mechanics-of-materials-12:euler-pinned-tube",
       "type": "numeric",
       "prompt": "A pinned-pinned tubular steel column (E = 200 GPa, outer radius R_o = 40.0 mm, inner radius R_i = 30.0 mm, length L = 3.20 m, K = 1.0) is loaded concentrically. Compute the Euler critical buckling load P_cr in kN. Enter the value and unit.",
@@ -3704,6 +4072,42 @@
         "kind": "original",
         "modifications": [
           "Original synthetic mechanics of materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-12:johnson-parabola-critical-stress",
+      "type": "numeric",
+      "prompt": "A synthetic intermediate-slenderness steel column (E = 200.0 GPa, σ_y = 320.0 MPa) has effective slenderness ratio λ = K L / r = 75.0, which lies below the Euler-Johnson tangency threshold λ_t = √(2π² E / σ_y) = 111.1. Using the J.B. Johnson parabolic inelastic buckling curve σ_cr,J = σ_y [1 - σ_y λ² / (4π² E)], calculate the critical buckling stress σ_cr,J (enter value and unit, e.g., MPa).",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-12-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 247.0487477775168,
+        "unit": "MPa",
+        "tolerance": 1.0,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "length": -1,
+          "mass": 1,
+          "time": -2
+        }
+      },
+      "feedback": {
+        "hint": "Use consistent MPa units (E = 200,000 MPa, σ_y = 320.0 MPa) inside σ_cr,J = σ_y [1 - σ_y λ² / (4π² E)].",
+        "solution": "σ_y λ² / (4π² E) = (320 × 5625) / (4π² × 200,000) = 0.2280, giving σ_cr,J = 320.0 × (1 - 0.2280) = 247.05 MPa (compared to unphysical Euler 350.9 MPa > σ_y).",
+        "lesson_ids": [
+          "mechanics-of-materials-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic mechanics of materials derivation practice item developed with AI assistance for Wave 6K (0.2.0); no external problem, prose, code, or dataset imported."
         ]
       }
     },

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "statics:case",
-      "prompt": "On a 6.00 m simply supported beam, both a uniform load w0 = 10.0 kN/m and a symmetric tent load peaking at 20.0 kN/m produce identical support reactions R_A = R_B = 30.0 kN; separately, a stationary 400 N block under a 60 N horizontal pull provides no unique mu_s. Explain why neither observation uniquely identifies load shape or static friction coefficient, and propose orthogonal checks without making PE certification or construction-approval claims.",
+      "prompt": "Audit four coupled statics identifiability and stability pitfalls: (1) on a 6.00 m simply supported beam, both a uniform load w_0 = 10.0 kN/m and a symmetric tent load peaking at 20.0 kN/m yield identical external reactions R_A = R_B = 30.0 kN; (2) compare a statically indeterminate propped cantilever (r = 4, rank = 3) against an improperly constrained pin-plus-collinear-roller beam (r = 3, det(A) = 0) and a 3D frame with 6 axis-concurrent reactions (rank(G) <= 5); (3) for a 400 N block (half-width a = 0.30 m) pushed horizontally at height h with 60 N while stationary, separate non-impending friction bounds from the slip-vs-tip competition threshold h / a versus 1 / mu_s; and (4) quantify how a 25% drop in mu_s (0.40 to 0.30) shifts both a double-face wedge self-locking angle 2 phi_s and a 2-turn capstan ratio exp(4 pi mu_s). Keep all conclusions strictly within synthetic rigid-body equilibrium without PE certification or construction-approval claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "statics-16-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "statics-case-criterion-1",
-          "criterion": "Shows that external support reactions depend only on total load and centroid, whereas midspan internal moment separates 45.0 kN*m from 60.0 kN*m.",
+          "criterion": "Shows that external support reactions depend only on total load and centroid (30.0 kN each), whereas an orthogonal midspan internal cut separates sagging bending moment cleanly (45.0 kN m uniform vs. 60.0 kN m tent load).",
           "points": 0,
           "levels": []
         },
         {
           "id": "statics-case-criterion-2",
-          "criterion": "Explains that static equilibrium below slip gives only the lower bound mu_s >= 0.15 and requires increasing tangential load to impending slip.",
+          "criterion": "Distinguishes static indeterminacy (r > 3 in 2D or m > 6 in 3D with full Jacobian rank, solvable only via elastic compatibility in mechanics-of-materials) from improper geometric constraint (det(A) = 0 in 2D parallel/concurrent supports or rank(G) < 6 in 3D axis-concurrent supports, leaving an unrestrained kinematic twist).",
           "points": 0,
           "levels": []
         },
         {
           "id": "statics-case-criterion-3",
-          "criterion": "Keeps conclusions strictly within synthetic rigid-body equilibrium identifiability without PE structural stamping, building-code compliance, or construction approval claims.",
+          "criterion": "Separates Coulomb stick-slip bounds from tipping: proves that a stationary 400 N block under 60 N pull yields only the lower bound mu_s >= 0.15, requires ramping pull to impending motion, and enforces the geometric slip-vs-tip boundary h / a < 1 / mu_s (slip first) versus h / a > 1 / mu_s (tip first with non-impending toe friction).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "statics-case-criterion-4",
+          "criterion": "Quantifies friction-parameter sensitivity across locking and belt devices: decreasing mu_s from 0.40 to 0.30 reduces double-face wedge self-locking ceiling 2 phi_s from 43.6 deg to 33.4 deg (and single-face screw lock angle phi_s from 21.8 deg to 16.7 deg) while collapsing a 2-turn capstan ratio exp(4 pi mu_s) by 71.5% (from 152.4 to 43.4).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "statics-case-criterion-5",
+          "criterion": "Keeps conclusions strictly within synthetic rigid-body equilibrium identifiability without PE structural stamping, building-code compliance (IBC/ASCE/AISC/ACI), commercial crane/rigging certification, or construction approval claims.",
           "points": 0,
           "levels": []
         }

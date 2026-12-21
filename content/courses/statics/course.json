@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Engineering Statics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV truss-beam-capstan virtual lab, 1 optional coupled gantry-truss & friction-brake rig project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Engineering Statics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV truss-beam-capstan virtual lab, 1 optional coupled gantry-truss & friction-brake rig project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (3D vector/projection sensitivity, shallow-cable geometric stiffness, virtual-work moment/Varignon/skew-axis proofs, Poinsot wrench reduction, 2D/3D constraint Jacobians and Plucker rank degeneracy, Maxwell-Calladine truss index theorem, Ritter sections, virtual-work machine mechanical advantage, infinitesimal beam ODEs and jump conditions, Coulomb slip-tip/screw-wedge/Euler-Eytelwein proofs, and Pappus-Guldinus/submerged planar-curved hydrostatics), quantitative scaling tables, and physical confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened statics:case identifiability/stability rubric. Remains partial, unreviewed, and formative-only with null workload."
     ]
   },
   "prerequisites": {
@@ -656,13 +657,15 @@
             "statics-1:direction-cosines-table",
             "statics-1:vector-laws-select",
             "statics-1:dot-product-orthogonality",
-            "statics-1:transverse-component"
+            "statics-1:transverse-component",
+            "statics-1:cosines-transverse-projection"
           ],
           "card_ids": [
             "statics-1-card-1",
             "statics-1-card-2",
             "statics-1-card-3",
-            "statics-1-card-4"
+            "statics-1-card-4",
+            "statics-1-card-5"
           ]
         }
       ]
@@ -691,13 +694,15 @@
             "statics-2:3d-tripod-table",
             "statics-2:fbd-particle-select",
             "statics-2:pulley-equilibrium",
-            "statics-2:3d-unknown-limit"
+            "statics-2:3d-unknown-limit",
+            "statics-2:shallow-cable-tension"
           ],
           "card_ids": [
             "statics-2-card-1",
             "statics-2-card-2",
             "statics-2-card-3",
-            "statics-2-card-4"
+            "statics-2-card-4",
+            "statics-2-card-5"
           ]
         }
       ]
@@ -727,13 +732,15 @@
             "statics-3:varignon-lever-table",
             "statics-3:moment-properties-select",
             "statics-3:zero-axis-moment",
-            "statics-3:couple-vs-force-moment"
+            "statics-3:couple-vs-force-moment",
+            "statics-3:skew-axis-moment-distance"
           ],
           "card_ids": [
             "statics-3-card-1",
             "statics-3-card-2",
             "statics-3-card-3",
-            "statics-3-card-4"
+            "statics-3-card-4",
+            "statics-3-card-5"
           ]
         }
       ]
@@ -762,13 +769,15 @@
             "statics-4:force-couple-table",
             "statics-4:equivalent-systems-select",
             "statics-4:wrench-condition",
-            "statics-4:parabolic-load"
+            "statics-4:parabolic-load",
+            "statics-4:wrench-central-axis-offset"
           ],
           "card_ids": [
             "statics-4-card-1",
             "statics-4-card-2",
             "statics-4-card-3",
-            "statics-4-card-4"
+            "statics-4-card-4",
+            "statics-4-card-5"
           ]
         }
       ]
@@ -798,13 +807,15 @@
             "statics-5:cantilever-support-table",
             "statics-5:determinacy-constraints-select",
             "statics-5:two-force-member-rule",
-            "statics-5:statical-indeterminacy"
+            "statics-5:statical-indeterminacy",
+            "statics-5:inclined-roller-sensitivity"
           ],
           "card_ids": [
             "statics-5-card-1",
             "statics-5-card-2",
             "statics-5-card-3",
-            "statics-5-card-4"
+            "statics-5-card-4",
+            "statics-5-card-5"
           ]
         }
       ]
@@ -833,13 +844,15 @@
             "statics-6:shaft-bearings-table",
             "statics-6:3d-constraints-select",
             "statics-6:aligned-hinges-practice",
-            "statics-6:3d-parallel-forces-improper"
+            "statics-6:3d-parallel-forces-improper",
+            "statics-6:3d-ball-socket-cable-tension"
           ],
           "card_ids": [
             "statics-6-card-1",
             "statics-6-card-2",
             "statics-6-card-3",
-            "statics-6-card-4"
+            "statics-6-card-4",
+            "statics-6-card-5"
           ]
         }
       ]
@@ -868,13 +881,15 @@
             "statics-7:truss-section-table",
             "statics-7:zero-force-rules-select",
             "statics-7:determinacy-2d-truss",
-            "statics-7:truss-idealizations"
+            "statics-7:truss-idealizations",
+            "statics-7:ritter-section-diagonal"
           ],
           "card_ids": [
             "statics-7-card-1",
             "statics-7-card-2",
             "statics-7-card-3",
-            "statics-7-card-4"
+            "statics-7-card-4",
+            "statics-7-card-5"
           ]
         }
       ]
@@ -903,13 +918,15 @@
             "statics-8:space-tripod-table",
             "statics-8:space-truss-select",
             "statics-8:tetrahedron-base",
-            "statics-8:coplanar-collapse"
+            "statics-8:coplanar-collapse",
+            "statics-8:space-truss-asymmetric-leg"
           ],
           "card_ids": [
             "statics-8-card-1",
             "statics-8-card-2",
             "statics-8-card-3",
-            "statics-8-card-4"
+            "statics-8-card-4",
+            "statics-8-card-5"
           ]
         }
       ]
@@ -938,13 +955,15 @@
             "statics-9:a-frame-pin-table",
             "statics-9:frames-machines-select",
             "statics-9:machine-vs-frame",
-            "statics-9:compound-pin-rule"
+            "statics-9:compound-pin-rule",
+            "statics-9:toggle-clamp-output-force"
           ],
           "card_ids": [
             "statics-9-card-1",
             "statics-9-card-2",
             "statics-9-card-3",
-            "statics-9-card-4"
+            "statics-9-card-4",
+            "statics-9-card-5"
           ]
         }
       ]
@@ -974,13 +993,15 @@
             "statics-10:shear-moment-audit-table",
             "statics-10:differential-relations-select",
             "statics-10:internal-sign-convention",
-            "statics-10:shear-jump-rule"
+            "statics-10:shear-jump-rule",
+            "statics-10:triangular-beam-peak-moment"
           ],
           "card_ids": [
             "statics-10-card-1",
             "statics-10-card-2",
             "statics-10-card-3",
-            "statics-10-card-4"
+            "statics-10-card-4",
+            "statics-10-card-5"
           ]
         }
       ]
@@ -1009,13 +1030,15 @@
             "statics-11:wedge-belt-table",
             "statics-11:coulomb-friction-select",
             "statics-11:self-locking-wedge",
-            "statics-11:wrap-angle-units"
+            "statics-11:wrap-angle-units",
+            "statics-11:power-screw-raising-torque"
           ],
           "card_ids": [
             "statics-11-card-1",
             "statics-11-card-2",
             "statics-11-card-3",
-            "statics-11-card-4"
+            "statics-11-card-4",
+            "statics-11-card-5"
           ]
         }
       ]
@@ -1044,13 +1067,15 @@
             "statics-12:hydrostatic-gate-table",
             "statics-12:centroids-pappus-select",
             "statics-12:parabolic-spandrel-centroid",
-            "statics-12:pappus-surface-area"
+            "statics-12:pappus-surface-area",
+            "statics-12:submerged-gate-center-pressure"
           ],
           "card_ids": [
             "statics-12-card-1",
             "statics-12-card-2",
             "statics-12-card-3",
-            "statics-12-card-4"
+            "statics-12-card-4",
+            "statics-12-card-5"
           ]
         }
       ]
@@ -1253,9 +1278,10 @@
         "statics-1:direction-cosines-table",
         "statics-1:vector-laws-select",
         "statics-1:dot-product-orthogonality",
-        "statics-1:transverse-component"
+        "statics-1:transverse-component",
+        "statics-1:cosines-transverse-projection"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-2-practice",
@@ -1276,9 +1302,10 @@
         "statics-2:3d-tripod-table",
         "statics-2:fbd-particle-select",
         "statics-2:pulley-equilibrium",
-        "statics-2:3d-unknown-limit"
+        "statics-2:3d-unknown-limit",
+        "statics-2:shallow-cable-tension"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-3-practice",
@@ -1299,9 +1326,10 @@
         "statics-3:varignon-lever-table",
         "statics-3:moment-properties-select",
         "statics-3:zero-axis-moment",
-        "statics-3:couple-vs-force-moment"
+        "statics-3:couple-vs-force-moment",
+        "statics-3:skew-axis-moment-distance"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-4-practice",
@@ -1322,9 +1350,10 @@
         "statics-4:force-couple-table",
         "statics-4:equivalent-systems-select",
         "statics-4:wrench-condition",
-        "statics-4:parabolic-load"
+        "statics-4:parabolic-load",
+        "statics-4:wrench-central-axis-offset"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-5-practice",
@@ -1345,9 +1374,10 @@
         "statics-5:cantilever-support-table",
         "statics-5:determinacy-constraints-select",
         "statics-5:two-force-member-rule",
-        "statics-5:statical-indeterminacy"
+        "statics-5:statical-indeterminacy",
+        "statics-5:inclined-roller-sensitivity"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-6-practice",
@@ -1368,9 +1398,10 @@
         "statics-6:shaft-bearings-table",
         "statics-6:3d-constraints-select",
         "statics-6:aligned-hinges-practice",
-        "statics-6:3d-parallel-forces-improper"
+        "statics-6:3d-parallel-forces-improper",
+        "statics-6:3d-ball-socket-cable-tension"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-7-practice",
@@ -1391,9 +1422,10 @@
         "statics-7:truss-section-table",
         "statics-7:zero-force-rules-select",
         "statics-7:determinacy-2d-truss",
-        "statics-7:truss-idealizations"
+        "statics-7:truss-idealizations",
+        "statics-7:ritter-section-diagonal"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "statics-8-practice",
@@ -1414,9 +1446,10 @@
         "statics-8:space-tripod-table",
         "statics-8:space-truss-select",
         "statics-8:tetrahedron-base",
-        "statics-8:coplanar-collapse"
+        "statics-8:coplanar-collapse",
+        "statics-8:space-truss-asymmetric-leg"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-9-practice",
@@ -1437,9 +1470,10 @@
         "statics-9:a-frame-pin-table",
         "statics-9:frames-machines-select",
         "statics-9:machine-vs-frame",
-        "statics-9:compound-pin-rule"
+        "statics-9:compound-pin-rule",
+        "statics-9:toggle-clamp-output-force"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-10-practice",
@@ -1460,9 +1494,10 @@
         "statics-10:shear-moment-audit-table",
         "statics-10:differential-relations-select",
         "statics-10:internal-sign-convention",
-        "statics-10:shear-jump-rule"
+        "statics-10:shear-jump-rule",
+        "statics-10:triangular-beam-peak-moment"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-11-practice",
@@ -1483,9 +1518,10 @@
         "statics-11:wedge-belt-table",
         "statics-11:coulomb-friction-select",
         "statics-11:self-locking-wedge",
-        "statics-11:wrap-angle-units"
+        "statics-11:wrap-angle-units",
+        "statics-11:power-screw-raising-torque"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-12-practice",
@@ -1506,9 +1542,10 @@
         "statics-12:hydrostatic-gate-table",
         "statics-12:centroids-pappus-select",
         "statics-12:parabolic-spandrel-centroid",
-        "statics-12:pappus-surface-area"
+        "statics-12:pappus-surface-area",
+        "statics-12:submerged-gate-center-pressure"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "statics-13-lab",
@@ -1686,10 +1723,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Engineering Statics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional coupled gantry-truss & friction-brake project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-21",
+      "summary": "Wave 6K quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and physical confounders; added 12 derivation-level numeric items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened statics:case identifiability and friction-sensitivity rubric. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All trusses, beams, frames, capstan friction traces, and rigging candidates are synthetic rigid-body teaching models rather than experimental structural tests.",
     "Equilibrium calculations and synthetic threshold screening are strictly educational models—not Professional Engineer (PE) structural certification, building-code compliance (IBC/ASCE/AISC/ACI), construction approval, fabrication release, or clinical/human biomechanical guidance.",

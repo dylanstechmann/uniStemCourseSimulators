@@ -1,4 +1,4 @@
-"""Mechanics of Materials 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Mechanics of Materials 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -124,6 +124,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     eps1_ax = (38.0e3 / a1) / 70.0e3
     dd1 = 0.33 * eps1_ax * 24.0
     k1 = 210.0 / (3.0 * (1.0 - 2.0 * 0.28))
+    lam1_w6 = (180.0 * 0.30) / ((1.0 + 0.30) * (1.0 - 2.0 * 0.30))
 
     # L2
     delta2 = (120.0e3 * 800.0) / (200.0e3 * 600.0) + (70.0e3 * 1200.0) / (200.0e3 * 400.0)
@@ -131,6 +132,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     comp2 = 0.60 / (200.0e9 * 800.0e-6) + 0.40 / (100.0e9 * 1000.0e-6)
     f2_th = free_exp2 / comp2
     sig2_brass = (f2_th / 1000.0e-6) / 1e6
+    delta2_frustum = (4.0 * 85.0e3 * 1400.0) / (math.pi * 70.0e3 * 40.0 * 20.0)
 
     # L3
     omega3 = 2.0 * math.pi * (1500.0 / 60.0)
@@ -138,6 +140,10 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     j3 = (math.pi / 2.0) * (40.0e-3**4 - 28.0e-3**4)
     phi3 = (t3 * 2.40) / (77.0e9 * j3)
     tau3_bredt = (6.40e3 / (2.0 * (0.120 * 0.080) * 0.004)) / 1e6
+    am3_w6 = 0.100 * 0.060
+    phi3_bredt = (1.20e3 * 1.80 * (2.0 * 0.100 / 0.0040 + 2.0 * 0.060 / 0.0025)) / (
+        4.0 * 26.0e9 * am3_w6**2
+    )
 
     # L4
     af4, aw4 = 160.0 * 20.0, 20.0 * 140.0
@@ -150,6 +156,14 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     ra4 = (12.0 * 8.0 + 20.0) - rb4
     x4_peak = ra4 / 12.0
     m4_max = ra4 * x4_peak - 0.5 * 12.0 * x4_peak**2
+    af4_p, aw4_p = 160.0 * 20.0, 20.0 * 180.0
+    ypna4 = (0.5 * (af4_p + aw4_p)) / 20.0
+    z4_p = (
+        (20.0 * ypna4) * (ypna4 / 2.0)
+        + (20.0 * (180.0 - ypna4)) * ((180.0 - ypna4) / 2.0)
+        + af4_p * (180.0 - ypna4 + 10.0)
+    )
+    mp4_knm = (250.0 * z4_p) / 1e6
 
     # L5
     hw5 = 300.0 - 32.0
@@ -159,6 +173,8 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     i5_box = 2.0 * (20.0 * 200.0**3 / 12.0) + 2.0 * (180.0 * 20.0**3 / 12.0 + (180.0 * 20.0) * 110.0**2)
     q5_flow = (64.0e3 * 180.0 * 20.0 * 110.0) / i5_box
     s5_bolt = (2.0 * 9.0e3) / q5_flow
+    iz5_ch = (6.0 * 180.0**3) / 12.0 + 2.0 * (90.0 * 6.0) * (90.0**2)
+    e5_sc = (90.0**2 * 180.0**2 * 6.0) / (4.0 * iz5_ch)
 
     # L6
     n6 = 210.0 / 70.0
@@ -173,6 +189,9 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     iz6 = (80.0 * 160.0**3) / 12.0
     iy6 = (160.0 * 80.0**3) / 12.0
     sig6_skew = mz6 * 80.0 / iz6 + my6 * 40.0 / iy6
+    beta6_na = math.degrees(
+        math.atan(((60.0 * 120.0**3 / 12.0) / (120.0 * 60.0**3 / 12.0)) * math.tan(math.radians(20.0)))
+    )
 
     # L7
     dv7 = (
@@ -187,10 +206,12 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     sy7 = (4.0 * 80.0) / 5.0
     tau7 = (7.50e6 * 82.5) / j7
     tmax7 = math.sqrt((0.5 * (sx7 - sy7)) ** 2 + tau7**2)
+    sig7_lame = 24.0 * (125.0**2 + 100.0**2) / (125.0**2 - 100.0**2)
 
     # L8
     s1_8 = 0.5 * (85.0 - 35.0) + math.sqrt((0.5 * (85.0 + 35.0)) ** 2 + 45.0**2)
     sx8_rot = 0.5 * (90.0 + 20.0) + 0.5 * (90.0 - 20.0) * math.cos(math.radians(60.0)) + (-40.0) * math.sin(math.radians(60.0))
+    thp8_deg = 0.5 * math.degrees(math.atan2(2.0 * 45.0, 140.0 - 20.0))
 
     # L9
     g9 = 2.0 * 580.0 - (420.0 - 140.0)
@@ -199,13 +220,16 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     e9d_1 = 0.5 * (ex9 + ey9) + math.sqrt((0.5 * (ex9 - ey9)) ** 2 + (0.5 * g9d) ** 2)
     e9d_2 = 0.5 * (ex9 + ey9) - math.sqrt((0.5 * (ex9 - ey9)) ** 2 + (0.5 * g9d) ** 2)
     s9d_1 = (72.0e3 / (1.0 - 0.33**2)) * (e9d_1 + 0.33 * e9d_2) * 1e-6
+    ez9_mag = abs(-(0.33 / (1.0 - 0.33)) * (540.0 + 160.0))
 
     # L10 & L11 & L12
     v10_beam = (18.0e3 * 3600.0**3) / (48.0 * 200.0e3 * 45.0e6)
     v10_cant = (4.0 * 2500.0**4) / (8.0 * 70.0e3 * 18.0e6)
+    v10_partial = (41.0 / 384.0) * (8.0 * 4.0**4 / 12.0e3) * 1e3
     u11_ax = (180.0e3**2 * 1.60) / (2.0 * 200.0e9 * 1.2e-3)
     r11_prop = (3.0 / 8.0) * 12.0 * 4.0
     r11_fix = 20.0 * 9.0 * (3.0 + 3.0) / 64.0
+    v11_stepped = (3.0 / 16.0) * (20.0 * 3.0**3 / 12.0e3) * 1e3
     i12 = (math.pi / 4.0) * (40.0**4 - 30.0**4)
     a12 = math.pi * (40.0**2 - 30.0**2)
     pcr12 = (math.pi**2 * 200.0e3 * i12) / (3200.0**2) / 1e3
@@ -213,6 +237,7 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     sig12_sec = (120.0e3 / a12) * (
         1.0 + ((8.0 * 40.0) / r12sq) / math.cos(1600.0 * math.sqrt(120.0e3 / (200.0e3 * i12)))
     )
+    sig12_johnson = 320.0 * (1.0 - (320.0 * 75.0**2) / (4.0 * math.pi**2 * 200.0e3))
 
     # L13..L17
     mm01_out = eval_lab_row(traces["MM01"])
@@ -230,29 +255,41 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:uniaxial-strain-lateral": (dd1, "mm"),
         f"{CID}-1:shear-bulk-modulus": (k1, ""),
+        f"{CID}-1:lame-first-parameter": (lam1_w6, ""),
         f"{CID}-2:stepped-bar-elongation": (delta2, "mm"),
         f"{CID}-2:thermal-constrained-stress": (sig2_brass, "MPa"),
+        f"{CID}-2:tapered-frustum-elongation": (delta2_frustum, "mm"),
         f"{CID}-3:hollow-shaft-twist": (phi3, "rad"),
         f"{CID}-3:bredt-box-shear": (tau3_bredt, "MPa"),
+        f"{CID}-3:bredt-closed-tube-twist": (phi3_bredt, "rad"),
         f"{CID}-4:t-beam-bending-stress": (sig4_t, "MPa"),
         f"{CID}-4:overhanging-beam-mmax": (m4_max, ""),
+        f"{CID}-4:t-beam-plastic-moment": (mp4_knm, "kN·m"),
         f"{CID}-5:ibeam-web-shear": (tau5, "MPa"),
         f"{CID}-5:builtup-bolt-spacing": (s5_bolt, "mm"),
+        f"{CID}-5:c-channel-shear-center-distance": (e5_sc, "mm"),
         f"{CID}-6:composite-beam-stress": (sig6_steel, "MPa"),
         f"{CID}-6:skew-bending-peak": (sig6_skew, "MPa"),
+        f"{CID}-6:unsymmetric-neutral-axis-angle": (beta6_na, ""),
         f"{CID}-7:cylinder-volume-expansion": (dv7, "L"),
         f"{CID}-7:combined-pipe-shear-normal": (tmax7, "MPa"),
+        f"{CID}-7:lame-thick-wall-inner-hoop": (sig7_lame, "MPa"),
         f"{CID}-8:mohr-principal-sigma1": (s1_8, "MPa"),
         f"{CID}-8:plane-stress-rotated-normal": (sx8_rot, "MPa"),
+        f"{CID}-8:principal-plane-angle-deg": (thp8_deg, ""),
         f"{CID}-9:rect-rosette-gamma": (e9_1, ""),
         f"{CID}-9:delta-rosette-stress1": (s9d_1, "MPa"),
+        f"{CID}-9:plane-stress-out-of-plane-strain": (ez9_mag, ""),
         f"{CID}-10:simply-supported-midspan": (v10_beam, "mm"),
         f"{CID}-10:cantilever-udl-tip": (v10_cant, "mm"),
+        f"{CID}-10:macaulay-partial-udl-deflection": (v10_partial, "mm"),
         f"{CID}-11:axial-strain-energy": (u11_ax, "J"),
         f"{CID}-11:propped-cantilever-udl": (r11_prop, "kN"),
         f"{CID}-11:fixed-fixed-reaction-a": (r11_fix, "kN"),
+        f"{CID}-11:castigliano-stepped-cantilever": (v11_stepped, "mm"),
         f"{CID}-12:euler-pinned-tube": (pcr12, "kN"),
         f"{CID}-12:secant-max-stress": (sig12_sec, "MPa"),
+        f"{CID}-12:johnson-parabola-critical-stress": (sig12_johnson, "MPa"),
         f"{CID}-13:mm01-euler-pcr": (mm01_out["pcr_kn"], "kN"),
         f"{CID}-13:mm02-sigma1-mpa": (mm02_out["sigma1_mpa"], "MPa"),
         f"{CID}-14:von-mises-3d-2d": (vm14, "MPa"),
@@ -484,7 +521,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_mechanics_of_materials_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -493,7 +530,7 @@ def test_mechanics_of_materials_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 18
     assert not list((COURSE / "assessment-specs").glob("*-candidate.json"))
 
