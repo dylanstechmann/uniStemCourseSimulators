@@ -278,6 +278,38 @@
       }
     },
     {
+      "id": "precalculus-1:radical-diff-quotient",
+      "type": "numeric",
+      "prompt": "Let f(x) = sqrt(4x + 9). By rationalizing the numerator with the conjugate sqrt(4(x + h) + 9) + sqrt(4x + 9), compute the simplified difference quotient (f(x + h) - f(x)) / h at x = 4 and h = 0.25. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.39607805437113935,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply numerator and denominator by sqrt(4(x + h) + 9) + sqrt(4x + 9) to cancel h, leaving 4 / (sqrt(4(x + h) + 9) + sqrt(4x + 9)).",
+        "solution": "At x = 4 and h = 0.25, 4*(4.25) + 9 = 26 and 4*(4) + 9 = 25, so the rationalized difference quotient equals 4 / (sqrt(26) + 5) = 0.3961.",
+        "lesson_ids": [
+          "precalculus-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "precalculus-2:perp-line-eval",
       "type": "numeric",
       "prompt": "Line L_1 is given by 3x - 4y = 12. Line L_2 is perpendicular to L_1 and passes through (6, -3). Compute the y-coordinate on L_2 at x = 12. Enter the numerical value only.",
@@ -552,6 +584,38 @@
       }
     },
     {
+      "id": "precalculus-2:point-line-distance",
+      "type": "numeric",
+      "prompt": "Compute the shortest (perpendicular) Euclidean distance from the point P = (6, -5) to the line 8x - 15y - 21 = 0 using d = |A*x_0 + B*y_0 + C| / sqrt(A^2 + B^2). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Substitute (x_0, y_0) = (6, -5) into |8x - 15y - 21| and divide by sqrt(8^2 + (-15)^2) = 17.",
+        "solution": "|8*(6) - 15*(-5) - 21| / sqrt(64 + 225) = |48 + 75 - 21| / 17 = 102 / 17 = 6.0.",
+        "lesson_ids": [
+          "precalculus-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "precalculus-3:quad-vertex-max",
       "type": "numeric",
       "prompt": "Complete the square on q(t) = -4.5t^2 + 27t + 14.5 to find its global maximum value. Enter the numerical value only.",
@@ -822,6 +886,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-3:vieta-cubic-sum-squares",
+      "type": "numeric",
+      "prompt": "Let r_1, r_2, and r_3 be the three complex roots of 2x^3 - 10x^2 + 11x - 7 = 0. Using Vieta's elementary symmetric identities, compute the exact sum of squares r_1^2 + r_2^2 + r_3^2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 14.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use e_1 = r_1 + r_2 + r_3 = -a_2/a_3 and e_2 = r_1*r_2 + r_2*r_3 + r_3*r_1 = a_1/a_3 with r_1^2 + r_2^2 + r_3^2 = e_1^2 - 2*e_2.",
+        "solution": "e_1 = 10/2 = 5 and e_2 = 11/2 = 5.5, so r_1^2 + r_2^2 + r_3^2 = 5^2 - 2*(5.5) = 25 - 11 = 14.0.",
+        "lesson_ids": [
+          "precalculus-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1117,6 +1213,38 @@
       }
     },
     {
+      "id": "precalculus-4:slant-asymptote-crossing",
+      "type": "numeric",
+      "prompt": "Use Euclidean polynomial division to write R(x) = (2x^3 - 3x^2 + 2x + 18) / (x^2 - 2x + 4) as (p*x + q) + r(x)/(x^2 - 2x + 4), and find the exact finite x-coordinate where R(x) crosses its slant asymptote y = p*x + q. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.5,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide 2x^3 - 3x^2 + 2x + 18 by x^2 - 2x + 4 to isolate remainder r(x), then solve r(x) = 0.",
+        "solution": "2x^3 - 3x^2 + 2x + 18 = (2x + 1)*(x^2 - 2x + 4) + (-4x + 14); setting remainder -4x + 14 = 0 gives crossing x = 3.5.",
+        "lesson_ids": [
+          "precalculus-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "precalculus-5:exp-half-life-h",
       "type": "numeric",
       "prompt": "A synthetic tracer follows C(t) = 240 * exp(-0.035 * t) with t in hours. Calculate its half-life t_{1/2} in hours. Enter the value and unit.",
@@ -1408,6 +1536,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-5:logistic-inflection-time",
+      "type": "numeric",
+      "prompt": "A synthetic logistic model follows P(t) = K / (1 + A*exp(-r*t)) with carrying capacity K = 800, initial value P(0) = 50, and rate r = 0.25 per hour. Derive A = (K - P(0)) / P(0) and compute the inflection time t_inf in hours where P(t_inf) = K / 2. Enter the numerical value in hours.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 10.83220080440884,
+        "unit": "h",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find A = (800 - 50)/50 = 15, then solve 1 + A*exp(-r*t_inf) = 2 for t_inf = ln(A) / r.",
+        "solution": "A = 750 / 50 = 15, so t_inf = ln(15) / 0.25 = 4*ln(15) = 10.8322 h.",
+        "lesson_ids": [
+          "precalculus-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1711,6 +1871,38 @@
       }
     },
     {
+      "id": "precalculus-6:circular-segment-area",
+      "type": "numeric",
+      "prompt": "A circular cross-section of radius r = 10.0 cm has a chord subtending central angle theta = 2*pi/3 rad. Compute the minor circular segment area A_seg = (1/2)*r^2*(theta - sin(theta)) in cm^2 by subtracting the isosceles chord triangle from the sector. Enter the numerical value in cm^2.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 61.41848493043782,
+        "unit": "cm^2",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Keep theta = 2*pi/3 in radians and evaluate 0.5 * 10^2 * (2*pi/3 - sqrt(3)/2).",
+        "solution": "A_seg = 50 * (2*pi/3 - sqrt(3)/2) = 50 * (2.0944 - 0.8660) = 61.42 cm^2.",
+        "lesson_ids": [
+          "precalculus-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "precalculus-7:sinusoid-period-s",
       "type": "numeric",
       "prompt": "A periodic signal follows y(t) = 8.5 * cos((3*pi/4)*t - pi/3) + 12 where t is in seconds. Compute its period T in seconds. Enter the value and unit.",
@@ -2006,6 +2198,38 @@
       }
     },
     {
+      "id": "precalculus-7:damped-log-decrement",
+      "type": "numeric",
+      "prompt": "A damped harmonic signal s(t) = y_0*exp(-k*t)*cos(omega*t - phi) has angular frequency omega = 4*pi rad/s (quasi-period T = 0.50 s). Across one full period from t_1 to t_1 + T, the positive envelope amplitude decays from 18.0 to 12.0. Compute the damping rate k = ln(E_1 / E_2) / T in 1/s. Enter the numerical value in 1/s.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.8109302162163288,
+        "unit": "1/s",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "From E_1 / E_2 = exp(k*T), compute the logarithmic decrement ln(18/12) and divide by T = 2*pi / omega = 0.50 s.",
+        "solution": "k = ln(18 / 12) / 0.50 = 2 * ln(1.5) = 0.8109 1/s.",
+        "lesson_ids": [
+          "precalculus-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "precalculus-8:sum-angle-sin",
       "type": "numeric",
       "prompt": "Suppose sin(alpha) = 3/5 with alpha in Quadrant II and cos(beta) = 5/13 with beta in Quadrant IV. Compute exact sin(alpha + beta). Enter the numerical value only.",
@@ -2293,6 +2517,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-8:phasor-phase-shift-rad",
+      "type": "numeric",
+      "prompt": "Combine y(t) = -3*cos(2*t) + 3*sqrt(3)*sin(2*t) into single-wave cosine phasor form R*cos(2*t - phi) with R > 0 and phase angle phi in [0, 2*pi). Using both cos(phi) = A/R and sin(phi) = B/R to resolve the quadrant, compute phi in radians. Enter the numerical value in rad.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 2.0943951023931953,
+        "unit": "rad",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute R = sqrt((-3)^2 + (3*sqrt(3))^2) = 6, then locate the unique angle phi in [0, 2*pi) with cos(phi) = -1/2 and sin(phi) = +sqrt(3)/2.",
+        "solution": "R = 6 gives cos(phi) = -1/2 < 0 and sin(phi) = +sqrt(3)/2 > 0 (Quadrant II), so phi = 2*pi/3 = 2.0944 rad.",
+        "lesson_ids": [
+          "precalculus-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2596,6 +2852,38 @@
       }
     },
     {
+      "id": "precalculus-9:orthogonal-residual-norm",
+      "type": "numeric",
+      "prompt": "Decompose vector u = <13, 9> into parallel projection proj_v(u) and orthogonal residual u_perp = u - proj_v(u) relative to v = <3, 4>. Using ||u_perp|| = sqrt(||u||^2 - (comp_v(u))^2), compute the exact norm ||u_perp||. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute ||v|| = 5, comp_v(u) = (u . v)/||v|| = 15, and ||u||^2 = 250, then evaluate sqrt(||u||^2 - comp_v(u)^2).",
+        "solution": "comp_v(u) = (39 + 36)/5 = 15 and ||u||^2 = 169 + 81 = 250, giving ||u_perp|| = sqrt(250 - 225) = 5.0.",
+        "lesson_ids": [
+          "precalculus-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "precalculus-10:demoivre-modulus-power",
       "type": "numeric",
       "prompt": "Let z = sqrt(3) - i. Using De Moivre's Theorem, compute the modulus |z^5|. Enter the numerical value only.",
@@ -2885,6 +3173,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-10:demoivre-root-imag-part",
+      "type": "numeric",
+      "prompt": "Let z = -8 + 8*sqrt(3)*i (modulus r = 16, argument theta = 2*pi/3 rad). Using De Moivre's n-th root formula w_k = r^(1/4) * (cos((theta + 2*pi*k)/4) + i*sin((theta + 2*pi*k)/4)), compute the imaginary part Im(w_1) of the k = 1 fourth root. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.7320508075688774,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute modulus 16^(1/4) = 2 and k = 1 angle (2*pi/3 + 2*pi)/4 = 2*pi/3, then evaluate 2*sin(2*pi/3).",
+        "solution": "With r^(1/4) = 2 and phi_1 = 2*pi/3, Im(w_1) = 2*sin(2*pi/3) = sqrt(3) = 1.7321.",
+        "lesson_ids": [
+          "precalculus-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -3180,6 +3500,38 @@
       }
     },
     {
+      "id": "precalculus-11:matrix-perturbation-shift",
+      "type": "numeric",
+      "prompt": "Consider the near-singular 2x2 linear system 5x + 4y = b_1 and 5x + 4.05y = b_2. When b_2 increases by Delta_b2 = +0.10 while b_1 stays fixed, use A^(-1) = (1/det(A)) * [[d, -b], [-c, a]] to compute the resulting shift magnitude |Delta_y| in y. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-11-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute det(A) = 5*(4.05) - 4*(5) = 0.25 and entry (A^(-1))_22 = 5 / det(A), then multiply by Delta_b2 = 0.10.",
+        "solution": "det(A) = 0.25 gives (A^(-1))_22 = 5 / 0.25 = 20, so |Delta_y| = 20 * 0.10 = 2.0 (a 20x amplification).",
+        "lesson_ids": [
+          "precalculus-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "precalculus-12:infinite-geom-sum",
       "type": "numeric",
       "prompt": "Evaluate the infinite geometric series sum_{k=0}^infinity 27 * (-2/3)^k. Enter the numerical value only.",
@@ -3467,6 +3819,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic precalculus practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "precalculus-12:telescoping-partial-sum",
+      "type": "numeric",
+      "prompt": "By decomposing the general term into partial fractions and canceling interior telescoping pairs, compute the exact finite sum S_12 = sum_{k=1}^{12} 6 / ((2k - 1)*(2k + 1)). Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "precalculus-12-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.88,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Rewrite 6 / ((2k - 1)*(2k + 1)) = 3 * (1/(2k - 1) - 1/(2k + 1)) and cancel adjacent terms from k = 1 to 12.",
+        "solution": "S_12 = 3 * (1 - 1/25) = 3 * (24/25) = 72/25 = 2.88.",
+        "lesson_ids": [
+          "precalculus-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic precalculus derivation-level practice item developed with AI assistance on 2026-12-21; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -4923,7 +5307,7 @@
       "prompt": "Which boundary strictly separates this course's deterministic identifiability analysis from statistical and calculus extensions?",
       "options": [
         "Deterministic precalculus identifiability tests algebraic non-uniqueness on exact synthetic formulas without claiming statistical regression, calculus derivatives, or university placement credit",
-        "Precalculus identifiability proves experimental confidence intervals and L'H\u00f4pital limits",
+        "Precalculus identifiability proves experimental confidence intervals and L'Hôpital limits",
         "Passing Case studio self-checks certifies college calculus readiness automatically",
         "All synthetic traces are calibrated physical sensor streams"
       ],

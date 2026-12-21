@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "organic-chemistry-2:case",
-      "prompt": "A synthetic candidate compound with formula C9H10O2 (DBE = 5.0) shows an IR ester stretch at 1735 cm^-1 and a unit-mass M+1/M ratio of 9.90% with no M+2 halogen signal. Explain why these observables fail to distinguish methyl benzoate derivatives from phenyl acetate derivatives or Diels-Alder bicyclic lactones, and propose two orthogonal spectroscopic or isotopic experiments that resolve the structural ambiguity without inventing wet-lab safety procedures or clinical claims.",
+      "prompt": "A synthetic candidate compound with formula C9H10O2 (DBE = 5.0) shows an IR ester stretch at 1735 cm^-1 and a unit-mass M+1/M ratio of 9.90% with no M+2 halogen signal. Perform a three-channel quantitative identifiability audit without inventing wet-lab procedures or clinical claims: (1) explain why fixed DBE, M+1, and 1735 cm^-1 remain degenerate across methyl benzoate derivatives, phenyl acetate isomers, and Diels-Alder bicyclic lactones, and specify two orthogonal spectroscopic/isotopic experiments (2D HMBC, Karplus/NOESY, or isotopic labeling) that break the degeneracy; (2) design a quantitative mechanistic probe distinguishing kinetic vs. thermodynamic product control (Curtin-Hammett ratio exp(Delta Delta G_dagger / RT) vs. equilibrium exp(-Delta Delta G_deg / RT) via temperature/time dependence) and excluding competing rate-determining steps using primary KIE (k_H / k_D from harmonic ZPE shift) or Hammett/Yukawa-Tsuno curvature (concave-down RDS switch vs. concave-up parallel pathways); and (3) compare linear vs. convergent synthetic route efficiency using longest-linear-sequence yield (Y_LLS = y^L) and exact multistep PMI mass propagation (showing how downstream yield losses amplify upstream protecting-group/solvent PMI relative to naive step-PMI addition).",
       "mode": "self-assessment",
       "objective_ids": [
         "organic-chemistry-2-15-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "oc2-case-criterion-1",
-          "criterion": "Identifies that fixed DBE, M+1 count, and ~1735 cm^-1 ester carbonyl stretch remain degenerate across constitutional ester isomers and bicyclic isomers.",
+          "criterion": "Identifies that fixed DBE = 5.0, M+1 = 9.90%, and ~1735 cm^-1 ester carbonyl stretch remain degenerate across constitutional ester isomers and bicyclic lactones, and specifies orthogonal 2D HMBC (3J_CH across the ester linkage), NOESY/Karplus 3J_HH, or isotopic labeling to resolve connectivity and stereochemistry.",
           "points": 0,
           "levels": []
         },
         {
           "id": "oc2-case-criterion-2",
-          "criterion": "Proposes orthogonal 2D HMBC (3J_CH across the ester linkage) and 1H shift/NOESY/Karplus checks (or isotopic labeling) to break the degeneracy.",
+          "criterion": "Distinguishes irreversible kinetic / Curtin-Hammett selectivity (governed by Delta Delta G_dagger / RT) from reversible thermodynamic equilibrium (governed by Delta Delta G_deg / RT) via time-course stability and temperature-dependence tests.",
           "points": 0,
           "levels": []
         },
         {
           "id": "oc2-case-criterion-3",
-          "criterion": "Keeps interpretation bounded to synthetic structural identifiability with zero clinical, dosing, regulatory, or wet-lab procedure claims.",
+          "criterion": "Uses quantitative primary KIE (k_H / k_D from vibrational Delta ZPE) and Hammett / Yukawa-Tsuno plot curvature (concave-down rate-determining-step change vs. concave-up parallel mechanism switch) to exclude competing mechanistic hypotheses.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "oc2-case-criterion-4",
+          "criterion": "Quantifies linear vs. convergent longest-linear-sequence yield scaling (Y = y^L) and exact multistep PMI propagation, demonstrating why downstream losses amplify upstream solvent and protecting-group mass compared with naive additive step PMIs.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "oc2-case-criterion-5",
+          "criterion": "Keeps interpretation strictly bounded to theoretical and synthetic structural, mechanistic, and route-efficiency identifiability with zero clinical, human-dosing, regulatory (FDA/EMA), commercial, or wet-lab procedure claims.",
           "points": 0,
           "levels": []
         }

@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "analytical-chemistry:case",
-      "prompt": "Two synthetic laboratories analyze split aliquots of a single sample against the same external calibration curve (slope 5.00 sig/μM) and report identical signal S_0 = 20.0 sig (4.00 μM apparent), yet orthogonal controls show 40% matrix suppression in Lab A and a 5.00 sig unresolved co-eluting interferent in Lab B. Explain why S_0 and R^2 = 0.9999 fail to identify concentration, compute both true values, and propose two orthogonal controls without inventing clinical or GMP claims.",
+      "prompt": "Audit four coupled synthetic analytical-claim identifiability and method-validation probes: (1) two laboratories analyze split aliquots against an external neat curve (m_neat = 5.00 sig/μM, R^2 = 0.9999) and report identical signal S_0 = 20.0 sig (4.00 μM apparent), yet orthogonal checks show 40% multiplicative matrix suppression in Lab A (m_SA = 3.00 sig/μM) and an unresolved 5.00 sig additive co-eluting interferent in Lab B (m_SA = 5.00 sig/μM)—recover both true concentrations and explain why scalar S_0 and R^2 fail to separate them; (2) on a 150 mm packed column (A = 2.00 μm, B = 2400 μm^2/s, C = 3.00 ms, u_opt = 0.8944 mm/s, H_min = 7.367 μm), contrast why operating at u = 2.00 mm/s (mass-transfer limited) versus u = 0.40 mm/s (axial-diffusion limited) produces identical H = 9.20 μm, and compare selectivity tuning (alpha: 1.04 -> 1.12) against column lengthening (L_req proportional to R_s^2) in Purnell's equation; (3) for a UV-Vis spectrophotometer with 1.0% stray light (rho_s = 0.010, asymptotic ceiling A_max = 2.004) and constant transmittance noise sigma_T = 0.0020, quantify why an unverified reading near A_app = 1.65 conceals downward saturation bias and inflates Ringbom concentration RSD relative to T_opt = e^(-1) (A = 0.4343), and specify how a 2x dilution or half-path-length check breaks optical degeneracy; and (4) decompose a multi-stage GUM error budget (field sampling 4.50% with nu_s = 3, extraction 2.80% with nu_ext = 6, signal 2.00%, calibration slope 1.50%) to show why field sampling dominates variance (>58%) and caps Welch-Satterthwaite nu_eff, outperforming instrumental replication alone. Keep all conclusions strictly within synthetic analytical identifiability without clinical diagnostic, GLP/GMP, FDA/EMA regulatory, or laboratory SOP claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "analytical-chemistry-15-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "analytical-chemistry-case-criterion-1",
-          "criterion": "Explains why a scalar signal confounds multiplicative suppression and additive co-elution, recovering 6.667 μM (Lab A) and 3.00 μM (Lab B).",
+          "criterion": "Separates multiplicative matrix suppression from additive co-eluting interference despite identical S_0 = 20.0 sig and R^2 = 0.9999, recovering 6.667 μM (Lab A) and 3.00 μM (Lab B) and noting standard additions leaves additive S_int uncorrected.",
           "points": 0,
           "levels": []
         },
         {
           "id": "analytical-chemistry-case-criterion-2",
-          "criterion": "Proposes orthogonal diagnostics such as standard additions, PDA spectral peak purity, or MS/MS qualifier ion ratios.",
+          "criterion": "Distinguishes opposite van Deemter branches around u_opt = 0.8944 mm/s (B/u axial diffusion at 0.40 mm/s vs. C*u mass transfer at 2.00 mm/s, both H = 9.20 μm) and quantifies why selectivity alpha beats quadratic column-length scaling in Purnell resolution.",
           "points": 0,
           "levels": []
         },
         {
           "id": "analytical-chemistry-case-criterion-3",
-          "criterion": "Keeps conclusions bounded to synthetic analytical identifiability without clinical diagnostic, regulatory, or SOP claims.",
+          "criterion": "Explains stray-light absorbance compression toward A_max = 2.004 alongside Ringbom precision inflation away from T_opt = e^(-1) (A = 0.4343), proposing 2x dilution or half-path-length linearity checks to break saturation degeneracy.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "analytical-chemistry-case-criterion-4",
+          "criterion": "Constructs the quadrature GUM variance budget and Welch-Satterthwaite nu_eff diagnosis showing field sampling dominates both total RSD and effective degrees of freedom, paired with orthogonal controls (standard additions, PDA peak purity, MS/MS qualifier ratios, field splitting).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "analytical-chemistry-case-criterion-5",
+          "criterion": "Keeps all claims strictly bounded to synthetic analytical models with zero clinical diagnostic, GLP/GMP, FDA/EMA regulatory validation, or operational instrument SOP claims.",
           "points": 0,
           "levels": []
         }

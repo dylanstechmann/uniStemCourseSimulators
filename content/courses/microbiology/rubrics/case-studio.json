@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "microbiology:case",
-      "prompt": "A synthetic chemostat dilution run at D_1 = 0.400 h^-1 produces effluent substrate S* = 0.100 g/L, and separately an isothermal inactivation run at T_1 = 121.1 C yields 12.0 decades in t = 18.0 min. Explain why neither scalar observation uniquely identifies (mu_max, K_s) or (D_ref, Z) and propose two orthogonal perturbations that break these parameter degeneracies without making clinical, human-dosing, or regulatory claims.",
+      "prompt": "A synthetic bioprocess-containment audit reports four single-point scalar observations: (1) a chemostat run at D_1 = 0.400 h⁻¹ yields effluent substrate S* = 0.100 g/L and observed yield Y_obs = 0.450 g/g; (2) a thermal run at jacket setpoint T_1 = 121.1 °C yields 12.0 log₁₀ decades in t = 18.0 min; (3) a planar biofilm microelectrode trace measures oxygen penetration L_crit = 56.6 μm at bulk oxygen S_bulk = 8.00×10⁻³ kg/m³; and (4) a single resistance plate screen records 42 colonies per 10⁸ cells without parallel fluctuation tubes. Diagnose the structural parameter degeneracy in each channel (chemostat Monod washout vs. Pirt maintenance, Bigelow D/Z with cold-spot heat-up lag, biofilm internal D_e/R_v vs. external boundary-layer resistance, and Luria-Delbrück spontaneous mutation vs. direct post-exposure selection) and specify orthogonal multi-point perturbations that break each degeneracy strictly as synthetic mathematical models without clinical, human-dosing, regulatory, or wet-lab pathogen claims.",
       "mode": "self-assessment",
       "objective_ids": [
         "microbiology-16-objective-1",
@@ -14,19 +14,31 @@
       "rubric": [
         {
           "id": "microbiology-case-criterion-1",
-          "criterion": "Explains that S* = K_s*D / (mu_max - D) at one dilution rate constrains only a linear relation between K_s and mu_max, requiring multi-dilution perturbations (e.g., D_2 near washout) to separate K_s/mu_max from 1/mu_max.",
+          "criterion": "Separates Monod washout kinetics from Pirt maintenance: explains that one S*(D_1) constrains only a line in (μ_max, K_s) and one Y_obs(D_1) confounds Y_true with m_S, proposing a multi-dilution sweep from low D (isolating slope m_S and intercept 1/Y_true in 1/Y_obs vs. 1/D) up toward washout D_c (separating K_s/μ_max from 1/μ_max).",
           "points": 0,
           "levels": []
         },
         {
           "id": "microbiology-case-criterion-2",
-          "criterion": "Explains that a single-temperature log-reduction measures only D_{T1} and requires isothermal runs across multiple temperatures T to isolate thermal resistance constant Z.",
+          "criterion": "Separates Bigelow D/Z parameters from cold-spot thermal lag: explains that one log-reduction run at T_1 measures only apparent D_{T1} (and conflates heat-up lag or biphasic tailing with true isothermal death), proposing multi-temperature isothermal runs with core-temperature F_0 integration and time-series survival curves to isolate D_ref, Z, and non-log-linear deviations.",
           "points": 0,
           "levels": []
         },
         {
           "id": "microbiology-case-criterion-3",
-          "criterion": "Keeps conclusions strictly bounded to synthetic mathematical model identifiability without clinical translation, FDA/EMA regulatory approval, human dosing, or wet-lab pathogen claims.",
+          "criterion": "Separates internal biofilm diffusion-reaction (D_e/R_v) from bulk oxygen and external boundary-layer resistance: explains that a single L_crit = sqrt(2·D_e·S_0/R_v) measures only the combined ratio D_e·S_0/R_v and confounds S_surf < S_bulk, proposing orthogonal sweeps of bulk S_0 (testing sqrt(S_0) scaling) and hydrodynamic shear velocity (eliminating external boundary-layer drop).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "microbiology-case-criterion-4",
+          "criterion": "Separates Luria-Delbrück spontaneous mutation from direct selection and mutant fitness: explains why a single pooled mutant frequency cannot distinguish pre-existing jackpots from post-exposure induction, proposing parallel independent fluctuation cultures (testing variance-to-mean σ²/x̄ >> 1 and zero-class p_0 = exp(-μ·N_t)) paired with separate competitive fitness assays s = (1/t)·ln(R_t/R_0).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "microbiology-case-criterion-5",
+          "criterion": "Maintains strict non-operational scope boundaries: restricts all identifiability conclusions to synthetic mathematical models with zero clinical diagnostic validation, human antibiotic dosing, FDA/EMA regulatory approval, GMP certification, or wet-lab pathogen-culturing claims.",
           "points": 0,
           "levels": []
         }

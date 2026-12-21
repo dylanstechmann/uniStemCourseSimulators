@@ -1,4 +1,4 @@
-"""Precalculus 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Precalculus 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -66,50 +66,66 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     dq1 = 3.0 * (2.0 * 4.0 + 0.25) - 5.0
     inv1 = 20.0 / 6.0
+    rad_dq1 = 4.0 / (math.sqrt(4.0 * 4.25 + 9.0) + math.sqrt(4.0 * 4.0 + 9.0))
 
     # L2
     perp2 = -3.0 - (4.0 / 3.0) * (12.0 - 6.0)
     pw2 = (2.0 * 9.0 - 5.0 - 4.0) / 3.0
+    dist2 = abs(8.0 * 6.0 - 15.0 * (-5.0) - 21.0) / math.hypot(8.0, -15.0)
 
     # L3
     qmax3 = 14.5 + (27.0**2) / (4.0 * 4.5)
     rem3 = 2.0 * (3.0**4) - 5.0 * (3.0**3) + 3.0 * (3.0**2) - 7.0 * 3.0 + 9.0
+    vieta3 = (10.0 / 2.0) ** 2 - 2.0 * (11.0 / 2.0)
 
     # L4
     hole4 = (2.0 * (3.0 - 2.0)) / (3.0 + 3.0)
     slant4 = 2.0 * 10.0 + 9.0
+    cross4 = 14.0 / 4.0
 
     # L5
     hl5 = math.log(2.0) / 0.035
     logx5 = 5.0
+    logi5 = math.log((800.0 - 50.0) / 50.0) / 0.25
 
     # L6
     linv6 = 0.45 * (180.0 * 2.0 * math.pi / 60.0)
     sect6 = 0.5 * (12.0**2) * (5.0 * math.pi / 6.0)
+    seg6 = 0.5 * (10.0**2) * (2.0 * math.pi / 3.0 - math.sin(2.0 * math.pi / 3.0))
 
     # L7
     per7 = (2.0 * math.pi) / (3.0 * math.pi / 4.0)
     tanarc7 = -24.0 / 7.0
+    damp7 = math.log(18.0 / 12.0) / (2.0 * math.pi / (4.0 * math.pi))
 
     # L8
     sinsum8 = (3.0 / 5.0) * (5.0 / 13.0) + (-4.0 / 5.0) * (-12.0 / 13.0)
     aux8 = math.hypot(5.0, 12.0)
+    phasor8 = math.atan2(3.0 * math.sqrt(3.0), -3.0)
 
     # L9
     loc9 = math.sqrt(14.0**2 + 10.0**2 - 2.0 * 14.0 * 10.0 * math.cos(math.pi / 3.0))
     proj9 = (18.0 * 3.0 + (-6.0) * 4.0) / math.hypot(3.0, 4.0)
+    comp9 = (13.0 * 3.0 + 9.0 * 4.0) / math.hypot(3.0, 4.0)
+    perp_res9 = math.sqrt(13.0**2 + 9.0**2 - comp9**2)
 
     # L10
     zmod10 = (math.hypot(math.sqrt(3.0), -1.0)) ** 5
     rng10 = 24.0 * (18.0 / 4.9)
+    z10_r = math.hypot(-8.0, 8.0 * math.sqrt(3.0))
+    z10_th = math.atan2(8.0 * math.sqrt(3.0), -8.0)
+    root_im10 = (z10_r**0.25) * math.sin((z10_th + 2.0 * math.pi) / 4.0)
 
     # L11
     ecc11 = math.sqrt(25.0 - 9.0) / 5.0
     pf11 = (7.0 * 1.0 + 11.0) / (1.0 + 5.0)
+    det11 = 5.0 * 4.05 - 4.0 * 5.0
+    shift11 = abs((5.0 / det11) * 0.10)
 
     # L12
     geom12 = 27.0 / (1.0 - (-2.0 / 3.0))
     bin12 = math.comb(5, 2) * (2.0**3) * ((-3.0) ** 2)
+    tele12 = sum(6.0 / ((2 * k - 1) * (2 * k + 1)) for k in range(1, 13))
 
     # L13 (Lab)
     pc02, pc06 = traces["PC02"], traces["PC06"]
@@ -140,28 +156,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:diff-quotient-quad": (dq1, ""),
         f"{CID}-1:rational-inverse-eval": (inv1, ""),
+        f"{CID}-1:radical-diff-quotient": (rad_dq1, ""),
         f"{CID}-2:perp-line-eval": (perp2, ""),
         f"{CID}-2:piecewise-continuity-k": (pw2, ""),
+        f"{CID}-2:point-line-distance": (dist2, ""),
         f"{CID}-3:quad-vertex-max": (qmax3, ""),
         f"{CID}-3:poly-remainder-eval": (rem3, ""),
+        f"{CID}-3:vieta-cubic-sum-squares": (vieta3, ""),
         f"{CID}-4:rational-hole-y": (hole4, ""),
         f"{CID}-4:slant-asymptote-eval": (slant4, ""),
+        f"{CID}-4:slant-asymptote-crossing": (cross4, ""),
         f"{CID}-5:exp-half-life-h": (hl5, "h"),
         f"{CID}-5:log-equation-domain": (logx5, ""),
+        f"{CID}-5:logistic-inflection-time": (logi5, "h"),
         f"{CID}-6:wheel-linear-speed": (linv6, "m/s"),
         f"{CID}-6:sector-area-cm2": (sect6, "cm^2"),
+        f"{CID}-6:circular-segment-area": (seg6, "cm^2"),
         f"{CID}-7:sinusoid-period-s": (per7, "s"),
         f"{CID}-7:tan-arccos-exact": (tanarc7, ""),
+        f"{CID}-7:damped-log-decrement": (damp7, "1/s"),
         f"{CID}-8:sum-angle-sin": (sinsum8, ""),
         f"{CID}-8:auxiliary-amplitude": (aux8, ""),
+        f"{CID}-8:phasor-phase-shift-rad": (phasor8, "rad"),
         f"{CID}-9:law-of-cosines-m": (loc9, "m"),
         f"{CID}-9:scalar-projection-n": (proj9, "N"),
+        f"{CID}-9:orthogonal-residual-norm": (perp_res9, ""),
         f"{CID}-10:demoivre-modulus-power": (zmod10, ""),
         f"{CID}-10:parametric-projectile-range": (rng10, "m"),
+        f"{CID}-10:demoivre-root-imag-part": (root_im10, ""),
         f"{CID}-11:ellipse-eccentricity": (ecc11, ""),
         f"{CID}-11:partial-fraction-a": (pf11, ""),
+        f"{CID}-11:matrix-perturbation-shift": (shift11, ""),
         f"{CID}-12:infinite-geom-sum": (geom12, ""),
         f"{CID}-12:binomial-x6-coeff": (bin12, ""),
+        f"{CID}-12:telescoping-partial-sum": (tele12, ""),
         f"{CID}-13:pc02-envelope": (pc02_env, ""),
         f"{CID}-13:pc06-damped-signal": (pc06_sig, ""),
         f"{CID}-14:coupled-apex-m": (apex14, "m"),
@@ -336,7 +364,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_precalculus_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -344,7 +372,7 @@ def test_precalculus_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}

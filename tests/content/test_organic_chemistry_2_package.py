@@ -1,4 +1,4 @@
-"""Organic Chemistry II 0.1.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Organic Chemistry II 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -100,23 +100,38 @@ def expected_numeric_map() -> dict[tuple[str, str], tuple[float, str]]:
     rb = rehearsal["R_BETA"]
 
     zt_r = math.exp(5.80 / (R_KJ * 195.0))
+    nu_cd_3000 = 3000.0 * math.sqrt(reduced_mass(M_C, M_H) / reduced_mass(M_C, M_D))
+    dzpe_ch = 0.5 * 0.0119627 * (3000.0 - nu_cd_3000)
+    k2_k_1_m8 = 10.0 ** (0.50 * (9.20 - 10.40))
+    fb_py_650 = (10.0 ** (6.50 - 5.23)) / (1.0 + 10.0 ** (6.50 - 5.23))
+    fb_py_400 = (10.0 ** (4.00 - 5.23)) / (1.0 + 10.0 ** (4.00 - 5.23))
     return {
         ("organic-chemistry-2-1:huckel-gap", "base"): (huckel_gap_beta(6), ""),
         ("organic-chemistry-2-1:huckel-gap", "organic-chemistry-2-1:huckel-gap-v1"): (huckel_gap_beta(4), ""),
         ("organic-chemistry-2-1:huckel-gap", "organic-chemistry-2-1:huckel-gap-v2"): (huckel_gap_beta(8), ""),
         ("organic-chemistry-2-1:kinetic-ratio", "base"): (math.exp(3.80 / (R_KJ * 240.0)), ""),
+        ("organic-chemistry-2-1:coulson-bond-order", "base"): (
+            (4.0 / 5.0)
+            * (
+                math.sin(2.0 * math.pi / 5.0) * math.sin(3.0 * math.pi / 5.0)
+                + math.sin(4.0 * math.pi / 5.0) * math.sin(6.0 * math.pi / 5.0)
+            ),
+            "",
+        ),
         ("organic-chemistry-2-2:eyring-symmetry-ratio", "base"): (math.log10(math.exp(52.0 / (R_KJ * 350.0))), ""),
         ("organic-chemistry-2-2:eyring-symmetry-ratio", "organic-chemistry-2-2:eyring-symmetry-ratio-v1"): (
             math.log10(math.exp(52.0 / (R_KJ * 400.0))),
             "",
         ),
         ("organic-chemistry-2-2:photochem-lambda", "base"): (119627.0 / 435.0, "nm"),
+        ("organic-chemistry-2-2:mobius-delocalization", "base"): (4.0 * math.sqrt(2.0) - 4.0, ""),
         ("organic-chemistry-2-3:endo-exo-ratio", "base"): (math.exp(6.20 / RT_298), ""),
         ("organic-chemistry-2-3:endo-exo-ratio", "organic-chemistry-2-3:endo-exo-ratio-v1"): (
             math.exp(6.20 / (R_KJ * 250.0)),
             "",
         ),
         ("organic-chemistry-2-3:fmo-gap-diff", "base"): (abs(-542.0 - (-212.0)), "kJ/mol"),
+        ("organic-chemistry-2-3:scis-pre-equilibrium-boost", "base"): (1.0 + math.exp(11.40 / RT_298), ""),
         ("organic-chemistry-2-4:hammett-rate-ratio", "base"): (10.0 ** (2.40 * 0.78), ""),
         ("organic-chemistry-2-4:hammett-rate-ratio", "organic-chemistry-2-4:hammett-rate-ratio-v1"): (
             10.0 ** (2.40 * 0.23),
@@ -130,19 +145,22 @@ def expected_numeric_map() -> dict[tuple[str, str], tuple[float, str]]:
             (4.0 + 4.0 * 2.0 * math.cos(2.0 * math.pi / 5.0)) - 4.0,
             "",
         ),
+        ("organic-chemistry-2-4:yukawa-tsuno-ratio", "base"): (
+            10.0 ** (-3.20 * (-0.27 + 0.65 * (-0.78 - (-0.27)))),
+            "",
+        ),
         ("organic-chemistry-2-5:dbe-calc", "base"): (dbe(9, 10, 1, 1), ""),
         ("organic-chemistry-2-5:dbe-calc", "organic-chemistry-2-5:dbe-calc-v1"): (dbe(8, 7, 0, 1), ""),
         ("organic-chemistry-2-5:dbe-calc", "organic-chemistry-2-5:dbe-calc-v2"): (dbe(10, 12, 2, 0), ""),
-        ("organic-chemistry-2-5:ir-isotope-shift", "base"): (
-            3000.0 * math.sqrt(reduced_mass(M_C, M_H) / reduced_mass(M_C, M_D)),
-            "cm^-1",
-        ),
+        ("organic-chemistry-2-5:ir-isotope-shift", "base"): (nu_cd_3000, "cm^-1"),
+        ("organic-chemistry-2-5:primary-kie-zpe", "base"): (math.exp(dzpe_ch / RT_298), ""),
         ("organic-chemistry-2-6:hydride-demand", "base"): (15.0 * 5.0 / 4.0, "mmol"),
         ("organic-chemistry-2-6:hydride-demand", "organic-chemistry-2-6:hydride-demand-v1"): (20.0 * 3.0 / 4.0, "mmol"),
         ("organic-chemistry-2-6:epoxide-regio-frac", "base"): (
             math.exp(7.50 / RT_298) / (1.0 + math.exp(7.50 / RT_298)),
             "",
         ),
+        ("organic-chemistry-2-6:hydrate-overox-ratio", "base"): ((4.50 / 0.75) * (1.20 / 2.20), ""),
         ("organic-chemistry-2-7:hydrate-fraction", "base"): (
             math.exp(5.60 / RT_298) / (1.0 + math.exp(5.60 / RT_298)),
             "",
@@ -152,19 +170,29 @@ def expected_numeric_map() -> dict[tuple[str, str], tuple[float, str]]:
             "",
         ),
         ("organic-chemistry-2-7:imine-opt-ph", "base"): (0.5 * (6.40 + 3.20), "pH"),
+        ("organic-chemistry-2-7:curtin-hammett-hwe", "base"): (math.exp((8.80 - 2.20) / RT_298), ""),
         ("organic-chemistry-2-8:fischer-conv", "base"): (fischer_x(1.00, 3.00, 4.00), "M"),
         ("organic-chemistry-2-8:fischer-conv", "organic-chemistry-2-8:fischer-conv-v1"): (
             fischer_x(1.00, 5.00, 4.00),
             "M",
         ),
         ("organic-chemistry-2-8:tetrahedral-partition", "base"): (10.0 ** (0.50 * (10.0 - 12.4)), ""),
+        ("organic-chemistry-2-8:steady-state-acyl-fprod", "base"): (k2_k_1_m8 / (1.0 + k2_k_1_m8), ""),
         ("organic-chemistry-2-9:enolate-kdep", "base"): (10.0 ** (16.0 - 19.5), ""),
         ("organic-chemistry-2-9:enolate-kdep", "organic-chemistry-2-9:enolate-kdep-v1"): (10.0 ** (16.0 - 25.0), ""),
         ("organic-chemistry-2-9:zimmerman-de", "base"): (100.0 * (zt_r - 1.0) / (zt_r + 1.0), "%"),
+        ("organic-chemistry-2-9:claisen-coupled-keq", "base"): (
+            math.exp(-14.20 / RT_298) * (10.0 ** (16.00 - 10.80)),
+            "",
+        ),
         ("organic-chemistry-2-10:electron-count", "base"): (16.0, ""),
         ("organic-chemistry-2-10:electron-count", "organic-chemistry-2-10:electron-count-v1"): (14.0, ""),
         ("organic-chemistry-2-10:electron-count", "organic-chemistry-2-10:electron-count-v2"): (18.0, ""),
         ("organic-chemistry-2-10:ton-calc", "base"): (36.8 / (0.0025 * 40.0), ""),
+        ("organic-chemistry-2-10:deactivating-catalyst-ton", "base"): (
+            (120.0 / 0.250) * (1.0 - math.exp(-0.250 * 6.00)),
+            "",
+        ),
         ("organic-chemistry-2-11:amine-speciation", "base"): (1.0 / (1.0 + 10.0 ** (6.00 - 5.23)), ""),
         ("organic-chemistry-2-11:amine-speciation", "organic-chemistry-2-11:amine-speciation-v1"): (
             1.0 / (1.0 + 10.0 ** (6.00 - 6.99)),
@@ -175,12 +203,14 @@ def expected_numeric_map() -> dict[tuple[str, str], tuple[float, str]]:
             "",
         ),
         ("organic-chemistry-2-11:pt-equilibrium", "base"): (10.0 ** (6.99 - 5.23), ""),
+        ("organic-chemistry-2-11:ph-modulated-rate-ratio", "base"): (fb_py_650 / fb_py_400, ""),
         ("organic-chemistry-2-12:atom-economy", "base"): (atom_economy(180.25, 106.12 + 352.41), "%"),
         ("organic-chemistry-2-12:atom-economy", "organic-chemistry-2-12:atom-economy-v1"): (
             atom_economy(166.18, 68.12 + 98.06),
             "%",
         ),
         ("organic-chemistry-2-12:pmi-calc", "base"): ((1.50 + 2.50 + 28.0) / 1.60, ""),
+        ("organic-chemistry-2-12:multistep-pmi-propagation", "base"): (12.0 * 1.25 + (18.75 - 1.25), ""),
         ("organic-chemistry-2-13:convergent-gain", "base"): ((0.80**4) / (0.80**7), ""),
         ("organic-chemistry-2-13:convergent-gain", "organic-chemistry-2-13:convergent-gain-v1"): (
             (0.80**5) / (0.80**9),
@@ -316,15 +346,23 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_organic_chemistry_2_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert MANIFEST["prerequisites"]["course_ids"] == ["organic-chemistry"]
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 96 and len(CARDS) == 64 and len(CASES) == 6
+    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
     assert len({q["type"] for q in BANK.values()}) == 5
+    randomized_items = [q for q in BANK.values() if q.get("randomization", {}).get("variants")]
+    assert len(randomized_items) == 14
+    assert sum(len(q["randomization"]["variants"]) for q in randomized_items) == 19
+    for assess in MANIFEST["assessments"]:
+        if assess["question_ids"]:
+            assert assess["points"] == sum(BANK[qid]["points"] for qid in assess["question_ids"]), assess["id"]
+    for case in CASES:
+        assert all(c["points"] == 0 for c in case["rubric"]), case["id"]
 
     # Every objective covered by retrieval cards
     all_obj_ids = {o["id"] for o in MANIFEST["lesson_objectives"]}

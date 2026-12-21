@@ -4,7 +4,7 @@
   "cases": [
     {
       "id": "precalculus:case",
-      "prompt": "A synthetic growth model matches (0, 10) and (2, 20) using both linear L(t) = 10 + 5t and exponential E(t) = 10*2^(t/2), while two harmonic signals y_1(t) = cos(pi*t) and y_2(t) = cos(3*pi*t) agree at every integer t. Explain why neither matched sample set uniquely identifies the underlying model family and propose two orthogonal sampling checks that break both degeneracies cleanly.",
+      "prompt": "A synthetic growth study matches (0, 10) and (2, 20) using linear L(t) = 10 + 5t, exponential E(t) = 10*2^(t/2), and logistic P(t) = 80 / (1 + 7*exp(-k*t)), while shifted power-law data y = C*t^p look nearly linear over a narrow window. Separately, two harmonic signals y_1(t) = cos(pi*t) and y_2(t) = cos(3*pi*t) coincide at every integer t, a phasor superposition -3*cos(omega*t) + 3*sqrt(3)*sin(omega*t) triggers quadrant-ambiguous arctan(-sqrt(3)), a centered ellipse x^2/a^2 + y^2/b^2 = 1 passing through a single point (4, 3) leaves eccentricity eps = sqrt(a^2 - b^2)/a underdetermined, and a near-singular 2x2 calibration system (5x + 4y = b_1, 5x + 4.05y = b_2; det = 0.25) amplifies a +0.10 shift in b_2 by 20x into y. Diagnose each algebraic degeneracy quantitatively using semilog/log-log slopes, sub-Nyquist and quadrant-aware phasor checks, multi-intercept conic probes, and determinant-based conditioning bounds, and propose orthogonal perturbations that break every non-uniqueness cleanly.",
       "mode": "self-assessment",
       "objective_ids": [
         "precalculus-16-objective-1",
@@ -14,19 +14,25 @@
       "rubric": [
         {
           "id": "precalculus-case-criterion-1",
-          "criterion": "Explains why two positive points uniquely fix both a line and an exponential curve and proposes a third non-collinear time sample (e.g., t = 4 where E(4) - L(4) = 10) or semilog slope check.",
+          "criterion": "Discriminates linear, exponential, power-law, and logistic growth quantitatively: shows why two points (0, 10) and (2, 20) fail to separate L(t), E(t), and logistic P(t); applies a third non-collinear probe (e.g., t = 4 where E(4) - L(4) = 10), semilog slope check (ln y vs. t linear for exponential, concave downward for logistic/power-law), and log-log slope check (ln y vs. ln t linear with slope p for power-law).",
           "points": 0,
           "levels": []
         },
         {
           "id": "precalculus-case-criterion-2",
-          "criterion": "Diagnoses sinusoidal aliasing at integer intervals where (3*pi - pi)*1 = 2*pi and specifies sub-Nyquist sampling (e.g., t = 0.25) to separate cos(pi*t) and cos(3*pi*t).",
+          "criterion": "Diagnoses discrete sinusoidal aliasing where (3*pi - pi)*1 = 2*pi, specifies a sub-Nyquist sample (Delta_t < 1/3, e.g., t = 0.25 giving |y_1 - y_2| = sqrt(2) = 1.4142), and resolves harmonic phasor superposition A*cos(omega*t) + B*sin(omega*t) = R*cos(omega*t - phi) using both cos(phi) = A/R and sin(phi) = B/R (fixing phi = 2*pi/3 in QII rather than naive arctan(-sqrt(3)) = -pi/3).",
           "points": 0,
           "levels": []
         },
         {
           "id": "precalculus-case-criterion-3",
-          "criterion": "Keeps claims bounded to synthetic algebraic model identifiability without statistical inference, calculus differentiation, or institutional credit claims.",
+          "criterion": "Quantifies conic and linear-system parameter sensitivity: shows that one off-axis point leaves ellipse axes (a, b) and eccentricity eps non-unique until a second axial vertex/intercept is measured (with steep sensitivity as b approaches a), and uses A^(-1) = (1/det(A))*[[d, -b], [-c, a]] (det = 0.25) to show how a +0.10 RHS perturbation shifts y by +2.00 (20x amplification), proposing orthogonal row conditioning or independent channel constraints.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "precalculus-case-criterion-4",
+          "criterion": "Keeps all conclusions strictly bounded to deterministic synthetic algebraic model identifiability without statistical inference, calculus differentiation, operational certification, or institutional credit claims.",
           "points": 0,
           "levels": []
         }

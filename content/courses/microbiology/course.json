@@ -6,7 +6,7 @@
   "domain": "Life sciences",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-14 (0.1.0): Initial AI-assisted original Microbiology course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV chemostat/inactivation/phage virtual lab, 1 optional coupled bioprocess-containment project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-14 (0.1.0): Initial AI-assisted original Microbiology course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV chemostat/inactivation/phage virtual lab, 1 optional coupled bioprocess-containment project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-21 (0.2.0): Wave 6L quantitative deepening of core modules 1-12 (~1,650-1,950 words each with step-by-step first-principles KaTeX derivations, quantitative scaling and regime tables, and model-breakdown/experimental-confounder subsections; reconciled M01 turgor sign, M03 worked-example ethanol yield 26.083 g/L, and M12 Shannon H' full-precision 1.0627), +12 derivation-level numeric practice items (102 -> 114 total; preserving exact 17 authored-variants-v1 variants), +12 retrieval cards (68 -> 80 total), and deepened quantitative bioprocess/containment identifiability probes in microbiology:case (6 cases total, formative-only)."
     ]
   },
   "prerequisites": {
@@ -659,13 +660,15 @@
             "microbiology-1:scaling-envelope-table",
             "microbiology-1:envelope-scaling-select",
             "microbiology-1:peptidoglycan-crosslink",
-            "microbiology-1:giant-bacterium-strategy"
+            "microbiology-1:giant-bacterium-strategy",
+            "microbiology-1:turgor-hoop-stress"
           ],
           "card_ids": [
             "microbiology-1-card-1",
             "microbiology-1-card-2",
             "microbiology-1-card-3",
-            "microbiology-1-card-4"
+            "microbiology-1-card-4",
+            "microbiology-1-card-5"
           ]
         }
       ]
@@ -695,13 +698,15 @@
             "microbiology-2:bioenergetics-table",
             "microbiology-2:redox-pmf-select",
             "microbiology-2:electron-acceptor-hierarchy",
-            "microbiology-2:uncoupler-effect"
+            "microbiology-2:uncoupler-effect",
+            "microbiology-2:nernst-nonstandard-gibbs"
           ],
           "card_ids": [
             "microbiology-2-card-1",
             "microbiology-2-card-2",
             "microbiology-2-card-3",
-            "microbiology-2-card-4"
+            "microbiology-2-card-4",
+            "microbiology-2-card-5"
           ]
         }
       ]
@@ -719,7 +724,7 @@
           "id": "microbiology-3",
           "title": "Central Catabolism, Fermentation Stoichiometry & Redox Electron Balances",
           "reading": "modules/03-catabolism-fermentation-stoichiometry.md",
-          "worked_example": "Consuming 60.0 g/L glucose with 85.0% routed to ethanol yields P_EtOH = (60.0/180.156)×0.850×2×46.068 = 26.077 g/L; in a separate aerobic batch (X=3.50 g/L, q_O2=7.20 mmol/(g·h)), OUR = 25.2 mmol/(L×h) and carbon recovery reaches 96.8%.",
+          "worked_example": "Consuming 60.0 g/L glucose with 85.0% routed to ethanol yields P_EtOH = (60.0/180.156)×0.850×2×46.068 = 26.083 g/L; in a separate aerobic batch (X=3.50 g/L, q_O2=7.20 mmol/(g·h)), OUR = 25.2 mmol/(L×h) and carbon recovery reaches 96.8%.",
           "objectives": [
             "microbiology-3-objective-1",
             "microbiology-3-objective-2",
@@ -731,13 +736,15 @@
             "microbiology-3:fermentation-balance-table",
             "microbiology-3:fermentation-redox-select",
             "microbiology-3:redox-closure-role",
-            "microbiology-3:substrate-rq-value"
+            "microbiology-3:substrate-rq-value",
+            "microbiology-3:electron-balance-rq"
           ],
           "card_ids": [
             "microbiology-3-card-1",
             "microbiology-3-card-2",
             "microbiology-3-card-3",
-            "microbiology-3-card-4"
+            "microbiology-3-card-4",
+            "microbiology-3-card-5"
           ]
         }
       ]
@@ -766,13 +773,15 @@
             "microbiology-4:growth-enumeration-table",
             "microbiology-4:growth-enumeration-select",
             "microbiology-4:diauxic-pause-cause",
-            "microbiology-4:poisson-plate-error"
+            "microbiology-4:poisson-plate-error",
+            "microbiology-4:logistic-time-to-fraction"
           ],
           "card_ids": [
             "microbiology-4-card-1",
             "microbiology-4-card-2",
             "microbiology-4-card-3",
-            "microbiology-4-card-4"
+            "microbiology-4-card-4",
+            "microbiology-4-card-5"
           ]
         }
       ]
@@ -801,13 +810,15 @@
             "microbiology-5:chemostat-balance-table",
             "microbiology-5:chemostat-pirt-select",
             "microbiology-5:pirt-maintenance-intercept",
-            "microbiology-5:monod-ks-meaning"
+            "microbiology-5:monod-ks-meaning",
+            "microbiology-5:optimal-productivity-dilution"
           ],
           "card_ids": [
             "microbiology-5-card-1",
             "microbiology-5-card-2",
             "microbiology-5-card-3",
-            "microbiology-5-card-4"
+            "microbiology-5-card-4",
+            "microbiology-5-card-5"
           ]
         }
       ]
@@ -836,13 +847,15 @@
             "microbiology-6:inactivation-table",
             "microbiology-6:inactivation-select",
             "microbiology-6:htst-nutrient-tradeoff",
-            "microbiology-6:spore-shoulder-cause"
+            "microbiology-6:spore-shoulder-cause",
+            "microbiology-6:arrhenius-to-z-value"
           ],
           "card_ids": [
             "microbiology-6-card-1",
             "microbiology-6-card-2",
             "microbiology-6-card-3",
-            "microbiology-6-card-4"
+            "microbiology-6-card-4",
+            "microbiology-6-card-5"
           ]
         }
       ]
@@ -872,13 +885,15 @@
             "microbiology-7:operon-logic-table",
             "microbiology-7:regulation-select",
             "microbiology-7:trp-attenuation-logic",
-            "microbiology-7:proteolysis-response-time"
+            "microbiology-7:proteolysis-response-time",
+            "microbiology-7:step-response-time"
           ],
           "card_ids": [
             "microbiology-7-card-1",
             "microbiology-7-card-2",
             "microbiology-7-card-3",
-            "microbiology-7-card-4"
+            "microbiology-7-card-4",
+            "microbiology-7-card-5"
           ]
         }
       ]
@@ -907,13 +922,15 @@
             "microbiology-8:hgt-fluctuation-table",
             "microbiology-8:hgt-crispr-select",
             "microbiology-8:specialized-vs-generalized",
-            "microbiology-8:crispr-pam-purpose"
+            "microbiology-8:crispr-pam-purpose",
+            "microbiology-8:competitive-selection-rate"
           ],
           "card_ids": [
             "microbiology-8-card-1",
             "microbiology-8-card-2",
             "microbiology-8-card-3",
-            "microbiology-8-card-4"
+            "microbiology-8-card-4",
+            "microbiology-8-card-5"
           ]
         }
       ]
@@ -942,13 +959,15 @@
             "microbiology-9:phage-capsid-table",
             "microbiology-9:virology-select",
             "microbiology-9:eclipse-vs-latent",
-            "microbiology-9:single-hit-low-moi"
+            "microbiology-9:single-hit-low-moi",
+            "microbiology-9:phage-adsorption-fraction"
           ],
           "card_ids": [
             "microbiology-9-card-1",
             "microbiology-9-card-2",
             "microbiology-9-card-3",
-            "microbiology-9-card-4"
+            "microbiology-9-card-4",
+            "microbiology-9-card-5"
           ]
         }
       ]
@@ -977,13 +996,15 @@
             "microbiology-10:antimicrobial-assay-table",
             "microbiology-10:antimicrobial-targets-select",
             "microbiology-10:bacteriostatic-vs-cidal",
-            "microbiology-10:inoculum-effect-reason"
+            "microbiology-10:inoculum-effect-reason",
+            "microbiology-10:emax-net-growth-rate"
           ],
           "card_ids": [
             "microbiology-10-card-1",
             "microbiology-10-card-2",
             "microbiology-10-card-3",
-            "microbiology-10-card-4"
+            "microbiology-10-card-4",
+            "microbiology-10-card-5"
           ]
         }
       ]
@@ -1012,13 +1033,15 @@
             "microbiology-11:biofilm-competition-table",
             "microbiology-11:quorum-biofilm-select",
             "microbiology-11:biofilm-dormancy-tolerance",
-            "microbiology-11:rstar-crossover-shift"
+            "microbiology-11:rstar-crossover-shift",
+            "microbiology-11:rstar-crossover-dilution"
           ],
           "card_ids": [
             "microbiology-11-card-1",
             "microbiology-11-card-2",
             "microbiology-11-card-3",
-            "microbiology-11-card-4"
+            "microbiology-11-card-4",
+            "microbiology-11-card-5"
           ]
         }
       ]
@@ -1035,7 +1058,7 @@
           "id": "microbiology-12",
           "title": "Biogeochemical Cycles, Nitrogen Fixation & Microbial Community Diversity",
           "reading": "modules/12-biogeochemical-cycles-diversity.md",
-          "worked_example": "Fixing 0.300 mol N2 requires 16×0.300 = 4.80 mol ATP to yield 0.600 mol NH3; a 4-taxon synthetic 16S community p=[0.60, 0.20, 0.15, 0.05] yields Shannon H'=1.0628 and Pielou evenness J'=0.7666.",
+          "worked_example": "Fixing 0.300 mol N2 requires 16×0.300 = 4.80 mol ATP to yield 0.600 mol NH3; a 4-taxon synthetic 16S community p=[0.60, 0.20, 0.15, 0.05] yields Shannon H'=1.0627 and Pielou evenness J'=0.7666.",
           "objectives": [
             "microbiology-12-objective-1",
             "microbiology-12-objective-2",
@@ -1047,13 +1070,15 @@
             "microbiology-12:biogeochem-diversity-table",
             "microbiology-12:biogeochem-select",
             "microbiology-12:nitrification-vs-denitrification",
-            "microbiology-12:amplicon-copy-bias"
+            "microbiology-12:amplicon-copy-bias",
+            "microbiology-12:syntrophic-h2-threshold"
           ],
           "card_ids": [
             "microbiology-12-card-1",
             "microbiology-12-card-2",
             "microbiology-12-card-3",
-            "microbiology-12-card-4"
+            "microbiology-12-card-4",
+            "microbiology-12-card-5"
           ]
         }
       ]
@@ -1255,9 +1280,10 @@
         "microbiology-1:scaling-envelope-table",
         "microbiology-1:envelope-scaling-select",
         "microbiology-1:peptidoglycan-crosslink",
-        "microbiology-1:giant-bacterium-strategy"
+        "microbiology-1:giant-bacterium-strategy",
+        "microbiology-1:turgor-hoop-stress"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-2-practice",
@@ -1278,9 +1304,10 @@
         "microbiology-2:bioenergetics-table",
         "microbiology-2:redox-pmf-select",
         "microbiology-2:electron-acceptor-hierarchy",
-        "microbiology-2:uncoupler-effect"
+        "microbiology-2:uncoupler-effect",
+        "microbiology-2:nernst-nonstandard-gibbs"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-3-practice",
@@ -1301,9 +1328,10 @@
         "microbiology-3:fermentation-balance-table",
         "microbiology-3:fermentation-redox-select",
         "microbiology-3:redox-closure-role",
-        "microbiology-3:substrate-rq-value"
+        "microbiology-3:substrate-rq-value",
+        "microbiology-3:electron-balance-rq"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "microbiology-4-practice",
@@ -1324,9 +1352,10 @@
         "microbiology-4:growth-enumeration-table",
         "microbiology-4:growth-enumeration-select",
         "microbiology-4:diauxic-pause-cause",
-        "microbiology-4:poisson-plate-error"
+        "microbiology-4:poisson-plate-error",
+        "microbiology-4:logistic-time-to-fraction"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-5-practice",
@@ -1347,9 +1376,10 @@
         "microbiology-5:chemostat-balance-table",
         "microbiology-5:chemostat-pirt-select",
         "microbiology-5:pirt-maintenance-intercept",
-        "microbiology-5:monod-ks-meaning"
+        "microbiology-5:monod-ks-meaning",
+        "microbiology-5:optimal-productivity-dilution"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-6-practice",
@@ -1370,9 +1400,10 @@
         "microbiology-6:inactivation-table",
         "microbiology-6:inactivation-select",
         "microbiology-6:htst-nutrient-tradeoff",
-        "microbiology-6:spore-shoulder-cause"
+        "microbiology-6:spore-shoulder-cause",
+        "microbiology-6:arrhenius-to-z-value"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "microbiology-7-practice",
@@ -1393,9 +1424,10 @@
         "microbiology-7:operon-logic-table",
         "microbiology-7:regulation-select",
         "microbiology-7:trp-attenuation-logic",
-        "microbiology-7:proteolysis-response-time"
+        "microbiology-7:proteolysis-response-time",
+        "microbiology-7:step-response-time"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-8-practice",
@@ -1416,9 +1448,10 @@
         "microbiology-8:hgt-fluctuation-table",
         "microbiology-8:hgt-crispr-select",
         "microbiology-8:specialized-vs-generalized",
-        "microbiology-8:crispr-pam-purpose"
+        "microbiology-8:crispr-pam-purpose",
+        "microbiology-8:competitive-selection-rate"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-9-practice",
@@ -1439,9 +1472,10 @@
         "microbiology-9:phage-capsid-table",
         "microbiology-9:virology-select",
         "microbiology-9:eclipse-vs-latent",
-        "microbiology-9:single-hit-low-moi"
+        "microbiology-9:single-hit-low-moi",
+        "microbiology-9:phage-adsorption-fraction"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "microbiology-10-practice",
@@ -1462,9 +1496,10 @@
         "microbiology-10:antimicrobial-assay-table",
         "microbiology-10:antimicrobial-targets-select",
         "microbiology-10:bacteriostatic-vs-cidal",
-        "microbiology-10:inoculum-effect-reason"
+        "microbiology-10:inoculum-effect-reason",
+        "microbiology-10:emax-net-growth-rate"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-11-practice",
@@ -1485,9 +1520,10 @@
         "microbiology-11:biofilm-competition-table",
         "microbiology-11:quorum-biofilm-select",
         "microbiology-11:biofilm-dormancy-tolerance",
-        "microbiology-11:rstar-crossover-shift"
+        "microbiology-11:rstar-crossover-shift",
+        "microbiology-11:rstar-crossover-dilution"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-12-practice",
@@ -1508,9 +1544,10 @@
         "microbiology-12:biogeochem-diversity-table",
         "microbiology-12:biogeochem-select",
         "microbiology-12:nitrification-vs-denitrification",
-        "microbiology-12:amplicon-copy-bias"
+        "microbiology-12:amplicon-copy-bias",
+        "microbiology-12:syntrophic-h2-threshold"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "microbiology-13-lab",
@@ -1688,10 +1725,15 @@
       "version": "0.1.0",
       "date": "2026-12-14",
       "summary": "Initial AI-assisted original Microbiology course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, synthetic CSV virtual lab, optional bioprocess containment project guide, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-21",
+      "summary": "Wave 6L quantitative deepening across core modules 1-12 with first-principles derivations, scaling tables, model breakdowns, +12 derivation numeric practice items (114 total, preserving 17 variants), +12 retrieval cards (80 total), reconciled worked examples, and deepened identifiability probes in microbiology:case. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All strains, chemostat runs, thermal inactivation parameters, phage multiplicities, antimicrobial assay constants, and biofilm profiles are synthetic teaching models rather than experimental or clinical measurements.",
     "Clinical translation protocols, clinical trials, FDA/EMA regulatory approvals, drug distribution or commercialization, human or patient antibiotic dosing calculations, and wet-lab pathogen culturing or gain-of-function experimental recipes are explicitly out of scope.",

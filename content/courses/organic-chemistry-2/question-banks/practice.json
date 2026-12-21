@@ -298,6 +298,38 @@
       }
     },
     {
+      "id": "organic-chemistry-2-1:coulson-bond-order",
+      "type": "numeric",
+      "prompt": "Using the normalized open-chain Hückel LCAO eigenvectors c_jk = sqrt(2 / (n + 1)) sin(j k pi / (n + 1)) for neutral 1,3-butadiene (n = 4, occupied k = 1, 2 with 2 electrons each), calculate the Coulson pi-bond order P_23 = 2 (c_21 c_31 + c_22 c_32) across the central C2-C3 bond. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.447213595499958,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate (4 / 5) × [sin(2 pi / 5) sin(3 pi / 5) + sin(4 pi / 5) sin(6 pi / 5)], which simplifies to 1 / sqrt(5).",
+        "solution": "P_23 = (4 / 5) × (0.9511 × 0.9511 + 0.5878 × (-0.5878)) = 1 / sqrt(5) = 0.4472, showing partial double-bond character across C2-C3.",
+        "lesson_ids": [
+          "organic-chemistry-2-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "organic-chemistry-2-2:eyring-symmetry-ratio",
       "type": "numeric",
       "prompt": "In a synthetic 4-electron electrocyclic ring opening at T = 350.0 K (R = 8.31446 × 10⁻³ kJ/(mol·K)), the symmetry-forbidden disrotatory barrier exceeds the allowed conrotatory barrier by Delta Delta G_dagger = 52.0 kJ/mol. Calculate log10(k_con / k_dis). Enter the dimensionless number only.",
@@ -570,6 +602,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-2:mobius-delocalization",
+      "type": "numeric",
+      "prompt": "In Zimmerman's cyclic transition-state model for a thermal 4-electron conrotatory electrocyclization (N = 4, one phase inversion), the Möbius Hückel eigenvalues are E_k = alpha + 2 beta cos((2k + 1) pi / 4) for k = 0, 1, 2, 3. Relative to two isolated pi-bonds (4 alpha + 4 beta), calculate the positive dimensionless delocalization stabilization DE_Mobius / |beta| of the 4-electron Möbius transition state. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.6568542494923806,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "The two doubly occupied bonding levels sit at k = 0 and k = 3 with E = alpha + sqrt(2) beta, so E_pi = 4 alpha + 4 sqrt(2) beta.",
+        "solution": "E_pi(Möbius) = 4 alpha + 4 sqrt(2) beta = 4 alpha + 5.6569 beta, giving DE_Mobius / |beta| = 4 sqrt(2) - 4 = 1.6569.",
+        "lesson_ids": [
+          "organic-chemistry-2-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -849,6 +913,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-3:scis-pre-equilibrium-boost",
+      "type": "numeric",
+      "prompt": "An acyclic 1,3-diene undergoes rapid s-trans <=> s-cis conformational equilibration with standard free-energy penalty Delta G_deg(s-trans -> s-cis) = +11.40 kJ/mol at T = 298.15 K (RT = 2.47896 kJ/mol). Under Curtin-Hammett pre-equilibrium kinetics (k_eff = f_scis × k_intrinsic), calculate the pure conformational rate enhancement ratio k_locked / k_acyclic = 1 / f_scis achieved by locking the diene permanently into the s-cis geometry (f_scis = 1) at identical intrinsic transition-state barrier. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 100.35602787038711,
+        "unit": "",
+        "tolerance": 1.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute K_scis = exp(-11.40 / 2.47896) and 1 / f_scis = (1 + K_scis) / K_scis = 1 + exp(+11.40 / 2.47896).",
+        "solution": "1 / f_scis = 1 + exp(11.40 / 2.47896) = 1 + 99.356 = 100.36-fold acceleration from eliminating the s-trans conformational penalty.",
+        "lesson_ids": [
+          "organic-chemistry-2-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1143,6 +1239,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-4:yukawa-tsuno-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic benzylic solvolysis obeys the Yukawa-Tsuno two-parameter LFER log10(k_X / k_H) = rho × [sigma_p + r × (sigma_p+ - sigma_p)] with rho = -3.20 and direct-resonance demand r = 0.65. For p-methoxy (sigma_p = -0.27, sigma_p+ = -0.78), calculate the rate enhancement ratio k(p-OMe) / k(H). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 84.10077540692338,
+        "unit": "",
+        "tolerance": 1.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute sigma_eff = -0.27 + 0.65 × (-0.78 - (-0.27)) = -0.6015, then evaluate 10^(-3.20 × sigma_eff).",
+        "solution": "sigma_eff = -0.6015 and log10(k_OMe / k_H) = (-3.20) × (-0.6015) = +1.9248, giving k(p-OMe) / k(H) = 10^1.9248 = 84.10.",
+        "lesson_ids": [
+          "organic-chemistry-2-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -1490,6 +1618,38 @@
       }
     },
     {
+      "id": "organic-chemistry-2-5:primary-kie-zpe",
+      "type": "numeric",
+      "prompt": "A reacting C-H bond has IR stretching wavenumber nu_CH = 3000.0 cm^-1 (m_C = 12.000 u, m_H = 1.007825 u, m_D = 2.014102 u). Using Hooke's-law harmonic reduced-mass scaling to obtain nu_CD and assuming complete loss of this stretching mode in the rate-determining transition state at T = 298.15 K (RT = 2.47896 kJ/mol, N_A h c = 1.19627 × 10⁻² kJ·cm/mol), compute the semi-classical maximum primary kinetic isotope effect (k_H / k_D)_max = exp(Delta ZPE / RT). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 6.846855808644167,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Find nu_CD = 3000.0 × sqrt(mu_CH / mu_CD) = 2202.7 cm^-1, compute Delta ZPE = 0.5 × 0.0119627 × (nu_CH - nu_CD), and exponentiate Delta ZPE / 2.47896.",
+        "solution": "nu_CD = 2202.69 cm^-1 gives Delta ZPE = 4.7690 kJ/mol, so (k_H / k_D)_max = exp(4.7690 / 2.47896) = 6.847.",
+        "lesson_ids": [
+          "organic-chemistry-2-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "organic-chemistry-2-6:hydride-demand",
       "type": "numeric",
       "prompt": "A synthetic substrate (15.0 mmol) contains one carboxylic acid (-CO2H), one ketone (C=O), and one secondary alcohol (-OH). Calculate the theoretical minimum molar amount of LiAlH4 (delivering 4 H^- equivalents per mole, accounting for both acidic-proton deprotonation and reduction) required for complete reduction in mmol. Enter the value and unit.",
@@ -1768,6 +1928,38 @@
       }
     },
     {
+      "id": "organic-chemistry-2-6:hydrate-overox-ratio",
+      "type": "numeric",
+      "prompt": "In a synthetic aqueous Cr(VI) alcohol oxidation model, the intermediate aldehyde rapidly equilibrates with its reactive gem-diol hydrate (K'_hyd = [hydrate] / [aldehyde] = 1.20). If the second-order oxidation rate constant of the hydrate is k_hyd = 4.50 M^-1 s^-1 compared to k_alc = 0.75 M^-1 s^-1 for the primary alcohol, compute the apparent over-oxidation rate-constant ratio kappa = k_eff,ald / k_alc = (k_hyd / k_alc) × (K'_hyd / (1 + K'_hyd)). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 3.2727272727272725,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Calculate hydrate mole fraction f_hyd = 1.20 / (1 + 1.20) = 0.5455 and multiply by k_hyd / k_alc = 6.00.",
+        "solution": "f_hyd = 1.20 / 2.20 = 0.5455 and kappa = (4.50 / 0.75) × 0.5455 = 3.273, explaining why aqueous Cr(VI) consumes the aldehyde faster than the starting alcohol.",
+        "lesson_ids": [
+          "organic-chemistry-2-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "organic-chemistry-2-7:hydrate-fraction",
       "type": "numeric",
       "prompt": "Synthetic electron-deficient aldehyde SynthAld-7A has apparent aqueous hydration standard free energy Delta G_deg_hyd = -5.60 kJ/mol at 298.15 K (RT = 2.47896 kJ/mol). Calculate the equilibrium hydrate fraction f_hyd = K'_hyd / (1 + K'_hyd). Enter the dimensionless number only.",
@@ -2038,6 +2230,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-7:curtin-hammett-hwe",
+      "type": "numeric",
+      "prompt": "In a synthetic Horner-Wadsworth-Emmons olefination at T = 298.15 K (RT = 2.47896 kJ/mol), rapid reversible equilibration favors the erythro oxyanion intermediate over threo by Delta G_deg(threo - erythro) = +2.20 kJ/mol, while irreversible phosphate elimination from threo (to the E-alkene) has a lower barrier than elimination from erythro (to Z) by Delta G_dagger(elim,Z) - Delta G_dagger(elim,E) = +8.80 kJ/mol. Under Curtin-Hammett control ([E]/[Z] = K_eq × k_E / k_Z), calculate the product stereoisomer ratio [E] / [Z]. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 14.33079680607986,
+        "unit": "",
+        "tolerance": 0.25,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Combine ground-state equilibrium K_eq = exp(-2.20 / RT) with elimination ratio k_E / k_Z = exp(+8.80 / RT), giving exp((8.80 - 2.20) / 2.47896).",
+        "solution": "[E]/[Z] = exp((8.80 - 2.20) / 2.47896) = exp(6.60 / 2.47896) = 14.33 (93.5% E), showing absolute transition-state energies override the erythro ground-state preference.",
+        "lesson_ids": [
+          "organic-chemistry-2-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2322,6 +2546,38 @@
       }
     },
     {
+      "id": "organic-chemistry-2-8:steady-state-acyl-fprod",
+      "type": "numeric",
+      "prompt": "In steady-state nucleophilic acyl substitution through a tetrahedral intermediate, the observed rate constant obeys k_obs = k_1 × f_prod where f_prod = (k_2 / k_-1) / (1 + k_2 / k_-1) and log10(k_2 / k_-1) = beta_lg × (pK_a,NuH - pK_a,YH). With beta_lg = 0.50, nucleophile pK_a,NuH = 9.20, and aryl-ester leaving group pK_a,YH = 10.40, calculate the dimensionless fractional commitment to product f_prod = k_obs / k_1. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.20076000891310153,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_2 / k_-1 = 10^(0.50 × (9.20 - 10.40)) = 10^(-0.60) = 0.2512, then evaluate (k_2 / k_-1) / (1 + k_2 / k_-1).",
+        "solution": "k_2 / k_-1 = 10^(-0.60) = 0.2512, so f_prod = 0.2512 / 1.2512 = 0.2008 inside the curved Brønsted mixed-control zone.",
+        "lesson_ids": [
+          "organic-chemistry-2-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "organic-chemistry-2-9:enolate-kdep",
       "type": "numeric",
       "prompt": "Calculate the deprotonation equilibrium constant K_deprot = [Enolate][EtOH] / ([Ketone][EtO-]) when a synthetic ketone (alpha-CH pK_a = 19.5) reacts with sodium ethoxide (EtOH pK_a = 16.0). Enter the dimensionless number only.",
@@ -2592,6 +2848,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-9:claisen-coupled-keq",
+      "type": "numeric",
+      "prompt": "In a synthetic Claisen condensation at T = 298.15 K (RT = 2.47896 kJ/mol), the initial acyl-transfer step is uphill with Delta G_deg_1 = +14.20 kJ/mol, while stoichiometric ethoxide (pK_a,EtOH = 16.00) deprotonates the resulting beta-ketoester (pK_a,beta = 10.80). Calculate the overall coupled equilibrium constant K_net = K_1 × K_deprot = exp(-Delta G_deg_1 / RT) × 10^(pK_a,EtOH - pK_a,beta). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-9-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 515.5453190508498,
+        "unit": "",
+        "tolerance": 10.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute K_1 = exp(-14.20 / 2.47896) = 3.253 × 10⁻³ and multiply by K_deprot = 10^(16.00 - 10.80) = 10^5.20.",
+        "solution": "K_1 = 3.253 × 10⁻³ and K_deprot = 1.585 × 10⁵ yield K_net = 515.5, pulling the otherwise uphill condensation cleanly forward.",
+        "lesson_ids": [
+          "organic-chemistry-2-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
     },
@@ -2890,6 +3178,38 @@
       }
     },
     {
+      "id": "organic-chemistry-2-10:deactivating-catalyst-ton",
+      "type": "numeric",
+      "prompt": "A synthetic Pd cross-coupling catalyst with initial turnover frequency TOF_0 = 120.0 h^-1 undergoes first-order catalyst deactivation with rate constant k_d = 0.250 h^-1 so that TOF(t) = TOF_0 exp(-k_d t). Integrating TON(t) = (TOF_0 / k_d) × (1 - exp(-k_d t)), calculate the cumulative Turnover Number achieved after t = 6.00 h. Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-10-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 372.8975231287537,
+        "unit": "",
+        "tolerance": 5.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute ceiling TON_max = 120.0 / 0.250 = 480.0 and multiply by (1 - exp(-0.250 × 6.00)).",
+        "solution": "TON(6.00 h) = (120.0 / 0.250) × (1 - exp(-1.50)) = 480.0 × 0.7769 = 372.9 (compared to naive constant-TOF estimate 720).",
+        "lesson_ids": [
+          "organic-chemistry-2-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "organic-chemistry-2-11:amine-speciation",
       "type": "numeric",
       "prompt": "Pyridine has conjugate-acid pK_aH = 5.23. Using the Henderson-Hasselbalch relation at buffered pH = 6.00, calculate the fraction of pyridine in its protonated pyridinium form (f_BH+ = 1 / (1 + 10^(pH - pK_aH))). Enter the dimensionless number only.",
@@ -3184,6 +3504,38 @@
       }
     },
     {
+      "id": "organic-chemistry-2-11:ph-modulated-rate-ratio",
+      "type": "numeric",
+      "prompt": "A nucleophilic attack by neutral pyridine (pK_aH = 5.23) obeys v_obs(pH) = k_nuc f_B(pH) [py]_tot [E], where f_B(pH) = 10^(pH - pK_aH) / (1 + 10^(pH - pK_aH)) is the unprotonated fraction. At fixed total pyridine and electrophile concentrations, calculate the ratio of effective rates v_obs(pH 6.50) / v_obs(pH 4.00). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 17.065941217726955,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate f_B(6.50) = 10^1.27 / (1 + 10^1.27) and f_B(4.00) = 10^(-1.23) / (1 + 10^(-1.23)), then take their ratio.",
+        "solution": "f_B(6.50) = 0.9490 and f_B(4.00) = 0.05561, giving rate ratio 0.9490 / 0.05561 = 17.07 (far below 10^2.50 = 316 due to saturation above pK_aH).",
+        "lesson_ids": [
+          "organic-chemistry-2-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
       "id": "organic-chemistry-2-12:atom-economy",
       "type": "numeric",
       "prompt": "A synthetic Wittig olefination combines benzaldehyde (MW = 106.12 g/mol) and a phosphorus ylide (MW = 352.41 g/mol) to produce a stilbene-like alkene (MW = 180.25 g/mol) alongside Ph3P=O waste. Calculate the stoichiometric Atom Economy (AE) in %. Enter the value and unit.",
@@ -3454,6 +3806,38 @@
         "kind": "original",
         "modifications": [
           "Original synthetic organic chemistry II practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "organic-chemistry-2-12:multistep-pmi-propagation",
+      "type": "numeric",
+      "prompt": "Consider a two-step linear synthetic sequence A -> B -> C in which Step 1 has standalone PMI_1 = 12.0 (12.0 kg of Step 1 fresh inputs per 1.00 kg of isolated B) and Step 2 converts 1.00 kg of isolated B plus 14.0 kg of Step 2 fresh reagents/solvents into 0.800 kg of final product C (standalone PMI_2 = 18.75, mass ratio m_B / m_C = 1.25). Avoiding double-counting of intermediate B, calculate the exact cumulative route Process Mass Intensity PMI_route = PMI_1 × (m_B / m_C) + (PMI_2 - m_B / m_C). Enter the dimensionless number only.",
+      "points": 1,
+      "objective_ids": [
+        "organic-chemistry-2-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 32.5,
+        "unit": "",
+        "tolerance": 0.2,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Sum strictly fresh external inputs per 0.800 kg of C: (12.0 + 14.0) / 0.800, or evaluate 12.0 × 1.25 + (18.75 - 1.25).",
+        "solution": "PMI_route = 12.0 × 1.25 + (18.75 - 1.25) = 15.0 + 17.5 = 32.5 (exceeding naive sum 30.75 because Step 2 amplifies Step 1 waste).",
+        "lesson_ids": [
+          "organic-chemistry-2-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-21 (0.2.0): Original Wave 6L derivation-level synthetic organic chemistry II numeric item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
     },

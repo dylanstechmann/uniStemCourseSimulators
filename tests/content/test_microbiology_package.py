@@ -1,4 +1,4 @@
-"""Microbiology 0.1.0 package validation, provenance, CSV & independent recalculations."""
+"""Microbiology 0.2.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -39,6 +39,8 @@ REGISTRY = {
 CURRICULUM = json.loads((ROOT / "content/curriculum-map.json").read_text(encoding="utf-8"))
 
 F_CONST = 96.485
+R_KJ = 8.31446e-3
+T_STD = 298.15
 RT_OVER_F_298 = 0.059159
 M_GLUCOSE = 180.156
 M_ETOH = 46.068
@@ -77,50 +79,64 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     # L1
     sv1 = (2.0 * 3.00 + 4.0 * 0.500) / (0.500 * 3.00 + (4.0 / 3.0) * (0.500**2))
     dmin1 = (0.61 * 520.0) / 1.30
+    hoop1 = 0.300 * (0.500e-6 / 6.00e-9)
 
     # L2
     dg2 = -2.0 * F_CONST * (0.420 - (-0.320))
     pmf2 = -115.0 - RT_OVER_F_298 * 1000.0 * (7.60 - 5.80)
+    nernst2 = -2.0 * F_CONST * 0.180 + R_KJ * T_STD * math.log(1.0e-4)
 
     # L3
     etoh3 = (90.0 / M_GLUCOSE) * 0.880 * 2.0 * M_ETOH
     our3 = 4.20 * 8.50
+    rq3 = (1.0 - 0.500) / ((4.00 - 0.500 * 4.20) / 4.0)
 
     # L4
     mu4 = math.log(1.44 / 0.180) / (4.50 - 1.50)
     cfu4 = 142.0 / (1.0e-5 * 0.100)
+    logt4 = math.log(((4.00 - 0.200) / 0.200) / ((4.00 - 3.20) / 3.20)) / 0.750
 
     # L5
     s_out5 = (0.120 * 0.450) / (0.750 - 0.450)
     dc5 = (0.750 * 10.0) / (0.120 + 10.0)
+    dopt5 = 0.900 * (1.0 - math.sqrt(0.250 / (0.250 + 12.0)))
 
     # L6
     d131_6 = 1.80 * (10.0 ** ((121.1 - 131.1) / 10.0))
     tsal6 = 12.0 * 0.400
+    z_arr6 = math.log(10.0) * R_KJ * (394.25**2) / 295.0
 
     # L7
     hill7 = 1.0 / (1.0 + (80.0 / 20.0) ** 2)
     prot7 = 18.0 / (0.720 + 0.180)
+    t90_7 = math.log(10.0) / (0.550 + 0.250)
 
     # L8
     mu_ld8 = -math.log(14.0 / 40.0) / 2.00e8
     wu8 = 90.0 * (1.0 - (0.343 ** (1.0 / 3.0)))
+    sel8 = math.log(0.800 / 0.0200) / 24.0
 
     # L9
     pinf9 = 1.0 - math.exp(-1.60)
     burst9 = 3.00e7 / 2.50e5
+    ads9 = math.exp(-2.50e-9 * 2.00e8 * 3.00)
 
     # L10
     fici10 = 2.00 / 16.0 + 4.00 / 32.0
     v10 = (45.0 * 30.0) / (60.0 + 30.0)
+    emax10 = 0.800 - ((0.800 - (-2.40)) * ((4.00 / 2.00) ** 2.0)) / (
+        ((4.00 / 2.00) ** 2.0) - (-2.40 / 0.800)
+    )
 
     # L11
     lcrit11 = math.sqrt((2.0 * 6.00e-10 * 2.00e-2) / 6.00e-3) * 1.0e6
     qs11 = ((1.20e-19 * 5.00e11) / 0.600) * 1.0e9
+    dcross11 = (0.120 * 0.600 - 0.040 * 0.900) / (0.120 - 0.040)
 
     # L12
     atp12 = 16.0 * 0.450
     h12 = -sum(p * math.log(p) for p in (0.50, 0.25, 0.15, 0.10))
+    ph2_12 = math.exp(-45.66 / (2.0 * R_KJ * T_STD)) * 1.0e5
 
     # L13
     mb02, mb06 = traces["MB02"], traces["MB06"]
@@ -149,28 +165,40 @@ def expected_numeric_map() -> dict[str, tuple[float, str]]:
     return {
         f"{CID}-1:rod-sv-ratio": (sv1, ""),
         f"{CID}-1:optical-resolution": (dmin1, "nm"),
+        f"{CID}-1:turgor-hoop-stress": (hoop1, "MPa"),
         f"{CID}-2:redox-gibbs": (dg2, "kJ/mol"),
         f"{CID}-2:proton-motive-force": (pmf2, "mV"),
+        f"{CID}-2:nernst-nonstandard-gibbs": (nernst2, "kJ/mol"),
         f"{CID}-3:ethanol-yield": (etoh3, "g/L"),
         f"{CID}-3:volumetric-our": (our3, "mmol/(L*h)"),
+        f"{CID}-3:electron-balance-rq": (rq3, ""),
         f"{CID}-4:specific-growth-rate": (mu4, "1/h"),
         f"{CID}-4:viable-plate-cfu": (cfu4, ""),
+        f"{CID}-4:logistic-time-to-fraction": (logt4, "h"),
         f"{CID}-5:chemostat-effluent-s": (s_out5, "g/L"),
         f"{CID}-5:washout-dilution": (dc5, "1/h"),
+        f"{CID}-5:optimal-productivity-dilution": (dopt5, "1/h"),
         f"{CID}-6:z-value-d-time": (d131_6, "min"),
         f"{CID}-6:sal-holding-time": (tsal6, "min"),
+        f"{CID}-6:arrhenius-to-z-value": (z_arr6, "K"),
         f"{CID}-7:hill-repression": (hill7, ""),
         f"{CID}-7:steady-state-protein": (prot7, "nM"),
+        f"{CID}-7:step-response-time": (t90_7, "h"),
         f"{CID}-8:luria-delbruck-rate": (mu_ld8, ""),
         f"{CID}-8:wu-cotransduction": (wu8, ""),
+        f"{CID}-8:competitive-selection-rate": (sel8, "1/h"),
         f"{CID}-9:poisson-moi-infected": (pinf9, ""),
         f"{CID}-9:phage-burst-size": (burst9, ""),
+        f"{CID}-9:phage-adsorption-fraction": (ads9, ""),
         f"{CID}-10:fici-synergy": (fici10, ""),
         f"{CID}-10:lactamase-hydrolysis": (v10, "μM/s"),
+        f"{CID}-10:emax-net-growth-rate": (emax10, "1/h"),
         f"{CID}-11:biofilm-penetration": (lcrit11, "μm"),
         f"{CID}-11:quorum-autoinducer": (qs11, "nM"),
+        f"{CID}-11:rstar-crossover-dilution": (dcross11, "1/h"),
         f"{CID}-12:nitrogenase-atp": (atp12, "mol"),
         f"{CID}-12:shannon-diversity": (h12, ""),
+        f"{CID}-12:syntrophic-h2-threshold": (ph2_12, "Pa"),
         f"{CID}-13:mb02-s-out": (mb02_s, "g/L"),
         f"{CID}-13:mb06-log-red": (mb06_lred, ""),
         f"{CID}-14:coupled-productivity": (px14, "g/(L*h)"),
@@ -334,7 +362,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_microbiology_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.1.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -343,7 +371,7 @@ def test_microbiology_package_structure_provenance_and_exclusions():
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 102 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
 
     # Completeness checks on numeric and DI maps

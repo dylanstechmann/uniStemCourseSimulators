@@ -4794,6 +4794,393 @@
           "Original synthetic analytical chemistry practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "analytical-chemistry-1:welch-satterthwaite-dof",
+      "type": "numeric",
+      "prompt": "In a synthetic GUM uncertainty budget, three independent standard-uncertainty contributions to concentration C are u_1 = 0.040 μM (degrees of freedom nu_1 = 4), u_2 = 0.030 μM (nu_2 = 9), and a Type B volumetric tolerance u_3 = 0.020 μM (nu_3 -> infinity, contributing 0 to the denominator). Using u_c^2 = u_1^2 + u_2^2 + u_3^2 and the Welch-Satterthwaite formula nu_eff = u_c^4 / sum(u_i^4 / nu_i), calculate the effective degrees of freedom nu_eff. Enter the bare number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 11.52054794520548,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute u_c^2 = 0.040^2 + 0.030^2 + 0.020^2, square it to get u_c^4, then divide by (0.040^4 / 4) + (0.030^4 / 9) + 0.",
+        "solution": "u_c^2 = 0.0016 + 0.0009 + 0.0004 = 0.0029 μM^2, so u_c^4 = 8.41 × 10⁻⁶ μM^4. Denominator = (2.56 × 10⁻⁶)/4 + (0.81 × 10⁻⁶)/9 = 0.73 × 10⁻⁶ μM^4, giving nu_eff = 8.41 / 0.73 = 11.52.",
+        "lesson_ids": [
+          "analytical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-2:ols-inverse-sx0",
+      "type": "numeric",
+      "prompt": "An external OLS calibration across n = 5 standards yields slope b_1 = 4.00 sig/μM, mean calibration signal y_bar = 24.0 sig, S_xx = 40.0 μM^2, and residual standard deviation s_(y/x) = 0.400 sig. A synthetic unknown measured across m_rep = 4 replicates gives mean signal y_0 = 36.0 sig. Using s_(x0) = (s_(y/x) / |b_1|) * sqrt(1/m_rep + 1/n + (y_0 - y_bar)^2 / (b_1^2 * S_xx)), calculate the inverse-regression concentration uncertainty s_(x0) in μM. Enter the value and unit.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.08215838362577493,
+        "unit": "μM",
+        "tolerance": 0.002,
+        "unit_required": true,
+        "significant_figures": null,
+        "dimensions": {
+          "amount": 1,
+          "length": -3
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate s_(y/x)/|b_1| = 0.100 μM and sum 1/4 + 1/5 + (12.0)^2 / (16.0 * 40.0) under the square root.",
+        "solution": "s_(y/x)/|b_1| = 0.100 μM; the radical argument is 0.250 + 0.200 + 144/640 = 0.675, yielding s_(x0) = 0.100 * sqrt(0.675) = 0.0822 μM.",
+        "lesson_ids": [
+          "analytical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-3:edta-eq-pm",
+      "type": "numeric",
+      "prompt": "In a synthetic EDTA complexometric titration at buffered pH 9.00, divalent metal M^2+ (log10 K_f = 14.80, auxiliary ligand fraction alpha_M = 0.200) reacts with EDTA (alpha_Y4- = 0.0520) so that formal complex concentration at the equivalence point is C_(M,eq) = 4.00 mM (4.00 × 10⁻³ M). Using K_f' = alpha_Y4- * alpha_M * K_f and equivalence-point uncomplexed metal [M_un] = sqrt(C_(M,eq) / K_f'), calculate pM_un = -log10([M_un]). Enter the bare number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.6074866739854095,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute log10(K_f') = log10(0.0520 * 0.200) + 14.80, then use pM_un = 0.5 * (log10(K_f') - log10(C_(M,eq))).",
+        "solution": "K_f' = 0.0520 * 0.200 * 10^14.80 = 6.562 × 10¹² (log10 K_f' = 12.817). Then [M_un] = sqrt(4.00 × 10⁻³ / 6.562 × 10¹²) = 2.469 × 10⁻⁸ M, giving pM_un = 7.607.",
+        "lesson_ids": [
+          "analytical-chemistry-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-4:ringbom-rel-conc-error",
+      "type": "numeric",
+      "prompt": "A thermal-noise-limited UV-Vis spectrophotometer has constant transmittance noise sigma_T = 0.0030 across the readout scale. Using the Ringbom photometric error-propagation law sigma_c / c = sigma_T / (-T * ln T) with T = 10^(-A), calculate the relative concentration uncertainty sigma_c / c in percent (%) at absorbance A = 1.500. Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 2.746719476114108,
+        "unit": "",
+        "tolerance": 0.05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert A = 1.500 to transmittance T = 10^(-1.500), note -ln T = A * ln 10, and multiply sigma_T / (-T * ln T) by 100.",
+        "solution": "T = 10^(-1.500) = 0.03162 and -ln T = 1.500 * ln(10) = 3.4539, so -T * ln T = 0.10922 and sigma_c / c = 100 * 0.0030 / 0.10922 = 2.747%.",
+        "lesson_ids": [
+          "analytical-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-5:boltzmann-temp-sensitivity",
+      "type": "numeric",
+      "prompt": "A synthetic ICP-OES atomic emission line at lambda = 280.0 nm (photon energy E_j = 1239.84 / 280.0 = 4.428 eV) is monitored in a plasma at T = 6500 K (k_B = 8.61733 × 10⁻⁵ eV/K). Using the first-order Boltzmann thermal-sensitivity relation dI / I = (E_j / (k_B * T)) * (dT / T), calculate the percentage increase in emission intensity (%) caused by a +1.50% increase in excitation temperature (dT / T = +1.50%). Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 11.858036698677594,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute k_B * T in eV, form the thermal amplification ratio E_j / (k_B * T), and multiply by 1.50%.",
+        "solution": "k_B * T = (8.61733 × 10⁻⁵)(6500) = 0.56013 eV, so E_j / (k_B * T) = 4.428 / 0.56013 = 7.905, giving dI / I = 7.905 * 1.50% = 11.86%.",
+        "lesson_ids": [
+          "analytical-chemistry-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-6:ernst-angle-qnmr",
+      "type": "numeric",
+      "prompt": "In a synthetic 1H NMR pulse sequence with repetition time T_R = 2.50 s and spin-lattice relaxation time T_1 = 3.60 s, the longitudinal relaxation factor is E_1 = exp(-T_R / T_1). Using the Bloch steady-state Ernst-angle condition cos(theta_E) = exp(-T_R / T_1), calculate the optimal Ernst flip angle theta_E in degrees. Enter the bare number only (in degrees).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 60.042876062818564,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute E_1 = exp(-2.50 / 3.60) and take arccos(E_1) in degrees.",
+        "solution": "E_1 = exp(-0.69444) = 0.49935, so theta_E = arccos(0.49935) = 60.04 degrees.",
+        "lesson_ids": [
+          "analytical-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-7:orbitrap-resolving-power-scaling",
+      "type": "numeric",
+      "prompt": "An Orbitrap mass analyzer at fixed transient duration exhibits resolving power scaling as R(m/z) = R_200 * sqrt(200 / (m/z)), where R_200 is the nominal resolving power specified at m/z = 200. To baseline-resolve a synthetic isobaric doublet at m/z = 450.00 differing by Delta m = 0.0150 Da (requiring R = m / Delta m at m/z = 450.00), calculate the minimum nominal resolving power R_200 required at m/z = 200. Enter the bare number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 45000.0,
+        "unit": "",
+        "tolerance": 150.0,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First compute required R(450) = 450.00 / 0.0150, then invert R(450) = R_200 * sqrt(200 / 450).",
+        "solution": "Required R(450) = 450.00 / 0.0150 = 30000. Since sqrt(200 / 450) = 2/3, R_200 = 30000 * (3/2) = 45000.",
+        "lesson_ids": [
+          "analytical-chemistry-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:purnell-required-length",
+      "type": "numeric",
+      "prompt": "Two synthetic closely eluting analytes have selectivity alpha = 1.08 and second-peak retention factor k_2' = 3.00 on a column operating at plate height H = 6.00 μm. Using the inverted Purnell equation N_req = 16 * R_s^2 * (alpha / (alpha - 1))^2 * ((1 + k_2') / k_2')^2 and L_req = N_req * H, calculate the minimum column length L_req in mm required to reach baseline resolution R_s = 1.50. Enter the bare number only (in mm).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 69.984,
+        "unit": "",
+        "tolerance": 0.5,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute N_req first from the three squared factors, multiply by H = 6.00 μm, and divide by 1000 μm/mm.",
+        "solution": "N_req = 16 * 2.25 * (13.5)^2 * (4/3)^2 = 36 * 182.25 * (16/9) = 11664 plates. Thus L_req = 11664 * 6.00 μm = 69984 μm = 69.98 mm.",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-9:giddings-singlet-peaks",
+      "type": "numeric",
+      "prompt": "Under Giddings' Poisson statistical overlap model for a complex synthetic gradient chromatogram with peak capacity n_c = 80.0 containing m_comp = 20 randomly distributed components, the expected number of fully isolated single-component peaks (singlets) is s = m_comp * exp(-2 * m_comp / n_c). Calculate the expected number of isolated singlet peaks s. Enter the bare number only.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-9-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 12.130613194252668,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate saturation factor alpha_sat = m_comp / n_c = 0.250 and compute s = m_comp * exp(-2 * alpha_sat).",
+        "solution": "2 * m_comp / n_c = 40.0 / 80.0 = 0.500, so s = 20 * exp(-0.500) = 12.13 isolated singlets.",
+        "lesson_ids": [
+          "analytical-chemistry-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-10:joule-heating-delta-t",
+      "type": "numeric",
+      "prompt": "A synthetic fused-silica CE capillary of inner radius r_c = 50.0 μm (5.00 × 10⁻⁵ m) filled with aqueous buffer (electrical conductivity kappa_cond = 0.800 S/m, thermal conductivity k_th = 0.600 W/(m·K)) operates under a uniform axial electric field E = 40000 V/m. Using the cylindrical steady-state conduction result Delta T_max = kappa_cond * E^2 * r_c^2 / (4 * k_th), calculate the centerline-to-wall temperature rise Delta T_max in K. Enter the bare number only (in K).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-10-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 1.3333333333333335,
+        "unit": "",
+        "tolerance": 0.03,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert r_c to meters (5.00 × 10⁻⁵ m), compute kappa_cond * E^2 * r_c^2, and divide by 4 * k_th.",
+        "solution": "E * r_c = (40000)(5.00 × 10⁻⁵) = 2.00 V, so kappa_cond * (E * r_c)^2 = 0.800 * 4.00 = 3.20 W/m; dividing by 4 * 0.600 = 2.40 W/(m·K) gives Delta T_max = 1.333 K.",
+        "lesson_ids": [
+          "analytical-chemistry-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-11:ise-voltage-drift-error",
+      "type": "numeric",
+      "prompt": "A synthetic divalent ion-selective electrode (z_A = +2) obeys the ideal Nernst equation at 298.15 K (slope 59.16 mV / z_A = 29.58 mV per decade). Suppose an uncalibrated liquid-junction drift shifts cell potential by Delta E = +2.00 mV. Using the exact Nernst ratio a_app / a_true = 10^(z_A * Delta E / 59.16 mV), calculate the resulting relative percentage error in apparent activity, 100 * (a_app - a_true) / a_true, in percent (%). Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-11-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 16.845839232758685,
+        "unit": "",
+        "tolerance": 0.25,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Compute the exponent z_A * Delta E / 59.16 = 4.00 / 59.16, raise 10 to that power, subtract 1, and multiply by 100.",
+        "solution": "a_app / a_true = 10^(4.00 / 59.16) = 10^(0.067613) = 1.1685, yielding a +16.85% positive activity bias.",
+        "lesson_ids": [
+          "analytical-chemistry-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-12:horwitz-rsd-trace",
+      "type": "numeric",
+      "prompt": "Using the empirical Horwitz interlaboratory reproducibility trumpet law RSD_R (%) = 2^(1 - 0.5 * log10(C_frac)), calculate the benchmark interlaboratory relative standard deviation RSD_R in percent (%) at a synthetic trace analyte mass fraction C_frac = 1.00 × 10⁻⁵ (10.0 ppm). Enter the bare number only (in %).",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-12-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 11.313708498984761,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Evaluate log10(1.00 × 10⁻⁵) = -5.0, then compute 2^(1 - 0.5 * (-5.0)) = 2^(3.5).",
+        "solution": "log10(1.00 × 10⁻⁵) = -5, so exponent is 1 - 0.5(-5) = 3.5 and RSD_R = 2^3.5 = 8 * sqrt(2) = 11.31%.",
+        "lesson_ids": [
+          "analytical-chemistry-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      }
     }
   ]
 }
