@@ -1,0 +1,309 @@
+{
+  "schema_version": "1.0",
+  "id": "experimental-design-and-governance-audit-triage",
+  "version": "0.1.0",
+  "title": "Pre-registered experimental power, confounding & data-governance audit triage",
+  "layer": 2,
+  "summary": "Audit a synthetic pre-registered preclinical/in-vitro senescence-biomarker study dossier (STUDY-SYN-402): inspect the preregistration lock and non-clinical data-governance gate first, verify biological vs technical replicate hierarchy (N_bio vs n_tech, ICC, and SE scaling), audit 2×2 batch-by-arm randomization balance and technician blinding, evaluate primary endpoint matching alongside Benjamini–Hochberg FDR and Bonferroni multiplicity across 20 exploratory biomarkers, recompute achieved statistical power and 95% CI width at true independent biological N_bio, seal the audit dossier digest, and submit an evidence-based diagnosis and disposition. Strictly non-clinical, non-IRB synthetic educational exercise — never clinical trial approval, human-subjects regulatory review, or legal/compliance guidance.",
+  "scenario": "A synthetic preclinical in-vitro senescence-biomarker and cellular-longevity study dossier (STUDY-SYN-402) reports a statistically significant intervention benefit on an aging-associated biomarker readout. Its locked pre-registration charter specifies primary endpoint SA-BM-01 (composite senescence index, target effect d = 1.00 SD at two-sided α = 0.05 and ≥ 80% power, planned N_bio ≥ 18 independent biological units per arm), double-blind 1:1 balanced randomization across Batch A (Technician 1) and Batch B (Technician 2), and Benjamini–Hochberg FDR control (q ≤ 0.05; Bonferroni α/20 = 0.0025) across 20 secondary exploratory biomarkers (BM-02 through BM-21). Inspect the preregistration and non-clinical data-governance gate first, run all four methodological audit probes to separate a nominal valid pre-registered study from pseudoreplicated technical wells (claimed n = 72/arm collapsing to N_bio = 6 × 12 wells), unblinded batch-by-arm confounding (85% treated in Batch A / unblinded Tech 1 vs 85% control in Batch B), or uncorrected multiplicity / FDR leakage (null primary p ≈ 0.41 with cherry-picked secondary p ≈ 0.028 collapsing to q_BH ≈ 0.56), seal the audit dossier digest, and submit your final classification and disposition. Strictly non-clinical, non-IRB synthetic educational simulation only — not clinical trial authorization, IRB determination, or regulatory guidance.",
+  "guided_steps": [
+    "Inspect the preregistration and non-clinical data-governance gate first to confirm the locked pre-data protocol charter (primary endpoint SA-BM-01, planned N_bio ≥ 18/arm for ≥ 80% power at d = 1.00, double-blind 1:1 batching, and BH-FDR q ≤ 0.05 across 20 secondary biomarkers).",
+    "Audit the biological vs technical replicate hierarchy to confirm whether technical assay wells were collapsed to independent biological units N_bio before inference (detecting claimed n = 72/arm collapsing to N_bio = 6 × 12 wells with SE artificially shrunk by √12 ≈ 3.46×).",
+    "Audit the 2×2 batch-by-arm randomization ledger and technician blinding log to verify balanced allocation (Cramér's V ≤ 0.25, double-blind intact) and check whether the treatment contrast survives within-batch stratification (catching 85% treated in Batch A under unblinded Tech 1 vs 85% control in Batch B).",
+    "Evaluate primary endpoint matching and Benjamini–Hochberg FDR / Bonferroni multiplicity across all 20 exploratory biomarkers to catch post-hoc outcome switching where a null primary endpoint (p ≈ 0.41) is masked by an unadjusted cherry-picked secondary biomarker (p ≈ 0.028 → q_BH ≈ 0.56).",
+    "Recompute achieved statistical power (at planned d = 1.00, α = 0.05) and 95% confidence-interval width at the true independent biological unit count N_bio to confirm ≥ 80% power and unbiased interval precision.",
+    "Seal the immutable audit dossier and provenance digest once all four methodological probes are logged.",
+    "Submit the classified audit finding and study disposition: accept the synthetic study dossier only when nominal pre-registered criteria are verified across every audit probe; quarantine any pseudoreplicated, batch-confounded, multiplicity-leaked, or incompletely audited study."
+  ],
+  "parameters": [
+    {
+      "name": "planned_bio_n_per_arm",
+      "value": 18,
+      "unit": "units/arm",
+      "label": "Pre-registered minimum independent biological units per arm",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-statistics-confidence",
+        "location": "Confidence interval precision and independent sample-size scaling"
+      }
+    },
+    {
+      "name": "planned_effect_d",
+      "value": 1.0,
+      "unit": "SD",
+      "label": "Pre-registered target standardized composite biomarker shift (Cohen's d)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic preclinical composite biomarker target effect size yielding ~83% two-sample t-test power at N_bio = 18/arm and two-sided α = 0.05."
+      }
+    },
+    {
+      "name": "alpha_two_sided",
+      "value": 0.05,
+      "unit": "p",
+      "label": "Two-sided primary significance threshold (α)",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-statistics-nhst",
+        "location": "Null hypothesis significance testing, Type I error control, and rejection thresholds"
+      }
+    },
+    {
+      "name": "target_power_pct",
+      "value": 80.0,
+      "unit": "%",
+      "label": "Minimum pre-registered statistical power target (1 - β)",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-statistics-nhst",
+        "location": "Statistical power, Type II error rate β, and study sample-size adequacy"
+      }
+    },
+    {
+      "name": "secondary_endpoint_count",
+      "value": 20,
+      "unit": "endpoints",
+      "label": "Number of secondary exploratory senescence/longevity biomarkers screened",
+      "source": {
+        "kind": "cited",
+        "source_id": "kennedy-2014-geroscience",
+        "location": "Multi-pathway aging and chronic-disease biomarker panels in geroscience research"
+      }
+    },
+    {
+      "name": "fdr_q_threshold",
+      "value": 0.05,
+      "unit": "q",
+      "label": "Benjamini–Hochberg false discovery rate (FDR) control ceiling",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-statistics-nhst",
+        "location": "Multiple hypothesis testing and false-discovery inflation under repeated screening"
+      }
+    },
+    {
+      "name": "bonferroni_alpha",
+      "value": 0.0025,
+      "unit": "p",
+      "label": "Bonferroni per-test threshold across 20 exploratory biomarkers (α / 20)",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-statistics-nhst",
+        "location": "Family-wise error control across simultaneous significance tests"
+      }
+    },
+    {
+      "name": "max_batch_cramers_v",
+      "value": 0.25,
+      "unit": "V",
+      "label": "Upper Cramér's V ceiling for acceptable 2×2 batch-by-arm randomization balance",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Audit gate separating balanced 1:1 batch allocation (V ≤ 0.11) from severe 85%/15% batch-by-arm confounding (V = 0.70)."
+      }
+    },
+    {
+      "name": "max_se_deflation_ratio",
+      "value": 1.15,
+      "unit": "×",
+      "label": "Maximum tolerated biological-to-reported SE ratio before flagging pseudoreplication",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Properly unit-averaged inference yields SE ratio 1.00×; pooling 12 nested wells per biological unit shrinks SE by √12 ≈ 3.46×."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "inspect_preregistration_governance",
+      "label": "Inspect preregistration & data-governance gate",
+      "params": []
+    },
+    {
+      "name": "audit_replicate_hierarchy",
+      "label": "Audit biological vs technical replicate hierarchy",
+      "params": []
+    },
+    {
+      "name": "audit_batch_randomization",
+      "label": "Audit batch-by-arm randomization & blinding log",
+      "params": []
+    },
+    {
+      "name": "evaluate_multiplicity_fdr",
+      "label": "Evaluate primary endpoint & BH-FDR / Bonferroni multiplicity",
+      "params": []
+    },
+    {
+      "name": "compute_biological_power_ci",
+      "label": "Compute power & 95% CI width at true biological N",
+      "params": []
+    },
+    {
+      "name": "seal_audit_dossier",
+      "label": "Seal audit dossier & lock provenance digest",
+      "params": []
+    },
+    {
+      "name": "submit_audit_verdict",
+      "label": "Submit audit diagnosis & study disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Study audit finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-valid-preregistered-study",
+              "label": "Nominal valid pre-registered study (balanced biological N = 18/arm, blinded, BH-FDR controlled, ≥ 80% power)"
+            },
+            {
+              "value": "pseudoreplicated-technical-units",
+              "label": "Pseudoreplicated technical units (claimed n = 72/arm collapses to N_bio = 6 × 12 wells; SE shrunk by √12)"
+            },
+            {
+              "value": "unblinded-batch-confounding",
+              "label": "Unblinded batch-by-arm confounding (85% treated in Batch A / unblinded Tech 1 vs 85% control in Batch B)"
+            },
+            {
+              "value": "uncorrected-multiplicity-fdr-leak",
+              "label": "Uncorrected multiplicity / FDR leak (primary endpoint null p ≈ 0.41; cherry-picked secondary p ≈ 0.028 → q_BH ≈ 0.56)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Study dossier disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "accept-preregistered-study",
+              "label": "Accept synthetic study dossier for pre-registered archive & downstream meta-analysis"
+            },
+            {
+              "value": "quarantine-for-reanalysis-or-redesign",
+              "label": "Quarantine study claims — require biological-unit reanalysis, multiplicity disclosure, or blinded redesign"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "governance-gate-inspected",
+      "severity": "critical",
+      "description": "Inspect the preregistration protocol lock, non-clinical synthetic provenance attestation, and blinding charter before auditing study data.",
+      "rationale": "Auditing claims against a locked pre-data charter prevents moving goalposts, verifies non-clinical specimen governance, and establishes the prespecified primary endpoint and sample-size assumptions.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bioethics-ref-mit-ocw-24-06j-syllabus",
+        "location": "Research integrity, transparent study governance, and accountability in biomedical science"
+      }
+    },
+    {
+      "id": "replicate-hierarchy-audited",
+      "severity": "critical",
+      "description": "Audit biological vs technical replicate hierarchy (N_bio vs n_tech, ICC, DEFF, and SE scaling) to identify the true independent unit of inference.",
+      "rationale": "Treating correlated technical assay wells from the same biological lineage or cohort as independent replicates shrinks standard errors by √n_tech and fabricates false precision.",
+      "source": {
+        "kind": "cited",
+        "source_id": "developmental-biology-ref-mit-7-22-syllabus",
+        "location": "Biological experimental units, lineage/culture independence, and quantitative assay controls"
+      }
+    },
+    {
+      "id": "batch-randomization-audited",
+      "severity": "critical",
+      "description": "Audit the 2×2 batch-by-arm allocation table, technician blinding compliance, and within-batch stratified effect estimate.",
+      "rationale": "Processing treated and control biological units predominantly in different batches or under an unblinded technician confounds treatment effects with systematic batch and assessor bias, undermining scientific validity.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bioethics-ref-sep-clinical-research",
+        "location": "Scientific validity as an ethical prerequisite of research, bias mitigation, and methodological rigor"
+      }
+    },
+    {
+      "id": "multiplicity-fdr-evaluated",
+      "severity": "critical",
+      "description": "Evaluate preregistered primary endpoint matching alongside Benjamini–Hochberg FDR and Bonferroni multiplicity across all 20 exploratory biomarkers.",
+      "rationale": "Screening 20 exploratory biomarkers at unadjusted α = 0.05 produces a 64% global-null false-positive chance; promoting a cherry-picked secondary p = 0.028 while hiding a null primary p = 0.41 invalidates inference.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-statistics-nhst",
+        "location": "Null hypothesis significance testing, p-value misinterpretation, and multiple-testing inflation"
+      }
+    },
+    {
+      "id": "biological-power-ci-verified",
+      "severity": "major",
+      "description": "Recompute achieved statistical power (at planned d = 1.00, α = 0.05) and 95% confidence-interval width using true independent biological N_bio.",
+      "rationale": "True biological N_bio governs both statistical power and 95% confidence-interval width; pseudoreplicated n = 72 hides that N_bio = 6 delivers only ~35% power and a wide CI straddling zero.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-statistics-confidence",
+        "location": "Confidence interval width, standard error of the mean, and sample-size precision"
+      }
+    },
+    {
+      "id": "audit-dossier-sealed",
+      "severity": "major",
+      "description": "Seal the immutable audit dossier and provenance digest after completing all four methodological probes and before submitting the final verdict.",
+      "rationale": "Recording a locked audit trail covering every methodological probe ensures traceable, reproducible quality governance before releasing or quarantining study claims.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the study dossier accurately as nominal valid pre-registered study, pseudoreplicated technical units, unblinded batch confounding, or uncorrected multiplicity / FDR leak.",
+      "rationale": "Correct remediation—hierarchical mixed-model reanalysis, blinded balanced replication, or transparent BH-FDR disclosure—requires pinpointing the exact statistical or design failure mode.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-study-disposition",
+      "severity": "critical",
+      "description": "Accept the synthetic study dossier only when nominal pre-registered validity is confirmed across all audit probes; quarantine any faulted or incompletely audited dossier.",
+      "rationale": "Advancing pseudoreplicated, batch-confounded, or FDR-leaked preclinical biomarker claims wastes downstream resources and undermines scientific validity.",
+      "source": {
+        "kind": "cited",
+        "source_id": "bioethics-ref-sep-clinical-research",
+        "location": "Scientific validity, proportionality, and ethical responsibility not to propagate invalid research claims"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "mit-ocw-statistics-nhst",
+      "use": "Link-only technical reference for null hypothesis significance testing, Type I/II error, statistical power, and multiple-testing inflation."
+    },
+    {
+      "source_id": "mit-ocw-statistics-confidence",
+      "use": "Link-only technical reference for confidence-interval construction, standard-error scaling, and sample-size precision."
+    },
+    {
+      "source_id": "bioethics-ref-mit-ocw-24-06j-syllabus",
+      "use": "Link-only curriculum comparator for research ethics, data governance, transparency, and scientific accountability concepts."
+    },
+    {
+      "source_id": "bioethics-ref-sep-clinical-research",
+      "use": "Link-only philosophical reference on scientific validity as a foundational research-ethics requirement (non-clinical conceptual scope only)."
+    },
+    {
+      "source_id": "kennedy-2014-geroscience",
+      "use": "Link-only scientific reference contextualizing multi-biomarker aging and preclinical geroscience endpoint panels."
+    },
+    {
+      "source_id": "developmental-biology-ref-mit-7-22-syllabus",
+      "use": "Link-only curriculum comparator contextualizing biological unit independence across distinct cell lineages/cohorts versus nested technical assay replicates."
+    }
+  ],
+  "limitations": [
+    "Strictly non-clinical, non-IRB synthetic educational methodological-audit exercise only — not human-subjects clinical trial approval, institutional review board (IRB) determination, medical guidance, or legal/regulatory compliance advice.",
+    "Synthetic two-sample equal-variance Student-t power, Kish design effect DEFF, 2×2 batch stratification, and independent Benjamini–Hochberg step-up adjustments simplify correlated multi-omic panels (Benjamini–Yekutieli), hierarchical linear mixed-effects models, and adaptive group-sequential stopping designs.",
+    "Real preclinical and biomedical research governance requires institutional data-management policies, domain biostatistician review, and applicable institutional oversight bodies outside the scope of this synthetic classroom simulator."
+  ]
+}

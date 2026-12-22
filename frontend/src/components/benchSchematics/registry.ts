@@ -3,7 +3,8 @@ export type SchematicGroup =
   | "wave7-engineering"
   | "wetlab-core"
   | "wetlab-culture"
-  | "wave9-engineering";
+  | "wave9-engineering"
+  | "wave10-core-science";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 hardware & engineering schematics (5)
@@ -38,6 +39,12 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   "concrete-cylinder-compression-and-rebar-qa-triage": "wave9-engineering",
   "microgrid-inverter-sync-and-relay-triage": "wave9-engineering",
   "enzyme-kinetics-and-uv-vis-unknown-triage": "wave9-engineering",
+  // Wave 10A core science, mechanics, calorimetry, numerical & audit schematics (5)
+  "afm-indentation-and-cell-traction-triage": "wave10-core-science",
+  "bomb-calorimetry-and-gas-kinetics-triage": "wave10-core-science",
+  "pendulum-gyro-and-forced-oscillator-triage": "wave10-core-science",
+  "numerical-ode-stability-and-conditioning-triage": "wave10-core-science",
+  "experimental-design-and-governance-audit-triage": "wave10-core-science",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

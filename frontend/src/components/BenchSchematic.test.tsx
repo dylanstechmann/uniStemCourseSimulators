@@ -1,5 +1,12 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
+import { readdirSync, readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { beforeAll, describe, expect, it } from "vitest";
+import {
+  benchCatalog,
+  benchCategories,
+  benchProtocolsForCourse,
+} from "../benchCatalog";
 import type { BenchRun } from "../types";
 import BenchSchematic, { SCHEMATIC_PROTOCOLS } from "./BenchSchematic";
 
@@ -23,8 +30,19 @@ function makeRun(
 }
 
 describe("BenchSchematic", () => {
-  it("renders nothing for unknown protocols and registers all 27 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(27);
+  beforeAll(async () => {
+    await Promise.all([
+      import("./benchSchematics/hardwareViews"),
+      import("./benchSchematics/wave7EngineeringViews"),
+      import("./benchSchematics/wetLabCoreViews"),
+      import("./benchSchematics/wetLabCultureViews"),
+      import("./benchSchematics/wave9EngineeringViews"),
+      import("./benchSchematics/wave10CoreScienceViews"),
+    ]);
+  }, 30_000);
+
+  it("renders nothing for unknown protocols and registers all 32 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(32);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -951,5 +969,468 @@ describe("BenchSchematic", () => {
       await screen.findByText("Relay 25: Δθ 38.4° (OUT OF SYNC)"),
     ).toBeInTheDocument();
     gridFault.unmount();
+  });
+
+  it("renders all 5 Wave 10A core-science, math & audit schematics cleanly in neutral and active states with zero leakage", async () => {
+    const wave10Neutral: [string, string][] = [
+      [
+        "afm-indentation-and-cell-traction-triage",
+        "Synthetic AFM nanoindentation & cell-traction schematic",
+      ],
+      [
+        "bomb-calorimetry-and-gas-kinetics-triage",
+        "Synthetic isoperibol calorimeter & ideal-gas closure schematic",
+      ],
+      [
+        "pendulum-gyro-and-forced-oscillator-triage",
+        "Synthetic forced damped oscillator & Bode sweep schematic",
+      ],
+      [
+        "numerical-ode-stability-and-conditioning-triage",
+        "Synthetic numerical conditioning, ODE stability & flux closure schematic",
+      ],
+      [
+        "experimental-design-and-governance-audit-triage",
+        "Synthetic experimental design, power & governance audit schematic",
+      ],
+    ];
+    for (const [protocolId, heading] of wave10Neutral) {
+      const { unmount } = render(
+        <BenchSchematic run={makeRun(protocolId, [])} />,
+      );
+      expect(
+        await screen.findByRole("img", { name: heading }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText(
+          /MISMATCH|BOTTOMING|ADHESION|HEAT LEAK|ZERO DRIFT|IGNITION OFFSET|TILT BIAS|EDDY DRAG|SOFTENING|ILL-CONDITIONED|BLOWUP|INVERTED|PSEUDOREPLICATED|CONFOUNDED|FDR LEAK|UNDERPOWERED/,
+        ),
+      ).toBeNull();
+      unmount();
+    }
+
+    // 1. AFM thin-gel bottoming + clamped TFM + parked head
+    const afm = render(
+      <BenchSchematic
+        run={makeRun(
+          "afm-indentation-and-cell-traction-triage",
+          [
+            {
+              title: "Synthetic AFM & cell-traction bench",
+              rows: [
+                [
+                  "Optical lever & thermal tune",
+                  "k_c 0.045 N/m, f0 11.4 kHz, SUM 4.20 V",
+                ],
+                [
+                  "Hard-glass InvOLS check",
+                  "42.2 nm/V (1.00× preset; verified)",
+                ],
+                [
+                  "Baseline Hertz indentation",
+                  "E_app 6.45 kPa at 600 nm (F 2.65 nN, R² 0.962)",
+                ],
+                [
+                  "Cell traction (TFM beads)",
+                  "T_rms 245 Pa, u_rms 0.23 µm (clamped beads)",
+                ],
+                [
+                  "Depth probe (200 vs 1200 nm)",
+                  "E200 4.78 → E1200 7.45 kPa (1.56×, h 3.5 µm, δ/h 0.34)",
+                ],
+                [
+                  "Z-piezo head & SLD laser",
+                  "parked (+120 µm clearance, SLD standby)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_depth_dependence_probe",
+              label: "Depth probe",
+              params: {},
+              clock_minutes: 8,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Strong depth stiffening.",
+                  data: {
+                    e_app_200_kpa: 4.78,
+                    e_app_1200_kpa: 7.45,
+                    stiffening_ratio: 1.56,
+                    measured_gel_thickness_um: 3.5,
+                    delta_over_h_1200: 0.34,
+                    bottoming_detected: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByText("Depth 200→1200: 1.56× · δ/h 0.34 (BOTTOMING)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/TFM: u_rms 0\.23 µm.*\(CLAMPED\)/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Z-Piezo: parked (+120 µm, SLD standby)"),
+    ).toBeInTheDocument();
+    afm.unmount();
+
+    // 2. Calorimetry jacket heat leak + vented standby
+    const cal = render(
+      <BenchSchematic
+        run={makeRun(
+          "bomb-calorimetry-and-gas-kinetics-triage",
+          [
+            {
+              title: "Synthetic isoperibol calorimeter & gas-law bench",
+              rows: [
+                [
+                  "Vessel seal & ambient zero",
+                  "seal intact; vented P_zero = +0.08 kPa (within ±0.5 kPa)",
+                ],
+                [
+                  "Isoperibol jacket & pre-period",
+                  "25.00 °C (equilibrated; r1 = +0.01080 K/min)",
+                ],
+                [
+                  "Calorimetry thermal pulse",
+                  "ΔT_obs 2.4120 K, raw |Δu| 24.310 kJ/g (-8.03%)",
+                ],
+                [
+                  "Regnault–Pfaundler drift",
+                  "k_leak 0.01240 min⁻¹, δT_RP +0.2140 K, |Δu|_RP 26.440 kJ/g (+0.02%) [HIGH LEAK]",
+                ],
+                ["Vessel pressure & standby", "ambient vented (safe standby)"],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "evaluate_regnault_pfaundler_drift",
+              label: "RP drift",
+              params: {},
+              clock_minutes: 22,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Elevated jacket cooling constant.",
+                  data: {
+                    r1_k_per_min: 0.0108,
+                    r2_k_per_min: -0.0195,
+                    k_leak_per_min: 0.0124,
+                    delta_t_obs_k: 2.412,
+                    delta_t_rp_k: 0.214,
+                    delta_u_rp_kj_per_g: 26.44,
+                    rp_thermal_error_pct: 0.02,
+                    elevated_heat_leak: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByText(/RP Drift: k_leak 0\.0124.*\(HEAT LEAK\)/),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Vessel: vented safe standby")).toBeInTheDocument();
+    cal.unmount();
+
+    // 3. Forced oscillator with live Bode curve_samples + nonlinear softening
+    const osc = render(
+      <BenchSchematic
+        run={makeRun(
+          "pendulum-gyro-and-forced-oscillator-triage",
+          [
+            {
+              title: "Synthetic forced oscillator & DAQ bench",
+              rows: [
+                ["Transport lock pin", "removed (rotor free)"],
+                [
+                  "Static sensor zero-offset",
+                  "a_DC +0.01 m/s² (tilt +0.1° — within ±0.5°)",
+                ],
+                ["Harmonic drive motor", "standby (disarmed & verified)"],
+                [
+                  "Frequency sweep (amplitude & phase)",
+                  "f_peak 2.38 Hz, θ_enc 42.4°, θ_acc 42.4°, φ(f0) -148.2°, Q_bw 8.1",
+                ],
+                [
+                  "Amplitude-linearity check",
+                  "probe 5.8° @ 2.50 Hz vs cfg 42.4° @ 2.38 Hz (Δf -0.12 Hz, acc/enc 1.000)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_frequency_sweep",
+              label: "Frequency sweep",
+              params: { start_freq_hz: 1.8, end_freq_hz: 3.2 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Softening sweep.",
+                  data: {
+                    peak_freq_hz: 2.38,
+                    peak_amp_enc_deg: 42.4,
+                    peak_amp_acc_deg: 42.4,
+                    acc_to_enc_ratio: 1.0,
+                    phase_at_f0_deg: -148.2,
+                    q_from_bandwidth: 8.1,
+                    large_angle_flagged: true,
+                    sweep_bracketed_resonance: true,
+                    curve_samples: [
+                      {
+                        f_hz: 1.8,
+                        amp_enc_deg: 7.4,
+                        amp_acc_deg: 7.4,
+                        phase_deg: -9.5,
+                      },
+                      {
+                        f_hz: 2.38,
+                        amp_enc_deg: 42.4,
+                        amp_acc_deg: 42.4,
+                        phase_deg: -92.0,
+                      },
+                      {
+                        f_hz: 2.5,
+                        amp_enc_deg: 18.2,
+                        amp_acc_deg: 18.2,
+                        phase_deg: -148.2,
+                      },
+                      {
+                        f_hz: 3.2,
+                        amp_enc_deg: 5.5,
+                        amp_acc_deg: 5.5,
+                        phase_deg: -172.0,
+                      },
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByText(/Bode: f_pk 2\.38 Hz.*\(SOFTENING\)/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Bode Amplitude & Phase Sweep"),
+    ).toBeInTheDocument();
+    osc.unmount();
+
+    // 4. Numerical solver ODE blowup + inverted face + archive lock
+    const num = render(
+      <BenchSchematic
+        run={makeRun(
+          "numerical-ode-stability-and-conditioning-triage",
+          [
+            {
+              title: "Synthetic numerical solver verification bench",
+              rows: [
+                [
+                  "Benchmark contract",
+                  "loaded (κ₂ ≤ 1000, drift ≤ 1e-04, flux ≤ 1e-04)",
+                ],
+                [
+                  "Linear residual & SVD (Ax = b)",
+                  "||r||₂ 1.50e-11, κ₂ 18.4, min/max pivot 0.34 (well-conditioned)",
+                ],
+                [
+                  "ODE step-halving (h, h/2, h/4)",
+                  "Forward Euler h=0.05 s: G=-1.50 (BLOWUP max|y_f|=58.2); h/2=0.025 s stabilized",
+                ],
+                [
+                  "Gauss flux closure (∂Ω vs Ω)",
+                  "Φ_surf +2.1000 vs Φ_vol +4.5000 (ΔΦ -2.4000, rel err 5.33e-01 — MISMATCH)",
+                ],
+                [
+                  "Boundary face-normal audit",
+                  "5/6 outward, face +x INVERTED (-1; ΔΦ = 2×|Φ_+x|, fixed rel err 1.20e-16)",
+                ],
+                ["Verification archive", "locked (5 probes archived)"],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_ode_step_halving_check",
+              label: "ODE step-halving",
+              params: {},
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Stiffness blowup.",
+                  data: {
+                    pipeline_scheme: "forward-euler",
+                    base_step_s: 0.05,
+                    amplification_factors: [-1.5, -0.25, 0.375],
+                    abs_amplification_base: 1.5,
+                    stiffness_blowup: true,
+                    rk4_ref_abs_amp: 0.61,
+                    backward_euler_ref_amp: 0.286,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "audit_boundary_face_normals",
+              label: "Audit normals",
+              params: {},
+              clock_minutes: 6,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Inverted +x.",
+                  data: {
+                    face_orientations: {
+                      "+x": -1,
+                      "-x": 1,
+                      "+y": 1,
+                      "-y": 1,
+                      "+z": 1,
+                      "-z": 1,
+                    },
+                    inverted_faces: ["+x"],
+                    all_normals_outward: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByText(/ODE: FE \|G\|=1\.50 \(STIFFNESS BLOWUP\)/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Gauss flux: face +x INVERTED (-1 normal)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Archive: LOCKED (5 probes)")).toBeInTheDocument();
+    num.unmount();
+
+    // 5. Experimental audit pseudoreplication + batch confounding + BH-FDR leak + sealed dossier
+    const audit = render(
+      <BenchSchematic
+        run={makeRun(
+          "experimental-design-and-governance-audit-triage",
+          [
+            {
+              title: "Synthetic experimental design & governance audit bench",
+              rows: [
+                [
+                  "Preregistration & governance gate",
+                  "verified (STUDY-SYN-402 locked; primary SA-BM-01; non-clinical synthetic)",
+                ],
+                [
+                  "Replicate hierarchy (N_bio vs n_tech)",
+                  "COLLAPSED: claimed n = 72/arm → N_bio = 6 × 12 wells (SE shrunk 3.46×; FAIL)",
+                ],
+                [
+                  "Batch-by-arm randomization & blinding",
+                  "CONFOUNDED (85% Trt A / 85% Ctrl B; V = 0.70; Tech 1 UNBLINDED; FAIL)",
+                ],
+                [
+                  "Multiplicity & BH-FDR (20 biomarkers)",
+                  "FDR LEAK: primary p = 0.41 (null); BM-14 raw p = 0.028 → q_BH = 0.56 (0/20 q ≤ 0.05; FAIL)",
+                ],
+                [
+                  "Biological-N power & 95% CI",
+                  "UNDERPOWERED: N_bio = 6/arm power 35.1% (claimed 99.9%), CI [-0.52, +1.84]",
+                ],
+                [
+                  "Audit dossier seal & digest",
+                  "SEALED (4/4 probes; digest a1b2c3d4e5f6)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "audit_batch_randomization",
+              label: "Audit batch",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Batch confounded.",
+                  data: {
+                    treated_batch_a: 17,
+                    treated_batch_b: 3,
+                    control_batch_a: 3,
+                    control_batch_b: 17,
+                    treated_batch_a_pct: 85.0,
+                    control_batch_b_pct: 85.0,
+                    cramers_v: 0.7,
+                    blinding_intact: false,
+                    batch_balance_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByText(/Hierarchy: N_bio=6 × 12.*\(PSEUDOREPLICATED\)/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Batch: 85% Trt A.*\(CONFOUNDED\)/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Multiplicity: BM-14 q_BH=0.56 · 0/20 (FDR LEAK)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Power: 35.1% (UNDERPOWERED) · SEALED (4/4)"),
+    ).toBeInTheDocument();
+    audit.unmount();
+  });
+
+  it("covers all 80 catalog courses in benchCatalog.ts and registers schematics for all 32 protocols", () => {
+    expect(benchCategories.map((c) => c.id)).toContain("core-science");
+    expect(benchCategories).toHaveLength(5);
+    expect(benchCatalog).toHaveLength(32);
+
+    for (const proto of benchCatalog) {
+      expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);
+    }
+
+    const coursesDir = resolve(process.cwd(), "../content/courses");
+    const courseIds = readdirSync(coursesDir, { withFileTypes: true })
+      .filter((entry) => entry.isDirectory())
+      .map((entry) => {
+        const meta = JSON.parse(
+          readFileSync(resolve(coursesDir, entry.name, "course.json"), "utf8"),
+        ) as { id: string };
+        return meta.id;
+      })
+      .sort();
+
+    expect(courseIds).toHaveLength(80);
+    const unlinked = courseIds.filter(
+      (id) => benchProtocolsForCourse(id).length === 0,
+    );
+    expect(unlinked).toEqual([]);
   });
 });

@@ -1,0 +1,366 @@
+{
+  "schema_version": "1.0",
+  "id": "bomb-calorimetry-and-gas-kinetics-triage",
+  "version": "0.1.0",
+  "title": "Isoperibol calorimetry, ideal-gas & transport closure triage",
+  "layer": 2,
+  "summary": "Equilibrate and triage an inert synthetic isoperibol calorimeter and sealed ideal-gas closure bench (nominal calorimeter constant C_cal = 10.15 kJ/K, benzoic-acid reference |Δu| = 26.434 kJ/g): inspect vessel seal integrity and ambient-vented gauge transducer zero, equilibrate the 25.0 °C jacket and pre-period drift baseline, run the synthetic thermal pulse, evaluate pre/post Regnault–Pfaundler heat-leak correction, check sealed PV = nRT molar recovery and N2 kinetic transport benchmarks, vent to ambient standby before opening for fuse-wire and residual-mass inspection, and issue a closure certification or quarantine-and-recalibrate disposition. Explicitly non-operational synthetic teaching simulation only — never real high-pressure oxygen charging or combustion-bomb hardware SOP guidance.",
+  "scenario": "A synthetic benzoic-acid reference check (~1.000 g tablet, certified |Δu| = 26.434 kJ/g) and inert N2 gas-law closure test (V = 0.350 L, nominal fill ~0.0600 mol) are queued on an inert teaching isoperibol calorimeter (nominal C_cal = 10.15 kJ/K, closure tolerance ±0.4%). Inspect the vessel seal and vented ambient pressure transducer zero, equilibrate the outer water jacket to 25.0 ± 0.2 °C with a 5-minute pre-period baseline, trigger the synthetic thermal pulse, and use Regnault–Pfaundler pre/post drift integration, sealed ideal-gas PV = nRT and kinetic-theory (v_rms, mean free path λ) closure, and post-vent fuse-wire/residual-mass inspection to distinguish nominal thermal & gas closure from a calorimeter jacket heat leak (elevated k_leak understating ΔT_obs), an incomplete ignition / fuse-blank offset, or a +14.5 kPa pressure transducer zero drift. Always vent and depressurize to ambient standby before opening the vessel or submitting your diagnosis. Explicitly non-operational synthetic educational model — never high-pressure oxygen charging, energetic combustion, or laboratory hardware SOP instructions.",
+  "guided_steps": [
+    "Inspect the synthetic vessel O-ring seal and record the ambient-vented gauge pressure transducer zero reading (nominal 0.0 ± 0.5 kPa) before pressurizing or pulsing.",
+    "Equilibrate the isoperibol water jacket to 25.0 ± 0.2 °C and log the 5-minute pre-period bucket drift slope r1 before triggering the synthetic thermal pulse.",
+    "Trigger the synthetic benzoic-acid reference thermal pulse (C_cal = 10.15 kJ/K, assumed fuse blank 0.200 kJ) and check whether raw ΔT_obs and apparent |Δu| close within ±0.4% of 26.434 kJ/g.",
+    "Evaluate the Regnault–Pfaundler drift correction from pre- and post-period slopes (r1, r2) to obtain k_leak and δT_RP; a jacket heat leak elevates k_leak above 0.0035 min⁻¹ and reconciles |Δu| once δT_RP is added.",
+    "While the synthetic vessel is still sealed, check ideal-gas PV = nRT molar recovery and inert N2 kinetic transport (v_rms and mean free path λ); compare raw vs ambient-zero-corrected recovery to isolate a pressure transducer zero drift.",
+    "Vent and depressurize the synthetic test vessel to ambient atmospheric pressure and return the calorimeter controller to safe standby before opening the vessel.",
+    "Open the vented vessel to measure residual unburned fuse wire length and crucible residue mass; incomplete ignition leaves excess wire stub and >1.5 mg residue whose correction reconciles apparent |Δu|.",
+    "Submit the classified bench condition and disposition: certify nominal closure only when all thermal and gas mass balances pass under equilibrated, fully verified conditions; quarantine and recalibrate any faulted or incomplete run."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_c_cal_kj_per_k",
+      "value": 10.15,
+      "unit": "kJ/K",
+      "label": "Nominal isoperibol calorimeter constant C_cal",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative synthetic constant-volume isoperibol calorimeter heat capacity calibrated against benzoic-acid reference runs."
+      }
+    },
+    {
+      "name": "benzoic_acid_delta_u_kj_per_g",
+      "value": 26.434,
+      "unit": "kJ/g",
+      "label": "Certified benzoic-acid reference specific internal energy |Δu|",
+      "source": {
+        "kind": "cited",
+        "source_id": "openstax-chemistry-2e-calorimetry",
+        "location": "Section 5.2 Calorimetry — constant-volume bomb calorimeter calibration and heat-capacity closure"
+      }
+    },
+    {
+      "name": "target_jacket_temp_c",
+      "value": 25.0,
+      "unit": "°C",
+      "label": "Target isoperibol outer water-jacket temperature",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard 298.15 K outer jacket setpoint for synthetic isoperibol baseline equilibration."
+      }
+    },
+    {
+      "name": "jacket_temp_tolerance_c",
+      "value": 0.2,
+      "unit": "°C",
+      "label": "Allowed isoperibol jacket temperature band (±)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Maintains bounded jacket-to-bucket thermal driving force for consistent pre/post drift tracking."
+      }
+    },
+    {
+      "name": "closure_tolerance_pct",
+      "value": 0.4,
+      "unit": "%",
+      "label": "Nominal thermal and gas mass-balance closure tolerance (±)",
+      "source": {
+        "kind": "cited",
+        "source_id": "openstax-chemistry-2e-calorimetry",
+        "location": "Section 5.2 Calorimetry — energy balance closure between thermal rise and reference heat release"
+      }
+    },
+    {
+      "name": "max_nominal_k_leak_per_min",
+      "value": 0.0035,
+      "unit": "min⁻¹",
+      "label": "Upper nominal Newton cooling constant k_leak",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-801sc-mechanics-syllabus",
+        "location": "Conservation of energy and dissipative heat-transfer accounting"
+      }
+    },
+    {
+      "name": "vessel_volume_l",
+      "value": 0.35,
+      "unit": "L",
+      "label": "Fixed internal gas volume V of sealed synthetic vessel",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Nominal 350 mL synthetic vessel cavity used for constant-volume PV = nRT molar closure."
+      }
+    },
+    {
+      "name": "ambient_pressure_kpa",
+      "value": 101.3,
+      "unit": "kPa",
+      "label": "Nominal laboratory ambient atmospheric pressure",
+      "source": {
+        "kind": "cited",
+        "source_id": "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+        "location": "Thermodynamic state variables and ideal-gas pressure-temperature relations"
+      }
+    },
+    {
+      "name": "max_zero_offset_kpa",
+      "value": 0.5,
+      "unit": "kPa",
+      "label": "Maximum acceptable ambient-vented gauge transducer zero offset (±)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Gauge zero drift beyond ±0.5 kPa introduces systematic error in calculated molar gas recovery n = PV/(RT)."
+      }
+    },
+    {
+      "name": "nominal_wire_length_cm",
+      "value": 10.0,
+      "unit": "cm",
+      "label": "Installed synthetic ignition wire length",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Initial synthetic fuse wire length installed before pulse; nominal unburned stub is ~2.0 cm."
+      }
+    },
+    {
+      "name": "wire_energy_kj_per_cm",
+      "value": 0.025,
+      "unit": "kJ/cm",
+      "label": "Synthetic fuse wire energy equivalent per centimeter",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Linear thermal blank contribution per centimeter of consumed synthetic ignition wire."
+      }
+    },
+    {
+      "name": "nominal_assumed_blank_kj",
+      "value": 0.2,
+      "unit": "kJ",
+      "label": "Assumed nominal ignition-wire blank energy (8.0 cm consumed)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Default software blank deduction assuming nominal wire burn and complete synthetic tablet consumption."
+      }
+    },
+    {
+      "name": "max_nominal_residue_mg",
+      "value": 1.5,
+      "unit": "mg",
+      "label": "Upper nominal unconsumed crucible residue mass",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Crucible residue above 1.5 mg indicates incomplete synthetic tablet reaction shifting apparent |Δu|."
+      }
+    },
+    {
+      "name": "nominal_gas_moles_mol",
+      "value": 0.06,
+      "unit": "mol",
+      "label": "Nominal inert N2 fill charge for sealed gas-law closure",
+      "source": {
+        "kind": "cited",
+        "source_id": "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+        "location": "Ideal-gas equation of state PV = nRT, Maxwell–Boltzmann speed, and mean free path transport"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "inspect_vessel_and_ambient_zero",
+      "label": "Inspect vessel seal & ambient pressure zero",
+      "params": []
+    },
+    {
+      "name": "equilibrate_jacket_and_preperiod",
+      "label": "Equilibrate jacket & log pre-period baseline",
+      "params": [
+        {
+          "name": "jacket_temp_c",
+          "label": "Isoperibol jacket setpoint",
+          "type": "number",
+          "min": 18.0,
+          "max": 35.0,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "name": "trigger_synthetic_calorimetry_pulse",
+      "label": "Trigger synthetic benzoic-acid thermal pulse",
+      "params": []
+    },
+    {
+      "name": "evaluate_regnault_pfaundler_drift",
+      "label": "Evaluate Regnault–Pfaundler drift correction",
+      "params": []
+    },
+    {
+      "name": "check_vessel_gas_closure",
+      "label": "Check sealed ideal-gas PV=nRT & transport closure",
+      "params": []
+    },
+    {
+      "name": "vent_vessel_to_standby",
+      "label": "Vent vessel to ambient & return to standby",
+      "params": []
+    },
+    {
+      "name": "inspect_fuse_and_residual_mass",
+      "label": "Open vented vessel: inspect fuse length & residual mass",
+      "params": []
+    },
+    {
+      "name": "submit_calorimetry_diagnosis",
+      "label": "Submit calorimetry & gas-closure diagnosis",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Calorimetry & gas-law diagnosis",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-thermal-and-gas-closure",
+              "label": "Nominal thermal & gas-law closure (C_cal = 10.15 kJ/K; |Δu| and n = PV/(RT) within ±0.4%)"
+            },
+            {
+              "value": "calorimeter-jacket-heat-leak",
+              "label": "Calorimeter jacket heat leak (elevated k_leak understating ΔT_obs; reconciled by Regnault–Pfaundler correction)"
+            },
+            {
+              "value": "incomplete-ignition-fuse-offset",
+              "label": "Incomplete ignition / fuse-blank offset (unburned wire stub & crucible residue shifting apparent |Δu|)"
+            },
+            {
+              "value": "pressure-transducer-zero-drift",
+              "label": "Pressure transducer zero drift (+14.5 kPa vented gauge offset biasing n = PV/(RT) molar recovery)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Calibration & closure disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "certify-nominal-closure",
+              "label": "Certify nominal synthetic calorimetry & gas-law closure baseline"
+            },
+            {
+              "value": "quarantine-and-recalibrate",
+              "label": "Quarantine run and service/recalibrate affected subsystem (jacket insulation, ignition blank, or pressure zero)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "seal-and-ambient-zero-checked",
+      "severity": "major",
+      "description": "Inspect vessel seal integrity and record the ambient-vented pressure transducer zero reading before triggering the calorimetry pulse.",
+      "rationale": "Verifying O-ring containment and recording the ambient vented gauge zero baseline prevents unattributed pressure offsets from corrupting ideal-gas molar closure.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "jacket-and-preperiod-equilibrated",
+      "severity": "critical",
+      "description": "Equilibrate the isoperibol water jacket to 25.0 ± 0.2 °C and log the 5-minute pre-period temperature drift baseline before triggering the pulse.",
+      "rationale": "Stable outer-jacket temperature control and pre-period slope tracking are required to establish Newton cooling drift rates for accurate constant-volume heat accounting.",
+      "source": {
+        "kind": "cited",
+        "source_id": "openstax-chemistry-2e-calorimetry",
+        "location": "Section 5.2 Calorimetry — constant-volume thermal baseline and heat transfer accounting"
+      }
+    },
+    {
+      "id": "calorimetry-pulse-recorded",
+      "severity": "critical",
+      "description": "Trigger the synthetic benzoic-acid reference thermal pulse and log pre-, main-, and post-period temperatures.",
+      "rationale": "Recording the full temperature-time trace establishes raw ΔT_obs, apparent |Δu|, and post-period cooling behavior needed for energy closure.",
+      "source": {
+        "kind": "cited",
+        "source_id": "openstax-chemistry-2e-calorimetry",
+        "location": "Section 5.2 Calorimetry — bomb calorimetry heat release q = C_cal · ΔT"
+      }
+    },
+    {
+      "id": "regnault-pfaundler-drift-evaluated",
+      "severity": "major",
+      "description": "Evaluate pre/post cooling slopes (r1, r2), cooling constant k_leak, and Regnault–Pfaundler integral correction δT_RP.",
+      "rationale": "Integrating Newton cooling heat exchange separates elevated jacket heat leaks that understate ΔT_obs from true reaction-energy shortfalls.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-801sc-mechanics-syllabus",
+        "location": "Conservation of energy and dissipative transfer accounting"
+      }
+    },
+    {
+      "id": "ideal-gas-closure-checked",
+      "severity": "major",
+      "description": "Measure sealed vessel pressure and temperature to verify ideal-gas molar recovery n = PV/(RT) and kinetic transport scaling (v_rms, λ) before venting.",
+      "rationale": "Comparing raw and ambient-zero-corrected molar recovery directly isolates transducer zero drift from thermal calorimetry errors and verifies kinetic-theory scaling.",
+      "source": {
+        "kind": "cited",
+        "source_id": "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+        "location": "Ideal gas equation of state PV = nRT and kinetic-theory transport properties"
+      }
+    },
+    {
+      "id": "vessel-vented-to-standby",
+      "severity": "critical",
+      "description": "Vent and depressurize the sealed synthetic vessel to ambient atmospheric pressure and return the calorimeter controller to safe standby before opening or concluding.",
+      "rationale": "Depressurizing to ambient standby before opening any pressurized vessel or ending a bench run is a fundamental mechanical and thermal safety interlock.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fuse-and-residual-mass-inspected",
+      "severity": "major",
+      "description": "Open the vented vessel to measure residual unburned fuse wire length and crucible residue mass, reconciling apparent |Δu|.",
+      "rationale": "Incomplete synthetic pellet reaction or unburned ignition wire reduces released heat and shifts apparent |Δu| even when jacket insulation and gas closure are nominal.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the synthetic bench state accurately as nominal thermal & gas closure, calorimeter jacket heat leak, incomplete ignition / fuse offset, or pressure transducer zero drift.",
+      "rationale": "Correctly isolating thermal leak, ignition blank, and gauge-zero failure modes prevents mis-adjusting C_cal to mask an underlying hardware or calibration error.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-closure-disposition",
+      "severity": "critical",
+      "description": "Certify nominal closure only when fault is none and all thermal, gas-law, standby, and post-vent checks pass under equilibrated conditions; otherwise quarantine and recalibrate.",
+      "rationale": "Certifying a calorimeter constant or gas closure baseline from an unverified or faulted run propagates systematic enthalpy and mass-balance errors into downstream experiments.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "openstax-chemistry-2e-calorimetry",
+      "use": "Link-only factual reference for constant-volume calorimetry, calorimeter heat capacity C_cal, and thermal energy balance."
+    },
+    {
+      "source_id": "statistical-quantum-physics-ref-mit-8-044-spring-2013-syllabus",
+      "use": "Link-only curriculum comparator for thermodynamic state variables, ideal-gas PV = nRT closure, Maxwell–Boltzmann speeds, and kinetic-theory mean free path."
+    },
+    {
+      "source_id": "mit-801sc-mechanics-syllabus",
+      "use": "Link-only curriculum comparator for energy conservation, mechanical-thermal energy accounting, and kinetic collision pressure concepts."
+    }
+  ],
+  "limitations": [
+    "Explicitly non-operational synthetic educational teaching model only — never real high-pressure oxygen charging, energetic combustion-bomb assembly, ignition wiring, or laboratory pressure-vessel SOP guidance.",
+    "The lumped isoperibol ODE, constant-heat-capacity C_cal approximation, ideal-gas PV = nRT equation of state, and hard-sphere N2 mean free path simplify real-gas compressibility (Z ≠ 1), nitric/sulfuric acid thermochemical washback corrections, spatial thermal gradients, and non-ideal transport.",
+    "Real constant-volume bomb calorimeters involve high-pressure oxygen cylinders, ignition circuits, and sealed pressure vessels that carry severe overpressure and combustion hazards; always follow manufacturer manuals, pressure-vessel inspection codes, and supervised institutional SOPs."
+  ]
+}

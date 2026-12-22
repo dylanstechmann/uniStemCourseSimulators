@@ -599,13 +599,13 @@ describe("catalog maturity and filtering", () => {
     const mixedCourses: CourseSummary[] = [
       ...courses,
       {
-        id: "calculus-1",
-        title: "Calculus I: Differential and Integral Calculus",
-        description: "Limits, derivatives, and integrals.",
+        id: "synthetic-no-bench-seminar",
+        title: "Synthetic Seminar Without Bench Lab",
+        description: "Fixture course intentionally lacking a bench protocol.",
         domain: "Mathematics",
         level: "Year 1",
         maturity: "partial",
-        version: "0.7.0",
+        version: "0.1.0",
         lesson_count: 14,
         limitations: ["Prototype simulation scope."],
       },
@@ -643,7 +643,7 @@ describe("catalog maturity and filtering", () => {
     await user.clear(searchInput);
     expect(
       within(grid).getByRole("link", {
-        name: "Calculus I: Differential and Integral Calculus",
+        name: "Synthetic Seminar Without Bench Lab",
       }),
     ).toBeInTheDocument();
 
@@ -662,14 +662,14 @@ describe("catalog maturity and filtering", () => {
     ).toBeInTheDocument();
     expect(
       within(grid).queryByRole("link", {
-        name: "Calculus I: Differential and Integral Calculus",
+        name: "Synthetic Seminar Without Bench Lab",
       }),
     ).not.toBeInTheDocument();
 
     await user.click(benchToggle);
     expect(
       within(grid).getByRole("link", {
-        name: "Calculus I: Differential and Integral Calculus",
+        name: "Synthetic Seminar Without Bench Lab",
       }),
     ).toBeInTheDocument();
   });
