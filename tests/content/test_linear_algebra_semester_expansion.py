@@ -256,7 +256,7 @@ def test_defective_powers_exponential_and_norm_derivative_contrast():
 
 def test_mixed_proof_packets_deliver_and_keep_unreviewed_open_practice():
     assert len(NEW) == 20
-    assert MANIFEST["version"] == "0.5.1" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.6.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     scheduled = [lid for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]]
     assert len(scheduled) == len(set(scheduled)) == 22

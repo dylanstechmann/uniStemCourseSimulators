@@ -23,26 +23,63 @@ Vary the two factors independently in all combinations: soft and stiff gels, eac
 
 ## Analyzing a 2×2 result
 
-**Synthetic mean spread area (μm²):**
+**Synthetic mean spread area ($\mu\mathrm{m}^2$):**
 
-| | low ligand | high ligand |
+| | low ligand ($L$) | high ligand ($H$) |
 |---|---|---|
-| soft | 900 | 1300 |
-| stiff | 1400 | 2600 |
+| soft ($S$) | 900 | 1300 |
+| stiff ($T$) | 1400 | 2600 |
 
-- **Main effect of stiffness** (average of stiff minus soft across ligand levels): ((1400 + 2600) − (900 + 1300)) / 2 = 900 μm².
-- **Main effect of ligand**: ((1300 + 2600) − (900 + 1400)) / 2 = 800 μm².
-- **Interaction**: half the difference between the ligand effect on stiff gels (2600 − 1400 = 1200) and on soft gels (1300 − 900 = 400): (1200 − 400) / 2 = 400 μm².
+Denote the four condition means by $\bar{A}_{SL} = 900$, $\bar{A}_{SH} = 1300$, $\bar{A}_{TL} = 1400$, and $\bar{A}_{TH} = 2600\;\mu\mathrm{m}^2$. Using standard $2\times 2$ factorial effect coding (each factor at $\pm 1$, $\bar{A}_{ij} = \mu + \frac{1}{2}M_E x_E + \frac{1}{2}M_L x_L + \frac{1}{2}I_{EL} x_E x_L$):
 
-A nonzero interaction means the effect of one factor depends on the level of the other: here, extra ligand helps much more on stiff gels. That pattern is consistent with a requirement for both adhesion sites and resistance to pull before adhesions mature, but these are synthetic numbers, and an interaction in data is a statement about the measurement, not proof of a mechanism. With replicate-level data, the effects come with standard errors and are usually tested with a two-way analysis of variance.
+$$
+\begin{aligned}
+M_E &= \frac{(\bar{A}_{TL} + \bar{A}_{TH}) - (\bar{A}_{SL} + \bar{A}_{SH})}{2} = \frac{(1400 + 2600) - (900 + 1300)}{2} = 900\;\mu\mathrm{m}^2, \\
+M_L &= \frac{(\bar{A}_{SH} + \bar{A}_{TH}) - (\bar{A}_{SL} + \bar{A}_{TL})}{2} = \frac{(1300 + 2600) - (900 + 1400)}{2} = 800\;\mu\mathrm{m}^2, \\
+I_{EL} &= \frac{(\bar{A}_{TH} - \bar{A}_{TL}) - (\bar{A}_{SH} - \bar{A}_{SL})}{2} = \frac{(2600 - 1400) - (1300 - 900)}{2} = \frac{1200 - 400}{2} = 400\;\mu\mathrm{m}^2.
+\end{aligned}
+$$
+
+- **Main effect of stiffness:** $M_E = 900\;\mu\mathrm{m}^2$ (average of stiff minus soft across ligand levels).
+- **Main effect of ligand:** $M_L = 800\;\mu\mathrm{m}^2$ (average of high minus low ligand across stiffness levels).
+- **Interaction:** $I_{EL} = 400\;\mu\mathrm{m}^2$, half the difference between the ligand effect on stiff gels ($1200\;\mu\mathrm{m}^2$) and on soft gels ($400\;\mu\mathrm{m}^2$).
+
+A nonzero interaction ($I_{EL} \neq 0$) means the effect of one factor depends on the level of the other: here, extra ligand raises spread area by $1200\;\mu\mathrm{m}^2$ on stiff gels versus $400\;\mu\mathrm{m}^2$ on soft gels. That pattern is consistent with a requirement for both adhesion sites and resistance to pull before adhesions mature, but these are synthetic numbers, and an interaction in data is a statement about the measurement, not proof of a mechanism. With replicate-level data, the effects come with standard errors and are usually tested with a two-way analysis of variance.
 
 ## Ligand density in physical terms
 
-Surface densities are often reported per area in moles. A synthetic coupling of 10⁻¹² mol/cm² equals 10⁻¹² × 6.022×10²³ / 10⁸ = 6022 molecules per μm² (1 cm² = 10⁸ μm²). If evenly spread on a square lattice, the spacing is 1/√(density) = 13 nm. Integrin-based adhesion is sensitive to ligand spacing on the scale of tens of nanometers, so spacing can matter more than total amount, and clustered and evenly spread presentations of the same average density can behave differently.
+Surface densities are often reported as moles per area, $c_{\mathrm{mol}}$. Converting to number density $\rho_{\mathrm{surf}}$ via Avogadro's constant $N_A = 6.022 \times 10^{23}\;\mathrm{mol}^{-1}$ and $1\;\mathrm{cm}^2 = 10^8\;\mu\mathrm{m}^2$, and estimating center-to-center spacing $d_{\mathrm{sq}}$ on an idealized square lattice ($\rho_{\mathrm{surf}}\,d_{\mathrm{sq}}^2 = 1$), gives
+
+$$
+\rho_{\mathrm{surf}} = c_{\mathrm{mol}}\,N_A, \qquad d_{\mathrm{sq}} = \frac{1}{\sqrt{\rho_{\mathrm{surf}}}}.
+$$
+
+For a synthetic coupling of $c_{\mathrm{mol}} = 10^{-12}\;\mathrm{mol/cm}^2$:
+
+$$
+\begin{aligned}
+\rho_{\mathrm{surf}} &= \frac{10^{-12}\;\mathrm{mol/cm}^2 \times 6.022 \times 10^{23}\;\mathrm{mol}^{-1}}{10^8\;\mu\mathrm{m}^2/\mathrm{cm}^2} = 6022\;\mathrm{molecules}/\mu\mathrm{m}^2, \\
+d_{\mathrm{sq}} &= \frac{1}{\sqrt{6022\;\mu\mathrm{m}^{-2}}} \approx 0.0129\;\mu\mathrm{m} \approx 13\;\mathrm{nm}.
+\end{aligned}
+$$
+
+(On a hexagonal lattice of the same number density, nearest-neighbor spacing is slightly larger by a geometric factor $(2/\sqrt{3})^{1/2} \approx 1.075$, giving about $14\;\mathrm{nm}$.) Integrin-based adhesion is sensitive to ligand spacing on the scale of tens of nanometers, so spacing can matter more than total amount, and clustered versus evenly spread presentations of the same average density can behave differently.
 
 ## Traction forces
 
-Cells pull on their substrate. Traction force microscopy tracks beads embedded in a gel of known stiffness and calculates the traction stress field. A total force is the integral of traction stress over area. With a synthetic average traction of 300 Pa over 1000 μm² of adhesive area: F = 300 N/m² × 1000 × 10⁻¹² m² = 300 nN. The calculation depends on knowing the gel's modulus, which is another reason to measure it.
+Cells pull on their substrate. Traction force microscopy tracks beads embedded in a gel of known stiffness and infers the traction stress field $\mathbf{T}(\mathbf{x})$. The total force magnitude over an adhesive contact area $A_{\mathrm{adh}}$ with mean traction stress $\bar{T}$, and the corresponding elastic strain energy scale on a substrate of modulus $E$ and adhesion size $a \sim \sqrt{A_{\mathrm{adh}}}$, are
+
+$$
+F = \iint_{A_{\mathrm{adh}}} \|\mathbf{T}(\mathbf{x})\|\,dA = \bar{T}\,A_{\mathrm{adh}}, \qquad U_{\mathrm{TFM}} = \frac{1}{2}\iint \mathbf{T}\cdot\mathbf{u}\,dA \sim \frac{F^2}{E a}.
+$$
+
+With a synthetic average traction stress of $\bar{T} = 300\;\mathrm{Pa} = 300\;\mathrm{N/m}^2$ over $A_{\mathrm{adh}} = 1000\;\mu\mathrm{m}^2 = 1000 \times 10^{-12}\;\mathrm{m}^2$:
+
+$$
+F = (300\;\mathrm{N/m}^2) \times (1000 \times 10^{-12}\;\mathrm{m}^2) = 3.00 \times 10^{-7}\;\mathrm{N} = 300\;\mathrm{nN}.
+$$
+
+Because traction inversion scales linearly with the substrate's elastic modulus $E$, accurate measurement of gel stiffness is essential before interpreting cell forces.
 
 ## Common mistakes
 
@@ -53,13 +90,21 @@ Cells pull on their substrate. Traction force microscopy tracks beads embedded i
 
 ## Worked example
 
-**Problem.** A study reports that cells spread 1,500 μm² more on stiff gels than soft gels, but stiff gels in that study carried twice the ligand. Using the synthetic factorial above, how much of that difference could ligand alone explain?
+**Problem.** A study reports that cells spread $1{,}500\;\mu\mathrm{m}^2$ more on stiff gels than soft gels, but stiff gels in that study carried twice the ligand. Using the synthetic factorial above, how much of that difference could ligand alone explain?
 
-**Step 1.** Compare soft-high with soft-low: 1300 − 900 = 400 μm² from ligand at fixed (soft) stiffness.
+**Step 1.** Compare soft-high with soft-low at fixed (soft) stiffness:
 
-**Step 2.** The confounded comparison is stiff-high versus soft-low: 2600 − 900 = 1700 μm², which includes stiffness, ligand and their interaction.
+$$
+\bar{A}_{SH} - \bar{A}_{SL} = 1300 - 900 = 400\;\mu\mathrm{m}^2.
+$$
 
-**Step 3.** Without the factorial, this comparison cannot separate those contributions. The factorial shows that stiffness alone at low ligand adds 500 μm², ligand alone on soft gels adds 400 μm², and the remaining 800 μm² is the extra benefit of having both, the difference of differences (twice the interaction effect as defined above).
+**Step 2.** The confounded diagonal comparison is stiff-high versus soft-low, which decomposes algebraically into simple stiffness effect, simple ligand effect, and the full difference of differences ($2 I_{EL}$):
+
+$$
+\bar{A}_{TH} - \bar{A}_{SL} = (\bar{A}_{TL} - \bar{A}_{SL}) + (\bar{A}_{SH} - \bar{A}_{SL}) + 2 I_{EL} = 500 + 400 + 800 = 1700\;\mu\mathrm{m}^2.
+$$
+
+**Step 3.** Without the factorial, the confounded comparison cannot separate those contributions. The factorial shows that stiffness alone at low ligand adds $500\;\mu\mathrm{m}^2$, ligand alone on soft gels adds $400\;\mu\mathrm{m}^2$, and the remaining $800\;\mu\mathrm{m}^2$ is the extra benefit of having both—the difference of differences, equal to twice the interaction effect $I_{EL}$ defined above.
 
 ## Limits of this lesson
 

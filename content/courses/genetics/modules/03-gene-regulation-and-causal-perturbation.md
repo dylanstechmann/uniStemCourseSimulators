@@ -13,11 +13,29 @@ By the end of this lesson, you should be able to:
 
 A cis-regulatory element acts on the same DNA molecule as the sequence that contains it. Promoters and enhancers are common cis-regulatory elements: sequence differences can alter the transcription of a linked allele. A trans-acting regulator is a diffusible product, such as a transcription factor or regulatory RNA, that can influence targets on either homolog and at multiple genomic locations. “Cis” and “trans” describe the relationship between the regulator and its target; they do not, by themselves, identify a variant as causal.
 
-Allele-specific expression can help distinguish these models. In a heterozygous cell, both alleles share most of the same trans environment. If one allele contributes fewer RNA molecules than the other, that imbalance supports a cis-linked effect. Equal expression does not rule out every cis effect, and imbalance can also arise from imprinting, allele-specific chromatin, mapping bias, or technical noise. Calibrating RNA allelic counts against genomic DNA and using appropriate controls helps identify technical bias. Even a validated imbalance localizes an effect to a haplotype; it does not necessarily identify the causal nucleotide.
+Let $E_{\text{ref}}$ and $E_{\text{alt}}$ denote the transcript abundance originating from the reference and alternate haplotypes inside a single heterozygous cell, and write a multiplicative decomposition separating a shared trans environment factor $T$ from allele-specific cis activities $C_{\text{ref}}$ and $C_{\text{alt}}$:
+
+$$
+E_{\text{ref}} = T \cdot C_{\text{ref}}, \qquad E_{\text{alt}} = T \cdot C_{\text{alt}} \implies \frac{E_{\text{alt}}}{E_{\text{ref}}} = \frac{C_{\text{alt}}}{C_{\text{ref}}}.
+$$
+
+In a heterozygous cell, the shared trans factor $T$ cancels in the allelic ratio. If one allele contributes fewer RNA molecules than the other ($E_{\text{alt}}/E_{\text{ref}} \ne 1$), that imbalance supports a cis-linked effect. Equal expression does not rule out every cis effect (for instance, opposing linked cis changes can cancel), and imbalance can also arise from imprinting, allele-specific chromatin, mapping bias, or technical noise. Calibrating RNA allelic counts against matched genomic DNA helps identify copy-number or alignment bias. Even a validated imbalance localizes an effect to a haplotype; it does not necessarily identify the causal nucleotide.
 
 ## Synthetic example: an allelic imbalance
 
-Suppose a synthetic heterozygous cell sample has 100 normalized RNA reads from a reference-linked allele and 60 from an alternate-linked allele at a transcribed marker. Matched genomic DNA reads are balanced at 100 and 100, so a simple DNA calibration does not explain the RNA imbalance. The alternate-to-reference RNA ratio is 60/100 = 0.60. Since both alleles are measured in the same trans environment, this pattern supports a cis-linked regulatory difference in this sample.
+Suppose a synthetic heterozygous cell sample has $\mathrm{RNA}_{\text{ref}} = 100$ normalized RNA reads from a reference-linked allele and $\mathrm{RNA}_{\text{alt}} = 60$ from an alternate-linked allele at a transcribed marker. Matched genomic DNA reads are balanced at $\mathrm{DNA}_{\text{ref}} = 100$ and $\mathrm{DNA}_{\text{alt}} = 100$, so a simple DNA calibration does not explain the RNA imbalance. The DNA-calibrated alternate-to-reference expression ratio is:
+
+$$
+R_{\text{ASE}} = \frac{\mathrm{RNA}_{\text{alt}} / \mathrm{RNA}_{\text{ref}}}{\mathrm{DNA}_{\text{alt}} / \mathrm{DNA}_{\text{ref}}} = \frac{60 / 100}{100 / 100} = 0.60,
+$$
+
+corresponding to a relative expression reduction of $1 - R_{\text{ASE}} = 1 - 0.60 = 0.40$ ($40\%$ lower abundance on the alternate haplotype, or $\log_2(0.60) \approx -0.737$). Under the null hypothesis of equal allelic counts ($p_0 = 0.5$) across $n = 160$ RNA reads, the alternate fraction is $\hat{p} = 60/160 = 0.375$, yielding a binomial normal-approximation test statistic of:
+
+$$
+z = \frac{60 - 160(0.5)}{\sqrt{160(0.5)(0.5)}} = \frac{-20}{\sqrt{40}} \approx -3.16.
+$$
+
+Because both alleles are measured in the same trans environment and matched genomic DNA is balanced ($1:1$), this pattern supports a cis-linked regulatory difference in this sample.
 
 That observation does not establish that the nearby variant caused the difference. Another linked change on the same haplotype, allele-specific epigenetic regulation, or an unrecognized measurement artifact could explain it. A population-level expression association can likewise arise because a marker tags a causal variant through linkage disequilibrium. Stronger evidence requires a perturbation that changes the candidate sequence or regulatory element while holding the surrounding genetic background as constant as practical.
 
@@ -29,11 +47,17 @@ CRISPR interference (CRISPRi) uses a catalytically inactive Cas protein to targe
 
 ## Controls and an evidence ladder
 
-A useful design compares the candidate perturbation with a matched control in the same genetic background and cellular context. Independent guides or independently derived edits can reveal sequence-specific off-target effects or clone-specific behavior. A non-targeting guide or sham edit controls for delivery and handling effects. Confirm that the intended sequence or regulator changed, and measure the predicted molecular readout as well as the relevant phenotype. When feasible, a rescue provides a second test: restoring the missing gene product or regulatory activity should reverse the phenotype if the loss caused it.
+A useful design compares the candidate perturbation with a matched control in the same genetic background and cellular context. Let $Y_{\text{ctrl}}$, $Y_{\text{pert}}$, and $Y_{\text{rescue}}$ denote the mean molecular or cellular readout in the matched control, perturbed, and rescued conditions, respectively. The perturbation effect and fractional phenotypic rescue are summarized quantitatively as:
 
-Consider a synthetic example in which a promoter edit reduces target RNA and protein and changes a cell-state readout. An independently designed edit that produces the same pattern strengthens the result. If a promoter-independent, edit-resistant cDNA restores protein and the readout, the rescue supports a causal link between reduced gene product and phenotype. It does not prove that the candidate promoter variant is the only causal sequence, that the effect is direct, or that the same mechanism operates in another cell type or organism. A rescue can also mislead if the added product is expressed at an unrealistic level, so the size and context of the restoration matter.
+$$
+\Delta_{\text{pert}} = Y_{\text{pert}} - Y_{\text{ctrl}}, \qquad \rho_{\text{rescue}} = \frac{Y_{\text{rescue}} - Y_{\text{pert}}}{Y_{\text{ctrl}} - Y_{\text{pert}}},
+$$
 
-The evidence ladder therefore has several steps: an association nominates a region; allele-specific or expression measurements connect the region to a molecular phenotype; targeted perturbation tests whether changing the candidate element changes that phenotype; and an independent perturbation or rescue checks specificity. Each step answers a different question. Repeating an association or obtaining a smaller p-value can strengthen evidence that a locus is associated, but does not substitute for testing the mechanism.
+where $\rho_{\text{rescue}} \approx 1$ indicates restoration toward the control baseline (without over-shooting via supraphysiological overexpression, which would yield $\rho_{\text{rescue}} \gg 1$ or off-pathway compensation). Independent guides or independently derived edits reveal sequence-specific off-target effects or clone-specific behavior. A non-targeting guide or sham edit controls for delivery and handling effects. Confirm that the intended sequence or regulator changed, and measure the predicted molecular readout as well as the relevant phenotype. When feasible, a rescue provides a second test: restoring the missing gene product or regulatory activity should reverse the phenotype if the loss caused it.
+
+Consider a synthetic example in which a promoter edit reduces target RNA and protein (for instance, remaining expression $Y_{\text{pert}}/Y_{\text{ctrl}} = 0.60$, a $40\%$ reduction) and changes a cell-state readout. An independently designed edit that produces the same pattern strengthens the result. If a promoter-independent, edit-resistant cDNA restores protein and the readout ($\rho_{\text{rescue}} \approx 1$ at endogenous expression levels), the rescue supports a causal link between reduced gene product and phenotype. It does not prove that the candidate promoter variant is the only causal sequence, that the effect is direct, or that the same mechanism operates in another cell type or organism. A rescue can also mislead if the added product is expressed at an unrealistic level, so the size and context of the restoration matter.
+
+The evidence ladder therefore has several steps: an association nominates a region; allele-specific or expression measurements connect the region to a molecular phenotype; targeted perturbation tests whether changing the candidate element changes that phenotype; and an independent perturbation or rescue checks specificity. Each step answers a different question. Repeating an association or obtaining a smaller $p$-value can strengthen evidence that a locus is associated, but does not substitute for testing the mechanism.
 
 ## Common reasoning errors
 

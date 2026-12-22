@@ -1,6 +1,12 @@
 # How long will it take? Algorithmic cost, scaling and choosing data structures for research code
 
-Research code is usually written once and run on growing data. A script that takes a second on a pilot dataset can take hours on the full one, not because the computer is slow but because the work grows faster than the data. Thinking about cost in terms of how operations scale with input size (big-O notation) predicts this before it happens and points to the change that matters: usually a better algorithm or data structure, not a faster machine. This lesson estimates run times for common patterns with synthetic sizes and a stated assumption about speed.
+Research code is usually written once and run on growing data. A script that takes a second on a pilot dataset can take hours on the full one, not because the computer is slow but because the work grows faster than the data. Thinking about cost in terms of how operations scale with input size — asymptotic big-O notation — predicts this before it happens and points to the change that matters: usually a better algorithm or data structure, not a faster machine. Formally, a nonnegative operation count $T(n)$ satisfies $T(n) = O(g(n))$ if there exist constants $c > 0$ and $n_0 \ge 1$ such that
+
+$$
+0 \le T(n) \le c\,g(n) \qquad \text{for all } n \ge n_0.
+$$
+
+This lesson estimates run times for common patterns with synthetic sizes and a stated assumption about speed.
 
 ## Learning objectives
 
@@ -22,29 +28,53 @@ def close_pairs(points, threshold):
     return hits
 ```
 
-The inner body runs once for every pair, n(n − 1)/2 times. For n = 10,000 cells in an image, that is 49,995,000 distance computations. This is **O(n²)**: double n and the work roughly quadruples.
+The inner body runs once for every unordered pair $(i, j)$ with $0 \le i < j < n$:
 
-**Estimating time.** Assume, as a synthetic planning figure, that the loop body runs 10⁷ times per second in an interpreted language. Then the pairwise loop takes 49,995,000 / 10⁷ ≈ 5.0 s. At n = 100,000 it would take about 100 times longer, roughly 8 minutes. The constant (how fast each operation is) matters, but the exponent dominates as data grow.
+$$
+C(n) = \sum_{i=0}^{n-1} \sum_{j=i+1}^{n-1} 1 = \sum_{i=0}^{n-1} (n - 1 - i) = \frac{n(n - 1)}{2} = \frac{1}{2}n^2 - \frac{1}{2}n = \Theta(n^2).
+$$
+
+For $n = 10{,}000$ cells in an image, that is $C(10^4) = 10^4(9999)/2 = 49{,}995{,}000$ distance computations. This is **$O(n^2)$**: multiplying $n$ by $\alpha$ scales the leading term by $\alpha^2$, so doubling $n$ roughly quadruples the work.
+
+**Estimating time.** Assume, as a synthetic planning figure, that the loop body runs at rate $r = 10^7\;\text{ops/s}$ in an interpreted language. Then the runtime estimate and its scaling ratio under $n \mapsto \alpha n$ are
+
+$$
+T(n) \approx \frac{C(n)}{r} = \frac{49{,}995{,}000}{10^7\;\text{s}^{-1}} \approx 5.0\;\text{s}, \qquad \frac{T(\alpha n)}{T(n)} \approx \alpha^2.
+$$
+
+At $n = 100{,}000$ ($\alpha = 10$), it takes about $10^2 = 100$ times longer, roughly $500\;\text{s}$ (about $8$ minutes). The constant (how fast each operation is) matters, but the exponent dominates as data grow.
 
 ## Growth rates to recognize
 
 | Pattern | Growth | Example |
 |---|---|---|
-| single pass over data | O(n) | sum, mean, filter |
-| sort | O(n log n) | ranking genes by p-value |
-| binary search in sorted data | O(log n) | find a position in a sorted list |
-| all pairs | O(n²) | pairwise distances, naive duplicate check |
-| all subsets | O(2ⁿ) | exhaustive feature selection |
+| single pass over data | $O(n)$ | sum, mean, filter |
+| sort | $O(n \log n)$ | ranking genes by $p$-value |
+| binary search in sorted data | $O(\log n)$ | find a position in a sorted list |
+| all pairs | $O(n^2)$ | pairwise distances, naive duplicate check |
+| all subsets | $O(2^n)$ | exhaustive feature selection |
 
 ## Data structures change the exponent
 
-**Membership tests.** Checking whether an item is in a Python list scans it: O(n) per query, n/2 comparisons on average. Checking 10,000 identifiers against a list of 1,000,000 costs about 10,000 × 1,000,000/2 = 5.0×10⁹ comparisons, about 8 minutes at the assumed rate. A set or dict uses hashing: each lookup is O(1) on average, so the same job is about 10,000 operations, effectively instant. Converting the list to a set once costs O(n) and pays for itself after a handful of queries.
+**Membership tests.** Checking whether an item is in a Python list of length $n$ scans it sequentially: $O(n)$ per query, averaging $n/2$ comparisons per match (and $n$ for misses). Checking $q = 10{,}000$ identifiers against a list of $n = 1{,}000{,}000$ costs roughly
 
-**Sorting plus binary search.** If data are sorted once (O(n log n)), each search takes at most ⌈log₂ n⌉ steps: for 1,000,000 items, 20 steps instead of up to 1,000,000.
+$$
+C_{\text{list}}(n, q) \approx q \cdot \frac{n}{2} = 10^4 \times \frac{10^6}{2} = 5.0 \times 10^9\;\text{comparisons},
+$$
 
-**Spatial structures.** For "pairs closer than a threshold", binning points into a grid with cells as large as the threshold means each point is compared only with points in neighboring cells; for evenly spread points this is close to O(n).
+about $500\;\text{s}$ ($8$ minutes) at the assumed rate $r = 10^7\;\text{ops/s}$. A `set` or `dict` uses hashing: each lookup is $O(1)$ on average, so building the hash table once and running $q$ queries costs $O(n + q)$ overall — about $10{,}000$ lookup operations once built, effectively instant. Converting the list to a set costs $O(n)$ once and pays for itself after a handful of queries.
 
-**Vectorization.** Libraries such as NumPy execute loops in compiled code. The operation count is the same, but the per-operation cost can drop by one to two orders of magnitude compared with a Python loop. It changes the constant, not the exponent: an O(n²) algorithm vectorized is still O(n²) and can run out of memory building an n × n array.
+**Sorting plus binary search.** If data are sorted once in $O(n \log n)$ time, binary search halves the remaining search interval at every comparison ($S(n) = S(\lfloor n/2 \rfloor) + 1$), giving a worst-case bound of
+
+$$
+S(n) \le \lceil \log_2 n \rceil \implies S(10^6) \le \lceil \log_2(10^6) \rceil = \lceil 19.93 \rceil = 20\;\text{steps},
+$$
+
+instead of up to $1{,}000{,}000$ sequential comparisons.
+
+**Spatial structures.** For "pairs closer than a threshold $R$", binning points into a grid with cell width $R$ means each point is compared only with points in its own cell and adjacent neighbor cells ($3^d$ cells in $d$ dimensions); for evenly spread points at bounded density, this reduces the cost from $O(n^2)$ to near $O(n)$.
+
+**Vectorization.** Libraries such as NumPy execute loops in compiled code. The operation count $C(n)$ is unchanged, but the per-operation cost $c$ can drop by one to two orders of magnitude compared with a Python loop. Vectorization changes the constant factor, not the asymptotic exponent: an $O(n^2)$ algorithm vectorized is still $O(n^2)$ and can run out of memory building an $n \times n$ array ($8 n^2$ bytes in float64).
 
 ## When to optimize
 
@@ -54,19 +84,23 @@ Measure first. A profiler shows where time is actually spent, which is often not
 
 - Testing speed on a small sample and assuming linear scaling.
 - Using `in` on a large list inside a loop.
-- Building an n × n matrix when only nearby pairs are needed.
+- Building an $n \times n$ matrix when only nearby pairs are needed.
 - Optimizing before profiling, or without a correctness check.
 
 ## Worked example
 
-**Problem.** A pipeline deduplicates sample IDs by checking each new ID against a growing list. It takes 2 s for 5,000 IDs. Roughly how long for 50,000, and what fixes it?
+**Problem.** A pipeline deduplicates sample IDs by checking each new ID against a growing list. It takes $2\;\text{s}$ for $n_1 = 5{,}000$ IDs. Roughly how long for $n_2 = 50{,}000$, and what fixes it?
 
-**Step 1.** Each check scans the list, so the total work is about n²/2: O(n²).
+**Step 1.** Each check scans the list accumulated so far, so the total work is $\sum_{k=0}^{n-1} k \approx \frac{1}{2}n^2 = O(n^2)$.
 
-**Step 2.** Ten times more IDs means about 100 times the work: roughly 200 s.
+**Step 2.** Scaling the input size by $\alpha = n_2 / n_1 = 10$ multiplies quadratic work by $\alpha^2 = 100$:
 
-**Step 3.** Keeping seen IDs in a set makes each check O(1), so 50,000 IDs take about ten times as long as 5,000 under the new code, a fraction of a second. Confirm by timing both versions on the same input and checking that they produce the same output.
+$$
+T_{\text{list}}(n_2) \approx T_{\text{list}}(n_1)\left(\frac{n_2}{n_1}\right)^2 = 2\;\text{s} \times 10^2 = 200\;\text{s}.
+$$
+
+**Step 3.** Keeping seen IDs in a `set` makes each membership check $O(1)$ on average, so total work becomes $O(n)$: $50{,}000$ IDs take roughly $10$ times as long as $5{,}000$ under the set-based code, a fraction of a second. Confirm by timing both versions on the same input and checking that they produce the same output.
 
 ## Limits of this lesson
 
-The operation rate is a synthetic planning number; real speed depends on language, hardware, memory access and libraries. Big-O describes growth, not exact times.
+The operation rate is a synthetic planning number; real speed depends on language, hardware, memory access and libraries. Big-O describes asymptotic growth, not exact wall-clock times.

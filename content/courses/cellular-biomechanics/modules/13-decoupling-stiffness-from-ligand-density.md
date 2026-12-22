@@ -12,44 +12,109 @@ By the end of this lesson, you should be able to:
 
 ## What a confounded design costs
 
-Suppose stiffness and ligand mobility change together across the gels, with a correlation of r = 0.95 between them (on a logarithmic scale of stiffness). Regressing the marker on both explanatory variables gives estimates whose variance is inflated by the **variance inflation factor**
+Consider regressing a marker response $y$ on two standardized predictors $x_1$ (log stiffness) and $x_2$ (ligand mobility) with sample correlation $r$:
 
-**VIF = 1/(1 − r²) = 1/(1 − 0.95²) = 10.26,**
+$$
+y = \beta_0 + \beta_1 x_1 + \beta_2 x_2 + \epsilon, \qquad \frac{1}{n} X^\top X = \begin{pmatrix} 1 & r \\ r & 1 \end{pmatrix}.
+$$
 
-so the standard error of each effect is **3.20 times** as large as it would be if the two were uncorrelated, and the same precision would need about 10 times as many gels. With r = 1 (exactly proportional) the effects cannot be separated at all, and the data say only that the marker rises with crosslinker. A design in which the two are varied independently, so that their correlation is zero, has VIF = 1.
+Inverting the Gram matrix gives the sampling covariance of the ordinary least-squares slopes $\hat{\boldsymbol{\beta}} = (\hat{\beta}_1, \hat{\beta}_2)^\top$:
+
+$$
+\mathrm{Cov}(\hat{\boldsymbol{\beta}}) = \frac{\sigma_\epsilon^2}{n(1 - r^2)}\begin{pmatrix} 1 & -r \\ -r & 1 \end{pmatrix} \implies \mathrm{VIF} = \frac{1}{1 - r^2}, \qquad \frac{\mathrm{SE}(\hat{\beta}_j)}{\mathrm{SE}_{\perp}(\hat{\beta}_j)} = \sqrt{\mathrm{VIF}} = \frac{1}{\sqrt{1 - r^2}}.
+$$
+
+Here $\mathrm{VIF}$ is the **variance inflation factor** relative to an orthogonal (uncorrelated, $r = 0$) design. Suppose stiffness and ligand mobility co-vary across formulations with correlation $r = 0.95$:
+
+$$
+\mathrm{VIF} = \frac{1}{1 - 0.95^2} = \frac{1}{0.0975} = 10.26, \qquad \sqrt{\mathrm{VIF}} = \sqrt{10.26} = 3.20.
+$$
+
+Each effect estimate has a standard error $\mathbf{3.20\text{ times}}$ larger than in an orthogonal design, requiring roughly $10$ times as many independent gels to match the same precision. As $r \to 1$, $\mathrm{VIF} \to \infty$ (the matrix $X^\top X$ becomes singular): the two predictors are completely collinear, and the data show only that the marker rises with crosslinker. Varying the factors independently ($r = 0$) restores $\mathrm{VIF} = 1$.
 
 ## Measuring the quantity that was not controlled: ligand mobility
 
-Mobility of a tethered ligand can be measured by fluorescence recovery after photobleaching: a fluorescently labeled ligand is bleached in a circular spot of radius w, and the time t½ for the fluorescence to recover to half of its final level gives a diffusion coefficient. For a circular spot, D ≈ 0.224 w²/t½. **Synthetic example:** with w = 5 μm, a lightly crosslinked gel recovers with t½ = 12 s, so D = 0.224 × 5²/12 = **0.467 μm²/s**, and a gel with more crosslinker recovers with t½ = 30 s, so D = 0.187 μm²/s, a ratio of **2.5**. The mobility differs by a factor of 2.5 between the gels, and it must be reported as a characteristic of each formulation, together with the storage and loss moduli at culture conditions (see the rheology lesson) and the ligand density measured on the gel.
+Lateral mobility of a tethered ligand can be quantified by **fluorescence recovery after photobleaching (FRAP)**. A focused laser bleaches fluorophores inside a circular spot of radius $w$; unbleached molecules then enter the bleached zone by two-dimensional Fickian diffusion,
+
+$$
+\frac{\partial c}{\partial t} = D\,\nabla^2 c,
+$$
+
+yielding the Axelrod–Soumpasis half-recovery relation for a uniform circular bleach profile of radius $w$ and half-recovery time $t_{1/2}$:
+
+$$
+D \approx \frac{0.224\,w^2}{t_{1/2}}.
+$$
+
+**Synthetic example:** with bleach radius $w = 5\;\mu\mathrm{m}$, a lightly crosslinked gel recovers with $t_{1/2} = 12\;\mathrm{s}$, whereas a heavily crosslinked gel recovers with $t_{1/2} = 30\;\mathrm{s}$:
+
+$$
+D_{\mathrm{light}} = \frac{0.224 \times 5^2}{12} = 0.467\;\mu\mathrm{m}^2/\mathrm{s}, \qquad D_{\mathrm{heavy}} = \frac{0.224 \times 5^2}{30} = 0.187\;\mu\mathrm{m}^2/\mathrm{s}, \qquad \frac{D_{\mathrm{light}}}{D_{\mathrm{heavy}}} = \frac{30}{12} = 2.5.
+$$
+
+Mobility therefore differs by a factor of $\mathbf{2.5}$ between formulations, so $D$ must be measured and reported for each gel alongside $G'(\omega)$ and $G''(\omega)$ at culture conditions (see the rheology lesson) and verified surface ligand density.
 
 ## A crossed design
 
-The redesigned experiment varies the two factors independently. It crosses three stiffness levels (spaced logarithmically, for example 1, 10 and 100 kPa, adjusted without changing the ligand density or mobility, perhaps by changing the polymer content or the chemistry of the crosslinks) with two ligand densities (low and high, measured on the gels), and adds the control of a non-adhesive surface and a ligand-scrambled peptide. Each combination is made on several independent gels. With three gels per combination there are 18 gels. If 20 cells are imaged on each, there are 360 cells, but only 18 independent units, and the analysis is done on gel means, as the statistics lessons explain.
+The redesigned experiment varies the factors independently so $r = 0$ ($\mathrm{VIF} = 1$). It crosses three logarithmically spaced stiffness levels (for example $1$, $10$, and $100\;\mathrm{kPa}$, adjusted without altering ligand density or mobility by decoupling polymer backbone chemistry from crosslink presentation) with two verified ligand densities (low and high), plus a non-adhesive surface control and a scrambled-peptide control. With $3$ independent gels per stiffness–ligand cell across $3 \times 2 = 6$ combinations, there are $6 \times 3 = 18$ independent gels. Imaging $m = 20$ cells per gel yields $18 \times 20 = 360$ cell observations, yet only $18$ independent experimental units; inference must therefore operate on gel-level summaries or an explicit nested hierarchical model.
 
 ## The unit of analysis, with numbers
 
-Suppose the SD between gels is 6 points and the SD between cells within a gel is 15 points. The mean of 20 cells on a gel has SD √(6² + 15²/20) = **6.87**. A main effect is a difference between two arms of 9 gels each, with standard error 6.87 × √(2/9) = **3.24** points. Treating the 180 cells in each arm as independent would use the total SD √(6² + 15²) = 16.16 and give a standard error of 16.16 × √(2/180) = **1.70** points, which is 1.90 times too small. More cells per gel would not rescue the comparison, since the between-gel part of the variation remains; more gels would.
+Let $\sigma_{\mathrm{gel}}$ be the standard deviation between independent gels and $\sigma_{\mathrm{cell}}$ be the standard deviation between cells within a gel. For $m$ cells averaged on each gel and $n_g$ gels per arm in a two-arm comparison, the gel-mean standard deviation $\sigma_{\bar{g}}$, the correct gel-level standard error $\mathrm{SE}_{\mathrm{gel}}$, and the invalid naive cell-level standard error $\mathrm{SE}_{\mathrm{naive}}$ (which treats all $n_g m$ cells as independent) are
+
+$$
+\sigma_{\bar{g}} = \sqrt{\sigma_{\mathrm{gel}}^2 + \frac{\sigma_{\mathrm{cell}}^2}{m}}, \qquad \mathrm{SE}_{\mathrm{gel}} = \sigma_{\bar{g}}\sqrt{\frac{2}{n_g}}, \qquad \mathrm{SE}_{\mathrm{naive}} = \sqrt{\sigma_{\mathrm{gel}}^2 + \sigma_{\mathrm{cell}}^2}\sqrt{\frac{2}{n_g m}}.
+$$
+
+For synthetic parameters $\sigma_{\mathrm{gel}} = 6$ points, $\sigma_{\mathrm{cell}} = 15$ points, $m = 20$ cells/gel, and $n_g = 9$ gels per arm ($180$ cells per arm):
+
+$$
+\begin{aligned}
+\sigma_{\bar{g}} &= \sqrt{6^2 + \frac{15^2}{20}} = 6.87\;\text{points}, & \mathrm{SE}_{\mathrm{gel}} &= 6.87\sqrt{\frac{2}{9}} = 3.24\;\text{points}, \\
+\sigma_{\mathrm{tot}} &= \sqrt{6^2 + 15^2} = 16.16\;\text{points}, & \mathrm{SE}_{\mathrm{naive}} &= 16.16\sqrt{\frac{2}{180}} = 1.70\;\text{points}.
+\end{aligned}
+$$
+
+Treating the $180$ cells per arm as independent underestimates the true standard error by a factor of $3.24 / 1.70 = 1.90$. Because $\lim_{m \to \infty} \mathrm{SE}_{\mathrm{gel}} = \sigma_{\mathrm{gel}}\sqrt{2/n_g} = 2.83$ points, measuring more cells per gel cannot eliminate between-gel variation; increasing the number of independent gels $n_g$ is what improves precision.
 
 ## Common mistakes
 
-- Raising stiffness by crosslinker alone and attributing the result to stiffness.
-- Reporting stiffness without the ligand density and mobility of the same gels.
-- Analyzing cells as independent when the gels are the units.
-- Adding more cells per gel instead of more gels.
-- Omitting a non-adhesive and a scrambled-ligand control.
-- Spacing the stiffness values linearly over a wide range.
+- Raising stiffness by crosslinker concentration alone and attributing the biological outcome to stiffness.
+- Reporting gel stiffness without measuring ligand density and FRAP mobility on the same formulations.
+- Analyzing individual cells as independent replicates when gels are the experimental units.
+- Imaging more cells per gel instead of preparing more independent gels.
+- Omitting non-adhesive and scrambled-ligand specificity controls.
+- Spacing stiffness values linearly across a multi-decade range.
 
 ## Worked example
 
-**Problem.** Two explanatory variables are correlated with r = 0.9. Gels have a between-gel SD of 5 and a within-gel cell SD of 12, with 15 cells per gel and 6 gels per arm. Find the VIF, the standard error of a difference between arms using gel means and using cells, and the diffusion coefficient for a spot of radius 4 μm with t½ = 20 s.
+**Problem.** Two explanatory variables are correlated with $r = 0.9$. Gels have a between-gel standard deviation of $\sigma_{\mathrm{gel}} = 5$ and a within-gel cell standard deviation of $\sigma_{\mathrm{cell}} = 12$, with $m = 15$ cells per gel and $n_g = 6$ gels per arm ($90$ cells per arm). Find the $\mathrm{VIF}$, the standard error of a difference between arms using gel means versus naively using cells, and the diffusion coefficient for a circular bleach spot of radius $w = 4\;\mu\mathrm{m}$ with $t_{1/2} = 20\;\mathrm{s}$.
 
-**Step 1: VIF.** 1/(1 − 0.9²) = 5.26.
+**Step 1: variance inflation factor.**
 
-**Step 2: gel-level SE.** The SD of a gel mean is √(5² + 12²/15) = 5.88, and SE = 5.88 × √(2/6) = 3.40.
+$$
+\mathrm{VIF} = \frac{1}{1 - 0.9^2} = \frac{1}{0.19} = 5.26.
+$$
 
-**Step 3: naive cell-level SE.** √(5² + 12²) = 13.00, and SE = 13.00 × √(2/90) = 1.94, which is 1.75 times too small.
+**Step 2: gel-level standard error.**
 
-**Step 4: mobility.** D = 0.224 × 4²/20 = 0.179 μm²/s.
+$$
+\sigma_{\bar{g}} = \sqrt{5^2 + \frac{12^2}{15}} = 5.88, \qquad \mathrm{SE}_{\mathrm{gel}} = 5.88\sqrt{\frac{2}{6}} = 3.40.
+$$
+
+**Step 3: naive cell-level standard error.**
+
+$$
+\sigma_{\mathrm{tot}} = \sqrt{5^2 + 12^2} = 13.00, \qquad \mathrm{SE}_{\mathrm{naive}} = 13.00\sqrt{\frac{2}{90}} = 1.94,
+$$
+
+which is $3.40 / 1.94 = 1.75$ times too small.
+
+**Step 4: ligand mobility.**
+
+$$
+D = \frac{0.224 \times 4^2}{20} = 0.179\;\mu\mathrm{m}^2/\mathrm{s}.
+$$
 
 ## Limits of this lesson
 

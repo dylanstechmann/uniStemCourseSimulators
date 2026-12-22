@@ -11,11 +11,32 @@ By the end of this lesson, you should be able to:
 
 ## Read the effect, not only the p-value
 
-For a binary case-control outcome, a simple 2-by-2 table can summarize the association between a marker and case status. An odds ratio (OR) compares the odds among people with one genotype to the odds among those with another. An OR above 1 means the marker is associated with higher case odds in this sample; it is not a direct measure of absolute probability or risk. For a quantitative trait, a regression coefficient instead describes the expected trait difference per allele under the fitted model and in the model's units.
+For a binary case-control outcome, a $2 \times 2$ contingency table summarizes marker carrier counts $(a, b)$ among cases and $(c, d)$ among controls:
 
-Consider synthetic counts: among 500 cases, 250 carry a marker allele and 250 do not; among 500 controls, 200 carry it and 300 do not. The estimated OR is (250 × 300)/(250 × 200) = 1.50. A common large-sample standard error for the log OR is sqrt(1/250 + 1/250 + 1/200 + 1/300) ≈ 0.128. The approximate 95% interval is exp(log(1.50) ± 1.96 × 0.128), or about 1.17 to 1.93. Because this interval excludes 1, the synthetic sample is compatible with an association under the simple model. It does not say the marker caused the outcome.
+$$
+\widehat{\mathrm{OR}} = \frac{a / b}{c / d} = \frac{ad}{bc}.
+$$
 
-Effect size and uncertainty answer different questions from a p-value. A small p-value can reflect a precisely estimated but modest effect in a large sample. A confidence interval shows the range of effect values reasonably compatible with the model and data; it does not measure the probability that the particular variant is causal. GWAS scan many markers, so the analysis must account for multiple comparisons. A threshold addresses false-positive statistical signals under the chosen testing procedure, not causal mechanism.
+An odds ratio ($\mathrm{OR}$) compares the odds among people with one genotype to the odds among those with another. An $\mathrm{OR} > 1$ means the marker is associated with higher case odds in this sample; it is not a direct measure of absolute probability or risk. For a quantitative trait $Y$ regressed on allele dosage $G \in \{0, 1, 2\}$ with covariates $\mathbf{X}$, a linear model $Y = \beta_0 + \beta_G G + \boldsymbol{\gamma}^\top \mathbf{X} + \varepsilon$ estimates $\hat{\beta}_G$, the expected trait difference per allele copy in the trait's units.
+
+Consider synthetic counts: among $500$ cases, $a = 250$ carry a marker allele and $b = 250$ do not; among $500$ controls, $c = 200$ carry it and $d = 300$ do not. Using Woolf's large-sample variance on the natural log scale, $\mathrm{Var}(\ln \widehat{\mathrm{OR}}) \approx \frac{1}{a} + \frac{1}{b} + \frac{1}{c} + \frac{1}{d}$, we obtain:
+
+$$
+\begin{aligned}
+\widehat{\mathrm{OR}} &= \frac{250 \times 300}{250 \times 200} = 1.50, \\
+\mathrm{SE}(\ln \widehat{\mathrm{OR}}) &= \sqrt{\frac{1}{250} + \frac{1}{250} + \frac{1}{200} + \frac{1}{300}} = \sqrt{0.01633} \approx 0.1278.
+\end{aligned}
+$$
+
+Exponentiating the symmetric log-scale $95\%$ confidence interval $\ln \widehat{\mathrm{OR}} \pm 1.96\,\mathrm{SE}(\ln \widehat{\mathrm{OR}})$ yields the approximate 95% interval on the odds-ratio scale:
+
+$$
+\mathrm{CI}_{95\%}(\mathrm{OR}) = \exp\!\Big(\ln(1.50) \pm 1.96 \times 0.1278\Big) \approx \big[\,1.17,\; 1.93\,\big].
+$$
+
+Because this interval excludes the null value $\mathrm{OR} = 1$, the synthetic sample is compatible with an association under the simple model. It does not say the marker caused the outcome.
+
+Effect size and uncertainty answer different questions from a $p$-value. A small $p$-value can reflect a precisely estimated but modest effect in a large sample. A confidence interval shows the range of effect values reasonably compatible with the model and data; it does not measure the probability that the particular variant is causal. GWAS scan $M \sim 10^6$ markers simultaneously, so the analysis must account for multiple comparisons (for example, the conventional genome-wide significance threshold $p < 5 \times 10^{-8}$, corresponding to a Bonferroni correction of $\alpha = 0.05$ over roughly $10^6$ effectively independent common tests). A threshold addresses false-positive statistical signals under the chosen testing procedure, not causal mechanism.
 
 ## Check population and study context
 
@@ -25,7 +46,13 @@ Quality control, appropriate covariates, principal-component or relatedness adju
 
 ## Association points to a region, not necessarily a causal variant
 
-Nearby variants may be inherited together because of linkage disequilibrium (LD). A marker can therefore correlate with a phenotype by tagging a different causal variant on the same haplotype. A significant SNP inside a large LD block supports the conclusion that one or more variants in the region are associated under the study model. It does not, by itself, establish that the reported SNP is causal or that the nearest gene is responsible.
+Nearby variants may be inherited together because of linkage disequilibrium (LD). For two biallelic loci with alleles $A/a$ (frequency $p_A$) and $B/b$ (frequency $p_B$) and haplotype frequency $p_{AB}$, the covariance measure of linkage disequilibrium $D$ and the squared allelic correlation $r^2$ are defined by:
+
+$$
+D = p_{AB} - p_A p_B, \qquad r^2 = \frac{D^2}{p_A(1 - p_A)\,p_B(1 - p_B)} \in [0, 1].
+$$
+
+Under random mating without selection, recombination at rate $c$ between the two loci erodes disequilibrium geometrically each generation according to $D_t = (1 - c)^t D_0$, leaving tight local blocks where $c$ is very small. When a tag marker is correlated with a true causal variant at squared correlation $r^2$, the marker's expected GWAS association test statistic scales in proportion to $r^2$ (specifically, $\mathbb{E}[\chi^2_{\text{tag}}] \approx r^2\,\mathbb{E}[\chi^2_{\text{causal}}]$). A marker can therefore correlate strongly with a phenotype by tagging a different causal variant on the same haplotype. A significant SNP inside a large LD block supports the conclusion that one or more variants in the region are associated under the study model. It does not, by itself, establish that the reported SNP is causal or that the nearest gene is responsible.
 
 Fine-mapping compares candidate variants using the association data and assumptions about the number of causal signals to form a credible set. A small set narrows the candidates, but each posterior probability is conditional on the model, variant list, and data quality. If the analysis assumes one causal variant when several exist, its ranking can be misleading. The week-14 follow-up lesson develops this step further.
 
@@ -33,13 +60,19 @@ Functional evidence addresses a different layer. A candidate variant may alter e
 
 ## A disciplined interpretation
 
-For a synthetic GWAS result, state the estimated effect and interval, note the study population and model, and say whether the signal replicated. Then identify the region's LD structure and explain what the fine-mapping model can and cannot distinguish. Finally, name the next functional evidence needed to test a proposed mechanism. Keep each claim at its evidence level: association, localization, molecular consequence, and mechanism are related but distinct conclusions.
+For a synthetic GWAS result, state the estimated effect and interval, note the study population and model, and say whether the signal replicated. Then identify the region's LD structure ($D$ and $r^2$) and explain what the fine-mapping model can and cannot distinguish. Finally, name the next functional evidence needed to test a proposed mechanism. Keep each claim at its evidence level: association, localization, molecular consequence, and mechanism are related but distinct conclusions.
 
 ## Extension: an outcome-coverage audit with unequal evidence
 
 Download the synthetic audit table [outcome-coverage.csv](/api/v1/courses/genetics/resources/labs/outcome-coverage.csv). Every row is invented for this exercise; no row describes a real study, dataset, registry or person. The reference SHA-256 of the distributed CSV is `3b9b41c6a0e7fc5776aaaf136d286d6e3e1b612a467c341db73d68e111fe0741`. It refers to the file as distributed, including its line endings. Work from a copy when making changes.
 
 Twelve study rows span three invented domains — `metabolic`, `neurodevelopmental` and `hematologic` — with four studies each. A non-empty `recorded_outcome` is a source-recorded finding; an empty one records that no positive finding was recorded. `catalog_row_present` says whether the internal outcome catalog carries a row for the study. `source_reports_absence` marks a source that explicitly reports the outcome as absent or not observed. An empty token is not an explicit negative, and neither is ever a measured zero.
+
+For each domain $d$ with total study count $N_d$, recorded-outcome count $R_d$, fully cataloged count $C_d$, catalog-gap count $G_d = R_d - C_d$, and source-reported absence count $A_d = N_d - R_d$, the full-denominator covered share satisfies the partition identity:
+
+$$
+N_d = C_d + G_d + A_d, \qquad \text{Covered share}_d = \frac{C_d}{N_d} \le \frac{C_d}{R_d}.
+$$
 
 Tally each domain over its full four-study denominator, never over the subset with recorded outcomes:
 
@@ -50,13 +83,13 @@ Tally each domain over its full four-study denominator, never over the subset wi
 | hematologic | 4 | 3 | 2 | 1 | 1 | 2/4 (50%) |
 | all domains | 12 | 9 | 6 | 3 | 3 | 6/12 (50%) |
 
-"Fully cataloged" means a recorded outcome that also has a catalog row: nine studies record outcomes, and only six of those findings appear in the catalog. The covered share uses the full denominator — 3/4, 1/4, 2/4, and 6/12 overall. A denominator taken over only the nine studies with recorded outcomes would report 6/9 and overstate coverage; the three explicit absences are studies too.
+"Fully cataloged" means a recorded outcome that also has a catalog row: nine studies record outcomes, and only six of those findings appear in the catalog. The covered share uses the full denominator — 3/4, 1/4, 2/4, and 6/12 overall. A denominator taken over only the nine studies with recorded outcomes would report 6/9 ($66.7\%$) and overstate coverage; the three explicit absences are studies too.
 
 Keep the two flagged categories apart. A recorded finding with no catalog row (G-004, G-006, G-011) is an index gap: the evidence exists and the catalog is incomplete, so the repair is a catalog update. A source-reported absence (G-007, G-008, G-012) is a reported negative result: nothing is missing, and creating a catalog row for an outcome the source says was not observed would misrepresent the evidence. Merging the six flagged rows under one "problem" label would hide that they need two different actions.
 
 ### Controlled change
 
-Suppose a curated import repairs the three catalog gaps by adding rows for G-004, G-006 and G-011. Recorded outcomes stay at 9 and explicit absences stay at 3; fully cataloged rises from 6 to 9, and the covered share becomes 4/4, 2/4, 3/4 — 9/12 overall. The three absence rows never move: an explicit negative is not an uncovered finding.
+Suppose a curated import repairs the three catalog gaps by adding rows for G-004, G-006 and G-011 ($G_d \to 0$, $C_d \to R_d$). Recorded outcomes stay at 9 and explicit absences stay at 3; fully cataloged rises from 6 to 9, and the covered share becomes 4/4, 2/4, 3/4 — 9/12 overall ($75\%$). The three absence rows never move: an explicit negative is not an uncovered finding.
 
 ### Self-check
 

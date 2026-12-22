@@ -12,40 +12,111 @@ By the end of this lesson, you should be able to:
 
 ## Strain measures for a uniaxial stretch
 
-**Synthetic membrane:** a PDMS-like sheet with a gauge length L₀ = 20 mm, width 10 mm and thickness 0.5 mm is stretched by ΔL = 2 mm along its length. The **engineering strain** is ε = ΔL/L₀ = 2/20 = **0.10** (10%). The **true strain** accumulates the stretch in small steps and is ln(1 + ε) = **0.0953** (9.53%); the two agree for small strains and differ by about 5% of their value at 10% strain. A nearly incompressible elastomer (ν = 0.5) contracts in the transverse direction by ε_t = −ν ε = **−0.050** (−5%) at small strain, so the area changes by (1 + ε)(1 + ε_t) − 1 = 1.10 × 0.95 − 1 = **0.045** (4.5%), less than the 10% stretch along the axis. If instead the membrane is stretched **equibiaxially** by 10% in both directions, the area strain is 1.10² − 1 = **0.21** (21%): the same axial strain is a very different condition. A report of "10% strain" is incomplete unless it says uniaxial or equibiaxial, and engineering or true.
+Consider a flexible membrane of initial gauge length $L_0$, width $w_0$, and thickness $h_0$ extended axially by $\Delta L$ to length $L = L_0 + \Delta L$. With stretch ratio $\lambda = L / L_0 = 1 + \varepsilon$, the **engineering strain** $\varepsilon$ and **true (Hencky) strain** $\varepsilon_{\mathrm{true}}$—which sums infinitesimal length increments $d\ell / \ell$ relative to the current length—are
+
+$$
+\varepsilon = \frac{\Delta L}{L_0}, \qquad \varepsilon_{\mathrm{true}} = \int_{L_0}^{L}\frac{d\ell}{\ell} = \ln\!\left(\frac{L}{L_0}\right) = \ln(1 + \varepsilon) = \varepsilon - \frac{\varepsilon^2}{2} + \frac{\varepsilon^3}{3} - \cdots.
+$$
+
+For small strains, the relative gap between the two is $|\varepsilon_{\mathrm{true}} - \varepsilon| / \varepsilon \approx \varepsilon / 2$. Under uniaxial tension of an isotropic linear membrane with Poisson's ratio $\nu$, free lateral edges contract by $\varepsilon_t = -\nu\varepsilon$, giving the small-strain surface **area strain** $\varepsilon_A = \Delta A / A_0$:
+
+$$
+\varepsilon_t = -\nu\varepsilon, \qquad \varepsilon_A = (1 + \varepsilon)(1 + \varepsilon_t) - 1 = (1 - \nu)\varepsilon - \nu\varepsilon^2,
+$$
+
+whereas **equibiaxial stretch** ($\varepsilon_1 = \varepsilon_2 = \varepsilon$) expands both in-plane axes identically:
+
+$$
+\varepsilon_{A,\mathrm{eq}} = (1 + \varepsilon)^2 - 1 = 2\varepsilon + \varepsilon^2.
+$$
+
+(At finite uniaxial stretch of an exactly incompressible elastomer, volume conservation $\lambda_1\lambda_2\lambda_3 = 1$ implies $\lambda_2 = \lambda_3 = \lambda_1^{-1/2}$ and finite area ratio $\lambda_1\lambda_2 = \sqrt{\lambda_1}$.)
+
+**Synthetic membrane:** a PDMS-like sheet with $L_0 = 20\;\mathrm{mm}$, $w_0 = 10\;\mathrm{mm}$, and $h_0 = 0.5\;\mathrm{mm}$ is stretched axially by $\Delta L = 2\;\mathrm{mm}$ ($\nu = 0.5$):
+
+$$
+\begin{aligned}
+\varepsilon &= \frac{2\;\mathrm{mm}}{20\;\mathrm{mm}} = 0.10 \; (10\%), \qquad \varepsilon_{\mathrm{true}} = \ln(1.10) = 0.0953 \; (9.53\%), \\
+\varepsilon_t &= -0.5 \times 0.10 = -0.050 \; (-5\%), \qquad \varepsilon_A = (1.10)(0.95) - 1 = 0.045 \; (4.5\%).
+\end{aligned}
+$$
+
+Here engineering and true strain differ by about $5\%$ of their value, and the surface area expands by only $4.5\%$, less than half the axial stretch. By contrast, an equibiaxial $10\%$ stretch yields $\varepsilon_{A,\mathrm{eq}} = 1.10^2 - 1 = \mathbf{0.21}$ ($21\%$), more than four times the uniaxial area change. A report of "10% strain" is incomplete unless it states uniaxial versus equibiaxial and engineering versus true strain.
 
 ## From strain to stress and force
 
-In the linear range the stress is σ = E ε. For E = 1.5 MPa and ε = 0.10, **σ = 150 kPa**. The force on the membrane, whose cross-sectional area is width × thickness = 10 mm × 0.5 mm = 5.0 mm², is F = σ A = 150 × 10³ Pa × 5.0 × 10⁻⁶ m² = **0.75 N**. The stress on the membrane is not the stress on a cell: cells sense the substrate's deformation through their adhesions, and a cell on a membrane follows its strain as long as the adhesions hold, whatever the stress inside the membrane. Strain is therefore the quantity that defines the stimulus. The force matters for the apparatus, which must hold it without slipping, and a membrane that thins under stretch changes the stress and the optical path.
+In the linear elastic uniaxial regime, axial stress $\sigma$ and clamp load $F$ across initial cross-sectional area $A_0 = w_0 h_0$ are
+
+$$
+\sigma = E\,\varepsilon, \qquad F = \sigma A_0 = E\,\varepsilon\,w_0 h_0.
+$$
+
+(Under isotropic plane-stress equibiaxial stretch $\varepsilon_1 = \varepsilon_2 = \varepsilon$, Hooke's law gives $\sigma_{\mathrm{eq}} = \frac{E}{1 - \nu}\varepsilon$, which is twice as large as uniaxial stress when $\nu = 0.5$.)
+
+For $E = 1.5\;\mathrm{MPa}$ and $\varepsilon = 0.10$, the uniaxial membrane stress is $\sigma = 1.5 \times 10^6 \times 0.10 = \mathbf{150\;\mathrm{kPa}}$. With cross-sectional area $A_0 = (10\;\mathrm{mm})(0.5\;\mathrm{mm}) = 5.0\;\mathrm{mm}^2 = 5.0 \times 10^{-6}\;\mathrm{m}^2$, the required clamp force is
+
+$$
+F = (150 \times 10^3\;\mathrm{Pa})(5.0 \times 10^{-6}\;\mathrm{m}^2) = 0.75\;\mathrm{N}.
+$$
+
+The stress inside the thick elastomer membrane is **not** the stress inside an adherent cell: cells are orders of magnitude softer than PDMS and follow the substrate's surface strain $\varepsilon$ through their focal adhesions as long as attachments hold. Strain therefore defines the mechanical stimulus delivered to the cells; clamp force governs actuator sizing and grip slippage, while membrane thinning changes both true stress and optical focal plane.
 
 ## Rate and cycles
 
-A cyclic stretch with a mean strain of 0.05 and an amplitude of 0.05 at 1 Hz, ε(t) = 0.05 + 0.05 sin(2πft), reaches 10% at its peak and returns to zero. Its peak strain rate is 2π f × amplitude = 2π × 1 × 0.05 = **0.314 per second**. For a viscoelastic membrane or cell, what matters is the rate relative to the relaxation time: a strain applied in much less than the relaxation time is resisted by the instantaneous modulus, and one applied slowly by the long-time modulus (see the rheology lesson). The protocol must therefore report the waveform, the frequency, the minimum and maximum strain, the duration and the number of cycles; an average strain says little.
+For a sinusoidal cyclic stretch with mean strain $\varepsilon_{\mathrm{mean}}$, amplitude $\varepsilon_a$, and frequency $f$ (angular frequency $\omega = 2\pi f$), the strain waveform and instantaneous strain rate are
+
+$$
+\varepsilon(t) = \varepsilon_{\mathrm{mean}} + \varepsilon_a \sin(2\pi f t), \qquad \dot{\varepsilon}(t) = 2\pi f \varepsilon_a \cos(2\pi f t), \qquad \dot{\varepsilon}_{\max} = 2\pi f \varepsilon_a.
+$$
+
+A protocol oscillating between $0$ and $10\%$ strain at $f = 1\;\mathrm{Hz}$ has $\varepsilon_{\mathrm{mean}} = 0.05$, $\varepsilon_a = 0.05$, and peak strain rate
+
+$$
+\dot{\varepsilon}_{\max} = 2\pi (1\;\mathrm{Hz})(0.05) = 0.314\;\mathrm{s}^{-1}.
+$$
+
+For a viscoelastic membrane or cell with relaxation time $\tau$, the dimensionless product $\omega\tau = 2\pi f \tau$ determines whether cyclic stretch probes the instantaneous modulus ($\omega\tau \gg 1$) or allows relaxation during each cycle ($\omega\tau \ll 1$; see the rheology lesson). Reports must therefore state waveform, frequency, minimum and maximum strain, duration, and total cycle count; an average strain alone omits the dynamic stimulus.
 
 ## What a reported strain leaves unspecified
 
-The strain defined here is the membrane's. The strain that cells experience can be lower if the membrane slips in the clamps, if the coating or the cells' own contractility resists the deformation, or if the strain field is not uniform across the culture area (it is smaller near the clamps and varies across a membrane that is wider than it is long). It is checked by imaging fiducial markers on the membrane and computing the displacement field, not assumed from the clamp displacement.
+The formulas above describe the nominal membrane strain. Actual strain experienced by cells can be lower if the membrane slips in the clamps, if a stiff coating or cellular contractility resists local stretch, or if the strain field is nonuniform across the culture well (typically lower near clamped edges and varying with aspect ratio). Local surface strain should be verified by tracking fiducial markers on the membrane and computing the displacement gradient rather than assuming ideal transfer from clamp displacement.
 
 ## Common mistakes
 
-- Reporting a strain without saying uniaxial or equibiaxial.
-- Confusing engineering and true strain at large strains.
-- Forgetting the transverse contraction of the membrane.
-- Treating the stress in the membrane as the stress on the cells.
-- Reporting a mean strain for a cyclic protocol without the amplitude, frequency and waveform.
-- Taking the clamp displacement as the strain in the culture area.
+- Reporting a percentage strain without stating uniaxial versus equibiaxial loading.
+- Confusing engineering strain $\varepsilon$ and true strain $\ln(1 + \varepsilon)$ at large stretches.
+- Ignoring transverse Poisson contraction ($\varepsilon_t = -\nu\varepsilon$) when estimating area change.
+- Treating the bulk stress inside the PDMS membrane as the stress experienced by adherent cells.
+- Reporting only mean strain for a cyclic protocol without amplitude, frequency, and waveform.
+- Taking actuator clamp displacement as the true local strain in the cell-culture region.
 
 ## Worked example
 
-**Problem.** A synthetic membrane has L₀ = 30 mm, width 12 mm, thickness 0.4 mm and E = 1.0 MPa, and is stretched by 1.5 mm. Find the strain, the transverse and area strains (ν = 0.5), the stress and force, and the peak strain rate of a 0.5 Hz cycle with an amplitude of 0.04.
+**Problem.** A synthetic membrane has $L_0 = 30\;\mathrm{mm}$, width $w_0 = 12\;\mathrm{mm}$, thickness $h_0 = 0.4\;\mathrm{mm}$, and $E = 1.0\;\mathrm{MPa}$, and is stretched axially by $\Delta L = 1.5\;\mathrm{mm}$. Find engineering strain, transverse and area strains ($\nu = 0.5$), uniaxial stress and force, and the peak strain rate of a $0.5\;\mathrm{Hz}$ cycle with amplitude $\varepsilon_a = 0.04$.
 
-**Step 1: strain.** ε = 1.5/30 = 0.050.
+**Step 1: axial strain.**
 
-**Step 2: transverse and area strain.** ε_t = −0.5 × 0.050 = −0.0250; area strain = (1 + 0.050)(1 + (−0.0250)) − 1 = 0.0237.
+$$
+\varepsilon = \frac{1.5\;\mathrm{mm}}{30\;\mathrm{mm}} = 0.050.
+$$
 
-**Step 3: stress and force.** σ = 1.0 × 10⁶ × 0.050 = 50 kPa; F = 50 × 10³ × 4.8 × 10⁻⁶ = 0.240 N.
+**Step 2: transverse and area strain.**
 
-**Step 4: strain rate.** 2π × 0.5 × 0.04 = 0.126 per second.
+$$
+\varepsilon_t = -0.5(0.050) = -0.0250, \qquad \varepsilon_A = (1 + 0.050)(1 - 0.0250) - 1 = 0.02375 \approx 0.0237.
+$$
+
+**Step 3: stress and force.** With cross-sectional area $A_0 = (12\;\mathrm{mm})(0.4\;\mathrm{mm}) = 4.8\;\mathrm{mm}^2 = 4.8 \times 10^{-6}\;\mathrm{m}^2$:
+
+$$
+\sigma = (1.0 \times 10^6\;\mathrm{Pa})(0.050) = 50\;\mathrm{kPa}, \qquad F = (50 \times 10^3\;\mathrm{Pa})(4.8 \times 10^{-6}\;\mathrm{m}^2) = 0.240\;\mathrm{N}.
+$$
+
+**Step 4: cyclic peak strain rate.**
+
+$$
+\dot{\varepsilon}_{\max} = 2\pi (0.5\;\mathrm{Hz})(0.04) = 0.126\;\mathrm{s}^{-1}.
+$$
 
 ## Limits of this lesson
 

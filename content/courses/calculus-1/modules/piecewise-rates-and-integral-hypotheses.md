@@ -4,45 +4,151 @@ A negative rate subtracts from a state. It still contributes positively to total
 
 ## Derive an integral from a finite sum
 
-Let v(t)=2t−2 on 0≤t≤3, with time in seconds and velocity in meters per second. The coefficients carry the corresponding units. Divide the interval into n equal pieces of width h=3/n. A right-endpoint sum is
+Let $v(t) = 2t - 2$ on $0 \le t \le 3$, with time $t$ in seconds and velocity $v$ in $\mathrm{m/s}$ (coefficients carry the corresponding units). Divide $[0, 3]$ into $n$ equal subintervals of width $h = \frac{3}{n}$, with grid nodes $t_i = \frac{3i}{n}$ for $i = 0, 1, \dots, n$. Using the finite arithmetic summation identity $\sum_{i=1}^n i = \frac{n(n + 1)}{2}$, the right-endpoint Riemann sum evaluates in closed form:
 
-$$R_n=\frac{3}{n}\sum_{i=1}^n\left(\frac{6i}{n}-2\right)
-=3+\frac{9}{n}.$$
+$$
+\begin{aligned}
+R_n &= \frac{3}{n}\sum_{i=1}^n v\!\left(\frac{3i}{n}\right)
+= \frac{3}{n}\sum_{i=1}^n \left(\frac{6i}{n} - 2\right) \\
+&= \frac{18}{n^2}\cdot\frac{n(n + 1)}{2} - \frac{3}{n}(2n)
+= 9\left(1 + \frac{1}{n}\right) - 6
+= 3 + \frac{9}{n}.
+\end{aligned}
+$$
 
-Use the finite identity sum of i from 1 to n = n(n+1)/2 to obtain the second equality. The limit as n grows is 3 meters. The left-endpoint sum is 3−9/n. Because v increases, the left and right rectangles bracket the signed integral. At n=6 the bounds are 1.5 and 4.5 meters. A negative rectangle below the axis contributes a negative quantity; drawing it as positive area silently changes the question.
+Passing to the limit $n \to \infty$ gives the exact signed definite integral:
 
-The trapezoidal average of these two sums equals 3 for every n because v is affine. Its exactness is a property of this function class, not a general accuracy guarantee for curved or discontinuous data. The midpoint sum is also exact here. Derive the sum before relying on software; it gives a reference for checking an implementation. If the right-sum absolute error must be at most 0.1 meter, 9/n≤0.1 requires n≥90. The inequality is non-strict because the tolerance allows equality.
+$$
+\int_0^3 (2t - 2)\,dt = \lim_{n \to \infty} R_n = \lim_{n \to \infty} \left(3 + \frac{9}{n}\right) = 3\,\mathrm{m}.
+$$
+
+Repeating the algebra on the left endpoints $t_{i-1} = \frac{3(i - 1)}{n}$ (using $\sum_{i=1}^n (i - 1) = \frac{n(n - 1)}{2}$) gives the left-endpoint sum
+
+$$
+L_n = \frac{3}{n}\sum_{i=1}^n \left(\frac{6(i - 1)}{n} - 2\right) = 3 - \frac{9}{n}.
+$$
+
+Because $v'(t) = 2 > 0$, $v$ is strictly increasing on $[0, 3]$, so the left and right sums bracket the exact integral for every $n \ge 1$: $L_n < 3 < R_n$. At $n = 6$, the bounds are $L_6 = 1.5\,\mathrm{m}$ and $R_6 = 4.5\,\mathrm{m}$. Each rectangle over $[0, 1]$ where $v(t) < 0$ contributes a negative signed term; drawing it as positive area silently changes the problem from net displacement to total distance.
+
+Averaging the left and right sums produces the composite trapezoidal rule:
+
+$$
+T_n = \frac{L_n + R_n}{2} = \frac{(3 - 9/n) + (3 + 9/n)}{2} = 3
+$$
+
+for every $n \ge 1$, because $v$ is affine ($v'' \equiv 0$). The midpoint sum $M_n$ is likewise exact for every $n$. That exactness is specific to affine rates, not a general guarantee for curved or discontinuous data. Deriving the closed-form sum before running software provides an exact verification check. If the right-sum absolute error must be at most $0.1\,\mathrm{m}$, the error formula yields
+
+$$
+\left|R_n - 3\right| = \frac{9}{n} \le 0.1 \iff n \ge 90.
+$$
+
+The inequality is non-strict because the stated tolerance allows equality ($R_{90} - 3 = 0.1\,\mathrm{m}$).
 
 ## Net displacement and total distance
 
-The rate changes sign at t=1. An antiderivative is P(t)=t²−2t. The signed integral from zero to three is P(3)−P(0)=3. The negative contribution from zero to one is −1 and the positive contribution from one to three is 4. Total distance is their absolute sum, 1+4=5 meters. It is also the integral of |v|. Taking the absolute value only after the full signed integral would give 3, which loses the reversal.
+The velocity $v(t) = 2t - 2$ changes sign once on $[0, 3]$, at $t = 1\,\mathrm{s}$. With antiderivative $P(t) = t^2 - 2t$, the signed integral (net displacement) and the absolute integral (total distance traveled) split cleanly at $t = 1$:
 
-For initial position x(0)=10 meters, x(t)=10+P(t). The minimum position is 9 at t=1, and the final position is 13. These are a state minimum, an initial-plus-net-change result and a total-travel result, respectively. None can replace another. If the initial value were instead a cumulative meter reading that only increases, integrating signed velocity would model the wrong state; the meter would accumulate speed |v|.
+$$
+\int_0^3 (2t - 2)\,dt = P(3) - P(0) = 3\,\mathrm{m},
+$$
 
-To integrate an absolute value, locate all sign changes on the interval, split at them, and reverse the sign of negative pieces. A zero that does not change sign does not require a sign reversal. This procedure uses the actual rate model; a sparse table can miss a narrow sign change between samples. Numerical refinement helps only under assumptions about what lies between the observations.
+$$
+\int_0^3 |2t - 2|\,dt
+= \int_0^1 (2 - 2t)\,dt + \int_1^3 (2t - 2)\,dt
+= 1 + 4 = 5\,\mathrm{m}.
+$$
+
+On $[0, 1]$ the signed displacement is $-1\,\mathrm{m}$, and on $[1, 3]$ it is $+4\,\mathrm{m}$; taking the absolute value only *after* integrating gives $\left|\int_0^3 v(t)\,dt\right| = |3| = 3\,\mathrm{m}$, erasing the direction reversal.
+
+With initial position $x(0) = 10\,\mathrm{m}$, the state trajectory is $x(t) = 10 + P(t) = 10 + t^2 - 2t$. Its minimum position is $x(1) = 9\,\mathrm{m}$ at the turning instant $t = 1\,\mathrm{s}$, and its final position is $x(3) = 13\,\mathrm{m}$. State minimum ($9\,\mathrm{m}$), final state ($13\,\mathrm{m}$), net displacement ($3\,\mathrm{m}$), and total distance ($5\,\mathrm{m}$) are four distinct quantities; none can substitute for another. If a cumulative odometer records total travel without reversing, it integrates speed $|v(t)|$ rather than signed velocity $v(t)$.
+
+To integrate $|v(t)|$ in general, locate all sign-change zeros of $v$ on $[a, b]$, split the integral at those roots, and negate every branch where $v(t) < 0$. A zero where $v$ touches the axis without changing sign requires no sign flip. This procedure relies on knowing $v$ continuously; a coarse table of samples can easily miss a brief sign reversal between grid points.
 
 ## Why continuity gives the derivative of accumulation
 
-Define A(t)=integral from a to t of v(s) ds. For nonzero h with both endpoints in the domain,
+Define the accumulation function $A(t) = \int_a^t v(s)\,ds$ for an integrable rate $v$. For any nonzero increment $h$ with both $t$ and $t + h$ in the domain, additivity of the integral gives $A(t + h) - A(t) = \int_t^{t+h} v(s)\,ds$, and writing $v(t) = \frac{1}{h}\int_t^{t+h} v(t)\,ds$ isolates the difference-quotient error:
 
-$$\frac{A(t+h)-A(t)}{h}-v(t)
-=\frac{1}{h}\int_t^{t+h}[v(s)-v(t)]\,ds.$$
+$$
+\frac{A(t + h) - A(t)}{h} - v(t)
+= \frac{1}{h}\int_t^{t+h} \bigl[v(s) - v(t)\bigr]\,ds.
+$$
 
-The absolute value is bounded by the largest |v(s)−v(t)| on the small interval between t and t+h, with the same argument for negative h after accounting for orientation. If v is continuous at t, this largest local difference becomes arbitrarily small as h tends to zero. Thus A′(t)=v(t). This is a local statement: continuity of v at the evaluation point supplies the limiting step. It does not require memorizing an antiderivative.
+Let $I_h$ denote the closed interval between $t$ and $t + h$ (whether $h > 0$ or $h < 0$, reversing orientation as needed). Bounding the integrand by its supremum on $I_h$ yields
 
-Continuity everywhere is a convenient sufficient assumption for applying the result at every interior point. It is stronger than necessary in many integrable examples, but removing it blindly is invalid. At a discontinuity, check the difference quotient of A itself. An integrable rate can have a jump and still define a continuous accumulation function. Integration and differentiation therefore have different requirements.
+$$
+\left|\frac{A(t + h) - A(t)}{h} - v(t)\right|
+\le \frac{1}{|h|} \cdot |h| \cdot \sup_{s \in I_h} |v(s) - v(t)|
+= \sup_{s \in I_h} |v(s) - v(t)|.
+$$
+
+The absolute difference is bounded by the largest local difference $|v(s) - v(t)|$ on the small interval between $t$ and $t + h$. Whenever $v$ is continuous at $t$, this largest local difference vanishes as $h \to 0$, proving Part I of the Fundamental Theorem locally at $t$:
+
+$$
+A'(t) = \lim_{h \to 0} \frac{A(t + h) - A(t)}{h} = v(t).
+$$
+
+Notice that continuity of $v$ at the single evaluation point $t$ suffices for $A'(t) = v(t)$—no antiderivative formula is needed. Global continuity on $[a, b]$ is a convenient sufficient hypothesis to guarantee $A'(t) = v(t)$ at every interior point, but where $v$ jumps, the local continuity step fails and one must inspect the difference quotient of $A$ directly.
 
 ## A jump that accumulation does not erase
 
-Define q(t)=−1 for 0≤t<1 and q(t)=2 for 1≤t≤3. Its accumulation from zero is A(t)=−t for t≤1 and A(t)=2t−3 for t≥1. Both expressions give −1 at t=1, so A is continuous there. The left derivative is −1 and the right derivative is 2; A has no two-sided derivative at that point. Setting the value q(1) to zero, two or any other finite number does not alter the integral, because a single-point contribution has zero width. It also cannot make those one-sided derivatives agree.
+Define the piecewise-constant jump rate
 
-The integral over the whole interval is −1+4=3. The integral of |q| is 1+4=5. The same net and absolute totals as the earlier smooth model do not imply the same trajectory or differentiability. A cumulative endpoint alone cannot identify the rate history. Construct a third rate with the same net total to test that underdetermination.
+$$
+q(t) = \begin{cases}
+-1, & 0 \le t < 1, \\
+2, & 1 \le t \le 3.
+\end{cases}
+$$
+
+Integrating from $0$ produces the continuous piecewise-linear accumulation function
+
+$$
+A(t) = \int_0^t q(s)\,ds = \begin{cases}
+-t, & 0 \le t \le 1, \\
+-1 + 2(t - 1) = 2t - 3, & 1 \le t \le 3.
+\end{cases}
+$$
+
+Both branches give $A(1) = -1$, so $A$ is continuous at $t = 1$. However, its one-sided derivatives disagree at the jump:
+
+$$
+A_-'(1) = \lim_{h \to 0^-} \frac{A(1 + h) - A(1)}{h} = -1
+\ne 2 = \lim_{h \to 0^+} \frac{A(1 + h) - A(1)}{h} = A_+'(1).
+$$
+
+Thus $A$ has a sharp corner and no two-sided derivative at $t = 1$. Reassigning the isolated value $q(1)$ to $0$, $2$, or any other finite number does not change $A(t)$ anywhere, because a single-point contribution has zero width, nor can it reconcile the unequal one-sided derivatives.
+
+Over $[0, 3]$, the net integral is $\int_0^3 q(t)\,dt = -1 + 4 = 3$, and the absolute integral is $\int_0^3 |q(t)|\,dt = 1 + 4 = 5$. Matching both the net total ($3$) and total variation ($5$) of the smooth linear rate $v(t) = 2t - 2$ does not imply identical trajectories or differentiability: cumulative endpoint summaries alone cannot uniquely identify the rate history.
 
 ## Changing bounds and sign-aware checks
 
-For a continuous rate v and differentiable bounds a(t), b(t), differentiation gives v(b(t))b′(t)−v(a(t))a′(t). It is an endpoint-rate formula with chain factors. For v(s)=s²−1, a(t)=t and b(t)=2t, the result is 2(4t²−1)−(t²−1)=7t²−1. Direct integration gives 7t³/3−t and confirms it. If an endpoint passes through a jump of the integrand, the continuity argument used for the local theorem is unavailable; calculate the one-sided derivatives rather than applying a memorized formula without checking its hypotheses.
+For a continuous rate $v$ and differentiable moving limits $a(t)$ and $b(t)$, combining FTC Part I with the chain rule gives the Leibniz differentiation rule:
 
-Before accepting a result, check units, endpoint orientation, sign-change locations and whether the requested quantity is state, net change or absolute accumulation. Verify an exact model by both a finite-sum limit and an antiderivative when possible. The [cumulative accumulation assignment](../assignments/coursework-04-accumulation-and-synthesis.md) uses different rates and asks for all these checks.
+$$
+\frac{d}{dt}\int_{a(t)}^{b(t)} v(s)\,ds = v(b(t))\,b'(t) - v(a(t))\,a'(t).
+$$
+
+For $v(s) = s^2 - 1$, $a(t) = t$, and $b(t) = 2t$, this formula yields
+
+$$
+\frac{d}{dt}\int_t^{2t} (s^2 - 1)\,ds
+= \bigl((2t)^2 - 1\bigr)(2) - (t^2 - 1)(1)
+= (8t^2 - 2) - (t^2 - 1)
+= 7t^2 - 1.
+$$
+
+Direct integration independently checks the result:
+
+$$
+\int_t^{2t} (s^2 - 1)\,ds
+= \left[\frac{s^3}{3} - s\right]_t^{2t}
+= \left(\frac{8t^3}{3} - 2t\right) - \left(\frac{t^3}{3} - t\right)
+= \frac{7}{3}t^3 - t,
+$$
+
+whose derivative is indeed $7t^2 - 1$. If either moving endpoint crosses a jump discontinuity of $v$, the continuity hypothesis behind this formula fails there; evaluate the one-sided derivatives directly instead of applying the formula mechanically.
+
+Before accepting an integral calculation, verify units, bound orientation, sign-change zeros, and whether the question requests state, net change, or total absolute accumulation. Cross-check exact models using both finite-sum limits and antiderivatives whenever feasible. The [cumulative accumulation assignment](../assignments/coursework-04-accumulation-and-synthesis.md) applies these checks to distinct rate profiles.
 
 ## Provenance and boundary
 

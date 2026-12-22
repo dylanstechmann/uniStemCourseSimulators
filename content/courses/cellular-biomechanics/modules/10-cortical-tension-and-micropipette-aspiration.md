@@ -12,42 +12,92 @@ By the end of this lesson, you should be able to:
 
 ## The pressure balance
 
-Consider a spherical cell of radius R_c held by a micropipette of radius R_p. The cortex carries a tension T (force per length, N/m), constant over the cell surface. The pressure inside the cell exceeds the outside pressure by 2T/R_c (Laplace's law for a sphere). Inside the pipette the cell surface forms a hemispherical cap of radius R_p, where the pressure difference across the interface is 2T/R_p. The suction pressure ΔP applied in the pipette must make up the difference between the two,
+Consider a curved fluid interface carrying uniform surface tension $T$ (force per unit length, $\mathrm{N/m}$) with principal radii of curvature $R_1$ and $R_2$. By virtual work ($\delta W = \Delta P\,\delta V - T\,\delta A = 0$), mechanical equilibrium across the interface obeys the **Young–Laplace law**:
 
-**ΔP = 2T (1/R_p − 1/R_c).**
+$$
+\Delta P_{\mathrm{int}} = T\left(\frac{1}{R_1} + \frac{1}{R_2}\right) = 2 H T, \qquad H = \frac{1}{2}\left(\frac{1}{R_1} + \frac{1}{R_2}\right).
+$$
 
-When ΔP exceeds this threshold the cell flows into the pipette; when it is below, the aspirated length stays short. Solving for the tension,
+For a sphere of radius $R$ ($R_1 = R_2 = R$), balancing the pressure force $\pi R^2 \Delta P$ across an equatorial plane against the rim tension force $2\pi R T$ directly yields $\Delta P = 2T / R$.
 
-**T = ΔP / (2 (1/R_p − 1/R_c)).**
+Now apply this balance to a suspended spherical cell of radius $R_c$ aspirated into a cylindrical micropipette of inner radius $R_p < R_c$ under uniform cortical tension $T$. Let $P_{\mathrm{out}}$ be the bath pressure, $P_{\mathrm{in}}$ the intracellular hydrostatic pressure, and $P_p = P_{\mathrm{out}} - \Delta P$ the suction pressure inside the pipette. At the critical threshold where the aspirated tongue forms a hemispherical cap of radius $R_p$ inside the pipette, two Young–Laplace jumps hold simultaneously:
 
-**Synthetic measurement:** R_p = 4 μm, R_c = 8 μm and a threshold ΔP = 100 Pa give T = 100/(2 × (1/(4 × 10⁻⁶) − 1/(8 × 10⁻⁶))) = **4.0 × 10⁻⁴ N/m**, which is 0.40 mN/m (a typical order of magnitude for the tension of a cell cortex). Over the pipette's circumference the tension supports a force of T × 2πR_p = 10.1 nN.
+$$
+P_{\mathrm{in}} - P_{\mathrm{out}} = \frac{2T}{R_c}, \qquad P_{\mathrm{in}} - P_p = \frac{2T}{R_p}.
+$$
+
+Subtracting the first relation from the second eliminates the unknown intracellular pressure $P_{\mathrm{in}}$ and gives the critical aspiration pressure $\Delta P$ and its inverse for cortical tension $T$:
+
+$$
+\Delta P = P_{\mathrm{out}} - P_p = 2T\left(\frac{1}{R_p} - \frac{1}{R_c}\right), \qquad T = \frac{\Delta P}{2\left(\dfrac{1}{R_p} - \dfrac{1}{R_c}\right)}.
+$$
+
+When applied suction exceeds this threshold ($\Delta P > \Delta P_c$), the hemispherical cap becomes unstable and the cell flows continuously into the pipette; below threshold, the projection stays shorter than $R_p$.
+
+**Synthetic measurement:** with $R_p = 4\;\mu\mathrm{m}$, $R_c = 8\;\mu\mathrm{m}$, and threshold suction $\Delta P = 100\;\mathrm{Pa}$:
+
+$$
+T = \frac{100\;\mathrm{Pa}}{2\left(\dfrac{1}{4 \times 10^{-6}\;\mathrm{m}} - \dfrac{1}{8 \times 10^{-6}\;\mathrm{m}}\right)} = \frac{100}{2(1.25 \times 10^5)}\;\mathrm{N/m} = 4.0 \times 10^{-4}\;\mathrm{N/m} = 0.40\;\mathrm{mN/m},
+$$
+
+a typical order of magnitude for cell cortical tension. Around the pipette mouth circumference $2\pi R_p$, this cortical tension supports an axial rim force of
+
+$$
+F_{\mathrm{rim}} = 2\pi R_p T = 2\pi (4 \times 10^{-6}\;\mathrm{m})(4.0 \times 10^{-4}\;\mathrm{N/m}) = 10.1\;\mathrm{nN}.
+$$
 
 ## How the threshold depends on the sizes
 
-The threshold is proportional to the tension: a cell with twice the tension needs 200 Pa instead of 100 Pa. It depends on the pipette radius through 1/R_p, so a wider pipette (R_p = 6 μm) needs only 33.3 Pa for the same cell, and it depends on the cell radius through the difference: a smaller cell (R_c = 6 μm) with the same tension needs only 66.7 Pa. The method works best when the pipette is clearly smaller than the cell (R_p/R_c of 0.3 to 0.7), because the difference 1/R_p − 1/R_c vanishes as R_p approaches R_c.
+Factoring $1/R_p$ from the pressure balance highlights its geometric sensitivity:
+
+$$
+\Delta P = \frac{2T}{R_p}\left(1 - \frac{R_p}{R_c}\right).
+$$
+
+- **Tension scaling:** $\Delta P \propto T$, so a cell with twice the tension ($0.80\;\mathrm{mN/m}$) requires $\Delta P = 200\;\mathrm{Pa}$ instead of $100\;\mathrm{Pa}$.
+- **Pipette radius:** widening the pipette from $R_p = 4\;\mu\mathrm{m}$ to $R_p = 6\;\mu\mathrm{m}$ for the same $R_c = 8\;\mu\mathrm{m}$ cell drops the threshold sharply to $\Delta P = 2(4.0 \times 10^{-4})(1/6 - 1/8) \times 10^6 = 33.3\;\mathrm{Pa}$.
+- **Cell radius:** keeping $R_p = 4\;\mu\mathrm{m}$ and shrinking the cell to $R_c = 6\;\mu\mathrm{m}$ reduces the curvature difference and lowers the threshold to $\Delta P = 2(4.0 \times 10^{-4})(1/4 - 1/6) \times 10^6 = 66.7\;\mathrm{Pa}$.
+
+The method is best conditioned when $R_p / R_c \in [0.3, 0.7]$: as $R_p \to R_c$, the factor $1 - R_p/R_c \to 0$, so small radius-measurement errors cause huge relative errors in inferred $T$.
 
 ## What the model assumes
 
-The liquid-drop model treats the cell as a fluid with a uniform tension at its surface. That is a good description of a cell with a dominant cortex when the aspiration is slow and the cell is in suspension, but it ignores the elastic response of the interior (important in the nucleus and in adherent cells), the viscosity that sets the rate of flow into the pipette, the friction of the cell on the pipette wall, and the heterogeneity of the cortex. A tension is a property of a surface and a modulus is a property of a volume, and they are not interchangeable: a cortex of thickness h = 0.2 μm with tension 0.40 mN/m has an effective stress scale T/h = 2000 Pa, but this is a scale, not a measured modulus. The measured tension also depends on the time scale of the aspiration, the cell's state in the cycle, and the pipette's surface treatment.
+The liquid-drop model treats the cell as a viscous interior enclosed by a surface of constant isotropic tension $T$. That captures suspended cells with a dominant actomyosin cortex under slow aspiration, but omits bulk elasticity of the cytoskeleton and nucleus (dominant in adherent cells), cytoplasmic viscosity governing flow rate once $\Delta P > \Delta P_c$ (where projection speed scales roughly as $\dot{L}_p \propto (\Delta P - \Delta P_c) R_p / \eta_{\mathrm{eff}}$), friction along the glass wall, and spatial heterogeneity of the cortex.
+
+Surface tension $T$ ($\mathrm{N/m}$) and bulk stress $\sigma$ ($\mathrm{N/m}^2 = \mathrm{Pa}$) have different dimensions and are not interchangeable. Dividing cortical tension by a nominal cortical thickness $h = 0.2\;\mu\mathrm{m}$ gives only an order-of-magnitude in-plane **stress scale**:
+
+$$
+\sigma_{\mathrm{scale}} = \frac{T}{h} = \frac{4.0 \times 10^{-4}\;\mathrm{N/m}}{0.2 \times 10^{-6}\;\mathrm{m}} = 2000\;\mathrm{Pa},
+$$
+
+which is an active prestress scale rather than a measured elastic modulus. In practice, apparent tension also depends on aspiration rate, cell-cycle state, and pipette surface passivation.
 
 ## Common mistakes
 
-- Using the diameter in place of the radius in the pressure balance.
-- Forgetting that a negative or gauge pressure must be taken as a magnitude.
-- Reading a cortical tension as a modulus.
-- Using the model for a cell that is strongly adherent or has a stiff nucleus in the pipette.
-- Comparing tensions measured at different aspiration rates without saying so.
-- Ignoring that the threshold is approached slowly and is read from a change in the aspirated length.
+- Using diameter $2R_p$ or $2R_c$ instead of radius $R_p, R_c$ in the Young–Laplace balance.
+- Forgetting that suction pressure is entered as a positive magnitude $\Delta P = P_{\mathrm{out}} - P_p > 0$.
+- Confusing cortical surface tension $T$ ($\mathrm{N/m}$) with Young's modulus $E$ ($\mathrm{Pa}$).
+- Applying the liquid-drop model to strongly adherent cells or to nuclei dominating the aspiration response.
+- Comparing cortical tensions measured at different aspiration speeds without reporting the loading rate.
+- Treating a rapid step overshoot as the quasi-static threshold pressure instead of detecting the slow onset of flow.
 
 ## Worked example
 
-**Problem.** A synthetic cell of radius 6 μm aspirated by a pipette of radius 3 μm has a threshold pressure of 60 Pa. Find the tension and the pressure that a cell of the same size would need with a tension of 0.15 mN/m.
+**Problem.** A synthetic cell of radius $R_c = 6\;\mu\mathrm{m}$ aspirated by a pipette of radius $R_p = 3\;\mu\mathrm{m}$ has a threshold pressure of $\Delta P = 60\;\mathrm{Pa}$. Find the cortical tension $T$ and the threshold pressure required for a cell of the same size with tension $T' = 0.15\;\mathrm{mN/m}$.
 
-**Step 1: tension.** T = 60/(2 × (1/(3 × 10⁻⁶) − 1/(6 × 10⁻⁶))) = 0.18 mN/m.
+**Step 1: cortical tension.**
 
-**Step 2: new pressure.** ΔP = 2 × 1.5 × 10⁻⁴ × (1/(3 × 10⁻⁶) − 1/(6 × 10⁻⁶)) = 50 Pa.
+$$
+T = \frac{60\;\mathrm{Pa}}{2\left(\dfrac{1}{3 \times 10^{-6}\;\mathrm{m}} - \dfrac{1}{6 \times 10^{-6}\;\mathrm{m}}\right)} = \frac{60}{2(1.667 \times 10^5)}\;\mathrm{N/m} = 1.8 \times 10^{-4}\;\mathrm{N/m} = 0.18\;\mathrm{mN/m}.
+$$
 
-**Step 3: reading the result.** The tension of this cell is 0.18 mN/m, and a cell with a tension of 0.15 mN/m would need 50 Pa, which is 0.83 times the measured threshold.
+**Step 2: new threshold pressure.**
+
+$$
+\Delta P' = 2(1.5 \times 10^{-4}\;\mathrm{N/m})\left(\frac{1}{3 \times 10^{-6}\;\mathrm{m}} - \frac{1}{6 \times 10^{-6}\;\mathrm{m}}\right) = 50\;\mathrm{Pa}.
+$$
+
+**Step 3: reading the result.** The tension of the first cell is $0.18\;\mathrm{mN/m}$, and a cell with $0.15\;\mathrm{mN/m}$ needs $\Delta P' = 50\;\mathrm{Pa}$, which is $0.15 / 0.18 \approx 0.83$ times the measured threshold.
 
 ## Limits of this lesson
 

@@ -321,7 +321,7 @@ def test_competing_constitutive_predictions_and_bibliographic_scope():
 
 def test_cellular_mechanics_packets_deliver_as_open_partial_coursework():
     assert len(NEW) == 20
-    assert MANIFEST["version"] == "0.5.1" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.6.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     scheduled = [lid for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]]
     assert len(scheduled) == len(set(scheduled)) == 24
