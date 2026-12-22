@@ -8,41 +8,143 @@
 
 ## An integral with a limit attached
 
-A finite interval and a familiar antiderivative are not enough to guarantee an ordinary definite integral. An integrand may become unbounded near an endpoint or inside the interval. An infinite integration range also requires a limit. Define ∫₁∞ f(x)dx as lim_(b→∞)∫₁ᵇ f(x)dx when this limit exists as a finite real number. Define ∫₀¹ f(x)dx for an endpoint singularity as lim_(a→0⁺)∫ₐ¹ f(x)dx. These definitions specify which part of the calculation is ordinary and which requires convergence.
+A finite interval and a familiar antiderivative are not enough to guarantee an ordinary definite integral. An integrand may become unbounded near an endpoint or inside the interval, and an infinite integration range also requires a limit. Define Type I (infinite-interval) and Type II (singular-endpoint) improper integrals explicitly as limits of ordinary definite integrals:
 
-The distinction matters for accumulated rates. A synthetic release can continue forever while having a finite total if its tail decays sufficiently fast. Conversely, a rate can approach zero and still accumulate an infinite total. For f(x)=1/x, the tail integral is ln b and diverges, despite f(x) tending to zero. Small instantaneous values alone do not settle total accumulation.
+$$
+\begin{aligned}
+\int_1^\infty f(x)\,dx &= \lim_{b \to \infty} \int_1^b f(x)\,dx, \\
+\int_0^1 f(x)\,dx &= \lim_{a \to 0^+} \int_a^1 f(x)\,dx \qquad (\text{when } f \text{ is unbounded as } x \to 0^+),
+\end{aligned}
+$$
+
+whenever the corresponding limit exists as a finite real number. These definitions separate the ordinary Riemann integration on a compact domain from the limiting convergence question.
+
+The distinction matters for accumulated rates. A synthetic release can continue forever while having a finite total if its tail decays sufficiently fast. Conversely, a rate can approach zero and still accumulate an infinite total. For $f(x) = \frac{1}{x}$, the tail integral satisfies $\int_1^b \frac{dx}{x} = \ln b \to +\infty$, diverging even though $\lim_{x \to \infty} \frac{1}{x} = 0$. Small instantaneous values alone do not settle total accumulation.
 
 ## Two power criteria
 
-For p≠1, ∫₁ᵇ x^(−p)dx=(b^(1−p)−1)/(1−p). The limit is finite exactly when p>1, giving 1/(p−1). At p=1 the logarithmic tail diverges. For p=2 the total from 1 to infinity is 1. The omitted tail from b to infinity is 1/b, so cutting off at b=100 leaves 0.01. That is a rigorous tail amount for this exact model, not a numerical integration error estimate for an arbitrary function.
+Evaluating the power family $x^{-p}$ on $[1, b]$ for $p \ne 1$ gives $\int_1^b x^{-p}\,dx = \frac{b^{1-p} - 1}{1 - p}$, while $p = 1$ gives $\ln b$. Taking $b \to \infty$ produces the infinite-interval $p$-criterion:
 
-At the other endpoint, ∫ₐ¹ x^(−p)dx=(1−a^(1−p))/(1−p), converging exactly when p<1. Thus ∫₀¹ x^(−1/2)dx=2, even though the integrand is unbounded at zero. The criterion reverses because the relevant limit changes from large x to small positive x. Using the infinity criterion at zero incorrectly classifies this integrable singularity.
+$$
+\int_1^\infty x^{-p}\,dx = \lim_{b \to \infty} \int_1^b x^{-p}\,dx =
+\begin{cases}
+\dfrac{1}{p - 1}, & p > 1 \quad (\text{converges}), \\[10pt]
++\infty, & p \le 1 \quad (\text{diverges}).
+\end{cases}
+$$
 
-If both endpoints are improper, treat them separately. For ∫₀∞ f, split at a finite interior point, such as 1, and require convergence of both pieces. The split point is arbitrary when both integrals converge. It cannot be adjusted to force divergent positive and negative pieces to cancel.
+For $p = 2$, the full total from $1$ to $\infty$ is $\int_1^\infty x^{-2}\,dx = 1$, and the exact omitted tail beyond any finite cutoff $b > 0$ is
+
+$$
+\int_b^\infty x^{-2}\,dx = \lim_{M \to \infty}\left[-\frac{1}{x}\right]_b^M = \frac{1}{b}.
+$$
+
+Cutting off at $b = 100$ therefore leaves an exact remaining tail of $\frac{1}{100} = 0.01$. That is a rigorous tail amount for this exact model, not a numerical integration error estimate for an arbitrary function.
+
+At the singular endpoint $x = 0^+$, evaluating $\int_a^1 x^{-p}\,dx = \frac{1 - a^{1-p}}{1 - p}$ ($p \ne 1$) and taking $a \to 0^+$ reverses the threshold:
+
+$$
+\int_0^1 x^{-p}\,dx = \lim_{a \to 0^+} \int_a^1 x^{-p}\,dx =
+\begin{cases}
+\dfrac{1}{1 - p}, & p < 1 \quad (\text{converges}), \\[10pt]
++\infty, & p \ge 1 \quad (\text{diverges}).
+\end{cases}
+$$
+
+Thus for $p = \frac{1}{2} < 1$,
+
+$$
+\int_0^1 x^{-1/2}\,dx = \lim_{a \to 0^+} \bigl[2\sqrt{x}\bigr]_a^1 = \lim_{a \to 0^+} \bigl(2 - 2\sqrt{a}\bigr) = 2,
+$$
+
+even though the integrand is unbounded at zero. The criterion reverses because the limit probes small positive $x \to 0^+$ rather than large $x \to \infty$. Applying the infinity rule ($p > 1$) at zero incorrectly classifies this integrable singularity.
+
+If both endpoints are improper, split the integral at any convenient finite interior point (such as $x = 1$) and require both one-sided pieces to converge independently:
+
+$$
+\int_0^\infty f(x)\,dx = \lim_{a \to 0^+} \int_a^1 f(x)\,dx + \lim_{b \to \infty} \int_1^b f(x)\,dx.
+$$
+
+The split point is arbitrary when both limits are finite, and it cannot be manipulated to make divergent positive and negative pieces cancel.
 
 ## Comparison and positive tails
 
-Suppose 0≤f(x)≤g(x) beyond a finite point. If the integral of g over the tail converges, the integral of f converges. If the integral of f diverges, the integral of g diverges. The other directions are inconclusive. A large divergent upper bound does not prove that a smaller function diverges.
+Suppose $0 \le f(x) \le g(x)$ for all $x \ge c$. Direct comparison links their tail convergence in two valid directions:
 
-For f(x)=1/(x²+1) and x≥1, f(x)≤1/x². Since the comparison tail converges, so does f's tail. Its exact value from 1 to infinity is π/4, using arctangent. Limit comparison provides a closely related tool: if f/g tends to a finite strictly positive constant and both functions are nonnegative on the tail, they have the same convergence behavior. Here f divided by x^(−2) tends to 1.
+$$
+\begin{aligned}
+\int_c^\infty g(x)\,dx < \infty &\implies \int_c^\infty f(x)\,dx < \infty, \\
+\int_c^\infty f(x)\,dx = \infty &\implies \int_c^\infty g(x)\,dx = \infty.
+\end{aligned}
+$$
 
-A shift does not change the power criterion at infinity. For the constructed rate q(t)=6/(1+t)² in amount units per hour, with t expressed numerically in hours and the scale 1 representing one hour, the total from 0 to infinity is 6 amount units. The amount remaining after t=3 is 6/(1+3)=1.5. The model's rate constant and units must be carried when converting to another time coordinate; replacing hours by minutes without transforming the scale would define a different model.
+The opposite directions are inconclusive: a large divergent upper bound does not prove that a smaller function diverges, and a small convergent lower bound does not prove that a larger function converges.
+
+For $f(x) = \frac{1}{x^2 + 1}$ on $x \ge 1$, we have $0 \le \frac{1}{x^2 + 1} \le \frac{1}{x^2}$. Because $\int_1^\infty \frac{dx}{x^2} = 1$ converges, so does $\int_1^\infty \frac{dx}{x^2 + 1}$. Its exact value follows from the arctangent antiderivative:
+
+$$
+\int_1^\infty \frac{dx}{x^2 + 1}
+= \lim_{b \to \infty} \bigl[\arctan x\bigr]_1^b
+= \frac{\pi}{2} - \frac{\pi}{4} = \frac{\pi}{4}.
+$$
+
+Limit comparison provides a closely related test: if $f(x) \ge 0$ and $g(x) > 0$ on $[c, \infty)$ satisfy $\lim_{x \to \infty} \frac{f(x)}{g(x)} = L$ with $0 < L < \infty$, then $\int_c^\infty f(x)\,dx$ and $\int_c^\infty g(x)\,dx$ either both converge or both diverge. Here $\lim_{x \to \infty} \frac{1/(x^2 + 1)}{1/x^2} = \lim_{x \to \infty} \frac{x^2}{x^2 + 1} = 1 \in (0, \infty)$.
+
+A horizontal shift does not alter the power criterion at infinity. For the constructed rate $q(t) = \frac{6}{(1 + t)^2}$ in amount units per hour — with $t$ expressed numerically in hours and the constant $1$ representing one hour — the infinite-horizon total is $6$ amount units, and the amount remaining after $t = 3$ is $\frac{6}{1 + 3} = 1.5$. The model's rate constant and time scale must be carried when converting units; replacing hours by minutes without scaling the constant $1$ would define a different model.
 
 ## Internal singularities and cancellation
 
-For ∫_(−1)¹ 1/x dx, split at zero. The integral from −1 to 0 diverges negatively, and that from 0 to 1 diverges positively. The ordinary improper integral therefore does not exist. Evaluating ln|x| only at −1 and 1 gives zero but skips both divergent endpoint limits.
+For $\int_{-1}^1 \frac{dx}{x}$, the integrand has an interior pole at $x = 0$, so splitting at zero is mandatory:
 
-The symmetric expression lim_(a→0⁺)(∫_(−1)^(−a)1/x dx+∫ₐ¹1/x dx) is zero. This is a Cauchy principal value, a separately defined cancellation rule. It is not the ordinary improper integral. Different nonsymmetric approaches can change the apparent cancellation. State explicitly which quantity is being computed rather than treating opposite infinities as ordinary numbers.
+$$
+\begin{aligned}
+\lim_{a \to 0^-} \int_{-1}^a \frac{dx}{x} &= \lim_{a \to 0^-} \ln|a| = -\infty, \\
+\lim_{c \to 0^+} \int_c^1 \frac{dx}{x} &= \lim_{c \to 0^+} (-\ln c) = +\infty.
+\end{aligned}
+$$
+
+Because neither one-sided limit is finite, the ordinary improper integral $\int_{-1}^1 \frac{dx}{x}$ diverges. Mechanically evaluating $\bigl[\ln|x|\bigr]_{-1}^1 = \ln 1 - \ln 1 = 0$ skips both divergent limits and produces a spurious result.
+
+By contrast, forcing a symmetric approach yields the **Cauchy principal value**:
+
+$$
+\operatorname{P.V.}\int_{-1}^1 \frac{dx}{x}
+= \lim_{a \to 0^+} \left(\int_{-1}^{-a} \frac{dx}{x} + \int_a^1 \frac{dx}{x}\right)
+= \lim_{a \to 0^+} \bigl(\ln a - \ln a\bigr) = 0.
+$$
+
+This is a separately defined cancellation rule, not the ordinary improper integral. Choosing a nonsymmetric approach changes the limit arbitrarily — for example, cutting at $-a$ and $2a$ gives $\lim_{a \to 0^+}\bigl(\ln a - \ln(2a)\bigr) = -\ln 2 \ne 0$. Always state explicitly which definition is being computed rather than treating opposite infinities as ordinary numbers.
 
 ## Worked example
 
-For q(t)=6/(1+t)², integrate first on [0,b]. The antiderivative is −6/(1+t), so the finite total is 6−6/(1+b). Taking b to infinity gives 6. If observations stop at t=3, the observed-window integral is 4.5 and the model-based remaining tail is 1.5. Their sum matches the total. Contrast this with q(t)=6/(1+t), whose finite-window integral is 6 ln(1+b). Its rate also tends to zero, but its unlimited total diverges. The difference comes from the tail exponent, not from whether the curve appears nearly flat on a finite plot.
+Evaluate the total and remaining tail for the synthetic rate $q(t) = \frac{6}{(1 + t)^2}$ on $[0, \infty)$, and compare with $q_1(t) = \frac{6}{1 + t}$.
+
+Integrate first on the compact window $[0, b]$ using the antiderivative $-\frac{6}{1 + t}$:
+
+$$
+\begin{aligned}
+\int_0^b \frac{6}{(1 + t)^2}\,dt &= \left[-\frac{6}{1 + t}\right]_0^b = 6 - \frac{6}{1 + b}, \\
+\int_0^\infty \frac{6}{(1 + t)^2}\,dt &= \lim_{b \to \infty}\left(6 - \frac{6}{1 + b}\right) = 6.
+\end{aligned}
+$$
+
+If observations stop at $t = 3$, the observed-window accumulation and model-based remaining tail partition the total exactly:
+
+$$
+\int_0^3 \frac{6}{(1 + t)^2}\,dt = 6 - \frac{6}{4} = 4.5,
+\qquad
+\int_3^\infty \frac{6}{(1 + t)^2}\,dt = \frac{6}{1 + 3} = 1.5,
+\qquad
+4.5 + 1.5 = 6.
+$$
+
+Contrast this with $q_1(t) = \frac{6}{1 + t}$, whose finite-window integral is $\int_0^b \frac{6}{1 + t}\,dt = 6\ln(1 + b) \to +\infty$. Its instantaneous rate also tends to zero as $t \to \infty$, yet its unlimited total diverges. The difference comes from the tail exponent ($p = 2 > 1$ versus $p = 1$), not from whether the curve looks nearly flat on a finite plot.
 
 ## Common mistakes and checks
 
-Never substitute infinity as an ordinary endpoint number. Write the finite primitive evaluation and then take its limit. Inspect the original integrand for every singularity before cancellation or numerical quadrature. A finite computed value from a truncated window establishes only that window's integral; it does not demonstrate tail convergence.
+Never substitute $\infty$ as an ordinary endpoint number: evaluate the finite primitive on $[a, b]$ and then take the explicit limit. Inspect the original integrand for every singularity before algebraic cancellation or numerical quadrature. A finite computed value from a truncated window establishes only that finite window's integral; it never proves tail convergence.
 
-For a positive integrand, accumulated amounts increase with the cutoff. A claimed finite total smaller than a valid finite-window integral is inconsistent. A tail estimate requires a justified tail model or bound. Real measurements may have backgrounds, changing dynamics or detection limits that violate the assumed asymptotic law. A mathematical comparison is about functions satisfying its hypotheses; it does not prove that a real release follows those functions indefinitely.
+For a positive integrand, accumulated amounts increase monotonically with the cutoff $b$. A claimed finite total smaller than a valid finite-window integral is immediately inconsistent. Any tail estimate requires a justified tail model or inequality bound. Real measurements may have background baselines, changing kinetics or detection limits that violate an assumed asymptotic law. A mathematical comparison theorem governs functions that satisfy its hypotheses everywhere on the tail; it does not prove that a real release follows those functions indefinitely.
 
 ## Limits of this lesson
 

@@ -57,9 +57,12 @@ def test_average_value_and_average_rate_statements():
     crossing = bisection(lambda t: rate(t) - mean_rate, 0, 4)
     assert rate(4) < mean_rate < rate(0) and rate(2) < mean_rate < (rate(0) + rate(4)) / 2
     stated(
-        "The integral is 9 + 3 = 12, so f̄ = 12/3 = 4", f"c = √3 = {point:.2f}",
-        f"= 12(1 − e^(−2)) = {uptake:.2f} µmol", f"average rate is {uptake:.2f}/4 = {mean_rate:.2f} µmol/min",
-        f"6e^(−2) = {rate(4):.2f}", f"t = −2 ln(2.594/6) = {crossing:.2f} min", f"r(2) = {rate(2):.2f}", f"{(rate(0) + rate(4)) / 2:.2f}",
+        r"= 9 + 3 = 12", r"\bar{f} = \frac{12}{3} = 4", f"c = \\sqrt{{3}} \\approx {point:.2f}",
+        f"= 12\\bigl(1 - e^{{-2}}\\bigr) \\approx {uptake:.2f}\\,\\mu\\mathrm{{mol}}",
+        f"\\bar{{r}} = \\frac{{{uptake:.2f}}}{{4}} \\approx {mean_rate:.2f}\\,\\mu\\mathrm{{mol/min}}",
+        f"6e^{{-2}} \\approx {rate(4):.2f}",
+        f"t = -2\\ln\\!\\left(\\frac{{2.594}}{{6}}\\right) \\approx {crossing:.2f}\\,\\mathrm{{min}}",
+        f"r(2) \\approx {rate(2):.2f}", f"\\approx {(rate(0) + rate(4)) / 2:.2f}",
     )
 
 
@@ -70,8 +73,11 @@ def test_density_totals_and_weighted_position_statements():
     assert mass == pytest.approx(10.5) and weighted == pytest.approx(18) and weighted / mass > 1.5
     cells = simpson(lambda x: 400 * math.exp(-x / 2), 0, 6)
     stated(
-        f"M = 6 + 4.5 = {mass:.1f} kg", f"{mass / 3:.1f} kg/m", f"N = 800(1 − e^(−3)) = {cells:.0f} cells",
-        "= 9 + 9 = 18", f"x̄ = 18/10.5 = {weighted / mass:.2f} m",
+        f"= 6 + 4.5 = {mass:.1f}\\,\\mathrm{{kg}}",
+        f"= {mass / 3:.1f}\\,\\mathrm{{kg/m}}",
+        f"= 800\\bigl(1 - e^{{-3}}\\bigr) \\approx {cells:.0f}\\;\\text{{cells}}",
+        "= 9 + 9 = 18",
+        f"\\bar{{x}} = \\frac{{18}}{{10.5}} \\approx {weighted / mass:.2f}\\,\\mathrm{{m}}",
     )
 
 
@@ -84,8 +90,13 @@ def test_probability_density_statements():
     assert total == pytest.approx(1, abs=1e-8) and mean == pytest.approx(4, abs=1e-5) and median < mean
     assert simpson(lambda x: x * x, 0, 3) == pytest.approx(9)
     stated(
-        "∫₀³ kx² dx = 9k, so k = 1/9", f"P(T ≤ 2) = 1 − e^(−0.5) = {below:.3f}", f"P(T > 8) = e^(−2) = {above:.3f}",
-        f"m = 4 ln 2 = {median:.2f} min", "total area 2 × 0.5 = 1", "μ = ∫₀^∞ (t/4)e^(−t/4) dt = 4 min",
+        r"\int_0^3 kx^2\,dx = k\left[\frac{x^3}{3}\right]_0^3 = 9k = 1",
+        r"k = \frac{1}{9}",
+        f"P(T \\le 2) &= \\int_0^2 \\frac{{1}}{{4}}e^{{-t/4}}\\,dt = 1 - e^{{-0.5}} \\approx {below:.3f}",
+        f"P(T > 8) &= \\int_8^\\infty \\frac{{1}}{{4}}e^{{-t/4}}\\,dt = e^{{-2}} \\approx {above:.3f}",
+        f"m = 4\\ln 2 \\approx {median:.2f}\\,\\mathrm{{min}}",
+        "total area is $2 \\times 0.5 = 1$",
+        r"\mu &= \int_0^\infty \frac{t}{4}e^{-t/4}\,dt = \lim_{b \to \infty}\bigl[-(t + 4)e^{-t/4}\bigr]_0^b = 4\,\mathrm{min}",
     )
 
 
@@ -96,7 +107,12 @@ def test_heavy_tail_examples_diverge_or_converge_as_stated():
     means = [math.log(bound) for bound in cutoffs]  # the exact integral of 1/x from 1 to B
     assert means == sorted(means) and means[-1] > 20  # grows without bound
     assert simpson(lambda x: 2 / x**2, 1, 1000, 200000) == pytest.approx(2, abs=2e-3)  # 2/x^3: finite mean 2
-    stated("lim (1 − 1/B) = 1", "ln B", "∫₁^∞ 2/x² dx = 2", "p = 1")
+    stated(
+        r"\lim_{B \to \infty}\left(1 - \frac{1}{B}\right) = 1",
+        r"\ln B",
+        r"\mu = \int_1^\infty \frac{2}{x^2}\,dx = 2",
+        "$p = 1$",
+    )
 
 
 def test_bell_curve_values():
@@ -104,8 +120,10 @@ def test_bell_curve_values():
     values = [simpson(phi, -k, k) for k in (1, 2, 3)]
     assert simpson(phi, -8, 8, 8000) == pytest.approx(1, abs=1e-11)
     stated(
-        f"P(−1 ≤ Z ≤ 1) = {values[0]:.4f}, P(−2 ≤ Z ≤ 2) = {values[1]:.4f} and P(−3 ≤ Z ≤ 3) = {values[2]:.4f}",
-        f"1/√(2π) = {1 / math.sqrt(2 * math.pi):.3f}",
+        f"P(-1 \\le Z \\le 1) &= \\int_{{-1}}^1 \\varphi(z)\\,dz \\approx {values[0]:.4f}",
+        f"P(-2 \\le Z \\le 2) &= \\int_{{-2}}^2 \\varphi(z)\\,dz \\approx {values[1]:.4f}",
+        f"P(-3 \\le Z \\le 3) &= \\int_{{-3}}^3 \\varphi(z)\\,dz \\approx {values[2]:.4f}",
+        f"\\frac{{1}}{{\\sqrt{{2\\pi}}}} \\approx {1 / math.sqrt(2 * math.pi):.3f}",
     )
 
 
@@ -117,7 +135,11 @@ def test_worked_example_density():
     average = simpson(g, 0, 4) / 4
     assert average == pytest.approx(0.25) and average < g(2)
     stated(
-        "= 32 − 64/3 = 32/3", f"(3/32)(9 − 5/3) = 22/32 = {22 / 32:.4f}", "256/3 − 64 = 64/3", f"f(2) = 3·2·2/32 = {g(2):.3f}", "average value of f on [0, 4] is (1/4)∫f = 0.25",
+        r"= 32 - \frac{64}{3} = \frac{32}{3}",
+        f"= \\frac{{3}}{{32}}\\left(9 - \\frac{{5}}{{3}}\\right)\n= \\frac{{22}}{{32}} = {22 / 32:.4f}",
+        r"= \frac{256}{3} - 64 = \frac{64}{3}",
+        f"f(2) = \\frac{{3 \\cdot 2 \\cdot 2}}{{32}} = {g(2):.3f}",
+        r"average value of $f$ on $[0, 4]$ is $\bar{f} = \frac{1}{4}\int_0^4 f(x)\,dx = \frac{1}{4} = 0.25$",
     )
     worked = next(lesson for module in MANIFEST["modules"] for lesson in module["lessons"] if lesson["id"] == "calculus-2-22")["worked_example"]
     assert "22/32 = 0.6875" in worked and "f(2) = 0.375" in worked and "0.25 = 1/4" in worked

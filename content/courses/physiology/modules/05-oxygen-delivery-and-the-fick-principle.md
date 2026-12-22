@@ -1,6 +1,6 @@
 # Oxygen delivery: arterial content, the Fick principle and extraction
 
-Every tissue's oxygen supply is the product of how much oxygen each liter of blood carries and how many liters reach it. That product, together with how much the tissue removes, explains why anemia, low cardiac output and lung disease each threaten tissues in different ways, and why the body has several ways to compensate. The same mass balance underlies how cardiac output was first measured. This lesson computes oxygen content, cardiac output by the Fick principle, delivery and extraction from synthetic values.
+Every tissue's oxygen supply is the product of how much oxygen each liter of blood carries and how many liters reach it. That product, together with how much the tissue removes, explains why anemia, low cardiac output, and lung disease each threaten tissues in different ways, and why the body has several ways to compensate. The same mass balance underlies how cardiac output was first measured. This lesson computes oxygen content, cardiac output by the Fick principle, delivery, and extraction from synthetic values.
 
 ## Learning objectives
 
@@ -12,57 +12,117 @@ By the end of this lesson, you should be able to:
 
 ## Oxygen content
 
-Blood carries oxygen in two forms. Each gram of fully saturated hemoglobin binds about 1.34 mL of oxygen, and plasma dissolves about 0.003 mL per deciliter per mmHg of partial pressure. So
+Blood carries oxygen in two forms: chemically bound to hemoglobin and physically dissolved in plasma. Each gram of fully saturated hemoglobin binds about $1.34\;\mathrm{mL}$ of $\mathrm{O}_2$, and plasma dissolves about $0.003\;\mathrm{mL}$ per deciliter per $\mathrm{mmHg}$ of partial pressure (Henry's law). Total oxygen content $C_{\mathrm{O}_2}$ (in $\mathrm{mL\;\mathrm{O}_2/dL}$ blood) is therefore
 
-**C_O₂ = 1.34 × Hb × S + 0.003 × P_O₂** (mL O₂ per dL blood),
+$$
+C_{\mathrm{O}_2} = 1.34\,\mathrm{Hb}\,S_{\mathrm{O}_2} + 0.003\,P_{\mathrm{O}_2},
+$$
 
-with Hb in g/dL and S as a fraction. With Hb = 15 g/dL, S_a = 0.98, and P_a = 100 mmHg, arterial content is 19.70 + 0.3 = 20.0 mL/dL. Dissolved oxygen contributes only 1.5% of the total: content depends on hemoglobin and saturation far more than on partial pressure once hemoglobin is nearly saturated. That is the reason breathing extra oxygen raises the content of normal arterial blood very little.
+with hemoglobin concentration $\mathrm{Hb}$ in $\mathrm{g/dL}$, fractional oxyhemoglobin saturation $S_{\mathrm{O}_2} \in [0, 1]$, and partial pressure $P_{\mathrm{O}_2}$ in $\mathrm{mmHg}$. For synthetic arterial blood with $\mathrm{Hb} = 15\;\mathrm{g/dL}$, $S_a = 0.98$, and $P_a = 100\;\mathrm{mmHg}$:
+
+$$
+\begin{aligned}
+C_a &= (1.34)(15)(0.98) + (0.003)(100) = 19.70 + 0.30 = 20.0\;\mathrm{mL/dL} = 200\;\mathrm{mL/L}, \\
+\frac{C_{a,\mathrm{dissolved}}}{C_a} &= \frac{0.30}{20.0} = 0.015 \quad (1.5\%).
+\end{aligned}
+$$
+
+Dissolved oxygen contributes only $1.5\%$ of the total: content depends on hemoglobin and saturation far more than on partial pressure once hemoglobin is nearly saturated. That is why breathing extra oxygen raises the content of normal arterial blood very little.
 
 ## The Fick principle
 
-Mass balance across the lungs or across the whole body at steady state says that oxygen uptake equals blood flow times the arteriovenous content difference:
+Steady-state mass conservation across the lungs or across the whole systemic circulation states that whole-body oxygen uptake $\dot{V}_{\mathrm{O}_2}$ equals cardiac output $\dot{Q}$ multiplied by the arteriovenous oxygen content difference $(C_a - C_v)$:
 
-**V̇O₂ = Q̇ × (C_a − C_v).**
+$$
+\dot{V}_{\mathrm{O}_2} = \dot{Q}\,(C_a - C_v) \implies \dot{Q} = \frac{\dot{V}_{\mathrm{O}_2}}{C_a - C_v}.
+$$
 
-Measure any three and the fourth follows. With mixed-venous S_v = 0.75 and P_v = 40 mmHg, C_v = 15.20 mL/dL and the difference is 4.80 mL/dL (48.0 mL per liter). If whole-body uptake is V̇O₂ = 250 mL/min,
+Measure any three quantities and the fourth follows. With mixed-venous $S_v = 0.75$ and $P_v = 40\;\mathrm{mmHg}$ at $\mathrm{Hb} = 15\;\mathrm{g/dL}$, and whole-body uptake $\dot{V}_{\mathrm{O}_2} = 250\;\mathrm{mL/min}$:
 
-Q̇ = 250 / 48.0 = 5.21 L/min.
+$$
+\begin{aligned}
+C_v &= (1.34)(15)(0.75) + (0.003)(40) = 15.08 + 0.12 = 15.20\;\mathrm{mL/dL}, \\
+C_a - C_v &= 20.00 - 15.20 = 4.80\;\mathrm{mL/dL} = 48.0\;\mathrm{mL/L}, \\
+\dot{Q} &= \frac{250\;\mathrm{mL/min}}{48.0\;\mathrm{mL/L}} = 5.21\;\mathrm{L/min}.
+\end{aligned}
+$$
+
+Always convert $\mathrm{mL/dL}$ to $\mathrm{mL/L}$ (multiplying by $10$) when expressing $\dot{Q}$ in $\mathrm{L/min}$ and $\dot{V}_{\mathrm{O}_2}$ in $\mathrm{mL/min}$.
 
 ## Delivery and extraction
 
-Oxygen delivery is **DO₂ = Q̇ × C_a** = 5.21 L/min × 200 mL/L = 1041 mL/min. The **extraction ratio** is V̇O₂ / DO₂ = 0.24: at rest the body uses about a quarter of what is delivered, leaving a reserve. Extraction varies widely between organs; the heart extracts a large fraction even at rest, so it depends on raising flow when demand rises, while the kidney extracts little relative to its large flow.
+Systemic **oxygen delivery** $D_{\mathrm{O}_2}$ is the rate at which oxygen enters the arterial tree, and the **extraction ratio** ($\mathrm{O_2ER}$) is the fraction of delivered oxygen consumed by tissues:
+
+$$
+\begin{aligned}
+D_{\mathrm{O}_2} &= \dot{Q}\,C_a = (5.21\;\mathrm{L/min})(200\;\mathrm{mL/L}) = 1041\;\mathrm{mL/min}, \\
+\mathrm{O_2ER} &= \frac{\dot{V}_{\mathrm{O}_2}}{D_{\mathrm{O}_2}} = \frac{\dot{Q}\,(C_a - C_v)}{\dot{Q}\,C_a} = \frac{C_a - C_v}{C_a} = \frac{250}{1041} \approx 0.24.
+\end{aligned}
+$$
+
+At rest the body uses about a quarter of what is delivered, leaving substantial extraction reserve. Extraction varies widely between organs: the myocardium extracts a large fraction even at rest and therefore depends heavily on raising flow when demand rises, whereas the kidney extracts little relative to its large flow.
 
 ## Perturbations and compensation
 
-**Anemia.** At Hb = 10 g/dL with the same saturation, C_a falls to 13.4 mL/dL. If cardiac output and uptake were unchanged, extraction would have to rise to 0.36. Alternatively, keeping extraction at 0.24 would require cardiac output of 7.7 L/min. The body uses both: cardiac output rises, and tissues extract more, which lowers venous saturation.
+**Anemia.** Lowering hemoglobin to $\mathrm{Hb} = 10\;\mathrm{g/dL}$ at the same $S_a = 0.98$ and $P_a = 100\;\mathrm{mmHg}$ cuts arterial content directly:
 
-**Low cardiac output.** Delivery falls in proportion to flow; tissues compensate by raising extraction until venous oxygen falls too low to drive diffusion into cells. A falling mixed-venous saturation is a sign that delivery is not keeping up with demand.
+$$
+\begin{aligned}
+C_a' &= (1.34)(10)(0.98) + (0.003)(100) = 13.13 + 0.30 = 13.43\;\mathrm{mL/dL} \approx 13.4\;\mathrm{mL/dL}, \\
+\text{Fixed }\dot{Q} = 5.21\;\mathrm{L/min}:&\quad \mathrm{O_2ER}' = \frac{250}{(5.21)(134.3)} \approx 0.36, \\
+\text{Fixed }\mathrm{O_2ER} = 0.24:&\quad \dot{Q}' = \frac{250}{(0.24)(134.3)} \approx 7.7\;\mathrm{L/min}.
+\end{aligned}
+$$
 
-**Low saturation** (for example, at altitude or with lung disease) lowers content directly. Over days, the kidney's erythropoietin response raises hemoglobin.
+In practice the body uses both pathways: cardiac output rises and tissues extract a larger fraction, lowering mixed-venous saturation.
 
-During exercise, uptake can rise more than tenfold in trained people, through both higher cardiac output and higher extraction by working muscle. The maximum, V̇O₂max, declines with age on average, and the Fick equation shows the two places such a decline can come from: maximal flow and maximal extraction.
+**Low cardiac output.** Delivery $D_{\mathrm{O}_2} = \dot{Q}\,C_a$ falls in proportion to flow; tissues compensate by raising extraction until venous oxygen partial pressure falls too low to drive diffusion into cells. A falling mixed-venous saturation signals that delivery is not keeping up with demand.
+
+**Low saturation** (for example, at altitude or with lung disease) lowers $C_a$ directly. Over days, the kidney's erythropoietin response raises hemoglobin concentration.
+
+During exercise, uptake can rise more than tenfold in trained people through both higher cardiac output and higher extraction by working muscle. Expressing maximal uptake via the Fick identity isolates the two physiological ceilings:
+
+$$
+\dot{V}_{\mathrm{O}_2,\max} = \dot{Q}_{\max}\,(C_a - C_v)_{\max} = \dot{Q}_{\max}\,C_a\,\mathrm{O_2ER}_{\max}.
+$$
+
+The maximum, $\dot{V}_{\mathrm{O}_2,\max}$, declines with age on average, and this factorization shows the two places such a decline can come from: maximal flow $\dot{Q}_{\max}$ and maximal extraction $(C_a - C_v)_{\max}$.
 
 ## Common mistakes
 
-- Treating dissolved oxygen as a major part of arterial content, when it is about 1.5% at a normal partial pressure.
-- Using blood from one site as mixed venous blood in the direct Fick method.
-- Mixing units, for example content in mL/dL with flow in L/min, without converting.
-- Confusing delivery with uptake, or the extraction ratio with saturation.
+- Treating dissolved oxygen as a major part of arterial content, when it is about $1.5\%$ at a normal partial pressure.
+- Using blood from one peripheral vein as mixed-venous blood in the direct Fick method.
+- Mixing units, for example content in $\mathrm{mL/dL}$ with flow in $\mathrm{L/min}$, without converting by a factor of $10$.
+- Confusing delivery $D_{\mathrm{O}_2}$ with uptake $\dot{V}_{\mathrm{O}_2}$, or the extraction ratio $\mathrm{O_2ER}$ with hemoglobin saturation $S_{\mathrm{O}_2}$.
 - Applying the steady-state Fick equation during a rapid change in workload.
-- Assuming that normal arterial saturation guarantees adequate delivery, when hemoglobin and cardiac output matter as much.
+- Assuming that normal arterial saturation guarantees adequate delivery, when hemoglobin and cardiac output matter just as much.
 
 ## Worked example
 
-**Problem.** During synthetic hard exercise, whole-body uptake rises to 1500 mL/min. Arterial content stays at 20.0 mL/dL, and mixed-venous saturation falls to 0.4 with P_v = 25 mmHg. Estimate cardiac output and extraction.
+**Problem.** During synthetic hard exercise, whole-body uptake rises to $\dot{V}_{\mathrm{O}_2} = 1500\;\mathrm{mL/min}$. Arterial content stays at $C_a = 20.0\;\mathrm{mL/dL}$, and mixed-venous saturation falls to $S_v = 0.4$ with $P_v = 25\;\mathrm{mmHg}$ (at $\mathrm{Hb} = 15\;\mathrm{g/dL}$). Estimate cardiac output and extraction.
 
-**Step 1: venous content.** C_v = 1.34 × 15 × 0.4 + 0.003 × 25 = 8.12 mL/dL.
+**Step 1: venous content and arteriovenous difference.**
 
-**Step 2: Fick.** The arteriovenous difference is 11.88 mL/dL = 118.8 mL/L, so Q̇ = 1500 / 118.8 = 12.6 L/min.
+$$
+\begin{aligned}
+C_v &= (1.34)(15)(0.4) + (0.003)(25) = 8.04 + 0.075 \approx 8.12\;\mathrm{mL/dL}, \\
+C_a - C_v &= 20.00 - 8.12 = 11.88\;\mathrm{mL/dL} = 118.8\;\mathrm{mL/L}.
+\end{aligned}
+$$
 
-**Step 3: extraction.** V̇O₂ / (Q̇ × C_a) = 1500 / (12.6 × 200) = 0.59. Uptake rose 6-fold, delivered by a 2.4-fold rise in flow and a 2.5-fold rise in extraction. Both factors have upper limits, which together set the maximum uptake.
+**Step 2: Fick cardiac output and extraction ratio.**
 
-**Step 4: how this is measured.** The direct Fick method needs a measured oxygen uptake (from expired gas), an arterial sample and a true mixed-venous sample from the pulmonary artery, because venous blood from different organs differs in content. That invasiveness is why indirect methods are common, and why each method's assumptions are reported with its numbers. The calculation itself is only as good as the steady state it assumes: during a rapid change in workload, uptake measured at the mouth lags what the muscles are using.
+$$
+\begin{aligned}
+\dot{Q} &= \frac{\dot{V}_{\mathrm{O}_2}}{C_a - C_v} = \frac{1500\;\mathrm{mL/min}}{118.8\;\mathrm{mL/L}} \approx 12.6\;\mathrm{L/min}, \\
+\mathrm{O_2ER} &= \frac{\dot{V}_{\mathrm{O}_2}}{\dot{Q}\,C_a} = \frac{1500}{(12.6)(200)} \approx 0.59.
+\end{aligned}
+$$
+
+Uptake rose $6$-fold ($1500/250 = 6.0$), delivered by a $2.4$-fold rise in flow ($12.6/5.21 \approx 2.4$) and a $2.5$-fold rise in extraction ($0.59/0.24 \approx 2.5$). Both factors have upper limits, which together set the maximum uptake.
+
+**Step 3: how this is measured.** The direct Fick method requires a measured oxygen uptake (from expired gas), an arterial sample, and a true mixed-venous sample from the pulmonary artery, because venous blood from different organs differs in content. That invasiveness is why indirect methods are common, and why each method's assumptions are reported with its numbers. The calculation itself is only as good as the steady state it assumes: during a rapid change in workload, uptake measured at the mouth lags what the muscles are using.
 
 ## Limits of this lesson
 
-All values are synthetic and round. The constant 1.34 mL/g is a commonly used approximation (values from 1.31 to 1.39 appear), carbon monoxide and abnormal hemoglobins are ignored, and the whole-body Fick estimate assumes a steady state and well-mixed venous blood.
+All values are synthetic and round. The constant $1.34\;\mathrm{mL/g}$ is a commonly used approximation (values from $1.31$ to $1.39$ appear), carbon monoxide and abnormal hemoglobins are ignored, and the whole-body Fick estimate assumes a steady state and well-mixed venous blood.

@@ -1,36 +1,97 @@
 # Ligand-field occupations, spin and spectral evidence
 
-A donor count, formal oxidation state, spin-only moment and absorption energy are different pieces of evidence. The existing [coordination reading](04-coordination-chemistry-and-biologically-relevant-metals.md) separates these concepts, and the [ligand-balance reading](13-ligand-balance-and-coordination-models.md) works a stipulated d6 energy comparison. This reading extends the occupation bookkeeping across several electron counts and shows how an explicitly assigned photon energy can enter the limited model. All complexes and energy parameters are fictional; no observed material is identified by these calculations.
+A donor count, formal oxidation state, spin-only moment and absorption energy are different pieces of evidence. The existing [coordination reading](04-coordination-chemistry-and-biologically-relevant-metals.md) separates these concepts, and the [ligand-balance reading](13-ligand-balance-and-coordination-models.md) works a stipulated $d^6$ energy comparison. This reading extends the occupation bookkeeping across several electron counts and shows how an explicitly assigned photon energy can enter the limited model. All complexes and energy parameters are fictional; no observed material is identified by these calculations.
 
 ## Count electrons before assigning a spin label
 
-For a selected transition-metal bookkeeping example, subtract the formal oxidation state from the group number to obtain the nominal d count. A group-eight center assigned oxidation state +3 is formally d5. This is an electron-counting convention, not a measurement of charge localized at the nucleus. Coordination number counts donor atoms and does not determine that d count or the number of unpaired electrons.
+For a selected transition-metal bookkeeping example, subtract the formal oxidation state $q_{\mathrm{ox}}$ from the group number $G$ to obtain the nominal $d$-electron count:
 
-Adopt the elementary octahedral splitting: three lower orbitals at −0.4 Delta and two upper orbitals at +0.6 Delta. Fill them with the Pauli restriction of at most two opposite-spin electrons per orbital and the stipulated Hund filling within a degenerate set. Compare the high-spin and low-spin occupations as alternative model states. Let P be an added energy per doubly occupied orbital; it is a simplified pairing parameter, not a complete electron-correlation calculation.
+$$
+n_d = G - q_{\mathrm{ox}} \qquad \left(\text{for example, Group } 8,\ q_{\mathrm{ox}} = +3 \implies n_d = 8 - 3 = 5,\text{ formally } d^5\right).
+$$
+
+This is an electron-counting convention, not a measurement of charge localized at the nucleus. Coordination number counts donor atoms and does not determine $n_d$ or the number of unpaired electrons.
+
+Adopt the elementary octahedral splitting: three lower $t_{2g}$ orbitals at $-0.4\,\Delta$ and two upper $e_g$ orbitals at $+0.6\,\Delta$. Fill them with the Pauli restriction of at most two opposite-spin electrons per orbital and Hund filling within a degenerate set. Letting $n_{\mathrm{pairs}}$ denote the number of doubly occupied orbitals and $P$ the simplified pairing cost per pair, the model occupation energy is:
+
+$$
+E_{\mathrm{occ}} = \left(-0.4\,n_{t_{2g}} + 0.6\,n_{e_g}\right)\Delta + n_{\mathrm{pairs}}\,P.
+$$
+
+Compare the high-spin and low-spin occupations as alternative model states; $P$ is a simplified pairing parameter, not a complete electron-correlation calculation.
 
 ## Derive occupations rather than memorize a label
 
-For d4, high spin has three lower electrons and one upper electron, all unpaired. Its field energy is −0.6 Delta and it has no pair. Low spin has four lower electrons, one pair and two unpaired electrons; its field energy is −1.6 Delta. Thus low-minus-high total energy is −Delta+P.
+Evaluating $E_{\mathrm{occ}}$ for each $d^4\text{--}d^7$ configuration produces the low-minus-high energy difference $\Delta E_{\mathrm{LS - HS}} = E_{\mathrm{LS}} - E_{\mathrm{HS}}$ explicitly from orbital counts and electron pairs:
 
-For d5, high spin puts three below and two above, with five unpaired electrons, zero pairs and field energy zero. Low spin puts five below, giving two pairs, one unpaired electron and field energy −2 Delta. The energy difference is −2 Delta+2P. The existing d6 comparison has a different absolute occupation but the same difference under this simple pairing rule: high spin has four below/two above and one pair, while low spin has six below and three pairs.
+$$
+\begin{aligned}
+d^4:\quad & \text{HS } \left(t_{2g}^3 e_g^1,\ 4\text{ unp.},\ 0\text{ pairs}\right) = -0.6\,\Delta,
+  && \text{LS } \left(t_{2g}^4 e_g^0,\ 2\text{ unp.},\ 1\text{ pair}\right) = -1.6\,\Delta + P
+  && \implies \Delta E_{\mathrm{LS-HS}} = -\Delta + P, \\[6pt]
+d^5:\quad & \text{HS } \left(t_{2g}^3 e_g^2,\ 5\text{ unp.},\ 0\text{ pairs}\right) = 0,
+  && \text{LS } \left(t_{2g}^5 e_g^0,\ 1\text{ unp.},\ 2\text{ pairs}\right) = -2.0\,\Delta + 2P
+  && \implies \Delta E_{\mathrm{LS-HS}} = -2\Delta + 2P, \\[6pt]
+d^6:\quad & \text{HS } \left(t_{2g}^4 e_g^2,\ 4\text{ unp.},\ 1\text{ pair}\right) = -0.4\,\Delta + P,
+  && \text{LS } \left(t_{2g}^6 e_g^0,\ 0\text{ unp.},\ 3\text{ pairs}\right) = -2.4\,\Delta + 3P
+  && \implies \Delta E_{\mathrm{LS-HS}} = -2\Delta + 2P, \\[6pt]
+d^7:\quad & \text{HS } \left(t_{2g}^5 e_g^2,\ 3\text{ unp.},\ 2\text{ pairs}\right) = -0.8\,\Delta + 2P,
+  && \text{LS } \left(t_{2g}^6 e_g^1,\ 1\text{ unp.},\ 3\text{ pairs}\right) = -1.8\,\Delta + 3P
+  && \implies \Delta E_{\mathrm{LS-HS}} = -\Delta + P.
+\end{aligned}
+$$
 
-For d7, high spin has five lower/two upper electrons, two pairs and three unpaired electrons, with field energy −0.8 Delta. Low spin has six lower/one upper, three pairs and one unpaired electron, with field energy −1.8 Delta. The difference is −Delta+P. Check total electrons, paired electrons and unpaired electrons in every row; a plausible energy number can conceal an impossible occupation.
+Notice that $d^5$ and $d^6$ have different absolute occupations yet share the same difference $-2\Delta + 2P$ under this simple pairing rule, while $d^4$ and $d^7$ share $-\Delta + P$. Check total electrons ($n_{t_{2g}} + n_{e_g} = n_d$), paired electrons ($2 n_{\mathrm{pairs}}$), and unpaired electrons ($n$) in every row; a plausible energy number can conceal an impossible occupation.
 
-These comparisons identify which of two stipulated occupations has lower model energy. They omit entropy, covalency, geometric distortions and other interactions. At equality of the simplified energies the model does not choose a unique real spin state. It supplies no measured transition temperature or universal ordering of actual complexes.
+These comparisons identify which of two stipulated occupations has lower model energy. They omit entropy, covalency, geometric distortions and other interactions. At equality of the simplified energies ($\Delta = P$) the model does not choose a unique real spin state. It supplies no measured transition temperature or universal ordering of actual complexes.
 
 ## Spin-only moments are a restricted model
 
-With n unpaired electrons, maximal total spin S=n/2, g approximately two and orbital contributions neglected, the spin-only moment in Bohr magnetons is sqrt[n(n+2)]. For d5, the five-unpaired high-spin estimate is sqrt(35), about 5.92, while the one-unpaired low-spin estimate is sqrt(3), about 1.73. These are not counts of electrons or direct oxidation-state measurements. Real moments can include orbital and interaction effects, and mixtures or temperature dependence complicate interpretation.
+With $n$ unpaired electrons, maximal total spin $S = n/2$, Landé factor $g \approx 2$, and orbital angular momentum contributions neglected, the spin-only magnetic moment $\mu_{\mathrm{so}}$ in Bohr magnetons ($\mu_{\mathrm{B}}$) is:
 
-A measured magnetic response alone need not identify a unique geometry, ligand set and oxidation state. Combine a model prediction with independent structural and spectroscopic evidence. Do not treat the spin-only formula as a universal inversion from one number to a full chemical identity.
+$$
+\begin{aligned}
+\mu_{\mathrm{so}} &= g\sqrt{S(S + 1)}\,\mu_{\mathrm{B}}
+                   \approx 2\sqrt{\frac{n}{2}\left(\frac{n}{2} + 1\right)}\,\mu_{\mathrm{B}}
+                   = \sqrt{n(n + 2)}\,\mu_{\mathrm{B}}, \\[6pt]
+d^5\ \text{HS } (n = 5):\quad & \mu_{\mathrm{so}} = \sqrt{5 \times 7}\,\mu_{\mathrm{B}} = \sqrt{35}\,\mu_{\mathrm{B}} \approx 5.92\,\mu_{\mathrm{B}}, \\[4pt]
+d^5\ \text{LS } (n = 1):\quad & \mu_{\mathrm{so}} = \sqrt{1 \times 3}\,\mu_{\mathrm{B}} = \sqrt{3}\,\mu_{\mathrm{B}} \approx 1.73\,\mu_{\mathrm{B}}.
+\end{aligned}
+$$
+
+These moments are not counts of electrons or direct oxidation-state measurements. Real moments can include orbital and interaction effects, and mixtures or temperature dependence complicate interpretation. A measured magnetic response alone need not identify a unique geometry, ligand set and oxidation state. Combine a model prediction with independent structural and spectroscopic evidence. Do not treat the spin-only formula as a universal inversion from one number to a full chemical identity.
 
 ## Convert an assigned transition energy carefully
 
-For an idealized transition explicitly assigned energy Delta, a photon of wavelength lambda has energy hc/lambda. The molar energy is NA hc/lambda. Use h=6.62607015×10^−34 J s, c=299792458 m/s and NA=6.02214076×10^23 mol^−1. Converting nanometers to meters and joules to kilojoules is part of the calculation, not an optional display choice.
+For an idealized transition explicitly assigned energy $\Delta$, a photon of wavelength $\lambda$ has energy $h c / \lambda$, and the corresponding molar splitting energy scales by Avogadro's constant $N_{\mathrm{A}}$:
 
-At an assigned wavelength of 500 nm, the molar energy is about 239.253 kJ/mol. For a separate d4 model with P=200 kJ/mol, low-minus-high energy is about −39.253 kJ/mol, favoring the low-spin candidate within this energy model. It has two unpaired electrons and spin-only moment sqrt(8). This inference depends on the stated assignment of the absorption to Delta. Real spectra can contain other transitions and selection-rule/intensity effects; a visible color name does not uniquely determine Delta.
+$$
+\begin{aligned}
+E_{\mathrm{photon}} &= \frac{h c}{\lambda}, \qquad
+\Delta = \frac{N_{\mathrm{A}} h c}{\lambda}, \\[6pt]
+h &= 6.62607015 \times 10^{-34}\ \mathrm{J\ s}, \quad
+c = 299{,}792{,}458\ \mathrm{m\ s^{-1}}, \quad
+N_{\mathrm{A}} = 6.02214076 \times 10^{23}\ \mathrm{mol^{-1}}.
+\end{aligned}
+$$
 
-For rehearsal, use a 600 nm assigned transition and P=210 kJ/mol in the same d4 model. Compute Delta, the energy difference, the favored occupation and its spin-only moment. Separately compare a d5 model with Delta=150 and P=180 kJ/mol. Keep those two input sets separate; a spin conclusion cannot be transferred between them simply because both are octahedral.
+Converting nanometers to meters ($1\ \mathrm{nm} = 10^{-9}\ \mathrm{m}$) and joules to kilojoules ($1\ \mathrm{kJ} = 10^3\ \mathrm{J}$) is part of the calculation, not an optional display choice.
+
+At an assigned wavelength $\lambda = 500\ \mathrm{nm} = 5.00 \times 10^{-7}\ \mathrm{m}$ paired with a $d^4$ model having $P = 200\ \mathrm{kJ/mol}$:
+
+$$
+\begin{aligned}
+\Delta(500\ \mathrm{nm})
+  &= \frac{\left(6.02214076 \times 10^{23}\ \mathrm{mol^{-1}}\right)\left(6.62607015 \times 10^{-34}\ \mathrm{J\ s}\right)\left(299{,}792{,}458\ \mathrm{m\ s^{-1}}\right)}{\left(500 \times 10^{-9}\ \mathrm{m}\right)\left(10^3\ \mathrm{J\ kJ^{-1}}\right)} \\[4pt]
+  &\approx 239.253\ \mathrm{kJ\ mol^{-1}}, \\[6pt]
+\Delta E_{\mathrm{LS - HS}} &= -\Delta + P \approx -239.253 + 200 = -39.253\ \mathrm{kJ\ mol^{-1}} < 0, \\[4pt]
+\mu_{\mathrm{so}}(n = 2) &= \sqrt{2(2 + 2)}\,\mu_{\mathrm{B}} = \sqrt{8}\,\mu_{\mathrm{B}} \approx 2.83\,\mu_{\mathrm{B}}.
+\end{aligned}
+$$
+
+The negative energy difference ($-39.253\ \mathrm{kJ/mol}$) favors the low-spin $d^4$ candidate within this energy model, which has $n = 2$ unpaired electrons and spin-only moment $\sqrt{8}\,\mu_{\mathrm{B}}$. This inference depends on the stated assignment of the absorption to $\Delta$. Real spectra can contain other transitions and selection-rule/intensity effects; a visible color name does not uniquely determine $\Delta$.
+
+For rehearsal, use a $600\ \mathrm{nm}$ assigned transition and $P = 210\ \mathrm{kJ/mol}$ in the same $d^4$ model. Compute $\Delta$, the energy difference $\Delta E_{\mathrm{LS - HS}}$, the favored occupation, and its spin-only moment. Separately compare a $d^5$ model with $\Delta = 150\ \mathrm{kJ/mol}$ and $P = 180\ \mathrm{kJ/mol}$. Keep those two input sets separate; a spin conclusion cannot be transferred between them simply because both are octahedral.
 
 ## Evidence and coursework
 

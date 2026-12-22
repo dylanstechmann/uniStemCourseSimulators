@@ -980,17 +980,16 @@ def test_least_squares_and_held_variable_lesson_statements():
     shift = squared_error(worked)(wa, wb + 0.1) - squared_error(worked)(wa, wb)
     assert (round(wa, 6), round(wb, 6), round(shift, 6)) == (1.6, 1.1, 0.04)
     for phrase in (
-        "**a = 1.4**",
-        "**b = 0.5**",
-        "**D = 0.20**",
-        "**80**",
-        "k = **−0.458**",
-        "**4.91**",
-        "c ≈ 4.97 and k ≈ −0.474",
-        "0.0152 in y against 0.0203",
-        "**8** and **3**",
-        "(∂V/∂T)_P = 10/P = **5**",
-        "a = 1.6 and b = 1.1",
+        r"a = 1.4, \qquad b = 0.5",
+        "= 0.20.",
+        "480 - 400 = 80 > 0",
+        "k = -0.458",
+        r"c = e^{1.592} \approx 4.91",
+        r"$c \approx 4.97$ and $k \approx -0.474$",
+        "squared error $0.0152$ in $y$ against $0.0203$",
+        r"$(\partial w/\partial x)_y = 2(1)(2) + 2^2 = 8$ and $(\partial w/\partial x)_z = 3^2 - 2(1)(3) = 3$",
+        r"\left(\frac{\partial V}{\partial T}\right)_P &= \frac{10}{P} = 5",
+        r"a = 1.6, \qquad b = 1.1",
     ):
         assert phrase in text
 

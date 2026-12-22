@@ -1,6 +1,6 @@
 # Human Physiology for Engineers
 
-**Maturity: partial. Version: 0.8.1.**
+**Maturity: partial. Version: 0.9.0.**
 
 Quantitative homeostasis across excitable, cardiovascular, respiratory, renal, and endocrine systems, with emphasis on feedback and transport.
 
@@ -17,7 +17,7 @@ Cell biology; Physics: Mechanics; calculus recommended. Structured required, rec
 
 ## Proposed 14-week schedule
 
-This is a proposed scope, not a measured or reviewed semester. The original homeostasis and excitable-cell prototypes remain concise primers; the cardiovascular/respiratory and renal prototypes have longer explanations. Separate passive cable and Hodgkin–Huxley readings develop membrane dynamics. The new nephron, delayed-feedback and parallel gas-exchange foundations connect to four open coursework reports. Every lesson has formative items and retrieval cards. For 0.7.0, a [second-university scope crosswalk](scope-crosswalk.md) compares the package with the University of Arizona PSIO/BME 511 and University of Colorado Boulder MCEN 4117/5117 syllabi as well as the MIT HST.542J calendar, by topic titles only. Version 0.8.0 adds an expert-following week-3 reading after the Hodgkin–Huxley lesson on patch-clamp configurations, series-resistance artifacts, unitary and macroscopic current, small gating models, gating currents and the evidence needed to separate channel topologies. The package still omits baroreflex and organ-blood-flow regulation, the endocrine axes, neurophysiology beyond the membrane and gastrointestinal physiology.
+This is a proposed scope, not a measured or reviewed semester. The original homeostasis and excitable-cell prototypes remain concise primers; the cardiovascular/respiratory and renal prototypes have longer explanations. Separate passive cable and Hodgkin–Huxley readings develop membrane dynamics. The new nephron, delayed-feedback and parallel gas-exchange foundations connect to four open coursework reports. Every lesson has formative items and retrieval cards. For 0.7.0, a [second-university scope crosswalk](scope-crosswalk.md) compares the package with the University of Arizona PSIO/BME 511 and University of Colorado Boulder MCEN 4117/5117 syllabi as well as the MIT HST.542J calendar, by topic titles only. Version 0.8.0 adds an expert-following week-3 reading after the Hodgkin–Huxley lesson on patch-clamp configurations, series-resistance artifacts, unitary and macroscopic current, small gating models, gating currents and the evidence needed to separate channel topologies. Version 0.9.0 upgrades all 22 core reading modules in `modules/*.md` to multi-line display and inline KaTeX derivations while preserving every objective, synthetic worked example, practice item, retrieval card, lab dataset, and scope limitation. The package still omits baroreflex and organ-blood-flow regulation, the endocrine axes, neurophysiology beyond the membrane and gastrointestinal physiology.
 
 | Week | Readings and activities | Practice items | Cards |
 | --- | --- | ---: | ---: |

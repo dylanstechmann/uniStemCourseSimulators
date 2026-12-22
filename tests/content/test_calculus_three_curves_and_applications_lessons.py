@@ -60,11 +60,6 @@ def stated(text, *phrases):
     assert not missing, missing
 
 
-def minus(value, digits):
-    """Format with the typographic minus the readings use."""
-    return f"{value:.{digits}f}".replace("-", "−")
-
-
 def test_curve_lesson_states_the_computed_kinematics():
     curve = lambda t: (2 * t, t * t, t**3 / 3)  # noqa: E731
     v, a, tangential, normal, kappa = kinematics(curve, 1.0)
@@ -75,11 +70,19 @@ def test_curve_lesson_states_the_computed_kinematics():
     ring = 2.0**2 / 0.5
     stated(
         CURVES,
-        "|v|² = 4 + 4t² + t⁴ = (t² + 2)²", "speed is exactly t² + 2 m/s", "= 9 + 6 = 15 m",
-        f"speed {length(v):.0f} m/s", f"magnitude 2√2 = {length(a):.2f} m/s²", "d|v|/dt = 2t = 2 m/s² there",
-        f"a_N = √(8 − 4) = {normal:.0f} m/s²", f"= (2, {minus(cross(v, a)[1], 0)}, 4), with length {length(cross(v, a)):.0f}",
-        f"κ = 6/27 = 2/9 = {kappa:.3f} m⁻¹", f"1/κ = {1 / kappa:.1f} m",
-        f"κ = a_N/|v|² = 3/25 = {helix[4]:.2f} m⁻¹", f"a_N = 4/0.5 = {ring:.0f} m/s²",
+        r"\|\mathbf{v}(t)\|^2 &= 4 + 4t^2 + t^4 = (t^2 + 2)^2",
+        r"$t^2 + 2\;\mathrm{m/s}$",
+        r"= 9 + 6 = 15\;\mathrm{m}",
+        f"speed ${length(v):.0f}\\;\\mathrm{{m/s}}$",
+        f"2\\sqrt{{2}} \\approx {length(a):.2f}\\;\\mathrm{{m/s}}^2",
+        r"$d\|\mathbf{v}\|/dt = 2t = 2\;\mathrm{m/s}^2$",
+        f"= \\sqrt{{8 - 4}} = {normal:.0f}\\;\\mathrm{{m/s}}^2",
+        f"= (2, {cross(v, a)[1]:.0f}, 4)",
+        f"= {length(cross(v, a)):.0f}",
+        f"\\frac{{6}}{{27}} = \\frac{{2}}{{9}} \\approx {kappa:.3f}\\;\\mathrm{{m}}^{{-1}}",
+        f"\\rho = \\frac{{1}}{{\\kappa}} = \\frac{{9}}{{2}} = {1 / kappa:.1f}\\;\\mathrm{{m}}",
+        f"\\kappa = \\frac{{a_N}}{{\\|\\mathbf{{v}}\\|^2}} = \\frac{{3}}{{25}} = {helix[4]:.2f}\\;\\mathrm{{m}}^{{-1}}",
+        f"$a_N = 4 / 0.5 = {ring:.0f}\\;\\mathrm{{m/s}}^2$",
     )
 
 
@@ -94,9 +97,14 @@ def test_ellipse_perimeter_curvature_and_bounds():
     assert constant == {12.0}
     stated(
         CURVES,
-        f"**{perimeter:.2f} m**", f"{2 * math.pi * 3:.2f}", f"{2 * math.pi * 4:.2f}", "also gives 22.10",
-        f"κ = 12/27 = 4/9 = {long_axis:.3f} m⁻¹", f"radius of curvature is {1 / long_axis:.2f} m",
-        f"κ = 12/64 = 3/16 = {short_axis:.4f} m⁻¹", f"radius is {1 / short_axis:.2f} m",
+        f"\\mathbf{{{perimeter:.2f}\\;\\mathrm{{m}}}}",
+        f"{2 * math.pi * 3:.2f}",
+        f"{2 * math.pi * 4:.2f}",
+        r"also gives $22.10\;\mathrm{m}$",
+        f"\\kappa(0) = \\frac{{12}}{{27}} = \\frac{{4}}{{9}} \\approx {long_axis:.3f}\\;\\mathrm{{m}}^{{-1}}",
+        f"\\rho(0) = {1 / long_axis:.2f}\\;\\mathrm{{m}}",
+        f"\\kappa(\\pi/2) = \\frac{{12}}{{64}} = \\frac{{3}}{{16}} = {short_axis:.4f}\\;\\mathrm{{m}}^{{-1}}",
+        f"\\rho(\\pi/2) \\approx {1 / short_axis:.2f}\\;\\mathrm{{m}}",
     )
 
 
@@ -107,7 +115,13 @@ def test_swept_area_is_constant_for_a_central_acceleration():
         assert [x + 4 * y for x, y in zip(a, r)] == pytest.approx([0, 0, 0], abs=1e-5)
         assert cross(r, derivative(orbit, t))[2] / 2 == pytest.approx(12.0, abs=1e-6)
     assert 12 * math.pi / math.pi == 12
-    stated(CURVES, "r × v = (0, 0, 24)", "areal speed is 12 m²/s", "12π/π = 12 m²/s")
+    stated(
+        CURVES,
+        r"\mathbf{r}(t) \times \mathbf{v}(t)",
+        "= (0, 0, 24)",
+        r"= 12\;\mathrm{m}^2/\mathrm{s}",
+        r"$12\pi / \pi = 12\;\mathrm{m}^2/\mathrm{s}$",
+    )
 
 
 def test_cycloid_worked_example_matches_numerical_differentiation():
@@ -121,10 +135,16 @@ def test_cycloid_worked_example_matches_numerical_differentiation():
     assert 1 / quarter[4] == pytest.approx(4 * radius * math.sin(math.pi / 4), rel=1e-5) and 1 / top[4] == pytest.approx(4 * radius)
     stated(
         CURVES,
-        f"8R = {arch:.1f} m", f"The speed is 2R sin(π/4) = {length(quarter[0]):.3f} m/s",
-        f"a_T = d|v|/dt = R cos(t/2) = {quarter[2]:.3f} m/s²", f"a_N = √(R² − a_T²) = {quarter[3]:.3f} m/s²",
-        f"κ = a_N/|v|² = {quarter[3]:.4f}/0.18 = {quarter[4]:.2f} m⁻¹", f"radius of curvature is {1 / quarter[4]:.3f} m",
-        f"speed is 2R = {length(top[0]):.1f} m/s", f"a_N = |a| = {top[3]:.1f} m/s²", f"κ = 0.3/0.36 = {top[4]:.3f} m⁻¹", "radius of curvature is 4R = 1.2 m",
+        f"= 8R = {arch:.1f}\\;\\mathrm{{m}}",
+        f"2R\\sin\\!\\left(\\frac{{\\pi}}{{4}}\\right) \\approx {length(quarter[0]):.3f}\\;\\mathrm{{m/s}}",
+        f"a_T &= \\frac{{d\\|\\mathbf{{v}}\\|}}{{dt}} = R\\cos\\!\\left(\\frac{{t}}{{2}}\\right) \\approx {quarter[2]:.3f}\\;\\mathrm{{m/s}}^2",
+        f"a_N &= \\sqrt{{R^2 - a_T^2}} = R\\sin\\!\\left(\\frac{{t}}{{2}}\\right) \\approx {quarter[3]:.3f}\\;\\mathrm{{m/s}}^2",
+        f"\\kappa &= \\frac{{a_N}}{{\\|\\mathbf{{v}}\\|^2}} = \\frac{{{quarter[3]:.4f}}}{{0.18}} \\approx {quarter[4]:.2f}\\;\\mathrm{{m}}^{{-1}}",
+        f"\\rho = \\frac{{1}}{{\\kappa}} \\approx {1 / quarter[4]:.3f}\\;\\mathrm{{m}}",
+        f"maximum $2R = {length(top[0]):.1f}\\;\\mathrm{{m/s}}$",
+        f"a_N = \\|\\mathbf{{a}}\\| = {top[3]:.1f}\\;\\mathrm{{m/s}}^2",
+        f"\\kappa = \\frac{{0.3}}{{0.36}} \\approx {top[4]:.3f}\\;\\mathrm{{m}}^{{-1}}",
+        r"\rho = \frac{1}{\kappa} = 4R = 1.2\;\mathrm{m}",
     )
 
 
@@ -141,8 +161,14 @@ def test_mass_moments_and_average_value_statements():
     assert average == pytest.approx(8 / 3, abs=1e-6) and 0 <= average <= 6
     stated(
         APPLICATIONS,
-        f"= 2·8 = {mass:.0f} kg", f"x̄ = (112/3)/16 = 7/3 = {xbar:.2f} m", f"ȳ = {ybar:.2f} m", "= 4 + 4/3 = 16/3", f"the average is 8/3 = {average:.2f}",
-        f"= 2·(160/3) + 8·(8/3) = {inertia:.0f} kg·m²", "= 49/9 + 1 = 58/9", f"I_cm = 128 − 16·(58/9) = {center_inertia:.1f} kg·m²",
+        f"= 2 \\cdot 8 = {mass:.0f}\\;\\mathrm{{kg}}",
+        f"\\bar{{x}} &= \\frac{{112/3}}{{16}} = \\frac{{7}}{{3}} \\approx {xbar:.2f}\\;\\mathrm{{m}}",
+        f"\\bar{{y}} = {ybar:.2f}\\;\\mathrm{{m}}",
+        r"= 4 + \frac{4}{3} = \frac{16}{3}",
+        f"\\bar{{f}} &= \\frac{{16/3}}{{2}} = \\frac{{8}}{{3}} \\approx {average:.2f}",
+        f"= 2\\left(\\frac{{160}}{{3}}\\right) + 8\\left(\\frac{{8}}{{3}}\\right) = {inertia:.0f}\\;\\mathrm{{kg\\cdot m}}^2",
+        r"= \frac{49}{9} + 1 = \frac{58}{9}",
+        f"I_{{\\mathrm{{cm}}}} = 128 - 16\\left(\\frac{{58}}{{9}}\\right) = \\frac{{224}}{{9}} \\approx {center_inertia:.1f}\\;\\mathrm{{kg\\cdot m}}^2",
     )
 
 
@@ -159,8 +185,13 @@ def test_disk_and_solid_statements():
     assert zbar == pytest.approx(5 * height / 9) and axis_inertia == pytest.approx(0.5 * cylinder_mass * 0.01)
     stated(
         APPLICATIONS,
-        f"= π = {mass:.2f} kg", f"0.15π = {inertia:.3f} kg·m²", "I/(MR²) = 0.6", f"1000·π·0.01·0.6 = {cylinder_mass:.2f} kg",
-        f"5h/9 = {zbar:.3f} m", f"= {axis_inertia:.4f} kg·m²",
+        f"= \\pi \\approx {mass:.2f}\\;\\mathrm{{kg}}",
+        f"= 0.15\\pi \\approx {inertia:.3f}\\;\\mathrm{{kg\\cdot m}}^2",
+        r"\frac{I}{M R^2}",
+        "= 0.6",
+        f"= 1000 \\cdot \\pi \\cdot 0.01 \\cdot 0.6 \\approx {cylinder_mass:.2f}\\;\\mathrm{{kg}}",
+        f"= \\frac{{5h}}{{9}} \\approx {zbar:.3f}\\;\\mathrm{{m}}",
+        f"\\approx {axis_inertia:.4f}\\;\\mathrm{{kg\\cdot m}}^2",
     )
 
 
@@ -173,8 +204,10 @@ def test_semicircular_plate_worked_example():
     assert ybar == pytest.approx(4 * radius / (3 * math.pi), rel=1e-9) and inertia == pytest.approx(0.5 * mass * radius**2)
     stated(
         APPLICATIONS,
-        f"= 10/(π·0.36) = {density:.2f} kg/m²", f"= 2.4/9.42 = {ybar:.3f} m", f"= {inertia:.2f} kg·m²",
-        f"= 0.90 − 5.0·(0.2546)² = 0.90 − 0.324 = {inertia - mass * ybar**2:.3f} kg·m²",
+        f"= \\frac{{10}}{{\\pi \\cdot 0.36}} \\approx {density:.2f}\\;\\mathrm{{kg/m}}^2",
+        f"= \\frac{{2.4}}{{9.42}} \\approx {ybar:.3f}\\;\\mathrm{{m}}",
+        f"= {inertia:.2f}\\;\\mathrm{{kg\\cdot m}}^2",
+        f"= 0.90 - 5.0\\,(0.2546)^2\n= 0.90 - 0.324 = {inertia - mass * ybar**2:.3f}\\;\\mathrm{{kg\\cdot m}}^2",
     )
     worked = {lesson["id"]: lesson["worked_example"] for module in MANIFEST["modules"] for lesson in module["lessons"]}
     stated(worked["calculus-3-23"], "0.255 m", "0.90 kg·m²", "0.576 kg·m²")

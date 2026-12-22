@@ -41,7 +41,11 @@ def test_center_of_mass_of_discrete_and_continuous_systems():
     total = slices(density, 0, 1.0)
     rod = slices(lambda x: x * density(x), 0, 1.0) / total
     assert limb == pytest.approx(0.28333, abs=1e-5) and total == pytest.approx(2.5) and rod == pytest.approx(0.56667, abs=1e-5) and rod > 0.5
-    stated(f"x_cm = (2.0·0.15 + 1.2·0.40 + 0.4·0.60)/3.6 = 1.02/3.6 = {limb:.3f} m", f"M = 1.5 + 1.0 = {total:.1f} kg", f"x_cm = (0.75 + 0.667)/2.5 = {rod:.3f} m")
+    stated(
+        f"x_{{\\mathrm{{cm}}}} = \\frac{{(2.0)(0.15) + (1.2)(0.40) + (0.4)(0.60)}}{{3.6}}\\,\\mathrm{{m}} = \\frac{{0.30 + 0.48 + 0.24}}{{3.6}}\\,\\mathrm{{m}} = \\frac{{1.02}}{{3.6}}\\,\\mathrm{{m}} = {limb:.3f}\\,\\mathrm{{m}}",
+        f"= 1.5 + 1.0 = {total:.1f}\\,\\mathrm{{kg}}",
+        f"x_{{\\mathrm{{cm}}}} &= \\frac{{0.75 + 0.667}}{{2.5}}\\,\\mathrm{{m}} = {rod:.3f}\\,\\mathrm{{m}}",
+    )
 
 
 def test_motion_of_the_center_of_mass_with_a_spring_and_with_skaters():
@@ -62,7 +66,13 @@ def test_motion_of_the_center_of_mass_with_a_spring_and_with_skaters():
     v2 = -60.0 * -2.0 / 40.0
     after = (60.0 * (0.0 - 2.0) + 40.0 * (1.0 + v2)) / 100.0
     assert v2 == pytest.approx(3.0) and after == pytest.approx(0.4) and (40.0 * 1.0) / 100.0 == pytest.approx(0.4)
-    stated("a_cm = 16/8.0 = 2.0 m/s²", "x_cm = 40/100 = 0.40 m", "+3.0 m/s", "−2.0 m and 4.0 m", "(60·(−2.0) + 40·4.0)/100 = 0.40 m")
+    stated(
+        r"a_{\mathrm{cm}} = \frac{F_{\mathrm{ext}}}{M} = \frac{16\,\mathrm{N}}{2.0\,\mathrm{kg} + 6.0\,\mathrm{kg}} = \frac{16\,\mathrm{N}}{8.0\,\mathrm{kg}} = 2.0\,\mathrm{m/s^2}",
+        r"$x_{\mathrm{cm}} = (40)(1.0)/100 = 0.40\,\mathrm{m}$",
+        r"$v_2 = -(60/40)(-2.0) = +3.0\,\mathrm{m/s}$",
+        r"$x_1 = -2.0\,\mathrm{m}$ and $x_2 = 1.0 + 3.0 = 4.0\,\mathrm{m}$",
+        r"x_{\mathrm{cm}}(1.0\,\mathrm{s}) = \frac{60\,(-2.0) + 40\,(4.0)}{100}\,\mathrm{m} = \frac{-120 + 160}{100}\,\mathrm{m} = 0.40\,\mathrm{m}",
+    )
 
 
 def test_center_of_mass_frame_energy_split_and_collision():
@@ -73,7 +83,16 @@ def test_center_of_mass_frame_energy_split_and_collision():
     assert (vcm, total, moving, relative) == pytest.approx((2.0, 9.0, 6.0, 3.0)) and total == pytest.approx(moving + relative)
     assert after_elastic == pytest.approx((1.0, 4.0)) and m1 * after_elastic[0] + m2 * after_elastic[1] == pytest.approx(6.0)
     assert 0.5 * m1 * after_elastic[0] ** 2 + 0.5 * m2 * after_elastic[1] ** 2 == pytest.approx(9.0)
-    stated("v_cm = 6.0/3.0 = 2.0 m/s", "½·2.0·3.0² = 9.0 J", "½·3.0·2.0² = 6.0 J", "K_rel = ½(2/3)(3.0²) = 3.0 J", "v₁′ = 2v_cm − v₁ = 1.0 m/s", "v₂′ = 2v_cm − 0 = 4.0 m/s", "6.0 kg·m/s", "9.0 J")
+    stated(
+        r"v_{\mathrm{cm}} &= \frac{(2.0)(3.0) + (1.0)(0)}{3.0}\,\mathrm{m/s} = \frac{6.0}{3.0}\,\mathrm{m/s} = 2.0\,\mathrm{m/s}",
+        r"K_i &= \frac{1}{2}(2.0)(3.0)^2 = 9.0\,\mathrm{J}",
+        r"K_{\mathrm{cm}} &= \frac{1}{2}(3.0)(2.0)^2 = 6.0\,\mathrm{J}",
+        r"K_{\mathrm{rel}} = \frac{1}{2}\!\left(\frac{2}{3}\right)(3.0)^2 = 3.0\,\mathrm{J}",
+        r"v_1' &= 2 v_{\mathrm{cm}} - v_1 = 2(2.0) - 3.0 = 1.0\,\mathrm{m/s}",
+        r"v_2' &= 2 v_{\mathrm{cm}} - 0 = 2(2.0) - 0 = 4.0\,\mathrm{m/s}",
+        r"6.0\,\mathrm{kg\cdot m/s}",
+        r"9.0\,\mathrm{J}",
+    )
 
 
 def test_parallel_axis_theorem_by_direct_summation():
@@ -89,8 +108,14 @@ def test_parallel_axis_theorem_by_direct_summation():
     a, d = math.sqrt(0.30 / 4.0), 0.25
     assert 2 * 2.0 * a * a == pytest.approx(0.30) and 2 * 2.0 * (a * a + d * d) == pytest.approx(0.30 + 4.0 * d * d)
     assert (round(about_center, 5), round(about_end, 5)) == (0.01667, 0.06667)
-    stated("I_cm = 0.01667 kg·m² and I_end = 0.06667 kg·m²", "four times the center value", "I = ML²/12 + M(L/2)² = ML²/3", "(3/2)MR²",
-           "summing 4000 thin slices numerically gives the same two values")
+    stated(
+        r"I_{\mathrm{cm}} = \frac{(0.80)(0.50)^2}{12} = 0.01667\,\mathrm{kg\cdot m^2}",
+        r"I_{\mathrm{end}} = \frac{(0.80)(0.50)^2}{3} = 0.06667\,\mathrm{kg\cdot m^2}",
+        "four times the center value",
+        r"I_{\mathrm{end}} &= I_{\mathrm{cm}} + M\left(\frac{L}{2}\right)^2 = \frac{1}{12} M L^2 + \frac{1}{4} M L^2 = \frac{1}{3} M L^2 = 4\,I_{\mathrm{cm}}",
+        r"\frac{3}{2} M R^2",
+        "summing 4000 thin slices numerically gives the same two values",
+    )
 
 
 def test_rolling_energy_and_the_contact_point_check():
@@ -108,7 +133,13 @@ def test_rolling_energy_and_the_contact_point_check():
             kinetic += 0.5 * density * (vx * vx + vy * vy) * r * (radius / rings) * (2 * math.pi / rings)
     assert kinetic == pytest.approx(3.375, rel=1e-5) and 0.75 * mass * speed**2 == pytest.approx(3.375)
     assert 0.5 * (1.5 * mass * radius**2) * omega**2 == pytest.approx(3.375)
-    stated("½·2.0·1.5² = 2.25 J", "½(½MR²)ω² = ½(0.0100)(225) = 1.125 J", "K = 3.375 J = ¾Mv_cm²", "One third of the energy is rotational", "I_contact = ½MR² + MR² = (3/2)MR²")
+    stated(
+        r"K_{\mathrm{trans}} &= \frac{1}{2}(2.0\,\mathrm{kg})(1.5\,\mathrm{m/s})^2 = 2.25\,\mathrm{J}",
+        r"K_{\mathrm{rot}} &= \frac{1}{2}\!\left(\frac{1}{2} M R^2\right)\omega^2 = \frac{1}{2}(0.0100\,\mathrm{kg\cdot m^2})(15\,\mathrm{rad/s})^2 = \frac{1}{2}(0.0100)(225) = 1.125\,\mathrm{J}",
+        r"K &= 2.25\,\mathrm{J} + 1.125\,\mathrm{J} = 3.375\,\mathrm{J} = \frac{3}{4} M v_{\mathrm{cm}}^2",
+        "One third of the energy is rotational",
+        r"I_{\mathrm{contact}} = I_{\mathrm{cm}} + M R^2 = \frac{1}{2} M R^2 + M R^2 = \frac{3}{2} M R^2",
+    )
 
 
 def test_pivoted_rod_worked_example_with_a_time_stepped_swing():
@@ -124,9 +155,14 @@ def test_pivoted_rod_worked_example_with_a_time_stepped_swing():
     split = 0.5 * mass * (omega * length / 2) ** 2 + 0.5 * (mass * length**2 / 12) * omega**2
     assert split == pytest.approx(released)
     stated(
-        "I_cm = ML²/12 = 0.01667 kg·m²", "I_pivot = 0.01667 + 0.80·(0.25)² = 0.06667 kg·m²", f"Mg(L/2) = 0.80·9.81·0.25 = {released:.3f} J",
-        f"ω = √(2·1.962/0.06667) = {omega:.3f} rad/s", f"v_cm = ωL/2 = {omega * length / 2:.3f} m/s", f"ωL = {omega * length:.3f} m/s",
-        f"½·0.80·1.918² = {0.5 * mass * (omega * length / 2) ** 2:.4f} J", f"½·0.01667·7.672² = {0.5 * (mass * length**2 / 12) * omega**2:.4f} J",
+        r"I_{\mathrm{cm}} &= \frac{M L^2}{12} = \frac{(0.80)(0.50)^2}{12} = 0.01667\,\mathrm{kg\cdot m^2}",
+        r"I_{\mathrm{pivot}} &= I_{\mathrm{cm}} + M d^2 = 0.01667 + 0.80\,(0.25)^2 = 0.06667\,\mathrm{kg\cdot m^2}",
+        f"\\Delta U_{{\\mathrm{{released}}}} &= M g \\left(\\frac{{L}}{{2}}\\right) = (0.80\\,\\mathrm{{kg}})(9.81\\,\\mathrm{{m/s^2}})(0.25\\,\\mathrm{{m}}) = {released:.3f}\\,\\mathrm{{J}}",
+        f"\\omega = \\sqrt{{\\frac{{2\\,(1.962\\,\\mathrm{{J}})}}{{0.06667\\,\\mathrm{{kg\\cdot m^2}}}}}} = \\sqrt{{\\frac{{3g}}{{L}}}} = {omega:.3f}\\,\\mathrm{{rad/s}}",
+        f"v_{{\\mathrm{{cm}}}} = \\omega\\left(\\frac{{L}}{{2}}\\right) = (7.672\\,\\mathrm{{rad/s}})(0.25\\,\\mathrm{{m}}) = {omega * length / 2:.3f}\\,\\mathrm{{m/s}}",
+        f"v_{{\\mathrm{{tip}}}} = \\omega L = (7.672\\,\\mathrm{{rad/s}})(0.50\\,\\mathrm{{m}}) = {omega * length:.3f}\\,\\mathrm{{m/s}}",
+        f"K_{{\\mathrm{{trans}}}} &= \\frac{{1}}{{2}} M v_{{\\mathrm{{cm}}}}^2 = \\frac{{1}}{{2}}(0.80\\,\\mathrm{{kg}})(1.918\\,\\mathrm{{m/s}})^2 = {0.5 * mass * (omega * length / 2) ** 2:.4f}\\,\\mathrm{{J}}",
+        f"K_{{\\mathrm{{rot}}}} &= \\frac{{1}}{{2}} I_{{\\mathrm{{cm}}}}\\,\\omega^2 = \\frac{{1}}{{2}}(0.01667\\,\\mathrm{{kg\\cdot m^2}})(7.672\\,\\mathrm{{rad/s}})^2 = {0.5 * (mass * length**2 / 12) * omega**2:.4f}\\,\\mathrm{{J}}",
     )
     worked = next(x for m in MANIFEST["modules"] for x in m["lessons"] if x["id"] == "physics-mechanics-22")["worked_example"]
     for phrase in ("ω = 7.672 rad/s", "1.918 m/s", "3.836 m/s", "1.4715 + 0.4905 = 1.962 J"):

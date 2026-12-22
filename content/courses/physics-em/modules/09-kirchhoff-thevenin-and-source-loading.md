@@ -8,15 +8,30 @@
 
 ## Currents need a reference direction
 
-Kirchhoff's current law expresses charge conservation at a lumped node when charge accumulation is assigned consistently to modeled elements. Choose reference directions before writing currents. A negative solution means actual current is opposite the chosen arrow; it does not invalidate conservation. With ideal resistors, a branch current can be written as its reference voltage difference divided by resistance.
+Kirchhoff's current law (KCL) expresses charge conservation at a lumped node, and Kirchhoff's voltage law (KVL) expresses conservative potential balance around a closed loop:
 
-For a synthetic source with open-circuit voltage 3.0 V and series resistance 200 kΩ, a 1.0 MΩ input draws 2.5 µA. Its voltage is 2.5 V, while the source resistance drops 0.5 V. The input load changes the circuit state; a voltmeter with finite resistance cannot be assumed to reveal the unloaded voltage simply because it reports many digits.
+$$
+\sum_{k \in \text{node}} I_k = 0, \qquad \sum_{k \in \text{loop}} \Delta V_k = 0.
+$$
 
-The input's absorbed power is V²/R=6.25 µW. The source resistance dissipates another 1.25 µW, and the ideal 3 V source delivers 7.5 µW. This power ledger checks the current and voltage balance independently. It also distinguishes the load's power from the ideal source's total contribution rather than assigning all dissipation to the measurement input.
+Choose reference current arrows before writing branch equations. A negative numerical solution means actual current flows opposite the chosen arrow; it does not violate conservation. For an ideal resistor $R$ between nodes at potentials $V_a$ and $V_b$, the branch current directed from $a$ to $b$ is $I_{ab} = (V_a - V_b)/R$.
+
+Consider a synthetic source with open-circuit voltage $V_s = 3.0\,\mathrm{V}$ and series resistance $R_s = 200\,\mathrm{k}\Omega$ connected to an instrument input resistance $R_{\mathrm{in}} = 1.0\,\mathrm{M}\Omega$. Solving the single-loop balance and checking power conservation across every element gives
+
+$$
+\begin{aligned}
+I &= \frac{V_s}{R_s + R_{\mathrm{in}}} = \frac{3.0\,\mathrm{V}}{200\,\mathrm{k}\Omega + 1000\,\mathrm{k}\Omega} = 2.5\,\mu\mathrm{A}, \\
+V_{\mathrm{in}} &= I R_{\mathrm{in}} = 2.5\,\mathrm{V}, \qquad V_{R_s} = I R_s = 0.5\,\mathrm{V}, \\
+P_{\mathrm{in}} &= \frac{V_{\mathrm{in}}^2}{R_{\mathrm{in}}} = 6.25\,\mu\mathrm{W}, \qquad P_{R_s} = I^2 R_s = 1.25\,\mu\mathrm{W}, \\
+P_{\mathrm{src}} &= V_s I = 7.50\,\mu\mathrm{W} = P_{\mathrm{in}} + P_{R_s}.
+\end{aligned}
+$$
+
+The input load changes the circuit state; a voltmeter with finite resistance cannot be assumed to reveal the unloaded $3.0\,\mathrm{V}$ source simply because its display shows many digits. The power ledger checks current and voltage balances independently and keeps load dissipation ($6.25\,\mu\mathrm{W}$) separate from internal source dissipation ($1.25\,\mu\mathrm{W}$) and total ideal source power ($7.50\,\mu\mathrm{W}$).
 
 ## A divider and a node equation
 
-For a separate constructed network, connect a 6.0 V ideal source through R₁=200 kΩ to a node. Connect R₂=100 kΩ from that node to the reference return. Without an added load, the node voltage is 2.0 V. The original text connection map below describes topology, not physical wire placement or an equipment procedure.
+For a separate constructed network, connect an ideal $V_0 = 6.0\,\mathrm{V}$ source through $R_1 = 200\,\mathrm{k}\Omega$ to an output node, with $R_2 = 100\,\mathrm{k}\Omega$ from that node to the reference return. Without an added load, the unloaded divider potential is $V_{\mathrm{oc}} = 6.0 \times \frac{100}{200 + 100} = 2.0\,\mathrm{V}$. The original text connection map below describes topology, not physical wire placement or an equipment procedure.
 
 ```text
 6 V source -- R1 -- node -- R2 -- return
@@ -28,32 +43,62 @@ For a separate constructed network, connect a 6.0 V ideal source through R₁=20
 
 Description: R1 connects the ideal source's positive node to the output node. R2 connects the output node to return. An optional RL also connects output to return, in parallel with R2. Source voltage is defined relative to that same return. Line lengths are schematic; no resistor shape or spatial distance is a physical value.
 
-With RL=100 kΩ present, current law is (6−V)/200000=V/100000+V/100000. Solving gives V=1.2 V. The extra branch changes current through R₁ and the voltage at the original R₂. Computing the original divider first and treating its output as an ideal source would miss that feedback of load current into the upstream voltage drop.
+When $R_L = 100\,\mathrm{k}\Omega$ is connected, KCL at the output node equates incoming current through $R_1$ to the sum of outgoing currents through $R_2$ and $R_L$:
+
+$$
+\begin{aligned}
+\frac{V_0 - V}{R_1} &= \frac{V}{R_2} + \frac{V}{R_L}, \\
+\frac{6.0 - V}{200\,\mathrm{k}\Omega} &= \frac{V}{100\,\mathrm{k}\Omega} + \frac{V}{100\,\mathrm{k}\Omega} = \frac{2V}{100\,\mathrm{k}\Omega}, \\
+6.0 - V &= 4V \implies V = \frac{6.0}{5} = 1.2\,\mathrm{V}.
+\end{aligned}
+$$
+
+The added branch draws extra current through $R_1$, increasing the upstream voltage drop and lowering the node voltage from $2.0\,\mathrm{V}$ to $1.2\,\mathrm{V}$. Computing the original divider first and treating its $2.0\,\mathrm{V}$ output as an ideal stiff source misses that feedback.
 
 ## Thevenin is a port description
 
-For this linear resistive network, the open-circuit output voltage is V_th=2.0 V. To find output resistance with the independent ideal voltage source suppressed, replace that source by a short in the mathematical network. R₁ and R₂ then appear in parallel from the port, giving R_th=66.6667 kΩ. Their series sum would describe a different connection.
+Any linear resistive one-port network behaves at its terminals like a single open-circuit voltage $V_{\mathrm{th}}$ in series with an output resistance $R_{\mathrm{th}}$. Suppressing the independent ideal voltage source mathematically replaces it by a short ($0\,\mathrm{V}$), placing $R_1$ and $R_2$ in parallel as seen from the output port:
 
-The equivalent predicts V_load=V_th R_load/(R_th+R_load). At 100 kΩ, this is 1.2 V, matching the node equation. A short-circuit current would be V_th/R_th=30 µA in this ideal model. These terminal predictions do not claim that internal currents or temperatures are identical in every physical realization of the equivalent.
+$$
+\begin{aligned}
+V_{\mathrm{th}} &= V_0\,\frac{R_2}{R_1 + R_2} = (6.0\,\mathrm{V})\,\frac{100\,\mathrm{k}\Omega}{200\,\mathrm{k}\Omega + 100\,\mathrm{k}\Omega} = 2.0\,\mathrm{V}, \\
+R_{\mathrm{th}} &= \left(\frac{1}{R_1} + \frac{1}{R_2}\right)^{-1} = \frac{R_1 R_2}{R_1 + R_2} = \frac{(200\,\mathrm{k}\Omega)(100\,\mathrm{k}\Omega)}{300\,\mathrm{k}\Omega} = \frac{200}{3}\,\mathrm{k}\Omega \approx 66.6667\,\mathrm{k}\Omega, \\
+I_{\mathrm{sc}} &= \frac{V_{\mathrm{th}}}{R_{\mathrm{th}}} = \frac{2.0\,\mathrm{V}}{(200/3)\,\mathrm{k}\Omega} = 30\,\mu\mathrm{A}.
+\end{aligned}
+$$
 
-Suppressing an independent source is a calculation step, not an instruction to alter real apparatus. Dependent sources require a different treatment, generally including a test source to determine port resistance. Nonlinear or time-dependent networks may need a local or frequency-dependent equivalent instead of one constant real resistance. State the domain in which the port model is valid.
+Their series sum $R_1 + R_2$ would describe a completely different connection. Reconnecting $R_L = 100\,\mathrm{k}\Omega$ to the Thevenin equivalent directly predicts the loaded port voltage:
+
+$$
+V_{\mathrm{load}} = V_{\mathrm{th}}\,\frac{R_L}{R_{\mathrm{th}} + R_L} = (2.0\,\mathrm{V})\,\frac{100\,\mathrm{k}\Omega}{(200/3)\,\mathrm{k}\Omega + 100\,\mathrm{k}\Omega} = (2.0\,\mathrm{V})\,\frac{3}{5} = 1.2\,\mathrm{V},
+$$
+
+matching the direct KCL solution exactly. Terminal equivalence does not claim that internal branch currents or internal power dissipation match between the original network and its Thevenin reduction.
+
+Suppressing an independent source is a mathematical calculation step, not an instruction to short real apparatus. Networks with dependent sources require applying a test voltage or test current at the port to determine $R_{\mathrm{th}}$. Nonlinear or reactive networks may need a small-signal local or frequency-dependent equivalent rather than one constant real resistance. Always state the domain in which a port model holds.
 
 ## Loading can resemble a source change
 
-The preserved course case asks why a high-impedance electrode signal shrinks when a digitizer is attached. A finite input and nonzero source impedance can explain attenuation without a change in the underlying generator. That is a candidate electrical model, not proof that every observed biological signal loss has that cause. The source itself can change, and reactive electrode behavior can require more than a DC divider.
+The preserved course case asks why a high-impedance electrode signal shrinks when a digitizer is attached. A finite input resistance $R_{\mathrm{in}}$ and nonzero source resistance $R_s$ can explain attenuation without any change in the underlying generator. That is a candidate electrical model, not proof that every observed biological signal loss has that cause: the source itself can change, and reactive electrode behavior can require more than a DC divider.
 
-Within the stated resistive model, increasing input resistance reduces loading. A known dummy source with controlled impedance can test a predicted attenuation independently of an actual biological generator. The forthcoming lab supplies mathematical equivalents of such independent information. It does not prescribe electrode attachment, stimulation, human measurement or a real hardware modification.
+Within the stated resistive model, increasing $R_{\mathrm{in}}$ reduces loading. A known dummy source with controlled impedance can test predicted attenuation independently of an actual biological generator. The forthcoming lab supplies mathematical equivalents of such independent checks; it does not prescribe electrode attachment, stimulation, human measurement, or real hardware modification.
 
-A reporting gain calibration also differs from a loading correction. An instrument can correctly report the loaded node voltage while that node is lower than the open-circuit source. Multiplying by a reporting-gain factor cannot by itself recover the source unless its impedance and input model are known. Keep the physical circuit transfer and the reporting transformation separate.
+A reporting gain calibration also differs from a loading correction. Separating the physical divider attenuation from an affine instrument readout $y = b + g V_{\mathrm{load}}$ gives
+
+$$
+y = b + g\,V_{\mathrm{load}} = b + g\left(\frac{R_{\mathrm{in}}}{R_s + R_{\mathrm{in}}}\right)V_s.
+$$
+
+Inverting $y \mapsto (y - b)/g$ recovers the loaded node voltage $V_{\mathrm{load}}$, not the open-circuit source $V_s$, unless $R_s$ and $R_{\mathrm{in}}$ are also characterized. Keep physical circuit transfer and reporting calibration strictly separate.
 
 ## Worked example
 
-For the 3 V series source, use total resistance 1.2 MΩ to get 2.5 µA, then find load voltage and both resistor powers. For the separate 6 V divider, solve the open-circuit node first and calculate the port resistance after suppressing the ideal source. Add the 100 kΩ load using either KCL or the Thevenin divider and verify both yield 1.2 V.
+For the $3.0\,\mathrm{V}$ series source, sum $R_s + R_{\mathrm{in}} = 1.2\,\mathrm{M}\Omega$ to find $I = 2.5\,\mu\mathrm{A}$, load voltage $V_{\mathrm{in}} = 2.5\,\mathrm{V}$, and resistor powers $6.25\,\mu\mathrm{W}$ and $1.25\,\mu\mathrm{W}$ summing to $7.50\,\mu\mathrm{W}$. For the separate $6.0\,\mathrm{V}$ divider, solve the open-circuit node ($V_{\mathrm{th}} = 2.0\,\mathrm{V}$) and parallel port resistance ($R_{\mathrm{th}} = 66.6667\,\mathrm{k}\Omega$) after suppressing the ideal source. Attach $R_L = 100\,\mathrm{k}\Omega$ using both KCL and the Thevenin divider and verify both yield $V_{\mathrm{load}} = 1.2\,\mathrm{V}$.
 
 ## Common mistakes
 
-Do not assume every voltage reading is open-circuit voltage. Do not suppress a dependent source as though it were independent, add parallel resistances directly or interpret a negative reference current as broken conservation. Calibrated reporting does not eliminate physical loading automatically.
+Do not assume every voltage reading is open-circuit voltage. Do not suppress a dependent source as though it were independent, add parallel resistances directly, or interpret a negative reference current as broken conservation. Calibrated reporting does not eliminate physical loading automatically.
 
 ## Limits of this lesson
 
-All networks, voltages and resistances are synthetic and idealized. The text connection map includes a verbal description but no assistive-technology review. No human-subject procedure or device validation is supplied. Original instruction has substantial AI assistance; qualified review and measured workload remain absent. The package stays partial, unreviewed and formative-only.
+All networks, voltages, and resistances are synthetic and idealized. The text connection map includes a verbal description but no assistive-technology review. No human-subject procedure or device validation is supplied. Original instruction has substantial AI assistance; qualified review and measured workload remain absent. The package stays partial, unreviewed and formative-only.

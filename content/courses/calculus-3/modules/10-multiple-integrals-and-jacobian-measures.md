@@ -8,39 +8,126 @@
 
 ## A region determines its bounds
 
-A double integral adds small area-weighted contributions. Its iterated form must describe the actual region. For the triangle D with x≥0, y≥0 and x+y≤1, one description is 0≤x≤1, 0≤y≤1−x. Integrating the constant 1 gives area 1/2. Integrating the synthetic density x+y gives total 1/3. Reversing order yields 0≤y≤1, 0≤x≤1−y and the same answers.
+A double integral accumulates small area-weighted contributions over a planar region $D$, and its iterated bounds must encode the exact geometry of $D$. For the right triangle $D = \{(x, y) : x \ge 0,\; y \ge 0,\; x + y \le 1\}$, vertical slices run from $y = 0$ to $y = 1 - x$ over $0 \le x \le 1$, whereas horizontal slices run from $x = 0$ to $x = 1 - y$ over $0 \le y \le 1$.
 
-The inner bound depends on the outer coordinate because the slanted edge moves. Replacing 1−x by 1 would describe the unit square and give a different integral. Sketching a vertical or horizontal slice, even in words, helps: at fixed x the slice begins at the horizontal axis and ends at the line y=1−x. For a density total, the integrand and area element together supply amount units; integrating the density alone without area does not.
+Integrating the constant $1$ yields the triangle's area, and integrating the synthetic density $\rho(x, y) = x + y$ gives the same total in both slice orders:
 
-Fubini's theorem supports exchanging iterated integrals under appropriate integrability conditions, for example a continuous function on the bounded regions used here. Arbitrary singular or conditionally integrable examples require more care. An order change is a change in representation of the same region, not permission to retain old bounds with new differential symbols.
+$$
+\begin{aligned}
+\operatorname{Area}(D) &= \int_0^1 \int_0^{1 - x} 1\,dy\,dx
+= \int_0^1 (1 - x)\,dx = \frac{1}{2}, \\[4pt]
+\iint_D (x + y)\,dA &= \int_0^1 \int_0^{1 - x} (x + y)\,dy\,dx
+= \int_0^1 \left[xy + \frac{y^2}{2}\right]_{y=0}^{y=1-x} dx \\
+&= \int_0^1 \frac{1 - x^2}{2}\,dx
+= \frac{1}{2}\left[x - \frac{x^3}{3}\right]_0^1 = \frac{1}{3}.
+\end{aligned}
+$$
+
+Reversing the order of integration produces the identical result:
+
+$$
+\int_0^1 \int_0^{1 - y} (x + y)\,dx\,dy
+= \int_0^1 \frac{1 - y^2}{2}\,dy = \frac{1}{3}.
+$$
+
+The inner upper limit depends on the outer coordinate because the hypotenuse $x + y = 1$ tilts across the square. Replacing $1 - x$ with $1$ would integrate over the unit square $[0, 1]^2$ and answer a different question. For a physical density total, the integrand and area element together supply amount units; integrating density without area does not.
+
+Fubini's theorem justifies exchanging iterated integrals under integrability hypotheses — for example, any continuous function on the compact regions used here (or more generally whenever $\iint_D |f|\,dA < \infty$). Singular or conditionally integrable functions require explicit verification. Reversing integration order reconstructs the slices of the same region; it never keeps old variable limits while merely swapping $dx$ and $dy$.
 
 ## Polar area
 
-The transformation x=r cosθ, y=r sinθ has area element r dr dθ for r≥0. The factor r is the absolute Jacobian determinant. It records how an equal radial-angle coordinate cell expands with radius. An annulus 1≤r≤2 with synthetic density r² has total ∫₀^(2π)∫₁²r³dr dθ=15π/2, approximately 23.561945.
+Under the polar coordinate transformation $x = r\cos\theta$, $y = r\sin\theta$ with $r \ge 0$, the area element carries the absolute Jacobian determinant $r$:
 
-The annulus area itself is 3π. Dividing its density total by that area gives average density 2.5 in the chosen scale, between the minimum density 1 and maximum density 4. These bounds supply a practical check on weighting. An unweighted average over the radial interval gives a different value because it treats radii equally instead of weighting their circular area.
+$$
+\left|\frac{\partial(x, y)}{\partial(r, \theta)}\right|
+= \left|\det\begin{bmatrix} \cos\theta & -r\sin\theta \\ \sin\theta & r\cos\theta \end{bmatrix}\right| = r,
+\qquad dA = r\,dr\,d\theta.
+$$
 
-Angles covering a full rotation should describe the region once. Allowing both negative r and a full ordinary angle range can create repeated representations unless the mapping and multiplicity are handled explicitly. At r=0 polar coordinates are not one-to-one, but that single point has zero area and the standard integral can still be valid on a disk with the usual domain.
+This factor records how an equal $(\Delta r, \Delta\theta)$ coordinate cell widens linearly with radius $r$. Over the annulus $A = \{1 \le r \le 2,\; 0 \le \theta \le 2\pi\}$ with synthetic density $\rho(x, y) = x^2 + y^2 = r^2$, the total amount, area and area-weighted average density are
+
+$$
+\begin{aligned}
+M &= \iint_A r^2\,dA
+= \int_0^{2\pi} \int_1^2 r^2 \cdot r\,dr\,d\theta
+= 2\pi \left[\frac{r^4}{4}\right]_1^2
+= 2\pi \left(\frac{16 - 1}{4}\right)
+= \frac{15\pi}{2} \approx 23.561945, \\[4pt]
+\operatorname{Area}(A) &= \int_0^{2\pi} \int_1^2 r\,dr\,d\theta
+= 2\pi \left[\frac{r^2}{2}\right]_1^2 = 3\pi, \qquad
+\bar{\rho} = \frac{M}{\operatorname{Area}(A)} = \frac{15\pi / 2}{3\pi} = 2.5.
+\end{aligned}
+$$
+
+The average density $2.5$ lies strictly between the minimum density $\rho(1) = 1$ and the maximum density $\rho(2) = 4$. By contrast, the unweighted one-dimensional radial average $\int_1^2 r^2\,dr = 7/3 \approx 2.333$ is smaller because it treats all radii equally instead of weighting each circular ring by its area element $2\pi r\,dr$.
+
+Angles covering a full rotation should traverse the region exactly once. Allowing both negative $r$ and a full $2\pi$ angular sweep counts points multiple times unless multiplicity is tracked explicitly. At $r = 0$, polar coordinates fail to be one-to-one, but that single point has zero two-dimensional area, so standard integrals over a disk remain valid on $r \ge 0$, $0 \le \theta \le 2\pi$.
 
 ## Linear coordinate transformations
 
-The ellipse x²/4+y²/9≤1 becomes a unit disk under x=2u,y=3v. Its determinant is 6, so dx dy=6 du dv. The ellipse area is 6π. The determinant has an absolute value in an unsigned measure: an orientation-reversing map would not make geometric area negative. Oriented surface and circulation conventions are a different issue and must be carried separately.
+The elliptical disk $E = \left\{(x, y) : \frac{x^2}{4} + \frac{y^2}{9} \le 1\right\}$ maps smoothly and bijectively onto the unit disk $U = \{u^2 + v^2 \le 1\}$ under the linear scaling $x = 2u$, $y = 3v$:
 
-A coordinate transformation needs a usable domain and an appropriate one-to-one description except possibly on negligible boundary sets. A Jacobian factor by itself does not repair a map that covers the same region several times. Check the transformed region, factor and multiplicity together. Coefficients also carry scale when coordinates have units; a transformation from a unit disk to a physical ellipse restores the corresponding area units.
+$$
+\left|\frac{\partial(x, y)}{\partial(u, v)}\right|
+= \left|\det\begin{bmatrix} 2 & 0 \\ 0 & 3 \end{bmatrix}\right| = 6, \qquad
+\operatorname{Area}(E) = \iint_U 6\,du\,dv = 6\pi.
+$$
+
+For unsigned scalar measure, always take the *absolute value* $|J|$ of the Jacobian determinant: an orientation-reversing linear map (such as a reflection with $J = -6$) does not make geometric area negative. Oriented surface normals and boundary circulation conventions are separate concepts tracked explicitly in vector calculus.
+
+A valid change of variables requires a smooth map that is one-to-one on the interior of the parameter domain (up to negligible boundary sets of measure zero). The Jacobian factor $|J|$ alone does not repair a map that wraps over the physical region more than once; always verify the transformed region, $|J|$, and global coverage multiplicity together. When coordinates carry length units, the map coefficients also restore the physical area units.
 
 ## Cylindrical and spherical volume
 
-Cylindrical coordinates give dV=r dr dθ dz. A cylinder with radius 1 and height 2 has volume ∫₀²∫₀^(2π)∫₀¹r dr dθ dz=2π. The height bounds are separate from the radial area factor. A spatial density may depend on z as well as r; radial symmetry in a slice does not imply uniformity along the whole cylinder.
+In cylindrical coordinates $(r, \theta, z)$ with $x = r\cos\theta$, $y = r\sin\theta$, $z = z$ ($r \ge 0$), the volume element is $dV = r\,dr\,d\theta\,dz$. A right circular cylinder of radius $1$ and height $2$ has volume
 
-Use spherical coordinates with radius ρ≥0, polar angle φ from the positive z axis in [0,π], and azimuth θ in [0,2π]. The volume element is ρ² sinφ dρ dφ dθ. Naming the angle convention prevents switching the sine factor to the wrong angle. A ball of radius 2 has volume 32π/3. The integral of the synthetic density ρ² over that ball is 4π∫₀²ρ⁴dρ=128π/5, approximately 80.424772. Dividing by volume gives average squared radius 12/5, within the range zero to four.
+$$
+V_{\text{cyl}} = \int_0^2 \int_0^{2\pi} \int_0^1 r\,dr\,d\theta\,dz
+= (2)(2\pi)\left[\frac{r^2}{2}\right]_0^1 = 2\pi.
+$$
+
+The height limits on $z$ are independent of the horizontal radial factor $r$. A spatial density may vary with both $r$ and $z$; radial symmetry in horizontal slices does not imply uniformity along the cylinder axis.
+
+In spherical coordinates $(\rho, \phi, \theta)$, adopt the standard convention: radial distance $\rho \ge 0$, polar (colatitude) angle $\phi \in [0, \pi]$ measured down from the positive $z$-axis, and azimuthal angle $\theta \in [0, 2\pi]$ in the $xy$-plane. The transformation and volume element are
+
+$$
+\begin{aligned}
+x &= \rho\sin\phi\cos\theta, \qquad y = \rho\sin\phi\sin\theta, \qquad z = \rho\cos\phi, \\
+dV &= \left|\frac{\partial(x, y, z)}{\partial(\rho, \phi, \theta)}\right| d\rho\,d\phi\,d\theta
+= \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta.
+\end{aligned}
+$$
+
+Naming the angle convention explicitly prevents attaching the sine factor to the wrong angle. Over the solid ball $B = \{\rho \le 2\}$, the volume, total of the synthetic density $\rho^2$, and volume-average squared radius are
+
+$$
+\begin{aligned}
+V(B) &= \int_0^{2\pi} \int_0^\pi \int_0^2 \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta
+= (2\pi)(2)\left[\frac{\rho^3}{3}\right]_0^2
+= \frac{32\pi}{3}, \\[4pt]
+\iiint_B \rho^2\,dV &= \int_0^{2\pi} \int_0^\pi \int_0^2 \rho^2 \cdot \rho^2 \sin\phi\,d\rho\,d\phi\,d\theta
+= 4\pi \int_0^2 \rho^4\,d\rho
+= 4\pi \left[\frac{\rho^5}{5}\right]_0^2
+= \frac{128\pi}{5} \approx 80.424772, \\[4pt]
+\overline{\rho^2} &= \frac{128\pi / 5}{32\pi / 3} = \frac{12}{5} = 2.4 \in [0, 4].
+\end{aligned}
+$$
 
 ## Worked example
 
-For the elliptical region, substitute x=2u,y=3v, find determinant 6 and transform the boundary into u²+v²≤1. Integrate 6 over the unit disk to obtain 6π. For the ball, integrate the spherical angular factor sinφ from zero to π, giving 2, and azimuth over a full turn, giving 2π. The remaining radial integrals are ∫₀²ρ²dρ for volume and ∫₀²ρ⁴dρ for the density total. The common angular factor is 4π, while the different radial powers answer different questions.
+For the elliptical region $x^2/4 + y^2/9 \le 1$, substitute $x = 2u$, $y = 3v$, compute the Jacobian determinant $|J| = 6$, and verify that the boundary transforms into $u^2 + v^2 \le 1$. Integrating $6$ over the unit disk yields area $6\pi$.
+
+For the ball of radius $2$, factor out the common spherical angular integral first:
+
+$$
+\int_0^{2\pi} d\theta \int_0^\pi \sin\phi\,d\phi = (2\pi)\bigl[-\cos\phi\bigr]_0^\pi = 4\pi.
+$$
+
+Multiplying $4\pi$ by the radial integral $\int_0^2 \rho^2\,d\rho = 8/3$ gives the volume $32\pi/3$, while multiplying $4\pi$ by $\int_0^2 \rho^4\,d\rho = 32/5$ gives the density total $128\pi/5$. The angular factor $4\pi$ is identical, while the different radial powers answer different physical questions.
 
 ## Common mistakes and checks
 
-Do not omit r in polar or cylindrical coordinates, or ρ²sinφ in spherical coordinates. Do not retain triangle bounds when reversing the order without reconstructing slices. Check that a density average lies between its known extrema. Distinguish the absolute Jacobian for unsigned measure from the oriented area vector used in flux. A total's units must include all integrated spatial dimensions.
+Do not omit $r$ in polar or cylindrical coordinates, or $\rho^2 \sin\phi$ in spherical coordinates. Do not keep old triangular bounds when reversing the order of integration without reconstructing the geometric slices. Check that any computed density average lies between the known minimum and maximum of the integrand on the region. Distinguish the absolute Jacobian $|J|$ for unsigned scalar measure from the oriented area vector used for flux. Confirm that the total's units multiply density units by all integrated spatial dimensions.
 
 ## Limits of this lesson
 

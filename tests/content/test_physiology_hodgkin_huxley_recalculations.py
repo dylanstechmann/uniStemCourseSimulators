@@ -145,9 +145,9 @@ def test_hodgkin_huxley_reading_is_delivered_in_week_3_and_bounded():
     text = READING.read_text(encoding="utf-8")
     assert len(text.split()) >= 800
     for phrase in (
-        "**C_m dV/dt = −(I_Na + I_K + I_L) + I_stim,**",
-        "**g_K = ḡ_K n⁴ and g_Na = ḡ_Na m³h,**",
-        "**x∞ = α_x/(α_x + β_x), with time constant τ_x = 1/(α_x + β_x),**",
+        r"C_m\frac{dV}{dt} &= -\bigl(I_{\mathrm{Na}} + I_{\mathrm{K}} + I_L\bigr) + I_{\mathrm{stim}},",
+        r"g_{\mathrm{K}} = \bar{g}_{\mathrm{K}}\,n^4, \qquad g_{\mathrm{Na}} = \bar{g}_{\mathrm{Na}}\,m^3 h,",
+        r"x_\infty(V) &= \frac{\alpha_x(V)}{\alpha_x(V) + \beta_x(V)}, \qquad \tau_x(V) = \frac{1}{\alpha_x(V) + \beta_x(V)}.",
         "https://doi.org/10.1113/jphysiol.1952.sp004764",
         "absolute refractory period",
         "relative refractory period",
@@ -168,18 +168,18 @@ def test_hodgkin_huxley_numeric_keys_match_independent_recalculation():
 def test_stated_rest_and_clamp_kinetics_follow_from_the_rate_functions():
     text = READING.read_text(encoding="utf-8")
     an, bn, am, bm, ah, bh = _rates(-65.0)
-    assert (round(an, 4), round(bn, 3)) == (0.0582, 0.125) and "α_n = 0.0582 ms⁻¹ and β_n = 0.125 ms⁻¹" in text
+    assert (round(an, 4), round(bn, 3)) == (0.0582, 0.125) and r"$\alpha_n = 0.0582\;\mathrm{ms}^{-1}$ and $\beta_n = 0.125\;\mathrm{ms}^{-1}$" in text
     n_rest = an / (an + bn)
     assert round(n_rest, 3) == 0.318 and round(1 / (an + bn), 2) == 5.46 and round(G_K * n_rest**4, 2) == 0.37
     an, bn, am, bm, ah, bh = _rates(0.0)
     assert (round(1 / (am + bm), 2), round(1 / (ah + bh), 2), round(1 / (an + bn), 2)) == (0.24, 1.03, 1.65)
-    assert "about 0.24 ms for m, 1.03 ms for h and 1.65 ms for n" in text
+    assert r"\tau_m \approx 0.24\;\mathrm{ms} \;\ll\; \tau_h \approx 1.03\;\mathrm{ms} \;<\; \tau_n \approx 1.65\;\mathrm{ms}." in text
     # Worked example: rates rounded as printed, then n, g_K and I_K at 1 ms.
     assert (round(an, 3), round(bn, 4)) == (0.552, 0.0555)
     n1 = _gate_trajectory(0.552, 0.0555, 0.318, 1.0)[-1]
     g_k = G_K * round(n1, 3) ** 4
     assert round(n1, 3) == 0.587 and round(g_k, 2) == 4.27 and round(g_k * (0.0 - E_K)) == 329
-    assert "**0.587**" in text and "**4.27 mS/cm²**" in text and "**329 μA/cm²**" in text
+    assert r"\mathbf{0.587}" in text and r"\mathbf{4.27\;\mathrm{mS/cm}^2}" in text and r"\mathbf{329\;\mu\mathrm{A/cm}^2}" in text
 
 
 def test_stated_spike_threshold_and_refractory_numbers_come_from_the_full_model():
@@ -189,22 +189,22 @@ def test_stated_spike_threshold_and_refractory_numbers_come_from_the_full_model(
     trough = min((row for row in rows if row[0] > peak[0]), key=lambda row: row[1])
     up = next(row[0] for prev, row in zip(rows, rows[1:]) if prev[1] < 0 <= row[1])
     down = next(row[0] for prev, row in zip(rows, rows[1:]) if prev[1] >= 0 > row[1])
-    assert round(peak[1]) == 39 and round(peak[0] - 1.0, 1) == 2.5 and "peaks near +39 mV about 2.5 ms" in text
-    assert round(down - up, 1) == 1.1 and "about 1.1 ms" in text
-    assert round(trough[1]) == -76 and "about −76 mV" in text
+    assert round(peak[1]) == 39 and round(peak[0] - 1.0, 1) == 2.5 and r"peaks near $+39\;\mathrm{mV}$ about $2.5\;\mathrm{ms}$" in text
+    assert round(down - up, 1) == 1.1 and r"about $1.1\;\mathrm{ms}$" in text
+    assert round(trough[1]) == -76 and r"about $-76\;\mathrm{mV}$" in text
     assert (round(peak[3], 2), round(peak[4], 2), round(peak[2], 2)) == (0.90, 0.33, 0.51)
-    assert "m ≈ 0.90, while h has already fallen to about 0.33 and n has risen to about 0.51" in text
+    assert r"$m \approx 0.90$, while $h$ has already fallen to about $0.33$ and $n$ has risen to about $0.51$" in text
     # Thresholds: a 2% margin either side of the stated values separates failure from a spike.
     for width, stated in ((1.0, 6.911), (0.1, 65.06)):
         assert _spike_count(_simulate(_pulse(1.0, width, 0.98 * stated), 20.0)) == 0
         assert _spike_count(_simulate(_pulse(1.0, width, 1.02 * stated), 20.0)) == 1
-    assert "about 6.9 μA/cm²" in text and "about 65 μA/cm²" in text
-    assert (round(0.1 * 65.06, 1), round(1.0 * 6.911, 1)) == (6.5, 6.9) and "6.5 rather than 6.9 nC/cm²" in text
+    assert r"I_{\mathrm{th}} \approx 6.9\;\mu\mathrm{A/cm}^2" in text and r"I_{\mathrm{th}} \approx 65\;\mu\mathrm{A/cm}^2" in text
+    assert (round(0.1 * 65.06, 1), round(1.0 * 6.911, 1)) == (6.5, 6.9) and r"$6.5$ rather than $6.9\;\mathrm{nC/cm}^2$" in text
     # Refractoriness: the second pulse fails half a millisecond before the stated delay and succeeds at it.
     for amplitude, delay in ((10.0, 15.0), (40.0, 9.5)):
         assert not _paired_pulses_fire_twice(delay - 0.5, amplitude)
         assert _paired_pulses_fire_twice(delay, amplitude)
-    assert "succeeds only about 15 ms after the first" in text and "succeeds from about 9.5 ms" in text
+    assert r"succeeds only about $15\;\mathrm{ms}$ after the first" in text and r"succeeds from about $9.5\;\mathrm{ms}$" in text
 
 
 def test_hodgkin_huxley_choice_keys_point_at_the_correct_option():

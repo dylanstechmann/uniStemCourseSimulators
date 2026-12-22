@@ -1,6 +1,6 @@
 # Membrane potential: the Nernst potential, the Goldman–Hodgkin–Katz equation and why extracellular potassium matters
 
-Every living cell maintains different ion concentrations inside and outside, and its membrane lets some ions cross much more easily than others. The result is a voltage across the membrane, the membrane potential, which is the basis of nerve signalling, muscle contraction and many cell-sorting and signalling processes. This lesson derives the voltage that a single permeant ion would set, combines several ions into the resting potential, and uses the model to predict what a change in extracellular potassium does. All concentrations and permeabilities are synthetic and round.
+Every living cell maintains different ion concentrations inside and outside, and its membrane lets some ions cross much more easily than others. The result is a transmembrane voltage—the membrane potential—that underlies nerve signalling, muscle contraction, and many transport and signalling processes. This lesson derives the equilibrium voltage set by a single permeant ion, combines multiple ions into the resting potential, and uses the model to predict how a change in extracellular potassium shifts membrane voltage. All concentrations and permeabilities are synthetic and round.
 
 ## Learning objectives
 
@@ -12,62 +12,103 @@ By the end of this lesson, you should be able to:
 
 ## The Nernst potential
 
-If a membrane were permeable to one ion only, that ion would diffuse down its concentration gradient until the resulting voltage exactly opposed further net movement. That voltage is the **Nernst (equilibrium) potential**:
+If a membrane is permeable to a single ion species $i$ of valence $z$, diffusive flux down the concentration gradient continues until the transmembrane electrical potential $V_m = V_{\mathrm{in}} - V_{\mathrm{out}}$ produces an equal and opposite electrical force, setting the electrochemical potential difference $\Delta\tilde{\mu}_i$ to zero:
 
-**E_ion = (RT / zF) ln([ion]_out / [ion]_in).**
+$$
+\begin{aligned}
+\Delta\tilde{\mu}_i &= RT\ln\!\left(\frac{[\mathrm{ion}]_{\mathrm{in}}}{[\mathrm{ion}]_{\mathrm{out}}}\right) + zF E_{\mathrm{ion}} = 0, \\
+E_{\mathrm{ion}} &= \frac{RT}{zF}\ln\!\left(\frac{[\mathrm{ion}]_{\mathrm{out}}}{[\mathrm{ion}]_{\mathrm{in}}}\right) = \frac{2.303\,RT}{zF}\log_{10}\!\left(\frac{[\mathrm{ion}]_{\mathrm{out}}}{[\mathrm{ion}]_{\mathrm{in}}}\right).
+\end{aligned}
+$$
 
-At 37 °C, RT/F = 26.73 mV, and converting to base-10 logarithms gives 61.5 mV per tenfold ratio for a monovalent ion (divide by z for other valences). The sign convention is inside relative to outside.
+This is the **Nernst (equilibrium) potential**. At body temperature $T = 310.15\;\mathrm{K}$ ($37\;{^\circ\mathrm{C}}$), $RT/F = 26.73\;\mathrm{mV}$, and multiplying by $\ln 10 \approx 2.303$ yields $61.5\;\mathrm{mV}$ per tenfold concentration ratio for a monovalent ion ($|z| = 1$; divide by $z$ for divalent ions or anions). The sign convention is inside relative to outside.
 
-**Synthetic concentrations (mM):** K⁺ 5 outside and 140 inside; Na⁺ 145 outside and 12 inside. Then
+**Synthetic concentrations ($\mathrm{mM}$).** Taking $[\mathrm{K}^+]_{\mathrm{out}} = 5\;\mathrm{mM}$, $[\mathrm{K}^+]_{\mathrm{in}} = 140\;\mathrm{mM}$, $[\mathrm{Na}^+]_{\mathrm{out}} = 145\;\mathrm{mM}$, and $[\mathrm{Na}^+]_{\mathrm{in}} = 12\;\mathrm{mM}$:
 
-- E_K = 61.5 × log₁₀(5/140) = -89.1 mV;
-- E_Na = 61.5 × log₁₀(145/12) = +66.6 mV.
+$$
+\begin{aligned}
+E_{\mathrm{K}} &= 61.5\log_{10}\!\left(\frac{5}{140}\right) = -89.1\;\mathrm{mV}, \\
+E_{\mathrm{Na}} &= 61.5\log_{10}\!\left(\frac{145}{12}\right) = +66.6\;\mathrm{mV}.
+\end{aligned}
+$$
 
-The two are far apart: a membrane that was permeable only to potassium would sit near -89 mV, and one permeable only to sodium near +67 mV.
+The two reversal potentials sit far apart: a membrane permeable solely to potassium would rest near $-89\;\mathrm{mV}$, whereas one permeable solely to sodium would sit near $+67\;\mathrm{mV}$.
 
 ## From currents to the resting potential
 
-For each ion the current across the membrane is I_i = g_i (V − E_i), where g_i is the membrane's conductance to that ion and E_i its Nernst potential. At rest, the net current is zero, so the voltage is a conductance-weighted average of the reversal potentials:
+For ohmic ionic pathways $I_i = g_i(V_m - E_i)$, steady state with zero net current ($\sum_i I_i = 0$) determines the resting voltage as the conductance-weighted average (**chord-conductance equation**):
 
-**V = Σ g_i E_i / Σ g_i.**
+$$
+\sum_i g_i(V_m - E_i) = 0 \implies V_m = \frac{\sum_i g_i E_i}{\sum_i g_i}.
+$$
 
-With synthetic relative conductances g_K = 1.0 and g_Na = 0.15, V = (1.0 × -89.1 + 0.15 × 66.6)/1.15 = -68.8 mV. The voltage sits close to E_K because potassium dominates the conductance. During an action potential, voltage-gated sodium channels open and g_Na rises sharply; if g_Na were 20 times g_K, V would be (-89.1 + 20 × 66.6)/21 = +59 mV. The real peak is lower than E_Na because sodium channels inactivate and potassium channels open within a millisecond or two.
+Evaluating synthetic resting conductances ($g_{\mathrm{K}} = 1.0$, $g_{\mathrm{Na}} = 0.15$) versus a high-sodium depolarization ($g_{\mathrm{Na}} = 20\,g_{\mathrm{K}}$):
 
-The **Goldman–Hodgkin–Katz (GHK) equation** expresses the same balance in terms of permeabilities rather than conductances, using concentrations directly:
+$$
+\begin{aligned}
+\text{Rest:}&\quad V_m = \frac{(1.0)(-89.1) + (0.15)(66.6)}{1.0 + 0.15} = -68.8\;\mathrm{mV}, \\
+\text{High }g_{\mathrm{Na}}:&\quad V_m = \frac{(1)(-89.1) + (20)(66.6)}{1 + 20} = +59\;\mathrm{mV}.
+\end{aligned}
+$$
 
-**V = 61.5 log₁₀[(P_K [K]_out + P_Na [Na]_out) / (P_K [K]_in + P_Na [Na]_in)]** (mV, 37 °C, monovalent cations).
+At rest, $V_m$ sits close to $E_{\mathrm{K}}$ because potassium dominates membrane conductance. During an action potential, voltage-gated sodium channels open and $g_{\mathrm{Na}}$ surges; the true peak still falls short of $E_{\mathrm{Na}}$ because sodium channels inactivate and potassium channels open within a millisecond or two.
 
-With relative permeabilities P_K : P_Na = 1 : 0.04 and the concentrations above,
+The **Goldman–Hodgkin–Katz (GHK) voltage equation** derives the zero-net-current steady state under a constant-field assumption directly from ion concentrations and relative membrane permeabilities $P_i$:
 
-V = 61.5 × log₁₀[(1 × 5 + 0.04 × 145) / (1 × 140 + 0.04 × 12)] = -68.6 mV.
+$$
+V_m = \frac{RT}{F}\ln\!\left(\frac{P_{\mathrm{K}}[\mathrm{K}^+]_{\mathrm{out}} + P_{\mathrm{Na}}[\mathrm{Na}^+]_{\mathrm{out}} + P_{\mathrm{Cl}}[\mathrm{Cl}^-]_{\mathrm{in}}}{P_{\mathrm{K}}[\mathrm{K}^+]_{\mathrm{in}} + P_{\mathrm{Na}}[\mathrm{Na}^+]_{\mathrm{in}} + P_{\mathrm{Cl}}[\mathrm{Cl}^-]_{\mathrm{out}}}\right).
+$$
 
-Chloride contributes in many cells; with a chloride permeability added, the same equation gains a [Cl]_in term in the numerator and a [Cl]_out term in the denominator, and the resting potential moves toward E_Cl.
+Notice that negatively charged chloride ($z = -1$) enters inverted: $[\mathrm{Cl}^-]_{\mathrm{in}}$ in the numerator and $[\mathrm{Cl}^-]_{\mathrm{out}}$ in the denominator, pulling $V_m$ toward $E_{\mathrm{Cl}}$. For monovalent cations alone at $37\;{^\circ\mathrm{C}}$ with relative permeabilities $P_{\mathrm{K}} : P_{\mathrm{Na}} = 1 : 0.04$:
+
+$$
+V_m = 61.5\log_{10}\!\left(\frac{(1)(5) + (0.04)(145)}{(1)(140) + (0.04)(12)}\right) = 61.5\log_{10}\!\left(\frac{10.8}{140.48}\right) = -68.6\;\mathrm{mV}.
+$$
 
 ## Why extracellular potassium matters
 
-Raise extracellular potassium from 5 to 8 mM. The potassium Nernst potential changes from -89.1 to -76.5 mV, a shift of 12.6 mV. The GHK resting potential changes from -68.6 to -62.0 mV, a shift of only 6.6 mV. The cell depolarizes less than E_K because the small sodium permeability pulls the voltage toward E_Na, and the effect of a given change in [K]_out is damped by that fixed pull.
+Raise extracellular potassium from $5$ to $8\;\mathrm{mM}$ while keeping all other concentrations and permeabilities unchanged. Comparing the Nernst shift $\Delta E_{\mathrm{K}}$ with the GHK shift $\Delta V_m$:
 
-Depolarization of that size moves the cell toward the threshold for firing, but it is not simply "more excitable": a sustained depolarization also inactivates voltage-gated sodium channels, which reduces excitability. The direction of the net effect depends on how large and how prolonged the shift is, which is why disturbances of extracellular potassium are studied in physiology and managed by clinicians; this lesson explains the arithmetic only and gives no medical advice.
+$$
+\begin{aligned}
+E_{\mathrm{K}}' &= 61.5\log_{10}\!\left(\frac{8}{140}\right) = -76.5\;\mathrm{mV} \implies \Delta E_{\mathrm{K}} = -76.5 - (-89.1) = +12.6\;\mathrm{mV}, \\
+V_m' &= 61.5\log_{10}\!\left(\frac{8 + (0.04)(145)}{140 + (0.04)(12)}\right) = -62.0\;\mathrm{mV} \implies \Delta V_m = -62.0 - (-68.6) = +6.6\;\mathrm{mV}.
+\end{aligned}
+$$
+
+The cell depolarizes less than $E_{\mathrm{K}}$ ($+6.6\;\mathrm{mV}$ versus $+12.6\;\mathrm{mV}$) because the additive sodium term $P_{\mathrm{Na}}[\mathrm{Na}^+]_{\mathrm{out}}$ in the GHK numerator damps the fractional sensitivity of the ratio:
+
+$$
+\frac{\partial V_m}{\partial [\mathrm{K}^+]_{\mathrm{out}}} = \frac{RT}{F}\,\frac{P_{\mathrm{K}}}{P_{\mathrm{K}}[\mathrm{K}^+]_{\mathrm{out}} + P_{\mathrm{Na}}[\mathrm{Na}^+]_{\mathrm{out}}} < \frac{RT}{F}\,\frac{1}{[\mathrm{K}^+]_{\mathrm{out}}} = \frac{\partial E_{\mathrm{K}}}{\partial [\mathrm{K}^+]_{\mathrm{out}}}.
+$$
+
+A depolarization of $+6.6\;\mathrm{mV}$ brings $V_m$ closer to threshold, yet it does not simply make the cell "more excitable": sustained depolarization also drives steady-state inactivation of voltage-gated sodium channels, reducing channel availability. The net excitability outcome depends on the size and duration of the shift, which is why extracellular potassium disturbances are studied in physiology and managed by clinicians; this lesson explains the arithmetic only and gives no medical advice.
 
 ## Common mistakes
 
-- Using concentration ratios with the wrong orientation, which flips the sign of the Nernst potential.
-- Forgetting that the factor is 61.5 mV per decade only for monovalent ions at 37 °C.
-- Treating the resting potential as equal to E_K, when sodium permeability pulls it above E_K.
-- Expecting the resting potential to follow E_K one-for-one when extracellular potassium changes.
-- Mixing conductances with permeabilities: conductance depends on concentrations as well as on the channels.
-- Assuming that depolarization always raises excitability.
+- Flipping the concentration ratio $[\mathrm{ion}]_{\mathrm{out}}/[\mathrm{ion}]_{\mathrm{in}}$, which reverses the sign of the Nernst potential.
+- Using $61.5\;\mathrm{mV}$ per decade without adjusting for valence $z$ or temperature $T \neq 37\;{^\circ\mathrm{C}}$.
+- Treating the resting potential as equal to $E_{\mathrm{K}}$, ignoring the depolarizing pull of sodium permeability.
+- Expecting resting $V_m$ to track $\Delta E_{\mathrm{K}}$ one-for-one when $[\mathrm{K}^+]_{\mathrm{out}}$ changes.
+- Equating conductance $g_i$ with permeability $P_i$: conductance depends on ion concentrations as well as channel permeability.
+- Assuming depolarization always increases excitability, neglecting sodium-channel inactivation.
 
 ## Worked example
 
-**Problem.** In a second synthetic cell, [K]_out = 4 mM, [K]_in = 150 mM, [Na]_out = 140 mM and [Na]_in = 10 mM, with P_K : P_Na = 1 : 0.05. Find E_K and the GHK resting potential.
+**Problem.** In a second synthetic cell, $[\mathrm{K}^+]_{\mathrm{out}} = 4\;\mathrm{mM}$, $[\mathrm{K}^+]_{\mathrm{in}} = 150\;\mathrm{mM}$, $[\mathrm{Na}^+]_{\mathrm{out}} = 140\;\mathrm{mM}$, and $[\mathrm{Na}^+]_{\mathrm{in}} = 10\;\mathrm{mM}$, with $P_{\mathrm{K}} : P_{\mathrm{Na}} = 1 : 0.05$. Find $E_{\mathrm{K}}$ and the GHK resting potential at $37\;{^\circ\mathrm{C}}$.
 
-**Step 1: Nernst.** E_K = 61.5 × log₁₀(4/150) = -96.9 mV.
+**Step 1–3: Nernst, GHK, and sodium pull.**
 
-**Step 2: GHK.** Numerator 4 + 0.05 × 140 = 11.0; denominator 150 + 0.05 × 10 = 150.5; V = 61.5 × log₁₀(11.0/150.5) = -69.9 mV.
+$$
+\begin{aligned}
+E_{\mathrm{K}} &= 61.5\log_{10}\!\left(\frac{4}{150}\right) = -96.9\;\mathrm{mV}, \\
+V_m &= 61.5\log_{10}\!\left(\frac{4 + (0.05)(140)}{150 + (0.05)(10)}\right) = 61.5\log_{10}\!\left(\frac{11.0}{150.5}\right) = -69.9\;\mathrm{mV}, \\
+V_m - E_{\mathrm{K}} &= -69.9 - (-96.9) \approx +26.9\;\mathrm{mV}.
+\end{aligned}
+$$
 
-**Step 3: compare.** V is about 26.9 mV above E_K, the pull from sodium.
+The resting membrane potential sits $26.9\;\mathrm{mV}$ positive to $E_{\mathrm{K}}$ because of the $5\%$ relative sodium permeability.
 
 ## Limits of this lesson
 
-The values are synthetic. The GHK equation assumes a constant electric field and independent ions; real channels have voltage-dependent and time-dependent permeabilities, pumps contribute a small direct current, and cell volume and ion concentrations change over time. Excitability depends on channel kinetics and cable properties, which this lesson does not cover.
+The values are synthetic. The GHK equation assumes a constant transmembrane electric field and independent ion permeation; real channels exhibit voltage- and time-dependent gating, electrogenic pumps (such as the $\mathrm{Na}^+/\mathrm{K}^+$-ATPase) contribute a small direct current, and cell volume and ion concentrations evolve over time. Excitability depends on channel kinetics and cable properties, developed in separate lessons.

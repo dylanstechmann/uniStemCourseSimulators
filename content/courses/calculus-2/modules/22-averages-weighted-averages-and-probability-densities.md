@@ -1,6 +1,6 @@
 # Averages, weighted averages and probability densities
 
-The [accumulation lesson](05-integrals-as-accumulation-and-numerical-error.md) turned a rate into a total, and the [improper-integrals lesson](08-improper-integrals-and-comparison.md) let a total run to infinity. Dividing a total by its extent gives an **average**. Weighting that average by a density gives the position or value that a distribution centers on, and a density whose total is exactly 1 is a **probability density**. This lesson develops these three uses of the integral together, because they are one operation. All rates, densities and distributions here are synthetic teaching constructions.
+The [accumulation lesson](05-integrals-as-accumulation-and-numerical-error.md) turned a rate into a total, and the [improper-integrals lesson](08-improper-integrals-and-comparison.md) let a total run to infinity. Dividing a total by its extent gives an **average**. Weighting that average by a density gives the position or value that a distribution centers on, and a density whose total is exactly $1$ is a **probability density**. This lesson develops these three uses of the integral together, because they are one operation. All rates, densities and distributions here are synthetic teaching constructions.
 
 [MIT OCW 18.01SC Single Variable Calculus (Fall 2010), Unit 3 Part C](https://ocw.mit.edu/courses/18-01sc-single-variable-calculus-fall-2010/pages/unit-3-the-definite-integral-and-its-applications/part-c-average-value-probability-and-numerical-integration/) has sessions titled "Integrals and Averages", "Integrals and Weighted Averages", "Integrals and Probability" and "Bell Curve, Conclusion". The [Harvard Math 1b (Spring 2004) syllabus](https://abel.math.harvard.edu/archive/1b_spring_04/syllabus.html) has blocks on "Density and slicing", "Average value" and "Probability". Both are link-only scope comparators; no text, figure or problem is reproduced.
 
@@ -14,77 +14,199 @@ By the end of this lesson, you should be able to:
 
 ## Average value
 
-The average value of f over [a, b] is the total divided by the length,
+The average value of an integrable function $f$ over $[a, b]$ is its definite integral divided by the interval length:
 
-\[
-\bar f = \frac{1}{b - a}\int_a^b f(x)\,dx ,
-\]
+$$
+\bar{f} = \frac{1}{b - a}\int_a^b f(x)\,dx,
+$$
 
-the height of the rectangle on [a, b] with the same area as the region under f. Since the integral lies between (least value)(b − a) and (greatest value)(b − a), the average lies between the least and greatest values of f. For a continuous f, the intermediate value theorem then gives a point c in [a, b] with f(c) = f̄, the **mean value theorem for integrals**.
+which equals the height of the rectangle on $[a, b]$ having the same signed area as the region under $f$. Since $m(b - a) \le \int_a^b f(x)\,dx \le M(b - a)$ where $m = \min_{[a,b]} f$ and $M = \max_{[a,b]} f$, the average always satisfies $m \le \bar{f} \le M$. Whenever $f$ is continuous on $[a, b]$, the Intermediate Value Theorem guarantees at least one point $c \in [a, b]$ where $f(c) = \bar{f}$ (**Mean Value Theorem for Integrals**).
 
-Take f(x) = x² + 1 on [0, 3]. The integral is 9 + 3 = 12, so f̄ = 12/3 = 4. Solving c² + 1 = 4 gives c = √3 = 1.73, which lies in [0, 3] but is not the midpoint 1.5, because f is not linear.
+Take $f(x) = x^2 + 1$ on $[0, 3]$. Integrating and solving $f(c) = \bar{f}$ gives
 
-An average rate is a total over a time. A synthetic assay takes up substrate at the rate r(t) = 6e^(−0.5t) µmol/min over 0 ≤ t ≤ 4 min. The total is ∫₀⁴ 6e^(−0.5t) dt = 12(1 − e^(−2)) = 10.38 µmol, so the average rate is 10.38/4 = 2.59 µmol/min. It lies between the initial rate 6 and the final rate 6e^(−2) = 0.81, and the rate equals its average at t = −2 ln(2.594/6) = 1.68 min. The average is neither the rate at the midpoint, r(2) = 2.21, nor the mean of the endpoint rates, 3.41: for a curved rate only the integral gives it.
+$$
+\begin{aligned}
+\int_0^3 (x^2 + 1)\,dx &= \left[\frac{x^3}{3} + x\right]_0^3 = 9 + 3 = 12
+\implies \bar{f} = \frac{12}{3} = 4, \\
+c^2 + 1 = 4 &\implies c = \sqrt{3} \approx 1.73 \in [0, 3].
+\end{aligned}
+$$
+
+Notice that $c \approx 1.73$ is not the midpoint $1.5$, because $f$ is convex rather than linear.
+
+An average rate is total accumulation divided by elapsed time. A synthetic assay takes up substrate at the decaying rate $r(t) = 6e^{-0.5t}\,\mu\mathrm{mol/min}$ over $0 \le t \le 4\,\mathrm{min}$:
+
+$$
+\begin{aligned}
+\text{Total uptake:}\quad & \int_0^4 6e^{-0.5t}\,dt = \bigl[-12e^{-0.5t}\bigr]_0^4 = 12\bigl(1 - e^{-2}\bigr) \approx 10.38\,\mu\mathrm{mol}, \\
+\text{Average rate:}\quad & \bar{r} = \frac{10.38}{4} \approx 2.59\,\mu\mathrm{mol/min}, \\
+\text{Crossing time:}\quad & 6e^{-0.5t} = 2.594 \implies t = -2\ln\!\left(\frac{2.594}{6}\right) \approx 1.68\,\mathrm{min}.
+\end{aligned}
+$$
+
+The average rate $2.59\,\mu\mathrm{mol/min}$ sits strictly between the initial rate $r(0) = 6$ and the final rate $r(4) = 6e^{-2} \approx 0.81$. It matches neither the midpoint rate $r(2) \approx 2.21$ nor the arithmetic mean of the endpoints $\frac{6 + 0.81}{2} \approx 3.41$: for a curved rate, only the integral produces the true average.
 
 ## Density and weighted averages
 
-A **linear density** λ(x), in mass per length, assigns a mass λ(x)dx to each slice of length dx, so the total mass of a rod on [a, b] is M = ∫ₐᵇ λ(x)dx. A **population density** in cells per length totals the same way. The rod with λ(x) = 2 + x kg/m on [0, 3] has M = 6 + 4.5 = 10.5 kg, and its average density M/3 = 3.5 kg/m lies between λ(0) = 2 and λ(3) = 5. A capillary segment whose cell density is n(x) = 400e^(−x/2) cells/mm for 0 ≤ x ≤ 6 mm holds N = 800(1 − e^(−3)) = 760 cells.
+A **linear density** $\lambda(x)$ (mass per unit length) assigns mass $dm = \lambda(x)\,dx$ to an infinitesimal slice of width $dx$, so the total mass of a rod on $[a, b]$ is $M = \int_a^b \lambda(x)\,dx$. A **population density** $n(x)$ (cells per unit length) accumulates identically:
 
-When a density w(x) ≥ 0 weights each position, the **weighted average** of x is
+$$
+\begin{aligned}
+\text{Rod }(\lambda(x) = 2 + x\,\mathrm{kg/m}\text{ on }[0, 3]):\quad &
+M = \int_0^3 (2 + x)\,dx = 6 + 4.5 = 10.5\,\mathrm{kg}, \quad
+\bar{\lambda} = \frac{10.5}{3} = 3.5\,\mathrm{kg/m}, \\
+\text{Capillary }(n(x) = 400e^{-x/2}\,\text{cells/mm}\text{ on }[0, 6]):\quad &
+N = \int_0^6 400e^{-x/2}\,dx = 800\bigl(1 - e^{-3}\bigr) \approx 760\;\text{cells}.
+\end{aligned}
+$$
 
-\[
-\bar x = \frac{\int x\,w(x)\,dx}{\int w(x)\,dx}.
-\]
+The rod's average density $3.5\,\mathrm{kg/m}$ lies between $\lambda(0) = 2$ and $\lambda(3) = 5$.
 
-For the rod, ∫₀³ x(2 + x) dx = 9 + 9 = 18, so x̄ = 18/10.5 = 1.71 m. That lies between 0 and 3 and to the right of the midpoint 1.5, toward the end where the rod is denser. This is the one-variable form of the center of mass that the [multivariable course](../../calculus-3/modules/23-mass-average-value-and-moments-of-inertia.md) extends to plates and solids.
+When a nonnegative density $w(x) \ge 0$ weights each position $x$, the **weighted average** (center of mass) divides the first moment by the total weight:
+
+$$
+\bar{x} = \frac{\int_a^b x\,w(x)\,dx}{\int_a^b w(x)\,dx}.
+$$
+
+For the rod with $w(x) = \lambda(x) = 2 + x$ on $[0, 3]$,
+
+$$
+\int_0^3 x(2 + x)\,dx = \left[x^2 + \frac{x^3}{3}\right]_0^3 = 9 + 9 = 18
+\implies \bar{x} = \frac{18}{10.5} \approx 1.71\,\mathrm{m}.
+$$
+
+The center of mass $\bar{x} \approx 1.71\,\mathrm{m}$ lies inside $[0, 3]$ and to the right of the geometric midpoint $1.5\,\mathrm{m}$, pulled toward the denser end $x = 3$. This is the one-variable form of the center of mass that the [multivariable course](../../calculus-3/modules/23-mass-average-value-and-moments-of-inertia.md) extends to plates and solids.
 
 ## Probability densities
 
-A **probability density** on an interval, or on the whole line, is a function f with f(x) ≥ 0 and total area 1. Then
+A continuous **probability density function (PDF)** on an interval (or on $(-\infty, \infty)$) satisfies two axioms: $f(x) \ge 0$ everywhere and $\int_{-\infty}^\infty f(x)\,dx = 1$. Event probabilities are areas under $f$:
 
-\[
-P(a \le X \le b) = \int_a^b f(x)\,dx ,
-\]
+$$
+P(a \le X \le b) = \int_a^b f(x)\,dx,
+\qquad
+P(X = c) = \int_c^c f(x)\,dx = 0.
+$$
 
-and the probability of any single exact value is 0, because a single point has no width. The value f(x) is a density, not a probability, so it may exceed 1: the uniform density on [0, 0.5] is f = 2, with total area 2 × 0.5 = 1.
+Any single exact point has probability $0$ because a point carries zero width. Because $f(x)$ is a *density* (probability per unit $x$), not a probability, its values may exceed $1$: the uniform density on $[0, 0.5]$ is $f(x) = 2$, whose total area is $2 \times 0.5 = 1$.
 
-To **normalize**, find the constant that makes the total 1. For f(x) = kx² on [0, 3], ∫₀³ kx² dx = 9k, so k = 1/9.
+To **normalize** a nonnegative profile, solve for the constant making total area equal to $1$. For $f(x) = kx^2$ on $[0, 3]$,
 
-The exponential density f(t) = (1/4)e^(−t/4) for t ≥ 0 models a synthetic waiting time with a mean of 4 minutes. Its total is an improper integral, lim over b of (1 − e^(−b/4)) = 1, so it is a valid density. Then P(T ≤ 2) = 1 − e^(−0.5) = 0.393, and the tail is also an integral to infinity, P(T > 8) = e^(−2) = 0.135.
+$$
+\int_0^3 kx^2\,dx = k\left[\frac{x^3}{3}\right]_0^3 = 9k = 1
+\implies k = \frac{1}{9}.
+$$
 
-The **mean** is the weighted average of the values with the density as the weight; the total weight is 1, so μ = ∫ x f(x) dx. For the waiting time, integration by parts gives μ = ∫₀^∞ (t/4)e^(−t/4) dt = 4 min. The **median** m satisfies ∫₀^m f = 1/2, which gives 1 − e^(−m/4) = 1/2 and m = 4 ln 2 = 2.77 min. The median is below the mean because the long right tail pulls the mean up.
+The exponential density $f(t) = \frac{1}{4}e^{-t/4}$ for $t \ge 0$ models a synthetic waiting time $T$ with mean $4\,\mathrm{min}$. Its total area is a convergent improper integral, $\lim_{b \to \infty}\bigl(1 - e^{-b/4}\bigr) = 1$, confirming normalization. Interval and tail probabilities evaluate directly:
+
+$$
+\begin{aligned}
+P(T \le 2) &= \int_0^2 \frac{1}{4}e^{-t/4}\,dt = 1 - e^{-0.5} \approx 0.393, \\
+P(T > 8) &= \int_8^\infty \frac{1}{4}e^{-t/4}\,dt = e^{-2} \approx 0.135.
+\end{aligned}
+$$
+
+The **mean** (expected value) is the density-weighted average position (since total weight is $1$), while the **median** $m$ splits the total probability in half:
+
+$$
+\mu = \int_{-\infty}^\infty x\,f(x)\,dx,
+\qquad
+\int_{-\infty}^m f(x)\,dx = \frac{1}{2}.
+$$
+
+For the exponential waiting time, integration by parts gives the mean and inverting the cumulative integral gives the median:
+
+$$
+\begin{aligned}
+\mu &= \int_0^\infty \frac{t}{4}e^{-t/4}\,dt = \lim_{b \to \infty}\bigl[-(t + 4)e^{-t/4}\bigr]_0^b = 4\,\mathrm{min}, \\
+1 - e^{-m/4} &= \frac{1}{2} \implies m = 4\ln 2 \approx 2.77\,\mathrm{min}.
+\end{aligned}
+$$
+
+The median $2.77\,\mathrm{min}$ sits well below the mean $4\,\mathrm{min}$ because the long right tail pulls the mean upward.
 
 ## When the improper integral decides
 
-A density can be valid and still have an infinite mean. The function f(x) = 1/x² for x ≥ 1 has total lim (1 − 1/B) = 1, but its mean is ∫₁^B x·(1/x²) dx = ln B, which grows without bound as B grows. The boundary case p = 1 of the p-test decides it. By contrast f(x) = 2/x³ for x ≥ 1 also has total 1, and a finite mean, ∫₁^∞ 2/x² dx = 2, yet the integral ∫₁^∞ x²·(2/x³) dx = ∫₁^∞ 2/x dx diverges, so the second moment that measures spread does not exist. A normalizing integral can converge while the integrals built from it do not, and each needs its own comparison with a p-integral.
+A valid probability density (finite total area $1$) can still have an **infinite mean**. Consider two heavy-tailed Pareto densities on $[1, \infty)$:
+
+$$
+\begin{aligned}
+f_1(x) = \frac{1}{x^2}: &\quad \int_1^\infty \frac{dx}{x^2} = \lim_{B \to \infty}\left(1 - \frac{1}{B}\right) = 1,
+\qquad \int_1^B x\cdot\frac{1}{x^2}\,dx = \int_1^B \frac{dx}{x} = \ln B \longrightarrow +\infty, \\
+f_2(x) = \frac{2}{x^3}: &\quad \int_1^\infty \frac{2}{x^3}\,dx = 1,
+\qquad \mu = \int_1^\infty \frac{2}{x^2}\,dx = 2,
+\qquad \int_1^\infty x^2\cdot\frac{2}{x^3}\,dx = \int_1^\infty \frac{2}{x}\,dx = +\infty.
+\end{aligned}
+$$
+
+For $f_1$, the boundary exponent $p = 1$ of the $p$-test forces the mean integral to diverge. For $f_2$, both the total area ($1$) and the mean ($2$) converge, yet the second moment $\int_1^\infty x^2 f_2(x)\,dx$ diverges, so the variance measuring spread does not exist. Normalization does not guarantee existence of higher moments; every moment integral requires its own convergence check against a $p$-integral.
 
 ## The bell curve and numerical integration
 
-The standard bell curve is φ(z) = e^(−z²/2)/√(2π). It has no elementary antiderivative, so its probabilities come from numerical integration with the rules of the accumulation lesson. Simpson's rule with 4000 panels gives P(−1 ≤ Z ≤ 1) = 0.6827, P(−2 ≤ Z ≤ 2) = 0.9545 and P(−3 ≤ Z ≤ 3) = 0.9973. The constant 1/√(2π) = 0.399 is the one that makes the total area 1, and integrating over [−8, 8] returns 1 to twelve decimal places because the area beyond 8 is negligible. The density's peak, 0.399, is below 1 here, but, as the uniform density showed, nothing requires it to be.
+The standard normal (bell-curve) density has no elementary antiderivative:
+
+$$
+\varphi(z) = \frac{1}{\sqrt{2\pi}}\,e^{-z^2/2},
+\qquad
+\varphi(0) = \frac{1}{\sqrt{2\pi}} \approx 0.399.
+$$
+
+Its interval probabilities therefore come from numerical quadrature using the rules of the accumulation lesson. Composite Simpson's rule with $n = 4000$ panels yields the classic symmetric probabilities:
+
+$$
+\begin{aligned}
+P(-1 \le Z \le 1) &= \int_{-1}^1 \varphi(z)\,dz \approx 0.6827, \\
+P(-2 \le Z \le 2) &= \int_{-2}^2 \varphi(z)\,dz \approx 0.9545, \\
+P(-3 \le Z \le 3) &= \int_{-3}^3 \varphi(z)\,dz \approx 0.9973.
+\end{aligned}
+$$
+
+The normalizing constant $\frac{1}{\sqrt{2\pi}} \approx 0.399$ ensures total area $1$ on $(-\infty, \infty)$, and integrating numerically over $[-8, 8]$ already returns $1$ to eleven decimal places because the tails beyond $|z| = 8$ are negligible. Here the peak density $0.399$ is below $1$, though as the uniform density on $[0, 0.5]$ demonstrated, nothing restricts a density peak to be at most $1$.
 
 ## Common mistakes
 
-- Forgetting to divide by the length of the interval, or dividing by the wrong one, for an average.
-- Averaging the endpoint values, or using the value at the midpoint, instead of integrating.
-- Treating a density value as a probability, or requiring a density to be at most 1.
-- Computing probabilities before checking that the total area is 1.
-- Ending a tail integral at a finite bound instead of at infinity.
-- Assuming a density with total 1 must have a finite mean.
-- Using the mean where the median is meant, for a skewed density.
+- Forgetting to divide by the interval length $b - a$, or dividing by the wrong width, when computing an average value.
+- Averaging endpoint values or evaluating at the midpoint instead of integrating a nonlinear function.
+- Treating a density height $f(x)$ as a probability, or insisting that $f(x) \le 1$ everywhere.
+- Computing probabilities before verifying both $f(x) \ge 0$ and $\int f(x)\,dx = 1$.
+- Truncating a tail probability at an arbitrary finite bound instead of evaluating the improper integral to $\infty$.
+- Assuming that every normalized density automatically possesses a finite mean or finite variance.
+- Confusing the mean with the median for a skewed distribution.
 
 ## Worked example
 
-**Problem.** A synthetic measurement has the density f(x) = (3/32)x(4 − x) on 0 ≤ x ≤ 4 and f = 0 elsewhere. Check that it is a density, then find P(1 ≤ X ≤ 3), the mean, the peak value, and the average value of f on [0, 4].
+**Problem.** A synthetic measurement follows the density $f(x) = \frac{3}{32}x(4 - x)$ on $0 \le x \le 4$ and $f(x) = 0$ elsewhere. Verify that it is a valid density, then find $P(1 \le X \le 3)$, the mean $\mu$, the peak value, and the average value of $f$ on $[0, 4]$.
 
-**Step 1: normalization.** f ≥ 0 on [0, 4]. ∫₀⁴ x(4 − x) dx = 32 − 64/3 = 32/3, and (3/32)(32/3) = 1.
+**Step 1: normalization.** Clearly $f(x) \ge 0$ on $[0, 4]$, and integrating verifies total area $1$:
 
-**Step 2: interval probability.** P(1 ≤ X ≤ 3) = (3/32)[2x² − x³/3] from 1 to 3 = (3/32)(9 − 5/3) = 22/32 = 0.6875.
+$$
+\int_0^4 x(4 - x)\,dx = \left[2x^2 - \frac{x^3}{3}\right]_0^4 = 32 - \frac{64}{3} = \frac{32}{3}
+\implies \int_0^4 f(x)\,dx = \frac{3}{32}\cdot\frac{32}{3} = 1.
+$$
 
-**Step 3: mean.** ∫₀⁴ x²(4 − x) dx = 256/3 − 64 = 64/3, so μ = (3/32)(64/3) = 2, the center of the symmetric interval, and by the same symmetry the median is also 2.
+**Step 2: interval probability.** Integrating over $[1, 3]$ gives
 
-**Step 4: peak and average.** The peak is f(2) = 3·2·2/32 = 0.375. The average value of f on [0, 4] is (1/4)∫f = 0.25. Any density supported on an interval of length L has average value 1/L, so the peak must be at least 1/L = 0.25, and 0.375 is.
+$$
+\begin{aligned}
+P(1 \le X \le 3)
+&= \frac{3}{32}\left[2x^2 - \frac{x^3}{3}\right]_1^3
+= \frac{3}{32}\left((18 - 9) - \left(2 - \frac{1}{3}\right)\right) \\
+&= \frac{3}{32}\left(9 - \frac{5}{3}\right)
+= \frac{22}{32} = 0.6875.
+\end{aligned}
+$$
 
-**Step 5: check.** The probability 0.6875 lies between 0 and 1, and it exceeds the 0.5 that a uniform density would give for the middle half of the interval, because this density concentrates near the center.
+**Step 3: mean and median.** Computing the first moment gives
+
+$$
+\int_0^4 x^2(4 - x)\,dx = \left[\frac{4x^3}{3} - \frac{x^4}{4}\right]_0^4 = \frac{256}{3} - 64 = \frac{64}{3}
+\implies \mu = \frac{3}{32}\cdot\frac{64}{3} = 2,
+$$
+
+the center of the symmetric interval $[0, 4]$; by the same symmetry around $x = 2$, the median is also $m = 2$.
+
+**Step 4: peak and average value.** The parabola peaks at its midpoint $x = 2$, where $f(2) = \frac{3 \cdot 2 \cdot 2}{32} = 0.375$. Meanwhile, the average value of $f$ on $[0, 4]$ is $\bar{f} = \frac{1}{4}\int_0^4 f(x)\,dx = \frac{1}{4} = 0.25$. Any density supported on an interval of length $L$ has average value $\frac{1}{L}$, so its peak must be at least $\frac{1}{L} = 0.25$, which $0.375$ satisfies.
+
+**Step 5: check.** The interval probability $0.6875$ lies in $[0, 1]$ and exceeds the $0.5$ that a uniform density would assign to the central half $[1, 3]$, reflecting the concentration of mass near $x = 2$.
 
 ## Limits of this lesson
 

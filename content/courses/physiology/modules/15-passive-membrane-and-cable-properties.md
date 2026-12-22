@@ -1,8 +1,8 @@
 # Passive membrane and cable properties: time constant, length constant and conduction
 
-The membrane-potential lesson found steady voltages from concentrations and conductances. Real signals change in time and spread along cells. Two passive properties decide how fast a membrane responds to a current and how far a voltage change reaches before it fades: the **membrane time constant** and the **length constant**. They also explain why thicker axons and myelinated axons conduct faster. This lesson builds both from the membrane's resistance and capacitance and the resistance of the cell's interior. All cells and values are synthetic teaching models.
+The membrane-potential lesson derived steady voltages from ion concentrations and conductances. Real electrical signals evolve in time and spread across space along cylindrical axons and dendrites. Two passive electrical parameters govern how rapidly a membrane responds to injected current and how far a voltage change reaches before attenuating: the **membrane time constant** $\tau_m$ and the **space (length) constant** $\lambda$. Together they explain why thicker fibers and myelinated fibers conduct faster. This lesson builds both from membrane resistance, membrane capacitance, and cytoplasmic resistivity using synthetic teaching models.
 
-The undergraduate [MIT OCW 6.021J Quantitative Physiology: Cells and Tissues (Fall 2004) calendar](https://ocw.mit.edu/courses/6-021j-quantitative-physiology-cells-and-tissues-fall-2004/pages/calendar/) gives the core-conductor and cable models four lectures (18, 19, 26 and 27) and myelinated fibers and saltatory conduction two more (29 and 30). This lesson selects the passive foundation of that sequence. It uses 6.021J as a scope comparator only and reproduces no MIT material. The [companion channel-kinetics reading](16-voltage-gated-conductances-and-the-hodgkin-huxley-action-potential.md) develops a separate Hodgkin–Huxley model.
+The undergraduate [MIT OCW 6.021J Quantitative Physiology: Cells and Tissues (Fall 2004) calendar](https://ocw.mit.edu/courses/6-021j-quantitative-physiology-cells-and-tissues-fall-2004/pages/calendar/) gives the core-conductor and cable models four lectures (18, 19, 26, and 27) and myelinated fibers and saltatory conduction two more (29 and 30). This lesson selects the passive foundation of that sequence. It uses 6.021J as a scope comparator only and reproduces no MIT material. The [companion channel-kinetics reading](16-voltage-gated-conductances-and-the-hodgkin-huxley-action-potential.md) develops a separate Hodgkin–Huxley model.
 
 ## Learning objectives
 
@@ -14,65 +14,112 @@ By the end of this lesson, you should be able to:
 
 ## The membrane as a resistor and capacitor
 
-Ion channels let current leak through the membrane, which therefore acts as a resistance. The thin lipid bilayer separates charge, so it also acts as a capacitor. Both properties scale with membrane area, and they are reported per unit area. The **specific membrane resistance** R_m (Ω·cm²) gives a patch's resistance when divided by its area. The **specific membrane capacitance** C_m is close to 1 μF/cm² for many cell membranes, a textbook-level value used here.
+Open ion channels allow passive current leakage across the membrane, giving a resistive path, while the thin lipid bilayer separates charge like a parallel-plate capacitor. Both properties scale with total membrane surface area $A$, so they are reported per unit area: **specific membrane resistance** $R_m$ ($\Omega\cdot\mathrm{cm}^2$) and **specific membrane capacitance** $C_m \approx 1\;\mu\mathrm{F/cm}^2$ (a standard textbook value used here). For a compact (isopotential) cell of area $A$, total input resistance is $R_{\mathrm{in}} = R_m / A$ and total capacitance is $C_{\mathrm{tot}} = C_m A$. Because $R_{\mathrm{in}}$ and $C_{\mathrm{tot}}$ sit in parallel, area cancels in their product, defining the intrinsic **membrane time constant** $\tau_m$:
 
-A patch's resistance and capacitance sit in parallel, and their product is the **membrane time constant**
+$$
+\begin{aligned}
+C_{\mathrm{tot}}\frac{d(\Delta V)}{dt} + \frac{\Delta V}{R_{\mathrm{in}}} &= I_{\mathrm{step}} \implies \tau_m\frac{d(\Delta V)}{dt} + \Delta V = I_{\mathrm{step}} R_{\mathrm{in}}, \\
+\tau_m &= R_{\mathrm{in}} C_{\mathrm{tot}} = \left(\frac{R_m}{A}\right)(C_m A) = R_m C_m.
+\end{aligned}
+$$
 
-**τ_m = R_m C_m.**
+A small cell and a large cell made of identical membrane share the same $\tau_m$. Integrating from $\Delta V(0) = 0$ for a constant step current $I$ yields exponential charging:
 
-Area cancels: a small cell and a large cell made of the same membrane share τ_m. **Synthetic membrane:** R_m = 20 kΩ·cm² and C_m = 1 μF/cm² give τ_m = 20 × 10³ × 1 × 10⁻⁶ s = **20 ms**.
+$$
+\Delta V(t) = \Delta V_\infty\!\left(1 - e^{-t/\tau_m}\right), \qquad \Delta V_\infty = I R_{\mathrm{in}}.
+$$
 
-For a current step into a small, compact cell, the voltage change approaches its final value exponentially:
+After $t = \tau_m$, $1 - e^{-1} \approx 63\%$ of $\Delta V_\infty$ is reached; after $t = 2\tau_m$, $1 - e^{-2} \approx 86\%$.
 
-**ΔV(t) = ΔV∞ (1 − e^(−t/τ_m)), with ΔV∞ = I R_in.**
+**Synthetic compact spherical cell.** With $R_m = 20\;\mathrm{k\Omega\cdot cm}^2$, $C_m = 1\;\mu\mathrm{F/cm}^2$, diameter $d = 20\;\mu\mathrm{m}$ ($r = 10\;\mu\mathrm{m} = 1.0 \times 10^{-3}\;\mathrm{cm}$), and current step $I = 10\;\mathrm{pA}$:
 
-After one time constant, 63% of the final change has occurred; after two, 86%. The **input resistance** R_in of a compact spherical cell is R_m divided by its surface area. A 20 μm diameter cell has area 4πr² = 1.26 × 10⁻⁵ cm², so R_in = 20 × 10³ / 1.26 × 10⁻⁵ = **1.59 GΩ**. A 10 pA step would therefore change the voltage by 15.9 mV at steady state, reaching about 10 mV after 20 ms. Smaller cells have higher input resistance and respond to smaller currents, but their time constant is unchanged.
+$$
+\begin{aligned}
+\tau_m &= \left(20 \times 10^3\;\Omega\cdot\mathrm{cm}^2\right)\!\left(1 \times 10^{-6}\;\mathrm{F/cm}^2\right) = 20 \times 10^{-3}\;\mathrm{s} = 20\;\mathrm{ms}, \\
+A &= 4\pi r^2 = 4\pi\!\left(1.0 \times 10^{-3}\;\mathrm{cm}\right)^2 = 1.26 \times 10^{-5}\;\mathrm{cm}^2, \\
+R_{\mathrm{in}} &= \frac{R_m}{A} = \frac{20 \times 10^3\;\Omega\cdot\mathrm{cm}^2}{1.26 \times 10^{-5}\;\mathrm{cm}^2} = 1.59 \times 10^9\;\Omega = 1.59\;\mathrm{G\Omega}, \\
+\Delta V_\infty &= (10\;\mathrm{pA})(1.59\;\mathrm{G\Omega}) = 15.9\;\mathrm{mV}, \qquad \Delta V(20\;\mathrm{ms}) \approx 0.632(15.9) \approx 10\;\mathrm{mV}.
+\end{aligned}
+$$
+
+Smaller cells have larger input resistance $R_{\mathrm{in}} \propto 1/A$ and depolarize more for a given injected current, yet their time constant $\tau_m$ is unchanged.
 
 ## The core-conductor model and the length constant
 
-In a long, thin process such as an axon or dendrite, current that enters at one point flows along the interior and leaks out through the membrane on the way. Describe a cylinder of radius a by two resistances per unit length:
+Along a long cylindrical axon or dendrite of radius $a$ and cytoplasmic resistivity $R_i$ ($\Omega\cdot\mathrm{cm}$), injected current divides between axial flow along the core and outward leak through the membrane. Defining resistance and capacitance per unit length:
 
-- **membrane resistance times length**, r_m = R_m / (2πa), in Ω·cm. The membrane of a longer piece leaks more, so this falls as length grows.
-- **axial resistance per length**, r_i = R_i / (πa²), in Ω/cm, where R_i is the cytoplasm's resistivity.
+$$
+r_m = \frac{R_m}{2\pi a}\;\;(\Omega\cdot\mathrm{cm}), \qquad r_i = \frac{R_i}{\pi a^2}\;\;(\Omega/\mathrm{cm}), \qquad c_m = 2\pi a\,C_m\;\;(\mathrm{F/cm}).
+$$
 
-At steady state, a voltage held at one point of a long uniform cylinder decays with distance as
+Applying Kirchhoff's current law to an infinitesimal cylinder $dx$ gives the one-dimensional **passive cable equation**:
 
-**V(x) = V₀ e^(−x/λ), with λ = √(r_m / r_i) = √(R_m a / (2 R_i)).**
+$$
+\tau_m\frac{\partial V}{\partial t} = \lambda^2\frac{\partial^2 V}{\partial x^2} - V, \qquad \tau_m = r_m c_m = R_m C_m, \qquad \lambda = \sqrt{\frac{r_m}{r_i}} = \sqrt{\frac{R_m a}{2 R_i}},
+$$
 
-The **length constant** λ is the distance over which a steady voltage falls to 37% of its value. **Synthetic axon:** R_m = 20 kΩ·cm², R_i = 100 Ω·cm and a = 1 μm (10⁻⁴ cm) give λ = √(20 × 10³ × 10⁻⁴ / 200) = √0.01 cm = **1.0 mm**. Two length constants away, at 2 mm, only e^(−2) = **13.5%** of the voltage remains.
+where $V(x, t)$ denotes deviation from resting potential. At steady state ($\partial V/\partial t = 0$) on a semi-infinite uniform cable held at $V(0) = V_0$, the bounded solution decays exponentially with distance:
 
-The square root matters. Because λ ∝ √a, making the radius four times larger only doubles the length constant. Raising R_m (fewer open channels) lengthens λ; raising R_i (more resistive cytoplasm) shortens it.
+$$
+\lambda^2\frac{d^2 V}{dx^2} - V = 0 \implies V(x) = V_0\,e^{-x/\lambda}.
+$$
+
+The **length constant** $\lambda$ is the distance over which steady electrotonic voltage decays to $e^{-1} \approx 37\%$ of $V_0$.
+
+**Synthetic axon.** Taking $R_m = 20\;\mathrm{k\Omega\cdot cm}^2$, $R_i = 100\;\Omega\cdot\mathrm{cm}$, and $a = 1\;\mu\mathrm{m} = 10^{-4}\;\mathrm{cm}$:
+
+$$
+\begin{aligned}
+\lambda &= \sqrt{\frac{\left(20 \times 10^3\;\Omega\cdot\mathrm{cm}^2\right)\!\left(10^{-4}\;\mathrm{cm}\right)}{2(100\;\Omega\cdot\mathrm{cm})}} = \sqrt{0.01\;\mathrm{cm}^2} = 0.10\;\mathrm{cm} = 1.0\;\mathrm{mm}, \\
+\frac{V(2\;\mathrm{mm})}{V_0} &= e^{-2/1.0} = e^{-2} \approx 0.135 \quad (13.5\%).
+\end{aligned}
+$$
+
+Because $\lambda \propto \sqrt{a}$, quadrupling radius only doubles $\lambda$. Increasing $R_m$ (closing leak channels) lengthens $\lambda$, whereas increasing axial resistivity $R_i$ shortens $\lambda$.
 
 ## From spread to speed
 
-An action potential travels because the depolarized region pushes current ahead of itself and charges the next stretch of membrane to threshold. Faster spread of that charging current means faster conduction. Two passive factors set the pace. A longer λ lets the current reach farther, and a smaller membrane capacitance per length means less charge is needed to depolarize each stretch.
+An action potential propagates because local depolarization drives axial current ahead of the active zone to charge downstream membrane capacitance to threshold. Longer $\lambda$ projects axial current farther forward, and lower $c_m$ reduces the charge needed per unit length:
 
-- **Unmyelinated fibers.** A scaling argument from the cable equation gives a conduction velocity proportional to √a. If a synthetic fiber conducts at 1.0 m/s, a fiber with four times the radius conducts at about 2.0 m/s. Raising speed through diameter alone is costly in space.
-- **Myelinated fibers.** Many wraps of membrane around the axon greatly increase the effective membrane resistance and lower its capacitance. Multiplying R_m by 100 multiplies λ by √100 = 10. Current then spreads quickly along the insulated internode, and the action potential is regenerated only at the gaps, the nodes. This is **saltatory conduction**. For myelinated fibers, conduction velocity is roughly proportional to diameter rather than to its square root, so doubling the diameter roughly doubles the speed.
+$$
+\begin{aligned}
+\text{Unmyelinated axon:}&\quad v \propto \frac{\lambda}{\tau_m} = \frac{1}{C_m}\sqrt{\frac{a}{2 R_m R_i}} \propto \sqrt{a}, \\
+\text{Myelinated axon:}&\quad R_m' = 100\,R_m \implies \lambda' = \sqrt{100}\,\lambda = 10\,\lambda, \qquad v \propto d \;\; (\text{saltatory conduction}).
+\end{aligned}
+$$
+
+- **Unmyelinated fibers.** Scaling velocity as $v \propto \sqrt{a}$ means that if a synthetic fiber conducts at $1.0\;\mathrm{m/s}$, a fiber with $4\times$ the radius conducts at about $2.0\;\mathrm{m/s}$. Achieving high speed through caliber alone is geometrically expensive.
+- **Myelinated fibers.** Concentric myelin wraps raise effective internodal $R_m$ dramatically and reduce effective $C_m$ across the internode. Multiplying $R_m$ by $100$ increases $\lambda$ tenfold, allowing current to jump rapidly across insulated internodes with active regeneration restricted to nodes of Ranvier (**saltatory conduction**). Under constant optimal axon-to-fiber diameter ratio ($g$-ratio), conduction speed scales roughly linearly with fiber diameter $d$, so doubling diameter roughly doubles speed.
 
 ## Passive spread is not an action potential
 
-A passive voltage change decays with distance and time; it can be graded in size and summed. An action potential is regenerated by voltage-gated channels wherever the membrane reaches threshold, so it keeps its size as it travels. Passive cable properties decide whether a synaptic potential arriving at a dendrite still matters at the cell body, and how fast an action potential can recruit the next stretch of membrane. They do not by themselves produce an action potential.
+Passive electrotonic potentials decay with distance and time, vary continuously in amplitude (graded), and sum linearly. An action potential is actively regenerated by voltage-gated channels wherever threshold is crossed, maintaining constant amplitude along the axon. Passive cable properties determine whether a dendritic synaptic potential still matters at the soma and how swiftly an action potential charges the next axonal segment; they do not by themselves generate spikes.
 
 ## Common mistakes
 
-- Expecting a larger cell to have a longer time constant; τ_m = R_m C_m does not depend on area.
-- Confusing specific resistance (Ω·cm²) with resistance (Ω) or with resistance per length.
-- Writing λ ∝ a instead of λ ∝ √a for a passive cylinder.
-- Treating the length constant as the distance at which a signal disappears; it is the 37% distance.
-- Assuming myelin speeds conduction by making the action potential itself faster rather than by insulating the internode.
-- Applying passive decay to an action potential, which is regenerated and does not decay with distance.
+- Expecting a larger cell to have a longer $\tau_m$, forgetting that area cancels in $\tau_m = R_m C_m$.
+- Confusing specific membrane resistance $R_m$ ($\Omega\cdot\mathrm{cm}^2$) with input resistance $R_{\mathrm{in}}$ ($\Omega$) or resistance-times-length $r_m$ ($\Omega\cdot\mathrm{cm}$).
+- Writing $\lambda \propto a$ instead of $\lambda \propto \sqrt{a}$ for a uniform passive cylinder.
+- Treating $\lambda$ as the distance where a signal reaches zero rather than where it falls to $37\%$ ($e^{-1}$).
+- Assuming myelin makes channel kinetics faster rather than insulating the internode to speed passive current spread.
+- Applying passive exponential decay to a regenerated action potential.
 
 ## Worked example
 
-**Problem.** A synthetic dendrite has radius 0.5 μm, R_m = 40 kΩ·cm² and R_i = 200 Ω·cm. A steady 10 mV depolarization is held at a synapse 0.5 mm from the cell body. What is the length constant, how much of the depolarization reaches the cell body, and what is the membrane time constant?
+**Problem.** A synthetic dendrite has radius $a = 0.5\;\mu\mathrm{m} = 0.5 \times 10^{-4}\;\mathrm{cm}$, $R_m = 40\;\mathrm{k\Omega\cdot cm}^2$, $C_m = 1\;\mu\mathrm{F/cm}^2$, and $R_i = 200\;\Omega\cdot\mathrm{cm}$. A steady $V_0 = 10\;\mathrm{mV}$ depolarization is held at a synapse located $x = 0.5\;\mathrm{mm}$ from the soma. Find $\lambda$, the steady depolarization reaching the soma, and $\tau_m$.
 
-**Step 1: length constant.** λ = √(40 × 10³ × 0.5 × 10⁻⁴ / (2 × 200)) = √0.005 cm = 0.0707 cm = **0.707 mm**.
+**Step 1–3: length constant, steady attenuation, and membrane time constant.**
 
-**Step 2: decay.** V = 10 mV × e^(−0.5/0.707) = 10 × 0.493 = **4.93 mV** at the cell body, under the infinite-cylinder steady-state model.
+$$
+\begin{aligned}
+\lambda &= \sqrt{\frac{\left(40 \times 10^3\;\Omega\cdot\mathrm{cm}^2\right)\!\left(0.5 \times 10^{-4}\;\mathrm{cm}\right)}{2(200\;\Omega\cdot\mathrm{cm})}} = \sqrt{0.005\;\mathrm{cm}^2} = 0.0707\;\mathrm{cm} = 0.707\;\mathrm{mm}, \\
+V(0.5\;\mathrm{mm}) &= (10\;\mathrm{mV})\,e^{-0.5 / 0.707} = (10\;\mathrm{mV})(0.493) = 4.93\;\mathrm{mV}, \\
+\tau_m &= R_m C_m = \left(40 \times 10^3\;\Omega\cdot\mathrm{cm}^2\right)\!\left(1 \times 10^{-6}\;\mathrm{F/cm}^2\right) = 40\;\mathrm{ms}.
+\end{aligned}
+$$
 
-**Step 3: time constant.** τ_m = 40 × 10³ × 1 × 10⁻⁶ s = **40 ms**. A brief synaptic current will be filtered more strongly than this steady calculation suggests, because the membrane does not have time to charge fully.
+Under the infinite-cylinder steady model, $4.93\;\mathrm{mV}$ reaches the soma. A brief transient synaptic current will attenuate even more strongly than this steady estimate predicts because the $40\;\mathrm{ms}$ time constant filters rapid fluctuations before the membrane can charge fully.
 
 ## Limits of this lesson
 
-All values are synthetic, and C_m ≈ 1 μF/cm² is an approximate textbook-level value. The cable results assume a uniform, infinitely long, passive cylinder at steady state with a linear membrane. Real processes taper, branch, end and contain voltage-gated channels, and time-varying signals decay more than the steady-state length constant predicts. The conduction-velocity scalings are proportionalities, not predictions for any particular fiber. Hodgkin–Huxley kinetics, threshold and refractoriness are not developed here. Nothing here describes any person, diagnosis or treatment.
+All values are synthetic, and $C_m \approx 1\;\mu\mathrm{F/cm}^2$ is an approximate textbook-level value. The cable results assume a uniform, infinitely long, passive linear cylinder at steady state. Real axons and dendrites taper, branch, terminate at sealed or leaky ends, and express voltage-gated channels, and time-varying signals attenuate faster than the DC length constant predicts. Conduction-velocity scalings are proportionalities rather than predictions for a specific fiber. Hodgkin–Huxley kinetics, threshold, and refractoriness are developed separately. Nothing here describes any person, diagnosis, or treatment.

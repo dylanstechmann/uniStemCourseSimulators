@@ -12,96 +12,144 @@ By the end of this lesson, you should be able to:
 
 ## Convention and the driven loop equation
 
-Write the source as \(v_s(t)=V_{\text{peak}}\cos\omega t\) and represent it by the peak phasor \(V_s=V_{\text{peak}}\) multiplying \(\exp(j\omega t)\), with \(j^2=-1\). The series current phasor is \(I\), and the element laws are \(V_R=RI\), \(V_L=j\omega L I\) and \(V_C=I/(j\omega C)\). The loop equation \(V_s=V_R+V_L+V_C\) therefore gives
+Write the source as $v_s(t)=V_{\text{peak}}\cos\omega t$ and represent it by the peak phasor $V_s=V_{\text{peak}}$ multiplying $\exp(j\omega t)$, with $j^2=-1$. The series current phasor is $I$, and the element laws are $V_R=RI$, $V_L=j\omega L I$, and $V_C=I/(j\omega C)$. Substituting into Kirchhoff's loop equation $V_s=V_R+V_L+V_C$ yields the complex series impedance:
 
-\[
-Z=\frac{V_s}{I}=R+j\left(\omega L-\frac{1}{\omega C}\right)=R+jX .
-\]
+$$
+\begin{aligned}
+V_s &= \left(R + j\omega L + \frac{1}{j\omega C}\right)I, \\
+Z &= \frac{V_s}{I} = R+j\left(\omega L-\frac{1}{\omega C}\right) = R + jX.
+\end{aligned}
+$$
 
-The reactance \(X=\omega L-1/(\omega C)\) is signed. The current is \(i(t)=I_{\text{peak}}\cos(\omega t-\phi)\) with \(I_{\text{peak}}=V_{\text{peak}}/|Z|\) and \(\phi=\arg Z=\arctan(X/R)\). A negative \(\phi\) means the current leads the source; a positive \(\phi\) means it lags. Changing the time convention changes some signs, so state it before comparing phases.
+The net reactance $X = \omega L - 1/(\omega C)$ is signed. The steady-state time-domain current is $i(t)=I_{\text{peak}}\cos(\omega t-\phi)$ with
+
+$$
+I_{\text{peak}} = \frac{V_{\text{peak}}}{|Z|} = \frac{V_{\text{peak}}}{\sqrt{R^2 + X^2}},
+\qquad
+\phi=\arg Z = \arctan\!\left(\frac{X}{R}\right).
+$$
+
+A negative $\phi$ means the current leads the source; a positive $\phi$ means the current lags. Changing the time convention flips reactive signs, so state the convention before comparing phases.
 
 ## Impedance, phase and power factor
 
-Impedance adds as a complex number because the same current passes through every series element, but magnitudes do not add: \(|Z|=\sqrt{R^2+X^2}\), not \(R+|X|\). The resistor voltage is in phase with the current, the inductor voltage leads by a quarter cycle and the capacitor voltage lags by a quarter cycle. The source voltage is their phasor sum, so it is generally out of phase with the current. The power factor is \(\cos\phi=R/|Z|\); only the resistive part dissipates energy in the ideal model.
+Impedance adds as a complex number because the same current passes through every series element, while magnitudes add in quadrature: $|Z|=\sqrt{R^2+X^2}$, not $R+|X|$. The resistor voltage is in phase with the current, the inductor voltage leads by $\pi/2$, and the capacitor voltage lags by $\pi/2$. The source voltage is their phasor sum, so it is generally out of phase with the current. The power factor is $\cos\phi = R/|Z|$; only the resistive part dissipates real energy in the ideal model.
 
 ## Low- and high-frequency limits
 
-At low \(\omega\), \(1/(\omega C)\) dominates. The capacitor takes most of the source voltage, \(|Z|\) is large, the current is small and it leads the source (\(\phi<0\)). As \(\omega\to0\), the capacitor approaches an open circuit and the current approaches zero. At high \(\omega\), \(\omega L\) dominates, the inductor takes most of the source voltage, the current is again small and the current lags (\(\phi>0\)). As \(\omega\to\infty\), the inductor approaches an open circuit. Between the limits the reactance passes through zero.
+At low $\omega$, capacitive reactance $1/(\omega C)$ dominates ($X < 0$): the capacitor takes most of the source voltage, $|Z|$ is large, current is small, and current leads the source ($\phi < 0$). As $\omega \to 0$, the capacitor approaches an open circuit and $I_{\text{peak}} \to 0$. At high $\omega$, inductive reactance $\omega L$ dominates ($X > 0$): the inductor takes most of the source voltage, current is again small, and current lags ($\phi > 0$). As $\omega \to \infty$, the inductor approaches an open circuit. Between these limits $X(\omega)$ crosses zero cleanly.
 
 ## Resonance is not zero impedance
 
-Resonance occurs where the reactances cancel:
+Resonance occurs where inductive and capacitive reactances cancel ($X(\omega_0) = 0$):
 
-\[
-\omega_0=\frac{1}{\sqrt{LC}},\qquad Z(\omega_0)=R .
-\]
+$$
+\omega_0 L = \frac{1}{\omega_0 C}
+\implies
+\omega_0=\frac{1}{\sqrt{LC}},
+\qquad
+Z(\omega_0)=R,
+\qquad
+I_{\max} = \frac{V_{\text{peak}}}{R}.
+$$
 
-The impedance is purely real, not zero, so the current is finite. It is maximum and in phase with the source, and the power factor is one. The voltages across L and C are individually large but opposite in phase, so their phasor sum is zero and the source supplies only the resistor voltage. A claim of infinite resonant current confuses series resonance with an ideal zero-resistance loop.
+The resonant impedance is purely real and equal to $R$, not zero, so current stays finite, peaks at $I_{\max}$, and sits in phase with the source ($\phi = 0$, $\cos\phi = 1$). The voltages across $L$ and $C$ are equal in magnitude and opposite in phase ($V_L + V_C = 0$), so the source supplies only $V_R$. Claiming infinite resonant current confuses series resonance with an unphysical zero-resistance loop.
 
 ## Quality factor and the reactive voltages
 
-For a series loop define
+For a driven series RLC loop, define the dimensionless quality factor
 
-\[
-Q=\frac{\omega_0L}{R}=\frac{1}{R}\sqrt{\frac{L}{C}}=\frac{\omega_0}{\Delta\omega}.
-\]
+$$
+Q = \frac{\omega_0 L}{R} = \frac{1}{R}\sqrt{\frac{L}{C}} = \frac{\omega_0}{\Delta\omega}.
+$$
 
-At resonance the peak reactive voltages are \(V_L=V_C=QV_{\text{peak}}\). They can greatly exceed the source voltage while cancelling in the loop. \(Q\) is a dimensionless sharpness measure for this circuit; Q is not charge, and the symbol is reused, not redefined. For fixed \(L\) and \(C\), a smaller \(R\) raises \(Q\) and makes the current peak taller and narrower; changing \(Q\) through \(L\) or \(C\) at fixed \(R\) instead leaves the resonant current height \(V_{\text{peak}}/R\) unchanged, although the reactive voltages still scale with \(Q\).
+At resonance $\omega = \omega_0$, the peak voltages across $L$ and $C$ are amplified by $Q$:
+
+$$
+|V_L(\omega_0)| = \omega_0 L\,\frac{V_{\text{peak}}}{R} = QV_{\text{peak}},
+\qquad
+|V_C(\omega_0)| = \frac{1}{\omega_0 C}\,\frac{V_{\text{peak}}}{R} = QV_{\text{peak}}.
+$$
+
+These reactive voltages can greatly exceed $V_{\text{peak}}$ while cancelling around the loop. $Q$ is a dimensionless sharpness measure for this circuit; $Q$ is not charge, and the symbol is reused, not redefined. At fixed $L$ and $C$, lowering $R$ raises $Q$ and makes the current peak taller and narrower; changing $Q$ via $L$ or $C$ at fixed $R$ leaves $I_{\max} = V_{\text{peak}}/R$ unchanged while still scaling $QV_{\text{peak}}$.
 
 ## Exact half-power roots and bandwidth
 
-Half power means \(|Z|=\sqrt{2}R\) and \(I=I_{\max}/\sqrt{2}\), which gives \(P=P_{\max}/2\). Squaring the reactance condition,
+Half-power points satisfy $P_{\text{avg}} = P_{\max}/2$, which requires $I = I_{\max}/\sqrt{2}$, $|Z| = \sqrt{2}\,R$, and therefore $X^2 = R^2$:
 
-\[
-\left(\omega L-\frac{1}{\omega C}\right)^2=R^2,
-\]
+$$
+\begin{aligned}
+\left(\omega L - \frac{1}{\omega C}\right)^2 = R^2
+&\iff \omega L - \frac{1}{\omega C} = \pm R \\
+&\iff \omega^2 \mp \frac{R}{L}\,\omega - \omega_0^2 = 0.
+\end{aligned}
+$$
 
-yields the two positive roots
+Selecting the positive root of each quadratic yields the exact lower and upper half-power angular frequencies and exact bandwidth $\Delta\omega$:
 
-\[
-\omega_{\text{low}}=-\frac{R}{2L}+\sqrt{\left(\frac{R}{2L}\right)^2+\omega_0^2},
+$$
+\begin{aligned}
+\omega_{\text{low}} &= -\frac{R}{2L} + \sqrt{\left(\frac{R}{2L}\right)^2 + \omega_0^2},
 \qquad
-\omega_{\text{high}}=\frac{R}{2L}+\sqrt{\left(\frac{R}{2L}\right)^2+\omega_0^2}.
-\]
+\omega_{\text{high}} = +\frac{R}{2L} + \sqrt{\left(\frac{R}{2L}\right)^2 + \omega_0^2}, \\
+\Delta\omega &= \omega_{\text{high}} - \omega_{\text{low}} = \frac{R}{L},
+\qquad
+\omega_{\text{low}}\,\omega_{\text{high}} = \omega_0^2 \implies \omega_0 = \sqrt{\omega_{\text{low}}\omega_{\text{high}}}.
+\end{aligned}
+$$
 
-The product of the unrounded roots is \(\omega_0^2\) and their difference is the bandwidth \(\Delta\omega=R/L\); the displayed \(9.39\times10^{3}\) and \(1.06\times10^{4}\) rad/s are rounded to three significant figures, so recomputing the identities from the display pair is only approximate. The roots are geometric about \(\omega_0\), not an arithmetic midpoint: \(\omega_0=\sqrt{\omega_{\text{low}}\omega_{\text{high}}}\). Half power also does not mean half current; the current is \(1/\sqrt{2}\) of its maximum there.
+The roots are geometric about $\omega_0$, not an arithmetic midpoint. The displayed values $9.39\times10^{3}$ and $1.06\times10^{4}\,\mathrm{rad/s}$ below are rounded to three significant figures, so recomputing the product and difference from the rounded pair is only approximate. Half power also does not mean half current; current drops to $1/\sqrt{2}$ of $I_{\max}$.
 
 ## Average power and RMS values
 
-For a zero-mean sinusoid, \(V_{\text{rms}}=V_{\text{peak}}/\sqrt{2}\) and \(I_{\text{rms}}=I_{\text{peak}}/\sqrt{2}\). The cycle-average power in the resistor is
+For a zero-mean sinusoid, $V_{\text{rms}} = V_{\text{peak}}/\sqrt{2}$ and $I_{\text{rms}} = I_{\text{peak}}/\sqrt{2}$. Cycle-averaging instantaneous resistor power yields
 
-\[
-P_{\text{avg}}=V_{\text{rms}}I_{\text{rms}}\cos\phi=I_{\text{rms}}^2R
-=\frac{V_{\text{rms}}^2R}{R^2+X^2}.
-\]
+$$
+P_{\text{avg}} = V_{\text{rms}}I_{\text{rms}}\cos\phi = I_{\text{rms}}^2 R = \frac{V_{\text{rms}}^2 R}{R^2 + X^2},
+\qquad
+P_{\max} = \frac{V_{\text{peak}}^2}{2 R}.
+$$
 
-At resonance \(P_{\max}=V_{\text{peak}}^2/(2R)\). The ideal inductor and capacitor exchange energy each cycle with zero average real power; their instantaneous powers are not zero. Using peak values in \(I^2R\) without the factor of one half overstates the average by two.
+The ideal inductor and capacitor exchange energy reversibly each cycle with zero average real power, though their instantaneous powers are not zero. Substituting peak current into $I^2 R$ without the factor of $\frac{1}{2}$ overstates average power by two.
 
 ## Driven steady state versus the natural response
 
-The phasor solution is the long-time steady state at the drive frequency. After a source is switched on, the total response also contains the natural response at the damped frequency \(\omega_d=\sqrt{\omega_0^2-(R/2L)^2}\), decaying as \(\exp(-Rt/(2L))\). The natural part is absent from the long-time record, but it shapes the approach to steady state. When \(Q<1/2\) the natural response does not oscillate, yet a driven circuit still has a broad current maximum near \(\omega_0\). Damping suppresses ringing, not the driven resonance itself.
+The phasor solution is the long-time steady state at drive frequency $\omega$. After switch-on, the full solution superposes the homogeneous natural response at damped frequency $\omega_d = \sqrt{\omega_0^2 - (R/2L)^2}$, decaying as $\exp(-Rt/(2L))$. The natural response fades from the long-time record yet governs the switch-on transient. When $Q<1/2$ the natural response does not oscillate, but a driven circuit still exhibits a broad current maximum near $\omega_0$: damping removes ringing, not driven resonance.
 
 ## Worked synthetic example
 
-Take \(L=0.040\) H, \(C=2.5\times10^{-7}\) F, \(R=50\) Ω and \(V_{\text{peak}}=20\) V, driven at \(\omega=8000\) rad/s. Then \(\omega_0=1/\sqrt{LC}=1.00\times10^{4}\) rad/s and \(f_0=\omega_0/(2\pi)=1.59\times10^{3}\) Hz. Also \(\sqrt{L/C}=400\) Ω, so \(Q=400/50=8.00\), \(\Delta\omega=R/L=1.25\times10^{3}\) rad/s and \(\Delta f=\Delta\omega/(2\pi)=199\) Hz.
+Take $L = 0.040\,\mathrm{H}$, $C = 2.5\times10^{-7}\,\mathrm{F}$, $R = 50\,\Omega$, and $V_{\text{peak}} = 20\,\mathrm{V}$, driven at $\omega = 8000\,\mathrm{rad/s}$:
 
-At 8000 rad/s, \(X_L=\omega L=320\) Ω and \(X_C=1/(\omega C)=500\) Ω, hence \(X=-180\) Ω. The impedance magnitude is \(|Z|=\sqrt{50^2+180^2}=187\) Ω, the peak current is \(20/187=0.107\) A and the phase is \(\phi=\arctan(-180/50)=-1.30\) rad, so the current leads. The RMS current is \(0.107/\sqrt{2}=0.0757\) A, which is not the peak value.
+$$
+\begin{aligned}
+\omega_0 &= \frac{1}{\sqrt{LC}} = 1.00\times10^{4}\,\mathrm{rad/s}, \qquad f_0 = \frac{\omega_0}{2\pi} = 1.59\times10^{3}\,\mathrm{Hz}, \\
+\sqrt{\frac{L}{C}} &= 400\,\Omega, \qquad Q = \frac{400}{50} = 8.00, \qquad \Delta\omega = \frac{R}{L} = 1.25\times10^{3}\,\mathrm{rad/s}, \qquad \Delta f = 199\,\mathrm{Hz}.
+\end{aligned}
+$$
 
-At resonance the current is \(20/50=0.400\) A peak and \(0.283\) A RMS, and the average resistor power is \(0.283^2\times50=4.00\) W. Each reactive peak voltage is \(QV_{\text{peak}}=8.00\times20=160\) V. The half-power roots, rounded here to three significant figures, are \(9.39\times10^{3}\) and \(1.06\times10^{4}\) rad/s; the identities product \(=1.00\times10^{8}\) (rad/s)² \(=\omega_0^2\) and difference \(=1.25\times10^{3}\) rad/s use the unrounded roots. At either root \(|Z|=\sqrt{2}\times50=70.7\) Ω, the peak current is \(0.283\) A and the average power is \(2.00\) W.
+Off resonance at $\omega = 8000\,\mathrm{rad/s}$, $X_L = \omega L = 320\,\Omega$ and $X_C = 1/(\omega C) = 500\,\Omega$, so $X = -180\,\Omega$:
+
+$$
+|Z| = \sqrt{50^2 + 180^2} = 187\,\Omega, \qquad I_{\text{peak}} = \frac{20}{187} = 0.107\,\mathrm{A}, \qquad \phi = \arctan\!\left(-\frac{180}{50}\right) = -1.30\,\mathrm{rad}.
+$$
+
+Thus the current leads, with $I_{\text{rms}} = 0.107/\sqrt{2} = 0.0757\,\mathrm{A}$ (distinct from $I_{\text{peak}}$).
+
+At resonance, $I_{\text{peak}} = 20/50 = 0.400\,\mathrm{A}$, $I_{\text{rms}} = 0.283\,\mathrm{A}$, $P_{\max} = (0.283)^2(50) = 4.00\,\mathrm{W}$, and each reactive voltage peaks at $QV_{\text{peak}} = 8.00\times20 = 160\,\mathrm{V}$. The three-figure half-power roots are $9.39\times10^{3}$ and $1.06\times10^{4}\,\mathrm{rad/s}$ (unrounded product $1.00\times10^{8}\,(\mathrm{rad/s})^2 = \omega_0^2$, difference $1.25\times10^{3}\,\mathrm{rad/s}$). At either root $|Z| = \sqrt{2}\times50 = 70.7\,\Omega$, $I_{\text{peak}} = 0.283\,\mathrm{A}$, and $P_{\text{avg}} = 2.00\,\mathrm{W}$.
 
 ## Common mistakes
 
-- Reporting \(\omega_0\) in hertz; it is an angular frequency in rad/s, and \(f_0=\omega_0/(2\pi)\).
-- Saying the resonant impedance is zero or the resonant current infinite.
-- Reversing the phase sign, or treating a leading current as a lagging one.
+- Reporting $\omega_0$ in hertz; it is an angular frequency in $\mathrm{rad/s}$, and $f_0 = \omega_0/(2\pi)$.
+- Saying resonant impedance is zero or resonant current is infinite.
+- Reversing the sign of $\phi$, or confusing a leading current with a lagging one.
 - Adding resistance and reactance arithmetically instead of in quadrature.
-- Calling the half-power current half the maximum, or placing the half-power roots at the arithmetic midpoint.
-- Using peak rather than RMS values in an average-power calculation.
-- Treating a large reactive voltage as extra source voltage, or confusing \(Q\) with charge.
-- Expecting the natural oscillation to survive at long times, or expecting \(Q<1/2\) to remove the driven peak.
+- Calling half-power current half the maximum, or placing half-power roots at the arithmetic midpoint.
+- Using peak rather than RMS values in an average-power formula.
+- Treating a large reactive voltage as extra source voltage, or confusing $Q$ with charge.
+- Expecting the natural oscillation to survive at long times, or expecting $Q<1/2$ to erase the driven peak.
 
 ## Limits of the ideal lumped model
 
-The model assumes ideal lumped elements: a linear resistor, a lossless linear inductor, an ideal capacitor, no stray wiring impedance and a stiff sinusoidal source. Real components vary with frequency and temperature, and a real inductor has winding resistance and core loss. The model also says nothing about component ratings, parasitic capacitance, shielding, grounding or thermal design. It predicts steady-state amplitudes and phases, not switch-on details or a unique physical realization. At very high frequency the lumped assumption itself fails.
+The model assumes ideal lumped elements: a linear resistor, lossless linear inductor, ideal capacitor, zero stray wiring impedance, and a stiff sinusoidal source. Real components drift with frequency and temperature, and real inductors have winding resistance and core loss. Nothing here specifies component ratings, parasitic capacitance, shielding, grounding, or thermal design, nor switch-on transients or a unique physical realization. At very high frequency the lumped assumption itself fails.
 
 All values and circuits are synthetic and no apparatus is specified. Original instruction has substantial AI assistance; the source pages are link-only and no text, figure or problem is imported. The package remains partial, unreviewed and formative-only.

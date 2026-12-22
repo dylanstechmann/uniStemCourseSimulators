@@ -8,38 +8,128 @@
 
 ## Signs change the convergence question
 
-Absolute convergence means Σ|aₙ| is finite. It guarantees convergence of Σaₙ. Conditional convergence means the signed series converges while its absolute-value series diverges. These definitions distinguish mathematical mechanisms: one depends on summable magnitudes, while the other can rely on cancellation between signs. Neither definition follows merely from seeing alternating signs in a displayed expression.
+For a series $\sum_{n=1}^\infty a_n$ whose terms take both signs, classify convergence into three mutually exclusive regimes:
 
-For Σ_(n=1)∞(−1)^(n+1)/n, the magnitudes decrease to zero. The alternating-series theorem establishes convergence, while the harmonic series of magnitudes diverges. Thus convergence is conditional. Replacing n by n² gives an absolutely convergent series because the p-series with p=2 converges. Replacing 1/n by a constant magnitude produces terms that do not tend to zero and therefore gives divergence.
+$$
+\begin{aligned}
+\text{Absolutely convergent:}\quad & \sum_{n=1}^\infty |a_n| < \infty \quad \left(\text{which implies } \sum_{n=1}^\infty a_n \text{ converges}\right), \\
+\text{Conditionally convergent:}\quad & \sum_{n=1}^\infty a_n \text{ converges, while } \sum_{n=1}^\infty |a_n| = +\infty, \\
+\text{Divergent:}\quad & \lim_{N \to \infty} \sum_{n=1}^N a_n \text{ does not exist as a finite real number.}
+\end{aligned}
+$$
 
-Absolute convergence is also what permits arbitrary rearrangement without changing a sum. A conditionally convergent series cannot generally be reordered freely. Finite reordering within a finite sum is ordinary algebra; rearranging infinitely many terms changes how the limiting process is taken. The distinction is another reason to write the partial sum sequence explicitly.
+These definitions distinguish distinct mathematical mechanisms: absolute convergence follows from summable magnitudes, whereas conditional convergence relies on partial cancellation between positive and negative terms. Neither classification can be read off merely by spotting $(-1)^n$ in a displayed formula.
+
+Consider three benchmark alternating series:
+
+$$
+\begin{aligned}
+\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n}: &\quad \text{conditionally convergent } \left(\sum \frac{1}{n} = \infty,\;\; \frac{1}{n} \downarrow 0\right), \\
+\sum_{n=1}^\infty \frac{(-1)^{n+1}}{n^2}: &\quad \text{absolutely convergent } \left(\sum \frac{1}{n^2} < \infty,\;\; p = 2 > 1\right), \\
+\sum_{n=1}^\infty (-1)^{n+1} c\;\;(c > 0): &\quad \text{divergent } \left(\lim_{n \to \infty} |a_n| = c \ne 0\right).
+\end{aligned}
+$$
+
+Absolute convergence is also the property that guarantees every rearrangement of the infinite sum converges to the same value. A conditionally convergent series cannot in general be reordered freely without changing its limit. Finite reordering inside a finite sum is ordinary commutative arithmetic; rearranging infinitely many terms changes the limiting sequence of partial sums. That distinction is another reason to write partial sums explicitly.
 
 ## Conditions and remainder
 
-Write a signed series as Σ_(n=1)∞(−1)^(n+1)bₙ, where bₙ≥0. If bₙ decreases to zero, its partial sums converge, and after N included terms the error magnitude is at most b_(N+1). The exact sum lies between consecutive partial sums S_N and S_(N+1). The remaining error has the sign of the first omitted term when the conditions hold. Eventual decrease can suffice for convergence, but an error certificate for a particular early cutoff requires the needed monotonicity throughout its remaining tail.
+Write an alternating series in the form $\sum_{n=1}^\infty (-1)^{n+1} b_n$ with $b_n \ge 0$. The **alternating-series theorem (Leibniz criterion)** states that if the magnitudes are monotonically decreasing ($b_{n+1} \le b_n$) and tend to zero ($\lim_{n \to \infty} b_n = 0$), then the series converges to a finite limit $S$ that is bracketed by every consecutive pair of partial sums $S_N$ and $S_{N+1}$, and the truncation error satisfies
 
-The theorem is not a confidence interval. The bound contains no probability or random sampling assumption. It describes a deterministic truncation of an exact mathematical series. Measurement uncertainty, floating-point rounding and model error must be assessed separately when the series approximates a real quantity.
+$$
+\bigl|S - S_N\bigr| \le b_{N+1},
+\qquad
+\operatorname{sgn}\bigl(S - S_N\bigr) = \operatorname{sgn}\!\Bigl((-1)^{N+2} b_{N+1}\Bigr).
+$$
 
-Consider the logarithm expansion ln(1+x)=Σ_(n=1)∞(−1)^(n+1)xⁿ/n for 0<x≤1. Its magnitudes have ratio x n/(n+1)<1 and tend to zero. At x=0.5, four included terms give 0.5−0.5²/2+0.5³/3−0.5⁴/4=0.401042. The next term is positive and has magnitude 0.5⁵/5=0.00625. The exact ln 1.5, about 0.405465, lies between that partial sum and the next one. The actual error, about 0.004423, is smaller than the bound.
+Eventual decrease ($b_{n+1} \le b_n$ for $n \ge n_0$) suffices for convergence of the infinite series, whereas applying $|S - S_N| \le b_{N+1}$ as a certificate at a particular early cutoff $N$ requires monotonicity throughout the entire remaining tail $n \ge N + 1$.
+
+This error bound is not a confidence interval. It contains no probability model or random sampling assumption; it is a deterministic bracket on the truncation error of an exact infinite series. Measurement uncertainty, floating-point rounding and model discrepancy must be assessed separately whenever a truncated series represents a physical quantity.
+
+Consider the natural-logarithm expansion for $0 < x \le 1$:
+
+$$
+\ln(1 + x) = \sum_{n=1}^\infty (-1)^{n+1}\frac{x^n}{n}
+= x - \frac{x^2}{2} + \frac{x^3}{3} - \frac{x^4}{4} + \cdots.
+$$
+
+Its term magnitudes $b_n = \frac{x^n}{n}$ satisfy $\frac{b_{n+1}}{b_n} = x\,\frac{n}{n+1} < 1$ and $b_n \to 0$, so the alternating-series hypotheses hold for every $N \ge 1$. At $x = 0.5$, the four-term partial sum $S_4$ and first omitted term $b_5$ are
+
+$$
+\begin{aligned}
+S_4 &= 0.5 - \frac{0.5^2}{2} + \frac{0.5^3}{3} - \frac{0.5^4}{4}
+= \frac{1}{2} - \frac{1}{8} + \frac{1}{24} - \frac{1}{64} = \frac{77}{192} \approx 0.401042, \\
+b_5 &= \frac{0.5^5}{5} = \frac{1}{160} = 0.00625.
+\end{aligned}
+$$
+
+Because the fifth term $+b_5$ is positive, the exact value $\ln 1.5 \approx 0.405465$ lies in the bracket $[S_4,\, S_4 + b_5] = [0.401042,\, 0.407292]$. The actual error $\ln 1.5 - S_4 \approx 0.004423$ is positive and strictly smaller than the guaranteed bound $0.00625$.
 
 ## Choosing an order
 
-For the same logarithm at x=0.5, require 0.5^(N+1)/(N+1)≤0.0001. With N=8, the first omitted magnitude is about 0.000217, too large. With N=9 it is 9.765625 × 10⁻⁵, sufficient. Nine included terms therefore give the first certificate at this tolerance. The actual error for eight terms could conceivably be smaller than the tolerance; the question here asks about this specific sufficient bound, not the unknown smallest actual error.
+For the same logarithm series at $x = 0.5$, suppose we require a first-omitted-term certificate of at most $0.0001$:
 
-At x=1, the same series approximates ln 2 with bound 1/(N+1). A bound at most 0.01 requires N≥99. This slow convergence contrasts with x=0.5. An expansion may converge at an endpoint yet require many more terms for useful accuracy there. Convergence and computational efficiency are separate properties.
+$$
+b_{N+1} = \frac{0.5^{N+1}}{N + 1} \le 0.0001.
+$$
 
-For arctan x, integrate the geometric expansion of 1/(1+x²) inside |x|<1 to obtain x−x³/3+x⁵/5−…. At x=0.5, the three displayed terms give 0.464583. The first omitted magnitude is 0.5⁷/7, about 0.001116. The true arctan value is about 0.463648, so the remainder is negative and within the bound. The exponent 7 and denominator 7 belong together because the expansion has odd powers; counting three terms does not mean stopping at degree three.
+Testing consecutive integers verifies the minimal sufficient count $N$:
+
+$$
+\begin{aligned}
+N = 8: &\quad b_9 = \frac{0.5^9}{9} \approx 0.000217 > 0.0001 \quad (\text{too large}), \\
+N = 9: &\quad b_{10} = \frac{0.5^{10}}{10} = 9.765625 \times 10^{-5} \le 0.0001 \quad (\text{sufficient}).
+\end{aligned}
+$$
+
+Nine included terms ($n = 1, \ldots, 9$) therefore supply the first alternating certificate meeting $0.0001$. The actual error for $N = 8$ could conceivably be smaller than $0.0001$; the specification asks for the first index certified by the bound, not the unknown smallest index where the true error drops below the threshold.
+
+At the endpoint $x = 1$, the same expansion approximates $\ln 2$ with $b_{N+1} = \frac{1}{N + 1}$. Requiring $\frac{1}{N+1} \le 0.01$ forces
+
+$$
+N + 1 \ge 100 \implies N \ge 99.
+$$
+
+This slow $O(1/N)$ convergence contrasts sharply with the rapid geometric factor $0.5^n$ at $x = 0.5$. A series may converge at a boundary point yet demand far more terms for practical accuracy there: convergence and computational efficiency are separate properties.
+
+For $\arctan x$, integrating the geometric series $\frac{1}{1+t^2} = \sum_{n=0}^\infty (-1)^n t^{2n}$ term by term inside $|x| < 1$ yields the alternating odd-power series (which also converges at $|x| = 1$):
+
+$$
+\arctan x = \sum_{n=0}^\infty (-1)^n \frac{x^{2n+1}}{2n + 1}
+= x - \frac{x^3}{3} + \frac{x^5}{5} - \frac{x^7}{7} + \cdots.
+$$
+
+At $x = 0.5$, summing the first three nonzero terms ($n = 0, 1, 2$, degree $5$) and isolating the first omitted term ($n = 3$, degree $7$) gives
+
+$$
+\begin{aligned}
+T_3 &= 0.5 - \frac{0.5^3}{3} + \frac{0.5^5}{5} = \frac{223}{480} \approx 0.464583, \\
+\bigl|\arctan(0.5) - T_3\bigr| &\le \frac{0.5^7}{7} \approx 0.001116.
+\end{aligned}
+$$
+
+Because the omitted term $-\frac{0.5^7}{7}$ is negative, $T_3$ overestimates $\arctan(0.5) \approx 0.463648$; the actual remainder $-0.000935$ is negative and within magnitude $0.001116$. Notice that the exponent $7$ and denominator $7$ stay paired because the series contains only odd powers: counting three nonzero terms reaches degree $5$, not degree $3$.
 
 ## Worked example
 
-Evaluate the four-term logarithm approximation at x=0.5 using exact fractions before rounding. Its value is 77/192, or 0.401042. Add the first omitted term 1/160 to obtain the upper enclosing partial sum. Since the signs start positive and four terms end negative, the omitted fifth term is positive, so the approximation is below ln 1.5. The interval width is 0.00625, and the actual error is 0.004423. This reasoning supplies a sign, a magnitude guarantee and an explicit partial-sum convention; reporting only “approximately 0.4” would omit all three.
+Evaluate the four-term logarithm approximation to $\ln 1.5$ at $x = 0.5$ using exact fractions before rounding:
+
+$$
+\begin{aligned}
+S_4 &= \frac{1}{2} - \frac{1}{8} + \frac{1}{24} - \frac{1}{64} = \frac{77}{192} \approx 0.401042, \\
+S_5 &= S_4 + \frac{1}{160} = \frac{77}{192} + \frac{1}{160} = \frac{391}{960} \approx 0.407292, \\
+S_4 < \ln 1.5 < S_5, &\qquad 0 < \ln 1.5 - S_4 \approx 0.004423 < 0.00625 = \frac{1}{160}.
+\end{aligned}
+$$
+
+Since the signs begin positive and four terms end on a negative term, the omitted fifth term $+\frac{1}{160}$ is positive, proving that $S_4$ underestimates $\ln 1.5$. The enclosing interval has width $0.00625$, and the actual error $0.004423$ falls inside it. This reasoning delivers a sign, a deterministic magnitude guarantee and an explicit partial-sum convention; writing only "approximately $0.4$" omits all three.
 
 ## Common mistakes and checks
 
-Do not use the first omitted term for a positive series unless another theorem supplies that bound. In a geometric positive tail, all omitted terms add, so the first one alone is generally too small. Do not claim that every alternating series converges: magnitudes that stay fixed fail the zero-limit condition, and irregular magnitudes require a separate argument.
+Do not apply the first-omitted-term bound to a positive series unless another theorem justifies it: in a positive geometric tail $\sum_{n=N+1}^\infty r^n = \frac{r^{N+1}}{1-r}$, every omitted term adds constructively, so the first omitted term $r^{N+1}$ alone understates the error by the factor $\frac{1}{1-r}$. Do not claim that every alternating series converges: constant magnitudes violate $b_n \to 0$, and non-monotone magnitudes require a separate analysis.
 
-Retain enough intermediate precision that rounding is smaller than the requested bound. If a truncation certificate is 0.0001, reporting only one decimal place discards its practical value. When comparing actual and guaranteed errors, state which is which. The actual error needs the exact target or a separately reliable reference calculation; the bound can be available even when that target is unknown.
+Retain enough intermediate digits that rounding error stays well below the requested certificate. If a truncation bound is $0.0001$, rounding the partial sum to one decimal place destroys the certificate's utility. Always distinguish the actual error (which requires knowing the exact target or a higher-precision reference) from the theoretical bound (which is available even when the exact target is unknown).
 
 ## Limits of this lesson
 
-The logarithm and arctangent examples are synthetic numerical tasks. They do not establish measurement accuracy or an experimental uncertainty distribution. The lesson does not prove the rearrangement theorem or analyze every oscillating series. Public practice evaluates selected values and interpretations, not a written proof. Original content has substantial AI assistance and retains partial, unreviewed and formative-only status.
+The logarithm and arctangent examples are synthetic numerical tasks. They do not establish measurement accuracy or an experimental uncertainty distribution. The lesson does not prove the Riemann rearrangement theorem or analyze every oscillating series. Public practice evaluates selected values and interpretations, not a written proof. Original content has substantial AI assistance and retains partial, unreviewed and formative-only status.

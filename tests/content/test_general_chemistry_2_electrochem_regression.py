@@ -24,11 +24,11 @@ def test_electrochem_lesson_maps_outcomes_and_preserves_legacy_keys():
     assert len(text.split()) > 1_000
     for concept in (
         "salt bridge",
-        "E°cell = E°cathode − E°anode",
-        "ΔG° = −nFE°cell",
+        r"E^\circ_{\mathrm{cell}} = E^\circ_{\mathrm{cathode}} - E^\circ_{\mathrm{anode}}",
+        r"\Delta G^\circ &= -n F E^\circ_{\mathrm{cell}}",
         "intensive quantity",
         "Nernst",
-        "E°′",
+        r"E^{\circ\prime}",
     ):
         assert concept.lower() in text.lower()
 

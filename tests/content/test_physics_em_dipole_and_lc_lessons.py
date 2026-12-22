@@ -79,15 +79,24 @@ def test_dipole_reading_states_the_superposed_fields_potentials_and_forces():
     far = K_E * 5.0e-9 * q / (0.10 + d / 2) ** 2
     stated(
         DIPOLE,
-        f"{round(axis)} N/C", f"{round(2 * K_E * p / 0.040**3)} N/C",
-        f"{round(-bisector[0])} N/C exactly", f"{round(K_E * p / 0.040**3)} N/C from the far-field form",
-        f"{pair_potential(q, d, (0.040, 0.0)):.1f} V", f"{K_E * p / 0.040**2:.1f} V",
-        "pE = 4.0 × 10⁻⁷ N·m", "2pE = 8.0 × 10⁻⁷ J", "F ≈ 7.2 × 10⁻⁷ N",
-        f"{(near - far) * 1e7:.2f} × 10⁻⁷ N", f"2kp/r³ = {round(2 * K_E * p / 0.10**3)} N/C",
+        f"{round(axis)}\\,\\mathrm{{N/C}}",
+        f"{round(2 * K_E * p / 0.040**3)}\\,\\mathrm{{N/C}}",
+        f"${round(-bisector[0])}\\,\\mathrm{{N/C}}$ exactly",
+        f"${round(K_E * p / 0.040**3)}\\,\\mathrm{{N/C}}$ from the far-field form",
+        f"${pair_potential(q, d, (0.040, 0.0)):.1f}\\,\\mathrm{{V}}$",
+        f"${K_E * p / 0.040**2:.1f}\\,\\mathrm{{V}}$",
+        r"$p E = 4.0 \times 10^{-7}\,\mathrm{N\cdot m}$",
+        r"$2 p E = 8.0 \times 10^{-7}\,\mathrm{J}$",
+        r"$F \approx 7.2 \times 10^{-7}\,\mathrm{N}$",
+        f"= {(near - far) * 1e7:.2f} \\times 10^{{-7}}\\,\\mathrm{{N}}.",
+        f"$2kp/r^3 = {round(2 * K_E * p / 0.10**3)}\\,\\mathrm{{N/C}}$",
     )
     assert pair_potential(q, d, (0.0, 0.040)) == pytest.approx(0, abs=1e-12)
     ratios = [pair_field(1.0, 1.0, (n, 0.0))[0] / (2 * K_E / n**3) for n in (10, 5, 2)]
-    stated(DIPOLE, f"about {ratios[0]:.3f} at z = 10d, {ratios[1]:.3f} at z = 5d and {ratios[2]:.3f} at z = 2d")
+    stated(
+        DIPOLE,
+        f"about ${ratios[0]:.3f}$ at $z = 10d$, ${ratios[1]:.3f}$ at $z = 5d$, and ${ratios[2]:.3f}$ at $z = 2d$",
+    )
 
 
 def test_dipole_worked_example_matches_superposition_and_newtons_third_law():
@@ -99,10 +108,12 @@ def test_dipole_worked_example_matches_superposition_and_newtons_third_law():
     assert on_pair == pytest.approx(4.0e-9 * field_at_source, rel=1e-12)
     stated(
         DIPOLE,
-        "= 4000 N/C", f"{round(exact)} N/C, about 0.2% higher",
-        f"{p * 2.0e4 * math.sin(math.radians(60)) * 1e7:.2f} × 10⁻⁷ N·m",
-        f"{p * 2.0e4 * (1 - math.cos(math.radians(60))) * 1e8:.1f} × 10⁻⁸ J",
-        f"{2 * K_E * 4.0e-9 * p / 0.050**3 * 1e6:.2f} × 10⁻⁶ N", f"2kp/r³ = {round(2 * K_E * p / 0.050**3)} N/C",
+        r"= 4000\,\mathrm{N/C}",
+        f"${round(exact)}\\,\\mathrm{{N/C}}$, about $0.2\\%$ higher",
+        f"= {p * 2.0e4 * math.sin(math.radians(60)) * 1e7:.2f} \\times 10^{{-7}}\\,\\mathrm{{N\\cdot m}}",
+        f"= {p * 2.0e4 * (1 - math.cos(math.radians(60))) * 1e8:.1f} \\times 10^{{-8}}\\,\\mathrm{{J}}",
+        f"= {2 * K_E * 4.0e-9 * p / 0.050**3 * 1e6:.2f} \\times 10^{{-6}}\\,\\mathrm{{N}}",
+        f"$2kp/r^3 = {round(2 * K_E * p / 0.050**3)}\\,\\mathrm{{N/C}}$",
     )
     assert on_pair * 1e6 == pytest.approx(3.46, abs=0.005)  # the exact pair force rounds to the stated value too
     worked = next(
@@ -120,11 +131,18 @@ def test_lc_reading_states_the_integrated_lossless_and_damped_responses():
     omega0 = math.pi / 2 / quarter
     stated(
         LC,
-        f"ω₀ = {omega0:.0f} rad/s", f"f₀ = ω₀/2π = {omega0 / (2 * math.pi):.1f} Hz", f"T = {2 * math.pi / omega0 * 1e3:.3f} ms",
-        f"q₀ = {capacitance * volts * 1e6:.0f} µC", f"ω₀q₀ = {peak:.3f} A", f"|di/dt| = V₀/L = {volts / inductance:.0f} A/s",
-        f"T/4 = {quarter * 1e3:.3f} ms", f"T/2 = {2 * quarter * 1e3:.3f} ms", f"T/8 = {split * 1e3:.3f} ms",
-        f"U = {capacitance * volts**2 / 2 * 1e6:.0f} µJ", f"q₀/√2 = {capacitance * volts / math.sqrt(2) * 1e6:.1f} µC",
-        f"√(L/C) = {math.sqrt(inductance / capacitance):.0f} Ω",
+        f"\\omega_0 &= \\frac{{1}}{{\\sqrt{{L C}}}} = {omega0:.0f}\\,\\mathrm{{rad/s}}",
+        f"f_0 = \\frac{{\\omega_0}}{{2\\pi}} = {omega0 / (2 * math.pi):.1f}\\,\\mathrm{{Hz}}",
+        f"T = \\frac{{2\\pi}}{{\\omega_0}} = {2 * math.pi / omega0 * 1e3:.3f}\\,\\mathrm{{ms}}",
+        f"q_0 &= C V_0 = {capacitance * volts * 1e6:.0f}\\,\\mu\\mathrm{{C}}",
+        f"I_{{\\max}} = \\omega_0 q_0 = \\frac{{V_0}}{{\\sqrt{{L/C}}}} = {peak:.3f}\\,\\mathrm{{A}}",
+        f"$|di/dt| = V_0/L = 12/0.025 = {volts / inductance:.0f}\\,\\mathrm{{A/s}}$",
+        f"$T/4 = {quarter * 1e3:.3f}\\,\\mathrm{{ms}}$",
+        f"$T/2 = {2 * quarter * 1e3:.3f}\\,\\mathrm{{ms}}$",
+        f"$T/8 = {split * 1e3:.3f}\\,\\mathrm{{ms}}$",
+        f"= {capacitance * volts**2 / 2 * 1e6:.0f}\\,\\mu\\mathrm{{J}}$",
+        f"$|q| = q_0/\\sqrt{{2}} = {capacitance * volts / math.sqrt(2) * 1e6:.1f}\\,\\mu\\mathrm{{C}}$",
+        f"\\sqrt{{\\frac{{L}}{{C}}}} = {math.sqrt(inductance / capacitance):.0f}\\,\\Omega",
     )
 
     def settle(resistance):
@@ -133,11 +151,16 @@ def test_lc_reading_states_the_integrated_lossless_and_damped_responses():
     lowest = min(q for _, q, _ in trajectory(inductance, capacitance, 20, volts, 1e-3)) / (capacitance * volts)
     alpha, root = 500 / (2 * inductance), math.sqrt((500 / (2 * inductance)) ** 2 - omega0**2)
     assert lowest < 0  # the underdamped charge reverses sign
+    fast_root = f"{alpha + root:,.0f}".replace(",", "{,}")
     stated(
         LC,
-        f"about −{abs(lowest):.2f}q₀", f"about {round(settle(20) * 1e3)} ms", f"about {settle(200) * 1e3:.2f} ms",
-        f"about {settle(500) * 1e3:.2f} ms", f"about −{alpha - root:.0f} s⁻¹ and −{alpha + root:,.0f} s⁻¹",
-        f"a {1 / (alpha - root) * 1e3:.2f} ms time constant", "R_c\\) = 200 Ω",
+        f"about $-{abs(lowest):.2f}\\,q_0$",
+        f"about ${round(settle(20) * 1e3)}\\,\\mathrm{{ms}}$",
+        f"about ${settle(200) * 1e3:.2f}\\,\\mathrm{{ms}}$",
+        f"about ${settle(500) * 1e3:.2f}\\,\\mathrm{{ms}}$",
+        f"about $-{alpha - root:.0f}\\,\\mathrm{{s}}^{{-1}}$ and $-{fast_root}\\,\\mathrm{{s}}^{{-1}}$",
+        f"a ${1 / (alpha - root) * 1e3:.2f}\\,\\mathrm{{ms}}$ time constant",
+        r"$R_c = 2\sqrt{L/C} = 200\,\Omega$",
     )
 
 
@@ -155,11 +178,17 @@ def test_lc_worked_example_energy_loss_equals_the_resistor_heat():
     q_factor = math.sqrt(1 / (inductance * capacitance)) * inductance / resistance
     stated(
         LC,
-        f"α = {alpha:.0f} s⁻¹", f"\\(\\omega_d\\) = {omega_d:.0f} rad/s", f"Q = {q_factor:.1f}",
-        f"\\(T_d\\) = {period * 1e3:.3f} ms", f"charge ratio is {math.exp(-alpha * period):.3f}",
-        f"energy ratio \\(e^{{-2\\alpha T_d}}\\) is {end / start:.3f}", f"About {round(100 * (1 - end / start))}%",
-        f"{end * 1e6:.1f} µJ remains", f"{heat * 1e6:.1f} µJ has been dissipated", f"time constant 2L/R = {2 * inductance / resistance * 1e3:.1f} ms",
-        f"time constant L/R = {inductance / resistance * 1e3:.2f} ms",
+        f"$\\alpha = {alpha:.0f}\\,\\mathrm{{s}}^{{-1}}$",
+        f"$\\omega_d = {omega_d:.0f}\\,\\mathrm{{rad/s}}$",
+        f"$Q = {q_factor:.1f}$",
+        f"$T_d = {period * 1e3:.3f}\\,\\mathrm{{ms}}$",
+        f"exact charge ratio is ${math.exp(-alpha * period):.3f}$",
+        f"exact energy ratio $e^{{-2\\alpha T_d}}$ is ${end / start:.3f}$",
+        f"about ${round(100 * (1 - end / start))}\\%$",
+        f"${end * 1e6:.1f}\\,\\mu\\mathrm{{J}}$ remains",
+        f"${heat * 1e6:.1f}\\,\\mu\\mathrm{{J}}$ has been dissipated",
+        f"time constant $2L/R = {2 * inductance / resistance * 1e3:.1f}\\,\\mathrm{{ms}}$",
+        f"time constant $L/R = {inductance / resistance * 1e3:.2f}\\,\\mathrm{{ms}}$",
     )
     # The small-loss rule: impossible at Q = 5, close at Q = 100.
     for q_value, rule, exact in ((5, "126%", None), (100, "6.3%", "6.1%")):
@@ -167,7 +196,7 @@ def test_lc_worked_example_energy_loss_equals_the_resistor_heat():
         assert f"{100 * 2 * math.pi / q_value:.0f}%" == rule or f"{100 * 2 * math.pi / q_value:.1f}%" == rule
         if exact:
             assert f"{100 * (1 - math.exp(-x)):.1f}%" == exact
-        stated(LC, rule)
+        stated(LC, rule.replace("%", r"\%"))
 
 
 def test_new_lessons_follow_their_prerequisites_in_the_schedule():

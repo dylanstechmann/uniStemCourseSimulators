@@ -428,7 +428,7 @@ def test_numeric_inventory_counts_match_the_authored_fields():
 
 
 def test_version_counts_limitations_and_honesty():
-    assert MANIFEST["version"] == "0.8.1"
+    assert MANIFEST["version"] == "0.9.0"
     assert MANIFEST["maturity"] == "partial" and MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert len(MANIFEST["modules"]) == 28

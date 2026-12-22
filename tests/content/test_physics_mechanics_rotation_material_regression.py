@@ -28,11 +28,11 @@ def test_rotation_material_reading_maps_objectives_and_preserves_keys():
     assert len(text.split()) > 1_000
     for concept in (
         "perpendicular distance from the axis",
-        "τz = rx Fy − ry Fx",
+        "\\tau_z = r_x F_y - r_y F_x",
         "add the signed values",
         "engineering tensile stress",
         "strain is a ratio of lengths and is dimensionless",
-        "2.5 × 10⁻³",
+        "2.5 \\times 10^{-3}",
         "does not establish isotropy",
     ):
         assert concept.lower() in text.lower()

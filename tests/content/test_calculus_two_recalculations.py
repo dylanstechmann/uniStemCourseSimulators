@@ -555,20 +555,20 @@ def test_trigonometric_integration_lesson_statements_match_quadrature():
         encoding="utf-8"
     )
     statements = {
-        "**2/15 ≈ 0.1333**": integral(lambda x: math.sin(x) ** 3 * math.cos(x) ** 2, 0, math.pi / 2),
-        "**π/16 ≈ 0.1963**": integral(lambda x: (math.sin(x) * math.cos(x)) ** 2, 0, math.pi / 2),
-        "ln √2 ≈ 0.3466": integral(math.tan, 0, math.pi / 4),
-        "ln(1 + √2) ≈ **0.8814**": integral(lambda x: 1 / math.cos(x), 0, math.pi / 4),
-        "**9π/4 ≈ 7.069**": integral(lambda x: math.sqrt(max(0.0, 9 - x * x)), 0, 3, panels=200000),
-        "**√2/2 ≈ 0.7071**": integral(lambda x: (1 + x * x) ** -1.5, 0, 1),
-        "2/√2 ≈ 1.414": integral(lambda x: (1 + x * x) ** -1.5, -1, 1),
-        "**π/6 ≈ 0.5236**": integral(lambda t: 2 / ((2 + t * t) * math.sqrt(4 + t * t)), 0, math.sqrt(2)),
-        "**π/12 ≈ 0.2618**": integral(lambda x: 1 / (x * x + 4 * x + 13), -2, 1),
-        "9 (π/12 − √3/8) ≈ **0.4076**": integral(lambda x: x * x / math.sqrt(9 - x * x), 0, 1.5),
+        r"\frac{2}{15} \approx 0.1333": integral(lambda x: math.sin(x) ** 3 * math.cos(x) ** 2, 0, math.pi / 2),
+        r"\frac{\pi}{16} \approx 0.1963": integral(lambda x: (math.sin(x) * math.cos(x)) ** 2, 0, math.pi / 2),
+        r"\ln\sqrt{2} \approx 0.3466": integral(math.tan, 0, math.pi / 4),
+        r"\ln(1 + \sqrt{2}) \approx 0.8814": integral(lambda x: 1 / math.cos(x), 0, math.pi / 4),
+        r"\frac{9\pi}{4} \approx 7.069": integral(lambda x: math.sqrt(max(0.0, 9 - x * x)), 0, 3, panels=200000),
+        r"\frac{\sqrt{2}}{2} \approx 0.7071": integral(lambda x: (1 + x * x) ** -1.5, 0, 1),
+        r"\frac{2}{\sqrt{2}} \approx 1.414": integral(lambda x: (1 + x * x) ** -1.5, -1, 1),
+        r"\frac{\pi}{6} \approx 0.5236": integral(lambda t: 2 / ((2 + t * t) * math.sqrt(4 + t * t)), 0, math.sqrt(2)),
+        r"\frac{\pi}{12} \approx 0.2618": integral(lambda x: 1 / (x * x + 4 * x + 13), -2, 1),
+        r"9\left(\frac{\pi}{12} - \frac{\sqrt{3}}{8}\right) \approx 0.4076": integral(lambda x: x * x / math.sqrt(9 - x * x), 0, 1.5),
     }
     for fragment, value in statements.items():
         assert fragment in text, fragment
-        stated = float(fragment.replace("**", "").split("≈")[-1].strip())
+        stated = float(fragment.split(r"\approx")[-1].strip())
         assert stated == pytest.approx(value, abs=6e-4), (fragment, value)
     assert integral(lambda x: (5 + 4 * x - x * x) ** -0.5, 2, 3.5) == pytest.approx(math.pi / 6, abs=1e-9)
     assert integral(lambda x: math.sin(x) ** 2, 0, math.pi) == pytest.approx(math.pi / 2, abs=1e-9)

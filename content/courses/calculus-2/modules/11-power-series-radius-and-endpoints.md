@@ -8,37 +8,111 @@
 
 ## A series of functions
 
-A power series Σ_(n=0)∞aₙ(x−c)ⁿ depends on the evaluation point x and center c. It converges absolutely inside a radius R and diverges outside that radius. R may be zero or infinite. At x=c only the constant term remains, so the center is always included. Behavior at distance exactly R must be checked separately; the radius alone does not specify whether either endpoint belongs to the convergence interval.
+A power series centered at $c$ defines a function of $x$ on its domain of convergence:
 
-For Σ_(n=1)∞(x−2)ⁿ/(n3ⁿ), the absolute ratio of successive terms tends to |x−2|/3. Interior convergence requires |x−2|<3, hence −1<x<5. At x=−1 the series becomes Σ(−1)ⁿ/n, conditionally convergent. At x=5 it becomes the harmonic series and diverges. The full real convergence interval is therefore [−1,5), with radius 3 centered at 2. The midpoint and radius must be distinguished from endpoint inclusion.
+$$
+f(x) = \sum_{n=0}^\infty a_n (x - c)^n.
+$$
 
-At x=2.5, the effective argument is (x−2)/3=1/6. Using the logarithm series identity Σzⁿ/n=−ln(1−z) for |z|<1 gives the value −ln(5/6), about 0.182322. The identity is justified in the interior; endpoint conclusions above came from separate numerical-series tests.
+By the Cauchy–Hadamard / ratio structure of power series, there is a unique radius of convergence $R \in [0, \infty]$ such that the series converges absolutely whenever $|x - c| < R$ and diverges whenever $|x - c| > R$. At the center $x = c$, only the constant term $a_0$ survives, so $c$ is always in the domain. Behavior at the two boundary points $x = c - R$ and $x = c + R$ must be tested separately with numerical-series tests; the radius $R$ alone never determines whether either endpoint is included.
+
+Consider the centered series $\sum_{n=1}^\infty \frac{(x - 2)^n}{n\,3^n}$ with center $c = 2$. Applying the ratio test to the absolute term ratio yields
+
+$$
+L(x) = \lim_{n \to \infty} \left|\frac{(x - 2)^{n+1} / \bigl((n+1)\,3^{n+1}\bigr)}{(x - 2)^n / \bigl(n\,3^n\bigr)}\right|
+= \lim_{n \to \infty} \frac{n}{n+1}\cdot\frac{|x - 2|}{3}
+= \frac{|x - 2|}{3}.
+$$
+
+Interior convergence requires $L(x) < 1 \iff |x - 2| < 3 \iff -1 < x < 5$, so the radius is $R = 3$. Now test each boundary point individually:
+
+$$
+\begin{aligned}
+x = -1: &\quad \sum_{n=1}^\infty \frac{(-3)^n}{n\,3^n} = \sum_{n=1}^\infty \frac{(-1)^n}{n} \quad (\text{alternating harmonic, conditionally convergent}), \\
+x = 5: &\quad \sum_{n=1}^\infty \frac{3^n}{n\,3^n} = \sum_{n=1}^\infty \frac{1}{n} \quad (\text{harmonic, divergent}).
+\end{aligned}
+$$
+
+The full real interval of convergence is therefore $[-1, 5)$, centered at $c = 2$ with radius $R = 3$. Distinguish center and radius from endpoint inclusion.
+
+At the interior point $x = 2.5 \in (-1, 5)$, introduce the dimensionless argument $z = \frac{x - 2}{3} = \frac{0.5}{3} = \frac{1}{6}$ ($|z| < 1$). Applying the interior logarithm identity $\sum_{n=1}^\infty \frac{z^n}{n} = -\ln(1 - z)$ gives
+
+$$
+\sum_{n=1}^\infty \frac{(2.5 - 2)^n}{n\,3^n}
+= \sum_{n=1}^\infty \frac{(1/6)^n}{n}
+= -\ln\!\left(1 - \frac{1}{6}\right)
+= -\ln\!\left(\frac{5}{6}\right) \approx 0.182322.
+$$
+
+This identity is justified inside $|z| < 1$; the endpoint verdicts at $x = -1$ and $x = 5$ came from separate numerical-series tests.
 
 ## Geometric functions and substitution
 
-The expansion 1/(1−x/2)=Σ_(n=0)∞(x/2)ⁿ has radius 2 around zero. Its quadratic truncation is 1+x/2+x²/4. At x=0.5 this gives 1.3125, while the exact function is 4/3. The positive tail is (0.25)³/(1−0.25)=0.020833. A finite polynomial is defined for every real x, but its agreement with this infinite series is restricted to |x|<2.
+Substituting $z = x/2$ into $\frac{1}{1 - z} = \sum_{n=0}^\infty z^n$ ($|z| < 1$) generates an expansion centered at $c = 0$ with radius $R = 2$:
 
-The rational function itself is defined at x=3, where it equals −2. The series there diverges because terms grow in magnitude. A function's domain can extend beyond the convergence interval of a particular expansion. Substituting x=3 into a truncated polynomial gives a number but does not supply a valid infinite-series approximation. At x=2 the function has a pole; at x=−2 the rational function is finite, yet the series terms alternate with fixed magnitude and fail to tend to zero.
+$$
+\frac{1}{1 - x/2} = \sum_{n=0}^\infty \left(\frac{x}{2}\right)^n
+= 1 + \frac{x}{2} + \frac{x^2}{4} + \frac{x^3}{8} + \cdots
+\qquad (|x| < 2).
+$$
 
-Centering changes coefficients and the usable neighborhood. A series in x−c is not evaluated by substituting x directly into each power unless c=0. If a scientific variable has units, normalize it with a scale so each power-series argument is dimensionless. Coefficients then restore the output units. These bookkeeping steps prevent addition of incompatible dimensions across different powers.
+Its quadratic truncation is $P_2(x) = 1 + \frac{x}{2} + \frac{x^2}{4}$. At $x = 0.5$ (so $x/2 = 0.25$), compare the polynomial, exact value and exact geometric tail:
+
+$$
+\begin{aligned}
+P_2(0.5) &= 1 + 0.25 + 0.0625 = 1.3125, \\
+\frac{1}{1 - 0.5/2} &= \frac{4}{3} \approx 1.333333, \\
+R_2(0.5) &= \frac{0.25^3}{1 - 0.25} = \frac{1}{48} \approx 0.020833.
+\end{aligned}
+$$
+
+A finite polynomial $P_2(x)$ can be evaluated at any real $x$, but its agreement with the infinite series is restricted to $|x| < 2$.
+
+Notice how the rational function's domain differs from the series' convergence interval. At $x = 3$, the rational function is finite and equals $\frac{1}{1 - 3/2} = -2$, whereas the infinite series $\sum_{n=0}^\infty (3/2)^n$ diverges because its terms grow unboundedly. Substituting $x = 3$ into $P_2(x)$ returns a finite number ($1 + 1.5 + 2.25 = 4.75$) that bears no valid approximation relation to $-2$. At $x = 2$, the rational function has a vertical pole; at $x = -2$, the rational function is finite ($\frac{1}{2}$), yet the series terms $(-1)^n$ alternate with fixed magnitude $1$ and fail to approach zero.
+
+Centering changes both the coefficients and the usable neighborhood. A series in $(x - c)^n$ must be evaluated in powers of the displacement $x - c$, not $x$, unless $c = 0$. When a scientific variable carries physical units, normalize it by a characteristic scale $x_0$ so that every power-series argument $u = (x - c)/x_0$ is dimensionless, and let the outer prefactor carry the output units. That bookkeeping prevents summing incompatible physical dimensions across powers.
 
 ## Differentiation and integration
 
-Inside the radius, a power series can be differentiated and integrated term by term. The differentiated and integrated series retain the same radius, but their endpoint behavior may change. The compact-interval justification is important: on every closed interval strictly inside the radius, convergence is sufficiently controlled for these operations. Merely observing pointwise convergence at an endpoint is not a general license to interchange every limit and integral there.
+Inside the open interval of convergence $|x - c| < R$, a power series converges uniformly on every closed subinterval $[c - r, c + r]$ ($0 < r < R$) and may be differentiated and integrated term by term without changing the radius of convergence $R$:
 
-Differentiating Σxⁿ gives Σ_(n=1)∞n x^(n−1)=1/(1−x)² for |x|<1. At x=0.5 the derivative-series value is 4. Integrating from 0 to x gives Σ_(n=0)∞x^(n+1)/(n+1)=−ln(1−x) for |x|<1. At x=0.5 the value is ln 2. The integrated series also converges at x=−1 by the alternating-series test, while at x=1 it becomes harmonic and diverges. Its radius remains 1 despite the additional endpoint.
+$$
+\begin{aligned}
+f'(x) &= \sum_{n=1}^\infty n\,a_n (x - c)^{n-1} && (|x - c| < R), \\
+\int_c^x f(t)\,dt &= \sum_{n=0}^\infty \frac{a_n}{n + 1}(x - c)^{n+1} && (|x - c| < R).
+\end{aligned}
+$$
 
-The integration constant is fixed by the chosen lower bound. If an indefinite antiderivative is written instead, it needs an arbitrary constant. An index shift should preserve the first term and exponent: Σ_(n=0)∞x^(n+1)/(n+1) can be rewritten as Σ_(m=1)∞xᵐ/m, but not as a sum starting at m=0 with a zero denominator.
+Although the radius $R$ stays invariant, endpoint convergence may be lost under differentiation or gained under integration. Merely observing pointwise convergence at an endpoint does not by itself authorize arbitrary limit or integral interchanges there; compact interior subintervals provide the uniform control needed.
+
+Starting from the unit-radius geometric series $\frac{1}{1 - x} = \sum_{n=0}^\infty x^n$ ($|x| < 1$), differentiate and integrate term by term:
+
+$$
+\begin{aligned}
+\frac{d}{dx}\left(\frac{1}{1 - x}\right) &= \frac{1}{(1 - x)^2} = \sum_{n=1}^\infty n\,x^{n-1} && (|x| < 1), \\
+\int_0^x \frac{dt}{1 - t} &= -\ln(1 - x) = \sum_{n=0}^\infty \frac{x^{n+1}}{n + 1} = \sum_{m=1}^\infty \frac{x^m}{m} && (|x| < 1).
+\end{aligned}
+$$
+
+Evaluating at the interior point $x = 0.5$ gives $\sum_{n=1}^\infty n(0.5)^{n-1} = \frac{1}{(1 - 0.5)^2} = 4$ and $\sum_{n=0}^\infty \frac{0.5^{n+1}}{n+1} = -\ln(0.5) = \ln 2 \approx 0.693147$. The integrated series also gains convergence at the left endpoint $x = -1$ by the alternating-series test ($\sum_{m=1}^\infty \frac{(-1)^m}{m} = -\ln 2$), while at $x = 1$ it remains the divergent harmonic series; its radius is still $R = 1$.
+
+The constant of integration is fixed by the lower bound $0$ in $\int_0^x$. An indefinite antiderivative requires an explicit $+C$. Whenever you shift an index — rewriting $\sum_{n=0}^\infty \frac{x^{n+1}}{n+1}$ as $\sum_{m=1}^\infty \frac{x^m}{m}$ via $m = n + 1$ — check that the first several expanded terms match identically ($x + \frac{x^2}{2} + \frac{x^3}{3} + \cdots$) and never allow a zero denominator at $m = 0$.
 
 ## Worked example
 
-Analyze Σ_(n=1)∞(x−2)ⁿ/(n3ⁿ). The ratio calculation gives a radius of 3. Substitute x=−1 to obtain an alternating harmonic series and x=5 to obtain a positive harmonic series. The resulting interval is [−1,5). Evaluate x=2.5 using the dimensionless argument z=1/6 and the identity −ln(1−z), giving 0.182322. These are three separate tasks: finding the radius, classifying endpoints and computing an interior value. A single ratio inequality solves only the first task.
+Analyze $\sum_{n=1}^\infty \frac{(x - 2)^n}{n\,3^n}$ in three distinct steps:
+
+1. **Radius:** The ratio limit $\frac{|x - 2|}{3} < 1$ establishes $R = 3$ around center $c = 2$ (interior $(-1, 5)$).
+2. **Endpoints:** Substituting $x = -1$ yields the convergent alternating harmonic series $\sum_{n=1}^\infty \frac{(-1)^n}{n}$, while $x = 5$ yields the divergent harmonic series $\sum_{n=1}^\infty \frac{1}{n}$, giving the exact interval $[-1, 5)$.
+3. **Interior evaluation:** At $x = 2.5$, the dimensionless ratio $z = \frac{2.5 - 2}{3} = \frac{1}{6}$ lies inside $|z| < 1$, so $-\ln(1 - z) = -\ln\!\left(\frac{5}{6}\right) \approx 0.182322$.
+
+These are three separate mathematical tasks; a single ratio inequality resolves only the first.
 
 ## Common mistakes and checks
 
-Do not automatically attach closed brackets to a radius inequality. Check each endpoint with its own series. Do not claim that a finite polynomial diverges outside the radius; divergence belongs to the infinite series limit. Compare the first several terms before and after an index shift to catch off-by-one errors.
+Do not attach closed brackets automatically to a ratio inequality $|x - c| < R$: test both endpoints $x = c \pm R$ individually. Do not claim that a finite partial-sum polynomial "diverges" outside $R$; divergence belongs to the infinite series limit. Check the first three expanded terms before and after every index shift to catch off-by-one errors.
 
-When integrating an approximation over an interval, ensure the entire interval lies in the justified expansion range or provide an additional endpoint argument. The largest argument magnitude on that interval often controls a uniform error bound. A series that is accurate near its center may converge slowly near its radius. Increasing the number of terms can improve truncation error inside the radius but cannot rescue an evaluation outside it.
+When integrating a truncated power series over $[a, b]$, verify that the entire interval lies inside the justified convergence range (or supply an additional endpoint argument). The largest displacement $|x - c|$ on $[a, b]$ typically controls a uniform error bound. A series that converges rapidly near $c$ can converge very slowly near $c \pm R$, and adding more terms reduces truncation error inside the radius but can never rescue an evaluation outside it.
 
 ## Limits of this lesson
 

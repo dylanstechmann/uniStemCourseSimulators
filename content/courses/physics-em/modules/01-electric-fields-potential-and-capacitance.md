@@ -9,41 +9,103 @@ After this reading, you should be able to:
 
 ## Electric field describes force per charge
 
-An electric field **E** describes the electric force that would act on a small positive test charge at a point, divided by that charge: **E = F/q**. The field is a vector; its direction is the force direction for a positive test charge. A negative charge feels a force in the opposite direction. The field is defined by the source charges and surrounding conditions, not by the particular test charge used to measure it.
+An electric field $\mathbf{E}$ describes the electric force that would act on a small positive test charge $q$ at a point, divided by that charge:
 
-The electric field gives a local force description. Electric potential gives a complementary energy description. For electrostatic fields, work depends on the start and end points rather than the path, so the change in electric potential energy is a state difference. Field and potential answer related but distinct questions: **E** is a vector that predicts force per charge, while V is a scalar related to potential energy per charge.
+$$
+\mathbf{E} = \frac{\mathbf{F}}{q}, \qquad \mathbf{F} = q\mathbf{E}, \qquad [\mathbf{E}] = \frac{\mathrm{N}}{\mathrm{C}} = \frac{\mathrm{V}}{\mathrm{m}}.
+$$
+
+The field is a vector; its direction is the force direction for a positive test charge ($q > 0$). A negative charge ($q < 0$) feels a force in the opposite direction. The field is defined by the source charges and surrounding conditions, not by the particular test charge used to measure it.
+
+The electric field gives a local force description. Electric potential gives a complementary energy description. For electrostatic fields ($\nabla \times \mathbf{E} = \mathbf{0}$), the line integral of the electric force depends only on the start and end points $A$ and $B$ rather than the path, so the change in electric potential energy is a state difference. Field and potential answer related but distinct questions: $\mathbf{E}$ is a vector that predicts force per charge, while $V$ is a scalar related to potential energy per charge.
 
 ## Potential, voltage, and energy per charge
 
-Electric potential at a point is potential energy divided by charge, V = U/q, with a chosen reference for zero potential. The potential difference between points A and B is ΔV = Vᴮ − Vᴬ = ΔU/q for a charge q moved from A to B. Rearranging gives **ΔU = qΔV**. One volt is one joule per coulomb (1 V = 1 J/C). Voltage is another name for potential difference; it is not a quantity of energy by itself.
+Electric potential at a point is potential energy divided by charge, $V = U/q$, with a chosen reference for zero potential. The potential difference between points $A$ and $B$ is defined by the negative line integral of the electric field from $A$ to $B$, equal to the potential-energy change per unit charge:
 
-For a positive charge moved toward higher potential, its electric potential energy increases. For a negative charge, the same potential difference produces an energy change with the opposite sign. This is why the sign of q matters when calculating a particle's ΔU. When describing the energy stored in a capacitor, we usually use the magnitude of its plate charge and the magnitude of the voltage between its plates; the stored energy is nonnegative.
+$$
+\begin{aligned}
+\Delta V &= V_B - V_A = \frac{\Delta U}{q} = -\int_A^B \mathbf{E} \cdot d\boldsymbol{\ell}, \\
+\Delta U &= q\,\Delta V, \qquad 1\,\mathrm{V} = 1\,\frac{\mathrm{J}}{\mathrm{C}}.
+\end{aligned}
+$$
 
-In a uniform field directed along the x-axis, the potential difference over a displacement Δx is ΔV = −EₓΔx. Moving in the field direction takes a positive test charge toward lower potential. For a displacement perpendicular to the field, the potential difference is zero in this ideal uniform-field model. More generally, the potential difference is the negative line integral of the electric field along the path. For the present lesson, the key check is that a scalar voltage difference must be interpreted together with the direction of displacement and the sign of the charge before assigning a change in energy.
+Voltage is another name for potential difference; it is not a quantity of energy by itself.
+
+For a positive charge moved toward higher potential ($\Delta V > 0$), its electric potential energy increases ($\Delta U > 0$). For a negative charge, the same potential difference produces an energy change with the opposite sign ($\Delta U < 0$). This is why the sign of $q$ matters when calculating a particle's $\Delta U$. When describing the energy stored in a capacitor, we usually use the magnitude of its plate charge $Q$ and the magnitude of the voltage $|\Delta V|$ between its plates; the stored energy is nonnegative.
+
+In a uniform field directed along the $x$-axis, $\mathbf{E} = E_x\,\hat{\mathbf{x}}$, integrating over a displacement $\Delta x = x_B - x_A$ yields
+
+$$
+\Delta V = -\int_{x_A}^{x_B} E_x\,dx = -E_x\,\Delta x, \qquad E_x = -\frac{\Delta V}{\Delta x}.
+$$
+
+Moving in the field direction ($\Delta x > 0$ when $E_x > 0$) takes a positive test charge toward lower potential ($\Delta V < 0$). For a displacement perpendicular to the field ($\mathbf{E} \cdot d\boldsymbol{\ell} = 0$), the potential difference is zero in this ideal uniform-field model. For the present lesson, the key check is that a scalar voltage difference must be interpreted together with the direction of displacement and the sign of the charge before assigning a change in energy.
 
 ## Conductors and electrostatic equilibrium
 
-In electrostatic equilibrium, mobile charge in an ideal conductor has settled so the field inside the conducting material is zero and the conductor is at one potential. Excess charge resides on its surface, with a distribution that depends on the conductor's shape and nearby charges. Two conducting plates separated by an insulating gap can therefore hold equal and opposite charges and establish a potential difference. The field between broad, closely spaced parallel plates is approximately uniform away from their edges; near the edges, fringing makes the field nonuniform.
+In electrostatic equilibrium, mobile charge in an ideal conductor has settled so the field inside the conducting material is zero ($\mathbf{E}_{\text{inside}} = \mathbf{0}$) and the conductor is an equipotential surface ($V = \text{const}$). Excess charge resides on its surface, with a surface charge density $\sigma$ that depends on the conductor's shape and nearby charges. Two conducting plates separated by an insulating gap can therefore hold equal and opposite charges $+Q$ and $-Q$ and establish a potential difference. The field between broad, closely spaced parallel plates is approximately uniform away from their edges; near the edges, fringing makes the field nonuniform.
 
 These statements describe equilibrium electrostatics. They do not apply unchanged while charge is actively moving through a circuit or while fields vary rapidly in time. Circuit transients and switching are treated in later lessons.
 
 ## Capacitance connects charge to voltage
 
-A capacitor is a pair of conductors arranged so charge can be separated between them. For an ideal linear capacitor, capacitance C is the magnitude of stored charge on either plate divided by the magnitude of the potential difference: **C = Q/|ΔV|**. Capacitance is measured in farads, where 1 F = 1 C/V. It describes how much charge corresponds to a given voltage in that capacitor; it is not itself the charge or stored energy.
+A capacitor is a pair of conductors arranged so charge can be separated between them. For an ideal linear capacitor, capacitance $C$ is the magnitude of stored charge on either plate divided by the magnitude of the potential difference:
 
-For two large parallel plates of area A separated by a small distance d, with edge effects negligible and a uniform material of permittivity ε between the plates, **C ≈ εA/d**. For vacuum, ε = ε₀. Increasing plate area gives more capacitance in this model; increasing the separation gives less. The relation depends on the geometry and material, not on how much charge has already been placed on an ideal linear capacitor. The simple formula should not be applied to arbitrary shapes or when fringing and material boundaries are important.
+$$
+C = \frac{Q}{|\Delta V|}, \qquad 1\,\mathrm{F} = 1\,\frac{\mathrm{C}}{\mathrm{V}}.
+$$
+
+Capacitance describes how much charge corresponds to a given voltage in that capacitor; it is not itself the charge or stored energy.
+
+For two large parallel plates of area $A$ separated by a small distance $d$ ($\sqrt{A} \gg d$), with edge effects negligible and a uniform linear dielectric of permittivity $\varepsilon$ between the plates, the uniform gap field is $E = \sigma/\varepsilon = Q/(\varepsilon A)$. Integrating across the gap gives $|\Delta V| = Ed = Qd/(\varepsilon A)$, so the parallel-plate capacitance is
+
+$$
+\begin{aligned}
+|\Delta V| &= E\,d = \frac{Q}{\varepsilon A}\,d, \\
+C &= \frac{Q}{|\Delta V|} \approx \frac{\varepsilon A}{d}.
+\end{aligned}
+$$
+
+For vacuum, $\varepsilon = \varepsilon_0$. Increasing plate area $A$ gives more capacitance in this model; increasing the separation $d$ gives less. The relation depends on the geometry and material, not on how much charge has already been placed on an ideal linear capacitor. The simple formula should not be applied to arbitrary shapes or when fringing and material boundaries are important.
 
 ## Energy stored in a capacitor
 
-Separating charge requires work, and that work is stored in the electric field between the plates. During charging, the voltage rises as charge accumulates, so each additional small amount of charge requires work. Integrating that changing voltage gives the energy relation:
+Separating charge requires work, and that work is stored in the electric field between the plates. During quasistatic charging, the instantaneous potential difference rises linearly with the accumulated plate charge as $|\Delta V(q')| = q'/C$, so transferring an incremental charge $dq'$ requires work $dW = |\Delta V(q')|\,dq' = (q'/C)\,dq'$. Integrating from $q' = 0$ to the final plate charge $Q$ yields the three equivalent forms of the stored electrostatic energy:
 
-**U = ½ Q|ΔV| = Q²/(2C) = ½ C(ΔV)².**
+$$
+\begin{aligned}
+U &= \int_0^Q \frac{q'}{C}\,dq' = \frac{Q^2}{2C} \\
+  &= \frac{1}{2}\,Q\,|\Delta V| = \frac{1}{2}\,C\,(\Delta V)^2.
+\end{aligned}
+$$
 
-These equivalent forms apply to the same ideal capacitor state. Choose the form that matches the known quantities. When capacitance is in farads and voltage in volts, energy is in joules because F·V² = C·V = J. If C is in microfarads and voltage is in volts, the answer from ½C(ΔV)² is in microjoules because 1 μF·V² = 1 μJ.
+In the ideal parallel-plate geometry ($C = \varepsilon A/d$ and $|\Delta V| = Ed$), substituting into $U = \frac{1}{2}C(\Delta V)^2$ shows that the stored energy equals the uniform electric-field energy density $u_E = \frac{1}{2}\varepsilon E^2$ integrated over the gap volume $Ad$:
 
-For a 10 μF capacitor at 3 V, U = ½(10 μF)(3 V)² = 45 μJ. The squared voltage matters: at fixed capacitance, doubling the voltage multiplies the energy by four. A separate example with C = 2.0×10⁻⁶ F and ΔV = 10 V gives U = ½(2.0×10⁻⁶)(10)² = 1.0×10⁻⁴ J. This also equals 100 μJ. Converting between units at the end provides a useful check.
+$$
+U = \frac{1}{2}\left(\frac{\varepsilon A}{d}\right)(E d)^2 = \left(\frac{1}{2}\,\varepsilon E^2\right)(A d) = u_E\,A d.
+$$
 
-The stored energy belongs to the electric configuration of the capacitor. It is not the same as instantaneous power, which is energy transfer per unit time, or charge, which is measured in coulombs. A real circuit may dissipate some energy in resistance or deliver it to another component; the capacitor formula alone does not describe that entire circuit history.
+Choose the algebraic form of $U$ that matches the known quantities. When capacitance is in farads and voltage in volts, energy is in joules because
+
+$$
+1\,\mathrm{F}\cdot\mathrm{V}^2 = \left(1\,\frac{\mathrm{C}}{\mathrm{V}}\right)\mathrm{V}^2 = 1\,\mathrm{C}\cdot\mathrm{V} = 1\,\mathrm{J},
+\qquad
+1\,\mu\mathrm{F}\cdot\mathrm{V}^2 = 1\,\mu\mathrm{J}.
+$$
+
+Evaluating two synthetic worked examples directly from $U = \frac{1}{2}C(\Delta V)^2$:
+
+$$
+\begin{aligned}
+C = 10\,\mu\mathrm{F},\; \Delta V = 3\,\mathrm{V} &\implies U = \frac{1}{2}(10\,\mu\mathrm{F})(3\,\mathrm{V})^2 = 45\,\mu\mathrm{J}, \\
+C = 2.0 \times 10^{-6}\,\mathrm{F},\; \Delta V = 10\,\mathrm{V} &\implies U = \frac{1}{2}\left(2.0 \times 10^{-6}\,\mathrm{F}\right)(10\,\mathrm{V})^2 = 1.0 \times 10^{-4}\,\mathrm{J} = 100\,\mu\mathrm{J}.
+\end{aligned}
+$$
+
+The squared voltage matters: at fixed capacitance, doubling $|\Delta V|$ multiplies the stored energy by four. Converting between joules and microjoules at the end provides a useful cross-check.
+
+The stored energy belongs to the electric configuration of the capacitor. It is not the same as instantaneous power ($P = dU/dt$), which is energy transfer per unit time, or charge ($Q$), which is measured in coulombs. A real circuit may dissipate some energy in resistance or deliver it to another component; the capacitor formula alone does not describe that entire circuit history.
 
 ## A membrane analogy with limits
 
@@ -51,10 +113,10 @@ Biological membranes separate conductive ionic solutions with a thin, poorly con
 
 ## Common checks
 
-- Keep potential difference (J/C), potential energy (J), charge (C), and capacitance (F) distinct.
-- Use the sign of charge in ΔU = qΔV; for stored capacitor energy, use a nonnegative energy and the plate-voltage magnitude.
-- Use **C ≈ εA/d** only for the declared parallel-plate approximation, and state when edge effects or material details may matter.
-- Use **U = ½C(ΔV)²** with consistent units. A microfarad multiplied by volts squared yields microjoules.
+- Keep potential difference ($\mathrm{J/C}$), potential energy ($\mathrm{J}$), charge ($\mathrm{C}$), and capacitance ($\mathrm{F}$) distinct.
+- Use the sign of charge in $\Delta U = q\,\Delta V$; for stored capacitor energy, use a nonnegative energy and the plate-voltage magnitude $|\Delta V|$.
+- Use $C \approx \varepsilon A/d$ only for the declared parallel-plate approximation, and state when edge effects (fringing) or material details may matter.
+- Use $U = \frac{1}{2}C(\Delta V)^2$ with consistent units: a microfarad multiplied by volts squared yields microjoules.
 - Do not assume voltage is energy or that twice the voltage gives twice the stored energy.
 - Treat the membrane example as a lumped model, not a complete physiological explanation.
 
