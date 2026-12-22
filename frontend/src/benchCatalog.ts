@@ -2,7 +2,8 @@ export type BenchCategory =
   | "wet-lab-biosafety"
   | "cell-culture"
   | "automation-electronics-biofab"
-  | "facilities-nuclear";
+  | "facilities-nuclear"
+  | "core-science";
 
 export const benchCategories: { id: BenchCategory; label: string }[] = [
   { id: "wet-lab-biosafety", label: "Wet-Lab & Biosafety" },
@@ -12,6 +13,7 @@ export const benchCategories: { id: BenchCategory; label: string }[] = [
     label: "Automation, Electronics & Biofab",
   },
   { id: "facilities-nuclear", label: "Bioprocess, Facilities & Nuclear" },
+  { id: "core-science", label: "Core Science, Math & Audit" },
 ];
 
 export type BenchProtocolMeta = {
@@ -304,6 +306,79 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "medicinal-chemistry",
       "cell-biology",
       "physiology",
+    ],
+  },
+  {
+    id: "afm-indentation-and-cell-traction-triage",
+    title: "AFM nanoindentation & cell-traction mechanobiology triage",
+    category: "core-science",
+    courseIds: [
+      "cellular-biomechanics",
+      "developmental-biology",
+      "geroscience",
+      "transport",
+      "biophysics",
+      "biomaterials",
+    ],
+  },
+  {
+    id: "bomb-calorimetry-and-gas-kinetics-triage",
+    title: "Isoperibol calorimetry, ideal-gas & transport closure triage",
+    category: "core-science",
+    courseIds: [
+      "general-chemistry-1",
+      "transport",
+      "statistical-quantum-physics",
+      "engineering-design-experimental-methods",
+      "thermodynamics",
+      "physical-chemistry",
+      "chemical-engineering-foundations",
+    ],
+  },
+  {
+    id: "pendulum-gyro-and-forced-oscillator-triage",
+    title:
+      "Forced damped oscillator, resonance & sensor-DAQ calibration triage",
+    category: "core-science",
+    courseIds: [
+      "physics-mechanics",
+      "dynamics",
+      "physics-em",
+      "calculus-1",
+      "calculus-2",
+      "differential-equations",
+      "precalculus",
+      "engineering-design-experimental-methods",
+    ],
+  },
+  {
+    id: "numerical-ode-stability-and-conditioning-triage",
+    title:
+      "Numerical solver conditioning, stiff-ODE step control & vector-field verification triage",
+    category: "core-science",
+    courseIds: [
+      "linear-algebra",
+      "calculus-3",
+      "numerical-methods",
+      "programming",
+      "differential-equations",
+      "precalculus",
+      "physics-em",
+    ],
+  },
+  {
+    id: "experimental-design-and-governance-audit-triage",
+    title:
+      "Pre-registered experimental power, confounding & data-governance audit triage",
+    category: "core-science",
+    courseIds: [
+      "statistics",
+      "bioethics",
+      "geroscience",
+      "developmental-biology",
+      "engineering-design-experimental-methods",
+      "drug-discovery-translation",
+      "genetics",
     ],
   },
 ];

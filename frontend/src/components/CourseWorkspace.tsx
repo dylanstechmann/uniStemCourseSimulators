@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useId, useState } from "react";
 import { api, errorMessage } from "../api";
 import { benchProtocolsForCourse } from "../benchCatalog";
 import { studyToolsForCourse } from "../studyTools";
@@ -85,6 +85,7 @@ export function CourseWorkspace({
   const [reviewError, setReviewError] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const readingProgressLabelId = useId();
   useEffect(() => {
     let active = true;
     setCourse(null);
@@ -376,6 +377,22 @@ export function CourseWorkspace({
     enrollmentVersion &&
     enrollmentVersion !== course.version,
   );
+  const currentLessonIds = new Set(
+    course.modules.flatMap((module) => module.lessons.map((item) => item.id)),
+  );
+  const totalLessons =
+    currentLessonIds.size > 0 ? currentLessonIds.size : course.lesson_count;
+  const readLessons =
+    currentLessonIds.size > 0
+      ? progress.filter(
+          (item) => item.completed && currentLessonIds.has(item.lesson_id),
+        ).length
+      : Math.min(
+          totalLessons,
+          progress.filter((item) => item.completed).length,
+        );
+  const readPercent =
+    totalLessons > 0 ? Math.round((readLessons / totalLessons) * 100) : 0;
   return (
     <>
       <div className="section-heading">
@@ -413,6 +430,35 @@ export function CourseWorkspace({
         )}
       </div>
       <p className="lead">{course.description}</p>
+      {enrolled &&
+        !archivedVersion &&
+        !needsVersionReview &&
+        totalLessons > 0 && (
+          <div className="course-reading-progress track-progress">
+            <div className="track-progress-header">
+              <span
+                id={readingProgressLabelId}
+                className="track-progress-label"
+              >
+                Reading progress: {readLessons} of {totalLessons} lessons marked
+                read
+              </span>
+              <span className="track-progress-pct" aria-hidden="true">
+                {readPercent}%
+              </span>
+            </div>
+            <progress
+              className="track-progress-bar"
+              value={readLessons}
+              max={totalLessons}
+              aria-labelledby={readingProgressLabelId}
+            />
+            <p className="muted course-reading-progress-note">
+              Self-marked reading progress is separate from practice results and
+              is not mastery or a grade.
+            </p>
+          </div>
+        )}
       {!archivedVersion &&
         archivedVersions.some((version) => version !== course.version) && (
           <section className="card" aria-labelledby="archived-versions-title">

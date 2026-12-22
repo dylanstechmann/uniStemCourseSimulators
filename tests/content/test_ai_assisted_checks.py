@@ -2051,65 +2051,139 @@ def test_cellular_biomechanics_rheology_pillar_and_clutch_lessons_state_the_comp
     delta_low = math.degrees(math.atan2(gpp(0.05), gp(0.05)))
     text = reading("cellular-biomechanics", "cellular-biomechanics-7")
     _fragments_in(text, rows + [
-        f"the phase angle is {delta_low:.1f}°", f"G′ = {gp(5.0):.0f} Pa", f"tan δ = **{gpp(5.0) / gp(5.0):.2f}**", "**ω = 1/τ = 0.5 rad/s**", f"each equals G/2 = {gp(0.5):.0f} Pa",
-        f"|G*| = {math.hypot(gp(0.5), gpp(0.5)):.1f} Pa", "E = **3000 Pa**",
+        f"\\approx {delta_low:.1f}^\\circ$",
+        f"$G' = {gp(5.0):.1f}\\;\\mathrm{{Pa}}$",
+        f"\\tan\\delta = \\mathbf{{{gpp(5.0) / gp(5.0):.2f}}}",
+        "\\omega_c = \\frac{1}{\\tau} = 0.5\\;\\mathrm{rad/s}",
+        f"\\frac{{G}}{{2}} = {gp(0.5):.0f}\\;\\mathrm{{Pa}}",
+        f"|G^*(\\omega_c)| = \\frac{{G}}{{\\sqrt{{2}}}} = {math.hypot(gp(0.5), gpp(0.5)):.1f}\\;\\mathrm{{Pa}}",
+        "$E = \\mathbf{3000\\;\\mathrm{Pa}}$",
     ])
 
     def sls(w: float) -> tuple[float, float]:
         x = w * 2.0
         return 400 + 800 * x ** 2 / (1 + x ** 2), 800 * x / (1 + x ** 2)
 
-    _fragments_in(text, [f"G′ = {sls(0.5)[0]:.0f} Pa with G″ = {sls(0.5)[1]:.0f} Pa", f"{sls(0.1)[0]:.1f} Pa; G″", f"{sls(5)[0]:.1f} Pa; G″ = {sls(5)[1]:.1f} Pa"])
+    _fragments_in(text, [
+        f"$G' = {sls(0.5)[0]:.0f}\\;\\mathrm{{Pa}}$ and $G'' = {sls(0.5)[1]:.0f}\\;\\mathrm{{Pa}}$",
+        f"= {sls(0.1)[0]:.1f}\\;\\mathrm{{Pa}}",
+        f"= {sls(0.1)[1]:.1f}\\;\\mathrm{{Pa}}",
+        f"= {sls(5)[0]:.1f}\\;\\mathrm{{Pa}}",
+        f"= {sls(5)[1]:.1f}\\;\\mathrm{{Pa}}",
+    ])
     k = _pillar_k(2.0e6, 2.0e-6, 6.0e-6)
     k_soft = _pillar_k(2.0e6, 1.5e-6, 8.0e-6)
     _fragments_in(reading("cellular-biomechanics", "cellular-biomechanics-8"), [
-        f"**{k:.4f} N/m = {k * 1e3:.1f} nN/μm**", f"**{k * 1e3 * 0.2:.2f} nN**", f"{math.pi * 1.0 ** 2:.2f} μm²", f"stress of {k * 0.2e-6 / (math.pi * 1e-12):.0f} Pa", f"**{40 * k * 1e3 * 0.1:.0f} nN**",
-        "**16 times**", "**8 times**", f"k = {k_soft * 1e3:.2f} nN/μm", f"about {k / k_soft:.0f} times softer", f"{k * 1e3 * 0.02:.2f} nN",
+        f"= {k:.4f}\\;\\mathrm{{N/m}} = {k * 1e3:.1f}\\;\\mathrm{{nN}}/\\mu\\mathrm{{m}}",
+        f"\\mathbf{{{k * 1e3 * 0.2:.2f}\\;\\mathrm{{nN}}}}",
+        f"{math.pi * 1.0 ** 2:.2f}\\;\\mu\\mathrm{{m}}^2",
+        f"= {k * 0.2e-6 / (math.pi * 1e-12):.0f}\\;\\mathrm{{Pa}}",
+        f"\\mathbf{{{40 * k * 1e3 * 0.1:.0f}\\;\\mathrm{{nN}}}}",
+        "\\mathbf{16\\text{ times}}",
+        "\\mathbf{8\\text{ times}}",
+        f"= {k_soft * 1e3:.2f}\\;\\mathrm{{nN}}/\\mu\\mathrm{{m}}",
+        f"about ${k / k_soft:.0f}$ times softer",
+        f"\\approx {k * 1e3 * 0.02:.2f}\\;\\mathrm{{nN}}",
     ])
     k2 = _pillar_k(1.5e6, 1.0e-6, 4.0e-6)
-    _fragments_in(reading("cellular-biomechanics", "cellular-biomechanics-8"), [f"{k2:.4f} N/m = {k2 * 1e3:.2f} nN/μm", f"= {k2 * 1e3 * 0.05:.2f} nN", f"{k2 * 0.05e-6 / (math.pi * (0.5e-6) ** 2):.0f} Pa", f"{25 * k2 * 1e3 * 0.05:.0f} nN"])
+    _fragments_in(reading("cellular-biomechanics", "cellular-biomechanics-8"), [
+        f"\\approx {k2:.4f}\\;\\mathrm{{N/m}} = {k2 * 1e3:.2f}\\;\\mathrm{{nN}}/\\mu\\mathrm{{m}}",
+        f"\\approx {k2 * 1e3 * 0.05:.2f}\\;\\mathrm{{nN}}",
+        f"= {k2 * 0.05e-6 / (math.pi * (0.5e-6) ** 2):.0f}\\;\\mathrm{{Pa}}",
+        f"\\approx {25 * k2 * 1e3 * 0.05:.0f}\\;\\mathrm{{nN}}",
+    ])
     text = reading("cellular-biomechanics", "cellular-biomechanics-9")
     _fragments_in(text, [
-        f"{_KT_PN_NM:.2f} pN·nm", f"**{_BELL:.3f}**", f"**{_BELL:.3f} s**", f"**{_KT_PN_NM * math.log(2) / 0.5:.2f} pN**", "**0.10 s**", "**1.0 s**",
-        f"= {10 / (100 * _BELL):.3f} pN/nm", f"({_BELL:.3f} s)",
+        f"{_KT_PN_NM:.2f}\\;\\mathrm{{pN}}\\cdot\\mathrm{{nm}}",
+        f"\\mathbf{{{_BELL:.3f}}}",
+        f"= {_BELL:.3f}\\;\\mathrm{{s}}",
+        f"= {_KT_PN_NM * math.log(2) / 0.5:.2f}\\;\\mathrm{{pN}}",
+        "\\mathbf{0.10\\;\\mathrm{s}}",
+        "\\mathbf{1.0\\;\\mathrm{s}}",
+        f"= {10 / (100 * _BELL):.3f}\\;\\mathrm{{pN/nm}}",
+        f"({_BELL:.3f}\\;\\mathrm{{s}})",
     ])
     bell2 = math.exp(-8 * 0.8 / _KT_PN_NM)
-    _fragments_in(text, [f"{2 * bell2:.3f} s", f"{_KT_PN_NM * math.log(2) / 0.8:.2f} pN", f"{8 / (80 * 2 * bell2):.3f} pN/nm"])
+    _fragments_in(text, [
+        f"= {2 * bell2:.3f}\\;\\mathrm{{s}}",
+        f"= {_KT_PN_NM * math.log(2) / 0.8:.2f}\\;\\mathrm{{pN}}",
+        f"= {8 / (80 * 2 * bell2):.3f}\\;\\mathrm{{pN/nm}}",
+    ])
 
 
 def test_cellular_biomechanics_aspiration_dose_response_strain_and_redesign_lessons_state_the_computed_numbers():
     t = _CB_TENSION
     text = reading("cellular-biomechanics", "cellular-biomechanics-10")
     _fragments_in(text, [
-        "**4.0 × 10⁻⁴ N/m**", f"{t * 1e3:.2f} mN/m", f"{t * 2 * math.pi * 4e-6 * 1e9:.1f} nN", f"needs {2 * t * 2 * (1 / 4e-6 - 1 / 8e-6):.0f} Pa instead of {2 * t * (1 / 4e-6 - 1 / 8e-6):.0f} Pa",
-        f"needs only {2 * t * (1 / 6e-6 - 1 / 8e-6):.1f} Pa", f"needs only {2 * t * (1 / 4e-6 - 1 / 6e-6):.1f} Pa", f"{t / 0.2e-6:.0f} Pa",
+        f"= 4.0 \\times 10^{{-4}}\\;\\mathrm{{N/m}} = {t * 1e3:.2f}\\;\\mathrm{{mN/m}}",
+        f"= {t * 2 * math.pi * 4e-6 * 1e9:.1f}\\;\\mathrm{{nN}}",
+        f"$\\Delta P = {2 * t * 2 * (1 / 4e-6 - 1 / 8e-6):.0f}\\;\\mathrm{{Pa}}$ instead of ${2 * t * (1 / 4e-6 - 1 / 8e-6):.0f}\\;\\mathrm{{Pa}}$",
+        f"= {2 * t * (1 / 6e-6 - 1 / 8e-6):.1f}\\;\\mathrm{{Pa}}",
+        f"= {2 * t * (1 / 4e-6 - 1 / 6e-6):.1f}\\;\\mathrm{{Pa}}",
+        f"= {t / 0.2e-6:.0f}\\;\\mathrm{{Pa}}",
     ])
     t2 = 60 / (2 * (1 / 3e-6 - 1 / 6e-6))
-    _fragments_in(text, [f"{t2 * 1e3:.2f} mN/m", f"{2 * 1.5e-4 * (1 / 3e-6 - 1 / 6e-6):.0f} Pa"])
+    _fragments_in(text, [
+        f"= {t2 * 1e3:.2f}\\;\\mathrm{{mN/m}}",
+        f"= {2 * 1.5e-4 * (1 / 3e-6 - 1 / 6e-6):.0f}\\;\\mathrm{{Pa}}",
+    ])
     text = reading("cellular-biomechanics", "cellular-biomechanics-11")
     _fragments_in(text, [
         f"| 1 | {_hill(1):.1f} |", f"| 3 | {_hill(3):.1f} |", f"| 10 | {_hill(10):.1f} |", f"| 30 | {_hill(30):.1f} |", f"| 100 | {_hill(100):.1f} |",
-        f"At 5 kPa the response is {_hill(5):.0f}%", f"at 20 kPa {_hill(20):.0f}%", f"by {_hill(20) - _hill(5):.0f} points", f"**{_hill(10):.0f}%**", f"at 40 kPa it is {_hill(40):.1f}%",
-        "**20 kPa**", "**4 percentage points per kPa**", "(responses " + ", ".join(f"{_hill(e):.0f}" for e in (1, 3, 10, 30, 100)) + "%)", "(responses " + ", ".join(f"{_hill(e):.0f}" for e in (20, 40, 60, 80, 100)) + "%)",
+        f"= {_hill(5):.0f}\\%", f"= {_hill(20):.0f}\\%", f"by ${_hill(20) - _hill(5):.0f}$ percentage points",
+        f"\\mathbf{{{_hill(10):.0f}\\%}}", f"reaches ${_hill(40):.1f}\\%$",
+        "= 20\\;\\mathrm{kPa}", "= 4\\;\\text{percentage points per kPa}",
+        "(responses $" + ", ".join(f"{_hill(e):.0f}" for e in (1, 3, 10, 30, 100)) + "\\%$)",
+        "(responses $" + ", ".join(f"{_hill(e):.0f}" for e in (20, 40, 60, 80, 100)) + "\\%$)",
     ])
     hill2 = lambda e: 60.0 * e ** 3 / (4.0 ** 3 + e ** 3)                    # noqa: E731
-    _fragments_in(text, [f"y(2) = 60 × 2³/(4³ + 2³) = {hill2(2):.1f}%", f"y(8) = 60 × 8³/(4³ + 8³) = {hill2(8):.1f}%", f"E = 4 × (45/15)^(1/3) = {4 * (45 / 15) ** (1 / 3):.2f} kPa"])
+    _fragments_in(text, [
+        f"= {hill2(2):.1f}\\%",
+        f"= {hill2(8):.1f}\\%",
+        f"= {4 * (45 / 15) ** (1 / 3):.2f}\\;\\mathrm{{kPa}}",
+    ])
     text = reading("cellular-biomechanics", "cellular-biomechanics-12")
     ar = 1.10 * 0.95 - 1
     _fragments_in(text, [
-        "**0.10** (10%)", f"**{math.log(1.10):.4f}** (9.53%)", "**-0.050**".replace("-", "−"), f"**{ar:.3f}** (4.5%)", "**0.21**", "σ = 150 kPa**", "**0.75 N**", f"**{2 * math.pi * 0.05:.3f} per second**",
+        "= 0.10 \\; (10\\%)",
+        f"= {math.log(1.10):.4f} \\; (9.53\\%)",
+        "= -0.050 \\; (-5\\%)",
+        f"= {ar:.3f} \\; (4.5\\%)",
+        "\\mathbf{0.21}",
+        "\\mathbf{150\\;\\mathrm{kPa}}",
+        "= 0.75\\;\\mathrm{N}",
+        f"= {2 * math.pi * 0.05:.3f}\\;\\mathrm{{s}}^{{-1}}",
     ])
     e2 = 1.5e-3 / 30e-3
     ar2 = (1 + e2) * (1 - 0.5 * e2) - 1
-    _fragments_in(text, [f"{e2:.3f}", f"{ar2:.4f}", f"{1.0e6 * e2 / 1000:.0f} kPa", f"{1.0e6 * e2 * 12e-3 * 0.4e-3:.3f} N", f"{2 * math.pi * 0.5 * 0.04:.3f} per second"])
+    _fragments_in(text, [
+        f"= {e2:.3f}",
+        f"\\approx {ar2:.4f}",
+        f"= {1.0e6 * e2 / 1000:.0f}\\;\\mathrm{{kPa}}",
+        f"= {1.0e6 * e2 * 12e-3 * 0.4e-3:.3f}\\;\\mathrm{{N}}",
+        f"= {2 * math.pi * 0.5 * 0.04:.3f}\\;\\mathrm{{s}}^{{-1}}",
+    ])
     text = reading("cellular-biomechanics", "cellular-biomechanics-13")
     sd_gel = math.sqrt(6.0 ** 2 + 15.0 ** 2 / 20)
     _fragments_in(text, [
-        f"{_VIF:.2f},", f"**{math.sqrt(_VIF):.2f} times**", f"**{0.224 * 25 / 12:.3f} μm²/s**", f"{0.224 * 25 / 30:.3f} μm²/s", "**2.5**", f"= **{sd_gel:.2f}**",
-        f"= **{sd_gel * math.sqrt(2 / 9):.2f}** points", f"= **{math.sqrt(6.0 ** 2 + 15.0 ** 2) * math.sqrt(2 / 180):.2f}** points", f"{sd_gel * math.sqrt(2 / 9) / (math.sqrt(6.0 ** 2 + 15.0 ** 2) * math.sqrt(2 / 180)):.2f} times too small",
+        f"= {_VIF:.2f},",
+        f"\\mathbf{{{math.sqrt(_VIF):.2f}\\text{{ times}}}}",
+        f"= {0.224 * 25 / 12:.3f}\\;\\mu\\mathrm{{m}}^2/\\mathrm{{s}}",
+        f"= {0.224 * 25 / 30:.3f}\\;\\mu\\mathrm{{m}}^2/\\mathrm{{s}}",
+        "\\mathbf{2.5}",
+        f"= {sd_gel:.2f}\\;\\text{{points}}",
+        f"= {sd_gel * math.sqrt(2 / 9):.2f}\\;\\text{{points}}",
+        f"= {math.sqrt(6.0 ** 2 + 15.0 ** 2) * math.sqrt(2 / 180):.2f}\\;\\text{{points}}",
+        f"= {sd_gel * math.sqrt(2 / 9) / (math.sqrt(6.0 ** 2 + 15.0 ** 2) * math.sqrt(2 / 180)):.2f}",
     ])
     sd2 = math.sqrt(5.0 ** 2 + 12.0 ** 2 / 15)
-    _fragments_in(text, [f"{1 / (1 - 0.9 ** 2):.2f}.", f"{sd2:.2f}", f"{sd2 * math.sqrt(2 / 6):.2f}", f"{math.sqrt(5.0 ** 2 + 12.0 ** 2) * math.sqrt(2 / 90):.2f}", f"{0.224 * 16 / 20:.3f} μm²/s"])
+    _fragments_in(text, [
+        f"= {1 / (1 - 0.9 ** 2):.2f}.",
+        f"= {sd2:.2f}",
+        f"= {sd2 * math.sqrt(2 / 6):.2f}",
+        f"= {math.sqrt(5.0 ** 2 + 12.0 ** 2) * math.sqrt(2 / 90):.2f}",
+        f"= {0.224 * 16 / 20:.3f}\\;\\mu\\mathrm{{m}}^2/\\mathrm{{s}}",
+    ])
 
 
 def test_cellular_biomechanics_lab_text_and_keys_agree_with_the_dataset():

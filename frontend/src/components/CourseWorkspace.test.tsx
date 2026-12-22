@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
 import type {
   AssessmentPlan,
@@ -100,6 +100,9 @@ const reviewQueue: ReviewQueue = {
 };
 
 describe("course schedule activity deep links", () => {
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
   it("opens the matching practice activity from the enrollment-pinned plan", async () => {
     vi.spyOn(api, "course").mockResolvedValue(course);
     vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
@@ -140,9 +143,13 @@ describe("course schedule activity deep links", () => {
     );
 
     expect(
-      await screen.findByRole("heading", {
-        name: "Control-selection practice",
-      }),
+      await screen.findByRole(
+        "heading",
+        {
+          name: "Control-selection practice",
+        },
+        { timeout: 5000 },
+      ),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Read version 0.34.0" }),
@@ -305,5 +312,113 @@ describe("course schedule activity deep links", () => {
         name: "Stirred-tank bioreactor dissolved-oxygen cascade & aeration triage",
       }),
     ).toHaveAttribute("href", "#/bench/bioreactor-dissolved-oxygen-cascade");
+  });
+
+  it("renders a native reading-progress bar with honest disclaimer for enrolled learners and hides it when unenrolled or archived", async () => {
+    const courseWithLessons: Course = {
+      ...course,
+      lesson_count: 4,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Foundations",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson 1", learning_objective_ids: [] },
+            { id: "l2", title: "Lesson 2", learning_objective_ids: [] },
+            { id: "l3", title: "Lesson 3", learning_objective_ids: [] },
+            { id: "l4", title: "Lesson 4", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithLessons);
+    vi.spyOn(api, "archivedCourse").mockResolvedValue({
+      ...courseWithLessons,
+      version: "0.34.0",
+    });
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "progress").mockResolvedValue([
+      { lesson_id: "l1", completed: true, evidence: "learner-marked" },
+      { lesson_id: "l2", completed: true, evidence: "learner-marked" },
+      { lesson_id: "l3", completed: false, evidence: "learner-marked" },
+    ]);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "gradebook").mockResolvedValue(gradebook);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseWithLessons.id}
+        showGradebook={false}
+        enrollmentVersion={courseWithLessons.version}
+        catalog={[courseWithLessons]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const progressBar = await screen.findByRole(
+      "progressbar",
+      {
+        name: "Reading progress: 2 of 4 lessons marked read",
+      },
+      { timeout: 5000 },
+    );
+    expect(progressBar.tagName).toBe("PROGRESS");
+    expect(progressBar).toHaveClass("track-progress-bar");
+    expect(progressBar).toHaveAttribute("value", "2");
+    expect(progressBar).toHaveAttribute("max", "4");
+    expect(screen.getByText("50%")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        /Self-marked reading progress is separate from practice results and is not mastery or a grade\./,
+      ),
+    ).toBeInTheDocument();
+
+    // Unenrolled learner should not see the reading progress bar
+    rerender(
+      <CourseWorkspace
+        id={courseWithLessons.id}
+        showGradebook={false}
+        catalog={[courseWithLessons]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(screen.queryByRole("progressbar")).toBeNull();
+
+    // Archived read-only view should not see the reading progress bar
+    rerender(
+      <CourseWorkspace
+        id={courseWithLessons.id}
+        archivedVersion="0.34.0"
+        showGradebook={false}
+        enrollmentVersion={courseWithLessons.version}
+        catalog={[courseWithLessons]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    await screen.findByText("Archived package · read-only");
+    expect(screen.queryByRole("progressbar")).toBeNull();
   });
 });

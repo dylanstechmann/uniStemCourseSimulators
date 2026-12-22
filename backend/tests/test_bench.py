@@ -3348,11 +3348,11 @@ def test_bioprinting_check_all_four_conditions_and_api_registration(library, api
     assert checkpoint_map(bad_p)["shear-pressure-respected"] is False
     assert checkpoint_map(bad_p)["safe-print-disposition"] is False
 
-    # All 22 protocols visible via API
+    # All 32 protocols visible via API
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 27
+    assert len(ids) == 32
     assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
 
 
@@ -3833,12 +3833,192 @@ def test_wave9b_enzyme_uvvis_triage_all_faults_and_api_listing(library, api):
         assert all(v is True for v in checkpoint_map(view).values())
     assert all(p == initial_panels[0] for p in initial_panels)
 
-    # All 5 Wave 9B protocols appear in public API listing (total 27)
+    # All 5 Wave 9B protocols appear in public API listing (now 32 total with Wave 10A)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 27
+    assert len(ids) == 32
     assert {DLS_TRIAGE, ELISA_TRIAGE, CONCRETE_TRIAGE, MICROGRID_TRIAGE, ENZYME_TRIAGE}.issubset(ids)
+
+
+# Wave 10A: 5 cross-track core science, math & experimental-audit bench simulators (27 -> 32)
+AFM_TRIAGE = "afm-indentation-and-cell-traction-triage"
+CALORIMETRY_TRIAGE = "bomb-calorimetry-and-gas-kinetics-triage"
+OSCILLATOR_TRIAGE = "pendulum-gyro-and-forced-oscillator-triage"
+NUMERICAL_TRIAGE = "numerical-ode-stability-and-conditioning-triage"
+AUDIT_TRIAGE = "experimental-design-and-governance-audit-triage"
+
+
+def test_wave10a_afm_mechanobiology_triage_all_faults_and_guards(library):
+    model = library.get(AFM_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-calibrated-mechanics", "accept-mechanobiology-dataset"),
+        "cantilever-sensitivity-miscalibration": ("cantilever-sensitivity-miscalibration", "quarantine-and-remediate-assay"),
+        "tip-adhesion-pulloff-artifact": ("tip-adhesion-pulloff-artifact", "quarantine-and-remediate-assay"),
+        "substrate-bottoming-thin-gel-bias": ("substrate-bottoming-thin-gel-bias", "quarantine-and-remediate-assay"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("align_laser_and_thermal_tune"),
+            act("verify_invols_on_glass"),
+            act("measure_cell_gel_indentation", indentation_nm=600.0),
+            act("measure_cell_traction_tfm"),
+            act("recalibrate_invols_on_glass"),
+            act("run_depth_dependence_probe"),
+            act("inspect_retract_hysteresis_and_bsa_passivation"),
+            act("retract_and_park_piezo_head"),
+            act("submit_afm_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    seed_nom = seed_where(model, lambda h: h["fault"] == "none")
+    with pytest.raises(ActionRejected):
+        replay(model, seed_nom, "practice", [act("measure_cell_gel_indentation", indentation_nm=600.0)])
+
+
+def test_wave10a_calorimetry_gas_triage_all_faults_and_vent_guard(library):
+    model = library.get(CALORIMETRY_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-thermal-and-gas-closure", "certify-nominal-closure"),
+        "calorimeter-jacket-heat-leak": ("calorimeter-jacket-heat-leak", "quarantine-and-recalibrate"),
+        "incomplete-ignition-fuse-offset": ("incomplete-ignition-fuse-offset", "quarantine-and-recalibrate"),
+        "pressure-transducer-zero-drift": ("pressure-transducer-zero-drift", "quarantine-and-recalibrate"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("inspect_vessel_and_ambient_zero"),
+            act("equilibrate_jacket_and_preperiod", jacket_temp_c=25.0),
+            act("trigger_synthetic_calorimetry_pulse"),
+            act("evaluate_regnault_pfaundler_drift"),
+            act("check_vessel_gas_closure"),
+            act("vent_vessel_to_standby"),
+            act("inspect_fuse_and_residual_mass"),
+            act("submit_calorimetry_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    seed_nom = seed_where(model, lambda h: h["fault"] == "none")
+    with pytest.raises(ActionRejected):
+        replay(model, seed_nom, "practice", [act("trigger_synthetic_calorimetry_pulse")])
+
+
+def test_wave10a_forced_oscillator_triage_all_faults_and_lock_guard(library):
+    model = library.get(OSCILLATOR_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-linear-damped-resonance", "accept-calibration-dataset"),
+        "eddy-current-damper-drag": ("eddy-current-damper-drag", "hold-for-bench-remediation"),
+        "accelerometer-axis-tilt-bias": ("accelerometer-axis-tilt-bias", "hold-for-bench-remediation"),
+        "nonlinear-large-angle-detuning": ("nonlinear-large-angle-detuning", "hold-for-bench-remediation"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("run_static_zero_offset_check"),
+            act("remove_transport_lock_pin"),
+            act("run_free_ringdown_test"),
+            act("run_frequency_sweep", start_freq_hz=1.8, end_freq_hz=3.2),
+            act("run_amplitude_linearity_check", probe_target_angle_deg=6.0),
+            act("disarm_drive_motor"),
+            act("inspect_damper_and_sensor_alignment"),
+            act("submit_oscillator_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    seed_nom = seed_where(model, lambda h: h["fault"] == "none")
+    with pytest.raises(ActionRejected):
+        replay(model, seed_nom, "practice", [act("run_frequency_sweep", start_freq_hz=1.8, end_freq_hz=3.2)])
+
+
+def test_wave10a_numerical_solver_triage_all_faults_and_archive_guard(library):
+    model = library.get(NUMERICAL_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-verified-solver-pipeline", "approve-benchmark-report"),
+        "ill-conditioned-pivot-amplification": ("ill-conditioned-pivot-amplification", "hold-and-remediate-solver"),
+        "explicit-euler-stiffness-blowup": ("explicit-euler-stiffness-blowup", "hold-and-remediate-solver"),
+        "boundary-flux-sign-inversion": ("boundary-flux-sign-inversion", "hold-and-remediate-solver"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("load_benchmark_contract"),
+            act("inspect_linear_residual_and_svd"),
+            act("run_rhs_perturbation_probe", perturbation_level="1e-8"),
+            act("run_ode_step_halving_check"),
+            act("run_ode_scheme_probe", integrator="backward-euler", step_size_s=0.02),
+            act("run_divergence_flux_closure"),
+            act("audit_boundary_face_normals"),
+            act("lock_verification_archive"),
+            act("submit_solver_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    seed_nom = seed_where(model, lambda h: h["fault"] == "none")
+    with pytest.raises(ActionRejected):
+        replay(model, seed_nom, "practice", [act("inspect_linear_residual_and_svd")])
+
+
+def test_wave10a_experimental_audit_triage_all_faults_and_api_listing(library, api):
+    model = library.get(AUDIT_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-valid-preregistered-study", "accept-preregistered-study"),
+        "pseudoreplicated-technical-units": ("pseudoreplicated-technical-units", "quarantine-for-reanalysis-or-redesign"),
+        "unblinded-batch-confounding": ("unblinded-batch-confounding", "quarantine-for-reanalysis-or-redesign"),
+        "uncorrected-multiplicity-fdr-leak": ("uncorrected-multiplicity-fdr-leak", "quarantine-for-reanalysis-or-redesign"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("inspect_preregistration_governance"),
+            act("audit_replicate_hierarchy"),
+            act("audit_batch_randomization"),
+            act("evaluate_multiplicity_fdr"),
+            act("compute_biological_power_ci"),
+            act("seal_audit_dossier"),
+            act("submit_audit_verdict", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    seed_nom = seed_where(model, lambda h: h["fault"] == "none")
+    with pytest.raises(ActionRejected):
+        replay(model, seed_nom, "practice", [act("audit_replicate_hierarchy")])
+
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 32
+    assert {AFM_TRIAGE, CALORIMETRY_TRIAGE, OSCILLATOR_TRIAGE, NUMERICAL_TRIAGE, AUDIT_TRIAGE}.issubset(ids)
 
 
 

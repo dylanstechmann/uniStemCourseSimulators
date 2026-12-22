@@ -55,7 +55,7 @@ def tallies(rows, repaired=False):
 
 
 def test_outcome_coverage_resource_fixture_and_course_links():
-    assert MANIFEST["version"] == "0.10.2"
+    assert MANIFEST["version"] == "0.11.0"
     assert RESOURCE in MANIFEST["learner_resources"]
     payload = (COURSE / RESOURCE).read_bytes()
     repository = ContentRepository(ROOT / "content")

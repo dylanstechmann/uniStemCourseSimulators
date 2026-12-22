@@ -2,7 +2,7 @@ import { act, render, screen, waitFor, within } from "@testing-library/react";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import katex from "katex";
-import { describe, expect, it, vi } from "vitest";
+import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
   MarkdownReader,
   containsMath,
@@ -10,6 +10,9 @@ import {
 } from "./MarkdownReader";
 
 describe("MarkdownReader content boundary", () => {
+  beforeAll(async () => {
+    await import("./MathMarkdown");
+  }, 30_000);
   it("renders instructional Markdown without executing raw HTML or unsafe links", () => {
     const { container } = render(
       <MarkdownReader>
@@ -121,7 +124,44 @@ describe("MarkdownReader content boundary", () => {
     expect(normalizeMathDelimiters("  \\[\n  a=b\n  \\]")).toBe(
       "  $$\n  a=b\n  $$",
     );
+    expect(normalizeMathDelimiters("$$E = mc^2$$")).toBe("$$\nE = mc^2\n$$");
+    expect(normalizeMathDelimiters("  $$E = mc^2$$  ")).toBe(
+      "  $$\n  E = mc^2\n  $$",
+    );
+    expect(
+      normalizeMathDelimiters(
+        "Use `$$code$$` inline.\n\n```\n$$fenced$$\n```\n\n$$E = mc^2$$",
+      ),
+    ).toBe(
+      "Use `$$code$$` inline.\n\n```\n$$fenced$$\n```\n\n$$\nE = mc^2\n$$",
+    );
+    expect(normalizeMathDelimiters("`code` $$not-standalone$$")).toBe(
+      "`code` $$not-standalone$$",
+    );
     expect(containsMath("Plain text with `$HOME` in code.")).toBe(false);
     expect(containsMath("Rate \\(k\\).")).toBe(true);
+  });
+
+  it("renders standalone single-line $$...$$ equations as focusable display blocks while keeping code literal", async () => {
+    const { container } = render(
+      <MarkdownReader>
+        {
+          "Energy relation:\n\n$$E = mc^2$$\n\nLiteral `$$code$$` inline.\n\n```\n$$fenced$$\n```"
+        }
+      </MarkdownReader>,
+    );
+    await act(() => vi.dynamicImportSettled());
+    await waitFor(() =>
+      expect(container.querySelectorAll(".katex-display")).toHaveLength(1),
+    );
+    const displayBlock = container.querySelector(".katex-display");
+    expect(displayBlock).toHaveAttribute("tabindex", "0");
+    expect(container.querySelectorAll("math")).toHaveLength(1);
+    expect(container.querySelector(".katex-error")).toBeNull();
+    const inlineCode = Array.from(container.querySelectorAll("p code")).map(
+      (node) => node.textContent,
+    );
+    expect(inlineCode).toContain("$$code$$");
+    expect(container.querySelector("pre")?.textContent).toContain("$$fenced$$");
   });
 });

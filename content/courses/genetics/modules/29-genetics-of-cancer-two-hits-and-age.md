@@ -21,17 +21,63 @@ The cell-level and family-level views differ. A person who inherits one inactive
 
 From observations on 48 cases of retinoblastoma and published reports, Knudson (1971) proposed that the tumor requires two mutational events. In the inherited form one is inherited and the second occurs in a somatic cell; in the non-inherited form both occur in somatic cells. He estimated that carriers develop an average of three tumors, and showed with Poisson statistics that this one number accounts for carriers with no tumor, with tumors in one eye and with tumors in both.
 
-The arithmetic is short. If tumors arise independently with mean m = 3 per carrier, the fraction of carriers with none is e^(−3) = 0.0498, so about 95% develop at least one. Splitting the mean equally between two eyes gives 1.5 per eye, so each eye is tumor-free with probability e^(−1.5) = 0.223. Then both eyes are affected in (1 − 0.223)² = 0.604 of carriers, one eye in 2 × 0.223 × 0.777 = 0.347, and neither in 0.223² = 0.0498. Run backwards, a tumor-free fraction p₀ gives m = −ln p₀, the same zero-class reasoning as the mutation-rate lesson.
+If tumors arise independently across a carrier's two retinas as a Poisson process with total mean $m$ per carrier (mean $m/2$ per eye), then each eye is tumor-free independently with probability $q_{\text{eye}} = e^{-m/2}$, yielding the exact unaffected, unilateral, and bilateral fractions:
 
-**One hit against two.** Model the target as N = 10⁶ cells, each losing a given copy at rate μ = 10⁻⁶ per year during a three-year window. In a carrier, one hit per cell is needed, so the expected number of tumors is Nμt = 10⁶ × 10⁻⁶ × 3 = 3, matching the mean above. In a non-carrier, both copies must be hit in the same cell, and each is hit with probability about μt, so the expected number is about N(μt)² = 10⁶ × (3 × 10⁻⁶)² = 9 × 10⁻⁶, or 9.00 per million people. One-hit expectations grow in proportion to t and two-hit expectations in proportion to t², which is why non-inherited cases are rare, usually have a single tumor and tend to appear later. These parameters are invented to reproduce the mean of three; they are not Knudson's estimates.
+$$
+\begin{aligned}
+P(\text{no tumor}) &= q_{\text{eye}}^2 = e^{-m}, \\
+P(\text{unilateral}) &= 2\,q_{\text{eye}}\,(1 - q_{\text{eye}}) = 2e^{-m/2}\big(1 - e^{-m/2}\big), \\
+P(\text{bilateral}) &= (1 - q_{\text{eye}})^2 = \big(1 - e^{-m/2}\big)^2.
+\end{aligned}
+$$
+
+With mean $m = 3$ per carrier ($m/2 = 1.5$ per eye), the fraction of carriers with none is e^(−3) = 0.0498 ($e^{-3} \approx 0.0498$), so about $95\%$ develop at least one. Each eye is tumor-free with probability e^(−1.5) = 0.223 ($e^{-1.5} \approx 0.223$). Then both eyes are affected in (1 − 0.223)² = 0.604 of carriers, one eye in 2 × 0.223 × 0.777 = 0.347, and neither in 0.223² = 0.0498. Run backwards, an observed tumor-free fraction $p_0 = e^{-m}$ recovers the mean via $m = -\ln p_0$, the same zero-class reasoning as the mutation-rate lesson.
+
+**One hit against two.** Model the target as $N = 10^6$ cells, each losing a given copy independently at rate $\mu = 10^{-6}\text{ yr}^{-1}$ over a window $t = 3\text{ yr}$ ($\mu t \ll 1$). The exact probability that a given allele copy is hit by time $t$ is $1 - e^{-\mu t} \approx \mu t$. Because either copy can be hit first in a non-carrier, the expected tumor counts in carriers (one somatic hit needed) versus non-carriers (two independent hits in the same cell) are:
+
+$$
+\begin{aligned}
+\mathbb{E}[K_{\text{carrier}}] &= N\big(1 - e^{-\mu t}\big) \approx N\mu t = 10^6 \times 10^{-6} \times 3 = 3, \\
+\mathbb{E}[K_{\text{non-carrier}}] &= N\big(1 - e^{-\mu t}\big)^2 \approx N(\mu t)^2 = 10^6 \times (3 \times 10^{-6})^2 = 9 \times 10^{-6}.
+\end{aligned}
+$$
+
+In plain text, Nμt = 10⁶ × 10⁻⁶ × 3 = 3, matching the carrier mean above, while for a non-carrier N(μt)² = 10⁶ × (3 × 10⁻⁶)² = 9 × 10⁻⁶, or 9.00 per million people. One-hit expectations scale linearly with $t$ and two-hit expectations scale quadratically with $t^2$, which is why non-inherited cases are rare, usually present as a single unilateral tumor, and tend to appear later. These parameters are invented to reproduce the mean of three; they are not Knudson's estimates.
 
 ## Many hits and the rise of cancer with age
 
-Most adult cancers need more than two changes. Armitage and Doll (1954) proposed a multistage theory to account for the age distribution of cancer. In its standard form, if a lineage must pass through k rate-limiting steps, each occurring at a small constant rate, the probability that it has completed all of them by age t grows as t^k, and the incidence (the rate of new cases at age t) grows as t^(k−1). On a plot of log incidence against log age the slope is k − 1.
+Most adult cancers need more than two changes. Armitage and Doll (1954) proposed a multistage theory to account for the age distribution of cancer. In its standard form, if a lineage must pass through $k$ ordered rate-limiting steps, each occurring at small constant rate $\lambda_i$, the cumulative probability $F(t)$ of completing all $k$ steps by age $t$ grows as $t^k$, and the age-specific incidence rate $I(t) = dF/dt$ grows as a power law $t^{k-1}$:
 
-**Synthetic incidence:** a cancer with 12 new cases per 100,000 people per year at age 40 and 384 at age 80 rises by a factor of 32 when age doubles. Since 2^5 = 32, the slope is 5 and the model infers k = 6 steps. Under the same model, incidence at age 70 is (70/50)^5 = 5.38 times that at age 50. A process with five steps would give a factor of 2^4 = 16 per doubling of age. This is one way to read the strong age dependence of many cancers: not that aging itself is a step, but that each lineage needs time to accumulate several changes.
+$$
+I(t) = C\,t^{k-1} \implies \ln I(t) = \ln C + (k - 1)\ln t, \qquad \frac{I(t_2)}{I(t_1)} = \left(\frac{t_2}{t_1}\right)^{k-1}.
+$$
 
-Two features speed the process. A **mutator phenotype**, such as loss of mismatch repair, multiplies the rate of every mutational step. Raising μ by a factor F multiplies a k-step probability by F^k; for two hits, an eightfold rise in μ gives a 64-fold rise. **Clonal expansion** multiplies the number of cells at risk. If the first hit gives a clone that grows as e^(rt), the expected number of second hits by time t is μ(e^(rt) − 1)/r instead of μt for a single cell that does not expand. With r = 0.3 per year over 20 years this is (e^6 − 1)/0.3 = 1341 cell-years of exposure instead of 20, about 67 times as many. The expansions of [clonal hematopoiesis](../../geroscience/modules/03b-clonal-hematopoiesis-and-circulating-factors.md) are this process caught in a tissue where most clones never become cancers.
+On a log–log plot of $\ln I(t)$ against $\ln t$, the slope is $\frac{d\ln I}{d\ln t} = k - 1$.
+
+**Synthetic incidence:** a cancer with $12$ new cases per $100{,}000$ people per year at age $40$ and 384 at age 80 rises by a factor of 32 when age doubles ($t_2/t_1 = 2$). Since 2^5 = 32 ($\log_2 32 = 5$), the log–log slope is $k - 1 = 5$ and the model infers k = 6 steps. Under the same power-law scaling, incidence at age $70$ relative to age $50$ is:
+
+$$
+\frac{I(70)}{I(50)} = \left(\frac{70}{50}\right)^5 = (1.4)^5 \approx 5.38,
+$$
+
+in plain text (70/50)^5 = 5.38 times that at age $50$. A process with $k = 5$ steps would give a factor of 2^4 = 16 per doubling of age. This is one way to read the strong age dependence of many cancers: not that aging itself is a step, but that each lineage needs time to accumulate several rate-limiting changes.
+
+Two biological mechanisms dramatically accelerate multistage progression:
+
+1. **Mutator phenotype:** loss of mismatch repair or proofreading multiplies every mutational step rate $\mu$ by a factor $F > 1$, multiplying the $k$-step completion probability by $F^k$. For $k = 2$ hits and $F = 8$, an eightfold rise in μ gives a 64-fold rise ($8^2 = 64$).
+2. **Clonal expansion:** if the first hit grants a selective growth advantage so that the intermediate clone expands exponentially as $N_1(\tau) = e^{r\tau}$ cells at time $\tau$, the expected number of second hits accumulated over $[0, t]$ integrates the growing target-cell pool:
+
+$$
+\mathbb{E}[\text{second hits}] = \int_0^t \mu\,e^{r\tau}\,d\tau = \frac{\mu\big(e^{rt} - 1\big)}{r} \quad \text{versus} \quad \mu t \text{ without expansion.}
+$$
+
+With net expansion rate $r = 0.3\text{ yr}^{-1}$ over $t = 20\text{ yr}$ ($rt = 6$), the integrated cell-years of exposure are:
+
+$$
+\int_0^{20} e^{0.3\tau}\,d\tau = \frac{e^{6} - 1}{0.3} \approx 1341\text{ cell-years}, \qquad \frac{1341}{20} \approx 67.
+$$
+
+In plain text, this is (e^6 − 1)/0.3 = 1341 cell-years of exposure instead of $20$, about 67 times as many. The expansions of [clonal hematopoiesis](../../geroscience/modules/03b-clonal-hematopoiesis-and-circulating-factors.md) are this process caught in a tissue where most clones never become cancers.
 
 ## How the second copy is lost
 
@@ -50,22 +96,32 @@ The mechanisms are those of the [aneuploidy](12-nondisjunction-aneuploidy-and-ma
 ## Common mistakes
 
 - Calling an inherited tumor suppressor allele dominant at the level of the cell.
-- Expecting every carrier of a predisposing allele to develop a tumor; with a Poisson mean of three, about 5% develop none.
-- Reading a straight line on a log–log incidence plot as proof that exactly k mutations are required; other processes can produce similar slopes.
-- Forgetting that a mutator raises a k-step probability by F^k, not by F.
+- Expecting every carrier of a predisposing allele to develop a tumor; with a Poisson mean of $m = 3$, about $5\%$ ($e^{-3} = 0.0498$) develop none.
+- Reading a straight line on a log–log incidence plot as proof that exactly $k$ mutations are required; other processes can produce similar slopes.
+- Forgetting that a mutator raises a $k$-step probability by $F^k$, not by $F$.
 - Treating loss of heterozygosity as one mechanism; copy number separates deletion and chromosome loss from mitotic recombination and reduplication.
 
 ## Worked example
 
-**Problem.** In a synthetic family study, 8% of carriers of an inherited allele never develop a tumor. Assuming tumors arise independently, what is the mean number per carrier, and what fraction have tumors in both eyes if the mean divides equally between them?
+**Problem.** In a synthetic family study, $8\%$ of carriers of an inherited allele never develop a tumor ($p_0 = 0.08$). Assuming tumors arise independently, what is the mean number per carrier, and what fraction have tumors in both eyes if the mean divides equally between them?
 
-**Step 1: mean.** m = −ln 0.08 = 2.53 tumors per carrier.
+**Step 1: mean.** Inverting $p_0 = e^{-m}$ gives m = −ln 0.08 = 2.53 tumors per carrier:
 
-**Step 2: per eye.** The mean per eye is 1.26, so each eye is tumor-free with probability e^(−1.26) = 0.283.
+$$
+m = -\ln(0.08) \approx 2.526 \approx 2.53, \qquad \frac{m}{2} \approx 1.263 \approx 1.26\text{ per eye.}
+$$
 
-**Step 3: bilateral.** Both eyes are affected in (1 − 0.283)² = 0.514 of carriers, and one eye in 2 × 0.283 × 0.717 = 0.406.
+**Step 2: per eye.** The mean per eye is $1.26$, so each eye is tumor-free with probability e^(−1.26) = 0.283 ($q_{\text{eye}} = e^{-1.263} \approx 0.283$).
 
-**Step 4: reading the result.** A lower mean gives more unaffected and unilateral carriers. In a pedigree this is lower penetrance, but the cellular mechanism, two hits with the first inherited, is unchanged.
+**Step 3: bilateral and unilateral fractions.**
+
+$$
+P(\text{bilateral}) = (1 - 0.283)^2 = 0.514, \qquad P(\text{unilateral}) = 2(0.283)(0.717) = 0.406.
+$$
+
+In plain text, both eyes are affected in (1 − 0.283)² = 0.514 of carriers, and one eye in 2 × 0.283 × 0.717 = 0.406.
+
+**Step 4: reading the result.** A lower mean $m$ gives more unaffected and unilateral carriers. In a pedigree this appears as lower penetrance, but the cellular mechanism—two hits with the first inherited—is unchanged.
 
 ## Limits of this lesson
 

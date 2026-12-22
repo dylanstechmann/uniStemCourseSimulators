@@ -1,37 +1,119 @@
 # Factorizations, linear maps and coordinate geometry
 
-Elimination, a change of basis and a quadratic-form substitution can all involve multiplying matrices, but they preserve different objects. A row operation changes a system of equations without changing its solution set. Similarity changes coordinates for a linear map. Congruence changes the matrix representing a quadratic form. This reading connects [elimination](01-linear-systems-elimination-and-rank.md), [basis coordinates](02-vector-spaces-bases-and-coordinate-transforms.md) and [symmetric forms](09-symmetric-matrices-spectral-theorem-and-quadratic-forms.md), using original exact matrices. Algorithm implementation and performance belong to Programming; the emphasis here is algebraic structure and proof.
+Gaussian elimination, a change of basis for a linear operator, and a coordinate substitution in a quadratic form all take the shape of matrix products, yet they preserve fundamentally different mathematical objects. Row operations transform a linear system without altering its solution set. Similarity ($S^{-1}AS$) changes coordinates for a linear map. Congruence ($S^\top A S$) changes the matrix representing a symmetric quadratic form. This reading connects [elimination](01-linear-systems-elimination-and-rank.md), [basis coordinates](02-vector-spaces-bases-and-coordinate-transforms.md), and [symmetric forms](09-symmetric-matrices-spectral-theorem-and-quadratic-forms.md) using original exact matrices. Algorithm implementation and runtime performance belong to Programming; the focus here is algebraic structure, transformation rules, and exact verification.
 
 ## Factor a sequence of row operations
 
-Let A have rows (0,2,1), (2,1,1) and (4,3,3). Its first diagonal entry is zero, so a naive first-pivot division fails even though the matrix is invertible. Interchange the first two rows with permutation P. The reordered matrix has rows (2,1,1), (0,2,1) and (4,3,3). Eliminate the first entry of row three using multiplier two, leaving (0,1,1). Eliminate its second entry with multiplier one half, leaving (0,0,1/2).
+Consider the $3 \times 3$ matrix $A$ whose top-left entry is zero:
 
-The resulting upper-triangular U has rows (2,1,1), (0,2,1), (0,0,1/2). The corresponding lower-triangular L has unit diagonal, L31=2 and L32=1/2, with other strict-lower entries zero. Direct multiplication verifies PA=LU. The equality is an identity between matrices, not just agreement for one chosen right-hand side. To solve Ax=b, solve Ly=Pb and then Ux=y. The permutation must also act on b. Forgetting it can produce an exact solution of the wrong equations.
+$$
+A = \begin{bmatrix}0 & 2 & 1 \\ 2 & 1 & 1 \\ 4 & 3 & 3\end{bmatrix}.
+$$
 
-Here det(U)=2 and det(L)=1, while det(P)=−1, so det(A)=−2. A zero original diagonal entry did not imply zero determinant. In larger pivoted factorizations, row swaps occurring after elimination has started also require consistent treatment of previously stored multipliers. The small example isolates the algebra; it is not a complete numerical pivoting implementation or an argument that every matrix admits an unpermuted LU factorization.
+Because $a_{11} = 0$, a naive first-pivot division fails even though $A$ is invertible. Interchange the first two rows using the permutation matrix $P$ to bring pivot $2$ into the $(1, 1)$ position:
 
-For rehearsal, take A with rows (0,1,2), (1,1,0), (2,3,1). Again swap the first two rows. Multipliers two and one lead to U with rows (1,1,0), (0,1,2), (0,0,−1). Check PA=LU entry by entry and infer det(A)=1. Treat a matrix factorization as a claim that can be verified independently by multiplication.
+$$
+PA = \begin{bmatrix}0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1\end{bmatrix}\begin{bmatrix}0 & 2 & 1 \\ 2 & 1 & 1 \\ 4 & 3 & 3\end{bmatrix} = \begin{bmatrix}2 & 1 & 1 \\ 0 & 2 & 1 \\ 4 & 3 & 3\end{bmatrix}.
+$$
+
+Eliminate the first entry of row $3$ using multiplier $\ell_{31} = 4/2 = 2$ ($R_3 \leftarrow R_3 - 2R_1$), leaving $(0, 1, 1)$. Next eliminate its second entry using multiplier $\ell_{32} = 1/2$ ($R_3 \leftarrow R_3 - \frac{1}{2}R_2$), leaving $(0, 0, 1/2)$. Collecting the multipliers into unit lower-triangular $L$ and the reduced rows into upper-triangular $U$ yields the exact matrix identity
+
+$$
+PA = LU,
+\qquad
+L = \begin{bmatrix}1 & 0 & 0 \\ 0 & 1 & 0 \\ 2 & 1/2 & 1\end{bmatrix},
+\qquad
+U = \begin{bmatrix}2 & 1 & 1 \\ 0 & 2 & 1 \\ 0 & 0 & 1/2\end{bmatrix}.
+$$
+
+Direct multiplication confirms $PA = LU$ entry by entry: it is an exact matrix identity, not merely agreement on one right-hand side. To solve $A\mathbf{x} = \mathbf{b}$, permute $\mathbf{b}$ first and solve two triangular systems sequentially:
+
+$$
+L\mathbf{y} = P\mathbf{b}, \qquad U\mathbf{x} = \mathbf{y}.
+$$
+
+Forgetting to apply $P$ to $\mathbf{b}$ produces the exact solution to the wrong system of equations. Taking determinants across $PA = LU$ gives $(\det P)(\det A) = (\det L)(\det U)$: here $\det U = 2 \cdot 2 \cdot \frac{1}{2} = 2$, $\det L = 1$, and $\det P = -1$ (one row swap), so $\det A = -2$. A zero entry on the initial diagonal never implies a zero determinant. In larger pivoted factorizations, row swaps occurring after earlier elimination steps must also permute the previously recorded subdiagonal multipliers in $L$. This small example isolates the exact algebra; it is not a full numerical pivoting implementation or a claim that every invertible matrix admits an unpermuted $LU$ factorization.
+
+For rehearsal, take $A = \begin{bmatrix}0 & 1 & 2 \\ 1 & 1 & 0 \\ 2 & 3 & 1\end{bmatrix}$. Swapping rows $1$ and $2$ and eliminating with multipliers $\ell_{31} = 2$ and $\ell_{32} = 1$ gives
+
+$$
+P = \begin{bmatrix}0 & 1 & 0 \\ 1 & 0 & 0 \\ 0 & 0 & 1\end{bmatrix},
+\qquad
+L = \begin{bmatrix}1 & 0 & 0 \\ 0 & 1 & 0 \\ 2 & 1 & 1\end{bmatrix},
+\qquad
+U = \begin{bmatrix}1 & 1 & 0 \\ 0 & 1 & 2 \\ 0 & 0 & -1\end{bmatrix}.
+$$
+
+Checking $PA = LU$ entry by entry verifies the factorization and gives $\det A = (-1)\det U = (-1)(-1) = 1$. Always treat a matrix factorization as a verifiable algebraic identity.
 
 ## Similarity represents the same map
 
-Let S have columns (1,0) and (1,1), and write a physical vector as x=Sz. Then x=(z1+z2,z2), so z=S inverse x. If a standard-coordinate map is A=diag(2,3), its z-coordinate matrix is B=S inverse A S, with rows (2,−1) and (0,3). Derive this by applying the map to x=Sz and then converting the output back to z coordinates. Do not memorize a multiplication order without identifying input and output coordinates.
+Let the basis matrix $S = \begin{bmatrix}1 & 1 \\ 0 & 1\end{bmatrix}$ link physical standard coordinates $\mathbf{x}$ and basis coordinates $\mathbf{z}$ via $\mathbf{x} = S\mathbf{z}$, so $\mathbf{x} = (z_1 + z_2, z_2)^\top$ and $\mathbf{z} = S^{-1}\mathbf{x}$ with $S^{-1} = \begin{bmatrix}1 & -1 \\ 0 & 1\end{bmatrix}$. If a linear operator acts in standard coordinates as $A = \operatorname{diag}(2, 3) = \begin{bmatrix}2 & 0 \\ 0 & 3\end{bmatrix}$, mapping $\mathbf{z} \mapsto \mathbf{x} = S\mathbf{z} \mapsto A S\mathbf{z} \mapsto S^{-1}A S\mathbf{z}$ yields its $\mathbf{z}$-coordinate matrix representation:
 
-B has the same eigenvalues two and three as A. Indeed, if Ax=lambda x, then B(S inverse x)=lambda(S inverse x); similarity carries eigenvectors between representations. More generally det(B−lambda I)=det[S inverse(A−lambda I)S]=det(A−lambda I), which proves characteristic-polynomial invariance. The names of vector components change, while the underlying linear map does not.
+$$
+B = S^{-1}AS = \begin{bmatrix}1 & -1 \\ 0 & 1\end{bmatrix}\begin{bmatrix}2 & 0 \\ 0 & 3\end{bmatrix}\begin{bmatrix}1 & 1 \\ 0 & 1\end{bmatrix} = \begin{bmatrix}2 & -1 \\ 0 & 3\end{bmatrix}.
+$$
+
+Derive this product order by tracking input and output coordinate frames rather than memorizing a formula.
+
+Because $B$ and $A$ are **similar**, they share the exact same eigenvalues ($2$ and $3$), trace ($5$), and determinant ($6$). Indeed, if $A\mathbf{x} = \lambda\mathbf{x}$, then $B(S^{-1}\mathbf{x}) = S^{-1}A\mathbf{x} = \lambda(S^{-1}\mathbf{x})$, so similarity carries eigenvectors directly between coordinate frames. More generally, multiplicative determinant invariance proves characteristic-polynomial invariance:
+
+$$
+\det(B - \lambda I) = \det\!\left(S^{-1}(A - \lambda I)S\right) = \det(S^{-1})\det(A - \lambda I)\det(S) = \det(A - \lambda I).
+$$
+
+The numerical coordinates of vectors change under $S$, while the underlying linear map and its spectrum do not.
 
 ## A nonorthogonal basis changes the coordinate metric
 
-For z=(1,2), the physical vector is x=(3,2). Its Euclidean norm squared is thirteen, although z transpose z equals five. In the new basis the same physical norm is z transpose G z, where G=S transpose S has rows (1,1), (1,2). The basis is invertible but not orthonormal. Treating coordinate entries as orthonormal physical components would change lengths and projection geometry.
+For $\mathbf{z} = (1, 2)^\top$, the physical vector is $\mathbf{x} = S\mathbf{z} = (3, 2)^\top$. Its true squared Euclidean length is $\|\mathbf{x}\|_2^2 = 3^2 + 2^2 = 13$, whereas the naive coordinate sum of squares is $\mathbf{z}^\top\mathbf{z} = 1^2 + 2^2 = 5$. Substituting $\mathbf{x} = S\mathbf{z}$ reveals the coordinate metric (Gram matrix) $G = S^\top S$:
 
-This explains how B can look nonsymmetric even though the original A is symmetric. Its correct self-adjoint relation in these coordinates is B transpose G=GB, which you can check directly. Symmetry of a numerical array depends on the coordinate metric; orthonormal coordinates make that metric the identity. This bounded example does not introduce a general tensor calculus, but it prevents an incorrect conclusion that changing to any invertible basis preserves ordinary transpose symmetry.
+$$
+\|\mathbf{x}\|_2^2 = \mathbf{x}^\top\mathbf{x} = \mathbf{z}^\top (S^\top S)\mathbf{z} = \mathbf{z}^\top G\mathbf{z},
+\qquad
+G = S^\top S = \begin{bmatrix}1 & 1 \\ 1 & 2\end{bmatrix}.
+$$
+
+The basis $S$ is invertible but not orthonormal ($G \ne I$). Treating nonorthogonal coordinate entries as orthonormal physical components distorts lengths, angles, and orthogonal projections.
+
+This metric also explains why $B = \begin{bmatrix}2 & -1 \\ 0 & 3\end{bmatrix}$ looks nonsymmetric even though $A = \operatorname{diag}(2, 3)$ is symmetric. The coordinate-invariant self-adjoint identity $\mathbf{x}_1^\top(A\mathbf{x}_2) = (A\mathbf{x}_1)^\top\mathbf{x}_2$ transforms into
+
+$$
+\mathbf{z}_1^\top (GB)\mathbf{z}_2 = \mathbf{z}_1^\top (B^\top G)\mathbf{z}_2 \iff B^\top G = GB,
+$$
+
+which holds identically for $B$ and $G$ above (both sides equal $\begin{bmatrix}2 & 2 \\ 2 & 5\end{bmatrix}$). Ordinary transpose symmetry ($B^\top = B$) holds automatically only in orthonormal coordinates where $G = I$. This bounded example does not introduce full tensor calculus, but it guards against the error of assuming every invertible basis change preserves matrix transpose symmetry.
 
 ## Congruence represents the same scalar form
 
-For the physical quadratic form x transpose A x, substitute x=Sz. The new coefficient matrix is C=S transpose A S, with rows (2,2), (2,5). This is congruence, not similarity. Its eigenvalues in the ordinary z-coordinate Euclidean metric are six and one, unlike the map eigenvalues two and three. The scalar form remains identical after the coordinate substitution; its matrix eigenvalues need not remain identical.
+Now consider the physical quadratic form $q(\mathbf{x}) = \mathbf{x}^\top A\mathbf{x}$. Substituting $\mathbf{x} = S\mathbf{z}$ transforms the matrix of coefficients by **congruence**, not similarity:
 
-Positive definiteness is preserved by invertible congruence: nonzero z gives nonzero Sz, so z transpose C z=(Sz) transpose A(Sz)>0 when A is positive definite. That argument proves the property without assuming the eigenvalues were preserved. State what invariant you are claiming before choosing a matrix transformation.
+$$
+\mathbf{x}^\top A\mathbf{x} = (S\mathbf{z})^\top A(S\mathbf{z}) = \mathbf{z}^\top C\mathbf{z},
+\qquad
+C = S^\top A S = \begin{bmatrix}1 & 0 \\ 1 & 1\end{bmatrix}\begin{bmatrix}2 & 0 \\ 0 & 3\end{bmatrix}\begin{bmatrix}1 & 1 \\ 0 & 1\end{bmatrix} = \begin{bmatrix}2 & 2 \\ 2 & 5\end{bmatrix}.
+$$
+
+In the ordinary $\mathbf{z}$-coordinate Euclidean metric, $C$ has trace $7$, determinant $6$, and eigenvalues $6$ and $1$—completely different from the operator eigenvalues $2$ and $3$ of $A$. The scalar value $q(\mathbf{x}) = \mathbf{z}^\top C\mathbf{z}$ is invariant at every point, even though the matrix eigenvalues of $C$ change under nonorthogonal congruence.
+
+What congruence does preserve is **definiteness** (and, by Sylvester's law of inertia, the counts of positive, negative, and zero eigenvalues): if $A$ is positive definite and $S$ is invertible, then every $\mathbf{z} \ne \mathbf{0}$ maps to $S\mathbf{z} \ne \mathbf{0}$, so
+
+$$
+\mathbf{z}^\top C\mathbf{z} = (S\mathbf{z})^\top A(S\mathbf{z}) > 0 \qquad (\mathbf{z} \ne \mathbf{0}).
+$$
+
+This proves positive definiteness directly without falsely claiming eigenvalue invariance. Always state which geometric object and invariant you are preserving before choosing between similarity $S^{-1}AS$ and congruence $S^\top AS$.
 
 ## Linear functionals transform differently from vectors
 
-A scalar functional d transpose x with standard coefficients d=(1,2) becomes d transpose Sz. Its coefficient column in z coordinates is S transpose d=(1,3), not S inverse d. For z=(1,2), both representations give seven. A physical vector's coordinates and a linear functional's coefficients therefore follow different rules. In orthonormal coordinates, identifying vectors and functionals through the Euclidean inner product can conceal that distinction; the Gram matrix makes it explicit here.
+Consider a linear scalar functional $\varphi(\mathbf{x}) = \mathbf{d}^\top\mathbf{x}$ with standard-coordinate coefficients $\mathbf{d} = (1, 2)^\top$. Substituting $\mathbf{x} = S\mathbf{z}$ gives
 
-The [subspace/map assignment](../assignments/coursework-01-subspaces-and-maps.md) asks for proofs and consistency checks using distinct rectangular data. Keep systems, maps, metric forms and functionals separate in every ledger. MIT OCW [18.06 Linear Algebra Spring 2010 syllabus](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/) and [calendar](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/calendar/) are link-only scope comparators. All explanations, proofs, matrices and problems here are original and developed with substantial AI assistance; no source exercise or figure was imported. General numerical factorization, abstract dual-space theory and qualified proof/workload review remain outside this selected treatment. The course is partial and unreviewed.
+$$
+\mathbf{d}^\top\mathbf{x} = \mathbf{d}^\top (S\mathbf{z}) = (S^\top\mathbf{d})^\top\mathbf{z},
+\qquad
+S^\top\mathbf{d} = \begin{bmatrix}1 & 0 \\ 1 & 1\end{bmatrix}\begin{bmatrix}1 \\ 2\end{bmatrix} = \begin{bmatrix}1 \\ 3\end{bmatrix} \ne S^{-1}\mathbf{d} = \begin{bmatrix}-1 \\ 2\end{bmatrix}.
+$$
+
+For $\mathbf{z} = (1, 2)^\top$ and $\mathbf{x} = (3, 2)^\top$, both coordinate pairings evaluate to the exact same scalar: $\mathbf{d}^\top\mathbf{x} = 1(3) + 2(2) = 7$ and $(S^\top\mathbf{d})^\top\mathbf{z} = 1(1) + 3(2) = 7$. Vector coordinates transform contravariantly via $S^{-1}$, whereas linear-functional coefficients transform covariantly via $S^\top$. In orthonormal bases ($S^{-1} = S^\top$), the Euclidean inner product hides this distinction; a nonorthogonal basis makes the role of the Gram matrix explicit.
+
+The [subspace/map assignment](../assignments/coursework-01-subspaces-and-maps.md) asks for proofs and consistency checks using distinct rectangular data. Keep linear systems, maps, metric forms, and functionals separate in every ledger. MIT OCW [18.06 Linear Algebra Spring 2010 syllabus](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/syllabus/) and [calendar](https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/pages/calendar/) are link-only scope comparators. All explanations, proofs, matrices, and problems here are original and developed with substantial AI assistance; no source exercise or figure was imported. General numerical factorization, abstract dual-space theory, and qualified proof/workload review remain outside this selected treatment. The course is partial and unreviewed.

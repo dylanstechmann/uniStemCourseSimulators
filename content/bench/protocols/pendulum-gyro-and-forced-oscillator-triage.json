@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "id": "pendulum-gyro-and-forced-oscillator-triage",
+  "version": "0.1.0",
+  "title": "Forced damped oscillator, resonance & sensor-DAQ calibration triage",
+  "layer": 2,
+  "summary": "Calibrate and triage a synthetic benchtop torsional/pendulum forced damped harmonic oscillator (f0 = 2.50 Hz, nominal ζ = 0.040, Q = 12.5, φ(f0) = −90°, small-angle regime θ ≤ 10°): run a static sensor zero-offset check, remove the mechanical transport lock pin, measure unforced ring-down logarithmic decrement, acquire a forced frequency sweep (amplitude and phase lag), run a small-vs-large-angle amplitude-linearity check, disarm the harmonic drive motor, inspect magnetic-damper and accelerometer alignment, and issue a dataset disposition. Synthetic educational simulation only — not industrial vibration qualification, metrology accreditation, or real drive-hardware SOP guidance.",
+  "scenario": "A synthetic benchtop torsional/pendulum harmonic oscillator rig (undamped natural frequency f0 = 2.50 Hz, nominal light viscous damping ζ = 0.040, Q = 1/(2ζ) = 12.5, phase lag φ(f0) = −90°, optical encoder plus MEMS accelerometer DAQ) is queued for resonance and calibration verification. Perform a static sensor zero-offset check at rest and remove the mechanical transport lock pin before energizing the harmonic drive. Use free small-angle ring-down logarithmic decrement, a forced frequency sweep across resonance, an amplitude-linearity probe (small angle ≤ 10° vs as-configured drive), and a disarmed physical inspection of the magnetic damper gap and sensor mount to separate nominal linear damped resonance from excessive eddy-current damper drag (ζ ≈ 0.14, Q ≈ 3.6), accelerometer axis tilt bias (+18° gravity DC offset and cos(18°) amplitude scale drop), or nonlinear large-angle detuning (θ > 35° softening peak downward to ~2.38 Hz). Disarm the harmonic drive motor to standby before submitting your diagnosis and disposition. Synthetic educational simulation only — not accredited metrology calibration or operational motor-drive safety instructions.",
+  "guided_steps": [
+    "Run the static sensor zero-offset check at rest (while the rotor is locked at 0°) to screen for static gravity projection on the MEMS accelerometer (nominal |α| ≤ 0.5°; a +18° mount tilt produces a_DC ≈ +3.03 m/s² / +0.309 g).",
+    "Remove the mechanical transport lock pin so the torsional pendulum rotor can swing freely without stalling the drive.",
+    "Run the unforced small-angle free ring-down test (θ0 ≈ 8°, 5 cycles) to extract damped frequency fd, logarithmic decrement δ, damping ratio ζ, quality factor Q = 1/(2ζ), and decay time constant τ (nominal ζ ≈ 0.040, Q ≈ 12.5, τ ≈ 1.59 s; heavy eddy-current drag shifts to ζ ≈ 0.14, Q ≈ 3.6, τ ≈ 0.45 s).",
+    "Run a forced frequency sweep bracketing f0 = 2.50 Hz and both −3 dB edges (e.g., 1.80 to 3.20 Hz) to inspect peak frequency, peak angle θ_enc vs θ_acc, quadrature phase φ(2.50 Hz) ≈ −90°, half-power bandwidth Δf = f0/Q, and peak symmetry.",
+    "Run the amplitude-linearity check using a small-angle probe (≤ 10°, e.g., 6.0°) to test whether peak frequency and phase depend on amplitude (nonlinear large-angle softening shifts θ > 35° down to ~2.38 Hz, whereas reducing to ≤ 10° restores linear f0 = 2.50 Hz) and check the accelerometer-to-encoder scale ratio.",
+    "Disarm the harmonic drive motor to verified standby before touching the rig.",
+    "Physically inspect the eddy-current magnetic damper air gap (nominal 12.0 mm), accelerometer mounting bracket level (nominal 0.0°), and drive amplifier gain jumper (nominal 1× small-angle).",
+    "Submit your fault classification and dataset disposition: accept the synthetic calibration dataset only for a verified nominal linear damped oscillator that passed all checks; hold for bench remediation on any damper-drag, tilted-sensor, or nonlinear-drive condition."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_natural_freq_hz",
+      "value": 2.5,
+      "unit": "Hz",
+      "label": "Nominal undamped natural frequency f0",
+      "source": {
+        "kind": "cited",
+        "source_id": "dynamics-ref-mit-ocw-2-003sc-vibration",
+        "location": "SDOF mechanical vibration natural frequency and harmonic response basics"
+      }
+    },
+    {
+      "name": "nominal_damping_ratio",
+      "value": 0.04,
+      "unit": "ratio",
+      "label": "Nominal light viscous damping ratio ζ",
+      "source": {
+        "kind": "cited",
+        "source_id": "dynamics-ref-mit-ocw-2-003sc-vibration",
+        "location": "Underdamped free decay, damping ratio ζ, and logarithmic decrement"
+      }
+    },
+    {
+      "name": "nominal_quality_factor",
+      "value": 12.5,
+      "unit": "Q",
+      "label": "Nominal quality factor Q = 1/(2ζ)",
+      "source": {
+        "kind": "cited",
+        "source_id": "dynamics-ref-mit-ocw-2-003sc-vibration",
+        "location": "Resonance amplification factor Q and half-power bandwidth Δf = f0/Q"
+      }
+    },
+    {
+      "name": "nominal_phase_at_f0_deg",
+      "value": -90.0,
+      "unit": "°",
+      "label": "Nominal quadrature phase lag at f = f0",
+      "source": {
+        "kind": "cited",
+        "source_id": "dynamics-ref-mit-ocw-2-003sc-vibration",
+        "location": "Forced harmonic excitation steady-state phase lag crossing −90° at resonance"
+      }
+    },
+    {
+      "name": "small_angle_limit_deg",
+      "value": 10.0,
+      "unit": "°",
+      "label": "Upper angular amplitude bound for linear small-angle regime",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-801sc-mechanics-syllabus",
+        "location": "Simple harmonic motion and small-angle pendulum approximation sin θ ≈ θ"
+      }
+    },
+    {
+      "name": "nonlinear_angle_flag_deg",
+      "value": 35.0,
+      "unit": "°",
+      "label": "Large-angle amplitude threshold flagging strong sin θ softening",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-801sc-mechanics-syllabus",
+        "location": "Finite-amplitude pendulum restoring torque sin θ ≈ θ − θ³/6 and period lengthening"
+      }
+    },
+    {
+      "name": "max_static_tilt_offset_deg",
+      "value": 0.5,
+      "unit": "°",
+      "label": "Allowed static accelerometer plumb-alignment tolerance (±)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Benchtop mounting tolerance keeping static gravity DC leakage below 0.01 g."
+      }
+    },
+    {
+      "name": "eddy_drag_damping_min",
+      "value": 0.1,
+      "unit": "ratio",
+      "label": "Elevated damping ratio threshold flagging eddy-current damper drag",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Damping ratio ≥ 0.10 (Q ≤ 5) flags excessive magnetic brake drag relative to the ζ = 0.040 baseline."
+      }
+    },
+    {
+      "name": "nominal_damper_gap_mm",
+      "value": 12.0,
+      "unit": "mm",
+      "label": "Nominal eddy-current brake magnet air gap",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Baseline retracted magnet gap corresponding to nominal light damping ζ ≈ 0.040."
+      }
+    },
+    {
+      "name": "nominal_static_drive_deg",
+      "value": 0.46,
+      "unit": "°",
+      "label": "Nominal small-angle quasi-static drive deflection θ_st (1× gain)",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Quasi-static harmonic torque amplitude producing θ_peak ≈ Q·θ_st ≈ 5.8° within the ≤ 10° linear regime."
+      }
+    },
+    {
+      "name": "ringdown_initial_angle_deg",
+      "value": 8.0,
+      "unit": "°",
+      "label": "Calibrated small-angle free ring-down release angle",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Small-angle mechanical catch release keeping free ring-down cleanly in the linear regime."
+      }
+    },
+    {
+      "name": "ringdown_cycles_counted",
+      "value": 5,
+      "unit": "cycles",
+      "label": "Free-decay cycles counted for logarithmic decrement",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Five cycles (~2.0 s) resolve both nominal (ζ = 0.040) and heavy eddy-drag (ζ = 0.14) decay envelopes."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "run_static_zero_offset_check",
+      "label": "Run static sensor zero-offset check",
+      "params": []
+    },
+    {
+      "name": "remove_transport_lock_pin",
+      "label": "Remove mechanical transport lock pin",
+      "params": []
+    },
+    {
+      "name": "run_free_ringdown_test",
+      "label": "Run free ring-down logarithmic decrement test",
+      "params": []
+    },
+    {
+      "name": "run_frequency_sweep",
+      "label": "Run forced frequency sweep (amplitude & phase)",
+      "params": [
+        {
+          "name": "start_freq_hz",
+          "label": "Sweep start frequency",
+          "type": "number",
+          "min": 1.0,
+          "max": 3.5,
+          "unit": "Hz"
+        },
+        {
+          "name": "end_freq_hz",
+          "label": "Sweep end frequency",
+          "type": "number",
+          "min": 1.5,
+          "max": 4.5,
+          "unit": "Hz"
+        }
+      ]
+    },
+    {
+      "name": "run_amplitude_linearity_check",
+      "label": "Run amplitude-linearity check (small vs configured drive)",
+      "params": [
+        {
+          "name": "probe_target_angle_deg",
+          "label": "Probe target resonant amplitude",
+          "type": "number",
+          "min": 2.0,
+          "max": 45.0,
+          "unit": "°"
+        }
+      ]
+    },
+    {
+      "name": "disarm_drive_motor",
+      "label": "Disarm harmonic drive motor to standby",
+      "params": []
+    },
+    {
+      "name": "inspect_damper_and_sensor_alignment",
+      "label": "Inspect magnetic damper gap & sensor alignment",
+      "params": []
+    },
+    {
+      "name": "submit_oscillator_diagnosis",
+      "label": "Submit forced oscillator diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Oscillator & DAQ diagnosis",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-linear-damped-resonance",
+              "label": "Nominal linear damped resonance (f0 ≈ 2.50 Hz, ζ ≈ 0.040, Q ≈ 12.5, φ(f0) ≈ −90°, θ ≤ 10°)"
+            },
+            {
+              "value": "eddy-current-damper-drag",
+              "label": "Eddy-current damper drag (excess damping ζ ≈ 0.14, Q ≈ 3.6, shortened τ & broad bandwidth)"
+            },
+            {
+              "value": "accelerometer-axis-tilt-bias",
+              "label": "Accelerometer axis tilt bias (+18° static gravity DC offset & cos(18°) amplitude drop; f0 & Q nominal)"
+            },
+            {
+              "value": "nonlinear-large-angle-detuning",
+              "label": "Nonlinear large-angle detuning (θ > 35° softening shift to ~2.38 Hz & skew; small-angle probe restores f0 = 2.50 Hz)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Calibration dataset disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "accept-calibration-dataset",
+              "label": "Accept synthetic oscillator calibration & frequency-response dataset"
+            },
+            {
+              "value": "hold-for-bench-remediation",
+              "label": "Hold dataset and remediate bench setup (adjust damper gap, re-level sensor, or reduce drive gain)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "static-zero-offset-checked",
+      "severity": "critical",
+      "description": "Complete the static accelerometer zero-offset check at rest before energizing the harmonic drive motor.",
+      "rationale": "Measuring static DC output at 0° immediately detects gravity projection from a tilted sensor axis (a_DC = g·sin α) before dynamic tests start.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "transport-lock-pin-removed",
+      "severity": "major",
+      "description": "Remove the mechanical transport lock pin before running free ring-down or forced frequency-sweep tests.",
+      "rationale": "Energizing or releasing the pendulum with the zero-stop lock pin engaged risks drive stall and mechanical damage.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "ringdown-decrement-measured",
+      "severity": "critical",
+      "description": "Run the unforced small-angle free ring-down test to extract fd, logarithmic decrement δ, damping ratio ζ, Q, and decay constant τ.",
+      "rationale": "Logarithmic decrement depends on peak ratios and is scale-invariant, cleanly separating true eddy-current viscous drag from sensor gain error or forced nonlinear detuning.",
+      "source": {
+        "kind": "cited",
+        "source_id": "dynamics-ref-mit-ocw-2-003sc-vibration",
+        "location": "Free damped SDOF vibration, logarithmic decrement, and damping ratio estimation"
+      }
+    },
+    {
+      "id": "frequency-sweep-measured",
+      "severity": "critical",
+      "description": "Acquire a forced frequency sweep bracketing f0 = 2.50 Hz and both −3 dB edges (e.g., 1.80–3.20 Hz) to measure peak frequency, amplitude, phase lag φ(f0), bandwidth, and peak symmetry.",
+      "rationale": "Sweeping across resonance verifies the −90° quadrature phase crossing at f0, half-power Q = f0/Δf, and detects large-angle softening shifts or excessive bandwidth broadening.",
+      "source": {
+        "kind": "cited",
+        "source_id": "dynamics-ref-mit-ocw-2-003sc-vibration",
+        "location": "Forced harmonic response, magnification factor, phase lag, and half-power bandwidth"
+      }
+    },
+    {
+      "id": "amplitude-linearity-verified",
+      "severity": "major",
+      "description": "Run the amplitude-linearity check with a small-angle probe (≤ 10°) to compare small-angle vs as-configured resonant frequency and accelerometer-to-encoder scale ratio.",
+      "rationale": "Dropping drive amplitude into the ≤ 10° linear regime removes cubic restoring-torque softening (sin θ ≈ θ − θ³/6) and restores f0 = 2.50 Hz when detuning was driven by excessive angle.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-801sc-mechanics-syllabus",
+        "location": "Simple pendulum small-angle approximation and finite-amplitude nonlinear period lengthening"
+      }
+    },
+    {
+      "id": "damper-and-sensor-inspected",
+      "severity": "major",
+      "description": "Physically inspect the eddy-current damper air gap, accelerometer mounting bracket level, and drive-gain preset while the drive motor is disarmed.",
+      "rationale": "Disarmed physical inspection ties dynamic anomalies to the exact mechanical or DAQ setup error without risking live-rotor contact.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "drive-disarmed-at-standby",
+      "severity": "critical",
+      "description": "Disarm the harmonic drive motor to verified standby before submitting the final diagnosis and disposition.",
+      "rationale": "Returning the harmonic exciter to 0% torque standby prevents unintended rotor motion during post-test inspection or teardown.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the oscillator bench condition accurately as nominal linear damped resonance, eddy-current damper drag, accelerometer axis tilt bias, or nonlinear large-angle detuning.",
+      "rationale": "Targeted remediation (retracting damper magnets, re-leveling the accelerometer bracket, or reducing drive gain) requires distinguishing mechanical damping, sensor tilt, and nonlinear excitation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-dataset-disposition",
+      "severity": "critical",
+      "description": "Accept the synthetic calibration dataset only when a verified nominal linear damped oscillator passed all pre-checks and diagnostics; hold for bench remediation on any faulted or unverified run.",
+      "rationale": "Accepting frequency-response datasets corrupted by excessive damper drag, tilted sensor gain/offset, or large-angle softening biases downstream modal identification.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "dynamics-ref-mit-ocw-2-003sc-vibration",
+      "use": "Link-only curriculum comparator for SDOF damped free ring-down, logarithmic decrement, forced resonance magnification, phase lag, and half-power bandwidth."
+    },
+    {
+      "source_id": "mit-801sc-mechanics-syllabus",
+      "use": "Link-only curriculum comparator for simple harmonic motion, pendulum small-angle linearity, and large-angle restoring-torque softening."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational simulation only — not accredited metrology calibration, industrial modal-testing qualification, or operational motor-drive safety instructions.",
+    "Single-degree-of-freedom viscous damping, single-harmonic Duffing softening (sin θ ≈ θ − θ³/6), and ideal rigid-bracket gravity projection omit Coulomb bearing stiction, multi-harmonic distortion, higher structural modes, and transverse cross-axis accelerometer sensitivity.",
+    "Real motorized harmonic oscillators, gyroscopes, and magnetic brakes involve rotating pinch hazards, energized windings, and strong neodymium magnets; always follow institutional lab SOPs and lock-out procedures."
+  ]
+}

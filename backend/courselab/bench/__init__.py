@@ -8,11 +8,13 @@ from typing import Literal
 
 from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_validator
 
+from .afm_mechanobiology_triage import AfmMechanobiologyTriageModel
 from .aseptic_change import AsepticMediumChange
 from .autoclave import AutoclaveValidation
 from .bioprinting_check import ScaffoldBioprintingCheck
 from .bioreactor_do_cascade import BioreactorDissolvedOxygenCascade
 from .bsc import BiosafetyCabinetSession
+from .calorimetry_gas_triage import CalorimetryGasTriageModel
 from .cell_count import HemocytometerCount
 from .concrete_rebar_qa_triage import ConcreteRebarQaTriageModel
 from .contamination import ContaminationDiagnosis
@@ -23,12 +25,15 @@ from .elisa_assay_triage import ElisaAssayTriageModel
 from .embedded_pid_triage import EmbeddedPidAliasingTriage
 from .engine import ActionRejected, ProtocolInvalid, ProtocolModel, replay
 from .enzyme_uvvis_triage import EnzymeUvVisTriageModel
+from .experimental_audit_triage import ExperimentalAuditTriageModel
 from .exposure import ExposureResponse
+from .forced_oscillator_triage import ForcedOscillatorTriageModel
 from .hplc_column_triage import HplcColumnTriage
 from .hpsc_maintenance import HpscMaintenance
 from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
 from .media_prep import SupplementedMediumPreparation
 from .microgrid_relay_triage import MicrogridRelayTriageModel
+from .numerical_solver_triage import NumericalSolverTriageModel
 from .opamp_bench_triage import ElectronicBenchOpAmpTriage
 from .passaging import AdherentPassage
 from .pipette import PipetteVerification
@@ -48,6 +53,8 @@ MODELS: dict[str, type[ProtocolModel]] = {
         ThermalHydraulicsLoopTriage, EmbeddedPidAliasingTriage,
         DlsColloidTriageModel, ElisaAssayTriageModel, ConcreteRebarQaTriageModel,
         MicrogridRelayTriageModel, EnzymeUvVisTriageModel,
+        AfmMechanobiologyTriageModel, CalorimetryGasTriageModel, ForcedOscillatorTriageModel,
+        NumericalSolverTriageModel, ExperimentalAuditTriageModel,
     )
 }
 

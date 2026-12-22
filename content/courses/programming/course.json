@@ -7,7 +7,7 @@
   "domain": "Computing",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.7.1",
+  "version": "0.8.0",
   "license": "MIT OR CC-BY-4.0",
   "content_origin": {
     "kind": "legacy-prototype",
@@ -2509,10 +2509,10 @@
   "accessibility": {
     "language": "en",
     "reading_format": "markdown",
-    "math_format": "unicode-text",
+    "math_format": "latex-with-text-alternative",
     "diagram_policy": "The seed package contains no imported diagrams; newly authored diagrams require descriptions and individual license tracking.",
     "known_issues": [
-      "Unicode equations require structured mathematical alternatives and assistive-technology review."
+      "LaTeX/KaTeX equations with plain-text interpretations require formal assistive-technology verification."
     ],
     "review_status": "unreviewed"
   },
@@ -2611,6 +2611,11 @@
       "version": "0.7.1",
       "date": "2026-12-22",
       "summary": "Added 12 deterministic authored-variants-v1 seeded numeric alternates to question-banks/practice.json without altering base questions or keys; the package remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.8.0",
+      "date": "2026-12-22",
+      "summary": "Upgraded all 21 core reading modules (modules/*.md) to university-grade KaTeX mathematical rigor (multi-line $$...$$ derivations and inline $...$) covering unit-contract scaling, algorithmic big-O bounds, IEEE 754 binary64 machine epsilon and catastrophic cancellation, bisection/Newton-Raphson local quadratic convergence, finite-difference truncation-vs-roundoff optimal step selection, trapezoidal/Simpson quadrature bounds and Richardson extrapolation, forward/RK4/backward-Euler ODE stability regions and adaptive error control, LU/Jacobi/sparse linear-solver conditioning and backward error, QR/SVD least-squares conditioning, power/inverse-iteration eigenpair bounds, coupled nonlinear Newton linearization, Lagrange/Runge/Chebyshev interpolation bounds, grouped validation metrics, and Monte Carlo O(N^-1/2) and antithetic variance-reduction derivations. Updated accessibility.math_format to latex-with-text-alternative while preserving all code blocks, worked examples, practice questions, answer keys, retrieval cards, datasets, Case studio rubrics, and the 14-week schedule. The package remains partial, unreviewed and formative-only."
     }
   ],
   "limitations": [

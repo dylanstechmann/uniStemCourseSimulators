@@ -1,6 +1,6 @@
 # Genetics & Genomics
 
-**Maturity: partial. Version: 0.10.2.**
+**Maturity: partial. Version: 0.11.0.**
 
 Move from Mendelian inheritance and recombination to microbial genetics, gene regulation, mobile elements and experimental inference. Advanced human causal-inference applications are optional extensions.
 

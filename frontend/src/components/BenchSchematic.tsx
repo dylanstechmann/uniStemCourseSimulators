@@ -148,6 +148,23 @@ const Wave9EngineeringSchematic = lazy(async () => {
   };
 });
 
+const Wave10CoreScienceSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave10CoreScienceViews");
+  return {
+    default: makeGroupComponent({
+      "afm-indentation-and-cell-traction-triage":
+        mod.buildAfmMechanobiologyView,
+      "bomb-calorimetry-and-gas-kinetics-triage": mod.buildCalorimetryGasView,
+      "pendulum-gyro-and-forced-oscillator-triage":
+        mod.buildForcedOscillatorView,
+      "numerical-ode-stability-and-conditioning-triage":
+        mod.buildNumericalSolverView,
+      "experimental-design-and-governance-audit-triage":
+        mod.buildExperimentalAuditView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -157,6 +174,7 @@ const GROUP_COMPONENTS: Record<
   "wetlab-core": WetLabCoreSchematic,
   "wetlab-culture": WetLabCultureSchematic,
   "wave9-engineering": Wave9EngineeringSchematic,
+  "wave10-core-science": Wave10CoreScienceSchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

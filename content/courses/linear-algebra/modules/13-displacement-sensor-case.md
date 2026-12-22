@@ -1,53 +1,115 @@
 # Two displacement sensors: a small residual and an unreliable answer
 
-The course case asks why nearly collinear sensor columns can yield a tiny residual and unreliable displacement estimates. This capstone turns that question into a reproducible analysis. It combines exact solutions, singular directions, statistical uncertainty and experimental redesign. The goal is to report what the data support, what is supplied by assumptions and what an additional measurement should distinguish. All displacements, signal units, calibrations and repeated observations here are synthetic. They describe a mathematical exercise, not a validated tissue measurement system.
+The course case asks why nearly collinear sensor columns can yield a tiny residual and yet produce unreliable displacement estimates. This capstone turns that question into a reproducible mathematical analysis combining exact solutions, singular directions, statistical noise propagation, and experimental redesign. The goal is to report what the data support, what is supplied by assumptions, and what an additional measurement should distinguish. All displacements, signal units, calibrations, and repeated observations here are synthetic. They describe a mathematical exercise, not a validated tissue measurement system.
 
 ## Learning objectives
 
-1. Diagnose a sensor model using singular directions, perturbations and residuals.
+1. Diagnose a sensor model using singular directions, perturbations, and residuals.
 2. Propagate a stated noise covariance and distinguish random error from calibration bias.
 3. Compare a redesigned geometry and regularization, then specify independent validation.
 
 ## State the measurement model
 
-Let x = (x₁, x₂) be two displacement components in a common arbitrary teaching unit and let the two signals obey b = Ax + ε. The poor geometry is A = [[1, 0.99], [0.99, 1]]. Both columns are almost parallel. A reference displacement x = (2, 3) produces ideal signals (4.97, 4.98). Although det A = 0.0199 is nonzero, the condition number is 199. The determinant has no universal threshold for reliability because its scale changes with units; singular values and a stated noise model make a more interpretable diagnostic.
+Let $\mathbf{x} = (x_1, x_2)^\top$ be two displacement components in a common arbitrary teaching unit, and let the two sensor signals obey the linear measurement model
 
-The common direction q₊ = (1, 1)/√2 has gain 1.99, while q₋ = (1, −1)/√2 has gain 0.01. Separate what can be measured well: the sum of the components is relatively robust, but their difference is fragile. A single numerical condition number summarizes the worst direction; the singular vectors identify which reported combination carries that vulnerability.
+$$
+\mathbf{b} = A\mathbf{x} + \boldsymbol{\varepsilon}, \qquad A = \begin{bmatrix}1 & 0.99 \\ 0.99 & 1\end{bmatrix}.
+$$
+
+The two columns of $A$ are nearly parallel. A reference displacement $\mathbf{x} = (2, 3)^\top$ produces ideal noiseless signals $\mathbf{b}_{\mathrm{ideal}} = A\mathbf{x} = (4.97, 4.98)^\top$. Although $\det A = 1 - 0.99^2 = 0.0199 \ne 0$, the $2$-norm condition number is $\kappa_2(A) = 199$. The determinant carries no universal threshold for reliability because its numerical scale changes with units; singular values together with a stated noise model form the interpretable diagnostic.
+
+Decomposing $A$ along its orthonormal singular vectors $\mathbf{q}_+ = \frac{1}{\sqrt{2}}(1, 1)^\top$ and $\mathbf{q}_- = \frac{1}{\sqrt{2}}(1, -1)^\top$ gives
+
+$$
+A = 1.99\,\mathbf{q}_+\mathbf{q}_+^\top + 0.01\,\mathbf{q}_-\mathbf{q}_-^\top, \qquad \sigma_1 = 1.99, \qquad \sigma_2 = 0.01, \qquad \kappa_2(A) = \frac{\sigma_1}{\sigma_2} = 199.
+$$
+
+Separate what can be measured cleanly from what cannot: the sum $x_1 + x_2$ (aligned with $\mathbf{q}_+$) is observed with gain $1.99$, whereas the difference $x_1 - x_2$ (aligned with $\mathbf{q}_-$) is attenuated to gain $0.01$. A single scalar condition number summarizes the worst-case direction; the singular vectors specify exactly which linear combination carries that fragility.
 
 ## An exact fit can be wrong
 
-For measured b = (4.98, 4.97), solve using x₁ + 0.99x₂ = 4.98 and 0.99x₁ + x₂ = 4.97. Subtracting the equations gives 0.01(x₁ − x₂) = 0.01, hence x₁ − x₂ = 1. Adding gives 1.99(x₁ + x₂) = 9.95, hence x₁ + x₂ = 5. The solution is (3, 2), with residual norm zero. Compared with the reference (2, 3), its error norm is √2 = 1.4142. A signal error (0.01, −0.01) has reversed the sign of the component difference. A residual plot alone cannot expose this error because two independent equations exactly fit two unknowns.
+For measured signals $\mathbf{b} = (4.98, 4.97)^\top$, solve $x_1 + 0.99x_2 = 4.98$ and $0.99x_1 + x_2 = 4.97$. Subtracting and adding the two equations separates the singular directions immediately:
 
-More observations can help if they provide independent information about the weak direction. Repeating the same two sensors reduces random error under an independence assumption but does not change the geometry. Adding a sensor with a different sensitivity can increase the weak singular value. Adding a duplicate sensor with perfectly correlated noise supplies much less information than an independent sensor; the full error covariance matters.
+$$
+0.01(x_1 - x_2) = 0.01 \implies x_1 - x_2 = 1,
+\qquad
+1.99(x_1 + x_2) = 9.95 \implies x_1 + x_2 = 5,
+$$
+
+yielding the exact solution $\hat{\mathbf{x}} = (3, 2)^\top$ with residual $\mathbf{r} = \mathbf{b} - A\hat{\mathbf{x}} = \mathbf{0}$. Compared with the true reference $\mathbf{x} = (2, 3)^\top$, however, the estimation error is $\|\hat{\mathbf{x}} - \mathbf{x}\|_2 = \|(1, -1)^\top\|_2 = \sqrt{2} \approx 1.4142$. A tiny opposite-sign signal perturbation $\delta\mathbf{b} = (0.01, -0.01)^\top$ completely reversed the sign of $x_1 - x_2$. A residual plot alone cannot expose this failure because two independent equations always fit two unknowns with zero residual.
+
+More observations help only to the extent that they supply independent information about the weak direction $\mathbf{q}_-$. Repeating the same two sensors reduces random variance under an independence assumption without improving $\kappa_2(A)$. Adding a sensor with a genuinely distinct sensitivity row increases $\sigma_{\min}$ directly. Adding a duplicate sensor whose noise is strongly correlated with an existing sensor supplies far less information than an independent sensor; the full noise covariance matrix matters.
 
 ## From noise to parameter uncertainty
 
-Assume ε has zero mean and covariance s²I with s = 0.01 signal units. This is a stated model, not an inference from the five demonstration repeats in the lab. The unregularized estimator has covariance s² A⁻¹A⁻ᵀ. In singular coordinates the variance is s²/σ_i²: the common-direction standard deviation is 0.01/1.99 = 0.005025 and the difference-direction standard deviation is 0.01/0.01 = 1. Each coordinate mixes those directions equally, so Var(x₁) = Var(x₂) = (s²/2)(1/1.99² + 1/0.01²) = 0.500013. Each coordinate standard deviation is approximately 0.707116. Their covariance is negative, because a perturbation that raises one displacement tends to lower the other while preserving their sum.
+Assume the random measurement error $\boldsymbol{\varepsilon}$ has zero mean ($\mathbb{E}[\boldsymbol{\varepsilon}] = \mathbf{0}$) and isotropic covariance $\operatorname{Cov}(\boldsymbol{\varepsilon}) = s^2 I_2$ with $s = 0.01$ signal units. This is a stated model, not an inference from the five demonstration repeats in the virtual lab. For the unregularized estimator $\hat{\mathbf{x}} = A^{-1}\mathbf{b} = \mathbf{x} + A^{-1}\boldsymbol{\varepsilon}$, linear covariance propagation gives
 
-If 25 independent signal pairs measure the same fixed displacement and their average is inverted, the covariance divides by 25 and the weak-direction standard deviation falls to 0.2. This reduction assumes independent errors, unchanged calibration and a constant displacement. Shared drift or a fixed offset does not average away. Twenty-five repeated readouts from one drifting calibration are not equivalent to 25 independent calibrations. A standard deviation is also not automatically a confidence interval; interval coverage needs distributional assumptions or an appropriate resampling design.
+$$
+\operatorname{Cov}(\hat{\mathbf{x}}) = A^{-1}\operatorname{Cov}(\boldsymbol{\varepsilon})A^{-\top} = s^2 A^{-1}A^{-\top} = s^2\left(\frac{1}{\sigma_1^2}\mathbf{q}_+\mathbf{q}_+^\top + \frac{1}{\sigma_2^2}\mathbf{q}_-\mathbf{q}_-^\top\right).
+$$
+
+In singular coordinates, the modal standard deviations are $s/\sigma_1 = 0.01 / 1.99 \approx 0.005025$ along $\mathbf{q}_+$ and $s/\sigma_2 = 0.01 / 0.01 = 1$ along $\mathbf{q}_-$. Each Cartesian coordinate mixes both directions with equal weight $1/2$:
+
+$$
+\operatorname{Var}(\hat{x}_1) = \operatorname{Var}(\hat{x}_2) = \frac{s^2}{2}\left(\frac{1}{1.99^2} + \frac{1}{0.01^2}\right) \approx 0.500013,
+\qquad
+\operatorname{SD}(\hat{x}_1) = \operatorname{SD}(\hat{x}_2) \approx 0.707116.
+$$
+
+Their off-diagonal covariance $\operatorname{Cov}(\hat{x}_1, \hat{x}_2) = \frac{s^2}{2}(1/\sigma_1^2 - 1/\sigma_2^2) \approx -0.499987$ is strongly negative, because a random error that pushes $\hat{x}_1$ upward simultaneously pulls $\hat{x}_2$ downward while leaving their sum nearly intact.
+
+If $N = 25$ independent signal pairs measure the same fixed displacement and their average $\bar{\mathbf{b}}$ is inverted, the covariance scales by $1/N$:
+
+$$
+\operatorname{Cov}(\bar{\hat{\mathbf{x}}}) = \frac{1}{N}\operatorname{Cov}(\hat{\mathbf{x}}) \implies \operatorname{SD}_{\mathrm{weak}} = \frac{s}{\sigma_2\sqrt{N}} = \frac{1}{\sqrt{25}} = 0.2.
+$$
+
+This $\sqrt{N}$ reduction holds only under independent errors, stable calibration, and a constant true displacement. Shared drift or a fixed sensor offset does not average away: $25$ repeated readouts from one drifting calibration are not equivalent to $25$ independent calibrations. Likewise, a standard deviation is not automatically a confidence interval; coverage statements require distributional assumptions or a justified resampling design.
 
 ## Calibration bias is a different problem
 
-Suppose the second sensor has a fixed positive offset of 0.01 while the first has none. Averaging any number of repeats retains this offset. Solve A δx = (0, 0.01): δx₁ = −0.99 × 0.01/0.0199 = −0.497487 and δx₂ = 0.01/0.0199 = 0.502513. The estimate is biased even though its repeat-to-repeat spread can become tiny. Include zero controls, known displacements that exercise both directions and independent calibration checks. A small repeat spread establishes precision under that repeat design, not accuracy relative to a reference.
+Suppose the second sensor carries a fixed positive offset $\delta\mathbf{b}_{\mathrm{bias}} = (0, 0.01)^\top$ while the first has none. Averaging arbitrarily many repeats preserves this systematic bias intact. Inverting $A\,\delta\mathbf{x}_{\mathrm{bias}} = (0, 0.01)^\top$ yields
+
+$$
+\delta\mathbf{x}_{\mathrm{bias}} = A^{-1}\begin{bmatrix}0 \\ 0.01\end{bmatrix} = \frac{1}{0.0199}\begin{bmatrix}1 & -0.99 \\ -0.99 & 1\end{bmatrix}\begin{bmatrix}0 \\ 0.01\end{bmatrix} \approx \begin{bmatrix}-0.497487 \\ 0.502513\end{bmatrix}.
+$$
+
+Thus $\delta x_1 \approx -0.497487$ and $\delta x_2 \approx 0.502513$: the estimate is severely biased even when repeat-to-repeat spread becomes tiny. Always include zero controls, reference displacements exciting both $\mathbf{q}_+$ and $\mathbf{q}_-$, and independent calibration checks. Small repeat spread certifies precision under that repeat protocol, not accuracy relative to ground truth.
 
 ## Redesign versus a penalty
 
-For a better synthetic geometry G = [[1, 0.2], [0.2, 1]], singular gains are 1.2 and 0.8 and κ₂ = 1.5. With the same s = 0.01 and independent errors, each coordinate variance is (s²/2)(1/1.2² + 1/0.8²) = 1.12847 × 10⁻⁴, giving standard deviation 0.010623. The weak-direction standard deviation is 0.0125, an 80-fold improvement over A. These comparisons require comparable calibrated signals and noise; a geometry that improves gains while greatly worsening noise may not improve uncertainty.
+Now consider a redesigned synthetic sensor geometry $G = \begin{bmatrix}1 & 0.2 \\ 0.2 & 1\end{bmatrix}$, which has singular gains $\sigma_1 = 1.2$, $\sigma_2 = 0.8$, and $\kappa_2(G) = 1.5$. Under the same independent noise $s = 0.01$, each coordinate variance drops sharply:
 
-Ridge is an alternative estimator when redesign is unavailable, but it does not provide a new observation. With α = 0.01 it nearly removes the weak difference direction. That can reduce variance while biasing estimates toward equal components. Report the penalty, its units and the validation used to choose it. If the scientifically important signal is precisely the displacement difference, suppressing that direction can conceal the quantity of interest. A favorable condition number after regularization does not prove the experiment identified it.
+$$
+\operatorname{Var}(\hat{x}_1) = \operatorname{Var}(\hat{x}_2) = \frac{s^2}{2}\left(\frac{1}{1.2^2} + \frac{1}{0.8^2}\right) \approx 1.12847 \times 10^{-4},
+\qquad
+\operatorname{SD}(\hat{x}_i) \approx 0.010623.
+$$
+
+The weak-direction standard deviation falls to $s / 0.8 = 0.0125$, an $80$-fold improvement over $A$. These comparisons assume comparable calibrated signal units and noise levels; a redesign that raises singular gains while greatly increasing sensor noise may not lower net uncertainty.
+
+Ridge regularization ($\min_{\mathbf{x}} \|A\mathbf{x} - \mathbf{b}\|_2^2 + \alpha\|\mathbf{x}\|_2^2$) is an alternative estimator when hardware redesign is unavailable, but it supplies a shrinkage convention rather than a new measurement. With $\alpha = 0.01$, the difference mode is shrunk by $\sigma_2^2 / (\sigma_2^2 + \alpha) \approx 0.0099$, reducing variance at the cost of biasing $\hat{\mathbf{x}}$ toward $x_1 = x_2$. Always report $\alpha$, its units, and the validation scheme used to choose it. If the scientifically important observable is precisely the difference $x_1 - x_2$, suppressing that direction can hide the target signal; an improved effective condition number after regularization does not prove the experiment identified the difference.
 
 ## Worked example
 
-Plan validation with reference displacements (2, 3) and (3, 2). They have the same sum and opposite differences. Poor geometry produces signals (4.97, 4.98) and (4.98, 4.97), whose Euclidean separation is 0.014142. Better geometry gives (2.6, 3.4) and (3.4, 2.6), separated by 1.131371. Test both directions with new measurements after fixing the calibration and estimator. Reserve these reference observations for evaluation rather than tuning α on them. Report directional bias and repeat variability, not only the average residual across signals.
+Plan an independent validation using reference displacements $\mathbf{x}^{(1)} = (2, 3)^\top$ and $\mathbf{x}^{(2)} = (3, 2)^\top$, which share the same sum ($5$) and have opposite differences ($\mp 1$). Under the poor geometry $A$, the ideal signals are $(4.97, 4.98)^\top$ and $(4.98, 4.97)^\top$, whereas under the redesigned geometry $G$ they are $(2.6, 3.4)^\top$ and $(3.4, 2.6)^\top$:
+
+$$
+\|A(\mathbf{x}^{(1)} - \mathbf{x}^{(2)})\|_2 = \sqrt{0.01^2 + (-0.01)^2} \approx 0.014142,
+\qquad
+\|G(\mathbf{x}^{(1)} - \mathbf{x}^{(2)})\|_2 = \sqrt{(-0.8)^2 + 0.8^2} \approx 1.131371.
+$$
+
+Test both the common and difference directions on fresh measurements after freezing the calibration and estimator. Reserve these reference observations strictly for evaluation rather than tuning $\alpha$ on them, and report directional bias alongside repeat variability rather than only an average signal residual.
 
 ## Common mistakes
 
-- Claiming zero residual establishes accurate displacement.
-- Reporting repeat precision as accuracy despite shared calibration bias.
-- Counting correlated repeats as independent observations.
-- Using ridge without disclosing the preference it adds.
-- Evaluating only a common-mode displacement when the weak direction is the difference.
+- Claiming a zero residual establishes accurate displacement recovery.
+- Reporting repeat precision as accuracy despite uncalibrated systematic bias.
+- Counting correlated repeats as statistically independent observations.
+- Applying ridge regularization without disclosing the bias and shrinkage convention it introduces.
+- Validating only a common-mode displacement ($x_1 = x_2$) when the fragile direction is the difference ($x_1 - x_2$).
 
 ## Limits of this lesson
 
-All uncertainty numbers assume linear response, exactly known matrices and the specified independent equal-variance noise. No real sensor, tissue model, protocol or calibration accuracy is established. The case checklist remains self-assessment; no written project is graded and no instructor review is claimed.
+All uncertainty numbers assume linear sensor response, exactly known matrices, and the stated independent equal-variance noise model. No real sensor, tissue model, experimental protocol, or calibration accuracy is established. The case checklist remains self-assessment; no written project is graded and no instructor review is claimed.

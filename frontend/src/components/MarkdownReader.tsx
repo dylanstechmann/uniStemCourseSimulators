@@ -53,9 +53,10 @@ export const markdownComponents: Components = {
 };
 
 /**
- * Rewrites the LaTeX delimiters used in course readings, \( \) for inline math and \[ \] on their own
- * lines for display math, into the dollar forms that remark-math parses. Code spans and blocks are
- * left untouched, so a backslash-parenthesis in an example program stays literal.
+ * Rewrites the LaTeX delimiters used in course readings—\( \) for inline math, \[ \] on their own
+ * lines for display math, and standalone single-line $$...$$ display equations—into the dollar
+ * forms that remark-math parses as inline or display math. Code spans and blocks are left
+ * untouched, so math delimiters in example programs stay literal.
  */
 export function normalizeMathDelimiters(markdown: string): string {
   return markdown
@@ -68,6 +69,15 @@ export function normalizeMathDelimiters(markdown: string): string {
               /^([ \t]*)\\\[([\s\S]*?)\\\][ \t]*$/gm,
               (_match, indent: string, body: string) =>
                 `${indent}$$\n${indent}${body.trim()}\n${indent}$$`,
+            )
+            .replace(
+              /^([ \t]*)\$\$([^\n$]+?)\$\$[ \t]*$/gm,
+              (match, indent: string, body: string, offset: number) => {
+                if (offset === 0 && index > 0) return match;
+                const trimmed = body.trim();
+                if (!trimmed) return match;
+                return `${indent}$$\n${indent}${trimmed}\n${indent}$$`;
+              },
             )
             .replace(
               /\\\(([\s\S]*?)\\\)/g,

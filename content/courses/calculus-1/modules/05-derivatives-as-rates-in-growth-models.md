@@ -6,59 +6,155 @@ A cell culture, a regenerating tissue and a bacterial infection all grow, and ho
 
 By the end of this lesson, you should be able to:
 
-1. Relate the specific growth rate r of an exponential model to its derivative and to doubling time, and predict population size at a later time.
-2. Estimate r from two measurements using logarithms and explain why a semi-log plot is linear for exponential growth.
+1. Relate the specific growth rate $r$ of an exponential model to its derivative and to doubling time, and predict population size at a later time.
+2. Estimate $r$ from two measurements using logarithms and explain why a semi-log plot is linear for exponential growth.
 3. Use the derivative of the logistic model to find the population of maximum growth rate and solve for the time to reach a fraction of capacity.
 
 ## Exponential growth and its derivative
 
-If each cell divides independently at the same rate, the population grows in proportion to its size:
+If each cell divides independently at the same constant per-capita rate $r$, the population $N(t)$ grows in direct proportion to its current size:
 
-**dN/dt = rN,** with solution **N(t) = N₀ e^(rt).**
+$$
+\frac{dN}{dt} = rN, \qquad N(t) = N_0 e^{rt}.
+$$
 
-Differentiate the solution and you recover the equation: d/dt(N₀e^(rt)) = rN₀e^(rt) = rN. The quantity r is the **specific** (per-capita) growth rate, with units of 1/time. Doubling time t_d satisfies e^(r t_d) = 2, so **r = ln 2 / t_d**.
+Differentiating the explicit solution via the chain rule immediately verifies that it satisfies the rate equation:
 
-**Synthetic culture:** N₀ = 10⁵ cells and t_d = 24 h, so r = 0.02888 h⁻¹. After 72 h (three doublings) N = 10⁵ × e^(0.02888 × 72) = 8×10⁵ cells. The growth rate in cells per hour is not constant: at 4×10⁵ cells it is rN = 11552 cells/h, four times the rate at 10⁵ cells.
+$$
+\frac{d}{dt}\left(N_0 e^{rt}\right) = N_0 \cdot r e^{rt} = r\left(N_0 e^{rt}\right) = rN(t).
+$$
 
-## Estimating r from data
+The parameter $r$ is the **specific** (per-capita) growth rate, carrying inverse-time units such as $\mathrm{h}^{-1}$, because the exponent $rt$ must be dimensionless. The doubling time $t_d$ is the elapsed interval over which $N(t + t_d) = 2N(t)$, which cancels $N_0 e^{rt}$ and leaves
 
-Taking logarithms makes exponential growth linear: ln N = ln N₀ + rt. A plot of ln N against t is a straight line with slope r, which is why growth is plotted on a semi-log axis. From two counts, r = ln(N₂/N₁) / (t₂ − t₁).
+$$
+e^{r t_d} = 2 \iff r t_d = \ln 2 \iff r = \frac{\ln 2}{t_d}.
+$$
 
-With 2×10⁵ cells at 10 h and 5×10⁵ at 40 h: r = ln(2.5) / 30 = 0.03054 h⁻¹ and t_d = ln 2 / r = 22.7 h. Two points cannot show whether growth was in fact exponential; more points on the semi-log plot can, by showing whether they fall on a line.
+**Synthetic culture:** Let $N_0 = 10^5\,\text{cells}$ and $t_d = 24\,\mathrm{h}$, so
+
+$$
+r = \frac{\ln 2}{24\,\mathrm{h}} \approx 0.02888\,\mathrm{h}^{-1}.
+$$
+
+After $t = 72\,\mathrm{h}$ (exactly three doubling intervals), the predicted count is
+
+$$
+N(72) = 10^5\,e^{(0.02888\,\mathrm{h}^{-1})(72\,\mathrm{h})} = 10^5 \times 2^3 = 8 \times 10^5\,\text{cells}.
+$$
+
+The absolute growth rate $\frac{dN}{dt}$ in cells per hour is not constant even though $r$ is constant: at $N = 4 \times 10^5\,\text{cells}$, the absolute rate is $rN = (0.02888\,\mathrm{h}^{-1})(4 \times 10^5\,\text{cells}) = 11552\,\text{cells/h}$, four times the initial rate of $2888\,\text{cells/h}$ at $N_0 = 10^5\,\text{cells}$.
+
+## Estimating $r$ from data
+
+Taking the natural logarithm of both sides of $N(t) = N_0 e^{rt}$ transforms multiplicative exponential growth into an affine function of time:
+
+$$
+\ln N(t) = \ln N_0 + rt.
+$$
+
+A plot of $\ln N$ against $t$ is therefore a straight line with slope $r$ and vertical intercept $\ln N_0$, which is why exponential kinetics are inspected on a semi-log axis. Evaluating $\ln N(t)$ at two distinct measurement times $t_1$ and $t_2$ and subtracting eliminates the unknown intercept $\ln N_0$:
+
+$$
+\ln N_2 - \ln N_1 = r(t_2 - t_1) \implies r = \frac{\ln(N_2 / N_1)}{t_2 - t_1}.
+$$
+
+Notice that the ratio $N_2 / N_1$ inside the logarithm is dimensionless, so $r$ cleanly inherits the units of $(t_2 - t_1)^{-1}$. If base-$10$ logarithms are plotted instead, $\log_{10} N(t) = \log_{10} N_0 + \frac{r}{\ln 10}\,t$, so the base-$10$ slope must be multiplied by $\ln 10 \approx 2.3026$ to recover $r$.
+
+With synthetic counts of $N_1 = 2 \times 10^5\,\text{cells}$ at $t_1 = 10\,\mathrm{h}$ and $N_2 = 5 \times 10^5\,\text{cells}$ at $t_2 = 40\,\mathrm{h}$, we obtain
+
+$$
+r = \frac{\ln(5 \times 10^5 / (2 \times 10^5))}{40 - 10} = \frac{\ln 2.5}{30\,\mathrm{h}} \approx 0.03054\,\mathrm{h}^{-1},
+\qquad
+t_d = \frac{\ln 2}{r} \approx 22.7\,\mathrm{h}.
+$$
+
+Two points always determine a line and therefore cannot test whether growth was actually exponential between $t_1$ and $t_2$; additional time points on a semi-log plot are needed to check whether the observations stay collinear.
 
 ## Logistic growth: a limit to growth
 
-Real cultures run out of space or nutrients. The logistic model adds a carrying capacity K:
+Real cultures run out of space or nutrients. The logistic model multiplies the exponential rate by a crowding factor $(1 - N/K)$ with carrying capacity $K > 0$:
 
-**dN/dt = rN (1 − N/K).**
+$$
+\frac{dN}{dt} = f(N) = rN\!\left(1 - \frac{N}{K}\right) = rN - \frac{r}{K}N^2.
+$$
 
-When N ≪ K it behaves exponentially; as N → K, growth stops. To find when growth is fastest, maximize the rate f(N) = rN − rN²/K. Its derivative with respect to N is f′(N) = r − 2rN/K, which is zero at **N = K/2**, and f″(N) = −2r/K < 0 confirms a maximum. The maximum rate is f(K/2) = rK/4. For K = 10⁶ cells and the r above, the fastest growth is 7220 cells/h, reached at 5×10⁵ cells. On a plot of N against t, this is the inflection point of the S-shaped curve.
+When $N \ll K$, the factor $1 - N/K \approx 1$ and the curve behaves nearly exponentially; as $N \to K^-$, the rate $\frac{dN}{dt} \to 0$ and growth halts. To find the population at which absolute growth is fastest, optimize the concave parabola $f(N)$ with respect to $N$ on $(0, K)$:
+
+$$
+f'(N) = r - \frac{2r}{K}N = 0 \implies N = \frac{K}{2},
+\qquad
+f''(N) = -\frac{2r}{K} < 0.
+$$
+
+The strictly negative second derivative confirms that $N = K/2$ is the unique global maximum of the growth rate, with peak rate
+
+$$
+f\!\left(\frac{K}{2}\right) = r\left(\frac{K}{2}\right)\!\left(1 - \frac{1}{2}\right) = \frac{rK}{4}.
+$$
+
+Applying the chain rule to $\frac{dN}{dt} = f(N)$ gives the curvature of $N(t)$ with respect to time:
+
+$$
+\frac{d^2 N}{dt^2} = f'(N)\,\frac{dN}{dt} = r\!\left(1 - \frac{2N}{K}\right)\frac{dN}{dt}.
+$$
+
+For $0 < N < K/2$, we have $\frac{d^2 N}{dt^2} > 0$ (concave up, accelerating growth); for $K/2 < N < K$, $\frac{d^2 N}{dt^2} < 0$ (concave down, decelerating growth). Thus $N = K/2$ is the inflection point of the S-shaped curve $N(t)$. For synthetic carrying capacity $K = 10^6\,\text{cells}$ and $r = 0.02888\,\mathrm{h}^{-1}$, the fastest growth rate is $\frac{rK}{4} = 7220\,\text{cells/h}$, attained at $N = 5 \times 10^5\,\text{cells}$.
 
 ## Time to approach the limit
 
-The logistic equation has the solution N(t) = K / (1 + ((K − N₀)/N₀) e^(−rt)). Solving for the time to reach a fraction p of K gives
+Solving the logistic differential equation with initial population $N(0) = N_0 \in (0, K)$ gives the explicit trajectory
 
-**t = (1/r) ln[ (p/(1 − p)) × ((K − N₀)/N₀) ].**
+$$
+N(t) = \frac{K}{1 + A e^{-rt}}, \qquad A = \frac{K - N_0}{N_0}.
+$$
 
-For p = 0.9 and N₀ = 10⁵: t = ln(9 × 9) / 0.02888 = 152 h. Growth slows sharply near K, so "how long until confluence" depends heavily on what fraction counts as confluent.
+To find the time $t$ required to reach a target fraction $p = N(t)/K \in (N_0/K, 1)$ of carrying capacity, isolate $e^{-rt}$ and take the natural logarithm:
+
+$$
+p = \frac{1}{1 + A e^{-rt}}
+\implies A e^{-rt} = \frac{1 - p}{p}
+\implies e^{rt} = \frac{p}{1 - p}\cdot\frac{K - N_0}{N_0}
+\implies t = \frac{1}{r}\ln\!\left(\frac{p}{1 - p}\cdot\frac{K - N_0}{N_0}\right).
+$$
+
+For $p = 0.9$, $K = 10^6\,\text{cells}$, $N_0 = 10^5\,\text{cells}$, and $r = 0.02888\,\mathrm{h}^{-1}$, both ratios inside the logarithm equal $9$:
+
+$$
+t = \frac{1}{0.02888\,\mathrm{h}^{-1}}\ln\!\left(\frac{0.9}{0.1}\cdot\frac{9 \times 10^5}{10^5}\right)
+= \frac{\ln 81}{0.02888\,\mathrm{h}^{-1}} \approx 152\,\mathrm{h}.
+$$
+
+Because $\frac{p}{1 - p}$ diverges as $p \to 1^-$, growth slows sharply near $K$: "how long until confluence" depends sensitively on which fraction $p$ is chosen to represent confluence.
 
 ## Common mistakes
 
-- Confusing the specific growth rate r (per hour) with the absolute growth rate dN/dt (cells per hour); they differ by a factor of N.
-- Using log base 10 for r: ln 2 / t_d uses the natural logarithm, and log₁₀ gives a value 2.3 times too small.
-- Reading a doubling time off a late, crowded stage of growth and treating it as the cells' intrinsic rate.
-- Assuming the S-curve is symmetric in time around the inflection point for every model; it is for logistic growth, but not for other limits to growth.
+- Confusing the specific growth rate $r$ (units $\mathrm{h}^{-1}$) with the absolute growth rate $\frac{dN}{dt}$ (units $\text{cells/h}$); they differ by a factor of $N$.
+- Using $\log_{10}$ instead of $\ln$ in $r = \frac{\ln 2}{t_d}$: base-$10$ logarithms give a rate smaller by a factor of $\ln 10 \approx 2.3026$.
+- Reading an apparent doubling time off a late, crowded stage of growth and treating it as the population's intrinsic rate $r$.
+- Assuming the S-curve is symmetric in time around its inflection point for every saturating model; logistic growth is symmetric about $N = K/2$, but asymmetric models (such as Gompertz growth) are not.
 
 ## Worked example
 
-**Problem.** In the logistic model above, what is the growth rate at N = 4×10⁵ cells, and how does it compare with the exponential prediction?
+**Problem.** In the synthetic logistic model above ($r = 0.02888\,\mathrm{h}^{-1}$, $K = 10^6\,\text{cells}$), what is the growth rate at $N = 4 \times 10^5\,\text{cells}$, and how does it compare with the unconstrained exponential prediction?
 
-**Step 1: logistic rate.** dN/dt = 0.02888 × 4×10⁵ × (1 − 0.4) = 6931 cells/h.
+**Step 1: logistic rate.** At $N/K = 0.4$, the crowding factor is $1 - N/K = 0.6$, so
 
-**Step 2: exponential rate.** Without the limit, rN = 11552 cells/h.
+$$
+\left.\frac{dN}{dt}\right|_{\text{logistic}} = rN\!\left(1 - \frac{N}{K}\right)
+= \left(0.02888\,\mathrm{h}^{-1}\right)\left(4 \times 10^5\,\text{cells}\right)(1 - 0.4)
+\approx 6931\,\text{cells/h}.
+$$
 
-**Step 3: interpretation.** Crowding already cuts growth by 40% at 40% of capacity. A doubling time measured late in a culture therefore understates the cells' intrinsic rate, which is why growth rates are estimated during the early, near-exponential phase.
+**Step 2: exponential rate.** Removing the carrying-capacity term leaves the unconstrained exponential rate
+
+$$
+\left.\frac{dN}{dt}\right|_{\text{exp}} = rN
+= \left(0.02888\,\mathrm{h}^{-1}\right)\left(4 \times 10^5\,\text{cells}\right)
+= 11552\,\text{cells/h}.
+$$
+
+**Step 3: interpretation.** Taking the ratio gives $6931 / 11552 = 0.60$, confirming that crowding already reduces the growth rate by $40\%$ when the population is at $40\%$ of capacity. A doubling time measured late in a culture therefore understates the intrinsic specific rate $r$, which is why specific growth rates are estimated during the early, near-exponential phase where $N \ll K$.
 
 ## Limits of this lesson
 
-All parameters are synthetic. Real populations have lag phases, death, heterogeneous cells and nutrient depletion that the logistic model only summarizes.
+All parameters and counts are synthetic. Real populations have lag phases, cell death, heterogeneous subpopulations, spatial structure and nutrient depletion that the single-variable exponential and logistic models only summarize.

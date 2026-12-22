@@ -1,0 +1,421 @@
+{
+  "schema_version": "1.0",
+  "id": "afm-indentation-and-cell-traction-triage",
+  "version": "0.1.0",
+  "title": "AFM nanoindentation & cell-traction mechanobiology triage",
+  "layer": 2,
+  "summary": "Calibrate and triage a synthetic spherical-bead atomic force microscopy (AFM) nanoindentation and traction force microscopy (TFM) mechanobiology bench on an adherent cell + polyacrylamide (PAA) hydrogel construct: align the SLD optical lever and thermal-tune the cantilever (nominal k_c ~0.045 N/m), verify bare-glass InvOLS (~42.0 nm/V), acquire small-strain Hertz indentation (nominal E_app ~4.2 kPa) and fiducial-bead TFM traction stress, run discriminating glass InvOLS recalibration, 200 vs 1200 nm depth-dependence, and retract-hysteresis/1% BSA passivation probes, retract and park the Z-piezo head, and submit a mechanobiology diagnosis and dataset disposition. Synthetic educational simulation only — not clinical mechanodiagnostics, live AFM SOP guidance, or optical/laser safety certification.",
+  "scenario": "A synthetic spherical colloidal AFM probe (bead radius R = 2.5 µm, nominal spring constant k_c ~0.045 N/m, loaded optical-lever InvOLS preset 42.0 nm/V) is mounted over an adherent cell layer plated on a fluorescent-bead polyacrylamide (PAA) hydrogel (nominal Hertz apparent Young's modulus E_app ~4.2 kPa, ν = 0.48, nominal thick gel h = 40 µm vs thin-gel bottoming at h = 3.5 µm) in 37.0 °C aqueous buffer. Align the optical lever and run the aqueous thermal-fluctuation tune, verify the hard-glass InvOLS slope on the bare coverslip margin, acquire a baseline small-strain indentation (400–800 nm, nominal 600 nm) and TFM bead-displacement readout, then use hard-glass InvOLS recalibration, paired 200 vs 1200 nm depth-dependence probing, and retract-curve JKR pull-off hysteresis + 1% BSA tip-passivation checks to distinguish a nominal calibrated mechanobiology run from cantilever InvOLS miscalibration (~1.8× slope error), tip-sample JKR adhesion pull-off artifact, or thin-gel rigid-substrate bottoming (δ/h > 0.15). Retract and park the Z-piezo head before submitting your diagnosis and disposition. Synthetic educational simulation only — not clinical mechanodiagnostics, live AFM laboratory SOP, or optical/laser safety certification.",
+  "guided_steps": [
+    "Align the SLD optical lever and run the aqueous thermal-fluctuation PSD tune at 37.0 °C to check apparent cantilever spring constant k_c against the nominal ~0.045 N/m wafer band (0.030–0.065 N/m).",
+    "Verify the hard-glass InvOLS contact slope on the rigid bare-glass margin outside the hydrogel and compare it with the loaded 42.0 nm/V controller preset (a ~1.8× mismatch flags optical-lever miscalibration).",
+    "Acquire baseline spherical-bead AFM nanoindentation on the adherent cell + PAA hydrogel within the 400–800 nm small-strain band (nominal 600 nm) to inspect apparent Hertz Young's modulus E_app (~4.2 kPa nominal) and fit R².",
+    "Measure fluorescent-bead traction force microscopy (TFM) RMS displacement (~0.50 µm nominal) and apparent cortical traction stress (~340 Pa nominal) to check whether elevated traction comes from an inflated E_app or whether bead displacements are clamped (<0.35 µm) by a thin gel.",
+    "Run discriminating orthogonal diagnostic probes: hard-glass InvOLS recalibration (restores k_c ~0.045 N/m and E_app ~4.2 kPa if the glass slope was ~1.8× off), 200 vs 1200 nm depth-dependence probe (reveals ~1.5× stiffening with δ/h > 0.15 on a ~3.5 µm thin gel), and retract-curve hysteresis + 1% BSA tip passivation (reveals large negative JKR pull-off and ~35–45% hysteresis that clear cleanly after BSA).",
+    "Retract and park the AFM Z-piezo head to safe standby clearance (+120 µm) with the SLD laser in standby before concluding.",
+    "Submit the classified mechanobiology condition and disposition: accept the baseline dataset only for a verified nominal calibrated run; quarantine and remediate any InvOLS-miscalibrated, adhesion-biased, or thin-gel bottomed run."
+  ],
+  "parameters": [
+    {
+      "name": "probe_radius_um",
+      "value": 2.5,
+      "unit": "µm",
+      "label": "Spherical colloidal AFM probe bead radius R",
+      "source": {
+        "kind": "cited",
+        "source_id": "biomechanics",
+        "location": "Spherical indentation contact mechanics and cellular stiffness measurement"
+      }
+    },
+    {
+      "name": "poisson_ratio",
+      "value": 0.48,
+      "unit": "dimensionless",
+      "label": "Hydrated PAA hydrogel and cell cortex Poisson ratio ν",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-20.410j-cell-tissue-biomechanics",
+        "location": "Continuum biomechanics of soft hydrated gels and adherent cells"
+      }
+    },
+    {
+      "name": "bath_temp_c",
+      "value": 37.0,
+      "unit": "°C",
+      "label": "Aqueous HEPES cell-bath temperature for thermal equipartition",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Physiologic 310.15 K bath temperature for adherent cell AFM indentation and thermal-noise calibration."
+      }
+    },
+    {
+      "name": "nominal_spring_constant_n_m",
+      "value": 0.045,
+      "unit": "N/m",
+      "label": "Nominal colloidal cantilever spring constant k_c",
+      "source": {
+        "kind": "cited",
+        "source_id": "biomechanics",
+        "location": "Atomic force microscopy cantilever force calibration and thermal noise"
+      }
+    },
+    {
+      "name": "spring_constant_min_n_m",
+      "value": 0.03,
+      "unit": "N/m",
+      "label": "Lower acceptable thermal spring constant verification bound",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Wafer tolerance floor for nominal 0.045 N/m soft silicon-nitride colloidal cantilevers."
+      }
+    },
+    {
+      "name": "spring_constant_max_n_m",
+      "value": 0.065,
+      "unit": "N/m",
+      "label": "Upper acceptable thermal spring constant verification bound",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Values far above 0.065 N/m (e.g. ~0.146 N/m) flag squared InvOLS scaling error in equipartition tuning."
+      }
+    },
+    {
+      "name": "nominal_invols_nm_v",
+      "value": 42.0,
+      "unit": "nm/V",
+      "label": "Nominal loaded optical-lever inverse sensitivity (InvOLS) preset",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative aqueous hard-glass deflection sensitivity for the synthetic optical-lever AFM bench."
+      }
+    },
+    {
+      "name": "invols_tolerance_pct",
+      "value": 10.0,
+      "unit": "%",
+      "label": "Maximum acceptable hard-glass InvOLS deviation from loaded preset",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Hard-glass slope discrepancies above 10% require controller InvOLS recalibration prior to reporting moduli."
+      }
+    },
+    {
+      "name": "nominal_modulus_kpa",
+      "value": 4.2,
+      "unit": "kPa",
+      "label": "Nominal Hertz apparent Young's modulus E_app of PAA gel + adherent cell layer",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-20.410j-cell-tissue-biomechanics",
+        "location": "Cell cortex and hydrogel elastic modulus scales in mechanobiology"
+      }
+    },
+    {
+      "name": "baseline_depth_min_nm",
+      "value": 400.0,
+      "unit": "nm",
+      "label": "Lower bound of baseline small-strain indentation band",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Avoids shallow contact-point noise during baseline Hertz modulus acquisition."
+      }
+    },
+    {
+      "name": "baseline_depth_max_nm",
+      "value": 800.0,
+      "unit": "nm",
+      "label": "Upper bound of baseline small-strain indentation band",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Keeps baseline spherical indentation within small-strain cortical Hertz validity (nominal 600 nm)."
+      }
+    },
+    {
+      "name": "max_safe_depth_nm",
+      "value": 1000.0,
+      "unit": "nm",
+      "label": "Baseline indentation ceiling before cortical over-strain consequence warning",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Indenting beyond 1000 nm (0.4 R) during baseline acquisition risks nonlinear strain and cortical membrane damage."
+      }
+    },
+    {
+      "name": "nominal_gel_thickness_um",
+      "value": 40.0,
+      "unit": "µm",
+      "label": "Nominal thick PAA hydrogel layer thickness h",
+      "source": {
+        "kind": "cited",
+        "source_id": "biomechanics",
+        "location": "Finite-thickness hydrogel substrates and cell-matrix mechanics"
+      }
+    },
+    {
+      "name": "max_delta_over_h_ratio",
+      "value": 0.15,
+      "unit": "δ/h",
+      "label": "Indentation-to-thickness ceiling before rigid-substrate bottoming bias",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Exceeding δ/h > 0.15 on bonded thin hydrogels (~3.5 µm) induces strong Dimitriadis finite-thickness stiffening."
+      }
+    },
+    {
+      "name": "depth_stiffening_ratio_flag",
+      "value": 1.25,
+      "unit": "E1200/E200",
+      "label": "Deep-to-shallow modulus ratio flagging thin-gel substrate bottoming",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "A >25% modulus rise from 200 nm to 1200 nm depth discriminates rigid-coverslip bottoming from depth-invariant gels."
+      }
+    },
+    {
+      "name": "adhesion_pulloff_flag_nn",
+      "value": 0.5,
+      "unit": "nN",
+      "label": "Retract pull-off force magnitude threshold flagging JKR tip adhesion bias",
+      "source": {
+        "kind": "cited",
+        "source_id": "ncbi-mboc-cytoskeleton-dynamics",
+        "location": "Cytoskeletal cortex organization and surface adhesion interactions in adherent cells"
+      }
+    },
+    {
+      "name": "adhesion_hysteresis_flag_pct",
+      "value": 18.0,
+      "unit": "%",
+      "label": "Approach-retract hysteresis threshold flagging strong tip-sample adhesion",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Large retract pull-off hysteresis above 18% invalidates non-adhesive naive Hertz fitting."
+      }
+    },
+    {
+      "name": "tfm_char_length_um",
+      "value": 2.1,
+      "unit": "µm",
+      "label": "Synthetic characteristic focal-adhesion coupling length for TFM scaling",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Maps elastic modulus and RMS fiducial bead displacement onto physiological ~340 Pa RMS cell traction."
+      }
+    },
+    {
+      "name": "min_nominal_bead_disp_um",
+      "value": 0.35,
+      "unit": "µm",
+      "label": "Lower TFM fiducial bead RMS displacement bound flagging coverslip clamping",
+      "source": {
+        "kind": "cited",
+        "source_id": "ncbi-mboc-cytoskeleton-dynamics",
+        "location": "Actomyosin contractility and traction transmission through focal adhesions"
+      }
+    },
+    {
+      "name": "safe_park_clearance_um",
+      "value": 120.0,
+      "unit": "µm",
+      "label": "Safe Z-piezo head park clearance above coverslip at standby",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Protects the colloidal probe and sample dish when concluding the AFM session."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "align_laser_and_thermal_tune",
+      "label": "Align SLD laser & thermal-tune cantilever (k_c)",
+      "params": []
+    },
+    {
+      "name": "verify_invols_on_glass",
+      "label": "Verify hard-glass InvOLS slope on bare glass",
+      "params": []
+    },
+    {
+      "name": "measure_cell_gel_indentation",
+      "label": "Measure baseline cell/hydrogel Hertz indentation",
+      "params": [
+        {
+          "name": "indentation_nm",
+          "label": "Target indentation depth",
+          "type": "number",
+          "min": 150.0,
+          "max": 1500.0,
+          "unit": "nm"
+        }
+      ]
+    },
+    {
+      "name": "measure_cell_traction_tfm",
+      "label": "Measure fiducial-bead cell traction (TFM)",
+      "params": []
+    },
+    {
+      "name": "recalibrate_invols_on_glass",
+      "label": "Recalibrate glass InvOLS & verify 600 nm modulus",
+      "params": []
+    },
+    {
+      "name": "run_depth_dependence_probe",
+      "label": "Run depth-dependence probe (200 vs 1200 nm)",
+      "params": []
+    },
+    {
+      "name": "inspect_retract_hysteresis_and_bsa_passivation",
+      "label": "Inspect retract pull-off hysteresis & 1% BSA check",
+      "params": []
+    },
+    {
+      "name": "retract_and_park_piezo_head",
+      "label": "Retract & park Z-piezo head (+120 µm standby)",
+      "params": []
+    },
+    {
+      "name": "submit_afm_diagnosis",
+      "label": "Submit AFM mechanobiology diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Mechanobiology triage diagnosis",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-calibrated-mechanics",
+              "label": "Nominal calibrated indentation & traction readout (InvOLS ~42 nm/V, E_app ~4.2 kPa, depth-invariant, low pull-off)"
+            },
+            {
+              "value": "cantilever-sensitivity-miscalibration",
+              "label": "Cantilever InvOLS sensitivity miscalibration (~1.8× hard-glass slope offset inflating E_app & k_c until recalibrated)"
+            },
+            {
+              "value": "tip-adhesion-pulloff-artifact",
+              "label": "Tip-sample JKR adhesion pull-off artifact (large negative pull-off, hysteresis & snap-in biasing naive Hertz fit; cleared by BSA)"
+            },
+            {
+              "value": "substrate-bottoming-thin-gel-bias",
+              "label": "Thin-gel substrate bottoming bias (h ~3.5 µm, δ/h > 0.15 causing depth-dependent stiffening from 200 to 1200 nm & clamped TFM beads)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Dataset disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "accept-mechanobiology-dataset",
+              "label": "Accept synthetic AFM modulus & TFM cell-traction dataset"
+            },
+            {
+              "value": "quarantine-and-remediate-assay",
+              "label": "Quarantine baseline dataset and remediate calibration, tip passivation, or hydrogel thickness"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cantilever-thermal-tuned",
+      "severity": "critical",
+      "description": "Align the SLD optical lever and run the aqueous cantilever thermal-fluctuation tune before indenting the cell/hydrogel layer.",
+      "rationale": "Equipartition thermal calibration verifies spring constant k_c (~0.045 N/m nominal) and flags InvOLS² scaling errors before soft-sample contact.",
+      "source": {
+        "kind": "cited",
+        "source_id": "biomechanics",
+        "location": "Atomic force microscopy cantilever calibration and thermal fluctuation equipartition"
+      }
+    },
+    {
+      "id": "glass-invols-verified",
+      "severity": "critical",
+      "description": "Verify the bare-glass hard-contact InvOLS slope (nm/V) against the loaded controller preset before indenting the cell/hydrogel construct.",
+      "rationale": "Refractive index shifts in liquid or optical-lever drift alter deflection sensitivity; unverified InvOLS systematically biases both k_c and Hertz modulus.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "baseline-indentation-in-band",
+      "severity": "critical",
+      "description": "Acquire baseline spherical-bead cell/hydrogel indentation within the 400–800 nm small-strain band without exceeding the 1000 nm cortical safety ceiling.",
+      "rationale": "Small-strain spherical Hertz indentation near 600 nm avoids shallow contact-point noise while preventing excessive cortical strain or nonlinear rupture.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-20.410j-cell-tissue-biomechanics",
+        "location": "Hertz spherical contact mechanics and small-strain indentation of cells and hydrogels"
+      }
+    },
+    {
+      "id": "cell-traction-tfm-measured",
+      "severity": "major",
+      "description": "Measure fiducial-bead traction force microscopy (TFM) displacement and apparent cortical traction stress alongside AFM modulus.",
+      "rationale": "Cross-checking lateral bead displacement separates rigid-coverslip clamping on thin gels (suppressed u_rms) from modulus-scaling inflation of T_rms.",
+      "source": {
+        "kind": "cited",
+        "source_id": "ncbi-mboc-cytoskeleton-dynamics",
+        "location": "Actomyosin cytoskeleton contractility and substrate traction mechanics"
+      }
+    },
+    {
+      "id": "discriminating-diagnostic-run",
+      "severity": "critical",
+      "description": "Run the fault-discriminating orthogonal diagnostic probe (glass InvOLS recalibration, 200 vs 1200 nm depth-dependence probe, or retract hysteresis & 1% BSA passivation check).",
+      "rationale": "All three artifact modes inflate naive baseline E_app to ~6–7 kPa; orthogonal physical interventions are required to isolate optical-lever error, JKR adhesion, or thin-gel bottoming.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "piezo-head-retracted-and-parked",
+      "severity": "major",
+      "description": "Retract the AFM Z-piezo head to safe park clearance (+120 µm) with SLD standby before submitting the final diagnosis.",
+      "rationale": "Parking the piezo scanner prevents cantilever tip crash, piezo drift against the coverslip, and unnecessary laser exposure at closeout.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the mechanobiology run accurately as nominal calibrated mechanics, cantilever InvOLS miscalibration, tip-adhesion pull-off artifact, or thin-gel substrate bottoming.",
+      "rationale": "Correct remediation (controller glass InvOLS recalibration, BSA tip passivation, or re-casting a ≥40 µm PAA gel) depends on identifying the true physical mechanism.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-dataset-disposition",
+      "severity": "critical",
+      "description": "Accept the synthetic AFM & TFM mechanobiology dataset only for a verified nominal calibrated run; quarantine and remediate any faulted or unverified run.",
+      "rationale": "Publishing biased Young's moduli or clamped TFM tractions corrupts downstream mechanotransduction and cellular stiffness comparisons.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "mit-20.410j-cell-tissue-biomechanics",
+      "use": "Link-only curriculum comparator for cellular and tissue biomechanics, continuum hydrogel elasticity, and Hertz indentation concepts."
+    },
+    {
+      "source_id": "biomechanics",
+      "use": "Link-only curriculum comparator for molecular, cellular, and tissue biomechanics including AFM force spectroscopy and finite-thickness substrate mechanics."
+    },
+    {
+      "source_id": "ncbi-mboc-cytoskeleton-dynamics",
+      "use": "Link-only scientific reference for cytoskeletal filament mechanics, cortical tension, and adherent cell traction dynamics."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational simulation only — not clinical mechanodiagnostics, live AFM laboratory SOP guidance, biomedical device calibration, or optical/laser safety certification.",
+    "Idealized spherical Hertz/JKR contact mechanics, Dimitriadis bonded-layer scaling, single-mode thermal equipartition, and scalar TFM RMS traction scaling simplify cellular viscoelasticity, poroelastic relaxation, Sader hydrodynamic corrections, and full regularized Fourier Transform Traction Cytometry (FTTC) inversion.",
+    "Real AFM and fluorescence TFM instruments operate with Class 1M/3R optical alignment lasers, fragile microfabricated cantilevers, high-voltage piezo actuators, and live biological specimens; always follow manufacturer manuals, institutional laser safety rules, and biosafety SOPs."
+  ]
+}

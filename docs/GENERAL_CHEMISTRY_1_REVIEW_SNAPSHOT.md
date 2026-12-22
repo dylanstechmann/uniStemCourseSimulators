@@ -2,13 +2,13 @@
 
 This identifies an unreviewed public package, not chemical approval or semester equivalence.
 
-- **Course package:** `general-chemistry-1` 0.7.2
-- **Public package archive SHA-256:** `0952b6405cd2039c7157b51be6efe76d8bb814ad5214124a603dbb81ca17c2ac`
-- **Manifest SHA-256:** `9e84adcd9ed99eb054e4b36c66f79ea9b99e6fac15950b657ac27feef5eaf392`
-- **Archive inventory:** 34 files, 592,130 bytes
+- **Course package:** `general-chemistry-1` 0.8.0
+- **Public package archive SHA-256:** `d726e3984b8248de8963db4d910e7e4cabb94ccaa0ee70a127023f36b6b15d52`
+- **Manifest SHA-256:** `7f4ebbd17dc3a2da5948057506728cbea8cafbc1129500fe657bb4f01327b226`
+- **Archive inventory:** 34 files, 638,090 bytes
 - **Calculated:** 2026-12-22
 - **Reproduce:** `python tools/course_package_digest.py --course-id general-chemistry-1`
 
-A scope crosswalk compares the package with MIT OCW 5.111SC Fall 2014 and UC Irvine Chem 1A, 1B and 1C by lecture titles, three MIT lecture descriptions and the Chem 1A topic index. Two original readings close the gaps it found in two strands both comparators teach, photons, matter waves and the particle in a box (week 2) and the exceptions to the octet rule (week 4), with six objectives, 26 practice items and eight cards. Version 0.7.1 updates the link-only MIT OCW 5.111SC comparator URL to the live syllabus page. All examples are synthetic. The package remains partial, unreviewed and formative-only; the previous [0.7.0 snapshot](GENERAL_CHEMISTRY_1_REVIEW_SNAPSHOT-0.7.0.md) and earlier archived snapshots remain preserved.
+Version 0.8.0 upgrades all 18 core reading modules (`content/courses/general-chemistry-1/modules/*.md`) with multi-line KaTeX display derivations (`119` display blocks) and consistent inline LaTeX notation (`1,476` inline expressions) covering atomic structure and periodic trends, stoichiometry and solution uncertainty, calorimetry and Hess's law, ideal-gas mixtures and compressibility diagnostics, equilibrium extents and activities, acid–base buffers, valence bond hybridization, quantum wave–particle duality and particle-in-a-box models, expanded Lewis structures, hydrogenic radial probabilities, and two-state overlap normalization, and updates `accessibility.math_format` to `latex-with-text-alternative`. No question banks, seeded `authored-variants-v1` alternates, retrieval cards, rubrics, CSVs, lesson IDs, or worked-example numerical values were altered.
 
-Version 0.7.2 adds 12 deterministic `authored-variants-v1` seeded numeric alternates to `question-banks/practice.json` without changing base questions or keys; the prior [0.7.1 snapshot](GENERAL_CHEMISTRY_1_REVIEW_SNAPSHOT-0.7.1.md) is preserved.
+All examples remain synthetic, and the package remains partial, unreviewed and formative-only; the previous [0.7.2 snapshot](GENERAL_CHEMISTRY_1_REVIEW_SNAPSHOT-0.7.2.md), [0.7.1 snapshot](GENERAL_CHEMISTRY_1_REVIEW_SNAPSHOT-0.7.1.md), [0.7.0 snapshot](GENERAL_CHEMISTRY_1_REVIEW_SNAPSHOT-0.7.0.md), and earlier archived snapshots remain preserved verbatim.

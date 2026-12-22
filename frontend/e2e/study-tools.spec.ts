@@ -276,4 +276,25 @@ test("Wave 8 newly plotted Study Tools and lazy Bench Practice schematics pass W
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
     .analyze();
   expect(wave9BenchA11y.violations).toEqual([]);
+
+  // Verify Wave 10A 6th lazy Bench Practice schematic chunk renders cleanly with WCAG 2.1 AA compliance
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/#/bench/pendulum-gyro-and-forced-oscillator-triage");
+  await page.getByRole("button", { name: "Start run", exact: true }).click();
+  await expect(
+    page.getByRole("img", {
+      name: "Synthetic forced damped oscillator & Bode sweep schematic",
+    }),
+  ).toBeVisible();
+  const wave10BenchA11y = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(wave10BenchA11y.violations).toEqual([]);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
 });

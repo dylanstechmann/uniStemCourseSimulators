@@ -1,0 +1,371 @@
+{
+  "schema_version": "1.0",
+  "id": "numerical-ode-stability-and-conditioning-triage",
+  "version": "0.1.0",
+  "title": "Numerical solver conditioning, stiff-ODE step control & vector-field verification triage",
+  "layer": 2,
+  "summary": "Audit a synthetic coupled bioengineering computational verification pipeline before signing off an inert benchmark report: load the verification contract, inspect linear system Ax = b residual versus SVD condition number κ₂(A) and 10⁻⁸ RHS perturbation amplification, run stiff two-timescale ODE step-halving (h, h/2, h/4) comparing explicit Forward Euler against RK4 and implicit Backward Euler (λ_fast = −50 s⁻¹, λ_slow = −0.2 s⁻¹), check Gauss Divergence-Theorem closed-surface flux closure and boundary face normals, lock the verification archive, and submit a diagnosis and disposition. Synthetic educational simulation only — not safety-critical software V&V certification or clinical/regulatory modeling.",
+  "scenario": "A coupled three-stage synthetic bioengineering transport benchmark pipeline is queued for verification prior to signing off an inert reference report: (1) a steady linear reaction-diffusion matrix solve Ax = b, (2) a stiff two-timescale kinetic decay ODE (λ_fast = −50 s⁻¹, λ_slow = −0.2 s⁻¹, T = 0.5 s), and (3) a 3D unit-voxel mass-flux conservation check via the Gauss Divergence Theorem (∮ F·n dA vs ∭ ∇·F dV). Load the verification contract before running any probes, then use SVD conditioning, RHS perturbation testing, ODE step-halving and scheme/step comparisons, and closed-surface flux plus face-normal audits to distinguish a verified nominal pipeline from hidden ill-conditioned pivot amplification (tiny residual ~10⁻¹¹ masking κ₂ ~ 4.8×10⁹), explicit Forward Euler stiffness blowup (h = 0.05 s giving 1 + hλ_fast = −1.5), or an inward-oriented boundary face normal causing a 2× face-flux discrepancy. Lock the verification archive after your probes before submitting your diagnosis and disposition. Synthetic educational simulation only — not safety-critical software qualification or regulatory V&V.",
+  "guided_steps": [
+    "Load the benchmark verification contract and numerical acceptance tolerances first (all diagnostic probes and archive locking require an active contract).",
+    "Inspect the Stage 1 linear system Ax = b residual ||Ax − b||₂ alongside its SVD condition number κ₂(A) and partial-pivoting LU pivot ratio — do not trust a tiny ~10⁻¹¹ residual alone.",
+    "Run the RHS perturbation sensitivity probe (standard 1e-8 relative perturbation) to check whether forward solution drift ||δx||₂/||x||₂ stays bounded or explodes under ill-conditioning.",
+    "Run the Stage 2 stiff ODE step-halving check (h, h/2, h/4) on λ_fast = −50 s⁻¹, λ_slow = −0.2 s⁻¹ to separate clean O(h⁴) RK4 convergence from explicit Forward Euler stiffness blowup (|1 + hλ_fast| = |−1.5| > 1 at h = 0.05 s).",
+    "Run an interactive ODE scheme/step probe (e.g., implicit Backward Euler at h = 0.05 s or RK4 at h = 0.01 s) to verify unconditional A-stability or step-size stabilization.",
+    "Run the Stage 3 Gauss Divergence-Theorem closed-surface flux closure check (∮ F·n dA vs ∭ ∇·F dV) on Ω = [0,1]³ against the 10⁻⁴ relative closure tolerance.",
+    "Audit all 6 boundary face normals to verify outward orientation (+1) and isolate any inward-flipped face (-1) producing a 2× face-flux conservation discrepancy.",
+    "Lock the verification archive once all diagnostic probes are complete (running additional probes after locking requires re-locking).",
+    "Submit your pipeline diagnosis and disposition: approve the inert benchmark report only when all three solver stages are audited and pass; hold and remediate any faulted or incompletely audited pipeline."
+  ],
+  "parameters": [
+    {
+      "name": "max_kappa_2",
+      "value": 1000.0,
+      "unit": "ratio",
+      "label": "Maximum acceptable 2-norm matrix condition number κ₂(A)",
+      "source": {
+        "kind": "cited",
+        "source_id": "linear-1806-semester-syllabus",
+        "location": "Singular value decomposition, matrix norms, and linear-system conditioning"
+      }
+    },
+    {
+      "name": "reference_rhs_perturbation",
+      "value": 1e-8,
+      "unit": "ratio",
+      "label": "Standard relative RHS perturbation ||δb||₂/||b||₂",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Bench perturbation amplitude chosen to expose high-κ₂ forward-error amplification in IEEE-754 float64."
+      }
+    },
+    {
+      "name": "max_relative_solution_drift",
+      "value": 1e-4,
+      "unit": "ratio",
+      "label": "Maximum acceptable relative solution drift ||δx||₂/||x||₂ at 10⁻⁸ RHS perturbation",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-2086-numerical-computation-syllabus",
+        "location": "Linear systems, pivoting stability, and perturbation sensitivity"
+      }
+    },
+    {
+      "name": "lambda_fast_per_s",
+      "value": -50.0,
+      "unit": "s⁻¹",
+      "label": "Stiff benchmark fast decay eigenvalue λ_fast",
+      "source": {
+        "kind": "cited",
+        "source_id": "numerical-methods-ref-mit-2086-readings",
+        "location": "Differential equation solvers and explicit stiffness stability regions"
+      }
+    },
+    {
+      "name": "lambda_slow_per_s",
+      "value": -0.2,
+      "unit": "s⁻¹",
+      "label": "Stiff benchmark slow decay eigenvalue λ_slow",
+      "source": {
+        "kind": "cited",
+        "source_id": "numerical-methods-ref-mit-2086-readings",
+        "location": "Two-timescale ODE decay and step-size selection"
+      }
+    },
+    {
+      "name": "ode_horizon_s",
+      "value": 0.5,
+      "unit": "s",
+      "label": "Stiff ODE verification integration horizon T",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Integration window long enough for unstable explicit steps to blow up while slow dynamics remain well-resolved."
+      }
+    },
+    {
+      "name": "ode_probe_time_s",
+      "value": 0.1,
+      "unit": "s",
+      "label": "Transient step-halving convergence probe time t_probe",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Transient sampling instant where the fast mode stays well above machine precision for clean O(h⁴) Richardson order estimation."
+      }
+    },
+    {
+      "name": "nominal_rk4_step_s",
+      "value": 0.01,
+      "unit": "s",
+      "label": "Nominal pipeline RK4 base time step h₀",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Operates strictly inside the RK4 real-axis stability interval (|h·λ_fast| = 0.50 < 2.785)."
+      }
+    },
+    {
+      "name": "fault_euler_step_s",
+      "value": 0.05,
+      "unit": "s",
+      "label": "Misconfigured explicit Forward Euler base time step h₀",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Violates the Forward Euler stability limit h ≤ 2/|λ_fast| = 0.04 s, giving 1 + h·λ_fast = −1.50 and alternating-sign blowup."
+      }
+    },
+    {
+      "name": "min_rk4_empirical_order",
+      "value": 3.5,
+      "unit": "order",
+      "label": "Minimum empirical step-halving order confirming O(h⁴) RK4 convergence",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-2086-numerical-computation-syllabus",
+        "location": "ODE discretization accuracy and step-halving convergence order"
+      }
+    },
+    {
+      "name": "max_flux_closure_rel_err",
+      "value": 1e-4,
+      "unit": "ratio",
+      "label": "Maximum acceptable relative Gauss Divergence-Theorem flux closure error",
+      "source": {
+        "kind": "cited",
+        "source_id": "numerical-methods-ref-mit-2086-readings",
+        "location": "Numerical quadrature and integral conservation verification"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "load_benchmark_contract",
+      "label": "Load benchmark verification contract & tolerances",
+      "params": []
+    },
+    {
+      "name": "inspect_linear_residual_and_svd",
+      "label": "Inspect linear system residual & SVD condition number",
+      "params": []
+    },
+    {
+      "name": "run_rhs_perturbation_probe",
+      "label": "Run RHS perturbation sensitivity probe (Ax = b + δb)",
+      "params": [
+        {
+          "name": "perturbation_level",
+          "label": "Relative RHS perturbation ||δb||₂/||b||₂",
+          "type": "choice",
+          "options": [
+            {
+              "value": "1e-8",
+              "label": "1e-8 (standard contract perturbation)"
+            },
+            {
+              "value": "1e-10",
+              "label": "1e-10 (fine perturbation probe)"
+            },
+            {
+              "value": "1e-6",
+              "label": "1e-6 (coarse stress probe)"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "run_ode_step_halving_check",
+      "label": "Run stiff ODE step-halving convergence check (h, h/2, h/4)",
+      "params": []
+    },
+    {
+      "name": "run_ode_scheme_probe",
+      "label": "Run interactive ODE integrator & step-size stability probe",
+      "params": [
+        {
+          "name": "integrator",
+          "label": "ODE integration scheme",
+          "type": "choice",
+          "options": [
+            {
+              "value": "backward-euler",
+              "label": "Implicit Backward Euler (unconditionally A-/L-stable)"
+            },
+            {
+              "value": "rk4",
+              "label": "Explicit 4th-order Runge–Kutta (RK4)"
+            },
+            {
+              "value": "forward-euler",
+              "label": "Explicit Forward Euler (conditionally stable h ≤ 0.04 s)"
+            }
+          ]
+        },
+        {
+          "name": "step_size_s",
+          "label": "Trial step size h",
+          "type": "number",
+          "min": 0.002,
+          "max": 0.1,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "name": "run_divergence_flux_closure",
+      "label": "Run Gauss Divergence-Theorem closed-surface flux closure",
+      "params": []
+    },
+    {
+      "name": "audit_boundary_face_normals",
+      "label": "Audit 6-face boundary normal orientations",
+      "params": []
+    },
+    {
+      "name": "lock_verification_archive",
+      "label": "Lock verification archive & checksum log",
+      "params": []
+    },
+    {
+      "name": "submit_solver_diagnosis",
+      "label": "Submit solver verification diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Solver pipeline diagnosis",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-verified-solver-pipeline",
+              "label": "Nominal verified pipeline (κ₂ ~ 18, O(h⁴) RK4 convergence, flux closure < 10⁻⁴)"
+            },
+            {
+              "value": "ill-conditioned-pivot-amplification",
+              "label": "Ill-conditioned pivot amplification (tiny ~10⁻¹¹ residual masks κ₂ ~ 4.8×10⁹ & huge RHS drift)"
+            },
+            {
+              "value": "explicit-euler-stiffness-blowup",
+              "label": "Explicit Forward Euler stiffness blowup (h = 0.05 s gives |1 + hλ_fast| = 1.5 > 1; step-halving/implicit stabilizes)"
+            },
+            {
+              "value": "boundary-flux-sign-inversion",
+              "label": "Boundary face-normal sign inversion (inward face normal causes 2× face-flux Gauss closure failure)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Benchmark report disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "approve-benchmark-report",
+              "label": "Approve inert benchmark verification report"
+            },
+            {
+              "value": "hold-and-remediate-solver",
+              "label": "Hold report and remediate solver conditioning, step control, or boundary orientation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "contract-loaded-before-probes",
+      "severity": "critical",
+      "description": "Load the benchmark verification contract and numerical acceptance tolerances before running diagnostic probes.",
+      "rationale": "Establishing explicit conditioning, stability, and conservation acceptance bounds up front prevents ad-hoc post-hoc rationalization of numerical artifacts.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "linear-conditioning-and-perturbation-audited",
+      "severity": "critical",
+      "description": "Audit the linear system Ax = b with both residual/SVD condition number κ₂(A) and an RHS perturbation sensitivity probe.",
+      "rationale": "A small backward residual ||Ax − b||₂ ~ 10⁻¹¹ does not bound forward solution error when κ₂(A) ~ 10⁹; SVD conditioning and RHS perturbation directly expose pivot-amplified drift.",
+      "source": {
+        "kind": "cited",
+        "source_id": "linear-1806-semester-syllabus",
+        "location": "Singular value decomposition, condition numbers, and elimination stability"
+      }
+    },
+    {
+      "id": "ode-step-halving-and-stability-audited",
+      "severity": "critical",
+      "description": "Run the stiff two-timescale ODE step-halving convergence check (h, h/2, h/4) and confirm stabilization via a stable scheme/step probe when blowup is detected.",
+      "rationale": "Explicit Forward Euler loses stability whenever |1 + hλ_fast| > 1; comparing step halving against RK4 and implicit Backward Euler separates stiffness blowup from genuine kinetics.",
+      "source": {
+        "kind": "cited",
+        "source_id": "numerical-methods-ref-mit-2086-readings",
+        "location": "Stiff differential equations, explicit stability limits, and implicit methods"
+      }
+    },
+    {
+      "id": "divergence-flux-closure-audited",
+      "severity": "critical",
+      "description": "Verify closed-surface Gauss Divergence-Theorem flux closure (∮ F·n dA vs ∭ ∇·F dV) and audit boundary face normals when conservation fails.",
+      "rationale": "Flipping one outward face normal inward reverses that face's signed flux contribution, causing a 2× face-flux discrepancy even when algebraic and ODE solvers pass.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-2086-numerical-computation-syllabus",
+        "location": "Numerical integration, conservation checks, and verification testing"
+      }
+    },
+    {
+      "id": "orthogonal-root-cause-probes-completed",
+      "severity": "major",
+      "description": "Complete orthogonal root-cause probes across all three stages (RHS perturbation, ODE scheme/step probe, and 6-face boundary normal audit).",
+      "rationale": "Running orthogonal stress and orientation checks across every coupled stage prevents single-symptom attribution errors.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "verification-archive-locked",
+      "severity": "major",
+      "description": "Lock the verification archive after completing diagnostic probes and before submitting the final diagnosis and disposition.",
+      "rationale": "Freezing the computational audit record before sign-off ensures the disposition corresponds to an immutable set of verification runs.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the solver pipeline accurately as nominal verified, ill-conditioned pivot amplification, explicit Euler stiffness blowup, or boundary flux sign inversion.",
+      "rationale": "Correct numerical remediation (preconditioning/rescaling, implicit or smaller-step ODE integration, or mesh normal re-orientation) depends on isolating the true failure mode.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-benchmark-disposition",
+      "severity": "critical",
+      "description": "Approve the inert benchmark report only when all three solver stages pass verified checks; hold and remediate any faulted or incompletely audited pipeline.",
+      "rationale": "Signing off a coupled simulation with hidden conditioning blowup, stiff instability, or broken flux conservation invalidates downstream engineering analysis.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "linear-1806-semester-syllabus",
+      "use": "Link-only curriculum comparator for Gaussian elimination, singular-value decomposition (SVD), and matrix 2-norm conditioning concepts."
+    },
+    {
+      "source_id": "numerical-methods-ref-mit-2086-readings",
+      "use": "Link-only curriculum comparator for floating-point sensitivity, numerical quadrature, and explicit vs. implicit ODE solver stability concepts."
+    },
+    {
+      "source_id": "mit-2086-numerical-computation-syllabus",
+      "use": "Link-only curriculum comparator for linear systems, eigenmodes, ODE step-halving accuracy, and computational verification concepts."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational numerical-methods simulation only — not safety-critical software verification and validation (e.g., DO-178C, ISO 26262, or ASME V&V 40) or clinical/regulatory modeling guidance.",
+    "The 3×3 SVD matrix solve, decoupled two-eigenvalue linear ODE, and smooth polynomial cube flux field simplify large sparse PDE discretizations, iterative preconditioning, nonlinear stiff Jacobians, and unstructured curved-mesh quadrature.",
+    "Passing verification checks on an idealized benchmark verifies numerical consistency of the discretized pipeline rather than physical model validation against experimental data."
+  ]
+}
