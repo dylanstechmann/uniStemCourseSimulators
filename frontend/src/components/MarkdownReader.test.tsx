@@ -79,7 +79,9 @@ describe("MarkdownReader content boundary", () => {
     await waitFor(() =>
       expect(container.querySelectorAll(".katex")).toHaveLength(3),
     );
-    expect(container.querySelectorAll(".katex-display")).toHaveLength(1);
+    const displayBlocks = container.querySelectorAll(".katex-display");
+    expect(displayBlocks).toHaveLength(1);
+    expect(displayBlocks[0]).toHaveAttribute("tabindex", "0");
     expect(container.querySelectorAll("math")).toHaveLength(3);
     // The TeX source survives only in the MathML annotation, not in the visible rendering.
     const visible = Array.from(container.querySelectorAll(".katex-html"))
