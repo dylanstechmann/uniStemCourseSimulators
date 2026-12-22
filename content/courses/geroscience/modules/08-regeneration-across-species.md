@@ -37,7 +37,15 @@ An increase in dividing cells near an injury is not regeneration. The tissue has
 5. **Time course.** Regeneration is a process; one time point can capture a transient state.
 6. **Scar assessment.** A scar is the alternative outcome, so its extent is the usual contrast.
 
-**Hypertrophy**, enlargement of existing cells, can restore mass and wall thickness without new cells and is a common compensatory response. A proliferation label such as EdU incorporation shows DNA synthesis; in some cardiomyocytes DNA synthesis occurs without division (polyploidy), so DNA synthesis alone does not prove new cells.
+**Hypertrophy**, enlargement of existing cells, can restore mass and wall thickness without new cells and is a common compensatory response. Decomposing ventricular wall volume $V_{\text{wall}}$ into cardiomyocyte number $N_{\text{myo}}$, mean cardiomyocyte volume $\bar{V}_{\text{myo}}$, and fibrotic scar volume $V_{\text{scar}}$ shows why bulk wall thickness alone is non-identifiable:
+
+$$V_{\text{wall}} = N_{\text{myo}}\,\bar{V}_{\text{myo}} + V_{\text{scar}} \implies \frac{\Delta V_{\text{myo}}}{V_{\text{myo}}} \approx \frac{\Delta N_{\text{myo}}}{N_{\text{myo}}} + \frac{\Delta \bar{V}_{\text{myo}}}{\bar{V}_{\text{myo}}}.$$
+
+True myocardial regeneration increases $N_{\text{myo}}$ while keeping $V_{\text{scar}}$ small, whereas compensatory hypertrophy raises $\bar{V}_{\text{myo}}$ at fixed $N_{\text{myo}}$. Similarly, a DNA-synthesis label such as EdU incorporation sums true cytokinesis ($f_{\text{div}}$) and endoreplication/polyploidization ($f_{\text{poly}}$):
+
+$$f_{\text{EdU}} = f_{\text{div}} + f_{\text{poly}}.$$
+
+In cardiomyocytes where DNA synthesis frequently proceeds without cell division ($f_{\text{poly}} > 0$), $f_{\text{EdU}}$ alone does not prove new cells without cytokinesis and lineage-tracing evidence.
 
 ## Synthetic data: injury at two ages
 
@@ -59,7 +67,13 @@ The values are **synthetic teaching data** from a hypothetical mouse apical-rese
 
 ## Worked example
 
-The mean scar area is 3.2% after day-1 resection and 18.4% after day-7 resection, a difference of 15.2 percentage points. With a sham mean of 0.5%, the day-1 value is close to baseline and the day-7 value is not. The higher EdU labeling after day-1 injury (5.2% against 0.8%) fits renewed cell-cycle activity, but without lineage tracing and a function measurement it does not show that new cardiomyocytes formed the missing tissue.
+Computing replicate-animal scar means $\bar{S}_g = \frac{1}{n_g}\sum_{i=1}^{n_g} S_{g,i}$ and their difference:
+
+$$\bar{S}_{\text{day 1}} = \frac{3 + 4 + 2 + 3 + 4}{5} = 3.2\%, \qquad \bar{S}_{\text{day 7}} = \frac{18 + 21 + 16 + 20 + 17}{5} = 18.4\%,$$
+
+$$\Delta \bar{S} = \bar{S}_{\text{day 7}} - \bar{S}_{\text{day 1}} = 18.4\% - 3.2\% = 15.2\text{ percentage points}.$$
+
+With a sham mean of $\bar{S}_{\text{sham}} = 0.5\%$, the excess injury-attributable scar is $2.7\text{ pp}$ after day-1 resection versus $17.9\text{ pp}$ after day-7 resection: the day-1 value is close to baseline and the day-7 value is not. The higher EdU labeling after day-1 injury ($5.2\%$ against $0.8\%$) fits renewed cell-cycle activity, but without lineage tracing and a function measurement it does not show that new cardiomyocytes formed the missing tissue.
 
 ## Limits of this lesson
 

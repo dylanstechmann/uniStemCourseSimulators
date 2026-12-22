@@ -422,6 +422,126 @@
         "chemical-process-design-scale-up-14-objective-3"
       ],
       "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-1-card-4",
+      "lesson_id": "chemical-process-design-scale-up-1",
+      "front": "How does the Capital Recovery Factor CRF(i, n) relate to NPV, and what failure mode arises from undiscounted payback?",
+      "back": "Setting NPV = 0 gives CRF(i, n) = i / [1 - (1 + i)^(-n)] and break-even annual cash A_be = C_0 * CRF(i, n). Undiscounted straight-line payback C_0 / n understates capital charge by ignoring discounting; neither arithmetic replaces G0-G1 gates.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-1-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-2-card-4",
+      "lesson_id": "chemical-process-design-scale-up-2",
+      "front": "What is the conceptual thin-shell biaxial von Mises amplification ratio sigma_vM/Delta_P, and what load modes invalidate it?",
+      "back": "For thin cylinders with sigma_theta/Delta_P = R/t and sigma_z = sigma_theta/2, sigma_vM/Delta_P = (sqrt(3)/2)*(R/t). It omits nozzle stress concentrations, head discontinuities, thick-wall gradients, external-pressure elastic buckling (~E*(t/R)^3) and ASME code rules.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-2-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-3-card-4",
+      "lesson_id": "chemical-process-design-scale-up-3",
+      "front": "How does positive AR(1) autocorrelation rho_1 distort repeated-sensor SPC sample size, and what limits FOPDT feedback?",
+      "back": "Asymptotic effective sample size drops to n_eff = n*(1 - rho_1)/(1 + rho_1), so naive +/-3*sigma/sqrt(n) limits inflate false alarms. In FOPDT loops, dead-time ratio L/tau > 1 caps achievable closed-loop feedback speed regardless of PID tuning.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-3-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-4-card-4",
+      "lesson_id": "chemical-process-design-scale-up-4",
+      "front": "Why does the common-cause beta-factor model P_both = beta*p + [(1 - beta)*p]^2 undermine naive independent-barrier claims?",
+      "back": "Any shared sensor, utility, logic or maintenance cause imposes a linear failure floor beta*p that dominates quadratic independent redundancy p^2 as p gets small. The algebra exposes shared-cause optimism only; LOPA/beta math never assigns SIL or approves an IPL.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-4-objective-3"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-5-card-4",
+      "lesson_id": "chemical-process-design-scale-up-5",
+      "front": "In turbulent stirred-tank scale-up (S = D_2/D_1), what non-similarity conflicts arise when holding P/V constant?",
+      "back": "Holding P/V proportional to N^3*D^2 constant forces N_2/N_1 = S^(-2/3), which lengthens macromixing blend time by S^(2/3), increases impeller tip speed (shear) by S^(1/3), and still cuts jacket area/volume by S^(-1).",
+      "objective_ids": [
+        "chemical-process-design-scale-up-5-objective-1"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-6-card-4",
+      "lesson_id": "chemical-process-design-scale-up-6",
+      "front": "What does observed grid-convergence order p = ln(|f_3 - f_2|/|f_2 - f_1|)/ln(r) establish at G1, and what does it NOT establish?",
+      "back": "Observed order p and Richardson extrapolation verify whether numerical discretization error shrinks at the solver's theoretical rate (G1 verification). Clean grid convergence never validates physical kinetics, transport assumptions or plant readiness.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-6-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-9-card-4",
+      "lesson_id": "chemical-process-design-scale-up-8",
+      "front": "How does Molokanov's Gilliland relation close the FUG shortcut chain, and where does constant-alpha FUG break down?",
+      "back": "Mapping X = (R - R_min)/(R + 1) to Y = (N - N_min)/(N + 1) gives theoretical stages N = (N_min + Y)/(1 - Y) (preserving +Y in the numerator). FUG breaks down near azeotropes or tangent pinches where alpha_AB(x) varies strongly, and never supplies tray efficiency.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-9-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-10-card-4",
+      "lesson_id": "chemical-process-design-scale-up-9",
+      "front": "What flowsheet trade-off links overall recycle conversion X_ov = X_sp/[X_sp + f_p*(1 - X_sp)] to inert purge accumulation?",
+      "back": "Shrinking purge fraction f_p raises overall reactant conversion X_ov toward 1 but inflates steady inert loop inventory R_I = F_I/f_p, compressor load and catalyst-poison exposure. In FEHE loops, high effectiveness epsilon also flattens removal slope and creates van Heerden ignition/extinction multiplicity.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-10-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-11-card-4",
+      "lesson_id": "chemical-process-design-scale-up-10",
+      "front": "How does cake compressibility exponent s alter Darcy filtration flux scaling q_2/q_1 = (Delta_P_2/Delta_P_1)^(1 - s)?",
+      "back": "When alpha(Delta_P) scales as Delta_P^s, pore collapse cancels fraction s of any pressure increase; as s approaches 1, raising Delta_P yields minimal flux gain and risks blinding the filter cloth. Missing multi-pressure compressibility tests force HOLD.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-11-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-12-card-4",
+      "lesson_id": "chemical-process-design-scale-up-11",
+      "front": "How does Gouy-Stodola exergy destruction E_x,dest = T_0*Q_dot*(1/T_C - 1/T_H) guide pinch utility and shaft-work placement?",
+      "back": "Large temperature driving forces destroy work potential proportional to T_0*(T_H - T_C)/(T_H*T_C). Place backpressure turbines exhausting above the pinch, lift heat pumps across the pinch, and never cross the pinch with process or utility streams.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-12-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-13-card-4",
+      "lesson_id": "chemical-process-design-scale-up-12",
+      "front": "Why does Taylor-Aris dispersion D_ax/D_m = 1 + Pe_r^2/192 favor small microchannel diameter D, and what hydraulic risk counters it?",
+      "back": "Because Taylor dispersion scales as D^2, shrinking D lets radial diffusion wash out laminar shear and keeps Bodenstein number high. However, Hagen-Poiseuille resistance scales as 1/(N*D^4), making numbered-up manifolds highly sensitive to partial fouling and flow maldistribution.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-13-objective-2"
+      ],
+      "license": "CC-BY-4.0"
+    },
+    {
+      "id": "chemical-process-design-scale-up-14-card-4",
+      "lesson_id": "chemical-process-design-scale-up-13",
+      "front": "Why does correlated cost propagation sigma_tot = sqrt(sigma_F^2 + sigma_E^2 + 2*rho*sigma_F*sigma_E) invalidate independent TEA sampling?",
+      "back": "When feedstock and energy drivers co-move positively (rho > 0), the covariance term +2*rho*sigma_F*sigma_E widens total unit-cost dispersion; independent Monte Carlo draws (rho = 0) understate downside NPV and P90 MSP risk. Positive TEA metrics still never waive technical HOLD gates.",
+      "objective_ids": [
+        "chemical-process-design-scale-up-14-objective-2"
+      ],
+      "license": "CC-BY-4.0"
     }
   ]
 }

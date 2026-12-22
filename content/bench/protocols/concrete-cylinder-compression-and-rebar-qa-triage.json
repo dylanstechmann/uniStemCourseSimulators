@@ -1,0 +1,424 @@
+{
+  "schema_version": "1.0",
+  "id": "concrete-cylinder-compression-and-rebar-qa-triage",
+  "version": "0.1.0",
+  "title": "Concrete cylinder compression & structural rebar QA triage",
+  "layer": 2,
+  "summary": "Perform a synthetic 28-day concrete cylinder compression test and nondestructive mock structural slab QA sweep: verify curing logs, cylinder dimensions, and end planarity; enforce the polycarbonate safety-shield interlock and controlled loading rate; screen fresh slump and w/c batch records; separate capping-shear artifacts from Abrams-law water-excess mix failures via a leveled companion retest; scan slab rebar cover and ultrasonic pulse velocity (UPV); depressurize the press to standby; and record a safe QA disposition.",
+  "scenario": "A pair of synthetic 28-day moist-cured 150 mm × 300 mm concrete cylinders (specified synthetic target f'c ≥ 35.0 MPa, nominal fresh slump 95 mm, design w/c = 0.45) and an associated mock structural reinforced-concrete slab (minimum clear rebar cover ≥ 40.0 mm, sound direct-transmission UPV ≥ 4.10 km/s across 250 mm thickness) are queued for educational QA triage. Verify curing/dimensions and end planarity (≤ 0.50°), engage the polycarbonate safety shield before compression loading at 0.25 MPa/s (0.18–0.32 MPa/s band), diagnose whether the lot is nominal or affected by excess water-cement ratio, eccentric unlevel-cap shear on Cylinder #1, or shallow rebar cover with internal slab honeycombing, release the press to standby, and submit the QA diagnosis and disposition.",
+  "guided_steps": [
+    "Verify the 28-day moist-curing log (23 °C, ≥ 95% RH) and caliper dimensions (D ≈ 150.0 mm, H ≈ 300.0 mm, A ≈ 17,671 mm²) before breaking cylinders.",
+    "Inspect Cylinder #1 end planarity (tolerance ≤ 0.50°) and elastomeric neoprene pad seating in the steel retaining rings before loading; tilt near ~2.1° signals an eccentric capping artifact.",
+    "Review the fresh concrete batch ticket for slump (target 95 mm, ≤ 125 mm) and effective water-cement ratio (design 0.45, ≤ 0.48); unauthorized site water spiking slump to ~185 mm and w/c to ~0.60 produces an Abrams-law compressive strength drop.",
+    "Engage the polycarbonate compression safety shield (hard-interlocked before hydraulic loading) and run Cylinder #1 at a controlled 0.25 MPa/s loading rate (stay inside 0.18–0.32 MPa/s).",
+    "Whenever Cylinder #1 breaks below 35.0 MPa or shows > 0.50° end non-planarity / Type 4–5 diagonal edge shear, test the ground & leveled companion Cylinder #2: recovery to ≥ 35.0 MPa with clean Type 1/2 conical shear confirms a Cylinder #1 capping artifact, whereas persistent ~25 MPa conical failure confirms intrinsic excess-w/c mix weakness.",
+    "Complete both nondestructive mock structural slab checks — electromagnetic rebar cover-meter sweep (≥ 40.0 mm clear cover) and 250 mm direct-transmission ultrasonic pulse velocity (UPV ≥ 4.10 km/s; < 3.50 km/s indicates internal honeycombing) — because placed-member defects can occur even when cylinders exceed 35.0 MPa.",
+    "Release the hydraulic compression press cleanly to 0.0 kN standby before submitting your diagnosis.",
+    "Submit the QA finding and disposition: choose 'accept-batch-and-slab-qa' only for a fully verified nominal run; choose 'invalidate-cap-artifact-accept-companion' when eccentric unlevel-cap shear on Cylinder #1 was confirmed and the leveled companion recovered ≥ 35.0 MPa with all slab/safety checks passed; otherwise choose 'hold-lot-for-structural-review'."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_diameter_mm",
+      "value": 150.0,
+      "unit": "mm",
+      "label": "Nominal synthetic concrete cylinder diameter D",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard 150 mm × 300 mm (6 in × 12 in equivalent) synthetic teaching compression cylinder diameter."
+      }
+    },
+    {
+      "name": "nominal_height_mm",
+      "value": 300.0,
+      "unit": "mm",
+      "label": "Nominal synthetic concrete cylinder height H",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Nominal height giving standard H/D = 2.0 uniaxial compression aspect ratio."
+      }
+    },
+    {
+      "name": "curing_age_days",
+      "value": 28,
+      "unit": "days",
+      "label": "Synthetic standard moist-curing test age",
+      "source": {
+        "kind": "cited",
+        "source_id": "structural-design-site-systems-ref-mit-1-051",
+        "location": "Reinforced concrete design basis using 28-day specified compressive strength f'c"
+      }
+    },
+    {
+      "name": "target_fc_mpa",
+      "value": 35.0,
+      "unit": "MPa",
+      "label": "Specified synthetic 28-day compressive strength f'c",
+      "source": {
+        "kind": "cited",
+        "source_id": "structural-design-site-systems-ref-mit-1-051",
+        "location": "Uniaxial compressive strength f'c for structural concrete members"
+      }
+    },
+    {
+      "name": "nominal_slump_mm",
+      "value": 95,
+      "unit": "mm",
+      "label": "Target fresh concrete slump",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative synthetic structural slab workability target prior to consolidation."
+      }
+    },
+    {
+      "name": "max_nominal_slump_mm",
+      "value": 125,
+      "unit": "mm",
+      "label": "Upper acceptable fresh slump bound",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic upper slump limit separating nominal mix workability from site-watered excess slump (~185 mm)."
+      }
+    },
+    {
+      "name": "design_wc_ratio",
+      "value": 0.45,
+      "unit": "ratio",
+      "label": "Design water-cement mass ratio (w/c)",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic baseline w/c for Abrams-law compressive strength curve (~37.3 MPa at w/c=0.45 vs ~24.9 MPa at w/c=0.60)."
+      }
+    },
+    {
+      "name": "max_wc_ratio",
+      "value": 0.48,
+      "unit": "ratio",
+      "label": "Maximum acceptable w/c ratio",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic QA cutoff flagging unauthorized site water addition."
+      }
+    },
+    {
+      "name": "end_planarity_tolerance_deg",
+      "value": 0.5,
+      "unit": "deg",
+      "label": "Cylinder end perpendicularity / planarity tolerance",
+      "source": {
+        "kind": "cited",
+        "source_id": "constreng-mit-ocw-1-050-fall-2004-syllabus",
+        "location": "Uniaxial compression stress uniformity versus eccentric end-bearing stress concentrations"
+      }
+    },
+    {
+      "name": "nominal_loading_rate_mpa_s",
+      "value": 0.25,
+      "unit": "MPa/s",
+      "label": "Nominal controlled compressive stress ramp rate",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard synthetic quasi-static compression ramp rate (~4.4 kN/s on a 150 mm cylinder)."
+      }
+    },
+    {
+      "name": "loading_rate_min_mpa_s",
+      "value": 0.18,
+      "unit": "MPa/s",
+      "label": "Minimum acceptable compressive loading rate",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Lower ramp bound avoiding slow creep distortion during synthetic cylinder testing."
+      }
+    },
+    {
+      "name": "loading_rate_max_mpa_s",
+      "value": 0.32,
+      "unit": "MPa/s",
+      "label": "Maximum acceptable compressive loading rate",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Upper ramp bound preventing dynamic shock-loading inflation of apparent brittle strength."
+      }
+    },
+    {
+      "name": "min_rebar_cover_mm",
+      "value": 40.0,
+      "unit": "mm",
+      "label": "Minimum clear concrete cover over slab reinforcement",
+      "source": {
+        "kind": "cited",
+        "source_id": "structural-design-site-systems-ref-mit-1-051",
+        "location": "Reinforced concrete durability cover and bar-to-concrete bond protection"
+      }
+    },
+    {
+      "name": "nominal_rebar_spacing_mm",
+      "value": 150,
+      "unit": "mm",
+      "label": "Nominal mock slab reinforcing bar spacing",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative synthetic slab mat bar center-to-center spacing for cover-meter sweep."
+      }
+    },
+    {
+      "name": "slab_upv_path_mm",
+      "value": 250.0,
+      "unit": "mm",
+      "label": "Mock structural slab direct-transmission UPV path length",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic 250 mm slab thickness used to compute V = L/t from ultrasonic transit time."
+      }
+    },
+    {
+      "name": "nominal_upv_min_km_s",
+      "value": 4.1,
+      "unit": "km/s",
+      "label": "Minimum sound dense concrete ultrasonic pulse velocity",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic teaching UPV threshold for dense, well-consolidated 35+ MPa concrete."
+      }
+    },
+    {
+      "name": "honeycomb_upv_threshold_km_s",
+      "value": 3.5,
+      "unit": "km/s",
+      "label": "Poor consolidation / honeycomb pocket UPV alert threshold",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic UPV cutoff below which delayed ultrasonic transit indicates localized internal air voids."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_curing_log_and_dimensions",
+      "label": "Verify curing log & cylinder dimensions",
+      "params": []
+    },
+    {
+      "name": "inspect_end_planarity_and_caps",
+      "label": "Inspect cylinder end planarity & elastomeric caps",
+      "params": []
+    },
+    {
+      "name": "engage_compression_safety_shield",
+      "label": "Engage polycarbonate compression safety shield",
+      "params": []
+    },
+    {
+      "name": "review_fresh_slump_and_wc_batch",
+      "label": "Review fresh slump & w/c batch ticket",
+      "params": []
+    },
+    {
+      "name": "run_cylinder_compression_test",
+      "label": "Run Cylinder #1 compression test",
+      "params": [
+        {
+          "name": "loading_rate_mpa_s",
+          "label": "Compressive loading rate",
+          "type": "number",
+          "min": 0.1,
+          "max": 0.8,
+          "unit": "MPa/s"
+        }
+      ]
+    },
+    {
+      "name": "retest_leveled_companion_cylinder",
+      "label": "Retest ground & leveled companion Cylinder #2",
+      "params": []
+    },
+    {
+      "name": "scan_rebar_cover_meter",
+      "label": "Scan mock structural slab with rebar cover meter",
+      "params": []
+    },
+    {
+      "name": "run_ultrasonic_pulse_velocity",
+      "label": "Run ultrasonic pulse velocity (UPV) scan on mock slab",
+      "params": []
+    },
+    {
+      "name": "release_press_to_standby",
+      "label": "Depressurize hydraulic press & return to standby",
+      "params": []
+    },
+    {
+      "name": "submit_concrete_qa_diagnosis",
+      "label": "Submit concrete & rebar QA diagnosis and disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Concrete & rebar QA finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-concrete-and-rebar-qa",
+              "label": "Nominal concrete strength, capping & slab rebar/consolidation QA"
+            },
+            {
+              "value": "excess-water-cement-ratio",
+              "label": "Excess water-cement ratio (added site water / Abrams-law strength loss)"
+            },
+            {
+              "value": "eccentric-unlevel-cap-shear",
+              "label": "Eccentric unlevel cap shear on Cylinder #1 (mix verified by leveled companion)"
+            },
+            {
+              "value": "shallow-rebar-cover-honeycomb",
+              "label": "Shallow rebar cover & slab honeycomb consolidation void"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "QA lot & slab disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "accept-batch-and-slab-qa",
+              "label": "Accept synthetic concrete batch & mock slab QA"
+            },
+            {
+              "value": "invalidate-cap-artifact-accept-companion",
+              "label": "Invalidate unlevel Cylinder #1 artifact & accept lot via leveled companion"
+            },
+            {
+              "value": "hold-lot-for-structural-review",
+              "label": "Hold concrete lot / slab for structural engineering & remediation review"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "curing-and-dimensions-verified",
+      "severity": "major",
+      "description": "Verify the 28-day moist-curing log and cylinder cross-sectional dimensions before running compression tests.",
+      "rationale": "Compressive stress f_c = P_max / A depends directly on measured cylinder diameter, aspect ratio H/D, and verified standard curing age.",
+      "source": {
+        "kind": "cited",
+        "source_id": "constreng-mit-ocw-1-050-fall-2004-syllabus",
+        "location": "Uniaxial normal compressive stress σ = P/A and specimen geometry"
+      }
+    },
+    {
+      "id": "end-planarity-inspected",
+      "severity": "major",
+      "description": "Inspect cylinder end planarity (≤ 0.50°) and elastomeric retaining-ring cap seating before loading Cylinder #1.",
+      "rationale": "Unlevel bearing faces introduce eccentric stress concentrations and premature diagonal/edge splitting that under-report true batch strength.",
+      "source": {
+        "kind": "cited",
+        "source_id": "constreng-mit-ocw-1-050-fall-2004-syllabus",
+        "location": "Eccentric axial loading, bearing stress concentration, and brittle shear planes"
+      }
+    },
+    {
+      "id": "safety-shield-and-rate-controlled",
+      "severity": "critical",
+      "description": "Engage the polycarbonate safety shield before loading and maintain a controlled loading rate (0.18–0.32 MPa/s).",
+      "rationale": "Brittle concrete cylinders fail explosively at hundreds of kilonewtons and exhibit strain-rate sensitivity under shock loading.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fresh-batch-ticket-reviewed",
+      "severity": "major",
+      "description": "Review the fresh concrete slump and effective water-cement ratio (w/c) batch ticket.",
+      "rationale": "Cross-checking fresh slump (~95 mm nominal vs ~185 mm watered) and w/c (0.45 vs ~0.60) immediately exposes unauthorized site water addition.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "cylinder-compression-tested",
+      "severity": "critical",
+      "description": "Run the Cylinder #1 uniaxial compression test and log peak load, compressive strength f_c, and fracture pattern.",
+      "rationale": "Both strength magnitude (vs. 35.0 MPa synthetic target) and fracture geometry (conical Type 1/2 vs. eccentric Type 4/5) are essential diagnostic evidence.",
+      "source": {
+        "kind": "cited",
+        "source_id": "structural-design-site-systems-ref-mit-1-051",
+        "location": "Concrete compressive strength verification against design f'c"
+      }
+    },
+    {
+      "id": "companion-retest-when-indicated",
+      "severity": "critical",
+      "description": "Retest ground & leveled companion Cylinder #2 whenever Cylinder #1 breaks below 35.0 MPa or fails end planarity.",
+      "rationale": "A leveled companion cylinder cleanly separates an unlevel-cap testing artifact (recovers ≥ 35.0 MPa) from genuine Abrams-law excess-w/c mix weakness (remains ~25 MPa).",
+      "source": {
+        "kind": "cited",
+        "source_id": "structural-design-site-systems-ref-libretexts-structural",
+        "location": "Reliable member material-strength assumptions in structural capacity verification"
+      }
+    },
+    {
+      "id": "slab-cover-and-upv-scanned",
+      "severity": "critical",
+      "description": "Scan the mock structural slab with both the electromagnetic rebar cover meter (≥ 40.0 mm) and ultrasonic pulse velocity (UPV).",
+      "rationale": "Passing laboratory cylinders do not guarantee field consolidation or reinforcement cover; cover-meter and UPV NDT detect shallow bars and internal honeycomb pockets.",
+      "source": {
+        "kind": "cited",
+        "source_id": "structural-design-site-systems-ref-mit-1-051",
+        "location": "Reinforced concrete cover, bar bond integrity, and structural member quality"
+      }
+    },
+    {
+      "id": "press-returned-to-standby",
+      "severity": "major",
+      "description": "Depressurize the hydraulic compression press to 0.0 kN standby before submitting the final QA diagnosis.",
+      "rationale": "Returning hydraulic equipment to zero-pressure standby prevents stored-energy hazards during debris cleanout and platen inspection.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the concrete batch, capping, and structural slab condition accurately from compression, batch-ticket, cover-meter, and UPV evidence.",
+      "rationale": "Correct root-cause triage directs action to mix/batch control, laboratory capping prep, or structural slab remediation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "structural-design-site-systems-ref-libretexts-structural",
+        "location": "Structural load-path integrity and diagnostic separation of material vs. member defects"
+      }
+    },
+    {
+      "id": "safe-qa-disposition",
+      "severity": "critical",
+      "description": "Issue an evidence-backed disposition: accept only fully verified nominal runs, log companion-verified cap invalidation only after leveled recovery and slab NDT, and hold any excess-w/c, honeycombed/shallow-cover, or incomplete run for structural review.",
+      "rationale": "Releasing structurally under-strength or poorly consolidated concrete compromises member capacity and durability, while wrongly condemning a sound lot over a single capping error wastes sound construction.",
+      "source": {
+        "kind": "cited",
+        "source_id": "structural-design-site-systems-ref-mit-1-051",
+        "location": "Structural engineering review and acceptance criteria for reinforced concrete members"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "constreng-mit-ocw-1-050-fall-2004-syllabus",
+      "use": "Conceptual reference for uniaxial compressive stress (σ = P/A), eccentric end-bearing stress concentrations, and brittle shear fracture mechanics."
+    },
+    {
+      "source_id": "structural-design-site-systems-ref-mit-1-051",
+      "use": "Conceptual reference for reinforced concrete 28-day specified compressive strength f'c, concrete cover over reinforcing steel, and structural member QA."
+    },
+    {
+      "source_id": "structural-design-site-systems-ref-libretexts-structural",
+      "use": "Conceptual reference for structural cross-section capacity assumptions, load-path integrity, and diagnostic verification of structural concrete elements."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational civil and structural materials QA simulation only — NOT ASTM C39/C1231/C143/C597 laboratory certification, NOT ACI 318/301 code-compliance verification, and NOT licensed Professional Engineer (PE) structural sign-off.",
+    "Compressive strength-versus-w/c scaling (simplified Abrams' law), eccentric end-planarity shear knock-down, rebound hammer index, electromagnetic cover depth, and ultrasonic pulse velocity (UPV) readings are simplified synthetic teaching models rather than certified material test records.",
+    "Real concrete cylinder compression testing and field structural NDT require accredited laboratories, calibrated hydraulic presses with physical fragment-containment guards, certified technicians, and licensed structural engineering review for any non-conforming lot or member."
+  ]
+}

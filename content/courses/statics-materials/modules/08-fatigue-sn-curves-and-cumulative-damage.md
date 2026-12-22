@@ -12,31 +12,35 @@ By the end of this lesson, you should be able to:
 
 ## The cycle
 
-A cyclic load swings between a maximum and a minimum stress. The **stress amplitude** is σ_a = (σ_max − σ_min)/2, the **mean stress** is σ_m = (σ_max + σ_min)/2, and the **stress ratio** is R = σ_min/σ_max. **Synthetic cycle:** σ_max = 200 MPa and σ_min = 20 MPa give σ_a = **90 MPa**, σ_m = **110 MPa** and R = **0.1**. A fully reversed cycle has σ_m = 0 and R = −1. Fatigue lives are usually reported against the amplitude, with the mean stress and R stated, because a tensile mean stress shortens life.
+A cyclic load swings between a maximum stress $\sigma_{\max}$ and a minimum stress $\sigma_{\min}$. The **stress amplitude** $\sigma_a$, **mean stress** $\sigma_m$, and **stress ratio** $R$ characterize the cycle:
+
+$$\sigma_a = \frac{\sigma_{\max} - \sigma_{\min}}{2}, \qquad \sigma_m = \frac{\sigma_{\max} + \sigma_{\min}}{2}, \qquad R = \frac{\sigma_{\min}}{\sigma_{\max}}.$$
+
+**Synthetic cycle:** $\sigma_{\max} = 200\text{ MPa}$ and $\sigma_{\min} = 20\text{ MPa}$ give σ_a = **90 MPa**, σ_m = **110 MPa** and R = **0.1**. A fully reversed cycle has $\sigma_m = 0$ and $R = -1$. Fatigue lives are usually reported against the amplitude, with the mean stress and $R$ stated, because a tensile mean stress shortens life.
 
 ## Basquin's law
 
-For many metals and for polymers in a range of lives, the stress amplitude and the number of cycles to failure N_f fall on a straight line in log–log coordinates:
+For many metals and for polymers in a range of lives, the stress amplitude $\sigma_a$ and the number of load reversals $2N_f$ fall on a straight line in log–log coordinates ($\ln\sigma_a = \ln\sigma_f' + b\ln(2N_f)$), yielding Basquin's power law and its life inversion:
 
-**σ_a = σ_f′ (2N_f)^b,**
+$$\sigma_a = \sigma_f'\,(2N_f)^b \implies N_f = \frac{1}{2}\left(\frac{\sigma_a}{\sigma_f'}\right)^{1/b}, \qquad \frac{N_{f,2}}{N_{f,1}} = \left(\frac{\sigma_{a,2}}{\sigma_{a,1}}\right)^{1/b},$$
 
-with σ_f′ a fatigue strength coefficient and b a negative exponent. **Synthetic values:** σ_f′ = 900 MPa and b = −0.1. Solving for the life, N_f = ½ (σ_a/σ_f′)^(1/b). At σ_a = 300 MPa, N_f = ½ × (1/3)^(−10) = **29,525 cycles**; at 200 MPa, N_f = **1,702,531 cycles**. The exponent is small, so the life is very sensitive to stress: reducing the amplitude by 10% multiplies the life by 0.9^(−10) = **2.87**. This is why small errors in the stress, for example by neglecting a stress concentration, give large errors in life, and why fatigue calculations carry large safety factors on life.
+with $\sigma_f'$ a fatigue strength coefficient and $b < 0$ a negative exponent. **Synthetic values:** $\sigma_f' = 900\text{ MPa}$ and $b = -0.1$ ($1/b = -10$). At σ_a = 300 MPa, N_f = ½ × (1/3)^(−10) = **29,525 cycles**; at 200 MPa, N_f = **1,702,531 cycles**. Because $|1/b|$ is large, life is acutely sensitive to stress: reducing the amplitude by 10% multiplies the life by 0.9^(−10) = **2.87**. This is why small errors in the stress, for example by neglecting a stress concentration, give large errors in life, and why fatigue calculations carry large safety factors on life.
 
 ## Mean stress: the Goodman correction
 
-Life data are usually measured at zero mean stress. For a part with a tensile mean stress, the Goodman relation limits the combination of amplitude and mean:
+Life data are usually measured at zero mean stress. For a part with a tensile mean stress $\sigma_m > 0$, the modified Goodman linear boundary interpolates between the fully reversed endurance limit $\sigma_e$ and the ultimate tensile strength $\sigma_u$:
 
-**σ_a/σ_e + σ_m/σ_u = 1/n,**
+$$\frac{\sigma_a}{\sigma_e} + \frac{\sigma_m}{\sigma_u} = \frac{1}{n} \implies \sigma_{a,\text{allow}} = \sigma_e\left(\frac{1}{n} - \frac{\sigma_m}{\sigma_u}\right),$$
 
-with σ_e the endurance limit for fully reversed loading, σ_u the ultimate strength and n a safety factor. With σ_e = 150 MPa, σ_u = 600 MPa and σ_m = 200 MPa, the allowable amplitude for n = 1 is σ_a = 150 × (1 − 200/600) = **100 MPa**, instead of 150 MPa at zero mean. Not every material has an endurance limit; many polymers and materials in a corrosive environment continue to lose life at all amplitudes.
+where $n$ is a design safety factor. With $\sigma_e = 150\text{ MPa}$, $\sigma_u = 600\text{ MPa}$, and $\sigma_m = 200\text{ MPa}$, the allowable amplitude for $n = 1$ is σ_a = 150 × (1 − 200/600) = **100 MPa**, instead of $150\text{ MPa}$ at zero mean. Not every material has an endurance limit; many polymers and materials in a corrosive environment continue to lose life at all amplitudes.
 
 ## Cumulative damage: Miner's rule
 
-Real loading is a sequence of blocks of different amplitudes. Miner's rule assigns each block the fraction of life it uses, n_i/N_i, and predicts failure when the sum reaches 1:
+Real loading is a sequence of blocks of different amplitudes. Palmgren–Miner linear damage accumulation assigns each block the fraction of life $n_i/N_i$ consumed at amplitude $\sigma_{a,i}$ and predicts failure when the sum reaches unity:
 
-**D = Σ n_i/N_i.**
+$$D = \sum_{i} \frac{n_i}{N_i} \le 1.$$
 
-For 10,000 cycles at 300 MPa (N = 29,525) and 500,000 cycles at 200 MPa (N = 1,702,531), D = 10,000/29,525 + 500,000/1,702,531 = 0.339 + 0.294 = **0.632**. About 37% of the life remains. The rule ignores the order of the blocks and the interaction of high and low loads, and the sum at failure of real specimens varies widely around 1, so it is a bookkeeping tool and not a precise prediction.
+For 10,000 cycles at 300 MPa (N = 29,525) and 500,000 cycles at 200 MPa (N = 1,702,531), D = 10,000/29,525 + 500,000/1,702,531 = 0.339 + 0.294 = **0.632**. About 37% of the life remains. The rule ignores the order of the blocks and the interaction of high and low loads, and the sum at failure of real specimens varies widely around $1$, so it is a bookkeeping tool and not a precise prediction.
 
 ## Scatter, run-outs and the environment
 

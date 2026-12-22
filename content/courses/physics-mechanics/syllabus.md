@@ -1,6 +1,6 @@
 # Physics: Mechanics for Biomedical Engineers
 
-**Maturity: partial. Version: 0.7.0.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
+**Maturity: partial. Version: 0.7.1.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
 
 Original instruction develops vector motion, free-body balances, contact, conservation laws, the center of mass, rotation, damping and material inference using declared models. See the [scope crosswalk](scope-crosswalk.md) for the comparison with MIT OCW 8.01SC and Open Yale Courses PHYS 200. Week 6 connects fixed-mass momentum and impulse to one-dimensional mass-flow momentum balances, ideal rocket recoil and retained-mass capture. An original text free-body diagram includes a verbal description. The preserved impact lesson remains; the centrifuge example is bounded to ideal circular-motion and rigid-body mechanics.
 

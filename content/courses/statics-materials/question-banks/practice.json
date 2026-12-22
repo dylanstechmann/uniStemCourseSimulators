@@ -156,6 +156,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A simply supported beam 5.0 m long carries a single 300 N downward load 2.0 m from the left support. Calculate the reaction at the right support. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 120.0,
+              "unit": "N",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum moments about the left support so the left pin reactions drop out.",
+              "solution": "Moments about the left support: R_right × 5.0 = 300 × 2.0, so R_right = 120 N and R_left = 180 N by vertical force balance.",
+              "lesson_ids": [
+                "statics-materials-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -216,6 +242,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Two bars of equal length 500 mm and area 150 mm² connect the same rigid end plates. Their elastic moduli are 210 GPa and 70 GPa, and the total axial load is 48 kN. What force, in kN, does the 210 GPa bar carry? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 36.0,
+              "unit": "kN",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Rigid plates enforce equal extension, so the total load divides in proportion to axial stiffness AE/L.",
+              "solution": "The stiffnesses are 63 and 21 kN/mm (ratio 3:1), so the 210 GPa bar carries 210/(210+70) × 48 = 36 kN.",
+              "lesson_ids": [
+                "statics-materials-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -307,6 +359,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A rectangular beam section (width 0.040 m, depth 0.080 m) carries a bending moment of 640 N·m. Calculate the maximum bending stress σ = M c / I. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 15.0,
+              "unit": "MPa",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute I = b h³/12 and c = h/2, then evaluate σ = M c / I in pascals and convert to MPa.",
+              "solution": "I = 0.040 × 0.080³ / 12 = 1.707×10⁻⁶ m⁴ and c = 0.040 m, so σ = 640 × 0.040 / I = 15.0 MPa.",
+              "lesson_ids": [
+                "statics-materials-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -337,6 +415,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A solid circular shaft of diameter 25 mm carries a torque of 25 N·m. Under the elastic circular-shaft model, calculate the maximum shear stress at its outer surface. Enter a value in MPa.",
+            "solution_spec": {
+              "answer": 8.1487,
+              "unit": "MPa",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use τ_max = 16T/(πd³) with T = 25,000 N·mm and d = 25 mm.",
+              "solution": "τ_max = 16(25,000 N·mm)/(π × 25³ mm³) = 8.15 N/mm² = 8.15 MPa.",
+              "lesson_ids": [
+                "statics-materials-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -405,6 +509,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A member has yield strength 360 MPa and a working stress of 120 MPa. Calculate the factor of safety against yield. Enter a number.",
+            "solution_spec": {
+              "answer": 3.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the stated yield strength by the modeled working stress.",
+              "solution": "FoS = 360/120 = 3.0 against yield under the stated model; this ratio is not a survival probability.",
+              "lesson_ids": [
+                "statics-materials-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -437,6 +567,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A hollow circular section has outer radius 15 mm and inner radius 9 mm. Calculate its second moment of area I = (π/4)(r_o⁴ − r_i⁴) in mm⁴. Enter the number only.",
+            "solution_spec": {
+              "answer": 34607.78,
+              "unit": "",
+              "tolerance": 10.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Raise each radius to the fourth power before subtracting and multiplying by π/4.",
+              "solution": "(π/4)(15⁴ − 9⁴) = (π/4)(50,625 − 6,561) = 34,608 mm⁴.",
+              "lesson_ids": [
+                "statics-materials-5"
+              ],
+              "misconception_ids": [
+                "diameter-for-radius"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -622,6 +780,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A horizontal forearm pivots at the elbow. A muscle pulls straight up 5 cm from the elbow; the forearm's 18 N weight acts at 15 cm; a 40 N load is held at 30 cm. Using moment equilibrium about the elbow, what is the muscle force? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 294.0,
+              "unit": "N",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum moments about the elbow so the unknown joint reaction drops out.",
+              "solution": "F × 0.05 = 18 × 0.15 + 40 × 0.30 = 2.70 + 12.00 = 14.70 N·m, so F = 294 N.",
+              "lesson_ids": [
+                "statics-materials-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -929,6 +1113,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A notch has depth 1.8 mm and root radius 0.2 mm. Using K_t ≈ 1 + 2√(a/ρ), what is K_t? Enter the number only.",
+            "solution_spec": {
+              "answer": 7.0,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the notch depth a by the root radius ρ, take the square root, double it, and add 1.",
+              "solution": "1 + 2√(1.8/0.2) = 1 + 2√9 = 7.0.",
+              "lesson_ids": [
+                "statics-materials-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1250,6 +1460,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With σ_e = 180 MPa, σ_u = 720 MPa and a mean stress of 240 MPa, what is the allowable amplitude for n = 1 from σ_a/σ_e + σ_m/σ_u = 1? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 120.0,
+              "unit": "MPa",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Rearrange the modified Goodman relation to σ_a = σ_e(1 − σ_m/σ_u).",
+              "solution": "σ_a = 180 × (1 − 240/720) = 180 × (2/3) = 120 MPa.",
+              "lesson_ids": [
+                "statics-materials-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1382,6 +1618,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A solid circular strut has diameter d = 0.6 mm, length L = 6 mm, pinned ends (K = 1) and E = 2500 MPa. What is its Euler critical load P_cr = π²EI/(KL)²? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 4.3603,
+              "unit": "N",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute I = πd⁴/64 in mm⁴ and pair E in MPa (N/mm²) with lengths in mm to obtain newtons.",
+              "solution": "I = π(0.6)⁴/64 = 0.006362 mm⁴, so P_cr = π² × 2500 × 0.006362 / 6² = 4.360 N.",
+              "lesson_ids": [
+                "statics-materials-9"
+              ],
+              "misconception_ids": [
+                "strength-instead-of-stiffness"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1604,6 +1868,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A plane stress state has σx = 110 MPa, σy = 30 MPa and τxy = 30 MPa. What is the radius of Mohr's circle? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 50.0,
+              "unit": "MPa",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute half the normal-stress difference (σx − σy)/2 and combine it with τxy by Pythagoras.",
+              "solution": "R = √(((110 − 30)/2)² + 30²) = √(40² + 30²) = 50.0 MPa.",
+              "lesson_ids": [
+                "statics-materials-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1758,6 +2048,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A plane stress state has σx = 100 MPa, σy = −20 MPa and τxy = 40 MPa. What is its von Mises stress? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 131.1488,
+              "unit": "MPa",
+              "tolerance": 0.15,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate √(σx² − σxσy + σy² + 3τxy²), keeping the minus sign on σy.",
+              "solution": "σ_vm = √(100² − (100)(−20) + (−20)² + 3 × 40²) = √17,200 = 131.15 MPa.",
+              "lesson_ids": [
+                "statics-materials-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1923,6 +2239,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A strip with span 30 mm, width 6 mm, thickness 1.5 mm and E = 2500 MPa is simply supported and loaded at its centre by 3 N. What is the central deflection? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.4,
+              "unit": "mm",
+              "tolerance": 0.004,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute I = b h³/12 in mm⁴ and evaluate δ = P L³ / (48 E I) with E in MPa and lengths in mm.",
+              "solution": "I = 6 × 1.5³/12 = 1.6875 mm⁴, so δ = 3 × 30³/(48 × 2500 × 1.6875) = 0.400 mm.",
+              "lesson_ids": [
+                "statics-materials-11"
+              ],
+              "misconception_ids": [
+                "cantilever-formula-for-supported-beam"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -2107,6 +2451,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A three-point bend test on a strip with b = 8 mm, h = 1.0 mm and span 20 mm gives a slope P/δ = 12.0 N/mm. What is the flexural modulus E = L³m/(4bh³)? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 3000.0,
+              "unit": "MPa",
+              "tolerance": 5.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute L = 20 mm, b = 8 mm, h = 1.0 mm, and m = 12.0 N/mm into E = L³m/(4bh³).",
+              "solution": "E = 20³ × 12.0 / (4 × 8 × 1.0³) = 96,000 / 32 = 3000 MPa.",
+              "lesson_ids": [
+                "statics-materials-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2176,6 +2546,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic brittle material has Weibull scale σ₀ = 120 MPa and modulus m = 8 for the reference volume. What is the probability of failure under a uniform stress of 90 MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.09526,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate P_f = 1 − exp[−(σ/σ₀)^m] with σ/σ₀ = 0.75.",
+              "solution": "P_f = 1 − exp(−0.75⁸) = 1 − exp(−0.10011) = 0.0953.",
+              "lesson_ids": [
+                "statics-materials-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3457,6 +3853,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A simply supported 8 m beam carries a uniform downward load of 3 kN/m over the full span. What is the reaction at the right support?",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "kN",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Replace the uniform load with its total resultant wL at midspan and take moments about the left support.",
+              "solution": "The resultant is 3 × 8 = 24 kN at 4 m. Moment balance gives R_B × 8 = 24 × 4, so R_B = 12 kN.",
+              "lesson_ids": [
+                "statics-materials-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3773,6 +4195,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Assume a synthetic isotropic, linear-elastic material. A bar with E = 200 GPa and α = 12 × 10⁻⁶ K⁻¹ is held between rigid walls and heated by 35 K. What is its axial stress, in MPa (negative for compression)? Enter the number only.",
+            "solution_spec": {
+              "answer": -84.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Zero total axial strain requires σ/E + αΔT = 0, with E expressed in MPa.",
+              "solution": "σ = −EαΔT = −200,000 × 12×10⁻⁶ × 35 = −84.0 MPa, independent of bar length and cross-section.",
+              "lesson_ids": [
+                "statics-materials-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3803,6 +4251,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Assume a synthetic isotropic, linear-elastic material. A 1.500 m bar with E = 200 GPa and α = 12 × 10⁻⁶ K⁻¹ has a 0.45 mm gap to a rigid wall and is heated by 50 K. What is its axial stress after heating, in MPa (negative for compression)? Enter the number only.",
+            "solution_spec": {
+              "answer": -60.00000000000002,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the 0.45 mm free gap from the unconstrained thermal expansion αLΔT before computing σ = −E(δ_suppressed/L).",
+              "solution": "Free expansion = 1500 × 12×10⁻⁶ × 50 = 0.90 mm. The suppressed 0.45 mm gives σ = −200,000 × (0.45/1500) = −60.0 MPa.",
+              "lesson_ids": [
+                "statics-materials-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3863,6 +4337,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Assume a synthetic isotropic, linear-elastic material. A thin-walled closed cylinder has mean radius 0.50 m and wall thickness 10.0 mm and holds 1.6 MPa gauge pressure. What is the hoop stress, in MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 80.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use σ_θ = p r / t with consistent length units for r and t.",
+              "solution": "σ_θ = 1.6 × 0.50 / 0.010 = 80.0 MPa; r/t = 50 ≥ 10 satisfies the thin-wall model.",
+              "lesson_ids": [
+                "statics-materials-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -5817,6 +6317,32 @@
         "unit_required": false,
         "dimensions": null,
         "significant_figures": 3
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A truss member 3.0 m long has a cross-sectional area of 400 mm² and a Young's modulus of 200 GPa, and carries a tensile force of 48 kN. What is its elongation, in mm? Enter the number only, to three significant figures.",
+            "solution_spec": {
+              "answer": 1.8,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": 3,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert area to m² and modulus to Pa (or use N, mm, and MPa) before computing δ = FL/(AE).",
+              "solution": "AE = (4.00×10⁻⁴ m²)(2.00×10¹¹ Pa) = 8.00×10⁷ N, so δ = (48,000)(3.0)/(8.00×10⁷) m = 1.80 mm.",
+              "lesson_ids": [
+                "statics-materials-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

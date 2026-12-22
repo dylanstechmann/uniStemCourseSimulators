@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "calculus-3-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For f(x, y) = 2x² + 4y², what is ∂f/∂y at (1, −2)?",
+            "solution_spec": {
+              "answer": -16,
+              "unit": "",
+              "tolerance": 0.24,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Differentiate with respect to y while holding x constant: 8y.",
+              "solution": "∂f/∂y = 8y; at y = −2 this equals −16.",
+              "lesson_ids": [
+                "calculus-3-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -156,6 +182,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For f(x, y) = x²y at the point (2, 1), calculate the directional derivative in the direction of the vector (3, 4). Enter a number.",
+            "solution_spec": {
+              "answer": 5.6,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute ∇f(2, 1) = (2xy, x²) and dot with the unit vector (3, 4)/5.",
+              "solution": "∇f(2, 1) = (4, 4), so D_u f = (4 × 3 + 4 × 4)/5 = 28/5 = 5.6.",
+              "lesson_ids": [
+                "calculus-3-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -186,6 +238,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Maximize f(x, y) = xy subject to x + y = 14. Enter the maximum value.",
+            "solution_spec": {
+              "answer": 49.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Set ∇f = λ∇g for g(x, y) = x + y to find x = y.",
+              "solution": "∇f = (y, x) = λ(1, 1) gives x = y = 7, so the maximum value is f(7, 7) = 49.",
+              "lesson_ids": [
+                "calculus-3-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -216,6 +294,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Use polar coordinates to calculate the area of a disk of radius 4. Include the Jacobian. Enter a number.",
+            "solution_spec": {
+              "answer": 50.2655,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate r dr dθ over 0 ≤ r ≤ 4 and 0 ≤ θ ≤ 2π.",
+              "solution": "Area = ∫₀^(2π) ∫₀⁴ r dr dθ = 2π × 8 = 16π ≈ 50.2655.",
+              "lesson_ids": [
+                "calculus-3-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -279,6 +383,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For C(x, y) = 80 exp(−(x² + y²)/4000) μM with x, y in μm, calculate ∂C/∂x at (20, 40). Enter the number only (μM/μm).",
+            "solution_spec": {
+              "answer": -0.485225,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Differentiate with respect to x using ∂C/∂x = −(2x/4000) C.",
+              "solution": "At (20, 40), C = 80 e^(−0.5) ≈ 48.522 μM, so ∂C/∂x = −(40/4000) × 48.522 ≈ −0.4852 μM/μm.",
+              "lesson_ids": [
+                "calculus-3-5"
+              ],
+              "misconception_ids": [
+                "chain-rule-omitted"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -464,6 +596,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Find the critical point of f(x, y) = x² + xy + y² − 6x and report the value of f there. Enter the number only.",
+            "solution_spec": {
+              "answer": -12.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve f_x = 2x + y − 6 = 0 and f_y = x + 2y = 0 simultaneously.",
+              "solution": "Solving gives (x, y) = (4, −2), where f(4, −2) = 16 − 8 + 4 − 24 = −12.",
+              "lesson_ids": [
+                "calculus-3-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -527,6 +685,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A closed cylinder must hold 250 cm³ with minimum surface area. Using the Lagrange result h = 2r, find the radius. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 3.4139,
+              "unit": "cm",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute h = 2r into V = πr²h = 250 cm³ and solve for r.",
+              "solution": "2πr³ = 250 gives r = (250/(2π))^(1/3) ≈ 3.4139 cm.",
+              "lesson_ids": [
+                "calculus-3-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -650,6 +834,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the length of displacement (2, 3, 6) m in metres? Enter the number only.",
+            "solution_spec": {
+              "answer": 7,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute √(2² + 3² + 6²).",
+              "solution": "√(4 + 9 + 36) = √49 = 7 m.",
+              "lesson_ids": [
+                "calculus-3-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -680,6 +890,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For a = (3, 0, 0) m and b = (0, 4, 0) m, what is the z component of a × b in m²? Enter the number only.",
+            "solution_spec": {
+              "answer": 12,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use (a × b)_z = a_x b_y − a_y b_x.",
+              "solution": "(a × b)_z = 3 × 4 − 0 = 12 m².",
+              "lesson_ids": [
+                "calculus-3-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -950,6 +1186,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For f = x²y + sin y, what is f_y at (3, 0)? Enter the number only.",
+            "solution_spec": {
+              "answer": 10,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Differentiate with respect to y treating x as constant: f_y = x² + cos y.",
+              "solution": "f_y(3, 0) = 3² + cos 0 = 9 + 1 = 10.",
+              "lesson_ids": [
+                "calculus-3-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1250,6 +1512,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the Hessian determinant of f = 2x² + 2xy + 3y² − 4x − 6y? Enter the number only.",
+            "solution_spec": {
+              "answer": 20,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute f_xx f_yy − (f_xy)² from the second partial derivatives.",
+              "solution": "f_xx = 4, f_yy = 6 and f_xy = 2, so the Hessian determinant is 4 × 6 − 2² = 20.",
+              "lesson_ids": [
+                "calculus-3-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1520,6 +1808,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the area of x²/9 + y²/16 ≤ 1 in coordinate-square units? Enter the number only.",
+            "solution_spec": {
+              "answer": 37.699112,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Identify semi-axes a = 3 and b = 4 and use area = πab.",
+              "solution": "With a = 3 and b = 4, the area is π × 3 × 4 = 12π ≈ 37.6991.",
+              "lesson_ids": [
+                "calculus-3-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1730,6 +2044,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For F = (2xy, x²), calculate work from (0, 0) to (3, 2) along any smooth path in the plane. Enter the number only.",
+            "solution_spec": {
+              "answer": 18,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recognize F = ∇φ with potential φ(x, y) = x²y and evaluate φ(3, 2) − φ(0, 0).",
+              "solution": "Because F = ∇(x²y), the work is 3² × 2 − 0 = 18.",
+              "lesson_ids": [
+                "calculus-3-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2000,6 +2340,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For z = 2x + 2y over 0 ≤ x, y ≤ 1, what is the unsigned surface area? Enter the number only.",
+            "solution_spec": {
+              "answer": 3,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate √(1 + z_x² + z_y²) over the unit square.",
+              "solution": "z_x = 2 and z_y = 2 give √(1 + 4 + 4) = 3 over area 1, so the surface area is 3.",
+              "lesson_ids": [
+                "calculus-3-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2270,6 +2636,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For F = (−y/2, x/2, z), what is counterclockwise circulation around the circle of radius 2 centered at the origin at z = 0? Enter the number only.",
+            "solution_spec": {
+              "answer": 12.566371,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute (∇ × F)·k = 1 and integrate over the disk of radius 2 by Stokes' theorem.",
+              "solution": "Since curl F = (0, 0, 1), circulation equals the disk area π × 2² = 4π ≈ 12.5664.",
+              "lesson_ids": [
+                "calculus-3-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

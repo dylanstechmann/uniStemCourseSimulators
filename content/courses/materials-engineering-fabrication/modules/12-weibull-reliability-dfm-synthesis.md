@@ -1,59 +1,93 @@
 # Lot reliability, Weibull bounds, environmental margin and DFM synthesis
 
-**Status:** Original reading in partial Materials Engineering for Fabrication 0.3.0; unreviewed and formative-only. All Weibull parameters, corrosion rates, subsystem reliabilities and dossiers are fictional and synthetic. Fabrication readiness is the review objective, never an achieved claim. No standard-specific compliance checklist, qualification sign-off or production release is supplied.
+**Status:** Original reading in partial Materials Engineering for Fabrication 0.4.0; unreviewed and formative-only. All Weibull parameters, corrosion rates, subsystem reliabilities, and dossiers are fictional and synthetic. Fabrication readiness is the review objective, never an achieved claim. No feeds/speeds, standard-specific compliance checklist, qualification sign-off, or production release is supplied.
 
 ## Learning objectives
 
-1. Evaluate two-parameter Weibull survival probabilities ($S(\sigma) = \exp[-(\sigma/\sigma_0)^m]$) and interpret Weibull modulus $m$ as a scatter and defect-population indicator.
-2. Recompute bounded environmental wall-loss margins ($t_{\text{rem}} - t_{\min}$) while identifying galvanic area-ratio pitfalls where uniform corrosion rates fail.
-3. Synthesize end-to-end digital-thread DFM evidence—combining series-system survival bounds with R0–R5 readiness caps and fail-closed `evidence_gaps_remain` holds.
+1. Derive two-parameter Weibull survival ($S(\sigma) = \exp[-(\sigma/\sigma_0)^m]$), weakest-link volume scaling ($\sigma_2 / \sigma_1 = (V_1/V_2)^{1/m}$), and $B_p$ stress quantiles, interpreting Weibull modulus $m$ as a defect-scatter metric.
+2. Quantify uniform environmental wall-loss margins while deriving the galvanic cathode-to-anode area-ratio acceleration hazard where uniform coupon rates fail.
+3. Synthesize series-system survival products and additive hazard rates with R0–R5 readiness ceilings and fail-closed `evidence_gaps_remain` governance holds.
 
-## Two-parameter Weibull modulus and survival bounds
+## 1. First-principles derivation: weakest-link Weibull statistics and volume scaling
 
-Brittle ceramics, cast flaws, composite delamination and defect-governed fatigue lives rarely follow symmetric Gaussian scatter; weak-link extreme-value statistics govern failure when the largest flaw in a stressed volume triggers fracture. Under a declared two-parameter Weibull survival model at applied stress $\sigma$, scale strength $\sigma_0$ (the stress at which survival is $e^{-1} \approx 36.79\%$) and shape parameter (Weibull modulus) $m$:
+Brittle ceramics, cast alloys with shrinkage pores, composite delaminations, and defect-controlled fatigue lives fail at the *single worst flaw* inside the stressed volume rather than at the spatial average strength. Gaussian bell curves—which arise from sums of many small effects—therefore mispredict low-stress failure tails.
 
-> Weibull survival probability: `S(σ) = exp[ −(σ / σ_0)^m ]`
+Subdivide a uniformly stressed component of volume $V$ into $N = V / V_0$ statistically independent, identically distributed reference volume elements $V_0$, each obeying a two-parameter Weibull element survival probability at applied stress $\sigma$ with Weibull modulus (shape parameter) $m > 0$ and characteristic scale strength $\sigma_0$ (at which survival equals $e^{-1} \approx 36.79\%$):
 
-Higher $m$ indicates tighter strength scatter and more uniform flaw control; low $m$ signals wide scatter and dangerous low-stress tail failures.
+$$S_0(\sigma) = \exp\!\left[-\left(\frac{\sigma}{\sigma_0}\right)^m\right].$$
 
-Consider a fictional ceramic-composite insulator lot with synthetic Weibull modulus $m = 4$, characteristic scale strength $\sigma_0 = 300\text{ MPa}$ and applied service stress $\sigma = 150\text{ MPa}$:
+Because the entire component survives *if and only if* every single volume element survives simultaneously (weakest-link series logic), total component survival is:
 
-> `(σ / σ_0)^m = (150 / 300)^4 = 0.5^4 = 0.0625`
-> `S(150 MPa) = exp(−0.0625) ≈ 0.9394` (about 93.94% survival)
+$$S(\sigma, V) = \left[S_0(\sigma)\right]^{V / V_0} = \exp\!\left[-\frac{V}{V_0}\left(\frac{\sigma}{\sigma_0}\right)^m\right].$$
 
-Omitting the exponent $m$ and computing $\exp(-150/300) = \exp(-0.5) \approx 0.6065$ treats the Weibull distribution as memoryless exponential ($m = 1$), drastically misstating survival. In an alternate synthetic lot with $m = 5$, $\sigma_0 = 250\text{ MPa}$ and $\sigma = 125\text{ MPa}$, $(125/250)^5 = 0.03125$ and $S = \exp(-0.03125) \approx 0.9692$.
+Setting two components of uniformly stressed volumes $V_1$ and $V_2$ to the exact same target survival probability $S(\sigma_1, V_1) = S(\sigma_2, V_2)$ equates their exponents:
 
-In design review, point estimates of $(m, \sigma_0)$ from small sample counts carry wide confidence intervals, especially when run-out (right-censored) specimens are present or when multiple flaw populations (surface machining scratches vs internal pores) coexist. Never extrapolate high-reliability tail bounds from small unverified sample sets without lower-confidence-bound analysis.
+$$\frac{V_1}{V_0}\left(\frac{\sigma_1}{\sigma_0}\right)^m = \frac{V_2}{V_0}\left(\frac{\sigma_2}{\sigma_0}\right)^m \implies \frac{\sigma_2}{\sigma_1} = \left(\frac{V_1}{V_2}\right)^{1/m}.$$
 
-## Environmental corrosion-allowance margin and galvanic area-ratio hazards
+This exact **Weibull size-effect law** carries profound consequences for fabrication scale-up: larger parts sample a bigger defect volume and therefore exhibit *lower* equal-survival strength than small laboratory coupons—especially when Weibull modulus $m$ is low ($m \approx 3\text{–}8$ in ceramics or poorly controlled castings). Conversely, inverting $S(\sigma) = 1 - p$ gives the exact **$B_p$ allowable stress quantile** (where failure fraction equals $p$) and the double-logarithmic Weibull plotting transformation:
 
-Fabricated parts operate in thermal, chemical and electrochemical environments that degrade thickness and notch acuity over time. Under a declared bounded uniform recession rate $r$ over service duration $t_{\text{life}}$, an initial wall $t_0$ retains end-of-life thickness $t_{\text{rem}} = t_0 - r\,t_{\text{life}}$, giving a structural thickness margin above minimum required wall $t_{\min}$:
+$$\sigma_p = \sigma_0 \left[-\ln(1 - p)\right]^{1/m}, \qquad \ln\ln\!\left(\frac{1}{S(\sigma)}\right) = m\ln\sigma - m\ln\sigma_0.$$
 
-> Remaining structural wall margin: `margin = (t_0 − r × t_life) − t_min`
+Plotting $\ln\ln(1/S)$ versus $\ln\sigma$ yields a straight line of slope $m$ when a single flaw population governs failure; curvature or bimodal kinks immediately reveal competing surface-machining and internal-volume defect populations.
 
-For a fictional manifold wall with $t_0 = 6.0\text{ mm}$, bounded synthetic recession rate $r = 0.08\text{ mm/yr}$, service span $t_{\text{life}} = 15\text{ yr}$ and minimum structural wall $t_{\min} = 4.0\text{ mm}$:
+## 2. Environmental wall-loss margin and galvanic area-ratio acceleration
 
-> `t_rem = 6.0 − (0.08 × 15) = 6.0 − 1.2 = 4.8 mm`
-> `margin = 4.8 − 4.0 = 0.8 mm`
+Fabricated hardware degrades chemically and electrochemically over service duration $t_{\text{life}}$. Under a declared bounded **uniform recession rate** $r$ ($\text{mm/yr}$), an initial wall thickness $t_0$ retains end-of-life thickness $t_{\text{rem}} = t_0 - r\,t_{\text{life}}$, providing excess structural margin above minimum required wall $t_{\min}$:
 
-Reporting $4.8\text{ mm}$ forgets to subtract the required minimum structural wall $t_{\min}$, confusing total remaining wall with excess margin. In an alternate synthetic case with $t_0 = 8.0\text{ mm}$, $r = 0.12\text{ mm/yr}$, $t_{\text{life}} = 10\text{ yr}$ and $t_{\min} = 5.5\text{ mm}$, $t_{\text{rem}} = 8.0 - 1.2 = 6.8\text{ mm}$ and $\text{margin} = 6.8 - 5.5 = 1.3\text{ mm}$.
+$$t_{\text{margin}} = (t_0 - r\,t_{\text{life}}) - t_{\min}.$$
 
-Crucially, uniform recession models fail catastrophically in localized corrosion regimes: pitting, crevice attack under gasketed flanges, stress-corrosion cracking under tensile residual stress, and **galvanic coupling**. Coupling a *small* active anode (such as an aluminum fastener or weldment) to a *large* noble cathode (such as a stainless or carbon-fiber panel) in an electrolyte concentrates cathodic reduction current onto the small anodic area, multiplying penetration rates far above coupon-immersion averages.
+Reporting $t_{\text{rem}}$ without subtracting $t_{\min}$ confuses remaining metal with available safety margin.
 
-## Series-system survival bounds and digital-thread DFM synthesis
+Uniform recession models fail catastrophically whenever **galvanic coupling**, pitting, crevice attack, or stress-corrosion cracking dominates. Consider an active anodic fastener or weldment of wetted surface area $A_a$ electrically coupled in an electrolyte to a large noble cathode (such as a stainless housing or carbon-fiber laminate) of area $A_c$. Under diffusion-limited cathodic oxygen reduction at current density $j_c$, charge conservation forces total anodic dissolution current to balance both local self-corrosion and total cathodic current ($I_a = j_0 A_a + j_c A_c$). Dividing by anodic area $A_a$ (for $j_c \approx j_0$) shows that galvanic penetration rate amplifies by the cathode-to-anode area ratio:
 
-Across Modules 1 through 12, a fabricated assembly integrates casting/forming history, polymer/composite consolidation, surface integrity, joining/NDE inspection, geometric tolerance stacks, metrology/SPC capability and lot reliability. When $k$ critical failure modes or subsystems act in series and are declared statistically independent at the reference load cycle, the assembly survives only if *every* critical link survives simultaneously:
+$$r_{\text{galv}} \approx r_0\left(1 + \frac{A_c}{A_a}\right).$$
 
-> Series-system survival bound: `R_sys = R_1 × R_2 × ... × R_k`
+When a small aluminum bolt ($A_a$) sits inside a huge noble plate ($A_c / A_a = 20$), localized wall-loss rate accelerates by more than an order of magnitude above uniform coupon immersion rates, destroying the joint rapidly even when nominal corrosion allowance looks generous.
 
-Suppose three declared independent critical interfaces—a cast housing ($R_1 = 0.96$), a bonded lap joint ($R_2 = 0.95$) and a notched machined lug ($R_3 = 0.98$)—are screened in a synthetic design review:
+## 3. Series-system survival bounds and digital-thread DFM synthesis
 
-> `R_sys = 0.96 × 0.95 × 0.98 × 100 = 89.376%`
+End-to-end fabrication design integrates Modules 1 through 12—service constraints, microstructure/defects, route yields, tolerance stacks, metrology/SPC, solidification, polymer cure, surface integrity, joining/NDE, and lot reliability. When $k$ critical interfaces or failure modes act in series and are declared statistically independent at the reference load cycle with individual survivals $R_1, R_2, \dots, R_k$, system survival is the product:
 
-Taking the minimum single-component value ($95\%$) or arithmetic average ($96.33\%$) overstates assembly survival because independent failure risks accumulate across series interfaces. In an alternate synthetic review with $R_1 = 0.94$, $R_2 = 0.97$ and $R_3 = 0.95$, $R_{\text{sys}} = 0.94 \times 0.97 \times 0.95 \times 100 = 86.621\%$.
+$$R_{\text{sys}} = \prod_{i=1}^{k} R_i.$$
 
-Even when every equation in Modules 8–12 closes cleanly, digital-thread synthesis enforces the same fail-closed governance established in Modules 6–7: arithmetic models establish at most analytical screening or **R2** tool bounds, physical R3–R4 records require role-only zero-PII attribution with explicit measurement uncertainty, any missing evidence or instability forces `evidence_gaps_remain`, and **R5** remains strictly a manual, named-human authorization outside all automated software and coursework.
+Expressing each survival via its cumulative hazard $H_i = -\ln R_i$ ($R_i = e^{-H_i}$) shows that independent series hazard rates sum additively:
 
-## Common mistakes and review boundaries
+$$H_{\text{sys}} = -\ln R_{\text{sys}} = \sum_{i=1}^{k} H_i \implies R_{\text{sys}} \le \min_{i} R_i.$$
 
-Do not omit the Weibull exponent $m$, confuse remaining wall $t_{\text{rem}}$ with excess margin above $t_{\min}$, apply uniform corrosion rates to unfavorable small-anode/large-cathode galvanic couples, or substitute weakest-link single values for series-system survival products. Comparator context is linked from the [NIST/SEMATECH Assessing Product Reliability chapter](https://www.itl.nist.gov/div898/handbook/apr/apr.htm) and [MIT OCW 2.002 Mechanics and Materials II](https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/pages/syllabus/) without importing datasets, qualification plans or release authority.
+Taking the arithmetic average or even the single weakest link $\min_i R_i$ systematically *overestimates* multi-interface reliability because every series link adds nonzero failure probability.
+
+Digital-thread synthesis joins these quantitative models directly to the **R0–R5 readiness ladder** and **nine-gate governance chain** from Modules 6–7:
+
+- Analytical derivations and slicer bounds cap strictly at **R2** (`evidence_gaps_remain` for hardware readiness).
+- Physical hardware verification at **R3–R4** demands positive balance and caliper uncertainties ($u(m_m) > 0$, $u(L_m) > 0$), stable SPC without improper cross-lot pooling, unbroken lot/revision traceability, and strictly role-only zero-PII metadata.
+- Any missing qualification, unverified NCR closure, unstable SPC lot (`L04`), missing uncertainty (`RL08`), PII entry (`RL09`), or automated R5 claim (`RL10`) locks the disposition fail-closed to `evidence_gaps_remain`.
+- Passing every fictional educational gate produces `synthetic_review_complete` solely within this course—never `production_approved`, which remains a manual **R5** **named authorized human release** outside all software.
+
+## 4. Quantitative reliability and DFM synthesis regime comparison
+
+| Reliability / Synthesis Regime | Governing Analytical Law | Dominant Risk Sensitivity | Required Governance Action |
+| --- | --- | --- | --- |
+| Low-$m$ brittle / porous lot | $S(\sigma) = \exp[-(\sigma/\sigma_0)^m]$, $\sigma_2/\sigma_1 = (V_1/V_2)^{1/m}$ | Wide low-stress tail & severe size knockdown | Proof testing, NDE $a_{90/95} < a_c$, LCB bounds |
+| High-$m$ wrought metallic lot | High $m$ ($\gtrsim 15\text{–}25$), tight scatter | Weak volume sensitivity; surface notches dominate | Fatigue $K_f$ & surface-integrity audit |
+| Uniform environmental recession | $t_{\text{margin}} = (t_0 - r t_{\text{life}}) - t_{\min}$ | Linear exposure duration $t_{\text{life}}$ | Verify no crevice, pit, or SCC mechanism |
+| Small-anode galvanic couple | $r_{\text{galv}} \approx r_0(1 + A_c / A_a)$ | Unfavorable area ratio $A_c / A_a \gg 1$ | Electrical isolation, coating cathode, alloy match |
+| Independent series assembly | $R_{\text{sys}} = \prod_{i=1}^{k} R_i$ ($H_{\text{sys}} = \sum H_i$) | Risk compounds across every critical interface | Budget per-link reliability well above $R_{\text{sys}}$ |
+| Digital-thread R0–R5 release | Fail-closed conjunction $\prod g_j$ & R2 tool cap | Any single missing gate, PII, or R5 claim | Hold at `evidence_gaps_remain`; manual R5 outside tool |
+
+## 5. Worked synthetic examples
+
+1. **Weibull survival, corrosion margin, and series survival:** A fictional lot with $m = 4$ and $\sigma_0 = 300\text{ MPa}$ at $\sigma = 150\text{ MPa}$ has $(\sigma / \sigma_0)^4 = 0.5^4 = 0.0625$ and $S(150) = \exp(-0.0625) \approx 0.9394$ (omitting $m$ gives $\exp(-0.5) \approx 0.6065$). A manifold wall with $t_0 = 6.0\text{ mm}$, $r = 0.08\text{ mm/yr}$ over $15\text{ yr}$, and $t_{\min} = 4.0\text{ mm}$ retains $t_{\text{rem}} = 4.8\text{ mm}$ and margin $4.8 - 4.0 = 0.8\text{ mm}$. Three independent series interfaces ($0.96$, $0.95$, $0.98$) give $R_{\text{sys}} = 0.96 \times 0.95 \times 0.98 \times 100\% = 89.376\%$ (below the single weakest link $95\%$).
+2. **Weibull weakest-link volume scaling:** Suppose coupon specimens of stressed volume $V_1 = 10\text{ cm}^3$ from a brittle lot ($m = 4$) achieve equal-survival reference stress $\sigma_1 = 240\text{ MPa}$. Scaling up to a component of uniformly stressed volume $V_2 = 160\text{ cm}^3$:
+   $$\sigma_2 = \sigma_1 \left(\frac{V_1}{V_2}\right)^{1/m} = 240 \left(\frac{10}{160}\right)^{1/4} = 240 \left(\frac{1}{16}\right)^{1/4} = 240 \times 0.5 = 120.0\text{ MPa}.$$
+   Scaling linearly with volume ratio ($240 \times 10/160 = 15.0\text{ MPa}$) ignores the $1/m$ extreme-value exponent, while forgetting size scaling altogether overestimates allowable component stress by a factor of two!
+
+## 6. Fabrication failure modes and model-boundary limits
+
+1. **Small-sample Weibull confidence inflation:** Point estimates $(\hat{m}, \hat{\sigma}_0)$ from fewer than $20\text{–}30$ fractured coupons carry wide sampling uncertainty; extrapolating $B_{0.1}$ or $B_1$ tails without lower confidence bounds and right-censoring analysis understates fleet risk.
+2. **Common-cause series coupling:** Shared environmental transients, thermal overloads, or defective material heats correlate subsystem failures, altering both series and redundant reliability predictions.
+3. **Bimodal defect populations:** Mixing surface-grinding damage with internal casting pores breaks single-slope Weibull linearity and demands fractographic separation before fitting.
+4. **Release authority boundary:** No calculation in this survey authorizes production release, standards certification, or supplier approval.
+
+## 7. Scope and sources
+
+Comparator context is linked from the [NIST/SEMATECH Assessing Product Reliability chapter](https://www.itl.nist.gov/div898/handbook/apr/apr.htm) and [MIT OCW 2.002 Mechanics and Materials II](https://ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/pages/syllabus/) without importing datasets, qualification plans, or release authority. This package remains partial, unreviewed, and formative-only.

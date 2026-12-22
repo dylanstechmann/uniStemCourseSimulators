@@ -27,7 +27,21 @@ To interpret a model study, identify the species and strain, age at treatment st
 
 Consider a synthetic randomized mouse study with 100 animals assigned to an intervention and 100 to control. By a fixed 24-month follow-up, 20 intervention animals and 30 control animals have died. The intervention arm also shows the intended target inhibited in 70% of sampled animals, compared with 5% of controls. Among survivors, the average motor score is 74 in the intervention arm and 75 in controls; 12 intervention animals and 4 control animals had a serious adverse event.
 
-The fixed-time survival counts are 80/100 versus 70/100, an absolute difference of 10 percentage points in this invented dataset. They motivate a properly analyzed survival comparison, but the table alone does not account for when deaths occurred or whether some animals were censored. Target inhibition supports engagement in sampled tissue, not proof that the survival result depended on that target. The survivor-only motor averages do not establish preserved function: the animals available for testing may differ because survival and toxicity differed. The adverse-event imbalance also matters to the overall benefit-harm interpretation. These synthetic counts are a reasoning exercise, not published data or a treatment estimate.
+The fixed-time survival counts are $80/100$ versus $70/100$, an absolute difference of $10$ percentage points in this invented dataset, paired with an $8$-percentage-point increase in serious adverse events:
+
+$$\Delta S_{\text{abs}} = \hat{S}_1(24) - \hat{S}_0(24) = \frac{80}{100} - \frac{70}{100} = +0.10, \qquad \Delta H_{\text{abs}} = \frac{12}{100} - \frac{4}{100} = +0.08,$$
+
+$$\text{NNT}_{\text{survival}} = \frac{1}{\Delta S_{\text{abs}}} = 10, \qquad \text{NNH}_{\text{SAE}} = \frac{1}{\Delta H_{\text{abs}}} = 12.5.$$
+
+They motivate a properly analyzed survival comparison, but the table alone does not account for when deaths occurred or whether some animals were censored. Target inhibition ($0.70$ vs. $0.05$) supports engagement in sampled tissue, not proof that the survival result depended on that target: in causal-mediation decomposition, the average treatment effect splits into a target-mediated indirect effect and an off-target direct effect,
+
+$$\text{ATE} = \text{NIE}_{\text{target } X} + \text{NDE}_{\text{off-target}},$$
+
+and observing target engagement alone leaves $\text{NIE} / \text{ATE}$ unidentified. Likewise, the survivor-only motor averages ($74$ vs. $75$) do not establish preserved function: because survival differed between arms, the survivor contrast conditions on a post-treatment variable and generally diverges from the always-survivor causal effect,
+
+$$\mathbb{E}[Y \mid A = 1, S = 1] - \mathbb{E}[Y \mid A = 0, S = 1] \neq \mathbb{E}\!\left[Y(1) - Y(0) \mid S(1) = S(0) = 1\right].$$
+
+The animals available for testing may differ because survival and toxicity differed. The adverse-event imbalance also matters to the overall benefit-harm interpretation. These synthetic counts are a reasoning exercise, not published data or a treatment estimate.
 
 Before seeing the data, a study team should specify the primary outcome, analysis time, censoring rules, functional measures, adverse events, and how missing observations will be handled. Randomize animals with allocation concealed where possible; blind assessors; balance or stratify important factors such as sex, litter, cage, and cohort; and report every randomized animal in the flow of the study. Power planning should match the endpoint: a study powered for survival may be underpowered for a functional subgroup or a sex-by-treatment interaction. Report uncertainty, not only a p-value or percent change.
 

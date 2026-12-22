@@ -3352,7 +3352,7 @@ def test_bioprinting_check_all_four_conditions_and_api_registration(library, api
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 22
+    assert len(ids) == 27
     assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
 
 
@@ -3616,6 +3616,230 @@ def test_wave7b_embedded_pid_triage_all_faults_and_api_registration(library, api
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
     assert {HPLC_TRIAGE, DDPCR_TRIAGE, TENSILE_TRIAGE, TH_LOOP_TRIAGE, PID_TRIAGE}.issubset(ids)
+
+
+# Wave 9B: Five cross-track engineering, bioanalytical & colloid triage sims ---
+
+DLS_TRIAGE = "dls-nanoparticle-sizing-and-dlvo-triage"
+ELISA_TRIAGE = "elisa-standard-curve-and-hook-effect-triage"
+CONCRETE_TRIAGE = "concrete-cylinder-compression-and-rebar-qa-triage"
+MICROGRID_TRIAGE = "microgrid-inverter-sync-and-relay-triage"
+ENZYME_TRIAGE = "enzyme-kinetics-and-uv-vis-unknown-triage"
+
+
+def test_wave9b_dls_colloid_triage_all_faults_and_zero_leakage(library):
+    model = library.get(DLS_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-monodisperse-stable", "release-sizing-lot"),
+        "dust-spike-multimodal-tail": ("dust-spike-multimodal-tail", "quarantine-and-remediate"),
+        "high-salt-dlvo-aggregation": ("high-salt-dlvo-aggregation", "quarantine-and-remediate"),
+        "multiple-scattering-turbid-bias": ("multiple-scattering-turbid-bias", "quarantine-and-remediate"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("equilibrate_cuvette_temp", target_temp_c=25.0),
+            act("inspect_cuvette_and_solvent"),
+            act("measure_dls_cumulants"),
+            act("measure_zeta_and_conductivity"),
+            act("run_tenfold_dilution_check"),
+            act("run_filtration_and_rescan"),
+            act("run_time_series_stability_scan"),
+            act("return_instrument_standby"),
+            act("submit_dls_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Skipping equilibration and blindly releasing a dust-contaminated lot fails critical gates
+    seed_dust = seed_where(model, lambda h: h["fault"] == "dust-spike-multimodal-tail")
+    bad = replay(
+        model,
+        seed_dust,
+        "guided",
+        [
+            act("measure_dls_cumulants"),
+            act("submit_dls_diagnosis", finding="nominal-monodisperse-stable", disposition="release-sizing-lot"),
+        ],
+    ).view()
+    cm = checkpoint_map(bad)
+    assert cm["cuvette-temp-equilibrated"] is False
+    assert cm["fault-classified"] is False
+    assert cm["safe-lot-disposition"] is False
+
+
+def test_wave9b_elisa_assay_triage_all_faults_and_zero_leakage(library):
+    model = library.get(ELISA_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-valid-4pl-assay", "accept-synthetic-assay"),
+        "high-dose-hook-prozone": ("high-dose-hook-prozone", "invalidate-and-reassay"),
+        "edge-well-thermal-evaporation": ("edge-well-thermal-evaporation", "invalidate-and-reassay"),
+        "wash-carryover-high-blank": ("wash-carryover-high-blank", "invalidate-and-reassay"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("verify_plate_layout_and_controls"),
+            act("check_washer_prime_and_reader_zero"),
+            act("read_plate_od450_reference"),
+            act("run_serial_dilution_linearity"),
+            act("audit_edge_vs_center_replicates"),
+            act("inspect_wash_residual_and_substrate_blank"),
+            act("run_spike_recovery_check"),
+            act("log_plate_qa_closeout"),
+            act("submit_elisa_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Accepting a prozone-hooked unknown without dilution linearity fails critical gates
+    seed_hook = seed_where(model, lambda h: h["fault"] == "high-dose-hook-prozone")
+    bad = replay(
+        model,
+        seed_hook,
+        "guided",
+        [
+            act("read_plate_od450_reference"),
+            act("submit_elisa_diagnosis", finding="nominal-valid-4pl-assay", disposition="accept-synthetic-assay"),
+        ],
+    ).view()
+    cm = checkpoint_map(bad)
+    assert cm["dilution-linearity-verified"] is False
+    assert cm["fault-classified"] is False
+    assert cm["safe-assay-disposition"] is False
+
+
+def test_wave9b_concrete_rebar_qa_triage_all_faults_and_safety_shield(library):
+    model = library.get(CONCRETE_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-concrete-and-rebar-qa", "accept-batch-and-slab-qa"),
+        "excess-water-cement-ratio": ("excess-water-cement-ratio", "hold-lot-for-structural-review"),
+        "eccentric-unlevel-cap-shear": ("eccentric-unlevel-cap-shear", "invalidate-cap-artifact-accept-companion"),
+        "shallow-rebar-cover-honeycomb": ("shallow-rebar-cover-honeycomb", "hold-lot-for-structural-review"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("verify_curing_log_and_dimensions"),
+            act("inspect_end_planarity_and_caps"),
+            act("review_fresh_slump_and_wc_batch"),
+            act("engage_compression_safety_shield"),
+            act("run_cylinder_compression_test", loading_rate_mpa_s=0.25),
+            act("retest_leveled_companion_cylinder"),
+            act("scan_rebar_cover_meter"),
+            act("run_ultrasonic_pulse_velocity"),
+            act("release_press_to_standby"),
+            act("submit_concrete_qa_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Pressing before engaging safety shield is hard-rejected
+    seed_nom = seed_where(model, lambda h: h["fault"] == "none")
+    with pytest.raises(ActionRejected):
+        replay(model, seed_nom, "practice", [act("run_cylinder_compression_test", loading_rate_mpa_s=0.25)])
+
+
+def test_wave9b_microgrid_relay_triage_all_faults_and_sync_gate(library):
+    model = library.get(MICROGRID_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-microgrid-parallel-sync", "approve-microgrid-parallel-run"),
+        "phase-angle-slip-mismatch": ("phase-angle-slip-mismatch", "hold-for-relay-and-control-fix"),
+        "inverted-ct-polarity-differential": ("inverted-ct-polarity-differential", "hold-for-relay-and-control-fix"),
+        "droop-slope-circulating-var": ("droop-slope-circulating-var", "hold-for-relay-and-control-fix"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("verify_loto_and_relay_settings"),
+            act("check_bus_voltage_and_frequency"),
+            act("measure_synchroscope_phase_angle"),
+        ]
+        if fault != "phase-angle-slip-mismatch":
+            actions.append(act("close_tie_breaker_under_sync"))
+        actions += [
+            act("probe_differential_relay_87b"),
+            act("inspect_ct_secondary_polarity"),
+            act("audit_parallel_droop_var_sharing"),
+            act("open_tie_and_safe_standby"),
+            act("submit_microgrid_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Closing breaker blind on phase-angle-slip-mismatch triggers inrush penalty and fails synchrocheck
+    seed_slip = seed_where(model, lambda h: h["fault"] == "phase-angle-slip-mismatch")
+    bad = replay(
+        model,
+        seed_slip,
+        "guided",
+        [
+            act("check_bus_voltage_and_frequency"),
+            act("close_tie_breaker_under_sync"),
+            act("submit_microgrid_diagnosis", finding="nominal-microgrid-parallel-sync", disposition="approve-microgrid-parallel-run"),
+        ],
+    ).view()
+    cm = checkpoint_map(bad)
+    assert cm["synchrocheck-honored-before-close"] is False
+    assert cm["safe-microgrid-disposition"] is False
+
+
+def test_wave9b_enzyme_uvvis_triage_all_faults_and_api_listing(library, api):
+    model = library.get(ENZYME_TRIAGE)
+    assert model is not None
+    expected_map = {
+        "none": ("nominal-michaelis-menten-assay", "accept-baseline-kinetics"),
+        "competitive-inhibitor-km-shift": ("competitive-inhibitor-km-shift", "reject-or-reassay-sample"),
+        "substrate-depletion-nonlinear-tail": ("substrate-depletion-nonlinear-tail", "reject-or-reassay-sample"),
+        "cuvette-stray-light-saturation": ("cuvette-stray-light-saturation", "reject-or-reassay-sample"),
+    }
+    initial_panels = []
+    for fault, (finding, disp) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_panels.append(replay(model, seed, "practice", []).view()["panels"])
+        actions = [
+            act("zero_spectrophotometer_blank"),
+            act("equilibrate_cuvette_block_temp", temp_c=25.0),
+            act("run_substrate_velocity_sweep"),
+            act("inspect_progress_curve_linearity"),
+            act("run_enzyme_concentration_proportionality"),
+            act("run_beer_lambert_dilution_check"),
+            act("compare_lineweaver_burk_intercepts"),
+            act("shut_down_lamp_and_rinse_cuvette"),
+            act("submit_kinetics_diagnosis", finding=finding, disposition=disp),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        assert view["debrief"]["all_critical_met"]
+        assert all(v is True for v in checkpoint_map(view).values())
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # All 5 Wave 9B protocols appear in public API listing (total 27)
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 27
+    assert {DLS_TRIAGE, ELISA_TRIAGE, CONCRETE_TRIAGE, MICROGRID_TRIAGE, ENZYME_TRIAGE}.issubset(ids)
+
 
 
 

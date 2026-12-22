@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "robotics-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A point at (2.5, 0) is rotated 90° counterclockwise about the origin. What is its y-coordinate?",
+            "solution_spec": {
+              "answer": 2.5,
+              "unit": "",
+              "tolerance": 0.0375,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the 2D counterclockwise rotation matrix by 90° to (2.5, 0).",
+              "solution": "The rotated point is (0, 2.5), so y = 2.5.",
+              "lesson_ids": [
+                "robotics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -63,6 +89,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "robotics-2:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A planar arm has link lengths 0.65 m and 0.45 m with both joints at 0°. What is the end-effector x-position in meters?",
+            "solution_spec": {
+              "answer": 1.1,
+              "unit": "m",
+              "tolerance": 0.0165,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "With both angles at 0°, the two links align along +x, so sum their lengths.",
+              "solution": "x = 0.65 + 0.45 = 1.1 m.",
+              "lesson_ids": [
+                "robotics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -95,6 +147,32 @@
         "legacy_id": "robotics-3:check",
         "modifications": [
           "Expanded the power hint to state the calculation method and units without changing the question or answer."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A joint supplies 1.5 N·m at 4 rad/s. What is mechanical power in watts?",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "W",
+              "tolerance": 0.09,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply torque by angular speed using P = τω.",
+              "solution": "P = 1.5 × 4 = 6.0 W.",
+              "lesson_ids": [
+                "robotics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -158,6 +236,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A planar two-link arm has link lengths 1.2 m and 0.6 m. The base frame x-axis is horizontal. Joint 1 is at 90° from the x-axis and joint 2 is at 0° relative to link 1. What is the y-coordinate of the end effector in the base frame? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 1.8,
+              "unit": "m",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum each link's y projection using the cumulative angle from the base x-axis.",
+              "solution": "Both links have cumulative angle 90°, so y = 1.2 sin 90° + 0.6 sin 90° = 1.8 m and x = 0.",
+              "lesson_ids": [
+                "robotics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -219,6 +323,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A motor delivers 0.15 N·m through a 25:1 gearbox with 80% efficiency. What is the output torque? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 3.0,
+              "unit": "N*m",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply motor torque by the gear ratio and the gearbox efficiency.",
+              "solution": "Output torque = 0.15 × 25 × 0.80 = 3.0 N·m.",
+              "lesson_ids": [
+                "robotics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -249,6 +379,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Two independent position sensors each have a standard uncertainty of 4.0 mm. What is the standard uncertainty of their sum, in mm? Enter the value and unit.",
+            "solution_spec": {
+              "answer": 5.657,
+              "unit": "mm",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Combine independent standard uncertainties in quadrature.",
+              "solution": "√(4.0² + 4.0²) = 5.66 mm.",
+              "lesson_ids": [
+                "robotics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -281,6 +437,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A planar arm has L₁ = 0.4 m and L₂ = 0.25 m. With θ₁ = 30° and θ₂ = 30° (relative to link 1), what is the tool's x coordinate? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.47141,
+              "unit": "m",
+              "tolerance": 0.001,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use x = L₁ cos θ₁ + L₂ cos(θ₁ + θ₂) with cumulative angle θ₁ + θ₂ = 60°.",
+              "solution": "0.4 cos 30° + 0.25 cos 60° = 0.34641 + 0.125 = 0.4714 m.",
+              "lesson_ids": [
+                "robotics-5"
+              ],
+              "misconception_ids": [
+                "absolute-vs-relative-angle"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -311,6 +495,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A planar arm has L₁ = 0.4 m and L₂ = 0.25 m. With θ₁ = 30° and θ₂ = 30° (relative to link 1), what is the tool's y coordinate? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.41651,
+              "unit": "m",
+              "tolerance": 0.001,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use y = L₁ sin θ₁ + L₂ sin(θ₁ + θ₂) with cumulative angle θ₁ + θ₂ = 60°.",
+              "solution": "0.4 sin 30° + 0.25 sin 60° = 0.20000 + 0.21651 = 0.4165 m.",
+              "lesson_ids": [
+                "robotics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -466,6 +676,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A motor provides 0.08 N·m through a 40:1 gearbox with efficiency 0.75. What output torque is available? Enter the number only (N·m).",
+            "solution_spec": {
+              "answer": 2.4,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply τ_out = η N τ_motor.",
+              "solution": "0.75 × 40 × 0.08 = 2.4 N·m.",
+              "lesson_ids": [
+                "robotics-6"
+              ],
+              "misconception_ids": [
+                "efficiency-omitted"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -496,6 +734,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A motor runs at 3600 rpm through a 40:1 reduction gearbox. What is the output speed in rpm? Enter the number only.",
+            "solution_spec": {
+              "answer": 90.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the motor shaft speed by the gear reduction ratio.",
+              "solution": "3600/40 = 90 rpm.",
+              "lesson_ids": [
+                "robotics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -526,6 +790,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A horizontal arm holds a 0.5 kg tool at 40 cm from the joint (g = 9.81 m/s²). What holding torque is needed? Enter the number only (N·m).",
+            "solution_spec": {
+              "answer": 1.962,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 40 cm to meters and compute τ = m g r.",
+              "solution": "0.5 × 9.81 × 0.4 = 1.962 N·m.",
+              "lesson_ids": [
+                "robotics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -586,6 +876,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A 2048-count encoder on the motor shaft sits behind a 40:1 reduction. What is the position resolution at a tool 40 cm from the joint? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.03068,
+              "unit": "mm",
+              "tolerance": 0.0005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find output counts per revolution (CPR × N), convert one count to radians, and multiply by radius.",
+              "solution": "81,920 counts/rev → Δθ = 2π/81,920 rad → 400 mm × Δθ = 0.0307 mm.",
+              "lesson_ids": [
+                "robotics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

@@ -11,11 +11,29 @@ By the end of this lesson, you should be able to:
 
 An elimination removes a leaving group from one carbon and a hydrogen from an adjacent carbon, called a beta carbon. The electrons from the carbon–hydrogen bond form a carbon–carbon pi bond as the leaving group departs. The carbon bearing the leaving group is the alpha carbon. Before drawing a product, identify the alpha carbon, list each adjacent beta carbon with at least one removable hydrogen, and check which new double bond each choice would create. This inventory catches a common error: drawing an alkene at a carbon that is not adjacent to the leaving group or has no beta hydrogen.
 
-Two common pathways differ in the timing of those bond changes. In E2, a base removes a beta proton while the C–H bond electrons form the pi bond and the C–leaving-group bond breaks in one concerted step. There is no carbocation intermediate. The simple rate law is rate = k[substrate][base], because the substrate and base participate in the rate-determining event. A strong base and an accessible beta hydrogen commonly support this pathway, although substrate, solvent, leaving-group ability and competing reactions still matter.
+Two common pathways differ in the timing of those bond changes. In E2, a base removes a beta proton while the C–H bond electrons form the pi bond and the C–leaving-group bond breaks in one concerted step. There is no carbocation intermediate. The simple rate law is rate = k[substrate][base], because the substrate and base participate in the rate-determining event. Because the $\beta$-$\mathrm{C{-}H}$ bond cleaves in the rate-determining transition state, replacing $\mathrm{H}$ by deuterium ($\mathrm{D}$) raises the barrier by the zero-point-energy difference and produces a primary kinetic isotope effect:
 
-In E1, the leaving group first departs to produce a carbocation; a base then removes a beta proton to form the alkene. For the simple model in which ionization is rate-limiting, rate = k[substrate]. The base is not in that slow step. Carbocation stability therefore influences the pathway, and rearrangement can be possible before deprotonation. Because E1 and SN1 share an ionization step, both substitution and elimination products can form under conditions that support either capture of the cation or loss of a beta proton. Product mixtures are a reason to describe a pathway as favored, not exclusive.
+$$
+v_{\mathrm{E2}} = k_{\mathrm{E2}}[\mathrm{RX}][\mathrm{B}^-], \qquad \frac{k_{\mathrm{H}}}{k_{\mathrm{D}}} = \exp\!\left(\frac{\Delta G^\ddagger_{\mathrm{D}} - \Delta G^\ddagger_{\mathrm{H}}}{RT}\right) > 1.
+$$
 
-E1cB is a third, distinct sequence: base removes a proton first to form a carbanion-like intermediate, then a leaving group departs. It is especially relevant when the anion is stabilized, for example by a nearby carbonyl, and the leaving group is poor. Do not treat E1cB as a synonym for E1: the order and identity of the intermediate differ.
+A strong base and an accessible beta hydrogen commonly support this pathway, although substrate, solvent, leaving-group ability and competing reactions still matter.
+
+In E1, the leaving group first departs to produce a carbocation; a base then removes a beta proton to form the alkene. For the simple model in which ionization is rate-limiting, rate = k[substrate]. The base is not in that slow step. Because E1 and SN1 share the same rate-determining carbocation intermediate $\mathrm{R}^+$, their product ratio is governed by post-ionization capture versus deprotonation rates rather than by the ionization barrier alone:
+
+$$
+v_{\mathrm{E1}} = k_1 [\mathrm{RX}], \qquad \frac{[\text{alkene}]}{[\text{substitution product}]} = \frac{k_{\mathrm{E1}}[\mathrm{B}]}{k_{\mathrm{S_N1}}[\mathrm{Nu}]}.
+$$
+
+Carbocation stability therefore influences the pathway, and rearrangement can be possible before deprotonation. Because E1 and SN1 share an ionization step, both substitution and elimination products can form under conditions that support either capture of the cation or loss of a beta proton. Product mixtures are a reason to describe a pathway as favored, not exclusive.
+
+E1cB is a third, distinct sequence: base removes a proton first ($k_1, k_{-1}$) to form a carbanion-like intermediate $\mathrm{C}^-$, then a leaving group departs ($k_2$). Applying the steady-state approximation to $\mathrm{C}^-$ yields
+
+$$
+v_{\mathrm{E1cB}} = \frac{k_1 k_2 [\mathrm{SH}][\mathrm{B}^-]}{k_{-1}[\mathrm{BH}] + k_2},
+$$
+
+which reduces to pre-equilibrium behavior $v \approx \frac{k_1 k_2}{k_{-1}} \frac{[\mathrm{SH}][\mathrm{B}^-]}{[\mathrm{BH}]}$ when proton transfer equilibrates rapidly ($k_{-1}[\mathrm{BH}] \gg k_2$), or to irreversible deprotonation $v \approx k_1[\mathrm{SH}][\mathrm{B}^-]$ when leaving-group loss is fast ($k_2 \gg k_{-1}[\mathrm{BH}]$). It is especially relevant when the anion is stabilized, for example by a nearby carbonyl, and the leaving group is poor. Do not treat E1cB as a synonym for E1: the order and identity of the intermediate differ.
 
 ## Compare mechanism evidence
 
@@ -33,13 +51,25 @@ These entries are evidence to combine, not a decision table that guarantees a un
 
 E2 needs an orbital arrangement that lets the breaking C–H bond and departing C–leaving-group bond support formation of the new pi bond. The usual productive arrangement is anti-periplanar: the four atoms involved lie in one plane, with the beta hydrogen and leaving group pointing in opposite directions in a Newman-style view. This is a stereochemical requirement of the concerted step, not a temporary carbocation rotating into a better orientation.
 
-In an acyclic molecule, rotation about a single bond may allow an anti-periplanar conformation to be reached. In a cyclohexane chair, the corresponding arrangement is trans-diaxial: the leaving group and a beta hydrogen on a neighboring carbon must both be axial and point oppositely. A ring flip exchanges axial and equatorial positions but preserves each substituent’s up/down orientation. If the leaving group is equatorial in one chair, a ring flip may expose the axial arrangement; the flipped chair can be less populated when large substituents become axial. Product prediction therefore depends on whether the required conformation exists and is accessible.
+In an acyclic molecule, rotation about a single bond may allow an anti-periplanar conformation to be reached. In a cyclohexane chair, the corresponding arrangement is trans-diaxial: the leaving group and a beta hydrogen on a neighboring carbon must both be axial and point oppositely. A ring flip exchanges axial and equatorial positions but preserves each substituent’s up/down orientation. When ring inversion equilibrates rapidly relative to elimination (Curtin–Hammett limit), the fraction of substrate in the reactive axial-leaving-group chair is set by the conformational free-energy difference $\Delta G^\circ_{\mathrm{flip}} = G^\circ_{\mathrm{ax}} - G^\circ_{\mathrm{eq}}$:
+
+$$
+K_{\mathrm{flip}} = \frac{[\mathrm{chair}_{\mathrm{ax}}]}{[\mathrm{chair}_{\mathrm{eq}}]} = \exp\!\left(-\frac{\Delta G^\circ_{\mathrm{flip}}}{RT}\right), \qquad v_{\mathrm{E2}} = k_{\mathrm{E2}}^{\mathrm{ax}} \left(\frac{K_{\mathrm{flip}}}{1 + K_{\mathrm{flip}}}\right) [\mathrm{RX}]_{\mathrm{tot}}[\mathrm{B}^-].
+$$
+
+If the leaving group is equatorial in one chair, a ring flip may expose the axial arrangement; the flipped chair can be less populated when large substituents become axial. Product prediction therefore depends on whether the required conformation exists and is accessible.
 
 The geometry can override a simple substitution-count rule. If only one adjacent axial hydrogen is anti to the leaving group, E2 is constrained to the alkene formed from that hydrogen—even if another possible alkene would be more substituted. Check the chair before selecting the product. Do not apply an acyclic “most substituted” shortcut before verifying that the required bonds can align.
 
 ## Regiochemistry and alkene products
 
-If beta hydrogens are available at more than one adjacent carbon, elimination can produce constitutional isomers with the double bond in different positions. Zaitsev selectivity is a useful tendency: in many base-induced eliminations, the more substituted and often more stable alkene is favored. It is not an absolute rule. A bulky base, a restricted conformation, a leaving group’s placement, or another competing process can favor a less substituted product. State “assuming Zaitsev selectivity” when the problem gives that assumption, as the practice item here does.
+If beta hydrogens are available at more than one adjacent carbon, elimination can produce constitutional isomers with the double bond in different positions. Under irreversible kinetic branching from competing anti-periplanar pathways with $n_Z$ and $n_H$ equivalent $\beta$-hydrogens, the Zaitsev-to-Hofmann alkene ratio reflects both statistical multiplicity and the transition-state free-energy difference $\Delta\Delta G^\ddagger = \Delta G^\ddagger_Z - \Delta G^\ddagger_H$:
+
+$$
+\frac{[\text{Zaitsev alkene}]}{[\text{Hofmann alkene}]} = \frac{n_Z k_Z}{n_H k_H} = \frac{n_Z}{n_H} \exp\!\left(-\frac{\Delta G^\ddagger_Z - \Delta G^\ddagger_H}{RT}\right).
+$$
+
+Zaitsev selectivity is a useful tendency: in many base-induced eliminations, the more substituted and often more stable alkene is favored ($\Delta G^\ddagger_Z < \Delta G^\ddagger_H$). It is not an absolute rule. A bulky base, a restricted conformation, a leaving group’s placement, or another competing process can raise $\Delta G^\ddagger_Z$ and favor a less substituted product. State “assuming Zaitsev selectivity” when the problem gives that assumption, as the practice item here does.
 
 For acid-catalyzed dehydration of 2-methyl-2-butanol through a carbocation, removal of a proton from either of two non-equivalent beta-carbon types can form 2-methyl-2-butene or 2-methyl-1-butene. Under the stated Zaitsev assumption, 2-methyl-2-butene is the expected major alkene because it is more substituted. The same product prediction should not be transferred to every base, substrate conformation, or elimination mechanism without checking the conditions.
 

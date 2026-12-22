@@ -1,6 +1,6 @@
 # Robotics & Mechatronics
 
-**Maturity: partial. Version: 0.8.1.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
+**Maturity: partial. Version: 0.8.2.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
 
 Original instruction develops labeled frames and calibration, Jacobian velocity and force mapping, constrained inverse branches, point-mass dynamics and energy, motor and feedback limits, trajectories and conditional stopping bounds, model-based sensing evidence, a quasistatic comparison of position tracking and force regulation in compliant contact, and model-based joint control with gravity compensation and computed torque. A concept-only humanoid extension compares form factors for confined-space tasks and audits a synthetic shared-workspace schedule. Preserved planar-arm and gearbox lessons remain. An original frame text map has a verbal description.
 

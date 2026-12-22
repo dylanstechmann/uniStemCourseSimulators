@@ -1,34 +1,114 @@
 # Process variables, flowsheets, units and material balances
 
-A chemical engineering model begins by deciding what is being represented and what evidence would change the representation. A stream is not merely a number beside an arrow. It has an identifier, a boundary crossing, a flow basis, component conventions and units. Temperature, pressure, composition, extensive flow and intensive state descriptions answer different questions. This survey uses synthetic steady processes with generic species A, B and S so that the bookkeeping remains visible. Nothing in a computed stream table demonstrates that a physical process exists or could operate.
+**Course:** Chemical Engineering Foundations (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading using generic fictional species $A$, $B$, and $S$ with no plant design, equipment rating, or operating claims.
 
-## BFD and PFD communication
+## 1. Process Representation: BFD, PFD, and Stream Tables
 
-A block flow diagram, or BFD, groups a process into major functions. A possible fictional BFD is feed preparation → reaction → separation → recycle. Its purpose is to make the process logic discussable before details are known. A process flow diagram, or PFD, adds defined unit relationships and stream connections: two feeds enter a mixer, the mixed stream enters a reactor, and a separator divides reactor effluent into product and a stream that may be recycled. A PFD can support material and energy accounting, but it is not a fabrication drawing. It does not by itself specify mechanical construction, detailed connections, ratings, protective systems or operating instructions.
+A chemical engineering model starts with an explicit control-volume boundary, clearly typed variables crossing that boundary, and stated validity conditions. Every process stream carries a stable identifier, a mass or molar flow basis, component conventions, intensive state variables ($T$, $P$, phase), and an evidence status distinguishing specified, measured, calculated, and unknown entries.
 
-The same distinction prevents two common errors. First, adding more arrows does not necessarily add information: an arrow without an identifier or boundary can make the model less auditable. Second, a clean diagram does not validate the underlying assumptions. A reader should be able to trace every table row to a stream and every stream to a boundary crossing. Recycle must be shown explicitly rather than hidden in an overall conversion claim. Bypass routes material around a function, whereas purge removes a fraction from a declared loop; they are not interchangeable labels.
+Two conceptual diagram levels precede detailed mechanical design:
+- **Block Flow Diagram (BFD):** organizes major process functions (such as feed preparation $\to$ reaction $\to$ separation $\to$ recycle) with overall stream transfers for early flowsheet audits.
+- **Process Flow Diagram (PFD):** defines unit operations (mixers, splitters, reactors, separators, exchangers) and numbered streams indexed to a **stream table**. Neither a BFD nor a PFD constitutes a fabrication drawing, piping specification, or safety approval.
 
-## Stream tables and units
+Three bookkeeping rules eliminate ambiguity: (1) **explicit loop topology**, distinguishing recycle (returning recovered material upstream), **bypass** (routing a fraction around a unit before downstream recombination), and **purge** (bleeding a fraction out of a loop across the overall system boundary); (2) **basis closure**, ensuring stream fractions sum to unity ($\sum_i w_{i,k} = 1$ or $\sum_i x_{i,k} = 1$) and component flows sum to total flow on the same basis; and (3) **missing-evidence preservation**, keeping blank fields unknown rather than substituting zero.
 
-A useful stream table has stable stream IDs and columns for total flow and component flows or fractions. If composition is given as a fraction, the table must declare mass or mole basis and whether the value is measured, specified or calculated. This package uses simple mass-flow examples and the generic components A, B and S. Fractions describing one stream must share a basis and sum to one within declared rounding. Component flows should sum to total flow on that same basis. Blank evidence remains unknown; it is never silently entered as zero.
+Dimensional consistency is a mandatory physical invariance check. Every additive term must share fundamental dimensions ($M$, $L$, $t$, $\Theta$, $N$). For example, a synthetic stream $\dot{m} = 2.5\text{ kg/s}$ converts cleanly via
+$$\dot{m} = 2.5\ \frac{\text{kg}}{\text{s}} \times \frac{3600\text{ s}}{1\text{ h}} = 9000\text{ kg/h},$$
+leaving the physical flow unchanged while harmonizing stream-table time units.
 
-Dimensional consistency is a reasoning check, not a formatting afterthought. A flow of 2.5 kg/s is 9000 kg/h because one hour contains 3600 seconds. Multiplying a mass flow by a heat capacity and a temperature difference requires compatible energy and time units. Mixing kilograms with another mass unit, or seconds with hours, can produce an apparently precise but meaningless result. Significant figures also require judgement: a calculator can emit many digits from coarse synthetic inputs, but those digits do not create experimental accuracy.
+## 2. First-Principles Derivation
 
-## Degrees of freedom before algebra
+### A. Control-Volume Conservation Law and Steady Reduction
 
-Before solving, list the unknowns and independent equations for one boundary. Three unknown stream variables with two independent material balances leave one degree of freedom. One additional independent specification is required. Repeating the total balance in different units does not add an independent equation. Likewise, a component equation that is algebraically formed from the other component equations and the total equation may not increase the independent count.
+Let a fixed macroscopic control volume $\Omega$ with boundary surface $\partial\Omega$ contain a continuous multicomponent mixture of species $i \in \{1, \dots, C\}$ with mass concentrations $\rho_i(\mathbf{x}, t)$. Applying Reynolds' transport conservation statement to species $i$ balances the rate of mass accumulation inside $\Omega$ against net convective and diffusive mass flux across $\partial\Omega$ plus volumetric chemical generation $\dot{r}_{m,i}$:
 
-Degrees-of-freedom accounting is local to the declared model. Adding a reactor introduces reaction extents or kinetic relationships; adding recycle couples previously separate boundaries. A zero count does not prove that the specifications are physically reasonable. A negative count can indicate conflicting equations, redundant information suitable for reconciliation, or an incorrectly constructed model. The learner should explain which situation applies rather than automatically deleting an equation.
+$$\frac{\mathrm{d}}{\mathrm{d}t}\int_{\Omega} \rho_i\,\mathrm{d}V + \oint_{\partial\Omega} \rho_i\,(\mathbf{v}_i \cdot \mathbf{n})\,\mathrm{d}A = \int_{\Omega} \dot{r}_{m,i}\,\mathrm{d}V.$$
 
-## Total and component balances
+For a process unit crossed by $N_{\text{in}}$ well-defined inlet streams and $N_{\text{out}}$ well-defined outlet streams (with negligible diffusive flux at inlet/outlet ports relative to bulk advection), the surface integral decomposes into discrete stream mass flows $\dot{m}_{i,k} = w_{i,k}\,\dot{m}_k$:
 
-For a steady nonreactive mixer, total inflow equals total outflow. With feeds of 40 and 60 kg/h, the product is 100 kg/h. If the two feeds contain 20 and 18 kg/h A, product A is 38 kg/h. The B and S balances must also be checked independently. Total closure with an A residual is not complete closure. Conversely, component values chosen to close while ignoring the total can still be inconsistent.
+$$\frac{\mathrm{d}M_i}{\mathrm{d}t} = \sum_{k \in \text{in}} \dot{m}_{i,k} - \sum_{k \in \text{out}} \dot{m}_{i,k} + \dot{G}_i - \dot{C}_i,$$
 
-The general steady statement is input + generation − output − consumption = 0 for the declared component and boundary. For total mass, chemical generation and consumption cancel over all species in the idealized accounting. For an individual species in a reactor, those terms matter. A batch or accumulating continuous system requires an accumulation term and cannot be forced into the steady formula. Different boundaries can provide different equations: a reactor balance describes conversion, while a separator balance describes distribution. An overall boundary can simplify recycle unknowns, but internal balances are still needed to recover internal streams.
+where $M_i = \int_{\Omega} \rho_i\,\mathrm{d}V$ is holdup of species $i$, and $\dot{G}_i - \dot{C}_i = \int_{\Omega} \dot{r}_{m,i}\,\mathrm{d}V$ separates net species formation from consumption. Under **steady-state, nonreactive** conditions ($\mathrm{d}M_i/\mathrm{d}t = 0$ and $\dot{G}_i = \dot{C}_i = 0$), every species balance reduces to linear flux conservation:
 
-A disciplined solution therefore follows a repeatable sequence: sketch the boundary, label streams and components, convert units, list unknowns, count independent equations, solve, and recompute every total and component closure. Finally, inspect negative flows, fractions outside zero to one, unexplained residuals and assumptions that the algebra cannot test. The arithmetic result is only a conditional statement about the model.
+$$\sum_{k \in \text{in}} w_{i,k}\,\dot{m}_k = \sum_{k \in \text{out}} w_{i,k}\,\dot{m}_k, \qquad i = 1, 2, \dots, C.$$
 
+Summing over all $C$ species and applying the normalization identity $\sum_{i=1}^{C} w_{i,k} = 1$ yields the **total mass balance**:
 
-## Evidence and use boundary
+$$\sum_{k \in \text{in}} \dot{m}_k = \sum_{k \in \text{out}} \dot{m}_k.$$
 
-This original reading is part of an explicitly partial university-level survey. It is unreviewed and formative-only. Every process, stream, property and observation is synthetic and fictional; generic labels A, B and S do not identify real chemicals. Worked precision supports reproducible arithmetic, not measurement accuracy. Arithmetic closure is not proof of safe or feasible operation. No real production recipe, hazardous condition, plant operating target, controller setting, line or pump sizing, equipment rating, relief sizing, or safety/release approval is supplied. Qualified scientific, engineering, safety and instructional review remains unresolved.
+In a reactive system, atomic mass conservation still forces $\sum_{i=1}^{C} (\dot{G}_i - \dot{C}_i) = 0$ on a mass basis, so steady total mass is conserved even though individual species mass flows and total molar flow $\sum_k \dot{n}_k$ need not be conserved when reaction stoichiometry changes mole count.
+
+### B. Linear Independence and Matrix-Rank Degrees-of-Freedom Theorem
+
+Because the total mass balance is the exact linear sum of all $C$ species balances, writing all $C + 1$ equations produces a rank-deficient linear system. Representing all independent stream variables as a vector $\mathbf{u} \in \mathbb{R}^{N_{\text{vars}}}$ and stacking all linear material balances plus auxiliary specifications (such as split ratios or composition relations) into $\mathbf{M}\mathbf{u} = \mathbf{b}$, the true **degrees of freedom** equal
+
+$$N_{\text{DOF}} = N_{\text{vars}} - \operatorname{rank}(\mathbf{M}) - N_{\text{spec,indep}}.$$
+
+For a single nonreactive unit with $C$ components, $\operatorname{rank}(\mathbf{M}_{\text{bal}}) = C$: one may pick any $C$ component balances, or the total balance plus any $C - 1$ component balances, but never all $C + 1$ simultaneously as independent constraints. For example, a bounded synthetic model with $N_{\text{vars}} = 3$ unknown stream variables and $\operatorname{rank}(\mathbf{M}_{\text{bal}}) = 2$ independent material balances leaves
+
+$$N_{\text{DOF}} = 3 - 2 = 1,$$
+
+requiring exactly one additional independent specification before a unique solution exists. Repeating the total balance in different units (e.g., $\text{kg/s}$ and $\text{kg/h}$) scales a row of $\mathbf{M}$ without increasing $\operatorname{rank}(\mathbf{M})$.
+
+### C. Two-Stream Blending Lever Rule and Mass–Mole Basis Conversion
+
+Consider a steady nonreactive mixer combining feed 1 ($\dot{m}_1$, $w_{A,1}$) and feed 2 ($\dot{m}_2$, $w_{A,2}$) into outlet stream 3 ($\dot{m}_3$, target mass fraction $w_A^*$). Writing the two independent balances (total mass and component $A$):
+
+$$\dot{m}_1 + \dot{m}_2 = \dot{m}_3, \qquad w_{A,1}\,\dot{m}_1 + w_{A,2}\,\dot{m}_2 = w_A^*\,\dot{m}_3.$$
+
+Eliminating $\dot{m}_2 = \dot{m}_3 - \dot{m}_1$ gives $(w_{A,1} - w_{A,2})\,\dot{m}_1 = (w_A^* - w_{A,2})\,\dot{m}_3$. Provided $w_{A,1} \ne w_{A,2}$, solving yields the exact **two-stream lever rule**:
+
+$$\dot{m}_1 = \dot{m}_3\,\frac{w_A^* - w_{A,2}}{w_{A,1} - w_{A,2}}, \qquad \dot{m}_2 = \dot{m}_3\,\frac{w_{A,1} - w_A^*}{w_{A,1} - w_{A,2}}, \qquad \frac{\dot{m}_1}{\dot{m}_2} = \frac{w_A^* - w_{A,2}}{w_{A,1} - w_A^*}.$$
+
+Physical nonnegativity ($\dot{m}_1 \ge 0$, $\dot{m}_2 \ge 0$) enforces the convex hull bound $\min(w_{A,1}, w_{A,2}) \le w_A^* \le \max(w_{A,1}, w_{A,2})$: a nonreactive mixer can interpolate between feed compositions but can never produce a concentration outside its feed bracket.
+
+When a model mixes mass and molar declarations with declared synthetic molar masses $M_i$, exact basis transformation uses the mixture mean molar mass $\bar{M}$:
+
+$$w_i = \frac{x_i M_i}{\sum_{j=1}^{C} x_j M_j} = \frac{x_i M_i}{\bar{M}}, \qquad x_i = \frac{w_i / M_i}{\sum_{j=1}^{C} w_j / M_j}, \qquad \bar{M} = \sum_{j=1}^{C} x_j M_j = \left(\sum_{j=1}^{C} \frac{w_j}{M_j}\right)^{-1}.$$
+
+Notice that $\bar{M}$ is a mole-weighted arithmetic mean of $M_j$ and equivalently a mass-weighted harmonic mean of $M_j$.
+
+## 3. Quantitative Scaling and Regime Comparison
+
+| System Regime | Governing Balance / Rank Criterion | Independent Balances | Key Diagnostic or Scaling Law | Primary Modeling Pitfall |
+| --- | --- | --- | --- | --- |
+| Under-specified ($N_{\text{DOF}} > 0$) | $N_{\text{vars}} > \operatorname{rank}(\mathbf{M}) + N_{\text{spec}}$ | At most $C$ per nonreactive unit | Infinitely many solutions along nullspace of $\mathbf{M}$ | Inventing unverified assumptions or forcing blank unknowns to zero |
+| Exactly determined ($N_{\text{DOF}} = 0$) | Square nonsingular $\mathbf{M}$ ($\det\mathbf{M} \ne 0$) | $C$ per unit; coupled across loops | Unique algebraic solution $\mathbf{u} = \mathbf{M}^{-1}\mathbf{b}$ | Treating collinear feed compositions ($w_{A,1} = w_{A,2}$) as invertible |
+| Over-specified ($N_{\text{DOF}} < 0$) | More equations/measurements than unknowns | Redundancy count $|N_{\text{DOF}}|$ | Residual vector $\mathbf{r} = \mathbf{M}\mathbf{u}_{\text{meas}} - \mathbf{b}$ | Deleting conflicting equations without investigating bias or gross error |
+| Steady nonreactive mixing | $\mathrm{d}M_i/\mathrm{d}t = 0$, $\dot{r}_{m,i} = 0$ | $C$ mass or $C$ mole balances | Convex bracket $w_{A,2} \le w_A^* \le w_{A,1}$ | Inverting lever numerator ($w_{A,1} - w_A^*$ vs $w_A^* - w_{A,2}$) |
+| Transient / accumulating unit | $\mathrm{d}M_i/\mathrm{d}t \ne 0$, holdup $M_i(t)$ | $C$ coupled ODEs | Characteristic fill time $\tau_{\text{fill}} = M / \dot{m}_{\text{in}}$ | Forcing steady-state closure onto batch or startup inventory shifts |
+
+## 4. Worked Examples
+
+### Example A: Steady Mixer Total and Component Closure
+
+A synthetic steady nonreactive mixer receives two inlets of $40\text{ kg/h}$ and $60\text{ kg/h}$ with no other streams. Total steady mass balance gives
+
+$$\dot{m}_{\text{out}} = 40 + 60 = 100\text{ kg/h}.$$
+
+If the two feeds carry $20\text{ kg/h}$ and $18\text{ kg/h}$ of species $A$, the steady $A$ component balance yields
+
+$$\dot{m}_{A,\text{out}} = 20 + 18 = 38\text{ kg/h}, \qquad w_{A,\text{out}} = \frac{38}{100} = 0.38.$$
+
+The remaining $B$ and $S$ component flows must close independently to $100 - 38 = 62\text{ kg/h}$; total closure alone never excuses a component residual.
+
+### Example B: Two-Stream Lever Feed Split
+
+Suppose a synthetic steady blender must deliver $\dot{m}_3 = 120\text{ kg/h}$ at target mass fraction $w_A^* = 0.45$ by combining feed 1 ($w_{A,1} = 0.70$) and feed 2 ($w_{A,2} = 0.25$). First verify the convex bracket $0.25 < 0.45 < 0.70$ and degrees of freedom ($N_{\text{vars}} = 2$ unknown flows $\dot{m}_1, \dot{m}_2$; $\operatorname{rank} = 2$ balances $\implies N_{\text{DOF}} = 0$). Applying the lever derivation:
+
+$$\dot{m}_1 = 120 \times \frac{0.45 - 0.25}{0.70 - 0.25} = 120 \times \frac{0.20}{0.45} = \frac{160}{3} \approx 53.3333\text{ kg/h},$$
+
+$$\dot{m}_2 = 120 - 53.3333 = \frac{200}{3} \approx 66.6667\text{ kg/h}.$$
+
+Cross-checking component $A$ closure confirms $0.70(160/3) + 0.25(200/3) = (112 + 50)/3 = 54.0\text{ kg/h} = 0.45 \times 120\text{ kg/h}$. Inverting the lever arm gives $66.6667\text{ kg/h}$—which is $\dot{m}_2$, not $\dot{m}_1$, and shifts outlet $w_A$ to $0.50$.
+
+## 5. Model Breakdown, Failure Modes, and Non-Operational Scope
+
+Steady linear balance models mislead under five engineering confounders:
+1. **Dependent-equation inflation:** Counting both total mass and all $C$ species balances (or rescaled units of one balance) falsely drops $N_{\text{DOF}}$ to zero while leaving an undetermined solution family.
+2. **Ill-conditioned feed brackets:** As $|w_{A,1} - w_{A,2}| \to 0$, small errors in $w_A^*$ amplify as $|w_{A,1} - w_{A,2}|^{-1}$, yielding unphysical negative flows.
+3. **Unmodeled phase splitting:** Treating a two-phase stream as homogeneous violates port composition sampling even when total mass closes.
+4. **Hidden accumulation or leaks:** Applying steady balances across startup, fouling, or level drift forces real holdup change into apparent component errors.
+5. **Silent zero-filling:** Replacing blank stream-table fields with zero biases component sums; blank means unknown, never zero.
+
+This original reading is part of an explicitly partial university-level survey. It is unreviewed and formative-only. Every process, stream, property and observation is synthetic and fictional; generic labels A, B and S do not identify real chemicals. Worked precision supports reproducible arithmetic, not measurement accuracy. Arithmetic closure is not proof of safe or feasible operation, missing values remain unknown, and no source prose, figure, table, code or dataset is imported. No real production recipe, hazardous condition, plant operating target, controller setting, line or pump sizing, equipment rating, relief sizing, or safety/release approval is supplied. Qualified scientific, engineering, safety and instructional review remains unresolved.

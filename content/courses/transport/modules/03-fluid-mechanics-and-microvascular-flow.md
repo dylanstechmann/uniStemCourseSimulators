@@ -36,6 +36,39 @@ Take a rigid tube with `R = 0.50 mm = 5.0×10⁻⁴ m`, `ℓ = 0.10 m`, `μ = 1.
 
 The Re example also needs unit conversion. With `ρ=1000 kg/m³`, `U=1 mm/s=0.001 m/s`, `L=100 μm=1×10⁻⁴ m`, and `μ=10⁻³ Pa·s`, `Re=ρUL/μ=0.1`. A low result says viscosity matters for this model and scale; it does not by itself validate the selected geometry, establish an exact transition threshold, or specify pressure drop.
 
+## First-principles derivation: Navier–Stokes reduction to Hagen–Poiseuille and friction factor
+
+Incompressible Newtonian fluid motion is governed by continuity ($\nabla\cdot\mathbf{v} = 0$) and the **Navier–Stokes momentum equation**:
+
+$$\rho\left(\frac{\partial \mathbf{v}}{\partial t} + \mathbf{v}\cdot\nabla\mathbf{v}\right) = -\nabla P + \mu\nabla^2\mathbf{v} + \rho\mathbf{g}$$
+
+Nondimensionalizing lengths by $L$, velocities by $U$, and pressures by $\rho U^2$ produces the dimensionless **Reynolds number** multiplying the convective acceleration relative to viscous diffusion:
+
+$$\mathrm{Re} = \frac{\rho U L}{\mu} = \frac{U L}{\nu}, \qquad \nu = \frac{\mu}{\rho}$$
+
+For steady ($\partial/\partial t = 0$), axisymmetric ($\partial/\partial\theta = 0$), fully developed ($\partial u_z/\partial z = 0$, $u_r = u_\theta = 0$) horizontal laminar flow in a rigid circular tube of radius $R$ and length $\ell$, the inertial term vanishes identically and the axial momentum equation reduces to a balance between the constant pressure gradient $dP/dz = -\Delta P/\ell$ and radial viscous shear:
+
+$$\frac{1}{r}\frac{d}{dr}\!\left(r\frac{du_z}{dr}\right) = \frac{1}{\mu}\frac{dP}{dz} = -\frac{\Delta P}{\mu\ell}$$
+
+Integrating once gives $r\frac{du_z}{dr} = -\frac{\Delta P}{2\mu\ell}r^2 + C_1$. Finite shear stress at the centerline ($r = 0$) requires $C_1 = 0$, yielding the linear shear-stress distribution $\tau_{rz}(r) = -\mu\frac{du_z}{dr} = \frac{r\,\Delta P}{2\ell}$. Integrating a second time and imposing no-slip at the wall ($u_z(R) = 0$) gives the parabolic **Hagen–Poiseuille velocity profile** and wall shear stress:
+
+$$u_z(r) = \frac{\Delta P}{4\mu\ell}\left(R^2 - r^2\right), \qquad u_{\max} = \frac{R^2\Delta P}{4\mu\ell} = 2U, \qquad \tau_w = \frac{R\,\Delta P}{2\ell} = \frac{4\mu Q}{\pi R^3}$$
+
+Integrating $u_z(r)$ over the circular cross-section yields the volumetric flow rate $Q$ and hydraulic resistance $\mathcal{R}$:
+
+$$Q = \int_0^R u_z(r)\,2\pi r\,dr = \frac{\pi\Delta P}{2\mu\ell}\left[\frac{R^2 r^2}{2} - \frac{r^4}{4}\right]_0^R = \frac{\pi R^4 \Delta P}{8\mu\ell}, \qquad \mathcal{R} = \frac{\Delta P}{Q} = \frac{8\mu\ell}{\pi R^4}$$
+
+Expressing the pressure drop in **Darcy–Weisbach** form $\Delta P = f\frac{\ell}{D}\frac{\rho U^2}{2}$ (with diameter $D = 2R$ and mean speed $U = Q/(\pi R^2)$) gives the exact laminar **Darcy friction factor** and hydrodynamic **entrance-length** estimate:
+
+$$f = \frac{2 D \Delta P}{\rho \ell U^2} = \frac{64\mu}{\rho U D} = \frac{64}{\mathrm{Re}_D}, \qquad \frac{L_e}{D} \approx 0.05\,\mathrm{Re}_D$$
+
+| Network or scaling relation | Exact laminar expression | Physical implication & validity bound |
+| --- | --- | --- |
+| Series segments | $\mathcal{R}_{\text{eq}} = \sum_k \mathcal{R}_k = \sum_k \dfrac{8\mu\ell_k}{\pi R_k^4}$ | Common flow $Q$; narrowest segment dominates via $R^{-4}$ |
+| Parallel branches | $\dfrac{1}{\mathcal{R}_{\text{eq}}} = \sum_k \dfrac{1}{\mathcal{R}_k}$ | Shared $\Delta P$; neglects junction minor losses and flow splitting asymmetries |
+| Radius sensitivity (fixed $\Delta P$) | $Q \propto R^4$ | Halving $R$ reduces $Q$ by $2^4 = 16\times$ |
+| Entrance development | $L_e / D \approx 0.05\,\mathrm{Re}_D$ | Parabolic profile fails if segment length $\ell \lesssim L_e$ |
+
 ## Limits for microvascular and cell-containing flows
 
 The ideal equations assume a continuum fluid with constant properties, a rigid circular tube, a Newtonian constitutive relation, steady fully developed flow, and no-slip walls. In biological microflows, cells are finite objects rather than dissolved molecules, suspensions can show non-Newtonian behavior, vessel walls can deform, and branches or short segments can interrupt fully developed profiles. Effective viscosity may depend on diameter, cell fraction, flow rate, and the measurement scale. A single bulk viscosity and Poiseuille resistance may be useful as an approximation, but the assumptions and intended use must be stated.

@@ -1,6 +1,6 @@
 # Calculus III: Multivariable & Vector Calculus
 
-**Maturity: partial. Version: 0.7.0.** This personal hobby and learning project is developed with substantial AI assistance. It is not an accredited university course.
+**Maturity: partial. Version: 0.7.1.** This personal hobby and learning project is developed with substantial AI assistance. It is not an accredited university course.
 
 Multivariable functions, geometry and vector fields describe spatial change and accumulation. Synthetic constructions develop coordinate measures, optimization, circulation, transfer and conservation. See the [scope crosswalk](scope-crosswalk.md) for the comparison with MIT OCW 18.02SC and Harvard Math 21a.
 

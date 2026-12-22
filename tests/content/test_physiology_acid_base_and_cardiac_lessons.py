@@ -196,7 +196,7 @@ def test_lessons_are_scheduled_where_the_comparators_place_the_topics():
             assert f"]({target})" in text and (COURSE / "modules" / target).resolve().exists(), target
         assert "gives no medical advice" in text and "synthetic" in text
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"], MANIFEST["grading_policy"]["mode"]) == (
-        "0.8.0", "partial", "unreviewed", "formative-only")
+        "0.8.1", "partial", "unreviewed", "formative-only")
     objectives = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
     outcomes = {o["id"] for o in MANIFEST["outcomes"]}
     lessons = {x["id"]: x for m in MANIFEST["modules"] for x in m["lessons"]}

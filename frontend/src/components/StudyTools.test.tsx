@@ -1,10 +1,16 @@
-import { render, screen } from "@testing-library/react";
+import { act, render, screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import katex from "katex";
+import { beforeAll, describe, expect, it, vi } from "vitest";
+import { studyTools } from "../studyTools";
 import type { CourseSummary } from "../types";
 import { StudyTools } from "./StudyTools";
 
 describe("study tools", () => {
+  beforeAll(async () => {
+    await import("./MathMarkdown");
+  }, 30_000);
+
   it("shows the shortfall when recovered water arrives after a withdrawal", async () => {
     const user = userEvent.setup();
     render(<StudyTools toolId="water-storage-interval" courses={[]} />);
@@ -67,7 +73,7 @@ describe("study tools", () => {
     expect(screen.getByRole("status")).toHaveTextContent(
       "never constitutes physical actuation or safety certification",
     );
-  });
+  }, 15_000);
 
   it("shows a workspace conflict and resolves it when bookings touch", async () => {
     const user = userEvent.setup();
@@ -559,5 +565,46 @@ describe("materials and chemical engineering tools", () => {
     expect(
       screen.getByRole("columnheader", { name: "Linear limit (pN)" }),
     ).toBeInTheDocument();
+  });
+
+  it("provides valid KaTeX equationTex for all 42 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(42);
+    for (const tool of studyTools) {
+      expect(tool.equationTex.trim().length).toBeGreaterThan(0);
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+    }
+
+    const { container, rerender } = render(
+      <StudyTools toolId="wlc-polymer-force" courses={[]} />,
+    );
+    await act(() => vi.dynamicImportSettled());
+    await waitFor(() =>
+      expect(container.querySelector(".tool-equation .katex")).not.toBeNull(),
+    );
+    expect(
+      container.querySelector(".tool-equation .katex-display"),
+    ).not.toBeNull();
+    expect(container.querySelector(".tool-equation math")).not.toBeNull();
+    expect(container.querySelector(".katex-error")).toBeNull();
+    const visibleWlc = Array.from(
+      container.querySelectorAll(".tool-equation .katex-html"),
+    )
+      .map((node) => node.textContent)
+      .join(" ");
+    expect(visibleWlc).not.toContain("\\frac");
+
+    rerender(<StudyTools toolId="reactor-six-factor" courses={[]} />);
+    await waitFor(() =>
+      expect(
+        container.querySelector(".tool-equation .katex-display"),
+      ).not.toBeNull(),
+    );
+    expect(container.querySelector(".katex-error")).toBeNull();
   });
 });

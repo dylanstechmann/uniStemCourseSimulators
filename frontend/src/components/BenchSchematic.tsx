@@ -134,6 +134,20 @@ const WetLabCultureSchematic = lazy(async () => {
   };
 });
 
+const Wave9EngineeringSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave9EngineeringViews");
+  return {
+    default: makeGroupComponent({
+      "dls-nanoparticle-sizing-and-dlvo-triage": mod.buildDlsColloidView,
+      "elisa-standard-curve-and-hook-effect-triage": mod.buildElisaAssayView,
+      "concrete-cylinder-compression-and-rebar-qa-triage":
+        mod.buildConcreteRebarView,
+      "microgrid-inverter-sync-and-relay-triage": mod.buildMicrogridRelayView,
+      "enzyme-kinetics-and-uv-vis-unknown-triage": mod.buildEnzymeUvVisView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -142,6 +156,7 @@ const GROUP_COMPONENTS: Record<
   "wave7-engineering": Wave7EngineeringSchematic,
   "wetlab-core": WetLabCoreSchematic,
   "wetlab-culture": WetLabCultureSchematic,
+  "wave9-engineering": Wave9EngineeringSchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

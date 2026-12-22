@@ -1,6 +1,6 @@
 # Physics: Electricity & Magnetism
 
-**Maturity: partial. Version: 0.8.0.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
+**Maturity: partial. Version: 0.8.1.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
 
 Original instruction develops field/potential signs, electric dipoles, electrostatic boundaries, dielectric energy, circuit loading, RC states, magnetic vectors, magnetic-field sources and dipoles, induction, LC oscillation and undriven RLC damping, driven series-RLC steady state, electrode-interface measurement, AC inference, displacement current, ideal plane-wave energy and coherent two-source interference using declared models. An original text connection map includes a verbal description. Twenty-two topic readings and four connected reports accompany a synthetic data lab and the optional project guide. See the [scope crosswalk](scope-crosswalk.md) for the comparison with MIT OCW 8.02 and Open Yale Courses PHYS 201.
 

@@ -12,25 +12,41 @@ By the end of this lesson, you should be able to:
 
 ## Why strength scatters
 
-Brittle fracture starts from a flaw: a pore, a crack from machining, a cluster of large grains or an inclusion. A flaw of size a in a material of fracture toughness K_Ic fails under a stress of about σ_f = K_Ic/(Y √(π a)), where Y is a geometry factor near 1. **Synthetic values:** K_Ic = 1.0 MPa√m and Y = 1.12 give σ_f = **71.2 MPa** for a 50 μm flaw and **112.6 MPa** for a 20 μm flaw. The strength is controlled by the largest flaw that happens to lie in the highly stressed region, and different specimens contain different largest flaws. It is the same idea as the stress concentration of the earlier lesson: the flaw tip multiplies the local stress.
+Brittle fracture starts from a flaw: a pore, a crack from machining, a cluster of large grains or an inclusion. In linear-elastic fracture mechanics, a crack of characteristic size $a$ in a material with mode-I fracture toughness $K_{\mathrm{Ic}}$ propagates unstably when the stress intensity factor $K_{\mathrm{I}} = Y\sigma\sqrt{\pi a}$ reaches $K_{\mathrm{Ic}}$:
+
+$$\sigma_f = \frac{K_{\mathrm{Ic}}}{Y\sqrt{\pi a}},$$
+
+where $Y$ is a dimensionless geometry factor near $1$. **Synthetic values:** K_Ic = 1.0 MPa√m and Y = 1.12 give σ_f = **71.2 MPa** for a 50 μm flaw and **112.6 MPa** for a 20 μm flaw. The strength is controlled by the largest flaw that happens to lie in the highly stressed region, and different specimens contain different largest flaws. It is the same idea as the stress concentration of the earlier lesson: the flaw tip multiplies the local stress.
 
 ## The two-parameter Weibull distribution
 
-If the stress is uniform over a volume V, and the part fails when its weakest element fails, the probability of failure at stress σ is
+Under weakest-link statistics, a volume $V$ composed of $N = V/V_0$ statistically independent reference elements survives uniform stress $\sigma$ only if every element survives ($P_s(V) = [P_s(V_0)]^{V/V_0}$). Adopting Weibull's power-law hazard function yields the cumulative failure probability and its quantile inversion:
 
-**P_f = 1 − exp[−(V/V₀)(σ/σ₀)^m].**
+$$P_f(\sigma, V) = 1 - \exp\!\left[-\frac{V}{V_0}\left(\frac{\sigma}{\sigma_0}\right)^m\right], \qquad \sigma(P_f) = \sigma_0\left[-\frac{V_0}{V}\ln\!\left(1 - P_f\right)\right]^{1/m}.$$
 
-The scale parameter σ₀ is the stress at which a specimen of the reference volume V₀ fails with probability 1 − 1/e = **0.632**. The **Weibull modulus** m measures the scatter: the larger m, the narrower the distribution. Many ceramics have m of roughly 5 to 20, while the yield strength of a ductile metal repeats within a few percent. **Synthetic material:** σ₀ = 100 MPa and m = 10, with V = V₀. Then P_f(80 MPa) = 1 − exp(−0.8^10) = **0.1018** and P_f(60 MPa) = 0.0060. Because of the high power, the probability changes by a factor of about 17 between 60 and 80 MPa. Inverting the formula gives the stress for a chosen failure probability, σ = σ₀ [−ln(1 − P_f)]^(1/m): for 1% this is σ = **63.13 MPa**, about 63% of σ₀. A design that wants a failure probability of 1% must work at a stress far below the average strength.
+The scale parameter $\sigma_0$ is the stress at which a specimen of reference volume $V_0$ fails with probability 1 − 1/e = **0.632**. The **Weibull modulus** $m$ measures scatter: the larger $m$, the narrower the distribution. Many ceramics have $m$ of roughly $5$ to $20$, while the yield strength of a ductile metal repeats within a few percent. **Synthetic material:** σ₀ = 100 MPa and m = 10, with $V = V_0$. Then P_f(80 MPa) = 1 − exp(−0.8^10) = **0.1018** and P_f(60 MPa) = 0.0060. Because of the high power, the probability changes by a factor of about 17 between 60 and 80 MPa. For 1% failure probability ($P_f = 0.01$), the inverted stress is σ = **63.13 MPa**, about 63% of σ₀. A design targeting $1\%$ failure probability must work far below the characteristic strength.
 
 ## Estimating the modulus from data
 
-To estimate m and σ₀, break N specimens and rank the strengths from lowest to highest. Assign the i-th strength the probability P_i = (i − 0.5)/N, and plot ln[−ln(1 − P_i)] against ln σ. For the Weibull distribution this is a straight line of slope m, and σ₀ is the stress at which the line crosses y = 0. From two points, m = (ln[−ln(1 − P_B)] − ln[−ln(1 − P_A)])/(ln σ_B − ln σ_A). With (σ, P_f) = (70 MPa, 0.1) and (90 MPa, 0.6), m = **8.61**.
+Taking logarithms twice linearizes the two-parameter Weibull survival law (with $V = V_0$):
 
-A small illustration with N = 6: strengths 62, 71, 77, 83, 88, 96 MPa, with P_i = 0.083, 0.250, 0.417, 0.583, 0.750, 0.917. A least-squares line through the 6 points has m = 7.6 and σ₀ = 84.4 MPa. With only 6 specimens the estimate of m is very uncertain; standards for ceramics call for tens of specimens, and a design should not rely on a modulus from six.
+$$\ln\!\left[-\ln\!\left(1 - P_f\right)\right] = m\ln\sigma - m\ln\sigma_0.$$
+
+Break $N$ specimens, rank the strengths $\sigma_1 \le \dots \le \sigma_N$, assign empirical rank probability $P_i = (i - 0.5)/N$, and regress $\ln[-\ln(1 - P_i)]$ on $\ln\sigma_i$; the slope is $m$ and the zero-crossing gives $\sigma_0$. From two points $(\sigma_A, P_A)$ and $(\sigma_B, P_B)$,
+
+$$m = \frac{\ln[-\ln(1 - P_B)] - \ln[-\ln(1 - P_A)]}{\ln\sigma_B - \ln\sigma_A}.$$
+
+With (σ, P_f) = (70 MPa, 0.1) and (90 MPa, 0.6), m = **8.61**.
+
+A small illustration with N = 6: strengths 62, 71, 77, 83, 88, 96 MPa, with P_i = 0.083, 0.250, 0.417, 0.583, 0.750, 0.917. A least-squares line through the 6 points has m = 7.6 and σ₀ = 84.4 MPa. With only 6 specimens the estimate of $m$ is very uncertain; standards for ceramics call for tens of specimens, and a design should not rely on a modulus from six.
 
 ## The size effect
 
-For the same failure probability, a larger volume has a lower strength, because it holds more potential flaws: σ₂/σ₁ = (V₁/V₂)^(1/m). For eight times the volume and m = 10, the factor is 8^(−1/10) = **0.8123**, so the stress for 1% failure falls from 63.13 MPa to **51.28 MPa**. For a more scattered material (m = 5) the same increase in volume gives a factor of 0.660. At m = 5 with the same σ₀, P_f(80 MPa) rises from 0.102 to **0.2794**. This is why the strength measured on small laboratory bars does not transfer directly to a larger part, and why a material with a lower Weibull modulus is penalized much more heavily.
+Equating failure probability across two uniformly stressed volumes $V_1$ and $V_2$ requires $V_1\sigma_1^m = V_2\sigma_2^m$, yielding the weakest-link volume-scaling law:
+
+$$\frac{\sigma_2}{\sigma_1} = \left(\frac{V_1}{V_2}\right)^{1/m}.$$
+
+For eight times the volume and m = 10, the factor is 8^(−1/10) = **0.8123**, so the stress for 1% failure falls from 63.13 MPa to **51.28 MPa**. For a more scattered material (m = 5) the same increase in volume gives a factor of 0.660. At m = 5 with the same σ₀, P_f(80 MPa) rises from 0.102 to **0.2794**. This is why the strength measured on small laboratory bars does not transfer directly to a larger part, and why a material with a lower Weibull modulus is penalized much more heavily.
 
 ## When the model does not apply
 

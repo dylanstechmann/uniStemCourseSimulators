@@ -34,6 +34,35 @@ Two time scales compete. Oxygen takes about t_d = L²/D to diffuse across the co
 
 is a Thiele-type modulus. If φ² is much smaller than 1, diffusion is fast compared with consumption and the interior stays close to the surface concentration. If φ² is of order 1 or larger, the interior is depleted. For the slab, φ² = 2 is exactly the critical thickness. The ratio shows what changes the answer without solving anything: length enters squared, so halving the thickness cuts φ² to a quarter.
 
+## First-principles derivation: zero-order slab and sphere boundary-value problems
+
+In a one-dimensional planar tissue slab ($0 \le x \le L$) at steady state with constant diffusivity $D$ and uniform zero-order volumetric consumption $q$, balancing diffusive inflow against outflow and consumption across a differential slice $[x, x+\Delta x]$ yields:
+
+$$D\frac{d^2 C}{dx^2} = q, \qquad C(0) = C_0, \qquad \left.\frac{dC}{dx}\right|_{x=L} = 0$$
+
+Integrating once gives $\frac{dC}{dx} = \frac{q}{D}x + A_1$; applying the impermeable-face boundary condition at $x = L$ sets $A_1 = -\frac{qL}{D}$. Integrating a second time and enforcing $C(0) = C_0$ yields the exact parabolic profile and minimum concentration at $x = L$:
+
+$$C(x) = C_0 - \frac{q}{D}\left(Lx - \frac{x^2}{2}\right), \qquad C_{\min} = C(L) = C_0 - \frac{qL^2}{2D}$$
+
+Setting $C_{\min} = 0$ fixes the one-sided **critical thickness** $L_c$:
+
+$$L_c = \sqrt{\frac{2 D C_0}{q}}$$
+
+Nondimensionalizing via $\xi = x/L$ and $\theta = C/C_0$ transforms the BVP into a single-parameter equation governed by the squared **zero-order Thiele modulus** $\phi^2$:
+
+$$\frac{d^2\theta}{d\xi^2} = \phi^2, \qquad \phi^2 = \frac{t_d}{t_r} = \frac{q L^2}{D C_0}, \qquad \theta(\xi) = 1 - \phi^2\left(\xi - \frac{\xi^2}{2}\right)$$
+
+The minimum dimensionless concentration is $\theta(1) = 1 - \frac{1}{2}\phi^2$, confirming that depletion begins at $\phi^2 = 2$ for a one-sided slab. Repeating the steady shell balance in spherical coordinates, $\frac{D}{r^2}\frac{d}{dr}\!\left(r^2\frac{dC}{dr}\right) = q$ with $\left.\frac{dC}{dr}\right|_{r=0} = 0$ and $C(R) = C_0$, gives the geometric factor $6$ in place of $2$:
+
+$$C(r) = C_0 - \frac{q}{6D}\left(R^2 - r^2\right), \qquad C_{\text{center}} = C_0 - \frac{q R^2}{6D}, \qquad R_c = \sqrt{\frac{6 D C_0}{q}}$$
+
+| Geometry | Governing steady ODE | Minimum concentration | Critical dimension | Critical $\phi^2$ |
+| --- | --- | --- | --- | ---: |
+| One-sided slab (thickness $L$) | $D\,C'' = q$ | $C_0 - \dfrac{qL^2}{2D}$ | $L_c = \sqrt{\dfrac{2DC_0}{q}}$ | $2$ |
+| Two-sided slab (total thickness $2L$) | $D\,C'' = q$ | $C_0 - \dfrac{qL^2}{2D}$ | $2L_c = 2\sqrt{\dfrac{2DC_0}{q}}$ | $2$ (on half-thickness) |
+| Solid cylinder (radius $R$) | $\dfrac{D}{r}(rC')' = q$ | $C_0 - \dfrac{qR^2}{4D}$ | $R_c = \sqrt{\dfrac{4DC_0}{q}}$ | $4$ |
+| Solid sphere (radius $R$) | $\dfrac{D}{r^2}(r^2 C')' = q$ | $C_0 - \dfrac{qR^2}{6D}$ | $R_c = \sqrt{\dfrac{6DC_0}{q}}$ | $6$ |
+
 ## Design levers and what limits them
 
 - **Thinner constructs or smaller organoids.** Effective and limited by the goal.

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { lazy, memo, Suspense, useState } from "react";
 import {
   calculateStudyTool,
   studyToolCategories,
@@ -11,6 +11,24 @@ import type {
 } from "../studyTools";
 import type { CourseSummary } from "../types";
 import { StudyToolChart } from "./StudyToolChart";
+
+const MathMarkdown = lazy(() => import("./MathMarkdown"));
+
+const ToolEquation = memo(function ToolEquation({
+  equation,
+  equationTex,
+}: {
+  equation: string;
+  equationTex: string;
+}) {
+  return (
+    <div className="tool-equation">
+      <Suspense fallback={<code>{equation}</code>}>
+        <MathMarkdown>{`$$\n${equationTex}\n$$`}</MathMarkdown>
+      </Suspense>
+    </div>
+  );
+});
 
 export function StudyTools({
   toolId,
@@ -128,9 +146,7 @@ function Calculator({ tool }: { tool: StudyTool }) {
     >
       <h2 id={`tool-${tool.id}`}>{tool.title}</h2>
       <p>{tool.description}</p>
-      <p className="tool-equation">
-        <code>{tool.equation}</code>
-      </p>
+      <ToolEquation equation={tool.equation} equationTex={tool.equationTex} />
       <form
         noValidate
         onSubmit={(event) => {

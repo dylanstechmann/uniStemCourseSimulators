@@ -23,8 +23,8 @@ function makeRun(
 }
 
 describe("BenchSchematic", () => {
-  it("renders nothing for unknown protocols and registers all 22 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(22);
+  it("renders nothing for unknown protocols and registers all 27 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(27);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -797,5 +797,159 @@ describe("BenchSchematic", () => {
       ).toBeInTheDocument();
       unmount();
     }
+  });
+
+  it("renders all 5 Wave 9B engineering & bioanalytical schematics cleanly in neutral state with zero leakage and live fault alerts", async () => {
+    const wave9Neutral: [string, string][] = [
+      [
+        "dls-nanoparticle-sizing-and-dlvo-triage",
+        "Synthetic DLS backscatter & DLVO stability schematic",
+      ],
+      [
+        "elisa-standard-curve-and-hook-effect-triage",
+        "Synthetic sandwich ELISA 96-well plate & 4PL curve schematic",
+      ],
+      [
+        "concrete-cylinder-compression-and-rebar-qa-triage",
+        "Synthetic concrete compression press & mock slab NDT schematic",
+      ],
+      [
+        "microgrid-inverter-sync-and-relay-triage",
+        "Synthetic two-inverter AC microgrid sync & 87B relay schematic",
+      ],
+      [
+        "enzyme-kinetics-and-uv-vis-unknown-triage",
+        "Synthetic UV-Vis 340 nm enzyme kinetics & linearity schematic",
+      ],
+    ];
+    for (const [protocolId, heading] of wave9Neutral) {
+      const { unmount } = render(
+        <BenchSchematic run={makeRun(protocolId, [])} />,
+      );
+      expect(
+        await screen.findByRole("img", { name: heading }),
+      ).toBeInTheDocument();
+      expect(
+        screen.queryByText(
+          /HOOK JUMP|DLVO COLLAPSE|INVERTED|HONEYCOMB|STRAY LIGHT/,
+        ),
+      ).toBeNull();
+      unmount();
+    }
+
+    const dlsFault = render(
+      <BenchSchematic
+        run={makeRun(
+          "dls-nanoparticle-sizing-and-dlvo-triage",
+          [
+            {
+              title: "Synthetic DLS & zeta bench",
+              rows: [
+                ["Cuvette temperature (Peltier)", "25.0 °C (equilibrated)"],
+                [
+                  "Cuvette & solvent table",
+                  "verified (n=1.333, η=0.890 mPa·s)",
+                ],
+                [
+                  "Primary DLS cumulants",
+                  "Z-avg 56.4 nm, PDI 0.13, atten 1.8%, β 0.71",
+                ],
+                [
+                  "10× dilution diagnostic",
+                  "Z-avg 82.1 nm, PDI 0.08, atten 28.0% (recovered)",
+                ],
+                ["Optical bench standby", "engaged (shutter closed)"],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "measure_dls_cumulants",
+              label: "Measure DLS cumulants",
+              params: {},
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Depressed intercept multiple scattering.",
+                  data: {
+                    z_avg_nm: 56.4,
+                    pdi: 0.13,
+                    attenuator_pct: 1.8,
+                    g2_intercept: 0.71,
+                    decay_profile: "depressed-intercept-multiple-scattering",
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "run_tenfold_dilution_check",
+              label: "10x dilution",
+              params: {},
+              clock_minutes: 5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Dilution relieved multiple scattering.",
+                  data: {
+                    diluted_z_avg_nm: 82.1,
+                    diluted_attenuator_pct: 28.0,
+                    multiple_scattering_relieved: true,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(await screen.findByText(/TURBID RECOVERED/)).toBeInTheDocument();
+    dlsFault.unmount();
+
+    const gridFault = render(
+      <BenchSchematic
+        run={makeRun(
+          "microgrid-inverter-sync-and-relay-triage",
+          [
+            {
+              title: "Synthetic microgrid tie & relay bench",
+              rows: [
+                [
+                  "LOTO & relay settings (25 / 87B)",
+                  "VERIFIED (LOTO clear; 25 sync ≤ 10°; 87B pickup 0.25 pu)",
+                ],
+                [
+                  "Synchroscope phase angle (Relay 25)",
+                  "Δθ = 38.4° (OUT OF SYNC — exceeds ≤ 10° close limit!)",
+                ],
+                ["Bus-tie breaker 52-T status", "OPEN (pre-sync standby)"],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "measure_synchroscope_phase_angle",
+              label: "Measure synchroscope",
+              params: {},
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Out of sync.",
+                  data: { delta_theta_deg: 38.4, in_sync: false },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+    expect(
+      await screen.findByText("Relay 25: Δθ 38.4° (OUT OF SYNC)"),
+    ).toBeInTheDocument();
+    gridFault.unmount();
   });
 });

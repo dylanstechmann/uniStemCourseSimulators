@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "calculus-2-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Evaluate the improper integral ∫₀∞ 12e^(−4t) dt. Enter the number only.",
+            "solution_spec": {
+              "answer": 3,
+              "unit": "",
+              "tolerance": 0.045,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find the antiderivative −3e^(−4t) and take the upper limit as t → ∞.",
+              "solution": "The antiderivative is −3e^(−4t), giving [−3e^(−4t)]₀∞ = 0 − (−3) = 3.",
+              "lesson_ids": [
+                "calculus-2-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -219,6 +245,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A spring-like force F(x) = 6x newtons acts along a displacement from x = 0 to x = 4 m. Calculate the work done. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 48.0,
+              "unit": "J",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate F(x) = 6x from x = 0 to x = 4 m.",
+              "solution": "W = ∫₀⁴ 6x dx = [3x²]₀⁴ = 48 J.",
+              "lesson_ids": [
+                "calculus-2-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -249,6 +301,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "The alternating series Σ (−1)ⁿ⁺¹/n² is truncated after 3 terms. Use the alternating-series error bound to state the largest possible absolute error. Enter a number.",
+            "solution_spec": {
+              "answer": 0.0625,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "For a convergent alternating series with decreasing magnitudes, the error is bounded by the fourth term magnitude.",
+              "solution": "The first omitted term is n = 4, giving |R₃| ≤ 1/4² = 1/16 = 0.0625.",
+              "lesson_ids": [
+                "calculus-2-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -279,6 +357,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A culture consumes glucose at q(t) = 0.4 e^(0.04t) mmol/h. Calculate the exact total consumed from t = 0 to 30 h. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 23.2012,
+              "unit": "mmol",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate 0.4 e^(0.04t) from t = 0 to t = 30 h.",
+              "solution": "∫₀³⁰ 0.4 e^(0.04t) dt = (0.4/0.04)(e^(1.2) − 1) = 10(e^(1.2) − 1) ≈ 23.201 mmol.",
+              "lesson_ids": [
+                "calculus-2-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -464,6 +568,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Evaluate the second-order Maclaurin polynomial of e^(−x), P₂ = 1 − x + x²/2, at x = 0.4. Enter the number only.",
+            "solution_spec": {
+              "answer": 0.68,
+              "unit": "",
+              "tolerance": 0.0002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute x = 0.4 directly into 1 − x + x²/2.",
+              "solution": "P₂(0.4) = 1 − 0.4 + 0.16/2 = 0.68.",
+              "lesson_ids": [
+                "calculus-2-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -496,6 +626,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Bound the error of P₂ for e^(−x) at x = 0.3 using |R₂| ≤ M x³/3! with M = 1. Enter the number only.",
+            "solution_spec": {
+              "answer": 0.0045,
+              "unit": "",
+              "tolerance": 2e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 1 × (0.3)³ / 6.",
+              "solution": "|R₂(0.3)| ≤ 0.027/6 = 0.0045.",
+              "lesson_ids": [
+                "calculus-2-6"
+              ],
+              "misconception_ids": [
+                "factorial-omitted"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -649,6 +807,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Evaluate ∫₀³ 2t/(1 + t²) dt for dimensionless t. Enter the number only.",
+            "solution_spec": {
+              "answer": 2.302585,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute u = 1 + t² so du = 2t dt and the bounds become 1 to 10.",
+              "solution": "∫₁¹⁰ du/u = ln 10 ≈ 2.3026.",
+              "lesson_ids": [
+                "calculus-2-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -679,6 +863,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Evaluate ∫₀² x eˣ dx. Enter the number only.",
+            "solution_spec": {
+              "answer": 8.389056,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate by parts with u = x and dv = eˣ dx to get (x − 1)eˣ.",
+              "solution": "[(x − 1)eˣ]₀² = e² − (−1) = e² + 1 ≈ 8.3891.",
+              "lesson_ids": [
+                "calculus-2-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -919,6 +1129,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Evaluate ∫₁∞ x⁻³ dx. Enter the number only.",
+            "solution_spec": {
+              "answer": 0.5,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the antiderivative −½ x⁻² and let the upper limit go to infinity.",
+              "solution": "[−½ x⁻²]₁∞ = 0 − (−½) = 0.5.",
+              "lesson_ids": [
+                "calculus-2-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1189,6 +1425,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For Σ_(n=0)∞ 0.6ⁿ, what is the infinite sum? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.5,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Because |0.6| < 1, apply 1/(1 − r).",
+              "solution": "1/(1 − 0.6) = 1/0.4 = 2.5.",
+              "lesson_ids": [
+                "calculus-2-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1459,6 +1721,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At x = 0.2, calculate the four-term ln(1 + x) approximation x − x²/2 + x³/3 − x⁴/4. Enter the number only.",
+            "solution_spec": {
+              "answer": 0.182267,
+              "unit": "",
+              "tolerance": 1e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate each of the four powers of 0.2 with alternating signs.",
+              "solution": "0.2 − 0.02 + 0.002667 − 0.0004 = 0.182267.",
+              "lesson_ids": [
+                "calculus-2-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1729,6 +2017,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the radius of convergence of Σ_(n=1)∞ (x − 1)ⁿ/(n·5ⁿ)? Enter the number only.",
+            "solution_spec": {
+              "answer": 5,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the ratio test to |(x − 1)ⁿ/(n·5ⁿ)|.",
+              "solution": "The ratio limit is |x − 1|/5 < 1, so the radius of convergence is 5.",
+              "lesson_ids": [
+                "calculus-2-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2299,6 +2613,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Rotate y = x² on [0, 2] around the x-axis. What volume results in dimensionless cubic units? Enter the number only.",
+            "solution_spec": {
+              "answer": 20.106193,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the disk formula V = π ∫₀² (x²)² dx = π ∫₀² x⁴ dx.",
+              "solution": "V = π[x⁵/5]₀² = 32π/5 ≈ 20.1062.",
+              "lesson_ids": [
+                "calculus-2-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3313,6 +3653,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Evaluate lim_(x→0) (e^(4x) − 1)/sin(5x). Enter the number only.",
+            "solution_spec": {
+              "answer": 0.8,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Confirm the 0/0 form, differentiate numerator and denominator, and evaluate at x = 0.",
+              "solution": "Differentiating gives 4e^(4x)/(5 cos(5x)), whose limit at x = 0 is 4/5 = 0.8.",
+              "lesson_ids": [
+                "calculus-2-14"
+              ],
+              "misconception_ids": [
+                "lhopital-derivative-quotient"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -3564,6 +3932,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Evaluate ∫₀^(π/4) tan x dx. Enter the number only.",
+            "solution_spec": {
+              "answer": 0.346574,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use ∫ tan x dx = −ln|cos x| + C between 0 and π/4.",
+              "solution": "−ln(cos(π/4)) + ln(cos 0) = −ln(1/√2) = ½ ln 2 ≈ 0.3466.",
+              "lesson_ids": [
+                "calculus-2-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

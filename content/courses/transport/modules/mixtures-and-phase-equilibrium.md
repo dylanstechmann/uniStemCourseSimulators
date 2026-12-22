@@ -46,6 +46,36 @@ If the same concentration standard is used in both phases and a_α=γ_α c_α/c�
 
 This example stipulates constant coefficients at the relevant composition. A general γ(x) model must obey thermodynamic consistency requirements and be solved with the material balances; arbitrary independent corrections need not describe a realizable mixture. The toy calculation is a test of activity bookkeeping, not a characterization of a real solvent system.
 
+## First-principles formulation: chemical-potential partitioning, lever balance, and spinodal curvature
+
+At fixed temperature $T$ and pressure $P$, the chemical potential of species $i$ in any declared standard-state convention is:
+
+$$\mu_i = \mu_i^\circ + RT\ln a_i, \qquad a_i = \gamma_i x_i \;\;\text{or}\;\; a_i = \gamma_i\frac{c_i}{c^\circ}$$
+
+For a binary ideal mixture ($\gamma_i = 1$) of $n$ total moles with mole fraction $x$, the mixing Gibbs energy and ideal mixing entropy are:
+
+$$\Delta G_{\text{mix}} = nRT\left[x\ln x + (1 - x)\ln(1 - x)\right], \qquad \Delta S_{\text{mix}} = -nR\left[x\ln x + (1 - x)\ln(1 - x)\right]$$
+
+1. **Two-phase solute partitioning with mass conservation:** Equating $\mu_\alpha = \mu_\beta$ across phases $\alpha$ and $\beta$ fixes the equilibrium activity ratio $K_a$ and activity-corrected concentration ratio $K_p = c_\beta / c_\alpha$:
+
+$$K_a = \frac{a_\beta}{a_\alpha} = \exp\!\left(-\frac{\mu_\beta^\circ - \mu_\alpha^\circ}{RT}\right), \qquad K_p = \frac{c_\beta}{c_\alpha} = K_a\frac{\gamma_\alpha}{\gamma_\beta}$$
+
+Combining $c_\beta = K_p c_\alpha$ with conserved total solute $n_{\text{total}} = c_\alpha V_\alpha + c_\beta V_\beta$ gives the exact closed-form phase concentrations:
+
+$$c_\alpha = \frac{n_{\text{total}}}{V_\alpha + K_p V_\beta}, \qquad c_\beta = K_p\,c_\alpha$$
+
+2. **Lever balance for supplied coexistence compositions ($x_\alpha \ne x_\beta$):** Conserving overall mole fraction $z = f_\alpha x_\alpha + (1 - f_\alpha) x_\beta$ yields:
+
+$$f_\alpha = \frac{x_\beta - z}{x_\beta - x_\alpha}, \qquad f_\beta = 1 - f_\alpha = \frac{z - x_\alpha}{x_\beta - x_\alpha}$$
+
+3. **Regular-solution free-energy curvature and spinodal locus:** Differentiating the dimensionless symmetric regular-solution free energy $g(x) = x\ln x + (1 - x)\ln(1 - x) + \chi x(1 - x)$ twice gives:
+
+$$g'(x) = \ln\!\left(\frac{x}{1 - x}\right) + \chi(1 - 2x), \qquad g''(x) = \frac{1}{x} + \frac{1}{1 - x} - 2\chi$$
+
+Local stability requires positive curvature ($g''(x) > 0$). At the midpoint $x = 1/2$, $g''(1/2) = 4 - 2\chi$ changes sign at the **critical interaction parameter** $\chi_c = 2$. Setting $g''(x) = 0$ for $\chi > 2$ gives $x(1 - x) = 1/(2\chi)$, whose roots define the **spinodal boundary** (distinct from symmetric coexistence/binodal roots satisfying $g'(x) = 0$):
+
+$$x_{\text{spin}} = \frac{1}{2}\left(1 \pm \sqrt{1 - \frac{2}{\chi}}\right) \qquad (\chi > 2)$$
+
 ## Rehearsal and independent checks
 
 Use K_p=3, V_α=0.002 m³, V_β=0.001 m³ and total solute 0.010 mol. Solve both concentrations and amounts, then check conservation and the ratio independently. Separately use coexistence compositions 0.1 and 0.7 with z=0.4 to determine the lever fraction. For the regular-solution model at χ=2.5, derive the spinodal roots and evaluate g″ at x=0.5.

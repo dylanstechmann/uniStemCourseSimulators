@@ -1,0 +1,390 @@
+{
+  "schema_version": "1.0",
+  "id": "elisa-standard-curve-and-hook-effect-triage",
+  "version": "0.1.0",
+  "title": "Synthetic sandwich ELISA 4PL standard curve & hook-effect triage",
+  "layer": 2,
+  "summary": "Perform a synthetic paper-and-data one-step sandwich ELISA bioanalytical triage: verify 96-well plate layout and controls, check washer manifold prime and 450/570 nm reader zero, read the 4PL standard curve (R² ≥ 0.996) and assay blank (OD450 < 0.06), run discriminating 1:10 and 1:100 serial dilution linearity, perimeter-vs-interior replicate uniformity, wash-residual/substrate-blank, and spike-recovery probes to isolate nominal runs from high-dose prozone hook saturation, edge-well thermal evaporation, or wash-carryover high blank, log QA closeout, and issue an accept or invalidate-and-reassay disposition.",
+  "scenario": "A synthetic educational recombinant biomarker reference lot (96-well one-step TMB–HRP sandwich ELISA, 8-point standard curve 0–2000 pg/mL, read at OD450 minus 570 nm optical reference) is queued for bioanalytical QC triage. Verify plate controls and washer/reader readiness before reading OD450, then run discriminating diagnostic probes to distinguish a nominal valid 4PL assay from high-dose hook (prozone) suppression where neat OD looks deceptively low (~0.42) until dilutions jump up ~100×, unsealed edge-well thermal evaporation (+28% perimeter gradient), or incomplete plate wash conjugate carryover (blank OD450 ~0.34). Log plate QA closeout before submitting your final diagnosis. Synthetic educational paper-and-data exercise only—not clinical diagnostics, patient testing, regulated GLP/GMP batch release, or operational wet-lab immunoassay execution.",
+  "guided_steps": [
+    "Verify the 96-well synthetic plate layout, 8-point duplicate standard curve (0–2000 pg/mL), zero-analyte assay blanks, and paired perimeter/interior QC replicate locations before reading.",
+    "Verify plate-washer buffer fill and manifold prime alongside the dual-wavelength microplate reader 450/570 nm air-blank zero before reading.",
+    "Read primary dual-wavelength OD450 − OD570 absorbance for standards, blank, and neat unknown; evaluate 4PL fit R² (≥ 0.996), assay blank (< 0.06 OD450), and low-end LoQ signal-to-blank.",
+    "Run 1:10 and 1:100 serial dilution linearity probes: confirm monotonic OD decrease with 90–110% dilution-corrected recovery, or catch high-dose hook (prozone) suppression where dilutions jump up in OD and back-calculate ~100× higher concentration.",
+    "Audit perimeter (edge) versus interior (center) QC replicates to verify spatial uniformity (CV < 5%) and detect unsealed 37 °C incubator evaporation gradients (+28% perimeter drift).",
+    "Inspect washed assay blanks against a fresh TMB substrate-only blank, top-standard-adjacent neighbor carryover correlation, and aspirate residual volume (≤ 3 µL/well).",
+    "Run the +200 pg/mL synthetic analyte spike-recovery cross-check (80–120% gate) to confirm monotonic response and cross-check prozone inversion or background bias.",
+    "Log plate QA closeout: flush the washer manifold with deionized water, place the reader in lamp standby, dispose of the acid-stopped plate, and archive raw OD450 data.",
+    "Submit the classified ELISA finding and disposition: accept the synthetic readout only when the plate is nominal and fully verified; invalidate and require corrective re-assay for prozone hook, edge evaporation, or wash carryover."
+  ],
+  "parameters": [
+    {
+      "name": "min_four_pl_r2",
+      "value": 0.996,
+      "unit": "R²",
+      "label": "Minimum 4PL standard-curve R² QC gate",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "Immunoassay Methods — 4PL calibration curve fitting and goodness-of-fit acceptance criteria"
+      }
+    },
+    {
+      "name": "max_blank_od450",
+      "value": 0.06,
+      "unit": "OD450",
+      "label": "Maximum clean zero-analyte assay blank OD450",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic blank absorbance ceiling to detect unbound HRP-conjugate carryover or substrate background."
+      }
+    },
+    {
+      "name": "max_edge_vs_center_cv_pct",
+      "value": 5.0,
+      "unit": "%",
+      "label": "Maximum edge-vs-center replicate CV%",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "HTS Assay Validation — plate uniformity and spatial edge-effect drift diagnostics"
+      }
+    },
+    {
+      "name": "dilution_recovery_min_pct",
+      "value": 90.0,
+      "unit": "%",
+      "label": "Minimum linear dilution-corrected recovery",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "Immunoassay Methods — dilution linearity and parallelism acceptance bounds"
+      }
+    },
+    {
+      "name": "dilution_recovery_max_pct",
+      "value": 110.0,
+      "unit": "%",
+      "label": "Maximum linear dilution-corrected recovery",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "Immunoassay Methods — dilution linearity and parallelism acceptance bounds"
+      }
+    },
+    {
+      "name": "spike_recovery_min_pct",
+      "value": 80.0,
+      "unit": "%",
+      "label": "Minimum analyte spike-recovery acceptance limit",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "Immunoassay Methods — spike-and-recovery matrix validation"
+      }
+    },
+    {
+      "name": "spike_recovery_max_pct",
+      "value": 120.0,
+      "unit": "%",
+      "label": "Maximum analyte spike-recovery acceptance limit",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "Immunoassay Methods — spike-and-recovery matrix validation"
+      }
+    },
+    {
+      "name": "max_wash_residual_ul",
+      "value": 3.0,
+      "unit": "µL/well",
+      "label": "Maximum plate-washer aspirate residual volume",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic microplate washer aspiration specification to prevent unbound conjugate carryover."
+      }
+    },
+    {
+      "name": "four_pl_bottom_od",
+      "value": 0.04,
+      "unit": "OD450",
+      "label": "Nominal 4PL lower asymptote (A_min)",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic baseline TMB/acid-stop dual-wavelength OD450 − OD570 floor."
+      }
+    },
+    {
+      "name": "four_pl_top_od",
+      "value": 2.95,
+      "unit": "OD450",
+      "label": "Nominal 4PL upper asymptote (A_max)",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic colorimetric saturation asymptote for the HRP–TMB sandwich assay."
+      }
+    },
+    {
+      "name": "four_pl_ec50_pg_ml",
+      "value": 290.0,
+      "unit": "pg/mL",
+      "label": "4PL inflection midpoint (EC50)",
+      "source": {
+        "kind": "cited",
+        "source_id": "pharmacology-ref-mit-ocw-20-320-syllabus",
+        "location": "Quantitative biomolecular binding equilibria and sigmoidal dose-response characterization"
+      }
+    },
+    {
+      "name": "four_pl_hill_slope",
+      "value": 1.12,
+      "unit": "unitless",
+      "label": "4PL Hill slope parameter",
+      "source": {
+        "kind": "cited",
+        "source_id": "pharmacology-ref-mit-ocw-20-320-syllabus",
+        "location": "Hill-type cooperative response curves in biomolecular assay modeling"
+      }
+    },
+    {
+      "name": "prozone_hook_k_pg_ml",
+      "value": 5050.0,
+      "unit": "pg/mL",
+      "label": "Prozone high-dose hook onset constant (K_hook)",
+      "source": {
+        "kind": "cited",
+        "source_id": "immuno-mit-ocw-hst-176-fall-2005-syllabus",
+        "location": "Antibody–antigen binding stoichiometry, equivalence zone, and antigen-excess prozone effect"
+      }
+    },
+    {
+      "name": "spike_added_pg_ml",
+      "value": 200.0,
+      "unit": "pg/mL",
+      "label": "Synthetic analyte spike addition",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Known synthetic recombinant standard spike used to verify recovery and detect descending-arm hook inversion."
+      }
+    },
+    {
+      "name": "standard_concentrations_pg_ml",
+      "value": [0.0, 10.0, 30.0, 100.0, 300.0, 750.0, 1500.0, 2000.0],
+      "unit": "pg/mL",
+      "label": "8-point synthetic ELISA standard curve levels",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Blank plus 7 calibration standards spanning LoQ (10 pg/mL) to ULoQ (2000 pg/mL)."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_plate_layout_and_controls",
+      "label": "Verify 96-well plate layout & controls",
+      "params": []
+    },
+    {
+      "name": "check_washer_prime_and_reader_zero",
+      "label": "Check washer prime & 450/570 nm reader zero",
+      "params": []
+    },
+    {
+      "name": "read_plate_od450_reference",
+      "label": "Read primary OD450 − OD570 plate & 4PL curve",
+      "params": []
+    },
+    {
+      "name": "run_serial_dilution_linearity",
+      "label": "Run serial dilution linearity (1:10 & 1:100)",
+      "params": []
+    },
+    {
+      "name": "audit_edge_vs_center_replicates",
+      "label": "Audit edge vs. center QC replicates",
+      "params": []
+    },
+    {
+      "name": "inspect_wash_residual_and_substrate_blank",
+      "label": "Inspect wash residual & TMB substrate blank",
+      "params": []
+    },
+    {
+      "name": "run_spike_recovery_check",
+      "label": "Run +200 pg/mL spike-recovery check",
+      "params": []
+    },
+    {
+      "name": "log_plate_qa_closeout",
+      "label": "Log plate QA closeout (DI rinse & archive)",
+      "params": []
+    },
+    {
+      "name": "submit_elisa_diagnosis",
+      "label": "Submit ELISA triage finding & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "ELISA assay QC finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-valid-4pl-assay",
+              "label": "Nominal valid 4PL assay (R² ≥ 0.996, blank < 0.06, linear dilutions, uniform plate)"
+            },
+            {
+              "value": "high-dose-hook-prozone",
+              "label": "High-dose hook / prozone saturation (neat OD ~0.42; 1:10 & 1:100 jump up ~100×)"
+            },
+            {
+              "value": "edge-well-thermal-evaporation",
+              "label": "Edge-well thermal evaporation (+28% perimeter OD drift, CV > 5%, clean blank)"
+            },
+            {
+              "value": "wash-carryover-high-blank",
+              "label": "Incomplete plate wash & conjugate carryover (blank OD450 ~0.34, neighbor bleed)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Synthetic assay disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "accept-synthetic-assay",
+              "label": "Accept synthetic ELISA concentration readout"
+            },
+            {
+              "value": "invalidate-and-reassay",
+              "label": "Invalidate plate and require corrective re-assay"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "plate-layout-controls-verified",
+      "severity": "critical",
+      "description": "Verify the 96-well plate layout, standard curve wells, assay blanks, and edge/center QC replicates before reading OD450.",
+      "rationale": "Confirming well mapping and paired spatial controls beforehand prevents misassigned standards and enables spatial drift detection.",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "Immunoassay Methods — microplate layout and assay control design"
+      }
+    },
+    {
+      "id": "washer-and-reader-zero-checked",
+      "severity": "critical",
+      "description": "Verify plate-washer manifold prime and 450/570 nm microplate reader zero before acquiring OD450.",
+      "rationale": "Unprimed washer channels and unzeroed dual-wavelength optics introduce systematic background bias across the plate.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "primary-od450-curve-read",
+      "severity": "critical",
+      "description": "Measure primary OD450 − OD570 absorbance for the 8-point 4PL standard curve, assay blank, and neat unknown.",
+      "rationale": "Checking 4PL R² (≥ 0.996), blank absorbance (< 0.06), and LoQ signal-to-blank establishes the baseline calibration state.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pharmacology-ref-mit-ocw-20-320-syllabus",
+        "location": "Sigmoidal ligand-binding curve fitting and quantitative calibration"
+      }
+    },
+    {
+      "id": "dilution-linearity-verified",
+      "severity": "critical",
+      "description": "Run 1:10 and 1:100 serial dilution linearity probes to confirm 90–110% recovery or expose high-dose hook prozone suppression.",
+      "rationale": "In one-step sandwich ELISAs, extreme antigen excess saturates capture and detection antibodies independently, yielding a deceptively low neat OD that jumps upward upon dilution.",
+      "source": {
+        "kind": "cited",
+        "source_id": "immuno-mit-ocw-hst-176-fall-2005-syllabus",
+        "location": "Antigen–antibody binding stoichiometry and antigen-excess prozone (hook) phenomenon"
+      }
+    },
+    {
+      "id": "edge-vs-center-uniformity-audited",
+      "severity": "major",
+      "description": "Audit perimeter versus interior QC replicates for unsealed incubator thermal evaporation gradients (CV < 5%).",
+      "rationale": "Unsealed perimeter wells evaporate faster at 37 °C, concentrating analyte and accelerating enzymatic color development while leaving blanks clean.",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "HTS Assay Validation — microplate edge-effect and spatial uniformity testing"
+      }
+    },
+    {
+      "id": "wash-residual-and-blank-inspected",
+      "severity": "major",
+      "description": "Inspect washed assay blanks, fresh TMB substrate blank, residual aspirate volume, and top-standard neighbor carryover correlation.",
+      "rationale": "Comparing a clean substrate-only blank against elevated washed and high-adjacent blanks isolates incomplete conjugate washing from reagent degradation.",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "Immunoassay Methods — nonspecific binding, wash optimization, and background troubleshooting"
+      }
+    },
+    {
+      "id": "spike-recovery-checked",
+      "severity": "minor",
+      "description": "Run the +200 pg/mL synthetic analyte spike-recovery cross-check (80–120% acceptance gate).",
+      "rationale": "Spike recovery verifies monotonic matrix compatibility and shows immediate signal inversion when a neat sample sits on the descending prozone arm.",
+      "source": {
+        "kind": "cited",
+        "source_id": "drug-discovery-translation-ref-nih-agm-root",
+        "location": "Immunoassay Methods — spike-and-recovery accuracy verification"
+      }
+    },
+    {
+      "id": "plate-qa-closeout-logged",
+      "severity": "major",
+      "description": "Log plate QA closeout (washer DI water rinse, reader standby, acid-stopped plate disposal, raw OD450 archive) before concluding.",
+      "rationale": "Rinsing PBS-Tween salts from washer needles prevents manifold clogging and carryover on subsequent assays, while archiving raw OD exports preserves audit traceability.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the synthetic ELISA condition accurately from 4PL curve, blank, serial dilution, edge-audit, and wash-inspection readouts.",
+      "rationale": "Accurate root-cause isolation separates diluted re-assay for prozone hook from plate sealing for evaporation or washer maintenance for carryover.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-assay-disposition",
+      "severity": "critical",
+      "description": "Accept the synthetic ELISA concentration only when nominal and fully verified; invalidate and re-assay any prozone-hooked, edge-evaporated, or wash-contaminated plate.",
+      "rationale": "Releasing a prozone-suppressed neat readout can under-report true biomarker levels by ~100×, while thermal edge drift or conjugate carryover invalidates quantitation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "immuno-mit-ocw-hst-176-fall-2005-syllabus",
+      "use": "Conceptual reference for antibody–antigen binding stoichiometry, equivalence zone, and high-dose antigen-excess prozone (hook) effects in immunoassays."
+    },
+    {
+      "source_id": "drug-discovery-translation-ref-nih-agm-root",
+      "use": "Conceptual reference for 4PL standard-curve fitting, dilution linearity, spike recovery, plate-uniformity edge effects, and wash/background immunoassay troubleshooting."
+    },
+    {
+      "source_id": "pharmacology-ref-mit-ocw-20-320-syllabus",
+      "use": "Conceptual reference for quantitative biomolecular binding kinetics, Hill-slope sigmoidal response curves, and assay calibration modeling."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational paper-and-data sandwich ELISA bioanalytical model only; not clinical diagnostics, patient testing, medical decision support, regulated GLP/GMP batch release, or operational wet-lab immunoassay instructions.",
+    "Heterophilic/HAMA antibody interference, capture-antibody leaching, TMB kinetic stopping drift, and sample-specific serum matrix effects are idealized.",
+    "Real laboratory immunoassay execution requires validated SOPs, chemical/biological safety training (including dilute acid stop solution handling), calibrated plate washers/readers, and formal analytical method qualification."
+  ]
+}

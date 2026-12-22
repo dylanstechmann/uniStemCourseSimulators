@@ -97,7 +97,7 @@ def test_choice_items_accept_only_their_key():
 def test_schedule_scope_and_status():
     weeks = {lid: w["week"] for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]}
     assert weeks[FRAME] == 1
-    assert MANIFEST["version"] == "0.9.0" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.10.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed" and MANIFEST["grading_policy"]["mode"] == "formative-only"
     lesson = LESSONS[FRAME]
     assert len(lesson["question_ids"]) == 8

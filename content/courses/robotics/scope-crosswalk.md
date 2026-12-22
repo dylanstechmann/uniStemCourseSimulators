@@ -1,6 +1,6 @@
 # Robotics & Mechatronics scope crosswalk
 
-This crosswalk covers version 0.8.1. It records the local boundary of the humanoid-operations extension and does not claim equivalence to MIT 2.12, any commercial humanoid platform, any construction standard or any safety certification. It is an agent-run metadata note, not robotics, human-factors or owner review.
+This crosswalk covers version 0.8.2. It records the local boundary of the humanoid-operations extension and does not claim equivalence to MIT 2.12, any commercial humanoid platform, any construction standard or any safety certification. It is an agent-run metadata note, not robotics, human-factors or owner review.
 
 ## Humanoid operations extension (0.8.1)
 

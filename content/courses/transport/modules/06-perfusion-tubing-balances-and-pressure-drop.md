@@ -36,6 +36,32 @@ For a 0.5 m length: ΔP = 128 × 7.80×10⁻⁴ × 0.5 × 3.333×10⁻⁸ / (π 
 
 For the same flow, the shear stress at the wall is **τ_w = 32 μ Q / (π D³)** = 0.2648 Pa. Cells cultured on channel walls respond to shear: endothelial cells, for example, align and change gene expression under sustained flow. In a perfused construct, shear on cells depends on local channel or pore size, not just tube size, so the tube calculation is a bound on the delivery path, not on the cells.
 
+## First-principles derivation: tubing continuity, laminar momentum balance, and diameter scaling
+
+Drawing a cylindrical control volume around a rigid perfusion tube of inner diameter $D$ (radius $R = D/2$, area $A = \pi D^2/4$) and length $L$ connects all four design equations directly from conservation laws:
+
+1. **Steady incompressible mass and thermal balances:**
+
+$$\dot{m} = \rho Q = \rho v A = \rho v \frac{\pi D^2}{4}, \qquad \dot{Q}_{\text{heat}} = \dot{m} c_p \left(T_{\text{out}} - T_{\text{in}}\right)$$
+
+2. **Axial force balance and parabolic shear profile:** On a concentric fluid cylinder of radius $r \le R$ in steady, fully developed horizontal flow, the pressure force $\pi r^2 \Delta P$ balances the cylindrical viscous shear force $2\pi r L \tau_{rz}(r)$:
+
+$$\tau_{rz}(r) = -\mu \frac{du_z}{dr} = \frac{r\,\Delta P}{2L} \quad \Longrightarrow \quad \tau_w = \tau_{rz}(R) = \frac{D\,\Delta P}{4L}$$
+
+Integrating $u_z(r)$ with $u_z(R) = 0$ and computing $Q = \int_0^R u_z(r)\,2\pi r\,dr$ yields the diameter forms of the **Hagen–Poiseuille pressure drop**, **wall shear stress**, **Reynolds number**, **Darcy friction factor**, and **hydraulic pumping power**:
+
+$$\mathrm{Re}_D = \frac{\rho v D}{\mu} = \frac{4\rho Q}{\pi \mu D}, \qquad \Delta P = \frac{128\,\mu L Q}{\pi D^4} = f\frac{L}{D}\frac{\rho v^2}{2} \quad \left(f = \frac{64}{\mathrm{Re}_D}\right)$$
+
+$$\tau_w = \frac{32\,\mu Q}{\pi D^3}, \qquad \dot{W}_{\text{hyd}} = Q\,\Delta P = \frac{128\,\mu L Q^2}{\pi D^4}$$
+
+| Tubing quantity (at fixed $Q$, $\mu$, $L$) | Formula in terms of $D$ | Diameter exponent | Factor when $D \to D/2$ |
+| --- | --- | ---: | ---: |
+| Mean velocity $v$ | $\dfrac{4Q}{\pi D^2}$ | $D^{-2}$ | $4\times$ |
+| Reynolds number $\mathrm{Re}_D$ | $\dfrac{4\rho Q}{\pi\mu D}$ | $D^{-1}$ | $2\times$ |
+| Wall shear stress $\tau_w$ | $\dfrac{32\mu Q}{\pi D^3}$ | $D^{-3}$ | $8\times$ |
+| Pressure drop $\Delta P$ | $\dfrac{128\mu L Q}{\pi D^4}$ | $D^{-4}$ | $16\times$ |
+| Hydraulic power $\dot{W}_{\text{hyd}}$ | $\dfrac{128\mu L Q^2}{\pi D^4}$ | $D^{-4}$ | $16\times$ |
+
 ## Common mistakes
 
 - Using radius in place of diameter (or vice versa) in Re or Hagen–Poiseuille; the D⁴ term makes this a sixteenfold error.

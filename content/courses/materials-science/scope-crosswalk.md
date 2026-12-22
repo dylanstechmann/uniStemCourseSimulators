@@ -1,6 +1,6 @@
 # Materials Science scope crosswalk
 
-This crosswalk covers version 0.2.0, an explicitly partial university survey with fourteen routes grouped into twelve thematic modules across fourteen proposed periods. It was updated with AI assistance on 2026-12-13 from the local original readings and the official public comparator pages. It is an **agent-run comparison**, not scientific or engineering review. Topic alignment establishes no equivalence, credit, endorsement, physical validation or material approval.
+This crosswalk covers version 0.3.0, an explicitly partial university survey with fourteen routes grouped into twelve thematic modules across fourteen proposed periods. It was updated with AI assistance on 2026-12-22 from the deepened first-principles KaTeX readings and the official public comparator pages. It is an **agent-run comparison**, not scientific or engineering review. Topic alignment establishes no equivalence, credit, endorsement, physical validation or material approval.
 
 ## Comparator boundaries
 

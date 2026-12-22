@@ -1,6 +1,6 @@
 # Linear Algebra for Modeling & Robotics
 
-**Maturity: partial. Version: 0.5.0.** This is a personal learning project developed with substantial AI assistance, not an accredited university course.
+**Maturity: partial. Version: 0.5.1.** This is a personal learning project developed with substantial AI assistance, not an accredited university course.
 
 Vectors, matrices, eigenstructure, least squares and linear transformations applied to state estimation, circuit networks and robot coordinates.
 

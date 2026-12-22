@@ -48,6 +48,32 @@ Backward Euler evaluates diffusion/reaction at the new state and produces a line
 
 Large implicit steps can be stable while smoothing the transient too much. Compare a known transient solution or refine the time step. Independently refine the spatial grid while keeping the domain, material parameters and boundary conditions fixed. A two-dimensional table of spatial/time resolution helps separate the two discretization errors.
 
+## First-principles finite-volume derivation: discrete conservation and positivity bounds
+
+Integrating the one-dimensional conservation law $\frac{\partial c}{\partial t} = -\frac{\partial j}{\partial x} + s$ over cell $i$ spanning $[x_{i-1/2}, x_{i+1/2}]$ of uniform width $\Delta x$ and constant area $A$ gives the exact semi-discrete cell balance in terms of cell-averaged concentration $c_i(t) = \frac{1}{\Delta x}\int_{x_{i-1/2}}^{x_{i+1/2}} c(x,t)\,dx$:
+
+$$A\Delta x\,\frac{dc_i}{dt} = A\left(j_{i-1/2} - j_{i+1/2}\right) + A\Delta x\,s_i$$
+
+Summing over all $n$ cells causes every shared internal face flux $j_{i+1/2}$ to telescope out identically, guaranteeing exact discrete global conservation of total stored amount $M(t) = A\Delta x\sum_{i=1}^n c_i(t)$:
+
+$$\frac{dM}{dt} = A\Delta x\sum_{i=1}^n \frac{dc_i}{dt} = A\left(j_{1/2} - j_{n+1/2}\right) + A\Delta x\sum_{i=1}^n s_i$$
+
+Approximating diffusive face fluxes with constant diffusivity $D$ distinguishes interior faces (separation $\Delta x$) from half-cell Dirichlet boundaries (separation $\Delta x / 2$):
+
+$$j_{i+1/2} = -D\frac{c_{i+1} - c_i}{\Delta x}, \qquad j_{1/2} = -D\frac{c_1 - c_L}{\Delta x / 2} = \frac{2D}{\Delta x}\left(c_L - c_1\right)$$
+
+Advancing with explicit forward Euler using mesh Fourier number $r = \frac{D\Delta t}{\Delta x^2}$ and first-order sink $s_i = -k c_i$ yields the update stencils:
+
+$$c_i^{m+1} = r c_{i-1}^m + \left(1 - 2r - k\Delta t\right) c_i^m + r c_{i+1}^m \qquad (\text{interior cell})$$
+
+$$c_1^{m+1} = 2r c_L + \left(1 - 3r - k\Delta t\right) c_1^m + r c_2^m \qquad (\text{half-cell Dirichlet left boundary})$$
+
+Requiring every stencil weight to remain nonnegative gives exact sufficient positivity bounds (which differ between interior/no-flux rows and half-cell Dirichlet rows):
+
+$$\Delta t \le \frac{1}{\dfrac{2D}{\Delta x^2} + k} \quad (\text{interior / no-flux}), \qquad r = \frac{D\Delta t}{\Delta x^2} \le \frac{1}{3} \quad (\text{half-cell Dirichlet, } k = 0)$$
+
+For implicit backward Euler, assembling the cell-flux matrix $\mathbf{A}$ and boundary vector $\mathbf{b}$ yields the linear system $(\mathbf{I} + \Delta t\,\mathbf{A})\mathbf{c}^{m+1} = \mathbf{c}^m + \Delta t\,\mathbf{b}$, removing the explicit positivity step limit while still requiring spatial and temporal refinement checks for accuracy.
+
 ## Rehearsal and report
 
 For D=2×10^−9 m²/s and Δx=0.0001 m, compute the largest explicit no-flux interior step under r≤0.5. With k=0.1 s^−1, recompute the sufficient combined positivity step. Starting from [0,1,0], perform one no-flux diffusion step with r=0.2 and verify both total and minimum value.

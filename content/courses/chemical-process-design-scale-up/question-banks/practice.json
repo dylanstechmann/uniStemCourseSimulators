@@ -4044,6 +4044,702 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "chemical-process-design-scale-up-1:capital-recovery-factor",
+      "type": "numeric",
+      "prompt": "A synthetic screening scenario has initial capital allowance C_0 = 1000 cost units, discount rate i = 0.08, and horizon n = 4 years. Using the Capital Recovery Factor CRF(i, n) = i / [1 - (1 + i)^(-n)], what is the break-even annual net cash flow A_be = C_0 * CRF(i, n) in cost units/yr so NPV = 0? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-1-objective-2"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "CRF(0.08, 4) = 0.08 / (1 - 1.08^-4) = 0.30192 yr^-1, so A_be = 301.921 cost units/yr (vs 250 undiscounted); screening arithmetic only, not investment approval.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-1 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 301.92080445403917,
+        "unit": "",
+        "tolerance": 0.00030192080445403915,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic scenario has C_0 = 1500 cost units, discount rate i = 0.10, and horizon n = 5 years. What is the break-even annual net cash flow A_be = C_0 * CRF(i, n) in cost units/yr so NPV = 0? Enter the number only.",
+            "solution_spec": {
+              "answer": 395.6962211921179,
+              "unit": "",
+              "tolerance": 0.00039569622119211786,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate CRF(0.10, 5) = 0.10 / (1 - 1.10^-5) = 0.26380 yr^-1, giving A_be = 395.696 cost units/yr (vs 300 undiscounted).",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-2:thin-shell-stress-ratio",
+      "type": "numeric",
+      "prompt": "A conceptual thin-walled cylindrical shell model has dimensionless radius-to-wall slenderness ratio R/t = 20 under internal pressure load Delta_P with negligible radial stress. Using biaxial membrane equilibrium (sigma_theta/Delta_P = R/t, sigma_z/Delta_P = R/(2t)) and von Mises equivalent stress sigma_vM = sqrt(sigma_theta^2 - sigma_theta*sigma_z + sigma_z^2), what is the dimensionless stress-amplification ratio sigma_vM/Delta_P? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-2-objective-1"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "sigma_vM/Delta_P = (sqrt(3)/2)*(R/t) = 0.8660254*20 = 17.3205081 (vs 20.0 uniaxial hoop); conceptual membrane load path only, omitting discontinuities, buckling and code rules.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-2 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 17.32050807568877,
+        "unit": "",
+        "tolerance": 1.732050807568877e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate conceptual thin-walled cylinder model has dimensionless slenderness ratio R/t = 32 under internal pressure load Delta_P with negligible radial stress. What is the biaxial von Mises stress-amplification ratio sigma_vM/Delta_P? Enter the number only.",
+            "solution_spec": {
+              "answer": 27.712812921102035,
+              "unit": "",
+              "tolerance": 2.7712812921102034e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate sigma_vM/Delta_P = (sqrt(3)/2)*32 = 27.7128129 (vs 32.0 uniaxial hoop); conceptual mechanics only, not mechanical vessel sizing.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-3:effective-sample-size",
+      "type": "numeric",
+      "prompt": "A synthetic monitoring sequence records n = 60 consecutive repeated instrument residuals modeled as a stationary AR(1) series with positive lag-one autocorrelation rho_1 = 0.60. Using the asymptotic effective sample size relation n_eff = n * (1 - rho_1) / (1 + rho_1), what is n_eff? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-3-objective-3"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "n_eff = 60*(1 - 0.60)/(1 + 0.60) = 60*(0.40/1.60) = 15.0; positive serial correlation shrinks information content fourfold relative to naive n = 60.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-3 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 15.0,
+        "unit": "",
+        "tolerance": 1.4999999999999999e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic AR(1) sensor trace has n = 80 consecutive repeated residuals with positive lag-one autocorrelation rho_1 = 0.75. Using n_eff = n * (1 - rho_1) / (1 + rho_1), what is the effective independent sample size n_eff? Enter the number only.",
+            "solution_spec": {
+              "answer": 11.428571428571429,
+              "unit": "",
+              "tolerance": 1.1428571428571429e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate n_eff = 80*(0.25/1.75) = 11.4285714; repeated correlated readings cannot be pooled as 80 independent runs.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-4:beta-factor-barrier-pfd",
+      "type": "numeric",
+      "prompt": "Two fictional identical protective barriers each have declared single-barrier failure probability p = 0.05 and common-cause beta factor beta = 0.10. Under the synthetic beta-factor approximation P_both = beta*p + [(1 - beta)*p]^2 (algebraic illustration only, not SIL or IPL qualification), what is P_both? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-4-objective-3"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "P_both = 0.10*0.05 + (0.90*0.05)^2 = 0.005 + 0.002025 = 0.007025 (2.81x higher than naive independent p^2 = 0.0025); algebraic sensitivity only, never SIL or IPL approval.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-4 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.007025000000000002,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional two-barrier pair has single-barrier failure probability p = 0.04 and common-cause beta factor beta = 0.15. Using P_both = beta*p + [(1 - beta)*p]^2, what is P_both? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.007156,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate P_both = 0.15*0.04 + (0.85*0.04)^2 = 0.006 + 0.001156 = 0.007156 (vs 0.0016 independent).",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-5:blend-time-scale-ratio",
+      "type": "numeric",
+      "prompt": "A geometrically similar stirred vessel scales up by linear diameter ratio S = D_2/D_1 = 8 in the fully turbulent regime (constant N_p, identical fluid) while holding average power per unit volume P/V proportional to N^3*D^2 constant. Using turbulent blend-time scaling theta_m proportional to N^(-1), what is the modeled blend-time ratio theta_m2/theta_m1 = S^(2/3)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-5-objective-1"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "Constant P/V forces N_2/N_1 = S^(-2/3), so theta_m2/theta_m1 = S^(2/3) = 8^(2/3) = 4.0; matching P/V does not preserve blend time or impeller tip speed.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-5 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 3.9999999999999996,
+        "unit": "",
+        "tolerance": 3.999999999999999e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate geometrically similar turbulent stirred tank scales by linear diameter ratio S = D_2/D_1 = 5 while holding average P/V constant. What is the modeled turbulent blend-time ratio theta_m2/theta_m1 = S^(2/3)? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.924017738212866,
+              "unit": "",
+              "tolerance": 2.9240177382128658e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate theta_m2/theta_m1 = 5^(2/3) = 2.9240177; larger scale lengthens macromixing even at constant P/V.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-6:grid-convergence-order",
+      "type": "numeric",
+      "prompt": "During G1 numerical verification of a synthetic reactor discretization at constant uniform grid refinement ratio r = 2, three successively refined grids produce outlet conversion outputs f_3 = 0.7200 (coarse), f_2 = 0.7520 (medium), and f_1 = 0.7600 (fine). Using the observed order of convergence p = ln(|f_3 - f_2| / |f_2 - f_1|) / ln(r), what is p? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-6-objective-2"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "|f_3 - f_2| = 0.0320, |f_2 - f_1| = 0.0080, ratio = 4.0, so p = ln(4)/ln(2) = 2.0; this is G1 numerical discretization verification only, never physical model validation.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-6 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 2e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate G1 grid-refinement verification at constant refinement ratio r = 2 yields coarse f_3 = 0.6000, medium f_2 = 0.6480, and fine f_1 = 0.6640. What is the observed order of convergence p = ln(|f_3 - f_2| / |f_2 - f_1|) / ln(r)? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.5849625007211563,
+              "unit": "",
+              "tolerance": 1.5849625007211562e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate |f_3 - f_2| = 0.0480, |f_2 - f_1| = 0.0160, ratio = 3.0, giving p = ln(3)/ln(2) = 1.5849625.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-9:gilliland-stage-estimate",
+      "type": "numeric",
+      "prompt": "A synthetic constant-relative-volatility column has Fenske minimum stages N_min = 8.0, Underwood minimum reflux R_min = 1.50, and operating reflux R = 2.00. Using X = (R - R_min)/(R + 1), Molokanov's Gilliland correlation Y = 1 - exp(((1 + 54.4*X)/(11 + 117.2*X))*((X - 1)/sqrt(X))), and N = (N_min + Y)/(1 - Y), what is the shortcut theoretical stage count N? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "X = 0.50/3.00 = 1/6, Y = 0.4898170, giving N = (8.0 + Y)/(1 - Y) = 16.6407281 theoretical stages; shortcut screening only, omitting Murphree efficiency and column hydraulics.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-8 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 16.640727590099814,
+        "unit": "",
+        "tolerance": 1.6640727590099813e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic FUG column has N_min = 10.0, R_min = 1.20, and operating reflux R = 1.80. Using X = (R - R_min)/(R + 1), Molokanov's Gilliland correlation for Y, and N = (N_min + Y)/(1 - Y), what is the shortcut theoretical stage count N? Enter the number only.",
+            "solution_spec": {
+              "answer": 18.940819620442483,
+              "unit": "",
+              "tolerance": 1.894081962044248e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate X = 0.60/2.80 = 0.2142857, Y = 0.4483684, giving N = (10.0 + Y)/(1 - Y) = 18.9408203 stages.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-10:recycle-conversion-yield",
+      "type": "numeric",
+      "prompt": "A synthetic reactor-separator-recycle loop converts generic species A with single-pass conversion X_sp = 0.40. Unconverted A exits the ideal separator into a purge splitter with purge fraction f_p = 0.10 (returning 1 - f_p = 0.90 to the reactor). From the steady species balance X_ov = X_sp / [X_sp + f_p*(1 - X_sp)], what is the overall fresh-feed conversion X_ov? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "X_ov = 0.40 / (0.40 + 0.10*0.60) = 0.40 / 0.46 = 0.8695652; steady mass accounting only, trading reactant purge loss against loop inert accumulation.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.8695652173913043,
+        "unit": "",
+        "tolerance": 1e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic recycle-purge loop has single-pass conversion X_sp = 0.50 and purge fraction f_p = 0.12. Using X_ov = X_sp / [X_sp + f_p*(1 - X_sp)], what is the overall fresh-feed conversion X_ov? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.8928571428571428,
+              "unit": "",
+              "tolerance": 1e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate X_ov = 0.50 / (0.50 + 0.12*0.50) = 0.50 / 0.56 = 0.8928571.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-11:compressible-cake-resistance",
+      "type": "numeric",
+      "prompt": "A synthetic compressible filter cake obeys alpha(Delta_P) = alpha_0 * (Delta_P / Delta_P_0)^s with compressibility exponent s = 0.65 in a cake-dominated regime (negligible medium resistance). If filtration pressure differential increases by factor Delta_P_2/Delta_P_1 = 4.0 at fixed cake loading and viscosity, what is the predicted flux ratio q_2/q_1 = (Delta_P_2/Delta_P_1)^(1 - s)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "q_2/q_1 = 4.0^(1 - 0.65) = 4.0^0.35 = 1.6245048 (far below the 4.0x incompressible Darcy gain); missing multi-pressure compressibility tests keep solids gates on HOLD.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.624504792712471,
+        "unit": "",
+        "tolerance": 1.6245047927124708e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate compressible cake has exponent s = 0.75 in a cake-dominated regime, and pressure differential increases by factor Delta_P_2/Delta_P_1 = 3.0. What is the predicted flux ratio q_2/q_1 = (Delta_P_2/Delta_P_1)^(1 - s)? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.3160740129524924,
+              "unit": "",
+              "tolerance": 1.3160740129524923e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate q_2/q_1 = 3.0^(0.25) = 1.3160740; high compressibility sharply limits pressure-driven throughput gain.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-12:exergy-carnot-work",
+      "type": "numeric",
+      "prompt": "A synthetic heat exchanger transfers duty Q_dot = 600 kW isothermally from a hot utility at T_H = 500 K to a cold process sink at T_C = 400 K in an ambient dead state T_0 = 300 K. Using the Gouy-Stodola theorem E_x,dest = T_0 * Q_dot * (1/T_C - 1/T_H), what is the rate of exergy destruction in kW? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-12-objective-2"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "E_x,dest = 300*600*(1/400 - 1/500) = 180000*(1/2000) = 90.0 kW (distinct from Carnot work 600*(1 - 400/500) = 120.0 kW); thermodynamic accounting only, not exchanger rating.",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 90.0,
+        "unit": "",
+        "tolerance": 8.999999999999999e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic heat exchanger transfers Q_dot = 800 kW from T_H = 600 K to T_C = 450 K with ambient dead state T_0 = 300 K. What is the Gouy-Stodola exergy destruction rate in kW? Enter the number only.",
+            "solution_spec": {
+              "answer": 133.33333333333331,
+              "unit": "",
+              "tolerance": 0.0001333333333333333,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate E_x,dest = 300*800*(1/450 - 1/600) = 240000*(1/1800) = 133.3333333 kW.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-13:taylor-aris-dispersion",
+      "type": "numeric",
+      "prompt": "A synthetic laminar fluid flows at mean velocity u = 0.048 m/s through a circular microchannel of internal diameter D = 0.0010 m with molecular diffusivity D_m = 1.0 × 10⁻⁶ m^2/s. Using radial Peclet number Pe_r = u*D/D_m and Taylor-Aris dispersion D_ax/D_m = 1 + Pe_r^2/192, what is the dimensionless dispersion enhancement ratio D_ax/D_m? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-13-objective-2"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "Pe_r = 0.048*0.0010/(1.0 × 10⁻⁶) = 48.0, so D_ax/D_m = 1 + 48^2/192 = 1 + 12 = 13.0 (using /48 instead of /192 confuses radius with diameter and yields 49.0).",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 13.0,
+        "unit": "",
+        "tolerance": 1.3e-05,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate laminar microchannel operates at u = 0.072 m/s, internal diameter D = 0.0010 m, and D_m = 1.0 × 10⁻⁶ m^2/s. Using Pe_r = u*D/D_m and D_ax/D_m = 1 + Pe_r^2/192, what is D_ax/D_m? Enter the number only.",
+            "solution_spec": {
+              "answer": 28.0,
+              "unit": "",
+              "tolerance": 2.8e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate Pe_r = 72.0, giving D_ax/D_m = 1 + 72^2/192 = 1 + 27 = 28.0.",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-process-design-scale-up-14:correlated-cost-variance",
+      "type": "numeric",
+      "prompt": "In a synthetic techno-economic uncertainty model, unit operating cost sums uncertain feedstock cost (sigma_F = 3.0 cost units/t) and utility energy cost (sigma_E = 5.0 cost units/t) with positive correlation coefficient rho = 0.50. Using sigma_tot = sqrt(sigma_F^2 + sigma_E^2 + 2*rho*sigma_F*sigma_E), what is sigma_tot in cost units/t? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-process-design-scale-up-14-objective-2"
+      ],
+      "feedback": {
+        "hint": "Derive the closed-form relation from first principles in the module reading and preserve all synthetic model and evidence boundaries.",
+        "solution": "sigma_tot = sqrt(9 + 25 + 15) = sqrt(49) = 7.0 cost units/t (vs 5.831 under naive rho = 0 independence, which understates tail cost downside).",
+        "lesson_ids": [
+          "chemical-process-design-scale-up-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 7.0,
+        "unit": "",
+        "tolerance": 7e-06,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate correlated TEA cost pair has sigma_F = 5.0 cost units/t, sigma_E = 8.0 cost units/t, and correlation rho = 0.40. What is the combined standard deviation sigma_tot = sqrt(sigma_F^2 + sigma_E^2 + 2*rho*sigma_F*sigma_E) in cost units/t? Enter the number only.",
+            "solution_spec": {
+              "answer": 11.0,
+              "unit": "",
+              "tolerance": 1.1e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs independently from the derived formula; do not reuse the base answer or infer approval.",
+              "solution": "Alternate sigma_tot = sqrt(25 + 64 + 32) = sqrt(121) = 11.0 cost units/t (vs 9.434 independent).",
+              "lesson_ids": [
+                "chemical-process-design-scale-up-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
     }
   ]
 }

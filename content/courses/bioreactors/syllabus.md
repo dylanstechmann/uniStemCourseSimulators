@@ -1,6 +1,6 @@
 # Bioreactors & Tissue Culture Engineering
 
-**Maturity: partial. Version: 0.7.2.**
+**Maturity: partial. Version: 0.7.3.**
 
 Scale cell culture and tissue maturation through mass transfer, shear, process monitoring, control, sterile-boundary reasoning, and design-of-experiments principles.
 

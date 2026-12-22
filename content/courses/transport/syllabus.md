@@ -1,6 +1,6 @@
 # Thermodynamics & Transport in Bioengineering
 
-**Maturity: partial. Version: 0.7.0.**
+**Maturity: partial. Version: 0.8.0.**
 
 Conservation laws, thermodynamic driving forces, fluid mechanics, heat and mass transfer, and scaling applied to cells, tissues, and bioprocess equipment.
 

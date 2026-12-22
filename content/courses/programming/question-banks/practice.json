@@ -64,6 +64,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "programming-2:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For ẋ = 4, x₀ = 1.5, and one Euler step of h = 0.5, what is x₁?",
+            "solution_spec": {
+              "answer": 3.5,
+              "unit": "",
+              "tolerance": 0.0525,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute x₁ = x₀ + h · ẋ.",
+              "solution": "x₁ = 1.5 + 0.5 × 4 = 3.5.",
+              "lesson_ids": [
+                "programming-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -189,6 +215,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Explicit Euler is applied to y′ = −5 y with step h = 0.5. What is the magnitude of the per-step amplification factor |1 − λh|? A value above 1 means the numerical solution grows. Enter a number.",
+            "solution_spec": {
+              "answer": 1.5,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate |1 − λh| with λ = 5 and h = 0.5.",
+              "solution": "|1 − 5 × 0.5| = |1 − 2.5| = 1.5 > 1, so the explicit Euler iterates oscillate and grow.",
+              "lesson_ids": [
+                "programming-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -219,6 +271,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A two-parameter model is fit to 6 points and the residuals are 0.2, −0.2, 0.2, −0.2, 0.0 and 0.0. Calculate the residual standard error with n − p degrees of freedom. Enter a number.",
+            "solution_spec": {
+              "answer": 0.2,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum the squared residuals, divide by n − p = 4, then take the square root.",
+              "solution": "Σr² = 0.16 and degrees of freedom = 6 − 2 = 4, so s = √(0.16/4) = 0.2.",
+              "lesson_ids": [
+                "programming-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -280,6 +358,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "The function doubling_time_hours(n_start, n_end, hours) returns hours × ln 2 / ln(n_end / n_start). What does it return for doubling_time_hours(1e5, 1.6e6, 28)? Enter the number of hours.",
+            "solution_spec": {
+              "answer": 7.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The ratio 1.6e6 / 1e5 is 16 = 2⁴, so four doublings occur in 28 hours.",
+              "solution": "Fold change is 16 (four doublings) in 28 hours, so 28 × ln 2 / ln 16 = 7.0 hours.",
+              "lesson_ids": [
+                "programming-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -310,6 +414,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What does doubling_time_hours(2.5e5, 1.25e6, 30) return? Enter the number of hours.",
+            "solution_spec": {
+              "answer": 12.92,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the fold change n_end / n_start, find log₂ of that ratio, and divide 30 by it.",
+              "solution": "The fold change is 5.0, giving log₂(5.0) = 2.322 doublings, so doubling time = 30 / 2.322 = 12.92 hours.",
+              "lesson_ids": [
+                "programming-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -464,6 +594,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A nested loop compares every pair of 6,000 items once (i < j). How many comparisons is that? Enter the number only.",
+            "solution_spec": {
+              "answer": 17997000.0,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the unordered-pair formula n(n − 1)/2.",
+              "solution": "6,000 × 5,999 / 2 = 17,997,000.",
+              "lesson_ids": [
+                "programming-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -494,6 +650,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At a synthetic rate of 4 × 10⁶ loop iterations per second, how long do 36,000,000 iterations take? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 9.0,
+              "unit": "s",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide total iterations by the iteration rate.",
+              "solution": "36,000,000 / (4 × 10⁶) = 9.0 s.",
+              "lesson_ids": [
+                "programming-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -526,6 +708,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An O(n²) algorithm takes 2 s on 15,000 items. Roughly how long on 60,000 items? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 32.0,
+              "unit": "s",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Quadrupling n multiplies O(n²) runtime by 4².",
+              "solution": "2 s × 4² = 32 s.",
+              "lesson_ids": [
+                "programming-6"
+              ],
+              "misconception_ids": [
+                "linear-scaling-assumed"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -556,6 +766,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the maximum number of comparisons a binary search needs in a sorted list of 4,000,000 items (⌈log₂ n⌉)? Enter the number only.",
+            "solution_spec": {
+              "answer": 22.0,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute log₂(4,000,000) and round up to the next integer.",
+              "solution": "log₂(4,000,000) ≈ 21.93, so 22 comparisons.",
+              "lesson_ids": [
+                "programming-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -683,6 +919,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the population variance of the values 100000001, 100000003, 100000005? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.666667,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Center the data around the mean 100000003 first, then average the squared deviations.",
+              "solution": "Deviations are −2, 0, 2, so population variance = (4 + 0 + 4)/3 = 8/3 ≈ 2.6667.",
+              "lesson_ids": [
+                "programming-7"
+              ],
+              "misconception_ids": [
+                "shortcut-variance"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -838,6 +1102,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic record has 2.0 mg mass and 400 uL volume. Convert to mL and compute concentration in mg/mL. Enter the number only.",
+            "solution_spec": {
+              "answer": 5,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 400 uL to mL (divide by 1000), then compute mass/volume.",
+              "solution": "Volume is 0.4 mL, so 2.0 / 0.4 = 5 mg/mL.",
+              "lesson_ids": [
+                "programming-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -958,6 +1248,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A reading is 4.5 arbitrary units, baseline is 0.5 and scale is 2.0 arbitrary units per mg/mL. What corrected concentration in mg/mL follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 2,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the baseline from the reading before dividing by the calibration scale.",
+              "solution": "(4.5 − 0.5)/2.0 = 4.0/2.0 = 2 mg/mL.",
+              "lesson_ids": [
+                "programming-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

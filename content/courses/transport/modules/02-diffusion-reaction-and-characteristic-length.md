@@ -48,6 +48,35 @@ Let `D = 2×10⁻⁹ m²/s`, `L = 200 μm = 2×10⁻⁴ m`, and first-order `k =
 
 This calculation is consistent with the existing time-scale practice: for `D=1×10⁻⁹ m²/s` and `L=100 μm`, `tD ≈ 10 s`. That answer alone does not say whether reaction is limiting; a reaction rate or time is also needed. It only estimates the diffusion clock. Units provide a quick audit: squaring `100 μm` without first converting it to meters gives a wildly incorrect answer.
 
+## First-principles derivation: shell balance, nondimensionalization, and effectiveness factor
+
+Consider a thin differential slice of cross-sectional area $A$ between $x$ and $x + \Delta x$ in a stationary medium with constant diffusivity $D$ and volumetric reaction rate $R(C)$. Conservation of species mass over the slice gives:
+
+$$A\Delta x\,\frac{\partial C}{\partial t} = A J_x(x) - A J_x(x + \Delta x) + A\Delta x\,R(C)$$
+
+Dividing by $A\Delta x$, letting $\Delta x \to 0$, and substituting **Fick's first law** $\mathbf{J} = -D\nabla C$ yields **Fick's second law with reaction** (the reaction–diffusion PDE):
+
+$$\frac{\partial C}{\partial t} = -\frac{\partial J_x}{\partial x} + R(C) = D\frac{\partial^2 C}{\partial x^2} + R(C) \quad \Longrightarrow \quad \frac{\partial C}{\partial t} = D\nabla^2 C + R(C)$$
+
+For first-order consumption $R(C) = -kC$, introduce dimensionless variables $\xi = x/L$, $\tilde{C} = C/C_0$, and $\tilde{t} = t / (L^2/D)$:
+
+$$\frac{\partial \tilde{C}}{\partial \tilde{t}} = \frac{\partial^2 \tilde{C}}{\partial \xi^2} - \mathrm{Da}\,\tilde{C}, \qquad \mathrm{Da} = \frac{t_D}{t_R} = \frac{k L^2}{D} = \phi^2 = \left(\frac{L}{\lambda}\right)^2$$
+
+where $\phi = L\sqrt{k/D}$ is the first-order **Thiele modulus** and $\lambda = \sqrt{D/k}$ is the **reaction–diffusion length**. At steady state ($\partial\tilde{C}/\partial\tilde{t} = 0$) in a one-dimensional slab with fixed surface concentration $\tilde{C}(0) = 1$ and an impermeable back face $\tilde{C}'(1) = 0$, the homogeneous linear ODE $\tilde{C}'' - \phi^2\tilde{C} = 0$ solves directly to:
+
+$$\frac{C(x)}{C_0} = \frac{\cosh\!\left((L - x)/\lambda\right)}{\cosh(L/\lambda)} = \frac{\cosh\!\left(\phi(1 - \xi)\right)}{\cosh\phi}$$
+
+Comparing the actual integrated consumption rate across the slab to the maximum rate that would occur if the entire interior stayed at $C_0$ defines the **effectiveness factor** $\eta_{\text{eff}}$:
+
+$$\eta_{\text{eff}} = \frac{1}{L}\int_0^L \frac{C(x)}{C_0}\,dx = \frac{\tanh\phi}{\phi}$$
+
+| Kinetic / transport regime | Dimensionless group | Limiting behavior | Analytical limit of $\eta_{\text{eff}}$ | Validity boundary |
+| --- | --- | --- | --- | --- |
+| Reaction-limited | $\mathrm{Da} = \phi^2 \ll 1$ ($L \ll \lambda$) | Diffusion flattens gradients; $C(x) \approx C_0$ | $\eta_{\text{eff}} \to 1$ | Constant $D$, no external film drop |
+| Coupled regime | $\mathrm{Da} = \phi^2 \sim 1$ ($L \sim \lambda$) | Moderate interior depletion; full BVP needed | $\eta_{\text{eff}} = \tanh(\phi)/\phi$ | Steady 1D slab, first-order $R = -kC$ |
+| Diffusion-limited | $\mathrm{Da} = \phi^2 \gg 1$ ($L \gg \lambda$) | Species depleted within boundary layer $\sim \lambda$ | $\eta_{\text{eff}} \approx 1/\phi$ | Breaks down if zero-order or saturable uptake dominates |
+| Zero-order consumption | $t_D/t_R = r_0 L^2/(DC_0)$ | Parabolic depletion with sharp zero-concentration cutoff | Depletion when $L > \sqrt{2DC_0/r_0}$ | Fails once $C \to 0$ (requires saturating kinetics) |
+
 ## What the estimate leaves out
 
 Boundary concentrations, external film resistance, membrane permeability, geometry, binding, advection, and nonlinear or saturated kinetics can all change the internal field. In a cell-laden construct, a sufficient surface concentration does not guarantee that every interior location has the same concentration; a reaction-diffusion model may predict a lower interior value. That prediction depends on the assumed diffusivity, consumption law, shape, and boundary condition. Synthetic examples are useful for exploring those assumptions, but their numbers are not measurements of a real tissue or device.

@@ -1,6 +1,6 @@
 # Programming & Numerical Methods for Bioengineering
 
-**Maturity: partial. Version: 0.7.0.**
+**Maturity: partial. Version: 0.7.1.**
 
 Reproducible scientific computing, data structures, visualization, numerical integration, model fitting, and error analysis for experimental and engineered systems.
 

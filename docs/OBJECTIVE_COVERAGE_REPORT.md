@@ -24,8 +24,8 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | cell-culture-practice | partial | 8 | 40 | 96 | 32 | 0 | 0 | 0 | 10 | 0 | 0 |
 | cell-culture-stem-cell-lab | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | cellular-biomechanics | partial | 24 | 64 | 131 | 79 | 0 | 0 | 0 | 7 | 0 | 0 |
-| chemical-engineering-foundations | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
-| chemical-process-design-scale-up | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
+| chemical-engineering-foundations | partial | 14 | 42 | 96 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
+| chemical-process-design-scale-up | partial | 14 | 42 | 96 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
 | circuits | partial | 29 | 84 | 158 | 99 | 0 | 0 | 0 | 5 | 0 | 0 |
 | circuits-1 | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | circuits-2 | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -51,8 +51,8 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | lab-biosafety | partial | 7 | 24 | 70 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
 | lab-measurement | partial | 7 | 24 | 70 | 32 | 0 | 0 | 0 | 4 | 0 | 0 |
 | linear-algebra | partial | 22 | 62 | 133 | 79 | 0 | 0 | 0 | 5 | 0 | 0 |
-| materials-engineering-fabrication | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
-| materials-science | partial | 14 | 42 | 84 | 42 | 0 | 0 | 0 | 14 | 0 | 0 |
+| materials-engineering-fabrication | partial | 14 | 42 | 96 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
+| materials-science | partial | 14 | 42 | 96 | 54 | 0 | 0 | 0 | 14 | 0 | 0 |
 | mechanical-design | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | mechanics-of-materials | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | medicinal-chemistry | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
@@ -87,7 +87,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 80 packages, 1576 lessons, 4532 objectives, 10028 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 80 packages, 1576 lessons, 4532 objectives, 10076 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 496 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

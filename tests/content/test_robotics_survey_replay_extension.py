@@ -49,7 +49,7 @@ def replay(rows):
 
 
 def test_survey_replay_resource_fixture_and_course_links():
-    assert MANIFEST["version"] == "0.8.1"
+    assert MANIFEST["version"] == "0.8.2"
     assert RESOURCE in MANIFEST["learner_resources"]
     payload = (COURSE / RESOURCE).read_bytes()
     repository = ContentRepository(ROOT / "content")

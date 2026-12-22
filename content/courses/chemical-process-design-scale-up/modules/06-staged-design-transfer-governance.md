@@ -4,56 +4,85 @@
 
 ## Learning objectives
 
-- Apply G0–G7 gates to design basis, model verification, scale and equipment evidence, safety/MOC, measurement/control, pilot readiness and transfer/continued verification.
-- Distinguish arithmetic model checks from engineering validation and assign responsible human roles without manufacturing sign-offs.
-- Recompute gate, residual and CAPA evidence while enforcing HOLD for every missing, open or unauthorized requirement.
+- Map G0–G7 evidence contracts across design basis, model verification, scale evidence, equipment integrity, safety/MOC, measurement/control, pilot readiness and transfer/continued verification.
+- Derive and recompute numerical verification metrics—RMS residuals, observed order of grid convergence ($p$) and Richardson extrapolation—while maintaining strict separation between mathematical verification and physical validation.
+- Enforce responsible human review roles, descriptive closure accounting and fail-closed **HOLD** decisions for every missing, open, stale or unauthorized gate or CAPA requirement.
 
-## Gates are evidence contracts, not ceremonial dates
+## 1. Gates are auditable evidence contracts, not calendar milestones
 
-The fictional G0–G7 ladder structures a design-transfer review. It does not reproduce a company standard or authorize release. Every gate has an evidence contract, named responsible role, unresolved-state behavior and downstream impact. Evidence must refer to the current design-basis and model revisions. A signed meeting invitation is not technical acceptance, and a complete-looking template does not make evidence valid.
+The fictional G0–G7 ladder organizes technical evidence across a chemical process design-transfer lifecycle. It neither reproduces a proprietary corporate standard nor authorizes industrial release. Each gate pairs an explicit evidence contract with named responsible technical roles, deterministic unresolved-state behavior and documented downstream impact. Every artifact must reference the current controlled design-basis and model revision: a meeting sign-in sheet is never technical acceptance, and a visually complete template cannot substitute for verified data.
 
-G0 is **design basis**: requirements, roles, BFD/PFD, stream table, lifecycle boundary and controlled revisions. Responsible roles include process engineering, operations and project leadership, with independent quality/safety challenge where required. G1 is **model verification**: equations, units, solver convergence, independent balances, domain tests and residual review. Verification asks whether the implemented model solves the declared equations correctly; validation asks whether those equations represent reality adequately. This package can practice the former only in synthetic form.
+- **G0 — Design basis:** controlled requirements, named disciplinary roles, BFD/PFD, stream table, lifecycle boundaries and revision trace. Process engineering, operations and leadership coordinate, while safety and quality preserve independent challenge.
+- **G1 — Model verification:** governing equations, dimensional consistency, solver convergence tolerances, independent conservation balances, domain-boundary tests and discretization residual audits. Verification confirms that code solves the *declared equations* accurately; validation assesses whether those equations represent *physical reality* adequately.
+- **G2 — Scale evidence:** governing dimensionless groups, declared non-similarity distortions, scale-down hypotheses, DOE experimental-unit definitions, measurement-uncertainty budgets and pilot-comparison criteria owned by reaction, transport and scale specialists.
+- **G3 — Equipment evidence:** datasheets, conceptual load paths, all-wetted-component compatibility (including seals, gaskets and linings), fabrication travelers, joint traceability, NDE/inspection records, nonconformances and repair/rerating/MOC dossiers owned by mechanical, materials and authorized inspection reviewers.
+- **G4 — Safety and MOC:** inherently safer design comparisons, provenance-linked hazard studies (what-if, FMEA, HAZOP, bow-tie), common-cause barrier audits, relief/containment/isolation role boundaries, MOC and PSSR readiness owned by qualified process-safety and operations reviewers.
+- **G5 — Measurement and control:** sensor/actuator limits, local FOPDT validity bounds, saturation and anti-windup, strict alarm/control/interlock separation, PAT calibration transfer, autocorrelation-aware SPC and monitoring plans owned by instrumentation, control, operations and quality roles.
+- **G6 — Pilot readiness:** integrated authorization package, closed pre-pilot actions, instrument calibration status, personnel training evidence and external regulatory/safe-work approvals. No pilot run sheet or readiness declaration is issued here.
+- **G7 — Transfer and continued verification:** receiving-site equivalence review, transferred models and batch records, deviation/OOS/OOT handling, CAPA effectiveness verification, change control and continued process verification owned jointly by receiving operations, engineering, quality and regulatory roles.
 
-G2 is **scale evidence**: similarity choices, unmatched groups, scale-down hypotheses, DOE unit structure, uncertainty and pilot comparisons. Reaction/transport and scale-review specialists must decide whether evidence supports a particular transfer hypothesis. G3 is **equipment evidence**: datasheets, conceptual load paths, all-wetted-component compatibility, traveler/joint traceability, inspection/NDE records, nonconformance and repair/rerating/MOC. Mechanical, materials, fabrication and authorized inspection roles are essential.
+## 2. Fail-closed state logic and descriptive coverage ratios
 
-G4 is **safety and MOC**: inherent-safety alternatives, hazard provenance, HAZOP/FMEA/bow-tie actions, barrier independence, relief/containment/isolation role evidence, MOC and PSSR requirements. Only qualified process-safety and operations reviewers can resolve a real gate. G5 is **measurement and control**: sensors, actuators, FOPDT limits, saturation, alarm/control/interlock separation, PAT inference, calibration and monitoring plans. Instrumentation, control, operations and quality reviewers share defined parts of this evidence.
+Every gate in this teaching framework accepts strictly three synthetic learning states: `complete-synthetic` (all fictional record fields populated with named synthetic role labels), `open` (an action, residual check or review remains unresolved), and `missing` (required evidence is absent), alongside `unauthorized` when an appropriate named discipline role is absent. None of these labels signifies operational readiness or regulatory clearance. Because safety, compatibility, inspection and acceptance obligations are non-compensatory, **any single open, missing, stale or unauthorized item enforces HOLD** and disposition `evidence_gaps_remain`. No weighted average can excuse a missing gate.
 
-G6 is **pilot readiness**: authorized evidence package, unresolved-action review, measurement readiness, personnel competency records and safe-work/regulatory approvals required outside the course. This package supplies no pilot run sheet and cannot declare readiness. G7 is **transfer and continued verification**: receiving-site equivalence, transferred models and records, deviations/OOS/OOT, CAPA effectiveness, change history and ongoing monitoring. Quality, regulatory, receiving operations and engineering owners remain active after transfer.
+Descriptive coverage ratios help prioritize remaining engineering effort without implying partial approval:
 
-## HOLD is the default for unresolved evidence
+$$C_{\text{gate}} = \frac{N_{\text{complete}}}{N_{\text{total}}} \times 100\%, \qquad C_{\text{CAPA}} = \frac{N_{\text{verified}}}{N_{\text{actions}}} \times 100\%.$$
 
-Each gate uses only three synthetic learning states: `complete-synthetic`, meaning the fictional record fields are present; `open`, meaning an action or review is not resolved; and `missing`, meaning evidence is absent. `unauthorized` identifies a missing or inappropriate role. None of these labels is a real approval. Any open, missing, stale or unauthorized required item produces **HOLD** and `evidence_gaps_remain`. There is no weighted average across safety, compatibility, inspection or acceptance requirements.
+Six complete gate packages out of eight yield $C_{\text{gate}} = (6/8)\times 100\% = 75\%$, yet the two unresolved gates prevent even `synthetic_review_complete`. Similarly, if $8$ of $10$ CAPA actions have verified effectiveness evidence, $C_{\text{CAPA}} = 80\%$, while the $2$ unverified actions hold G7 open; overdue or reopened items can never be counted as verified.
 
-A descriptive coverage ratio may help locate work. Six complete gate packages out of eight gives 6/8×100=75%, but two unresolved gates still prevent even `synthetic_review_complete`. The ratio cannot become zero risk or a conditional pass. When evidence is unavailable, record its absence and impact rather than inventing a zero measurement.
+## 3. First-principles G1 verification: RMS residuals, grid convergence and Richardson extrapolation
 
-## Residuals and model verification evidence
+### 3.1 Residual norms and mass-closure diagnostics
 
-A synthetic residual vector can support numerical verification review. For residuals [0.2,−0.1,0.1], RMS = sqrt((0.2²+(−0.1)²+0.1²)/3)=0.14142136 model units. This is a descriptive residual statistic against a declared numerical comparison, not an acceptance threshold or validation result. Residuals should be inspected by stream, time and scenario, and convergence criteria must match the equations. Small residuals can coexist with wrong connectivity or physical assumptions.
+Numerical verification quantifies how accurately an algorithm solves its stated algebraic or differential system. For a vector of $m$ component or stream residuals $\mathbf{e} = (e_1, e_2, \dots, e_m)$ measured against an independent balance or reference benchmark, the Root-Mean-Square (RMS) residual is:
 
-Independent hand calculations, conservation checks and domain-limit tests provide additional evidence. A model that returns an answer outside its correlation or phase domain is invalid for that scenario even if numerically converged. Verification records identify code/model version, inputs, solver settings, output digest and reviewer. Those software details do not replace engineering review.
+$$\text{RMS}(\mathbf{e}) = \sqrt{\frac{1}{m}\sum_{k=1}^{m} e_k^2}.$$
 
-## CAPA and continued verification
+Evaluating the synthetic residual vector $[0.2, -0.1, 0.1]$ gives:
 
-Deviation, OOS and OOT records feed investigation without predetermined conclusions. CAPA distinguishes containment, correction, corrective action and preventive/system action. Each action has a rationale and effectiveness check tied to the failure mechanism. If eight of ten actions are verified effective, descriptive closure is 80%; the other two remain unresolved and G7 stays HOLD. Reopened or overdue items cannot be counted as verified.
+$$\text{RMS} = \sqrt{\frac{(0.2)^2 + (-0.1)^2 + (0.1)^2}{3}} = \sqrt{\frac{0.06}{3}} = \sqrt{0.02} \approx 0.14142136\text{ model units}.$$
 
-Continued verification monitors whether assumptions remain valid after scale, equipment, material, software or organization changes. Autocorrelated records require appropriate time-series reasoning, and repeated readings do not add independent units. PAT surrogate models need drift and applicability review. No regulated batch disposition, process validation conclusion or commercial release is part of this survey.
+Note the population divisor $m = 3$ (not $m - 1$, which belongs to sample-variance estimation around an estimated mean). RMS residuals must always be examined alongside signed stream-by-stream errors and physical domain limits: a tiny global RMS can hide an unphysical negative concentration or an energy-conservation violation in one minor purge stream.
 
-## Worked gate walkthrough
+### 3.2 Discretization error, observed order of convergence and Richardson extrapolation
 
-A fictional dossier R06 has complete G0–G5 records but an open G6 independent readiness review. Its NPV and model residuals may be reproducible, yet the required state is HOLD. R07 has a named reviewer list but an obsolete equipment revision linked to G3; the gate is unresolved until impact review is complete. R08 has complete transfer documents but two unverified CAPA actions; G7 remains open. R09 contains all fictional fields and named role placeholders and may be labeled `synthetic_review_complete`, a phrase that explicitly denies real readiness or release.
+When a continuous reactor or transport PDE (such as an axial-dispersion tubular model) is solved numerically on a spatial or temporal grid of spacing $h$, Taylor truncation analysis expands the numerical output $f(h)$ around the exact continuum solution $f_{\text{exact}}$ in powers of $h$:
 
-Review order matters. Begin at G0 to establish the basis, then inspect model and scale claims, equipment and safety evidence, measurement/control and pilot readiness before transfer. A later artifact cannot retroactively supply an earlier requirement without revision and re-review. Changes at any gate propagate both backward to the basis and forward to dependent artifacts.
+$$f(h) = f_{\text{exact}} + C\, h^p + \mathcal{O}(h^{p+1}),$$
 
-## Responsible humans and source boundaries
+where $p$ is the asymptotic order of accuracy and $C$ is a solution-dependent error coefficient independent of $h$ inside the asymptotic range. Evaluating the solver on three successively refined uniform grids with constant refinement ratio $r = h_3/h_2 = h_2/h_1 > 1$ ($h_1 < h_2 < h_3$) yields successive differences:
 
-Real readiness requires named qualified process, mechanical/materials, control, safety, inspection, quality and regulatory reviewers appropriate to the application, using current authoritative standards. The course author and automated tests cannot fill those roles. MIT design courses, OSHA 1910.119, NIST/SEMATECH, ASME’s public catalog record and FDA’s 2011 guidance are link-only comparators/references, not approvals or compliance checklists.
+$$f_3 - f_2 \approx C\, h_2^p (r^p - 1), \qquad f_2 - f_1 \approx C\, h_1^p (r^p - 1) = C\left(\frac{h_2}{r}\right)^p (r^p - 1).$$
 
-## Common mistakes
+Dividing the two equations cancels both $C$ and $(r^p - 1)$, yielding:
 
-- Calling numerical verification physical validation, or document completeness real readiness.
-- Advancing with missing compatibility, inspection, safety or acceptance evidence because other gates score highly.
-- Treating CAPA task completion as verified effectiveness or repeated instrument readings as independent campaigns.
-- Omitting receiving-site, quality and regulatory owners from transfer governance.
+$$\frac{|f_3 - f_2|}{|f_2 - f_1|} = r^p \implies p = \frac{\ln\!\left(\dfrac{|f_3 - f_2|}{|f_2 - f_1|}\right)}{\ln r}.$$
+
+Once observed order $p$ is confirmed to match the discretization's theoretical order (for instance $p \approx 2$ for centered finite differences), eliminating $C\, h_1^p$ between $f_1$ and $f_2$ produces the **Richardson extrapolated continuum estimate** and an approximate fine-grid discretization error bound:
+
+$$f_{\text{ext}} = f_1 + \frac{f_1 - f_2}{r^p - 1}, \qquad \varepsilon_{h_1} \approx \left|\frac{f_1 - f_2}{r^p - 1}\right|.$$
+
+For a synthetic plug-flow reactor verification test at $r = 2$ with coarse $f_3 = 0.7200$, medium $f_2 = 0.7520$ and fine $f_1 = 0.7600$, $|f_3 - f_2| = 0.0320$ and $|f_2 - f_1| = 0.0080$, so $p = \ln(0.0320/0.0080)/\ln(2) = \ln(4)/\ln(2) = 2.0$, and $f_{\text{ext}} = 0.7600 + 0.0080/(2^2 - 1) = 0.762667$. If observed $p$ drops sharply below the theoretical order (or differences oscillate in sign), coding bugs, flux-limiter clipping, coarse-grid non-asymptotic behavior or singular boundary layers are flagged—keeping G1 open until resolved. Crucially, converging cleanly at $p = 2.0$ verifies only numerical discretization; it provides **zero** evidence that the assumed kinetic rate law matches real chemistry.
+
+## 4. Quantitative G0–G7 gate contract and verification-validation matrix
+
+| Gate | Primary Evidence Contract | Key Quantitative / Audit Check | Responsible Human Roles | Fail-Closed HOLD Trigger |
+| --- | --- | --- | --- | --- |
+| G0 | Design basis, BFD/PFD, stream table, lifecycle scope | Bidirectional stream ID & revision match | Process, operations, leadership | Missing requirement, boundary or owner |
+| G1 | Equations, solver convergence, hand balances, domain checks | $\text{RMS}(\mathbf{e})$, observed order $p = \ln(\Delta_{32}/\Delta_{21})/\ln r$ | Process modeling, independent verifier | Unverified order drop, domain violation or missing digest |
+| G2 | Similarity choices, non-similarity bounds, DOE & uncertainty | Matched vs drifting $\Pi$-groups; true $n_{\text{eff}}$ | Reaction, transport, scale specialists | Unmatched governing regime or pooled repeated runs |
+| G3 | Datasheets, load paths, all-wetted, traveler, NDE, MOC | $C_{\text{wetted}}$, joint trace, verified NDE closure | Mechanical, materials, authorized inspector | Any missing seal/gasket, partial NDE or open NCR |
+| G4 | ISD, HAZOP/FMEA/bow-tie, $\beta$-factor checks, MOC, PSSR | Common-cause audit; relief/containment role check | Process safety, operations | Shared-cause IPL claim or open PSSR/PHA action |
+| G5 | Sensor/actuator bounds, FOPDT, control separation, PAT/SPC | Dead-time ratio $L/\tau$; lag-one $r_1$ & $n_{\text{eff}}$ | Controls, instrumentation, quality | Alarm credited as interlock; unverified PAT drift |
+| G6 | Integrated pre-pilot package, training, external approvals | Zero open G0–G5 blockers; verified calibration | Pilot lead, safety, operations, quality | Any open G0–G5 item or missing external authority |
+| G7 | Receiving-site equivalence, deviation/OOS/OOT, CAPA, CPV | $C_{\text{CAPA}} = 100\%$ verified effective | Receiving ops, engineering, quality, regulatory | Any unverified CAPA or site-transfer gap |
+
+## 5. Worked dossier walkthrough, failure modes and governance limits
+
+In Week 14 rehearsal dossiers, `R06` holds complete synthetic G0–G5 records and reproducible arithmetic, yet an open G6 review locks it at **HOLD**. `R07` lists named reviewers but cites a superseded G3 equipment datasheet revision, keeping G3 unresolved until MOC impact review closes. `R08` carries complete transfer prose but $2$ unverified CAPA items, holding G7 open. Only `R09` populates every synthetic field and named synthetic role label, earning `synthetic_review_complete` / `REVIEW_COMPLETE_SYNTHETIC_ONLY`—explicitly denying real readiness or commercial release.
+
+Review order is directional from G0 basis through G1–G5 verification, scale, equipment, safety and control to G6–G7 pilot and transfer. Downstream artifacts cannot retroactively satisfy upstream gates, and changes propagate both backward and forward. Four failure modes recur: (1) equating G1 numerical convergence ($p = 2$, small RMS) with physical validation; (2) waiving a missing G3/G4 item because coverage reaches $75\%$; (3) equating CAPA task closure with verified effectiveness; and (4) omitting receiving-site, quality or regulatory owners at transfer. Missing evidence is unresolved, never zero or pass.
 
 ## Scope and sources
 

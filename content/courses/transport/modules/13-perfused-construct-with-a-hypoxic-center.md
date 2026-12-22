@@ -44,6 +44,34 @@ At the outlet end the tissue edge is at C_min = 0.0869 − 0.0636 = **0.0233 mol
 
 The model predicts the oxygen at the tissue edge as a function of position along the channel: 0.14 mol/m³ near the inlet falling to 0.023 near the outlet. A measurement that could falsify it is the oxygen concentration (by microsensors or phosphorescent probes) at the edge of the cylinder at several positions along the channel. If the edge is already low near the inlet, radial diffusion is worse than assumed, perhaps because the consumption is higher or the diffusion coefficient lower. If the edge stays high at the outlet end, the flow bypasses the tissue or the consumption is lower. Measuring only the outlet concentration of the medium would not separate the two limits. The unit of replication is the construct, and the measurements should be repeated on independent constructs.
 
+## First-principles derivation: coupled Krogh–Erlang cylinder and axial depletion balance
+
+Model one cylindrical perfusion channel of radius $r_c$ and length $\ell$ surrounded by a concentric tissue annulus ($r_c \le r \le R_t$) with zero-order oxygen uptake $q$, diffusivity $D$, and symmetry (zero diffusive flux) at the outer inter-channel boundary $r = R_t$.
+
+1. **Radial Krogh–Erlang profile at fixed axial position $z$:** When the axial Péclet number $\mathrm{Pe}_{\text{axial}} = \frac{U\ell}{D} \gg 1$, axial diffusion is negligible compared to axial advection and radial diffusion. The radial species balance in cylindrical coordinates is:
+
+$$\frac{D}{r}\frac{d}{dr}\!\left(r\frac{dC}{dr}\right) = q, \qquad C(r_c, z) = C_c(z), \qquad \left.\frac{\partial C}{\partial r}\right|_{r = R_t} = 0$$
+
+Integrating once gives $r\frac{\partial C}{\partial r} = \frac{q}{2D}r^2 + A_1$. Enforcing zero flux at $r = R_t$ gives $A_1 = -\frac{q R_t^2}{2D}$, so $\frac{\partial C}{\partial r} = \frac{q}{2D}\!\left(r - \frac{R_t^2}{r}\right)$. Integrating from $r_c$ to $r$ gives the **Krogh–Erlang concentration profile**:
+
+$$C(r, z) = C_c(z) - \frac{q}{4D}\left[2 R_t^2 \ln\!\left(\frac{r}{r_c}\right) - \left(r^2 - r_c^2\right)\right]$$
+
+Evaluating at $r = R_t$ fixes the radial oxygen drop across the tissue annulus:
+
+$$\Delta C_{\text{radial}} = \frac{q}{4D}\left[2 R_t^2 \ln\!\left(\frac{R_t}{r_c}\right) - \left(R_t^2 - r_c^2\right)\right]$$
+
+2. **Axial channel species balance:** Across an axial slice $dz$, convective oxygen loss from the lumen balances the integrated radial uptake of the surrounding tissue ring:
+
+$$Q\frac{dC_c}{dz} = -\pi\left(R_t^2 - r_c^2\right)q \quad \Longrightarrow \quad C_c(z) = C_{\text{in}} - \frac{\pi\left(R_t^2 - r_c^2\right)q}{Q}\,z$$
+
+Evaluating at the channel exit $z = \ell$ gives the axial drop $\Delta C_{\text{axial}}$ and the worst-case tissue minimum at the downstream outer corner $(r = R_t, z = \ell)$:
+
+$$\Delta C_{\text{axial}} = \frac{\pi\left(R_t^2 - r_c^2\right)\ell q}{Q}, \qquad C_{\min} = C_{\text{in}} - \Delta C_{\text{axial}} - \Delta C_{\text{radial}}$$
+
+3. **Required flow and hydrodynamic wall shear:** Setting $C_{\min} \ge C_{\text{target}}$ (feasible only when $C_{\text{in}} - \Delta C_{\text{radial}} > C_{\text{target}}$) determines the minimum channel flow $Q_{\text{req}}$ and associated laminar wall shear stress $\tau_w$ and pressure drop $\Delta P$:
+
+$$Q_{\text{req}} = \frac{\pi\left(R_t^2 - r_c^2\right)\ell q}{C_{\text{in}} - \Delta C_{\text{radial}} - C_{\text{target}}}, \qquad \tau_w = \frac{4\mu Q}{\pi r_c^3}, \qquad \Delta P = \frac{8\mu Q\ell}{\pi r_c^4}$$
+
 ## Common mistakes
 
 - Concluding from an adequate inlet concentration that the whole construct is supplied.

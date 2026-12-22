@@ -26,9 +26,12 @@ The procedure mirrors truss work but adds one member-level step:
 
 1. Identify any two-force members and replace each with a single axial unknown.
 2. Solve the whole-structure free-body diagram for the support reactions.
-3. Dismember at the pins: separate the members, and draw equal-and-opposite pin forces on each.
-4. Apply ΣFx = 0, ΣFy = 0 and ΣM = 0 to each member in turn.
-5. Use the last equations as checks; every member must balance.
+3. Dismember at the pins: separate the members, and apply Newton's third law so internal pin reactions on joined members $i$ and $j$ are equal and opposite:
+
+$$\mathbf{F}_{P,\text{on }i} = -\mathbf{F}_{P,\text{on }j}, \qquad \sum F_x = 0, \qquad \sum F_y = 0, \qquad \sum M_O = 0.$$
+
+4. Apply planar equilibrium to each dismembered body in turn.
+5. Use the remaining equations as independent checks; every member must balance.
 
 Because a frame member is not axial, taking it apart is not optional. The whole-structure equations alone usually leave the pin forces unknown.
 
@@ -38,9 +41,13 @@ A synthetic frame holds an 8 kN downward load. Member AB is a rigid horizontal b
 
 **Identify.** AB carries a load between its pins, so it is a multi-force member. BC carries no load between its pins, so it is a two-force member: its force lies along its axis. The link length is √(3² + 4²) = 5 m, with direction cosines (3/5, 4/5) from B toward C.
 
-**Whole structure.** The unknowns are the pin reactions A_x and A_y and the axial link force F (tension positive, along BC). Take the whole assembly and sum moments about A. The 8 kN load gives −12 kN·m. The link force at B acts at (3, 0) with components (−3/5·F, −4/5·F), giving a moment 3·(−4/5·F) − 0 = −12F/5. So −12 − 12F/5 = 0, and **F = −5 kN** (compression).
+**Whole structure.** The unknowns are the pin reactions $A_x$, $A_y$ and the axial link force $F$ (tension positive along $BC$, with direction cosines $(3/5, 4/5)$). Taking moments about pin $A$ on the whole structure and then writing force balance on the dismembered beam $AB$ yields
 
-**Dismember.** With F known, the link pushes on the beam at B with components (3, 4) kN. Force balance on beam AB gives:
+$$\sum M_A = -8(1.5) + 3\left(-\frac{4}{5}F\right) = -12 - \frac{12}{5}F = 0 \implies F = -5\;\mathrm{kN}\;\text{(compression)},$$
+
+$$\sum F_x = A_x - \frac{3}{5}F = A_x + 3 = 0 \implies A_x = -3\;\mathrm{kN}, \qquad \sum F_y = A_y - \frac{4}{5}F - 8 = A_y + 4 - 8 = 0 \implies A_y = +4\;\mathrm{kN}.$$
+
+So **F = −5 kN** (compression), and dismembering beam AB confirms:
 
 - ΣFx = 0: A_x + 3 = 0, so **A_x = −3 kN**.
 - ΣFy = 0: A_y + 4 − 8 = 0, so **A_y = +4 kN**.
@@ -51,13 +58,11 @@ Both reactions point as expected: the 8 kN load is carried 4 kN by the link (ver
 
 A machine transforms an input force into a different output force. Consider a synthetic toggle clamp: two links AC and BC, each 5 m long, with A = (0, 0) pinned to ground, B = (6, 0) a roller that slides horizontally, and C = (3, 4) the clamping point. A horizontal input force is applied at B, and the clamp presses vertically at C. Both links are two-force members, so each carries only an axial force.
 
-Let the two links share one unknown axial force T, equal by symmetry. Vertical equilibrium at joint C gives the clamp force F_c = (4/5)(T + T) = (8/5)T. Horizontal equilibrium at the sliding joint B gives the input force F_in = (3/5)T, with the slider supplying only a vertical reaction.
+Let the two links share one unknown axial force $T$ at angle $\theta$ to the horizontal ($\cos\theta = 3/5$, $\sin\theta = 4/5$). Vertical equilibrium at joint $C$ gives $F_c = 2|T|\sin\theta = \frac{8}{5}|T|$, and horizontal equilibrium at slider $B$ gives $F_{\text{in}} = |T|\cos\theta = \frac{3}{5}|T|$. Taking magnitudes (matching ideal virtual work $F_c\,\delta y_C = F_{\text{in}}\,\delta x_B$), the **mechanical advantage** is
 
-Taking magnitudes, the **mechanical advantage** is the ratio of output to input:
+$$\mathrm{MA} = \frac{F_c}{F_{\text{in}}} = \frac{2|T|\sin\theta}{|T|\cos\theta} = 2\tan\theta = \frac{8/5}{3/5} = \frac{8}{3}.$$
 
-F_c / F_in = (8/5·|T|) / (3/5·|T|) = **8/3**.
-
-A 30 N horizontal pull at B therefore produces |T| = 50 N in each link and an 80 N vertical clamping force at C. The advantage 8/3 comes entirely from the geometry: near the fully opened position the links are almost in line and the advantage is much larger, and, conversely, it falls as the clamp closes. The machine never creates energy; a larger output force travels through a proportionally shorter output displacement.
+Thus the mechanical advantage is **8/3**, so a 30 N horizontal pull at B produces $|T| = 50\text{ N}$ in each link and an 80 N vertical clamping force at C. The advantage 8/3 comes entirely from the geometry: near the fully opened position the links are almost in line and the advantage is much larger, and, conversely, it falls as the clamp closes. The machine never creates energy; a larger output force travels through a proportionally shorter output displacement.
 
 ## Common mistakes
 

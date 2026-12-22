@@ -40,6 +40,32 @@ Transfer `1200 J` of heat from a hot reservoir at `400 K` to a cold reservoir at
 
 This calculation also shows why using Celsius would be wrong: reciprocals of Celsius readings are not thermodynamic entropy-transfer factors. Check signs by asking which body loses heat and which gains it before substituting values.
 
+## First-principles mathematical formulation: entropy accounting and local generation
+
+Writing the second law in exact rate form for a control volume separates entropy accumulation, convective stream transport, boundary heat transfer at local absolute temperature $T_{b,j}$ (in kelvin), and nonnegative internal generation $\dot{S}_{\text{gen}} \ge 0$:
+
+$$\frac{dS_{\text{cv}}}{dt} = \sum_{\text{in}} \dot{m}_i s_i - \sum_{\text{out}} \dot{m}_o s_o + \sum_j \frac{\dot{Q}_j}{T_{b,j}} + \dot{S}_{\text{gen}}, \qquad \dot{S}_{\text{gen}} \ge 0$$
+
+Specializing directly gives the two canonical engineering balances used above:
+
+1. **Closed system ($\dot{m}_i = \dot{m}_o = 0$, integrated over a process):**
+
+$$\Delta S = \sum_j \int \frac{\delta Q_j}{T_{b,j}} + S_{\text{gen}}, \qquad S_{\text{gen}} \ge 0$$
+
+2. **Steady-flow control volume ($\frac{dS_{\text{cv}}}{dt} = 0$):**
+
+$$0 = \sum_{\text{in}} \dot{m}_i s_i - \sum_{\text{out}} \dot{m}_o s_o + \sum_j \frac{\dot{Q}_j}{T_{b,j}} + \dot{S}_{\text{gen}}, \qquad \dot{S}_{\text{gen}} \ge 0$$
+
+For heat $Q > 0$ transferred spontaneously from a hot reservoir at $T_{\text{hot}}$ to a cold reservoir at $T_{\text{cold}} < T_{\text{hot}}$ across an adiabatic composite boundary, summing the two reservoir balances gives exact nonnegative entropy generation:
+
+$$S_{\text{gen}} = \Delta S_{\text{hot}} + \Delta S_{\text{cold}} = -\frac{Q}{T_{\text{hot}}} + \frac{Q}{T_{\text{cold}}} = Q\left(\frac{1}{T_{\text{cold}}} - \frac{1}{T_{\text{hot}}}\right) = Q\,\frac{T_{\text{hot}} - T_{\text{cold}}}{T_{\text{hot}}\,T_{\text{cold}}} \ge 0$$
+
+Applying the same steady entropy balance to a differential conducting slab of thickness $dx$ carrying Fourier heat flux $q''_x = -k\frac{dT}{dx}$ demonstrates why conduction down a temperature gradient is strictly irreversible locally:
+
+$$\dot{S}'''_{\text{gen}} = \frac{d}{dx}\!\left(\frac{q''_x}{T}\right) = -\frac{q''_x}{T^2}\frac{dT}{dx} = \frac{k}{T^2}\left(\frac{dT}{dx}\right)^2 \ge 0$$
+
+Here $\dot{S}'''_{\text{gen}}$ vanishes if and only if the temperature gradient vanishes ($dT/dx = 0$), and every positive thermal conductivity $k > 0$ enforces nonnegative local generation regardless of the sign of $dT/dx$.
+
 ## A balance checklist
 
 1. Draw the system or control-volume boundary and mark every heat and mass crossing.

@@ -29,17 +29,19 @@ Aging as such is not an accepted medical indication, so human trials usually tes
 
 ## Biomarkers and surrogates
 
-A **biomarker** is a measured quantity such as a blood level or an epigenetic clock estimate. A **surrogate endpoint** is a biomarker used in place of a clinical outcome (such as disease or death) because it is faster or cheaper to measure. A surrogate is only as good as the evidence that changing it changes the outcome. That evidence has to come from trials in which an intervention moved the biomarker and the outcome moved in step, and ideally across different kinds of interventions. Several drugs have improved a biomarker without improving, and sometimes while worsening, the clinical outcome, because the biomarker was one correlate among many pathways. Aging clocks are correlated with age and with risks, but whether lowering a clock value through an intervention lowers risk is, for most clocks and interventions, not established.
+A **biomarker** is a measured quantity such as a blood level or an epigenetic clock estimate. A **surrogate endpoint** $M$ is a biomarker used in place of a clinical outcome $Y$ (such as disease or death) because it is faster or cheaper to measure. A surrogate is only as good as the evidence that changing it changes the outcome. Formally, the **Prentice criterion** requires that the clinical outcome be conditionally independent of treatment assignment $A$ given the surrogate $M$, while for diagnostic or risk-stratification tests, **Bayes' theorem** ties positive predictive value ($\text{PPV}$) to baseline prevalence $\pi$, sensitivity $\text{Se}$, and specificity $\text{Sp}$:
+
+$$P(Y \mid M, A) = P(Y \mid M), \qquad \text{PPV} = \frac{\text{Se}\,\pi}{\text{Se}\,\pi + (1 - \text{Sp})(1 - \pi)}.$$
+
+Even a marker with strong ROC discrimination across people can violate $P(Y \mid M, A) = P(Y \mid M)$ when a drug acts off-pathway or moves $M$ without altering causal pathology, and a low-prevalence test still yields many false positives. Validation therefore has to come from trials in which an intervention moved the biomarker and the outcome moved in step, and ideally across different kinds of interventions. Several drugs have improved a biomarker without improving, and sometimes while worsening, the clinical outcome, because the biomarker was one correlate among many pathways. Aging clocks are correlated with age and with risks, but whether lowering a clock value through an intervention lowers risk is, for most clocks and interventions, not established.
 
 ## Absolute and relative effects
 
-Reports often give a **relative risk reduction (RRR)**, which sounds large, without the **absolute risk reduction (ARR)**, which says how many people benefit.
+Reports often give a **relative risk reduction (RRR)**, which sounds large, without the **absolute risk reduction (ARR)**, which says how many people benefit. For control risk $R_0$ and treated risk $R_1$ (and corresponding harm risks $H_0, H_1$):
 
-- ARR = risk in control − risk in treated.
-- RRR = ARR / risk in control.
-- **Number needed to treat (NNT)** = 1 / ARR: the number of people treated for one to avoid the event over the trial period, on average.
+$$\text{ARR} = R_0 - R_1, \qquad \text{RRR} = \frac{R_0 - R_1}{R_0} = \frac{\text{ARR}}{R_0}, \qquad \text{NNT} = \frac{1}{\text{ARR}}, \qquad \text{NNH} = \frac{1}{H_1 - H_0}.$$
 
-A twenty percent relative reduction of a rare event is a small absolute benefit; the same relative reduction of a common event is larger. Harms need the same treatment: the number needed to harm has the same form.
+Here **number needed to treat (NNT)** $= 1/\text{ARR}$ is the average number of people treated over the trial period for one person to avoid the event. A twenty percent relative reduction of a rare event ($R_0 = 0.01 \implies \text{ARR} = 0.002, \text{NNT} = 500$) is a small absolute benefit; the same relative reduction of a common event ($R_0 = 0.25 \implies \text{ARR} = 0.05, \text{NNT} = 20$) is much larger. Harms need the same treatment via $\text{NNH}$.
 
 ## Synthetic example
 
@@ -56,7 +58,11 @@ A hypothetical trial reports that over three years the event rate was 10% in the
 
 ## Worked example
 
-ARR = 0.10 − 0.08 = 0.02, or 2 percentage points. RRR = 0.02 / 0.10 = 20%. NNT = 1 / 0.02 = 50: on average 50 people are treated for three years for one to avoid the event. The headline's "reverses biological age" refers to the biomarker; without evidence that the score is a surrogate for the outcome in this setting, it supports a statement about the score, not about aging.
+With $R_0 = 0.10$ and $R_1 = 0.08$:
+
+$$\text{ARR} = 0.10 - 0.08 = 0.02 \;\; (2\text{ pp}), \qquad \text{RRR} = \frac{0.02}{0.10} = 20\%, \qquad \text{NNT} = \frac{1}{0.02} = 50.$$
+
+On average $50$ people are treated for three years for one to avoid the event. The headline's "reverses biological age" refers to the biomarker; without evidence that the score is a surrogate for the outcome in this setting, it supports a statement about the score, not about aging.
 
 ## Limits of this lesson
 

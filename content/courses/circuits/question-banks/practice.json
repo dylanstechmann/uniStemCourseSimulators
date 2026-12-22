@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "circuits-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A 15 V ideal source feeds a 2 kΩ and 3 kΩ series pair. What is the current in mA?",
+            "solution_spec": {
+              "answer": 3.0,
+              "unit": "mA",
+              "tolerance": 0.045,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add the two series resistances first, then compute I = V/R.",
+              "solution": "R_total = 2 kΩ + 3 kΩ = 5 kΩ, so I = 15 V / 5 kΩ = 3 mA.",
+              "lesson_ids": [
+                "circuits-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -63,6 +89,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "circuits-2:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A non-inverting amplifier has Rf = 60 kΩ and Rg = 12 kΩ. What is its ideal closed-loop gain?",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "",
+              "tolerance": 0.09,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the non-inverting gain relation Av = 1 + Rf/Rg.",
+              "solution": "Av = 1 + 60/12 = 6.",
+              "lesson_ids": [
+                "circuits-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -94,6 +146,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "circuits-3:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An RC low-pass uses R = 2 kΩ and C = 2.5 μF. Estimate the cutoff frequency in Hz.",
+            "solution_spec": {
+              "answer": 31.8,
+              "unit": "Hz",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert R to ohms and C to farads, then apply fc = 1/(2πRC).",
+              "solution": "RC = 2000 Ω × 2.5 × 10⁻⁶ F = 0.005 s; fc = 1/(2π × 0.005) ≈ 31.8 Hz.",
+              "lesson_ids": [
+                "circuits-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -125,6 +203,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "circuits-4:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A calibrated sensor has V = 0.40x + 0.20 V. If measured V = 2.60 V, what is x?",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "units",
+              "tolerance": 0.09,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Subtract the offset first, then divide by the slope: x = (V − 0.20)/0.40.",
+              "solution": "x = (2.60 − 0.20)/0.40 = 6 units.",
+              "lesson_ids": [
+                "circuits-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -155,6 +259,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A 15 V source in series with 6 Ω feeds a 12 Ω resistor placed across the output terminals; the load will connect to the same terminals. Find the Thevenin resistance seen by the load, with the source replaced by a short. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 4.0,
+              "unit": "Ω",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "With the ideal voltage source shorted, the 6 Ω and 12 Ω resistors are in parallel.",
+              "solution": "Rth = (6 × 12)/(6 + 12) = 4 Ω. The open-circuit Thevenin voltage is 15 × 12/18 = 10 V, so the load sees a 10 V source in series with 4 Ω.",
+              "lesson_ids": [
+                "circuits-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -216,6 +346,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A signal contains components up to 225 Hz. What is the minimum sampling rate required by the Nyquist condition to avoid aliasing of that band? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 450.0,
+              "unit": "Hz",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "The Nyquist lower bound equals twice the highest signal frequency.",
+              "solution": "The minimum rate is 2 × 225 = 450 Hz, and practical systems sample strictly faster with an anti-alias filter before conversion.",
+              "lesson_ids": [
+                "circuits-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -246,6 +402,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A voltage is calculated as V = I·R with I = 3.00 ± 0.03 A and R = 12.0 ± 0.24 Ω (independent standard uncertainties). Calculate the standard uncertainty of V. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.805,
+              "unit": "V",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "For a product of independent quantities, add relative standard uncertainties in quadrature and multiply by V.",
+              "solution": "V = 36.0 V. Relative uncertainties are 0.01 and 0.02, giving combined relative uncertainty √(0.01² + 0.02²) = 0.02236 and u(V) = 36.0 × 0.02236 = 0.805 V.",
+              "lesson_ids": [
+                "circuits-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -276,6 +458,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A thermistor of 10 kΩ is in series with a 15 kΩ resistor across 5.0 V. What is the voltage across the thermistor? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "V",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the unloaded voltage divider formula V_out = V_s R₂/(R₁ + R₂).",
+              "solution": "V_out = 5.0 × 10/(15 + 10) = 2.00 V.",
+              "lesson_ids": [
+                "circuits-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -306,6 +514,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the Thevenin resistance seen at the junction of a 12 kΩ and a 20 kΩ divider? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 7500.0,
+              "unit": "Ω",
+              "tolerance": 10,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Replace the ideal supply with a short so the two divider resistors appear in parallel.",
+              "solution": "12 kΩ ∥ 20 kΩ = (12 × 20)/(12 + 20) kΩ = 7.5 kΩ = 7500 Ω.",
+              "lesson_ids": [
+                "circuits-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -338,6 +572,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An electrode with source resistance 2 MΩ is read by an amplifier with input resistance 18 MΩ. What is the loading error, as a percentage of the true voltage? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 10.0,
+              "unit": "%",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute fractional loading error R_s/(R_s + R_in) and express as a percentage.",
+              "solution": "2/(2 + 18) = 0.10 = 10.0%.",
+              "lesson_ids": [
+                "circuits-5"
+              ],
+              "misconception_ids": [
+                "ignore-source-resistance"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -368,6 +630,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is one least significant bit of a 10-bit ADC with a 5.0 V reference? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 4.88281,
+              "unit": "mV",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the reference voltage by 2ᴺ and convert volts to millivolts.",
+              "solution": "5.0 V / 1024 = 0.004883 V = 4.883 mV.",
+              "lesson_ids": [
+                "circuits-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -463,6 +751,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An RC low-pass filter has R = 5 kΩ and C = 40 nF. What is its cutoff frequency? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 795.775,
+              "unit": "Hz",
+              "tolerance": 1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate f_c = 1/(2πRC) using SI units.",
+              "solution": "RC = 5000 Ω × 40 × 10⁻⁹ F = 2 × 10⁻⁴ s; f_c = 1/(2π × 2 × 10⁻⁴) = 795.8 Hz.",
+              "lesson_ids": [
+                "circuits-6"
+              ],
+              "misconception_ids": [
+                "omega-for-f"
+              ]
+            }
+          }
+        ]
       }
     },
     {

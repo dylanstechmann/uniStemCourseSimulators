@@ -21,16 +21,16 @@ A useful design states, before any data exist:
 
 ## How many deaths are needed?
 
-For a survival comparison, power depends on the number of **events** (deaths), not directly on the number of animals. A widely used approximation for two equal groups (Schoenfeld's formula) is
+For a survival comparison under proportional hazards ($h_1(t) = \text{HR}\cdot h_0(t)$), statistical power depends on the total number of **events** (deaths $d$), not directly on the number of enrolled animals. For two groups with allocation fraction $p_1 \in (0, 1)$, **Schoenfeld's formula** gives $d = \frac{(z_{1-\alpha/2} + z_{1-\beta})^2}{p_1(1 - p_1)(\ln \text{HR})^2}$. Equal randomization ($p_1 = 0.5$) maximizes $p_1(1 - p_1) = 1/4$ and minimizes required deaths:
 
-**d = 4 (z₁₋α/₂ + z₁₋β)² / (ln HR)²,**
+$$d = \frac{4\left(z_{1-\alpha/2} + z_{1-\beta}\right)^2}{(\ln \text{HR})^2}, \qquad N_{\text{total}} = \frac{d}{p_{\text{ev}}}, \qquad \text{HR}_{\min} = \exp\!\left(-\frac{2\left(z_{1-\alpha/2} + z_{1-\beta}\right)}{\sqrt{d}}\right),$$
 
-where HR is the hazard ratio to be detected. For α = 0.05 (two-sided) and 80% power, (z₁₋α/₂ + z₁₋β)² = (1.96 + 0.8416)² = 7.85.
+where $\text{HR}$ is the hazard ratio to be detected and $p_{\text{ev}}$ is the fraction of animals expected to die before follow-up ends. For $\alpha = 0.05$ (two-sided, $z_{1-\alpha/2} = 1.96$) and $80\%$ power ($z_{1-\beta} = 0.8416$), $(z_{1-\alpha/2} + z_{1-\beta})^2 = (1.96 + 0.8416)^2 \approx 7.849$:
 
-- To detect HR = 0.8 (a 20% lower death rate at every age): d = 4 × 7.85 / (ln 0.8)² = 631 deaths in total.
-- To detect HR = 0.7: d = 247 deaths.
+- To detect $\text{HR} = 0.8$ (a $20\%$ lower death rate at every age): $d = 4 \times 7.849 / (\ln 0.8)^2 \approx 630.5$ ($631$ deaths in total).
+- To detect $\text{HR} = 0.7$: $d = 4 \times 7.849 / (\ln 0.7)^2 \approx 246.8$ ($247$ deaths).
 
-If about 80% of animals will die before the study ends, the number of animals needed is roughly d/0.8 = 788 for HR = 0.8, split between the two groups, before allowing for losses or analysis by sex. Many published single-site lifespan studies used far fewer animals than this; they could detect only large effects, and their positive results are more likely to be overestimates (the "winner's curse").
+If $p_{\text{ev}} = 0.80$ ($80\%$ of animals die before the study ends), total enrollment needed is roughly $N_{\text{total}} = d / 0.80 \approx 788$ animals for $\text{HR} = 0.8$, split between the two groups, before allowing for losses or analysis by sex. Many published single-site lifespan studies used far fewer animals than this; they could detect only large effects, and their positive results are more likely to be overestimates (the "winner's curse").
 
 ## Safeguards against false positives
 
@@ -58,9 +58,11 @@ Even a well-designed animal study answers only the question it asked in that spe
 
 **Problem.** A team can afford 200 animals per group, and expects 80% to die during the study. What hazard ratio could they detect with 80% power?
 
-**Step 1.** Expected deaths d ≈ 0.8 × 400 = 320.
+**Step 1.** Expected deaths $d \approx 0.8 \times 400 = 320$.
 
-**Step 2.** Solve (ln HR)² = 4 × 7.85/320 = 0.0981, so |ln HR| = 0.313 and HR = 0.73.
+**Step 2.** Invert Schoenfeld's formula for the minimum detectable hazard ratio:
+
+$$(\ln \text{HR})^2 = \frac{4 \times 7.849}{320} \approx 0.0981 \implies |\ln \text{HR}| \approx 0.313 \implies \text{HR}_{\min} = e^{-0.313} \approx 0.73.$$
 
 **Step 3.** The study can reliably detect only a reduction in death rate of about 27% or more. If the plausible effect is smaller, the design should change (more animals, more sites) or the study should be framed as exploratory.
 

@@ -16,6 +16,7 @@ import pytest
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/lab-biosafety"
@@ -96,7 +97,8 @@ def test_every_numeric_item_has_a_recomputed_key():
 
 @pytest.mark.parametrize("key", sorted(KEYS))
 def test_numeric_keys_and_misconceptions(key):
-    item = BANK[item_id(key)]
+    raw_item = BANK[item_id(key)]
+    item = resolve_variant(raw_item, "base") if "randomization" in raw_item else raw_item
     spec = item["solution_spec"]
     sig = spec["significant_figures"]
     value, wrong = KEYS[key]

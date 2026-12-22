@@ -1,6 +1,6 @@
 # Calculus II: Integration, Series & Applications
 
-**Maturity: partial. Version: 0.7.0.** This personal hobby and learning project is developed with substantial AI assistance and is not an accredited university course.
+**Maturity: partial. Version: 0.7.1.** This personal hobby and learning project is developed with substantial AI assistance and is not an accredited university course.
 
 Integration and infinite series describe accumulated quantities and controlled approximations. Synthetic examples connect mathematical structure with rates, work, geometric area, radial amounts, averages and probability densities. See the [scope crosswalk](scope-crosswalk.md) for the comparison with MIT OCW 18.01SC and Harvard Math 1b.
 

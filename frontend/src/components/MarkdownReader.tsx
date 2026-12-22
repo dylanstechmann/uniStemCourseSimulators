@@ -13,6 +13,20 @@ export const markdownComponents: Components = {
       {children}
     </pre>
   ),
+  span: ({ className, children, ...props }) => {
+    const isDisplayMath =
+      typeof className === "string" &&
+      className.split(/\s+/).includes("katex-display");
+    return (
+      <span
+        {...props}
+        className={className}
+        tabIndex={isDisplayMath ? 0 : props.tabIndex}
+      >
+        {children}
+      </span>
+    );
+  },
   table: ({ children, ...props }) => (
     <div
       className="table-scroll"

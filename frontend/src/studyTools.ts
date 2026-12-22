@@ -78,6 +78,7 @@ export type StudyTool = {
   title: string;
   description: string;
   equation: string;
+  equationTex: string;
   assumptions: string;
   fields: Field[];
   controls?: StudyToolControl[];
@@ -92,6 +93,7 @@ export const studyTools: StudyTool[] = [
     description:
       "Find the stock and diluent volumes for a target concentration.",
     equation: "C₁V₁ = C₂V₂; V₁ = C₂V₂/C₁",
+    equationTex: "C_1 V_1 = C_2 V_2, \\quad V_1 = \\frac{C_2 V_2}{C_1}",
     assumptions:
       "Uses the same concentration unit for stock and target and assumes additive volumes. The target cannot exceed the stock concentration.",
     fields: [
@@ -125,6 +127,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Explore the Henderson–Hasselbalch concentration approximation.",
     equation: "pH = pKa + log₁₀([base]/[acid])",
+    equationTex:
+      "\\mathrm{pH} = \\mathrm{p}K_a + \\log_{10}\\!\\left(\\frac{[\\text{base}]}{[\\text{acid}]}\\right)",
     assumptions:
       "Assumes both conjugate forms are present and concentration ratios approximate activity ratios. Account for any strong acid or base reaction before entering the remaining concentrations.",
     fields: [
@@ -152,6 +156,7 @@ export const studyTools: StudyTool[] = [
     title: "Enzyme kinetics",
     description: "Calculate a rate in the simple Michaelis–Menten model.",
     equation: "v = Vmax[S]/(Km + [S])",
+    equationTex: "v = \\frac{V_{\\max}[S]}{K_m + [S]}",
     assumptions:
       "Assumes initial-rate, steady-state Michaelis–Menten behavior, with no inhibitor or cooperativity. Km and substrate concentration use the same unit.",
     fields: [
@@ -180,6 +185,8 @@ export const studyTools: StudyTool[] = [
       "Compare voltage during charging with voltage and stored energy during discharge through the same resistor.",
     equation:
       "τ = RC; charging V/Vstep = 1 − exp(−t/τ); discharge V/V₀ = exp(−t/τ); E/E₀ = (V/V₀)²",
+    equationTex:
+      "\\begin{gathered} \\tau = RC, \\quad \\frac{V_{\\text{charge}}}{V_{\\text{step}}} = 1 - e^{-t/\\tau} \\\\ \\frac{V_{\\text{discharge}}}{V_0} = e^{-t/\\tau}, \\quad \\frac{E}{E_0} = \\left(\\frac{V}{V_0}\\right)^2 \\end{gathered}",
     assumptions:
       "One ideal capacitor starts at zero volts and charges toward a constant source voltage. A second, initially charged capacitor discharges through the same resistance with the source removed. With 100 kΩ and 10 μF, enter 0.693147 s. The discharging capacitor then retains about 50% of its initial voltage and 25% of its initial energy because stored energy is proportional to voltage squared.",
     fields: [
@@ -208,6 +215,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Compare a characteristic diffusion time with the ensemble time for a cloud to spread in free space along a line or across a plane.",
     equation: "tscale = L²/D; ⟨r²⟩ = 2dDt",
+    equationTex:
+      "t_{\\text{scale}} = \\frac{L^2}{D}, \\quad \\langle r^2 \\rangle = 2 d D t",
     assumptions:
       "Assumes free-space, isotropic diffusion with no advection, boundaries, or reactions. The characteristic time is L²/D; the RMS times set ⟨r²⟩ = 2dDt. They describe ensemble spreading, not first-passage or target-arrival times, which also depend on starting position and boundary conditions.",
     fields: [
@@ -233,6 +242,7 @@ export const studyTools: StudyTool[] = [
     title: "Ohm’s law",
     description: "Calculate current and dissipated power for a resistive load.",
     equation: "I = V/R; P = VI",
+    equationTex: "I = \\frac{V}{R}, \\quad P = VI",
     assumptions:
       "Assumes a positive, constant ohmic resistance. The voltage sign sets the current direction; dissipated power is nonnegative.",
     fields: [
@@ -254,6 +264,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Calculate cubic interplanar spacing and a first-order Bragg angle for a synthetic reflection.",
     equation: "dₕₖₗ = a/√(h² + k² + l²); 2d sin(θ) = λ; 2θ = 2asin[λ/(2d)]",
+    equationTex:
+      "\\begin{gathered} d_{hkl} = \\frac{a}{\\sqrt{h^2 + k^2 + l^2}}, \\quad 2 d \\sin\\theta = \\lambda \\\\ 2\\theta = 2\\arcsin\\!\\left(\\frac{\\lambda}{2d}\\right) \\end{gathered}",
     assumptions:
       "Cubic, first-order toy model only. Lattice parameter and wavelength must use the same length unit (nm here); h, k and l are nonnegative integers and cannot all be zero. This is not phase identification, crystallographic refinement, an instrument procedure or a source of instrument settings.",
     fields: [
@@ -285,6 +297,8 @@ export const studyTools: StudyTool[] = [
       "Close a steady synthetic reactor/separator balance for generic species A and B.",
     equation:
       "A in = FzA; B formed = X(A in); A out = A in − B formed; B product = R(B formed)",
+    equationTex:
+      "\\begin{gathered} A_{\\text{in}} = F z_A, \\quad B_{\\text{formed}} = X A_{\\text{in}} \\\\ A_{\\text{out}} = A_{\\text{in}} - B_{\\text{formed}}, \\quad B_{\\text{product}} = R B_{\\text{formed}} \\end{gathered}",
     assumptions:
       "Steady synthetic arithmetic for exactly 1 mol A → 1 mol B, with no other reaction and no invented recycle, bypass or accumulation. Feed flow is total mol/h, zA is feed A mole fraction, X is fractional conversion of feed A and R is fractional recovery of formed B into product. B unrecovered is formed B minus product B. Closure residual is A in − A out − B formed. Missing data are not zero; this is not a plant recipe, operating target or safety assessment.",
     fields: [
@@ -326,6 +340,8 @@ export const studyTools: StudyTool[] = [
       "Compare a three-term arithmetic worst-case stack with a conditional independent RSS model.",
     equation:
       "Nominal total = Σxᵢ; worst-case tolerance = Σtᵢ; conditional RSS = √(Σtᵢ²)",
+    equationTex:
+      "X_{\\text{nom}} = \\sum_{i} x_i, \\quad T_{\\text{WC}} = \\sum_{i} t_i, \\quad T_{\\text{RSS}} = \\sqrt{\\sum_{i} t_i^2}",
     assumptions:
       "Adds three signed nominal dimensions in one declared linear direction; each symmetric tolerance is ±tᵢ. Worst case is the arithmetic sum. RSS is shown only after explicitly declaring independent variation; it is a conditional statistical model, not a guaranteed limit. This does not establish GD&T compliance, inspection acceptance, assembly conformity or design release.",
     fields: [
@@ -381,6 +397,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Calculate Cp and Cpk only for an explicitly declared stable synthetic process.",
     equation: "Cp = (USL − LSL)/(6s); Cpk = min(USL − mean, mean − LSL)/(3s)",
+    equationTex:
+      "C_p = \\frac{\\mathrm{USL} - \\mathrm{LSL}}{6s}, \\quad C_{pk} = \\frac{\\min(\\mathrm{USL} - \\bar{x},\\; \\bar{x} - \\mathrm{LSL})}{3s}",
     assumptions:
       "Uses the entered sample standard deviation s and consistent units. Cp/Cpk are omitted for unknown or unstable process states and require LSL < USL and s > 0 even for those states. A stable declaration does not prove normality, appropriate subgrouping/pooling, measurement adequacy or future performance. Arithmetic alone never means capable, accepted, conforming, validated or release-approved.",
     fields: [
@@ -435,6 +453,8 @@ export const studyTools: StudyTool[] = [
       "Estimate daily light, equipment-energy and water accounting for a habitat model.",
     equation:
       "DLI = PPFD × hours × 3600/10⁶; energy = power × hours/1000; makeup = demand − recovered",
+    equationTex:
+      "\\begin{gathered} \\mathrm{DLI} = \\frac{\\mathrm{PPFD} \\cdot h \\cdot 3600}{10^6}, \\quad E = \\frac{P \\cdot h}{1000} \\\\ W_{\\text{makeup}} = W_{\\text{demand}} - W_{\\text{recovered}} \\end{gathered}",
     assumptions:
       "Daily accounting only: other equipment runs for 24 hours, and reservoir endurance is reservoir volume divided by positive daily makeup. This is not crop yield, HVAC, nutrient prescription, or life-support certification. Recovery percentage is omitted at zero demand, and endurance is omitted at full recovery.",
     fields: [
@@ -491,6 +511,8 @@ export const studyTools: StudyTool[] = [
       "Check whether a backup source can supply a constant electrical load throughout a synthetic outage.",
     equation:
       "Demand = load × time. Delivered energy = min(usable energy, load × time, power limit × time).",
+    equationTex:
+      "\\begin{gathered} E_{\\text{demand}} = P_{\\text{load}}\\, t \\\\ E_{\\text{delivered}} = \\min\\!\\left(E_{\\text{usable}},\\; P_{\\text{load}}\\, t,\\; P_{\\max}\\, t\\right) \\end{gathered}",
     assumptions:
       "Use power and stored energy available at the load after reserves and losses. The demand is constant, partial service is allowed, and the store receives no recharge during the interval. These results cover electricity only.",
     fields: [
@@ -518,6 +540,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Check whether two tasks reserve the same exclusive zone at overlapping times.",
     equation: "Overlap = max(0, min(end A, end B) − max(start A, start B)).",
+    equationTex:
+      "\\text{Overlap} = \\max\\!\\big(0,\\; \\min(e_A, e_B) - \\max(s_A, s_B)\\big)",
     assumptions:
       "Both tasks use one exclusive zone in an invented 480-minute shift. Intervals include their start and exclude their end, so adjacent bookings can touch. Checklist completion and physical clearance require their own evidence.",
     fields: [
@@ -562,6 +586,8 @@ export const studyTools: StudyTool[] = [
       "Account for an agricultural water withdrawal, a shortfall, and any water left for the next interval.",
     equation:
       "Available = opening stock + local supply + recovered supply. Delivered = min(available, demand).",
+    equationTex:
+      "\\begin{gathered} V_{\\text{avail}} = V_{\\text{open}} + V_{\\text{local}} + V_{\\text{rec}} \\\\ V_{\\text{deliv}} = \\min(V_{\\text{avail}},\\; V_{\\text{demand}}) \\end{gathered}",
     assumptions:
       "Enter volumes in litres for one interval. Include only inflows available by the withdrawal. Assign later treatment or delivery to a later interval. The store can pass supply directly to demand. Its capacity limits what remains after withdrawal. Carry closing stock into the next interval.",
     fields: [
@@ -599,6 +625,8 @@ export const studyTools: StudyTool[] = [
       "Compare cyclic generation and storage capacity across two intervals, then check whether an inert task fits spilled energy, half-open zone timing and custody handoff rules.",
     equation:
       "Carry = min(cap, max(0, open + gen1 − load1)); spill1 = max(0, open + gen1 − load1 − cap); overlap = max(0, min(endA, endB) − max(startA, startB)).",
+    equationTex:
+      "\\begin{gathered} S_1 = \\min\\!\\big(C,\\; \\max(0,\\, S_0 + G_1 - L_1)\\big), \\quad \\text{Spill}_1 = \\max(0,\\, S_0 + G_1 - L_1 - C) \\\\ \\text{Overlap} = \\max\\!\\big(0,\\; \\min(e_A, e_B) - \\max(s_A, s_B)\\big) \\end{gathered}",
     assumptions:
       "Two synthetic intervals with no storage losses, followed by a 480-minute exclusive zone check using half-open intervals [start, end). Two bookings that look compatible under separate crew shifts still conflict whenever their intervals overlap in the same exclusive zone. Custody requires an explicit acquire → release → human-review sequence; this is bookkeeping only and makes zero physical actuation, safety certification or sustainability claims.",
     fields: [
@@ -712,6 +740,8 @@ export const studyTools: StudyTool[] = [
       "Compute Marko–Siggia entropic stretching force, thermal energy scale, and low-force spring stiffness for a semiflexible biopolymer.",
     equation:
       "F = (kBT/Lp)[1/(4(1 − z/Lc)²) − 1/4 + z/Lc]; keff = 3kBT/(2LpLc); b = 2Lp",
+    equationTex:
+      "\\begin{gathered} F = \\frac{k_B T}{L_p}\\left[\\frac{1}{4(1 - z/L_c)^2} - \\frac{1}{4} + \\frac{z}{L_c}\\right] \\\\ k_{\\text{eff}} = \\frac{3 k_B T}{2 L_p L_c}, \\quad b = 2 L_p \\end{gathered}",
     assumptions:
       "Inextensible Marko–Siggia interpolation model requiring 0 ≤ z < Lc. Uses kB = 0.01380649 pN·nm/K. Excludes enthalpic backbone stretch, strand melting, salt-dependent electrostatic stiffening, and experimental force-spectroscopy calibration.",
     fields: [
@@ -758,6 +788,8 @@ export const studyTools: StudyTool[] = [
       "Compare K⁺ and Na⁺ Nernst equilibrium potentials with the two-ion Goldman–Hodgkin–Katz steady-state membrane potential.",
     equation:
       "E_ion = (RT/F) ln([ion]_o/[ion]_i); V_m = (RT/F) ln(([K⁺]_o + (P_Na/P_K)[Na⁺]_o)/([K⁺]_i + (P_Na/P_K)[Na⁺]_i))",
+    equationTex:
+      "\\begin{gathered} E_{\\text{ion}} = \\frac{RT}{F}\\ln\\!\\left(\\frac{[\\text{ion}]_o}{[\\text{ion}]_i}\\right) \\\\ V_m = \\frac{RT}{F}\\ln\\!\\left(\\frac{[\\mathrm{K}^+]_o + (P_{\\mathrm{Na}}/P_{\\mathrm{K}})[\\mathrm{Na}^+]_o}{[\\mathrm{K}^+]_i + (P_{\\mathrm{Na}}/P_{\\mathrm{K}})[\\mathrm{Na}^+]_i}\\right) \\end{gathered}",
     assumptions:
       "Monovalent constant-field teaching model for K⁺ and Na⁺ only; omits Cl⁻, divalent ions, electrogenic pump currents, and activity corrections. Synthetic biophysical calculation only — not clinical electrophysiology or drug dosing.",
     fields: [
@@ -814,6 +846,8 @@ export const studyTools: StudyTool[] = [
       "Compare electrostatic double-layer repulsion and van der Waals attraction between identical synthetic nanoparticles in aqueous 1:1 electrolyte.",
     equation:
       "κ⁻¹ = 0.304/√I (nm); U_vdW = −A_H R/(12 h); U_el = 2πε₀ε_r R ψ₀² exp(−κh)",
+    equationTex:
+      "\\begin{gathered} \\kappa^{-1} = \\frac{0.304}{\\sqrt{I}}\\;\\text{nm}, \\quad U_{\\text{vdW}} = -\\frac{A_H R}{12 h} \\\\ U_{\\text{el}} = 2\\pi\\varepsilon_0\\varepsilon_r R \\psi_0^2 e^{-\\kappa h} \\end{gathered}",
     assumptions:
       "Derjaguin and linear Debye–Hückel aqueous 298.15 K (εr = 78.4) teaching model for identical spheres with h ≪ R and moderate surface potential. Omits steric PEG brushes, hydration forces, multivalent counterions, and protein corona effects. Teaching model only — not formulation stability, therapeutic delivery, or human-dosing guidance.",
     fields: [
@@ -862,6 +896,8 @@ export const studyTools: StudyTool[] = [
       "Estimate open-cell scaffold modulus scaling, first-order hydrolytic stiffness decay with parallel tissue sharing, and creeping-flow Darcy perfusion velocity.",
     equation:
       "E₀ = E_s(1 − φ)²; E_scaf(t) = E₀ exp(−k_d t); E_total = E_scaf(t) + E_tissue; v_D = k₀ ΔP/(μ L)",
+    equationTex:
+      "\\begin{gathered} E_0 = E_s(1 - \\phi)^2, \\quad E_{\\text{scaf}}(t) = E_0 e^{-k_d t} \\\\ E_{\\text{total}} = E_{\\text{scaf}}(t) + E_{\\text{tissue}}, \\quad v_D = \\frac{k_0 \\Delta P}{\\mu L} \\end{gathered}",
     assumptions:
       "Open-cell Gibson–Ashby bending scaling (prefactor 1), first-order bulk stiffness decay, Voigt parallel tissue sharing, and creeping-flow Darcy perfusion. Half-life is omitted when kd = 0. Synthetic teaching model only — not an implant specification, fabrication protocol, or clinical performance claim.",
     fields: [
@@ -934,6 +970,8 @@ export const studyTools: StudyTool[] = [
       "Evaluate infinite and effective multiplication factors, reactivity in pcm and dollars, and prompt-critical margin for a synthetic lumped core.",
     equation:
       "k∞ = η f p ε; keff = k∞ P_F P_T; ρ = (keff − 1)/keff; ρ($) = ρ/βeff",
+    equationTex:
+      "\\begin{gathered} k_\\infty = \\eta f p \\varepsilon, \\quad k_{\\text{eff}} = k_\\infty P_F P_T \\\\ \\rho = \\frac{k_{\\text{eff}} - 1}{k_{\\text{eff}}}, \\quad \\rho(\\$) = \\frac{\\rho}{\\beta_{\\text{eff}}} \\end{gathered}",
     assumptions:
       "Zero-dimensional lumped six-factor neutronics bookkeeping only; ignores spatial flux distribution, thermal-hydraulic feedback, xenon transients, and depletion. Synthetic teaching calculation only — never operational reactor physics, criticality safety analysis, or licensing evidence.",
     fields: [
@@ -1001,6 +1039,8 @@ export const studyTools: StudyTool[] = [
       "Compare narrow-beam exponential attenuation with a buildup-adjusted synthetic transmission rate, half-value layer, and tenth-value layer.",
     equation:
       "I_uncoll = I₀ exp(−μx); I_buildup = B I₀ exp(−μx); HVL = ln(2)/μ; TVL = ln(10)/μ",
+    equationTex:
+      "\\begin{gathered} I_{\\text{uncoll}} = I_0 e^{-\\mu x}, \\quad I_{\\text{buildup}} = B I_0 e^{-\\mu x} \\\\ \\mathrm{HVL} = \\frac{\\ln 2}{\\mu}, \\quad \\mathrm{TVL} = \\frac{\\ln 10}{\\mu} \\end{gathered}",
     assumptions:
       "Monoenergetic point-kernel teaching estimate using a user-supplied buildup factor B ≥ 1. Omits polyenergetic spectra, geometric 1/r² spreading, streaming gaps, and secondary radiation. Synthetic teaching calculation only — not radiation-protection engineering, dose compliance, or facility licensing.",
     fields: [
@@ -1040,6 +1080,8 @@ export const studyTools: StudyTool[] = [
       "Compare the reversible Carnot ceiling against an irreversible heat-engine cycle, tracking net power, rejected heat, and entropy generation.",
     equation:
       "η_Carnot = 1 − T_C/T_H; η_actual = f_rev η_Carnot; Ẇ_net = η_actual Q̇_H; Ṡ_gen = Q̇_C/T_C − Q̇_H/T_H",
+    equationTex:
+      "\\begin{gathered} \\eta_{\\text{Carnot}} = 1 - \\frac{T_C}{T_H}, \\quad \\eta_{\\text{actual}} = f_{\\text{rev}}\\,\\eta_{\\text{Carnot}} \\\\ \\dot{W}_{\\text{net}} = \\eta_{\\text{actual}}\\,\\dot{Q}_H, \\quad \\dot{S}_{\\text{gen}} = \\frac{\\dot{Q}_C}{T_C} - \\frac{\\dot{Q}_H}{T_H} \\end{gathered}",
     assumptions:
       "Steady closed cycle operating between constant hot and cold reservoir temperatures with TC < TH. Real Rankine and Brayton plants also incur finite heat-exchanger pinch differences, turbomachinery losses, and parasitic loads. Teaching energy balance only.",
     fields: [
@@ -1084,6 +1126,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Evaluate pipe Reynolds number, laminar vs declared turbulent Darcy–Weisbach pressure drop, volumetric flow, hydraulic power, and Péclet number.",
     equation: "Re = ρvD/μ; ΔP = f_D(L/D)(ρv²/2); Q = (πD²/4)v; Pe = vD/D_m",
+    equationTex:
+      "\\begin{gathered} \\mathrm{Re} = \\frac{\\rho v D}{\\mu}, \\quad \\Delta P = f_D \\frac{L}{D} \\frac{\\rho v^2}{2} \\\\ Q = \\frac{\\pi D^2}{4} v, \\quad \\mathrm{Pe} = \\frac{v D}{D_m} \\end{gathered}",
     assumptions:
       "Steady incompressible Newtonian flow in a straight circular pipe without minor fitting losses, elevation head, or pump efficiency losses. Uses exact laminar fD = 64/Re for 0 < Re < 2300 and the declared turbulent fD for Re ≥ 2300. Teaching calculation only — not piping-code sizing or pressure-system authorization.",
     fields: [
@@ -1145,6 +1189,8 @@ export const studyTools: StudyTool[] = [
       "Calculate second moment of area, maximum bending stress, deflection, and elastic yield margin for a rectangular beam under a point load.",
     equation:
       "I = bh³/12; σ_max = M_max(h/2)/I; simply supported: M = PL/4, δ = PL³/(48EI); cantilever: M = PL, δ = PL³/(3EI)",
+    equationTex:
+      "\\begin{gathered} I = \\frac{b h^3}{12}, \\quad \\sigma_{\\max} = \\frac{M_{\\max}(h/2)}{I} \\\\ \\text{Simple: } M = \\frac{PL}{4},\\; \\delta = \\frac{PL^3}{48EI} \\\\ \\text{Cantilever: } M = PL,\\; \\delta = \\frac{PL^3}{3EI} \\end{gathered}",
     assumptions:
       "Euler–Bernoulli linear-elastic small-deflection bending of a prismatic solid rectangular beam; neglects beam self-weight, transverse shear deformation, buckling, stress concentrations, and building-code load factors. Span-to-deflection and yield ratios are omitted at zero load. Teaching model only — not structural certification.",
     fields: [
@@ -1226,6 +1272,8 @@ export const studyTools: StudyTool[] = [
       "Compute damped oscillation frequency, percent overshoot, peak time, 2% settling estimate, and resonant peak for a canonical second-order system.",
     equation:
       "G(s) = ωn²/(s² + 2ζωns + ωn²); ωd = ωn√(1 − ζ²); %OS = 100 exp(−πζ/√(1 − ζ²)); ts ≈ 4/(ζωn)",
+    equationTex:
+      "\\begin{gathered} G(s) = \\frac{\\omega_n^2}{s^2 + 2\\zeta\\omega_n s + \\omega_n^2}, \\quad \\omega_d = \\omega_n\\sqrt{1 - \\zeta^2} \\\\ \\%\\mathrm{OS} = 100\\exp\\!\\left(-\\frac{\\pi\\zeta}{\\sqrt{1 - \\zeta^2}}\\right), \\quad t_s \\approx \\frac{4}{\\zeta\\omega_n} \\end{gathered}",
     assumptions:
       "Unit-DC-gain LTI second-order plant with no finite zeros, transport delay, actuator saturation, or sampling aliasing. For ζ ≥ 1, overshoot is 0% and settling uses the slower real pole σdom = ωn(ζ − √(ζ² − 1)). Resonant peak Mr is shown only for ζ < 1/√2. Teaching model only — not closed-loop hardware commissioning.",
     fields: [
@@ -1260,6 +1308,8 @@ export const studyTools: StudyTool[] = [
       "Calculate ideal LSB step size, RMS quantization noise, sinusoidal SQNR, Nyquist oversampling ratio, and half-LSB sample-and-hold RC settling time.",
     equation:
       "Δ = V_FS/2^N; v_q,rms = Δ/√12; SQNR = 6.0206N + 1.7609 dB; t_1/2LSB = τ(N + 1)ln(2)",
+    equationTex:
+      "\\begin{gathered} \\Delta = \\frac{V_{\\mathrm{FS}}}{2^N}, \\quad v_{q,\\mathrm{rms}} = \\frac{\\Delta}{\\sqrt{12}} \\\\ \\mathrm{SQNR} = 6.0206 N + 1.7609\\;\\text{dB}, \\quad t_{\\frac{1}{2}\\mathrm{LSB}} = \\tau (N + 1)\\ln 2 \\end{gathered}",
     assumptions:
       "Ideal uniform N-bit quantizer (integer 1–24) with full-scale sinusoid and uncorrelated quantization noise; excludes thermal noise, INL/DNL, aperture jitter, and anti-aliasing filter roll-off. A Nyquist ratio below 1 indicates aliasing of frequencies above fs/2. Teaching model only — not an instrument calibration certificate.",
     fields: [
@@ -1313,6 +1363,8 @@ export const studyTools: StudyTool[] = [
       "Calculate equilibrium fractional occupancy, synthetic assay response, pKd affinity index, and EC90/EC10 dynamic-range span.",
     equation:
       "θ = [L]^n / (Kd^n + [L]^n); pKd = −log₁₀(Kd in M); EC90/EC10 = 81^(1/n)",
+    equationTex:
+      "\\begin{gathered} \\theta = \\frac{[L]^{n_H}}{K_d^{n_H} + [L]^{n_H}} \\\\ \\mathrm{p}K_d = -\\log_{10}(K_d\\;\\text{[M]}), \\quad \\frac{\\mathrm{EC}_{90}}{\\mathrm{EC}_{10}} = 81^{1/n_H} \\end{gathered}",
     assumptions:
       "Equilibrium reversible Hill–Langmuir receptor–ligand binding teaching model for synthetic in-vitro assays only. Excludes ligand depletion, receptor reserve, pharmacokinetics, toxicity, and human or clinical dosing.",
     fields: [
@@ -1360,6 +1412,8 @@ export const studyTools: StudyTool[] = [
       "Compute passage population doubling increment (ΔPDL), cumulative PDL, specific growth rate, doubling time, and next-passage split ratio.",
     equation:
       "ΔPDL = log₂(Nf/N₀); μ = ln(Nf/N₀)/Δt; td = ln(2)/μ; split = Nf/Nseed",
+    equationTex:
+      "\\begin{gathered} \\Delta\\mathrm{PDL} = \\log_2\\!\\left(\\frac{N_f}{N_0}\\right), \\quad \\mu = \\frac{\\ln(N_f / N_0)}{\\Delta t} \\\\ t_d = \\frac{\\ln 2}{\\mu}, \\quad \\text{split} = \\frac{N_f}{N_{\\text{seed}}} \\end{gathered}",
     assumptions:
       "Balanced exponential growth accounting over one synthetic passage interval; ignores lag phase, contact inhibition, apoptosis, and viability loss. Doubling time is omitted when Nf ≤ N0. Teaching bookkeeping only — not a laboratory release record or cell-bank certification.",
     fields: [
@@ -1415,6 +1469,8 @@ export const studyTools: StudyTool[] = [
       "Estimate biallelic allele frequencies, expected genotype counts, observed vs expected heterozygosity, and 1-df Pearson χ² statistic.",
     equation:
       "p = (2nAA + nAa)/(2N); q = 1 − p; E = (Np², 2Npq, Nq²); χ² = Σ(O − E)²/E",
+    equationTex:
+      "\\begin{gathered} p = \\frac{2 n_{AA} + n_{Aa}}{2N}, \\quad q = 1 - p \\\\ E = (N p^2,\\; 2 N p q,\\; N q^2), \\quad \\chi^2 = \\sum \\frac{(O - E)^2}{E} \\end{gathered}",
     assumptions:
       "Single biallelic autosomal locus with integer genotype counts summing to N > 0 under random mating without selection, drift, mutation, or migration. Pearson χ² (1 df) is omitted for monomorphic samples (p = 0 or 1); expected counts below 5 invalidate the asymptotic χ² approximation.",
     fields: [
@@ -1447,6 +1503,8 @@ export const studyTools: StudyTool[] = [
       "Convert absorbance to percent transmittance and concentration, and compute synthetic linear-calibration LOD and LOQ from blank scatter.",
     equation:
       "A = ε b c; T = 10^(−A) × 100%; LOD = 3.3 σ_blank / m; LOQ = 10 σ_blank / m",
+    equationTex:
+      "\\begin{gathered} A = \\varepsilon b c, \\quad T = 10^{-A} \\times 100\\% \\\\ \\mathrm{LOD} = \\frac{3.3\\,\\sigma_{\\text{blank}}}{m}, \\quad \\mathrm{LOQ} = \\frac{10\\,\\sigma_{\\text{blank}}}{m} \\end{gathered}",
     assumptions:
       "Dilute monochromatic Beer–Lambert regime (typically A < 1) with negligible stray light, turbidity, or chemical association. Linear calibration LOD/LOQ conventions are synthetic teaching estimates, not analytical method validation.",
     fields: [
@@ -1500,6 +1558,8 @@ export const studyTools: StudyTool[] = [
       "Project a first-order rate constant and half-life to a new temperature using activation energy Ea and compute the local Q10 factor.",
     equation:
       "k₂/k₁ = exp[−(Ea/R)(1/T₂ − 1/T₁)]; t₁/₂ = ln(2)/k₂; Q₁₀ = exp[(Ea/R)(10/(T₁(T₁+10)))]",
+    equationTex:
+      "\\begin{gathered} \\frac{k_2}{k_1} = \\exp\\!\\left[-\\frac{E_a}{R}\\left(\\frac{1}{T_2} - \\frac{1}{T_1}\\right)\\right], \\quad t_{1/2} = \\frac{\\ln 2}{k_2} \\\\ Q_{10} = \\exp\\!\\left[\\frac{E_a}{R}\\cdot\\frac{10}{T_1(T_1 + 10)}\\right] \\end{gathered}",
     assumptions:
       "Single rate-limiting elementary first-order step with temperature-independent activation energy Ea (R = 8.314462618×10⁻³ kJ/(mol·K)). Excludes enzyme denaturation, solvent boiling/freezing, and competing pathways.",
     fields: [
@@ -1547,6 +1607,8 @@ export const studyTools: StudyTool[] = [
       "Compute resonant frequency, inductive/capacitive reactances, total impedance magnitude and phase, quality factor Q, and −3 dB bandwidth.",
     equation:
       "f₀ = 1/(2π√(LC)); |Z| = √(R² + (ωL − 1/(ωC))²); Q = (1/R)√(L/C); BW = f₀/Q",
+    equationTex:
+      "\\begin{gathered} f_0 = \\frac{1}{2\\pi\\sqrt{LC}}, \\quad |Z| = \\sqrt{R^2 + \\left(\\omega L - \\frac{1}{\\omega C}\\right)^2} \\\\ Q = \\frac{1}{R}\\sqrt{\\frac{L}{C}}, \\quad \\mathrm{BW} = \\frac{f_0}{Q} \\end{gathered}",
     assumptions:
       "Ideal lumped linear time-invariant series R–L–C branch driven by a steady-state sinusoid; neglects inductor winding capacitance, core saturation, and capacitor ESR. Teaching calculation only.",
     fields: [
@@ -1588,6 +1650,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Compare signal gain, noise gain, small-signal −3 dB bandwidth, and full-power slew-rate bandwidth for inverting and non-inverting op-amp stages.",
     equation: "1/β = 1 + Rf/Rin; f_−3dB = GBW/(1 + Rf/Rin); f_FP = SR/(2π Vpk)",
+    equationTex:
+      "\\begin{gathered} \\frac{1}{\\beta} = 1 + \\frac{R_f}{R_{\\text{in}}}, \\quad f_{-3\\text{dB}} = \\frac{\\mathrm{GBW}}{1 + R_f / R_{\\text{in}}} \\\\ f_{\\mathrm{FP}} = \\frac{\\mathrm{SR}}{2\\pi V_{\\text{pk}}} \\end{gathered}",
     assumptions:
       "Single-pole dominant-compensated ideal op-amp model omitting input bias current, DC offset voltage, rail headroom clipping, and capacitive-load phase-margin erosion. Both topologies share noise gain 1 + Rf/Rin for closed-loop bandwidth.",
     fields: [
@@ -1662,6 +1726,8 @@ export const studyTools: StudyTool[] = [
       "Evaluate synchronous setup and hold timing slacks, maximum clock frequency, and dynamic CMOS switching power.",
     equation:
       "Tmin = tcq + tcomb,max + tsetup; Hold slack = tcq + tcomb,min − thold; Pdyn = α C VDD² f",
+    equationTex:
+      "\\begin{gathered} T_{\\min} = t_{cq} + t_{\\text{comb},\\max} + t_{\\text{setup}} \\\\ \\text{Hold slack} = t_{cq} + t_{\\text{comb},\\min} - t_{\\text{hold}}, \\quad P_{\\text{dyn}} = \\alpha C V_{DD}^2 f \\end{gathered}",
     assumptions:
       "Single synchronous register-to-register path with zero clock skew and jitter; dynamic CMOS power omits static leakage and crowbar current. Negative setup or hold slack indicates a timing violation. Teaching estimate only — not FPGA/ASIC sign-off.",
     fields: [
@@ -1736,6 +1802,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Compute natural frequency, period, critical damping, damping ratio, initial stored elastic energy, and damped frequency for a 1-DOF oscillator.",
     equation: "ωn = √(k/m); T₀ = 2π/ωn; cc = 2√(km); ζ = c/cc; E₀ = ½kx₀²",
+    equationTex:
+      "\\begin{gathered} \\omega_n = \\sqrt{\\frac{k}{m}}, \\quad T_0 = \\frac{2\\pi}{\\omega_n}, \\quad c_c = 2\\sqrt{km} \\\\ \\zeta = \\frac{c}{c_c}, \\quad E_0 = \\frac{1}{2}k x_0^2 \\end{gathered}",
     assumptions:
       "Linear 1-DOF translational mass–spring–damper with constant stiffness k > 0, viscous damping c ≥ 0, and initial release from rest at displacement x0. Damped frequency ωd is shown only when ζ < 1.",
     fields: [
@@ -1781,6 +1849,8 @@ export const studyTools: StudyTool[] = [
       "Evaluate trace, determinant, Frobenius norm, real or complex-conjugate eigenvalues, singular values, and 2-norm condition number κ₂(A).",
     equation:
       "tr(A) = a + d; det(A) = ad − bc; λ = (tr ± √(tr² − 4det))/2; κ₂(A) = σmax/σmin",
+    equationTex:
+      "\\begin{gathered} \\operatorname{tr}(A) = a + d, \\quad \\det(A) = ad - bc \\\\ \\lambda = \\frac{\\operatorname{tr}(A) \\pm \\sqrt{\\operatorname{tr}(A)^2 - 4\\det(A)}}{2}, \\quad \\kappa_2(A) = \\frac{\\sigma_{\\max}}{\\sigma_{\\min}} \\end{gathered}",
     assumptions:
       "Exact closed-form invariants for a real 2×2 matrix [[a, b], [c, d]]. Singular values come from the eigenvalues of AᵀA; condition number κ₂ is omitted when the matrix is numerically singular (σmin ≈ 0).",
     fields: [
@@ -1804,6 +1874,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Compare Forward Euler and classical RK4 against the exact solution of Dahlquist’s test equation y' = −λy across N fixed steps.",
     equation: "y_exact = y₀e^(−λNh); y_FE = y₀(1 − hλ)^N; FE stable iff hλ ≤ 2",
+    equationTex:
+      "\\begin{gathered} y_{\\text{exact}} = y_0 e^{-\\lambda N h}, \\quad y_{\\text{FE}} = y_0 (1 - h\\lambda)^N \\\\ \\text{FE stable iff } h\\lambda \\le 2 \\end{gathered}",
     assumptions:
       "Scalar linear decay test problem y' = −λy (λ > 0) with constant step size h > 0 and integer step count N (1–500). Forward Euler amplifies oscillations whenever |1 − hλ| > 1 (hλ > 2); classical RK4 remains stable up to hλ ≈ 2.785.",
     fields: [
@@ -1847,6 +1919,8 @@ export const studyTools: StudyTool[] = [
       "Compute standard error, large-sample 95% CI half-width, standardized effect size (Cohen’s d), and approximate two-arm sample size for 80% power.",
     equation:
       "SE = s/√n; HW95 = 1.96 SE; d = Δ/s; n/arm ≈ ⌈2(1.96 + 0.8416)²/d²⌉",
+    equationTex:
+      "\\begin{gathered} \\mathrm{SE} = \\frac{s}{\\sqrt{n}}, \\quad \\mathrm{HW}_{95} = 1.96\\,\\mathrm{SE}, \\quad d = \\frac{\\Delta}{s} \\\\ n_{\\text{arm}} \\approx \\left\\lceil \\frac{2(1.96 + 0.8416)^2}{d^2} \\right\\rceil \\end{gathered}",
     assumptions:
       "Normal large-sample z-approximation assuming independent equal-variance samples and two-sided α = 0.05 with 80% power. Small samples require Student-t quantiles, and real study protocols require prespecified multiplicity and attrition adjustments.",
     fields: [
@@ -1887,6 +1961,8 @@ export const studyTools: StudyTool[] = [
       "Compare unconstrained exponential growth with carrying-capacity logistic saturation, initial doubling time, inflection time, and instantaneous rate.",
     equation:
       "N_exp(t) = N₀e^(rt); N_log(t) = K/[1 + ((K − N₀)/N₀)e^(−rt)]; td = ln(2)/r",
+    equationTex:
+      "\\begin{gathered} N_{\\text{exp}}(t) = N_0 e^{rt}, \\quad t_d = \\frac{\\ln 2}{r} \\\\ N_{\\text{log}}(t) = \\frac{K}{1 + \\left(\\frac{K - N_0}{N_0}\\right)e^{-rt}} \\end{gathered}",
     assumptions:
       "Continuous autonomous single-species logistic equation dN/dt = rN(1 − N/K) with constant r > 0 and K > 0. Inflection time t* is shown only when N0 < K. Teaching model only — omits time delays, stochastic extinction, and resource depletion.",
     fields: [
@@ -1934,6 +2010,8 @@ export const studyTools: StudyTool[] = [
     description:
       "Evaluate polar moment of area, maximum torsional shear, elastic twist angle, axial stress, von Mises equivalent stress, and yield margin for a solid circular shaft.",
     equation: "J = πd⁴/32; τmax = Td/(2J); θ = TL/(GJ); σvM = √(σa² + 3τmax²)",
+    equationTex:
+      "\\begin{gathered} J = \\frac{\\pi d^4}{32}, \\quad \\tau_{\\max} = \\frac{Td}{2J} \\\\ \\theta = \\frac{TL}{GJ}, \\quad \\sigma_{\\text{vM}} = \\sqrt{\\sigma_a^2 + 3\\tau_{\\max}^2} \\end{gathered}",
     assumptions:
       "Linear-elastic isotropic solid circular shaft under static uniform torque T and axial tension F; neglects keyway/fillet stress concentrations, bending, buckling, and fatigue. Yield factor is omitted at zero load. Teaching model only — not mechanical design sign-off.",
     fields: [
@@ -1993,6 +2071,8 @@ export const studyTools: StudyTool[] = [
       "Track sequential differential-privacy composition ceilings alongside Bayesian positive predictive value (PPV) and false discovery rate (FDR).",
     equation:
       "ε_tot = k ε_q; P_max = e^(ε_tot)/(1 + e^(ε_tot)); PPV = π(1−β) / [π(1−β) + (1−π)α]",
+    equationTex:
+      "\\begin{gathered} \\varepsilon_{\\text{tot}} = k\\varepsilon_q, \\quad P_{\\max} = \\frac{e^{\\varepsilon_{\\text{tot}}}}{1 + e^{\\varepsilon_{\\text{tot}}}} \\\\ \\mathrm{PPV} = \\frac{\\pi(1 - \\beta)}{\\pi(1 - \\beta) + (1 - \\pi)\\alpha} \\end{gathered}",
     assumptions:
       "Basic sequential pure-DP composition starting from an uninformative 50% membership prior and a single-test two-sided Bayesian PPV/FDR calculation without publication bias or p-hacking inflation. Synthetic governance teaching model only — not legal, HIPAA, GDPR, or IRB compliance advice.",
     fields: [
@@ -2046,6 +2126,8 @@ export const studyTools: StudyTool[] = [
       "Estimate well-mixed room airborne clearance times from air changes per hour (ACH) alongside isothermal Bigelow D-value log-reduction.",
     equation:
       "C(t)/C₀ = exp(−ACH·t/60); t_99 = 60 ln(100)/ACH; log₁₀(N/N₀) = −t_hold/D",
+    equationTex:
+      "\\begin{gathered} \\frac{C(t)}{C_0} = \\exp\\!\\left(-\\frac{\\mathrm{ACH}\\cdot t}{60}\\right), \\quad t_{99} = \\frac{60\\ln 100}{\\mathrm{ACH}} \\\\ \\log_{10}\\!\\left(\\frac{N}{N_0}\\right) = -\\frac{t_{\\text{hold}}}{D} \\end{gathered}",
     assumptions:
       "Assumes ideal instantaneous room mixing (mixing factor K = 1, no dead zones) and isothermal sterilization hold without cold-spot heat-up lag. Synthetic teaching model only — does not replace BMBL, OSHA, institutional biosafety training, or physical biological-indicator autoclave validation.",
     fields: [

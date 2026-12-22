@@ -23,6 +23,7 @@ import pytest
 from courselab.bench.cell_count import HemocytometerCount
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/cell-culture-practice"
@@ -159,7 +160,7 @@ def test_every_numeric_item_has_a_recomputed_key():
 
 @pytest.mark.parametrize("qid", sorted(NUMERIC_KEYS))
 def test_numeric_keys_and_misconceptions(qid):
-    item = BANK[qid]
+    item = resolve_variant(BANK[qid], "base") if "randomization" in BANK[qid] else BANK[qid]
     spec = item["solution_spec"]
     sig = spec["significant_figures"]
     value, wrong = NUMERIC_KEYS[qid]
@@ -927,7 +928,7 @@ def test_records_reading_case_sources_and_no_simulator_boundary():
     assert "#/bench/" not in json.dumps(module)
     stated(RECORDS_READING, "no bench protocol and no simulator model")
     protocol_files = list((ROOT / "content/bench/protocols").glob("*.json"))
-    assert len(protocol_files) == 22
+    assert len(protocol_files) == 27
     assert all("records" not in path.name and "traceability" not in path.name for path in protocol_files)
     case = next(case for case in CASES if case["id"] == "cell-culture-practice-8:case")
     stated(case["rubric"][0]["criterion"], "log₂(2.40/0.60) = 2", "12.0")

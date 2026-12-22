@@ -32,6 +32,28 @@ Up to about 180 μm the two models differ little: by 0.005 to 0.011 mol/m³, a f
 
 Two consequences follow. First, the critical thickness of the zero-order model is a good first estimate, because the Michaelis–Menten solution drops to a negligible concentration within a few tens of micrometres of it; the sharp boundary of the zero-order model becomes a gradual transition. Second, a more useful definition of the limit is the thickness at which the minimum concentration falls below a functional threshold, which depends on how the cells respond to low oxygen. Cells change their behavior at oxygen levels well above K_m, so the thickness at which function is lost is smaller than the thickness at which uptake stops, and a design that targets only the second will lose function in the interior. The uptake parameters also need to be measured at the oxygen levels that the cells will experience: a V_max measured in air-saturated medium used in the zero-order model overstates consumption in the deep region, which makes the zero-order critical thickness conservative.
 
+## First-principles derivation: nonlinear Michaelis–Menten BVP and phase-plane integral
+
+Replacing constant uptake with saturable **Michaelis–Menten kinetics** produces a nonlinear steady reaction–diffusion boundary-value problem across the one-sided slab ($0 \le x \le L$):
+
+$$D\frac{d^2 C}{dx^2} = v(C) = \frac{V_{\max} C}{K_m + C}, \qquad C(0) = C_0, \qquad \left.\frac{dC}{dx}\right|_{x=L} = 0$$
+
+Introducing dimensionless concentration $\theta = C/C_0$, position $\xi = x/L$, dimensionless half-saturation constant $\kappa = K_m/C_0$, and zero-order Thiele modulus squared $\phi_0^2 = \frac{V_{\max} L^2}{D C_0}$ yields:
+
+$$\frac{d^2\theta}{d\xi^2} = \phi_0^2\,\frac{\theta}{\kappa + \theta}, \qquad \theta(0) = 1, \qquad \left.\frac{d\theta}{d\xi}\right|_{\xi=1} = 0$$
+
+Although no elementary closed form exists for $\theta(\xi)$, multiplying both sides by $2\frac{d\theta}{d\xi}$ and integrating from the sealed face ($\xi = 1$, where $\theta = \theta_{\min}$ and $\theta' = 0$) yields an exact first integral for the concentration gradient at every point in the slab:
+
+$$\left(\frac{d\theta}{d\xi}\right)^2 = 2\phi_0^2\left[\left(\theta - \theta_{\min}\right) - \kappa\ln\!\left(\frac{\kappa + \theta}{\kappa + \theta_{\min}}\right)\right]$$
+
+Because $\theta > \theta_{\min} > 0$, the right-hand side vanishes smoothly as $\theta_{\min} \to 0^+$ without ever forcing negative concentrations—explaining mathematically why saturable kinetics soften the critical-thickness boundary.
+
+Comparing the two limiting kinetic regimes directly from $v(C)$ quantifies when zero-order or first-order approximations apply:
+
+$$\frac{V_{\max}}{v(C)} = 1 + \frac{K_m}{C}, \qquad C_{f} = \frac{f}{1 - f}\,K_m \quad \left(f = \frac{v}{V_{\max}}\right)$$
+
+$$v(C) \approx \begin{cases} V_{\max}, & C \gg K_m \;\; (\text{zero-order regime}) \\[4pt] \dfrac{V_{\max}}{K_m}\,C = k_1 C, & C \ll K_m \;\; (\text{first-order regime, } \lambda_1 = \sqrt{D K_m / V_{\max}}) \end{cases}$$
+
 ## Common mistakes
 
 - Using V_max as the uptake rate at every oxygen concentration.

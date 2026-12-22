@@ -20,9 +20,17 @@ Every stem cell accumulates somatic mutations over time. Most are neutral. A few
 
 In a large exome-sequencing study of people unselected for blood disease, such mutations were rare before age 40 and became steadily more frequent with age. Carriers had higher risks of later hematologic cancer, all-cause mortality, and coronary heart disease. A cohort association cannot by itself exclude confounding by age, smoking, or other exposures. Mechanistic support came from mice: Tet2-deficient blood cells accelerated atherosclerosis through inflammatory signaling, which makes a causal route plausible in that model. Whether removing or suppressing a clone would reduce human risk is a separate, still-open question.
 
-### From variant allele fraction to clone size
+### From variant allele fraction to clone size and clonal growth
 
-The **variant allele fraction (VAF)** is mutant reads divided by total reads at a position. For a heterozygous mutation at a diploid autosomal locus with no copy-number change, each mutant cell carries one mutant allele out of two, so the fraction of sampled cells carrying the mutation is about **2 × VAF**. Several situations break that rule: copy-neutral loss of heterozygosity, X-linked genes in males (one copy, so cell fraction ≈ VAF), and sampling of a mixed compartment such as whole blood rather than sorted cells. Sequencing depth sets precision: a binomial standard error of roughly √(VAF(1 − VAF)/depth) is the minimum uncertainty.
+The **variant allele fraction (VAF)** is mutant reads $k$ divided by total sequencing depth $n$ at a position. For a somatic variant present at $m$ mutant copies per mutant cell in a compartment of local ploidy $C_{\text{total}}$, the fraction of sampled cells carrying the clone ($f_{\text{clone}}$) and its minimum binomial sampling standard error are:
+
+$$\text{VAF} = \frac{k}{n}, \qquad f_{\text{clone}} = \frac{C_{\text{total}}}{m}\,\text{VAF} \xrightarrow[\text{heterozygous}]{\text{diploid autosomal}} 2\,\text{VAF}, \qquad \operatorname{SE}(\widehat{\text{VAF}}) = \sqrt{\frac{\text{VAF}(1 - \text{VAF})}{n}}.$$
+
+For a heterozygous mutation at a diploid autosomal locus with no copy-number change ($C_{\text{total}} = 2, m = 1$), each mutant cell carries one mutant allele out of two, so the fraction of sampled cells carrying the mutation is about $2\,\text{VAF}$. Several situations break that rule: copy-neutral loss of heterozygosity ($m = 2 \implies f_{\text{clone}} \approx \text{VAF}$), X-linked genes in males ($C_{\text{total}} = 1 \implies f_{\text{clone}} \approx \text{VAF}$), and sampling of a mixed compartment such as whole blood rather than sorted cells. When a driver mutation confers a constant net selective advantage $s > 0$ inside a fixed stem-cell pool, clone fraction follows logistic competitive expansion:
+
+$$\frac{df}{dt} = s\,f(1 - f) \implies f(t) = \frac{f_0 e^{st}}{1 - f_0 + f_0 e^{st}}.$$
+
+Because early expansion is approximately exponential ($f(t) \approx f_0 e^{st}$ for $f \ll 1$), small clones remain below the $2\%$ CHIP detection floor for decades before rising rapidly in late life. Sequencing depth $n$ sets the binomial sampling floor $\operatorname{SE}(\widehat{\text{VAF}})$.
 
 ## Heterochronic parabiosis and blood exchange
 
@@ -45,7 +53,11 @@ The values below are **synthetic teaching data** for a hypothetical plasma prote
 | Targeted mass spectrometry, Y-unique peptide (ng/mL) | 30 | 17 |
 | Affinity assay signal in X-knockout plasma (arbitrary units) | 58 | — |
 
-The affinity signal falls with age, but a measurement specific to X does not, while Y falls. The knockout plasma still gives a large affinity signal. The pattern points to cross-reactivity: the "X" assay mostly reports Y. Before testing X as a rejuvenating factor, the claimed decline needs a specific assay.
+Modeling the affinity-assay readout as a linear sum of target and cross-reacting paralog contributions,
+
+$$S_{\text{aff}} = \alpha_X [X] + \alpha_Y [Y] + \varepsilon,$$
+
+makes the diagnostic test transparent: in $X$-knockout plasma ($[X] = 0$), $S_{\text{aff}} = 58 > 0$ directly exposes substantial off-target sensitivity $\alpha_Y [Y]$. Meanwhile, targeted mass spectrometry gives $\Delta[X]_{\text{old}-\text{young}} = 4.3 - 4.1 = +0.2\text{ ng/mL}$ while $[Y]$ drops by $17 - 30 = -13\text{ ng/mL}$. The affinity signal falls with age, but a measurement specific to $X$ does not, while $Y$ falls. The knockout plasma still gives a large affinity signal. The pattern points to cross-reactivity: the "X" assay mostly reports $Y$. Before testing $X$ as a rejuvenating factor, the claimed decline needs a specific assay.
 
 ## Common mistakes
 
@@ -58,7 +70,11 @@ The affinity signal falls with age, but a measurement specific to X does not, wh
 
 ## Worked example: estimate a clone
 
-A targeted sequencing run covers a DNMT3A codon at 800 reads; 72 reads carry the variant. VAF = 72/800 = 0.09. Assuming a heterozygous autosomal mutation without copy-number change, about 2 × 0.09 = 0.18, or 18% of sampled nucleated cells, carry it. The binomial standard error √(0.09 × 0.91/800) ≈ 0.010 means a VAF near 0.07–0.11 is plausible from sampling alone, before considering library or caller error.
+A targeted sequencing run covers a DNMT3A codon at $n = 800$ reads; $k = 72$ reads carry the variant:
+
+$$\widehat{\text{VAF}} = \frac{72}{800} = 0.09, \qquad \hat{f}_{\text{clone}} = 2 \times 0.09 = 0.18 \; (18\%), \qquad \operatorname{SE}(\widehat{\text{VAF}}) = \sqrt{\frac{0.09 \times 0.91}{800}} \approx 0.010.$$
+
+Assuming a heterozygous autosomal mutation without copy-number change, about $18\%$ of sampled nucleated cells carry it. A $\pm 2\,\text{SE}$ sampling interval places plausible VAF values near $0.07\text{–}0.11$ from read-count sampling alone, before considering library or caller error.
 
 ## Limits of this lesson
 

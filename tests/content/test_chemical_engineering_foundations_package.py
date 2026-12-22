@@ -1,11 +1,11 @@
 """Chemical Engineering Foundations: independent numeric/CSV/model-domain checks.
 
-All 24 original 0.1.0 base numeric answers and all 16 new 0.2.0 base+variant
-numeric items (plus 2 data_interpretation items with 4 numeric fields) are
-recomputed independently from displayed synthetic inputs, with misconception and
-precision-boundary checks. Both public CSVs are recomputed row by row. These
-agent-run checks are not scientific, engineering, process-safety, operability
-or release review.
+All 24 original 0.1.0 base numeric answers, all 16 0.2.0 base+variant numeric
+items, and all 12 new 0.3.0 derivation base+variant numeric items (plus 2
+data_interpretation items with 4 numeric fields) are recomputed independently
+from displayed synthetic inputs, with misconception and precision-boundary
+checks. Both public CSVs are recomputed row by row. These agent-run checks are
+not scientific, engineering, process-safety, operability or release review.
 """
 from __future__ import annotations
 
@@ -188,6 +188,90 @@ NUMERIC_FORMS_020 = {
     ),
 }
 
+# Independent base + alternate-1 answers and misconceptions for 0.3.0 derivation items (1 per core module).
+NUMERIC_FORMS_030 = {
+    "1:lever-feed-split": (
+        120.0 * (0.45 - 0.25) / (0.70 - 0.25),
+        120.0 * (0.70 - 0.45) / (0.70 - 0.25),
+        150.0 * (0.36 - 0.20) / (0.60 - 0.20),
+        150.0 * (0.60 - 0.36) / (0.60 - 0.20),
+    ),
+    "2:recycle-purge-overall-conversion": (
+        0.40 / (0.40 + 0.15 * (1.0 - 0.40)) * 100.0,
+        0.40 / (1.0 - 0.15) * 100.0,
+        0.30 / (0.30 + 0.10 * (1.0 - 0.30)) * 100.0,
+        0.30 / (1.0 - 0.10) * 100.0,
+    ),
+    "3:sensible-latent-duty": (
+        4.0 * (2.5 * (360.0 - 300.0) + 0.65 * 400.0),
+        4.0 * (2.5 * (360.0 - 300.0) + 400.0),
+        3.0 * (2.2 * (360.0 - 310.0) + 0.50 * 460.0),
+        3.0 * (2.2 * (360.0 - 310.0) + 460.0),
+    ),
+    "4:countercurrent-ntu-effectiveness": (
+        (1.0 - math.exp(-2.0 * (1.0 - 0.50))) / (1.0 - 0.50 * math.exp(-2.0 * (1.0 - 0.50))),
+        (1.0 - math.exp(-2.0 * (1.0 + 0.50))) / (1.0 + 0.50),
+        (1.0 - math.exp(-3.0 * (1.0 - 0.60))) / (1.0 - 0.60 * math.exp(-3.0 * (1.0 - 0.60))),
+        (1.0 - math.exp(-3.0 * (1.0 + 0.60))) / (1.0 + 0.60),
+    ),
+    "5:tanks-in-series-conversion": (
+        1.0 - (1.0 + 0.25 * 6.0 / 3.0) ** (-3),
+        (0.25 * 6.0) / (1.0 + 0.25 * 6.0),
+        1.0 - (1.0 + 0.20 * 10.0 / 4.0) ** (-4),
+        (0.20 * 10.0) / (1.0 + 0.20 * 10.0),
+    ),
+    "6:crosscurrent-extraction-recovery": (
+        (1.0 - (1.0 + 3.0 * 2.0 / 3.0) ** (-3)) * 100.0,
+        (3.0 * 2.0 / (1.0 + 3.0 * 2.0)) * 100.0,
+        (1.0 - (1.0 + 4.0 * 3.0 / 4.0) ** (-4)) * 100.0,
+        (4.0 * 3.0 / (1.0 + 4.0 * 3.0)) * 100.0,
+    ),
+    "9:margules-azeotrope-composition": (
+        0.5 * (1.0 + math.log(120.0 / 80.0) / 1.60),
+        0.5 * (1.0 - math.log(120.0 / 80.0) / 1.60),
+        0.5 * (1.0 + math.log(140.0 / 70.0) / 1.50),
+        0.5 * (1.0 - math.log(140.0 / 70.0) / 1.50),
+    ),
+    "10:ergun-inertial-fraction": (
+        (1.75 * (800.0 * 0.090 * 0.0040 / (0.0020 * 0.60)))
+        / (150.0 + 1.75 * (800.0 * 0.090 * 0.0040 / (0.0020 * 0.60)))
+        * 100.0,
+        (1.75 * (800.0 * 0.090 * 0.0040 / 0.0020))
+        / (150.0 + 1.75 * (800.0 * 0.090 * 0.0040 / 0.0020))
+        * 100.0,
+        (1.75 * (900.0 * 0.050 * 0.0030 / (0.0015 * 0.60)))
+        / (150.0 + 1.75 * (900.0 * 0.050 * 0.0030 / (0.0015 * 0.60)))
+        * 100.0,
+        (1.75 * (900.0 * 0.050 * 0.0030 / 0.0015))
+        / (150.0 + 1.75 * (900.0 * 0.050 * 0.0030 / 0.0015))
+        * 100.0,
+    ),
+    "11:higbie-penetration-kc": (
+        2.0 * math.sqrt(4.0e-9 / (math.pi * 0.25)) * 1000.0,
+        math.sqrt(4.0e-9 / (math.pi * 0.25)) * 1000.0,
+        2.0 * math.sqrt(9.0e-9 / (math.pi * 0.36)) * 1000.0,
+        math.sqrt(9.0e-9 / (math.pi * 0.36)) * 1000.0,
+    ),
+    "12:series-cstr-peak-yield": (
+        100.0 / (1.0 + math.sqrt(0.10 / 0.40)) ** 2,
+        100.0 * (0.10 / 0.40) ** ((0.10 / 0.40) / (1.0 - 0.10 / 0.40)),
+        100.0 / (1.0 + math.sqrt(0.05 / 0.45)) ** 2,
+        100.0 * (0.05 / 0.45) ** ((0.05 / 0.45) / (1.0 - 0.05 / 0.45)),
+    ),
+    "13:fenske-min-stages": (
+        math.log((0.95 / 0.05) * (0.95 / 0.05)) / math.log(2.50),
+        math.log(0.95 / 0.05) / math.log(2.50),
+        math.log((0.96 / 0.04) * (0.96 / 0.04)) / math.log(2.00),
+        math.log(0.96 / 0.04) / math.log(2.00),
+    ),
+    "14:surge-min-holdup-for-attenuation": (
+        (6.0 / 1.5) * math.sqrt(1.0 / (0.50**2) - 1.0),
+        (6.0 / 1.5) / 0.50,
+        (8.0 / 2.0) * math.sqrt(1.0 / (0.40**2) - 1.0),
+        (8.0 / 2.0) / 0.40,
+    ),
+}
+
 DATA_INTERPRETATION_020 = {
     "11:sherwood-analogy": {
         "sh_value": (60.0 * (1.20 / 0.90), 60.0 * (1.728 / 0.729)),
@@ -212,11 +296,12 @@ DISPLAY_FRAGMENTS = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Engineering Foundations", "0.2.0")
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0"]
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Engineering Foundations", "0.3.0")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
+    assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert "explicitly partial university-level survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["general-chemistry-2", "calculus-2"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["transport", "statistics", "lab-measurement"]
@@ -225,8 +310,8 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 84 and len(CARDS) == 42 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 100
+    assert len(BANK) == 96 and len(CARDS) == 54 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 112
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -235,11 +320,15 @@ def test_structure_assessment_links_and_generated_schemas():
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     for number, lesson in enumerate(LESSONS, start=1):
         assert lesson["id"] == (f"{CID}-project-guide" if number == 8 else f"{CID}-{number}")
-        assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
+        is_core = number not in {7, 8}
+        assert len(lesson["objectives"]) == 3
+        assert len(lesson["question_ids"]) == (7 if is_core else 6)
+        assert len(lesson["card_ids"]) == (4 if is_core else 3)
         aid = f"{CID}-project-rehearsal-practice" if number == 8 else f"{CID}-{number}-practice"
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
-        expected_points = 8 if number in {11, 14} else 7
+        expected_points = 9 if number in {11, 14} else (8 if is_core else 7)
         assert assessment["mode"] == "practice" and assessment["points"] == expected_points
+        assert assessment["points"] == sum(BANK[qid]["points"] for qid in assessment["question_ids"])
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
         assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{number}"}
     mapped = {oid for a in MANIFEST["assessments"] for oid in a["objective_ids"]}
@@ -276,8 +365,12 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 
 def test_all_numeric_keys_precision_and_misconceptions_are_executable():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
-    assert numeric == {item_id(key) for key in NUMERIC_KEYS} | {item_id(key) for key in NUMERIC_FORMS_020}
-    assert len(numeric) == 40
+    assert numeric == (
+        {item_id(key) for key in NUMERIC_KEYS}
+        | {item_id(key) for key in NUMERIC_FORMS_020}
+        | {item_id(key) for key in NUMERIC_FORMS_030}
+    )
+    assert len(numeric) == 52
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
         spec = item["solution_spec"]
@@ -292,7 +385,7 @@ def test_all_numeric_keys_precision_and_misconceptions_are_executable():
         assert not grade(item, AttemptRequest(response=str(wrong))).correct, key
         assert not grade(item, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct, key
 
-    for key, (base_ans, base_wrong, alt_ans, alt_wrong) in NUMERIC_FORMS_020.items():
+    for key, (base_ans, base_wrong, alt_ans, alt_wrong) in {**NUMERIC_FORMS_020, **NUMERIC_FORMS_030}.items():
         item = BANK[item_id(key)]
         assert item["randomization"]["seeded"] is True
         assert item["randomization"]["generator_id"] == "authored-variants-v1"
@@ -497,15 +590,36 @@ def test_original_substantive_readings_resources_and_honest_boundaries():
         assert "unreviewed" in text and "formative-only" in text, lid
     assert MANIFEST["learner_resources"] == ["labs/process-reconciliation.csv", "assignments/flowsheet-audit-rehearsal.csv"]
     assert all((COURSE / reference).is_file() for reference in MANIFEST["learner_resources"])
+    assert f"Version: {MANIFEST['version']}." in (COURSE / "syllabus.md").read_text(encoding="utf-8")
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 40 numeric answers (plus 4 data-interpretation numeric fields), 0 require units, 0 check significant figures and 0 check dimensions." in limitations
-    assert "The 24 original 0.1.0 numeric questions have no authored variants; all 16 new 0.2.0 numeric questions use seeded authored-variants-v1 variants" in limitations
+    assert "Of the 52 numeric answers (plus 4 data-interpretation numeric fields), 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "The 24 original 0.1.0 numeric questions have no authored variants; all 16 0.2.0 numeric questions and all 12 new 0.3.0 derivation numeric questions (28 total) use seeded authored-variants-v1 variants" in limitations
     assert "Arithmetic closure is not proof of safe or feasible operation" in limitations
     assert "thermodynamics, fluid-mechanics and heat-mass-transfer" in limitations
     combined = "\n".join(READINGS.values()).lower()
     assert "correlated records, not independent replicates" in combined
     assert "blank means unknown, never zero" in combined
+
+
+def test_wave_9a1_katex_derivations_and_regime_tables():
+    core_lesson_ids = [f"{CID}-{n}" for n in (*range(1, 7), *range(9, 15))]
+    assert len(core_lesson_ids) == 12
+    for lid in core_lesson_ids:
+        text = READINGS[lid]
+        words = len(text.split())
+        assert 1300 <= words <= 1650, (lid, words)
+        dd = text.count("$$")
+        assert dd >= 8 and dd % 2 == 0, (lid, dd)
+        no_dd = re.sub(r"\$\$[\s\S]*?\$\$", "", text)
+        single_dollars = len(re.findall(r"(?<!\\)\$", no_dd))
+        assert single_dollars % 2 == 0 and single_dollars >= 20, (lid, single_dollars)
+        assert r"\right](" not in text, lid
+        assert "## 2. First-Principles Derivation" in text, lid
+        assert "## 3. Quantitative Scaling and Regime Comparison" in text, lid
+        assert "| --- |" in text, lid
+        assert "## 4. Worked Example" in text, lid
+        assert "## 5." in text, lid
 
 
 def test_no_real_species_operational_design_or_approval_instruction():

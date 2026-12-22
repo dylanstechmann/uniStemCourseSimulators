@@ -155,6 +155,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A bioreactor feed tank receives 3.2 kg/s of sterile buffer and discharges 2.4 kg/s. What is the rate of mass accumulation in the control volume? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.8,
+              "unit": "kg/s",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute accumulation = inflow − outflow independently for the new flow rates.",
+              "solution": "Accumulation = 3.2 − 2.4 = 0.8 kg/s, so liquid mass is accumulating and the balance is transient.",
+              "lesson_ids": [
+                "transport-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -189,6 +215,34 @@
         "modifications": [
           "Added a steady-flow first-law calculation to directly exercise the mass-and-energy balance outcome."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A steady control volume has mass flow 1.5 kg/s in and out. Inlet and outlet specific enthalpies are 120 and 136 kJ/kg. Shaft work and kinetic- and potential-energy changes are negligible. What net heat-transfer rate into the control volume is required? Enter kW.",
+            "solution_spec": {
+              "answer": 24.0,
+              "unit": "kW",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At steady state with no shaft work or kinetic/potential change, Q̇ = ṁ(h_out − h_in).",
+              "solution": "Q̇ = 1.5 × (136 − 120) = 24.0 kJ/s = 24.0 kW into the control volume.",
+              "lesson_ids": [
+                "transport-1"
+              ],
+              "misconception_ids": [
+                "energy-balance-sign"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -219,6 +273,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Estimate the diffusion time across L = 150 µm for a solute with D = 1.5×10⁻⁹ m²/s using t ≈ L²/D. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 15.0,
+              "unit": "s",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 150 µm to 1.5×10⁻⁴ m before squaring and dividing by D.",
+              "solution": "L = 1.5×10⁻⁴ m, so t ≈ (1.5×10⁻⁴)² ÷ (1.5×10⁻⁹) = 15.0 s.",
+              "lesson_ids": [
+                "transport-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -320,6 +400,33 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Laminar flow of a Newtonian liquid (μ = 1.2×10⁻³ Pa·s) occurs in a tube of radius 0.60 mm and length 0.15 m under a pressure drop of 180 Pa. Using Q = π r⁴ ΔP/(8 μ L), calculate the volumetric flow rate. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 5.089380098815463e-08,
+              "unit": "m^3/s",
+              "tolerance": 0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null,
+              "relative_tolerance": 0.01
+            },
+            "feedback": {
+              "hint": "Convert 0.60 mm to 6.0×10⁻⁴ m before raising to the fourth power.",
+              "solution": "Q = π (6.0×10⁻⁴)⁴ × 180 ÷ (8 × 1.2×10⁻³ × 0.15) = 5.09×10⁻⁸ m³/s under fully developed laminar flow.",
+              "lesson_ids": [
+                "transport-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -385,6 +492,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Heat flows through two thermal resistances in series, 0.25 K/W and 0.55 K/W, under a total temperature difference of 40 K. Calculate the heat flow. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 50.0,
+              "unit": "W",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add the two series resistances first, then divide ΔT by R_total.",
+              "solution": "R_total = 0.25 + 0.55 = 0.80 K/W, so q = 40 / 0.80 = 50.0 W.",
+              "lesson_ids": [
+                "transport-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -415,6 +548,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A slab is supplied with oxygen at one face held at C₀ = 0.25 mol/m³ and sealed at the other, with D = 1.8×10⁻⁹ m²/s and zero-order consumption q = 0.01 mol/(m³·s). Calculate the critical thickness L_c = √(2 D C₀ / q). Enter a value and unit.",
+            "solution_spec": {
+              "answer": 300.0,
+              "unit": "µm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 2 D C₀ / q in m², take the square root, and convert meters to micrometers.",
+              "solution": "2 × 1.8×10⁻⁹ × 0.25 / 0.01 = 9.0×10⁻⁸ m², so L_c = 3.0×10⁻⁴ m = 300 µm.",
+              "lesson_ids": [
+                "transport-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -505,6 +664,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Calculate φ² = q L² / (D C₀) for a 120 µm slab with q = 0.025 mol/(m³·s), D = 1.8×10⁻⁹ m²/s, and C₀ = 0.25 mol/m³. Enter the number.",
+            "solution_spec": {
+              "answer": 0.8,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert L = 120 µm to meters before squaring; φ² is dimensionless.",
+              "solution": "φ² = 0.025 × (1.2×10⁻⁴)² / (1.8×10⁻⁹ × 0.25) = 0.80, which is below the slab critical value φ² = 2.",
+              "lesson_ids": [
+                "transport-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -570,6 +755,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Medium (ρ = 1000 kg/m³, c_p = 4180 J/(kg·K)) flows at 3.0 mL/min and is heated from 20 to 37 °C. What steady heating power is needed? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 3.553,
+              "unit": "W",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 3.0 mL/min to m³/s, multiply by ρ to get ṁ, then compute Q̇ = ṁ c_p ΔT.",
+              "solution": "ṁ = 5.0×10⁻⁵ kg/s; Q̇ = 5.0×10⁻⁵ × 4180 × 17 = 3.553 W.",
+              "lesson_ids": [
+                "transport-6"
+              ],
+              "misconception_ids": [
+                "mlmin-not-converted"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -632,6 +845,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For laminar flow of μ = 8.00×10⁻⁴ Pa·s medium at 3.0 mL/min through 0.60 m of 1.2 mm tubing, calculate ΔP = 128μLQ/(πD⁴). Enter a value and unit.",
+            "solution_spec": {
+              "answer": 471.57,
+              "unit": "Pa",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert Q to m³/s and D to meters before applying Hagen–Poiseuille.",
+              "solution": "Q = 5.0×10⁻⁸ m³/s and D = 1.2×10⁻³ m, giving ΔP = 471.6 Pa.",
+              "lesson_ids": [
+                "transport-6"
+              ],
+              "misconception_ids": [
+                "radius-for-diameter"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -753,6 +994,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Estimate the diffusion time L²/D across L = 1.2 mm for D = 1.8 × 10⁻⁹ m²/s. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 800.0,
+              "unit": "s",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 1.2 mm to meters before squaring and dividing by D.",
+              "solution": "(1.2 × 10⁻³)² / (1.8 × 10⁻⁹) = 800 s, or 13.3 min.",
+              "lesson_ids": [
+                "transport-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1041,6 +1308,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With U = 0.30 mm/s, L = 1.5 mm and D = 1.5 × 10⁻⁹ m²/s, what is the Péclet number UL/D? Enter the number only.",
+            "solution_spec": {
+              "answer": 300.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert both U and L to SI meters before dividing by D.",
+              "solution": "Pe = (3.0 × 10⁻⁴ × 1.5 × 10⁻³) / (1.5 × 10⁻⁹) = 300: advection dominates along this length.",
+              "lesson_ids": [
+                "transport-8"
+              ],
+              "misconception_ids": [
+                "peclet-without-length"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1101,6 +1396,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For fully developed laminar tube flow, Sh = k_c d/D = 3.66. For d = 0.60 mm and D = 2.4 × 10⁻⁹ m²/s, what is k_c? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 14.64,
+              "unit": "μm/s",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve k_c = Sh D / d in m/s, then convert to μm/s.",
+              "solution": "k_c = 3.66 × (2.4 × 10⁻⁹) / (6.0 × 10⁻⁴) = 14.64 μm/s.",
+              "lesson_ids": [
+                "transport-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1265,6 +1586,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For D = 1.6 × 10⁻⁹ m²/s, C₀ = 0.24 mol/m³ and q = 0.016 mol/(m³·s), what is the critical radius R_c = √(6DC₀/q) of a sphere? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 379.4733,
+              "unit": "μm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 6 D C₀ / q in m², take the square root, and convert to micrometers.",
+              "solution": "R_c = √(6 × 1.6 × 10⁻⁹ × 0.24 / 0.016) = √(1.44 × 10⁻⁷) m = 379.5 μm.",
+              "lesson_ids": [
+                "transport-9"
+              ],
+              "misconception_ids": [
+                "slab-for-sphere"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1552,6 +1901,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With V_max = 0.030 mol/(m³·s) and K_m = 0.006 mol/m³, what is the uptake rate at C = 0.018 mol/m³? Enter the number in mol/(m³·s).",
+            "solution_spec": {
+              "answer": 0.0225,
+              "unit": "",
+              "tolerance": 0.0002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate v = V_max C / (K_m + C) using the alternate parameters.",
+              "solution": "v = 0.030 × 0.018 / (0.006 + 0.018) = 0.0225 mol/(m³·s), which is 75% of V_max.",
+              "lesson_ids": [
+                "transport-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1776,6 +2151,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic water-like sphere of diameter 12 mm (V/A = 2.0 mm) cools in air with h = 15 W/(m²·K) and thermal conductivity k = 0.60 W/(m·K). What is the Biot number h(V/A)/k? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.05,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert V/A = 2.0 mm to 0.002 m before computing Bi = h(V/A)/k.",
+              "solution": "Bi = 15 × 0.002 / 0.60 = 0.050, below 0.1 so the lumped-capacitance model applies.",
+              "lesson_ids": [
+                "transport-11"
+              ],
+              "misconception_ids": [
+                "lumped-unchecked"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1971,6 +2374,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A well-mixed chamber of 18 mL is fed at 0.75 mL/min. What is the mean residence time V/Q? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 24.0,
+              "unit": "min",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the chamber volume V by the volumetric flow rate Q.",
+              "solution": "τ = 18 / 0.75 = 24.0 min.",
+              "lesson_ids": [
+                "transport-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2916,6 +3345,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A channel of radius 80 μm supplies a tissue cylinder of outer radius 160 μm with q = 0.024 mol/(m³·s) and D = 1.6 × 10⁻⁹ m²/s. Using ΔC = (q/(4D))[2R_t² ln(R_t/r_c) − (R_t² − r_c²)], what is the radial drop? Enter the number in mol/m³.",
+            "solution_spec": {
+              "answer": 0.06108,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert both radii to meters, evaluate the geometric bracket in m², and multiply by q/(4D).",
+              "solution": "q/(4D) = 3.75 × 10⁶ s/m² and the bracket is 1.629 × 10⁻⁸ m², giving ΔC = 0.0611 mol/m³.",
+              "lesson_ids": [
+                "transport-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3354,6 +3809,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Transfer 1800 J from a reservoir at 450 K to one at 300 K. For the two-reservoir system, what is total entropy generation in J/K? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "J/K",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute S_gen = Q(1/T_cold − 1/T_hot) using kelvin temperatures.",
+              "solution": "S_gen = 1800 × (1/300 − 1/450) = 6.0 − 4.0 = 2.0 J/K.",
+              "lesson_ids": [
+                "transport-14"
+              ],
+              "misconception_ids": [
+                "finite-temperature-difference"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -3549,6 +4032,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At 310 K, what is ΔrG° in kJ/mol if K=5.00? Use R=8.314 J mol⁻¹ K⁻¹.",
+            "solution_spec": {
+              "answer": -4.148,
+              "unit": "kJ/mol",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate ΔrG° = −R T ln K in J/mol and divide by 1000 for kJ/mol.",
+              "solution": "−(8.314)(310)ln(5.00)/1000 = -4.15 kJ/mol.",
+              "lesson_ids": [
+                "transport-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3834,6 +4343,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Treat the synthetic liquid as incompressible with ρ = 1000 kg/m³ and g = 9.81 m/s². A synthetic medium with c_p = 4180 J/(kg·K) flows at 18 mL/min and is warmed from 22 °C to 37 °C. Neglecting pressure, kinetic and height terms, what heating power is needed, in W? Enter the number only.",
+            "solution_spec": {
+              "answer": 18.81,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 18 mL/min to kg/s using ρ = 1000 kg/m³, then compute Q̇ = ṁ c_p ΔT.",
+              "solution": "ṁ = 3.0 × 10⁻⁴ kg/s, so Q̇ = 3.0 × 10⁻⁴ × 4180 × 15 = 18.81 W.",
+              "lesson_ids": [
+                "transport-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

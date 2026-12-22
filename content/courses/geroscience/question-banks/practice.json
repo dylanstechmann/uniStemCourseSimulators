@@ -169,6 +169,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In the lesson's synthetic life table, 47 treated mice are alive at 27 months and 35 are alive at 30 months, with no censoring. What is the probability that a treated mouse alive at 27 months dies before 30 months? Enter a proportion between 0 and 1.",
+            "solution_spec": {
+              "answer": 0.2553,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the deaths during the interval by the number alive at its start.",
+              "solution": "Twelve treated mice died (47 − 35), so the interval death probability is 12/47 ≈ 0.2553. It describes one age band without uncertainty and is not the same as an instantaneous hazard.",
+              "lesson_ids": [
+                "geroscience-5"
+              ],
+              "misconception_ids": [
+                "interval-probability-uses-starting-cohort"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -201,6 +229,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A cohort's monthly mortality hazard is 0.012 at 20 months and 0.096 at 38 months. Assuming a Gompertz hazard μ(t) = A·e^(G·t) across this range, what is the mortality-rate doubling time in months?",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find G as the natural log of the hazard ratio divided by the age difference, then use ln 2 / G.",
+              "solution": "G = ln(0.096/0.012)/(38 − 20) = ln 8/18 ≈ 0.1155 per month, so MRDT = ln 2 / G = 6.0 months: hazard doubles three times in 18 months. The value summarizes the fitted model over this age range, not a direct measurement of an aging rate.",
+              "lesson_ids": [
+                "geroscience-5"
+              ],
+              "misconception_ids": [
+                "doubling-time-equals-lifespan-gain"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -469,6 +525,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Targeted sequencing of whole-blood DNA covers a DNMT3A position with 800 reads, of which 72 carry a variant. Assuming a heterozygous autosomal mutation without copy-number change, what fraction of sampled nucleated cells carries it? Enter a proportion between 0 and 1.",
+            "solution_spec": {
+              "answer": 0.18,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the variant allele fraction, then account for one mutant allele in each diploid mutant cell.",
+              "solution": "VAF = 72/800 = 0.09. Each heterozygous mutant cell contributes one mutant allele of two, so about 2 × 0.09 = 0.18 of sampled cells carry the variant. Loss of heterozygosity, an X-linked locus in a male, or a mixed compartment would change this conversion.",
+              "lesson_ids": [
+                "geroscience-7"
+              ],
+              "misconception_ids": [
+                "vaf-equals-cell-fraction"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -638,6 +722,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A reference calibration gives clock age = 5 + 0.90 × chronological age. A 60-year-old's sample reads a clock age of 62. What is this person's age acceleration in years? Use a negative sign if the clock is younger than predicted.",
+            "solution_spec": {
+              "answer": 3.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the calibrated prediction for this chronological age, then subtract it from the measured clock age.",
+              "solution": "The predicted clock age is 5 + 0.90 × 60 = 59.0, so age acceleration is 62 − 59.0 = +3.0 years. The raw difference (62 − 60 = +2.0) would understate the residual because the calibration slope is below 1.",
+              "lesson_ids": [
+                "geroscience-8"
+              ],
+              "misconception_ids": [
+                "raw-difference-is-acceleration"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -930,6 +1042,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic tissue cohort averages 320 base substitutions per cell at age 25 and 1670 at age 75. Calculate the average accumulation rate in substitutions per cell per year. Enter the number only.",
+            "solution_spec": {
+              "answer": 27.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the change in count by the change in age (50 years).",
+              "solution": "(1670 − 320) / 50 = 27.0 per year. This is an average over 50 years from two cross-sectional points; it does not show a constant rate.",
+              "lesson_ids": [
+                "geroscience-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1086,6 +1224,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Old cells in the synthetic autophagy assay have normalized LC3-II of 1.8 without a lysosomal inhibitor and 2.4 with it. Calculate autophagic flux as the difference. Enter the number only.",
+            "solution_spec": {
+              "answer": 0.6,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Flux is the value with the inhibitor minus the value without it.",
+              "solution": "2.4 − 1.8 = 0.6 normalized LC3-II units over the fixed window. Despite higher resting LC3-II than young cells, the smaller inhibitor-induced accumulation indicates lower flux.",
+              "lesson_ids": [
+                "geroscience-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1179,6 +1343,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Of 250 cells scored for mtDNA heteroplasmy, 55 have a mutant fraction above a 70% threshold. What percentage of cells are above threshold?",
+            "solution_spec": {
+              "answer": 22.0,
+              "unit": "%",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the count above threshold by the number scored and express as a percentage.",
+              "solution": "55/250 = 22%. The number of cells past the threshold, not the average mutant fraction, predicts how many are biochemically defective.",
+              "lesson_ids": [
+                "geroscience-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1242,6 +1432,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Median survival is 750 days in control animals and 840 days in treated animals. Calculate the percent change in median survival. Enter the number only.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Percent change = (treated − control) / control × 100.",
+              "solution": "(840 − 750) / 750 × 100 = 12.0%. Median survival describes the typical animal.",
+              "lesson_ids": [
+                "geroscience-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1406,6 +1622,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Five animals resected on day 7 had scar areas of [18, 21, 16, 20, 17] percent of left-ventricular area at day 21. Calculate the mean. Enter the number only.",
+            "solution_spec": {
+              "answer": 18.4,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add the five values and divide by five.",
+              "solution": "(18 + 21 + 16 + 20 + 17) / 5 = 18.4%. Animals, not tissue sections, are the independent units.",
+              "lesson_ids": [
+                "geroscience-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1570,6 +1812,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Use n = 2 (z(1−α/2) + z(1−β))² / d² with z(1−α/2) = 1.96 and z(1−β) = 0.84 to find the animals needed per group for a standardized effect d = 0.4. Round up to a whole animal. Enter the number only.",
+            "solution_spec": {
+              "answer": 98,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add the two z values, square the sum, multiply by 2 and divide by d².",
+              "solution": "(1.96 + 0.84)² = 7.8400; 2 × 7.8400 / 0.16 = 98.0, so 98 animals per group. Smaller standardized effects require sharply larger samples.",
+              "lesson_ids": [
+                "geroscience-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1630,6 +1898,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A study tests 8 independent endpoints, each at α = 0.05, when no true effect exists. What is the probability of at least one false positive? Enter a probability between 0 and 1.",
+            "solution_spec": {
+              "answer": 0.3366,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 1 − (1 − α) raised to the number of endpoints.",
+              "solution": "1 − 0.95⁸ ≈ 0.3366. Testing multiple endpoints without adjustment inflates the family-wise false-positive probability.",
+              "lesson_ids": [
+                "geroscience-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1727,6 +2021,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Over three years the event rate was 12% in control and 8% in treated participants. Calculate the number needed to treat. Enter the number only.",
+            "solution_spec": {
+              "answer": 25.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "NNT is 1 divided by the absolute risk reduction (as a proportion).",
+              "solution": "ARR = 0.12 − 0.08 = 0.04, so NNT = 1 / 0.04 = 25 over the trial period.",
+              "lesson_ids": [
+                "geroscience-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1927,6 +2247,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic aging score has between-person SD 6 years and within-person (repeat-measurement) SD 2 years. What is the ICC? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.9,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "ICC = between variance / total variance; square the SDs.",
+              "solution": "36 / (36 + 4) = 0.900.",
+              "lesson_ids": [
+                "geroscience-15"
+              ],
+              "misconception_ids": [
+                "sd-instead-of-variance"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -2116,6 +2464,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Using d = 4(z₁ + z₂)²/(ln HR)² with z₁ = 1.96 and z₂ = 0.8416, how many deaths are needed to detect a hazard ratio of 0.75? Enter the number only (unrounded).",
+            "solution_spec": {
+              "answer": 379.36,
+              "unit": "",
+              "tolerance": 2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Square the sum of z values, multiply by 4 and divide by the squared log hazard ratio.",
+              "solution": "4 × 7.849 / (ln 0.75)² ≈ 379.36 deaths (380 deaths rounded up).",
+              "lesson_ids": [
+                "geroscience-16"
+              ],
+              "misconception_ids": [
+                "animals-not-events"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -3070,6 +3446,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic non-aging population has a constant extrinsic hazard of 0.25 per year. What fraction of a cohort survives to age 6? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.2231,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "With a constant hazard μ, l(a) = e^(−μa).",
+              "solution": "l(6) = e^(−0.25 × 6) = e^(−1.5) ≈ 0.2231. Less than a quarter of the cohort reaches age 6 under constant extrinsic mortality alone.",
+              "lesson_ids": [
+                "geroscience-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3190,6 +3592,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a synthetic discrete model, each year an individual survives with probability p = 0.75 and, from age 1 onward, produces one offspring for each year it is alive. What is the expected lifetime number of offspring? Enter the number only.",
+            "solution_spec": {
+              "answer": 3.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum the geometric series p + p² + p³ + …",
+              "solution": "p/(1 − p) = 0.75 / 0.25 = 3.0.",
+              "lesson_ids": [
+                "geroscience-17"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

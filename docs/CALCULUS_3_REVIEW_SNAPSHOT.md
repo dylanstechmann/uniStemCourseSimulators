@@ -1,12 +1,12 @@
 # Calculus III review snapshot
 
-This identifies a public package, not mathematical approval or course equivalence.
+This identifies the public package; a digest does not approve mathematical, physical or course-depth claims.
 
-- **Course package:** `calculus-3` 0.7.0
-- **Public package archive SHA-256:** `15b61ff18c764042776fae5d0df790a97398c08e71a10c5928cfc1c7d0ab46b7`
-- **Manifest SHA-256:** `6a80b5c812d0d0b55880ed5b9bd612e89c0062ea7e8fbd18dda4acb681627326`
-- **Archive inventory:** 34 files, 546,126 bytes
-- **Calculated:** 2026-10-28
+- **Course package:** `calculus-3` 0.7.1
+- **Public package archive SHA-256:** `7913e63929fbea4a7a772a92f400f665f50bfe992fd19407c59f90995817765c`
+- **Manifest SHA-256:** `0ef5ccb546563e101aa8d3828d02bd62aee92b042866562869d08517a6de5e45`
+- **Archive inventory:** 34 files, 560,244 bytes
+- **Calculated:** 2026-12-22
 - **Reproduce:** `python tools/course_package_digest.py --course-id calculus-3`
 
-A scope crosswalk compares the package with MIT OCW 18.02SC Fall 2010 and the Harvard Math 21a Summer 2003 lecture plan by part, session and lecture titles. Two original readings close the gaps it found: acceleration, curvature and swept area for space curves in week 2, and mass, average value and moments of inertia in week 9, with six objectives, 26 practice items and eight cards. All curves, plates and solids are synthetic. The package remains partial, unreviewed and formative-only; the previous 0.6.0 snapshot is preserved.
+Version 0.7.1 adds deterministic `authored-variants-v1` seeded numeric alternates (`alternate-1`) across 15 core public practice items with independently recomputed keys while leaving every base prompt, key, unit policy and tolerance unchanged. The package remains partial, unreviewed and formative-only; the previous [0.7.0 snapshot](CALCULUS_3_REVIEW_SNAPSHOT-0.7.0.md) is preserved verbatim.

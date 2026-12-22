@@ -4,43 +4,79 @@
 
 ## Learning objectives
 
-- Formulate shifted temperature intervals and problem-table enthalpy cascades for a stated minimum approach $\Delta T_{\min}$.
-- Recompute minimum hot and cold utility targets ($Q_{H,\min}, Q_{C,\min}$), pinch locations and Carnot/Rankine shaft-work coupling bounds.
-- Evaluate HEN stream-count/CP rules above and below the pinch and missing fouling, control-bypass or utility-reliability evidence with HOLD.
+- Derive shifted-temperature intervals and problem-table enthalpy cascades to compute thermodynamic minimum hot and cold utility targets ($Q_{H,\min}, Q_{C,\min}$) and pinch locations for any stated $\Delta T_{\min}$.
+- Derive Second-Law Gouy–Stodola heat-exchanger exergy destruction ($\dot{E}_{x,\text{dest}}$) and backpressure Rankine cogeneration shaft power to place utilities, turbines and heat pumps rigorously relative to the pinch.
+- Apply HEN stream-count/$CP$ feasibility and stream-splitting rules above and below the pinch while enforcing fail-closed **HOLD** gates for missing fouling, control-bypass or utility-reliability evidence.
 
-## Shifted temperatures and the problem-table cascade
+## 1. Shifted temperatures and the problem-table cascade
 
-In Module 1, bounded heat recovery was evaluated using a single overall $\min(\text{hot}, \text{cold})$ accounting bound while noting that temperature feasibility remained unverified. Pinch analysis supplies the thermodynamic temperature check before any heat-exchanger network (HEN) is sketched. Given a declared minimum approach temperature $\Delta T_{\min}$ between hot and cold streams, each hot stream temperature is shifted downward by $\Delta T_{\min}/2$ ($T^* = T - \Delta T_{\min}/2$) and each cold stream temperature is shifted upward by $\Delta T_{\min}/2$ ($T^* = T + \Delta T_{\min}/2$). Within every shifted temperature interval $[T^*_{k}, T^*_{k+1}]$, hot streams can transfer heat to cold streams with at least $\Delta T_{\min}$ actual driving force.
+In Module 1, heat recovery was screened through a First-Law scalar ceiling $\min(\dot{Q}_H, \dot{Q}_C)$ that deferred Second-Law temperature feasibility. **Pinch analysis** (Linnhoff methodology) establishes exact thermodynamic utility targets *before* any heat-exchanger network (HEN) topology is drawn. Given a declared minimum approach temperature $\Delta T_{\min} > 0$, define shifted (interval) temperatures $T^*$ by lowering every hot stream by $\Delta T_{\min}/2$ and raising every cold stream by $\Delta T_{\min}/2$:
 
-Consider a synthetic two-stream example with $\Delta T_{\min} = 10$ K: hot stream H1 cools from $440$ K to $320$ K with heat-capacity flowrate $CP_H = 4.0$ kW/K (total hot duty $480$ kW), and cold stream C1 heats from $330$ K to $410$ K with $CP_C = 5.5$ kW/K (total cold duty $440$ kW). A naive overall balance might suggest $480 > 440$ kW means zero external heating is required. Shifting temperatures gives H1 on $[435, 315]$ K and C1 on $[335, 415]$ K, defining three intervals:
+$$T_H^* = T_H - \frac{\Delta T_{\min}}{2}, \qquad T_C^* = T_C + \frac{\Delta T_{\min}}{2}.$$
 
-1. $[435, 415]$ K (H1 only): $\Delta H_1 = 4.0 \times 20 = +80$ kW surplus.
-2. $[415, 335]$ K (H1 and C1): $\Delta H_2 = (4.0 - 5.5) \times 80 = -120$ kW deficit.
-3. $[335, 315]$ K (H1 only): $\Delta H_3 = 4.0 \times 20 = +80$ kW surplus.
+Whenever $T_H^* \ge T_C^*$ inside any interval $[T_{k+1}^*, T_k^*]$, actual temperatures automatically satisfy $T_H - T_C \ge \Delta T_{\min}$. Sorting all unique supply and target shifted temperatures from highest ($T_1^*$) to lowest ($T_{m+1}^*$) partitions the process into $m$ intervals. For interval $k$ spanning $\Delta T_k^* = T_k^* - T_{k+1}^*$, the net enthalpy residual is:
 
-Cascading from zero hot utility yields cumulative residuals $0 \to +80 \to -40 \to +40$ kW. Because heat cannot flow uphill from cold intervals to hot intervals, the most negative cumulative deficit ($-40$ kW) establishes the minimum hot utility target $Q_{H,\min} = 40$ kW. Adding $40$ kW at the top shifts the cascade to $40 \to 120 \to 0 \to 80$ kW: the pinch occurs at shifted temperature $T^* = 335$ K (actual $340$ K hot / $330$ K cold), minimum cold utility is $Q_{C,\min} = 80$ kW, and maximum process-to-process heat recovery is $Q_{rec,\max} = 480 - 80 = 440 - 40 = 400$ kW. This targeting calculation is thermodynamic accounting only; it provides no exchanger surface area, pressure-drop allowance or mechanical TEMA rating.
+$$\Delta H_k = \left(\sum_{i \in \mathcal{H}_k} CP_{H,i} - \sum_{j \in \mathcal{C}_k} CP_{C,j}\right)\Delta T_k^*,$$
 
-## Pinch decomposition and stream-splitting rules
+where $CP = \dot{m} c_p$ is the stream heat-capacity flow rate ($\text{kW/K}$). Cascading residuals downward from zero initial hot utility defines cumulative heat flows $R_0 = 0$, $R_k = R_{k-1} + \Delta H_k$. Because the Second Law prohibits heat from flowing uphill from colder intervals to hotter intervals, every corrected cascade value must remain non-negative, fixing the exact minimum hot utility, minimum cold utility and maximum process-to-process heat recovery:
 
-The pinch divides the heat-recovery problem into two thermodynamically independent regions: a heat-sink region above the pinch requiring external heating $Q_{H,\min}$ and a heat-source region below the pinch rejecting external cooling $Q_{C,\min}$. Three golden rules preserve minimum utility targets:
+$$Q_{H,\min} = \max\!\left(0,\,-\min_{1 \le k \le m} R_k\right), \qquad Q_{C,\min} = R_m + Q_{H,\min}, \qquad Q_{\text{rec},\max} = \sum \dot{Q}_H - Q_{C,\min} = \sum \dot{Q}_C - Q_{H,\min}.$$
 
-- **No heat transfer across the pinch:** transferring $Q_x$ kW from above the pinch to below the pinch increases both $Q_{H,\min}$ and $Q_{C,\min}$ by $Q_x$.
-- **No external cooling above the pinch:** cooling a hot stream above the pinch wastes heat needed by the sink region.
-- **No external heating below the pinch:** heating a cold stream below the pinch forces extra cold utility rejection.
+Verify this on the synthetic baseline with $\Delta T_{\min} = 10\text{ K}$: hot stream `H1` cools from $440\text{ K}$ to $320\text{ K}$ at $CP_H = 4.0\text{ kW/K}$ ($\dot{Q}_H = 480\text{ kW}$), and cold stream `C1` heats from $330\text{ K}$ to $410\text{ K}$ at $CP_C = 5.5\text{ kW/K}$ ($\dot{Q}_C = 440\text{ kW}$). A naive First-Law balance ($480 > 440\text{ kW}$) would falsely predict zero hot utility! Shifting by $\Delta T_{\min}/2 = 5\text{ K}$ maps `H1` to $[435, 315]\text{ K}$ and `C1` to $[335, 415]\text{ K}$:
 
-At the pinch boundary itself, matching hot and cold streams requires strict feasibility checks. Above the pinch (where streams approach the pinch from higher temperature), every hot stream must have a cold match such that $N_H \le N_C$ and $CP_H \le CP_C$ for each match so the temperature difference never drops below $\Delta T_{\min}$. Below the pinch (where streams leave the pinch toward lower temperature), every cold stream must be matched with $N_C \le N_H$ and $CP_C \le CP_H$. Whenever stream counts or $CP$ ratios violate these inequalities, stream splitting is required before assigning conceptual matches.
+1. Interval 1 ($[435, 415]\text{ K}$, `H1` only): $\Delta H_1 = 4.0 \times 20 = +80\text{ kW}$; unadjusted $R_1 = +80\text{ kW}$.
+2. Interval 2 ($[415, 335]\text{ K}$, `H1` and `C1`): $\Delta H_2 = (4.0 - 5.5) \times 80 = -120\text{ kW}$; unadjusted $R_2 = -40\text{ kW}$.
+3. Interval 3 ($[335, 315]\text{ K}$, `H1` only): $\Delta H_3 = 4.0 \times 20 = +80\text{ kW}$; unadjusted $R_3 = +40\text{ kW}$.
 
-## Utility placement and shaft-work integration
+Because $\min R_k = -40\text{ kW}$, we obtain $Q_{H,\min} = 40\text{ kW}$, shifted cascade $40 \to 120 \to 0 \to 80\text{ kW}$, pinch at $T^* = 335\text{ K}$ (actual $340\text{ K}$ hot / $330\text{ K}$ cold), $Q_{C,\min} = 80\text{ kW}$, and $Q_{\text{rec},\max} = 480 - 80 = 440 - 40 = 400\text{ kW}$. These targets are thermodynamic bounds only—never TEMA shell-and-tube area ratings or pressure-drop approvals.
 
-Industrial sites integrate process heating with steam headers, refrigeration cycles, heat pumps and Rankine cogeneration turbines. Placing a backpressure steam turbine across a process heat demand converts high-pressure boiler enthalpy drop into shaft or electrical power while exhausting latent heat above the pinch (where the process acts as a heat sink). By contrast, exhausting turbine steam below the pinch simply rejects heat into cooling water, yielding poor marginal fuel-to-power efficiency.
+## 2. Pinch decomposition, stream-splitting rules and $\Delta T_{\min}$ trade-off
 
-In a synthetic cogeneration accounting check, suppose $10.0$ kg/s of high-pressure generic utility steam expands from inlet enthalpy $3200$ kJ/kg to actual exhaust enthalpy $2750$ kJ/kg (versus an isentropic limit of $2600$ kJ/kg) with mechanical-electrical efficiency $\eta_m = 0.96$. Modeled shaft power is $W_{el} = \dot{m}(h_{in} - h_{out})\eta_m = 10.0(3200 - 2750)(0.96) = 4320$ kW. Using the actual enthalpy drop rather than the isentropic ideal drop prevents overstating shaft work by one third. Similarly, heat pumps and vapor recompression only save primary energy when lifted across the pinch; lifting heat entirely above or below the pinch wastes shaft work.
+The pinch splits the process into a net **heat sink above the pinch** (requiring only $Q_{H,\min}$) and a net **heat source below the pinch** (rejecting only $Q_{C,\min}$). Achieving minimum utility targets obeys three strict golden rules: (1) **no heat transfer across the pinch** (moving $Q_x$ across the pinch penalizes *both* $Q_{H,\min}$ and $Q_{C,\min}$ by $+Q_x$, doubling the utility penalty); (2) **no external cooling above the pinch**; and (3) **no external heating below the pinch**.
 
-## Operability, fouling and HOLD boundaries
+Synthesizing conceptual matches starting immediately at the pinch requires strict stream-count and $CP$ inequalities so local temperature approaches never shrink below $\Delta T_{\min}$ moving away from the pinch:
 
-Maximum heat recovery often produces tightly coupled networks with narrow driving forces, bypass control loops and start-up sensitivity. If fouling factors, minimum turndown velocities, relief scenarios on blocked-in exchangers, or utility-header backup capacities are omitted from the evidence dossier, the HEN review remains **unresolved** and stays on **HOLD** at G1–G3. Never mistake a minimum-utility target or composite-curve diagram for a rated shell-and-tube or plate-frame exchanger specification.
+$$\text{Above the pinch:}\quad N_H \le N_C \quad \text{and} \quad CP_H \le CP_C \quad (\text{every pinch match}),$$
 
-Common mistakes include computing overall energy deficits instead of building the problem-table cascade, crossing the pinch with process or utility streams, neglecting $CP$ feasibility rules at the pinch, and substituting isentropic enthalpy drops for actual turbine shaft-work estimates.
+$$\text{Below the pinch:}\quad N_C \le N_H \quad \text{and} \quad CP_C \le CP_H \quad (\text{every pinch match}).$$
+
+Whenever stream counts or $CP$ values violate these inequalities, stream splitting is mandatory before assigning matches. Moreover, selecting $\Delta T_{\min}$ governs the classic capital-energy trade-off: shrinking $\Delta T_{\min}$ reduces utility bills ($Q_{H,\min}, Q_{C,\min}$) but shrinks logarithmic mean temperature difference ($\Delta T_{\text{lm}}$), driving required exchanger area $A \approx Q / (U \Delta T_{\text{lm}})$ asymptotically upward toward infinity as $\Delta T_{\min} \to 0$.
+
+## 3. Second-Law exergy destruction and utility shaft-work integration
+
+### 3.1 Gouy–Stodola exergy destruction across finite temperature differences
+
+Every finite temperature drop in a heat exchanger generates irreversible entropy and destroys mechanical work potential (exergy). Consider steady heat duty $\dot{Q}$ transferred from an isothermal hot stream at absolute temperature $T_H$ to an isothermal cold sink at $T_C < T_H$ in an environment with ambient dead-state temperature $T_0$. Writing the steady entropy balance across the exchanger control volume yields entropy generation rate $\dot{S}_{\text{gen}}$:
+
+$$\dot{S}_{\text{gen}} = \frac{\dot{Q}}{T_C} - \frac{\dot{Q}}{T_H} = \dot{Q}\left(\frac{1}{T_C} - \frac{1}{T_H}\right) = \dot{Q}\,\frac{T_H - T_C}{T_H T_C} > 0.$$
+
+By the **Gouy–Stodola theorem**, the rate of lost work (exergy destruction) equals $T_0 \dot{S}_{\text{gen}}$:
+
+$$\dot{E}_{x,\text{dest}} = T_0\,\dot{S}_{\text{gen}} = T_0\,\dot{Q}\left(\frac{1}{T_C} - \frac{1}{T_H}\right) = \dot{Q}\,T_0\,\frac{T_H - T_C}{T_H T_C}.$$
+
+Note the equivalent Carnot interpretation: transferring $\dot{Q}$ at $T_H$ carries thermal exergy $\dot{Q}(1 - T_0/T_H)$, while receiving it at $T_C$ preserves only $\dot{Q}(1 - T_0/T_C)$, destroying the difference $\dot{Q} T_0 (1/T_C - 1/T_H)$. For a synthetic condensing-to-boiling match transferring $\dot{Q} = 600\text{ kW}$ from $T_H = 500\text{ K}$ to $T_C = 400\text{ K}$ at $T_0 = 300\text{ K}$, $\dot{E}_{x,\text{dest}} = 300(600)(1/400 - 1/500) = 90.0\text{ kW}$ (not the simple Carnot work $600(1 - 400/500) = 120.0\text{ kW}$, which omits the $T_0/T_C$ ambient reference factor!). Large driving forces ($T_H \gg T_C$)—especially downgrading high-pressure utility steam to low-temperature heating below the pinch—destroy substantial shaft-work potential.
+
+### 3.2 Rankine cogeneration turbines and heat-pump placement
+
+Site-wide utility integration places backpressure steam turbines **above the pinch** so turbine exhaust latent heat satisfies process heat demand ($Q_{H,\min}$) rather than dumping to cooling water, converting fuel enthalpy into electricity at near-unity marginal thermal utilization. Conversely, exhausting turbine steam below the pinch simply adds cooling load. For generic steam flow $\dot{m}$ expanding from inlet enthalpy $h_{\text{in}}$ to actual exhaust enthalpy $h_{\text{out}} = h_{\text{in}} - \eta_{\text{is}}(h_{\text{in}} - h_{\text{out,is}})$ with mechanical-electrical efficiency $\eta_m$, delivered electrical shaft power is:
+
+$$\dot{W}_{\text{el}} = \dot{m}\,(h_{\text{in}} - h_{\text{out}})\,\eta_m.$$
+
+With $\dot{m} = 10.0\text{ kg/s}$, $h_{\text{in}} = 3200\text{ kJ/kg}$, actual $h_{\text{out}} = 2750\text{ kJ/kg}$ (versus isentropic limit $2600\text{ kJ/kg}$) and $\eta_m = 0.96$, $\dot{W}_{\text{el}} = 10.0(3200 - 2750)(0.96) = 4320\text{ kW}$; using the ideal isentropic drop would overstate shaft work by $33.3\%$. Similarly, industrial heat pumps and mechanical vapor recompression save primary energy **only** when lifting waste heat from below the pinch to above the pinch; lifting entirely within one side of the pinch merely converts high-grade shaft work into unnecessary heat or cooling load.
+
+## 4. Quantitative comparison: pinch, exergy and utility placement trade-offs
+
+| Integration Decision | Governing Thermodynamic Relation | Baseline Synthetic Output | Second-Law / Operability Consequence | Mandatory G1–G3 Evidence |
+| --- | --- | --- | --- | --- |
+| Problem-table targeting | $Q_{H,\min} = \max(0, -\min R_k)$ | $Q_{H,\min}=40, Q_{C,\min}=80, Q_{\text{rec}}=400\text{ kW}$ | Exposes pinch at $T^*=335\text{ K}$ missed by First-Law sum | Stream $CP(T)$ accuracy & phase-change plateaus |
+| Crossing the pinch by $Q_x$ | $\Delta Q_H = +Q_x,\; \Delta Q_C = +Q_x$ | Doubles utility penalty ($2 Q_x$) | Destroys exergy and inflates both furnace and cooling tower loads | Audit match table against $T_{\text{pinch}}^*$ |
+| Exchanger exergy loss | $\dot{E}_{x,\text{dest}} = T_0 \dot{Q}(1/T_C - 1/T_H)$ | $90.0\text{ kW}$ ($600\text{ kW}$, $500 \to 400\text{ K}$) | Quantifies lost shaft work across oversized $\Delta T$ | Balance $\dot{E}_{x,\text{dest}}$ against exchanger area cost |
+| Backpressure turbine | $\dot{W}_{\text{el}} = \dot{m}(h_{\text{in}} - h_{\text{out}})\eta_m$ | $4320\text{ kW}$ (actual vs $5760\text{ kW}$ isentropic) | Appropriate only when exhaust condenses above the pinch | Actual turbine efficiency curve & backup header |
+| Heat pump placement | Lift across pinch ($\text{COP} = \dot{Q}_H / \dot{W}$) | Saves $Q_H$ and $Q_C$ simultaneously | Useless or energy-negative if placed wholly above or below pinch | Compressor reliability, $\Delta T_{\text{lift}}$ & tariff check |
+
+## 5. Operability, fouling failure modes and HOLD criteria
+
+Maximum heat recovery creates tightly coupled feedback paths where a fouling layer or flow upset on one process stream propagates thermal disturbances across the entire plant. Four recurrent failure modes arise in HEN design: (1) computing global enthalpy deficits instead of shifted problem-table cascades; (2) crossing the pinch with process matches, distillation reboilers/condensers or steam exhausts; (3) violating pinch $CP$ feasibility rules without stream splitting; and (4) ignoring startup heaters, control bypasses, minimum turndown velocities, fouling margins and blocked-in thermal-expansion relief scenarios. Missing fouling resistance bounds, unverified bypass controllability or absent backup utility capacity keeps G1–G3 on **HOLD**.
 
 ## Scope and sources
 

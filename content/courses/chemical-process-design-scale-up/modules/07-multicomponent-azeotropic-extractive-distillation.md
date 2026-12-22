@@ -4,40 +4,85 @@
 
 ## Learning objectives
 
-- Distinguish direct, indirect and heuristic multicomponent distillation sequences using relative volatility, feed splits and non-sharp separation boundaries.
-- Recompute Fenske minimum stages, Underwood minimum reflux bounds and Gilliland correlation approximations under declared constant-relative-volatility assumptions.
-- Evaluate residue-curve distillation boundaries, entrainer selection criteria and missing VLE/entrainer-recovery evidence with HOLD for unresolved gaps.
+- Distinguish direct, indirect, heuristic and thermally coupled multicomponent distillation sequences using relative volatility, feed splits, vapor traffic and non-sharp separation boundaries.
+- Derive and recompute Fenske minimum stages, Underwood minimum reflux bounds and Molokanov–Gilliland theoretical stage estimates under declared constant-relative-volatility assumptions.
+- Evaluate ternary residue-curve distillation boundaries, pressure-swing and entrainer-assisted separation topologies, and fail-closed **HOLD** gates for missing VLE or entrainer-recovery evidence.
 
-## Separation sequencing for multicomponent mixtures
+## 1. Combinatorial separation sequencing and vapor-load screening
 
-When a synthetic feed stream carries three or more generic accounting species (such as light component A, intermediate B and heavy component C ordered from most volatile to least volatile), choosing the order of simple sharp distillation columns defines the vapor traffic, reboiler temperature level and condenser cooling demand across the separation train. In a direct sequence, the lightest component A is taken overhead first, leaving B and C for a downstream column. In an indirect sequence, the heaviest component C leaves in the first bottoms stream, leaving A and B for the second tower. Neither sequence is universally superior; both depend on relative volatilities, feed composition, product purity specifications and heat-integration constraints.
+When a synthetic feed stream carries $C \ge 3$ generic accounting components ordered by decreasing volatility ($\mathrm{A}$ lightest, $\mathrm{B}$ intermediate, $\mathrm{C}$ heaviest), sharp simple distillation trains require $C - 1$ columns. The number of distinct simple-column sequences grows super-exponentially via the Catalan recurrence:
 
-Shortcut heuristics provide screening guidance rather than design authority. Removing corrosive, reactive or thermally sensitive components early reduces downstream equipment exposure. Separating the largest molar fraction early can lower total vapor flow through subsequent columns, while delaying the most difficult split (lowest relative volatility near unity) avoids carrying extra inert mass through a high-reflux tower. For a synthetic three-component comparison with total feed 100 kmol/h (40 A, 40 B, 20 C), a direct sequence taking $D_1 = 40$ kmol/h at declared reflux ratio $R_1 = 1.5$ and then $D_2 = 40$ kmol/h at $R_2 = 2.0$ carries an overhead vapor load $V_1 + V_2 = (R_1 + 1)D_1 + (R_2 + 1)D_2 = 2.5(40) + 3.0(40) = 220$ kmol/h. Under an alternate feed split (30 A, 50 B, 20 C) with $R_1 = 2.0$ and $R_2 = 1.8$, total vapor load shifts to $3.0(30) + 2.8(50) = 230$ kmol/h. These numbers compare declared shortcut vapor traffic only; they do not price columns, rate condensers or establish hydraulic feasibility.
+$$N_{\text{seq}}(C) = \frac{\big[2(C - 1)\big]!}{C!\,(C - 1)!}.$$
 
-## Fenske–Underwood–Gilliland shortcut bounds
+For $C = 3$, two simple sequences exist ($N_{\text{seq}}(3) = 2$): the **direct sequence**, taking lightest $\mathrm{A}$ overhead first ($\mathrm{A}/\mathrm{BC}$ followed by $\mathrm{B}/\mathrm{C}$), and the **indirect sequence**, rejecting heaviest $\mathrm{C}$ in the first bottoms ($\mathrm{AB}/\mathrm{C}$ followed by $\mathrm{A}/\mathrm{B}$). By $C = 5$, $N_{\text{seq}}(5) = 14$, and by $C = 6$, $N_{\text{seq}}(6) = 42$—before even counting thermally coupled Petlyuk or dividing-wall columns (DWC) that reduce remixing entropy losses for intermediate-rich feeds.
 
-Preliminary stage and reflux screening often relies on the Fenske–Underwood–Gilliland (FUG) framework for ideal or nearly constant-relative-volatility mixtures. The Fenske equation estimates minimum theoretical equilibrium stages at total reflux between a light key (A) and heavy key (B):
+Sequence screening uses total vapor traffic $\sum V_k$ as a first-order proxy for combined reboiler energy and column cross-sectional area. Under constant molar overflow with total condenser and saturated-liquid reflux, each column's vapor load is $V_k = (R_k + 1) D_k$, giving total train vapor load:
 
-$N_{\min} = \frac{\ln\left[\left(\frac{x_{D,A}}{x_{D,B}}\right)\left(\frac{x_{W,B}}{x_{W,A}}\right)\right]}{\ln(\alpha_{AB})}$.
+$$V_{\text{total}} = \sum_{k=1}^{C-1} (R_k + 1)\, D_k.$$
 
-For a fictional split with $x_{D,A} = 0.96$, $x_{D,B} = 0.04$, $x_{W,A} = 0.04$, $x_{W,B} = 0.96$ and constant relative volatility $\alpha_{AB} = 2.4$, $N_{\min} = \ln(576)/\ln(2.4) = 7.2602337$ equilibrium stages (including the partial reboiler if modeled as a stage). Notice that both distillate and bottoms ratios appear inside the logarithm; using only one end undercounts the required stage count by half.
+For a synthetic $100\text{ kmol/h}$ feed ($40\text{ A}$, $40\text{ B}$, $20\text{ C}$) processed via the direct sequence with $D_1 = 40\text{ kmol/h}$ at $R_1 = 1.5$ and $D_2 = 40\text{ kmol/h}$ at $R_2 = 2.0$, $V_{\text{total}} = (1.5 + 1)(40) + (2.0 + 1)(40) = 100 + 120 = 220\text{ kmol/h}$. Under an alternate split ($30\text{ A}$, $50\text{ B}$, $20\text{ C}$) with $R_1 = 2.0$ and $R_2 = 1.8$, $V_{\text{total}} = (3.0)(30) + (2.8)(50) = 230\text{ kmol/h}$. Classic screening heuristics advise removing thermally unstable or corrosive species first, separating abundant components early to shrink downstream towers, preferring equimolar splits when volatilities are comparable, and deferring the hardest low-$\alpha$ split last so non-key mass does not ride through a high-reflux tower. Yet heuristics can conflict when a high-concentration species also has a tight volatility split, so shortcut quantitative bounds are always required.
 
-To bound minimum reflux ratio $R_{\min}$ without assuming binary McCabe–Thiele pinching, the Underwood equations introduce a root $\theta$ bounded between the key volatilities ($\alpha_B < \theta < \alpha_A$). For a saturated-liquid feed ($q = 1$) of generic A ($z_A = 0.40$, $\alpha_A = 2.5$) and B ($z_B = 0.60$, $\alpha_B = 1.0$), the feed equation $\frac{2.5(0.40)}{2.5 - \theta} + \frac{1.0(0.60)}{1.0 - \theta} = 0$ solves directly to $\theta = 1.5625$. With $\theta$ determined, the distillate equation $R_{\min} + 1 = \sum \frac{\alpha_i x_{D,i}}{\alpha_i - \theta}$ yields the minimum reflux ratio. The Gilliland correlation then maps $(R - R_{\min})/(R + 1)$ to $(N - N_{\min})/(N + 1)$ for an operating reflux choice $R > R_{\min}$.
+## 2. First-principles Fenske–Underwood–Gilliland (FUG) derivation
 
-Every FUG step assumes constant molar overflow, constant relative volatility across the tower, negligible heat effects of mixing and absence of azeotropes. Converging shortcut equations gives no information about stage Murphree efficiency, foaming, weeping, flooding or column internals.
+### 2.1 Fenske minimum stages at total reflux
 
-## Azeotropic boundaries and extractive distillation
+Assume constant relative volatility $\alpha_{AB} = K_A / K_B = (y_A / x_A) / (y_B / x_B)$ between light key $\mathrm{A}$ and heavy key $\mathrm{B}$ across $N_{\min}$ theoretical equilibrium stages numbered top-to-bottom from condenser ($1$) to partial reboiler ($N_{\min}$). At total reflux ($L_n / V_{n+1} = 1$), the operating line coincides with the $45^\circ$ diagonal ($y_{n+1,i} = x_{n,i}$). Applying phase equilibrium recursively from the bottoms composition $(x_{W,A}, x_{W,B})$ upward stage by stage gives:
 
-When nonideal liquid-phase interactions produce an azeotrope where vapor and liquid compositions equalize ($y_i = x_i$ at fixed pressure), simple distillation cannot cross the resulting distillation boundary. On a ternary residue-curve map involving generic species A, B and a third component or entrainer E, singular points (pure components and azeotropes) act as unstable nodes, saddles or stable nodes connected by separatrices. A single-feed simple column can only reach products lying within the same distillation region unless curvature permits boundary crossing under specific feed placement or process topology changes.
+$$\frac{y_{W,A}}{y_{W,B}} = \alpha_{AB} \frac{x_{W,A}}{x_{W,B}}, \qquad \frac{x_{n-1,A}}{x_{n-1,B}} = \frac{y_{n,A}}{y_{n,B}} = \alpha_{AB} \frac{x_{n,A}}{x_{n,B}}.$$
 
-Two principal strategies bypass binary azeotropic pinches conceptually: pressure-swing distillation (when azeotropic composition shifts appreciably with operating pressure) and entrainer-assisted separation (extractive or homogeneous/heterogeneous azeotropic distillation). In extractive distillation, a high-boiling, non-azeotrope-forming entrainer E alters the relative volatility between A and B selectively in the liquid phase so A can leave overhead while B and E exit in the bottoms to a solvent-recovery tower. In heterogeneous azeotropic distillation, an entrainer introduces a liquid–liquid immiscibility gap that enables phase decanting across a distillation boundary.
+Telescoping this geometric ratio across all $N_{\min}$ equilibrium stages to the distillate ($x_{D,A}, x_{D,B}$) yields:
 
-## Evidence gates and common pitfalls
+$$\frac{x_{D,A}}{x_{D,B}} = \alpha_{AB}^{N_{\min}} \frac{x_{W,A}}{x_{W,B}} \implies N_{\min} = \frac{\ln\!\left[\left(\dfrac{x_{D,A}}{x_{D,B}}\right)\left(\dfrac{x_{W,B}}{x_{W,A}}\right)\right]}{\ln(\alpha_{AB})}.$$
 
-Because nonideal multicomponent and entrainer flowsheets depend heavily on phase-equilibrium models, missing or extrapolated activity-coefficient parameters cannot be treated as valid design inputs. Entrainer makeup rates, trace decomposition products, corrosion compatibility of entrainer-rich streams with seals and gaskets, and thermal decomposition limits in reboilers all require explicit evidence owners. Any candidate flowsheet lacking verified nonideal VLE data or entrainer-recovery accounting remains **unresolved** and stays on **HOLD** at G1/G2.
+For the synthetic symmetric split $x_{D,A} = 0.96$, $x_{D,B} = 0.04$, $x_{W,A} = 0.04$, $x_{W,B} = 0.96$ at constant $\alpha_{AB} = 2.4$, $(x_{D,A}/x_{D,B})(x_{W,B}/x_{W,A}) = 24 \times 24 = 576$, so $N_{\min} = \ln(576)/\ln(2.4) = 7.2602337$ equilibrium stages (including the partial reboiler if modeled as an equilibrium stage). Omitting the bottoms ratio undercounts $N_{\min}$ by exactly $50\%$. Because $\ln(\alpha_{AB}) \approx \alpha_{AB} - 1$ as $\alpha_{AB} \to 1$, required stages blow up hyperbolically as relative volatility approaches unity.
 
-Common mistakes in separation sequencing include applying constant-$\alpha$ FUG formulas near an azeotrope, omitting entrainer recycle purity from energy accounting, assuming a shortcut stage count represents actual tray requirements without efficiency and hydraulic review, and overlooking corrosive or polymerizing trace impurities that concentrate in an intermediate or bottoms recycle loop.
+### 2.2 Underwood minimum reflux and Molokanov–Gilliland finite-reflux stages
+
+At minimum reflux $R_{\min}$, infinite theoretical stages create constant-composition pinch zones in rectifying and stripping sections. Under constant molar overflow and constant $\alpha_i$ (relative to the heavy key $\alpha_{\text{HK}} = 1$), matching mass balances across both pinch zones yields the coupled **Underwood equations**. First, solve the feed equation for the root(s) $\theta$ bounded strictly between adjacent key volatilities ($\alpha_{\text{HK}} < \theta < \alpha_{\text{LK}}$):
+
+$$\sum_{i=1}^{C} \frac{\alpha_i\, z_i}{\alpha_i - \theta} = 1 - q,$$
+
+where $q$ is the feed liquid fraction ($q = 1$ for saturated liquid, $q = 0$ for saturated vapor). For a synthetic saturated-liquid binary feed ($q = 1$) with $z_A = 0.40$, $\alpha_A = 2.5$ and $z_B = 0.60$, $\alpha_B = 1.0$:
+
+$$\frac{2.5(0.40)}{2.5 - \theta} + \frac{1.0(0.60)}{1.0 - \theta} = 0 \implies 1.0(1.0 - \theta) + 0.60(2.5 - \theta) = 0 \implies 2.5 - 1.6\theta = 0 \implies \theta = 1.5625.$$
+
+Second, substitute the valid root $\theta$ into the distillate balance to bound minimum vapor flow $V_{\min} / D = R_{\min} + 1$:
+
+$$R_{\min} + 1 = \sum_{i=1}^{C} \frac{\alpha_i\, x_{D,i}}{\alpha_i - \theta}.$$
+
+Finally, operating columns balance capital cost (stages $N$) against utility cost (reflux ratio $R$, typically screened near $1.15 R_{\min} \le R \le 1.5 R_{\min}$). Defining normalized coordinates $X$ and $Y$, Molokanov's analytical fit to the **Gilliland correlation** maps operating reflux directly to theoretical equilibrium stages $N$:
+
+$$X = \frac{R - R_{\min}}{R + 1}, \qquad Y = \frac{N - N_{\min}}{N + 1} = 1 - \exp\!\left[\left(\frac{1 + 54.4 X}{11 + 117.2 X}\right)\left(\frac{X - 1}{\sqrt{X}}\right)\right], \qquad N = \frac{N_{\min} + Y}{1 - Y}.$$
+
+Evaluate this full shortcut closure for a synthetic column with $N_{\min} = 8.0$, $R_{\min} = 1.50$ and $R = 2.00$: $X = (2.00 - 1.50)/(2.00 + 1.00) = 1/6 \approx 0.166667$, yielding exponent argument $\left(\frac{10.0667}{30.5333}\right)\left(\frac{-0.833333}{0.408248}\right) = -0.672986$, $Y = 1 - e^{-0.672986} = 0.489817$, and $N = (8.0 + 0.489817)/(1 - 0.489817) = 16.6407$ equilibrium stages. Notice how dropping $+Y$ in the numerator ($N_{\min}/(1-Y) = 15.6806$) underestimates stages by nearly one full stage! Every FUG calculation assumes ideal constant molar overflow, constant $\alpha_i$, zero heat of mixing and absence of azeotropes—never actual tray efficiency or hydraulic capacity.
+
+## 3. Nonideal VLE, residue-curve maps and entrainer topologies
+
+Nonideal liquid-phase activity coefficients ($\gamma_i \neq 1$, modeled via Wilson, NRTL or UNIQUAC outside this synthetic exercise) distort vapor-liquid equilibrium $y_i P = \gamma_i(T, \mathbf{x})\, x_i P_i^{\text{sat}}(T)$ into composition-dependent volatility:
+
+$$\alpha_{AB}(\mathbf{x}) = \frac{\gamma_A(\mathbf{x})\, P_A^{\text{sat}}(T)}{\gamma_B(\mathbf{x})\, P_B^{\text{sat}}(T)}.$$
+
+Where $\alpha_{AB}(\mathbf{x}^*) = 1$, vapor and liquid compositions equalize ($y_i = x_i$), creating an **azeotrope** that halts simple distillation. For ternary $\mathrm{A}$, $\mathrm{B}$ and entrainer $\mathrm{E}$, simple-distillation trajectories obey the **residue-curve ODE** in warped time $\xi$:
+
+$$\frac{d x_i}{d \xi} = x_i - y_i(\mathbf{x}), \qquad \sum_{i=1}^{3} x_i = 1.$$
+
+Pure components and azeotropes act as unstable nodes (lowest boilers), stable nodes (highest boilers) or saddles whose separatrices partition composition space into **distillation regions** bounded by boundaries that simple columns generally cannot cross. Three strategies bypass binary azeotropes conceptually: (1) **pressure-swing distillation**, exploiting pressure-sensitive azeotropic shifts across dual-pressure columns; (2) **extractive distillation**, feeding heavy non-azeotropic entrainer $\mathrm{E}$ near the top of the primary tower to shift $\gamma_A / \gamma_B$ selectively so $\mathrm{A}$ exits overhead while $\mathrm{B} + \mathrm{E}$ feed a solvent-recovery column; and (3) **heterogeneous azeotropic distillation**, inducing liquid-liquid immiscibility so an overhead decanter splits phases across the boundary.
+
+## 4. Quantitative comparison: separation-train and nonideal topologies
+
+| Separation Architecture | Governing Shortcut / Constraint | Key Trade-Off Advantage | Dominant Failure / Scale-Up Mode | Required G1–G3 Evidence |
+| --- | --- | --- | --- | --- |
+| Direct sequence ($\mathrm{A}/\mathrm{BC} \to \mathrm{B}/\mathrm{C}$) | $V_{\text{tot}} = \sum (R_k + 1) D_k$ | Removes light or corrosive $\mathrm{A}$ early; lower downstream pressure | High vapor load if $\mathrm{B}/\mathrm{C}$ split dominates feed | Verified $\alpha_i$, FUG bounds, hydraulic check |
+| Indirect sequence ($\mathrm{AB}/\mathrm{C} \to \mathrm{A}/\mathrm{B}$) | Removes heavy $\mathrm{C}$ first | Avoids reboiling heavy $\mathrm{C}$ twice; saves energy when $\mathrm{C}$ is abundant | Heavy bottoms thermal degradation; higher $T_{\text{reb}}$ | Reboiler stability & fouling boundary |
+| Thermally coupled / DWC | Eliminates remixing of intermediate $\mathrm{B}$ | Up to $20\text{--}30\%$ reboiler duty reduction conceptually | Tight vapor-split control coupling; limited turndown | Dynamic operability & vapor-divider evidence |
+| Pressure-swing train | Requires large $|\Delta x_{\text{az}} / \Delta P|$ | No foreign entrainer contamination or recovery tower | High recycle traffic if $\Delta x_{\text{az}}$ is small; elevated $T_{\text{reb}}$ | Verified multi-pressure VLE & reboiler limits |
+| Extractive distillation | $\gamma_A/\gamma_B$ selectively shifted by heavy $\mathrm{E}$ | Avoids vaporizing entrainer overhead; flexible purity | Entrainer buildup, thermal breakdown, seal swelling, high recycle | Full ternary VLE, entrainer makeup & wetted seal data |
+| Heterogeneous azeotropic | Liquid-liquid decanter crosses boundary | Sharp separation without high pressure swings | Multiple steady states; three-phase tray hydraulics; trace $\mathrm{E}$ slip | VLLE tie-line data & decanter coalescence evidence |
+
+## 5. Engineering failure modes and fail-closed HOLD criteria
+
+Four severe failure modes recur in multicomponent separation scale-up: (1) applying constant-$\alpha$ FUG formulas near an azeotrope or tangent pinch where $\alpha_{AB}(\mathbf{x}) \to 1$; (2) converting theoretical equilibrium stages $N$ directly into tower height without verified Murphree stage efficiency ($E_{MV}$), foaming factor, weeping floor or flooding margin; (3) omitting entrainer recycle purity, thermal decomposition products and solvent-recovery reboiler load from energy and materials reviews; and (4) failing to account for trace corrosive or polymerizing impurities that accumulate inside closed solvent-recycle loops. Any candidate separation train lacking experimentally grounded nonideal VLE/VLLE parameters, entrainer recovery accounting or all-wetted seal compatibility remains **unresolved** and stays on **HOLD** at G1–G3.
 
 ## Scope and sources
 
-The official [MIT OCW 10.32 Separation Processes Readings](https://ocw.mit.edu/courses/10-32-separation-processes-spring-2005/pages/readings/) page serves as a link-only comparator for multicomponent staged separations and nonideal distillation concepts. No source prose, problem, figure, table, dataset or operating procedure is imported. All species A, B, C and E and all numerical flows, volatilities and stage counts are original synthetic teaching constructions; real separation design requires qualified process and mechanical review against current authoritative standards.
+The official [MIT OCW 10.32 Separation Processes Readings](https://ocw.mit.edu/courses/10-32-separation-processes-spring-2005/pages/readings/) page serves as a link-only comparator for multicomponent staged separations and nonideal distillation concepts. No source prose, problem, figure, table, dataset or operating procedure is imported. All species $\mathrm{A}$, $\mathrm{B}$, $\mathrm{C}$ and $\mathrm{E}$ and all numerical flows, volatilities and stage counts are original synthetic teaching constructions; real separation design requires qualified process and mechanical review against current authoritative standards.

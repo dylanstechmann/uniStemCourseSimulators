@@ -1,6 +1,6 @@
 # Cellular Biomechanics & Mechanobiology
 
-**Maturity: partial. Version: 0.5.0.**
+**Maturity: partial. Version: 0.5.1.**
 
 Connect forces, matrix mechanics, cell adhesion, mechanotransduction, and quantitative assays across molecular-to-tissue scales.
 

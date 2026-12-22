@@ -11,7 +11,11 @@ By the end of this lesson, you should be able to:
 
 ## Stemness is a set of demonstrated functions
 
-In this lesson, a stem cell has two related capacities: it can produce differentiated descendants that contribute to a tissue, and it can preserve a stem-cell state over time. Self-renewal is therefore not simply cell division. A cell that divides once and produces only short-lived progenitors has proliferated, but that observation does not show that the stem-cell pool was renewed. Differentiation is also not merely the appearance of a marker; descendants must acquire relevant identity and contribute in the model being studied.
+In this lesson, a stem cell has two related capacities: it can produce differentiated descendants that contribute to a tissue, and it can preserve a stem-cell state over time. Self-renewal is therefore not simply cell division. At each division (occurring at rate $r_{\text{div}}$), a stem cell chooses among symmetric self-renewal ($S \to S + S$, probability $p_{\text{ss}}$), asymmetric division ($S \to S + D$, probability $p_{\text{asym}}$), and symmetric differentiation ($S \to D + D$, probability $p_{\text{dd}}$), with $p_{\text{ss}} + p_{\text{asym}} + p_{\text{dd}} = 1$. Including stem-cell loss at rate $\delta_S$, pool size $N_S(t)$ obeys the renewal balance equation:
+
+$$\frac{dN_S}{dt} = r_{\text{div}}\left(p_{\text{ss}} - p_{\text{dd}}\right)N_S - \delta_S N_S.$$
+
+Homeostatic maintenance ($dN_S/dt = 0$) requires $p_{\text{ss}} - p_{\text{dd}} = \delta_S / r_{\text{div}}$; notably, asymmetric divisions ($p_{\text{asym}}$) generate differentiated output without changing $N_S$. A cell that divides once with $p_{\text{dd}} = 1$ produces only short-lived progenitors—it has proliferated, yet $p_{\text{ss}} - p_{\text{dd}} = -1$ depletes the stem-cell pool rather than renewing it. Differentiation is also not merely the appearance of a marker; descendants must acquire relevant identity and contribute in the model being studied.
 
 These functions are measured on different timescales. A cell count or proliferation marker is a snapshot. Lineage tracing follows labeled cells and their descendants in their native tissue, but depends on how specifically and completely the label is induced. Transplantation asks whether cells can survive, engraft, and generate descendants in a recipient, yet it changes the local environment and selects the cells able to pass through that procedure. Repeated injury or serial functional assays can test persistence, although the injuries themselves may alter the tissue. No method answers every question, so a study should match its assay to the claim.
 
@@ -38,7 +42,13 @@ Imagine a synthetic study that sorts the same number of viable muscle stem cells
 | Aged | Young | 19/40 |
 | Aged | Aged | 9/40 |
 
-The two comparisons that change one age factor at a time are especially informative. Young cells perform less often in the aged environment than in the young one (16/40 versus 28/40), consistent with an environmental contribution in this synthetic assay. Aged cells perform better in the young environment than in the aged one (19/40 versus 9/40), but still do not reach the young-cell/young-environment result. That pattern is compatible with both environmental and cell-associated influences. It is not proof that age alone caused either difference: sorting, transplantation, injury variation, donor heterogeneity, and engraftment can affect the result. The numbers are invented for instruction, not drawn from a paper or intended as a biological reference range.
+The two comparisons that change one age factor at a time are especially informative. Denoting success proportion $p_{ij}$ for donor age $i \in \{Y, A\}$ in recipient niche $j \in \{Y, A\}$, the table gives $p_{YY} = 28/40 = 0.70$, $p_{YA} = 16/40 = 0.40$, $p_{AY} = 19/40 = 0.475$, and $p_{AA} = 9/40 = 0.225$. Separating niche-age and cell-age contrasts yields:
+
+$$\Delta_{\text{niche}\mid Y} = p_{YY} - p_{YA} = 0.300, \qquad \Delta_{\text{niche}\mid A} = p_{AY} - p_{AA} = 0.250,$$
+
+$$\Delta_{\text{cell}\mid Y} = p_{YY} - p_{AY} = 0.225, \qquad \Delta_{\text{cell}\mid A} = p_{YA} - p_{AA} = 0.175, \qquad \Delta_{\text{interaction}} = (p_{YY} - p_{YA}) - (p_{AY} - p_{AA}) = +0.050.$$
+
+Young cells perform less often in the aged environment than in the young one ($16/40$ versus $28/40$), consistent with an environmental contribution in this synthetic assay. Aged cells perform better in the young environment than in the aged one ($19/40$ versus $9/40$), but still do not reach the young-cell/young-environment result. That pattern is compatible with both environmental and cell-associated influences. It is not proof that age alone caused either difference: sorting, transplantation, injury variation, donor heterogeneity, and engraftment can affect the result. The numbers are invented for instruction, not drawn from a paper or intended as a biological reference range.
 
 Equal starting cell numbers make the comparison easier to interpret, but abundance still needs to be measured separately in the native tissue. A larger pool could reflect more functional stem cells, an accumulation of poorly functioning cells, altered marker expression, or a compensatory response to damage. The same sample can therefore show more cells and weaker tissue repair. Report the counting method, cell identity criteria, viable input, and the functional endpoint rather than using “more stem cells” as a synonym for “better regeneration.”
 

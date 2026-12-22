@@ -12,15 +12,39 @@ A proposed activation step can make an acyl-transfer pathway accessible without 
 
 Use a synthetic network I→P and I→H. I is a hypothetical activated intermediate; P is the designated target and H a competing hydrolysis-equivalent product. Stipulate constant effective first-order rates a=0.040 and b=0.010 min⁻¹. Start with I₀=1.0 in arbitrary amount units and P₀=H₀=0. The labels are a paper network, not actual reagent or biological species identities.
 
-The component balances are dI/dt=−(a+b)I, dP/dt=aI and dH/dt=bI. Their sum has zero derivative, so I+P+H remains one. The initial target-formation rate is 0.040 amount units/min and competing rate 0.010. Constant rates here summarize a supplied environment; they do not follow from the word “activated” alone.
+The component balances form a closed first-order ODE system whose total inventory is conserved for all $t \ge 0$:
+
+$$
+\frac{dI}{dt} = -(a + b)I, \qquad \frac{dP}{dt} = aI, \qquad \frac{dH}{dt} = bI, \qquad \frac{d}{dt}(I + P + H) = 0 \implies I(t) + P(t) + H(t) = I_0.
+$$
+
+Their sum has zero derivative, so $I + P + H$ remains one. The initial target-formation rate is $0.040$ amount units/min and competing rate $0.010$. Constant rates here summarize a supplied environment; they do not follow from the word “activated” alone.
 
 ## Conversion and branching
 
-Remaining intermediate is I=exp(−0.050t). Its half-life is ln 2/0.050≈13.862944 min. At t=20 min, I≈0.367879, meaning conversion is approximately 0.632121. The target branch fraction among consumed intermediate is a/(a+b)=0.8, while the competing branch fraction is 0.2. Those fractions do not equal total conversion.
+Solving the coupled balances with $I(0) = I_0 = 1.0$ and $P(0) = H(0) = 0$ gives the remaining intermediate, half-life, fractional conversion $\chi(t)$, and branching fractions $\phi_P, \phi_H$:
 
-Integrating the product balances gives P=0.8(1−I) and H=0.2(1−I). At 20 min, P≈0.505696 and H≈0.126424. At asymptotically complete model conversion P approaches 0.8 rather than one, because competition persists. A target-selectivity statement of 80% is therefore compatible with a target amount below 80% of the initial inventory at a finite time.
+$$
+I(t) = I_0 e^{-(a+b)t}, \qquad t_{1/2} = \frac{\ln 2}{a + b}, \qquad \chi(t) = 1 - \frac{I(t)}{I_0} = 1 - e^{-(a+b)t}, \qquad \phi_P = \frac{a}{a + b}.
+$$
 
-If target product is recovered with a stipulated 90% efficiency after formation, the recovered target at 20 min is 0.9P≈0.455126. Recovery loss is another process, distinct from reaction branching. An analytical detector with an unknown response adds still another uncertainty. Reporting one number as conversion, product yield, recovery and purity would collapse several separate questions.
+With $a + b = 0.050\ \mathrm{min}^{-1}$, remaining intermediate is $I(t) = \exp(-0.050\,t)$ and its half-life is $\ln 2 / 0.050 \approx 13.862944\ \mathrm{min}$. At $t = 20\ \mathrm{min}$, $I \approx 0.367879$, meaning conversion is $\chi(20) \approx 0.632121$. The target branch fraction among consumed intermediate is $\phi_P = a/(a + b) = 0.8$, while the competing branch fraction is $\phi_H = b/(a + b) = 0.2$. Those fractions do not equal total conversion.
+
+Integrating the product balances gives
+
+$$
+P(t) = \phi_P I_0 \left(1 - e^{-(a+b)t}\right) = 0.8\,(1 - I), \qquad H(t) = \phi_H I_0 \left(1 - e^{-(a+b)t}\right) = 0.2\,(1 - I).
+$$
+
+At $20\ \mathrm{min}$, $P \approx 0.505696$ and $H \approx 0.126424$. At asymptotically complete model conversion ($t \to \infty$), $P$ approaches $0.8$ rather than one, because competition persists. A target-selectivity statement of 80% is therefore compatible with a target amount below 80% of the initial inventory at a finite time.
+
+If target product is recovered with a stipulated isolation efficiency $\eta_{\mathrm{rec}} = 0.90$ after formation, conversion, selectivity, and recovery multiply as distinct factors:
+
+$$
+P_{\mathrm{rec}}(t) = \eta_{\mathrm{rec}}\,P(t) = \eta_{\mathrm{rec}}\,\phi_P\,\chi(t)\,I_0.
+$$
+
+At $20\ \mathrm{min}$, the recovered target is $0.90\,P \approx 0.455126$. Recovery loss is another process, distinct from reaction branching. An analytical detector with an unknown response adds still another uncertainty. Reporting one number as conversion, product yield, recovery and purity would collapse several separate questions.
 
 ## Perturbations need a named constraint
 
@@ -30,7 +54,13 @@ In a reversible network, products can feed back to the intermediate or other sta
 
 ## Stereochemical composition is another axis
 
-If P contains an enantiomeric pair, an enantiomeric excess is calculated from their calibrated amounts as signed excess (n_A−n_B)/(n_A+n_B). A target amount does not supply that ratio. A sample can have high conversion but low enantiomeric excess, or high excess while containing little target. Impurities can interfere with optical or chromatographic interpretation even when a net product formula is plausible.
+If $\mathrm{P}$ contains an enantiomeric pair with calibrated molar amounts $n_A$ and $n_B$, the signed enantiomeric excess $\mathrm{ee}_A$ differs from an uncalibrated area ratio whenever reporting channel gains $g_A$ and $g_B$ are unequal:
+
+$$
+\mathrm{ee}_A = \frac{n_A - n_B}{n_A + n_B}, \qquad \mathrm{ee}_{\mathrm{area}} = \frac{g_A n_A - g_B n_B}{g_A n_A + g_B n_B} \neq \mathrm{ee}_A \quad (\text{when } g_A \neq g_B).
+$$
+
+A target amount does not supply that ratio. A sample can have high conversion but low enantiomeric excess, or high excess while containing little target. Impurities can interfere with optical or chromatographic interpretation even when a net product formula is plausible.
 
 For a supplied pair with A=7 and B=3 micromoles, signed A excess is 0.4, or 40%. The major fraction is 0.7, not 0.4. If an observation system reports gains two and one for the two separated peak channels, corrected areas 14 and 3 would instead give an uncalibrated area excess 11/17≈64.7059%. That example is a synthetic reporting model, not different intrinsic optical absorption by matched enantiomers.
 

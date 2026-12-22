@@ -1,6 +1,6 @@
 # Calculus I: Differential and Integral Calculus
 
-**Maturity: partial. Version: 0.7.0.** This personal hobby and learning project is developed with substantial AI assistance. It is not an accredited university course.
+**Maturity: partial. Version: 0.7.1.** This personal hobby and learning project is developed with substantial AI assistance. It is not an accredited university course.
 
 Limits, derivatives and integrals describe local change and accumulation, with constructed examples in growth, transport, geometry and measurement. See the [scope crosswalk](scope-crosswalk.md) for the comparison with MIT OCW 18.01SC and Harvard Math 1a.
 

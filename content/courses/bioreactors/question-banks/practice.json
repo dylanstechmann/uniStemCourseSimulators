@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "bioreactors-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A culture doubles every 20 hours. What is its exponential growth rate μ in h⁻¹?",
+            "solution_spec": {
+              "answer": 0.0347,
+              "unit": "h⁻¹",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use μ = ln 2 / t_d with t_d in hours.",
+              "solution": "μ = 0.6931 / 20 = 0.0347 h⁻¹.",
+              "lesson_ids": [
+                "bioreactors-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -63,6 +89,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "bioreactors-2:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A culture has 3.0×10⁶ cells/mL consuming 1.5×10⁻¹⁶ mol O₂/(cell·s). What is volumetric demand in mmol/(L·h)?",
+            "solution_spec": {
+              "answer": 1.62,
+              "unit": "mmol/(L·h)",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert cells/mL to cells/L (×1000), then convert mol/s to mmol/h (×3600 × 1000).",
+              "solution": "3.0×10⁹ cells/L × 1.5×10⁻¹⁶ mol/(cell·s) = 4.5×10⁻⁷ mol/(L·s); multiplying by 3600 × 1000 gives 1.62 mmol/(L·h).",
+              "lesson_ids": [
+                "bioreactors-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -157,6 +209,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A culture grows exponentially from 1.5×10⁵ to 1.20×10⁶ cells in 36 h. Calculate the doubling time. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 12.0,
+              "unit": "h",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the elapsed time by log₂ of the fold increase.",
+              "solution": "Fold increase = 8.0, doublings = log₂(8) = 3, doubling time = 36 h ÷ 3 = 12.0 h.",
+              "lesson_ids": [
+                "bioreactors-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -188,6 +266,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A bioreactor has kLa = 12 h⁻¹, saturation dissolved oxygen 0.20 mmol/L and bulk dissolved oxygen 0.08 mmol/L. The culture has 1.0×10¹⁰ cells/L, each consuming 1.2×10⁻¹⁰ mmol/h. Calculate the oxygen transfer rate minus the oxygen uptake rate in mmol/(L·h). A negative value means demand exceeds supply. Enter the number only.",
+            "solution_spec": {
+              "answer": 0.24,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute OTR = kLa × (C* − C) and OUR = X × q_O₂, then take OTR − OUR.",
+              "solution": "OTR = 12 × (0.20 − 0.08) = 1.44 mmol/(L·h) and OUR = 1.0×10¹⁰ × 1.2×10⁻¹⁰ = 1.20 mmol/(L·h), so OTR − OUR = +0.24 mmol/(L·h).",
+              "lesson_ids": [
+                "bioreactors-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -280,6 +384,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a deliberately simplified model, an abstract population starts at 2.5×10⁷ and is assigned a 5-log₁₀ reduction. How many modeled survivors remain? Enter the number only.",
+            "solution_spec": {
+              "answer": 250,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "A 5-log₁₀ reduction multiplies the population by 10⁻⁵.",
+              "solution": "2.5×10⁷ × 10⁻⁵ = 250 modeled survivors in this synthetic arithmetic example.",
+              "lesson_ids": [
+                "bioreactors-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -372,6 +502,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A vessel has kLa = 8.0 h⁻¹, saturation dissolved oxygen 0.22 mmol/L and a critical level of 0.04 mmol/L. Calculate the maximum oxygen transfer rate kLa (C* − C_crit) in mmol/(L·h). Enter the number only.",
+            "solution_spec": {
+              "answer": 1.44,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply kLa by the maximum allowable driving force (C* − C_crit).",
+              "solution": "8.0 × (0.22 − 0.04) = 1.44 mmol/(L·h).",
+              "lesson_ids": [
+                "bioreactors-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -403,6 +559,33 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Cells consume 1.5×10⁻¹⁰ mmol O₂ per cell per hour. With a maximum transfer rate of 1.20 mmol/(L·h), what cell density can the vessel support, in cells/mL? Enter the number in scientific notation or as a plain number.",
+            "solution_spec": {
+              "answer": 8000000.0,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null,
+              "relative_tolerance": 0.01
+            },
+            "feedback": {
+              "hint": "Divide the maximum transfer rate by uptake per cell to get cells/L, then divide by 1000 for cells/mL.",
+              "solution": "1.20 / (1.5×10⁻¹⁰) = 8.00×10⁹ cells/L = 8.00×10⁶ cells/mL.",
+              "lesson_ids": [
+                "bioreactors-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -594,6 +777,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A culture grows from 4.0×10⁵ cells/mL with μ = 0.025 h⁻¹ for 40 h; each cell consumes 2.5×10⁻¹⁰ mmol glucose per hour. How much glucose is consumed, in mM? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 6.873,
+              "unit": "mM",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate ΔG = q_G X₀(e^(μt) − 1)/μ, then multiply by 1000 to convert per mL to per L.",
+              "solution": "∫X dt = 2.749×10⁷ cell·h/mL; ΔG = 2.5×10⁻¹⁰ × 2.749×10⁷ × 1000 = 6.87 mM.",
+              "lesson_ids": [
+                "bioreactors-6"
+              ],
+              "misconception_ids": [
+                "ml-l-thousandfold"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -684,6 +895,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A perfused vessel holds 6.0×10⁶ cells/mL, each consuming 2.5×10⁻¹⁰ mmol glucose per hour, with inlet glucose 30 mM. What is the minimum dilution rate D for steady glucose to stay above zero? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.05,
+              "unit": "1/h",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At G = 0, D_min = q_G X / G_in with X in cells/L.",
+              "solution": "D_min = 2.5×10⁻¹⁰ × 6.0×10⁶ × 1000 / 30 = 0.050 h⁻¹.",
+              "lesson_ids": [
+                "bioreactors-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -749,6 +986,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With μ_max = 0.050 per hour and K_s = 0.80 mM, what is the specific growth rate at a glucose concentration of 3.2 mM? Enter the rate per hour, number only.",
+            "solution_spec": {
+              "answer": 0.04,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute into the Monod law μ = μ_max S / (K_s + S).",
+              "solution": "μ = 0.050 × 3.2 / (0.80 + 3.2) = 0.040 per hour.",
+              "lesson_ids": [
+                "bioreactors-7"
+              ],
+              "misconception_ids": [
+                "monod-as-linear"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -779,6 +1044,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What glucose concentration (mM) gives 80% of μ_max when K_s = 0.60 mM? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.4,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve 0.80 = S / (K_s + S) for S.",
+              "solution": "S = (0.80 / 0.20) × 0.60 = 4 × 0.60 = 2.40 mM.",
+              "lesson_ids": [
+                "bioreactors-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -841,6 +1132,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A batch starts with 3.0 × 10⁵ cells/mL and 25 mM glucose, and growth stops at 2 mM. With a yield of 2.0 × 10⁵ cells/mL per mM, what is the maximum density, in units of 10⁶ cells/mL? Enter the number only.",
+            "solution_spec": {
+              "answer": 4.9,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add the initial cell density to yield × (S₀ − S_stop).",
+              "solution": "3.0 × 10⁵ + 2.0 × 10⁵ × 23 = 4.90 × 10⁶ cells/mL.",
+              "lesson_ids": [
+                "bioreactors-7"
+              ],
+              "misconception_ids": [
+                "yield-prediction"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1005,6 +1324,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A chemostat is fed 15 mM glucose, with μ_max = 0.050 per hour and K_s = 1.0 mM. What is the critical dilution rate, in per hour? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.04688,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate Monod growth at the feed concentration S = S₀.",
+              "solution": "D_crit = 0.050 × 15 / (1.0 + 15) = 0.0469 per hour.",
+              "lesson_ids": [
+                "bioreactors-8"
+              ],
+              "misconception_ids": [
+                "mumax-as-washout"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1035,6 +1382,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At a dilution rate of 0.030 per hour (μ_max = 0.050 per hour, K_s = 0.80 mM), what is the steady-state glucose concentration in mM? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.2,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Set μ = D and solve S_ss = D K_s / (μ_max − D).",
+              "solution": "S_ss = 0.030 × 0.80 / (0.050 − 0.030) = 1.20 mM.",
+              "lesson_ids": [
+                "bioreactors-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1157,6 +1530,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A perfused culture holds 4.0 × 10⁶ cells/mL and is fed 0.05 vessel volumes per hour. What is the cell-specific perfusion rate in pL/(cell·day)? Enter the number only.",
+            "solution_spec": {
+              "answer": 300.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert vvh to vessel volumes per day (×24), divide by cells/mL, and multiply by 10⁹ pL/mL.",
+              "solution": "0.05 × 24 / (4.0 × 10⁶) × 10⁹ = 300 pL/(cell·day).",
+              "lesson_ids": [
+                "bioreactors-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1262,6 +1661,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A turbulent vessel has N_p = 2.0, ρ = 1000 kg/m³, impeller diameter 0.08 m and speed 180 rpm. Using P = N_p ρ N³ D⁵ with N in revolutions per second, what is the power? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.1769,
+              "unit": "W",
+              "tolerance": 0.001,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 180 rpm to 3.0 rev/s before evaluating N_p ρ N³ D⁵.",
+              "solution": "N = 3.0 rev/s; P = 2.0 × 1000 × 3.0³ × 0.08⁵ = 0.177 W.",
+              "lesson_ids": [
+                "bioreactors-9"
+              ],
+              "misconception_ids": [
+                "rpm-in-power"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1352,6 +1779,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A vessel is scaled by 8 in every linear dimension at constant power per volume (N ∝ D^(−2/3)). The lab speed is 240 rpm. What is the new speed in rpm? Enter the number only.",
+            "solution_spec": {
+              "answer": 60.0,
+              "unit": "",
+              "tolerance": 0.3,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply 240 rpm by 8^(−2/3) = 1/4.",
+              "solution": "240 × 8^(−2/3) = 240 / 4 = 60.0 rpm.",
+              "lesson_ids": [
+                "bioreactors-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1544,6 +1997,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With ε = 0.050 W/kg and ν = 0.80 × 10⁻⁶ m²/s, what is the Kolmogorov scale η_K = (ν³/ε)^(1/4) in μm? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 56.569,
+              "unit": "μm",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (ν³/ε)^(1/4) in metres, then multiply by 10⁶ for μm.",
+              "solution": "η_K = (5.12 × 10⁻¹⁹ / 0.050)^(1/4) m = 56.6 μm.",
+              "lesson_ids": [
+                "bioreactors-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1798,6 +2277,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "To hold the dissolved oxygen at 0.06 mmol/L with C* = 0.22 mmol/L and OUR = 0.40 mmol/(L·h), what kLa is required? Enter the value per hour, number only.",
+            "solution_spec": {
+              "answer": 2.5,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide OUR by the driving force (C* − C_set).",
+              "solution": "0.40 / (0.22 − 0.06) = 2.50 per hour.",
+              "lesson_ids": [
+                "bioreactors-11"
+              ],
+              "misconception_ids": [
+                "saturation-as-driving-force"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1830,6 +2337,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "The vessel's ceiling is kLa_max = 8.0 per hour, the starting requirement is 2.0 per hour and the culture grows at μ = 0.025 per hour. When does the requirement reach the ceiling? Enter the number of hours.",
+            "solution_spec": {
+              "answer": 55.452,
+              "unit": "",
+              "tolerance": 0.3,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve e^(μt) = kLa_max / kLa₀ for t.",
+              "solution": "t = ln(8.0 / 2.0) / 0.025 = ln(4) / 0.025 = 55.5 h.",
+              "lesson_ids": [
+                "bioreactors-11"
+              ],
+              "misconception_ids": [
+                "capacity-static"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -2576,6 +3111,36 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a dynamic gassing-out trial, the mean dissolved oxygen reaches 75.0% of air saturation after 20 min. Using ln(1 − C/C*) = −kLa t, what is kLa in per hour? Enter the number only.",
+            "solution_spec": {
+              "answer": 4.1589,
+              "unit": "",
+              "tolerance": 0.06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert 20 min to 1/3 h and divide −ln(1 − 0.750) by t.",
+              "solution": "kLa = −ln(0.250) / (1/3 h) = 4.16 per hour.",
+              "lesson_ids": [
+                "bioreactors-lab-01",
+                "bioreactors-5",
+                "bioreactors-11"
+              ],
+              "misconception_ids": [
+                "percent-as-fraction"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -2953,6 +3518,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Starting from 0.15 mmol/L, how long does it take the dissolved oxygen to reach the critical level of 0.03 mmol/L at an uptake of 2.4 mmol/(L·h)? Enter the number of seconds.",
+            "solution_spec": {
+              "answer": 180.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert uptake to mmol/(L·s) by dividing by 3600, then divide the oxygen drop by that rate.",
+              "solution": "(0.15 − 0.03) / (2.4 / 3600) = 180 s.",
+              "lesson_ids": [
+                "bioreactors-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3296,6 +3887,34 @@
         "modifications": [
           "Added direct formative practice calculating a dimensionless impeller Reynolds number."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A stirred bioreactor has fluid density 1000 kg/m³, viscosity 0.001 Pa·s, impeller diameter 0.12 m, and rotation rate N = 1.00 s⁻¹. Using Reᵢ = ρND²/μ, calculate the impeller Reynolds number. Enter a value.",
+            "solution_spec": {
+              "answer": 14400,
+              "unit": "",
+              "tolerance": 15,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute SI values directly into Reᵢ = ρND²/μ.",
+              "solution": "Reᵢ = (1000)(1.00)(0.12²) / 0.001 = 14,400.",
+              "lesson_ids": [
+                "bioreactors-3"
+              ],
+              "misconception_ids": [
+                "impeller-reynolds-units"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -3629,6 +4248,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic fed-batch culture starts at 2.5 L with 1.5×10⁹ cells, μ = 0.020 h⁻¹ and glucose uptake q_G = 2.0×10⁻¹⁰ mmol per cell per hour. A 500 mM glucose feed holds glucose at 5 mM with an exponential schedule. What feed rate is required at t = 0? Enter mL/h.",
+            "solution_spec": {
+              "answer": 0.6061,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Set F(S_F − S) = q_G N₀ and convert L/h to mL/h.",
+              "solution": "Uptake is 2.0×10⁻¹⁰ × 1.5×10⁹ = 0.300 mmol/h, so F = 0.300 / 495 L/h = 0.606 mL/h.",
+              "lesson_ids": [
+                "bioreactors-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

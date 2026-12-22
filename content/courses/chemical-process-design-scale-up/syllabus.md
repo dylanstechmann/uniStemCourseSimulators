@@ -1,6 +1,6 @@
 # Chemical Process Design & Scale-Up
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 This original package is an **explicitly partial advanced university/industry survey and 14-week semester deepening**, not a complete or measured course. It offers **fourteen lesson routes in twelve thematic modules**: design basis/flowsheets/integration/economics; equipment/containment/fabrication evidence; dynamic operability/control/operations quality; inherently safer design/hazard/barrier learning; similarity/scale-down/technology transfer; G0–G7 governance with a synthetic evidence lab; followed by six advanced modules covering multicomponent/azeotropic/extractive separations, heat-integrated reactor networks and reactive distillation, solids/crystallization/filtration particulate scale-up, pinch/HEN/utility shaft-work integration, process intensification/microreactors/continuous flow, and quantitative TEA uncertainty with Scope 1–2 carbon-water accounting, culminating in the Week 14 integrated industry design-review capstone.
 
@@ -35,7 +35,7 @@ The fourteen weeks below are proposed study blocks, not measured instructional h
 
 ## Assessment and study policy
 
-Every route has three lesson objectives, six public formative items and three retrieval cards: **42 objectives, 14 outcomes, 84 items worth 101 practice points and 42 cards** overall. Every lesson objective and course outcome has public practice mapping. There are **42 base numeric items with 42 authored `authored-variants-v1` variants, plus 3 two-field data-interpretation items (6 numeric fields)**, all independently recomputed with misconception, domain and tolerance-boundary tests. No numeric form requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations themselves.
+Every route has three lesson objectives; the twelve core module routes each have seven public formative items and four retrieval cards while the synthetic lab (Week 7) and capstone rehearsal (Week 14) routes each have six items and three cards: **42 objectives, 14 outcomes, 96 items worth 113 practice points and 54 cards** overall. Every lesson objective and course outcome has public practice mapping. There are **54 base numeric items with 54 authored `authored-variants-v1` variants, plus 3 two-field data-interpretation items (6 numeric fields)**, all independently recomputed with misconception, domain and tolerance-boundary tests. No numeric form requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations themselves.
 
 The Case studio contains **six zero-point cases**: one integrative case and five optional capstone milestones. All rubric criteria carry zero points and all cases are self-assessment. Nothing is graded, and there are no protected examinations, deadlines or late penalties.
 

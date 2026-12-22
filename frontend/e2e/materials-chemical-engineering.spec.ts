@@ -37,6 +37,8 @@ type Lesson = {
   id: string;
   title: string;
   worked_example: string;
+  question_ids: string[];
+  card_ids: string[];
 };
 type Manifest = {
   title: string;
@@ -158,13 +160,17 @@ test("four engineering packages expose every route, item, card, case and synthet
       await expect(article.locator(".worked-example")).toContainText(
         lesson.worked_example,
       );
-      await expect(page.locator("[data-question-id]")).toHaveCount(6);
+      const expectedQuestions = lesson.question_ids.length;
+      const expectedCards = lesson.card_ids.length;
+      await expect(page.locator("[data-question-id]")).toHaveCount(
+        expectedQuestions,
+      );
       const submit = page.getByRole("button", {
         name: "Submit practice response",
         exact: true,
       });
-      await expect(submit).toHaveCount(6);
-      for (let index = 0; index < 6; index += 1)
+      await expect(submit).toHaveCount(expectedQuestions);
+      for (let index = 0; index < expectedQuestions; index += 1)
         await expect(submit.nth(index)).toBeDisabled();
       await expect(
         article.getByRole("button", { name: "Mark as read", exact: true }),
@@ -175,7 +181,7 @@ test("four engineering packages expose every route, item, card, case and synthet
       });
       await expect(
         retrieval.getByText("Reveal answer", { exact: true }),
-      ).toHaveCount(3);
+      ).toHaveCount(expectedCards);
 
       if (courseIndex === 0 && lessonIndex === 1) {
         const firstCard = retrieval.locator("details").first();

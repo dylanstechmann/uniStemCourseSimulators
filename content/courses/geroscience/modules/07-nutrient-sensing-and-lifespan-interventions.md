@@ -32,13 +32,15 @@ Diet composition,control feeding,animal origin and age at onset can change the c
 
 ## Quantifying survival effects
 
-Survival studies report several summaries, and they answer different questions.
+Survival studies report several summaries, and they answer different questions:
 
-- **Median survival** is the age when half the animals have died. It measures the typical animal.
-- **Late-life survival**, for example the mean age of the longest-lived 10%, is sensitive to the oldest animals and noisier because it rests on few animals.
-- **Percent change** is (treated − control) / control × 100.
+- **Median survival ($t_{50}$)** is the age when half the animals have died ($S(t_{50}) = 0.5$). It measures the typical animal.
+- **Late-life survival ($\bar{t}_{90+}$)**, for example the mean age of the longest-lived $10\%$, is sensitive to the oldest animals and noisier because it rests on few animals.
+- **Percent change** scales the treated-minus-control shift by the control baseline:
 
-A treatment can raise median survival with little change at the top, which suggests it protects against early disease, or raise the top without moving the median. These patterns point to different mechanisms. A prespecified time-to-event analysis can use event times and accommodate censoring under its assumptions. The estimand must match the question; a single proportional-hazards ratio is not a universal summary when effects change over time.
+$$\Delta\%_{50} = \frac{t_{50,\text{tr}} - t_{50,\text{ctrl}}}{t_{50,\text{ctrl}}} \times 100\%, \qquad \Delta\%_{\text{late}} = \frac{\bar{t}_{90+,\text{tr}} - \bar{t}_{90+,\text{ctrl}}}{\bar{t}_{90+,\text{ctrl}}} \times 100\%.$$
+
+Notice an important mathematical interaction with the Gompertz model ($\mu(t) = A e^{Gt}$): a proportional baseline-hazard reduction $\text{HR} = A_{\text{tr}}/A_{\text{ctrl}} < 1$ with unchanged slope $G$ shifts every survival quantile by the same *additive* gain $\Delta t = -\frac{1}{G}\ln(\text{HR})$, so the *percentage* gain $\Delta t / t_q$ is automatically smaller at the larger late-life denominator $\bar{t}_{90+} > t_{50}$ even when relative hazard reduction is constant. Conversely, a treatment can raise median survival with little change at the top by protecting against early disease, or raise the top without moving the median. These patterns point to different mechanisms. A prespecified time-to-event analysis can use event times and accommodate censoring under its assumptions. The estimand must match the question; a single proportional-hazards ratio is not a universal summary when effects change over time ($h_{\text{tr}}(t) = \text{HR}(t)\,h_{\text{ctrl}}(t)$).
 
 ## Synthetic data
 
@@ -60,7 +62,11 @@ Values are **synthetic teaching data** from a hypothetical study with 60 animals
 
 ## Worked example
 
-The median changes by (880 − 800) / 800 × 100 = 10.0%. The late-life measure changes by (1060 − 1000) / 1000 × 100 = 6.0%. The median gain is larger than the gain at the top, which suggests the treatment mostly protects animals that would otherwise die earlier. Neither number is an estimate of a hazard ratio, and with 60 animals per group the late-life figure rests on only 6 animals per group.
+Applying the percent-change formulas to the synthetic table:
+
+$$\Delta\%_{50} = \frac{880 - 800}{800} \times 100\% = 10.0\%, \qquad \Delta\%_{\text{late}} = \frac{1060 - 1000}{1000} \times 100\% = 6.0\%.$$
+
+The median gain ($+80$ days, $+10.0\%$) is larger than the gain at the top ($+60$ days, $+6.0\%$), which suggests the treatment mostly protects animals that would otherwise die earlier. Neither number is an estimate of a hazard ratio, and with $60$ animals per group the late-life figure rests on only $6$ animals per group.
 
 ## Limits of this lesson
 

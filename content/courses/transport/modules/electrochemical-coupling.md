@@ -44,6 +44,30 @@ A stipulated linear solvent-flux relation is J_v=L_p(ΔP−σΔΠ), with both di
 
 If solute crosses freely or concentrations evolve, the reflection/transport model and reservoir balances matter. The relation is an assumed near-linear constitutive law, not a general validation of membrane performance. A pure thermodynamic equilibrium condition contains no L_p and cannot determine an equilibration time.
 
+## First-principles formulation: electrochemical potential, Nernst–Planck flux, and osmosis
+
+For an ion of charge number $z_i$ at absolute temperature $T$ and local electric potential $\psi$, combining chemical activity $a_i$ and electrostatic energy per mole ($z_i F \psi$, with Faraday constant $F = 96{,}485\text{ C}\cdot\text{mol}^{-1}$) defines the **electrochemical potential** $\tilde{\mu}_i$:
+
+$$\tilde{\mu}_i = \mu_i^\circ + RT\ln a_i + z_i F\psi$$
+
+For transfer from compartment $A$ to compartment $B$ under a shared standard state, the molar driving cost and single-ion **Nernst equilibrium potential** ($\Delta\tilde{\mu}_i = 0$) are:
+
+$$\Delta\tilde{\mu}_i = RT\ln\!\left(\frac{a_B}{a_A}\right) + z_i F\left(\psi_B - \psi_A\right), \qquad \Delta\psi_{\text{eq}} = \psi_B - \psi_A = -\frac{RT}{z_i F}\ln\!\left(\frac{a_B}{a_A}\right)$$
+
+When an auxiliary process supplies actual Gibbs energy $\Delta G_{\text{aux}} < 0$ per coupling event to move $\nu$ moles of ion uphill ($\Delta\tilde{\mu}_i > 0$), strict thermodynamic favorability requires:
+
+$$\Delta G_{\text{total}} = \Delta G_{\text{aux}} + \nu\,\Delta\tilde{\mu}_i < 0 \quad \Longrightarrow \quad \nu < \frac{\left|\Delta G_{\text{aux}}\right|}{\Delta\tilde{\mu}_i}$$
+
+Linking gradients of $\tilde{\mu}_i$ to local molar flux via linear mobility $u_i = D_i/(RT)$ and adding advection $v c_i$ gives the **Nernst–Planck equation** for an isothermal ideal dilute ion ($a_i \propto c_i$):
+
+$$j_i = -\frac{D_i c_i}{RT}\frac{\partial\tilde{\mu}_i}{\partial x} + v c_i = -D_i\left(\frac{\partial c_i}{\partial x} + \frac{z_i F}{RT}\,c_i\frac{\partial\psi}{\partial x}\right) + v c_i$$
+
+Setting $j_i = 0$ and $v = 0$ integrates directly across a membrane from $A$ to $B$: $\int_{c_A}^{c_B}\frac{dc}{c} = -\frac{z_i F}{RT}\int_{\psi_A}^{\psi_B} d\psi$, recovering $\Delta\psi_{\text{eq}} = -\frac{RT}{z_i F}\ln(c_B/c_A)$ as an exact equilibrium check.
+
+For solvent transport across a semipermeable membrane separating compartments $A$ and $B$, the dilute ideal **osmotic pressure** $\Pi$ and linear **Starling / Kedem–Katchalsky solvent flux** $J_v$ (positive $A \to B$) are:
+
+$$\Pi \approx R T c_{\text{total}}, \qquad J_v = L_p\left(\Delta P - \sigma\,\Delta\Pi\right), \qquad \Delta P = P_A - P_B, \quad \Delta\Pi = \Pi_A - \Pi_B$$
+
 ## Rehearsal and reporting
 
 For a new rehearsal, use an ideal monovalent cation at 300 K with a_B/a_A=2 and Δψ=−0.010 V. Calculate the chemical, electrical and total contributions independently. Determine the equilibrium Δψ and compare the sign with the supplied voltage. With a fictional energy supply −9000 J/mol of coupling events, determine the largest strictly favorable integer stoichiometry if the total transfer cost is positive.

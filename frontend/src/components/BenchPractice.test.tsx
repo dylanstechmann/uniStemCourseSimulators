@@ -444,8 +444,8 @@ describe("bench practice", () => {
     ).toBeInTheDocument();
   });
 
-  it("registers all 22 bench protocols in benchCatalog with Wave 7 cross-track course links", () => {
-    expect(benchCatalog).toHaveLength(22);
+  it("registers all 27 bench protocols in benchCatalog with Wave 7 & Wave 9 cross-track course links", () => {
+    expect(benchCatalog).toHaveLength(27);
     expect(
       benchProtocolsForCourse("analytical-chemistry").map((p) => p.id),
     ).toContain("hplc-van-deemter-and-column-triage");
@@ -463,5 +463,20 @@ describe("bench practice", () => {
     expect(
       benchProtocolsForCourse("feedback-control").map((p) => p.id),
     ).toContain("embedded-pid-and-adc-aliasing-triage");
+    expect(benchProtocolsForCourse("nanomedicine").map((p) => p.id)).toContain(
+      "dls-nanoparticle-sizing-and-dlvo-triage",
+    );
+    expect(benchProtocolsForCourse("immunology").map((p) => p.id)).toContain(
+      "elisa-standard-curve-and-hook-effect-triage",
+    );
+    expect(
+      benchProtocolsForCourse("construction-engineering").map((p) => p.id),
+    ).toContain("concrete-cylinder-compression-and-rebar-qa-triage");
+    expect(
+      benchProtocolsForCourse("power-systems-lab-energy").map((p) => p.id),
+    ).toContain("microgrid-inverter-sync-and-relay-triage");
+    expect(
+      benchProtocolsForCourse("physical-chemistry").map((p) => p.id),
+    ).toContain("enzyme-kinetics-and-uv-vis-unknown-triage");
   });
 });

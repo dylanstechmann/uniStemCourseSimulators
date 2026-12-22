@@ -46,6 +46,32 @@ where h_f is the friction loss and w_pump the work per unit mass supplied by a p
 
 **Where the lost energy goes.** The friction loss heats the fluid by ΔT = ΔP_f/(ρc_p), about 0.0004 K here. The mechanical energy is destroyed as far as pumping is concerned, which is an entropy-generating process in the language of the [entropy lesson](14-entropy-balances-and-irreversibility.md), but the temperature effect is negligible.
 
+## First-principles derivation: steady-flow energy, Bernoulli streamline limit, and head-loss forms
+
+For a single-inlet, single-outlet steady control volume with mass flow rate $\dot{m} = \rho Q$, the open-system first law separates heat input $\dot{Q}$, shaft work done by the fluid $\dot{W}_s$, and convective energy transport:
+
+$$\dot{Q} - \dot{W}_s = \dot{m}\left[\Delta h + \frac{v_2^2 - v_1^2}{2} + g\left(z_2 - z_1\right)\right]$$
+
+For an incompressible liquid ($\rho = \text{const}$) with constant specific heat $c_p$, $\Delta h \approx c_p\Delta T + \Delta P/\rho$. Separating the mechanical terms from thermal energy dissipation yields the **mechanical energy balance** per unit mass with shaft pump work $w_{\text{pump}} = -\dot{W}_s/\dot{m}$ and frictional head loss $h_f \ge 0$:
+
+$$\frac{P_2 - P_1}{\rho} + \frac{v_2^2 - v_1^2}{2} + g\left(z_2 - z_1\right) + h_f = w_{\text{pump}}$$
+
+1. **Inviscid, pump-free streamline limit (Bernoulli's equation, $h_f = 0$, $w_{\text{pump}} = 0$):**
+
+$$P_1 + \frac{1}{2}\rho v_1^2 + \rho g z_1 = P_2 + \frac{1}{2}\rho v_2^2 + \rho g z_2$$
+
+This immediately gives hydrostatic pressure ($\Delta P = \rho g h$), frictionless Torricelli efflux ($v = \sqrt{2gh}$), and incompressible constriction pressure drop ($\Delta P = \frac{1}{2}\rho(v_2^2 - v_1^2)$ with $v_1 A_1 = v_2 A_2$).
+
+2. **Viscous tube flow with Darcy–Weisbach and laminar Hagen–Poiseuille friction loss:**
+
+$$\Delta P_f = \rho h_f = f\frac{L}{D}\frac{\rho v^2}{2} = \frac{128\,\mu L Q}{\pi D^4} \qquad \left(\text{laminar: } f = \frac{64}{\mathrm{Re}_D},\;\; \mathrm{Re}_D = \frac{\rho v D}{\mu}\right)$$
+
+3. **Hydraulic power, pump efficiency, and viscous dissipation heating:**
+
+$$\dot{W}_{\text{hyd}} = Q\left(\Delta P_f + \rho g\Delta z + \Delta P_{\text{ext}}\right), \qquad \dot{W}_{\text{in}} = \frac{\dot{W}_{\text{hyd}}}{\eta_{\text{pump}}}, \qquad \Delta T_{\text{visc}} = \frac{\Delta P_f}{\rho c_p}$$
+
+Because $c_p$ for aqueous liquids is large ($\sim 4.18 \times 10^3\text{ J}\cdot\text{kg}^{-1}\cdot\text{K}^{-1}$), kilopascal-scale friction losses produce sub-millikelvin temperature rises even while dominating the pumping budget.
+
 ## Choosing the terms
 
 - For heating and cooling a liquid stream, the thermal term ṁc_pΔT usually dominates the first law.

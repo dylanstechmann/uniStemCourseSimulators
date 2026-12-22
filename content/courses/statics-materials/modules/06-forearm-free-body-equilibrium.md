@@ -19,27 +19,47 @@ Isolate the forearm and hand as one rigid body, held horizontal with the elbow a
 - a load of 50 N is held in the hand 35 cm from the elbow;
 - the elbow joint exerts an unknown reaction force R on the forearm.
 
-At rest, the sum of forces and the sum of moments about any point are zero: **ΣF = 0, ΣM = 0.** Choosing the elbow as the moment center removes R from the moment equation, because its lever arm is zero. That is the trick that makes these problems tractable: take moments about the point where the most unknowns act.
+At rest, the vector sums of forces and moments about any point vanish:
+
+$$\sum \mathbf{F} = \mathbf{0}, \qquad \sum \mathbf{M}_{\text{elbow}} = \mathbf{0}.$$
+
+Choosing the elbow as the moment center removes the joint reaction $\mathbf{R}$ from the moment equation, because its lever arm is zero. That is the trick that makes these problems tractable: take moments about the point where the most unknowns act.
 
 ## Moment equilibrium: the muscle force
 
-Counterclockwise moments from the muscle balance clockwise moments from the weights:
+Counterclockwise moments from the perpendicular muscle force balance clockwise moments from the segment weight $W_{\text{arm}}$ and held load $W_{\text{load}}$:
 
-F_m × 0.04 = 15 × 0.15 + 50 × 0.35 = 2.25 + 17.50 = 19.75 N·m,
+$$F_m d_m = W_{\text{arm}} d_{\text{arm}} + W_{\text{load}} d_{\text{load}} \implies F_m = \frac{15(0.15) + 50(0.35)}{0.04} = \frac{19.75\;\mathrm{N\cdot m}}{0.04\;\mathrm{m}} = 493.8\;\mathrm{N},$$
 
-so **F_m = 493.8 N**, nearly ten times the load in the hand. The **mechanical advantage** of this lever is d_muscle/d_load = 0.04/0.35 = 0.114: the arrangement trades force for speed and range, since a small muscle shortening moves the hand a large distance.
+nearly ten times the load in the hand. The **mechanical advantage** of this class-3 lever is
+
+$$\mathrm{MA} = \frac{d_{\text{muscle}}}{d_{\text{load}}} = \frac{0.04\text{ m}}{0.35\text{ m}} = 0.114:$$
+
+the arrangement trades force for speed and range, since a small muscle shortening moves the hand a large distance.
 
 ## Force equilibrium: the joint reaction
 
-Summing vertical forces: F_m − 15 − 50 + R_y = 0, so R_y = -428.8 N; the minus sign means the joint pushes **down** on the forearm with 428.8 N. The joint surface carries a force larger than the load and the arm's weight combined, because it must also resist the muscle's pull.
+Summing vertical forces ($\sum F_y = 0$) gives the vertical elbow reaction on the forearm:
+
+$$F_m - W_{\text{arm}} - W_{\text{load}} + R_y = 0 \implies R_y = 15 + 50 - 493.8 = -428.8\text{ N}.$$
+
+The minus sign means the joint pushes **down** on the forearm with $428.8\text{ N}$. The joint surface carries a force larger than the load and the arm's weight combined, because it must also resist the muscle's pull.
 
 ## An angled muscle
 
-Muscles rarely pull exactly perpendicular to the bone. If the muscle's line of action makes 80° with the forearm, only its perpendicular component F sin θ produces a moment. To supply the same moment, F_m = 493.8 / sin 80° = 501.4 N. The parallel component F cos θ = 87.1 N presses the forearm into the elbow along its length, adding compression that a perpendicular-only analysis misses. As the elbow angle changes, so do both the lever arm and the muscle's angle, which is one reason strength varies through a joint's range of motion.
+Muscles rarely pull exactly perpendicular to the bone. If the muscle's line of action makes angle $\theta$ with the forearm, resolving $\mathbf{F}_m$ into perpendicular ($F_m\sin\theta$) and axial ($F_m\cos\theta$) components updates the equilibrium equations to
+
+$$F_m = \frac{W_{\text{arm}} d_{\text{arm}} + W_{\text{load}} d_{\text{load}}}{d_m \sin\theta}, \qquad R_x = -F_m \cos\theta, \qquad R_y = W_{\text{arm}} + W_{\text{load}} - F_m \sin\theta.$$
+
+At $\theta = 80^\circ$, supplying the same $493.8\text{ N}$ perpendicular force requires $F_m = 493.8 / \sin 80^\circ = 501.4\text{ N}$. The parallel component $F_m \cos 80^\circ = 87.1\text{ N}$ presses the forearm into the elbow along its length, adding joint compression that a perpendicular-only analysis misses, and yielding resultant joint reaction magnitude $|\mathbf{R}| = \sqrt{R_x^2 + R_y^2} = 437.5\text{ N}$. As the elbow angle changes, so do both the lever arm and the muscle's angle, which is one reason strength varies through a joint's range of motion.
 
 ## How large is that muscle stress?
 
-Dividing the muscle force by a synthetic cross-sectional area of 20 cm² gives a tensile stress of 247 kPa. Skeletal muscle can generate stresses of a few hundred kilopascals at full activation, so this static hold uses a substantial fraction of the capacity of a muscle that size; the comparison shows how quickly lever geometry consumes muscle capacity.
+Dividing the perpendicular muscle force by a synthetic physiological cross-sectional area $A_m = 20\text{ cm}^2 = 2.0 \times 10^{-3}\text{ m}^2$ gives a tensile stress of
+
+$$\sigma_m = \frac{F_m}{A_m} = \frac{493.8\text{ N}}{2.0 \times 10^{-3}\text{ m}^2} = 247\text{ kPa}.$$
+
+Skeletal muscle can generate stresses of a few hundred kilopascals at full activation, so this static hold uses a substantial fraction of the capacity of a muscle that size; the comparison shows how quickly lever geometry consumes muscle capacity.
 
 ## Common mistakes
 

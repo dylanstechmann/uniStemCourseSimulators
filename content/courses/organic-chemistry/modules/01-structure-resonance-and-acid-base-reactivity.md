@@ -11,7 +11,21 @@ By the end of this lesson, you should be able to:
 
 ## Read a structure before predicting reactivity
 
-Start with connectivity, bond order, lone pairs, and formal charges. A neutral oxygen with two bonds has two lone pairs in a typical Lewis structure; a singly bonded oxygen with three lone pairs carries a negative formal charge. Nitrogen and carbon have different usual valence patterns, so a plausible-looking arrow can still create an invalid product if the electron count is not checked.
+Start with connectivity, bond order, lone pairs, and formal charges. For any atom in a Lewis contributor, the formal charge $q_f$ compares its neutral valence-electron count $V$ with the electrons assigned to it from nonbonding pairs ($N_{\mathrm{nb}}$) and half of its shared bonding electrons ($N_b$):
+
+$$
+q_f = V - N_{\mathrm{nb}} - \frac{1}{2} N_b, \qquad \sum_{i} q_{f,i} = q_{\mathrm{total}}.
+$$
+
+A neutral oxygen with two bonds has two lone pairs in a typical Lewis structure ($q_f = 6 - 4 - \tfrac{1}{2}(4) = 0$); a singly bonded oxygen with three lone pairs carries a negative formal charge ($q_f = 6 - 6 - \tfrac{1}{2}(2) = -1$). Nitrogen and carbon have different usual valence patterns, so a plausible-looking arrow can still create an invalid product if the electron count is not checked.
+
+For a neutral closed-shell molecular formula $\mathrm{C}_C\mathrm{H}_H\mathrm{N}_N\mathrm{O}_O\mathrm{X}_X$ (where $\mathrm{X} \in \{\mathrm{F}, \mathrm{Cl}, \mathrm{Br}, \mathrm{I}\}$), the index of hydrogen deficiency (IHD, or degree of unsaturation) counts the combined number of rings and $\pi$ bonds implied by covalent valence:
+
+$$
+\mathrm{IHD} = \frac{2C + 2 + N - H - X}{2} = N_{\mathrm{rings}} + N_{\pi}.
+$$
+
+Checking both formal charge and $\mathrm{IHD}$ before pushing arrows ensures that candidate structures satisfy basic valence conservation.
 
 Curved arrows represent movement of an electron pair. The tail begins at an electron source—a lone pair or bond—and the head points to the atom or bond receiving that pair. For example, a base can use a lone pair to form a bond to a proton while the original bond to that proton supplies the pair to the atom left behind. Both arrows are needed to show the proton transfer and preserve the total electron count. Moving a proton is a change in connectivity and is an actual reaction step, not a resonance operation.
 
@@ -31,21 +45,39 @@ These are comparison tools, not a universal ranking algorithm. Several effects c
 
 ## A pKa comparison is logarithmic
 
-For an acid (HA), \(pK_a=-\log_{10}K_a\). A lower pKa corresponds to a larger acid-dissociation constant and a stronger acid on the same scale. A difference of one pKa unit represents a tenfold difference in (K_a); a difference of four units represents a factor of (10^4).
+For an acid $\mathrm{HA}$, the acid-dissociation constant $K_a$ and logarithmic scale $\mathrm{p}K_a$ are defined by
+
+$$
+\mathrm{p}K_a = -\log_{10} K_a, \qquad K_a = 10^{-\mathrm{p}K_a}.
+$$
+
+A lower $\mathrm{p}K_a$ corresponds to a larger acid-dissociation constant and a stronger acid on the same scale. A difference of one $\mathrm{p}K_a$ unit represents a tenfold difference in $K_a$; a difference of four units represents a factor of $10^4$.
 
 For the hypothetical proton-transfer reaction
 
-\[
-HA+B^-\rightleftharpoons A^-+HB,
-\]
+$$
+\mathrm{HA} + \mathrm{B}^- \rightleftharpoons \mathrm{A}^- + \mathrm{HB},
+$$
 
-an approximate equilibrium relation is
+the equilibrium constant is the ratio of the two acid-dissociation constants, which links directly to the standard free-energy change through $\Delta G^\circ = -RT \ln K_{\mathrm{eq}}$:
 
-\[
-K\approx10^{pK_a(HB)-pK_a(HA)}.
-\]
+$$
+K_{\mathrm{eq}} = \frac{K_a(\mathrm{HA})}{K_a(\mathrm{HB})} = 10^{\mathrm{p}K_a(\mathrm{HB}) - \mathrm{p}K_a(\mathrm{HA})},
+$$
 
-If (HA) has pKa 5 and (HB) has pKa 9 on the same reference scale, the approximate equilibrium constant is \(10^{9-5}=10^4\), favoring the side with the weaker acid and weaker base. This is a constructed teaching example, not a measured chemical pair. The relation is only as useful as the pKa values, solvent, and standard-state assumptions supplied with it. It predicts an equilibrium preference, not a reaction rate or a complete mechanism.
+$$
+\Delta G^\circ = -RT \ln K_{\mathrm{eq}} = -2.303\,RT\left(\mathrm{p}K_a(\mathrm{HB}) - \mathrm{p}K_a(\mathrm{HA})\right) = 2.303\,RT\,\Delta\mathrm{p}K_a,
+$$
+
+where $\Delta\mathrm{p}K_a = \mathrm{p}K_a(\mathrm{HA}) - \mathrm{p}K_a(\mathrm{HB})$. At $T = 298\ \mathrm{K}$ ($2.303\,RT \approx 5.71\ \mathrm{kJ/mol}$), each unit of $\Delta\mathrm{p}K_a$ shifts $\Delta G^\circ$ by about $5.7\ \mathrm{kJ/mol}$.
+
+If $\mathrm{HA}$ has $\mathrm{p}K_a = 5$ and $\mathrm{HB}$ has $\mathrm{p}K_a = 9$ on the same reference scale, the approximate equilibrium constant is $K_{\mathrm{eq}} = 10^{9-5} = 10^4$ ($\Delta G^\circ \approx -22.8\ \mathrm{kJ/mol}$ at $298\ \mathrm{K}$), favoring the side with the weaker acid and weaker base. Under an externally buffered $\mathrm{pH}$, the Henderson–Hasselbalch relation gives the conjugate-base fraction:
+
+$$
+\mathrm{pH} = \mathrm{p}K_a + \log_{10}\!\left(\frac{[\mathrm{A}^-]}{[\mathrm{HA}]}\right), \qquad f_{\mathrm{A}^-} = \frac{[\mathrm{A}^-]}{[\mathrm{HA}] + [\mathrm{A}^-]} = \frac{10^{\mathrm{pH} - \mathrm{p}K_a}}{1 + 10^{\mathrm{pH} - \mathrm{p}K_a}}.
+$$
+
+This is a constructed teaching example, not a measured chemical pair. The relation is only as useful as the pKa values, solvent, and standard-state assumptions supplied with it. It predicts an equilibrium preference, not a reaction rate or a complete mechanism.
 
 ## Resonance changes electron placement, not atom positions
 
@@ -53,7 +85,13 @@ Resonance contributors are alternative electron-bookkeeping structures for one d
 
 The carboxylate ion illustrates the idea. One contributor places a double bond between carbon and the first oxygen and a negative charge on the second oxygen. A second contributor moves a lone pair from the negatively charged oxygen to form the second C–O pi bond while moving the original pi pair onto the first oxygen. The two arrows must be drawn together: moving only one pair would give carbon an invalid valence or leave an electron count inconsistent with the ion's charge. [OpenStax Organic Chemistry, “2.5 Rules for Resonance Forms”](https://openstax.org/books/organic-chemistry/pages/2-5-rules-for-resonance-forms) is a link-only conceptual reference.
 
-The actual carboxylate is not switching back and forth between two separate molecules. It is a single resonance hybrid with electron density shared across the O–C–O unit; the two C–O bonds are equivalent in the idealized ion. The contributors are not equally important in every molecule: structures with complete octets, fewer charge separations, and negative charge on more electronegative atoms are often more stable. But contributor drawings are not observed populations, and no single contributor is the molecule by itself.
+The actual carboxylate is not switching back and forth between two separate molecules. It is a single resonance hybrid with electron density shared across the $\mathrm{O{-}C{-}O}$ unit; the two $\mathrm{C{-}O}$ bonds are equivalent in the idealized ion, with equal contributor weights $w_1 = w_2 = \tfrac{1}{2}$ giving average bond order and charge per oxygen:
+
+$$
+\mathrm{BO}_{\mathrm{C-O}} = \frac{1}{2}(2 + 1) = 1.5, \qquad \bar{q}_{\mathrm{O}} = \frac{1}{2}(0 + (-1)) = -\frac{1}{2}.
+$$
+
+The contributors are not equally important in every molecule: structures with complete octets, fewer charge separations, and negative charge on more electronegative atoms are often more stable. But contributor drawings are not observed populations, and no single contributor is the molecule by itself.
 
 ## Why resonance can affect acidity
 
@@ -80,7 +118,7 @@ This bookkeeping is a filter for plausible structures and mechanisms. It does no
 - Treating resonance contributors as separate molecules in equilibrium.
 - Drawing one arrow of a coupled carboxylate electron shift and violating carbon valence.
 - Ranking acidity from the atom bearing hydrogen without comparing the conjugate bases.
-- Treating a one-unit pKa difference as an additive rather than tenfold change in (K_a).
+- Treating a one-unit pKa difference as an additive rather than tenfold change in $K_a$.
 - Applying a pKa value measured in one solvent as though it were universal.
 - Treating an equilibrium preference as a statement about reaction speed.
 

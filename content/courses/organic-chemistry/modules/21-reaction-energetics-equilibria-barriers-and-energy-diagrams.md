@@ -16,31 +16,39 @@ By the end of this lesson, you should be able to:
 
 For any equilibrium,
 
-\[
-\Delta G^\circ = -RT\ln K .
-\]
+$$
+\Delta G^\circ = -RT \ln K, \qquad K = \exp\!\left(-\frac{\Delta G^\circ}{RT}\right), \qquad f_{\mathrm{minor}} = \frac{K}{1 + K}.
+$$
 
-At 298 K, RT ln 10 = 5.7 kJ/mol, so every 5.7 kJ/mol of ΔG° changes K by a factor of ten. A negative ΔG° means K > 1; it says nothing about how quickly equilibrium is reached.
+At 298 K, RT ln 10 = 5.7 kJ/mol, so every 5.7 kJ/mol of ΔG° changes K by a factor of ten. A negative ΔG° means $K > 1$; it says nothing about how quickly equilibrium is reached.
 
-The relation covers equilibria you have already met. The [conformations lesson](08-conformations-fischer-maps-and-stereochemical-labels.md) weighted a higher conformer by exp(−ΔE/RT); that weight is the equilibrium constant between the two conformers. Stipulate a substituent whose axial chair lies 7.0 kJ/mol above its equatorial chair. Then K = e^(−7.0/2.48) = 0.059, and about 5.6% of molecules are axial at any moment. The chairs interconvert quickly because the barrier between them is low; their ratio is still an equilibrium ratio. The proton transfer in the [acid–base lesson](07-structure-electron-flow-and-acid-base-balance.md) had K = 10⁴, which corresponds to ΔG° = −RT ln 10⁴ = −22.8 kJ/mol.
+The relation covers equilibria you have already met. The [conformations lesson](08-conformations-fischer-maps-and-stereochemical-labels.md) weighted a higher conformer by $\exp(-\Delta E/RT)$; that weight is the equilibrium constant between the two conformers. Stipulate a substituent whose axial chair lies 7.0 kJ/mol above its equatorial chair. Then K = e^(−7.0/2.48) = 0.059, and about 5.6% of molecules are axial at any moment. The chairs interconvert quickly because the barrier between them is low; their ratio is still an equilibrium ratio. The proton transfer in the [acid–base lesson](07-structure-electron-flow-and-acid-base-balance.md) had K = 10⁴, which corresponds to ΔG° = −RT ln 10⁴ = −22.8 kJ/mol (linking free energy directly to $\Delta\mathrm{p}K_a$ via $\Delta G^\circ = -2.303\,RT\,\Delta\mathrm{p}K_a$).
 
-Free energy has an enthalpy part and an entropy part,
+Free energy has an enthalpy part and an entropy part, with crossover temperature $T_{\mathrm{cross}}$ where $\Delta G^\circ = 0$:
 
-\[
-\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ .
-\]
+$$
+\Delta G^\circ = \Delta H^\circ - T\Delta S^\circ, \qquad T_{\mathrm{cross}} = \frac{\Delta H^\circ}{\Delta S^\circ}.
+$$
 
 Joining two molecules into one usually lowers entropy. Stipulate an association with ΔH° = −40 kJ/mol and ΔS° = −120 J/(mol·K). At 298 K, ΔG° = −40 + 35.8 = −4.2 kJ/mol and K = 5.5, but at 350 K, ΔG° = +2.0 kJ/mol and K = 0.50; the sign changes at 333 K. The reverse logic applies to steps that make more molecules than they consume: their positive ΔS° gains weight as the temperature rises. That is one reason elimination, which releases an extra molecule, competes better with substitution when a reaction is heated, as the [substitution and elimination lesson](09-substitution-elimination-and-competing-pathways.md) describes.
 
-**Bond dissociation energies** estimate ΔH°. A bond dissociation energy is the enthalpy to break a bond homolytically, each atom keeping one electron. For a gas-phase step R–H + Br–Br → R–Br + H–Br, with stipulated values C–H 415, Br–Br 190, C–Br 285 and H–Br 365 kJ/mol, the bonds broken cost 605 kJ/mol and the bonds formed return 650 kJ/mol, so ΔH° ≈ −45 kJ/mol. Such a sum is a gas-phase enthalpy estimate. It is not a free energy, and it does not describe heterolysis into ions in solution, where solvation dominates.
+**Bond dissociation energies** estimate $\Delta H^\circ$ via homolytic bond bookkeeping:
+
+$$
+\Delta H^\circ_{\mathrm{rxn}} \approx \sum D(\text{bonds broken}) - \sum D(\text{bonds formed}).
+$$
+
+A bond dissociation energy is the enthalpy to break a bond homolytically, each atom keeping one electron. For a gas-phase step R–H + Br–Br → R–Br + H–Br, with stipulated values C–H 415, Br–Br 190, C–Br 285 and H–Br 365 kJ/mol, the bonds broken cost 605 kJ/mol and the bonds formed return 650 kJ/mol, so ΔH° ≈ −45 kJ/mol. Such a sum is a gas-phase enthalpy estimate. It is not a free energy, and it does not describe heterolysis into ions in solution, where solvation dominates.
 
 ## How fast: barriers and rates
 
-The rate depends on the barrier ΔG‡ from the starting point to the highest transition state. For two competing pathways from the same reactants,
+The rate depends on the barrier $\Delta G^\ddagger$ from the starting point to the highest transition state. In Eyring transition-state theory, the rate constant, first-order half-life, and competing-pathway rate ratio are
 
-\[
-\frac{k_1}{k_2} = e^{(\Delta G^\ddagger_2 - \Delta G^\ddagger_1)/RT} .
-\]
+$$
+k = \frac{k_B T}{h} \exp\!\left(-\frac{\Delta G^\ddagger}{RT}\right), \qquad t_{1/2} = \frac{\ln 2}{k}, \qquad \frac{k_1}{k_2} = \exp\!\left(\frac{\Delta G^\ddagger_2 - \Delta G^\ddagger_1}{RT}\right) = \exp\!\left(\frac{\Delta\Delta G^\ddagger}{RT}\right),
+$$
+
+equivalently $\ln(k_1/k_2) = -\Delta\Delta G^\ddagger/(RT)$ when $\Delta\Delta G^\ddagger = \Delta G^\ddagger_1 - \Delta G^\ddagger_2$.
 
 A barrier 5.7 kJ/mol lower means a tenfold faster pathway; 10 kJ/mol lower means about 57 times faster. Transition-state theory supplies an absolute scale, k = (k_B T/h) e^(−ΔG‡/RT), with k_B T/h = 6.21 × 10¹² s⁻¹ at 298 K, taking every crossing of the transition state as reactive. In this model a first-order step with an 80 kJ/mol barrier has a half-life of about 12 s, one with 90 kJ/mol about 11 minutes, and one with 100 kJ/mol about 10.5 hours.
 
@@ -60,9 +68,21 @@ A transition state resembles the species nearest to it in energy. For an endergo
 
 ## Kinetic versus thermodynamic control
 
-Suppose one reactant can form two products. Product P_K forms through a 75 kJ/mol barrier and lies at −10 kJ/mol; product P_T forms through an 85 kJ/mol barrier but lies lower, at −25 kJ/mol. If both reactions are irreversible under the conditions, as at low temperature or short times, the product ratio equals the rate ratio, e^(10/2.48) ≈ 57 in favor of P_K: **kinetic control**. If the products can re-form the reactant and equilibrate, as at higher temperature or long times, the ratio becomes e^(15/2.48) ≈ 430 in favor of P_T: **thermodynamic control**. The same diagram supports both outcomes; the conditions decide which ratio applies.
+Suppose one reactant can form two products. Product P_K forms through a 75 kJ/mol barrier and lies at −10 kJ/mol; product P_T forms through an 85 kJ/mol barrier but lies lower, at −25 kJ/mol. The two limiting selectivity regimes compare barrier heights versus product free energies:
 
-A **catalyst** provides a pathway with a lower barrier. Because it lowers the forward and reverse barriers by the same amount, it leaves ΔG° and K unchanged and only brings the system to equilibrium sooner. Lowering both barriers by 20 kJ/mol speeds both directions by about 3200 times.
+$$
+\left(\frac{[\mathrm{P}_K]}{[\mathrm{P}_T]}\right)_{\mathrm{kinetic}} = \frac{k_K}{k_T} = \exp\!\left(\frac{\Delta G^\ddagger_T - \Delta G^\ddagger_K}{RT}\right), \qquad \left(\frac{[\mathrm{P}_T]}{[\mathrm{P}_K]}\right)_{\mathrm{thermodynamic}} = \exp\!\left(-\frac{G^\circ_T - G^\circ_K}{RT}\right).
+$$
+
+If both reactions are irreversible under the conditions, as at low temperature or short times, the product ratio equals the rate ratio, e^(10/2.48) ≈ 57 in favor of P_K: **kinetic control**. If the products can re-form the reactant and equilibrate, as at higher temperature or long times, the ratio becomes e^(15/2.48) ≈ 430 in favor of P_T: **thermodynamic control**. The same diagram supports both outcomes; the conditions decide which ratio applies.
+
+A **catalyst** provides a pathway with a lower barrier ($\Delta G^\ddagger_{\mathrm{cat}} = \Delta G^\ddagger - \Delta\Delta G^\ddagger_{\mathrm{cat}}$) for both forward and reverse directions simultaneously, so the equilibrium ratio $K = k_{\mathrm{fwd}}/k_{\mathrm{rev}}$ is invariant:
+
+$$
+K_{\mathrm{cat}} = \frac{k_{\mathrm{fwd}}\,e^{\Delta\Delta G^\ddagger_{\mathrm{cat}}/(RT)}}{k_{\mathrm{rev}}\,e^{\Delta\Delta G^\ddagger_{\mathrm{cat}}/(RT)}} = \frac{k_{\mathrm{fwd}}}{k_{\mathrm{rev}}} = K.
+$$
+
+Because it lowers the forward and reverse barriers by the same amount, it leaves ΔG° and K unchanged and only brings the system to equilibrium sooner. Lowering both barriers by 20 kJ/mol speeds both directions by about 3200 times.
 
 ## Common mistakes
 

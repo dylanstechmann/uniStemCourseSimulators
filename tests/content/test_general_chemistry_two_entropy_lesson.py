@@ -40,7 +40,7 @@ NUMERIC_KEYS = {
 def test_entropy_lesson_is_bounded_and_scheduled_before_free_energy():
     module = next(m for m in MANIFEST["modules"] if m["id"] == "general-chemistry-2-module-22")
     lesson = module["lessons"][0]
-    assert MANIFEST["version"] == "0.7.0"
+    assert MANIFEST["version"] == "0.7.1"
     assert lesson["id"] == LESSON_ID
     assert lesson["reading"] == "modules/22-entropy-second-and-third-laws.md"
     assert lesson["objectives"] == [

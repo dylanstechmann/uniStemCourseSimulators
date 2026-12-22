@@ -12,17 +12,33 @@ By the end of this lesson, you should be able to:
 
 ## How an epigenetic clock is built
 
-DNA methylation at some CpG sites changes with age in reproducible directions. An **epigenetic clock** is a regression model, frequently a penalized linear model such as the elastic net, that predicts a target from methylation at a selected set of CpGs. A widely used pan-tissue clock (2013) combined 353 CpGs and was trained on thousands of samples from many tissues; its estimates are near zero for embryonic and induced pluripotent stem cells. Other clocks were trained in blood, on composite clinical phenotypes, on mortality risk, or on the rate of change across repeated measures.
+DNA methylation at some CpG sites changes with age in reproducible directions. An **epigenetic clock** is a penalized linear regression model (typically elastic net) that predicts a target $y_i$ from methylation fractions $m_{ij} \in [0, 1]$ at $p$ selected CpG sites:
+
+$$\hat{y}_i = \beta_0 + \sum_{j=1}^{p} \beta_j m_{ij}, \qquad \min_{\beta_0,\beta}\left[\frac{1}{2n}\sum_{i=1}^{n}(y_i - \hat{y}_i)^2 + \lambda\left(\alpha\|\beta\|_1 + \frac{1 - \alpha}{2}\|\beta\|_2^2\right)\right].$$
+
+Clock prediction accuracy on held-out samples is commonly summarized by mean absolute error ($\text{MAE}$) and root-mean-square error ($\text{RMSE}$), which decomposes squared error into systematic bias squared plus error variance:
+
+$$\text{MAE} = \frac{1}{n}\sum_{i=1}^{n}|\hat{y}_i - y_i|, \qquad \text{RMSE} = \sqrt{\frac{1}{n}\sum_{i=1}^{n}(\hat{y}_i - y_i)^2}, \qquad \text{RMSE}^2 = \text{Bias}^2 + \operatorname{Var}(\hat{y} - y).$$
+
+A widely used pan-tissue clock (2013) combined 353 CpGs and was trained on thousands of samples from many tissues; its estimates are near zero for embryonic and induced pluripotent stem cells. Other clocks were trained in blood, on composite clinical phenotypes, on mortality risk, or on the rate of change across repeated measures.
 
 **The training target defines what a clock means.** A clock trained to predict chronological age can be very accurate for age while tracking health only weakly. A clock trained on mortality risk carries more health information but inherits the populations and risk factors it was trained on.
 
-**Age acceleration** is usually the residual from regressing clock age on chronological age in a reference population: AA = clock age − (a + b × chronological age). Using the raw difference (clock age − chronological age) is biased whenever the calibration slope b differs from 1, because the raw difference then changes systematically with age.
+**Age acceleration ($\text{AA}$)** is usually the residual from regressing clock age $\hat{y}_i$ on chronological age $t_i$ in a reference population:
+
+$$\text{AA}_i = \hat{y}_i - (a + b\,t_i), \qquad (\hat{y}_i - t_i) - \text{AA}_i = a + (b - 1)\,t_i.$$
+
+Using the raw difference ($\hat{y}_i - t_i$) is biased whenever the calibration slope $b$ differs from $1$, because the discrepancy $a + (b - 1)t_i$ then shifts systematically with chronological age.
 
 ## Why a clock can move without rejuvenation
 
 - **Technical noise.** Array batch, preprocessing, and probe reliability matter. Repeated measurement of the same DNA can differ by years for some clocks; reliability-focused constructions reduce but do not remove this noise.
-- **Cell composition.** A blood clock partly reflects the proportions of cell types, such as naive and memory lymphocytes. A treatment that shifts composition can move the estimate without changing the state of any individual cell.
-- **Regression to the mean.** If participants are selected because their age acceleration is high, their follow-up values will tend to be lower even without treatment. Only a randomized comparison group separates this from an effect.
+- **Cell composition.** A blood clock partly reflects the proportions $w_c$ of cell types (such as naive and memory lymphocytes), so bulk clock estimates behave approximately as a composition-weighted mixture $\hat{y}_{\text{bulk}} \approx \sum_c w_c \hat{y}_c$. A treatment that shifts cell proportions $w_c$ can move $\hat{y}_{\text{bulk}}$ without changing the state of any individual cell.
+- **Regression to the mean.** If participants are selected because their baseline age acceleration $X_1$ is extreme, then under test–retest correlation $\rho \in (0, 1)$ the expected retest deviation shrinks toward the population mean $\mu$ even with zero biological effect:
+
+$$\mathbb{E}[X_2 - \mu \mid X_1 = x_1] = \rho\,(x_1 - \mu).$$
+
+  Only a randomized comparison group separates this statistical artifact from a true intervention effect.
 - **Context mismatch.** A clock trained on human blood or tissues may not transfer to cultured cells, other species, or disease states.
 
 ## Partial reprogramming
@@ -55,7 +71,13 @@ The clock falls steadily with induction. Identity and function are retained only
 
 ## Worked example: compute and interpret age acceleration
 
-In a reference cohort, a clock calibrates as clock age = 4 + 0.92 × chronological age. A 50-year-old's sample reads 55. The predicted value is 4 + 0.92 × 50 = 50, so age acceleration is 55 − 50 = +5 years. The raw difference happens to be the same here, but for an 80-year-old reading 80 the prediction is 77.6, so acceleration is +2.4 years while the raw difference is zero. If this person were enrolled *because* of high acceleration, a lower value at follow-up would be expected even without treatment, so a randomized control is required to attribute the change.
+In a reference cohort, a clock calibrates as $\hat{y}_{\text{ref}}(t) = 4 + 0.92\,t$. For a $50$-year-old reading $\hat{y} = 55$ and an $80$-year-old reading $\hat{y} = 80$:
+
+$$\text{AA}_{50} = 55 - (4 + 0.92 \times 50) = 55 - 50 = +5.0\text{ years},$$
+
+$$\text{AA}_{80} = 80 - (4 + 0.92 \times 80) = 80 - 77.6 = +2.4\text{ years} \quad (\text{while raw } 80 - 80 = 0).$$
+
+The raw difference happens to coincide with $\text{AA}$ at age $50$, but at age $80$ the raw difference is zero even though the residual is $+2.4$ years above the reference line. If this person were enrolled *because* of high acceleration, a lower value at follow-up would be expected even without treatment ($\mathbb{E}[X_2 - \mu \mid X_1] = \rho(X_1 - \mu)$), so a randomized control is required to attribute the change.
 
 ## Limits of this lesson
 

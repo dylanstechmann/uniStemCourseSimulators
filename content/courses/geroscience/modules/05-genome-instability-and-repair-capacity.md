@@ -28,7 +28,15 @@ Three cautions apply before reading an accumulating count as a cause of decline.
 
 ## The damage–maintenance balance
 
-A useful frame is a balance. If damage is produced at an input rate *i* and removed or tolerated at a rate proportional to the current burden *B*, then dB/dt = i − kB, and the steady-state burden is i/k. The same burden can therefore arise from a high input with normal removal, or a normal input with weak removal. For a quantity that is not removed at all (a permanent mutation in a non-dividing cell), k is near zero and the burden grows roughly linearly with an *i* that is the net rate of new permanent change.
+A useful frame is a first-order balance. If damage is produced at a constant input rate $i$ and removed or repaired at a rate proportional to the current burden $B(t)$ with first-order clearance constant $k > 0$, then:
+
+$$\frac{dB}{dt} = i - k\,B \implies B(t) = \frac{i}{k} + \left(B_0 - \frac{i}{k}\right)e^{-kt}, \qquad B^* = \frac{i}{k}.$$
+
+The same steady-state burden $B^* = i/k$ can therefore arise from a high input $i$ with normal removal $k$, or a normal input with weak removal. For an irreversible permanent mutation in a non-dividing cell ($k \to 0$), applying $e^{-kt} \approx 1 - kt$ gives linear accumulation at the net error rate $i$:
+
+$$\lim_{k \to 0} B(t) = B_0 + i\,t.$$
+
+In an acute lesion-removal assay (initial pulse $L_0$, negligible new input during recovery interval $\Delta t$), first-order repair predicts the removed fraction $f_{\text{rem}}(\Delta t) = 1 - e^{-k\Delta t}$, linking measured removal directly to $k$.
 
 The frame says what to measure. To separate input from removal you need both: some readout of how much damage is produced (a lesion count right after a defined exposure, or the accumulation rate in a repair-proficient control) and a readout of how quickly it is removed (a lesion-removal time course). A higher burden in older cells is compatible with more input, less removal, or just more time, and the data have to say which.
 
@@ -66,7 +74,11 @@ The tables are **synthetic teaching data**. Table 1 gives the mean number of bas
 
 ## Worked example
 
-Between ages 20 and 80, Tissue A rises from 410 to 1990 substitutions per cell, so the average rate is (1990 − 410) / 60 = 26.33 per year. Tissue B rises from 150 to 470, a rate of 5.33 per year, so Tissue A accumulates about 4.9 times as fast. These are averages over six decades; they say nothing about whether the rate was constant, and a straight line through two points cannot show it. In Table 2 the mean fraction removed is 0.7175 for young and 0.545 for old cultures, a ratio of 0.76; that supports slower removal in the old cultures in this assay, and says nothing about whether the damage input differs.
+Between ages $t_1 = 20$ and $t_2 = 80$ years, the average cross-sectional accumulation rates $\bar{r} = (B(t_2) - B(t_1))/(t_2 - t_1)$ and their ratio are:
+
+$$\bar{r}_A = \frac{1990 - 410}{80 - 20} = \frac{1580}{60} \approx 26.33\text{ yr}^{-1}, \qquad \bar{r}_B = \frac{470 - 150}{80 - 20} = \frac{320}{60} \approx 5.33\text{ yr}^{-1}, \qquad \frac{\bar{r}_A}{\bar{r}_B} = \frac{1580}{320} \approx 4.94.$$
+
+Tissue A accumulates roughly $4.9$ times as fast as Tissue B over six decades; these averages say nothing about whether the rate was constant, and a straight line through two points cannot show it. In Table 2, the mean fraction removed is $\bar{f}_{\text{young}} = (0.72 + 0.70 + 0.74 + 0.71)/4 = 0.7175$ and $\bar{f}_{\text{old}} = (0.55 + 0.52 + 0.57 + 0.54)/4 = 0.545$, giving ratio $\bar{f}_{\text{old}}/\bar{f}_{\text{young}} = 0.545/0.7175 \approx 0.76$; that supports slower removal in the old cultures in this assay, and says nothing about whether the damage input differs.
 
 ## Limits of this lesson
 
