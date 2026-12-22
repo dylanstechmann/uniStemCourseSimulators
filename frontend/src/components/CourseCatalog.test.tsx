@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
 import type { CourseSummary, CurriculumMap, Source } from "../types";
@@ -406,5 +406,271 @@ describe("catalog maturity and filtering", () => {
         name: "Foundations of Cell and Molecular Biology",
       }),
     ).not.toBeInTheDocument();
+  });
+
+  it("renders native track progress bars and interactive prerequisite dependency map reflecting enrollments", async () => {
+    const user = userEvent.setup();
+    const trackCourses: CourseSummary[] = [
+      ...courses,
+      {
+        id: "biomaterials",
+        title: "Biomaterials & Polymer Scaffolds",
+        description:
+          "Design scaffolds and evaluate tissue-material compatibility.",
+        domain: "Bioengineering",
+        level: "Year 3",
+        maturity: "partial",
+        version: "0.6.0",
+        lesson_count: 26,
+        limitations: ["Prototype simulation scope."],
+      },
+    ];
+    const trackCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Project-authored planning map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Reason about cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "None.",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biomaterials",
+          title: "Biomaterials & Polymer Scaffolds",
+          domain: "Bioengineering",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Scaffold design.",
+          prerequisites: {
+            course_ids: ["cell-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "Requires cell biology.",
+          },
+          package_id: "biomaterials",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "tissue-engineering-bioprinting",
+          title: "Tissue Engineering & Bioprinting",
+          domain: "Bioengineering",
+          level: "Year 4",
+          maturity: "catalog-only",
+          description: "Queued capstone.",
+          prerequisites: {
+            course_ids: ["biomaterials"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "Requires biomaterials.",
+          },
+          package_id: null,
+          related_package_ids: ["biomaterials"],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Organize cell biology and biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: ["biomaterials"],
+          advanced_or_queued_course_ids: ["tissue-engineering-bioprinting"],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    const { container, rerender } = render(
+      <CourseCatalog
+        courses={trackCourses}
+        enrollments={[
+          {
+            course_id: "cell-biology",
+            content_version: "0.1",
+            created_at: "2026-01-01T00:00:00Z",
+          },
+        ]}
+        bookmarks={[]}
+        curriculum={trackCurriculum}
+      />,
+    );
+
+    const trackCard = container.querySelector(
+      "details.track-card",
+    ) as HTMLDetailsElement;
+    expect(trackCard.querySelectorAll("summary")).toHaveLength(1);
+
+    await user.click(
+      within(trackCard).getByText("Regenerative Medicine & Bioengineering"),
+    );
+
+    const progressBar = within(trackCard).getByRole("progressbar", {
+      name: "Track progress: 1 of 3 courses enrolled (2 authored)",
+    });
+    expect(progressBar.tagName).toBe("PROGRESS");
+    expect(progressBar).toHaveAttribute("value", "1");
+    expect(progressBar).toHaveAttribute("max", "3");
+    expect(progressBar).not.toHaveAttribute("tabindex");
+    expect(progressBar.textContent).toBe("");
+
+    const prereqSummary = await within(trackCard).findByText(
+      "Prerequisite dependency map (3 stages)",
+    );
+    await user.click(prereqSummary);
+
+    const prereqMap = trackCard.querySelector(
+      "details.track-prereq-map",
+    ) as HTMLDetailsElement;
+    expect(prereqMap.open).toBe(true);
+    expect(
+      within(prereqMap).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology");
+    expect(within(prereqMap).getByText("Enrolled")).toBeInTheDocument();
+    expect(within(prereqMap).getByText("Available")).toBeInTheDocument();
+    expect(within(prereqMap).getByText("Queued")).toBeInTheDocument();
+
+    const satisfiedChip = within(prereqMap).getByText(
+      /Requires: Foundations of Cell and Molecular Biology \(enrolled\)/,
+    );
+    expect(satisfiedChip).toHaveAttribute("data-satisfied", "true");
+
+    const pendingChip = within(prereqMap).getByText(
+      /Requires: Biomaterials & Polymer Scaffolds \(pending\)/,
+    );
+    expect(pendingChip).toHaveAttribute("data-satisfied", "false");
+
+    rerender(
+      <CourseCatalog
+        courses={trackCourses}
+        enrollments={[
+          {
+            course_id: "cell-biology",
+            content_version: "0.1",
+            created_at: "2026-01-01T00:00:00Z",
+          },
+          {
+            course_id: "biomaterials",
+            content_version: "0.6.0",
+            created_at: "2026-01-02T00:00:00Z",
+          },
+        ]}
+        bookmarks={[]}
+        curriculum={trackCurriculum}
+      />,
+    );
+
+    await waitFor(() => {
+      const updatedBar = within(trackCard).getByRole("progressbar", {
+        name: "Track progress: 2 of 3 courses enrolled (2 authored)",
+      });
+      expect(updatedBar).toHaveAttribute("value", "2");
+    });
+    expect(
+      within(prereqMap).getByText(
+        /Requires: Biomaterials & Polymer Scaffolds \(enrolled\)/,
+      ),
+    ).toHaveAttribute("data-satisfied", "true");
+  });
+
+  it("matches Study Tool and Bench Practice keywords in search and filters by Has bench practice", async () => {
+    const user = userEvent.setup();
+    const mixedCourses: CourseSummary[] = [
+      ...courses,
+      {
+        id: "calculus-1",
+        title: "Calculus I: Differential and Integral Calculus",
+        description: "Limits, derivatives, and integrals.",
+        domain: "Mathematics",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.7.0",
+        lesson_count: 14,
+        limitations: ["Prototype simulation scope."],
+      },
+    ];
+    const { container } = render(
+      <CourseCatalog courses={mixedCourses} enrollments={[]} bookmarks={[]} />,
+    );
+    const grid = container.querySelector(".course-grid") as HTMLElement;
+    const searchInput = screen.getByLabelText("Search courses");
+
+    // Search by linked Study Tool title ("RC charging and discharging" -> circuits)
+    await user.type(searchInput, "RC charging");
+    expect(
+      within(grid).getByRole("link", { name: "Circuits I" }),
+    ).toBeInTheDocument();
+    expect(
+      within(grid).queryByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).not.toBeInTheDocument();
+
+    // Search by linked Bench Practice protocol title ("Hemocytometer..." -> cell-biology)
+    await user.clear(searchInput);
+    await user.type(searchInput, "Hemocytometer");
+    expect(
+      within(grid).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(grid).queryByRole("link", { name: "Circuits I" }),
+    ).not.toBeInTheDocument();
+
+    // Clear search and toggle "Has bench practice"
+    await user.clear(searchInput);
+    expect(
+      within(grid).getByRole("link", {
+        name: "Calculus I: Differential and Integral Calculus",
+      }),
+    ).toBeInTheDocument();
+
+    const benchToggle = screen.getByRole("checkbox", {
+      name: "Has bench practice",
+    });
+    await user.click(benchToggle);
+    expect(benchToggle).toBeChecked();
+    expect(
+      within(grid).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(grid).getByRole("link", { name: "Circuits I" }),
+    ).toBeInTheDocument();
+    expect(
+      within(grid).queryByRole("link", {
+        name: "Calculus I: Differential and Integral Calculus",
+      }),
+    ).not.toBeInTheDocument();
+
+    await user.click(benchToggle);
+    expect(
+      within(grid).getByRole("link", {
+        name: "Calculus I: Differential and Integral Calculus",
+      }),
+    ).toBeInTheDocument();
   });
 });

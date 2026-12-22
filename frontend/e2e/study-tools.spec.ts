@@ -260,4 +260,20 @@ test("Wave 8 newly plotted Study Tools and lazy Bench Practice schematics pass W
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+
+  // Verify Wave 9 Study Tool KaTeX formula rendering & 5th lazy Bench Practice schematic chunk
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/#/tools/dlvo-colloid-stability");
+  await expect(page.locator(".tool-equation .katex").first()).toBeVisible();
+  await page.goto("/#/bench/dls-nanoparticle-sizing-and-dlvo-triage");
+  await page.getByRole("button", { name: "Start run", exact: true }).click();
+  await expect(
+    page.getByRole("img", {
+      name: "Synthetic DLS backscatter & DLVO stability schematic",
+    }),
+  ).toBeVisible();
+  const wave9BenchA11y = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(wave9BenchA11y.violations).toEqual([]);
 });

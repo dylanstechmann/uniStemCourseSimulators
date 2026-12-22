@@ -241,6 +241,71 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "signals-control",
     ],
   },
+  {
+    id: "dls-nanoparticle-sizing-and-dlvo-triage",
+    title: "DLS nanoparticle sizing & DLVO colloidal stability triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "nanomedicine",
+      "biophysics",
+      "biomaterials",
+      "physical-chemistry",
+      "materials-science",
+    ],
+  },
+  {
+    id: "elisa-standard-curve-and-hook-effect-triage",
+    title: "Sandwich ELISA 4PL standard-curve & hook-effect triage",
+    category: "cell-culture",
+    courseIds: [
+      "immunology",
+      "pharmacology",
+      "drug-discovery-translation",
+      "tissue-engineered-drug-discovery",
+      "analytical-chemistry",
+      "biochemistry",
+    ],
+  },
+  {
+    id: "concrete-cylinder-compression-and-rebar-qa-triage",
+    title: "Concrete cylinder compression & rebar cover/UPV QA triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "construction-engineering",
+      "structural-design-site-systems",
+      "agriculture-construction-habitats",
+      "mechanics-of-materials",
+      "materials-engineering-fabrication",
+    ],
+  },
+  {
+    id: "microgrid-inverter-sync-and-relay-triage",
+    title: "Two-inverter microgrid synchrocheck, 87B relay & droop triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "power-systems-lab-energy",
+      "circuits",
+      "circuits-1",
+      "circuits-2",
+      "analog-electronics",
+      "feedback-control",
+    ],
+  },
+  {
+    id: "enzyme-kinetics-and-uv-vis-unknown-triage",
+    title: "UV-Vis 340 nm enzyme kinetics & Beer–Lambert linearity triage",
+    category: "wet-lab-biosafety",
+    courseIds: [
+      "biochemistry",
+      "physical-chemistry",
+      "organic-chemistry",
+      "organic-chemistry-2",
+      "general-chemistry-2",
+      "medicinal-chemistry",
+      "cell-biology",
+      "physiology",
+    ],
+  },
 ];
 
 export function benchCategoryForProtocol(id: string): BenchCategory | null {
