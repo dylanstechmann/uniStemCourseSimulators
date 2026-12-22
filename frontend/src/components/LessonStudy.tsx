@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import { errorMessage } from "../api";
 import type {
   Appeal,
@@ -12,8 +12,102 @@ import type {
 } from "../types";
 import { Assessment } from "./Assessment";
 import { CardRatingControls } from "./CardRatingControls";
-import { MarkdownReader } from "./MarkdownReader";
+import { extractLessonHeadings, MarkdownReader } from "./MarkdownReader";
 import { LessonNotes } from "./LessonNotes";
+
+export interface LessonSequenceLink {
+  id: string;
+  title: string;
+  href: string;
+}
+
+function jumpToSection(targetId: string) {
+  const element = document.getElementById(targetId);
+  if (!element) return;
+  const prefersReducedMotion =
+    typeof window.matchMedia === "function" &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  element.scrollIntoView?.({
+    behavior: prefersReducedMotion ? "auto" : "smooth",
+  });
+  element.focus?.({ preventScroll: true });
+}
+
+function lessonSectionIds(lessonId: string) {
+  const sectionPrefix = `lesson-${lessonId.replace(/[^a-zA-Z0-9_-]+/g, "-")}`;
+  return {
+    headingIdPrefix: `${sectionPrefix}-h`,
+    workedExampleId: `${sectionPrefix}-worked-example`,
+    retrievalPracticeId: `${sectionPrefix}-retrieval-practice`,
+    practiceChecksId: `${sectionPrefix}-practice-checks`,
+    privateNoteId: `${sectionPrefix}-private-note`,
+  };
+}
+
+export function LessonToc({ lesson }: { lesson: Lesson }) {
+  const {
+    headingIdPrefix,
+    workedExampleId,
+    retrievalPracticeId,
+    practiceChecksId,
+    privateNoteId,
+  } = lessonSectionIds(lesson.id);
+
+  const markdownHeadings = useMemo(
+    () => extractLessonHeadings(lesson.markdown, headingIdPrefix),
+    [lesson.markdown, headingIdPrefix],
+  );
+
+  const jumpTargets = useMemo(() => {
+    const items: { id: string; label: string }[] = markdownHeadings.map(
+      (heading) => ({
+        id: heading.id,
+        label: heading.text,
+      }),
+    );
+    if (lesson.worked_example) {
+      items.push({ id: workedExampleId, label: "Worked example" });
+    }
+    if (lesson.retrieval_cards.length > 0) {
+      items.push({ id: retrievalPracticeId, label: "Retrieval practice" });
+    }
+    if (lesson.questions.length > 0) {
+      items.push({ id: practiceChecksId, label: "Practice checks" });
+    }
+    items.push({ id: privateNoteId, label: "Private note" });
+    return items;
+  }, [
+    markdownHeadings,
+    lesson.worked_example,
+    lesson.retrieval_cards.length,
+    lesson.questions.length,
+    workedExampleId,
+    retrievalPracticeId,
+    practiceChecksId,
+    privateNoteId,
+  ]);
+
+  if (jumpTargets.length < 2) return null;
+
+  return (
+    <nav className="lesson-toc" aria-label="On this page">
+      <span className="lesson-toc-title">On this page</span>
+      <ul className="lesson-toc-list">
+        {jumpTargets.map((target) => (
+          <li key={target.id}>
+            <button
+              type="button"
+              className="lesson-toc-button"
+              onClick={() => jumpToSection(target.id)}
+            >
+              {target.label}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  );
+}
 
 export function LessonStudy({
   lesson,
@@ -29,6 +123,9 @@ export function LessonStudy({
   onProgress,
   cardSchedules = {},
   onRateCard,
+  previousLesson,
+  nextLesson,
+  showToc = true,
 }: {
   lesson: Lesson;
   enabled: boolean;
@@ -51,10 +148,22 @@ export function LessonStudy({
     cardId: string,
     rating: CardRating,
   ) => Promise<CardReviewResult>;
+  previousLesson?: LessonSequenceLink;
+  nextLesson?: LessonSequenceLink;
+  showToc?: boolean;
 }) {
   const [status, setStatus] = useState("");
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+
+  const {
+    headingIdPrefix,
+    workedExampleId,
+    retrievalPracticeId,
+    practiceChecksId,
+    privateNoteId,
+  } = lessonSectionIds(lesson.id);
+
   async function markRead() {
     setBusy(true);
     setError("");
@@ -76,15 +185,24 @@ export function LessonStudy({
       <article className="card lesson-reader">
         <span className="eyebrow">Lesson · original content</span>
         <h2>{lesson.title}</h2>
-        <MarkdownReader>{lesson.markdown}</MarkdownReader>
+        {showToc && <LessonToc lesson={lesson} />}
+        <MarkdownReader headingIdPrefix={headingIdPrefix}>
+          {lesson.markdown}
+        </MarkdownReader>
         {lesson.worked_example && (
-          <section className="worked-example">
+          <section
+            id={workedExampleId}
+            tabIndex={-1}
+            className="worked-example"
+          >
             <h3>Worked example</h3>
             <MarkdownReader>{lesson.worked_example}</MarkdownReader>
           </section>
         )}
         {lesson.retrieval_cards.length > 0 && (
           <section
+            id={retrievalPracticeId}
+            tabIndex={-1}
             className="retrieval-practice"
             aria-label="Retrieval practice"
           >
@@ -157,33 +275,69 @@ export function LessonStudy({
           </p>
         )}
       </article>
-      {lesson.questions.map((question) => (
-        <Assessment
-          key={question.id}
-          question={question}
+      {lesson.questions.length > 0 && (
+        <div
+          id={practiceChecksId}
+          tabIndex={-1}
+          className="lesson-practice-checks"
+        >
+          {lesson.questions.map((question) => (
+            <Assessment
+              key={question.id}
+              question={question}
+              enabled={enabled}
+              disabledMessage={disabledMessage}
+              previousAttempt={[...attempts]
+                .reverse()
+                .find(
+                  (attempt) =>
+                    attempt.question_id === question.id &&
+                    (attempt.response.variant_id ?? null) ===
+                      (question.variant_id ?? null),
+                )}
+              onSubmit={(response, unit, variantToken) =>
+                onAttempt(question.id, response, unit, variantToken)
+              }
+              onAppeal={onAppeal}
+            />
+          ))}
+        </div>
+      )}
+      <div id={privateNoteId} tabIndex={-1}>
+        <LessonNotes
+          key={lesson.id}
+          note={note}
           enabled={enabled}
           disabledMessage={disabledMessage}
-          previousAttempt={[...attempts]
-            .reverse()
-            .find(
-              (attempt) =>
-                attempt.question_id === question.id &&
-                (attempt.response.variant_id ?? null) ===
-                  (question.variant_id ?? null),
-            )}
-          onSubmit={(response, unit, variantToken) =>
-            onAttempt(question.id, response, unit, variantToken)
-          }
-          onAppeal={onAppeal}
+          onSave={onSaveNote}
         />
-      ))}
-      <LessonNotes
-        key={lesson.id}
-        note={note}
-        enabled={enabled}
-        disabledMessage={disabledMessage}
-        onSave={onSaveNote}
-      />
+      </div>
+      {(previousLesson || nextLesson) && (
+        <nav className="lesson-sequence card" aria-label="Lesson sequence">
+          {previousLesson ? (
+            <a
+              className="lesson-sequence-link lesson-sequence-prev"
+              href={previousLesson.href}
+            >
+              <span className="lesson-sequence-dir">Previous lesson</span>
+              <span className="lesson-sequence-title">
+                {previousLesson.title}
+              </span>
+            </a>
+          ) : (
+            <span aria-hidden="true" />
+          )}
+          {nextLesson ? (
+            <a
+              className="lesson-sequence-link lesson-sequence-next"
+              href={nextLesson.href}
+            >
+              <span className="lesson-sequence-dir">Next lesson</span>
+              <span className="lesson-sequence-title">{nextLesson.title}</span>
+            </a>
+          ) : null}
+        </nav>
+      )}
     </>
   );
 }

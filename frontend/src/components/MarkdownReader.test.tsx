@@ -6,6 +6,7 @@ import { beforeAll, describe, expect, it, vi } from "vitest";
 import {
   MarkdownReader,
   containsMath,
+  extractLessonHeadings,
   normalizeMathDelimiters,
 } from "./MarkdownReader";
 
@@ -163,5 +164,56 @@ describe("MarkdownReader content boundary", () => {
     );
     expect(inlineCode).toContain("$$code$$");
     expect(container.querySelector("pre")?.textContent).toContain("$$fenced$$");
+  });
+
+  it("extracts level-2 headings outside fenced code blocks with collision-safe IDs matching rendered h2 nodes", async () => {
+    const markdown = [
+      "## Experimental setup",
+      "",
+      "Intro with equation:",
+      "",
+      "$$E = mc^2$$",
+      "",
+      "```markdown",
+      "## Not a heading inside backticks",
+      "```",
+      "",
+      "~~~",
+      "## Not a heading inside tildes",
+      "~~~",
+      "",
+      "### Level 3 subheading ignored",
+      "",
+      "## Experimental setup",
+      "",
+      "## Using **bold** and `code`",
+    ].join("\n");
+
+    const headings = extractLessonHeadings(markdown, "lesson-1-h");
+    expect(headings).toEqual([
+      { id: "lesson-1-h-experimental-setup", text: "Experimental setup" },
+      { id: "lesson-1-h-experimental-setup-2", text: "Experimental setup" },
+      { id: "lesson-1-h-using-bold-and-code", text: "Using bold and code" },
+    ]);
+
+    const { container } = render(
+      <MarkdownReader headingIdPrefix="lesson-1-h">{markdown}</MarkdownReader>,
+    );
+    await act(() => vi.dynamicImportSettled());
+    await waitFor(() =>
+      expect(container.querySelectorAll(".katex-display")).toHaveLength(1),
+    );
+    expect(container.querySelector(".katex-display")).toHaveAttribute(
+      "tabindex",
+      "0",
+    );
+
+    const renderedH2s = Array.from(container.querySelectorAll("h2"));
+    expect(renderedH2s.map((node) => node.id)).toEqual(
+      headings.map((h) => h.id),
+    );
+    for (const h2 of renderedH2s) {
+      expect(h2).toHaveAttribute("tabindex", "-1");
+    }
   });
 });

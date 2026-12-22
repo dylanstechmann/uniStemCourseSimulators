@@ -20,8 +20,8 @@ No course or candidate is activated by this command. `--check` detects report dr
 | bioreactors | 0.7.3 | partial | unreviewed | formative-only | 0 |
 | biotherapeutic-manufacturing | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | calculus-1 | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| calculus-2 | 0.7.1 | partial | unreviewed | formative-only | 0 |
-| calculus-3 | 0.7.1 | partial | unreviewed | formative-only | 0 |
+| calculus-2 | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| calculus-3 | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | cell-biology | 0.62.1 | partial | unreviewed | formative-only | 15 |
 | cell-culture-practice | 0.5.0 | partial | unreviewed | formative-only | 0 |
 | cell-culture-stem-cell-lab | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -44,7 +44,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | fluid-mechanics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | gene-therapy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-1 | 0.8.0 | partial | unreviewed | formative-only | 0 |
-| general-chemistry-2 | 0.7.1 | partial | unreviewed | formative-only | 0 |
+| general-chemistry-2 | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | genetics | 0.11.0 | partial | unreviewed | formative-only | 0 |
 | geroscience | 0.13.0 | partial | unreviewed | formative-only | 0 |
 | heat-mass-transfer | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -68,9 +68,9 @@ No course or candidate is activated by this command. `--check` detects report dr
 | organic-chemistry-2 | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | pharmacology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | physical-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| physics-em | 0.8.1 | partial | unreviewed | formative-only | 0 |
-| physics-mechanics | 0.7.1 | partial | unreviewed | formative-only | 0 |
-| physiology | 0.8.1 | partial | unreviewed | formative-only | 0 |
+| physics-em | 0.9.0 | partial | unreviewed | formative-only | 0 |
+| physics-mechanics | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| physiology | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | power-systems-lab-energy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | precalculus | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | programming | 0.8.0 | partial | unreviewed | formative-only | 0 |

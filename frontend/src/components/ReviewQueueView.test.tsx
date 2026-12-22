@@ -153,4 +153,129 @@ describe("spaced retrieval review queue", () => {
       "Due for review now.",
     );
   });
+
+  it("renders a native semantic progress bar when cards exist and hides it when the queue is empty", () => {
+    const { rerender } = render(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue()}
+        enabled
+        onRate={vi.fn()}
+      />,
+    );
+    const bar = screen.getByRole("progressbar", {
+      name: "Scheduled progress: 1 of 3 cards scheduled later",
+    });
+    expect(bar.tagName).toBe("PROGRESS");
+    expect(bar).toHaveClass("track-progress-bar");
+    expect(bar).toHaveAttribute("value", "1");
+    expect(bar).toHaveAttribute("max", "3");
+
+    rerender(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue({
+          counts: { due: 0, new: 0, upcoming: 0 },
+          due: [],
+          new: [],
+          upcoming: [],
+        })}
+        enabled
+        onRate={vi.fn()}
+      />,
+    );
+    expect(screen.queryByRole("progressbar")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Focus mode" })).toBeNull();
+  });
+
+  it("supports opt-in Focus mode with Space reveal and 1–4 rating shortcuts guarded per WCAG 2.1.4", async () => {
+    const user = userEvent.setup();
+    const onRate = vi.fn().mockResolvedValue({
+      card_id: "due-card",
+      lesson_id: "cell-biology-1",
+      rating: "good",
+      schedule: schedule({ interval_days: 6, review_count: 2 }),
+    });
+    render(
+      <div>
+        <input aria-label="External text field" />
+        <ReviewQueueView
+          courseId="cell-biology"
+          queue={queue()}
+          enabled
+          onRate={onRate}
+        />
+      </div>,
+    );
+
+    const toggle = screen.getByRole("button", { name: "Focus mode" });
+    expect(toggle).toHaveAttribute("aria-pressed", "false");
+
+    // Shortcuts do NOT fire when Focus mode is off
+    await user.keyboard("3");
+    expect(onRate).not.toHaveBeenCalled();
+
+    // Enable Focus mode
+    await user.click(toggle);
+    expect(toggle).toHaveAttribute("aria-pressed", "true");
+    expect(
+      screen.getByText("Card 1 of 2 ready for review · Due now"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Front of due-card")).toBeInTheDocument();
+    expect(screen.queryByText("Back of due-card")).toBeNull();
+    expect(screen.getByText(/reveal answer/)).toBeInTheDocument();
+
+    // Rating shortcuts do NOT fire before answer is revealed
+    await user.keyboard("3");
+    expect(onRate).not.toHaveBeenCalled();
+
+    // Space does NOT reveal when typing inside an input
+    const externalInput = screen.getByLabelText("External text field");
+    externalInput.focus();
+    await user.keyboard(" ");
+    expect(screen.queryByText("Back of due-card")).toBeNull();
+
+    // Move focus away from input/button so Space reveals the answer
+    externalInput.blur();
+    await user.keyboard(" ");
+    expect(screen.getByText("Back of due-card")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Hide answer" })).toHaveAttribute(
+      "aria-expanded",
+      "true",
+    );
+
+    // Rating shortcut does NOT fire while focused in an input
+    externalInput.focus();
+    await user.keyboard("3");
+    expect(onRate).not.toHaveBeenCalled();
+
+    // Rating shortcut fires when revealed and focus is outside editable inputs
+    externalInput.blur();
+    await user.keyboard("3");
+    expect(onRate).toHaveBeenCalledWith("due-card", "good");
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Saved “good”\. Next review in 6 days/,
+    );
+  });
+
+  it("ignores rating shortcuts in Focus mode when rating is disabled", async () => {
+    const user = userEvent.setup();
+    const onRate = vi.fn();
+    render(
+      <ReviewQueueView
+        courseId="cell-biology"
+        queue={queue()}
+        enabled={false}
+        onRate={onRate}
+      />,
+    );
+    await user.click(screen.getByRole("button", { name: "Focus mode" }));
+    await user.click(screen.getByRole("button", { name: "Reveal answer" }));
+    expect(screen.getByText("Back of due-card")).toBeInTheDocument();
+    await user.keyboard("1");
+    await user.keyboard("2");
+    await user.keyboard("3");
+    await user.keyboard("4");
+    expect(onRate).not.toHaveBeenCalled();
+  });
 });

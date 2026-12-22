@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { render, screen, within } from "@testing-library/react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api } from "../api";
 import type {
@@ -420,5 +420,111 @@ describe("course schedule activity deep links", () => {
     );
     await screen.findByText("Archived package · read-only");
     expect(screen.queryByRole("progressbar")).toBeNull();
+  });
+
+  it("passes Previous and Next lesson links across module boundaries in both current and archived lesson views", async () => {
+    const multiModuleCourse: Course = {
+      ...course,
+      lesson_count: 3,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+            { id: "l2", title: "Lesson Two", learning_objective_ids: [] },
+          ],
+        },
+        {
+          id: "mod-2",
+          title: "Module 2",
+          source_ids: [],
+          lessons: [
+            { id: "l3", title: "Lesson Three", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    const middleLesson: Lesson = {
+      id: "l2",
+      title: "Lesson Two",
+      markdown: "## Core concept\n\nBody text.",
+      learning_objective_ids: [],
+      source_ids: [],
+      worked_example: "",
+      questions: [],
+      retrieval_cards: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(multiModuleCourse);
+    vi.spyOn(api, "lesson").mockResolvedValue(middleLesson);
+    vi.spyOn(api, "archivedCourse").mockResolvedValue({
+      ...multiModuleCourse,
+      version: "0.34.0",
+    });
+    vi.spyOn(api, "archivedLesson").mockResolvedValue(middleLesson);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={multiModuleCourse.id}
+        lessonId="l2"
+        showGradebook={false}
+        catalog={[multiModuleCourse]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const sequence = await screen.findByRole("navigation", {
+      name: "Lesson sequence",
+    });
+    expect(
+      within(sequence).getByRole("link", {
+        name: /Previous lesson\s*Lesson One/,
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/lesson/l1");
+    expect(
+      within(sequence).getByRole("link", {
+        name: /Next lesson\s*Lesson Three/,
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/lesson/l3");
+
+    // Archived version preserves /version/<v> in lesson sequence links
+    rerender(
+      <CourseWorkspace
+        id={multiModuleCourse.id}
+        archivedVersion="0.34.0"
+        lessonId="l2"
+        showGradebook={false}
+        catalog={[multiModuleCourse]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    await screen.findByText("Archived package · read-only");
+    const archivedSeq = screen.getByRole("navigation", {
+      name: "Lesson sequence",
+    });
+    expect(
+      within(archivedSeq).getByRole("link", {
+        name: /Previous lesson\s*Lesson One/,
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/version/0.34.0/lesson/l1");
+    expect(
+      within(archivedSeq).getByRole("link", {
+        name: /Next lesson\s*Lesson Three/,
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/version/0.34.0/lesson/l3");
   });
 });

@@ -18,7 +18,7 @@ import type {
 } from "../types";
 import { GradebookView } from "./GradebookView";
 import { AssessmentPlanView } from "./AssessmentPlanView";
-import { LessonStudy } from "./LessonStudy";
+import { LessonStudy, LessonToc } from "./LessonStudy";
 import { MarkdownReader } from "./MarkdownReader";
 import { MaturityBadge } from "./MaturityBadge";
 import { GradedAssessment } from "./GradedAssessment";
@@ -377,9 +377,31 @@ export function CourseWorkspace({
     enrollmentVersion &&
     enrollmentVersion !== course.version,
   );
-  const currentLessonIds = new Set(
-    course.modules.flatMap((module) => module.lessons.map((item) => item.id)),
-  );
+  const flatLessons = course.modules.flatMap((module) => module.lessons);
+  const currentLessonIndex = lessonId
+    ? flatLessons.findIndex((item) => item.id === lessonId)
+    : -1;
+  const previousLessonItem =
+    currentLessonIndex > 0 ? flatLessons[currentLessonIndex - 1] : undefined;
+  const nextLessonItem =
+    currentLessonIndex >= 0 && currentLessonIndex < flatLessons.length - 1
+      ? flatLessons[currentLessonIndex + 1]
+      : undefined;
+  const previousLesson = previousLessonItem
+    ? {
+        id: previousLessonItem.id,
+        title: previousLessonItem.title,
+        href: `${courseLink}/lesson/${encodeURIComponent(previousLessonItem.id)}`,
+      }
+    : undefined;
+  const nextLesson = nextLessonItem
+    ? {
+        id: nextLessonItem.id,
+        title: nextLessonItem.title,
+        href: `${courseLink}/lesson/${encodeURIComponent(nextLessonItem.id)}`,
+      }
+    : undefined;
+  const currentLessonIds = new Set(flatLessons.map((item) => item.id));
   const totalLessons =
     currentLessonIds.size > 0 ? currentLessonIds.size : course.lesson_count;
   const readLessons =
@@ -594,6 +616,9 @@ export function CourseWorkspace({
       <div className={`workspace-grid${showCases ? " case-workspace" : ""}`}>
         {!showCases && (
           <aside className="card lesson-navigation">
+            {lessonId && lesson && !showGradebook && !showReview && (
+              <LessonToc lesson={lesson} />
+            )}
             <h2>Available lessons</h2>
             {!archivedVersion && (
               <p className="muted">
@@ -666,6 +691,9 @@ export function CourseWorkspace({
                   onProgress={async () => {
                     throw new Error("Archived lessons are read-only.");
                   }}
+                  previousLesson={previousLesson}
+                  nextLesson={nextLesson}
+                  showToc={false}
                 />
               ) : (
                 <p role="status">Loading archived lesson…</p>
@@ -816,6 +844,9 @@ export function CourseWorkspace({
                 onRateCard={
                   enrolled && !needsVersionReview ? rateCard : undefined
                 }
+                previousLesson={previousLesson}
+                nextLesson={nextLesson}
+                showToc={false}
               />
             ) : (
               <p role="status">Loading lesson…</p>

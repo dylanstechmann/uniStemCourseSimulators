@@ -2093,3 +2093,187 @@ footer {
   border-color: #d69893;
   color: #7c1f19;
 }
+
+.bench-debrief-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin: 0.85rem 0 1.15rem;
+}
+
+.review-queue-progress {
+  max-width: 640px;
+  margin: 0.65rem 0 1.15rem;
+}
+
+.review-focus-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  margin: 1rem 0 1.25rem;
+}
+
+.review-focus-toolbar button[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--white);
+  box-shadow: inset 0 -2px 0 var(--lime);
+}
+
+.review-focus-card {
+  padding: 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 11px;
+  background: var(--wash);
+  margin: 0.75rem 0 1.25rem;
+}
+
+.review-focus-indicator {
+  font-weight: 650;
+  margin-bottom: 0.5rem;
+}
+
+.review-focus-answer {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.review-kbd-legend {
+  margin: 1rem 0 0;
+  font-size: 0.85rem;
+  line-height: 1.8;
+}
+
+.review-kbd-legend kbd {
+  display: inline-block;
+  padding: 0.08rem 0.42rem;
+  font-family: ui-monospace, monospace;
+  font-size: 0.84em;
+  font-weight: 700;
+  color: var(--ink);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+}
+
+.lesson-toc {
+  margin: 0.75rem 0 1.4rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--wash);
+}
+
+.lesson-toc-title {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+
+.lesson-toc-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.lesson-toc-button {
+  min-inline-size: 44px;
+  min-block-size: 36px;
+  min-height: 36px;
+  padding: 0.35rem 0.7rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--pine);
+}
+
+.lesson-toc-button:hover {
+  background: var(--pine-soft);
+  border-color: var(--pine);
+}
+
+.lesson-navigation .lesson-toc {
+  margin: 0 0 1.1rem;
+  padding: 0.75rem 0.85rem;
+}
+
+.lesson-navigation .lesson-toc-button {
+  text-align: left;
+  border-radius: 8px;
+}
+
+@media (pointer: coarse) {
+  .lesson-toc-button {
+    min-block-size: 44px;
+    min-height: 44px;
+  }
+}
+
+.lesson-sequence {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.85rem;
+  align-items: stretch;
+}
+
+.lesson-sequence-link {
+  display: grid;
+  gap: 0.25rem;
+  padding: 0.85rem 1rem;
+  min-block-size: 44px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--wash);
+  text-decoration: none;
+}
+
+.lesson-sequence-link:hover {
+  background: var(--pine-soft);
+  border-color: var(--pine);
+}
+
+.lesson-sequence-next {
+  text-align: right;
+}
+
+.lesson-sequence-dir {
+  font-size: 0.76rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.lesson-sequence-title {
+  font-weight: 700;
+  color: var(--pine-dark);
+}
+
+.high-contrast .review-kbd-legend kbd,
+.high-contrast .lesson-toc-button,
+.high-contrast .lesson-sequence-link {
+  border-color: var(--ink);
+}
+
+@media (max-width: 640px) {
+  .lesson-sequence {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-sequence-next {
+    text-align: left;
+  }
+}

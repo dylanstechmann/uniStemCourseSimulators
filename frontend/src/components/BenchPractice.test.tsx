@@ -673,4 +673,207 @@ describe("bench practice", () => {
       });
     }
   });
+
+  it("pre-populates valid replay query params, ignores invalid ones, and copies a replay link", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
+      vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+      const replay = vi
+        .spyOn(api, "benchReplay")
+        .mockResolvedValueOnce(run({ seed: 777, mode: "practice" }));
+
+      const { rerender } = render(
+        <BenchPractice
+          protocolId={protocol.id}
+          initialQuery="seed=777&mode=practice"
+        />,
+      );
+      expect(
+        await screen.findByLabelText("Replay seed (optional)"),
+      ).toHaveValue("777");
+      expect(screen.getByRole("combobox", { name: "Mode" })).toHaveValue(
+        "practice",
+      );
+
+      await user.click(screen.getByRole("button", { name: "Start run" }));
+      await waitFor(() =>
+        expect(replay).toHaveBeenCalledWith(protocol.id, 777, "practice", []),
+      );
+
+      const copyLinkBtn = screen.getByRole("button", {
+        name: "Copy replay link",
+      });
+      const copyControl = copyLinkBtn.closest(".copy-control") as HTMLElement;
+      await user.click(copyLinkBtn);
+      expect(writeText).toHaveBeenCalledWith(
+        `${window.location.origin}${window.location.pathname}#/bench/${encodeURIComponent(protocol.id)}?seed=777&mode=practice`,
+      );
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Copied replay link",
+      );
+
+      // Invalid seed and mode fall back gracefully to blank seed + guided mode
+      rerender(
+        <BenchPractice
+          protocolId={protocol.id}
+          initialQuery="seed=999999999999&mode=unknown"
+        />,
+      );
+      expect(
+        await screen.findByLabelText("Replay seed (optional)"),
+      ).toHaveValue("");
+      expect(screen.getByRole("combobox", { name: "Mode" })).toHaveValue(
+        "guided",
+      );
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: originalClipboard,
+      });
+    }
+  });
+
+  it("exports completed bench debriefs as Markdown to clipboard and JSON blob download", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    const createObjectURL = vi.fn().mockReturnValue("blob:mock-debrief");
+    const revokeObjectURL = vi.fn();
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+    const anchorClick = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+
+    try {
+      vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
+      vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+      vi.spyOn(api, "benchReplay").mockResolvedValueOnce(
+        run({
+          seed: 31415,
+          mode: "practice",
+          finished: true,
+          clock_minutes: 4.5,
+          log: [
+            {
+              index: 0,
+              name: "fit_tip",
+              label: "Fit a new tip",
+              params: {},
+              clock_minutes: 0.5,
+              events: [{ kind: "info", text: "Tip fitted cleanly.", data: {} }],
+            },
+          ],
+          debrief: {
+            checkpoints: [
+              {
+                id: "replicate-count",
+                severity: "critical",
+                description: "Record at least 10 readings.",
+                rationale: "Few replicates estimate spread poorly.",
+                source: { kind: "simulation-typical" },
+                met: false,
+                detail: "2 readings recorded.",
+              },
+            ],
+            missed: { critical: 1, major: 0, minor: 0 },
+            met_count: 0,
+            applicable_count: 1,
+            all_critical_met: false,
+            revealed: ["Hidden seal leak of 2%."],
+            note: "Formative practice only.",
+          },
+        }),
+      );
+
+      render(<BenchPractice protocolId={protocol.id} />);
+      await user.click(
+        await screen.findByRole("button", { name: "Start run" }),
+      );
+      await screen.findByRole("heading", { name: "Debrief" });
+
+      // Copy Markdown debrief
+      const copyMdBtn = screen.getByRole("button", {
+        name: "Copy debrief (Markdown)",
+      });
+      const copyControl = copyMdBtn.closest(".copy-control") as HTMLElement;
+      await user.click(copyMdBtn);
+      expect(writeText).toHaveBeenCalledTimes(1);
+      const md = writeText.mock.calls[0][0] as string;
+      expect(md).toContain(protocol.title);
+      expect(md).toContain(protocol.id);
+      expect(md).toContain("31415");
+      expect(md).toContain("practice");
+      expect(md).toContain("4.5 min");
+      expect(md).toContain("Formative practice only");
+      expect(md).toContain(
+        "| Record at least 10 readings. | critical | Missed |",
+      );
+      expect(md).toContain("Hidden seal leak of 2%.");
+      expect(md).toContain("Fit a new tip");
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Copied debrief",
+      );
+
+      // Download JSON debrief
+      let capturedDownload = "";
+      const originalAppend = document.body.append.bind(document.body);
+      const appendSpy = vi
+        .spyOn(document.body, "append")
+        .mockImplementation((...nodes) => {
+          for (const node of nodes) {
+            if (node instanceof HTMLAnchorElement) {
+              capturedDownload = node.download;
+            }
+          }
+          return originalAppend(...nodes);
+        });
+
+      await user.click(
+        screen.getByRole("button", { name: "Download debrief (.json)" }),
+      );
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      const blob = createObjectURL.mock.calls[0][0] as Blob;
+      expect(blob).toBeInstanceOf(Blob);
+      expect(blob.type).toContain("application/json");
+      const jsonText = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+      const parsed = JSON.parse(jsonText);
+      expect(parsed.protocol.id).toBe(protocol.id);
+      expect(parsed.run.seed).toBe(31415);
+      expect(parsed.run.mode).toBe("practice");
+      expect(parsed.debrief.revealed).toEqual(["Hidden seal leak of 2%."]);
+      expect(parsed.disclaimer).toMatch(/Formative practice only/);
+      expect(capturedDownload).toBe(`${protocol.id}-seed-31415-debrief.json`);
+      expect(anchorClick).toHaveBeenCalledTimes(1);
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-debrief");
+      appendSpy.mockRestore();
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: originalClipboard,
+      });
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
+    }
+  });
 });
