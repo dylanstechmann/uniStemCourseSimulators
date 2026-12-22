@@ -1,6 +1,6 @@
 # Human Physiology for Engineers
 
-**Maturity: partial. Version: 0.8.0.**
+**Maturity: partial. Version: 0.8.1.**
 
 Quantitative homeostasis across excitable, cardiovascular, respiratory, renal, and endocrine systems, with emphasis on feedback and transport.
 

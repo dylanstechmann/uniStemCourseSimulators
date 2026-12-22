@@ -18,17 +18,13 @@ Thermodynamic temperature is measured in kelvin, T = θ + 273.15 for a Celsius r
 
 The course's sign convention is the one of the control-volume lesson: heat added to the system is positive, and work done by the system is positive. For a closed system,
 
-\[
-\Delta U = Q - W .
-\]
+$$\Delta U = Q - W$$
 
 This is the control-volume balance with no flow, no kinetic or potential energy change, and storage equal to the change of internal energy.
 
-For a gas that expands slowly enough to stay at a uniform pressure P, the work it does is
+For a gas that expands slowly enough to stay at a uniform pressure $P$, the work it does is
 
-\[
-W = \int_{V_1}^{V_2} P\,dV ,
-\]
+$$W = \int_{V_1}^{V_2} P\,dV$$
 
 the area under the pressure–volume path, which depends on the path taken.
 
@@ -36,11 +32,35 @@ the area under the pressure–volume path, which depends on the path taken.
 
 An ideal gas obeys PV = nRT, with R = 8.314 J/(mol·K) and T in kelvin, and its internal energy depends only on its temperature. Heating at constant volume does no expansion work, so Q = ΔU = nC_vΔT, where C_v is the molar heat capacity at constant volume. Because U depends only on T, this expression gives ΔU for every process of the gas, not only constant-volume ones. Heating at constant pressure also does work, W = PΔV = nRΔT, so the heat needed is larger: Q = ΔH = nC_pΔT. The enthalpy H = U + PV = U + nRT also depends only on T, so ΔH = nC_pΔT holds for every process of the gas, as ΔU = nC_vΔT does. The two molar heat capacities and their ratio γ are related by
 
-\[
-C_p = C_v + R,\qquad \gamma = C_p/C_v .
-\]
+$$C_p = C_v + R, \qquad \gamma = \frac{C_p}{C_v}$$
 
 In the models used here a monatomic gas has C_v = (3/2)R = 12.47 J/(mol·K), C_p = (5/2)R = 20.79 J/(mol·K) and γ = 5/3, and a diatomic gas near room temperature has C_v = (5/2)R and C_p = (7/2)R, so γ = 7/5.
+
+## First-principles derivations of ideal-gas processes and lost work
+
+Starting from $PV = nRT$, $dU = n C_v\,dT$, and $dH = dU + d(PV) = n(C_v + R)\,dT = n C_p\,dT$ gives exact closed-form process relations:
+
+1. **Reversible isothermal path ($T = \text{const}$, $\Delta U = 0$):**
+
+$$W_{\text{rev}} = Q_{\text{rev}} = \int_{V_1}^{V_2} \frac{nRT}{V}\,dV = nRT\ln\!\left(\frac{V_2}{V_1}\right) = nRT\ln\!\left(\frac{P_1}{P_2}\right)$$
+
+2. **Reversible adiabatic path ($\delta Q = 0$, $dU = -P\,dV$):** Substituting $dU = n C_v\,dT$ and $P = nRT/V$ gives a separable ODE whose integration yields the Poisson adiabat relations:
+
+$$n C_v\,dT = -\frac{nRT}{V}\,dV \quad \Longrightarrow \quad \frac{dT}{T} = -\frac{R}{C_v}\frac{dV}{V} = -(\gamma - 1)\frac{dV}{V}$$
+
+$$T V^{\gamma - 1} = \text{const}, \qquad P V^{\gamma} = \text{const}, \qquad W_{\text{ad}} = -\Delta U = n C_v\left(T_1 - T_2\right) = \frac{P_1 V_1 - P_2 V_2}{\gamma - 1}$$
+
+3. **Irreversible isothermal expansion and lost work:** Against a constant external pressure $P_{\text{ext}}$, boundary work is $W_{\text{irr}} = P_{\text{ext}}(V_2 - V_1)$. Because entropy is a state function, $\Delta S = nR\ln(V_2/V_1)$ is identical for both reversible and irreversible paths between the same isothermal endpoints. Combining the first law ($Q_{\text{irr}} = W_{\text{irr}}$) with the closed-system entropy balance ($\Delta S = Q_{\text{irr}}/T + S_{\text{gen}}$) yields the exact lost-work identity:
+
+$$S_{\text{gen}} = \Delta S - \frac{Q_{\text{irr}}}{T} = \frac{W_{\text{rev}} - W_{\text{irr}}}{T} \ge 0 \quad \Longrightarrow \quad W_{\text{lost}} = W_{\text{rev}} - W_{\text{irr}} = T\,S_{\text{gen}}$$
+
+| Process (closed ideal gas) | Path constraint | $\Delta U$ | Work $W$ (by gas) | Heat $Q$ (into gas) |
+| --- | --- | --- | --- | --- |
+| Isochoric | $V = \text{const}$ | $n C_v \Delta T$ | $0$ | $n C_v \Delta T$ |
+| Isobaric | $P = \text{const}$ | $n C_v \Delta T$ | $P\Delta V = n R \Delta T$ | $n C_p \Delta T = \Delta H$ |
+| Reversible isothermal | $T = \text{const}$ | $0$ | $nRT\ln(V_2/V_1)$ | $nRT\ln(V_2/V_1)$ |
+| Reversible adiabatic | $Q = 0$, $PV^\gamma = \text{const}$ | $n C_v (T_2 - T_1)$ | $n C_v (T_1 - T_2)$ | $0$ |
+| Insulated free expansion | $Q = 0$, $P_{\text{ext}} = 0$ | $0$ ($\Delta T = 0$) | $0$ | $0$ |
 
 ## Four processes of one gas
 

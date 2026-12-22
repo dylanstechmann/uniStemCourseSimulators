@@ -283,6 +283,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A spherical AFM tip of radius 4.0 μm indents a cell by 0.5 μm with a force of 0.6 nN. With ν = 0.5, use E = 3F(1 − ν²)/(4√R δ^(3/2)) to estimate the apparent modulus. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 477.3,
+              "unit": "Pa",
+              "tolerance": 10.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert force to newtons and both lengths to metres before substituting.",
+              "solution": "E = 3 × 6.0×10⁻¹⁰ × 0.75 / (4 × 2.0×10⁻³ × 3.536×10⁻¹⁰) = 477 Pa.",
+              "lesson_ids": [
+                "cellular-biomechanics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -314,6 +340,33 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a material that follows the Hertz model exactly, a 0.4 μm indentation needs 0.25 nN. What force is needed for a 1.6 μm indentation with the same tip? Enter the number only, in nanonewtons (nN).",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null,
+              "relative_tolerance": 0.01
+            },
+            "feedback": {
+              "hint": "Force scales with δ^(3/2), so multiply by (1.6 / 0.4)^(3/2).",
+              "solution": "F = 0.25 nN × 4^1.5 = 0.25 × 8 = 2.00 nN.",
+              "lesson_ids": [
+                "cellular-biomechanics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -344,6 +397,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A Maxwell element has viscosity 6×10³ Pa·s and modulus 1.5×10³ Pa. Calculate its relaxation time. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 4.0,
+              "unit": "s",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use τ = η / E.",
+              "solution": "τ = 6×10³ / 1.5×10³ = 4.0 s.",
+              "lesson_ids": [
+                "cellular-biomechanics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -374,6 +453,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For a Maxwell element with τ = 4.0 s, an initial stress of 200 Pa is held at fixed strain. What is the stress after 6.0 s? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 44.626,
+              "unit": "Pa",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate σ(t) = σ₀ e^(−t/τ).",
+              "solution": "200 × e^(−1.5) = 44.6 Pa.",
+              "lesson_ids": [
+                "cellular-biomechanics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -404,6 +509,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A standard linear solid has a spring E₁ = 500 Pa in parallel with a Maxwell element of E₂ = 1100 Pa and η = 2200 Pa·s. What modulus does it show when strained much faster than its relaxation time? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 1600.0,
+              "unit": "Pa",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Under fast loading the dashpot is rigid, so both springs act in parallel.",
+              "solution": "E₁ + E₂ = 500 + 1100 = 1600 Pa.",
+              "lesson_ids": [
+                "cellular-biomechanics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -504,6 +635,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Synthetic mean spread areas (μm²) by stiffness/ligand: soft/low = 800; soft/high = 1200; stiff/low = 1500; stiff/high = 2700. Calculate the main effect of stiffness (average of stiff minus soft across ligand levels). Enter the number only (μm²).",
+            "solution_spec": {
+              "answer": 1100.0,
+              "unit": "",
+              "tolerance": 1.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Average the stiff minus soft difference across the low and high ligand levels.",
+              "solution": "((1500 + 2700) − (800 + 1200)) / 2 = 1100 μm².",
+              "lesson_ids": [
+                "cellular-biomechanics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -597,6 +754,33 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A cell exerts an average traction stress of 450 Pa over 1200 μm² of adhesive area. Estimate the total traction force. Enter the number only, in nanonewtons (nN).",
+            "solution_spec": {
+              "answer": 540.0,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null,
+              "relative_tolerance": 0.01
+            },
+            "feedback": {
+              "hint": "Convert μm² to m² (×10⁻¹²), multiply by stress, and express in nN (×10⁹).",
+              "solution": "450 × 1200 × 10⁻¹² = 5.4×10⁻⁷ N = 540 nN.",
+              "lesson_ids": [
+                "cellular-biomechanics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -660,6 +844,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A Maxwell element has G = 1500 Pa and τ = 2.0 s. What is the storage modulus G′ at ω = 1.0 rad/s? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 1200.0,
+              "unit": "Pa",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute ωτ = 2.0, then evaluate G′ = G(ωτ)² / (1 + (ωτ)²).",
+              "solution": "ωτ = 2.0, so G′ = 1500 × 4 / 5 = 1200 Pa.",
+              "lesson_ids": [
+                "cellular-biomechanics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -752,6 +962,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At what angular frequency do G′ and G″ cross for a Maxwell element with τ = 4.0 s? Enter the value in rad/s.",
+            "solution_spec": {
+              "answer": 0.25,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "G′ equals G″ when ωτ = 1.",
+              "solution": "ω = 1 / τ = 1 / 4.0 = 0.25 rad/s.",
+              "lesson_ids": [
+                "cellular-biomechanics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -844,6 +1080,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A nearly incompressible gel (ν = 0.5) has a shear modulus G = 1400 Pa. What is its Young's modulus, E = 2(1 + ν)G? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 4200.0,
+              "unit": "Pa",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply G by 2(1 + 0.5) = 3.",
+              "solution": "E = 2 × 1.5 × 1400 = 4200 Pa.",
+              "lesson_ids": [
+                "cellular-biomechanics-7"
+              ],
+              "misconception_ids": [
+                "g-and-e-confused"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -916,6 +1180,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A cylindrical pillar has E = 1.5 MPa, d = 2.0 μm and L = 5.0 μm. Using k = 3πEd⁴/(64L³), what is its tip stiffness in nN/μm? Enter the number only.",
+            "solution_spec": {
+              "answer": 28.2743,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute k in N/m using metres and pascals, then multiply by 1000 for nN/μm.",
+              "solution": "k = 0.02827 N/m = 28.3 nN/μm.",
+              "lesson_ids": [
+                "cellular-biomechanics-8"
+              ],
+              "misconception_ids": [
+                "units-mix"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -946,6 +1238,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A micropillar has stiffness 18.0 nN/μm. A cell deflects the tip by 0.35 μm. What is the force in nN? Enter the number only.",
+            "solution_spec": {
+              "answer": 6.3,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply the pillar stiffness by the tip deflection.",
+              "solution": "18.0 × 0.35 = 6.30 nN.",
+              "lesson_ids": [
+                "cellular-biomechanics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1202,6 +1520,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With x_b = 0.40 nm and k_B T = 4.28 pN·nm, by what factor does a force of 15 pN multiply the bond lifetime, exp(−F x_b/(k_B T))? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.2461,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate F x_b / (k_B T) first, then take the negative exponential.",
+              "solution": "exp(−15 × 0.40 / 4.28) = exp(−1.402) = 0.246.",
+              "lesson_ids": [
+                "cellular-biomechanics-9"
+              ],
+              "misconception_ids": [
+                "lifetime-without-force"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1292,6 +1638,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A bond anchored to a substrate of stiffness 0.50 pN/nm is pulled back at 80 nm/s. How long does the force take to reach 12 pN? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.3,
+              "unit": "s",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the target force by the loading rate k_s v.",
+              "solution": "12 / (0.50 × 80) = 0.30 s.",
+              "lesson_ids": [
+                "cellular-biomechanics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1428,6 +1800,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A cell of radius 10 μm aspirated by a pipette of radius 5 μm has a threshold pressure of 120 Pa. Using T = ΔP/(2(1/R_p − 1/R_c)), what is the tension in mN/m? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.6,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert both radii to metres before inverting, then convert N/m to mN/m.",
+              "solution": "T = 120 / (2 × (2.0 × 10⁵ − 1.0 × 10⁵)) = 6.0 × 10⁻⁴ N/m = 0.60 mN/m.",
+              "lesson_ids": [
+                "cellular-biomechanics-10"
+              ],
+              "misconception_ids": [
+                "diameter-for-radius"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1580,6 +1980,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A cortex of thickness 0.25 μm carries a tension of 0.60 mN/m. What is the stress scale T/h in Pa? Enter the number only.",
+            "solution_spec": {
+              "answer": 2400.0,
+              "unit": "",
+              "tolerance": 5.0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the tension in N/m by the thickness in metres.",
+              "solution": "6.0 × 10⁻⁴ / (0.25 × 10⁻⁶) = 2400 Pa.",
+              "lesson_ids": [
+                "cellular-biomechanics-10"
+              ],
+              "misconception_ids": [
+                "tension-as-modulus"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1650,6 +2078,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A marker follows a Hill function with y_max = 90%, EC₅₀ = 12 kPa and n = 2. What is the response at 6 kPa, in percent? Enter the number only.",
+            "solution_spec": {
+              "answer": 18.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute into y_max E^n / (EC₅₀^n + E^n).",
+              "solution": "90 × 36 / (144 + 36) = 18.0%.",
+              "lesson_ids": [
+                "cellular-biomechanics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1770,6 +2224,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For a Hill curve with n = 3, y_max = 80% and EC₅₀ = 12 kPa, the slope at the midpoint is n y_max/(4 EC₅₀). What is it, in percentage points per kPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate n y_max / (4 EC₅₀) directly.",
+              "solution": "3 × 80 / (4 × 12) = 5.0 percentage points per kPa.",
+              "lesson_ids": [
+                "cellular-biomechanics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1902,6 +2382,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A membrane of gauge length 25 mm is stretched by 4 mm. What is the engineering strain? Enter a decimal fraction, number only.",
+            "solution_spec": {
+              "answer": 0.16,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the extension by the original gauge length.",
+              "solution": "4 / 25 = 0.16.",
+              "lesson_ids": [
+                "cellular-biomechanics-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1934,6 +2440,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the true strain ln(1 + ε) for an engineering strain of 0.20? Enter a decimal fraction, number only.",
+            "solution_spec": {
+              "answer": 0.18232,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Take the natural logarithm of 1 + 0.20 = 1.20.",
+              "solution": "ln(1.20) = 0.1823.",
+              "lesson_ids": [
+                "cellular-biomechanics-12"
+              ],
+              "misconception_ids": [
+                "true-engineering-confused"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -3207,6 +3741,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Stiffness and ligand mobility are correlated with r = 0.90. What is the variance inflation factor 1/(1 − r²)? Enter the number only.",
+            "solution_spec": {
+              "answer": 5.2632,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute 1 − r² first, then take its reciprocal.",
+              "solution": "1 / (1 − 0.81) = 1 / 0.19 = 5.26.",
+              "lesson_ids": [
+                "cellular-biomechanics-13"
+              ],
+              "misconception_ids": [
+                "confounding-ignored"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -3267,6 +3829,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a photobleaching experiment a circular spot of radius 4.0 μm recovers half its fluorescence in 8.0 s. Using D = 0.224 w²/t½, what is the diffusion coefficient? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.448,
+              "unit": "μm²/s",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute w in μm and t½ in s directly into 0.224 w² / t½.",
+              "solution": "0.224 × 4.0² / 8.0 = 0.448 μm²/s.",
+              "lesson_ids": [
+                "cellular-biomechanics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3677,6 +4265,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At L = 2.0 mm, a synthetic characteristic relaxation time is 50 s. Under tau = L^2/D_eff, calculate D_eff in mm^2/s. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.08,
+              "unit": "mm^2/s",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Square the drainage length in mm and divide by the characteristic time in seconds.",
+              "solution": "D_eff = (2.0 mm)² / (50 s) = 0.080 mm²/s.",
+              "lesson_ids": [
+                "cellular-biomechanics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -4085,6 +4699,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic filament with κ = 2.0 × 10⁻²³ N·m² and length 5.0 μm is pinned at both ends. What is its Euler buckling force, in pN? Enter the number only.",
+            "solution_spec": {
+              "answer": 7.896,
+              "unit": "",
+              "tolerance": 0.008,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute F_c = π² κ / L² in newtons, then multiply by 10¹² for pN.",
+              "solution": "π² × 2.0 × 10⁻²³ / (5.0 × 10⁻⁶)² = 7.90 × 10⁻¹² N = 7.90 pN.",
+              "lesson_ids": [
+                "cellular-biomechanics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

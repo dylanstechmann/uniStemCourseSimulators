@@ -1,6 +1,6 @@
 # Electrical Circuits & Instrumentation
 
-**Maturity: partial. Version: 0.8.0.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
+**Maturity: partial. Version: 0.8.1.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
 
 Original instruction develops nodal/port balances, finite feedback, differential/common-mode errors, filter loading/recovery, noise and uncertainty, acquisition and calibration domains, second-order RLC transients and frequency response, op-amp summing, integrating, differentiating and active filtering, alternating-current power with root-mean-square bookkeeping and cycle-by-cycle energy accounting, and the declared digital abstraction with Boolean gate routes, memory elements and timing discipline. A cumulative final channel audit closes the declared scope. An original text feedback map includes a verbal description. Preserved sensor-loading/ADC and first-order frequency-response lessons remain.
 

@@ -18,7 +18,19 @@ By the end of this lesson, you should be able to:
 
 Both need a good **leaving group**: a weak base that can carry away the electrons, such as iodide, bromide or a sulfonate. Hydroxide is a poor leaving group, which is why biology converts alcohols into phosphates or diphosphates before substitution.
 
-**Synthetic rate data:** an SN2 reaction with k = 2×10⁻³ L mol⁻¹ s⁻¹ at [substrate] = 0.1 M and [Nu] = 0.2 M has rate 4.0×10⁻⁵ mol L⁻¹ s⁻¹. Doubling the nucleophile doubles the rate to 8.0×10⁻⁵. For an SN1 reaction, doubling the nucleophile would leave the rate unchanged; this is a direct experimental test of mechanism.
+**Synthetic rate data:** compare the two limiting kinetic laws directly:
+
+$$
+v_{\mathrm{S_N2}} = k_2 [\mathrm{RX}][\mathrm{Nu}], \qquad v_{\mathrm{S_N1}} = k_1 [\mathrm{RX}].
+$$
+
+An SN2 reaction with $k_2 = 2\times 10^{-3}\ \mathrm{L\cdot mol^{-1}\cdot s^{-1}}$ at $[\mathrm{RX}] = 0.1\ \mathrm{M}$ and $[\mathrm{Nu}] = 0.2\ \mathrm{M}$ has rate
+
+$$
+v_{\mathrm{S_N2}} = (2\times 10^{-3}\ \mathrm{L\cdot mol^{-1}\cdot s^{-1}})(0.1\ \mathrm{M})(0.2\ \mathrm{M}) = 4.0\times 10^{-5}\ \mathrm{mol\cdot L^{-1}\cdot s^{-1}}.
+$$
+
+Doubling the nucleophile to $0.4\ \mathrm{M}$ doubles the rate to $8.0\times 10^{-5}\ \mathrm{mol\cdot L^{-1}\cdot s^{-1}}$. For an SN1 reaction, doubling the nucleophile would leave the rate unchanged; this is a direct experimental test of mechanism.
 
 ## Stereochemistry at the reacting carbon
 
@@ -27,13 +39,31 @@ A carbon bearing four different groups is a **stereocenter**; the molecule and i
 - **SN2 inverts configuration**: the back-side attack flips the other three groups like an umbrella in the wind. An R substrate gives the product with inverted geometry (often, but not always, labeled S; the label depends on priorities, the geometry does not).
 - **SN1 tends to racemize**: the planar carbocation can be attacked from either face, giving both enantiomers, often with a slight excess of inversion because the departing group briefly shields one face.
 
-A molecule with n stereocenters can have up to 2ⁿ stereoisomers. With 3 stereocenters, up to 8. (Internal symmetry can reduce the count, giving meso forms.)
+A molecule with $n$ independent stereocenters has at most $2^n$ stereoisomers (each center taking $R$ or $S$):
+
+$$
+N_{\max}(n) = 2^n, \qquad N_{\mathrm{actual}} \le 2^n - N_{\mathrm{redundant}}.
+$$
+
+With $n = 3$ stereocenters and no internal symmetry, $N_{\max} = 2^3 = 8$. (Internal symmetry can reduce the count, giving meso forms.)
 
 **Regiochemistry** asks where on a molecule a reaction occurs. In substitutions the leaving group usually fixes the site; in related eliminations and additions, more substituted alkenes (Zaitsev) or anti-Markovnikov products can dominate depending on mechanism, so the same mechanistic reasoning predicts site as well as stereochemistry.
 
 ## Measuring stereochemical purity
 
-Enantiomers rotate plane-polarized light by equal and opposite amounts. If a pure enantiomer has specific rotation [α] = -11.5° and a sample shows -9.2°, the **enantiomeric excess** is ee = |-9.2/-11.5| × 100 = 80%. The composition is (100 + ee)/2 = 90% of the major enantiomer and 10% of the minor. A racemic mixture (50:50) has ee = 0 and no net rotation. Chiral chromatography gives the same information more reliably.
+Enantiomers rotate plane-polarized light by equal and opposite amounts. Specific rotation $[\alpha]_\lambda^T$ normalizes the observed rotation $\alpha_{\mathrm{obs}}$ by path length $\ell$ (in $\mathrm{dm}$) and concentration $c$ (in $\mathrm{g/mL}$), and enantiomeric excess ($\mathrm{ee}$) compares the sample's rotation with that of a single pure enantiomer ($[\alpha]_{\max}$):
+
+$$
+[\alpha]_\lambda^T = \frac{\alpha_{\mathrm{obs}}}{c \cdot \ell}, \qquad \mathrm{ee} = \frac{|[\alpha]_{\mathrm{obs}}|}{|[\alpha]_{\max}|} \times 100\% = |x_{\mathrm{major}} - x_{\mathrm{minor}}| \times 100\%.
+$$
+
+Since $x_{\mathrm{major}} + x_{\mathrm{minor}} = 100\%$ and $x_{\mathrm{major}} - x_{\mathrm{minor}} = \mathrm{ee}$, solving the two linear equations recovers the composition of both enantiomers:
+
+$$
+x_{\mathrm{major}} = \frac{100\% + \mathrm{ee}}{2}, \qquad x_{\mathrm{minor}} = \frac{100\% - \mathrm{ee}}{2}.
+$$
+
+If a pure enantiomer has specific rotation $[\alpha]_{\max} = -11.5^\circ$ and a sample shows $[\alpha]_{\mathrm{obs}} = -9.2^\circ$, the **enantiomeric excess** is $\mathrm{ee} = |-9.2 / -11.5| \times 100\% = 80\%$. The composition is $(100\% + 80\%)/2 = 90\%$ of the major enantiomer and $(100\% - 80\%)/2 = 10\%$ of the minor. A racemic mixture ($50{:}50$) has $\mathrm{ee} = 0\%$ and no net rotation. Chiral chromatography gives the same information more reliably.
 
 ## Why it matters biologically
 

@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "statistics-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An experiment has sample SD 15 and n = 25 independent biological replicates. What is the standard error?",
+            "solution_spec": {
+              "answer": 3,
+              "unit": "",
+              "tolerance": 0.045,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the sample standard deviation by √n.",
+              "solution": "SE = 15/√25 = 15/5 = 3.",
+              "lesson_ids": [
+                "statistics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -378,6 +404,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A population has standard deviation 20. For samples of size 16, what is the standard error of the sample mean? Enter a number.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use SE = σ/√n with σ = 20 and n = 16.",
+              "solution": "SE = 20/√16 = 20/4 = 5.",
+              "lesson_ids": [
+                "statistics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -469,6 +521,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Twenty-five independent hypotheses are tested, each at an overall familywise level of 0.05. What per-test threshold does the Bonferroni correction give? Enter a number.",
+            "solution_spec": {
+              "answer": 0.002,
+              "unit": "",
+              "tolerance": 5e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the familywise level α = 0.05 by the number of tests m = 25.",
+              "solution": "α_adj = 0.05/25 = 0.002.",
+              "lesson_ids": [
+                "statistics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -691,6 +769,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Treated participants had 18 events over 600 person-months and controls had 15 events over 300 person-months. Calculate the rate ratio (treated divided by control). Enter the number only.",
+            "solution_spec": {
+              "answer": 0.6,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute each incidence rate as events per person-month, then divide treated by control.",
+              "solution": "Treated rate = 18/600 = 0.03 and control rate = 15/300 = 0.05, so the rate ratio is 0.03/0.05 = 0.6.",
+              "lesson_ids": [
+                "statistics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -756,6 +860,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Ten independent tests are each run at α = 0.05 and every null hypothesis is true. What is the probability of at least one false positive? Enter a decimal fraction, number only.",
+            "solution_spec": {
+              "answer": 0.40126,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the complement of zero false positives: 1 − (1 − α)ᵐ.",
+              "solution": "1 − 0.95¹⁰ ≈ 0.4013.",
+              "lesson_ids": [
+                "statistics-7"
+              ],
+              "misconception_ids": [
+                "fwer-equals-alpha"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -786,6 +918,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A screen tests 800 genes, none truly different, at p < 0.05 each. How many false positives are expected? Enter the number only.",
+            "solution_spec": {
+              "answer": 40.0,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply the number of null tests by the significance threshold α.",
+              "solution": "800 × 0.05 = 40 expected false positives.",
+              "lesson_ids": [
+                "statistics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -942,6 +1100,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Two groups of 18 have equal standard deviation 4.5. What is the standard error of the difference in means, s√(2/n)? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.5,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 4.5 × √(2/18).",
+              "solution": "4.5 × √(1/9) = 4.5/3 = 1.5.",
+              "lesson_ids": [
+                "statistics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1129,6 +1313,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Each sample is measured twice, and the differences between the two readings have a standard deviation of 4.24. What is the technical (measurement) standard deviation? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.9981,
+              "unit": "",
+              "tolerance": 0.03,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Because Var(X₁ − X₂) = 2σ_t², divide the difference SD by √2.",
+              "solution": "σ_t = 4.24/√2 ≈ 2.998.",
+              "lesson_ids": [
+                "statistics-9"
+              ],
+              "misconception_ids": [
+                "sqrt-two-missed"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1430,6 +1642,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Two independent groups of 8 have standard deviations 3.0 and 4.0. What is the standard error of the difference in means, √(s₁²/n₁ + s₂²/n₂)? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.7678,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute √(9/8 + 16/8) = √(25/8).",
+              "solution": "SE = √(25/8) = √3.125 ≈ 1.7678.",
+              "lesson_ids": [
+                "statistics-10"
+              ],
+              "misconception_ids": [
+                "sd-instead-of-se"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1687,6 +1927,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Using n = 2 (z₁ + z₂)² σ²/δ² with z₁ = 1.96, z₂ = 0.8416, σ = 3.0 and δ = 2.5, what is the sample size per group for 80% power? Enter the unrounded number only.",
+            "solution_spec": {
+              "answer": 22.605,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Square (1.96 + 0.8416), multiply by 2 × 9, and divide by 6.25.",
+              "solution": "n = 2 × (2.8016)² × 9 / 6.25 ≈ 22.605 per group.",
+              "lesson_ids": [
+                "statistics-11"
+              ],
+              "misconception_ids": [
+                "normal-approximation-exact"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1884,6 +2152,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A calibration uses x = 0, 2, 4, 6, 8, 10 μM with signals 5.5, 19.5, 35.0, 50.0, 64.5, 80.5. With S_xx = 70 and S_xy = 525, what is the least-squares slope? Enter the number only.",
+            "solution_spec": {
+              "answer": 7.5,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide S_xy by S_xx.",
+              "solution": "b = S_xy / S_xx = 525/70 = 7.5.",
+              "lesson_ids": [
+                "statistics-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2109,6 +2403,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Ten values are divided into two groups of five. How many equally likely ways can the group labels be assigned? Enter the number only.",
+            "solution_spec": {
+              "answer": 252,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Count the combinations C(10, 5) = 10!/(5!5!).",
+              "solution": "C(10, 5) = 252.",
+              "lesson_ids": [
+                "statistics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3173,6 +3493,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A test has sensitivity 80% and specificity 95%, and the condition has prevalence 5%. What is the positive predictive value? Enter a decimal fraction, number only.",
+            "solution_spec": {
+              "answer": 0.4571,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply Bayes' rule: PPV = (prev × sens)/(prev × sens + (1 − prev)(1 − spec)).",
+              "solution": "In 10,000 people there are 400 true positives and 475 false positives, so PPV = 400/875 ≈ 0.4571.",
+              "lesson_ids": [
+                "statistics-14"
+              ],
+              "misconception_ids": [
+                "base-rate-ignored"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -3203,6 +3551,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Using LR⁺ = sensitivity/(1 − specificity), what is the likelihood ratio of a positive result for sensitivity 80% and specificity 96%? Enter the number only.",
+            "solution_spec": {
+              "answer": 19.999999999999982,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide 0.80 by the false-positive rate 1 − 0.96 = 0.04.",
+              "solution": "LR⁺ = 0.80/0.04 = 20.",
+              "lesson_ids": [
+                "statistics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3771,6 +4145,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For H₃ with Bernoulli success probability θ = 0.7, what is the likelihood of the ordered training sequence S,S?",
+            "solution_spec": {
+              "answer": 0.49,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply the independent Bernoulli probabilities θ × θ.",
+              "solution": "P(S,S | θ = 0.7) = 0.7² = 0.49.",
+              "lesson_ids": [
+                "statistics-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

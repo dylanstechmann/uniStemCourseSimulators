@@ -30,6 +30,32 @@ compares the resistance to conduction inside the body with the resistance to con
 
 Conduction inside the body has its own time scale, of order R²/α with the thermal diffusivity α = k/(ρ c_p) = 1.4 × 10⁻⁷ m²/s: for R = 5 mm, **R²/α = 179 s**, and the slowest decay of a sphere whose surface is held at the bath temperature has the time constant R²/(π² α) = 18.1 s. If the external time constant (13.9 s in the bath) is shorter than the internal one, the interior controls the cooling: raising h further no longer helps, and the centre lags behind the surface. For the sphere in air the external time constant (697 s) is much longer than the internal one, so the whole body follows a single exponential. The same comparison applies to constructs, vials and flasks: a thin vessel in air is lumped, whereas a thick sample in a bath is limited by conduction.
 
+## First-principles derivation: lumped thermal ODE, Biot–Fourier scaling, and internal conduction floor
+
+For a solid or liquid volume $V$ with uniform temperature $T(t)$, constant density $\rho$, specific heat $c_p$, surface area $A_s$, and convective coefficient $h$ to surroundings at $T_\infty$, the global thermal energy balance is:
+
+$$\rho c_p V \frac{dT}{dt} = -h A_s \left(T - T_\infty\right)$$
+
+Introducing the excess temperature $\theta(t) = T(t) - T_\infty$ and thermal time constant $\tau = \frac{\rho c_p V}{h A_s} = \frac{\rho c_p L_c}{h}$ (with characteristic length $L_c = V / A_s$) separates directly:
+
+$$\frac{d\theta}{\theta} = -\frac{dt}{\tau} \quad \Longrightarrow \quad \frac{T(t) - T_\infty}{T_0 - T_\infty} = \exp\!\left(-\frac{t}{\tau}\right), \qquad t_{\text{target}} = \tau\ln\!\left(\frac{T_0 - T_\infty}{T_{\text{target}} - T_\infty}\right)$$
+
+Introducing thermal diffusivity $\alpha = k / (\rho c_p)$, **Biot number** $\mathrm{Bi}$, and **Fourier number** $\mathrm{Fo}$ exposes the exact physical equivalence between resistance ratios and time-scale ratios:
+
+$$\mathrm{Bi} = \frac{R_{\text{cond}}}{R_{\text{conv}}} = \frac{L_c / (k A_s)}{1 / (h A_s)} = \frac{h L_c}{k} = \frac{L_c^2 / \alpha}{\rho c_p L_c / h} = \frac{\tau_{\text{cond}}}{\tau_{\text{conv}}}$$
+
+$$\mathrm{Fo} = \frac{\alpha t}{L_c^2}, \qquad \frac{t}{\tau} = \left(\frac{h L_c}{k}\right)\!\left(\frac{\alpha t}{L_c^2}\right) = \mathrm{Bi}\cdot\mathrm{Fo} \quad \Longrightarrow \quad \frac{T(t) - T_\infty}{T_0 - T_\infty} = \exp\!\left(-\mathrm{Bi}\cdot\mathrm{Fo}\right)$$
+
+When $\mathrm{Bi} \gg 1$, surface convection fixes $T(R,t) \approx T_\infty$ and the transient is governed instead by the spherical radial heat equation $\frac{\partial T}{\partial t} = \frac{\alpha}{r^2}\frac{\partial}{\partial r}\!\left(r^2\frac{\partial T}{\partial r}\right)$, whose slowest (first-eigenvalue) decay sets an irreducible conduction floor:
+
+$$\tau_{\text{int},1} = \frac{R^2}{\pi^2 \alpha}, \qquad \tau_{\text{diff}} = \frac{R^2}{\alpha}$$
+
+| Thermal regime | Criterion | Controlling resistance | Temperature model & scaling |
+| --- | --- | --- | --- |
+| Lumped capacitance | $\mathrm{Bi} = \dfrac{h L_c}{k} \lesssim 0.1$ | External convection ($R_{\text{conv}} \gg R_{\text{cond}}$) | Single exponential $e^{-t/\tau}$ with $\tau \propto L_c / h$ |
+| Mixed regime | $0.1 \lesssim \mathrm{Bi} \lesssim 10$ | Both internal conduction and surface convection | Spatial heat equation with Robin (convective) boundary condition |
+| Conduction-limited | $\mathrm{Bi} \gg 10$ | Internal conduction ($R_{\text{cond}} \gg R_{\text{conv}}$) | Surface rapidly tracks $T_\infty$; center lags with floor $\tau_{\text{int},1} = R^2/(\pi^2\alpha)$ |
+
 ## Common mistakes
 
 - Using the lumped model without checking the Biot number.

@@ -12,6 +12,7 @@ import pytest
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/biomaterials"
@@ -115,7 +116,7 @@ DEEP_DERIV_NUMERIC_ANSWERS: dict[str, tuple[float, str]] = {
 
 
 def test_biomaterials_070_metadata_preserves_legacy_phrase_and_exclusions():
-    assert MANIFEST["version"] == "0.7.0"
+    assert MANIFEST["version"] == "0.7.1"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -123,7 +124,7 @@ def test_biomaterials_070_metadata_preserves_legacy_phrase_and_exclusions():
     assert len(CARDS) == 101
     assert len(CASES) == 7
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.7.0." in syllabus
+    assert "Version: 0.7.1." in syllabus
     assert "Weeks 3, 9 and 13 also have expanded" in syllabus
     assert "162 practice items, 101 retrieval cards, and 7 self-assessment cases" in syllabus
     for term in ("clinical translation", "regulatory", "commercialization"):
@@ -147,7 +148,8 @@ def fmt_sig(value: float, sig: int = 3) -> str:
 @pytest.mark.parametrize("qid,expected_unit", sorted(NEW_NUMERIC_ANSWERS.items()))
 def test_new_numeric_items_recompute_and_grade_with_sig_figs(qid: str, expected_unit: tuple[float, str]):
     expected, unit = expected_unit
-    item = BANK[qid]
+    raw = BANK[qid]
+    item = resolve_variant(raw, "base") if raw.get("randomization") is not None else raw
     spec = item["solution_spec"]
     assert abs(spec["answer"] - expected) <= spec["tolerance"]
     sf = spec["significant_figures"] or 3
@@ -160,7 +162,8 @@ def test_new_numeric_items_recompute_and_grade_with_sig_figs(qid: str, expected_
 @pytest.mark.parametrize("qid,expected_unit", sorted(DEEP_DERIV_NUMERIC_ANSWERS.items()))
 def test_wave6b_deep_deriv_items_recompute_and_grade(qid: str, expected_unit: tuple[float, str]):
     expected, unit = expected_unit
-    item = BANK[qid]
+    raw = BANK[qid]
+    item = resolve_variant(raw, "base") if raw.get("randomization") is not None else raw
     spec = item["solution_spec"]
     assert abs(spec["answer"] - expected) <= spec["tolerance"]
     assert spec["unit"] == unit

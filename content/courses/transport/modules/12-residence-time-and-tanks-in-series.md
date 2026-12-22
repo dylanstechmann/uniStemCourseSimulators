@@ -34,6 +34,30 @@ and the approach to it has the shorter effective time constant **τ/(1 + kτ) = 
 
 A real chamber is not perfectly mixed. The classical model of imperfect mixing divides the volume into N equal tanks in series, each of volume V/N, so that the total mean residence time is still τ but the outflow lags more sharply. The response to a step in the feed for N tanks at time t = x τ is 1 − e^(−N x) Σ (N x)^k/k! (the sum over k from 0 to N − 1). For N = 3 at t = τ the concentration has reached **0.577** of the feed value, against 0.632 for a single tank; the time to 95% is **2.10 τ = 42.0 min**, against 3.0 τ = 59.9 min. The relative standard deviation of the residence-time distribution is 1/√N = 0.58. As N grows the response approaches that of plug flow, a pure delay of τ. A chamber with a well-stirred inlet region and a quiescent region behaves like fewer, uneven tanks and has long tails in its washout.
 
+## First-principles derivation: CSTR step response, reaction Damköhler number, and tanks-in-series RTD
+
+For a single perfectly mixed chamber of constant volume $V$, steady flow $Q$, mean residence time $\tau = V/Q$, and first-order volumetric consumption $kC$, the species balance is:
+
+$$V\frac{dC}{dt} = Q\left(C_{\text{in}} - C\right) - kVC \quad \Longrightarrow \quad \frac{dC}{dt} + \frac{1 + k\tau}{\tau}C = \frac{C_{\text{in}}}{\tau}$$
+
+Starting from $C(0) = 0$ (step wash-in), solving with integrating factor $\exp\!\left(t/\tau_{\text{eff}}\right)$ yields:
+
+$$\frac{C(t)}{C_{\text{in}}} = \frac{1}{1 + \mathrm{Da}}\left[1 - \exp\!\left(-\frac{t}{\tau_{\text{eff}}}\right)\right], \qquad \mathrm{Da} = k\tau, \qquad \tau_{\text{eff}} = \frac{\tau}{1 + k\tau}$$
+
+For a non-reacting tracer ($k = 0$), wash-in follows $F_1(t) = 1 - e^{-t/\tau}$ and washout follows $C(t)/C_0 = e^{-t/\tau}$, giving exact fractional times $t_{95} = -\tau\ln(0.05) \approx 2.996\,\tau$ and $t_{1\%} = -\tau\ln(0.01) \approx 4.605\,\tau$.
+
+Dividing the total volume $V$ into $N$ equal perfectly mixed tanks in series gives each tank volume $V_i = V/N$ and individual residence time $\tau_i = \tau/N$. The coupled ODE cascade for a step input $C_0(t) = C_{\text{in}}$ ($t > 0$) is:
+
+$$\frac{\tau}{N}\frac{dC_j}{dt} + C_j = C_{j-1}, \qquad j = 1, 2, \dots, N, \qquad C_j(0) = 0$$
+
+Solving recursively (equivalently inverting the $N$-fold Laplace transform $\hat{E}_N(s) = (1 + s\tau/N)^{-N}$) yields the **residence-time distribution (RTD)** density $E_N(t)$ and cumulative step response $F_N(x)$ at dimensionless time $x = t/\tau$:
+
+$$E_N(t) = \frac{N^N}{\tau\,(N - 1)!}\left(\frac{t}{\tau}\right)^{N-1}\exp\!\left(-\frac{Nt}{\tau}\right), \qquad F_N(x) = \int_0^{x\tau} E_N(t)\,dt = 1 - e^{-Nx}\sum_{k=0}^{N-1}\frac{(Nx)^k}{k!}$$
+
+Computing the first two moments of $E_N(t)$ confirms that total mean residence time is preserved while variance narrows monotonically toward plug flow as $N$ increases:
+
+$$\bar{t} = \int_0^\infty t\,E_N(t)\,dt = \tau, \qquad \sigma_t^2 = \int_0^\infty (t - \tau)^2 E_N(t)\,dt = \frac{\tau^2}{N}, \qquad \frac{\sigma_t}{\tau} = \frac{1}{\sqrt{N}}$$
+
 ## Common mistakes
 
 - Treating the residence time as the time for a change to complete.

@@ -26,7 +26,15 @@ Real joints are bolted, welded or glued gusset plates, and real members have wei
 
 ## Counting: determinate, indeterminate or a mechanism
 
-Each pin joint in a plane gives two independent equilibrium equations, ΣFx = 0 and ΣFy = 0. A truss with **j** joints supplies **2j** equations. The unknowns are the **m** member forces and the **r** support reaction components. Compare them:
+Each pin joint $i \in \{1, \dots, j\}$ in a plane gives two independent particle equilibrium equations along unit bar vectors $\hat{\mathbf{e}}_{ik}$ pointing away from joint $i$ (tension-positive):
+
+$$\sum_{k \ni i} F_k\,\hat{\mathbf{e}}_{ik} + \mathbf{P}_i + \mathbf{R}_i = \mathbf{0} \iff \sum F_{x,i} = 0,\quad \sum F_{y,i} = 0.$$
+
+A truss with $j$ joints supplies $2j$ scalar equations for $m$ member forces and $r$ support reaction components, defining the Maxwell determinacy index $s = m + r - 2j$:
+
+$$s = m + r - 2j \begin{cases} < 0 & \text{mechanism (insufficient constraint)}, \\ = 0 & \text{statically determinate (if geometrically stable)}, \\ > 0 & \text{statically indeterminate to degree } s. \end{cases}$$
+
+Compare the counts:
 
 - **m + r = 2j**: as many unknowns as equations. If the truss is also geometrically stable, it is **statically determinate**: statics alone gives every force.
 - **m + r > 2j**: more unknowns than equations. The truss is **statically indeterminate** to degree **m + r − 2j**. Equilibrium is necessary but not sufficient; member stiffness and deformation compatibility supply the missing equations (lesson on truss deformation, week 3).
@@ -73,7 +81,11 @@ The pattern is typical of a simply supported truss under downward loads. The top
 
 ## Method of sections
 
-The method of joints finds every force, one joint at a time. When only one or two members matter, the **method of sections** is faster. Cut the truss into two parts through no more than three members whose forces are unknown, and apply the three equilibrium equations of a rigid body to either part.
+The method of joints finds every force, one joint at a time. When only one or two members matter, the **method of sections** (Ritter's method) cuts the truss into two free bodies through at most three unknown members and applies rigid-body equilibrium ($\sum F_x = 0$, $\sum F_y = 0$, $\sum M_O = 0$) to either sub-assembly:
+
+$$\sum M_{L2} = -90 + 30 - 4 F_{U1U2} = 0 \implies F_{U1U2} = -15\;\mathrm{kN},$$
+
+$$\sum M_{U1} = -45 + 4 F_{L1L2} = 0 \implies F_{L1L2} = +11.25\;\mathrm{kN}, \qquad \sum F_y = 15 - 10 - \frac{4}{5}F_{U1L2} = 0 \implies F_{U1L2} = +6.25\;\mathrm{kN}.$$
 
 Use the same example and cut through the second panel. The cut crosses the top chord U1U2, the diagonal U1L2 and the bottom chord L1L2. Keep the left part, which contains L0, L1 and U1, and draw each cut member force as tension, pulling away from the part.
 

@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "calculus-1-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For f(x) = x³, what is f′(2)?",
+            "solution_spec": {
+              "answer": 12,
+              "unit": "",
+              "tolerance": 0.18,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the power rule to x³ and evaluate the derivative at x = 2.",
+              "solution": "f′(x) = 3x², so f′(2) = 3 × 4 = 12.",
+              "lesson_ids": [
+                "calculus-1-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -63,6 +89,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "calculus-1-2:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "If y = (2x + 1)⁴, compute dy/dx at x = 1.",
+            "solution_spec": {
+              "answer": 216,
+              "unit": "",
+              "tolerance": 3.24,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the chain rule: 4(2x + 1)³·2, then evaluate at x = 1.",
+              "solution": "dy/dx = 8(2x + 1)³. At x = 1 this is 8 × 3³ = 216.",
+              "lesson_ids": [
+                "calculus-1-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -192,6 +244,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Use the local linear approximation of f(x) = √x at x = 16 to estimate √16.8. Enter a number.",
+            "solution_spec": {
+              "answer": 4.1,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use L(x) = f(16) + f′(16)(x − 16) with f′(x) = 1/(2√x).",
+              "solution": "f(16) = 4 and f′(16) = 1/8 = 0.125, so L(16.8) = 4 + 0.125 × 0.8 = 4.10.",
+              "lesson_ids": [
+                "calculus-1-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -222,6 +300,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A drug-free tracer concentration is C(t) = 8·exp(−0.25 t) mM with t in hours. Calculate dC/dt at t = 2 h. Enter a value and unit.",
+            "solution_spec": {
+              "answer": -1.2131,
+              "unit": "mM/h",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Differentiate with respect to t and report the signed rate in mM/h.",
+              "solution": "dC/dt = −0.25 × 8·e^(−0.25 t) = −2.0·e^(−0.5) ≈ −1.2131 mM/h.",
+              "lesson_ids": [
+                "calculus-1-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -252,6 +356,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A rectangular enclosure has a fixed perimeter of 60 m. What is the largest possible area? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 225.0,
+              "unit": "m^2",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use 2(l + w) = 60 to write w = 30 − l, then maximize A = l(30 − l).",
+              "solution": "With w = 30 − l, A = 30l − l² has dA/dl = 30 − 2l = 0 at l = w = 15 m, giving A = 225 m².",
+              "lesson_ids": [
+                "calculus-1-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -282,6 +412,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A particle starts at x(0) = 5.0 m and moves with velocity v(t) = 4t m/s. Calculate its position at t = 3 s. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 23.0,
+              "unit": "m",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate v(t) = 4t over [0, 3] and add the initial position x(0) = 5.0 m.",
+              "solution": "x(t) = 5.0 + ∫₀ᵗ 4u du = 5.0 + 2t². At t = 3 s, x = 5.0 + 2 × 9 = 23.0 m.",
+              "lesson_ids": [
+                "calculus-1-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -312,6 +468,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A culture doubles every 16 hours. Calculate the specific growth rate r. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.043322,
+              "unit": "1/h",
+              "tolerance": 0.0002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve e^(16r) = 2 for r in 1/h.",
+              "solution": "r = ln 2 / 16 ≈ 0.04332 h⁻¹.",
+              "lesson_ids": [
+                "calculus-1-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -528,6 +710,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For v(S) = 120S/(4 + S), compute v′(0) as the limit of the difference quotient. Enter the number only.",
+            "solution_spec": {
+              "answer": 30.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Simplify [v(S) − v(0)]/S = 120/(4 + S) and take S → 0.",
+              "solution": "v(S)/S = 120/(4 + S), whose limit as S → 0 is 120/4 = 30.",
+              "lesson_ids": [
+                "calculus-1-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -711,6 +919,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For g(x) = (x² − 9)/(x − 3) away from 3, what value of g(3) makes it continuous? Enter the number only.",
+            "solution_spec": {
+              "answer": 6,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Factor the numerator as (x − 3)(x + 3) and take the limit as x → 3.",
+              "solution": "For x ≠ 3, g(x) = x + 3, so lim_(x→3) g(x) = 6; setting g(3) = 6 removes the discontinuity.",
+              "lesson_ids": [
+                "calculus-1-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -981,6 +1215,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For R(c) = 90c/(2 + c) and c(t) = 2 + 0.5t, what is dR/dt at t = 2 in signal units per hour? Enter the number only.",
+            "solution_spec": {
+              "answer": 3.6,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the chain rule dR/dt = (dR/dc)(dc/dt) with dR/dc = 180/(2 + c)².",
+              "solution": "At t = 2, c = 3, dR/dc = 180/25 = 7.2, and dc/dt = 0.5, so dR/dt = 7.2 × 0.5 = 3.6.",
+              "lesson_ids": [
+                "calculus-1-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1251,6 +1511,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For the explicitly stated cubic f(x) = x³ − 9x² + 24x + 2 on [0, 4], what is its absolute maximum value? Enter the number only.",
+            "solution_spec": {
+              "answer": 22,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve f′(x) = 3x² − 18x + 24 = 0 and compare f at critical points and endpoints.",
+              "solution": "f′(x) = 3(x − 2)(x − 4) = 0 at x = 2 and x = 4. Comparing f(0) = 2, f(2) = 22 and f(4) = 18 gives maximum 22.",
+              "lesson_ids": [
+                "calculus-1-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1491,6 +1777,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For v(t) = 8t − t² mL/min with t in minutes, what volume accumulates on [0, 6] in mL? Enter the number only.",
+            "solution_spec": {
+              "answer": 72,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Integrate v(t) = 8t − t² from t = 0 to t = 6.",
+              "solution": "∫₀⁶ (8t − t²) dt = [4t² − t³/3]₀⁶ = 144 − 72 = 72 mL.",
+              "lesson_ids": [
+                "calculus-1-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2061,6 +2373,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For ln x on [1, 1.2], |f″| ≤ 1. What is the first-order remainder bound for linearization at 1 evaluated at 1.2? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.02,
+              "unit": "",
+              "tolerance": 1e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use |R₁(x)| ≤ ½ M (x − 1)² with M = 1 and x = 1.2.",
+              "solution": "|R₁(1.2)| ≤ ½ × 1 × (0.2)² = 0.02.",
+              "lesson_ids": [
+                "calculus-1-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2331,6 +2669,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For exponential decay rate k = 0.25 h⁻¹, what is the half-life in hours? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.772589,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Set e^(−kt) = 1/2 to obtain t_(1/2) = ln(2)/k.",
+              "solution": "t_(1/2) = ln(2)/0.25 ≈ 2.7726 h.",
+              "lesson_ids": [
+                "calculus-1-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3634,6 +3998,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "What is the derivative of arcsin x at x = 0.6? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.25,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use (d/dx) arcsin x = 1/√(1 − x²) at x = 0.6.",
+              "solution": "1/√(1 − 0.36) = 1/0.8 = 1.25.",
+              "lesson_ids": [
+                "calculus-1-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

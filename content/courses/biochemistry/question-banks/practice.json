@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "biochemistry-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A protein has Kd = 5 μM. In a simple 1:1 model, what fraction of sites is occupied at free ligand concentration 20 μM? Enter a fraction from 0 to 1.",
+            "solution_spec": {
+              "answer": 0.8,
+              "unit": "fraction",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use θ = [L] / (Kd + [L]).",
+              "solution": "θ = 20 / (5 + 20) = 0.80, or 80% occupancy.",
+              "lesson_ids": [
+                "biochemistry-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -95,6 +121,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "biochemistry-3:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A glycolytic pathway processes 8 mol glucose. How many mol of net ATP are formed directly in glycolysis?",
+            "solution_spec": {
+              "answer": 16,
+              "unit": "mol ATP",
+              "tolerance": 0.15,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply moles of glucose by the 2 mol net ATP produced per glucose in glycolysis.",
+              "solution": "8 mol glucose × 2 mol ATP/mol glucose = 16 mol ATP formed directly in glycolysis.",
+              "lesson_ids": [
+                "biochemistry-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -189,6 +241,33 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An enzyme has kcat = 600 s⁻¹ and Km = 40 µM for a substrate. Calculate the catalytic efficiency kcat/Km in L/(mol·s). Enter a value and unit.",
+            "solution_spec": {
+              "answer": 15000000.0,
+              "unit": "L/(mol*s)",
+              "tolerance": 0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null,
+              "relative_tolerance": 0.01
+            },
+            "feedback": {
+              "hint": "Convert Km from µM to mol/L before dividing kcat by Km.",
+              "solution": "kcat/Km = 600 s⁻¹ ÷ (40×10⁻⁶ mol/L) = 1.5×10⁷ L/(mol·s).",
+              "lesson_ids": [
+                "biochemistry-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -281,6 +360,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An enzyme has Vmax = 120 μM/min and Km = 10 μM. Calculate the initial rate at [S] = 30 μM. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 90.0,
+              "unit": "μM/min",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the Michaelis–Menten equation v = Vmax [S] / (Km + [S]).",
+              "solution": "v = 120 × 30 / (10 + 30) = 90.0 μM/min.",
+              "lesson_ids": [
+                "biochemistry-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -311,6 +416,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Vmax = 150 μM/min was measured with 0.02 μM active enzyme. Calculate kcat in s⁻¹. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 125.0,
+              "unit": "1/s",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide Vmax by enzyme concentration and divide by 60 to convert min⁻¹ to s⁻¹.",
+              "solution": "kcat = 150 / 0.02 = 7500 min⁻¹ = 125 s⁻¹.",
+              "lesson_ids": [
+                "biochemistry-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -341,6 +472,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A competitive inhibitor with K_I = 3 μM is present at 9 μM. The uninhibited Km is 6 μM. Calculate the apparent Km. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 24.0,
+              "unit": "μM",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute α = 1 + [I] / K_I and multiply by Km.",
+              "solution": "α = 1 + 9/3 = 4; apparent Km = 4 × 6 = 24.0 μM.",
+              "lesson_ids": [
+                "biochemistry-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -469,6 +626,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "ATP hydrolysis has ΔG°′ = −30.5 kJ/mol. In a synthetic cell at 310 K, [ATP] = 4.0 mM, [ADP] = 0.5 mM and [Pᵢ] = 4.0 mM. Using RT = 2.577 kJ/mol and concentrations in mol/L, calculate the actual ΔG. Enter a value and unit.",
+            "solution_spec": {
+              "answer": -50.088,
+              "unit": "kJ/mol",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Form Q = [ADP][Pᵢ]/[ATP] in mol/L, then add RT ln Q to ΔG°′.",
+              "solution": "Q = 5.0×10⁻⁴, ln Q = −7.601; ΔG = −30.5 + 2.577 × (−7.601) = −50.1 kJ/mol.",
+              "lesson_ids": [
+                "biochemistry-6"
+              ],
+              "misconception_ids": [
+                "standard-dg-is-cellular-dg"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -499,6 +684,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic sugar phosphorylation has ΔG°′ = +16.4 kJ/mol and ATP hydrolysis has ΔG°′ = −30.5 kJ/mol. Calculate ΔG°′ for the coupled ATP-driven phosphorylation reaction. Enter a value and unit.",
+            "solution_spec": {
+              "answer": -14.1,
+              "unit": "kJ/mol",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add the two standard free-energy changes.",
+              "solution": "16.4 + (−30.5) = −14.1 kJ/mol.",
+              "lesson_ids": [
+                "biochemistry-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -562,6 +773,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Electrons pass from a synthetic FADH₂ donor (E°′ = −0.219 V) to ubiquinone (E°′ = +0.045 V); n = 2 and F = 96.485 kJ/(V·mol). Calculate ΔG°′ = −nFΔE°′. Enter a value and unit.",
+            "solution_spec": {
+              "answer": -50.94,
+              "unit": "kJ/mol",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute ΔE°′ = E°′_acceptor − E°′_donor first, then multiply by −nF.",
+              "solution": "ΔE°′ = 0.045 − (−0.219) = 0.264 V; ΔG°′ = −2 × 96.485 × 0.264 = −50.9 kJ/mol.",
+              "lesson_ids": [
+                "biochemistry-6"
+              ],
+              "misconception_ids": [
+                "delta-e-sign-reversed"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -688,6 +927,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Receptor is present at 40 nM total and ligand at 60 nM total, with K_d = 20 nM. Using the quadratic solution, how much complex forms? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 25.359,
+              "unit": "nM",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate [RL] = {(R_T + L_T + K_d) − √[(R_T + L_T + K_d)² − 4R_T L_T]} / 2.",
+              "solution": "(120 − √4800) / 2 = 25.4 nM.",
+              "lesson_ids": [
+                "biochemistry-7"
+              ],
+              "misconception_ids": [
+                "total-as-free-ligand"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -718,6 +985,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic carrier follows the Hill equation with n = 2.5 and P₅₀ = 25 mmHg. What percentage is saturated at 50 mmHg? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 84.978,
+              "unit": "%",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute Y = P^n / (P₅₀^n + P^n) and multiply by 100%.",
+              "solution": "50^2.5 / (25^2.5 + 50^2.5) = 2^2.5 / (1 + 2^2.5) = 85.0%.",
+              "lesson_ids": [
+                "biochemistry-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -874,6 +1167,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A histidine side chain has pKa 6.5. What fraction is protonated at pH 7.1? Enter a decimal fraction, number only.",
+            "solution_spec": {
+              "answer": 0.20076,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use f = 1 / (1 + 10^(pH − pKa)).",
+              "solution": "1 / (1 + 10^(7.1 − 6.5)) = 1 / (1 + 3.981) = 0.201.",
+              "lesson_ids": [
+                "biochemistry-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -936,6 +1255,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Aspartate has pKa values 2.09 (α-carboxyl), 3.86 (side chain) and 9.82 (α-amino). What is its isoelectric point? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.975,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Average the two acidic pKa values that bracket the neutral zwitterion.",
+              "solution": "(2.09 + 3.86) / 2 = 2.975.",
+              "lesson_ids": [
+                "biochemistry-8"
+              ],
+              "misconception_ids": [
+                "wrong-pka-pair"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1070,6 +1417,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A two-state protein has ΔG_unfold = 7.5 kJ/mol at 25 °C (RT = 2.479 kJ/mol). What is K_u = [U]/[N]? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.04854,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute K_u = exp(−ΔG_unfold / RT).",
+              "solution": "e^(−7.5 / 2.479) = 0.0485.",
+              "lesson_ids": [
+                "biochemistry-9"
+              ],
+              "misconception_ids": [
+                "sign-convention-folding"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1132,6 +1507,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A protein has ΔG_H₂O = 28 kJ/mol and an m-value of 8.0 kJ/mol per M. What is the denaturant midpoint, in M? Enter the number only.",
+            "solution_spec": {
+              "answer": 3.5,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide ΔG_H₂O by m where ΔG_unfold = 0.",
+              "solution": "28 / 8.0 = 3.50 M.",
+              "lesson_ids": [
+                "biochemistry-9"
+              ],
+              "misconception_ids": [
+                "midpoint-is-stability"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1298,6 +1701,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Adenylate kinase (2 ADP ⇌ ATP + AMP) is at equilibrium with K = 1. With ATP at 4.0 mM and ADP at 0.6 mM, what is the AMP concentration? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.09,
+              "unit": "mM",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate [AMP] = K [ADP]² / [ATP].",
+              "solution": "1 × 0.6² / 4.0 = 0.090 mM.",
+              "lesson_ids": [
+                "biochemistry-10"
+              ],
+              "misconception_ids": [
+                "adenylate-linear"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1328,6 +1759,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With ATP 2.4 mM, ADP 0.8 mM and AMP 0.2 mM, what is the adenylate energy charge? Enter a decimal fraction, number only.",
+            "solution_spec": {
+              "answer": 0.8235,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute EC = (ATP + ½ ADP) / (ATP + ADP + AMP).",
+              "solution": "(2.4 + 0.4) / 3.4 = 0.824.",
+              "lesson_ids": [
+                "biochemistry-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1525,6 +1982,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "The mitochondrial membrane potential is 140 mV and the matrix is 0.60 pH unit more alkaline than the intermembrane space. Using 61.5 mV per pH unit, what is the proton-motive force? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 176.9,
+              "unit": "mV",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Add Δψ and 61.5 mV × ΔpH.",
+              "solution": "140 + 61.5 × 0.60 = 176.9 mV.",
+              "lesson_ids": [
+                "biochemistry-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1649,6 +2132,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With 40% of the proton flux leaking, only 60% of the oxidative ATP (28) is made, and the 4 ATP of substrate-level phosphorylation are unchanged. How many ATP are made per glucose? Enter the number only.",
+            "solution_spec": {
+              "answer": 20.8,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Keep the 4 substrate-level ATP fixed and scale only the 28 oxidative ATP by 0.60.",
+              "solution": "4 + 28 × 0.60 = 20.8 ATP per glucose.",
+              "lesson_ids": [
+                "biochemistry-11"
+              ],
+              "misconception_ids": [
+                "oxygen-equals-atp"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1750,6 +2261,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In a two-step pathway with k₂ = 0.60 per minute, enzyme 1 is elevated so that k₁S = 3.6 mM/min. What is the new steady-state concentration of the intermediate A? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "mM",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At steady state, A_ss = k₁S / k₂.",
+              "solution": "3.6 / 0.60 = 6.0 mM.",
+              "lesson_ids": [
+                "biochemistry-12"
+              ],
+              "misconception_ids": [
+                "pool-equals-flux"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -1874,6 +2413,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An enzyme has a half-life of 3.0 days. After its synthesis rate changes, how many days does it take to reach 90% of its new steady-state amount? Enter the number only.",
+            "solution_spec": {
+              "answer": 9.966,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find k = ln 2 / t½, then compute t = ln 10 / k.",
+              "solution": "k = ln 2 / 3.0 = 0.231 per day; t = ln 10 / k = 9.97 days.",
+              "lesson_ids": [
+                "biochemistry-12"
+              ],
+              "misconception_ids": [
+                "expression-as-fast-as-allosteric"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -2614,6 +3181,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "ATP demand is 8.0 mmol/(L·h); 80% comes from complete oxidation of glucose (32 ATP per glucose) and 20% from glycolysis ending in lactate (2 ATP per glucose). What glucose uptake is needed? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 1.0,
+              "unit": "mmol/(L·h)",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the glucose required for each ATP fraction separately and sum them.",
+              "solution": "0.80 × 8.0 / 32 + 0.20 × 8.0 / 2 = 0.20 + 0.80 = 1.00 mmol/(L·h).",
+              "lesson_ids": [
+                "biochemistry-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3082,6 +3675,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic pool, an ion-exchange fraction is 25 mL at 0.50 mg/mL protein and 180 U/mL activity. What is its specific activity? Enter the value in μmol/(min·mg).",
+            "solution_spec": {
+              "answer": 360.0,
+              "unit": "μmol/(min·mg)",
+              "tolerance": 3.6,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute total activity and total protein, then divide total activity by total protein.",
+              "solution": "Total protein = 25 × 0.50 = 12.5 mg; total activity = 25 × 180 = 4,500 U; specific activity = 4,500 / 12.5 = 360 U/mg.",
+              "lesson_ids": [
+                "biochemistry-protein-purification"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -11354,6 +11973,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Midterm review open practice · A fictional enzyme sample contains 50 nM total enzyme, of which 72% is folded and catalytically competent under the assay conditions; kcat = 30 s⁻¹. Assuming only folded enzyme is active, what Vmax should the assay show, in μM/min? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 64.8,
+              "unit": "μM/min",
+              "tolerance": 0.3,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute [active enzyme] = 0.72 × 50 nM, multiply by kcat, and convert nM/s to μM/min.",
+              "solution": "Active enzyme = 0.72 × 50 = 36 nM = 0.036 μM; Vmax = 30 s⁻¹ × 0.036 μM × 60 s/min = 64.8 μM/min.",
+              "lesson_ids": [
+                "biochemistry-review-midterm-synthesis",
+                "biochemistry-5",
+                "biochemistry-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

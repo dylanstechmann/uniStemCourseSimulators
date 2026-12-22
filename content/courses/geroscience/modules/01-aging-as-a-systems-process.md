@@ -13,13 +13,15 @@ By the end of this lesson, you should be able to:
 
 A **damage-input model** emphasizes the production of molecular or cellular disturbances over time. A **maintenance model** emphasizes the systems that detect, repair, recycle, or clear disturbances. An **adaptation model** emphasizes responses that change when an organism experiences stress or altered demand. These models can operate together. An adaptive response can protect a tissue in the short term, require resources, and have different consequences in a different tissue or life stage.
 
-A simple balance equation helps separate two explanations for an observed damage burden D:
+A simple balance equation helps separate two explanations for an observed damage burden $D(t)$:
 
-\[
-\frac{\Delta D}{\Delta t}=I-R,
-\]
+$$\frac{\Delta D}{\Delta t} = I - R, \qquad \frac{dD}{dt} = I(t) - k_m(t)\,D(t),$$
 
-where I is the rate at which damage enters the measured pool and R is the rate at which repair or clearance removes it. If D is higher in an older tissue, the observation alone cannot say whether input rose, maintenance fell, or both changed. A third possibility is that the tissue adapted by changing its activity or composition, which may change the measured pool without representing a simple increase in damage to every cell.
+where $I$ is the rate at which damage enters the measured pool, $R = k_m D$ is the rate at which repair or clearance removes it, and $k_m > 0$ is an effective maintenance-clearance rate constant. At quasi-steady state ($dD/dt = 0$ with constant $I$ and $k_m$), the equilibrium burden is
+
+$$D^* = \frac{I}{k_m}.$$
+
+If $D$ is higher in an older tissue, the observation alone cannot say whether input $I$ rose, maintenance $k_m$ fell, or both changed. A third possibility is that the tissue adapted by changing its activity or composition, which may change the measured pool without representing a simple increase in damage to every cell.
 
 For example, a high concentration of damaged proteins could arise from greater protein damage, slower degradation, a shift toward cell types that contain more of the marker, or a compensatory increase in production that masks loss elsewhere. Distinguishing these explanations requires measurements that address the proposed input, removal, cell composition, and function, preferably across time. A cross-sectional correlation with age is useful for describing a pattern, but it does not identify the process that produced it.
 
@@ -33,7 +35,15 @@ The same mechanism can have both protective and harmful effects depending on con
 
 A biomarker is a measurable characteristic that may help describe a biological process or predict an outcome. A marker can be associated with age or risk without causing either. It can also respond to an intervention without mediating a functional benefit. A **surrogate endpoint** is a stronger claim: treatment-induced change in the marker should reliably predict the treatment-induced change in the outcome that matters. That relation must be established for the relevant intervention and context; it cannot be assumed from a marker's association with age.
 
-Consider a synthetic tissue study. At baseline, the control and intervention groups both have a marker value of 20 units and a function score of 100. At follow-up, the intervention group's marker is 12 units while the control remains at 20, but both groups still score 100 on the prespecified tissue-function measure. The marker fell by 40% in the intervention group, yet the study did not show improved function. The result supports a change in that marker under the study conditions. It does not, by itself, demonstrate rejuvenation, longer healthspan, longer lifespan, or a mechanism.
+Consider a synthetic tissue study. At baseline, the control and intervention groups both have a marker value of $M_0 = 20$ units and a function score of $F_0 = 100$. At follow-up, the intervention group's marker is $M_1 = 12$ units while the control remains at $20$, but both groups still score $F_1 = 100$ on the prespecified tissue-function measure:
+
+$$\frac{\Delta M}{M_0} = \frac{12 - 20}{20} = -0.40 \;\; (-40\%), \qquad \Delta F = F_{1,\text{int}} - F_{1,\text{ctrl}} = 100 - 100 = 0.$$
+
+The marker fell by 40% in the intervention group, yet the study did not show improved function. Formally, an intervention's total effect on functional outcome $F$ decomposes into a marker-mediated pathway and off-pathway effects,
+
+$$\tau_{\text{total}} = \tau_{\text{mediated via } M} + \tau_{\text{off-pathway}},$$
+
+so observing a strong cross-sectional association $\operatorname{Corr}(M, \text{Age}) \neq 0$ or a treatment shift $\Delta M \neq 0$ does not establish $\tau_{\text{total}} > 0$ or $\tau_{\text{mediated via } M} \approx \tau_{\text{total}}$. The result supports a change in that marker under the study conditions. It does not, by itself, demonstrate rejuvenation, longer healthspan, longer lifespan, or a mechanism.
 
 An epigenetic clock illustrates the distinction. A clock estimates a feature of DNA methylation patterns that is statistically associated with age in a defined dataset. A shift in a clock can motivate further study, but its interpretation depends on the clock's construction, sample type, measurement reliability, and validation against outcomes. Function, disease, survival, and safety require their own suitable measures. Marker and functional outcomes can be measured together so that a proposed link is tested rather than presumed.
 

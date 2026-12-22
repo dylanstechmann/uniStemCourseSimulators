@@ -45,6 +45,36 @@ If the spheroid grows exponentially in volume with a doubling time t_d, the radi
 
 Raising the surface concentration helps only slowly, since R_c grows as √C₀: doubling C₀ raises R_c by a factor of **1.414**, to 490 μm. Lower consumption (fewer or less active cells) raises R_c as 1/√q. Stirring or perfusing the medium keeps C₀ at its set value but does not change the diffusion inside the sphere. For larger aggregates the options are to accept a core, to culture them in a medium with higher oxygen (with its own risk to cells), or to supply oxygen internally with channels.
 
+## First-principles derivation: spherical free-boundary problem and rim-thickness asymptotics
+
+In spherical symmetry with zero-order uptake $q$ and constant diffusivity $D$, the steady radial species balance is:
+
+$$\frac{D}{r^2}\frac{d}{dr}\!\left(r^2\frac{dC}{dr}\right) = q$$
+
+Integrating once gives $r^2\frac{dC}{dr} = \frac{q}{3D}r^3 + A_1$, and dividing by $r^2$ then integrating again gives the general solution:
+
+$$C(r) = \frac{q}{6D}r^2 - \frac{A_1}{r} + A_2$$
+
+1. **Subcritical spheroid ($R \le R_c$, no anoxic core):** Symmetry at the origin requires finite $C(0)$ and $\left.\frac{dC}{dr}\right|_{r=0} = 0$, forcing $A_1 = 0$. Imposing $C(R) = C_0$ yields:
+
+$$C(r) = C_0 - \frac{q}{6D}\left(R^2 - r^2\right), \qquad R_c = \sqrt{\frac{6 D C_0}{q}}$$
+
+2. **Supercritical spheroid ($R > R_c$, free anoxic core of radius $r_n$):** Inside $0 \le r \le r_n$, $C(r) \equiv 0$. Across the viable rim $r_n \le r \le R$, both concentration and diffusive flux must vanish continuously at the free boundary: $C(r_n) = 0$ and $\left.\frac{dC}{dr}\right|_{r=r_n} = 0$. The zero-flux condition sets $A_1 = -\frac{q}{3D}r_n^3$, and $C(r_n) = 0$ sets $A_2 = -\frac{q}{2D}r_n^2$, producing:
+
+$$C(r) = \frac{q}{6D}\left(r^2 - 3r_n^2 + \frac{2r_n^3}{r}\right), \qquad r_n \le r \le R$$
+
+Evaluating at the outer surface $C(R) = C_0$ and introducing the dimensionless core ratio $\beta = r_n / R \in (0,1)$ yields a cubic equation depending solely on $R_c / R$:
+
+$$1 - 3\beta^2 + 2\beta^3 = \left(\frac{R_c}{R}\right)^2, \qquad f_{\text{core}} = \frac{V_{\text{core}}}{V_{\text{sphere}}} = \beta^3$$
+
+3. **Why the viable rim thins toward the planar slab limit:** Writing the dimensionless rim thickness as $\epsilon = \delta / R = 1 - \beta$ transforms the left-hand side identically to $1 - 3(1-\epsilon)^2 + 2(1-\epsilon)^3 = 3\epsilon^2 - 2\epsilon^3$. For very large spheres ($R \gg R_c$, $\epsilon \ll 1$), dropping $2\epsilon^3$ gives $3(\delta/R)^2 \approx R_c^2/R^2$, proving that the rim thickness approaches the one-sided slab critical thickness from above:
+
+$$\lim_{R \to \infty} \delta = \lim_{R \to \infty} (R - r_n) = \frac{R_c}{\sqrt{3}} = \sqrt{\frac{2 D C_0}{q}} = L_c$$
+
+4. **Exponential volume-growth clock:** When volume doubles every $t_d$, $V(t) = V_0\,2^{t/t_d} \propto R(t)^3$, so $R(t) = R_0\,2^{t/(3t_d)}$ and the time to reach $R_c$ is:
+
+$$t_c = 3\,t_d\,\log_2\!\left(\frac{R_c}{R_0}\right)$$
+
 ## Common mistakes
 
 - Using the slab's critical thickness for a sphere.

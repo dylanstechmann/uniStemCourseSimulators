@@ -448,7 +448,7 @@ def test_source_map_registry_and_licence_are_link_only():
 
 
 def test_version_counts_and_no_clinical_advice():
-    assert MANIFEST["version"] == "0.8.0"
+    assert MANIFEST["version"] == "0.8.1"
     assert MANIFEST["maturity"] == "partial" and MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert len(MANIFEST["modules"]) == 28

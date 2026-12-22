@@ -12,30 +12,42 @@ By the end of this lesson, you should be able to:
 
 ## The beam equation and standard cases
 
-For a beam of linear elastic material, the curvature is proportional to the bending moment: 1/ρ = M/(EI), and for small slopes the deflection y(x) satisfies EI y″ = M(x). Integrating twice and using the boundary conditions (a clamped end has zero deflection and zero slope, a pinned support has zero deflection and free rotation) gives the standard results. The product **EI**, the flexural rigidity, is the only way the material and section enter.
+For a slender beam of linear-elastic material, the moment–curvature relation is $\kappa = 1/\rho = M/(EI)$. Under small slopes ($|y'| \ll 1$), $\kappa \approx d^2 y / dx^2$, giving the Euler–Bernoulli governing differential equations:
+
+$$EI\,\frac{d^2 y}{dx^2} = M(x), \qquad EI\,\frac{d^4 y}{dx^4} = w(x).$$
+
+Integrating twice and applying the kinematic boundary conditions (clamped end: $y = 0, y' = 0$; pinned support: $y = 0, M = 0$) yields the standard deflection formulas. The flexural rigidity $EI$ is the only way material stiffness and section geometry enter.
 
 | Case | Maximum deflection |
 |---|---|
-| Cantilever, load P at the tip | PL³/(3EI) |
-| Cantilever, uniform load w per length | wL⁴/(8EI) |
-| Simply supported, load P at the centre | PL³/(48EI) |
-| Simply supported, uniform load w per length | 5wL⁴/(384EI) |
+| Cantilever, load $P$ at the tip | $\delta_{\max} = \dfrac{P L^3}{3 E I}$ |
+| Cantilever, uniform load $w$ per length | $\delta_{\max} = \dfrac{w L^4}{8 E I}$ |
+| Simply supported, load $P$ at the centre | $\delta_{\max} = \dfrac{P L^3}{48 E I}$ |
+| Simply supported, uniform load $w$ per length | $\delta_{\max} = \dfrac{5 w L^4}{384 E I}$ |
 
-For a rectangular section of width b and depth h, the second moment of area about the bending axis is **I = b h³/12**, with h the dimension in the direction of the load. A bar that is 5 mm wide and 1 mm thick is 25 times stiffer when the load acts along its 5 mm dimension (on edge) than when it acts along its 1 mm dimension (flat), because I grows with the cube of the dimension along the load: 5³/(5 × 1³) = 25.
+For a rectangular section of width $b$ and depth $h$, the second moment of area about the bending axis is $I = bh^3/12$, with $h$ the dimension in the direction of the load. A bar that is $5\text{ mm}$ wide and $1\text{ mm}$ thick is $25$ times stiffer when loaded on edge than when loaded flat, because $I$ scales with the cube of depth: $5^3/(5 \times 1^3) = 25$.
 
 ## A synthetic three-point bend
 
-**Synthetic strip:** span L = 20 mm, width b = 5 mm, thickness h = 1 mm and E = 3 GPa, loaded at its centre by P = 2 N. Then I = 5 × 1³/12 = **0.4167 mm⁴**, EI = 1250 N·mm², and the central deflection is δ = PL³/(48EI) = 2 × 20³/(48 × 1250) = **0.2667 mm**. The stiffness, the force per unit deflection, is k = P/δ = 48EI/L³ = **7.5 N/mm**. The largest stress occurs at the centre on the outer surfaces: σ = Mc/I with M = PL/4 and c = h/2, so σ = 3PL/(2bh²) = **12.0 MPa**. The deflection is 1.3% of the span, so the small-slope theory is adequate.
+**Synthetic strip:** span $L = 20\text{ mm}$, width $b = 5\text{ mm}$, thickness $h = 1\text{ mm}$, and $E = 3\text{ GPa}$, loaded at its centre by $P = 2\text{ N}$. Substituting $I = bh^3/12$, $M_{\max} = PL/4$, and $c = h/2$ yields the central deflection, bending stiffness, and peak outer-fiber stress:
+
+$$I = \frac{b h^3}{12}, \qquad \delta = \frac{P L^3}{48 E I} = \frac{P L^3}{4 E b h^3}, \qquad k = \frac{P}{\delta} = \frac{4 E b h^3}{L^3}, \qquad \sigma_{\max} = \frac{M_{\max} c}{I} = \frac{3 P L}{2 b h^2}.$$
+
+Evaluating the strip gives I = 5 × 1³/12 = **0.4167 mm⁴**, EI = 1250 N·mm², central deflection δ = PL³/(48EI) = 2 × 20³/(48 × 1250) = **0.2667 mm**, stiffness k = 48EI/L³ = **7.5 N/mm**, and outer-fiber stress σ = 3PL/(2bh²) = **12.0 MPa**. The deflection is 1.3% of the span, so small-slope theory is adequate.
 
 ## What controls the stiffness
 
-The stiffness of the strip is k = 48EI/L³ = 4Ebh³/L³. It is proportional to the width, to the **cube of the thickness** and to the inverse **cube of the span**. Halving the thickness multiplies the stiffness by 0.125, one eighth, and doubling the span has the same effect, while the strength does not follow the same laws (the maximum stress at a given load rises with the inverse square of the thickness). Therefore a thin beam can be limited by deflection long before it is limited by stress. The same relations explain why the stiffness of a clamped cylindrical pillar of length L and diameter d, k = 3EI/L³ with I = πd⁴/64, is so strongly dependent on the aspect ratio.
+From $k = 4Ebh^3/L^3$, bending stiffness scales linearly with width $b$, with the **cube of thickness** ($h^3$), and inversely with the **cube of span** ($L^{-3}$). Halving the thickness multiplies the stiffness by 0.125, one eighth, and doubling the span has the same effect, whereas peak stress $\sigma_{\max} = 3PL/(2bh^2)$ scales only with $h^{-2}$ and $L$. Therefore a thin beam can be limited by deflection long before it is limited by stress. The same scaling governs a clamped cylindrical pillar of length $L$ and diameter $d$, whose tip stiffness is $k = 3EI/L^3 = 3\pi E d^4 / (64 L^3)$.
 
 **Cantilever and distributed loads.** For the same strip clamped at one end with length 20 mm and loaded with 0.05 N at the tip, δ = PL³/(3EI) = 0.05 × 20³/(3 × 1250) = **0.10667 mm**. For the simply supported strip under a uniform load of w = 0.02 N/mm (a total of 0.4 N), δ = 5wL⁴/(384EI) = **0.03333 mm**.
 
 ## Measuring the flexural modulus
 
-A three-point bend test measures the force and the central deflection and fits a slope m = P/δ in the linear region. Solving k = 4Ebh³/L³ for the modulus gives **E = L³ m/(4 b h³)**. For a strip with b = 6 mm, h = 1.2 mm and span L = 24 mm, and a slope of m = 11.2 N/mm, E = 24³ × 11.2/(4 × 6 × 1.2³) = **3733 MPa**. The thickness enters as a cube, so a 5% error in the measured thickness gives an error of about 15% in the modulus, which is why thickness is measured at several points. Soft or hydrated samples need low forces, a check that the supports do not indent the sample, and a statement of the conditions in which the modulus applies.
+A three-point bend test measures the initial linear force–deflection slope $m = P/\delta$. Inverting $k = 4Ebh^3/L^3$ recovers the flexural modulus and shows how thickness measurement error propagates:
+
+$$E = \frac{L^3 m}{4 b h^3}, \qquad \frac{\Delta E}{E} \approx \frac{\Delta m}{m} + 3\frac{\Delta L}{L} - \frac{\Delta b}{b} - 3\frac{\Delta h}{h}.$$
+
+For a strip with b = 6 mm, h = 1.2 mm and span L = 24 mm, and a slope of m = 11.2 N/mm, E = 24³ × 11.2/(4 × 6 × 1.2³) = **3733 MPa**. Because $h$ enters cubed, a $5\%$ thickness error produces roughly a $15\%$ error in $E$, which is why thickness is measured at several points. Soft or hydrated samples need low forces, a check that the supports do not indent the sample, and a statement of the conditions in which the modulus applies.
 
 ## Superposition and the limits of the theory
 

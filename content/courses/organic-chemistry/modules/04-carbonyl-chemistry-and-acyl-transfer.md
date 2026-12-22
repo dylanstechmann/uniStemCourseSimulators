@@ -9,9 +9,21 @@ By the end of this lesson, you should be able to:
 
 ## Why the carbonyl carbon is electrophilic
 
-In a carbonyl group, oxygen attracts electron density more strongly than carbon. The C=O bond is therefore polarized: the carbonyl carbon is partially positive and oxygen is partially negative. A useful resonance description includes a contributor with greater positive character at carbon and negative character at oxygen. These drawings represent one delocalized electronic structure; atoms do not move between contributors.
+In a carbonyl group, oxygen attracts electron density more strongly than carbon. The C=O bond is therefore polarized: the carbonyl carbon is partially positive and oxygen is partially negative. A useful resonance description combines the neutral double-bonded contributor with a charge-separated dipolar contributor:
 
-The electron-poor carbon can accept an electron pair from a nucleophile. At the same time, the C=O pi electrons move toward oxygen. In a simple addition, the carbonyl carbon changes from trigonal planar, with three sigma-bond directions, to a tetrahedral center with four sigma bonds. Oxygen receives the former pi pair and is often represented as an alkoxide until a proton transfer occurs. Every proposed arrow should begin at an electron pair or bond, and the resulting charges should match the new bonds.
+$$
+\mathrm{R_2C{=}O} \longleftrightarrow \mathrm{R_2\overset{+}{C}{-}\overset{-}{O}}, \qquad \mathrm{R_2\overset{\delta+}{C}{=}\overset{\delta-}{O}}.
+$$
+
+These drawings represent one delocalized electronic structure; atoms do not move between contributors.
+
+The electron-poor carbon can accept an electron pair from a nucleophile. At the same time, the C=O pi electrons move toward oxygen. In a simple reversible addition, the carbonyl carbon changes from trigonal planar ($sp^2$), with three sigma-bond directions, to a tetrahedral center ($sp^3$) with four sigma bonds, governed at equilibrium by
+
+$$
+K_{\mathrm{add}} = \frac{[\mathrm{R_2C(OH)(Nu)}]}{[\mathrm{R_2C{=}O}][\mathrm{NuH}]} = \exp\!\left(-\frac{\Delta G^\circ_{\mathrm{add}}}{RT}\right).
+$$
+
+Oxygen receives the former pi pair and is often represented as an alkoxide until a proton transfer occurs. Every proposed arrow should begin at an electron pair or bond, and the resulting charges should match the new bonds.
 
 Electrophilicity is a useful predictor, but it is not a complete reaction rule. Steric access, resonance donation from neighboring atoms, the nucleophile’s charge, protonation state, solvent and the availability of a leaving group affect which steps are plausible. Begin by drawing the actual functional group rather than treating every C=O bond as equivalent.
 
@@ -24,7 +36,13 @@ Nucleophilic addition and nucleophilic acyl substitution share a first step: the
 | Aldehyde or ketone | Proton transfer commonly converts the alkoxide into an alcohol. There is no ordinary heteroatom leaving group on the carbonyl carbon to expel. | Addition: the new nucleophile bond remains, and the carbonyl pi bond becomes a C–O single bond. |
 | Carboxylic acid derivative, such as an acid chloride or ester | After suitable proton transfers, the tetrahedral intermediate can collapse: oxygen reforms C=O as a substituent leaves. | Acyl substitution: the incoming group replaces a group already attached to the acyl carbon. |
 
-The tetrahedral intermediate is a mechanistic waypoint, not necessarily an isolable compound. Its formation does not by itself tell you whether the final product is an alcohol or a new carbonyl compound. To decide, inspect the carbonyl carbon’s substituents and ask whether one can leave in the reaction’s protonation context. If no suitable group leaves, simple addition is the relevant net pattern. If a group can depart as the carbonyl reforms, substitution is possible.
+The tetrahedral intermediate $\mathrm{T}$ is a mechanistic waypoint, not necessarily an isolable compound. Writing reversible addition ($k_1, k_{-1}$) followed by collapse with expulsion of substituent $\mathrm{Z}$ ($k_2$), the steady-state approximation on $\mathrm{T}$ gives the net acyl-substitution rate and the partitioning ratio between forward substitution and reversal:
+
+$$
+v_{\mathrm{sub}} = \frac{k_1 k_2 [\mathrm{RCOZ}][\mathrm{Nu}^-]}{k_{-1} + k_2}, \qquad \frac{k_2}{k_{-1}} = \exp\!\left(-\frac{\Delta G^\ddagger_{\mathrm{expel\ Z}} - \Delta G^\ddagger_{\mathrm{expel\ Nu}}}{RT}\right).
+$$
+
+Its formation does not by itself tell you whether the final product is an alcohol or a new carbonyl compound. To decide, inspect the carbonyl carbon’s substituents and ask whether one can leave in the reaction’s protonation context ($k_2 \gg 0$). If no suitable group leaves ($k_2 \approx 0$), simple addition is the relevant net pattern. If a group can depart as the carbonyl reforms, substitution is possible.
 
 ## A ketone addition example
 
@@ -36,11 +54,23 @@ The bookkeeping separates two descriptions. The first arrow-pushing event create
 
 An acid chloride has a carbonyl carbon bonded to chloride. A neutral amine can add to the polarized carbonyl, shifting the pi pair to oxygen and making a tetrahedral intermediate. Proton transfers can change the amine’s charge and prepare the departing group. As the oxygen pair reforms C=O, the carbon–chloride bond can break and chloride leaves. The net change replaces chloride with the nitrogen-containing group; it is nucleophilic acyl substitution.
 
-The order and exact form of proton-transfer steps depend on the reaction environment. A useful mechanism must account for the nitrogen and oxygen charges at each drawn stage, show where each proton goes, and avoid giving the acyl carbon five bonds. A simplified net equation may summarize reactants and products, but it does not establish the microscopic sequence by itself.
+The order and exact form of proton-transfer steps depend on the reaction environment. Tracking formal charges across every intermediate preserves net charge conservation ($\sum q_i = 0$ for a neutral amine attacking a neutral acid chloride):
+
+$$
+\mathrm{RCOCl} + \mathrm{R'NH_2} \rightleftharpoons \mathrm{RC(O^-)(Cl)(N^+H_2R')} \longrightarrow \mathrm{RCONHR'} + \mathrm{HCl}.
+$$
+
+A useful mechanism must account for the nitrogen and oxygen charges at each drawn stage, show where each proton goes, and avoid giving the acyl carbon five bonds. A simplified net equation may summarize reactants and products, but it does not establish the microscopic sequence by itself.
 
 ## Why acid chlorides and amides differ
 
-The course question asks why acid chlorides are generally more reactive than amides toward nucleophilic acyl substitution. Two structural effects point in the same direction. Chloride can depart as a comparatively weak base, so it is a better leaving group than a strongly basic amide anion under comparable conditions. In an amide, nitrogen donates electron density into the carbonyl by resonance; this stabilizes the starting derivative and reduces the carbonyl carbon’s electrophilic character. Both effects make the initial attack/collapse pathway less favorable for an ordinary amide than for an acid chloride.
+The course question asks why acid chlorides are generally more reactive than amides toward nucleophilic acyl substitution. Two structural effects point in the same direction. Chloride can depart as a comparatively weak base, so it is a better leaving group than a strongly basic amide anion under comparable conditions (comparing conjugate-acid strengths $\mathrm{p}K_a(\mathrm{HCl}) \ll \mathrm{p}K_a(\mathrm{R_2NH})$). In an amide, nitrogen donates electron density into the carbonyl by resonance, lowering the ground-state energy by resonance stabilization $\Delta G_{\mathrm{res}}$ and raising the addition barrier $\Delta G^\ddagger_{\mathrm{add}}$:
+
+$$
+\mathrm{p}K_a(\mathrm{HCl}) < \mathrm{p}K_a(\mathrm{R'OH}) < \mathrm{p}K_a(\mathrm{R'_2NH}) \implies \Delta G^\ddagger_{\mathrm{acid\ chloride}} < \Delta G^\ddagger_{\mathrm{ester}} < \Delta G^\ddagger_{\mathrm{amide}}.
+$$
+
+Both effects make the initial attack/collapse pathway less favorable for an ordinary amide than for an acid chloride.
 
 This is a qualitative comparison, not a guarantee that every acid chloride reacts faster than every amide under arbitrary conditions or that amides never react. Protonation, activation, solvent, steric environment and the identity of the nucleophile can change the pathway. A practical reactivity ranking should identify the class of derivatives and the stated context. Biological systems often use activation and catalysis to make an otherwise slow acyl transfer selective.
 

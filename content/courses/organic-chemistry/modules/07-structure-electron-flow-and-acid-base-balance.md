@@ -8,15 +8,33 @@
 
 ## A formula is a constraint
 
-A molecular formula constrains the possible structures but rarely identifies one. Count valence electrons using the atom inventory and adjust for net charge. For a neutral constructed formula C₅H₉NO, carbon supplies 20, hydrogen 9, nitrogen 5 and oxygen 6 electrons, totaling 40. Adding a negative charge would add one electron to the budget; it would not add an atom or establish where charge is localized.
+A molecular formula constrains the possible structures but rarely identifies one. Count valence electrons using the atom inventory and adjust for net charge $q$:
 
-For ordinary closed-shell formulas containing carbon, hydrogen, nitrogen and halogens, the degree of unsaturation is (2C+2+N−H−X)/2. Oxygen does not enter this hydrogen-deficiency expression. The constructed C₅H₉NO formula gives two degrees of unsaturation. A ring or double bond contributes one, while a triple bond contributes two. Two degrees could therefore represent different combinations; the number alone does not prove a carbonyl, ring or particular constitutional isomer.
+$$
+N_{\mathrm{val}} = 4C + H + 5N + 6O + 7X - q.
+$$
+
+For a neutral constructed formula $\mathrm{C_5H_9NO}$ ($q = 0$), carbon supplies $20$, hydrogen $9$, nitrogen $5$, and oxygen $6$ electrons, totaling $N_{\mathrm{val}} = 40$. Adding a negative charge ($q = -1$) would add one electron to the budget; it would not add an atom or establish where charge is localized.
+
+For ordinary closed-shell formulas containing carbon, hydrogen, nitrogen, oxygen, and monovalent halogens $\mathrm{X}$, the degree of unsaturation (index of hydrogen deficiency, IHD) counts the combined rings and $\pi$ bonds:
+
+$$
+\mathrm{IHD} = \frac{2C + 2 + N - H - X}{2} = N_{\mathrm{rings}} + N_{\pi}.
+$$
+
+Oxygen does not enter this hydrogen-deficiency expression. The constructed $\mathrm{C_5H_9NO}$ formula gives $\mathrm{IHD} = (2(5) + 2 + 1 - 9)/2 = 2$ degrees of unsaturation. A ring or double bond contributes one, while a triple bond contributes two. Two degrees could therefore represent different combinations; the number alone does not prove a carbonyl, ring or particular constitutional isomer.
 
 The counting rule has a domain. Unusual valences, radicals, charges and some elements require more careful treatment. A negative or half-integer result should prompt an inventory and assumption check rather than immediate assignment of a fractional ring. Formula arithmetic is an early filter for a structural proposal, not a replacement for bonding or analytical evidence.
 
 ## Formal charge and pair movement
 
-Formal charge subtracts nonbonding electrons and half the bonding electrons from the atom's usual valence count. In a conventional singly bonded carboxylate oxygen, six valence electrons minus six nonbonding electrons minus one bond contribution gives −1. The carbonyl oxygen in the alternative contributor is neutral. Sum all formal charges and check that the total matches the species charge before comparing stability or reaction roles.
+Formal charge subtracts nonbonding electrons $N_{\mathrm{nb}}$ and half the bonding electrons $N_b$ from the atom's usual valence count $V$, and formal charges must sum to the net species charge $q_{\mathrm{total}}$:
+
+$$
+q_f = V - N_{\mathrm{nb}} - \frac{1}{2} N_b, \qquad \sum_{i} q_{f,i} = q_{\mathrm{total}}.
+$$
+
+In a conventional singly bonded carboxylate oxygen, six valence electrons minus six nonbonding electrons minus one bond contribution gives $q_f = 6 - 6 - \tfrac{1}{2}(2) = -1$. The carbonyl oxygen in the alternative contributor is neutral ($q_f = 6 - 4 - \tfrac{1}{2}(4) = 0$). Sum all formal charges and check that the total matches the species charge before comparing stability or reaction roles.
 
 The [OpenStax resonance-rules section](https://openstax.org/books/organic-chemistry/pages/2-5-rules-for-resonance-forms) is a link-only conceptual reference. Original examples here use explicit pair bookkeeping. To exchange which oxygen bears the carboxylate double bond, move a lone pair from the singly bonded negative oxygen into its C–O bond, while moving the existing C=O π pair onto the other oxygen. Both pair movements are needed to avoid giving carbon five bonds.
 
@@ -30,9 +48,21 @@ That description establishes a permissible electron-accounting step under the se
 
 ## Proton transfer as an equilibrium model
 
-For HA+B⇌A⁻+BH⁺ under matching activity conventions, K=10^(pK_a(BH⁺)−pK_a(HA)). Stipulate synthetic pK_a values 5 and 9 in one declared solvent and temperature convention. The equilibrium constant is 10⁴, favoring products in that reference comparison. These values identify no real acid or base and provide no reagent recommendation.
+For $\mathrm{HA} + \mathrm{B} \rightleftharpoons \mathrm{A}^- + \mathrm{BH}^+$ under matching activity conventions, the equilibrium constant and standard free-energy change follow directly from the $\mathrm{p}K_a$ difference:
 
-At imposed pH 6 for the synthetic HA with pK_a 5, the ideal deprotonated fraction is 10/(1+10)=10/11≈0.909091. At a different imposed pH the fraction changes, but analytical amount and charge still need compatible balances in a closed solution. An imposed-pH fraction calculation does not itself describe how to obtain that pH or establish every species present.
+$$
+K_{\mathrm{eq}} = \frac{K_a(\mathrm{HA})}{K_a(\mathrm{BH}^+)} = 10^{\mathrm{p}K_a(\mathrm{BH}^+) - \mathrm{p}K_a(\mathrm{HA})}, \qquad \Delta G^\circ = -RT \ln K_{\mathrm{eq}} = -2.303\,RT\left(\mathrm{p}K_a(\mathrm{BH}^+) - \mathrm{p}K_a(\mathrm{HA})\right).
+$$
+
+Stipulate synthetic $\mathrm{p}K_a$ values $5$ and $9$ in one declared solvent and temperature convention. The equilibrium constant is $K_{\mathrm{eq}} = 10^{9 - 5} = 10^4$, favoring products in that reference comparison. These values identify no real acid or base and provide no reagent recommendation.
+
+At externally imposed $\mathrm{pH}$, the Henderson–Hasselbalch relation gives the ratio $[\mathrm{A}^-]/[\mathrm{HA}] = 10^{\mathrm{pH} - \mathrm{p}K_a}$ and the ideal deprotonated fraction:
+
+$$
+f_{\mathrm{A}^-} = \frac{[\mathrm{A}^-]}{[\mathrm{HA}] + [\mathrm{A}^-]} = \frac{10^{\mathrm{pH} - \mathrm{p}K_a}}{1 + 10^{\mathrm{pH} - \mathrm{p}K_a}}.
+$$
+
+At imposed $\mathrm{pH} = 6$ for the synthetic $\mathrm{HA}$ with $\mathrm{p}K_a = 5$, the ideal deprotonated fraction is $f_{\mathrm{A}^-} = 10/(1 + 10) = 10/11 \approx 0.909091$. At a different imposed pH the fraction changes, but analytical amount and charge still need compatible balances in a closed solution. An imposed-pH fraction calculation does not itself describe how to obtain that pH or establish every species present.
 
 Basicity and nucleophilicity ask different questions. Basicity concerns a proton-transfer equilibrium, while nucleophilicity concerns a reaction rate toward an electrophile under specified conditions. Steric hindrance and solvation can change the relationship. A resonance-stabilized conjugate base can be less basic than a localized one without a universal ranking of every nucleophilic reaction following automatically.
 

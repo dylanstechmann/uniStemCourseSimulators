@@ -115,9 +115,9 @@ def test_lessons_35_to_37_manifest_schedule_cards_and_links():
         MANIFEST["maturity"],
         MANIFEST["review"]["status"],
         MANIFEST["grading_policy"]["mode"],
-    ) == ("0.8.0", "partial", "unreviewed", "formative-only")
+    ) == ("0.8.1", "partial", "unreviewed", "formative-only")
     assert MANIFEST["version"] == MANIFEST["history"][-1]["version"]
-    assert "Version: 0.8.0." in SYLLABUS
+    assert "Version: 0.8.1." in SYLLABUS
 
     weeks = {w["week"]: w for w in MANIFEST["duration"]["weeks"]}
     assert "biochemistry-35" in weeks[4]["lesson_ids"]

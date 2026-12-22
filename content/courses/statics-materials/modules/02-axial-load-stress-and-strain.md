@@ -4,9 +4,9 @@ An axial member is loaded along its length. A straight bar pulled at its ends is
 
 ## From force to average normal stress
 
-At a section normal to the member's axis, the internal axial force is distributed across the cut. If the force is `F` and the area is `A`, the average normal stress is
+At a section normal to the member's axis, the internal axial force $F$ equals the integral of the normal traction $\sigma_{xx}$ over the cut cross-sectional area $A$, defining the average normal stress (**σ_avg = F/A**):
 
-**σ_avg = F/A.**
+$$F = \int_A \sigma_{xx}\,dA \implies \sigma_{\text{avg}} = \frac{F}{A}.$$
 
 Take tension as positive and compression as negative when signs are useful. Many introductory calculations report only the magnitude and name the loading direction in words. Stress has units of force per area: pascals (Pa) in SI, where 1 Pa = 1 N/m². In a small engineering section, it is often convenient to use N/mm²; because 1 N/mm² = 1 MPa, a 500 N force on 50 mm² produces 10 N/mm², or 10 MPa. Writing the unit after each substitution prevents the common mistake of treating mm² as m² without a factor of one million.
 
@@ -14,29 +14,39 @@ The average is not a promise that stress is identical at every point. It is a us
 
 ## Strain describes deformation relative to length
 
-Stress is a force intensity; strain describes relative change in length. If a reference length `L₀` changes by ΔL, the engineering axial strain is
+Stress is a force intensity; strain describes relative change in length. If an axial displacement field $u(x)$ varies along the bar, local small strain is $\varepsilon_x(x) = du/dx$; for a uniform bar whose reference length $L_0$ changes by $\Delta L$, the engineering axial strain is (**ε = ΔL/L₀**):
 
-**ε = ΔL/L₀.**
+$$\varepsilon = \frac{\Delta L}{L_0}, \qquad \sigma = E\varepsilon \quad (\text{uniaxial linear elasticity}).$$
 
-Strain is dimensionless because both lengths use the same unit. A 100 mm gauge length that extends by 0.1 mm has ε = 0.1/100 = 0.001. In tension, ΔL and strain are positive under the convention above; compression shortens the member and gives a negative strain. The small-strain approximation treats this change as small compared with the original length. At large deformation, the reference length, evolving geometry, and a finite-strain measure need more careful treatment.
+Strain is dimensionless because both lengths use the same unit. A $100\text{ mm}$ gauge length that extends by $0.1\text{ mm}$ has $\varepsilon = 0.1/100 = 0.001$. In tension, $\Delta L$ and strain are positive under the convention above; compression shortens the member and gives a negative strain. The small-strain approximation treats this change as small compared with the original length. At large deformation, the reference length, evolving geometry, and a finite-strain measure need more careful treatment.
 
-The slope of a stress-versus-strain curve near the origin is the elastic modulus `E` when that portion of the response is linear. In uniaxial linear elasticity, **σ = Eε**, so **ε = σ/E**. Modulus has stress units. A larger `E` means a smaller strain at the same stress within the same linear model; it does not by itself state the strength or the stress at failure. The straight-line relation is an approximation over a bounded range, not a universal description of every material or loading history.
+The slope of a stress-versus-strain curve near the origin is the elastic modulus $E$ when that portion of the response is linear. In uniaxial linear elasticity, **σ = Eε**, so $\varepsilon = \sigma/E$. Modulus has stress units. A larger $E$ means a smaller strain at the same stress within the same linear model; it does not by itself state the strength or the stress at failure. The straight-line relation is an approximation over a bounded range, not a universal description of every material or loading history.
 
 ## Deriving the extension of a uniform bar
 
-For a straight bar with constant area `A`, constant modulus `E`, and a constant axial force `F`, combine the stress and strain equations:
+For a straight bar with axial internal force $N(x)$, area $A(x)$, and modulus $E(x)$, integrating the local kinematic–constitutive identity $du/dx = \varepsilon_x(x) = N(x)/[E(x)A(x)]$ gives the general elastic elongation, which simplifies for constant $F$, $A$, and $E$ to **ΔL = FL/(AE)** with axial stiffness **k = AE/L**:
 
-**ε = σ/E = F/(AE).**
+$$\Delta L = \int_0^L \frac{N(x)}{E(x)A(x)}\,dx \xrightarrow{\text{uniform}} \Delta L = \frac{FL}{AE}, \qquad F = k\,\Delta L, \qquad k = \frac{AE}{L}.$$
 
-Since ε = ΔL/L, rearranging gives **ΔL = FL/(AE)**. This result predicts the elastic change in the bar's length. It can also be written as a spring-like relation `F = kΔL`, where the axial stiffness is **k = AE/L**. Stiffness is a property of this member geometry plus its material model: increasing area or modulus increases stiffness, while increasing length decreases it. Do not confuse stiffness `k`, with force-per-length units, with material modulus `E`, which has force-per-area units.
+Stiffness $k$ is a property of this member geometry plus its material model: increasing area or modulus increases stiffness, while increasing length decreases it. Do not confuse stiffness $k$, with force-per-length units, with material modulus $E$, which has force-per-area units.
 
-For example, take an ideal 100 mm long bar with area 10 mm², modulus 2 GPa, and a tensile force of 20 N. Convert the modulus first: 2 GPa = 2,000 MPa = 2,000 N/mm². The nominal stress is 20/10 = 2 N/mm² = 2 MPa. Then ε = 2/2,000 = 0.001, and the predicted extension is 0.001 × 100 mm = 0.1 mm. A separate stiffness check gives k = (2,000 N/mm²)(10 mm²)/(100 mm) = 200 N/mm, so F/k = 20/200 = 0.1 mm. The agreement checks the algebra and units; it does not validate the material constants for any particular specimen.
+For example, take an ideal $100\text{ mm}$ long bar with area $10\text{ mm}^2$, modulus $2\text{ GPa}$, and a tensile force of $20\text{ N}$. Convert the modulus first: $2\text{ GPa} = 2{,}000\text{ MPa} = 2{,}000\text{ N/mm}^2$. The nominal stress is $20/10 = 2\text{ N/mm}^2 = 2\text{ MPa}$. Then $\varepsilon = 2/2{,}000 = 0.001$, and the predicted extension is $0.001 \times 100\text{ mm} = 0.1\text{ mm}$. A separate stiffness check gives $k = (2{,}000\text{ N/mm}^2)(10\text{ mm}^2)/(100\text{ mm}) = 200\text{ N/mm}$, so $F/k = 20/200 = 0.1\text{ mm}$. The agreement checks the algebra and units; it does not validate the material constants for any particular specimen.
 
-When the axial force, area, or modulus varies along a member, the one-piece expression using a single `A` and `E` may not apply. A simple idealization divides the bar into segments and adds their elastic extensions, **ΔL_total = Σ(FᵢLᵢ/(AᵢEᵢ))**, when each segment's axial force and properties are known and compatibility at the joins is appropriate. More complicated load sharing, changing geometry, local features, or material transitions needs the relevant boundary conditions and a more complete model. The formula does not infer those conditions from a material label alone.
+When the axial force, area, or modulus varies in piecewise-constant segments along a member, the integral decomposes into a discrete sum of segment extensions (and if a uniform temperature change $\Delta T$ also acts, free thermal strain $\alpha\Delta T$ adds linearly to total strain before applying end constraints):
+
+$$\Delta L_{\text{total}} = \sum_{i=1}^{n} \frac{F_i L_i}{A_i E_i}, \qquad \varepsilon_{\text{total}} = \frac{\sigma}{E} + \alpha\,\Delta T.$$
+
+More complicated load sharing, changing geometry, local features, or material transitions needs the relevant boundary conditions and a more complete model. The formula does not infer those conditions from a material label alone.
 
 ## A redundant axial assembly needs a compatibility equation
 
-Equilibrium may leave forces unresolved when a structure has more unknown member forces than independent equilibrium equations. The missing relation comes from how connected parts must deform together. Consider two straight, uniform bars connected between the same pair of rigid end plates; one plate is fixed and the other carries an axial tensile load. The plate geometry requires the bars to undergo the same extension, **δ₁ = δ₂ = δ**. That is a compatibility condition. Each bar also follows its own linear-elastic force–deformation law, **δᵢ = FᵢLᵢ/(AᵢEᵢ)**, and force equilibrium requires **F₁ + F₂ = P**. The three relations together determine the two member forces and common displacement.
+Equilibrium may leave forces unresolved when a structure has more unknown member forces than independent equilibrium equations. The missing relation comes from how connected parts must deform together. Consider two straight, uniform bars connected between the same pair of rigid end plates; one plate is fixed and the other carries an axial tensile load $P$. Combining equilibrium, kinematic compatibility, and linear-elastic constitutive laws closes the system:
+
+$$F_1 + F_2 = P, \qquad \delta_1 = \delta_2 = \delta, \qquad F_i = k_i\,\delta \quad \text{with } k_i = \frac{A_i E_i}{L_i},$$
+
+$$\delta = \frac{P}{k_1 + k_2}, \qquad F_1 = \frac{k_1}{k_1 + k_2}\,P, \qquad F_2 = \frac{k_2}{k_1 + k_2}\,P.$$
+
+If the two bars have different thermal expansion coefficients $\alpha_1 \neq \alpha_2$ under a temperature change $\Delta T$ with zero external load ($P = 0$), compatibility $\frac{F_1 L}{A_1 E_1} + \alpha_1 L \Delta T = \frac{F_2 L}{A_2 E_2} + \alpha_2 L \Delta T$ together with $F_1 + F_2 = 0$ induces self-equilibrating thermal mismatch forces $F_1 = -F_2 = \frac{k_1 k_2}{k_1 + k_2}(\alpha_2 - \alpha_1) L \Delta T$.
 
 **Synthetic example.** Two bars each have length 400 mm and area 100 mm², with moduli 200 GPa and 100 GPa. A 30 kN load is applied to the moving end plate. Convert the moduli to 200,000 and 100,000 N/mm². Their axial stiffnesses are **k₁ = A E₁/L = 50 kN/mm** and **k₂ = A E₂/L = 25 kN/mm**. The common extension is **δ = P/(k₁ + k₂) = 30/75 = 0.4 mm**. The stiffer bar carries **F₁ = k₁δ = 20 kN** and the other carries **F₂ = 10 kN**; they sum to the applied load. The corresponding nominal stresses are 200 MPa and 100 MPa. The force split follows both the material stiffness and the shared-displacement constraint; it is not generally an equal split.
 

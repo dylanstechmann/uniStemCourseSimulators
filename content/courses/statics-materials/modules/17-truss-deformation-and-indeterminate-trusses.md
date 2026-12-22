@@ -11,19 +11,19 @@
 
 ## From member force to member length change
 
-In the week-3 axial lesson, a uniform bar of length L, cross-sectional area A and Young's modulus E carrying an axial force F changes length by
+In the week-3 axial lesson, a uniform bar of length $L$, cross-sectional area $A$, and Young's modulus $E$ carrying an axial force $F$ changes length by
 
-  δ = F L / (A E).
+$$\delta = \frac{F L}{A E}.$$
 
-The product AE is the bar's **axial rigidity**, and AE/L is its **axial stiffness**, the force per unit stretch. In a truss, each member is a two-force member, so this relation applies to every bar once its force is known. With the tension-positive convention from the truss statics lesson, a positive δ is an elongation and a negative δ a shortening.
+The product $AE$ is the bar's **axial rigidity**, and $k = AE/L$ is its **axial stiffness**, the force per unit stretch. In a truss, each member is a two-force member, so this relation applies to every bar once its force is known. With the tension-positive convention from the truss statics lesson, a positive $\delta$ is an elongation and a negative $\delta$ a shortening.
 
 Units need care. With F in newtons, L in metres, A in square metres and E in pascals, δ comes out in metres. A 400 mm² bar is 4.00 × 10⁻⁴ m², and E = 200 GPa is 2.00 × 10¹¹ Pa, so AE = 8.00 × 10⁷ N. Convert before multiplying.
 
 ## Joint displacement by compatibility
 
-A member's length change is the stretch of the line between its two end joints. For small displacements, if joint P moves by (u_P, v_P) and joint Q by (u_Q, v_Q), and the unit vector from P to Q is (c, s), then
+A member's length change is the first-order projection of its relative end-joint displacement onto the undeformed unit vector $\hat{\mathbf{e}}_{PQ} = (c, s) = (\cos\theta, \sin\theta)$ from joint $P$ to joint $Q$:
 
-  δ_PQ = (u_Q − u_P)c + (v_Q − v_P)s.
+$$\delta_{PQ} = (\mathbf{u}_Q - \mathbf{u}_P)\cdot\hat{\mathbf{e}}_{PQ} = (u_Q - u_P)c + (v_Q - v_P)s.$$
 
 Only displacement along the member changes its length. Movement across the member to first order only rotates it. Writing this equation for enough members, together with the support conditions, gives the joint displacements.
 
@@ -44,14 +44,15 @@ The apex drops 1.575 mm. The geometry, not just the shortening of the legs, sets
 
 ## Joint displacement by the unit-load method
 
-Compatibility becomes tedious for large trusses. The **unit-load method**, a virtual-work result, finds one displacement component in one sum. Apply a unit force at the joint, in the direction of the displacement wanted, find the member forces f produced by that unit load alone, and combine them with the real forces F:
+Compatibility becomes tedious for large trusses. The **unit-load method**, a virtual-work result ($1\cdot\Delta = \sum_k f_k \delta_k$), finds one displacement component in one sum. Apply a virtual unit force at the joint in the direction of the desired displacement $\Delta$, solve for the virtual member forces $f_k$, and pair them with the real elongations $\delta_k = F_k L_k/(A_k E_k)$:
 
-  Δ = Σ F f L / (A E).
+$$\Delta = \sum_{k=1}^{m} \frac{F_k\,f_k\,L_k}{A_k E_k}.$$
 
-For worked example 1, the real forces are proportional to the load, so the unit-load forces are f = F/(12 kN): f_AB = 2/3 and f_AC = f_BC = −5/6. Then
+For worked example 1, the real forces are proportional to the load, so the unit-load forces are $f = F/(12\text{ kN})$: $f_{AB} = 2/3$ and $f_{AC} = f_{BC} = -5/6$. Then
 
-  Δ_C = [(8,000)(2/3)(8) + 2(−10,000)(−5/6)(5)] / (8.00 × 10⁷)
-   = (42,667 + 83,333)/(8.00 × 10⁷) m = 1.575 mm, downward.
+$$\Delta_C = \frac{(8{,}000)(2/3)(8) + 2(-10{,}000)(-5/6)(5)}{8.00 \times 10^7} = \frac{42{,}667 + 83{,}333}{8.00 \times 10^7}\;\mathrm{m} = 1.575\;\mathrm{mm},$$
+
+so $\Delta_C$ is 1.575 mm, downward.
 
 The two methods agree, which is the check to make every time. The unit-load method gives a displacement in the direction of the unit load; a positive result means the joint moves in that direction. It rests on the same assumptions as compatibility: linear elastic members, small displacements and equilibrium written on the undeformed geometry.
 
@@ -71,9 +72,11 @@ When m + r > 2j, the joint equations cannot give every force. Each extra member 
 
 *Compatibility.* If D moves down by v, the centre bar stretches by v. Each side bar stretches by the component of v along it, v(4/5).
 
-*Force–deformation.* F_c = (AE/4)v and F_s = (AE/5)(4/5)v = 0.16AE·v.
+*Force–deformation.* $F_c = (A_c E_c / L_c)v$ and $F_s = (A_s E_s / L_s)(v\cos\theta)$. Substituting into vertical equilibrium $F_c + 2 F_s\cos\theta = P$ closes the one-degree indeterminate truss in terms of the effective vertical stiffness:
 
-Substituting into equilibrium: AE·v(0.25 + 2 × 0.16 × 0.8) = AE·v(0.506) = 30,000 N, so v = 0.741 mm. Then F_c = 14.8 kN and F_s = 9.49 kN. Check: 14.8 + 2(0.8)(9.49) = 30.0 kN.
+$$v = \frac{P}{\dfrac{A_c E_c}{L_c} + \dfrac{2 A_s E_s \cos^2\theta}{L_s}}, \qquad F_c = \frac{A_c E_c}{L_c}\,v, \qquad F_s = \frac{A_s E_s \cos\theta}{L_s}\,v.$$
+
+With $L_c = 4\text{ m}$, $L_s = 5\text{ m}$, $\cos\theta = 4/5$, and equal $AE = 8.00 \times 10^7\text{ N}$, $AE\cdot v(0.25 + 2 \times 0.16 \times 0.8) = AE\cdot v(0.506) = 30{,}000\text{ N}$, so v = 0.741 mm. Then F_c = 14.8 kN and F_s = 9.49 kN. Check: 14.8 + 2(0.8)(9.49) = 30.0 kN.
 
 The centre bar carries more than either side bar because it is shorter and aligned with the load, so it is stiffer in the direction D moves.
 

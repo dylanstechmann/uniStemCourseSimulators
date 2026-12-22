@@ -26,7 +26,11 @@ Strengths: the target is defined by promoter activity rather than a drug's pharm
 
 Many senescent cells resist apoptosis because they upregulate pro-survival pathways. Drugs that block those pathways can preferentially kill some senescent cell types. **Navitoclax** inhibits the anti-apoptotic proteins BCL-2 and BCL-xL and eliminated senescent cells in several mouse settings. Platelets, however, depend on BCL-xL to survive; inhibiting it shortens platelet life span and lowers platelet counts (thrombocytopenia) in a dose-dependent way. That is an **on-target** toxicity: it follows from the intended mechanism, so a cleaner molecule against the same target would not remove it. Combinations such as dasatinib plus quercetin were reported to reduce senescent-cell burden in some tissues; susceptibility differs by cell type, so no drug clears every senescent population.
 
-An **intermittent ("hit-and-run") schedule** is often proposed because senescent cells reaccumulate slowly. Brief periodic exposure might keep burden lower while limiting cumulative drug exposure. That is a rationale to test, not an established safety advantage.
+An **intermittent ("hit-and-run") schedule** is often proposed because senescent cells reaccumulate slowly. Extending the saturating accumulation–clearance ODE with an intermittent drug-clearance rate $\gamma_{\text{drug}}(t)$ expresses this mechanistic hypothesis explicitly:
+
+$$\frac{dS}{dt} = \eta\,t - \kappa\,\frac{S}{K_S + S} - \gamma_{\text{drug}}(t)\,S.$$
+
+If a short pulse of $\gamma_{\text{drug}}(t)$ lowers $S$ below the saturation scale $K_S$, endogenous clearance may temporarily keep burden low while limiting cumulative drug exposure. That is a rationale to test, not an established safety advantage.
 
 Senescent cells also do useful work. They reinforce tumor-suppressive arrest, and in mouse wound models they accelerate closure by secreting PDGF-AA; removing them delayed healing. A senolytic given around an injury, surgery, or ongoing repair can therefore cause harm that a study of uninjured animals would miss. Human studies so far are early-phase and small, and no senolytic is approved for treating aging.
 
@@ -39,7 +43,15 @@ The data below are **synthetic teaching data**. Forty aged mice per arm were ran
 | Vehicle | 40 | 2 | 38 | 19 |
 | Senolytic | 40 | 8 | 32 | 20 |
 
-Among **survivors only**, improvement is 19/38 = 50.0% with vehicle and 20/32 = 62.5% with the senolytic: an apparent 12.5-percentage-point benefit. An **intention-to-treat** analysis keeps every randomized animal in its assigned arm and needs a prespecified rule for deaths. If death counts as "not improved," the rates are 19/40 = 47.5% and 20/40 = 50.0%, a 2.5-point difference. Treatment-related deaths removed the animals least likely to improve, so the surviving senolytic group looks healthier partly because of who remains. Report deaths as an outcome in their own right, analyze a composite such as "alive and improved," and show both analyses.
+Let $N_a$ be the number randomized to arm $a \in \{\text{veh}, \text{sen}\}$, $D_a$ the number dying before week 12, and $Y_a$ the number improving. The **survivor-only** and **intention-to-treat (ITT)** improvement rates are linked directly by the arm-specific mortality fraction $D_a / N_a$:
+
+$$\hat{p}_{\text{surv}}(a) = \frac{Y_a}{N_a - D_a}, \qquad \hat{p}_{\text{ITT}}(a) = \frac{Y_a}{N_a} = \left(1 - \frac{D_a}{N_a}\right)\hat{p}_{\text{surv}}(a).$$
+
+Comparing the two arms quantitatively:
+
+$$\Delta_{\text{surv}} = \frac{20}{32} - \frac{19}{38} = 0.625 - 0.500 = +0.125 \;\; (+12.5\text{ pp}), \qquad \Delta_{\text{ITT}} = \frac{20}{40} - \frac{19}{40} = 0.500 - 0.475 = +0.025 \;\; (+2.5\text{ pp}).$$
+
+Among **survivors only**, improvement is $19/38 = 50.0\%$ with vehicle and $20/32 = 62.5\%$ with the senolytic: an apparent $12.5$-percentage-point benefit. An **intention-to-treat** analysis keeps every randomized animal in its assigned arm and needs a prespecified rule for deaths. If death counts as "not improved," the rates are $19/40 = 47.5\%$ and $20/40 = 50.0\%$, a $2.5$-point difference. Whenever $D_{\text{sen}}/N_{\text{sen}} > D_{\text{veh}}/N_{\text{veh}}$, conditioning on survival inflates the treated denominator ratio $(N_{\text{sen}} - D_{\text{sen}})^{-1}$ and selectively drops frail animals least likely to improve, so the surviving senolytic group looks healthier partly because of who remains. Report deaths as an outcome in their own right, analyze a composite such as "alive and improved," and show both analyses.
 
 ## Common mistakes
 

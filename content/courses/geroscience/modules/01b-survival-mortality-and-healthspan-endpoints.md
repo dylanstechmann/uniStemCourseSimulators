@@ -12,19 +12,33 @@ By the end of this lesson, you should be able to:
 
 ## Survival curves and median lifespan
 
-A **survival curve** S(t) gives the fraction of a cohort still alive at age t. Real studies lose some animals for reasons unrelated to the outcome: a scheduled tissue collection, an escape, or an accident judged unrelated to the treatment. Those animals are **censored**. Each one contributes follow-up time until removal and then leaves the at-risk group. Counting censored animals as deaths, or deleting them from the cohort, biases the curve; Kaplan–Meier estimation is the standard way to use their partial information.
+A **survival curve** $S(t) = P(T > t)$ gives the fraction of a cohort still alive at age $t$. Real studies lose some animals for reasons unrelated to the outcome: a scheduled tissue collection, an escape, or an accident judged unrelated to the treatment. Those animals are **censored**. Each one contributes follow-up time until removal and then leaves the at-risk group. Counting censored animals as deaths, or deleting them from the cohort, biases the curve; the **Kaplan–Meier product-limit estimator** is the standard nonparametric way to incorporate their partial information:
 
-**Median lifespan** is the age at which S(t) first reaches 0.5. It resists a few unusually long-lived animals, but it says nothing about the oldest survivors. The single longest-lived animal is a very noisy statistic, so a "maximum lifespan" claim is more defensible when it compares the fraction of each group still alive at a high percentile of the pooled survival distribution, such as the 90th. Mean lifespan requires complete follow-up; with censoring, report a restricted mean up to a stated age.
+$$\hat{S}(t) = \prod_{t_i \le t} \left(1 - \frac{d_i}{n_i}\right),$$
 
-## Mortality hazard and the Gompertz description
+where $d_i$ is the number of deaths at distinct event time $t_i$ and $n_i$ is the number of uncensored animals still at risk immediately before $t_i$.
 
-The **hazard** μ(t) is the instantaneous death rate among animals still alive at age t. Over much of adult life in many species, hazard rises roughly exponentially:
+**Median lifespan** is the age $t_{50} = \inf\{t : \hat{S}(t) \le 0.5\}$ at which $S(t)$ first reaches $0.5$. It resists a few unusually long-lived animals, but it says nothing about the oldest survivors. The single longest-lived animal is a very noisy statistic, so a "maximum lifespan" claim is more defensible when it compares the fraction of each group still alive at a high percentile of the pooled survival distribution, such as the 90th. Mean lifespan $\mathbb{E}[T] = \int_0^\infty S(t)\,dt$ requires complete follow-up; with censoring, report the **restricted mean survival time** up to a stated horizon $\tau$:
 
-μ(t) ≈ A · e^(G·t)
+$$\operatorname{RMST}(\tau) = \int_0^\tau S(t)\,dt.$$
 
-Here A sets the baseline level and G sets how quickly risk accelerates with age. The **mortality-rate doubling time** is MRDT = ln 2 / G, the age interval over which hazard doubles.
+## Mortality hazard and the Gompertz–Makeham description
 
-Two different intervention patterns can produce the same gain in median lifespan. Lowering A shifts the log-hazard line down at every age; lowering G makes the line shallower, so hazard rises more slowly. Some authors read a lower G as a slower "rate of aging." Be cautious: estimates of A and G are correlated, depend on the fitted age range, need large cohorts, and late-life mortality can depart from a clean exponential. Treat them as model summaries, not direct measurements of a biological aging rate. A **hazard ratio** from a proportional-hazards model compares relative risk at each age, and it is only a single-number summary if the proportionality assumption actually holds.
+The **hazard** $h(t)$ (also written $\mu(t)$) is the instantaneous death rate among animals still alive at age $t$, linked to the survival function by $h(t) = -\frac{d}{dt}\ln S(t)$ and $S(t) = \exp\!\left(-\int_0^t h(u)\,du\right)$. Over much of adult life in many species, mortality follows the **Gompertz–Makeham law**, combining an age-independent extrinsic term $\lambda \ge 0$ with an exponentially rising intrinsic hazard:
+
+$$h(t) = \lambda + \alpha e^{\beta t}, \qquad S(t) = \exp\!\left(-\lambda t - \frac{\alpha}{\beta}\left(e^{\beta t} - 1\right)\right).$$
+
+In protected laboratory cohorts where extrinsic mortality is small ($\lambda \approx 0$), this reduces to the **Gompertz hazard** $\mu(t) = A e^{G t}$ (identifying $A \equiv \alpha$ and $G \equiv \beta$), which is linear on a log-hazard scale:
+
+$$\ln \mu(t) = \ln A + G\,t, \qquad \text{MRDT} = \frac{\ln 2}{G} = \frac{\ln 2}{\beta}.$$
+
+Here $A$ sets the baseline level, $G$ sets how quickly risk accelerates with age, and the **mortality-rate doubling time** $\text{MRDT} = \ln 2 / G$ is the age interval over which hazard doubles.
+
+Two different intervention patterns can produce the same gain in median lifespan. Lowering $A$ shifts the log-hazard line down at every age; lowering $G$ makes the line shallower, so hazard rises more slowly. Some authors read a lower $G$ as a slower "rate of aging." Be cautious: estimates of $A$ and $G$ are correlated, depend on the fitted age range, need large cohorts, and late-life mortality can depart from a clean exponential. Treat them as model summaries, not direct measurements of a biological aging rate. Under a **Cox proportional-hazards model**,
+
+$$h(t \mid X) = h_0(t)\exp(\gamma X), \qquad \text{HR} = \frac{h(t \mid X = 1)}{h(t \mid X = 0)} = e^\gamma,$$
+
+a single **hazard ratio** $\text{HR}$ compares relative risk at each age, and it is a valid single-number summary only if the proportionality assumption actually holds across follow-up.
 
 ## Synthetic life table
 
@@ -41,7 +55,11 @@ The values below are **synthetic teaching data** for two groups of 60 geneticall
 | 36 | 4 | 10 |
 | 39 | 0 | 3 |
 
-The **interval death probability** for a band is deaths in the band divided by animals alive at its start. Between 27 and 30 months it is 14/38 ≈ 0.368 for control and 12/47 ≈ 0.255 for treated. Survival to 30 months is 24/60 = 40% versus 35/60 ≈ 58%. These descriptive numbers do not include uncertainty; a real analysis would report a survival test, confidence intervals, and the prespecified primary endpoint.
+The **interval death probability** for a band $[t_1, t_2)$ with no censoring is deaths in the band divided by animals alive at its start:
+
+$$q_{[t_1, t_2)} = \frac{N(t_1) - N(t_2)}{N(t_1)}.$$
+
+Between 27 and 30 months it is $14/38 \approx 0.368$ for control and $12/47 \approx 0.255$ for treated. Survival to 30 months is $24/60 = 40\%$ versus $35/60 \approx 58\%$. These descriptive numbers do not include uncertainty; a real analysis would report a survival test, confidence intervals, and the prespecified primary endpoint.
 
 ## Common mistakes
 
@@ -54,7 +72,11 @@ The **interval death probability** for a band is deaths in the band divided by a
 
 ## Worked example: a doubling time from two hazards
 
-Suppose a cohort's monthly hazard is 0.010 at 18 months and 0.040 at 30 months. Under the Gompertz form, G = ln(0.040/0.010)/(30 − 18) = ln 4/12 ≈ 0.1155 per month, and MRDT = ln 2/0.1155 ≈ 6.0 months. Now imagine a treated group whose hazard is half the control value at every age. Its G and MRDT are unchanged, yet more animals reach every age, so median lifespan increases. Doubling time and median survival answer different questions, so report both and say which one the claim is about.
+Suppose a cohort's monthly hazard is $\mu(18) = 0.010$ at 18 months and $\mu(30) = 0.040$ at 30 months. Under the Gompertz form $\mu(t) = A e^{Gt}$:
+
+$$G = \frac{\ln(\mu(30)/\mu(18))}{30 - 18} = \frac{\ln(0.040/0.010)}{12} = \frac{\ln 4}{12} \approx 0.1155\text{ month}^{-1}, \qquad \text{MRDT} = \frac{\ln 2}{G} \approx 6.0\text{ months}.$$
+
+Now imagine a treated group whose hazard is half the control value at every age ($\mu_{\text{tr}}(t) = \tfrac{1}{2}\mu_{\text{ctrl}}(t)$, i.e., $\text{HR} = 0.5$). Its $G$ and $\text{MRDT}$ are unchanged, yet the log-hazard line drops by $\ln 2$, shifting every quantile later by $\Delta t = (\ln 2)/G = \text{MRDT}$, so median lifespan increases. Doubling time and median survival answer different questions, so report both and say which one the claim is about.
 
 ## Healthspan is not one number
 

@@ -14,17 +14,29 @@ A primary culture report introduced the human telomerase catalytic subunit into 
 
 ## A deliberately small end-length model
 
-Track six selected end lengths in one fictional cell: 3.2, 4.0, 4.8, 5.6, 6.4 and 7.2 normalized length units. This is a selected subset for arithmetic, not the complete end count of a human genome. Stipulate identical shortening of 0.1 unit per completed division, no maintenance, and a model arrest trigger when the shortest tracked end first reaches or falls below 2.8. These assumptions define a toy model; no universal shortening rate or biological threshold is asserted.
+Track $m = 6$ selected end lengths in one fictional cell: $L(0) = \{3.2, 4.0, 4.8, 5.6, 6.4, 7.2\}$ normalized length units. This is a selected subset for arithmetic, not the complete end count of a human genome. Stipulate identical per-division end-replication shortening $\delta = 0.1$ unit per completed division, telomerase maintenance $\rho$ per division (initially $\rho = 0$), and a model arrest trigger when the shortest tracked end $L_{(1)}(n) = \min_i L_i(n)$ first reaches or falls below $L_{\text{crit}} = 2.8$. Under uniform linear telomere-shortening kinetics,
 
-The initial mean is 5.2, while the minimum is 3.2. Four model divisions bring the minimum to 2.8 and the mean to 4.8. A large average therefore does not prevent a threshold event at the shortest end under the declared rule. The event count is the first integer n with min(L_i)−0.1n≤2.8; calculating a continuous ratio and ignoring the first-integer rule could miscount a noninteger example.
+$$L_i(n) = L_i(0) - (\delta - \rho)\,n, \qquad \bar{L}(n) = \frac{1}{m}\sum_{i=1}^{m} L_i(n) = \bar{L}(0) - (\delta - \rho)\,n,$$
 
-Compare a different six-end set: 2.9, 4.1, 4.8, 5.6, 6.4 and 7.4. It has the same mean 5.2 but reaches the trigger after one division. This is a direct counterexample to identifying the toy threshold time from the mean alone. It does not prove that biological arrest is controlled by exactly one length threshold, nor does it identify telomere dysfunction from length without a protection/damage measurement.
+and for $\delta > \rho$, the discrete arrest trigger is the **first integer** division count $n^*$ at which the minimum order statistic crosses $L_{\text{crit}}$:
+
+$$n^* = \min\left\{n \in \mathbb{Z}_{\ge 0} : \min_i L_i(0) - (\delta - \rho)\,n \le L_{\text{crit}}\right\} = \left\lceil \frac{\max\!\left(0,\,L_{(1)}(0) - L_{\text{crit}}\right)}{\delta - \rho} \right\rceil.$$
+
+These assumptions define a toy model; no universal shortening rate or biological threshold is asserted.
+
+The initial mean is $\bar{L}(0) = 5.2$, while the minimum is $L_{(1)}(0) = 3.2$. Four model divisions ($n^* = \lceil (3.2 - 2.8)/0.1 \rceil = 4$) bring the minimum to $2.8$ and the mean to $4.8$. A large average therefore does not prevent a threshold event at the shortest end under the declared rule. Calculating a continuous ratio and ignoring the ceiling (first-integer) rule could miscount a non-integer example.
+
+Compare a different six-end set: $\{2.9, 4.1, 4.8, 5.6, 6.4, 7.4\}$. It has the same mean $\bar{L}(0) = 5.2$ but minimum $L_{(1)}(0) = 2.9$, reaching the trigger after $n^* = \lceil (2.9 - 2.8)/0.1 \rceil = 1$ division. This is a direct counterexample to identifying the toy threshold time from the mean alone. It does not prove that biological arrest is controlled by exactly one length threshold, nor does it identify telomere dysfunction from length without a protection/damage measurement.
 
 ## Net population doubling is another quantity
 
-For compatible population counts, net population doublings equal log2(N_final/N_initial). A change from 64 to 1,024 cells is four net doublings under that definition. It need not mean every original cell divided exactly four times: unequal proliferation, loss and selection can yield the same population ratio. An end-length model tied to each lineage's division history cannot be inferred uniquely from two population endpoints.
+For compatible population counts $N_{\text{initial}}$ and $N_{\text{final}}$, net population doublings equal:
 
-If the toy model adds maintenance of 0.05 unit per division while shortening remains 0.1, net shortening becomes 0.05 and the first six-end set reaches its trigger at eight divisions. That is a mathematical consequence of a declared uniform rule, not a prediction that an intervention doubles a real cell's safe lifespan. Protecting an end, repairing other damage and preserving differentiated function remain distinct questions.
+$$\text{PD}_{\text{net}} = \log_2\!\left(\frac{N_{\text{final}}}{N_{\text{initial}}}\right), \qquad N_{\text{final}} = \sum_{j=1}^{N_{\text{initial}}} (1 - \phi_j)\,2^{d_j},$$
+
+where $d_j$ is the division count of lineage $j$ and $\phi_j \in [0, 1]$ is its loss fraction. A change from $64$ to $1{,}024$ cells is $\log_2(1024/64) = \log_2(16) = 4$ net doublings under that definition. It need not mean every original cell divided exactly four times: unequal proliferation, loss, and selection can yield the same population ratio ($2 \cdot 2^2 = 2^3$). An end-length model tied to each lineage's division history cannot be inferred uniquely from two population endpoints.
+
+If the toy model adds maintenance $\rho = 0.05$ unit per division while shortening remains $\delta = 0.1$, net shortening becomes $\Delta L_{\text{net}} = \delta - \rho = 0.05$ and the first six-end set reaches its trigger at $n^* = \lceil (3.2 - 2.8)/0.05 \rceil = 8$ divisions. That is a mathematical consequence of a declared uniform rule, not a prediction that an intervention doubles a real cell's safe lifespan. Protecting an end, repairing other damage and preserving differentiated function remain distinct questions.
 
 ## Study tasks and boundaries
 

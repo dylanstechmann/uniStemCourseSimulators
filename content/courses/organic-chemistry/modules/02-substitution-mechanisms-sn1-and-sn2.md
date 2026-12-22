@@ -11,9 +11,19 @@ By the end of this lesson, you should be able to:
 
 In a nucleophilic substitution, an electron-pair donor replaces a leaving group bonded to an electrophilic carbon. A curved arrow begins at the electron pair or bond that supplies electrons and points to the atom or bond that receives them. The product drawing must account for the new carbon–nucleophile bond, the departing group, formal charges, and any proton transfers. The same overall change can occur through different sequences of bond making and bond breaking; the mechanism determines what a rate measurement or stereochemical observation can support.
 
-SN2 is a one-step, concerted pathway. The nucleophile approaches the carbon from the side opposite the leaving group while the carbon–nucleophile bond forms and the carbon–leaving-group bond breaks. There is one transition state, not a discrete carbocation intermediate. For the simple bimolecular model, the rate law is `rate = k[substrate][nucleophile]`: changing either reactant concentration can change the initial rate.
+SN2 is a one-step, concerted pathway. The nucleophile approaches the carbon from the side opposite the leaving group while the carbon–nucleophile bond forms and the carbon–leaving-group bond breaks. There is one transition state, not a discrete carbocation intermediate. For the simple bimolecular model, the rate law is `rate = k[substrate][nucleophile]`: changing either reactant concentration can change the initial rate. In standard kinetic and Eyring transition-state form:
 
-SN1 is a stepwise pathway. In its simple limiting model, the substrate first ionizes as the leaving group departs, producing a carbocation; nucleophile capture follows. If ionization is rate-limiting, the rate law is `rate = k[substrate]`. The nucleophile does not appear in that rate law because it is not involved in the slow step. A real mechanism can include ion pairs, solvent cages, reversibility, or other steps, so a measured rate law is evidence about a system under specified conditions rather than a universal label.
+$$
+v_{\mathrm{S_N2}} = k_2 [\mathrm{RX}][\mathrm{Nu}^-], \qquad k_2 = \frac{k_B T}{h} \exp\!\left(-\frac{\Delta G^\ddagger_{\mathrm{S_N2}}}{RT}\right).
+$$
+
+SN1 is a stepwise pathway. In its simple limiting model, the substrate first ionizes reversibly ($k_1, k_{-1}$) as the leaving group departs, producing a carbocation $\mathrm{R}^+$; nucleophile capture ($k_2$) follows. Applying the steady-state approximation $\frac{d[\mathrm{R}^+]}{dt} \approx 0$ yields the general rate expression and its unimolecular ionization-limited regime:
+
+$$
+v_{\mathrm{S_N1}} = \frac{k_1 k_2 [\mathrm{RX}][\mathrm{Nu}]}{k_{-1}[\mathrm{X}^-] + k_2[\mathrm{Nu}]} \xrightarrow{k_2[\mathrm{Nu}] \gg k_{-1}[\mathrm{X}^-]} k_1 [\mathrm{RX}].
+$$
+
+If ionization is rate-limiting, the rate law is `rate = k[substrate]`. The nucleophile does not appear in that rate law because it is not involved in the slow step. A real mechanism can include ion pairs, solvent cages, reversibility, or other steps, so a measured rate law is evidence about a system under specified conditions rather than a universal label.
 
 ## Compare the evidence together
 
@@ -27,13 +37,25 @@ SN1 is a stepwise pathway. In its simple limiting model, the substrate first ion
 
 These are interacting tendencies, not a checklist that mechanically determines the answer. Methyl and primary substrates generally disfavor ordinary carbocation formation; tertiary centers strongly obstruct SN2 backside approach. Secondary substrates often require the most careful comparison. Allylic or benzylic resonance stabilization can alter the usual substrate trend. A strong base, heat, or an accessible beta hydrogen can also make elimination compete. State the substrate and conditions before making a prediction, and do not infer a mechanism from solvent or nucleophile alone.
 
-The rate laws give a compact way to distinguish the simplified kinetic models. Consider a deliberately synthetic initial-rate comparison with substrate concentration held fixed while nucleophile concentration changes from 0.10 to 0.20 mol/L. The SN2 model predicts a twofold initial-rate increase because the nucleophile concentration doubles. The simple SN1 model predicts no direct change in its rate-limiting ionization rate. This is an illustration of the equations, not an experimental measurement or a claim that all observed systems follow ideal rate laws. If substrate concentration doubled as well, the SN2 model would predict a fourfold rate; the SN1 model would predict a twofold rate.
+The rate laws give a compact way to distinguish the simplified kinetic models. Consider a deliberately synthetic initial-rate comparison with substrate concentration held fixed while nucleophile concentration changes from $0.10$ to $0.20\ \mathrm{mol/L}$. Taking initial-rate ratios between primed and baseline states gives
+
+$$
+\frac{v'_{\mathrm{S_N2}}}{v_{\mathrm{S_N2}}} = \frac{[\mathrm{RX}]'[\mathrm{Nu}]'}{[\mathrm{RX}][\mathrm{Nu}]}, \qquad \frac{v'_{\mathrm{S_N1}}}{v_{\mathrm{S_N1}}} = \frac{[\mathrm{RX}]'}{[\mathrm{RX}]}.
+$$
+
+The SN2 model predicts a twofold initial-rate increase because the nucleophile concentration doubles ($\frac{0.20}{0.10} = 2$). The simple SN1 model predicts no direct change in its rate-limiting ionization rate (ratio $1$). This is an illustration of the equations, not an experimental measurement or a claim that all observed systems follow ideal rate laws. If substrate concentration doubled as well, the SN2 model would predict a fourfold rate ($2 \times 2 = 4$); the SN1 model would predict a twofold rate.
 
 ## Stereochemistry: describe geometry before labels
 
 At a stereogenic carbon, SN2 backside attack changes the three-dimensional arrangement by inversion. Do not automatically translate “inversion” into an `R`-to-`S` label change: replacing one substituent can change the priority ranking used for those descriptors. First compare the spatial arrangement, then assign priorities in each structure independently.
 
-An SN1 carbocation is approximately trigonal planar at the cationic center, so a nucleophile can approach either face. If those faces are equally accessible and the intermediate loses its original stereochemical information, a racemic mixture is a useful idealized limit. In many reactions, the departing ion remains nearby or the solvent cage is not fully escaped; the two faces may not be equally available. “SN1” therefore supports loss of a single enforced backside trajectory, but it does not guarantee an exactly 50:50 mixture in every case. A neighboring stereocenter or an already chiral environment can also make the faces nonequivalent.
+An SN1 carbocation is approximately trigonal planar at the cationic center, so a nucleophile can approach either face. If those faces are equally accessible and the intermediate loses its original stereochemical information, a racemic mixture is a useful idealized limit. Letting $f_{\mathrm{inv}}$ and $f_{\mathrm{ret}}$ denote the inverted and retained product fractions ($f_{\mathrm{inv}} + f_{\mathrm{ret}} = 1$), the observed enantiomeric excess quantifies departure from idealized racemization:
+
+$$
+\mathrm{ee} = \frac{|f_{\mathrm{inv}} - f_{\mathrm{ret}}|}{f_{\mathrm{inv}} + f_{\mathrm{ret}}} \times 100\%, \qquad \text{ideal } \mathrm{S_N2}: f_{\mathrm{inv}} = 1 \ (\mathrm{ee} = 100\%), \qquad \text{ideal } \mathrm{S_N1}: f_{\mathrm{inv}} = f_{\mathrm{ret}} = \frac{1}{2} \ (\mathrm{ee} = 0\%).
+$$
+
+In many reactions, the departing ion remains nearby or the solvent cage is not fully escaped; the two faces may not be equally available. “SN1” therefore supports loss of a single enforced backside trajectory, but it does not guarantee an exactly 50:50 mixture in every case. A neighboring stereocenter or an already chiral environment can also make the faces nonequivalent.
 
 ## Work through a mechanism choice
 

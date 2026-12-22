@@ -137,7 +137,7 @@ def test_choice_items_accept_only_the_key():
 
 
 def test_schedule_assessment_and_objective_mappings():
-    assert MANIFEST["version"] == "0.9.0" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.10.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed" and MANIFEST["grading_policy"]["mode"] == "formative-only"
     weeks = MANIFEST["duration"]["weeks"]
     assert len(weeks) == 14
@@ -211,5 +211,5 @@ def test_archived_080_snapshot_is_verbatim_and_pins_old_package():
     assert "0cfc9fb255e7ab9c7c54fd38d0517a28602fdb2d032706df5da5d157feebe256" in text
     assert "34 files, 576,331 bytes" in text
     current_text = current.read_text(encoding="utf-8")
-    assert "`statics-materials` 0.9.0" in current_text
+    assert "`statics-materials` 0.10.0" in current_text
     assert current_text != text

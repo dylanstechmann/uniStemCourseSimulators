@@ -13,6 +13,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/nanomedicine"
@@ -246,7 +247,8 @@ def test_nanomedicine_package_structure_provenance_and_exclusions():
 
 @pytest.mark.parametrize("qid,expected", sorted(expected_numeric_map().items()))
 def test_nanomedicine_numeric_items_recompute_and_grade(qid: str, expected: float):
-    item = BANK[qid]
+    raw = BANK[qid]
+    item = resolve_variant(raw, "base") if raw.get("randomization") is not None else raw
     spec = item["solution_spec"]
     allowed = spec["tolerance"] + (spec.get("relative_tolerance") or 0.0) * abs(spec["answer"])
     assert abs(spec["answer"] - expected) <= allowed, (qid, spec["answer"], expected)

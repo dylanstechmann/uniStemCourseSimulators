@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "physics-em-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An 8 μF capacitor is charged to 5 V. How much energy is stored in μJ?",
+            "solution_spec": {
+              "answer": 100,
+              "unit": "μJ",
+              "tolerance": 1.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the capacitor stored-energy formula U = ½CV².",
+              "solution": "U = ½ × 8 μF × 5² V² = 100 μJ.",
+              "lesson_ids": [
+                "physics-em-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -63,6 +89,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "physics-em-2:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A 4 kΩ resistor is in series with a 6 μF capacitor. What is the RC time constant in milliseconds?",
+            "solution_spec": {
+              "answer": 24,
+              "unit": "ms",
+              "tolerance": 0.36,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply R in kΩ by C in μF to get τ in ms.",
+              "solution": "τ = RC = 4 kΩ × 6 μF = 24 ms.",
+              "lesson_ids": [
+                "physics-em-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -94,6 +146,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "physics-em-3:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A 40-turn coil experiences a flux change of 0.006 Wb per turn in 0.03 s. What is the induced emf magnitude in volts?",
+            "solution_spec": {
+              "answer": 8,
+              "unit": "V",
+              "tolerance": 0.12,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use Faraday's law |ε| = N |ΔΦ/Δt|.",
+              "solution": "|ε| = 40 × 0.006 / 0.03 = 8 V.",
+              "lesson_ids": [
+                "physics-em-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -125,6 +203,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "physics-em-4:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A 2 MΩ source drives an 8 MΩ input through a simple divider. What fraction of source voltage appears at the input?",
+            "solution_spec": {
+              "answer": 0.8,
+              "unit": "fraction",
+              "tolerance": 0.012,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use the voltage divider ratio R_in/(R_s + R_in).",
+              "solution": "8/(2 + 8) = 0.8.",
+              "lesson_ids": [
+                "physics-em-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -156,6 +260,33 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A capacitor of 4.0×10⁻⁶ farad is charged to 15 V. Calculate the stored energy. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.00045,
+              "unit": "J",
+              "tolerance": 0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null,
+              "relative_tolerance": 0.01
+            },
+            "feedback": {
+              "hint": "Use U = ½CV² with C in farads and V in volts.",
+              "solution": "U = ½ × 4.0×10⁻⁶ × 225 = 4.5×10⁻⁴ J (0.00045 J).",
+              "lesson_ids": [
+                "physics-em-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -186,6 +317,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An 8.0 V source charges a 2.0 kΩ and 1.0 µF series RC circuit from zero. Calculate the capacitor voltage at t = 2.0 ms. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 5.057,
+              "unit": "V",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Find τ = RC = 2.0 ms, then evaluate V_s(1 − e^(−t/τ)).",
+              "solution": "τ = 2.0 ms, so at t = τ, V_C = 8.0(1 − e⁻¹) ≈ 5.057 V.",
+              "lesson_ids": [
+                "physics-em-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -216,6 +373,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A coil of 60 turns experiences a flux change of 3.0×10⁻³ Wb in 0.090 s, uniformly. Calculate the magnitude of the induced emf. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "V",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute |ε| = N ΔΦ/Δt in volts.",
+              "solution": "|ε| = 60 × 3.0×10⁻³ / 0.090 = 2.0 V.",
+              "lesson_ids": [
+                "physics-em-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -465,6 +648,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A conducting liquid flows at 0.4 m/s through a 15 mm pipe in a perpendicular 0.2 T field. What voltage appears across the pipe? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 1.2,
+              "unit": "mV",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use motional emf ε = v B d, converting mm to m and expressing the result in mV.",
+              "solution": "ε = 0.4 × 0.015 × 0.2 = 0.0012 V = 1.2 mV.",
+              "lesson_ids": [
+                "physics-em-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -652,6 +861,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With k = 9.00×10⁹ N·m²/C², +3 nC at x = −0.15 m and −3 nC at x = +0.15 m, what signed midpoint E_x in V/m follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 2400,
+              "unit": "",
+              "tolerance": 0.24,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Both charges produce +x field at the midpoint, so E_x = 2 k |q| / d².",
+              "solution": "E_x = 2 × 9.00×10⁹ × 3×10⁻⁹ / 0.15² = 54/0.0225 = 2400 V/m.",
+              "lesson_ids": [
+                "physics-em-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -922,6 +1157,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An ideal parallel-plate vacuum gap has ε₀ = 8.854×10⁻¹² F/m, A = 0.0030 m², d = 0.0020 m. What capacitance in pF follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 13.281,
+              "unit": "",
+              "tolerance": 0.0013281,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate C = ε₀ A / d and convert from F to pF (multiply by 10¹²).",
+              "solution": "C = 8.854×10⁻¹² × 1.5 = 13.281×10⁻¹² F = 13.281 pF.",
+              "lesson_ids": [
+                "physics-em-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1192,6 +1453,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic open-circuit 6.0 V source has series resistance 250 kΩ and drives a 1.0 MΩ input. What input voltage in V follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 4.8,
+              "unit": "",
+              "tolerance": 0.00048,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply the voltage divider V_in = V_oc × R_in / (R_s + R_in).",
+              "solution": "V_in = 6.0 × 1000/(250 + 1000) = 6.0 × 0.8 = 4.8 V.",
+              "lesson_ids": [
+                "physics-em-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1732,6 +2019,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In right-handed x, y, z axes, q = +3 nC, v = (4, 0, 0) m/s, B = (0, 0, 0.50) T. What signed y magnetic force in nN follows? Enter the number only.",
+            "solution_spec": {
+              "answer": -6,
+              "unit": "",
+              "tolerance": 0.0006,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use F = q(v × B) with î × k̂ = −ĵ.",
+              "solution": "F_y = −q v_x B_z = −(3×10⁻⁹)(4)(0.50) = −6.0×10⁻⁹ N = −6.0 nN.",
+              "lesson_ids": [
+                "physics-em-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2002,6 +2315,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A stationary loop has area 0.0040 m² and +z normal, in uniform B_z = 0.15 + 0.030t² T. What single-turn signed flux in µWb follows at t = 2 s? Enter the number only.",
+            "solution_spec": {
+              "answer": 1080,
+              "unit": "",
+              "tolerance": 0.108,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate B_z(2) = 0.15 + 0.030 × 4, multiply by area 0.0040 m², and convert Wb to µWb.",
+              "solution": "B_z(2) = 0.27 T, so Φ = 0.0040 × 0.27 = 0.00108 Wb = 1080 µWb.",
+              "lesson_ids": [
+                "physics-em-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3775,6 +4114,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Two coherent, in-phase slits are separated by d = 0.40 mm. A screen 2.5 m away receives light of wavelength 560 nm. What is the spacing between adjacent bright fringes? Enter a value in mm.",
+            "solution_spec": {
+              "answer": 3.5,
+              "unit": "mm",
+              "tolerance": 0.06,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use Δy ≈ λL/d after converting nm and mm to metres.",
+              "solution": "Δy = (560×10⁻⁹ m)(2.5 m)/(0.40×10⁻³ m) = 3.5×10⁻³ m = 3.5 mm.",
+              "lesson_ids": [
+                "physics-em-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -4153,6 +4518,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Stipulate μ₀ = 4π × 10⁻⁷ T·m/A. An ideal toroid has 600 turns carrying 0.30 A. What is the field magnitude inside the windings at radius 6.0 cm from its centre, in μT? Enter the number only.",
+            "solution_spec": {
+              "answer": 600,
+              "unit": "",
+              "tolerance": 0.6,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply Ampère's law B = μ₀NI/(2πr) with r = 0.060 m.",
+              "solution": "B = 2×10⁻⁷ × (600 × 0.30)/0.060 = 6.0×10⁻⁴ T = 600 μT.",
+              "lesson_ids": [
+                "physics-em-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

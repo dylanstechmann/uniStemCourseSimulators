@@ -14,21 +14,23 @@ By the end of this lesson, you should be able to:
 
 ## Poisson's ratio
 
-Pull a bar along x with stress σ. It extends by ε_x = σ/E and contracts sideways by
+Pull a bar along $x$ with uniaxial stress $\sigma$. It extends axially by $\varepsilon_x = \sigma/E$ and contracts laterally by
 
-**ε_y = ε_z = −ν ε_x,**
+$$\varepsilon_y = \varepsilon_z = -\nu\,\varepsilon_x = -\frac{\nu\sigma}{E},$$
 
-where ν is **Poisson's ratio**. For most isotropic solids ν lies between about 0.25 and 0.35, and it cannot exceed 0.5 for a stable isotropic material; 0.5 corresponds to no volume change.
+where $\nu$ is **Poisson's ratio**. For most isotropic solids $\nu$ lies between about $0.25$ and $0.35$, and thermodynamic stability requires $-1 < \nu \le 0.5$ ($\nu = 0.5$ corresponds to incompressibility, zero volume change).
 
 **Synthetic example.** A rod of diameter 20 mm with E = 70 GPa and ν = 0.33 carries 80 MPa. The axial strain is 80/70 000 = 1.143 × 10⁻³, the lateral strain is −3.77 × 10⁻⁴, and the diameter shrinks by **7.5 μm**. The change is small but measurable with strain gauges, which is how ν is found.
 
 ## The generalized Hooke's law
 
-For an isotropic, linear-elastic material, each normal stress strains its own direction by σ/E and the other two by −νσ/E. Adding these effects by superposition gives
+For an isotropic, linear-elastic material, superposing the direct and Poisson responses to all three normal stresses $(\sigma_x, \sigma_y, \sigma_z)$ yields the 3D generalized Hooke's law, shear modulus $G$, and small-strain volumetric dilatation $\varepsilon_v = \varepsilon_x + \varepsilon_y + \varepsilon_z$:
 
-**ε_x = [σ_x − ν(σ_y + σ_z)]/E,**
+$$\varepsilon_x = \frac{1}{E}\left[\sigma_x - \nu(\sigma_y + \sigma_z)\right], \qquad \varepsilon_y = \frac{1}{E}\left[\sigma_y - \nu(\sigma_z + \sigma_x)\right], \qquad \varepsilon_z = \frac{1}{E}\left[\sigma_z - \nu(\sigma_x + \sigma_y)\right],$$
 
-and the same pattern for y and z. Shear strains are γ = τ/G, with G = E/[2(1 + ν)], and in this isotropic model they do not couple to the normal strains.
+$$\gamma_{xy} = \frac{\tau_{xy}}{G}, \qquad G = \frac{E}{2(1 + \nu)}, \qquad \varepsilon_v = \frac{1 - 2\nu}{E}\left(\sigma_x + \sigma_y + \sigma_z\right).$$
+
+In this isotropic model, shear strains do not couple to normal strains, and at $\nu = 0.5$ the factor $1 - 2\nu$ vanishes (the incompressible limit).
 
 **Synthetic example.** With E = 200 GPa and ν = 0.30, a plate carries σ_x = 100 MPa, σ_y = 50 MPa and σ_z = 0. Then
 
@@ -36,19 +38,17 @@ and the same pattern for y and z. Shear strains are γ = τ/G, with G = E/[2(1 +
 - ε_y = (50 − 0.3 × 100)/200 000 = 1.0 × 10⁻⁴;
 - ε_z = −0.3 × 150/200 000 = −2.25 × 10⁻⁴.
 
-The plate thins even though nothing pushes on its faces. The **volumetric strain** is the sum, 3.0 × 10⁻⁴, which equals (1 − 2ν)(σ_x + σ_y + σ_z)/E. At ν = 0.5 the factor vanishes, the incompressible limit.
+The plate thins even though nothing pushes on its faces. The **volumetric strain** is the sum, 3.0 × 10⁻⁴, which equals (1 − 2ν)(σ_x + σ_y + σ_z)/E.
 
 **Constraint creates stress.** If the same plate is held so that it cannot strain in y while σ_x = 100 MPa is applied, then ε_y = 0 requires σ_y = νσ_x = **30 MPa**. The constraint pushes back, and the x-strain becomes (100 − 0.3 × 30)/200 000 = 4.55 × 10⁻⁴, smaller than the 5.0 × 10⁻⁴ of a free bar. A laterally constrained material is effectively stiffer.
 
 ## Thermal strain
 
-A temperature rise ΔT expands an unconstrained isotropic material equally in every direction by
+A uniform temperature rise $\Delta T$ expands an unconstrained isotropic material equally in every direction by $\varepsilon_T = \alpha\,\Delta T$, where $\alpha$ is the coefficient of thermal expansion. Free expansion produces no stress; total strain superposes mechanical and thermal parts, and preventing expansion across an initial gap $g < \alpha L \Delta T$ produces compressive axial stress:
 
-**ε_T = α ΔT,**
+$$\varepsilon_x = \frac{1}{E}\left[\sigma_x - \nu(\sigma_y + \sigma_z)\right] + \alpha\,\Delta T, \qquad \sigma_{\text{constrained}} = -E\left(\alpha\,\Delta T - \frac{g}{L}\right) \quad (\alpha L\Delta T > g).$$
 
-with α the coefficient of thermal expansion. Free expansion produces no stress. The total strain is the sum of the mechanical and thermal parts: ε_x = [σ_x − ν(σ_y + σ_z)]/E + αΔT.
-
-**Fully constrained bar.** A bar held between rigid walls cannot change length, so the total axial strain is zero and σ = −EαΔT. With E = 200 GPa, α = 12 × 10⁻⁶ K⁻¹ and ΔT = 50 K, the free strain would be 6.0 × 10⁻⁴, and the constrained stress is **−120 MPa**, compressive. That stress does not depend on the bar's length or cross-section.
+**Fully constrained bar.** A bar held between rigid walls ($g = 0$) cannot change length, so total axial strain is zero and $\sigma = -E\alpha\Delta T$. With E = 200 GPa, α = 12 × 10⁻⁶ K⁻¹ and ΔT = 50 K, the free strain would be 6.0 × 10⁻⁴, and the constrained stress is **−120 MPa**, compressive. That stress does not depend on the bar's length or cross-section.
 
 **Partly constrained bar.** If a 1.000 m bar starts with a 0.10 mm gap at one wall, it first expands freely across the gap. The free expansion would be 0.60 mm, so the remaining 0.50 mm is suppressed and σ = −200 000 × 0.50/1000 = **−100 MPa**. If the free expansion were smaller than the gap, the stress would stay zero.
 
@@ -56,15 +56,13 @@ These stresses can buckle a slender member, which links back to the [strut-buckl
 
 ## Thin-walled pressure vessels
 
-A closed cylinder of mean radius r and wall thickness t holds internal gauge pressure p. Cut it in half along its length. The pressure acting on the projected area 2rL must be balanced by the hoop stress σ_θ acting on the two wall cuts of area tL:
+A closed thin-walled cylinder of mean radius $r$ and wall thickness $t$ ($r/t \ge 10$) holds internal gauge pressure $p$. Force equilibrium on a longitudinal half-cylinder cut ($p(2rL) = 2\sigma_\theta t L$) and on a transverse circular cut ($p(\pi r^2) = \sigma_z(2\pi r t)$) gives the membrane principal stresses, radial growth $\Delta r = r\varepsilon_\theta$, and fractional enclosed volume change $\Delta V/V$:
 
-**σ_θ = pr/t.**
+$$\sigma_\theta = \frac{p r}{t}, \qquad \sigma_z = \frac{p r}{2 t}, \qquad \sigma_{\text{sphere}} = \frac{p r}{2 t},$$
 
-Cut it across instead. The pressure on the end, πr²p, is balanced by the axial stress on the ring of area 2πrt:
+$$\Delta r = r\,\varepsilon_\theta = \frac{p r^2}{E t}\left(1 - \frac{\nu}{2}\right), \qquad \frac{\Delta V}{V} = 2\varepsilon_\theta + \varepsilon_z = \frac{p r}{E t}\left(\frac{5}{2} - 2\nu\right).$$
 
-**σ_z = pr/(2t).**
-
-A sphere has the same cut in every direction, so its membrane stress is pr/(2t) everywhere. The radial stress varies from −p on the inner surface to zero outside, small compared with pr/t when r/t is large. The usual guide is **r/t ≥ 10**; below that, thick-wall theory is needed.
+A sphere has the same transverse cut in every direction, so its membrane stress is $pr/(2t)$ everywhere. The radial stress varies from $-p$ on the inner surface to zero outside, small compared with $pr/t$ when $r/t$ is large. The usual guide is $r/t \ge 10$; below that, Lamé thick-wall theory is needed.
 
 **Synthetic example.** A cylinder with r = 0.50 m and t = 10 mm holds 2.0 MPa. The hoop stress is **100 MPa** and the axial stress **50 MPa**, the same biaxial state as the Hooke's-law example above. The hoop strain is therefore 4.25 × 10⁻⁴, and the radius grows by 0.50 m × 4.25 × 10⁻⁴ = **0.21 mm**. A sphere of the same radius and thickness would carry only 50 MPa.
 

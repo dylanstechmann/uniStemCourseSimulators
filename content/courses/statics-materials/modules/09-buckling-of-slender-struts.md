@@ -16,25 +16,43 @@ Consider an ideal straight strut, loaded exactly along its axis. Below a critica
 
 ## Euler's critical load
 
-For an ideal, elastic strut with pinned ends (free to rotate, held in position), the critical load is
+Consider an ideal, straight, linearly elastic strut of length $L$ and flexural rigidity $EI$ carrying an axial compressive load $P$. Under a small lateral deflection $v(x)$, the internal bending moment in the deformed configuration is $M(x) = -P\,v(x)$. Substituting into the Euler–Bernoulli beam equation $EI\,v''(x) = M(x)$ yields the harmonic eigenvalue problem with $k^2 = P/(EI)$:
 
-**P_cr = π² E I / L².**
+$$EI\,\frac{d^2 v}{dx^2} + P\,v = 0 \implies v(x) = C_1 \sin(kx) + C_2 \cos(kx), \qquad k = \sqrt{\frac{P}{EI}}.$$
 
-For other end conditions, replace L with the effective length K L, where K = 1 for pinned–pinned, 0.5 for fixed–fixed, about 0.7 for fixed–pinned and 2 for fixed at one end and free at the other. The more the ends are restrained, the higher the load. For a solid circular strut of diameter d, I = π d⁴/64, the area is A = π d²/4 and the radius of gyration is r = √(I/A) = d/4.
+For pinned–pinned ends, $v(0) = 0$ forces $C_2 = 0$, and $v(L) = 0$ permits a nontrivial buckled mode ($C_1 \neq 0$) only when $\sin(kL) = 0$, so the lowest eigenvalue is $kL = \pi$. Generalizing to other end constraints via the effective length $KL$ gives Euler's critical buckling load:
 
-**Synthetic strut:** diameter d = 0.5 mm, length L = 5 mm, E = 2 GPa and pinned ends. Then I = π × 0.5⁴/64 = **3.068 × 10⁻¹⁵ m⁴** (0.003068 mm⁴), A = 0.19635 mm² and r = 0.125 mm. The critical load is P_cr = π² × 2000 N/mm² × 0.003068 mm⁴ / (5 mm)² = **2.422 N**. Doubling the length to 10 mm gives 0.6056 N, one quarter, because the length is squared. Fixing both ends (K = 0.5) gives 9.689 N, four times the pinned value. Because I contains d⁴, doubling the diameter at the same length multiplies the critical load by 16.
+$$P_{\text{cr}} = \frac{\pi^2 E I}{(K L)^2},$$
+
+where $K = 1$ for pinned–pinned, $K = 0.5$ for fixed–fixed, $K \approx 0.7$ for fixed–pinned, and $K = 2$ for fixed–free (cantilever) ends. The more the ends are restrained, the higher the critical load. For a solid circular strut of diameter $d$, the section properties and radius of gyration $r$ are
+
+$$I = \frac{\pi d^4}{64}, \qquad A = \frac{\pi d^2}{4}, \qquad r = \sqrt{\frac{I}{A}} = \frac{d}{4}.$$
+
+**Synthetic strut:** diameter d = 0.5 mm, length L = 5 mm, E = 2 GPa and pinned ends ($K = 1$). Then I = π × 0.5⁴/64 = **3.068 × 10⁻¹⁵ m⁴** (0.003068 mm⁴), A = 0.19635 mm² and r = 0.125 mm. The critical load is P_cr = π² × 2000 N/mm² × 0.003068 mm⁴ / (5 mm)² = **2.422 N**. Doubling the length to 10 mm gives 0.6056 N, one quarter, because the length is squared. Fixing both ends (K = 0.5) gives 9.689 N, four times the pinned value. Because $I \propto d^4$, doubling the diameter at the same length multiplies the critical load by 16.
 
 ## Slenderness ratio and critical stress
 
-Dividing the critical load by the area gives the critical stress σ_cr = π² E / λ², where **λ = K L / r** is the slenderness ratio. For the strut above, λ = 5/0.125 = **40** and σ_cr = π² × 2000 MPa/40² = **12.34 MPa**. The critical stress depends only on the material modulus and on the slenderness; it falls with the square of λ. A strut made more slender by lengthening it or thinning it has a rapidly falling buckling stress, while the material's yield stress is unchanged.
+Dividing the critical load by cross-sectional area $A$ and writing $I = A r^2$ expresses the critical buckling stress in terms of the dimensionless **slenderness ratio** $\lambda = KL/r$:
+
+$$\sigma_{\text{cr}} = \frac{P_{\text{cr}}}{A} = \frac{\pi^2 E}{\lambda^2}, \qquad \lambda = \frac{K L}{r}.$$
+
+For the strut above, λ = 5/0.125 = **40** and σ_cr = π² × 2000 MPa/40² = **12.34 MPa**. The critical stress depends only on the material modulus and on the slenderness; it falls with the square of $\lambda$. A strut made more slender by lengthening it or thinning it has a rapidly falling buckling stress, while the material's yield stress is unchanged.
 
 ## When Euler's formula applies
 
-Euler's formula assumes that the strut stays elastic. If the critical stress computed from it exceeds the yield stress, the strut will yield or crush before it can buckle, and the formula overestimates the load. The two limits meet at the **transition slenderness** λ* = π √(E/σ_y). With σ_y = 40 MPa and E = 2000 MPa, λ* = **22.21**. Struts with λ well above λ* fail by elastic buckling (the strut above, with λ = 40, is one); struts with λ well below it fail by yielding, with a load of σ_y A; between them there is an inelastic transition in which neither simple formula is accurate.
+Euler's formula assumes that the strut stays elastic. If $\sigma_{\text{cr}}$ exceeds the yield stress $\sigma_y$, the strut yields or crushes before it can buckle elastically, and Euler's formula overestimates capacity. Equating $\sigma_{\text{cr}} = \sigma_y$ defines the **transition slenderness** $\lambda^*$:
+
+$$\frac{\pi^2 E}{(\lambda^*)^2} = \sigma_y \implies \lambda^* = \pi\sqrt{\frac{E}{\sigma_y}}.$$
+
+With σ_y = 40 MPa and E = 2000 MPa, λ* = **22.21**. Struts with $\lambda \gg \lambda^*$ fail by elastic buckling (the strut above, with $\lambda = 40$, is one); struts with $\lambda \ll \lambda^*$ fail by yielding at load $\sigma_y A$; between them lies an inelastic transition in which neither simple formula is accurate.
 
 ## From analysis to design
 
-To size a strut for a design load P_design, invert Euler's formula. For a solid circular strut with pinned ends, d = (64 P_design (K L)² / (π³ E))^(1/4). For P_design = 5 N, L = 5 mm and E = 2000 MPa this gives **d = 0.599 mm**, with a slenderness of 33.4, which is above λ*, so the elastic formula is the right one to use. The fourth-power dependence means a small error in diameter is a large error in capacity, and the real design load is set below the critical load by a safety factor applied to the load, because the critical load is an upper bound for real members.
+To size a solid circular strut for a target critical load $P_{\text{design}}$, substitute $I = \pi d^4/64$ into Euler's formula and invert for diameter $d$:
+
+$$d = \left(\frac{64\,P_{\text{design}}\,(K L)^2}{\pi^3 E}\right)^{1/4}.$$
+
+For P_design = 5 N, L = 5 mm, $K = 1$, and E = 2000 MPa this gives **d = 0.599 mm**, with a slenderness of 33.4, which is above $\lambda^*$, so the elastic formula is self-consistent. The fourth-power dependence means a small error in diameter produces a large error in capacity, and any working load must sit below $P_{\text{cr}}$ by an appropriate safety factor because the ideal Euler load is an upper bound for real members.
 
 ## Imperfections
 

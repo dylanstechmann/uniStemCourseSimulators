@@ -1,6 +1,6 @@
 # Statics & Mechanics of Materials
 
-**Maturity: partial. Version: 0.9.0.**
+**Maturity: partial. Version: 0.10.0.**
 
 Equilibrium, internal loads, deformation and selected material/failure models with explicit boundary conditions and synthetic structures.
 

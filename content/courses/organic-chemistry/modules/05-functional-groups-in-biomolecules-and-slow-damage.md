@@ -14,19 +14,27 @@ By the end of this lesson, you should be able to:
 
 Carboxylic acid derivatives react with nucleophiles by addition to the carbonyl followed by loss of a leaving group. Reactivity falls in the order
 
-**acyl phosphate ≈ acid anhydride > thioester > ester > amide > carboxylate.**
+**acyl phosphate ≈ acid anhydride > thioester > ester > amide > carboxylate,**
 
-Two factors set the order. A better leaving group (a weaker base) departs more easily. And the more the substituent donates electrons into the carbonyl by resonance, the less electrophilic the carbon. Nitrogen donates strongly, so amides are stabilized; sulfur's larger 3p orbitals overlap poorly with carbon's 2p, so thioesters are less stabilized and more reactive than oxygen esters.
+which corresponds to an ascending free-energy barrier hierarchy for nucleophilic acyl substitution:
+
+$$
+\Delta G^\ddagger_{\mathrm{acyl\ phosphate}} \approx \Delta G^\ddagger_{\mathrm{anhydride}} < \Delta G^\ddagger_{\mathrm{thioester}} < \Delta G^\ddagger_{\mathrm{ester}} < \Delta G^\ddagger_{\mathrm{amide}} < \Delta G^\ddagger_{\mathrm{carboxylate}}.
+$$
+
+Two factors set the order. A better leaving group (a weaker base, lower conjugate-acid $\mathrm{p}K_a$) departs more easily. And the more the substituent donates electrons into the carbonyl by resonance, the less electrophilic the carbon. Nitrogen donates strongly, so amides are stabilized; sulfur's larger 3p orbitals overlap poorly with carbon's 2p, so thioesters are less stabilized and more reactive than oxygen esters.
 
 Biology uses this ladder. Acetyl-CoA and other thioesters are activated acyl carriers: reactive enough to transfer their acyl group in enzyme-catalyzed reactions, stable enough to persist in water. Peptide bonds are amides: thermodynamically favorable to hydrolyze but so slow without a catalyst that proteins last; proteases provide the catalysis. Esters, as in lipids, sit between.
 
 ## Ionization of side chains
 
-Whether a side chain is charged at a given pH follows from its pKa. For a basic group, the protonated (charged) fraction is
+Whether a side chain is charged at a given $\mathrm{pH}$ follows from its $\mathrm{p}K_a$ via the Henderson–Hasselbalch relation $\mathrm{pH} = \mathrm{p}K_a + \log_{10}\!\left([\mathrm{B}]/[\mathrm{BH}^+]\right)$. Solving $[\mathrm{B}]/[\mathrm{BH}^+] = 10^{\mathrm{pH} - \mathrm{p}K_a}$ together with $f(\mathrm{BH}^+) + f(\mathrm{B}) = 1$ gives the protonated (charged) and unprotonated (nucleophilic) fractions:
 
-**f(BH⁺) = 1 / (1 + 10^(pH − pKa)).**
+$$
+f(\mathrm{BH}^+) = \frac{1}{1 + 10^{\mathrm{pH} - \mathrm{p}K_a}}, \qquad f(\mathrm{B}) = 1 - f(\mathrm{BH}^+) = \frac{1}{1 + 10^{\mathrm{p}K_a - \mathrm{pH}}}.
+$$
 
-At pH 7.4, a lysine side chain (typical pKa about 10.5) is 99.92% protonated, and a histidine imidazole (typical pKa about 6.0) is only 3.8% protonated. These are typical solution values; inside a protein, neighboring charges and burial can shift a pKa by several units. Charge controls reactivity: only the unprotonated amine has a lone pair to act as a nucleophile, which is why the small unprotonated fraction of lysine amino groups is the form that reacts with electrophiles such as sugars. Histidine's pKa near neutral pH lets it act as both acid and base in enzyme active sites.
+At $\mathrm{pH} = 7.4$, a lysine side chain (typical $\mathrm{p}K_a \approx 10.5$) is $99.92\%$ protonated ($f(\mathrm{B}) = 1/(1 + 10^{3.1}) \approx 0.0794\%$), and a histidine imidazole (typical $\mathrm{p}K_a \approx 6.0$) is only $3.8\%$ protonated ($f(\mathrm{BH}^+) = 1/(1 + 10^{1.4}) \approx 3.83\%$). These are typical solution values; inside a protein, neighboring charges and burial can shift a pKa by several units. Charge controls reactivity: only the unprotonated amine has a lone pair to act as a nucleophile, which is why the small unprotonated fraction of lysine amino groups is the form that reacts with electrophiles such as sugars. Histidine's pKa near neutral pH lets it act as both acid and base in enzyme active sites.
 
 ## Nonenzymatic modification: glycation as an example
 
@@ -34,16 +42,24 @@ Reducing sugars such as glucose exist mostly as cyclic hemiacetals, with a small
 
 ## Why long-lived proteins accumulate modifications
 
-Treat modification of a site as first order with rate constant k_m and replacement of the protein (removing modified copies and supplying new unmodified ones) as first order with rate constant k_d. At steady state the modified fraction is
+Treat modification of a site as first order with rate constant $k_m$ and replacement of the protein (removing modified copies and supplying new unmodified ones) as first order with rate constant $k_d = (\ln 2)/t_{1/2}$. The modified fraction $f(t)$ obeys the linear first-order balance
 
-**f_ss = k_m / (k_m + k_d).**
+$$
+\frac{df}{dt} = k_m (1 - f) - k_d f = k_m - (k_m + k_d) f.
+$$
 
-With a synthetic k_m = 0.01 per year:
+Setting $\frac{df}{dt} = 0$ yields the steady-state modified fraction, and integrating from $f(0) = 0$ gives the full time course and its relaxation half-time:
 
-- a protein with a half-life of 2 days (k_d = 126 per year) reaches f_ss = 7.9×10⁻⁵, essentially unmodified;
-- a protein with a half-life of 10 years (k_d = 0.0693 per year) reaches f_ss = 0.126, about 13%.
+$$
+f_{\mathrm{ss}} = \frac{k_m}{k_m + k_d}, \qquad f(t) = f_{\mathrm{ss}}\!\left(1 - e^{-(k_m + k_d)t}\right), \qquad t_{1/2,\mathrm{relax}} = \frac{\ln 2}{k_m + k_d}.
+$$
 
-The model makes a general point without any claim about specific tissues: when replacement is slow, even a slow chemical reaction can modify a substantial fraction of a protein pool. Proteins such as some extracellular matrix components and lens proteins turn over slowly, and are among the molecules in which accumulated modifications are studied in aging research. The model also says the approach to steady state is slow for such proteins: its half-time is ln 2 / (k_m + k_d) = 8.7 years here.
+With a synthetic $k_m = 0.01\ \mathrm{yr}^{-1}$:
+
+- a protein with a half-life of 2 days ($k_d = \frac{\ln 2}{2/365} \approx 126.5\ \mathrm{yr}^{-1}$) reaches $f_{\mathrm{ss}} = 7.9\times 10^{-5}$, essentially unmodified;
+- a protein with a half-life of 10 years ($k_d = \frac{\ln 2}{10} \approx 0.0693\ \mathrm{yr}^{-1}$) reaches $f_{\mathrm{ss}} = 0.126$, about 13%.
+
+The model makes a general point without any claim about specific tissues: when replacement is slow, even a slow chemical reaction can modify a substantial fraction of a protein pool. Proteins such as some extracellular matrix components and lens proteins turn over slowly, and are among the molecules in which accumulated modifications are studied in aging research. The model also says the approach to steady state is slow for such proteins: its half-time is $t_{1/2,\mathrm{relax}} = \ln 2 / (k_m + k_d) \approx 8.7\ \mathrm{years}$ here.
 
 ## Common mistakes
 

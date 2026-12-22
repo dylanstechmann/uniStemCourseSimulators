@@ -1,6 +1,6 @@
 # Differential Equations for Living & Engineered Systems
 
-**Maturity: partial. Version: 0.7.0.**
+**Maturity: partial. Version: 0.7.1.**
 
 Build, solve, and interpret first- and second-order differential equations, coupled systems, stability, and numerical integration for biological and robotic dynamics. See the [scope crosswalk](scope-crosswalk.md) for the comparison with MIT OCW 18.03SC and Harvard Math 21b.
 

@@ -14,29 +14,37 @@ By the end of this lesson, you should be able to:
 
 For a part loaded within its elastic range, the **theoretical stress concentration factor** is
 
-**K_t = σ_max / σ_nom,**
+$$K_t = \frac{\sigma_{\max}}{\sigma_{\text{nom}}},$$
 
-the ratio of the largest local stress to the nominal stress, which is the force over the net area or the bending stress at the section. K_t depends only on the geometry and the type of loading, not on the material or the load. For a small circular hole in a wide plate under uniaxial tension, K_t = **3** at the edge of the hole on the line perpendicular to the load. **Synthetic example:** with a far-field stress of 50 MPa the peak stress at the hole is 3 × 50 = **150 MPa**, above a yield strength of 120 MPa: the edge of the hole yields when the far-field stress reaches only 120/3 = **40 MPa**.
+the ratio of the largest local stress to the nominal stress, which is the force over the net area or the bending stress at the section. $K_t$ depends only on the geometry and the type of loading, not on the material or the load. From the Kirsch elasticity solution for a small circular hole of radius $a$ in an infinite plate under uniaxial far-field tension $\sigma_\infty$, the circumferential stress around the hole ($r = a$, angle $\theta$ measured from the loading axis) is
+
+$$\sigma_{\theta\theta}(a, \theta) = \sigma_\infty\left(1 - 2\cos 2\theta\right) \implies \sigma_{\max} = \sigma_{\theta\theta}\!\left(a, \pm\frac{\pi}{2}\right) = 3\sigma_\infty \quad (K_t = 3),$$
+
+while at the poles aligned with the load ($\theta = 0, \pi$) the local stress is compressive ($\sigma_{\theta\theta} = -\sigma_\infty$). **Synthetic example:** with a far-field stress of 50 MPa the peak stress at the hole is 3 × 50 = **150 MPa**, above a yield strength of 120 MPa: the edge of the hole yields when the far-field stress reaches only 120/3 = **40 MPa**.
 
 ## Elliptical holes and notches
 
-For an elliptical hole with semi-axis a perpendicular to the load and b parallel to it, the classical result is
+For an elliptical hole with semi-axis $a$ perpendicular to the load and $b$ parallel to it, Inglis's linear-elastic solution gives the peak stress at the tip where the local radius of curvature is $\rho = b^2/a$:
 
-**K_t = 1 + 2a/b.**
+$$K_t = 1 + 2\,\frac{a}{b} = 1 + 2\sqrt{\frac{a}{\rho}}, \qquad \rho = \frac{b^2}{a}.$$
 
-A narrow slit across the load has a large K_t. With a = 2 mm and b = 0.5 mm, K_t = 1 + 2 × 2/0.5 = **9**, and the same 50 MPa far-field stress gives a local stress of **450 MPa**. The radius of curvature at the end of the ellipse is ρ = b²/a, so the result can be written K_t = 1 + 2√(a/ρ), which is the basis of the rule for a notch of depth a and root radius ρ: for a = 1 mm and ρ = 0.1 mm, K_t ≈ 1 + 2√(1/0.1) = **7.32**. Halving the root radius to 0.05 mm raises it to 9.94. A sharp internal corner is the extreme: the concentration grows as the radius shrinks, which is why designers round corners, enlarge fillet radii and add relief features, and why the sharp joints of a lattice or the corners of a printed scaffold strut are the first places to look for a crack.
+A narrow slit across the load has a large $K_t$. With a = 2 mm and b = 0.5 mm, K_t = 1 + 2 × 2/0.5 = **9**, and the same 50 MPa far-field stress gives a local stress of **450 MPa**. Using the root-curvature form for a notch of depth a = 1 mm and root radius ρ = 0.1 mm, K_t ≈ 1 + 2√(1/0.1) = **7.32**. Halving the root radius to 0.05 mm raises it to 9.94. A sharp internal corner is the extreme: the concentration grows as $\rho^{-1/2}$ when the radius shrinks, which is why designers round corners, enlarge fillet radii and add relief features, and why the sharp joints of a lattice or the corners of a printed scaffold strut are the first places to look for a crack.
 
 ## Static loading and fatigue
 
-Under a single static load, a ductile material yields locally at the concentration and the stress redistributes, so the net-section stress (force over the area remaining after the hole) is often an adequate basis for the strength of a ductile part, and K_t matters little for the load at final failure. A brittle material cannot redistribute, and fracture starts at the peak stress, so K_t applies in full. Under cyclic loading the local peak stress controls crack initiation even in a ductile material, but real materials are less sensitive than K_t predicts, and the **fatigue notch factor**
+Under a single static load, a ductile material yields locally at the concentration and the stress redistributes, so the net-section stress (force over the area remaining after the hole) is often an adequate basis for the strength of a ductile part, and $K_t$ matters little for the load at final failure. A brittle material cannot redistribute, and fracture starts at the peak stress, so $K_t$ applies in full. Under cyclic loading the local peak stress controls crack initiation even in a ductile material, but real materials are less sensitive than $K_t$ predicts, and the **fatigue notch factor** interpolates between $1$ and $K_t$ using a notch sensitivity $q \in [0, 1]$:
 
-**K_f = 1 + q (K_t − 1)**
+$$K_f = 1 + q\left(K_t - 1\right).$$
 
-uses a notch sensitivity q between 0 (no sensitivity) and 1 (full). With q = 0.8 and K_t = 3, K_f = 1 + 0.8 × 2 = **2.6**. Stronger materials and larger notch radii have values of q closer to 1, and a very sharp notch in a ductile metal has a lower q, which is why K_f is smaller than K_t there.
+With q = 0.8 and K_t = 3, K_f = 1 + 0.8 × 2 = **2.6**. Stronger materials and larger notch radii have values of $q$ closer to $1$, and a very sharp notch in a ductile metal has a lower $q$, which is why $K_f$ is smaller than $K_t$ there.
 
 ## Nominal stress must use the net section
 
-A plate 30 mm wide and 2 mm thick with a 6 mm hole carries 12 kN. The gross-section stress is 12000/(30 × 2) = 200 MPa, but the stress on the section through the hole, where the area is (30 − 6) × 2 mm², is 12000/(24 × 2) = **250 MPa**, and the local peak stress is K_t times the net-section value for a hole in a plate of finite width, with a K_t that depends on the ratio of hole diameter to width and is read from handbook charts or computed numerically. Using the gross area underestimates the stress.
+For a finite-width plate of width $w$, thickness $t$, and central circular hole of diameter $d$ carrying axial force $P$, the net-section nominal stress removes the missing hole area:
+
+$$\sigma_{\text{nom,net}} = \frac{P}{(w - d)\,t}, \qquad \sigma_{\max} = K_{t,\text{net}}\,\sigma_{\text{nom,net}}.$$
+
+A plate 30 mm wide and 2 mm thick with a 6 mm hole carries 12 kN. The gross-section stress is 12000/(30 × 2) = 200 MPa, but the stress on the section through the hole, where the net area is $(30 - 6) \times 2\text{ mm}^2$, is 12000/(24 × 2) = **250 MPa**, and the local peak stress is $K_t$ times the net-section value for a hole in a plate of finite width, with a $K_t$ that depends on $d/w$ and is read from handbook charts or computed numerically. Using the gross area underestimates the stress.
 
 ## Common mistakes
 

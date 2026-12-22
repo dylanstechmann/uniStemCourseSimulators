@@ -19,9 +19,17 @@ An operational definition therefore names the model, cell population, marker com
 
 ## Synthetic example: one marker overcounts a state
 
-Suppose a synthetic tissue sample contains 100 cells and 30 are positive for a lysosomal marker often used in senescence studies. Additional characterization finds that 18 of those cells also show persistent arrest and a DNA-damage response, while 12 resume proliferation in the study's functional assessment. The single-marker count is 30%, but it does not support labeling all 30 cells senescent. The converging evidence narrows the candidate group to 18 cells for further assessment; even those should be interpreted with cell-type-appropriate controls and additional features.
+Suppose a synthetic tissue sample contains $N = 100$ cells and $30$ are positive for a lysosomal marker ($M^+$) often used in senescence studies. Additional characterization finds that $18$ of those cells also show persistent arrest and a DNA-damage response ($S$), while $12$ resume proliferation in the study's functional assessment. By Bayes' rule, the positive predictive value ($\text{PPV}$) of a single marker depends sharply on true senescent prevalence $\pi = P(S)$, sensitivity $\text{Se} = P(M^+ \mid S)$, and specificity $\text{Sp} = P(M^- \mid S^c)$:
 
-The numbers illustrate a measurement problem, not a universal threshold. A real study could use different markers or functional tests, and one combination may work in a particular cell type but fail in another. When senescent cells are rare or mixed with many other cell types, bulk averages can hide which cells produced the signal. Cell-resolved measurements and transparent inclusion criteria help make the inference inspectable.
+$$\text{PPV} = P(S \mid M^+) = \frac{\text{Se}\,\pi}{\text{Se}\,\pi + (1 - \text{Sp})(1 - \pi)}, \qquad \widehat{\text{PPV}}_{\text{synthetic}} = \frac{18}{30} = 0.60 \;\; (\text{FDR} = 0.40).$$
+
+The single-marker count is $30\%$, but it does not support labeling all $30$ cells senescent: at least $12/30 = 40\%$ of marker-positive cells are non-senescent false positives under the functional criterion. The converging evidence narrows the candidate group to $18$ cells ($18/100 = 18\%$) for further assessment; even those should be interpreted with cell-type-appropriate controls and additional features.
+
+The numbers illustrate a measurement problem, not a universal threshold. A real study could use different markers or functional tests, and one combination may work in a particular cell type but fail in another. When senescent cells are rare ($\pi \ll 1$) or mixed with immune and parenchymal lineages, a bulk-tissue inflammatory readout is a weighted mixture,
+
+$$C_{\text{bulk}} = f_S\,c_S + f_I\,c_I + (1 - f_S - f_I)\,c_N,$$
+
+where $f_S$ and $f_I$ are senescent and immune cell fractions and $c_S, c_I, c_N$ are per-cell secretion rates. Bulk averages can therefore rise through immune infiltration ($f_I$) or heightened per-cell secretion without any increase in true senescent burden $f_S$. Cell-resolved measurements and transparent inclusion criteria help make the inference inspectable.
 
 ## The secretory phenotype depends on context
 
@@ -29,7 +37,11 @@ Some senescent cells release cytokines, growth factors, proteases, and other mol
 
 Context helps explain why the same broad cell state can have different consequences. Senescence-associated programs can help limit the expansion of damaged cells, participate in normal developmental remodeling, or support wound repair. A primary mouse study showed a role for senescent cells and PDGF-AA signaling in optimal wound healing. That result supports a function in the tested model and context; it does not establish that senescence is always beneficial, that every wound depends on the same cells, or that eliminating such cells is safe or useful in people.
 
-Chronic accumulation is a different question from a short-lived response. A transient secretory program may aid clearance or remodeling, whereas persistent signaling may have different effects. Measurements should therefore specify when and where cells were sampled, the cell types included, and whether the study tested a causal role or only observed co-occurrence. The later intervention-evidence lesson examines addition, removal, and output-blockade designs and their separate limits.
+Chronic accumulation is a different question from a short-lived response. A minimal kinetic balance for tissue senescent-cell abundance $S(t)$ with age-increasing production rate $\eta t$ and saturating immune-mediated clearance (maximum clearance rate $\kappa$, half-saturation constant $K_S$) illustrates the transition between acute clearance and chronic buildup:
+
+$$\frac{dS}{dt} = \eta\,t - \kappa\,\frac{S}{K_S + S}.$$
+
+When burden is low ($S \ll K_S$), clearance acts linearly ($\approx (\kappa/K_S)S$) and a transient pulse of senescent cells clears rapidly after wound repair. Once production $\eta t$ approaches the clearance ceiling $\kappa$ (or immune clearance $\kappa$ declines with age), clearance saturates and senescent cells accumulate nonlinearly. A transient secretory program may aid clearance or remodeling, whereas persistent signaling may have different effects. Measurements should therefore specify when and where cells were sampled, the cell types included, and whether the study tested a causal role or only observed co-occurrence. The later intervention-evidence lesson examines addition, removal, and output-blockade designs and their separate limits.
 
 ## Interpret inflammation without collapsing categories
 

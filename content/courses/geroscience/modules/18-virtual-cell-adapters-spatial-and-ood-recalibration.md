@@ -28,6 +28,8 @@ Lesson 25 introduced six virtual-cell foundation-model families at the catalog l
 
 Every single one of the **`35` Hub hooks** is mapped across three domain buckets (`regenerative_anti_aging`: `3` repos [`base-editing-evidence` `4`, `geroscience-compound-atlas` `4`, `regen-workbench` `9`] = **`17` hooks**, `9/9` adapters; `bioprinting`: `1` repo [`bioprinting-workbench` `4`] = **`4` hooks**, `4/9` adapters; `cosmetic_hair_iris_mouth`: `3` repos [`anagen` `8`, `iris-color-without-contacts` `6`, `regen-workbench` `9`] = **`23` hooks**, `9/9` adapters). Notice the exact non-disjoint bookkeeping check: summing the three domain totals gives `17 + 4 + 23 = 44`, which exceeds the `35` unique hooks by exactly **`9`** because `regen-workbench` (`9` hooks) spans both `regenerative_anti_aging` and oral/dental/gingival `cosmetic_hair_iris_mouth` niches!
 
+$$\sum_{d \in \mathcal{D}} |H_d| - \left|\bigcup_{d \in \mathcal{D}} H_d\right| = (17 + 4 + 23) - 35 = 9 = \left|H_{\text{regen-workbench}}\right|.$$
+
 Crucially, `settlement-007`'s schema (`operations-contribution/5`) enforces five fail-closed invariants across **all `35/35` rows**:
 - `adapter_status == "offline_dry_run_fixture"` (`35/35`; `0` live unguarded inference);
 - `evidence_depth_cap == "in_silico_or_synthetic_only"` (`35/35`);
@@ -81,6 +83,14 @@ Three mathematical insights follow immediately:
 | `0.60` | `117.3` | **`4.03%`** | **`95.97%`** | `−0.230097` (`0.3032`) | `−0.176900` (`0.5035`) |
 
 Across **all `56/56` `(model, method, τ)` combinations** (`2` models × `4` methods × `7` thresholds), the single highest external `BSS` is **`−0.034261 < 0`** (Logistic Platt at `τ = 0.30`, abstaining `62.06%` of rows), while by `τ = 0.40` abstention discards **`80.81%`** (`1 − 558.333333 / 2910`) of external molecules and by `τ = 0.60` discards **`95.97%`**—proving that post-hoc recalibration and nearest-neighbor gating cannot substitute for assay qualification, source-aware splitting, and untouched prospective validation.
+
+Stating the invariance theorem for strictly increasing post-hoc recalibrators (Platt $f_{\text{Platt}}(z) = \sigma(az + b)$ with $a > 0$; Temperature $f_{\text{Temp}}(z) = \sigma(z / T)$ with $T > 0$) alongside nearest-training Tanimoto similarity abstention ($T(x, x')$) explains why every combination remains below zero skill:
+
+$$f'(z) > 0 \implies \mathbf{1}\!\left\{f(z_+) > f(z_-)\right\} = \mathbf{1}\!\left\{z_+ > z_-\right\} \implies \operatorname{AUROC}(f(z)) = \operatorname{AUROC}(z),$$
+
+$$T(x, x') = \frac{|F(x) \cap F(x')|}{|F(x) \cup F(x')|}, \qquad \operatorname{Abstain}(\tau) = 1 - \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\!\left\{\max_{j \in \mathcal{D}_{\text{train}}} T(x_i, x_j) \ge \tau\right\},$$
+
+$$\operatorname{BSS}(\tau) = 1 - \frac{\operatorname{BS}(\tau)}{\operatorname{Unc}(\tau)} \approx \frac{\operatorname{Res}(\tau) - \operatorname{Rel}(\tau)}{\operatorname{Unc}(\tau)} < 0 \quad \forall\,(\text{model}, \text{method}, \tau).$$
 
 ## 4. Honest pre-edit human-review staleness & denominator discipline
 

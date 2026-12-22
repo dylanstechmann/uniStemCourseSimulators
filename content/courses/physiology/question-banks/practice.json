@@ -32,6 +32,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "physiology-1:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A 4 L well-mixed compartment receives solute at 30 μmol/min. First-order clearance is k = 0.25 min⁻¹. What is the steady concentration in μmol/L?",
+            "solution_spec": {
+              "answer": 30,
+              "unit": "μmol/L",
+              "tolerance": 0.45,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At steady state, input = k · V · C; solve for C.",
+              "solution": "C* = 30 / (0.25 × 4) = 30 μmol/L.",
+              "lesson_ids": [
+                "physiology-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -63,6 +89,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "physiology-2:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A membrane has gNa = 6 nS, Vm = −40 mV, and ENa = +60 mV. Using I = g(Vm − E), what is INa in pA?",
+            "solution_spec": {
+              "answer": -600,
+              "unit": "pA",
+              "tolerance": 9,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute driving force Vm − ENa = −100 mV and multiply by gNa (1 nS·mV = 1 pA).",
+              "solution": "INa = 6 nS × (−100 mV) = -600 pA (inward positive charge).",
+              "lesson_ids": [
+                "physiology-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -126,6 +178,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "physiology-4:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A solute has urine concentration 36 mg/L, urine flow 2.0 mL/min, and plasma concentration 4 mg/L. Compute clearance in mL/min.",
+            "solution_spec": {
+              "answer": 18,
+              "unit": "mL/min",
+              "tolerance": 0.27,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply Cx = Ux · V̇ / Px.",
+              "solution": "Cx = 36 × 2.0 / 4 = 18 mL/min.",
+              "lesson_ids": [
+                "physiology-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -187,6 +265,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A conductance g = 15 nS has reversal potential −80 mV. At a membrane potential of −20 mV, what is the current in nanoamperes (positive outward)? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.9,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute I = g(Vm − Erev) and convert pA to nA by dividing by 1000.",
+              "solution": "I = 15 nS × (−20 mV − (−80 mV)) = 15 nS × 60 mV = 900 pA = 0.9 nA, outward.",
+              "lesson_ids": [
+                "physiology-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -279,6 +383,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Hemoglobin is 12 g/dL, arterial saturation 0.95 and arterial P_O₂ 90 mmHg. Using C = 1.34 × Hb × S + 0.003 × P_O₂, calculate arterial oxygen content in mL O₂ per dL blood. Enter the number only.",
+            "solution_spec": {
+              "answer": 15.546,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum the hemoglobin-bound term 1.34 × Hb × S and dissolved term 0.003 × P_O₂.",
+              "solution": "1.34 × 12 × 0.95 = 15.276; plus 0.003 × 90 = 0.270; total = 15.55 mL/dL.",
+              "lesson_ids": [
+                "physiology-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -311,6 +441,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Whole-body oxygen uptake is 300 mL/min, arterial content 19.00 mL/dL and mixed-venous content 14.00 mL/dL. Calculate cardiac output. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "L/min",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert the arteriovenous oxygen difference from mL/dL to mL/L (multiply by 10) before dividing.",
+              "solution": "Difference = 5.00 mL/dL = 50.0 mL/L; Q̇ = 300 / 50.0 = 6.0 L/min.",
+              "lesson_ids": [
+                "physiology-5"
+              ],
+              "misconception_ids": [
+                "dl-to-l-conversion"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -465,6 +623,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "During a synthetic inulin infusion, urine inulin is 45 mg/mL, urine flow 1.2 mL/min and plasma inulin 0.50 mg/mL. Calculate GFR. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 108.0,
+              "unit": "mL/min",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply clearance GFR = U × V̇ / P.",
+              "solution": "GFR = 45 × 1.2 / 0.50 = 108 mL/min.",
+              "lesson_ids": [
+                "physiology-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -495,6 +679,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "GFR is 125 mL/min and PAH clearance is 500 mL/min. Calculate the filtration fraction. Enter a decimal fraction, number only.",
+            "solution_spec": {
+              "answer": 0.25,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide GFR by renal plasma flow (approximated by PAH clearance).",
+              "solution": "FF = 125/500 = 0.25.",
+              "lesson_ids": [
+                "physiology-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -527,6 +737,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an idealized kidney with GFR = 110 mL/min and a glucose transport maximum of 350 mg/min, plasma glucose is 4.5 mg/mL. Calculate the rate of glucose excretion in urine. Enter a value and unit.",
+            "solution_spec": {
+              "answer": 145.0,
+              "unit": "mg/min",
+              "tolerance": 1.0,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute filtered load GFR × P and subtract the transport maximum Tm.",
+              "solution": "Filtered load = 110 × 4.5 = 495 mg/min; excretion = 495 − 350 = 145 mg/min.",
+              "lesson_ids": [
+                "physiology-6"
+              ],
+              "misconception_ids": [
+                "excretion-equals-load"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -653,6 +891,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At the arterial end of a capillary, P_c = 32 mmHg, with P_i = 2 mmHg, π_c = 26 mmHg, π_i = 6 mmHg and σ = 0.8. What is the net filtration pressure? Enter the number only (mmHg).",
+            "solution_spec": {
+              "answer": 14.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (P_c − P_i) − σ(π_c − π_i).",
+              "solution": "(32 − 2) − 0.8 × (26 − 6) = 30 − 16 = 14 mmHg, outward.",
+              "lesson_ids": [
+                "physiology-7"
+              ],
+              "misconception_ids": [
+                "sigma-omitted"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -713,6 +979,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "With mean net filtration pressure 8 mmHg and K_f = 0.6 mL/min per mmHg, what is the filtration rate? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 4.8,
+              "unit": "mL/min",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply filtration coefficient K_f by mean net filtration pressure.",
+              "solution": "J_v = 0.6 × 8 = 4.8 mL/min.",
+              "lesson_ids": [
+                "physiology-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -839,6 +1131,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A solute is distributed in 21 L and cleared at 6 L/h. What is the time constant τ = V/CL? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 3.5,
+              "unit": "h",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide distribution volume V by clearance CL.",
+              "solution": "τ = 21/6 = 3.5 h.",
+              "lesson_ids": [
+                "physiology-8"
+              ],
+              "misconception_ids": [
+                "clearance-only-sets-level"
+              ]
+            }
+          }
+        ]
       }
     },
     {

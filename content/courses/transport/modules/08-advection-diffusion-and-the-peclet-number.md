@@ -34,6 +34,33 @@ A confluent monolayer of 2.0 × 10⁵ cells/cm² (2.0 × 10⁹ cells/m²) consum
 
 The Schmidt number Sc = ν/D compares the diffusion of momentum with that of the solute: for ν = 0.70 × 10⁻⁶ m²/s, Sc = **350**. Solutes in liquids diffuse very slowly compared with momentum, so a concentration boundary layer near a wall is much thinner than the velocity boundary layer, by a factor of about Sc^(−1/3) = 0.14 in the classical boundary-layer analysis of a flat plate. Thin concentration layers are why transfer coefficients in liquid flows are large for their size, and why they are sensitive to the details of the flow near the surface.
 
+## First-principles derivation: advection–diffusion scaling and dimensionless groups
+
+Combining convective transport ($\mathbf{v}C$) with Fickian diffusion ($-D\nabla C$) in a steady, incompressible, non-reacting flow ($\nabla\cdot\mathbf{v} = 0$) yields the steady **advection–diffusion equation**:
+
+$$\mathbf{v}\cdot\nabla C = D\nabla^2 C$$
+
+Scaling coordinates by a chosen length $L$, velocity by $U$, and concentration by a reference difference $\Delta C$ ($\tilde{\nabla} = L\nabla$, $\tilde{\mathbf{v}} = \mathbf{v}/U$, $\tilde{C} = (C - C_{\text{wall}})/\Delta C$) isolates the **Péclet number** $\mathrm{Pe}$:
+
+$$\mathrm{Pe}\,\left(\tilde{\mathbf{v}}\cdot\tilde{\nabla}\tilde{C}\right) = \tilde{\nabla}^2\tilde{C}, \qquad \mathrm{Pe} = \frac{t_{\text{diff}}}{t_{\text{adv}}} = \frac{L^2/D}{L/U} = \frac{UL}{D} = \mathrm{Re}\cdot\mathrm{Sc}$$
+
+At a wall with mass flux $N = k_c(C_{\text{bulk}} - C_{\text{wall}}) = -D\left.\frac{\partial C}{\partial n}\right|_{\text{wall}}$, nondimensionalizing the normal gradient by tube diameter $d$ defines the **Sherwood number** $\mathrm{Sh}$ (mass-transfer analogue of the thermal **Nusselt number** $\mathrm{Nu}$):
+
+$$\mathrm{Sh} = \frac{k_c d}{D} = \left.-\frac{\partial\tilde{C}}{\partial(n/d)}\right|_{\text{wall}}, \qquad \mathrm{Nu} = \frac{h d}{k}$$
+
+In fully developed laminar circular-tube flow, the radial concentration profile becomes self-similar so $\mathrm{Sh}$ approaches a flow-independent constant ($\mathrm{Sh} = 3.66$ for uniform wall concentration; $\mathrm{Sh} = 4.36$ for uniform wall flux). In developing entrance regions (high **Graetz number** $\mathrm{Gz} = \frac{d}{z}\mathrm{Re}_d\,\mathrm{Sc}$) or over a laminar flat plate, the **Schmidt number** $\mathrm{Sc} = \nu/D$ controls the ratio of concentration boundary-layer thickness $\delta_c$ to hydrodynamic boundary-layer thickness $\delta_v$:
+
+$$\mathrm{Sc} = \frac{\nu}{D}, \qquad \mathrm{Pr} = \frac{\nu}{\alpha}, \qquad \frac{\delta_c}{\delta_v} \sim \mathrm{Sc}^{-1/3} \quad (\mathrm{Sc} \gg 1)$$
+
+| Dimensionless group | Definition | Physical ratio | Limiting regimes & validity notes |
+| --- | --- | --- | --- |
+| Reynolds $\mathrm{Re}$ | $\dfrac{\rho U L}{\mu} = \dfrac{UL}{\nu}$ | Inertia / viscosity | Low $\mathrm{Re}$ favors laminar profiles; transition depends on geometry |
+| Péclet $\mathrm{Pe}$ | $\dfrac{UL}{D} = \mathrm{Re}\cdot\mathrm{Sc}$ | Advection / diffusion | $\mathrm{Pe} \gg 1$ advection-dominated; depends on chosen length $L$ |
+| Schmidt $\mathrm{Sc}$ | $\dfrac{\nu}{D}$ | Momentum / mass diffusivity | Liquids have $\mathrm{Sc} \sim 10^2\text{–}10^4$, so $\delta_c \ll \delta_v$ |
+| Prandtl $\mathrm{Pr}$ | $\dfrac{\nu}{\alpha}$ | Momentum / thermal diffusivity | Thermal analogue of $\mathrm{Sc}$; aqueous $\mathrm{Pr} \approx 5\text{–}7$ |
+| Sherwood $\mathrm{Sh}$ | $\dfrac{k_c d}{D}$ | Convective / diffusive wall mass transfer | Constant ($3.66$ or $4.36$) only in fully developed laminar tubes |
+| Nusselt $\mathrm{Nu}$ | $\dfrac{h d}{k}$ | Convective / conductive wall heat transfer | Thermal analogue of $\mathrm{Sh}$ under matching boundary conditions |
+
 ## Common mistakes
 
 - Expecting the mass-transfer coefficient of fully developed laminar flow to rise with the flow rate.

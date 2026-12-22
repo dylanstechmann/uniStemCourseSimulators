@@ -150,7 +150,7 @@ def test_lessons_are_scheduled_before_the_lessons_that_use_them():
         stated(text, "link-only scope comparators", "partial, unreviewed and formative-only", "gives no laboratory protocol", "substantial AI assistance")
     assert "medical advice" in R34 and "Nothing here describes a drug, a dose or a treatment" in R34
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"], MANIFEST["grading_policy"]["mode"]) == (
-        "0.8.0", "partial", "unreviewed", "formative-only")
+        "0.8.1", "partial", "unreviewed", "formative-only")
     objectives = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
     outcomes = {o["id"] for o in MANIFEST["outcomes"]}
     lessons = {x["id"]: x for m in MANIFEST["modules"] for x in m["lessons"]}

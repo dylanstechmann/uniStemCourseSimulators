@@ -28,6 +28,46 @@ The uniform-temperature assumption needs a check. The Biot number compares inter
 
 Radiation can be included in an effective surface coefficient only by linearizing it over the temperature range of interest. Internal generation, strong temperature-dependent properties, nonuniform fluid temperature, changing phase, or a body with large internal gradients can invalidate the simple exponential solution. In those cases write an energy balance that includes the missing terms and choose a model capable of representing the relevant variation. A neat resistance network is not evidence that the physical assumptions hold.
 
+## First-principles derivations: heat diffusion, extended surfaces, generation, and heat exchangers
+
+Applying conservation of thermal energy to a stationary differential control volume with thermal conductivity $k$, density $\rho$, specific heat $c_p$, and uniform volumetric heat generation $\dot{q}'''$, combined with **Fourier's law** $\mathbf{q}'' = -k\nabla T$, yields the **heat diffusion equation**:
+
+$$\rho c_p \frac{\partial T}{\partial t} = \nabla\cdot(k\nabla T) + \dot{q}''' \quad \xrightarrow{\text{constant } k} \quad \frac{\partial T}{\partial t} = \alpha\nabla^2 T + \frac{\dot{q}'''}{\rho c_p}, \qquad \alpha = \frac{k}{\rho c_p}$$
+
+From this equation and surface energy balances arise the canonical thermal resistances and analytical solutions used across bioengineering equipment:
+
+1. **Steady 1D conduction, convection, and linearized radiation resistances ($\dot{q}''' = 0$):**
+
+$$q''_x = -k\frac{dT}{dx}, \qquad R_{\text{cond}} = \frac{L}{kA}, \qquad R_{\text{conv}} = \frac{1}{hA}, \qquad R_{\text{rad}} = \frac{1}{h_{\text{rad}} A}$$
+
+$$h_{\text{rad}} = \varepsilon\sigma(T_s + T_{\text{sur}})\left(T_s^2 + T_{\text{sur}}^2\right), \qquad \dot{q}_{\text{rad}} = \varepsilon\sigma A\left(T_s^4 - T_{\text{sur}}^4\right) = h_{\text{rad}}A(T_s - T_{\text{sur}})$$
+
+For series layers $R_{\text{total}} = \sum_i R_i$ and $\dot{q} = \Delta T / R_{\text{total}}$; for parallel paths $R_{\text{eq}}^{-1} = \sum_i R_i^{-1}$.
+
+2. **1D steady slab with uniform volumetric heat generation ($\dot{q}''' > 0$):** Integrating $k\frac{d^2 T}{dx^2} = -\dot{q}'''$ over a symmetric slab ($-L \le x \le L$) with centerline symmetry $\left.\frac{dT}{dx}\right|_{x=0} = 0$ and surface convection $-k\left.\frac{dT}{dx}\right|_{x=L} = h(T(L) - T_\infty)$ gives:
+
+$$T(x) = T_\infty + \frac{\dot{q}''' L}{h} + \frac{\dot{q}'''}{2k}\left(L^2 - x^2\right), \qquad \Delta T_{\text{center-surface}} = \frac{\dot{q}''' L^2}{2k} = \frac{\mathrm{Bi}}{2}\left(T_s - T_\infty\right)$$
+
+3. **Extended-surface (fin) conduction–convection balance:** For a uniform-cross-section fin (area $A_c$, perimeter $P$, length $L$) with excess temperature $\theta(x) = T(x) - T_\infty$, balancing axial conduction against lateral convection over $dx$ yields:
+
+$$\frac{d^2\theta}{dx^2} - m^2\theta = 0, \qquad m = \sqrt{\frac{hP}{kA_c}}$$
+
+For an insulated tip ($\theta'(L) = 0$) and base excess temperature $\theta_b = T_b - T_\infty$, the profile, heat rate, and **fin efficiency** $\eta_f$ are:
+
+$$\frac{\theta(x)}{\theta_b} = \frac{\cosh\!\left(m(L - x)\right)}{\cosh(mL)}, \qquad \dot{q}_f = \sqrt{hPkA_c}\,\theta_b\tanh(mL), \qquad \eta_f = \frac{\dot{q}_f}{hPL\theta_b} = \frac{\tanh(mL)}{mL}$$
+
+4. **Lumped-capacitance transient criterion ($\mathrm{Bi} \lesssim 0.1$):** Integrating $\rho c_p V \frac{dT}{dt} = -h A_s (T - T_\infty)$ introduces the dimensionless **Biot** and **Fourier** numbers:
+
+$$\frac{T(t) - T_\infty}{T_i - T_\infty} = \exp\!\left(-\frac{t}{\tau}\right) = \exp(-\mathrm{Bi}\cdot\mathrm{Fo}), \qquad \mathrm{Bi} = \frac{hL_c}{k}, \quad \mathrm{Fo} = \frac{\alpha t}{L_c^2}, \quad \tau = \frac{\rho c_p V}{h A_s}$$
+
+5. **Two-stream heat exchangers (LMTD and effectiveness–NTU):** Balancing local exchange $d\dot{q} = U(\Delta T)\,dA$ along a counterflow or parallel-flow exchanger with overall coefficient $U$ and stream heat-capacity rates $C_h = (\dot{m}c_p)_h$, $C_c = (\dot{m}c_p)_c$ gives the **log-mean temperature difference (LMTD)** and **$\varepsilon$–$\mathrm{NTU}$** counterflow relations:
+
+$$\dot{q} = U A\,\Delta T_{\text{lm}}, \qquad \Delta T_{\text{lm}} = \frac{\Delta T_1 - \Delta T_2}{\ln(\Delta T_1 / \Delta T_2)}$$
+
+$$\mathrm{NTU} = \frac{UA}{C_{\min}}, \qquad C_r = \frac{C_{\min}}{C_{\max}}, \qquad \varepsilon_{\text{counterflow}} = \frac{1 - \exp\!\left[-\mathrm{NTU}(1 - C_r)\right]}{1 - C_r\exp\!\left[-\mathrm{NTU}(1 - C_r)\right]} \quad (C_r < 1)$$
+
+(and $\varepsilon_{\text{counterflow}} = \frac{\mathrm{NTU}}{1 + \mathrm{NTU}}$ when $C_r = 1$). Notice that the thermal dimensionless numbers $\mathrm{Nu} = hL/k$ and $\mathrm{Pr} = \nu/\alpha$ play the exact analogous roles to $\mathrm{Sh} = k_c L/D$ and $\mathrm{Sc} = \nu/D$ in convective mass transfer whenever energy and species equations remain decoupled.
+
 ## A practical model check
 
 Before calculating, draw the path from the warmer reservoir to the cooler one. Mark each solid, fluid, interface, and radiation gap; choose a consistent area and identify whether each segment is in series or parallel. State whether the calculation is steady or transient, whether there is internal generation, and which temperatures are surface values versus bulk-fluid values. Check units: thermal resistance is K/W, h is W/(m²·K), heat rate is W, and thermal capacity ρcpV is J/K. For a transient solid, compute Bi before assuming one temperature represents the whole body. Compare competing rates or dimensionless groups before deleting a mechanism, and revisit the model if the predicted temperature or property change would invalidate the assumed constant coefficients. These checks make the calculation interpretable; they do not turn first-order estimates into a validated design method.

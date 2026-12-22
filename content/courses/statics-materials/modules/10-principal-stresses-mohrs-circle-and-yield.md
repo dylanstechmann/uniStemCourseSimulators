@@ -12,29 +12,39 @@ By the end of this lesson, you should be able to:
 
 ## Stress on an inclined plane
 
-A plane stress state is given by σx, σy and τxy. For a plane whose normal is rotated by an angle θ counter-clockwise from the x axis, the normal and shear stresses on it are
+A plane stress state is specified by components $\sigma_x$, $\sigma_y$, and $\tau_{xy}$ (with $\sigma_z = \tau_{xz} = \tau_{yz} = 0$). Writing force equilibrium on a differential triangular Cauchy wedge whose inclined face has unit outward normal $(\cos\theta, \sin\theta)$ rotated counter-clockwise by $\theta$ from the $x$ axis, and applying double-angle trigonometric identities, yields the 2D stress-transformation equations:
 
-**σθ = (σx + σy)/2 + (σx − σy)/2 cos 2θ + τxy sin 2θ,**
-**τθ = −(σx − σy)/2 sin 2θ + τxy cos 2θ.**
+$$\sigma_\theta = \frac{\sigma_x + \sigma_y}{2} + \frac{\sigma_x - \sigma_y}{2}\cos 2\theta + \tau_{xy}\sin 2\theta,$$
 
-Sign conventions for shear differ between textbooks; the principal values below do not depend on the convention. **Synthetic state:** σx = 80 MPa, σy = 20 MPa and τxy = 30 MPa. On the plane at θ = 30°, σθ = 50 + 30 cos 60° + 30 sin 60° = **90.98 MPa** and τθ = −10.98 MPa. The sum of the normal stresses on perpendicular planes is the same for every θ: σx + σy = 100 MPa is an invariant of the state.
+$$\tau_\theta = -\frac{\sigma_x - \sigma_y}{2}\sin 2\theta + \tau_{xy}\cos 2\theta.$$
+
+Sign conventions for shear differ between textbooks; the principal values below do not depend on the convention. **Synthetic state:** σx = 80 MPa, σy = 20 MPa and τxy = 30 MPa. On the plane at θ = 30°, σθ = 50 + 30 cos 60° + 30 sin 60° = **90.98 MPa** and τθ = −10.98 MPa. Adding $\sigma_\theta + \sigma_{\theta + 90^\circ}$ eliminates the trigonometric terms, showing that the trace $\sigma_x + \sigma_y = 100\text{ MPa}$ is a rotational invariant of the stress tensor.
 
 ## Principal stresses and Mohr's circle
 
-The faces on which the shear stress is zero are the **principal planes**, and the normal stresses on them are the principal stresses. They are the largest and smallest normal stresses that occur at the point:
+Eliminating $2\theta$ between the two transformation equations yields the equation of **Mohr's circle** in the $(\sigma, \tau)$ plane, centered at $\sigma_{\text{avg}} = (\sigma_x + \sigma_y)/2$ with radius $R$:
 
-**σ1,2 = (σx + σy)/2 ± √[((σx − σy)/2)² + τxy²],  tan 2θp = 2τxy/(σx − σy).**
+$$\left(\sigma_\theta - \sigma_{\text{avg}}\right)^2 + \tau_\theta^2 = R^2, \qquad \sigma_{\text{avg}} = \frac{\sigma_x + \sigma_y}{2}, \qquad R = \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}.$$
 
-In Mohr's circle these are the ends of the horizontal diameter. The centre of the circle lies at σ = (σx + σy)/2 on the normal-stress axis, and the radius is R = √[((σx − σy)/2)² + τxy²]. The two faces of the original element plot as the ends of another diameter, and a rotation of the physical plane by θ moves the point around the circle by **2θ**. For the synthetic state, the centre is 50 MPa, R = √(30² + 30²) = **42.43 MPa**, so σ1 = **92.43 MPa** and σ2 = **7.57 MPa**, on planes at θp = ½ atan(2 × 30/60) = **22.5°** from the x axis. The largest in-plane shear stress is the radius, 42.43 MPa, on planes 45° away from the principal planes (90° on the circle), where the normal stress is the centre value of 50 MPa. In plane stress the third principal stress is zero, so the largest shear stress in three dimensions is the largest of half the differences between the three principal stresses, here σ1/2 = 46.21 MPa, which exceeds the in-plane value; this is why the Tresca criterion below uses all three differences.
+The faces on which $\tau_\theta = 0$ are the **principal planes**, and the extreme normal stresses on them are the **principal stresses** $\sigma_1 \ge \sigma_2$:
+
+$$\sigma_{1,2} = \frac{\sigma_x + \sigma_y}{2} \pm \sqrt{\left(\frac{\sigma_x - \sigma_y}{2}\right)^2 + \tau_{xy}^2}, \qquad \tan 2\theta_p = \frac{2\tau_{xy}}{\sigma_x - \sigma_y}.$$
+
+In Mohr's circle these lie at the ends of the horizontal diameter; a physical plane rotation of $\theta$ moves the stress point by $2\theta$ around the circle. For the synthetic state, the centre is 50 MPa, R = √(30² + 30²) = **42.43 MPa**, so σ1 = **92.43 MPa** and σ2 = **7.57 MPa**, on planes at θp = ½ atan(2 × 30/60) = **22.5°** from the $x$ axis. The largest in-plane shear stress is $\tau_{\max,\text{in-plane}} = R = 42.43\text{ MPa}$, occurring on planes $45^\circ$ away from the principal planes ($90^\circ$ on the circle) where $\sigma = \sigma_{\text{avg}} = 50\text{ MPa}$. Because the out-of-plane principal stress is $\sigma_3 = 0$, the absolute maximum shear stress in three dimensions is
+
+$$\tau_{\max,3\text{D}} = \frac{1}{2}\max\left(|\sigma_1 - \sigma_2|,\; |\sigma_1|,\; |\sigma_2|\right),$$
+
+here σ1/2 = 46.21 MPa, which exceeds the in-plane value whenever $\sigma_1$ and $\sigma_2$ share the same sign.
 
 ## Yield criteria for ductile materials
 
-A uniaxial tensile test gives one number, the yield stress σ_y. To use it for a combined state a criterion is needed.
+A uniaxial tensile test gives one yield stress $\sigma_y$. Comparing a multiaxial plane-stress state against $\sigma_y$ uses either the maximum-shear (**Tresca**) or distortion-energy (**von Mises**) criterion:
 
-- **Tresca (maximum shear):** yielding begins when the largest shear stress reaches σ_y/2. With the third principal stress included, this is max(|σ1|, |σ2|, |σ1 − σ2|) = σ_y for plane stress.
-- **von Mises (distortion energy):** yielding begins when σ_vm = √(σ1² − σ1σ2 + σ2²) = σ_y, which can also be written √(σx² − σxσy + σy² + 3τxy²).
+$$\sigma_{\text{Tresca}} = \max\left(|\sigma_1|,\; |\sigma_2|,\; |\sigma_1 - \sigma_2|\right) = \sigma_y,$$
 
-For the synthetic state, σ_vm = **88.88 MPa** by either expression and the Tresca value is 92.43 MPa. With σ_y = 120 MPa the factor of safety against first yield is **1.350** by von Mises and 1.298 by Tresca. Tresca is the more conservative of the two and the difference reaches 15% at most. In pure shear, the two criteria disagree about the shear yield stress: Tresca gives σ_y/2 = 60 MPa and von Mises gives σ_y/√3 = **69.28 MPa**; for ductile metals tested in torsion, the von Mises prediction is usually the closer.
+$$\sigma_{\text{vM}} = \sqrt{\sigma_1^2 - \sigma_1\sigma_2 + \sigma_2^2} = \sqrt{\sigma_x^2 - \sigma_x\sigma_y + \sigma_y^2 + 3\tau_{xy}^2} = \sigma_y.$$
+
+For the synthetic state, σ_vm = **88.88 MPa** by either expression and the Tresca value is 92.43 MPa. With $\sigma_y = 120\text{ MPa}$, the factor of safety against first yield is **1.350** by von Mises and 1.298 by Tresca. Tresca is the more conservative of the two, differing by at most $1 - \sqrt{3}/2 \approx 13.4\%$ (or $2/\sqrt{3} - 1 \approx 15.5\%$ in shear stress ratio). In pure shear ($\sigma_1 = -\sigma_2 = \tau$), Tresca gives $\sigma_y/2 = 60\text{ MPa}$ and von Mises gives σ_y/√3 = **69.28 MPa**; for ductile metals tested in torsion, the von Mises prediction is usually the closer.
 
 ## What the criteria do not cover
 

@@ -16,7 +16,13 @@ Use the paper starting structure 4-acetylbenzaldehyde: a para-substituted ring b
 
 An unprotected addition-capable carbon nucleophile can also attack the aldehyde. The target requires a route that controls that competition, rather than a claim that “the reagent adds to carbonyls” is sufficient. Stipulate a selective masking operation P for the aldehyde, an ethyl-addition/protonation operation N at the exposed ketone, and an operation D that restores the aldehyde while retaining the new alcohol. These selectivities are paper assumptions to be reviewed, not experimentally demonstrated conditions.
 
-Under those rules, the required order is P then N then D. Applying N before P leaves both carbonyls exposed; removing the mask before N recreates that incompatibility. Applying D before a mask exists does not perform the intended restoration. A forward audit can reject an order even when each named reaction is individually familiar.
+Under those rules, the required order is P then N then D. Across the $m! = 3! = 6$ total permutations of $\{P, N, D\}$, forward-compatibility constraints select only a single valid execution sequence:
+
+$$
+N_{\mathrm{perm}} = m! = 3! = 6, \qquad N_{\mathrm{compatible}} = 1 \quad (P \to N \to D).
+$$
+
+Applying N before P leaves both carbonyls exposed; removing the mask before N recreates that incompatibility. Applying D before a mask exists does not perform the intended restoration. A forward audit can reject an order even when each named reaction is individually familiar.
 
 ## Connect the mask to a mechanism
 
@@ -28,11 +34,23 @@ A paper compatibility matrix might declare these properties to isolate sequencin
 
 ## An atom and unsaturation ledger
 
-The starting para-disubstituted structure is C9H8O2: six ring carbons with four ring hydrogens, one aldehyde carbon/hydrogen/oxygen, and two carbons/three hydrogens/one oxygen in the acetyl group. Its DBE is six, accounting for the aromatic ring system and two carbonyls.
+The starting para-disubstituted structure is $\mathrm{C_9H_8O_2}$: six ring carbons with four ring hydrogens, one aldehyde carbon/hydrogen/oxygen, and two carbons/three hydrogens/one oxygen in the acetyl group. Its $\mathrm{DBE}$ is six, accounting for the aromatic ring system and two carbonyls.
 
-The net target transformation adds an ethyl fragment and a proton to the ketone addition product, giving C11H14O2. The final DBE is five: the aromatic contribution remains four and the retained aldehyde contributes one, while the reacted ketone carbonyl no longer contributes a double bond. A temporary protecting group is not part of the final target formula; every atom it adds must be accounted for again when it is removed.
+The net target transformation adds an ethyl fragment and a proton to the ketone addition product, giving $\mathrm{C_{11}H_{14}O_2}$ with $\Delta\mathrm{DBE} = -1$:
 
-For a conceptual ethylene-glycol acetal bookkeeping exercise, protection adds C2H6O2 and loses H2O, a net C2H4O. Deprotection reverses that net temporary contribution. This formula ledger does not establish oxygen-atom identity through reversible exchange. Isotope-resolved atom tracking needs more information than a total molecular formula.
+$$
+\mathrm{DBE}(\mathrm{C_9H_8O_2}) = \frac{2(9) + 2 - 8}{2} = 6 \;\longrightarrow\; \mathrm{DBE}(\mathrm{C_{11}H_{14}O_2}) = \frac{2(11) + 2 - 14}{2} = 5.
+$$
+
+The final DBE is five: the aromatic contribution remains four and the retained aldehyde contributes one, while the reacted ketone carbonyl no longer contributes a double bond. A temporary protecting group is not part of the final target formula; every atom it adds must be accounted for again when it is removed.
+
+For a conceptual ethylene-glycol acetal bookkeeping exercise, protection adds $\mathrm{C_2H_6O_2}$ and loses $\mathrm{H_2O}$ (net $+\mathrm{C_2H_4O}$), and deprotection cancels that exact temporary block:
+
+$$
+\mathrm{C_9H_8O_2} \;\xrightarrow[+\mathrm{C_2H_6O_2},\; -\mathrm{H_2O}]{P}\; \mathrm{C_{11}H_{12}O_3} \;\xrightarrow[+\mathrm{C_2H_5},\; +\mathrm{H}]{N}\; \mathrm{C_{13}H_{18}O_3} \;\xrightarrow[+\mathrm{H_2O},\; -\mathrm{C_2H_6O_2}]{D}\; \mathrm{C_{11}H_{14}O_2}.
+$$
+
+Deprotection reverses that net temporary contribution. This formula ledger does not establish oxygen-atom identity through reversible exchange. Isotope-resolved atom tracking needs more information than a total molecular formula.
 
 ## Stereochemistry survives the forward audit
 
@@ -42,9 +60,21 @@ Under an explicitly achiral, unbiased model the two enantiomeric addition paths 
 
 ## Yield is multiplicative only under its stated definitions
 
-For synthetic isolated fractional yields P=0.85, N=0.80 and D=0.90, the overall isolated target fraction is 0.85×0.80×0.90=0.612. From 2.00 mmol starting material, the model target amount is 1.224 mmol. Do not add yields or multiply a purity fraction again if it is already built into the isolated-yield definition.
+For an $m$-step linear sequence with independent isolated fractional step yields $y_1, y_2, \dots, y_m \in (0, 1]$, the overall fractional yield and isolated target molar amount are multiplicative products:
 
-More steps often add loss, but step count alone is not a ranking. A four-step route at 90% per step gives 0.6561, while a two-step route at 80% and 75% gives 0.60. These declared numbers favor the longer route on this one metric. Cost, hazards, selectivity, stereochemistry, scale and evidence quality are separate dimensions; the example supplies no operational comparison.
+$$
+Y_{\mathrm{overall}} = \prod_{i=1}^{m} y_i, \qquad n_{\mathrm{target}} = n_0 \prod_{i=1}^{m} y_i.
+$$
+
+For synthetic isolated fractional yields $y_P = 0.85$, $y_N = 0.80$, and $y_D = 0.90$, the overall isolated target fraction is $0.85 \times 0.80 \times 0.90 = 0.612$. From $n_0 = 2.00\ \mathrm{mmol}$ starting material, the model target amount is $2.00 \times 0.612 = 1.224\ \mathrm{mmol}$. Do not add yields or multiply a purity fraction again if it is already built into the isolated-yield definition.
+
+More steps often add loss, but step count alone is not a ranking:
+
+$$
+Y_{4\text{-step}} = (0.90)^4 = 0.6561 \;>\; Y_{2\text{-step}} = 0.80 \times 0.75 = 0.60.
+$$
+
+A four-step route at 90% per step gives 0.6561, while a two-step route at 80% and 75% gives 0.60. These declared numbers favor the longer route on this one metric. Cost, hazards, selectivity, stereochemistry, scale and evidence quality are separate dimensions; the example supplies no operational comparison.
 
 ## Rehearsal and report
 

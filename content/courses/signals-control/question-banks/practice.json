@@ -64,6 +64,32 @@
         "kind": "legacy-prototype",
         "legacy_id": "signals-control-2:check",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A first-order low-pass has τ = 0.02 s. Estimate its cutoff frequency in Hz.",
+            "solution_spec": {
+              "answer": 7.96,
+              "unit": "Hz",
+              "tolerance": 0.15,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use fc = 1/(2πτ).",
+              "solution": "fc = 1/(2π × 0.02) ≈ 7.96 Hz.",
+              "lesson_ids": [
+                "signals-control-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -158,6 +184,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A first-order system obeys dy/dt + 4y = 20u. What is its steady-state (DC) gain y/u? Enter a number.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Set dy/dt = 0, or evaluate G(s) = 20/(s + 4) at s = 0.",
+              "solution": "G(s) = 20/(s + 4); at s = 0 the DC gain is 20/4 = 5.",
+              "lesson_ids": [
+                "signals-control-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -188,6 +240,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A 140 Hz interference tone is sampled at 200 Hz with no anti-alias filter. At what apparent frequency does it appear in the sampled data? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 60,
+              "unit": "Hz",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Fold the tone frequency about the sampling frequency: |f − f_s|.",
+              "solution": "140 Hz exceeds the 100 Hz Nyquist frequency and folds to |140 − 200| = 60 Hz.",
+              "lesson_ids": [
+                "signals-control-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -218,6 +296,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At the phase-crossover frequency, a loop's magnitude is |L| = 0.25. What is the gain margin as a linear factor? Enter a number.",
+            "solution_spec": {
+              "answer": 4.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Gain margin equals 1/|L| at the phase-crossover frequency.",
+              "solution": "GM = 1/0.25 = 4.0, so loop gain can increase fourfold before nominal instability.",
+              "lesson_ids": [
+                "signals-control-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -279,6 +383,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A chamber has steady-state gain K = 0.4 °C/W. What heater power holds it 18 °C above ambient at steady state? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 45.0,
+              "unit": "W",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "At steady state, y = K u, so solve u = y/K.",
+              "solution": "u = 18/0.4 = 45 W.",
+              "lesson_ids": [
+                "signals-control-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -311,6 +441,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A chamber (K = 0.5 °C/W) is under proportional control with K_p = 30 W/°C and setpoint 24 °C above ambient. What is the steady-state error in °C? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.5,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute loop gain L = K K_p, then steady-state error e = r/(1 + L).",
+              "solution": "L = 0.5 × 30 = 15; e = 24/16 = 1.50 °C.",
+              "lesson_ids": [
+                "signals-control-5"
+              ],
+              "misconception_ids": [
+                "p-control-zero-error"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -341,6 +499,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An open-loop thermal plant has time constant 480 s and proportional loop gain KK_p = 15. What is the closed-loop time constant? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 30.0,
+              "unit": "s",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the open-loop time constant by (1 + L).",
+              "solution": "τ_cl = 480/(1 + 15) = 480/16 = 30.0 s.",
+              "lesson_ids": [
+                "signals-control-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -501,6 +685,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Convolving an input of 10 samples with an impulse response of 5 samples gives an output of how many samples? Enter the number only.",
+            "solution_spec": {
+              "answer": 14.0,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use Length = len(x) + len(h) − 1.",
+              "solution": "10 + 5 − 1 = 14.",
+              "lesson_ids": [
+                "signals-control-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -531,6 +741,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A first-order sensor (τ = 3 s) sees a unit step at t = 0. What percentage of the step does it show at t = 3 s? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 63.212,
+              "unit": "%",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 1 − e^(−t/τ) at t = τ and express as a percentage.",
+              "solution": "1 − e^(−1) = 0.6321 = 63.2%.",
+              "lesson_ids": [
+                "signals-control-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -593,6 +829,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A signal rises at 0.8 units/s and is measured by a first-order sensor with τ = 3 s. After the initial transient, by how much does the reading lag the true value? Enter the number only (units).",
+            "solution_spec": {
+              "answer": 2.4,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "A first-order sensor lags a ramp by τ seconds, so the value error is slope × τ.",
+              "solution": "0.8 × 3 = 2.4 units.",
+              "lesson_ids": [
+                "signals-control-6"
+              ],
+              "misconception_ids": [
+                "sensor-reads-true-value"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -656,6 +920,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A system has the transfer function G(s) = 40/((s + 4)(s + 5)) with time in seconds. What is its DC gain G(0)? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute s = 0 into the transfer function.",
+              "solution": "G(0) = 40/(4 × 5) = 2.0.",
+              "lesson_ids": [
+                "signals-control-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -688,6 +978,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A system has the transfer function G(s) = 40/((s + 4)(s + 10)) with time in seconds. What is the time constant of its slowest pole? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.25,
+              "unit": "s",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Identify the pole closest to the origin and take the reciprocal of its magnitude.",
+              "solution": "The poles are −4 and −10; the slowest pole is −4, giving τ = 1/4 = 0.25 s.",
+              "lesson_ids": [
+                "signals-control-7"
+              ],
+              "misconception_ids": [
+                "pole-value-as-time-constant"
+              ]
+            }
+          }
+        ]
       }
     },
     {

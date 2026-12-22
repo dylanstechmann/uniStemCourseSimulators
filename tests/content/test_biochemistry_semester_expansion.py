@@ -189,7 +189,7 @@ def test_photosynthetic_coupling_resource_and_loss_boundaries():
 
 
 def test_biochemistry_bridge_delivery_and_existing_homework_are_preserved():
-    assert len(NEW) == 16 and MANIFEST["version"] == "0.8.0"
+    assert len(NEW) == 16 and MANIFEST["version"] == "0.8.1"
     assert (
         MANIFEST["maturity"] == "partial"
         and MANIFEST["review"]["status"] == "unreviewed"

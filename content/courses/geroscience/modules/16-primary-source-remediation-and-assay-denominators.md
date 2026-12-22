@@ -54,6 +54,12 @@ Retiring `senescence-module-score` risked losing the specificity boundary showin
 - **Canonical cell-cycle arrest markers (`CDKN1A`, `CDKN1C`, `CDKN2A`, `CDKN2B`, `CDKN2D`, `RBL2`, `TP53`):** **`7 / 7` (`100%`)** belong to `FRIDMAN_SENESCENCE_UP`, whereas **`0 / 7` (`0%`)** belong to **SenMayo** (`CDKN1A` and `CDKN2A` are explicitly absent from SenMayo). Calling a cytokine-driven SenMayo rise "cellular senescence" without orthogonal cell-cycle arrest evidence and non-senescent inflammatory negative controls (such as periodontitis or gingivitis) conflates ordinary inflammation with senescence!
 - **Donor-omission sign-flip fragility (`GSE164241` vs `GSE173078`):** Across all `6 / 6` tested healthy-donor OLS age-regression suites in `GSE164241` (`13` donors each = `78` leave-one-donor-out fits), **`13 / 78` (`16.67%`)** omission fits flip the sign of the inflammation age slope, and simply adding sex/version covariates flips the observed partial-mixture slope from `+0.012570` to `−0.017653`, while `GSE173078` healthy bulk slopes are uniformly negative (`−0.232` to `−0.282`). Numerical cohort scales are never pooled (`pooling_allowed: false`).
 
+Quantifying gene-set specificity by directional panel overlap $\operatorname{Overlap}(P, G) = |P \cap G| / |P|$ and small-cohort sensitivity by the leave-one-donor-out OLS slope $\hat{\beta}^{(-i)}$ and sign-flip rate $f_{\text{flip}}$ makes the confounding concrete:
+
+$$\operatorname{Overlap}(P_{\text{infl}}, G_{\text{SenMayo}}) = \frac{7}{9} = 77.78\% \quad \text{vs.} \quad \operatorname{Overlap}(P_{\text{infl}}, G_{\text{Fridman}}) = \frac{0}{9} = 0.00\%,$$
+
+$$\hat{\beta}^{(-i)} = \frac{\sum_{j \neq i}(a_j - \bar{a}^{(-i)})(y_j - \bar{y}^{(-i)})}{\sum_{j \neq i}(a_j - \bar{a}^{(-i)})^2}, \qquad f_{\text{flip}} = \frac{1}{M}\sum_{m=1}^{M}\mathbf{1}\!\left\{\operatorname{sgn}\!\left(\hat{\beta}^{(-i_m)}\right) \neq \operatorname{sgn}\!\left(\hat{\beta}_{\text{full}}\right)\right\} = \frac{13}{78} = 16.67\%.$$
+
 ### 2. Telomere assay denominators (`TRF`, `Flow-FISH`, `qPCR T/S`) & oncogenesis negative controls
 
 In `telomere_attrition`, replacing Epitalon row 57 (`PMID:14501183`, `does_not_substantiate`) requires auditing *both* the measurement denominator and biological safety negative controls:
@@ -66,6 +72,12 @@ In `telomere_attrition`, replacing Epitalon row 57 (`PMID:14501183`, `does_not_s
 - **Disabled macroautophagy (`Klionsky et al., 2021`, `PMID:33634751`, `doi:10.1080/15548627.2020.1797280`):** Static **`LC3-II`** or `SQSTM1`/`p62` elevation is inherently **ambiguous**—it rises under *both* increased autophagosome initiation *and* blocked autophagosome–lysosome degradation! Validating productive autophagic flux requires **paired `+/-` lysosomal-turnover clamps** (such as saturating **bafilomycin A1**, chloroquine or leupeptin/NH4Cl) plus orthogonal tandem-fluorescent LC3 / multi-gene `Atg` controls, alongside late-stage timing boundaries (Majumder et al., 2011 `PMID:21980451`: prophylactic rapamycin succeeded in 3xTg-AD mice at 2 months, whereas starting at 15 months after pathology formed produced **zero benefit**).
 - **Loss of proteostasis:** Chaperone/UPR markers (`HSF1`, `HSP70`, `BiP/GRP78`, `XBP1s`, `CHOP`) are bidirectional (defense vs unresolved stress); intact 26S degron clearance and metabolic pulse-chase/SILAC half-life separate synthesis drops from true proteostasis turnover, and transgenic proteinopathy clearance (polyQ / PDAPP) does not automatically generalize to wild-type aging.
 - **Dysbiosis:** `16S` rRNA relative abundance lies on a **compositional simplex** (a taxon's percentage can rise purely because total microbial load fell), requiring quantitative microbial load (`qMP`) normalization plus metabolite denominators; and because cohoused rodents are coprophagic (and tank-mates share water), the **cage or tank**—not the individual animal—is the independent ecological replicate! Diversifying beyond single-edge acarbose via Smith 2017 (`PMID:28826469`, killifish), Barcena 2019 (`PMID:31332389`, progeroid mice) and Wilmanski 2021 (`PMID:33619379`, observational human cohort) still leaves `dysbiosis` `thin_evidence_flag = true` (`2` non-ed links).
+
+Three denominator equations govern the remediated thin-hallmark assays—paired lysosomal flux clamping, quantitative microbial profiling (`qMP`), and Kish effective sample size under cage clustering ($C$ cages of $m$ cohoused animals with intra-cage correlation $\rho_{\text{cage}}$):
+
+$$\Delta_{\text{flux}} = [\text{LC3-II}]_{\text{+BafA1}} - [\text{LC3-II}]_{\text{-BafA1}}, \qquad n_j^{\text{qMP}} = x_j \cdot N_{\text{total}}, \qquad n_{\text{eff}} = \frac{C\,m}{1 + (m - 1)\rho_{\text{cage}}} \xrightarrow{\rho_{\text{cage}} \to 1} C.$$
+
+When coprophagy drives intra-cage correlation $\rho_{\text{cage}} \to 1$, treating $C m$ individual mice as independent observations inflates apparent statistical power by a factor of $m$, whereas the true ecological degrees of freedom collapse to the number of cages $C$.
 
 ## Non-disjoint weekly hours, `R0` counterfactual longevity automation & Phase-2 freeze
 

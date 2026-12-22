@@ -1,6 +1,6 @@
 # Biochemistry I: Proteins, Enzymes & Metabolism
 
-**Maturity: partial. Version: 0.8.0.**
+**Maturity: partial. Version: 0.8.1.**
 
 A mechanistic and quantitative introduction to protein structure, enzyme kinetics, thermodynamics, central metabolism, and pathway regulation.
 

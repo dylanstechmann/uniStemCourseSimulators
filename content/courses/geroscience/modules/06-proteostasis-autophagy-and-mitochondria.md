@@ -22,11 +22,15 @@ Together these systems clear damaged proteins and organelles. Reviews of the hal
 
 ## Measuring flux, not just level
 
-The usual autophagy marker is **LC3-II**, a lipidated form of LC3 that sits on autophagosome membranes and is degraded along with the cargo inside the lysosome. Its steady-state amount depends on two things: how fast autophagosomes form and how fast they are degraded. A rise in LC3-II can therefore mean more autophagosome formation (induction) or slower degradation (a block), and these are opposite stories about the pathway.
+The usual autophagy marker is **LC3-II**, a lipidated form of LC3 that sits on autophagosome membranes and is degraded along with the cargo inside the lysosome. Modeling LC3-II abundance with autophagosome synthesis flux $J_{\text{syn}}$ and lysosomal degradation rate constant $k_{\text{deg}}$, alongside misfolded-protein proteostasis pool $U(t)$ cleared by refolding ($k_{\text{fold}}$), the proteasome ($k_{\text{UPS}}$), and autophagy ($k_{\text{auto}}$), makes the steady-state ambiguity explicit:
 
-The standard fix is a **flux assay**. Measure LC3-II (normalized to a loading control) with and without a lysosomal inhibitor that prevents degradation, such as bafilomycin A1 or chloroquine, for a fixed time. With the inhibitor, whatever formed during that time accumulates, so
+$$\frac{d[\text{LC3-II}]}{dt} = J_{\text{syn}} - k_{\text{deg}}\,[\text{LC3-II}] \implies [\text{LC3-II}]^* = \frac{J_{\text{syn}}}{k_{\text{deg}}}, \qquad \frac{dU}{dt} = k_{\text{syn},U} - (k_{\text{fold}} + k_{\text{UPS}} + k_{\text{auto}})\,U.$$
 
-**flux = LC3-II(with inhibitor) − LC3-II(without inhibitor).**
+A rise in steady-state $[\text{LC3-II}]^*$ can therefore reflect *either* higher autophagosome initiation ($J_{\text{syn}} \uparrow$, induction) *or* impaired lysosomal degradation ($k_{\text{deg}} \downarrow$, a block), and these are opposite stories about the pathway.
+
+The standard fix is a **flux assay**. Measure LC3-II (normalized to a loading control) with and without a saturating lysosomal inhibitor that sets $k_{\text{deg}} \approx 0$ (such as bafilomycin A1 or chloroquine) for a fixed window $\Delta t$. With degradation clamped, newly formed LC3-II accumulates linearly ($d[\text{LC3-II}]/dt \approx J_{\text{syn}}$), isolating synthesis flux:
+
+$$\text{Flux} = [\text{LC3-II}]_{\text{+inh}}(\Delta t) - [\text{LC3-II}]_{\text{-inh}} \approx J_{\text{syn}}\,\Delta t.$$
 
 Flux estimates the delivery of LC3-II to the lysosome per unit time, which is closer to pathway activity than any single level. Good practice adds a second readout, such as the cargo receptor p62, which accumulates when degradation is impaired, and uses independent cultures as the replicate unit. The inhibitor must be shown to work (a control that LC3-II rises in the young cells), and one time point does not give a rate unless accumulation is roughly linear over that window.
 
@@ -34,7 +38,11 @@ Flux estimates the delivery of LC3-II to the lysosome per unit time, which is cl
 
 Mitochondria make most of a cell's ATP and produce reactive oxygen species (ROS) as by-products. The older view that ROS damage simply accumulates and causes aging is now regarded as too simple: ROS also act as signals, and supplementing antioxidants has not consistently extended lifespan in animal or human studies. What is better established is that damaged mitochondria are removed by mitophagy and replaced, and that mitochondrial DNA (mtDNA) mutations accumulate in some tissues.
 
-Two features make mtDNA mutations hard to interpret. A cell holds many mtDNA copies, so a mutation may be present in only some of them (**heteroplasmy**). And a biochemical defect often appears only when the mutant fraction in a cell exceeds a high threshold that depends on the mutation, so a tissue can carry many mutant copies on average yet few cells that are actually defective. Averages again hide structure: what matters is the number of cells above threshold.
+Two features make mtDNA mutations hard to interpret. A cell holds many mtDNA copies, so a mutation may be present in only some fraction $h_i \in [0, 1]$ of them (**heteroplasmy**). And a biochemical defect often appears only when $h_i$ exceeds a high mutation-specific threshold $h_{\text{crit}}$, so the fraction of biochemically impaired cells in a sample of $N$ cells is the tail exceedance proportion
+
+$$P_{\text{def}} = \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}\!\left\{h_i > h_{\text{crit}}\right\},$$
+
+which is not determined by the tissue mean $\bar{h} = \frac{1}{N}\sum_{i=1}^N h_i$. A tissue can carry many mutant copies on average yet few cells that are actually defective, or carry a modest mean with a clinically relevant tail above $h_{\text{crit}}$. Averages again hide structure: what matters is the number of cells above threshold.
 
 ## Cause or consequence
 
@@ -61,7 +69,11 @@ The values are **synthetic teaching data**: LC3-II normalized to a loading contr
 
 ## Worked example
 
-Young flux = 3.0 − 1.0 = 2.0. Old flux = 2.4 − 1.8 = 0.6. The old cells have a *higher* steady-state LC3-II (1.8 against 1.0) but only 30% of the flux, which fits slower degradation of autophagosomes, not induction. In a separate set of 200 cells scored for mtDNA heteroplasmy, 34 had a mutant fraction above a pre-set 70% threshold, so 17% of cells are above threshold even if the average mutant fraction looks small.
+From the synthetic 2-hour lysosomal-clamp table:
+
+$$\text{Flux}_{\text{young}} = 3.0 - 1.0 = 2.0, \qquad \text{Flux}_{\text{old}} = 2.4 - 1.8 = 0.6, \qquad \frac{\text{Flux}_{\text{old}}}{\text{Flux}_{\text{young}}} = \frac{0.6}{2.0} = 0.30 \; (30\%).$$
+
+The old cells have a *higher* steady-state LC3-II ($1.8$ against $1.0$) but only $30\%$ of the flux—implying a steep drop in lysosomal degradation rate constant ($k_{\text{deg,old}}/k_{\text{deg,young}} = (0.6/1.8)/(2.0/1.0) \approx 0.17$), which fits slower degradation of autophagosomes, not induction. In a separate set of $N = 200$ cells scored for mtDNA heteroplasmy, $34$ had $h_i > 0.70$, so $P_{\text{def}} = 34/200 = 17\%$ of cells are above threshold even if the average mutant fraction looks small.
 
 ## Limits of this lesson
 

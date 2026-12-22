@@ -24,17 +24,39 @@ Regioselectivity depends on accessible beta positions, steric factors and reacti
 
 ## Two rates from one substrate
 
-Use a synthetic fixed-environment model with substrate S consumed through two irreversible routes. Substitution rate is r_sub=k_sub[S][Nu], with k_sub=0.020 L/(mol·s), and elimination rate is r_elim=k_elim[S][B], with k_elim=0.010 L/(mol·s). Stipulate nearly constant free Nu=0.10 and B=0.20 mol/L, and initial S=0.050 mol/L. Each initial route rate is 0.000100 mol/(L·s).
+Use a synthetic fixed-environment model with substrate $\mathrm{S}$ consumed through two irreversible parallel routes (substitution and elimination) under buffered free nucleophile $[\mathrm{Nu}]$ and base $[\mathrm{B}]$:
 
-The effective first-order constants are a=0.0020 and b=0.0020 s⁻¹. Substrate obeys dS/dt=−(a+b)S, so its half-life is ln 2/0.004≈173.2868 s. The substitution fraction of converted substrate is a/(a+b)=0.5 under the constant parallel-route assumptions. Equal branching here follows from the stipulated effective rates, not a universal prediction for any primary or secondary substrate.
+$$
+r_{\mathrm{sub}} = k_{\mathrm{sub}}[\mathrm{S}][\mathrm{Nu}] = a[\mathrm{S}], \qquad r_{\mathrm{elim}} = k_{\mathrm{elim}}[\mathrm{S}][\mathrm{B}] = b[\mathrm{S}],
+$$
 
-Each route forms a distinct product in this simplified network, so product sum equals substrate consumed. At complete model conversion each product reaches 0.025 mol/L. At finite time the product amounts are 0.5(S₀−S), not 0.5S₀ regardless of conversion. Product ratio, conversion and recovered yield are separate quantities and should not be reported interchangeably.
+where $a = k_{\mathrm{sub}}[\mathrm{Nu}]$ and $b = k_{\mathrm{elim}}[\mathrm{B}]$ are effective pseudo-first-order rate constants. Stipulate $k_{\mathrm{sub}} = 0.020\ \mathrm{L/(mol\cdot s)}$, $k_{\mathrm{elim}} = 0.010\ \mathrm{L/(mol\cdot s)}$, nearly constant free $[\mathrm{Nu}] = 0.10\ \mathrm{mol/L}$ and $[\mathrm{B}] = 0.20\ \mathrm{mol/L}$, and initial $[\mathrm{S}]_0 = 0.050\ \mathrm{mol/L}$. Then $a = 0.0020\ \mathrm{s}^{-1}$, $b = 0.0020\ \mathrm{s}^{-1}$, and each initial route rate is $0.000100\ \mathrm{mol/(L\cdot s)}$.
+
+Summing both loss channels yields the substrate mass-balance ODE, exponential decay, and half-life:
+
+$$
+\frac{d[\mathrm{S}]}{dt} = -(a + b)[\mathrm{S}] \implies [\mathrm{S}]\,(t) = [\mathrm{S}]_0 e^{-(a + b)t}, \qquad t_{1/2} = \frac{\ln 2}{a + b} = \frac{\ln 2}{0.0040\ \mathrm{s}^{-1}} \approx 173.2868\ \mathrm{s}.
+$$
+
+Integrating $\frac{d[\mathrm{P}_{\mathrm{sub}}]}{dt} = a[\mathrm{S}]\,(t)$ and $\frac{d[\mathrm{P}_{\mathrm{elim}}]}{dt} = b[\mathrm{S}]\,(t)$ from zero initial products shows that the branching fraction $\phi_{\mathrm{sub}}$ is time-independent while actual product concentrations track total conversion $[\mathrm{S}]_0 - [\mathrm{S}]\,(t)$:
+
+$$
+\phi_{\mathrm{sub}} = \frac{a}{a + b} = 0.5, \qquad [\mathrm{P}_{\mathrm{sub}}]\,(t) = \frac{a}{a + b}\left([\mathrm{S}]_0 - [\mathrm{S}]\,(t)\right) = \phi_{\mathrm{sub}}[\mathrm{S}]_0\!\left(1 - e^{-(a+b)t}\right).
+$$
+
+Equal branching here follows from the stipulated effective rates, not a universal prediction for any primary or secondary substrate. Each route forms a distinct product in this simplified network, so product sum equals substrate consumed: $[\mathrm{P}_{\mathrm{sub}}]\,(t) + [\mathrm{P}_{\mathrm{elim}}]\,(t) = [\mathrm{S}]_0 - [\mathrm{S}]\,(t)$. At complete model conversion each product reaches $0.025\ \mathrm{mol/L}$. At finite time the product amounts are $0.5([\mathrm{S}]_0 - [\mathrm{S}])$, not $0.5[\mathrm{S}]_0$ regardless of conversion. Product ratio, conversion and recovered yield are separate quantities and should not be reported interchangeably.
 
 ## What a rate law can establish
 
 Doubling Nu while holding B and the remaining conditions fixed doubles a in this construction. It increases the substitution branching fraction and accelerates total disappearance. If the same physical species plays both roles, however, its perturbation can change both effective constants; the independent-change calculation would describe a different constraint. State what is held fixed before comparing pathways.
 
 An empirical second-order dependence can be compatible with a concerted mechanism, but it does not uniquely prove every microscopic event. Likewise, a first-order observed decay can arise from a bimolecular process with a nearly constant excess reactant. Intermediate-sensitive evidence and stereochemical observations can add constraints. This lesson provides no laboratory procedure for obtaining them.
+
+When two rapidly interconverting substrate conformers $\mathrm{C}_1 \rightleftharpoons \mathrm{C}_2$ ($K_{\mathrm{conf}} = [\mathrm{C}_2]/[\mathrm{C}_1]$) lead irreversibly to competing products $\mathrm{P}_1$ and $\mathrm{P}_2$ (for example, chair conformers undergoing trans-diaxial $\mathrm{E2}$ versus $\mathrm{S_N2}$), the Curtin–Hammett principle shows that the product ratio depends solely on the difference in transition-state free energies $\Delta\Delta G^\ddagger = G^\ddagger_2 - G^\ddagger_1$, not on the ground-state conformer ratio alone:
+
+$$
+\frac{[\mathrm{P}_2]}{[\mathrm{P}_1]} = \frac{k_2}{k_1} K_{\mathrm{conf}} = \exp\!\left(-\frac{G^\ddagger_2 - G^\ddagger_1}{RT}\right).
+$$
 
 Solvent affects solvation, ionization and nucleophile availability. Protonation can suppress a free donor while changing acid/base pathways. Temperature can change rate competition without simply choosing “substitution” or “elimination” as a switch. The declared constants summarize one synthetic environment and cannot be transplanted to another substrate or solvent as measured values.
 

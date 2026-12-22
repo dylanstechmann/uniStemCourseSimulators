@@ -33,6 +33,32 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic two-state protein model, the unfolding standard free energy is ΔG_unfold = +3.50 kJ/mol at T = 310.0 K (R = 8.31446 × 10⁻³ kJ/(mol·K)). Calculate the equilibrium folded fraction f_F. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.7954204773677495,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute RT at 310.0 K and evaluate 1 / (1 + exp(−ΔG_unfold / RT)) rather than reusing the base value.",
+              "solution": "At T = 310.0 K, RT = 2.5775 kJ/mol, so ΔG_unfold/(RT) = 1.3579 and f_F = 1 / (1 + exp(−1.3579)) = 0.7954 under this synthetic two-state model.",
+              "lesson_ids": [
+                "biophysics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -66,6 +92,34 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic two-state domain with negligible heat-capacity change has unfolding enthalpy ΔH = 165.0 kJ/mol and unfolding entropy ΔS = 0.500 kJ/(mol·K). Calculate the melting midpoint temperature T_m in kelvin. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 330.0,
+              "unit": "K",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "temperature": 1
+              }
+            },
+            "feedback": {
+              "hint": "Set ΔG_unfold = ΔH − T_m ΔS = 0 using the alternate enthalpy and entropy values.",
+              "solution": "T_m = ΔH / ΔS = 165.0 / 0.500 = 330.0 K for this synthetic constant-enthalpy domain.",
+              "lesson_ids": [
+                "biophysics-1"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -317,6 +371,34 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic solute with 3D diffusivity D = 25.0 μm²/s diffuses across a distance L = 15.0 μm. Using τ = L² / (6D), calculate the characteristic 3D diffusive transit time in seconds. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 1.5,
+              "unit": "s",
+              "tolerance": 0.02,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Square L = 15.0 μm and divide by 6 × 25.0 μm²/s.",
+              "solution": "τ = 15.0² / (6 × 25.0) = 225 / 150 = 1.50 s under this synthetic isotropic diffusion model.",
+              "lesson_ids": [
+                "biophysics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -348,6 +430,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Calculate the Stokes–Einstein translational diffusivity D (in μm²/s) of an alternate synthetic 5.00 nm radius sphere in aqueous buffer of viscosity η = 0.890 mPa·s at T = 298.0 K (k_B = 1.38065 × 10⁻²³ J/K). Enter the number only, in μm²/s.",
+            "solution_spec": {
+              "answer": 49.04996787235052,
+              "unit": "",
+              "tolerance": 0.8,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate D = k_B T / (6π η a) in SI units with η = 8.90 × 10⁻⁴ Pa·s and a = 5.00 × 10⁻⁹ m, then convert to μm²/s.",
+              "solution": "D = (1.38065 × 10⁻²³ × 298.0) / (6π × 8.90 × 10⁻⁴ × 5.00 × 10⁻⁹) = 4.905 × 10⁻¹¹ m²/s = 49.05 μm²/s in this synthetic Stokes–Einstein model.",
+              "lesson_ids": [
+                "biophysics-2"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -597,6 +705,32 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic worm-like chain with persistence length L_p = 50.0 nm and contour length L = 250.0 nm is stretched to x = 200.0 nm at k_B T = 4.114 pN·nm. Using the Marko–Siggia formula, compute the entropic restoring force in pN. Enter the number only, in pN.",
+            "solution_spec": {
+              "answer": 0.5595040000000002,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute fractional extension x/L = 0.80 first, then substitute into (k_B T / L_p)[1/(4(1 − x/L)²) − 1/4 + x/L].",
+              "solution": "With x/L = 0.80, F = (4.114 / 50.0) × [1/(4 × 0.20²) − 0.25 + 0.80] = 0.08228 × 6.80 = 0.5595 pN for this synthetic polymer.",
+              "lesson_ids": [
+                "biophysics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -630,6 +764,34 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Calculate the exact Kratky–Porod RMS end-to-end distance (in nm) of an alternate synthetic worm-like chain with contour length L = 300.0 nm and persistence length L_p = 60.0 nm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 169.84850078347296,
+              "unit": "nm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate ⟨R²⟩ = 2 L_p L [1 − (L_p/L)(1 − exp(−L/L_p))] with L/L_p = 5.0, then take the square root.",
+              "solution": "With L/L_p = 5.0, ⟨R²⟩ = 2 × 60.0 × 300.0 × [1 − 0.20 × (1 − exp(−5))] = 28,848.5 nm², giving R_rms = 169.85 nm in this synthetic model.",
+              "lesson_ids": [
+                "biophysics-3"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -898,6 +1060,34 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic aqueous buffer at 298 K contains 120.0 mM NaCl and 30.0 mM MgCl₂. Using λ_D = 0.304 / √I nm, compute the Debye screening length in nm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.6633823863174169,
+              "unit": "nm",
+              "tolerance": 0.01,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Compute ionic strength I = 0.5 Σ c_i z_i² in molarity (with z² = 4 for Mg²⁺ and 60.0 mM Cl⁻ from MgCl₂) before taking 0.304 / √I.",
+              "solution": "I = 0.5 × (0.120 + 0.120 + 0.030 × 4 + 0.060) = 0.210 M, so λ_D = 0.304 / √0.210 = 0.6634 nm under this synthetic Debye–Hückel model.",
+              "lesson_ids": [
+                "biophysics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -929,6 +1119,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic membrane compartment contains 120.0 mM fixed negative charge equivalents (c_fix = 120.0 mM) equilibrated against an external 80.0 mM KCl reservoir. Calculate the Donnan cation ratio r_D = [K⁺]_in / [K⁺]_out. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 2.0,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute u = c_fix / (2 c₀) = 0.75 and evaluate r_D = u + √(u² + 1).",
+              "solution": "With c_fix / (2 c₀) = 120.0 / 160.0 = 0.75, r_D = 0.75 + √(0.75² + 1) = 0.75 + 1.25 = 2.000 for this synthetic Donnan partition.",
+              "lesson_ids": [
+                "biophysics-4"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -1195,6 +1411,32 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic amphiphile has tail volume v = 0.640 nm³, headgroup area a₀ = 0.750 nm², and critical tail length l_c = 1.80 nm. Compute the dimensionless critical packing parameter P. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.47407407407407404,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate P = v / (a₀ l_c) with the alternate synthetic geometry.",
+              "solution": "P = 0.640 / (0.750 × 1.80) = 0.4741 (between 1/3 and 1/2, indicating a synthetic cylindrical-micelle geometry).",
+              "lesson_ids": [
+                "biophysics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1228,6 +1470,34 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic membrane tether is pulled from a vesicle of bending modulus κ_b = 128.0 pN·nm at fixed lateral tension σ = 0.040 pN/nm (zero spontaneous curvature). Compute the equilibrium tether radius R_t in nm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 40.0,
+              "unit": "nm",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate R_t = √(κ_b / (2 σ)) using the alternate modulus and tension.",
+              "solution": "R_t = √(128.0 / (2 × 0.040)) = √1600 = 40.0 nm under this synthetic Helfrich model.",
+              "lesson_ids": [
+                "biophysics-5"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -1482,6 +1752,37 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At T = 298.15 K (RT/F = 25.693 mV), an alternate synthetic membrane separates [Ca²⁺]_out = 2.50 mM from [Ca²⁺]_in = 0.500 μM (5.00 × 10⁻⁴ mM). Compute the Nernst equilibrium potential E_Ca in mV. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 109.4161223335287,
+              "unit": "mV",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 2,
+                "mass": 1,
+                "time": -3,
+                "current": -1
+              }
+            },
+            "feedback": {
+              "hint": "Convert both concentrations to the same unit to form [Ca²⁺]_out / [Ca²⁺]_in = 5000 and divide RT/F by z = +2.",
+              "solution": "E_Ca = (25.693 / 2) × ln(5000) = 12.8465 × 8.5172 = 109.42 mV in this synthetic Nernst model.",
+              "lesson_ids": [
+                "biophysics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1513,6 +1814,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At 298.15 K (RT/F = 25.693 mV), an alternate synthetic cell model has [K⁺]_o = 5.0 mM, [K⁺]_i = 140.0 mM, [Na⁺]_o = 145.0 mM, [Na⁺]_i = 15.0 mM, [Cl⁻]_o = 110.0 mM, [Cl⁻]_i = 10.0 mM, with P_K : P_Na : P_Cl = 1.0 : 0.08 : 0.30. Compute the GHK potential V_m in mV. Enter the number only, in mV.",
+            "solution_spec": {
+              "answer": -56.13084188178835,
+              "unit": "",
+              "tolerance": 0.3,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Place extracellular cations and intracellular Cl⁻ in the numerator, and intracellular cations and extracellular Cl⁻ in the denominator.",
+              "solution": "Numerator = 1.0(5.0) + 0.08(145.0) + 0.30(10.0) = 19.60; denominator = 1.0(140.0) + 0.08(15.0) + 0.30(110.0) = 174.20; V_m = 25.693 × ln(19.60 / 174.20) = -56.13 mV.",
+              "lesson_ids": [
+                "biophysics-6"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -1781,6 +2108,34 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic two-state Markov ion channel (C ↔ O) has opening rate k_o = 80.0 s⁻¹ and closing rate k_c = 160.0 s⁻¹ at fixed voltage. Calculate its mean open dwell time in milliseconds (ms). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 6.25,
+              "unit": "ms",
+              "tolerance": 0.05,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Mean open dwell time depends only on the exit rate from the open state: ⟨τ_O⟩ = 1 / k_c.",
+              "solution": "⟨τ_O⟩ = 1 / 160.0 s⁻¹ = 0.00625 s = 6.25 ms in this synthetic Markov model.",
+              "lesson_ids": [
+                "biophysics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1812,6 +2167,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic membrane patch contains N = 400 independent two-state channels, each with open probability P_O = 0.250 and unitary current i = 3.00 pA. Calculate the standard deviation σ_I of the stationary macroscopic current in pA. Enter the number only, in pA.",
+            "solution_spec": {
+              "answer": 25.98076211353316,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate σ_I = i √(N P_O (1 − P_O)) using the alternate channel count, open probability, and unitary current.",
+              "solution": "σ_I² = 400 × 3.00² × 0.250 × 0.750 = 675.0 pA², giving σ_I = 25.98 pA for this synthetic patch.",
+              "lesson_ids": [
+                "biophysics-7"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -2080,6 +2461,32 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic slip bond has zero-force off-rate k₀ = 0.080 s⁻¹ and transition distance x‡ = 0.50 nm at k_B T = 4.114 pN·nm. Calculate its Bell dissociation rate k_off under constant force F = 12.0 pN in s⁻¹. Enter the number only, in s⁻¹.",
+            "solution_spec": {
+              "answer": 0.34393794483829576,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute F x‡ / (k_B T) = 6.0 / 4.114 first, then multiply k₀ by the exponential.",
+              "solution": "F x‡ / (k_B T) = 12.0 × 0.50 / 4.114 = 1.4584, giving k_off = 0.080 × exp(1.4584) = 0.3439 s⁻¹ under this synthetic Bell model.",
+              "lesson_ids": [
+                "biophysics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2111,6 +2518,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic reversible two-state molecular motor takes discrete steps of δ = 10.0 nm with zero-load forward-to-backward rate ratio k_+⁰ / k_-⁰ = 5.00 × 10⁴ at k_B T = 4.114 pN·nm. Calculate its stall force F_stall in pN. Enter the number only, in pN.",
+            "solution_spec": {
+              "answer": 4.4512567862063905,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate F_stall = (k_B T / δ) ln(k_+⁰ / k_-⁰) using the alternate step size and rate ratio.",
+              "solution": "F_stall = (4.114 / 10.0) × ln(5.00 × 10⁴) = 0.4114 × 10.8198 = 4.451 pN in this synthetic motor model.",
+              "lesson_ids": [
+                "biophysics-8"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -2377,6 +2810,32 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic microfluidic channel of length L = 180.0 μm, buffer flows at v = 1.20 μm/s carrying a solute of diffusivity D = 30.0 μm²/s. Calculate the dimensionless Péclet number Pe. Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 7.2,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute Pe = v L / D with all lengths in μm and times in s.",
+              "solution": "Pe = (1.20 × 180.0) / 30.0 = 7.20 (advection-dominated synthetic transport).",
+              "lesson_ids": [
+                "biophysics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2410,6 +2869,34 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic morphogen diffuses with D = 49.0 μm²/s and clears with first-order rate constant k = 0.040 s⁻¹ in a stationary 1D tissue. Calculate its steady exponential decay length λ in micrometers. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 35.0,
+              "unit": "μm",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate λ = √(D / k) with the alternate diffusivity and clearance rate.",
+              "solution": "λ = √(49.0 / 0.040) = √1225 = 35.0 μm under this synthetic reaction–diffusion model.",
+              "lesson_ids": [
+                "biophysics-9"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -2680,6 +3167,34 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Calculate the Abbe lateral diffraction limit (in nm) for an alternate synthetic red fluorescence channel at wavelength λ = 630.0 nm imaged through an objective of numerical aperture NA = 1.40. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 225.00000000000003,
+              "unit": "nm",
+              "tolerance": 0.5,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate d_Abbe = λ / (2 NA) with λ = 630.0 nm and NA = 1.40.",
+              "solution": "d_Abbe = 630.0 / (2 × 1.40) = 225.0 nm under idealized synthetic diffraction optics.",
+              "lesson_ids": [
+                "biophysics-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2711,6 +3226,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Under idealized synthetic FRET assumptions (γ_FRET = 1, κ² = 2/3) with Förster radius R₀ = 5.20 nm, an alternate construct exhibits corrected FRET efficiency E = 0.650. Calculate the donor–acceptor separation r in nm. Enter the number only, in nm.",
+            "solution_spec": {
+              "answer": 4.690247834252991,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Invert E = 1 / (1 + (r/R₀)⁶) to r = R₀ ((1 − E)/E)^(1/6) with E = 0.650.",
+              "solution": "r = 5.20 × (0.350 / 0.650)^(1/6) = 5.20 × 0.9020 = 4.690 nm in this synthetic FRET model.",
+              "lesson_ids": [
+                "biophysics-10"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -2979,6 +3520,32 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic optical-trap calibration, a trapped bead exhibits thermal position variance ⟨Δx²⟩ = 50.0 nm² at k_B T = 4.114 pN·nm. Using the equipartition theorem, compute the trap stiffness k_equip in pN/nm. Enter the number only, in pN/nm.",
+            "solution_spec": {
+              "answer": 0.08227999999999999,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide k_B T = 4.114 pN·nm by the alternate variance 50.0 nm².",
+              "solution": "k_equip = 4.114 / 50.0 = 0.08228 pN/nm under this synthetic harmonic-trap model.",
+              "lesson_ids": [
+                "biophysics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3010,6 +3577,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic FCS measurement with radial beam waist w_xy = 0.240 μm records a characteristic diffusion lag time τ_D = 0.360 ms. Calculate the solute translational diffusivity D in μm²/s. Enter the number only, in μm²/s.",
+            "solution_spec": {
+              "answer": 39.99999999999999,
+              "unit": "",
+              "tolerance": 0.5,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert τ_D = 0.360 ms to 3.60 × 10⁻⁴ s and evaluate D = w_xy² / (4 τ_D).",
+              "solution": "D = (0.240²) / (4 × 3.60 × 10⁻⁴) = 0.0576 / 0.00144 = 40.0 μm²/s for this synthetic FCS trace.",
+              "lesson_ids": [
+                "biophysics-11"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -3543,6 +4136,32 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic 3-state nonequilibrium cycle (1 → 2 → 3 → 1) has forward rates (60, 120, 50) s⁻¹ and reverse rates (6, 4, 2) s⁻¹ at k_B T = 4.114 pN·nm. Calculate the cycle affinity A in pN·nm. Enter the number only, in pN·nm.",
+            "solution_spec": {
+              "answer": 36.70781624424339,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute the product ratio (k₁₂ k₂₃ k₃₁) / (k₂₁ k₃₂ k₁₃) = 7500 and multiply its natural logarithm by k_B T.",
+              "solution": "Product ratio = (60 × 120 × 50) / (6 × 4 × 2) = 7500; A = 4.114 × ln(7500) = 36.708 pN·nm in this synthetic NESS model.",
+              "lesson_ids": [
+                "biophysics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -3574,6 +4193,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic steady-state molecular clock dissipates Σ_τ = 250.0 k_B of total entropy over observation interval τ. According to the Thermodynamic Uncertainty Relation (TUR), what is the minimum possible coefficient of variation (CV = √Var / ⟨J⟩) of any integrated current? Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 0.08944271909999159,
+              "unit": "",
+              "tolerance": 0.002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve CV_min = √(2 / (Σ_τ / k_B)) with Σ_τ / k_B = 250.0.",
+              "solution": "CV_min = √(2 / 250.0) = √0.0080 = 0.08944 under the synthetic Markov TUR bound.",
+              "lesson_ids": [
+                "biophysics-13"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -4126,6 +4771,34 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic microsphere (Stokes drag γ = 9.420 × 10⁻⁶ pN·s/nm) sits in an optical trap of stiffness k_trap = 0.060 pN/nm. Calculate the trap relaxation time τ_trap = γ / k_trap in milliseconds (ms). Enter the value and unit.",
+            "solution_spec": {
+              "answer": 0.157,
+              "unit": "ms",
+              "tolerance": 0.002,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "time": 1
+              }
+            },
+            "feedback": {
+              "hint": "Divide γ by k_trap to obtain seconds, then multiply by 1000 for milliseconds.",
+              "solution": "τ_trap = (9.420 × 10⁻⁶) / 0.060 = 1.570 × 10⁻⁴ s = 0.1570 ms in this synthetic overdamped trap model.",
+              "lesson_ids": [
+                "biophysics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -4157,6 +4830,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic polyelectrolyte tether of persistence length L_p = 50.0 nm is held at tensile force F = 1.80 pN at k_B T = 4.114 pN·nm. Calculate the dimensionless force ratio f̃ = F L_p / (k_B T). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 21.876519202722413,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply F = 1.80 pN by L_p = 50.0 nm and divide by k_B T = 4.114 pN·nm.",
+              "solution": "f̃ = (1.80 × 50.0) / 4.114 = 21.88 (strongly stretched synthetic WLC regime).",
+              "lesson_ids": [
+                "biophysics-14"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },
@@ -4393,6 +5092,34 @@
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Compete two alternate synthetic Helfrich membrane models producing identical tether force F_t = 22.62 pN: Model A has κ_b = 72.0 pN·nm, σ = 0.090 pN/nm; Model B has κ_b = 288.0 pN·nm, σ = 0.0225 pN/nm. Calculate Model A's equilibrium tether radius R_t in nm. Enter the value and unit.",
+            "solution_spec": {
+              "answer": 20.0,
+              "unit": "nm",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": {
+                "length": 1
+              }
+            },
+            "feedback": {
+              "hint": "Evaluate R_t(A) = √(κ_b / (2 σ)) using Model A's alternate parameters.",
+              "solution": "R_t(A) = √(72.0 / (2 × 0.090)) = √400 = 20.0 nm (versus 80.0 nm for Model B) in this synthetic identifiability check.",
+              "lesson_ids": [
+                "biophysics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -4424,6 +5151,32 @@
         "kind": "original",
         "modifications": [
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Two alternate force-degenerate synthetic Helfrich membrane models both yield tether force F_t = 16.86 pN: Model A has κ_b = 40.0 pN·nm, σ = 0.090 pN/nm, and Model B has κ_b = 360.0 pN·nm, σ = 0.010 pN/nm. Calculate the predicted tether radius ratio R_t(B) / R_t(A). Enter the dimensionless number only.",
+            "solution_spec": {
+              "answer": 9.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute R_t = √(κ_b / (2 σ)) for both alternate models and take R_t(B) / R_t(A).",
+              "solution": "R_t(B) = √(360.0 / 0.020) = 134.16 nm and R_t(A) = √(40.0 / 0.180) = 14.91 nm, so R_t(B) / R_t(A) = 9.0 in this synthetic model.",
+              "lesson_ids": [
+                "biophysics-15"
+              ],
+              "misconception_ids": []
+            }
+          }
         ]
       }
     },

@@ -12,25 +12,33 @@ By the end of this lesson, you should be able to:
 
 ## Reliability: how much of the variation is real
 
-Suppose a synthetic biological-age score varies between people with a standard deviation of 5 years, and repeated measurements of the same person on the same day (different samples, batches or runs) vary with a within-person standard deviation of 3 years. The **intraclass correlation coefficient** is the share of total variance due to real differences between people:
+In a classical random-effects measurement model, reading $j$ on individual $i$ decomposes as $X_{ij} = \mu + b_i + \varepsilon_{ij}$, where true individual values vary with between-person variance $\sigma_{\text{between}}^2$ and independent repeat measurements vary with within-person error variance $\sigma_{\text{within}}^2$. Suppose a synthetic biological-age score has $\sigma_{\text{between}} = 5$ years and $\sigma_{\text{within}} = 3$ years. The **intraclass correlation coefficient ($\text{ICC}$)** is the share of total variance due to real differences between people:
 
-**ICC = σ²_between / (σ²_between + σ²_within)** = 5² / (5² + 3²) = 0.735.
+$$\text{ICC}_1 = \frac{\sigma_{\text{between}}^2}{\sigma_{\text{between}}^2 + \sigma_{\text{within}}^2} = \frac{5^2}{5^2 + 3^2} = \frac{25}{34} \approx 0.735.$$
 
-An ICC of 0.74 means about 26% of the variation in a single reading is measurement noise. That can be acceptable for comparing groups, where noise averages out over many people, while still being too noisy for judging one person.
+An $\text{ICC}$ of $0.74$ means about $26\%$ of the variation in a single reading is measurement noise. That can be acceptable for comparing groups, where noise averages out over many people, while still being too noisy for judging one person.
 
 ## The smallest detectable change
 
-For one person measured twice, the difference between readings has a standard deviation of √2 × σ_within. A change is distinguishable from measurement noise at about 95% confidence only if it exceeds
+For one person measured twice ($X_{i2} - X_{i1} = \varepsilon_{i2} - \varepsilon_{i1}$ under zero true change), independent errors add in variance, so $\operatorname{SD}(X_{i2} - X_{i1}) = \sqrt{2}\,\sigma_{\text{within}}$. A change is distinguishable from measurement noise at $95\%$ confidence ($z_{0.975} \approx 1.96$) only if its magnitude exceeds the **smallest detectable change ($\text{SDC}$)**:
 
-**SDC = 1.96 × √2 × σ_within** = 1.96 × 1.414 × 3 = 8.3 years.
+$$\text{SDC}_1 = 1.96\sqrt{2}\,\sigma_{\text{within}} = 1.96 \times 1.4142 \times 3 \approx 8.32\text{ years}.$$
 
-So an individual whose score drops by 4 years between two tests has not shown a change the measurement can detect. Claims such as "my biological age fell by four years" based on two readings of a marker with these properties are within noise.
+So an individual whose score drops by $4$ years between two tests has not shown a change the measurement can detect. Claims such as "my biological age fell by four years" based on two readings of a marker with these properties are within noise.
 
-**Averaging helps.** If each time point uses the mean of 3 independent measurements, the within-person SD falls to 3/√3 = 1.73, the SDC to 4.8 years, and the ICC of the averaged score rises to 0.893. Technical replicates reduce only the technical component of noise; day-to-day biological fluctuation needs measurements on different days.
+**Averaging helps.** If each time point uses the mean of $k$ independent measurements, the within-person variance drops by $1/k$ ($\sigma_{\text{within},k} = \sigma_{\text{within}}/\sqrt{k}$), shrinking $\text{SDC}$ and raising $\text{ICC}$ (the Spearman–Brown scaling law):
+
+$$\text{SDC}_k = \frac{\text{SDC}_1}{\sqrt{k}}, \qquad \text{ICC}_k = \frac{\sigma_{\text{between}}^2}{\sigma_{\text{between}}^2 + \sigma_{\text{within}}^2 / k}.$$
+
+For $k = 3$, $\sigma_{\text{within},3} = 3/\sqrt{3} \approx 1.732$ years, $\text{SDC}_3 = 8.316/\sqrt{3} \approx 4.80$ years, and $\text{ICC}_3 = 25/(25 + 3) = 25/28 \approx 0.893$. Technical replicates reduce only the technical component of noise; day-to-day biological fluctuation needs measurements on different days.
 
 ## From predictor to surrogate endpoint
 
-A marker that predicts outcomes across people is a **predictor**. To serve as a **surrogate endpoint** for an intervention, more is needed: the intervention's effect on the outcome must run through the marker, so that changing the marker by a given amount reliably changes the outcome by a predictable amount. Several things can break this:
+A marker that predicts outcomes across people is a **predictor** (high observational $\text{AUROC}$ or hazard gradient). To serve as a **surrogate endpoint** for an intervention, the **proportion of treatment effect explained ($\text{PTE}$)** must be close to $1$:
+
+$$\text{PTE} = 1 - \frac{\tau_{\text{direct (unmediated)}}}{\tau_{\text{total}}}.$$
+
+Several things can break this relation:
 
 - **Confounding of the prediction:** the marker may track something else that causes the outcome (overall health, smoking, socioeconomic factors).
 - **Off-pathway effects:** an intervention can move the marker without touching the processes that cause disease, or change the outcome by a route the marker does not capture.
@@ -49,7 +57,7 @@ Medicine has examples where drugs improved a well-established predictor without 
 
 **Problem.** A synthetic study plans to show that an intervention lowers the score by 2 years in a group. Is the marker reliable enough at the group level?
 
-**Step 1.** With n people per group, the within-person noise contributes σ_within/√n to the group-mean change; for n = 100, 3/10 = 0.3 years.
+**Step 1.** With $n$ people per group, within-person repeat noise contributes $\text{SE}_{\text{group}} = \sigma_{\text{within}}/\sqrt{n}$ to the group mean; for $n = 100$, $\text{SE}_{\text{group}} = 3/\sqrt{100} = 0.3$ years (and $\sqrt{2}\times 0.3 \approx 0.42$ years for a paired pre–post group change).
 
 **Step 2.** Between-person variation in true change also contributes, and a randomized control group is needed to remove regression to the mean and drift (see the statistics lessons).
 

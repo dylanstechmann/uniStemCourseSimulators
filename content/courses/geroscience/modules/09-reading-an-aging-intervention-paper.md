@@ -24,15 +24,19 @@ By the end of this lesson, you should be able to:
 
 ## Sample size for a two-group comparison
 
-For a comparison of two group means with a standardized effect size *d* (the difference divided by the standard deviation), a two-sided significance level α and a power 1 − β, a common normal-approximation formula gives the number of animals per group:
+For a comparison of two group means with standardized effect size $d = (\mu_1 - \mu_0)/\sigma$, two-sided significance level $\alpha$, and power $1 - \beta$, the normal-approximation per-group sample size and its inverse minimum detectable effect $d_{\min}$ are:
 
-**n = 2 (z₁₋α/₂ + z₁₋β)² / d²**
+$$n = \left\lceil \frac{2\left(z_{1-\alpha/2} + z_{1-\beta}\right)^2}{d^2} \right\rceil, \qquad d_{\min} = \left(z_{1-\alpha/2} + z_{1-\beta}\right)\sqrt{\frac{2}{n}}.$$
 
-With α = 0.05 (z = 1.96) and power 80% (z = 0.84), (z + z)² = 7.84, so n = 15.68 / d². The size of the standardized effect dominates: halving *d* quadruples *n*. For d = 0.5, n = 62.7, rounded up to 63 per group. For d = 0.8, n = 24.5, rounded up to 25. The formula assumes roughly normal outcomes, equal groups and a known standard deviation; it is a planning approximation, not a guarantee. Lifespan outcomes are usually analyzed with survival methods, which need different calculations based on expected numbers of deaths.
+With $\alpha = 0.05$ ($z_{1-\alpha/2} = 1.96$) and $80\%$ power ($z_{1-\beta} = 0.84$), $(1.96 + 0.84)^2 = 7.84$, so $n = \lceil 15.68 / d^2 \rceil$. The size of the standardized effect dominates: halving $d$ quadruples $n$. For $d = 0.5$, $n = \lceil 62.72 \rceil = 63$ per group. For $d = 0.8$, $n = \lceil 24.50 \rceil = 25$ per group. The formula assumes roughly normal outcomes, equal groups, and a known standard deviation; it is a planning approximation, not a guarantee. Lifespan outcomes are usually analyzed with survival methods, which need different calculations based on expected numbers of deaths.
 
 ## Multiplicity: many endpoints, one headline
 
-If a study tests *k* independent endpoints each at α = 0.05 and no true effect exists, the probability of at least one false positive is 1 − (1 − α)^k. For k = 12 that is 0.460, close to a coin flip. Healthspan studies often measure grip strength, gait, glucose tolerance, cognition, body composition and more. Honest reporting names a primary endpoint, treats the rest as secondary or exploratory, and either adjusts for multiple comparisons or says that it did not.
+If a study tests $k$ independent endpoints each at nominal level $\alpha$ when every null hypothesis is true, the family-wise false-positive probability ($\alpha_{\text{FWER}}$) inflates rapidly, motivating prespecification or multiplicity adjustment (such as Bonferroni $\alpha_{\text{Bonf}} = \alpha_{\text{target}} / k$):
+
+$$\alpha_{\text{FWER}} = P(\text{at least one false positive}) = 1 - (1 - \alpha)^k, \qquad \alpha_{\text{Bonf}} = \frac{\alpha_{\text{target}}}{k}.$$
+
+For $k = 12$ and $\alpha = 0.05$, $\alpha_{\text{FWER}} = 1 - 0.95^{12} = 0.460$, close to a coin flip. Healthspan studies often measure grip strength, gait, glucose tolerance, cognition, body composition and more. Honest reporting names a primary endpoint, treats the rest as secondary or exploratory, and either adjusts for multiple comparisons or says that it did not.
 
 ## Significance, size and importance
 
@@ -72,7 +76,11 @@ A hypothetical paper reports that a compound "improves healthspan in mice" with 
 
 ## Worked example
 
-To detect d = 0.5 with 80% power at α = 0.05, n = 2 × (1.96 + 0.84)² / 0.5² = 62.72, so 63 animals per group. With ten per group the study can detect only effects of about d = 1.3 or larger. For twelve independent endpoints at α = 0.05 each, the chance of at least one false positive with no true effects is 1 − 0.95¹² = 0.460.
+To detect $d = 0.5$ with $80\%$ power at $\alpha = 0.05$:
+
+$$n = \frac{2(1.96 + 0.84)^2}{0.5^2} = \frac{15.68}{0.25} = 62.72 \implies 63\text{ animals per group}, \qquad d_{\min}(n=10) = 2.80\sqrt{\frac{2}{10}} \approx 1.25.$$
+
+With ten animals per group the study can reliably detect only very large standardized effects ($d \gtrsim 1.3$). For $k = 12$ independent null endpoints at $\alpha = 0.05$ each, $\alpha_{\text{FWER}} = 1 - 0.95^{12} = 0.460$.
 
 ## Limits of this lesson
 

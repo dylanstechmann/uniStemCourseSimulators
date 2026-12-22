@@ -14,19 +14,27 @@ Functional failure is defined by a requirement on what the device must do. Exces
 
 ## A capacity-to-demand factor
 
-After defining the criterion, write the capacity and demand in matching terms. A simple factor is
+After defining the criterion, write the capacity and demand in matching terms. A simple capacity-to-demand factor (**n = R_capacity/R_demand**) and its associated margin of safety ($\mathrm{MS}$) are defined by
 
-**n = R_capacity/R_demand.**
+$$n = \frac{R_{\text{capacity}}}{R_{\text{demand}}}, \qquad \mathrm{MS} = n - 1 = \frac{R_{\text{capacity}} - R_{\text{demand}}}{R_{\text{demand}}}.$$
 
-The numerator and denominator must refer to the same quantity, units, location or system level, load case, and failure mode. If the criterion is stress, divide a stress capacity by the modeled stress demand; if it is a load limit, compare loads. A ratio greater than one means the stated capacity exceeds the stated demand in this simplified comparison. It does not identify which uncertainties were included, and a ratio below one indicates that this chosen criterion is exceeded under the stated model.
+The numerator and denominator must refer to the same quantity, units, location or system level, load case, and failure mode. If the criterion is stress, divide a stress capacity by the modeled stress demand; if it is a load limit, compare loads. A ratio $n > 1$ ($\mathrm{MS} > 0$) means the stated capacity exceeds the stated demand in this simplified comparison. It does not identify which uncertainties were included, and $n < 1$ ($\mathrm{MS} < 0$) indicates that this chosen criterion is exceeded under the stated model.
 
-For example, if a part has a specified allowable stress of 120 MPa and a calculated maximum stress of 40 MPa under the matching criterion, the ratio is 120/40 = 3. Likewise, a member with a 250 MPa yield strength and a working stress of 100 MPa has a simple yield-strength-to-demand ratio of 250/100 = 2.5. These examples preserve the arithmetic used in the practice items. A third load example gives the same arithmetic: a stated capacity of 900 N divided by a modeled demand of 300 N is 3. Units cancel, but only because both quantities are loads in the same model.
+For example, if a part has a specified allowable stress of $120\text{ MPa}$ and a calculated maximum stress of $40\text{ MPa}$ under the matching criterion, the ratio is $n = 120/40 = 3$. Likewise, a member with a $250\text{ MPa}$ yield strength and a working stress of $100\text{ MPa}$ has a simple yield-strength-to-demand ratio of $n_y = 250/100 = 2.5$. These examples preserve the arithmetic used in the practice items. A third load example gives the same arithmetic: a stated capacity of $900\text{ N}$ divided by a modeled demand of $300\text{ N}$ is $n = 3$. Units cancel, but only because both quantities are loads in the same model.
 
-Terminology must be explicit. Some engineering standards define an allowable stress after applying one or more design factors to a measured strength. If that pre-factored allowable is the numerator, dividing by the demand describes remaining ratio to that allowable; applying another factor without explaining the convention can double-count a margin. Conversely, a ratio of yield strength to working stress is a strength-to-demand factor only for the stated yield criterion. State whether the numerator is a measured strength, an allowable that already incorporates factors, or another capacity limit. The exercise's label “factor of safety” does not erase that distinction.
+Terminology must be explicit. Some engineering standards define an allowable stress after applying a design factor $n_{\text{code}}$ to a measured strength $S_{\text{criterion}}$:
+
+$$\sigma_{\text{allow}} = \frac{S_{\text{criterion}}}{n_{\text{code}}}, \qquad \frac{\sigma_{\text{allow}}}{\sigma_{\text{demand}}} = \frac{S_{\text{criterion}}}{n_{\text{code}}\,\sigma_{\text{demand}}}.$$
+
+If that pre-factored allowable is the numerator, dividing by the demand describes remaining ratio to that allowable; applying another factor without explaining the convention can double-count a margin. Conversely, a ratio of yield strength to working stress is a strength-to-demand factor only for the stated yield criterion. State whether the numerator is a measured strength, an allowable that already incorporates factors, or another capacity limit. The exercise's label “factor of safety” does not erase that distinction.
 
 ## What the ratio does not tell you
 
-A factor of safety is not a probability of survival. A ratio of 3 does not mean a 1-in-3, 1-in-3,000, or any other probability of failure. A probability claim needs distributions for loads, strengths, defects, environments, and model error, plus assumptions about dependence and time. A deterministic ratio can still be useful for transparent screening, but it is not a substitute for reliability analysis or validation.
+A factor of safety is not a probability of survival. A ratio of $3$ does not mean a 1-in-3, 1-in-3,000, or any other probability of failure. Formally, reliability models treat both resistance $R$ and load demand $S$ as random variables with joint probability density $f_{R,S}(r, s)$, defining failure probability through the limit-state integral
+
+$$P_f = \mathbb{P}(R - S < 0) = \iint_{r < s} f_{R,S}(r, s)\,dr\,ds.$$
+
+Two designs with the same central factor of safety $\mu_R / \mu_S = 3$ can have vastly different $P_f$ values if their variances or tail shapes differ. A probability claim needs distributions for loads, strengths, defects, environments, and model error, plus assumptions about dependence and time. A deterministic ratio can still be useful for transparent screening, but it is not a substitute for reliability analysis or validation.
 
 The ratio also inherits the limits of its capacity and demand estimates. Geometry may vary; material properties scatter; loads may be misestimated; surface damage, corrosion, sterilization, hydration, temperature, and interfaces may alter response; a stress concentration or local defect may not appear in a nominal beam or axial formula. For cyclic service, the count and sequence of loads matter. For buckling, the support conditions and slenderness matter. For combined stresses, a stated multiaxial failure criterion is needed. Later lessons address these cases with their own models; do not turn a static strength ratio into an answer to all of them.
 

@@ -45,6 +45,32 @@ For x = 500 μm, t₅₀ = 1.099 × (500 × 10⁻⁶)²/(2.0 × 10⁻⁹) = **13
 
 The solution assumes that nothing happens at the far side. For a slab of thickness L with a sealed back face, that holds only while the profile has not yet reached the back, which requires erfc(L/(2√(Dt))) to be negligible; taking L/(2√(Dt)) of at least 2 (erfc(2) = 0.005) gives t ≤ L²/(16 D). For L = 1 mm this is 31 s. After that the back face matters, and the approach to the new steady state has a time of order L²/D, here 500 s. The solution also assumes a surface held at a constant concentration (a well-stirred bath with no resistance in the medium), a uniform diffusion coefficient and no reaction. With consumption, the time to reach the steady profile is limited by the shorter of the diffusion time and the consumption time C₀/q = 0.2/0.02 = 10 s; across a 100 μm slab the diffusion time 5 s is 0.5 times the consumption time, which is the dimensionless ratio φ² of the oxygen-limit lesson.
 
+## First-principles derivation: similarity reduction to the complementary error function
+
+For transient one-dimensional diffusion without reaction or flow in a semi-infinite domain ($x \ge 0$, $t > 0$), **Fick's second law** with constant diffusivity $D$ is:
+
+$$\frac{\partial C}{\partial t} = D\frac{\partial^2 C}{\partial x^2}, \qquad C(x,0) = 0, \quad C(0,t) = C_0, \quad \lim_{x \to \infty} C(x,t) = 0$$
+
+Because the semi-infinite domain has no intrinsic geometric length scale, the solution collapses onto the single dimensionless **similarity variable** $\eta$:
+
+$$\eta = \frac{x}{2\sqrt{Dt}}, \qquad \frac{\partial\eta}{\partial t} = -\frac{\eta}{2t}, \qquad \frac{\partial\eta}{\partial x} = \frac{1}{2\sqrt{Dt}}$$
+
+Applying the chain rule reduces the PDE to a second-order ordinary differential equation in $\eta$:
+
+$$-\frac{\eta}{2t}\frac{dC}{d\eta} = \frac{D}{4Dt}\frac{d^2 C}{d\eta^2} \quad \Longrightarrow \quad \frac{d^2 C}{d\eta^2} + 2\eta\frac{dC}{d\eta} = 0$$
+
+Setting $p(\eta) = dC/d\eta$ gives $\frac{dp}{p} = -2\eta\,d\eta$, so $p(\eta) = A_1 e^{-\eta^2}$. Integrating from $0$ to $\eta$ and enforcing $C(0) = C_0$ and $C(\infty) = 0$ (using $\int_0^\infty e^{-u^2}\,du = \frac{\sqrt{\pi}}{2}$) yields the exact **complementary error-function solution**:
+
+$$\frac{C(x,t)}{C_0} = \operatorname{erfc}(\eta) = 1 - \frac{2}{\sqrt{\pi}}\int_0^{\eta} e^{-u^2}\,du, \qquad \eta = \frac{x}{2\sqrt{Dt}}$$
+
+Differentiating at $x = 0$ yields the instantaneous surface diffusive flux $J(0,t)$ and cumulative solute uptake per unit area $M(t)$:
+
+$$J(0,t) = -D\left.\frac{\partial C}{\partial x}\right|_{x=0} = C_0\sqrt{\frac{D}{\pi t}}, \qquad M(t) = \int_0^t J(0,t')\,dt' = 2 C_0\sqrt{\frac{Dt}{\pi}}$$
+
+Inverting $\operatorname{erfc}(\eta_{0.5}) = 0.5$ ($\eta_{0.5} \approx 0.4769$) fixes the half-loading time at depth $x$, while requiring $\eta(L,t) \ge 2$ gives the mass-transfer **Fourier number** validity bound for a finite slab of thickness $L$:
+
+$$t_{50} = \frac{x^2}{4\,\eta_{0.5}^2\,D} \approx 1.099\,\frac{x^2}{D}, \qquad \mathrm{Fo}_m = \frac{Dt}{L^2} \le \frac{1}{16}$$
+
 ## Common mistakes
 
 - Using a time proportional to distance rather than to its square.

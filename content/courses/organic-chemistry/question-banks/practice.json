@@ -318,6 +318,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic histidine side chain has pKa 6.5. What percentage is protonated at pH 7.4? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 11.182,
+              "unit": "%",
+              "tolerance": 0.1,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic inputs independently using 1/(1 + 10^(pH − pKa)).",
+              "solution": "1/(1 + 10^(7.4 − 6.5)) = 1/(1 + 10^0.9) = 11.182%.",
+              "lesson_ids": [
+                "organic-chemistry-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -350,6 +376,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic lysine side-chain amine has pKa 10.0. What percentage is unprotonated (nucleophilic) at pH 7.4? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 0.2506,
+              "unit": "%",
+              "tolerance": 0.005,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate inputs with unprotonated fraction = 1/(1 + 10^(pKa − pH)).",
+              "solution": "1/(1 + 10^(10.0 − 7.4)) = 1/(1 + 10^2.6) = 0.2506%.",
+              "lesson_ids": [
+                "organic-chemistry-5"
+              ],
+              "misconception_ids": [
+                "charged-amine-is-nucleophile"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -380,6 +434,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "A synthetic site is modified with first-order rate constant 0.02 per year; the protein is replaced with a half-life of 8 years. Using f_ss = k_m/(k_m + k_d), calculate the steady-state modified fraction. Enter a decimal fraction, number only.",
+            "solution_spec": {
+              "answer": 0.1875,
+              "unit": "",
+              "tolerance": 0.003,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert the 8-year half-life to k_d = ln 2 / t½ before computing f_ss.",
+              "solution": "k_d = ln 2 / 8 = 0.08664 per year; f_ss = 0.02/(0.02 + 0.08664) = 0.1875.",
+              "lesson_ids": [
+                "organic-chemistry-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -506,6 +586,33 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic SN2 reaction has k = 3.5×10⁻³ L mol⁻¹ s⁻¹. What is the rate when [substrate] = 0.20 M and [nucleophile] = 0.30 M? Enter the number only (mol L⁻¹ s⁻¹).",
+            "solution_spec": {
+              "answer": 0.00021,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null,
+              "relative_tolerance": 0.01
+            },
+            "feedback": {
+              "hint": "Recompute Rate = k[substrate][nucleophile] with the alternate concentrations.",
+              "solution": "3.5×10⁻³ × 0.20 × 0.30 = 2.1×10⁻⁴ mol L⁻¹ s⁻¹.",
+              "lesson_ids": [
+                "organic-chemistry-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -569,6 +676,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate molecule has 4 stereocenters and no internal symmetry. What is the maximum number of stereoisomers? Enter the number only.",
+            "solution_spec": {
+              "answer": 16,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Each independent stereocenter can be R or S, giving 2ⁿ stereoisomers.",
+              "solution": "Each of the 4 independent stereocenters doubles the count: 2^4 = 16.",
+              "lesson_ids": [
+                "organic-chemistry-6"
+              ],
+              "misconception_ids": [
+                "meso-ignored"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -599,6 +734,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate pure enantiomer has specific rotation +24.0°; a sample shows +15.6° under the same conditions. What is the enantiomeric excess? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 65,
+              "unit": "%",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute ee = |observed/pure| × 100% using the alternate rotations.",
+              "solution": "|+15.6/+24.0| × 100 = 65%.",
+              "lesson_ids": [
+                "organic-chemistry-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -631,6 +792,34 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate sample has 64% enantiomeric excess. What percentage of it is the major enantiomer? Enter a value and unit.",
+            "solution_spec": {
+              "answer": 82,
+              "unit": "%",
+              "tolerance": 0.2,
+              "unit_required": true,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute Major = (100 + ee)/2 for the alternate enantiomeric excess.",
+              "solution": "(100 + 64)/2 = 82%; the minor enantiomer is 18%.",
+              "lesson_ids": [
+                "organic-chemistry-6"
+              ],
+              "misconception_ids": [
+                "ee-equals-major-fraction"
+              ]
+            }
+          }
+        ]
       }
     },
     {
@@ -661,6 +850,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For neutral closed-shell C₆H₁₁NO, use valence counts C=4, H=1, N=5, O=6. How many valence electrons are available? Enter the number only.",
+            "solution_spec": {
+              "answer": 46,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum 4C + H + 5N + 6O for the alternate closed-shell formula.",
+              "solution": "6×4 + 11×1 + 5 + 6 = 46 valence electrons for neutral C₆H₁₁NO.",
+              "lesson_ids": [
+                "organic-chemistry-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -691,6 +906,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For neutral closed-shell C₇H₉NO, what degree of unsaturation (2C+2+N−H)/2 follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 4,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Substitute C=7, N=1, H=9 into (2C + 2 + N − H)/2.",
+              "solution": "(2×7 + 2 + 1 − 9)/2 = 8/2 = 4 degrees of unsaturation.",
+              "lesson_ids": [
+                "organic-chemistry-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -721,6 +962,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Under matching activity conventions, alternate synthetic HA has pK_a=4 and BH⁺ pK_a=7. What K=10^(pK_a(BH⁺)−pK_a(HA)) follows for HA+B⇌A⁻+BH⁺? Enter the number only.",
+            "solution_spec": {
+              "answer": 1000,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 10^(pK_a(BH⁺) − pK_a(HA)) with the alternate pK_a values.",
+              "solution": "K = 10^(7 − 4) = 10³ = 1000 under the declared activity conventions.",
+              "lesson_ids": [
+                "organic-chemistry-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -751,6 +1018,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At externally imposed pH 7, alternate synthetic HA has pK_a=5. What ideal deprotonated fraction 100/(1+100) follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.9900990099009901,
+              "unit": "",
+              "tolerance": 9.900990099009902e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Use f(A⁻) = 10^(pH − pK_a)/(1 + 10^(pH − pK_a)) for the alternate pH.",
+              "solution": "10^(7 − 5)/(1 + 10^(7 − 5)) = 100/101 ≈ 0.990099.",
+              "lesson_ids": [
+                "organic-chemistry-7"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -931,6 +1224,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At 300 K with R=8.314 J/(mol·K), an alternate synthetic higher conformer is 3.5 kJ/mol above the lower. What relative weight w=exp(−3500/(RT)) follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.24579545986214574,
+              "unit": "",
+              "tolerance": 2.4579545986214576e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate exp(−ΔE/(RT)) with ΔE = 3500 J/mol and T = 300 K.",
+              "solution": "w = exp(−3500/(8.314×300)) ≈ 0.245795.",
+              "lesson_ids": [
+                "organic-chemistry-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -961,6 +1280,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "At 300 K with R=8.314 J/(mol·K), two distinct higher conformer arrangements each lie 3.5 kJ/mol above the lower (weight 1), so each has weight w=exp(−3500/(8.314×300)). What total higher fraction 2w/(1+2w) follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.3295748943116107,
+              "unit": "",
+              "tolerance": 3.295748943116107e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Account for degeneracy g=2 in 2w/(1 + 2w) using the alternate Boltzmann weight.",
+              "solution": "With w ≈ 0.245795, 2w/(1 + 2w) ≈ 0.329575.",
+              "lesson_ids": [
+                "organic-chemistry-8"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1261,6 +1606,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Two irreversible parallel routes have alternate constant effective rates a=0.0045 and b=0.0015 s⁻¹. What substitution branch fraction a/(a+b) follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.75,
+              "unit": "",
+              "tolerance": 7.5e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Normalize the alternate substitution effective rate by a + b.",
+              "solution": "0.0045/(0.0045 + 0.0015) = 0.0045/0.0060 = 0.75.",
+              "lesson_ids": [
+                "organic-chemistry-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1291,6 +1662,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For an alternate parallel network with total loss constant a+b=0.0060 s⁻¹, what substrate half-life in s follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 115.52453009332422,
+              "unit": "",
+              "tolerance": 0.011552453009332423,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate t½ = ln 2 / (a + b) using the alternate total loss constant.",
+              "solution": "t½ = ln 2 / 0.0060 ≈ 115.525 s.",
+              "lesson_ids": [
+                "organic-chemistry-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1471,6 +1868,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For alternate synthetic C+N⇌D with K_c=15 L/mol, externally fixed free N=0.20 mol/L and C_T=C+D=0.12 mol/L, what D concentration in mol/L follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.09,
+              "unit": "",
+              "tolerance": 9e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute D/C = K_c[N] and normalize C_T = [C] + [D].",
+              "solution": "D/C = 15×0.20 = 3, so [D] = 0.12×3/(1 + 3) = 0.09 mol/L.",
+              "lesson_ids": [
+                "organic-chemistry-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1531,6 +1954,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For an alternate synthetic pseudo-first-order loss k=0.025 min⁻¹ and initial compound amount 0.200 mol, what amount in mol remains after 40 min? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.07357588823428847,
+              "unit": "",
+              "tolerance": 7.357588823428847e-06,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate n(t) = n₀ exp(−kt) with the alternate parameters.",
+              "solution": "0.200 × exp(−0.025×40) = 0.200 × e⁻¹ ≈ 0.073576 mol.",
+              "lesson_ids": [
+                "organic-chemistry-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1771,6 +2220,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For an alternate synthetic carbonyl acid family pK_a=19 and base conjugate acid pK_a=23 under matching conventions, what reference deprotonation K follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 10000,
+              "unit": "",
+              "tolerance": 0,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate K = 10^(pK_a(BH) − pK_a(carbonyl)) for the alternate values.",
+              "solution": "K = 10^(23 − 19) = 10⁴ = 10000 under the declared conventions.",
+              "lesson_ids": [
+                "organic-chemistry-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2041,6 +2516,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate single-molecule proton model has integral ratio 2:3:3:2. What fraction of total proton integral is in its first signal? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.2,
+              "unit": "",
+              "tolerance": 2e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the first integral by the sum of all signals in the alternate model.",
+              "solution": "2/(2 + 3 + 3 + 2) = 2/10 = 0.2.",
+              "lesson_ids": [
+                "organic-chemistry-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2281,6 +2782,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic activated intermediate follows irreversible I→P with a=0.060 and I→H with b=0.020 min⁻¹. What target branch fraction follows? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.75,
+              "unit": "",
+              "tolerance": 7.5e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Divide the alternate target rate constant a by the sum a + b.",
+              "solution": "0.060/(0.060 + 0.020) = 0.060/0.080 = 0.75.",
+              "lesson_ids": [
+                "organic-chemistry-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -4029,6 +4556,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate 1:1 alkene/Br₂ model starts with 0.85 mmol alkene and 1.30 mmol Br₂. What is the maximum mmol of addition product?",
+            "solution_spec": {
+              "answer": 0.85,
+              "unit": "mmol",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Identify the smaller reactant amount in the alternate 1:1 addition.",
+              "solution": "Alkene is limiting, so the maximum product amount is 0.85 mmol.",
+              "lesson_ids": [
+                "organic-chemistry-15"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -4280,6 +4833,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate 1:2 alkyne/H₂ model fully reduces 0.65 mmol alkyne. How many mmol of H₂ are consumed?",
+            "solution_spec": {
+              "answer": 1.3,
+              "unit": "mmol",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply the alternate alkyne amount by two H₂ equivalents per triple bond.",
+              "solution": "0.65 × 2 = 1.30 mmol H₂ under the stated complete-reduction model.",
+              "lesson_ids": [
+                "organic-chemistry-16"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -6100,6 +6679,32 @@
       "provenance": {
         "kind": "original",
         "modifications": []
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Stipulate T = 298 K and R = 8.314 J/(mol·K). Two alternate competing pathways from the same reactants have barriers that differ by 7.0 kJ/mol. By what factor is the lower-barrier pathway faster? Enter the number only.",
+            "solution_spec": {
+              "answer": 16.87,
+              "unit": "",
+              "tolerance": 0.2,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate k₁/k₂ = exp(ΔΔG‡/(RT)) with ΔΔG‡ = 7.0 kJ/mol at 298 K.",
+              "solution": "exp(7.0/2.478) = exp(2.825) ≈ 16.87 times faster.",
+              "lesson_ids": [
+                "organic-chemistry-21"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {

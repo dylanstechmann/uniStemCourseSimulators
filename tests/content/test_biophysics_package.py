@@ -13,6 +13,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/biophysics"
@@ -359,7 +360,8 @@ def test_biophysics_package_structure_provenance_and_exclusions():
 @pytest.mark.parametrize("qid,expected", sorted(expected_numeric_map().items()))
 def test_biophysics_numeric_items_recompute_and_grade(qid: str, expected: tuple[float, str]):
     val, unit = expected
-    item = BANK[qid]
+    raw = BANK[qid]
+    item = resolve_variant(raw, "base") if raw.get("randomization") is not None else raw
     spec = item["solution_spec"]
     assert spec["answer"] == pytest.approx(val, abs=spec["tolerance"])
     assert grade(item, AttemptRequest(response=format_numeric(val, unit))).correct, qid

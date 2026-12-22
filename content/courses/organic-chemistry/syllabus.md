@@ -1,6 +1,6 @@
 # Organic Chemistry I for Life Sciences
 
-**Maturity: partial. Version: 0.7.0.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
+**Maturity: partial. Version: 0.8.0.** Personal hobby and learning project with substantial AI assistance; no university equivalence or institutional credit.
 
 Original instruction develops structure, electron flow, stereochemistry, reaction energetics, carbonyl connectivity, reaction competition and analytical evidence with declared synthetic examples. One original text Fischer diagram includes a verbal description. See the [scope crosswalk](scope-crosswalk.md) for the comparison with MIT OCW 5.12 and UCI OpenCourseWare Chem 51A.
 

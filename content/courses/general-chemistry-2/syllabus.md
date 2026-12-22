@@ -1,6 +1,6 @@
 # General Chemistry II
 
-**Maturity: partial. Version: 0.7.0.** Personal hobby and learning project with substantial AI assistance; no institutional credit or university equivalence.
+**Maturity: partial. Version: 0.7.1.** Personal hobby and learning project with substantial AI assistance; no institutional credit or university equivalence.
 
 Original instruction develops entropy and the second law, equilibrium, kinetic inference, electrochemical amount accounting and coordination models through declared synthetic examples.
 
