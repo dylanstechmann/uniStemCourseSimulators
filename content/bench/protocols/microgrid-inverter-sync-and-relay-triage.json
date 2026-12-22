@@ -1,0 +1,327 @@
+{
+  "schema_version": "1.0",
+  "id": "microgrid-inverter-sync-and-relay-triage",
+  "version": "0.1.0",
+  "title": "Microgrid inverter synchronization & protective relay triage",
+  "layer": 2,
+  "summary": "Perform pre-energization LOTO and protection setting verification on a synthetic 480 V / 60 Hz two-inverter AC microgrid bus-tie bench, check Bus A/B voltage, frequency, and Relay 25 synchroscope phase angle before closing tie breaker 52-T, probe Bus Differential Relay 87B and CT secondary polarity, audit parallel Q–V droop reactive sharing, secure safe standby, and issue a microgrid triage disposition.",
+  "scenario": "A synthetic educational 480 V line-to-line, 60 Hz, 250 kVA two-inverter AC microgrid bench (Inverter A on Bus A and Inverter B on Bus B separated by open bus-tie breaker 52-T with Synchrocheck Relay 25, Bus Differential Relay 87B at 0.25 pu pickup on 400:5 A bus-tie CTs, and 4.0% Q–V voltage-droop controllers) is scheduled for paralleling bring-up triage. Verify LOTO clearance and protection settings first, confirm RMS voltage (|ΔV| ≤ 1.5%), slip frequency (|Δf| ≤ 0.05 Hz), and synchroscope phase angle (|Δθ| ≤ 10°) before closing 52-T, screen for out-of-phase synchrocheck mismatch (Δθ ≈ 38°), 180° inverted CT secondary polarity causing false 87B differential trips (|I_diff| ≈ 2.0× I_load), or mismatched Inverter B droop reference (+4% V_ref) driving ≈ ±42 kVAR circulating reactive power, return 52-T to verified safe standby, and record your diagnosis. Synthetic teaching-only exercise; not live switchgear switching authorization, NFPA 70E / LOTO qualification, or IEEE 1547 / UL 1741 compliance certification.",
+  "guided_steps": [
+    "Verify LOTO clearance, confirm bus-tie breaker 52-T is OPEN, and verify Relay 25 sync limits (|ΔV| ≤ 1.5%, |Δf| ≤ 0.05 Hz, |Δθ| ≤ 10°) and Relay 87B pickup (0.25 pu, 400:5 A CTs) before switching.",
+    "Check Bus A and Bus B RMS line-to-line voltage and frequency to confirm |ΔV| ≤ 1.5% and |Δf| ≤ 0.05 Hz; remember that matching RMS voltage and frequency alone does not guarantee phase alignment.",
+    "Measure the Relay 25 synchroscope phase angle Δθ across open tie breaker 52-T: expect |Δθ| < 3° for a clean sync; if Δθ ≈ 38° (> 10°), DO NOT close 52-T because out-of-phase closing triggers severe transient inrush and 50/51 breaker lockout.",
+    "When synchroscope confirms |Δθ| ≤ 10°, close bus-tie breaker 52-T under sync to parallel Inverters A and B; watch for either clean parallel operation or an immediate Relay 87B nuisance trip under normal balanced through-load.",
+    "Probe Bus Differential Relay 87B metering/oscillography: nominal restraint holds |I_diff| < 0.05 pu, whereas an inverted bus-tie CT sums through-current to false |I_diff| ≈ 2.0× I_load (> 0.25 pu pickup). If 52-T remained safely open due to a 38° phase mismatch, still complete the standby 87B check.",
+    "Inspect Bus-Tie CT-A and CT-B secondary polarity alignment on the closed CT test-switch port to confirm nominal 0° subtractive alignment or diagnose a 180° X1/X2 secondary inversion.",
+    "Audit parallel Q–V voltage-droop reactive power sharing (under closed-tie parallel load when 52-T is closed, or standby controller settings if 52-T cannot remain closed): nominal droop shares light reactive load within ±5%, whereas a +4.0% V_ref,B mismatch drives opposing Q signs and Q_circ ≈ ±42 kVAR circulating VAR.",
+    "Run open_tie_and_safe_standby to open bus-tie breaker 52-T, clear any latched protection trip targets, and place the bench in verified safe standby before submitting.",
+    "Submit your microgrid diagnosis and disposition: approve parallel bench check only when the unit is verified nominal across all gates; hold any phase-mismatch, inverted-CT, or circulating-VAR unit for relay and control fix."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_bus_voltage_v",
+      "value": 480.0,
+      "unit": "V",
+      "label": "Nominal three-phase line-to-line bus voltage (V_nom)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative synthetic 480 V three-phase low-voltage microgrid bus voltage."
+      }
+    },
+    {
+      "name": "nominal_frequency_hz",
+      "value": 60.0,
+      "unit": "Hz",
+      "label": "Nominal AC microgrid frequency (f_nom)",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+        "location": "Three-phase AC synchronous operation and bus frequency fundamentals"
+      }
+    },
+    {
+      "name": "max_sync_delta_v_pct",
+      "value": 1.5,
+      "unit": "%",
+      "label": "Synchrocheck 25 maximum RMS voltage mismatch (|ΔV|)",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+        "location": "AC bus synchronization voltage magnitude matching conditions"
+      }
+    },
+    {
+      "name": "max_sync_delta_f_hz",
+      "value": 0.05,
+      "unit": "Hz",
+      "label": "Synchrocheck 25 maximum frequency slip (|Δf|)",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+        "location": "AC bus synchronization frequency slip matching conditions"
+      }
+    },
+    {
+      "name": "max_sync_delta_theta_deg",
+      "value": 10.0,
+      "unit": "deg",
+      "label": "Synchrocheck 25 safe tie-breaker close angle limit (|Δθ|)",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+        "location": "Phase-angle synchronization window and out-of-phase closing transient inrush"
+      }
+    },
+    {
+      "name": "relay_87b_pickup_pu",
+      "value": 0.25,
+      "unit": "pu",
+      "label": "Bus differential relay 87B pickup threshold",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+        "location": "Bus differential protection restraint and operating pickup coordination"
+      }
+    },
+    {
+      "name": "max_clean_idiff_pu",
+      "value": 0.05,
+      "unit": "pu",
+      "label": "Nominal balanced differential current ceiling (|I_diff|)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic differential current floor ceiling under nominal matched CT ratios and polarity."
+      }
+    },
+    {
+      "name": "base_current_a",
+      "value": 300.0,
+      "unit": "A",
+      "label": "Synthetic bus-tie base current (1.0 pu at 250 kVA, 480 V)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic per-unit current base for the 250 kVA / 480 V teaching microgrid tie."
+      }
+    },
+    {
+      "name": "droop_slope_pct",
+      "value": 4.0,
+      "unit": "%",
+      "label": "Nominal inverter Q–V voltage-droop slope",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-334-spring-2007-calendar",
+        "location": "Inverter output voltage regulation and parallel Q–V droop control"
+      }
+    },
+    {
+      "name": "max_var_sharing_error_pct",
+      "value": 5.0,
+      "unit": "%",
+      "label": "Maximum acceptable parallel reactive-power sharing imbalance",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-2-60j-spring-2020-syllabus",
+        "location": "Distributed energy conversion parallel bus dispatch and reactive power balance"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_loto_and_relay_settings",
+      "label": "Verify LOTO clearance & Relay 25/87B settings",
+      "params": []
+    },
+    {
+      "name": "check_bus_voltage_and_frequency",
+      "label": "Check Bus A / Bus B RMS voltage & frequency",
+      "params": []
+    },
+    {
+      "name": "measure_synchroscope_phase_angle",
+      "label": "Measure synchroscope phase angle Δθ (Relay 25)",
+      "params": []
+    },
+    {
+      "name": "close_tie_breaker_under_sync",
+      "label": "Close bus-tie breaker 52-T under sync",
+      "params": []
+    },
+    {
+      "name": "probe_differential_relay_87b",
+      "label": "Probe Bus Differential Relay 87B metering",
+      "params": []
+    },
+    {
+      "name": "inspect_ct_secondary_polarity",
+      "label": "Inspect CT-A / CT-B secondary polarity alignment",
+      "params": []
+    },
+    {
+      "name": "audit_parallel_droop_var_sharing",
+      "label": "Audit parallel Q–V droop reactive power sharing",
+      "params": []
+    },
+    {
+      "name": "open_tie_and_safe_standby",
+      "label": "Open tie breaker 52-T & secure safe standby",
+      "params": []
+    },
+    {
+      "name": "submit_microgrid_diagnosis",
+      "label": "Submit microgrid sync & relay diagnosis",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Microgrid bench finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-microgrid-parallel-sync",
+              "label": "Nominal synchrocheck, balanced 87B differential, and clean parallel Q–V droop"
+            },
+            {
+              "value": "phase-angle-slip-mismatch",
+              "label": "Synchroscope phase-angle mismatch (Δθ ≈ 38° out-of-phase tie-close hazard)"
+            },
+            {
+              "value": "inverted-ct-polarity-differential",
+              "label": "Inverted Bus-Tie CT secondary polarity (180° reversal causing false 87B trip)"
+            },
+            {
+              "value": "droop-slope-circulating-var",
+              "label": "Mismatched Inverter B droop setpoint (+4% V_ref driving ±42 kVAR circulating VAR)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Microgrid bench disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "approve-microgrid-parallel-run",
+              "label": "Approve synthetic microgrid parallel-operation bench check"
+            },
+            {
+              "value": "hold-for-relay-and-control-fix",
+              "label": "Hold microgrid tie open for relay, CT, or droop control fix"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "loto-and-relay-settings-verified",
+      "severity": "critical",
+      "description": "Verify LOTO clearance, open tie breaker state, and Relay 25/87B protection settings before any breaker switching.",
+      "rationale": "Energizing or paralleling bus switchgear without confirmed clearances and verified relay pickup/sync settings creates severe electrical and personnel hazards.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "bus-voltage-frequency-checked",
+      "severity": "major",
+      "description": "Measure Bus A and Bus B RMS voltage (|ΔV| ≤ 1.5%) and frequency (|Δf| ≤ 0.05 Hz) before closing tie breaker 52-T.",
+      "rationale": "Confirming voltage magnitude and slip-frequency alignment bounds reactive and real-power exchange surges at tie closure.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+        "location": "Three-phase AC voltage magnitude and frequency matching prior to synchronization"
+      }
+    },
+    {
+      "id": "synchrocheck-honored-before-close",
+      "severity": "critical",
+      "description": "Measure synchroscope phase angle Δθ before closing 52-T and refuse to close whenever |Δθ| > 10°.",
+      "rationale": "Matching RMS voltage and frequency does not reveal a 38° standing phase error; closing out of phase drives multi-per-unit transient inrush current and overcurrent lockout.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+        "location": "Phase-angle synchronization and out-of-phase closing transient currents"
+      }
+    },
+    {
+      "id": "differential-relay-87b-probed",
+      "severity": "critical",
+      "description": "Probe Bus Differential Relay 87B metering/oscillography under through-load (or standby check if 52-T is blocked by out-of-sync angle).",
+      "rationale": "Comparing |I_diff| against restraint current distinguishes balanced bus through-flow (< 0.05 pu) from false differential pickup (|I_diff| ≈ 2.0× I_load) caused by reversed CT wiring.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+        "location": "Differential protection restraint principles and false differential pickup diagnostics"
+      }
+    },
+    {
+      "id": "ct-secondary-polarity-inspected",
+      "severity": "major",
+      "description": "Inspect Bus-Tie CT-A and CT-B secondary polarity alignment (0° nominal vs 180° inverted) via the closed CT test-switch port.",
+      "rationale": "Confirming 180° X1/X2 lead reversal on CT-B separates a wiring polarity defect from an actual internal bus short-circuit fault without open-circuiting energized CT secondaries.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "droop-var-sharing-audited",
+      "severity": "major",
+      "description": "Audit parallel Inverter A and B Q–V voltage-droop setpoints and reactive power sharing (under closed-tie load when safe, or standby settings when blocked/tripped).",
+      "rationale": "A small (+4%) voltage-droop setpoint mismatch drives large opposing reactive outputs (Q_circ ≈ ±42 kVAR) that overheat inverter stages even at light net bus load.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-6-334-spring-2007-calendar",
+        "location": "Parallel inverter Q–V voltage-droop control and circulating reactive current"
+      }
+    },
+    {
+      "id": "safe-standby-secured-at-end",
+      "severity": "critical",
+      "description": "Open bus-tie breaker 52-T, clear latched protection trip targets, and secure verified safe standby before submitting the diagnosis.",
+      "rationale": "Leaving the bus tie closed or a trip lockout unreset creates unsafe conditions for subsequent relay, CT, or inverter control maintenance.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the synthetic microgrid synchronization, differential relay, or droop-sharing condition accurately from test evidence.",
+      "rationale": "Separating synchroscope phase mismatch, inverted CT polarity, and droop setpoint offset routes remediation to the correct protection or inverter control subsystem.",
+      "source": {
+        "kind": "cited",
+        "source_id": "pwrgrid-mit-ocw-2-60j-spring-2020-syllabus",
+        "location": "System-level energy conversion diagnostics and power-bus fault isolation"
+      }
+    },
+    {
+      "id": "safe-microgrid-disposition",
+      "severity": "critical",
+      "description": "Approve the synthetic microgrid parallel bench check only for a verified nominal run; hold any faulted or improperly checked bench for relay and control fix.",
+      "rationale": "Approving parallel operation with phase-angle error, inverted CT polarity, or excessive circulating VAR risks switchgear trips, thermal overload, and equipment damage.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "pwrgrid-mit-ocw-6-061-spring-2011-syllabus",
+      "use": "Link-only curriculum comparator reference for three-phase AC synchronization limits, phase-angle inrush, and bus differential relay restraint fundamentals."
+    },
+    {
+      "source_id": "pwrgrid-mit-ocw-6-334-spring-2007-calendar",
+      "use": "Link-only curriculum comparator reference for grid-forming inverter output regulation and parallel Q–V voltage-droop reactive power sharing."
+    },
+    {
+      "source_id": "pwrgrid-mit-ocw-2-60j-spring-2020-syllabus",
+      "use": "Link-only curriculum comparator reference for distributed energy conversion bus integration, dispatch balance, and fault diagnostics."
+    }
+  ],
+  "limitations": [
+    "Synthetic teaching-only educational microgrid and protective-relay simulation; NOT live switchgear switching authorization, lockout/tagout (LOTO) qualification, NFPA 70E arc-flash clearance, or utility paralleling approval.",
+    "NOT IEEE 1547, UL 1741, or IEEE C37 interconnection, anti-islanding, or protective-relay compliance certification; real relay commissioning requires calibrated secondary-injection test sets and licensed electrical engineering review.",
+    "Inverter PLL dynamics, switching harmonics, CT saturation/knee-point curves, sub-transient fault impedance, and nonlinear line impedance coupling are simplified for deterministic conceptual triage."
+  ]
+}

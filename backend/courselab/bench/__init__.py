@@ -14,16 +14,21 @@ from .bioprinting_check import ScaffoldBioprintingCheck
 from .bioreactor_do_cascade import BioreactorDissolvedOxygenCascade
 from .bsc import BiosafetyCabinetSession
 from .cell_count import HemocytometerCount
+from .concrete_rebar_qa_triage import ConcreteRebarQaTriageModel
 from .contamination import ContaminationDiagnosis
 from .cryopreservation import CryopreservationRun
 from .ddpcr_vector_triage import DdpcrVectorTriage
+from .dls_colloid_triage import DlsColloidTriageModel
+from .elisa_assay_triage import ElisaAssayTriageModel
 from .embedded_pid_triage import EmbeddedPidAliasingTriage
 from .engine import ActionRejected, ProtocolInvalid, ProtocolModel, replay
+from .enzyme_uvvis_triage import EnzymeUvVisTriageModel
 from .exposure import ExposureResponse
 from .hplc_column_triage import HplcColumnTriage
 from .hpsc_maintenance import HpscMaintenance
 from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
 from .media_prep import SupplementedMediumPreparation
+from .microgrid_relay_triage import MicrogridRelayTriageModel
 from .opamp_bench_triage import ElectronicBenchOpAmpTriage
 from .passaging import AdherentPassage
 from .pipette import PipetteVerification
@@ -41,6 +46,8 @@ MODELS: dict[str, type[ProtocolModel]] = {
         BioreactorDissolvedOxygenCascade, ElectronicBenchOpAmpTriage, ScaffoldBioprintingCheck,
         HplcColumnTriage, DdpcrVectorTriage, TensileRosetteTriage,
         ThermalHydraulicsLoopTriage, EmbeddedPidAliasingTriage,
+        DlsColloidTriageModel, ElisaAssayTriageModel, ConcreteRebarQaTriageModel,
+        MicrogridRelayTriageModel, EnzymeUvVisTriageModel,
     )
 }
 

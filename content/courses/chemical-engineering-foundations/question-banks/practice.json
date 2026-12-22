@@ -3336,6 +3336,702 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "chemical-engineering-foundations-1:lever-feed-split",
+      "type": "numeric",
+      "prompt": "A synthetic steady nonreactive blender must deliver 120 kg/h of outlet stream 3 with target mass fraction w_A = 0.45 by combining feed 1 (w_A,1 = 0.70) and feed 2 (w_A,2 = 0.25). From the two-stream lever derivation, what is the required feed 1 mass flow in kg/h? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-1-objective-2"
+      ],
+      "feedback": {
+        "hint": "Eliminate feed 2 from m_1 + m_2 = m_3 and w_A,1 m_1 + w_A,2 m_2 = w_A* m_3 to get m_1 = m_3 (w_A* − w_A,2) / (w_A,1 − w_A,2).",
+        "solution": "m_1 = 120 × (0.45 − 0.25) / (0.70 − 0.25) = 120 × (0.20 / 0.45) = 160 / 3 = 53.3333 kg/h (feed 2 supplies the remaining 66.6667 kg/h).",
+        "lesson_ids": [
+          "chemical-engineering-foundations-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-1 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 53.3333333333,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic steady nonreactive blender delivering 150 kg/h at target w_A = 0.36 from feed 1 (w_A,1 = 0.60) and feed 2 (w_A,2 = 0.20), what is the required feed 1 mass flow in kg/h? Enter the number only.",
+            "solution_spec": {
+              "answer": 60.0,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply m_1 = m_3 (w_A* − w_A,2) / (w_A,1 − w_A,2) with the alternate feed fractions.",
+              "solution": "m_1 = 150 × (0.36 − 0.20) / (0.60 − 0.20) = 150 × (0.16 / 0.40) = 60 kg/h (feed 2 supplies 90 kg/h).",
+              "lesson_ids": [
+                "chemical-engineering-foundations-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-2:recycle-purge-overall-conversion",
+      "type": "numeric",
+      "prompt": "In a synthetic steady reactor–separator recycle loop for A → B, single-pass reactor conversion is X_sp = 0.40, an ideal separator removes all product B, and a loop splitter purges fraction φ = 0.15 of the unreacted A overhead while recycling 1 − φ = 0.85. What is the overall conversion X_ov of fresh-feed A in percent? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-2-objective-2"
+      ],
+      "feedback": {
+        "hint": "Close the mixer balance n_A,in = n_A,0 + (1 − φ)(1 − X_sp) n_A,in to obtain X_ov = X_sp / [X_sp + φ (1 − X_sp)].",
+        "solution": "X_ov = 0.40 / [0.40 + 0.15 × (1 − 0.40)] × 100 = (0.40 / 0.49) × 100 = 81.6327%.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-2 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 81.6326530612,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic steady recycle loop for A → B, single-pass conversion is X_sp = 0.30, all product B leaves the ideal separator, and purge fraction is φ = 0.10 of the unreacted A overhead. What is the overall conversion X_ov in percent? Enter the number only.",
+            "solution_spec": {
+              "answer": 81.0810810811,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 100 × X_sp / [X_sp + φ (1 − X_sp)] using X_sp = 0.30 and φ = 0.10.",
+              "solution": "X_ov = 0.30 / [0.30 + 0.10 × 0.70] × 100 = (0.30 / 0.37) × 100 = 81.0811%.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-3:sensible-latent-duty",
+      "type": "numeric",
+      "prompt": "A synthetic liquid stream of 4.0 kg/s with constant c_p,L = 2.5 kJ/(kg·K) enters a steady adiabatic-shell vaporizer at T_in = 300 K, heats to T_sat = 360 K, and partially vaporizes to vapor mass fraction ψ = 0.65 with declared latent enthalpy ΔH_vap = 400 kJ/kg. Neglecting kinetic, potential and shaft-work terms, what is the steady heat duty Q_dot in kW? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-3-objective-2"
+      ],
+      "feedback": {
+        "hint": "Sum sensible liquid heating and partial latent vaporization: Q_dot = m_dot [c_p,L (T_sat − T_in) + ψ ΔH_vap].",
+        "solution": "Q_dot = 4.0 × [2.5 × (360 − 300) + 0.65 × 400] = 4.0 × (150 + 260) = 1640 kW.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-3 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1640.0,
+        "unit": "",
+        "tolerance": 0.1,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic liquid stream of 3.0 kg/s with c_p,L = 2.2 kJ/(kg·K) enters at T_in = 310 K, heats to T_sat = 360 K, and partially vaporizes to ψ = 0.50 with ΔH_vap = 460 kJ/kg. What is the steady heat duty Q_dot in kW? Enter the number only.",
+            "solution_spec": {
+              "answer": 1020.0,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply Q_dot = m_dot [c_p,L (T_sat − T_in) + ψ ΔH_vap] with the alternate stream values.",
+              "solution": "Q_dot = 3.0 × [2.2 × (360 − 310) + 0.50 × 460] = 3.0 × (110 + 230) = 1020 kW.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-4:countercurrent-ntu-effectiveness",
+      "type": "numeric",
+      "prompt": "An ideal single-pass countercurrent heat exchanger with constant properties operates at NTU = 2.0 and capacity-rate ratio C_r = C_min / C_max = 0.50. Using the derived countercurrent ε–NTU relation, what is the dimensionless thermal effectiveness ε? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-4-objective-2"
+      ],
+      "feedback": {
+        "hint": "For countercurrent flow with C_r < 1, ε = {1 − exp[−NTU (1 − C_r)]} / {1 − C_r exp[−NTU (1 − C_r)]}.",
+        "solution": "NTU (1 − C_r) = 2.0 × 0.50 = 1.0, so ε = (1 − exp(−1)) / (1 − 0.50 exp(−1)) = 0.632121 / 0.816060 = 0.774601.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-4 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.7746003264,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate ideal countercurrent heat exchanger operates at NTU = 3.0 and capacity-rate ratio C_r = 0.60. What is its dimensionless thermal effectiveness ε? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.8529474977,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate {1 − exp[−NTU (1 − C_r)]} / {1 − C_r exp[−NTU (1 − C_r)]} with NTU = 3.0 and C_r = 0.60.",
+              "solution": "NTU (1 − C_r) = 3.0 × 0.40 = 1.2, so ε = (1 − exp(−1.2)) / (1 − 0.60 exp(−1.2)) = 0.698806 / 0.819283 = 0.852947.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-5:tanks-in-series-conversion",
+      "type": "numeric",
+      "prompt": "A nonideal isothermal reactor carrying a synthetic first-order constant-density reaction (−r_A = k C_A, k = 0.25 min⁻¹) is represented by N = 3 equal CSTRs in series with total space time τ = 6.0 min. Using the tanks-in-series balance, what is the steady exit conversion X as a decimal fraction? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-5-objective-3"
+      ],
+      "feedback": {
+        "hint": "Each stage has space time τ / N, giving X = 1 − (1 + k τ / N)^(−N).",
+        "solution": "k τ = 1.50 and k τ / N = 0.50, so X = 1 − (1 + 0.50)^(−3) = 1 − 8 / 27 = 19 / 27 = 0.703704.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-5 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.7037037037,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate nonideal isothermal reactor with first-order k = 0.20 min⁻¹ is modeled by N = 4 equal CSTRs in series with total space time τ = 10.0 min. What is the steady exit conversion X as a decimal fraction? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.8024691358,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute k τ / N = (0.20 × 10.0) / 4 = 0.50 and evaluate 1 − (1 + k τ / N)^(−4).",
+              "solution": "X = 1 − (1.50)^(−4) = 1 − 16 / 81 = 65 / 81 = 0.802469.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-6:crosscurrent-extraction-recovery",
+      "type": "numeric",
+      "prompt": "A synthetic dilute feed containing generic solute A is extracted across N = 3 equal-solvent cross-current stages using total fresh solvent-to-feed ratio R_tot = 2.0 (so R_stage = R_tot / 3 per stage) and constant partition ratio K = 3.0. What percentage of entering A is extracted across all three stages combined? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-6-objective-2"
+      ],
+      "feedback": {
+        "hint": "Each equal-solvent stage reduces raffinate solute by (1 + K R_tot / N)^(−1), so total extraction is [1 − (1 + K R_tot / N)^(−N)] × 100.",
+        "solution": "Per-stage extraction factor is K R_tot / N = 3.0 × 2.0 / 3 = 2.0, giving [1 − (1 + 2.0)^(−3)] × 100 = (26 / 27) × 100 = 96.2963%.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-6 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 96.2962962963,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic dilute cross-current extraction cascade with N = 4 equal-solvent stages, total solvent-to-feed ratio R_tot = 3.0 and partition ratio K = 4.0, what percentage of entering A is extracted overall? Enter the number only.",
+            "solution_spec": {
+              "answer": 99.609375,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate [1 − (1 + K R_tot / N)^(−N)] × 100 with K R_tot / N = 3.0 and N = 4.",
+              "solution": "Per-stage factor is 4.0 × 3.0 / 4 = 3.0, giving [1 − (1 + 3.0)^(−4)] × 100 = (255 / 256) × 100 = 99.6094%.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-9:margules-azeotrope-composition",
+      "type": "numeric",
+      "prompt": "A synthetic binary mixture of fictional species A and B obeys modified Raoult's law with symmetric two-suffix Margules parameter A_AB = 1.60 and pure vapor pressures P_A^sat = 120 kPa and P_B^sat = 80 kPa at fixed T. Setting relative volatility α_AB = 1, what is the azeotropic liquid mole fraction x_A^az? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-9-objective-3"
+      ],
+      "feedback": {
+        "hint": "From ln(γ_A / γ_B) = A_AB (1 − 2 x_A) = −ln(P_A^sat / P_B^sat), solve x_A^az = 0.5 [1 + ln(P_A^sat / P_B^sat) / A_AB].",
+        "solution": "x_A^az = 0.5 × [1 + ln(120 / 80) / 1.60] = 0.5 × (1 + 0.405465 / 1.60) = 0.626708.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.6267078463,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic symmetric two-suffix Margules binary mixture has A_AB = 1.50, P_A^sat = 140 kPa, and P_B^sat = 70 kPa at fixed T. What is the azeotropic liquid mole fraction x_A^az? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.7310490602,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 0.5 [1 + ln(P_A^sat / P_B^sat) / A_AB] using P_A^sat / P_B^sat = 2.0 and A_AB = 1.50.",
+              "solution": "x_A^az = 0.5 × [1 + ln(2.0) / 1.50] = 0.5 × (1 + 0.693147 / 1.50) = 0.731049.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-10:ergun-inertial-fraction",
+      "type": "numeric",
+      "prompt": "A synthetic packed bed of uniform spheres (D_p = 0.0040 m, void fraction ε = 0.40) carries a fictional fluid (ρ = 800 kg/m³, μ = 0.0020 Pa·s) at superficial velocity v_0 = 0.090 m/s. From the dimensionless Ergun relation f_p = 150 / Re_p + 1.75 with Re_p = ρ v_0 D_p / [μ (1 − ε)], what percentage of total pressure drop comes from the inertial term? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute Re_p = ρ v_0 D_p / [μ (1 − ε)] first, then evaluate 100 × (1.75 Re_p) / (150 + 1.75 Re_p).",
+        "solution": "Re_p = 800 × 0.090 × 0.0040 / (0.0020 × 0.60) = 240.0, so inertial share = (420 / 570) × 100 = 73.6842%.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 73.6842105263,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic packed bed (D_p = 0.0030 m, ε = 0.40) carries fluid (ρ = 900 kg/m³, μ = 0.0015 Pa·s) at v_0 = 0.050 m/s. What percentage of total Ergun pressure drop comes from the inertial term? Enter the number only.",
+            "solution_spec": {
+              "answer": 63.6363636364,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute Re_p including (1 − ε) = 0.60, then evaluate 100 × (1.75 Re_p) / (150 + 1.75 Re_p).",
+              "solution": "Re_p = 900 × 0.050 × 0.0030 / (0.0015 × 0.60) = 150.0, so inertial share = (262.5 / 412.5) × 100 = 63.6364%.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-11:higbie-penetration-kc",
+      "type": "numeric",
+      "prompt": "Dilute fictional solute A diffuses into a semi-infinite stagnant liquid film with diffusivity D_AB = 4.0 × 10⁻⁹ m²/s over a uniform Higbie surface contact time t_c = 0.25 s. Integrating the semi-infinite similarity flux over 0 to t_c, what is the time-averaged mass-transfer coefficient k_c,avg in mm/s? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Average k_c(t) = √[D_AB / (π t)] from 0 to t_c to obtain k_c,avg = 2 √[D_AB / (π t_c)], then convert m/s to mm/s (×1000).",
+        "solution": "k_c,avg = 2 × √[4.0 × 10⁻⁹ / (π × 0.25)] × 1000 = 0.142730 mm/s (omitting the integration factor of 2 halves the value).",
+        "lesson_ids": [
+          "chemical-engineering-foundations-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.1427299293,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate synthetic Higbie penetration test, dilute solute A has D_AB = 9.0 × 10⁻⁹ m²/s and contact time t_c = 0.36 s. What is the time-averaged mass-transfer coefficient k_c,avg in mm/s? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.1784124116,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate 2 √[D_AB / (π t_c)] × 1000 using the alternate diffusivity and contact time.",
+              "solution": "k_c,avg = 2 × √[9.0 × 10⁻⁹ / (π × 0.36)] × 1000 = 0.178412 mm/s.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-12:series-cstr-peak-yield",
+      "type": "numeric",
+      "prompt": "In an isothermal ideal CSTR running synthetic first-order series reactions A → B → S (k₁ = 0.40 min⁻¹, k₂ = 0.10 min⁻¹, pure A feed) at its optimal residence time τ_opt,CSTR = 1 / √(k₁ k₂), what is the maximum fractional yield of intermediate B (C_B,max / C_A0) in percent? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-12-objective-1"
+      ],
+      "feedback": {
+        "hint": "Substitute τ_opt,CSTR = 1 / √(k₁ k₂) into C_B / C_A0 = k₁ τ / [(1 + k₁ τ)(1 + k₂ τ)] to get 100 / (1 + √(k₂ / k₁))².",
+        "solution": "With κ = k₂ / k₁ = 0.25 and √κ = 0.50, Y_B,max,CSTR = 100 / (1 + 0.50)² = 400 / 9 = 44.4444% (strictly below the PFR peak of 62.9961%).",
+        "lesson_ids": [
+          "chemical-engineering-foundations-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 44.4444444444,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate isothermal ideal CSTR runs synthetic first-order series reactions A → B → S with k₁ = 0.45 min⁻¹ and k₂ = 0.05 min⁻¹ from pure A feed. At optimal CSTR space time, what is the maximum fractional yield of B in percent? Enter the number only.",
+            "solution_spec": {
+              "answer": 56.25,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute √(k₂ / k₁) = √(1/9) = 1/3 and evaluate 100 / (1 + √(k₂ / k₁))².",
+              "solution": "Y_B,max,CSTR = 100 / (1 + 1/3)² = (9 / 16) × 100 = 56.25%.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-13:fenske-min-stages",
+      "type": "numeric",
+      "prompt": "A synthetic binary distillation column separates fictional species A and B with constant relative volatility α_AB = 2.50 from distillate composition x_D = 0.95 to bottoms composition x_B = 0.05. Using the Fenske total-reflux derivation, what is the minimum number of theoretical equilibrium stages N_min (including the reboiler)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-13-objective-2"
+      ],
+      "feedback": {
+        "hint": "Apply N_min = ln{[x_D / (1 − x_D)] [(1 − x_B) / x_B]} / ln(α_AB).",
+        "solution": "Odds product = (0.95 / 0.05) × (0.95 / 0.05) = 361, so N_min = ln(361) / ln(2.50) = 5.888878 / 0.916291 = 6.426866 stages.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 6.4268662265,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic binary distillation column has constant relative volatility α_AB = 2.00 with x_D = 0.96 and x_B = 0.04. What is the Fenske minimum number of theoretical equilibrium stages N_min (including the reboiler)? Enter the number only.",
+            "solution_spec": {
+              "answer": 9.1699250014,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate ln{[x_D / (1 − x_D)] [(1 − x_B) / x_B]} / ln(α_AB) using odds product 24 × 24 = 576.",
+              "solution": "N_min = ln(576) / ln(2.00) = 6.356108 / 0.693147 = 9.169925 stages.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-14:surge-min-holdup-for-attenuation",
+      "type": "numeric",
+      "prompt": "A synthetic linear first-order surge vessel with nominal steady flow F₀ = 6.0 m³/h (τ = V_eff / F₀) receives a cyclic inlet oscillation at ω = 1.5 rad/h. Inverting the exact sinusoidal attenuation relation AR = 1 / √[1 + (ω τ)²], what minimum effective holdup volume V_eff in m³ caps the amplitude ratio at AR_max = 0.50? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "Solve AR_max = 1 / √[1 + (ω τ)²] for τ = (1 / ω) √(1 / AR_max² − 1), then compute V_eff = F₀ τ.",
+        "solution": "τ_min = (1 / 1.5) √(1 / 0.25 − 1) = √3 / 1.5 = 1.154701 h, so V_eff = 6.0 × 1.154701 = 6.928203 m³.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 6.9282032303,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic linear surge vessel with nominal flow F₀ = 8.0 m³/h experiences cyclic oscillation at ω = 2.0 rad/h. What minimum effective holdup volume V_eff in m³ caps the amplitude ratio at AR_max = 0.40? Enter the number only.",
+            "solution_spec": {
+              "answer": 9.1651513899,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate V_eff = (F₀ / ω) √(1 / AR_max² − 1) using F₀ = 8.0, ω = 2.0 and AR_max = 0.40.",
+              "solution": "V_eff = (8.0 / 2.0) √(6.25 − 1) = 4.0 × √5.25 = 9.165151 m³.",
+              "lesson_ids": [
+                "chemical-engineering-foundations-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
     }
   ]
 }

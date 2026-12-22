@@ -1,57 +1,90 @@
 # Joining mechanics, dilution and nondestructive flaw detectability
 
-**Status:** Original reading in partial Materials Engineering for Fabrication 0.3.0; unreviewed and formative-only. All welds, adhesives, joints, flaws and inspection probabilities are fictional and synthetic. Fabrication readiness is the review objective, never an achieved claim. No welding currents, voltages, travel speeds, joint procedures, standard-specific compliance or production release is supplied.
+**Status:** Original reading in partial Materials Engineering for Fabrication 0.4.0; unreviewed and formative-only. All welds, adhesives, joints, flaws, and inspection probabilities are fictional and synthetic. Fabrication readiness is the review objective, never an achieved claim. No welding currents, voltages, travel speeds, feeds/speeds, joint procedures, standard-specific compliance, or production release is supplied.
 
 ## Learning objectives
 
-1. Compute fusion-zone dilution ratio ($D = A_{\text{base}} / (A_{\text{base}} + A_{\text{filler}})$) to bound weld composition shifts and heat-affected-zone (HAZ) degradation risk without operational welding parameters.
-2. Calculate Volkersen adhesive shear-lag characteristic transfer length ($\ell_c = \sqrt{E\, t\, t_a / (2\, G_a)}$) and explain why extending overlap far beyond $\ell_c$ yields diminishing peak-load gains.
-3. Combine independent nondestructive evaluation (NDE) detection probabilities while enforcing critical flaw-size ($a_c$) margins and rejecting false independence across repeated identical scans.
+1. Compute fusion-zone dilution ratios ($D = A_{\text{base}} / (A_{\text{base}} + A_{\text{filler}})$) and weld-chemistry mass balances while auditing heat-affected-zone (HAZ) degradation without operational welding parameters.
+2. Derive Volkersen's one-dimensional elastic shear-lag differential equation, characteristic transfer length ($\ell_c = \sqrt{E t t_a / (2 G_a)}$), and edge shear-concentration saturation ratio in adhesive lap joints.
+3. Derive LEFM critical flaw-size screening bounds ($a_c = \frac{1}{\pi}(K_{Ic} / (Y\sigma))^2$) and independent multi-modality NDE detection probabilities while rejecting correlated rescan fallacies.
 
-## Fusion-weld dilution and heat-affected-zone evidence boundaries
+## 1. Fusion-weld dilution and heat-affected-zone metallurgy
 
-Fusion joining melts a portion of the parent base material ($A_{\text{base}}$) alongside added filler alloy ($A_{\text{filler}}$) to form the solidified weld metal. In dissimilar-alloy joints or hardfacing builds, the resulting weld-metal composition depends on the geometric dilution ratio $D$ (assuming matched density across the molten pool):
+Fusion welding joins metals by melting a fraction of parent base metal (cross-sectional melted area $A_{\text{base}}$) together with added filler metal ($A_{\text{filler}}$). Under matched liquid/solid densities across a well-mixed molten pool, mass balance defines the **geometric dilution ratio** $D$ and the resulting fused weld-metal solute concentration $C_{\text{weld}}$:
 
-> Fusion-zone dilution ratio: `D = A_base / (A_base + A_filler)`
+$$D = \frac{A_{\text{base}}}{A_{\text{base}} + A_{\text{filler}}}, \qquad C_{\text{weld}} = D\,C_{\text{base}} + (1 - D)\,C_{\text{filler}}.$$
 
-If a fictional macrograph cross-section exhibits melted base area $A_{\text{base}} = 12\text{ mm}^2$ and deposited filler area $A_{\text{filler}} = 28\text{ mm}^2$, total fused cross-section is $40\text{ mm}^2$ and:
+Dividing $A_{\text{base}} / A_{\text{filler}}$ omits base area from the total fused denominator and systematically overstates dilution. In dissimilar-metal joints or corrosion-resistant cladding, excessive dilution shifts $C_{\text{weld}}$ into brittle intermetallic, martensitic, or solidification-cracking composition regimes, whereas insufficient penetration leaves planar lack-of-fusion flaws right along the load path.
 
-> `D = 12 / (12 + 28) × 100 = 30.0%`
+Adjacent to the fusion line, solid parent metal experiences peak temperatures spanning the melting point down to ambient, producing a **heat-affected zone (HAZ)**. Depending on alloy metallurgy, the HAZ can suffer grain coarsening, over-aging or precipitate dissolution in heat-treatable aluminum alloys, sensitization in austenitic stainless steels, or brittle untempered martensite in hardenable steels—even when the external weld bead looks visually smooth. Real joint qualification requires destructive macro-etching, mechanical coupons, and qualified welding procedures outside this course.
 
-Dividing $A_{\text{base}} / A_{\text{filler}}$ ($12 / 28 = 42.9\%$) forgets that the denominator is total weld-metal area. In an alternate synthetic cross-section with $A_{\text{base}} = 14\text{ mm}^2$ and $A_{\text{filler}} = 26\text{ mm}^2$, $D = 14 / (14 + 26) \times 100 = 35.0\%$.
+## 2. First-principles derivation: Volkersen adhesive shear-lag differential equation
 
-Why does dilution matter in design review? Excessive base-metal dilution in dissimilar joints can pull weld chemistry into brittle intermetallic or solidification-cracking compositions, while inadequate fusion leaves lack-of-fusion planar flaws. Meanwhile, adjacent solid base metal undergoes a steep thermal cycle creating a heat-affected zone (HAZ) that can experience grain coarsening, precipitate dissolution, sensitization or local softening even when the weld bead looks cosmetically sound. Real welding qualification requires destructive macro-etching, mechanical coupon testing and qualified welding-procedure records outside this course.
+Consider a symmetric adhesively bonded single-lap joint of width $b$ and overlap length $L$ spanning $x \in [-L/2, +L/2]$. Identical elastic adherends of modulus $E$ and thickness $t$ carry axial forces per unit width $T_1(x)$ and $T_2(x)$ (with total load $T_1 + T_2 = P/b$), coupled across a thin adhesive bondline of shear modulus $G_a$ and thickness $t_a$ transmitting shear stress $\tau_a(x)$.
 
-## Volkersen shear-lag scaling in adhesive lap joints
+Three governing equations close the one-dimensional **Volkersen shear-lag model** (neglecting eccentric bending peel, which Goland–Reissner later incorporates):
 
-Unlike bolted connections, adhesively bonded single-lap joints transfer load across a thin compliant adhesive layer ($G_a, t_a$) between elastic adherends ($E, t$). Even ignoring peel bending at the overlap edges (which Goland–Reissner models add), Volkersen’s one-dimensional elastic shear-lag analysis shows that adhesive shear stress is *not* uniform ($P / (b L)$); instead, differential axial straining of the adherends concentrates shear stress near both ends of the overlap over a characteristic shear-lag decay length $\ell_c$:
+1. **Adherend axial equilibrium:** $\frac{dT_1}{dx} = -\tau_a(x)$ and $\frac{dT_2}{dx} = +\tau_a(x)$.
+2. **Adherend elastic constitutive law:** $\frac{du_1}{dx} = \frac{T_1}{E t}$ and $\frac{du_2}{dx} = \frac{T_2}{E t}$.
+3. **Adhesive shear kinematics:** $\tau_a(x) = \frac{G_a}{t_a}\left[u_2(x) - u_1(x)\right]$.
 
-> Symmetric single-lap characteristic shear-lag length: `ℓ_c = √[ (E × t × t_a) / (2 × G_a) ]`
+Differentiating the adhesive shear equation twice with respect to $x$ and substituting constitutive and equilibrium relations yields:
 
-Here $E$ and $t$ are the elastic modulus and thickness of each identical adherend, while $G_a$ and $t_a$ are the shear modulus and thickness of the adhesive bondline. Because the symmetric two-adherend compliance sum contributes $2/(E t)$, the factor of $2$ appears in the denominator under the square root.
+$$\frac{d^2 \tau_a}{dx^2} = \frac{G_a}{t_a}\left(\frac{d^2 u_2}{dx^2} - \frac{d^2 u_1}{dx^2}\right) = \frac{G_a}{t_a E t}\left(\frac{dT_2}{dx} - \frac{dT_1}{dx}\right) = \frac{2 G_a}{E t t_a}\,\tau_a(x).$$
 
-Consider a fictional symmetric aluminum lap joint with $E = 72{,}000\text{ MPa}$, $t = 2.5\text{ mm}$, adhesive thickness $t_a = 0.20\text{ mm}$ and adhesive shear modulus $G_a = 500\text{ MPa}$:
+Define the reciprocal decay constant $\omega = 1 / \ell_c$, yielding the **symmetric Volkersen characteristic shear-lag length**:
 
-> `ℓ_c = √[ (72,000 × 2.5 × 0.20) / (2 × 500) ] = √[ 36,000 / 1,000 ] = √36 = 6.0 mm`
+$$\frac{d^2 \tau_a}{dx^2} - \frac{1}{\ell_c^2}\,\tau_a = 0, \qquad \ell_c = \sqrt{\frac{E\,t\,t_a}{2\,G_a}}.$$
 
-Omitting the factor of $2$ in the denominator produces $\sqrt{72} \approx 8.49\text{ mm}$, overestimating transfer length. In an alternate synthetic joint with $E = 64{,}000\text{ MPa}$, $t = 2.0\text{ mm}$, $t_a = 0.25\text{ mm}$ and $G_a = 250\text{ MPa}$, $\ell_c = \sqrt{32{,}000 / 500} = \sqrt{64} = 8.0\text{ mm}$.
+Because both identical adherends deform elastically in series ($1/(Et) + 1/(Et) = 2/(Et)$), the factor of $2$ sits cleanly in the denominator under the square root; dropping it inflates $\ell_c$ by $\sqrt{2}$. Solving with symmetric boundary loads $T_1(-L/2) = P/b$, $T_2(-L/2) = 0$ and average nominal shear $\bar{\tau} = P / (b L)$ gives the closed-form shear profile and **edge shear-concentration ratio** at $x = \pm L/2$:
 
-The physical implication of $\ell_c$ is decisive for design review: once overlap length $L$ exceeds roughly $4\ell_c$ to $6\ell_c$, the central portion of the bondline carries almost zero shear stress while peak shear (and peel) at the overlap edges saturates. Simply doubling overlap length from $30\text{ mm}$ to $60\text{ mm}$ when $\ell_c = 6\text{ mm}$ adds negligible peak strength, whereas adhesive surface preparation, bondline-thickness control and peel-relief edge geometry dominate joint reliability.
+$$\tau_a(x) = \bar{\tau}\,\frac{L}{2\ell_c}\,\frac{\cosh(x / \ell_c)}{\sinh(L / (2\ell_c))} \implies \frac{\tau_{\max}}{\bar{\tau}} = \frac{L}{2\ell_c}\,\coth\!\left(\frac{L}{2\ell_c}\right).$$
 
-## Nondestructive evaluation detectability and flaw-size margins
+Inspect the two physical asymptotes:
 
-Joints and structural welds can harbor hidden lack-of-fusion, porosity or adhesive disbonds. In fracture-mechanics screening, a surface or embedded flaw under nominal stress $\sigma$ and geometry factor $Y$ reaches unstable fracture when stress intensity hits fracture toughness $K_{Ic}$, defining an idealized critical crack half-length $a_c = (1/\pi)\,(K_{Ic} / (Y\,\sigma))^2$. Any credible NDE inspection must demonstrate a high probability of detection (POD)—conventionally benchmarked at a validated flaw size such as $a_{90/95}$—safely *below* $a_c$ with margin for cyclic crack growth.
+- **Short overlap ($L \ll 2\ell_c$):** $\coth(u) \approx 1/u$, so $\tau_{\max} / \bar{\tau} \to 1$ (nearly uniform shear).
+- **Long overlap ($L \gg 2\ell_c$, e.g., $L \ge 5\ell_c$):** $\coth(L / (2\ell_c)) \to 1$, so peak edge shear saturates at:
+  $$\tau_{\max} \to \bar{\tau}\,\frac{L}{2\ell_c} = \frac{P}{2\,b\,\ell_c},$$
+  *completely independent of overlap length $L$*! The middle of a long overlap carries virtually zero load while edge shear (and unmodeled peel tension) triggers debonding.
 
-When two genuinely **independent** physical NDE modalities (for instance, volumetric ultrasonic inspection and radiographic inspection sensitive to orthogonal flaw orientations) interrogate the same joint with single-pass detection probabilities $P_1$ and $P_2$, a flaw escapes both only if both miss independently:
+## 3. Critical flaw size ($a_c$) and independent NDE probability of detection
 
-> Combined detection under declared independence: `P_comb = 1 − (1 − P_1) × (1 − P_2)`
+Hidden lack-of-fusion, slag, porosity, or adhesive disbonds turn joints into fracture-critical zones. From linear-elastic fracture mechanics, unstable fracture begins when Mode I stress intensity $K_I = Y \sigma \sqrt{\pi a}$ reaches fracture toughness $K_{Ic}$, defining the **critical flaw half-length** $a_c$:
 
-For a fictional inspection pair with declared independent detection probabilities $P_1 = 0.80$ and $P_2 = 0.85$:
+$$a_c = \frac{1}{\pi}\left(\frac{K_{Ic}}{Y\,\sigma}\right)^2.$$
 
-> `P_comb = [1 − (1 − 0.80) × (1 − 0.85)] × 100 = [1 − 0.20 × 0.15] × 100 = 97.0%`
+Credible nondestructive evaluation (NDE) must verify a validated detection threshold—such as $a_{90/95}$ (the flaw size detected with $90\%$ probability at $95\%$ confidence)—comfortably *below* $a_c$ with margin for cyclic growth between inspections.
 
-Averaging $(0.80 + 0.85)/2 = 82.5\%$ understates two-modality screening under declared independence, whereas *repeating the exact same probe, angle and operator twice* is **not** independent: a disoriented planar crack missed on scan 1 will systematically be missed on scan 2, so $(1 - P_1)^2$ would dangerously underpredict miss risk.
+When two genuinely **independent** physical NDE modalities (for instance, volumetric ultrasonic shear-wave inspection paired with radiographic imaging sensitive to orthogonal flaw orientations) examine the same joint with single-pass probabilities of detection $P_1$ and $P_2$, a flaw escapes inspection only if both miss independently:
 
-## Common mistakes and review boundaries
+$$P_{\text{comb}} = 1 - (1 - P_1)(1 - P_2).$$
 
-Do not divide $A_{\text{base}}$ by $A_{\text{filler}}$ instead of total fused area, drop the factor of $2$ in symmetric Volkersen shear-lag length, assume longer lap overlaps linearly raise failure load, or multiply miss probabilities across correlated repeated scans. Comparator context is linked from [MIT OCW 3.37 Welding and Joining Processes](https://ocw.mit.edu/courses/3-37-welding-and-joining-processes-fall-2002/pages/syllabus/) without importing lectures, weld parameters or joint qualification claims.
+Repeating the *exact same* probe, beam angle, and calibration twice is **physically correlated**, never independent: a planar crack oriented parallel to the ultrasonic beam missed on pass 1 will be missed again on pass 2, making $1 - (1 - P_1)^2$ dangerously non-conservative.
+
+## 4. Quantitative joining and NDE regime comparison
+
+| Joining / NDE Regime | Governing Analytical Criterion | Key Scaling Behavior | Primary Fabrication Failure Mode |
+| --- | --- | --- | --- |
+| Fusion-weld dilution | $D = A_{\text{base}}/(A_{\text{base}} + A_{\text{filler}})$ | $C_{\text{weld}} = D C_{\text{base}} + (1 - D) C_{\text{filler}}$ | Brittle intermetallics (high $D$) or lack of fusion (low $D$) |
+| Short adhesive lap ($L \lesssim \ell_c$) | $\tau_{\max}/\bar{\tau} = \frac{L}{2\ell_c}\coth\!\left(\frac{L}{2\ell_c}\right) \approx 1$ | Nearly uniform shear across $L$ | Bulk cohesive shear overload |
+| Long adhesive lap ($L \gtrsim 5\ell_c$) | $\tau_{\max} \to P / (2 b \ell_c)$ | Peak shear saturates; insensitive to $L$ | Edge peel & shear cracking regardless of added $L$ |
+| Fracture-safe NDE margin | $a_{90/95} \ll a_c = \frac{1}{\pi}(K_{Ic}/(Y\sigma))^2$ | $a_c \propto (K_{Ic}/\sigma)^2$ drops steeply with $\sigma$ | Undetected sub-resolution crack triggers brittle fracture |
+| Independent dual-modality NDE | $P_{\text{comb}} = 1 - (1 - P_1)(1 - P_2)$ | Miss risk multiplies only if physically orthogonal | False independence from identical repeat scans |
+
+## 5. Worked synthetic examples
+
+1. **Weld dilution, Volkersen transfer length, and combined POD:** Melted base area $A_{\text{base}} = 12\text{ mm}^2$ and filler area $A_{\text{filler}} = 28\text{ mm}^2$ give $D = 12 / (12 + 28) \times 100\% = 30.0\%$ (dividing $12/28$ errs at $42.9\%$). For symmetric adherends ($E = 72{,}000\text{ MPa}$, $t = 2.5\text{ mm}$) and adhesive ($t_a = 0.20\text{ mm}$, $G_a = 500\text{ MPa}$), $\ell_c = \sqrt{(72{,}000 \times 2.5 \times 0.20)/(2 \times 500)} = \sqrt{36} = 6.0\text{ mm}$. Two declared independent modalities ($P_1 = 0.80$, $P_2 = 0.85$) yield $P_{\text{comb}} = [1 - (0.20)(0.15)] \times 100\% = 97.0\%$.
+2. **LEFM critical flaw-size screening ($a_c$):** A fictional weld is screened with $K_{Ic} = 44.0\text{ MPa}\cdot\text{m}^{1/2}$, $Y = 1.10$, and tensile stress $\sigma = 200\text{ MPa}$:
+   $$a_c = \frac{1}{\pi}\left(\frac{44.0}{1.10 \times 200}\right)^2 = \frac{0.20^2}{\pi} = \frac{0.04}{\pi}\text{ m} \approx 0.012732\text{ m} = 12.73\text{ mm}.$$
+   Omitting $1/\pi$ overstates tolerable flaw half-length at $40.0\text{ mm}$—more than three times the true elastic screening limit.
+
+## 6. Fabrication failure modes and model-boundary limits
+
+1. **Eccentric peel stress in single-lap joints:** Volkersen accounts for pure shear lag only; load-path eccentricity induces severe through-thickness peel tension at overlap ends that frequently breaks brittle adhesives before shear limits are reached unless adherends are tapered or double-lap balanced.
+2. **Surface contamination and moisture ingress:** Adhesive strength depends exponentially on surface-energy preparation; oil, release agents, or hydrolytic interface degradation invalidate nominal $G_a$ and strength tests.
+3. **Inspection blind zones and human-factor POD decay:** Complex weld toes, backing bars, and rough cast surfaces scatter ultrasonic beams and degrade field POD below idealized calibration-block curves.
+4. **Non-operational boundary:** No weld amperage, preheat, adhesive cure schedule, NDE probe calibration, or named authorized human release is supplied.
+
+## 7. Scope and sources
+
+Comparator context is linked from [MIT OCW 3.37 Welding and Joining Processes](https://ocw.mit.edu/courses/3-37-welding-and-joining-processes-fall-2002/pages/syllabus/) without importing lectures, weld parameters, or joint qualification claims. This package remains partial, unreviewed, and formative-only.

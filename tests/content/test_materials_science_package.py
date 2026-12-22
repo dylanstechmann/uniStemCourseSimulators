@@ -1,9 +1,11 @@
-"""Materials Science: independent numeric/CSV keys, sources and honest boundaries.
+"""Materials Science: independent numeric/CSV keys, variants, KaTeX, sources and honest boundaries.
 
-All 24 base numeric answers are recomputed from displayed synthetic inputs, with
-independent misconception and precision-boundary checks. Every public CSV derived
-relationship is recomputed row by row. These are agent-run checks, not scientific,
-engineering, standards or material-approval review.
+All 54 base numeric answers (24 original, 18 semester-expansion, and 12 v0.3.0
+derivation-level items) plus all 24 seeded alternate-1 variants are recomputed
+from displayed synthetic inputs, with independent misconception and precision-
+boundary checks. Every public CSV derived relationship is recomputed row by row.
+These are agent-run checks, not scientific, engineering, standards or
+material-approval review.
 """
 from __future__ import annotations
 
@@ -19,6 +21,7 @@ from referencing import Registry, Resource
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/materials-science"
@@ -34,6 +37,12 @@ READINGS = {lesson["id"]: (COURSE / lesson["reading"]).read_text(encoding="utf-8
 OBJECTIVES = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
 OUTCOMES = {o["id"] for o in MANIFEST["outcomes"]}
 
+R_GAS = 8.314
+Q_E = 1.602e-19
+EPS_0 = 8.854e-12
+FARADAY = 96485.0
+N_A = 6.022e23
+
 
 def load_csv(relative):
     with (COURSE / relative).open(encoding="utf-8", newline="") as handle:
@@ -45,7 +54,7 @@ def item_id(key):
     return f"{CID}-{lesson}:{slug}"
 
 
-# Independent correct arithmetic and one independently derived misconception each.
+# Independent correct arithmetic and one independently derived misconception each (24 original base items).
 NUMERIC_KEYS = {
     "1:fictional-density": (54 / 20, 20 / 54),
     "1:thermal-resistance": (0.020 / (200 * 0.005), 200 * 0.005 / 0.020),
@@ -64,13 +73,138 @@ NUMERIC_KEYS = {
     "5:stress-intensity": (1.12 * 150 * math.sqrt(math.pi * 0.0020), 1.12 * 150 * math.pi * 0.0020),
     "6:polymer-mn": ((10 * 20 + 20 * 40 + 10 * 80) / (10 + 20 + 10), 10 * 20 + 20 * 40 + 10 * 80),
     "6:polymer-mw": ((10 * 20**2 + 20 * 40**2 + 10 * 80**2) / (10 * 20 + 20 * 40 + 10 * 80), 44),
-    "6:polymer-pdi": (((10 * 20**2 + 20 * 40**2 + 10 * 80**2) / (10 * 20 + 20 * 40 + 10 * 80)) / 45, 45 / ((10 * 20**2 + 20 * 40**2 + 10 * 80**2) / (10 * 20 + 20 * 40 + 10 * 80))),
+    "6:polymer-pdi": (
+        ((10 * 20**2 + 20 * 40**2 + 10 * 80**2) / (10 * 20 + 20 * 40 + 10 * 80)) / 45,
+        45 / ((10 * 20**2 + 20 * 40**2 + 10 * 80**2) / (10 * 20 + 20 * 40 + 10 * 80)),
+    ),
     "7:c02-bragg-spacing": (0.154 / (2 * math.sin(math.radians(40.0 / 2))), 0.154 / (2 * math.sin(math.radians(40.0)))),
     "7:c03-mass-loss": ((100.0 - 96.5) / 100.0 * 100, (100.0 - 96.5) / 96.5 * 100),
     "7:c04-cubic-lattice": (0.154 / (2 * math.sin(math.radians(44.0 / 2))) * math.sqrt(1**2 + 1**2 + 1**2), 0.154 / (2 * math.sin(math.radians(44.0 / 2)))),
     "8:r02-specific-stiffness": (120 * 10**9 / 2700, 120 / 2700),
     "8:r03-mass": (7800 * 0.0015, 7800 / 0.0015),
     "8:r04-embodied-energy": ((1450 * 0.0020) * 20, (1450 * 0.0020) / 20),
+}
+
+# 12 new v0.3.0 derivation-level numeric items: (base_expected, base_wrong, alt_expected, alt_wrong).
+DERIVATION_NUMERIC_FORMS = {
+    "1:fcc-theoretical-density": (
+        (4.0 * 60.0) / (((2.0 * math.sqrt(2.0) * 1.40e-8) ** 3) * N_A),
+        (2.0 * 60.0) / (((2.0 * math.sqrt(2.0) * 1.40e-8) ** 3) * N_A),
+        (2.0 * 52.0) / (((4.0 * 1.25e-8 / math.sqrt(3.0)) ** 3) * N_A),
+        (4.0 * 52.0) / (((4.0 * 1.25e-8 / math.sqrt(3.0)) ** 3) * N_A),
+    ),
+    "2:fcc-bragg-ratio": (
+        2.0 * math.degrees(math.asin(math.sin(math.radians(20.0)) * math.sqrt(8.0 / 3.0))),
+        math.degrees(math.asin(math.sin(math.radians(20.0)) * math.sqrt(8.0 / 3.0))),
+        2.0 * math.degrees(math.asin(math.sin(math.radians(22.0)) * math.sqrt(4.0 / 2.0))),
+        44.0 * math.sqrt(2.0),
+    ),
+    "3:schmid-yield-stress": (
+        18.0 / (math.cos(math.radians(45.0)) * math.cos(math.radians(60.0))),
+        18.0 * math.cos(math.radians(45.0)) * math.cos(math.radians(60.0)),
+        24.0 / (math.cos(math.radians(30.0)) * math.cos(math.radians(60.0))),
+        24.0 * math.cos(math.radians(30.0)) * math.cos(math.radians(60.0)),
+    ),
+    "4:nucleation-critical-radius": (
+        2.0 * 0.180 / 3.0e8 * 1e9,
+        0.180 / 3.0e8 * 1e9,
+        2.0 * 0.240 / 2.0e8 * 1e9,
+        0.240 / 2.0e8 * 1e9,
+    ),
+    "5:griffith-fracture-stress": (
+        math.sqrt(2.0 * 70.0e9 * 1.00 / (math.pi * 50.0e-6)) / 1e6,
+        math.sqrt(70.0e9 * 1.00 / (math.pi * 50.0e-6)) / 1e6,
+        math.sqrt(2.0 * 100.0e9 * 1.50 / (math.pi * 40.0e-6)) / 1e6,
+        math.sqrt(100.0e9 * 1.50 / (math.pi * 40.0e-6)) / 1e6,
+    ),
+    "6:composite-reuss-modulus": (
+        1.0 / (0.60 / 200.0 + 0.40 / 20.0),
+        0.60 * 200.0 + 0.40 * 20.0,
+        1.0 / (0.50 / 250.0 + 0.50 / 10.0),
+        0.50 * 250.0 + 0.50 * 10.0,
+    ),
+    "9:surface-diffused-mass": (
+        2.0 * (120.0 - 20.0) * math.sqrt(2.5e-11 * 3600.0 / math.pi),
+        2.0 * (120.0 - 20.0) * math.sqrt(2.5e-11 * 3600.0),
+        2.0 * (150.0 - 30.0) * math.sqrt(1.6e-11 * 2500.0 / math.pi),
+        2.0 * (150.0 - 30.0) * math.sqrt(1.6e-11 * 2500.0),
+    ),
+    "10:regular-activity-coeff": (
+        math.exp(16628.0 * ((1.0 - 0.25) ** 2) / (R_GAS * 1000.0)),
+        math.exp(16628.0 * (0.25**2) / (R_GAS * 1000.0)),
+        math.exp(12471.0 * ((1.0 - 0.20) ** 2) / (R_GAS * 1000.0)),
+        12471.0 * ((1.0 - 0.20) ** 2) / (R_GAS * 1000.0),
+    ),
+    "11:extrinsic-fermi-shift": (
+        0.025 * math.log(1.0e22 / 1.0e16),
+        0.025 * math.log10(1.0e22 / 1.0e16),
+        0.026 * math.log(2.0e20 / 2.0e15),
+        0.026 * math.log10(2.0e20 / 2.0e15),
+    ),
+    "12:fresnel-normal-reflectance": (
+        ((2.00 - 1.00) / (2.00 + 1.00)) ** 2 * 100.0,
+        ((2.00 - 1.00) / (2.00 + 1.00)) * 100.0,
+        ((1.50 - 1.00) / (1.50 + 1.00)) ** 2 * 100.0,
+        ((1.50 - 1.00) / (1.50 + 1.00)) * 100.0,
+    ),
+    "13:stern-geary-icorr": (
+        (0.060 * 0.120) / (math.log(10.0) * (0.060 + 0.120) * 0.50),
+        (0.060 * 0.120) / ((0.060 + 0.120) * 0.50),
+        (0.080 * 0.080) / (math.log(10.0) * (0.080 + 0.080) * 0.40),
+        (0.080 * 0.080) / ((0.080 + 0.080) * 0.40),
+    ),
+    "14:ashby-beam-index": (
+        math.sqrt(144.0) / 2.40,
+        144.0 / 2.40,
+        math.sqrt(81.0) / 1.50,
+        81.0 / 1.50,
+    ),
+}
+
+# 12 existing numeric items that gained seeded alternate-1 variants in v0.3.0: (alt_expected, alt_wrong).
+EXISTING_ALTERNATE_VARIANTS = {
+    "1:thermal-resistance": (0.030 / (150.0 * 0.0040), 150.0 * 0.0040 / 0.030),
+    "2:bragg-two-theta": (
+        2.0 * math.degrees(math.asin(0.154 / (2.0 * 0.250))),
+        math.degrees(math.asin(0.154 / (2.0 * 0.250))),
+    ),
+    "3:hall-petch": (120.0 + 0.60 / math.sqrt(9.0e-6), 120.0 + 0.60 * math.sqrt(9.0e-6)),
+    "4:avrami-fraction": (
+        (1.0 - math.exp(-0.010 * (5.0**3))) * 100.0,
+        math.exp(-0.010 * (5.0**3)) * 100.0,
+    ),
+    "5:stress-intensity": (
+        1.00 * 180.0 * math.sqrt(math.pi * 0.0025),
+        1.00 * 180.0 * math.pi * 0.0025,
+    ),
+    "6:polymer-mn": (
+        (15.0 * 20.0 + 15.0 * 60.0 + 20.0 * 100.0) / (15.0 + 15.0 + 20.0),
+        (20.0 + 60.0 + 100.0) / 3.0,
+    ),
+    "9:diffusion-length": (
+        2.0 * math.sqrt(4.0e-11 * 1000.0) * 1e3,
+        math.sqrt(4.0e-11 * 1000.0) * 1e3,
+    ),
+    "10:spinodal-temperature": (
+        2.0 * 16628.0 * 0.20 * 0.80 / R_GAS,
+        16628.0 * 0.20 * 0.80 / R_GAS,
+    ),
+    "11:drift-conductivity": (
+        Q_E * (4.0e22 * 0.090 + 2.5e9 * 0.030),
+        Q_E * 4.0e22 / 0.090,
+    ),
+    "12:dielectric-capacitance": (
+        40.0 * EPS_0 * 3.0e-4 / 1.5e-3 * 1e12,
+        EPS_0 * 3.0e-4 / 1.5e-3 * 1e12,
+    ),
+    "13:faraday-mass-loss": (
+        63.5 * 0.020 * 43200.0 / (2.0 * FARADAY),
+        63.5 * 0.020 * 43200.0 / FARADAY,
+    ),
+    "14:weibull-failure-prob": (
+        (1.0 - math.exp(-((150.0 / 300.0) ** 5))) * 100.0,
+        math.exp(-((150.0 / 300.0) ** 5)) * 100.0,
+    ),
 }
 
 DISPLAY_FRAGMENTS = {
@@ -83,18 +217,21 @@ DISPLAY_FRAGMENTS = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.2.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.3.0")
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
+    assert MANIFEST["workload"]["estimated_total_hours"] is None
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0"]
     assert "partial foundational university survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["general-chemistry-1"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physics-mechanics", "calculus-1"]
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 84 and len(CARDS) == 42 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 98
+    assert len(BANK) == 96 and len(CARDS) == 54 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 110
+    assert sum(1 for q in BANK.values() if "randomization" in q) == 24
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -102,14 +239,19 @@ def test_structure_assessment_links_and_generated_schemas():
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     for number, lesson in enumerate(LESSONS, start=1):
-        expected_id = f"{CID}-project-guide" if number == 8 else (f"{CID}-{number}" if number < 8 else f"{CID}-{number}")
+        expected_id = f"{CID}-project-guide" if number == 8 else f"{CID}-{number}"
         assert lesson["id"] == expected_id
-        assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
+        expected_q_count = 6 if number in (7, 8) else 7
+        expected_c_count = 3 if number in (7, 8) else 4
+        expected_pts = 7 if number in (7, 8) else 8
+        assert len(lesson["objectives"]) == 3
+        assert len(lesson["question_ids"]) == expected_q_count
+        assert len(lesson["card_ids"]) == expected_c_count
         aid = f"{CID}-project-rehearsal-practice" if number == 8 else f"{CID}-{number}-practice"
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
-        assert assessment["mode"] == "practice" and assessment["points"] == 7
+        assert assessment["mode"] == "practice" and assessment["points"] == expected_pts
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
-        assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{number if number <= 8 else number}"}
+        assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{number}"}
     mapped = {oid for a in MANIFEST["assessments"] for oid in a["objective_ids"]}
     assert set(OBJECTIVES) <= mapped and OUTCOMES <= mapped
     assert {oid for q in BANK.values() for oid in q["objective_ids"]} == set(OBJECTIVES)
@@ -144,26 +286,69 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 
 def test_all_numeric_keys_precision_and_misconceptions_are_executable():
     all_numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
-    assert len(all_numeric) == 42
+    assert len(all_numeric) == 54
+    derivation_ids = {item_id(key) for key in DERIVATION_NUMERIC_FORMS}
     base_numeric = {
         qid for qid in all_numeric
-        if not any(qid.startswith(f"{CID}-{n}:") for n in range(9, 15))
+        if qid not in derivation_ids and not any(qid.startswith(f"{CID}-{n}:") for n in range(9, 15))
     }
     assert base_numeric == {item_id(key) for key in NUMERIC_KEYS}
     assert len(base_numeric) == 24
     for key, (expected, wrong) in NUMERIC_KEYS.items():
         item = BANK[item_id(key)]
-        spec = item["solution_spec"]
+        resolved = resolve_variant(item, "base") if "randomization" in item else item
+        spec = resolved["solution_spec"]
         assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"] + 1e-12), key
         assert spec["tolerance"] > 0
         assert (spec["unit_required"], spec["significant_figures"], spec["dimensions"]) == (False, None, None)
-        assert item["prompt"].endswith("Enter the number only.")
+        assert resolved["prompt"].endswith("Enter the number only.")
         if key in DISPLAY_FRAGMENTS:
-            assert DISPLAY_FRAGMENTS[key] in item["feedback"]["solution"]
-        assert "randomization" not in item
-        assert grade(item, AttemptRequest(response=str(spec["answer"]))).correct, key
-        assert not grade(item, AttemptRequest(response=str(wrong))).correct, key
-        assert not grade(item, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct, key
+            assert DISPLAY_FRAGMENTS[key] in resolved["feedback"]["solution"]
+        assert grade(resolved, AttemptRequest(response=str(spec["answer"]))).correct, key
+        assert not grade(resolved, AttemptRequest(response=str(wrong))).correct, key
+        assert not grade(resolved, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct, key
+
+
+def test_all_derivation_items_and_seeded_variants_recompute_and_grade():
+    variant_qids = {qid for qid, item in BANK.items() if "randomization" in item}
+    expected_variant_qids = {item_id(k) for k in DERIVATION_NUMERIC_FORMS} | {
+        item_id(k) for k in EXISTING_ALTERNATE_VARIANTS
+    }
+    assert variant_qids == expected_variant_qids
+    assert len(variant_qids) == 24
+
+    for key, (base_expected, base_wrong, alt_expected, alt_wrong) in DERIVATION_NUMERIC_FORMS.items():
+        item = BANK[item_id(key)]
+        assert item["randomization"]["seeded"] is True
+        assert item["randomization"]["generator_id"] == "authored-variants-v1"
+        assert [v["id"] for v in item["randomization"]["variants"]] == ["alternate-1"]
+        for vid, expected, wrong in [("base", base_expected, base_wrong), ("alternate-1", alt_expected, alt_wrong)]:
+            resolved = resolve_variant(item, vid)
+            spec = resolved["solution_spec"]
+            assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"] + 1e-12), (key, vid)
+            assert spec["tolerance"] > 0
+            assert (spec["unit_required"], spec["significant_figures"], spec["dimensions"]) == (False, None, None)
+            assert resolved["prompt"].endswith("Enter the number only.")
+            assert grade(resolved, AttemptRequest(response=str(expected))).correct, (key, vid)
+            assert not grade(resolved, AttemptRequest(response=str(wrong))).correct, (key, vid)
+            assert not grade(resolved, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct
+            assert not grade(resolved, AttemptRequest(response=str(spec["answer"] - 2 * spec["tolerance"]))).correct
+
+    for key, (alt_expected, alt_wrong) in EXISTING_ALTERNATE_VARIANTS.items():
+        item = BANK[item_id(key)]
+        assert item["randomization"]["seeded"] is True
+        assert item["randomization"]["generator_id"] == "authored-variants-v1"
+        assert [v["id"] for v in item["randomization"]["variants"]] == ["alternate-1"]
+        resolved = resolve_variant(item, "alternate-1")
+        spec = resolved["solution_spec"]
+        assert spec["answer"] == pytest.approx(alt_expected, abs=spec["tolerance"] + 1e-12), key
+        assert spec["tolerance"] > 0
+        assert (spec["unit_required"], spec["significant_figures"], spec["dimensions"]) == (False, None, None)
+        assert resolved["prompt"].endswith("Enter the number only.")
+        assert grade(resolved, AttemptRequest(response=str(alt_expected))).correct, key
+        assert not grade(resolved, AttemptRequest(response=str(alt_wrong))).correct, key
+        assert not grade(resolved, AttemptRequest(response=str(spec["answer"] + 2 * spec["tolerance"]))).correct
+        assert not grade(resolved, AttemptRequest(response=str(spec["answer"] - 2 * spec["tolerance"]))).correct
 
 
 def test_choice_keys_and_partial_credit_are_executable():
@@ -277,21 +462,35 @@ def test_synthetic_selection_csv_recomputes_all_relationships_and_constraints():
     assert derived["R04"][1] < derived["R02"][1] and derived["R04"][2] < derived["R02"][2]
 
 
-def test_original_substantive_readings_resources_and_honest_boundaries():
+def test_original_substantive_readings_katex_resources_and_honest_boundaries():
     assert len(READINGS) == 14
     for lid, text in READINGS.items():
         assert len(text.split()) >= 600, lid
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
         assert "unreviewed" in text and "formative-only" in text, lid
-    for number in (*range(1, 7), *range(9, 14)):
-        assert len(READINGS[f"{CID}-{number}"].split()) >= 800
+
+    core_module_paths = sorted((COURSE / "modules").glob("*.md"))
+    assert len(core_module_paths) == 11
+    unspaced_mul = re.compile(r"[0-9A-Za-z]\*[0-9A-Za-z]")
+    for path in core_module_paths:
+        text = path.read_text(encoding="utf-8")
+        words = len(text.split())
+        assert 1300 <= words <= 1650, (path.name, words)
+        display_delims = text.count("$$")
+        assert display_delims >= 12 and display_delims % 2 == 0, (path.name, display_delims)
+        stripped = re.sub(r"\$\$[\s\S]*?\$\$", "", text)
+        inline_delims = stripped.count("$")
+        assert inline_delims >= 20 and inline_delims % 2 == 0, (path.name, inline_delims)
+        assert not unspaced_mul.search(text), path.name
+        assert "| --- |" in text, path.name
+
     assert MANIFEST["learner_resources"] == ["labs/materials-characterization.csv", "assignments/material-selection-rehearsal.csv"]
     assert all((COURSE / reference).is_file() for reference in MANIFEST["learner_resources"])
     assert "do not" in READINGS[f"{CID}-7"].lower() or "no instrument" in READINGS[f"{CID}-7"].lower()
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
-    assert "Of the 42 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
-    assert "No numeric question uses authored randomization variants" in limitations
+    assert "Of the 54 numerical answers, 0 require units, 0 check significant figures and 0 check dimensions." in limitations
+    assert "Twenty-four numeric items" in limitations and "authored-variants-v1" in limitations
     assert "Statics & Mechanics of Materials" in limitations
 
 

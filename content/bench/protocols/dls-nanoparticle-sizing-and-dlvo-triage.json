@@ -1,0 +1,339 @@
+{
+  "schema_version": "1.0",
+  "id": "dls-nanoparticle-sizing-and-dlvo-triage",
+  "version": "0.1.0",
+  "title": "Dynamic light scattering (DLS) nanoparticle sizing & DLVO stability triage",
+  "layer": 2,
+  "summary": "Equilibrate and triage a synthetic 173° backscatter dynamic light scattering (DLS) and electrophoretic zeta-potential bench: stabilize cuvette temperature at 25.0 °C, inspect optical windows and aqueous dispersant RI/viscosity, record primary cumulants (Z-avg, PDI, attenuator %, count rate, g2(τ) intercept), run discriminating zeta/conductivity, 10× serial dilution, 0.45 µm filtration, and time-series stability probes, return the optical bench to standby, and issue a release or quarantine-and-remediate disposition. Synthetic educational simulation only — not clinical diagnostics, nanomedicine GMP/ISO 22412 release qualification, or operational laser SOP guidance.",
+  "scenario": "A synthetic polymer-coated nanoparticle reference dispersion (nominal hydrodynamic diameter Z-avg ~82 nm, PDI ~0.07, ζ ~−34 mV in low-salt ~10 mM aqueous buffer, n = 1.333, η = 0.890 mPa·s at 25.0 °C) is queued for 173° backscatter DLS and electrophoretic light-scattering triage. Equilibrate the Peltier cuvette holder to 25.0 °C and inspect the cuvette/solvent table before acquiring primary cumulants, then use zeta/conductivity, 10× serial dilution, 0.45 µm syringe filtration, and 0–10 min time-series scans to separate a nominal monodisperse stable suspension from a bimodal dust-spike tail (>800 nm), high-salt DLVO double-layer collapse with kinetic aggregation, or multiple-scattering turbid bias (attenuator <5%). Return the optical bench to standby before submitting your diagnosis and disposition. Synthetic educational simulation only — not clinical diagnostics, GMP pharmaceutical characterization, or operational instrument instructions.",
+  "guided_steps": [
+    "Equilibrate the Peltier cuvette holder to 25.0 ± 0.5 °C before scanning so actual water viscosity matches the 0.890 mPa·s Stokes–Einstein preset.",
+    "Inspect the disposable optical cuvette for bubbles and confirm the aqueous buffer refractive index (n = 1.333) and dynamic viscosity (0.890 mPa·s at 25.0 °C).",
+    "Run the primary backscatter DLS cumulants measurement to inspect Z-average diameter (~82 nm nominal), PDI (<0.20 monodisperse), laser attenuator % (≥5%), count rate (kcps), and autocorrelation intercept g2(τ) - 1 (β ≥ 0.75).",
+    "Measure electrophoretic zeta potential and cell conductivity to evaluate the electrostatic DLVO barrier (nominal |ζ| ≥ 25 mV, conductivity ≤ 5 mS/cm, κ⁻¹ ~3 nm; |ζ| < 10 mV with high conductivity ~30–45 mS/cm flags Debye-length compression).",
+    "Run discriminating artifact probes: 10× serial dilution (recovers ~82 nm and normalizes attenuator/β if multiple scattering depressed Z-avg to ~56 nm), 0.45 µm syringe filtration rescan (clears >800 nm dust spikes and PDI >0.35 cleanly to ~82 nm), and 0–10 min time-series stability scan (confirms monotonic kinetic growth from ~85 to ~210 nm during DLVO aggregation).",
+    "Close the 632.8 nm laser shutter and return the optical bench to safe standby before concluding.",
+    "Submit the classified suspension condition and disposition: release the synthetic sizing lot only for a verified nominal monodisperse suspension run under equilibrated conditions; quarantine and remediate any dust-contaminated, salt-aggregating, or turbid multiple-scattering sample."
+  ],
+  "parameters": [
+    {
+      "name": "target_temp_c",
+      "value": 25.0,
+      "unit": "°C",
+      "label": "Target cuvette equilibration temperature",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard room-temperature reference (298.15 K) for aqueous DLS Stokes–Einstein sizing."
+      }
+    },
+    {
+      "name": "temp_tolerance_c",
+      "value": 0.5,
+      "unit": "°C",
+      "label": "Allowed Peltier equilibration band (±)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Thermal tolerance keeping aqueous Stokes–Einstein viscosity bias within ~1%."
+      }
+    },
+    {
+      "name": "solvent_ri",
+      "value": 1.333,
+      "unit": "RI",
+      "label": "Aqueous buffer refractive index (632.8 nm)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Nominal refractive index of dilute aqueous buffer at 25.0 °C for scattering vector q."
+      }
+    },
+    {
+      "name": "solvent_viscosity_mpa_s",
+      "value": 0.89,
+      "unit": "mPa·s",
+      "label": "Aqueous buffer dynamic viscosity at 25.0 °C",
+      "source": {
+        "kind": "cited",
+        "source_id": "nanomedicine-mit-ocw-2-674-spring-2016",
+        "location": "Nanoscale metrology concepts and thermal Stokes–Einstein diffusion scaling"
+      }
+    },
+    {
+      "name": "laser_wavelength_nm",
+      "value": 632.8,
+      "unit": "nm",
+      "label": "He–Ne backscatter laser wavelength (173°)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative red He–Ne wavelength for synthetic 173° backscatter DLS geometry."
+      }
+    },
+    {
+      "name": "monodisperse_pdi_max",
+      "value": 0.2,
+      "unit": "PDI",
+      "label": "Upper PDI ceiling for monodisperse cumulants QC",
+      "source": {
+        "kind": "cited",
+        "source_id": "nanomedicine-mit-ocw-2-674-spring-2016",
+        "location": "Nanoparticle sizing distributions and dynamic light scattering quality criteria"
+      }
+    },
+    {
+      "name": "dust_pdi_flag",
+      "value": 0.35,
+      "unit": "PDI",
+      "label": "Elevated PDI threshold flagging multimodal dust tail",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic cumulants threshold above which micron-scale dust scattering invalidates single-mode sizing."
+      }
+    },
+    {
+      "name": "min_attenuator_pct",
+      "value": 5.0,
+      "unit": "%",
+      "label": "Minimum laser attenuator transmission before multiple-scattering risk",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Severe laser attenuation (<5%) flags over-concentrated turbid suspensions prone to multiple scattering."
+      }
+    },
+    {
+      "name": "min_g2_intercept",
+      "value": 0.75,
+      "unit": "β",
+      "label": "Minimum autocorrelation intercept g2(0) - 1 for single-scattering QC",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-20-416j-fall-2014-syllabus",
+        "location": "Single-molecule and intensity-correlation spectroscopy concepts in physical biology"
+      }
+    },
+    {
+      "name": "stable_abs_zeta_mv",
+      "value": 25.0,
+      "unit": "mV",
+      "label": "Minimum |ζ| magnitude for electrostatic DLVO stability",
+      "source": {
+        "kind": "cited",
+        "source_id": "nanomedicine-mit-ocw-3-052-spring-2007",
+        "location": "Nanoscale colloidal forces, electrostatic double layer, and DLVO stabilization"
+      }
+    },
+    {
+      "name": "collapsed_abs_zeta_mv",
+      "value": 10.0,
+      "unit": "mV",
+      "label": "Collapsed |ζ| threshold indicating double-layer screening",
+      "source": {
+        "kind": "cited",
+        "source_id": "nanomedicine-mit-ocw-3-052-spring-2007",
+        "location": "Debye screening compression and van der Waals colloidal aggregation"
+      }
+    },
+    {
+      "name": "nominal_conductivity_max_ms_cm",
+      "value": 5.0,
+      "unit": "mS/cm",
+      "label": "Upper cell conductivity ceiling for low-salt reference buffer",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Conductivity well above 5 mS/cm signals elevated ionic strength that compresses the Debye length."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "equilibrate_cuvette_temp",
+      "label": "Equilibrate Peltier cuvette temperature",
+      "params": [
+        {
+          "name": "target_temp_c",
+          "label": "Stage temperature setpoint",
+          "type": "number",
+          "min": 15.0,
+          "max": 40.0,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "name": "inspect_cuvette_and_solvent",
+      "label": "Inspect cuvette bubbles & solvent RI/viscosity",
+      "params": []
+    },
+    {
+      "name": "measure_dls_cumulants",
+      "label": "Measure primary DLS cumulants (173°)",
+      "params": []
+    },
+    {
+      "name": "measure_zeta_and_conductivity",
+      "label": "Measure zeta potential & cell conductivity",
+      "params": []
+    },
+    {
+      "name": "run_tenfold_dilution_check",
+      "label": "Run 10× serial dilution DLS check",
+      "params": []
+    },
+    {
+      "name": "run_filtration_and_rescan",
+      "label": "Filter (0.45 µm) & rescan DLS aliquot",
+      "params": []
+    },
+    {
+      "name": "run_time_series_stability_scan",
+      "label": "Run 0–10 min time-series stability scan",
+      "params": []
+    },
+    {
+      "name": "return_instrument_standby",
+      "label": "Close shutter & return optical bench to standby",
+      "params": []
+    },
+    {
+      "name": "submit_dls_diagnosis",
+      "label": "Submit DLS/DLVO diagnosis & disposition",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Suspension diagnosis",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-monodisperse-stable",
+              "label": "Nominal monodisperse stable suspension (Z-avg ~82 nm, PDI ~0.07, |ζ| ≥ 25 mV)"
+            },
+            {
+              "value": "dust-spike-multimodal-tail",
+              "label": "Dust contamination / multimodal tail (>800 nm peak, PDI > 0.35; cleared by 0.45 µm filtration)"
+            },
+            {
+              "value": "high-salt-dlvo-aggregation",
+              "label": "High-salt DLVO aggregation (|ζ| < 10 mV, compressed κ⁻¹, kinetic Z-avg growth)"
+            },
+            {
+              "value": "multiple-scattering-turbid-bias",
+              "label": "Multiple scattering / turbid concentration bias (attenuator < 5%, depressed Z-avg; recovered on 10× dilution)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Sizing lot disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "release-sizing-lot",
+              "label": "Release synthetic nanoparticle sizing & stability report"
+            },
+            {
+              "value": "quarantine-and-remediate",
+              "label": "Quarantine measurement and remediate sample prep (filter, buffer-exchange, or dilute)"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "cuvette-temp-equilibrated",
+      "severity": "critical",
+      "description": "Equilibrate the Peltier cuvette holder to 25.0 ± 0.5 °C before running primary DLS cumulants.",
+      "rationale": "Water viscosity changes ~2.3%/°C near 25 °C; measuring off-temperature biases Stokes–Einstein hydrodynamic diameter and introduces convection noise.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nanomedicine-mit-ocw-2-674-spring-2016",
+        "location": "Nanoscale metrology thermal control and Stokes–Einstein diffusivity"
+      }
+    },
+    {
+      "id": "cuvette-and-solvent-verified",
+      "severity": "major",
+      "description": "Inspect the optical cuvette for bubbles and confirm aqueous dispersant RI (1.333) and viscosity (0.890 mPa·s) before DLS measurement.",
+      "rationale": "Trapped microbubbles generate giant scattering spikes and mis-entered dispersant refractive index or viscosity systematically corrupts Z-average diameter.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "primary-dls-cumulants-measured",
+      "severity": "critical",
+      "description": "Acquire primary 173° backscatter DLS cumulants (Z-avg, PDI, attenuator %, count rate, and g2(τ) intercept).",
+      "rationale": "Baseline cumulants metrics and optical attenuation/intercept diagnostics provide the primary screen for polydispersity, dust tails, and multiple scattering.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-ocw-20-416j-fall-2014-syllabus",
+        "location": "Intensity autocorrelation spectroscopy and thermal Brownian motion"
+      }
+    },
+    {
+      "id": "zeta-and-conductivity-checked",
+      "severity": "major",
+      "description": "Measure electrophoretic zeta potential and cell conductivity to evaluate DLVO stability and Debye screening.",
+      "rationale": "Elevated ionic strength compresses Debye length κ⁻¹ and collapses |ζ| below 10 mV, explaining rapid van der Waals aggregation that filtration or matched-buffer dilution cannot cure.",
+      "source": {
+        "kind": "cited",
+        "source_id": "nanomedicine-mit-ocw-3-052-spring-2007",
+        "location": "Colloidal surface forces, electrostatic double layer, and DLVO stability"
+      }
+    },
+    {
+      "id": "orthogonal-artifact-diagnostics-run",
+      "severity": "major",
+      "description": "Run the discriminating orthogonal diagnostic check (0.45 µm filtration for dust, 10× serial dilution for multiple scattering, time-series/repeat scan for kinetic aggregation, or confirmatory stability check).",
+      "rationale": "Orthogonal physical interventions distinguish removable micron dust from concentration-dependent multiple scattering and irreversible salt-driven flocculation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "instrument-returned-to-standby",
+      "severity": "major",
+      "description": "Close the 632.8 nm laser shutter and return the optical bench to safe standby before concluding.",
+      "rationale": "Engaging optical standby protects detectors from prolonged stray scattering and prevents unattended thermal drift or cuvette evaporation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Classify the suspension accurately as nominal, dust-spike multimodal tail, high-salt DLVO aggregation, or multiple-scattering turbid bias.",
+      "rationale": "Targeted sample-prep remediation (0.45 µm filtration, buffer exchange/desalting, or serial dilution) depends on distinguishing optical artifacts from true colloidal instability.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-lot-disposition",
+      "severity": "critical",
+      "description": "Release the synthetic sizing report only when a verified nominal monodisperse suspension is measured under qualified conditions; quarantine and remediate any faulted or unverified run.",
+      "rationale": "Reporting biased hydrodynamic diameters from dust tails, multiple scattering, or active aggregation invalidates downstream formulation and stability decisions.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "nanomedicine-mit-ocw-2-674-spring-2016",
+      "use": "Link-only curriculum comparator for nanoscale metrology and optical particle characterization concepts."
+    },
+    {
+      "source_id": "nanomedicine-mit-ocw-3-052-spring-2007",
+      "use": "Link-only curriculum comparator for nanoscale colloidal forces, electrostatic double layers, Debye screening, and DLVO stability."
+    },
+    {
+      "source_id": "mit-ocw-20-416j-fall-2014-syllabus",
+      "use": "Link-only curriculum comparator for Brownian dynamics and light-scattering/correlation spectroscopy concepts in physical biology."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational simulation only — not clinical diagnostics, nanomedicine GMP/ISO 22412 batch release qualification, regulatory particle sizing, or pharmaceutical formulation guidance.",
+    "Stokes–Einstein spherical cumulants, monovalent Debye-length scaling, and idealized attenuation/filtration responses simplify nonspherical form factors, bimodal CONTIN/NNLS regularization, Smoluchowski vs Hückel Henry-function transitions, and steric PEG-brush effects.",
+    "Real DLS and electrophoretic light-scattering instruments involve laser enclosures, high-voltage zeta electrodes, and hazardous nanomaterials or solvents; always follow manufacturer manuals, institutional SOPs, and biosafety/chemical-hygiene controls."
+  ]
+}

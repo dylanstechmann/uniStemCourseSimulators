@@ -10,6 +10,7 @@ import pytest
 
 from courselab.grading import grade
 from courselab.schemas import AttemptRequest
+from courselab.variants import resolve_variant
 
 ROOT = Path(__file__).resolve().parents[2]
 COURSE = ROOT / "content/courses/materials-science"
@@ -107,11 +108,12 @@ EXPANSION_NUMERIC: dict[str, tuple[float, float]] = {
 def test_expansion_numeric_items_recompute_and_grade(qid: str, pair: tuple[float, float]):
     expected, misconception = pair
     item = BANK[qid]
-    spec = item["solution_spec"]
+    resolved = resolve_variant(item, "base") if "randomization" in item else item
+    spec = resolved["solution_spec"]
     assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"] + 1e-12)
-    assert grade(item, AttemptRequest(response=str(expected))).correct
-    assert not grade(item, AttemptRequest(response=str(misconception))).correct
-    assert not grade(item, AttemptRequest(response=str(spec["answer"] + 2.0 * spec["tolerance"]))).correct
+    assert grade(resolved, AttemptRequest(response=str(expected))).correct
+    assert not grade(resolved, AttemptRequest(response=str(misconception))).correct
+    assert not grade(resolved, AttemptRequest(response=str(spec["answer"] + 2.0 * spec["tolerance"]))).correct
 
 
 def test_expansion_week_ordering_choices_and_syllabus_alignment():
@@ -140,5 +142,5 @@ def test_expansion_week_ordering_choices_and_syllabus_alignment():
             assert grade(item, AttemptRequest(response=ans)).score == pytest.approx(item["points"])
             assert grade(item, AttemptRequest(response=[wrong])).score == 0
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.2.0." in syllabus
-    assert "42 objectives, fourteen outcomes, 84 items worth 98 practice points and 42 cards" in syllabus
+    assert "Version: 0.3.0." in syllabus
+    assert "42 objectives, fourteen outcomes, 96 items worth 110 practice points and 54 cards" in syllabus

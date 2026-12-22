@@ -1,6 +1,6 @@
 """Independent checks for the synthetic fabrication design-review package.
 
-All 42 base numeric answers and 42 authored variants are recomputed from first
+All 54 base numeric answers and 54 authored variants are recomputed from first
 principles, with misconception and tolerance-boundary checks. All three public
 CSVs are recomputed row by row. Agent-run checks are not engineering,
 statistical, metrology, standards, supplier or production-release review.
@@ -186,11 +186,86 @@ NUMERIC_FORMS = {
         0.94 * 0.97 * 0.95 * 100,
         min(0.94, 0.97, 0.95) * 100,
     ),
+    "1:ashby-beam-index": (
+        (math.sqrt(64.0) / 2.0) / (math.sqrt(196.0) / 7.0),
+        (64.0 / 2.0) / (196.0 / 7.0),
+        (math.sqrt(81.0) / 1.8) / (math.sqrt(225.0) / 7.5),
+        (81.0 / 1.8) / (225.0 / 7.5),
+    ),
+    "2:hall-petch-yield": (
+        120.0 + 0.60 / math.sqrt(16.0e-6),
+        120.0 + 0.60 / math.sqrt(16.0),
+        140.0 + 0.45 / math.sqrt(9.0e-6),
+        140.0 + 0.45 / math.sqrt(9.0),
+    ),
+    "3:scrap-adjusted-unit-cost": (
+        27.0 / (0.90 * 0.80) + 16.0 / 0.80,
+        27.0 / 0.90 + 16.0 / 0.80,
+        30.0 / (0.80 * 0.75) + 18.0 / 0.75,
+        30.0 / 0.80 + 18.0 / 0.75,
+    ),
+    "4:correlated-stack-sigma": (
+        math.sqrt(0.03**2 + 0.05**2 + 2.0 * 0.50 * 0.03 * 0.05),
+        math.sqrt(0.03**2 + 0.05**2),
+        math.sqrt(0.04**2 + 0.06**2 + 2.0 * 0.25 * 0.04 * 0.06),
+        math.sqrt(0.04**2 + 0.06**2),
+    ),
+    "5:observed-capability-grr": (
+        0.45 / (6.0 * math.sqrt(0.04**2 + 0.018**2 + 0.024**2)),
+        0.45 / (6.0 * 0.04),
+        0.936 / (6.0 * math.sqrt(0.12**2 + 0.03**2 + 0.04**2)),
+        0.936 / (6.0 * 0.12),
+    ),
+    "6:zero-defect-upper-bound": (
+        (1.0 - (1.0 - 0.90) ** (1.0 / 20.0)) * 100.0,
+        1.0 / 20.0 * 100.0,
+        (1.0 - (1.0 - 0.95) ** (1.0 / 30.0)) * 100.0,
+        1.0 / 30.0 * 100.0,
+    ),
+    "9:infill-mass-prediction": (
+        1.25 * (18.0 + 0.25 * (50.0 - 18.0)),
+        1.25 * 0.25 * 50.0,
+        1.20 * (24.0 + 0.25 * (80.0 - 24.0)),
+        1.20 * 0.25 * 80.0,
+    ),
+    "10:biaxial-thermal-stress": (
+        (140000.0 / (1.0 - 0.30)) * abs(8.0 - 15.0) * 1e-6 * 200.0,
+        140000.0 * abs(8.0 - 15.0) * 1e-6 * 200.0,
+        (150000.0 / (1.0 - 0.25)) * abs(9.0 - 17.0) * 1e-6 * 150.0,
+        150000.0 * abs(9.0 - 17.0) * 1e-6 * 150.0,
+    ),
+    "11:reuss-transverse-modulus": (
+        1.0 / (0.60 / 24.0 + 0.40 / 4.0),
+        0.60 * 24.0 + 0.40 * 4.0,
+        1.0 / (0.50 / 15.0 + 0.50 / 3.0),
+        0.50 * 15.0 + 0.50 * 3.0,
+    ),
+    "12:goodman-residual-fatigue": (
+        (300.0 / 2.0) * (1.0 - 120.0 / 600.0),
+        300.0 / 2.0,
+        (360.0 / 2.4) * (1.0 - 200.0 / 800.0),
+        360.0 / 2.4,
+    ),
+    "13:critical-flaw-size": (
+        ((44.0 / (1.10 * 200.0)) ** 2 / math.pi) * 1000.0,
+        (44.0 / (1.10 * 200.0)) ** 2 * 1000.0,
+        ((54.0 / (1.20 * 250.0)) ** 2 / math.pi) * 1000.0,
+        (54.0 / (1.20 * 250.0)) ** 2 * 1000.0,
+    ),
+    "14:weibull-volume-scaling": (
+        240.0 * (10.0 / 160.0) ** (1.0 / 4.0),
+        240.0 * (10.0 / 160.0),
+        270.0 * (8.0 / 216.0) ** (1.0 / 3.0),
+        270.0 * (8.0 / 216.0),
+    ),
 }
+
+CORE_LESSON_NUMBERS = {1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14}
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Engineering for Fabrication", "0.3.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Engineering for Fabrication", "0.4.0")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -200,8 +275,8 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 84 and len(CARDS) == 42 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 98
+    assert len(BANK) == 96 and len(CARDS) == 54 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 110
     assert MANIFEST["duration"]["instructional_weeks"] == 14
     assert len(MANIFEST["duration"]["weeks"]) == 14
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
@@ -212,10 +287,13 @@ def test_structure_assessment_links_and_generated_schemas():
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     for number, lesson in enumerate(LESSONS, start=1):
         assert lesson["id"] == (f"{CID}-project-guide" if number == 8 else f"{CID}-{number}")
-        assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
+        expected_q = 7 if number in CORE_LESSON_NUMBERS else 6
+        expected_c = 4 if number in CORE_LESSON_NUMBERS else 3
+        expected_pts = 8 if number in CORE_LESSON_NUMBERS else 7
+        assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == expected_q and len(lesson["card_ids"]) == expected_c
         aid = f"{CID}-project-rehearsal-practice" if number == 8 else f"{CID}-{number}-practice"
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
-        assert assessment["mode"] == "practice" and assessment["points"] == 7
+        assert assessment["mode"] == "practice" and assessment["points"] == expected_pts
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
         assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{number}"}
     mapped = {oid for a in MANIFEST["assessments"] for oid in a["objective_ids"]}
@@ -253,7 +331,7 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 def test_all_base_and_variant_numeric_keys_misconceptions_and_precision_boundaries():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
     assert numeric == {item_id(key) for key in NUMERIC_FORMS}
-    assert len(numeric) == 42
+    assert len(numeric) == 54
     for key, (base_answer, base_wrong, variant_answer, variant_wrong) in NUMERIC_FORMS.items():
         item = BANK[item_id(key)]
         forms = [("base", base_answer, base_wrong), ("alternate-1", variant_answer, variant_wrong)]
@@ -518,8 +596,16 @@ def test_original_substantive_readings_resources_cases_and_no_release_boundaries
         assert len(text.split()) >= 700, lid
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
         assert "unreviewed" in text and "formative-only" in text, lid
-    for number in (1, 2, 3, 4, 5, 6, 9, 10, 11, 12, 13, 14):
-        assert len(READINGS[f"{CID}-{number}"].split()) >= 800
+    for number in sorted(CORE_LESSON_NUMBERS):
+        reading = READINGS[f"{CID}-{number}"]
+        word_count = len(reading.split())
+        assert 1300 <= word_count <= 1650, (number, word_count)
+        display_delimiters = reading.count("$$")
+        assert display_delimiters >= 8 and display_delimiters % 2 == 0, (number, display_delimiters)
+        inline_only = re.sub(r"\$\$[\s\S]*?\$\$", "", reading).replace(r"\$", "")
+        assert inline_only.count("$") % 2 == 0, number
+        assert not re.search(r"[0-9A-Za-z]\*[0-9A-Za-z]", reading), number
+        assert "| --- |" in reading, number
     assert MANIFEST["learner_resources"] == ["labs/fabrication-evidence.csv", "assignments/release-gap-rehearsal.csv", "labs/readiness-ladder.csv"]
     assert all((COURSE / reference).is_file() for reference in MANIFEST["learner_resources"])
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
@@ -535,7 +621,7 @@ def test_original_substantive_readings_resources_cases_and_no_release_boundaries
         assert url in lesson9, url
     limitations = " ".join(MANIFEST["limitations"])
     assert "Fabrication readiness is the review objective, never an achieved claim" in limitations
-    assert "42 base numerical answers and 42 authored variant numerical answers" in limitations
+    assert "54 base numerical answers and 54 authored variant numerical answers" in limitations
     assert "Repeated gauge measurements are not independent parts" in limitations
     assert "Mechanical Design remains a broader catalog-only planning node" in limitations
     combined = "\n".join(p.read_text(encoding="utf-8") for p in COURSE.rglob("*") if p.is_file()).lower()

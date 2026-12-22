@@ -1,0 +1,333 @@
+{
+  "schema_version": "1.0",
+  "id": "enzyme-kinetics-and-uv-vis-unknown-triage",
+  "version": "0.1.0",
+  "title": "Enzyme kinetics & UV-Vis 340 nm unknown triage",
+  "layer": 2,
+  "summary": "Calibrate and triage a synthetic 340 nm UV-Vis enzyme kinetics bench by zeroing the matched buffer blank, equilibrating the Peltier cuvette block to 25.0 °C, running a 5-point Michaelis–Menten substrate velocity sweep, discriminating competitive inhibition from substrate depletion and Beer–Lambert stray-light saturation via progress curves, 1:4 enzyme dilution (0–20 s), 2× dilution / 0.2 cm pathlength checks, and Lineweaver–Burk intercept comparisons, then shutting down the lamp and submitting a triage diagnosis. Synthetic teaching simulation only — not clinical, GLP/GMP, or operational laboratory guidance.",
+  "scenario": "A synthetic undergraduate biochemistry and physical chemistry spectrophotometer bench monitors an NADH-coupled dehydrogenase assay at 340 nm in a 1.0 cm quartz cuvette (reference uninhibited baseline at 25.0 °C: Km ≈ 15.0 µM, Vmax ≈ 120 µM/min, linear 0–60 s initial slope R² ≥ 0.997, cuvette A340 ≤ 0.85 AU, Beer–Lambert 2× dilution ratio ≈ 2.00×). Zero the 340 nm buffer blank and equilibrate the Peltier block to 25.0 ± 0.5 °C (staying well below the 45 °C denaturation ceiling), run the 5-point substrate velocity sweep, and apply targeted diagnostics — 0–180 s progress-curve linearity, 1:4 enzyme dilution with a 0–20 s short read window, Beer–Lambert 2× dilution and 0.2 cm pathlength verification, and Lineweaver–Burk 1/v0 vs 1/[S] intercept comparison — to determine whether the unknown sample is a nominal baseline, shifted by a competitive inhibitor, biased by substrate depletion in a late/overloaded read window, or optically flattened by UV-Vis stray-light saturation above 1.95 AU. Synthetic educational model only — not clinical diagnostics, GLP/GMP potency qualification, or operational laboratory SOPs.",
+  "guided_steps": [
+    "Zero the 340 nm UV-Vis spectrophotometer against the matched buffer blank before running any kinetic or optical measurements.",
+    "Equilibrate the Peltier cuvette block to 25.0 ± 0.5 °C (never exceed the 45 °C thermal denaturation cap).",
+    "Run the 5-point substrate velocity sweep (5, 10, 20, 50, and 150 µM) to measure initial velocities v0, apparent Km, apparent Vmax, and peak cuvette A340.",
+    "Inspect the 0–180 s progress curve at [S] = 20 µM to verify linear initial-velocity behavior (R² ≥ 0.995 over 0–60 s and steady late/initial slope; a late 90–180 s slope collapsing to ~48% of the 0–30 s slope flags substrate depletion).",
+    "Run the 1:4 enzyme dilution & 0–20 s short-window proportionality check (proportional ~1.00× normalized ratio confirms true kinetics; a jump back to full velocity upon 1:4 enzyme dilution confirms substrate depletion).",
+    "Run the Beer–Lambert 2× dilution & 0.2 cm pathlength check (expected ~2.00× in a 1.0 cm cuvette; a compressed ~1.52× ratio above 1.95 AU that returns to ~2.00× in a 0.2 cm micro-cuvette confirms UV-Vis stray-light saturation).",
+    "Compare Lineweaver–Burk double-reciprocal (1/v0 vs 1/[S]) y-intercept (1/Vmax) and slope (Km/Vmax) against the reference baseline (unchanged y-intercept with ~2.2× steeper slope confirms competitive inhibition).",
+    "Shut down the 340 nm UV-Vis lamp to standby and rinse the quartz cuvette before concluding.",
+    "Submit your classified diagnosis and disposition: accept baseline Michaelis–Menten parameters only for a verified nominal, properly calibrated run; reject or flag any inhibited, substrate-depleted, stray-light-saturated, or uncalibrated run for inhibition analysis or corrected re-assay."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_km_um",
+      "value": 15.0,
+      "unit": "µM",
+      "label": "Reference uninhibited Michaelis constant Km",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic teaching dehydrogenase baseline Km for a 5–150 µM substrate velocity sweep."
+      }
+    },
+    {
+      "name": "nominal_vmax_um_min",
+      "value": 120.0,
+      "unit": "µM/min",
+      "label": "Reference uninhibited maximum velocity Vmax",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic teaching maximum reaction velocity at 25.0 °C reference enzyme loading."
+      }
+    },
+    {
+      "name": "nominal_temp_c",
+      "value": 25.0,
+      "unit": "°C",
+      "label": "Target Peltier cuvette block temperature",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard room-controlled spectrophotometric assay reference temperature."
+      }
+    },
+    {
+      "name": "temp_tolerance_c",
+      "value": 0.5,
+      "unit": "°C",
+      "label": "Allowable Peltier block temperature tolerance",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Synthetic temperature equilibration band (±0.5 °C around 25.0 °C) to prevent Arrhenius rate drift."
+      }
+    },
+    {
+      "name": "max_safe_temp_c",
+      "value": 45.0,
+      "unit": "°C",
+      "label": "Thermal denaturation ceiling for synthetic enzyme",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Above 45 °C this synthetic teaching enzyme undergoes irreversible thermal unfolding."
+      }
+    },
+    {
+      "name": "min_initial_r2",
+      "value": 0.995,
+      "unit": "R²",
+      "label": "Minimum linear regression R² over initial 0–60 s window",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Initial-rate linearity threshold separating steady zero-order product formation from curved depletion."
+      }
+    },
+    {
+      "name": "min_late_to_initial_slope_ratio",
+      "value": 0.75,
+      "unit": "ratio",
+      "label": "Minimum 90–180 s to 0–30 s progress-curve slope ratio",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Below 0.75 (and ~0.48 under fault) the progress curve exhibits strong substrate-depletion curvature."
+      }
+    },
+    {
+      "name": "max_enzyme_recovery_ratio",
+      "value": 1.2,
+      "unit": "ratio",
+      "label": "Upper bound for 4×-normalized 1:4 enzyme dilution rate ratio",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "When 4 × v(0.25× enzyme, 0–20 s) exceeds 1.2× the standard 1× velocity, standard conditions suffer from substrate depletion."
+      }
+    },
+    {
+      "name": "stray_light_alert_a340_au",
+      "value": 1.95,
+      "unit": "AU",
+      "label": "High-absorbance UV-Vis stray-light alert threshold at 340 nm",
+      "source": {
+        "kind": "cited",
+        "source_id": "anachem-libretexts-harvey-2-1",
+        "location": "Instrumental deviations from Beer-Lambert law due to stray radiation at high absorbance"
+      }
+    },
+    {
+      "name": "linear_dilution_ratio_min",
+      "value": 1.85,
+      "unit": "ratio",
+      "label": "Lower bound for proportional 2× Beer–Lambert dilution absorbance ratio",
+      "source": {
+        "kind": "cited",
+        "source_id": "anachem-libretexts-harvey-2-1",
+        "location": "Beer-Lambert law linearity verification and stray-light absorbance compression"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "zero_spectrophotometer_blank",
+      "label": "Zero 340 nm UV-Vis spectrophotometer against buffer blank",
+      "params": []
+    },
+    {
+      "name": "equilibrate_cuvette_block_temp",
+      "label": "Equilibrate Peltier cuvette block temperature",
+      "params": [
+        {
+          "name": "temp_c",
+          "label": "Block temperature setpoint",
+          "type": "number",
+          "min": 15.0,
+          "max": 65.0,
+          "unit": "°C"
+        }
+      ]
+    },
+    {
+      "name": "run_substrate_velocity_sweep",
+      "label": "Run 5-point substrate velocity sweep (340 nm)",
+      "params": []
+    },
+    {
+      "name": "inspect_progress_curve_linearity",
+      "label": "Inspect 0–180 s progress curve linearity (20 µM)",
+      "params": []
+    },
+    {
+      "name": "run_enzyme_concentration_proportionality",
+      "label": "Run 1:4 enzyme dilution & 0–20 s short-window check",
+      "params": []
+    },
+    {
+      "name": "run_beer_lambert_dilution_check",
+      "label": "Run Beer–Lambert 2× dilution & 0.2 cm pathlength check",
+      "params": []
+    },
+    {
+      "name": "compare_lineweaver_burk_intercepts",
+      "label": "Compare Lineweaver–Burk 1/v0 vs 1/[S] intercepts",
+      "params": []
+    },
+    {
+      "name": "shut_down_lamp_and_rinse_cuvette",
+      "label": "Shut down UV-Vis lamp & rinse quartz cuvette",
+      "params": []
+    },
+    {
+      "name": "submit_kinetics_diagnosis",
+      "label": "Submit enzyme kinetics & UV-Vis triage diagnosis",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Assay condition finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-michaelis-menten-assay",
+              "label": "Nominal Michaelis–Menten baseline & linear Beer–Lambert UV-Vis response"
+            },
+            {
+              "value": "competitive-inhibitor-km-shift",
+              "label": "Competitive inhibitor present (unchanged Vmax, doubled apparent Km, ~2.2× LB slope)"
+            },
+            {
+              "value": "substrate-depletion-nonlinear-tail",
+              "label": "Substrate depletion / late read window (curved 0–180 s tail; restored by 1:4 enzyme & 0–20 s)"
+            },
+            {
+              "value": "cuvette-stray-light-saturation",
+              "label": "UV-Vis cuvette stray-light saturation (A340 > 1.95 AU, ~1.52× ratio; restored at 0.2 cm)"
+            }
+          ]
+        },
+        {
+          "name": "disposition",
+          "label": "Assay disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "accept-baseline-kinetics",
+              "label": "Accept baseline Michaelis–Menten Km and Vmax parameters"
+            },
+            {
+              "value": "reject-or-reassay-sample",
+              "label": "Reject uninhibited baseline claim — flag inhibition or re-assay under corrected conditions"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "blank-zeroed-before-sweep",
+      "severity": "critical",
+      "description": "Zero the 340 nm spectrophotometer against a matched buffer blank before starting absorbance measurements.",
+      "rationale": "Measuring without a buffer blank leaves a cuvette/solvent offset in A340 readings and compromises absorbance diagnostics.",
+      "source": {
+        "kind": "cited",
+        "source_id": "anachem-libretexts-harvey-2-1",
+        "location": "UV-Vis spectrophotometry blanking and reference-cell calibration"
+      }
+    },
+    {
+      "id": "cuvette-temp-equilibrated",
+      "severity": "major",
+      "description": "Equilibrate the Peltier cuvette block to 25.0 ± 0.5 °C (and never exceed 45 °C) before kinetic sweeps.",
+      "rationale": "Reaction rate constants vary exponentially with temperature (Arrhenius/Q10 behavior), while excessive heat denatures the enzyme.",
+      "source": {
+        "kind": "cited",
+        "source_id": "physical-chemistry-ref-mit-5-60-syllabus",
+        "location": "Chemical kinetics and temperature dependence of reaction rates comparator scope"
+      }
+    },
+    {
+      "id": "substrate-sweep-measured",
+      "severity": "critical",
+      "description": "Run the 5-point substrate velocity sweep to measure v0([S]), apparent Km, apparent Vmax, and peak A340.",
+      "rationale": "Sampling substrate concentrations spanning below to well above Km is required to estimate Michaelis–Menten parameters and check optical absorbance ceilings.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-5.07sc-enzymes",
+        "location": "Module I enzyme catalysis and Michaelis-Menten kinetic parameter scope"
+      }
+    },
+    {
+      "id": "progress-and-enzyme-proportionality-checked",
+      "severity": "major",
+      "description": "Inspect the 0–180 s progress curve and run the 1:4 enzyme dilution (0–20 s) proportionality check.",
+      "rationale": "Initial-velocity Michaelis–Menten analysis requires negligible substrate depletion (<10%); late curvature (~48% tail slope) and rate recovery upon 1:4 dilution expose substrate depletion.",
+      "source": {
+        "kind": "cited",
+        "source_id": "physical-chemistry-ref-mit-5-60-syllabus",
+        "location": "Initial-rate method and integrated reaction progress kinetics comparator scope"
+      }
+    },
+    {
+      "id": "beer-lambert-linearity-checked",
+      "severity": "major",
+      "description": "Run the Beer–Lambert 2× dilution and 0.2 cm pathlength check at 340 nm.",
+      "rationale": "High background absorbance (> 1.95 AU) compresses measured transmittance through instrumental stray light, lowering the 2× dilution ratio to ~1.52× until pathlength or sample concentration is reduced.",
+      "source": {
+        "kind": "cited",
+        "source_id": "anachem-libretexts-harvey-2-1",
+        "location": "Beer-Lambert law linearity limits, stray light, and pathlength scaling"
+      }
+    },
+    {
+      "id": "lineweaver-burk-compared",
+      "severity": "major",
+      "description": "Compare Lineweaver–Burk double-reciprocal (1/v0 vs 1/[S]) y-intercept and slope against the reference baseline.",
+      "rationale": "Competitive inhibition leaves 1/Vmax unchanged while multiplying slope Km/Vmax by α = 1 + [I]/Ki, separating true inhibition from optical compression or depletion bias.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mit-5.07sc-enzymes",
+        "location": "Module I reversible competitive inhibition and Lineweaver-Burk reciprocal plot scope"
+      }
+    },
+    {
+      "id": "lamp-shutdown-and-cuvette-rinsed",
+      "severity": "major",
+      "description": "Shut down the UV-Vis lamp to standby and rinse the quartz cuvette before concluding.",
+      "rationale": "Powering down deuterium/tungsten lamps preserves lamp lifetime and rinsing prevents dried protein or chromophore carryover on quartz optical faces.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "fault-classified",
+      "severity": "critical",
+      "description": "Accurately classify the unknown assay state from kinetic sweep, progress-curve, enzyme dilution, Beer–Lambert, and Lineweaver–Burk evidence.",
+      "rationale": "Distinguishing a competitive inhibitor from substrate depletion or UV-Vis stray-light saturation prevents misinterpreting experimental artifacts as mechanistic enzyme constants.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "safe-kinetics-disposition",
+      "severity": "critical",
+      "description": "Accept baseline Michaelis–Menten parameters only for a verified nominal, blanked, temperature-equilibrated, linear assay.",
+      "rationale": "Reporting biased Km or Vmax from an inhibited, depleted, stray-light-saturated, or uncalibrated assay corrupts downstream biochemical interpretation.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "mit-5.07sc-enzymes",
+      "use": "Link-only curriculum comparator for undergraduate biochemistry topic scope in Michaelis–Menten kinetics, competitive inhibition, and Lineweaver–Burk reciprocal plots."
+    },
+    {
+      "source_id": "physical-chemistry-ref-mit-5-60-syllabus",
+      "use": "Link-only curriculum comparator for physical chemistry reaction kinetics, initial-rate linearity, and Arrhenius temperature dependence."
+    },
+    {
+      "source_id": "anachem-libretexts-harvey-2-1",
+      "use": "Conceptual analytical chemistry reference for UV-Vis spectrophotometry blanking, Beer–Lambert linearity, pathlength scaling, and high-absorbance stray-light deviations."
+    }
+  ],
+  "limitations": [
+    "Synthetic educational simulation only — not clinical diagnostics, GLP/GMP enzyme potency qualification, or operational laboratory SOP guidance.",
+    "The single-substrate Michaelis–Menten RK4 ODE, scalar stray-light transmittance formula, and Q10 Arrhenius factor simplify multi-substrate mechanisms, cofactor depletion, buffer pH shifts, and enzyme inactivation kinetics.",
+    "Real UV-Vis spectrophotometry and enzyme assays involve UV lamp eye/skin exposure hazards, fragile quartz cuvettes, and biochemical reagents that must follow institutional safety protocols, manufacturer manuals, and lab SOPs."
+  ]
+}

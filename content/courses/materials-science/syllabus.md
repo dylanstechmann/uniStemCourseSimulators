@@ -1,6 +1,6 @@
 # Materials Science
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 This original package is an **explicitly partial university survey**, not a complete or measured course. It offers **fourteen lesson routes in twelve thematic modules** across fourteen proposed study periods: bonding/structure/material classes and functional properties; crystallography/Miller indices/cubic spacing/Bragg XRD; defects/diffusion/slip/strengthening; binary phases/transformations/process–microstructure links; mechanical/environmental failure; polymers/ceramics/composites; nonsteady diffusion and error-function profiles; solution thermodynamics and spinodal stability; electronic band structure and semiconductor carrier statistics; dielectric, magnetic and optical functional properties; quantitative electrochemistry and corrosion kinetics; a synthetic characterization lab; an optional constraints-based selection project; and a cumulative quantitative process–microstructure–property synthesis assignment.
 
@@ -33,7 +33,7 @@ The fourteen periods below are proposed study blocks, not measured instructional
 
 ## Assessment and study policy
 
-Every route has three lesson objectives, six public formative items and three retrieval cards: **42 objectives, fourteen outcomes, 84 items worth 98 practice points and 42 cards** overall. Every lesson objective and course outcome has public practice mapping. Numerical practice comprises 42 base answers with authored tolerances and independent arithmetic/misconception tests; there are no numeric authored variants in 0.2.0. None requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations themselves.
+Every route has three lesson objectives; the twelve core thematic routes (Modules 1–12) carry seven public formative items (8 points) and four retrieval cards each, while the characterization lab and material-selection project guide retain six items (7 points) and three cards each: **42 objectives, fourteen outcomes, 96 items worth 110 practice points and 54 cards** overall. Every lesson objective and course outcome has public practice mapping. Numerical practice comprises 54 base answers with authored tolerances and independent arithmetic/misconception tests; **24 numeric items** (12 existing and 12 derivation-level items added in 0.3.0) carry seeded authored randomization variants (`authored-variants-v1`, `alternate-1`). None requires unit entry, significant-figure checking or dimensional checking in the grader, so learners must show units and derivations themselves.
 
 The Case studio contains **six zero-point cases**: one integrative case and five optional project milestones. All rubric criteria carry zero points and all cases are self-assessment. Nothing is graded, and there are no protected examinations, deadlines or late penalties.
 

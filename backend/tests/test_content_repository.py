@@ -733,8 +733,8 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
                 "assignments/nanocarrier-candidates.csv",
             ],
         ),
-        "biomaterials": ("0.7.0", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
-        "materials-science": ("0.2.0", 14, None, []),
+        "biomaterials": ("0.7.1", 26, 7, ["assignments/implant-fabrication-candidates.csv"]),
+        "materials-science": ("0.3.0", 14, None, []),
     }
     for course_id, (version, lesson_count, case_count, resources) in expected_packages.items():
         course = repository.course(course_id)

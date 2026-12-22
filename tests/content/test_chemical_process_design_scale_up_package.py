@@ -1,8 +1,9 @@
-"""Independent checks for Chemical Process Design & Scale-Up (0.2.0).
+"""Independent checks for Chemical Process Design & Scale-Up (0.3.0).
 
-All 42 base numeric answers, 42 authored variants, and 3 data-interpretation
+All 54 base numeric answers, 54 authored variants, and 3 data-interpretation
 items (6 numeric fields) are recomputed from first principles, with
-misconception, domain and tolerance-boundary checks. All three public CSVs are
+misconception, domain and tolerance-boundary checks, plus KaTeX display-math
+and word-count checks across all 12 core modules. All three public CSVs are
 recomputed row by row, including G0–G7 fail-closed evidence states. Agent-run
 checks are not engineering, safety, inspection, statistical, quality,
 regulatory, validation or release review.
@@ -64,6 +65,16 @@ def item_id(key):
 
 def annuity(cash, rate, years):
     return cash * (1 - (1 + rate) ** (-years)) / rate
+
+
+def crf(rate, years):
+    return rate / (1.0 - (1.0 + rate) ** (-years))
+
+
+def gilliland_stages(n_min, r_min, r):
+    x = (r - r_min) / (r + 1.0)
+    y = 1.0 - math.exp(((1.0 + 54.4 * x) / (11.0 + 117.2 * x)) * ((x - 1.0) / math.sqrt(x)))
+    return (n_min + y) / (1.0 - y), y
 
 
 def lag_one(values):
@@ -236,6 +247,84 @@ NUMERIC_FORMS_020 = {
     ),
 }
 
+_GILLILAND_BASE_N, _GILLILAND_BASE_Y = gilliland_stages(8.0, 1.50, 2.00)
+_GILLILAND_ALT_N, _GILLILAND_ALT_Y = gilliland_stages(10.0, 1.20, 1.80)
+
+NUMERIC_FORMS_030 = {
+    "1:capital-recovery-factor": (
+        1000.0 * crf(0.08, 4),
+        1000.0 / 4.0,
+        1500.0 * crf(0.10, 5),
+        1500.0 / 5.0,
+    ),
+    "2:thin-shell-stress-ratio": (
+        (math.sqrt(3.0) / 2.0) * 20.0,
+        20.0,
+        (math.sqrt(3.0) / 2.0) * 32.0,
+        32.0,
+    ),
+    "3:effective-sample-size": (
+        60.0 * (1.0 - 0.60) / (1.0 + 0.60),
+        60.0,
+        80.0 * (1.0 - 0.75) / (1.0 + 0.75),
+        80.0,
+    ),
+    "4:beta-factor-barrier-pfd": (
+        0.10 * 0.05 + ((1.0 - 0.10) * 0.05) ** 2,
+        0.05**2,
+        0.15 * 0.04 + ((1.0 - 0.15) * 0.04) ** 2,
+        0.04**2,
+    ),
+    "5:blend-time-scale-ratio": (
+        8.0 ** (2.0 / 3.0),
+        8.0,
+        5.0 ** (2.0 / 3.0),
+        5.0,
+    ),
+    "6:grid-convergence-order": (
+        math.log(abs(0.7200 - 0.7520) / abs(0.7520 - 0.7600)) / math.log(2.0),
+        abs(0.7200 - 0.7520) / abs(0.7520 - 0.7600),
+        math.log(abs(0.6000 - 0.6480) / abs(0.6480 - 0.6640)) / math.log(2.0),
+        abs(0.6000 - 0.6480) / abs(0.6480 - 0.6640),
+    ),
+    "9:gilliland-stage-estimate": (
+        _GILLILAND_BASE_N,
+        8.0 / (1.0 - _GILLILAND_BASE_Y),
+        _GILLILAND_ALT_N,
+        10.0 / (1.0 - _GILLILAND_ALT_Y),
+    ),
+    "10:recycle-conversion-yield": (
+        0.40 / (0.40 + 0.10 * (1.0 - 0.40)),
+        0.40 / (1.0 - 0.10),
+        0.50 / (0.50 + 0.12 * (1.0 - 0.50)),
+        0.50 / (1.0 - 0.12),
+    ),
+    "11:compressible-cake-resistance": (
+        4.0 ** (1.0 - 0.65),
+        4.0**0.65,
+        3.0 ** (1.0 - 0.75),
+        3.0**0.75,
+    ),
+    "12:exergy-carnot-work": (
+        300.0 * 600.0 * (1.0 / 400.0 - 1.0 / 500.0),
+        600.0 * (1.0 - 400.0 / 500.0),
+        300.0 * 800.0 * (1.0 / 450.0 - 1.0 / 600.0),
+        800.0 * (1.0 - 450.0 / 600.0),
+    ),
+    "13:taylor-aris-dispersion": (
+        1.0 + ((0.048 * 0.0010 / 1.0e-6) ** 2) / 192.0,
+        1.0 + ((0.048 * 0.0010 / 1.0e-6) ** 2) / 48.0,
+        1.0 + ((0.072 * 0.0010 / 1.0e-6) ** 2) / 192.0,
+        1.0 + ((0.072 * 0.0010 / 1.0e-6) ** 2) / 48.0,
+    ),
+    "14:correlated-cost-variance": (
+        math.sqrt(3.0**2 + 5.0**2 + 2.0 * 0.50 * 3.0 * 5.0),
+        math.hypot(3.0, 5.0),
+        math.sqrt(5.0**2 + 8.0**2 + 2.0 * 0.40 * 5.0 * 8.0),
+        math.hypot(5.0, 8.0),
+    ),
+}
+
 DATA_INTERPRETATION_020 = {
     "11:filtration-ruth-data": {
         "ruth_slope": ((14000.0 - 6000.0) / (0.06 - 0.02), 14000.0 / 0.06),
@@ -253,11 +342,12 @@ DATA_INTERPRETATION_020 = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.2.0")
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0"]
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.3.0")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
+    assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert "explicitly partial advanced university/industry survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["chemical-engineering-foundations", "signals-control"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["materials-engineering-fabrication", "statistics", "lab-biosafety"]
@@ -267,8 +357,8 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 84 and len(CARDS) == 42 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 101
+    assert len(BANK) == 96 and len(CARDS) == 54 and len(CASES) == 6
+    assert sum(q["points"] for q in BANK.values()) == 113
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -276,8 +366,12 @@ def test_structure_assessment_links_and_generated_schemas():
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     di_lessons = {f"{CID}-10", f"{CID}-12", f"{CID}-13"}
+    core_lessons = {f"{CID}-{n}" for n in [*range(1, 7), *range(8, 14)]}
     for lesson in LESSONS:
-        assert len(lesson["objectives"]) == 3 and len(lesson["question_ids"]) == 6 and len(lesson["card_ids"]) == 3
+        is_core = lesson["id"] in core_lessons
+        assert len(lesson["objectives"]) == 3
+        assert len(lesson["question_ids"]) == (7 if is_core else 6)
+        assert len(lesson["card_ids"]) == (4 if is_core else 3)
         if lesson["id"] == f"{CID}-project-guide":
             aid = f"{CID}-project-rehearsal-practice"
             out_num = 8
@@ -286,7 +380,8 @@ def test_structure_assessment_links_and_generated_schemas():
             aid = f"{CID}-{num}-practice"
             out_num = num if num <= 7 else num + 1
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
-        expected_points = 8 if lesson["id"] in di_lessons else 7
+        base_points = 8 if lesson["id"] in di_lessons else 7
+        expected_points = base_points + (1 if is_core else 0)
         assert assessment["mode"] == "practice" and assessment["points"] == expected_points
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
         assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{out_num}"}
@@ -324,9 +419,9 @@ def test_every_objective_has_cards_and_original_practice_provenance():
 
 def test_all_base_and_variant_numeric_keys_misconceptions_and_precision_boundaries():
     numeric = {qid for qid, item in BANK.items() if item["type"] == "numeric"}
-    all_forms = {**NUMERIC_FORMS, **NUMERIC_FORMS_020}
+    all_forms = {**NUMERIC_FORMS, **NUMERIC_FORMS_020, **NUMERIC_FORMS_030}
     assert numeric == {item_id(key) for key in all_forms}
-    assert len(numeric) == 42
+    assert len(numeric) == 54
     for key, (base_answer, base_wrong, variant_answer, variant_wrong) in all_forms.items():
         item = BANK[item_id(key)]
         forms = [("base", base_answer, base_wrong), ("alternate-1", variant_answer, variant_wrong)]
@@ -599,11 +694,21 @@ def test_original_substantive_readings_cases_and_correlation_disclosures():
         assert "synthetic" in text.lower() and "fictional" in text.lower(), lid
         assert "unreviewed" in text and "formative-only" in text, lid
     for number in [*range(1, 7), *range(8, 14)]:
-        assert len(READINGS[f"{CID}-{number}"].split()) >= 800, number
+        text = READINGS[f"{CID}-{number}"]
+        words = len(text.split())
+        assert 1300 <= words <= 1650, (number, words)
+        dd_count = text.count("$$")
+        assert dd_count >= 10 and dd_count % 2 == 0, (number, dd_count)
+        no_dd = re.sub(r"\$\$.*?\$\$", "", text, flags=re.S)
+        inline_dollars = no_dd.replace(r"\$", "").count("$")
+        assert inline_dollars >= 20 and inline_dollars % 2 == 0, (number, inline_dollars)
+        prose = re.sub(r"\$[^\$]+\$", "", no_dd)
+        assert "$" not in prose, number
+        assert "| --- |" in text, number
     assert "zero-point" in READINGS[f"{CID}-project-guide"]
     limitations = " ".join(MANIFEST["limitations"])
     assert "Readiness is the review objective, never an achieved claim" in limitations
-    assert "42 base numerical answers and 42 authored variant numerical answers" in limitations
+    assert "54 base numerical answers and 54 authored variant numerical answers" in limitations
     assert "correlated and descriptive, not independent replication" in limitations
     assert "MIT 10.490 Fall 2005" in limitations and "Fall 2006" in limitations
     combined = "\n".join(READINGS.values()).lower()

@@ -65,6 +65,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For an alternate fictional one-dimensional layer, thickness is 0.030 m, thermal conductivity is 150 W/(m·K), and area is 0.0040 m². What is R = L/(kA) in K/W? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.05,
+              "unit": "",
+              "tolerance": 5e-05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute R = L/(kA) from the alternate synthetic thickness, conductivity and area without reusing the base answer.",
+              "solution": "R = 0.030/(150 × 0.0040) = 0.030/0.60 = 0.050 K/W under the stated steady 1D model boundary.",
+              "lesson_ids": [
+                "materials-science-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -300,6 +326,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic first-order reflection uses wavelength 0.154 nm and interplanar spacing 0.250 nm. What is the scattering angle 2θ in degrees? Enter the number only.",
+            "solution_spec": {
+              "answer": 35.877484931095594,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Solve sin(θ) = λ/(2d) with consistent length units, take arcsin in degrees, then multiply by 2 for 2θ.",
+              "solution": "sin(θ) = 0.154/(2 × 0.250) = 0.308, giving θ = 17.93793…° and 2θ = 35.87586…°.",
+              "lesson_ids": [
+                "materials-science-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -502,6 +554,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate fictional Hall–Petch model, σ = σ₀ + k/√d with σ₀ = 120 MPa, k = 0.60 MPa·m^1/2, and grain size d = 9.0×10⁻⁶ m. What is σ in MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 320.0,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Take the square root of d in meters first (√(9.0×10⁻⁶) = 0.0030 m^1/2), then divide k by √d and add σ₀.",
+              "solution": "√d = 0.0030 m^1/2, so σ = 120 + 0.60/0.0030 = 120 + 200 = 320 MPa in this idealized grain-size model.",
+              "lesson_ids": [
+                "materials-science-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -704,6 +782,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional isothermal transformation model uses X = 1 − exp(−ktⁿ) with k = 0.010, t = 5, and n = 3 in consistent synthetic units. What percentage is transformed? Enter the number only.",
+            "solution_spec": {
+              "answer": 71.34952031398099,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute ktⁿ = 0.010 × 5³ = 1.25, evaluate 1 − exp(−1.25), and multiply by 100 for percent transformed.",
+              "solution": "ktⁿ = 0.010 × 125 = 1.25, giving X = 1 − exp(−1.25) = 0.713495…, or 71.3495…% transformed.",
+              "lesson_ids": [
+                "materials-science-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -907,6 +1011,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For an alternate fictional fracture model K = Yσ√(πa), geometry factor Y = 1.00, remote stress σ = 180 MPa, and half-crack length a = 0.0025 m. What is K in MPa√m? Enter the number only.",
+            "solution_spec": {
+              "answer": 15.952084658149644,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Multiply π by a in meters, take the square root, then multiply by Y and σ in MPa.",
+              "solution": "√(π × 0.0025) = 0.0886227… m^1/2, so K = 1.00 × 180 × 0.0886227… = 15.9521… MPa√m.",
+              "lesson_ids": [
+                "materials-science-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1043,6 +1173,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional polymer sample has 15 chains of 20 kg/mol, 15 chains of 60 kg/mol, and 20 chains of 100 kg/mol. What is number-average molar mass Mn in kg/mol? Enter the number only.",
+            "solution_spec": {
+              "answer": 64.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Weight each bin molar mass by its chain count and divide by total chain count (50 chains), not by 3 bins.",
+              "solution": "ΣNiMi = 15×20 + 15×60 + 20×100 = 3200 kg/mol across 50 chains, giving Mn = 3200/50 = 64.0 kg/mol.",
+              "lesson_ids": [
+                "materials-science-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1648,6 +1804,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate fictional constant-diffusivity semi-infinite solid, D = 4.0×10⁻¹¹ m²/s for duration t = 1000 s. What is the characteristic nonsteady diffusion length 2√(Dt) in millimeters (mm)? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.4,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute √(Dt) in meters, multiply by 2 for 2√(Dt), and convert meters to millimeters (×1000).",
+              "solution": "Dt = 4.0×10⁻⁸ m², √(Dt) = 2.0×10⁻⁴ m = 0.20 mm, so 2√(Dt) = 0.40 mm.",
+              "lesson_ids": [
+                "materials-science-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -1881,6 +2063,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "For an alternate fictional symmetric regular binary solution (Ω = 16,628 J/mol, R = 8.314 J/(mol·K)), what is the chemical spinodal temperature Ts in kelvin at mole fraction XB = 0.20? Enter the number only.",
+            "solution_spec": {
+              "answer": 640.0000000000001,
+              "unit": "",
+              "tolerance": 0.1,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Set ∂²ΔGmix/∂XB² = 0 to get Ts = 2Ω XB(1 − XB)/R with XB = 0.20 and 1 − XB = 0.80.",
+              "solution": "Ts = 2 × 16,628 × 0.20 × 0.80 / 8.314 = 4000 × 0.16 = 640.0 K.",
+              "lesson_ids": [
+                "materials-science-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2114,6 +2322,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional doped semiconductor has electron density n = 4.0×10²² m⁻³, μn = 0.090 m²/(V·s), minority hole density p = 2.5×10⁹ m⁻³, μp = 0.030 m²/(V·s), and elementary charge q = 1.602×10⁻¹⁹ C. What is its drift conductivity σ in S/m? Enter the number only.",
+            "solution_spec": {
+              "answer": 576.720000000012,
+              "unit": "",
+              "tolerance": 0.05,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute σ = q(nμn + pμp) multiplying each carrier density by its mobility and elementary charge q.",
+              "solution": "nμn = 3.6×10²¹ (V·m·s)⁻¹ dominates pμp by 13 orders of magnitude, giving σ = 1.602×10⁻¹⁹ × 3.6×10²¹ = 576.72 S/m.",
+              "lesson_ids": [
+                "materials-science-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2251,6 +2485,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional parallel-plate dielectric slab has relative permittivity εr = 40, plate area A = 3.0×10⁻⁴ m², thickness d = 1.5×10⁻³ m, and vacuum permittivity ε₀ = 8.854×10⁻¹² F/m. What is its idealized capacitance C in picofarads (pF)? Enter the number only.",
+            "solution_spec": {
+              "answer": 70.83199999999998,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate C = εr ε₀ A / d in farads and convert to picofarads by multiplying by 10¹².",
+              "solution": "C = 40 × 8.854×10⁻¹² × (3.0×10⁻⁴ / 1.5×10⁻³) = 40 × 8.854×10⁻¹² × 0.20 = 7.0832×10⁻¹¹ F = 70.832 pF.",
+              "lesson_ids": [
+                "materials-science-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2485,6 +2745,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional divalent metal (M = 63.5 g/mol, z = 2) undergoes uniform model anodic dissolution at steady current Icorr = 0.020 A for t = 43,200 s (F = 96,485 C/mol). What is the Faraday mass loss Δm in grams? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.2843136238793595,
+              "unit": "",
+              "tolerance": 0.0005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply Faraday's law Δm = M Icorr t / (z F), retaining the valence z = 2 in the denominator.",
+              "solution": "Total charge is 0.020 × 43,200 = 864 C, giving Δm = (63.5 × 864)/(2 × 96,485) = 0.284314… g.",
+              "lesson_ids": [
+                "materials-science-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2686,6 +2972,32 @@
         "unit_required": false,
         "significant_figures": null,
         "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional ceramic lot has Weibull characteristic strength σ₀ = 300 MPa and Weibull modulus m = 5. At reference tensile stress σ = 150 MPa, what is the Weibull failure probability Pf = 1 − exp[−(σ/σ₀)^m] in percent? Enter the number only.",
+            "solution_spec": {
+              "answer": 3.076676552365587,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Raise σ/σ₀ = 0.50 to the 5th power (0.03125), compute 1 − exp(−0.03125), and express as a percentage.",
+              "solution": "(150/300)⁵ = 0.03125, so Pf = [1 − exp(−0.03125)] × 100 = 3.07668…%.",
+              "lesson_ids": [
+                "materials-science-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     },
     {
@@ -2824,6 +3136,709 @@
           3
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
+      }
+    },
+    {
+      "id": "materials-science-1:fcc-theoretical-density",
+      "type": "numeric",
+      "prompt": "A fictional FCC metal (n = 4 atoms per unit cell, a = 2√2 R) has atomic radius R = 0.140 nm (1.40×10⁻⁸ cm) and molar mass M = 60.0 g/mol (Avogadro constant 6.022×10²³ mol⁻¹). What is its theoretical crystal density ρ = nM/(a³NA) in g/cm³? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-1-objective-3"
+      ],
+      "feedback": {
+        "hint": "Compute lattice parameter a = 2√2 R in cm, cube it to get unit-cell volume Vc = a³, and evaluate ρ = 4M/(Vc NA).",
+        "solution": "a = 2√2 × 1.40×10⁻⁸ = 3.9598×10⁻⁸ cm, Vc = 6.2090×10⁻²³ cm³, so ρ = (4 × 60.0)/(6.2090×10⁻²³ × 6.022×10²³) = 6.41875… g/cm³.",
+        "lesson_ids": [
+          "materials-science-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-1 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 6.418763923557143,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional BCC metal (n = 2 atoms per unit cell, a = 4R/√3) has atomic radius R = 0.125 nm (1.25×10⁻⁸ cm) and molar mass M = 52.0 g/mol (NA = 6.022×10²³ mol⁻¹). What is its theoretical crystal density in g/cm³? Enter the number only.",
+            "solution_spec": {
+              "answer": 7.179008328947057,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "For BCC, use n = 2 and a = 4R/√3 in cm before computing Vc = a³ and ρ = nM/(Vc NA).",
+              "solution": "a = 4 × 1.25×10⁻⁸/√3 = 2.88675×10⁻⁸ cm, Vc = 2.40563×10⁻²³ cm³, so ρ = (2 × 52.0)/(2.40563×10⁻²³ × 6.022×10²³) = 7.17901… g/cm³.",
+              "lesson_ids": [
+                "materials-science-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-2:fcc-bragg-ratio",
+      "type": "numeric",
+      "prompt": "A synthetic FCC crystal produces its allowed first-order (111) diffraction peak (h²+k²+l² = 3) at 2θ = 40.0°. Using the cubic indexing ratio sin(θ₂)/sin(θ₁) = √(s₂/s₁), what is the expected scattering angle 2θ in degrees for the allowed (220) reflection (h²+k²+l² = 8)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-2-objective-2",
+        "materials-science-2-objective-3"
+      ],
+      "feedback": {
+        "hint": "Halve 2θ₁ to get θ₁ = 20.0°, scale sin(θ₁) by √(8/3) to obtain sin(θ₂), take arcsin in degrees, and double to report 2θ₂.",
+        "solution": "sin(θ₂) = sin(20.0°) × √(8/3) = 0.558517…, so θ₂ = 33.95224…° and 2θ₂ = 67.90449…°.",
+        "lesson_ids": [
+          "materials-science-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-2 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 67.9065392287025,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate synthetic BCC crystal produces its allowed first-order (110) diffraction peak (h²+k²+l² = 2) at 2θ = 44.0°. Using sin(θ₂)/sin(θ₁) = √(s₂/s₁), what is the expected scattering angle 2θ in degrees for the allowed (200) reflection (h²+k²+l² = 4)? Enter the number only.",
+            "solution_spec": {
+              "answer": 63.980335221703406,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Halve 44.0° to θ₁ = 22.0°, multiply sin(22.0°) by √(4/2) = √2, take arcsin in degrees, and multiply by 2.",
+              "solution": "sin(θ₂) = sin(22.0°) × √2 = 0.529774…, so θ₂ = 31.98907…° and 2θ₂ = 63.97814…°.",
+              "lesson_ids": [
+                "materials-science-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-3:schmid-yield-stress",
+      "type": "numeric",
+      "prompt": "A fictional single crystal has critical resolved shear stress τCRSS = 18.0 MPa. Under uniaxial tension, the slip-plane normal makes angle φ = 45.0° and the slip direction makes angle λ = 60.0° with the tensile axis. By Schmid's law σy = τCRSS/(cos φ cos λ), what tensile yield stress σy in MPa initiates slip? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-3-objective-1",
+        "materials-science-3-objective-3"
+      ],
+      "feedback": {
+        "hint": "Compute the Schmid factor m = cos(φ)cos(λ) first, then divide τCRSS by m (yielding stress is always larger than τCRSS).",
+        "solution": "m = cos(45.0°)cos(60.0°) = 0.353553…, so σy = 18.0 / 0.353553… = 50.91169… MPa.",
+        "lesson_ids": [
+          "materials-science-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-3 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 50.911688245431414,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional single crystal has τCRSS = 24.0 MPa with slip-plane normal angle φ = 30.0° and slip-direction angle λ = 60.0° relative to the tensile axis. What tensile yield stress σy in MPa initiates slip? Enter the number only.",
+            "solution_spec": {
+              "answer": 55.425625842204056,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate cos(30.0°)cos(60.0°) = √3/4 and divide 24.0 MPa by that Schmid factor.",
+              "solution": "m = cos(30.0°)cos(60.0°) = 0.433013…, so σy = 24.0 / 0.433013… = 55.42563… MPa.",
+              "lesson_ids": [
+                "materials-science-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-4:nucleation-critical-radius",
+      "type": "numeric",
+      "prompt": "In a fictional homogeneous spherical nucleation model, interfacial energy is γ = 0.180 J/m² and volumetric driving free energy is ΔGv = −3.0×10⁸ J/m³. Using r* = −2γ/ΔGv, what is the critical nucleus radius r* in nanometers (nm)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-4-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute r* = −2γ/ΔGv in meters (retaining the factor of 2 from setting dΔG/dr = 0) and multiply by 10⁹ to convert meters to nanometers.",
+        "solution": "r* = 2 × 0.180 / (3.0×10⁸) = 1.20×10⁻⁹ m = 1.20 nm.",
+        "lesson_ids": [
+          "materials-science-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-4 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.2,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate fictional homogeneous nucleation model, γ = 0.240 J/m² and ΔGv = −2.0×10⁸ J/m³. What is the critical nucleus radius r* = −2γ/ΔGv in nanometers (nm)? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.4,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Apply r* = −2γ/ΔGv in SI units and convert meters to nanometers (×10⁹).",
+              "solution": "r* = 2 × 0.240 / (2.0×10⁸) = 2.40×10⁻⁹ m = 2.40 nm.",
+              "lesson_ids": [
+                "materials-science-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-5:griffith-fracture-stress",
+      "type": "numeric",
+      "prompt": "A fictional brittle glass plate has Young's modulus E = 70.0 GPa (7.0×10¹⁰ Pa), specific surface energy γs = 1.00 J/m², and a sharp central through-crack of half-length a = 50.0 μm (5.0×10⁻⁵ m). Under plane-stress Griffith theory σf = √[2Eγs/(πa)], what is the critical fracture stress σf in MPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-5-objective-2"
+      ],
+      "feedback": {
+        "hint": "Keep E in Pa and half-crack length a in meters inside √[2Eγs/(πa)], then divide Pa by 10⁶ to report MPa.",
+        "solution": "σf = √[2 × 7.0×10¹⁰ × 1.00 / (π × 5.0×10⁻⁵)] = 2.98541×10⁷ Pa = 29.8541… MPa.",
+        "lesson_ids": [
+          "materials-science-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-5 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 29.854106607209232,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional brittle ceramic plate has E = 100.0 GPa (1.0×10¹¹ Pa), γs = 1.50 J/m², and central crack half-length a = 40.0 μm (4.0×10⁻⁵ m). Under plane-stress Griffith theory, what is σf in MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 48.86025119029199,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate √[2Eγs/(πa)] in pascals with consistent SI units, then convert pascals to MPa.",
+              "solution": "σf = √[2 × 1.0×10¹¹ × 1.50 / (π × 4.0×10⁻⁵)] = 4.88603×10⁷ Pa = 48.8603… MPa.",
+              "lesson_ids": [
+                "materials-science-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-6:composite-reuss-modulus",
+      "type": "numeric",
+      "prompt": "A fictional aligned continuous-fiber composite has fiber volume fraction V₁ = 0.60, fiber modulus E₁ = 200 GPa, and matrix modulus E₂ = 20 GPa (V₂ = 0.40). What is the idealized transverse iso-stress Reuss lower-bound modulus ER = (V₁/E₁ + V₂/E₂)⁻¹ in GPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-6-objective-3"
+      ],
+      "feedback": {
+        "hint": "Use harmonic mixing (invert the sum of V₁/E₁ and V₂/E₂), not arithmetic Voigt mixing.",
+        "solution": "V₁/E₁ + V₂/E₂ = 0.60/200 + 0.40/20 = 0.003 + 0.020 = 0.023 GPa⁻¹, giving ER = 1/0.023 = 43.4783… GPa.",
+        "lesson_ids": [
+          "materials-science-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-6 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 43.47826086956522,
+        "unit": "",
+        "tolerance": 0.02,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional aligned composite has V₁ = 0.50, fiber modulus E₁ = 250 GPa, and matrix modulus E₂ = 10 GPa (V₂ = 0.50). What is the Reuss lower-bound modulus ER in GPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 19.23076923076923,
+              "unit": "",
+              "tolerance": 0.02,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Sum V₁/E₁ + V₂/E₂ in GPa⁻¹ and take the reciprocal to obtain the Reuss lower bound.",
+              "solution": "0.50/250 + 0.50/10 = 0.002 + 0.050 = 0.052 GPa⁻¹, giving ER = 1/0.052 = 19.2308… GPa.",
+              "lesson_ids": [
+                "materials-science-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-9:surface-diffused-mass",
+      "type": "numeric",
+      "prompt": "In a fictional constant-diffusivity semi-infinite solid (D = 2.5×10⁻¹¹ m²/s, t = 3600 s), surface concentration is maintained at Cs = 120 mol/m³ above uniform baseline C₀ = 20 mol/m³. Using the integrated surface-flux relation Min = 2(Cs − C₀)√(Dt/π), what total solute amount per unit area (in mol/m²) enters across x = 0? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-9-objective-1",
+        "materials-science-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the excess concentration (Cs − C₀) = 100 mol/m³ and include the factor 1/√π from integrating surface flux J(0,t).",
+        "solution": "√(Dt) = 3.0×10⁻⁴ m, so Min = 2 × (120 − 20) × 3.0×10⁻⁴ / √π = 0.060 / √π = 0.0338514… mol/m².",
+        "lesson_ids": [
+          "materials-science-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.03385137501286538,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "In an alternate fictional semi-infinite solid (D = 1.6×10⁻¹¹ m²/s, t = 2500 s), surface concentration is Cs = 150 mol/m³ above baseline C₀ = 30 mol/m³. What cumulative solute uptake Min = 2(Cs − C₀)√(Dt/π) in mol/m² enters across x = 0? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.027081100010292302,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute √(Dt) = 2.0×10⁻⁴ m, multiply by 2(Cs − C₀) = 240 mol/m³, and divide by √π.",
+              "solution": "Min = 2 × (150 − 30) × 2.0×10⁻⁴ / √π = 0.048 / √π = 0.0270811… mol/m².",
+              "lesson_ids": [
+                "materials-science-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-10:regular-activity-coeff",
+      "type": "numeric",
+      "prompt": "A fictional symmetric regular binary solution has interaction parameter Ω = 16,628 J/mol at T = 1000 K (R = 8.314 J/(mol·K)) and composition XB = 0.25. Using ln(γB) = Ω(1 − XB)²/(RT), what is the dimensionless activity coefficient γB? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-10-objective-1",
+        "materials-science-10-objective-2"
+      ],
+      "feedback": {
+        "hint": "Square (1 − XB) = 0.75 (not XB), multiply by Ω/(RT) = 2.0 to get ln(γB), and exponentiate.",
+        "solution": "Ω/(RT) = 16,628/8314 = 2.0 and (1 − 0.25)² = 0.5625, so ln(γB) = 1.125 and γB = exp(1.125) = 3.08022….",
+        "lesson_ids": [
+          "materials-science-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 3.080216848918031,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional symmetric regular solution has Ω = 12,471 J/mol at T = 1000 K (R = 8.314 J/(mol·K)) and XB = 0.20. What is the activity coefficient γB = exp[Ω(1 − XB)²/(RT)]? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.6116964734231183,
+              "unit": "",
+              "tolerance": 0.005,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate Ω/(RT) = 1.50, multiply by (1 − 0.20)² = 0.64 to get ln(γB) = 0.96, then compute exp(0.96).",
+              "solution": "ln(γB) = 1.50 × 0.64 = 0.96, yielding γB = exp(0.96) = 2.61170….",
+              "lesson_ids": [
+                "materials-science-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-11:extrinsic-fermi-shift",
+      "type": "numeric",
+      "prompt": "A fictional non-degenerate n-type semiconductor at kBT = 0.025 eV has intrinsic carrier concentration ni = 1.0×10¹⁶ m⁻³ and fully ionized donor concentration Nd = 1.0×10²² m⁻³ (Nd ≫ ni). Using EF − EFi = kBT ln(Nd/ni), what is the Fermi-level shift EF − EFi in eV? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-11-objective-1",
+        "materials-science-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Use the natural logarithm ln(Nd/ni) = ln(10⁶) = 6 ln(10), not base-10 log₁₀, then multiply by kBT.",
+        "solution": "EF − EFi = 0.025 × ln(10⁶) = 0.025 × 13.81551… = 0.345388… eV.",
+        "lesson_ids": [
+          "materials-science-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.34538776394910686,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional n-type semiconductor at kBT = 0.026 eV has ni = 2.0×10¹⁵ m⁻³ and fully ionized Nd = 2.0×10²⁰ m⁻³. What is the Fermi-level shift EF − EFi = kBT ln(Nd/ni) in eV? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.2993360620892259,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Take the natural logarithm of Nd/ni = 10⁵ and multiply by kBT = 0.026 eV.",
+              "solution": "EF − EFi = 0.026 × ln(10⁵) = 0.026 × 11.51293… = 0.299336… eV.",
+              "lesson_ids": [
+                "materials-science-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-12:fresnel-normal-reflectance",
+      "type": "numeric",
+      "prompt": "Monochromatic light strikes a smooth planar boundary of a fictional optical crystal of refractive index n = 2.00 at normal incidence from air (n₀ = 1.00). What is the single-surface Fresnel reflectance R = [(n − n₀)/(n + n₀)]² in percent? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Compute the amplitude ratio (n − n₀)/(n + n₀), square it for intensity reflectance, and multiply by 100 for percent.",
+        "solution": "R = [(2.00 − 1.00)/(2.00 + 1.00)]² = (1/3)² = 1/9 = 0.111111…, or 11.1111…%.",
+        "lesson_ids": [
+          "materials-science-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 11.11111111111111,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Monochromatic light strikes an alternate fictional optical glass of refractive index n = 1.50 at normal incidence from air (n₀ = 1.00). What is the single-surface Fresnel reflectance R in percent? Enter the number only.",
+            "solution_spec": {
+              "answer": 4.000000000000001,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Square (1.50 − 1.00)/(1.50 + 1.00) = 0.20 and convert the fraction to percent.",
+              "solution": "R = (0.50/2.50)² = 0.20² = 0.04, or 4.0%.",
+              "lesson_ids": [
+                "materials-science-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-13:stern-geary-icorr",
+      "type": "numeric",
+      "prompt": "A fictional corroding alloy follows activation-controlled Tafel kinetics with anodic slope βa = 0.060 V/decade, cathodic slope βc = 0.120 V/decade, and linear polarization resistance Rp = 0.50 Ω·m². Using the Stern–Geary relation icorr = βa βc / [ln(10)(βa + βc) Rp], what is icorr in A/m²? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-13-objective-2",
+        "materials-science-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Compute the Stern–Geary constant B = βa βc / [ln(10)(βa + βc)] in volts (retaining ln(10) ≈ 2.302585), then divide B by Rp.",
+        "solution": "B = (0.060 × 0.120)/[ln(10) × 0.180] = 0.040/ln(10) = 0.0173718… V, so icorr = B/0.50 = 0.0347436… A/m².",
+        "lesson_ids": [
+          "materials-science-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.03474355855226015,
+        "unit": "",
+        "tolerance": 0.0002,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional alloy has activation-controlled Tafel slopes βa = 0.080 V/decade, βc = 0.080 V/decade, and Rp = 0.40 Ω·m². Using the Stern–Geary equation, what is icorr in A/m²? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.04342944819032518,
+              "unit": "",
+              "tolerance": 0.0002,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate B = (0.080 × 0.080)/[ln(10) × 0.160] = 0.040/ln(10) V, then divide by Rp = 0.40 Ω·m².",
+              "solution": "B = 0.0173718… V and icorr = 0.0173718… / 0.40 = 0.0434294… A/m².",
+              "lesson_ids": [
+                "materials-science-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-science-14:ashby-beam-index",
+      "type": "numeric",
+      "prompt": "In a fictional synthesis screening comparison for a mass-minimized stiffness-limited square beam, a candidate lot has Young's modulus E = 144 GPa and density ρ = 2.40 Mg/m³. What is its Ashby beam stiffness index Mbeam = E^(1/2)/ρ in GPa^(1/2)/(Mg/m³)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-14-objective-1",
+        "materials-science-14-objective-2"
+      ],
+      "feedback": {
+        "hint": "Take the square root of E in GPa first, then divide by ρ in Mg/m³ (do not use linear E/ρ).",
+        "solution": "Mbeam = √144 / 2.40 = 12.0 / 2.40 = 5.0 GPa^(1/2)/(Mg/m³); a favorable performance index still never waives failed hard gates.",
+        "lesson_ids": [
+          "materials-science-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 derivation-level numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 5.0,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional beam candidate has Young's modulus E = 81.0 GPa and density ρ = 1.50 Mg/m³. What is its Ashby beam stiffness index Mbeam = E^(1/2)/ρ in GPa^(1/2)/(Mg/m³)? Enter the number only.",
+            "solution_spec": {
+              "answer": 6.0,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate √(81.0) in GPa^(1/2) and divide by density 1.50 Mg/m³.",
+              "solution": "Mbeam = √81.0 / 1.50 = 9.0 / 1.50 = 6.0 GPa^(1/2)/(Mg/m³).",
+              "lesson_ids": [
+                "materials-science-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
       }
     }
   ]

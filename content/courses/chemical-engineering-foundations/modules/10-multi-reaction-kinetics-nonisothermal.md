@@ -1,39 +1,102 @@
 # Multi-reaction kinetics, selectivity and nonisothermal coupling
 
-Single-reaction conversion under constant temperature captures only a narrow corner of chemical reaction engineering. Real reaction networks compete across parallel and series pathways, encounter thermodynamic reversibility ceilings, and release or absorb reaction enthalpy that shifts reaction temperature and rate constants exponentially. This reading analyzes series and parallel selectivity in ideal PFR and CSTR models, reversible equilibrium conversion limits, and nonisothermal CSTR energy-balance coupling with ignition and extinction boundaries for generic fictional species A, B and S. Every parameter set is synthetic and establishes no reactor design or plant operating condition.
+**Course:** Chemical Engineering Foundations (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading using generic fictional species $A$, $B$, and $S$ with no reactor sizing, cooling hardware, or plant setpoint claims.
 
-## Series reactions and intermediate residence-time optimization
+## 1. Coupled Networks, Reversibility, and Thermal Feedback
 
-Consider an isothermal first-order irreversible series network A → B → S in a constant-density ideal PFR (or batch reactor) with rate constants k₁ (for A → B) and k₂ (for B → S), initial feed concentration C_A0, and C_B0 = C_S0 = 0. Solving the sequential species balances yields C_A(τ) = C_A0 exp(−k₁ τ) and C_B(τ) = C_A0 [k₁ / (k₂ − k₁)] [exp(−k₁ τ) − exp(−k₂ τ)] for k₁ ≠ k₂.
+Industrial reaction engineering rarely involves a single isothermal irreversible step. Reactants partition across **series** ($A \to B \to S$) and **parallel** ($A \to B$, $A \to S$) networks, face **thermodynamic equilibrium ceilings** ($A \rightleftharpoons B$), and release or absorb reaction enthalpy $\Delta H_{\text{rxn}}$ that feeds back nonlinearly into Arrhenius kinetics $k(T) = k_0 \exp\!\left(-E_a / (R_g T)\right)$. Analyzing these couplings analytically exposes exact selectivity optima, thermodynamic caps, and thermal ignition/extinction boundaries before numerical simulation.
 
-Because desired intermediate B starts at zero, rises as A converts, and then decays toward unwanted byproduct S, C_B(τ) passes through a unique maximum. Setting dC_B / dτ = 0 gives k₁ exp(−k₁ τ_opt) = k₂ exp(−k₂ τ_opt), which solves to τ_opt = ln(k₂ / k₁) / (k₂ − k₁). Notice that τ_opt is strictly positive for any distinct positive rate constants because ln(k₂ / k₁) and (k₂ − k₁) share the same sign. In a synthetic test with k₁ = 0.4 min⁻¹ and k₂ = 0.1 min⁻¹, τ_opt = ln(0.1 / 0.4) / (0.1 − 0.4) = ln(4) / 0.3 = 4.620981 min. Substitutes such as 1 / (k₁ + k₂) = 2.0 min or 1 / k₁ = 2.5 min ignore the competing formation and consumption rates and miss the peak yield of B.
+## 2. First-Principles Derivation
 
-By contrast, in an ideal steady CSTR with the same first-order series reactions, C_B(τ) = k₁ τ C_A0 / [(1 + k₁ τ)(1 + k₂ τ)], whose maximum occurs at τ_opt,CSTR = 1 / √(k₁ k₂) and achieves a strictly lower peak yield of B than the PFR because backmixing dilutes A while simultaneously holding formed B in the reactor longer.
+### A. Series Intermediate Optimization: Ideal PFR versus Ideal CSTR
 
-## Parallel-reaction selectivity and reactor choice
+Consider isothermal, constant-density, first-order irreversible series kinetics $A \xrightarrow{k_1} B \xrightarrow{k_2} S$ fed with pure $A$ ($C_{A0} > 0$, $C_{B0} = C_{S0} = 0$) and rate ratio $\kappa \equiv k_2 / k_1$.
 
-When reactant A decomposes simultaneously through parallel pathways A → B (rate r_B = k_B C_A^a) and A → S (rate r_S = k_S C_A^s), the instantaneous point selectivity is S_B/S = r_B / r_S = (k_B / k_S) C_A^(a − s). The sign of the reaction-order difference (a − s) dictates how concentration history shapes overall selectivity:
+In an **ideal PFR** (or batch reactor), the sequential species ODEs are
 
-- If a > s, desired reaction B is more sensitive to high A concentration than undesired S, favoring a PFR or batch reactor (which keeps C_A elevated along most of the reaction path) over an unmixed-feed CSTR (which drops C_A immediately to the low outlet value).
-- If a < s, keeping C_A low favors B, so a CSTR—or distributed side-feeding—achieves higher selectivity than a standard PFR at the same conversion.
-- If a = s, point selectivity k_B / k_S is independent of C_A under isothermal conditions, though temperature differences can still shift selectivity when activation energies E_B and E_S differ.
+$$\frac{\mathrm{d}C_A}{\mathrm{d}\tau} = -k_1 C_A \implies C_A(\tau) = C_{A0}\,e^{-k_1 \tau},$$
 
-## Reversible equilibrium conversion ceilings
+$$\frac{\mathrm{d}C_B}{\mathrm{d}\tau} + k_2 C_B = k_1 C_A = k_1 C_{A0}\,e^{-k_1 \tau}.$$
 
-Irreversible rate laws predict X → 100% as residence time grows without bound, whereas reversible reactions approach a thermodynamic equilibrium ceiling X_eq < 1. For an elementary first-order reversible reaction A ⇌ B with forward constant k_f, reverse constant k_r, equilibrium constant K_eq = k_f / k_r, and pure A feed (C_B0 = 0), net rate is r_A = k_f C_A − k_r C_B = k_f C_A0 [1 − (1 + 1 / K_eq) X]. Setting net rate to zero gives equilibrium conversion X_eq = K_eq / (1 + K_eq).
+Multiplying by integrating factor $e^{k_2 \tau}$ and integrating from $C_B(0) = 0$ gives for $k_1 \ne k_2$:
 
-With a synthetic equilibrium constant K_eq = 3.0 at the declared temperature, X_eq = 3.0 / (1 + 3.0) = 0.75 (or 75%). Reporting 25% mistakes unconverted fraction 1 / (1 + K_eq) for conversion. For exothermic reversible reactions, K_eq decreases as temperature rises (van 't Hoff relation), creating a fundamental kinetic–thermodynamic trade-off: higher temperature accelerates forward kinetics yet lowers X_eq.
+$$\frac{C_B(\tau)}{C_{A0}} = \frac{k_1}{k_2 - k_1}\left(e^{-k_1 \tau} - e^{-k_2 \tau}\right) = \frac{1}{\kappa - 1}\left(e^{-k_1\tau} - e^{-\kappa k_1\tau}\right).$$
 
-## Nonisothermal energy-balance coupling and multiplicity
+Setting $\mathrm{d}C_B / \mathrm{d}\tau = 0$ requires $k_1 e^{-k_1\tau_{\text{opt}}} = k_2 e^{-k_2\tau_{\text{opt}}}$, yielding the exact PFR peak time and **maximum PFR intermediate yield**:
 
-When reaction enthalpy ΔH_rxn ≠ 0 and Arrhenius kinetics k(T) = k_0 exp(−E_a / (R_g T)) apply, material and energy balances become nonlinearly coupled. For a steady adiabatic CSTR (no external heat exchange, constant ρ c_p) fed with pure A at inlet temperature T_in and concentration C_A,in, an energy balance gives T = T_in + [(−ΔH_rxn) C_A,in / (ρ c_p)] X = T_in + ΔT_ad X, where ΔT_ad = (−ΔH_rxn) C_A,in / (ρ c_p) is the adiabatic temperature rise for an exothermic reaction (−ΔH_rxn > 0).
+$$\tau_{\text{opt,PFR}} = \frac{\ln(k_2 / k_1)}{k_2 - k_1} = \frac{\ln\kappa}{k_1(\kappa - 1)}, \qquad Y_{B,\max}^{\text{PFR}} = \frac{C_{B,\max}^{\text{PFR}}}{C_{A0}} = \kappa^{\frac{\kappa}{1 - \kappa}}.$$
 
-Consider a synthetic exothermic model with T_in = 320 K, (−ΔH_rxn) = 60 kJ/mol, C_A,in = 2.0 mol/L, ρ c_p = 4.0 kJ/(L·K), and conversion X = 0.70. Here ΔT_ad = 60 × 2.0 / 4.0 = 30 K, so the steady exit temperature is T = 320 + 30 × 0.70 = 341 K. Omitting conversion X reports the full adiabatic ceiling 350 K rather than the partial-conversion state.
+(In the equal-rate limit $\kappa \to 1$, $\tau_{\text{opt,PFR}} = 1/k_1$ and $Y_{B,\max}^{\text{PFR}} = e^{-1} \approx 36.79\%$.)
 
-In a cooled CSTR, plotting sigmoidal heat generation Q_gen(T) = (−ΔH_rxn) F_A0 X(T) alongside linear heat removal Q_rem(T) = ρ c_p Q (T − T_in) + U A (T − T_cool) can produce one, two or three steady-state intersections. Multiple steady states occur when the heat-removal slope is gentler than the steepest slope of Q_gen(T): a lower quenched steady state, an unstable middle saddle, and an upper ignited steady state. Tangency points mark ignition and extinction boundaries—parameter thresholds where small shifts cause abrupt conversion jumps. Mapping these boundaries explains qualitative runaway and extinction risks without supplying any plant setpoint or controller setting.
+Now contrast the **ideal steady CSTR** under identical kinetics. Algebraic balances give $C_A = \frac{C_{A0}}{1 + k_1\tau}$ and $C_B = \frac{k_1\tau C_A}{1 + k_2\tau}$:
 
-## Model boundaries and non-operational scope
+$$\frac{C_B(\tau)}{C_{A0}} = \frac{k_1 \tau}{(1 + k_1 \tau)(1 + k_2 \tau)}.$$
 
-All kinetic and thermal bounds here assume ideal mixing, constant heat capacity, single-phase stoichiometry, and negligible catalyst decay or transport masking. They provide zero basis for reactor sizing, cooling hardware or operating prescriptions.
+Differentiating with respect to $\tau$ and setting $\mathrm{d}C_B/\mathrm{d}\tau = 0$ requires $(1 + k_1\tau)(1 + k_2\tau) - \tau[k_1(1 + k_2\tau) + k_2(1 + k_1\tau)] = 1 - k_1 k_2 \tau^2 = 0$, proving the exact **CSTR optimal space time and peak intermediate yield**:
+
+$$\tau_{\text{opt,CSTR}} = \frac{1}{\sqrt{k_1 k_2}}, \qquad Y_{B,\max}^{\text{CSTR}} = \frac{C_{B,\max}^{\text{CSTR}}}{C_{A0}} = \frac{1}{\left(1 + \sqrt{k_2 / k_1}\right)^2} = \frac{1}{\left(1 + \sqrt{\kappa}\right)^2}.$$
+
+Because backmixing simultaneously dilutes $A$ (slowing $B$ formation) while holding already-formed $B$ inside the vessel to over-react into $S$, $Y_{B,\max}^{\text{CSTR}} < Y_{B,\max}^{\text{PFR}}$ strictly for every $\kappa > 0$ (for example, at $\kappa = 1$, CSTR peaks at $25\%$ versus PFR $36.79\%$).
+
+### B. Parallel Order & Thermal Selectivity, plus Reversible Equilibrium Ceilings
+
+For parallel steps $A \xrightarrow{k_B} B$ ($r_B = k_B C_A^a$) and $A \xrightarrow{k_S} S$ ($r_S = k_S C_A^s$) with Arrhenius activation energies $E_B$ and $E_S$, point selectivity obeys
+
+$$S_{B/S} = \frac{r_B}{r_S} = \frac{k_{B,0}}{k_{S,0}}\,\exp\!\left(-\frac{E_B - E_S}{R_g T}\right) C_A^{\,a - s}, \qquad \frac{\partial \ln S_{B/S}}{\partial T} = \frac{E_B - E_S}{R_g T^2}.$$
+
+Higher $C_A$ (PFR/batch) favors $B$ when $a > s$; lower $C_A$ (CSTR/side-feeding) favors $B$ when $a < s$. Independently, higher temperature favors the pathway with **higher activation energy** ($E_B > E_S$ favors higher $T$; $E_B < E_S$ favors lower $T$).
+
+For an elementary first-order reversible reaction $A \underset{k_r}{\overset{k_f}{\rightleftharpoons}} B$ fed with pure $A$ ($C_{B0} = 0$) and equilibrium constant $K_{\text{eq}}(T) = k_f(T)/k_r(T)$, net consumption rate is $r_A = k_f C_{A0}\left[1 - \left(1 + K_{\text{eq}}^{-1}\right)X\right]$. Setting $r_A = 0$ defines the **equilibrium conversion ceiling**, while van 't Hoff's law governs its thermal shift:
+
+$$X_{\text{eq}}(T) = \frac{K_{\text{eq}}(T)}{1 + K_{\text{eq}}(T)}, \qquad \frac{\mathrm{d}\ln K_{\text{eq}}}{\mathrm{d}T} = \frac{\Delta H_{\text{rxn}}^\circ}{R_g T^2}.$$
+
+For an exothermic reversible reaction ($\Delta H_{\text{rxn}}^\circ < 0$), raising $T$ speeds forward rate $k_f(T)$ exponentially while depressing $K_{\text{eq}}(T)$ and $X_{\text{eq}}(T)$, producing an optimal declining-temperature progression rather than a single highest temperature.
+
+### C. Nonisothermal CSTR Energy Balance and Saddle-Node Multiplicity
+
+For a steady constant-$\rho c_p$ CSTR with feed $(T_{\text{in}}, C_{A,\text{in}}, F_{A0} = Q C_{A,\text{in}})$ and cooling jacket conductance $U A$ at coolant temperature $T_{\text{cool}}$, the steady energy balance equates **reaction heat generation** $\dot{Q}_{\text{gen}}(T)$ to **total heat removal** $\dot{Q}_{\text{rem}}(T)$:
+
+$$\dot{Q}_{\text{gen}}(T) = (-\Delta H_{\text{rxn}})\,F_{A0}\,X(T), \qquad \dot{Q}_{\text{rem}}(T) = \rho c_p Q\,(T - T_{\text{in}}) + U A\,(T - T_{\text{cool}}).$$
+
+In the **adiabatic limit** ($U A = 0$), dividing by $\rho c_p Q$ yields the exact linear **adiabatic operating line**:
+
+$$T = T_{\text{in}} + \Delta T_{\text{ad}}\,X, \qquad \Delta T_{\text{ad}} = \frac{(-\Delta H_{\text{rxn}})\,C_{A,\text{in}}}{\rho c_p}.$$
+
+In a cooled CSTR with first-order Arrhenius kinetics $X(T) = \frac{k(T)\tau}{1 + k(T)\tau}$, $\dot{Q}_{\text{gen}}(T)$ traces an S-shaped (sigmoidal) curve rising from $0$ at low $T$ to plateau $(-\Delta H_{\text{rxn}})F_{A0}$ at high $T$, whereas $\dot{Q}_{\text{rem}}(T) = (\rho c_p Q + U A)(T - T_c^*)$ is a straight line with slope $m_{\text{rem}} = \rho c_p Q + U A$ and weighted baseline $T_c^* = (\rho c_p Q T_{\text{in}} + U A T_{\text{cool}})/m_{\text{rem}}$. Steady states satisfy $\dot{Q}_{\text{gen}}(T_s) = \dot{Q}_{\text{rem}}(T_s)$; local **thermal stability** against small temperature perturbations requires heat removal to rise faster than heat generation:
+
+$$\left.\frac{\mathrm{d}\dot{Q}_{\text{rem}}}{\mathrm{d}T}\right|_{T_s} > \left.\frac{\mathrm{d}\dot{Q}_{\text{gen}}}{\mathrm{d}T}\right|_{T_s}.$$
+
+Whenever $m_{\text{rem}}$ is gentler than the inflection slope of $\dot{Q}_{\text{gen}}(T)$, three steady states can coexist: a stable lower quenched branch, an **unstable middle saddle** (where $\mathrm{d}\dot{Q}_{\text{gen}}/\mathrm{d}T > m_{\text{rem}}$), and a stable upper ignited branch. **Ignition** and **extinction** occur precisely at **saddle-node tangency** ($\dot{Q}_{\text{gen}} = \dot{Q}_{\text{rem}}$ AND $\mathrm{d}\dot{Q}_{\text{gen}}/\mathrm{d}T = m_{\text{rem}}$), where tiny drifts in $T_{\text{in}}$, $\tau$, or $U A$ trigger discontinuous temperature jumps.
+
+## 3. Quantitative Scaling and Regime Comparison
+
+| Kinetic / Thermal Regime | Dimensionless Parameters | Governing Law / Optimum | Reactor / Trajectory Implication | Primary Modeling Pitfall |
+| --- | --- | --- | --- | --- |
+| Series $A \to B \to S$ in PFR | $\kappa = k_2/k_1$, $\mathrm{Da}_1 = k_1\tau$ | $\tau_{\text{opt}} = \frac{\ln\kappa}{k_1(\kappa - 1)}$; $Y_{B,\max} = \kappa^{\kappa/(1-\kappa)}$ | Narrow residence-time spread maximizes intermediate $B$ | Guessing $\tau_{\text{opt}} = 1/(k_1 + k_2)$ |
+| Series $A \to B \to S$ in CSTR | $\kappa = k_2/k_1$ | $\tau_{\text{opt}} = (k_1 k_2)^{-1/2}$; $Y_{B,\max} = (1 + \sqrt{\kappa})^{-2}$ | Strictly lower peak $B$ than PFR due to backmixing | Applying PFR peak yield formula to a CSTR |
+| Parallel order competition | $a - s$, $(E_B - E_S)/(R_g T)$ | $S_{B/S} \propto C_A^{a - s}\exp[-(E_B - E_S)/(R_g T)]$ | PFR favors $a > s$; CSTR favors $a < s$ | Optimizing conversion $X$ while ignoring $S_{B/S}$ |
+| Exothermic reversible $A \rightleftharpoons B$ | $K_{\text{eq}}(T)$, $\Delta H_{\text{rxn}}^\circ < 0$ | $X_{\text{eq}} = \frac{K_{\text{eq}}}{1 + K_{\text{eq}}}$; $K_{\text{eq}}$ falls with $T$ | High $T$ accelerates rate but lowers equilibrium cap | Confusing unconverted fraction $1/(1+K_{\text{eq}})$ with $X_{\text{eq}}$ |
+| Nonisothermal CSTR multiplicity | $\Delta T_{\text{ad}}$, $\beta_c = \frac{UA}{\rho c_p Q}$, $\frac{E_a}{R_g T}$ | Tangency: $\dot{Q}_{\text{gen}} = \dot{Q}_{\text{rem}}$, $\dot{Q}_{\text{gen}}' = m_{\text{rem}}$ | Hysteresis between quenched and ignited branches | Treating adiabatic $\Delta T_{\text{ad}}$ alone as runaway safety proof |
+
+## 4. Worked Examples
+
+### Example A: Series PFR versus CSTR Peak Yield, Equilibrium Cap, and Adiabatic Exit
+
+1. **Series kinetics ($\kappa = k_2/k_1 = 0.10/0.40 = 0.25$):**
+   - **PFR:** $\tau_{\text{opt,PFR}} = \ln(0.10/0.40)/(0.10 - 0.40) = \ln(4)/0.30 \approx 4.620981\text{ min}$, giving peak yield $Y_{B,\max}^{\text{PFR}} = 0.25^{0.25/0.75} = 0.25^{1/3} \approx 62.9961\%$.
+   - **CSTR:** $\tau_{\text{opt,CSTR}} = 1/\sqrt{0.40 \times 0.10} = 5.0\text{ min}$, giving peak intermediate yield:
+     $$Y_{B,\max}^{\text{CSTR}} = \frac{1}{\left(1 + \sqrt{0.25}\right)^2} \times 100 = \frac{1}{(1.50)^2} \times 100 = \frac{400}{9} \approx 44.4444\%.$$
+     Backmixing sacrifices $18.55$ percentage points of peak intermediate yield even at optimal CSTR space time!
+2. **Reversible ceiling:** With synthetic $K_{\text{eq}} = 3.0$, $X_{\text{eq}} = 3.0/(1 + 3.0) \times 100 = 75\%$ (unconverted fraction is $25\%$).
+3. **Adiabatic exit:** With $T_{\text{in}} = 320\text{ K}$, $(-\Delta H_{\text{rxn}}) = 60\text{ kJ/mol}$, $C_{A,\text{in}} = 2.0\text{ mol/L}$, $\rho c_p = 4.0\text{ kJ/(L}\cdot\text{K)}$, and $X = 0.70$, $\Delta T_{\text{ad}} = 60(2.0)/4.0 = 30\text{ K}$ and $T = 320 + 30(0.70) = 341\text{ K}$.
+
+## 5. Model Breakdown, Failure Modes, and Non-Operational Scope
+
+Coupled multi-reaction and thermal models break down under five physical confounders:
+1. **Dynamic oscillatory instability (Hopf bifurcation):** Satisfying static slope stability $\mathrm{d}\dot{Q}_{\text{rem}}/\mathrm{d}T > \mathrm{d}\dot{Q}_{\text{gen}}/\mathrm{d}T$ is necessary but not sufficient for dynamic stability; coupled mass–energy eigenvalues can still cross into sustained limit-cycle oscillations.
+2. **Side-reaction thermal runaway:** An unmodeled high-$E_a$ decomposition pathway negligible at nominal $T$ can dominate heat generation abruptly upon ignition.
+3. **Intraparticle transport selectivity distortion:** In porous catalysts, pore-diffusion resistance forces internal $C_A$ gradients and internal hot spots that degrade series intermediate $B$ yield far below intrinsic kinetics.
+4. **Variable heat capacity and phase vaporization:** Boiling of a volatile liquid absorbs latent heat and alters liquid holdup, invalidating constant-$\rho c_p$ single-phase operating lines.
+5. **Catalyst deactivation:** Fouling or sintering causes $k_1(t), k_2(t)$ to drift slowly over time, moving a steady state silently toward an extinction boundary.
 
 This original module belongs to an explicitly partial university-level survey. It is unreviewed and formative-only. All species A, B and S, rate constants and thermal scenarios are synthetic and fictional. Arithmetic closure is not proof of safe or feasible operation, missing values remain unknown, and no source prose, figure, table, code or dataset is imported. No real production recipe, hazardous condition, plant operating target, controller setting, line or pump sizing, equipment rating, relief sizing, or safety/release approval is supplied.

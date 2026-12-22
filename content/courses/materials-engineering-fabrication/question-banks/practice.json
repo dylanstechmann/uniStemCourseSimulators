@@ -3924,6 +3924,704 @@
         ],
         "partial_credit": "correct-minus-incorrect-clamped-v1"
       }
+    },
+    {
+      "id": "materials-engineering-fabrication-1:ashby-beam-index",
+      "type": "numeric",
+      "prompt": "A fictional stiffness-limited square beam of fixed length and required bending stiffness compares Candidate A (E_A = 64 GPa, ρ_A = 2.0 g/cm³) against Candidate B (E_B = 196 GPa, ρ_B = 7.0 g/cm³). Using the Ashby beam stiffness index M = E^(1/2)/ρ, what is the required mass ratio m_B/m_A = M_A/M_B? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-1-objective-2"
+      ],
+      "feedback": {
+        "hint": "Compute M = √E / ρ for each candidate first; mass scales inversely with M, so m_B/m_A = M_A/M_B.",
+        "solution": "M_A = √64 / 2.0 = 4.0 and M_B = √196 / 7.0 = 2.0, so m_B/m_A = 4.0 / 2.0 = 2.0. Applying the axial tie index E/ρ gives an incorrect 1.143.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-1 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 2.0,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional stiffness-limited square beam compares Candidate A (E_A = 81 GPa, ρ_A = 1.8 g/cm³) against Candidate B (E_B = 225 GPa, ρ_B = 7.5 g/cm³). Using M = E^(1/2)/ρ, what is the mass ratio m_B/m_A = M_A/M_B? Enter the number only.",
+            "solution_spec": {
+              "answer": 2.5,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate synthetic Ashby beam indices independently and do not reuse the base ratio.",
+              "solution": "M_A = √81 / 1.8 = 5.0 and M_B = √225 / 7.5 = 2.0, so m_B/m_A = 5.0 / 2.0 = 2.5.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-1"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-2:hall-petch-yield",
+      "type": "numeric",
+      "prompt": "A fictional polycrystalline alloy follows the declared Hall–Petch model σ_y = σ₀ + k_y d^(−1/2) with σ₀ = 120 MPa and k_y = 0.60 MPa·m^(1/2). If processing refines mean grain diameter from d₁ = 64 μm to d₂ = 16 μm (16 × 10⁻⁶ m), what is σ_y(d₂) in MPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-2-objective-2"
+      ],
+      "feedback": {
+        "hint": "Convert grain diameter d₂ from micrometers to meters before taking d₂^(−1/2) so units cancel with MPa·m^(1/2).",
+        "solution": "With d₂ = 16 × 10⁻⁶ m, d₂^(−1/2) = 250 m^(−1/2), giving σ_y = 120 + 0.60 × 250 = 270 MPa under the declared room-temperature Hall–Petch boundary.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-2 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 270.0,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional alloy has σ₀ = 140 MPa and k_y = 0.45 MPa·m^(1/2) refined from d₁ = 36 μm to d₂ = 9 μm (9 × 10⁻⁶ m). Using σ_y = σ₀ + k_y d^(−1/2), what is σ_y(d₂) in MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 290.0,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Convert d₂ = 9 μm to meters independently before evaluating d₂^(−1/2).",
+              "solution": "With d₂ = 9 × 10⁻⁶ m, d₂^(−1/2) = 1000/3 m^(−1/2), giving σ_y = 140 + 0.45 × (1000/3) = 290 MPa.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-2"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-3:scrap-adjusted-unit-cost",
+      "type": "numeric",
+      "prompt": "A fictional two-stage route has Stage 1 variable cost v₁ = 27 cost units/entered part at yield Y₁ = 0.90, followed by Stage 2 variable cost v₂ = 16 cost units/entered part at yield Y₂ = 0.80, under declared stage independence and zero scrap salvage. Using c_var,eff = v₁/(Y₁ Y₂) + v₂/Y₂, what is the effective variable cost per good finished part in cost units? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-3-objective-2"
+      ],
+      "feedback": {
+        "hint": "Every unit scrapped at Stage 2 destroys Stage 1 value too, so divide v₁ by the product Y₁ Y₂ and v₂ by Y₂.",
+        "solution": "c_var,eff = 27/(0.90 × 0.80) + 16/0.80 = 37.5 + 20.0 = 57.5 cost units/good part; dividing v₁ only by Y₁ misses Stage 2 scrap losses.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-3 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 57.49999999999999,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional two-stage route has Stage 1 variable cost v₁ = 30 cost units/entered part at yield Y₁ = 0.80, followed by Stage 2 variable cost v₂ = 18 cost units/entered part at yield Y₂ = 0.75, with zero scrap salvage. What is the effective variable cost per good finished part in cost units? Enter the number only.",
+            "solution_spec": {
+              "answer": 74.0,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute v₁/(Y₁ Y₂) + v₂/Y₂ for the alternate synthetic stage parameters independently.",
+              "solution": "c_var,eff = 30/(0.80 × 0.75) + 18/0.75 = 50.0 + 24.0 = 74.0 cost units/good part.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-3"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-4:correlated-stack-sigma",
+      "type": "numeric",
+      "prompt": "Two fictional same-sign stack contributors (s₁ = s₂ = +1) have standard deviations σ₁ = 0.03 mm and σ₂ = 0.05 mm with declared shared fixture-thermal correlation ρ₁₂ = 0.50. Using σ_g = √(σ₁² + σ₂² + 2 ρ₁₂ σ₁ σ₂), what is the correlated stack standard deviation σ_g in mm? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-4-objective-2"
+      ],
+      "feedback": {
+        "hint": "Include the positive covariance cross-term 2 ρ₁₂ σ₁ σ₂ inside the square root; independent RSS omits it.",
+        "solution": "σ_g = √(0.03² + 0.05² + 2 × 0.50 × 0.03 × 0.05) = √0.0049 = 0.07 mm (independent RSS would underpredict 0.0583 mm).",
+        "lesson_ids": [
+          "materials-engineering-fabrication-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-4 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 0.07,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "Two alternate same-sign stack contributors (s₁ = s₂ = +1) have σ₁ = 0.04 mm and σ₂ = 0.06 mm with declared shared correlation ρ₁₂ = 0.25. Using σ_g = √(σ₁² + σ₂² + 2 ρ₁₂ σ₁ σ₂), what is σ_g in mm? Enter the number only.",
+            "solution_spec": {
+              "answer": 0.08,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the alternate correlated variance sum with ρ₁₂ = 0.25 independently.",
+              "solution": "σ_g = √(0.04² + 0.06² + 2 × 0.25 × 0.04 × 0.06) = √0.0064 = 0.08 mm.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-4"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-5:observed-capability-grr",
+      "type": "numeric",
+      "prompt": "A fictional declared-stable process has true part-to-part standard deviation σ_part = 0.04 mm, specification width USL − LSL = 0.45 mm, gauge repeatability σ_EV = 0.018 mm, and gauge reproducibility σ_AV = 0.024 mm (all declared independent). Computing σ_GRR = √(σ_EV² + σ_AV²) and σ_obs = √(σ_part² + σ_GRR²), what is observed capability C_p,obs = (USL − LSL)/(6 σ_obs)? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-5-objective-1",
+        "materials-engineering-fabrication-5-objective-2"
+      ],
+      "feedback": {
+        "hint": "Combine σ_EV and σ_AV in quadrature to get σ_GRR, then combine σ_part and σ_GRR in quadrature to get σ_obs before computing C_p,obs.",
+        "solution": "σ_GRR = √(0.018² + 0.024²) = 0.03 mm and σ_obs = √(0.04² + 0.03²) = 0.05 mm, giving C_p,obs = 0.45 / (6 × 0.05) = 1.50 (below true C_p = 1.875).",
+        "lesson_ids": [
+          "materials-engineering-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-5 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 1.5,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate declared-stable process has σ_part = 0.12 mm, specification width USL − LSL = 0.936 mm, σ_EV = 0.03 mm, and σ_AV = 0.04 mm (all declared independent). What is observed capability C_p,obs = (USL − LSL)/(6 σ_obs)? Enter the number only.",
+            "solution_spec": {
+              "answer": 1.2,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute σ_GRR and σ_obs in quadrature for the alternate inputs independently.",
+              "solution": "σ_GRR = √(0.03² + 0.04²) = 0.05 mm and σ_obs = √(0.12² + 0.05²) = 0.13 mm, giving C_p,obs = 0.936 / (6 × 0.13) = 1.20.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-5"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-6:zero-defect-upper-bound",
+      "type": "numeric",
+      "prompt": "A fictional large lot undergoes independent random sampling with n = 20 inspected parts and zero observed nonconformances. Using the exact binomial zero-defect upper bound p_max = 1 − (1 − C)^(1/n) at declared confidence C = 0.90, what is p_max as a percentage? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-6-objective-1",
+        "materials-engineering-fabrication-6-objective-2"
+      ],
+      "feedback": {
+        "hint": "Solve (1 − p_max)^n = 1 − C for p_max and multiply by 100 to express as a percentage; zero observed defects does not prove 0% defect rate.",
+        "solution": "p_max = [1 − (1 − 0.90)^(1/20)] × 100 = (1 − 0.10^0.05) × 100 ≈ 10.87%.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-6 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 10.874906,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional large lot has n = 30 independent randomly inspected parts with zero observed nonconformances at declared confidence C = 0.95. Using p_max = 1 − (1 − C)^(1/n), what is p_max as a percentage? Enter the number only.",
+            "solution_spec": {
+              "answer": 9.503385,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute 1 − (1 − C)^(1/n) independently for n = 30 and C = 0.95, then convert to percent.",
+              "solution": "p_max = [1 − 0.05^(1/30)] × 100 ≈ 9.50% (close to the Rule-of-Three estimate 3/30 = 10%).",
+              "lesson_ids": [
+                "materials-engineering-fabrication-6"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-9:infill-mass-prediction",
+      "type": "numeric",
+      "prompt": "A fictional printable R2 part has CAD solid volume V_solid = 50.0 cm³, dense outer shell volume V_shell = 18.0 cm³, interior core infill fraction φ_infill = 0.25, and nominal density ρ_s = 1.25 g/cm³ (no sacrificial supports). Using m_slice = ρ_s [V_shell + φ_infill (V_solid − V_shell)], what is the predicted part-only mass in grams? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-9-objective-2"
+      ],
+      "feedback": {
+        "hint": "Apply φ_infill only to the interior core volume V_solid − V_shell, add the full V_shell, then multiply by ρ_s.",
+        "solution": "V_eff = 18.0 + 0.25 × (50.0 − 18.0) = 26.0 cm³, giving m_slice = 1.25 × 26.0 = 32.5 g (bounded by 50.0 × 1.25 = 62.5 g).",
+        "lesson_ids": [
+          "materials-engineering-fabrication-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-9 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 32.5,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional printable R2 part has V_solid = 80.0 cm³, dense shell volume V_shell = 24.0 cm³, interior infill fraction φ_infill = 0.25, and nominal density ρ_s = 1.20 g/cm³ (no supports). What is the predicted part-only mass in grams? Enter the number only.",
+            "solution_spec": {
+              "answer": 45.6,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute V_shell + φ_infill (V_solid − V_shell) multiplied by ρ_s for the alternate part.",
+              "solution": "V_eff = 24.0 + 0.25 × (80.0 − 24.0) = 38.0 cm³, giving m_slice = 1.20 × 38.0 = 45.6 g.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-9"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-10:biaxial-thermal-stress",
+      "type": "numeric",
+      "prompt": "A fictional thin ceramic coating (E_f = 140,000 MPa, ν_f = 0.30, α_f = 8 × 10⁻⁶ K⁻¹) is rigidly bonded to a thick alloy substrate (α_s = 15 × 10⁻⁶ K⁻¹) and cools by ΔT = 200 K without yielding or debonding. Using the biaxial plane-stress thermoelastic bound σ_biax = [E_f / (1 − ν_f)] |α_f − α_s| ΔT, what is σ_biax in MPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-10-objective-3"
+      ],
+      "feedback": {
+        "hint": "Divide E_f by (1 − ν_f) to obtain the biaxial modulus, then multiply by |α_f − α_s| and ΔT.",
+        "solution": "σ_biax = [140,000 / (1 − 0.30)] × |8 − 15| × 10⁻⁶ × 200 = 200,000 × 7 × 10⁻⁶ × 200 = 280.0 MPa (an elastic upper bound only).",
+        "lesson_ids": [
+          "materials-engineering-fabrication-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-10 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 280.0,
+        "unit": "",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional thin coating (E_f = 150,000 MPa, ν_f = 0.25, α_f = 9 × 10⁻⁶ K⁻¹) on a thick substrate (α_s = 17 × 10⁻⁶ K⁻¹) cools by ΔT = 150 K. Using σ_biax = [E_f / (1 − ν_f)] |α_f − α_s| ΔT, what is σ_biax in MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 240.0,
+              "unit": "",
+              "tolerance": 0.001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Compute E_f / (1 − ν_f) with ν_f = 0.25 and multiply by the expansion mismatch and ΔT.",
+              "solution": "σ_biax = (150,000 / 0.75) × 8 × 10⁻⁶ × 150 = 200,000 × 8 × 10⁻⁶ × 150 = 240.0 MPa.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-10"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-11:reuss-transverse-modulus",
+      "type": "numeric",
+      "prompt": "A fictional void-free unidirectional composite ply has fiber volume fraction V_f = 0.60, transverse fiber modulus E_f2 = 24 GPa, and matrix modulus E_m = 4.0 GPa. Using the series iso-stress Reuss lower bound E₂ = [V_f / E_f2 + (1 − V_f) / E_m]⁻¹, what is E₂ in GPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-11-objective-2"
+      ],
+      "feedback": {
+        "hint": "Sum the fiber and matrix compliances V_f/E_f2 + (1 − V_f)/E_m first, then take the reciprocal to find E₂.",
+        "solution": "1/E₂ = 0.60/24 + 0.40/4.0 = 0.025 + 0.100 = 0.125 GPa⁻¹, giving E₂ = 8.0 GPa (half of the erroneous Voigt average 16.0 GPa).",
+        "lesson_ids": [
+          "materials-engineering-fabrication-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-11 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 8.0,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate unidirectional composite ply has V_f = 0.50, transverse fiber modulus E_f2 = 15 GPa, and matrix modulus E_m = 3.0 GPa. Using the Reuss lower bound E₂ = [V_f / E_f2 + (1 − V_f) / E_m]⁻¹, what is E₂ in GPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 5.0,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute the harmonic Reuss compliance sum for the alternate ply parameters independently.",
+              "solution": "1/E₂ = 0.50/15 + 0.50/3.0 = 1/30 + 5/30 = 0.20 GPa⁻¹, giving E₂ = 5.0 GPa.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-11"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-12:goodman-residual-fatigue",
+      "type": "numeric",
+      "prompt": "A fictional machined alloy specimen has smooth endurance limit S_e = 300 MPa, ultimate tensile strength S_ut = 600 MPa, fatigue notch factor K_f = 2.0, and tensile machining residual stress σ_res = +120 MPa acting as static mean stress. Using the linearized Goodman-residual bound σ_a,allow = (S_e / K_f) (1 − σ_res / S_ut), what is σ_a,allow in MPa? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-12-objective-3"
+      ],
+      "feedback": {
+        "hint": "Divide S_e by K_f first, then apply the tensile residual-stress knockdown factor (1 − σ_res / S_ut).",
+        "solution": "σ_a,allow = (300 / 2.0) × (1 − 120 / 600) = 150 × 0.80 = 120.0 MPa; ignoring tensile residual stress overstates allowable amplitude at 150.0 MPa.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-12 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 120.0,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate machined specimen has S_e = 360 MPa, S_ut = 800 MPa, K_f = 2.4, and tensile machining residual stress σ_res = +200 MPa. Using σ_a,allow = (S_e / K_f) (1 − σ_res / S_ut), what is σ_a,allow in MPa? Enter the number only.",
+            "solution_spec": {
+              "answer": 112.5,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute (S_e / K_f)(1 − σ_res / S_ut) for the alternate specimen parameters independently.",
+              "solution": "σ_a,allow = (360 / 2.4) × (1 − 200 / 800) = 150 × 0.75 = 112.5 MPa.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-12"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-13:critical-flaw-size",
+      "type": "numeric",
+      "prompt": "A fictional welded joint is screened with fracture toughness K_Ic = 44.0 MPa·m^(1/2), geometry factor Y = 1.10, and applied tensile stress σ = 200 MPa. Using the LEFM screening bound a_c = (1/π) [K_Ic / (Y σ)]², what is the idealized critical flaw half-length a_c in millimeters? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-13-objective-3"
+      ],
+      "feedback": {
+        "hint": "Compute [K_Ic / (Y σ)]² / π in meters first, then multiply by 1,000 to convert to millimeters.",
+        "solution": "a_c = (1/π) × (44.0 / 220)² = 0.04 / π ≈ 0.012732 m = 12.73 mm (omitting 1/π wrongly gives 40.0 mm).",
+        "lesson_ids": [
+          "materials-engineering-fabrication-13"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-13 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 12.732395,
+        "unit": "",
+        "tolerance": 0.01,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional welded joint has K_Ic = 54.0 MPa·m^(1/2), Y = 1.20, and applied tensile stress σ = 250 MPa. Using a_c = (1/π) [K_Ic / (Y σ)]², what is a_c in millimeters? Enter the number only.",
+            "solution_spec": {
+              "answer": 10.31324,
+              "unit": "",
+              "tolerance": 0.01,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Recompute (1/π)[K_Ic / (Y σ)]² in meters for the alternate joint and convert to millimeters.",
+              "solution": "a_c = (1/π) × (54.0 / 300)² × 1,000 = 32.4 / π ≈ 10.31 mm.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-13"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-14:weibull-volume-scaling",
+      "type": "numeric",
+      "prompt": "A fictional brittle ceramic lot has Weibull modulus m = 4. Standard coupons of uniformly stressed volume V₁ = 10 cm³ achieve an equal-survival reference stress σ₁ = 240 MPa. Using weakest-link Weibull volume scaling σ₂ = σ₁ (V₁ / V₂)^(1/m), what is the equal-survival allowable stress σ₂ in MPa for a scaled part of stressed volume V₂ = 160 cm³? Enter the number only.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-14-objective-1"
+      ],
+      "feedback": {
+        "hint": "Raise the volume ratio V₁ / V₂ to the power 1/m (not linearly to the power 1) before multiplying by σ₁.",
+        "solution": "σ₂ = 240 × (10 / 160)^(1/4) = 240 × (1/16)^(1/4) = 240 × 0.5 = 120.0 MPa.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-14"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original lesson-14 derivation numeric practice and authored variant developed with substantial AI assistance on 2026-12-22; all scenarios and values are synthetic; no external problem, code or dataset imported."
+        ]
+      },
+      "solution_spec": {
+        "answer": 120.0,
+        "unit": "",
+        "tolerance": 0.0001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "randomization": {
+        "seeded": true,
+        "generator_id": "authored-variants-v1",
+        "variants": [
+          {
+            "id": "alternate-1",
+            "prompt": "An alternate fictional brittle lot has Weibull modulus m = 3 with coupon volume V₁ = 8 cm³ at equal-survival stress σ₁ = 270 MPa. Using σ₂ = σ₁ (V₁ / V₂)^(1/m), what is σ₂ in MPa for a scaled part of stressed volume V₂ = 216 cm³? Enter the number only.",
+            "solution_spec": {
+              "answer": 90.0,
+              "unit": "",
+              "tolerance": 0.0001,
+              "unit_required": false,
+              "significant_figures": null,
+              "dimensions": null
+            },
+            "feedback": {
+              "hint": "Evaluate (V₁ / V₂)^(1/3) for the alternate volumes before multiplying by σ₁.",
+              "solution": "σ₂ = 270 × (8 / 216)^(1/3) = 270 × (1/27)^(1/3) = 270 / 3 = 90.0 MPa.",
+              "lesson_ids": [
+                "materials-engineering-fabrication-14"
+              ],
+              "misconception_ids": []
+            }
+          }
+        ]
+      }
     }
   ]
 }

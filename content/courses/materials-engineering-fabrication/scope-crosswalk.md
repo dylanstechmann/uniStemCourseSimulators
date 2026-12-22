@@ -1,6 +1,6 @@
 # Materials Engineering for Fabrication scope crosswalk
 
-This crosswalk covers version 0.3.0, an explicitly partial advanced university/industry design-review survey with fourteen routes grouped into twelve modules across a fourteen-week semester sequence. It was compiled with AI assistance on 2026-11-26, updated on 2026-12-01 for 0.2.0, and deepened on 2026-12-14 for 0.3.0 from the original local readings and official public comparator pages. It is an **agent-run comparison**, not scientific, engineering, statistical, metrology, standards or release review. Topic alignment establishes no equivalence, credit, endorsement, physical validation, supplier approval or production readiness.
+This crosswalk covers version 0.4.0, an explicitly partial advanced university/industry design-review survey with fourteen routes grouped into twelve modules across a fourteen-week semester sequence. It was compiled with AI assistance on 2026-11-26, updated on 2026-12-01 for 0.2.0, expanded on 2026-12-14 for 0.3.0, and deepened on 2026-12-22 for 0.4.0 with first-principles KaTeX derivations across all twelve core modules from the original local readings and official public comparator pages. It is an **agent-run comparison**, not scientific, engineering, statistical, metrology, standards or release review. Topic alignment establishes no equivalence, credit, endorsement, physical validation, supplier approval or production readiness.
 
 ## Comparator boundaries
 
