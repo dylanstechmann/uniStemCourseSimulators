@@ -3,11 +3,15 @@ import {
   lazy,
   Suspense,
   useEffect,
+  useId,
+  useMemo,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
 import { api, errorMessage } from "../api";
 import {
+  benchCatalog,
   benchCategories,
   benchCategoryForProtocol,
   type BenchCategory,
@@ -52,8 +56,106 @@ class OptionalSceneBoundary extends Component<
   }
 }
 
+const MAX_BENCH_SEED = 2_147_483_647;
+
 function newSeed() {
   return Math.floor(Math.random() * 2_000_000_000);
+}
+
+function parseReplaySeed(
+  raw: string,
+): { ok: true; seed: number | null } | { ok: false; message: string } {
+  const trimmed = raw.trim();
+  if (!trimmed) return { ok: true, seed: null };
+  if (!/^\d+$/.test(trimmed)) {
+    return {
+      ok: false,
+      message:
+        "Enter a non-negative whole number for the replay seed (0 to 2147483647), or leave it blank for a random seed.",
+    };
+  }
+  const parsed = Number(trimmed);
+  if (!Number.isSafeInteger(parsed) || parsed > MAX_BENCH_SEED) {
+    return {
+      ok: false,
+      message: "Replay seed must be a whole number between 0 and 2147483647.",
+    };
+  }
+  return { ok: true, seed: parsed };
+}
+
+function CopySeedButton({ seed }: { seed: number }) {
+  const [feedback, setFeedback] = useState<{
+    state: "idle" | "copied" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastMessageRef = useRef("");
+
+  useEffect(() => {
+    setFeedback({ state: "idle", message: "" });
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, [seed]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  async function handleCopy() {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    let ok = false;
+    try {
+      if (typeof navigator.clipboard?.writeText === "function") {
+        await navigator.clipboard.writeText(String(seed));
+        ok = true;
+      }
+    } catch {
+      // Clipboard access denied or unavailable; fall through with ok = false.
+    }
+    let message = ok ? "Copied seed" : "Copy failed";
+    if (message === lastMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastMessageRef.current = message;
+    setFeedback({ state: ok ? "copied" : "failed", message });
+    timerRef.current = setTimeout(() => {
+      setFeedback({ state: "idle", message: "" });
+      timerRef.current = null;
+    }, 2000);
+  }
+
+  return (
+    <span className="copy-control">
+      <button
+        type="button"
+        className="copy-button"
+        onClick={() => void handleCopy()}
+        data-copied={feedback.state === "copied" ? "" : undefined}
+        data-failed={feedback.state === "failed" ? "" : undefined}
+      >
+        Copy seed
+      </button>
+      <span
+        className="copy-status"
+        role="status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-state={feedback.state}
+      >
+        {feedback.message}
+      </span>
+    </span>
+  );
 }
 
 function initialValue(param: BenchParam): BenchParamValue {
@@ -65,21 +167,40 @@ function initialValue(param: BenchParam): BenchParamValue {
 export function BenchPractice({ protocolId }: { protocolId?: string }) {
   const [protocols, setProtocols] = useState<BenchProtocolSummary[]>([]);
   const [category, setCategory] = useState<BenchCategory | "all">("all");
+  const [query, setQuery] = useState("");
   const [error, setError] = useState("");
+  const searchId = useId();
   useEffect(() => {
     api
       .benchProtocols()
       .then(setProtocols)
       .catch((reason) => setError(errorMessage(reason)));
   }, []);
+  const courseIdsByProtocol = useMemo(
+    () => new Map(benchCatalog.map((meta) => [meta.id, meta.courseIds])),
+    [],
+  );
   const selected =
     protocols.find((item) => item.id === protocolId) || protocols[0];
-  const visibleProtocols =
-    category === "all"
-      ? protocols
-      : protocols.filter(
-          (item) => benchCategoryForProtocol(item.id) === category,
-        );
+  const normalizedQuery = query.trim().toLowerCase();
+  const visibleProtocols = useMemo(
+    () =>
+      protocols.filter((item) => {
+        if (
+          category !== "all" &&
+          benchCategoryForProtocol(item.id) !== category
+        ) {
+          return false;
+        }
+        if (!normalizedQuery) return true;
+        const courseIds = courseIdsByProtocol.get(item.id) ?? [];
+        const haystack = [item.title, item.summary, item.id, ...courseIds]
+          .join(" ")
+          .toLowerCase();
+        return haystack.includes(normalizedQuery);
+      }),
+    [protocols, category, normalizedQuery, courseIdsByProtocol],
+  );
   const availableCategories = benchCategories.filter((cat) =>
     protocols.some((item) => benchCategoryForProtocol(item.id) === cat.id),
   );
@@ -108,6 +229,18 @@ export function BenchPractice({ protocolId }: { protocolId?: string }) {
         <p className="error" role="alert">
           {error}
         </p>
+      )}
+      {protocols.length > 0 && (
+        <search className="bench-search" aria-label="Search bench protocols">
+          <label htmlFor={searchId}>Search bench protocols</label>
+          <input
+            id={searchId}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="e.g. pipette, HPLC, bioreactor, or cell-biology"
+          />
+        </search>
       )}
       {availableCategories.length > 1 && (
         <div
@@ -155,10 +288,22 @@ export function BenchPractice({ protocolId }: { protocolId?: string }) {
           ))}
         </nav>
       )}
-      {!selectedInVisible && selected && (
+      {protocols.length > 0 && visibleProtocols.length === 0 && (
         <p className="muted" role="status">
-          Showing {visibleProtocols.length} protocols in {activeCategoryLabel}.
-          Select a protocol above to switch from {selected.title}.
+          No bench protocols match{" "}
+          {normalizedQuery ? `“${query.trim()}”` : "the current filter"}
+          {category !== "all" ? ` in ${activeCategoryLabel}` : ""}. Clear the
+          search or switch categories to browse all {protocols.length}{" "}
+          protocols.
+        </p>
+      )}
+      {visibleProtocols.length > 0 && !selectedInVisible && selected && (
+        <p className="muted" role="status">
+          Showing {visibleProtocols.length} protocol
+          {visibleProtocols.length === 1 ? "" : "s"}
+          {category !== "all" ? ` in ${activeCategoryLabel}` : ""}
+          {normalizedQuery ? ` matching “${query.trim()}”` : ""}. Select a
+          protocol above to switch from {selected.title}.
         </p>
       )}
       {selected && <ProtocolRunner key={selected.id} id={selected.id} />}
@@ -169,6 +314,7 @@ export function BenchPractice({ protocolId }: { protocolId?: string }) {
 function ProtocolRunner({ id }: { id: string }) {
   const [protocol, setProtocol] = useState<BenchProtocol | null>(null);
   const [mode, setMode] = useState<Mode>("guided");
+  const [seedInput, setSeedInput] = useState("");
   const [session, setSession] = useState<{
     actions: BenchAction[];
     run: BenchRun;
@@ -176,6 +322,8 @@ function ProtocolRunner({ id }: { id: string }) {
   } | null>(null);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
+  const modeId = useId();
+  const seedId = useId();
   const run = session?.run ?? null;
   const actions = session?.actions ?? [];
 
@@ -214,7 +362,12 @@ function ProtocolRunner({ id }: { id: string }) {
   }
 
   function start() {
-    void submit([], { seed: newSeed(), mode });
+    const parsed = parseReplaySeed(seedInput);
+    if (!parsed.ok) {
+      setError(parsed.message);
+      return;
+    }
+    void submit([], { seed: parsed.seed ?? newSeed(), mode });
   }
 
   if (!protocol) {
@@ -236,9 +389,10 @@ function ProtocolRunner({ id }: { id: string }) {
           <strong>Scenario.</strong> {protocol.scenario}
         </p>
         <div className="bench-start">
-          <label>
+          <label htmlFor={modeId}>
             Mode{" "}
             <select
+              id={modeId}
               value={mode}
               disabled={busy || (run !== null && !run.finished)}
               onChange={(event) => setMode(event.target.value as Mode)}
@@ -251,10 +405,37 @@ function ProtocolRunner({ id }: { id: string }) {
               </option>
             </select>
           </label>
-          <button className="primary" onClick={start} disabled={busy}>
+          <label htmlFor={seedId} className="bench-seed-field">
+            Replay seed (optional)
+            <input
+              id={seedId}
+              type="text"
+              inputMode="numeric"
+              autoComplete="off"
+              spellCheck={false}
+              value={seedInput}
+              disabled={busy}
+              onChange={(event) => setSeedInput(event.target.value)}
+              placeholder="Blank = random seed"
+            />
+          </label>
+          <button
+            type="button"
+            className="primary"
+            onClick={start}
+            disabled={busy}
+          >
             {run ? "Start a new run" : "Start run"}
           </button>
         </div>
+        {run && (
+          <div className="bench-run-meta">
+            <span className="bench-seed-display">
+              Seed: <code>{run.seed}</code>
+            </span>
+            <CopySeedButton seed={run.seed} />
+          </div>
+        )}
       </div>
 
       {error && (
@@ -364,6 +545,7 @@ function ProtocolRunner({ id }: { id: string }) {
             )}
             {run.mode === "guided" && actions.length > 0 && !run.finished && (
               <button
+                type="button"
                 onClick={() => void submit(actions.slice(0, -1))}
                 disabled={busy}
               >

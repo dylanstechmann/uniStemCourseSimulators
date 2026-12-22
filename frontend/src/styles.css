@@ -1476,15 +1476,27 @@ footer {
   max-width: none;
 }
 .tool-equation {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
   margin-bottom: 1rem;
   padding: 0.65rem 0.9rem;
   background: var(--wash);
   border: 1px solid var(--line);
   border-radius: 8px;
-  overflow-x: auto;
-  overflow-y: hidden;
   max-width: 100%;
   overflow-wrap: anywhere;
+}
+.tool-equation-math {
+  flex: 1 1 240px;
+  min-width: 0;
+  overflow-x: auto;
+  overflow-y: hidden;
+}
+.tool-equation-copy {
+  flex: 0 0 auto;
 }
 .tool-equation p {
   margin: 0;
@@ -1494,6 +1506,70 @@ footer {
   overflow-x: auto;
   overflow-y: hidden;
   text-align: left;
+}
+.bench-search,
+.tool-search {
+  display: grid;
+  gap: 6px;
+  max-width: 440px;
+  margin: 14px 0 12px;
+}
+.bench-search label,
+.tool-search label {
+  font-size: 0.88rem;
+}
+.copy-control {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+.copy-button {
+  min-inline-size: 44px;
+  min-block-size: 40px;
+  min-height: 40px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.84rem;
+  line-height: 1.2;
+}
+.copy-button[data-copied] {
+  border-color: var(--pine);
+  background: var(--pine-soft);
+  color: var(--pine-dark);
+}
+.copy-button[data-failed] {
+  border-color: #d6aba5;
+  background: #fff0ed;
+  color: #7d241d;
+}
+.copy-status {
+  display: inline-flex;
+  align-items: center;
+  font-size: 0.82rem;
+  font-weight: 650;
+  color: var(--pine-dark);
+  opacity: 0;
+  transition: opacity 0.15s ease;
+}
+.copy-status[data-state="copied"] {
+  opacity: 1;
+  color: var(--pine-dark);
+}
+.copy-status[data-state="failed"] {
+  opacity: 1;
+  color: #7d241d;
+}
+.course-reading-progress {
+  max-width: 720px;
+  margin: 0 0 20px;
+  padding: 12px 16px;
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.course-reading-progress-note {
+  margin: 2px 0 0;
+  font-size: 0.82rem;
 }
 @media (max-width: 560px) {
   .tool-equation .katex {
@@ -1568,6 +1644,34 @@ footer {
   flex-wrap: wrap;
   gap: 1rem;
   align-items: end;
+}
+.bench-start > label {
+  min-width: 0;
+  max-width: 100%;
+}
+.bench-seed-field {
+  max-width: 220px;
+}
+.bench-run-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 1rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
+}
+.bench-seed-display {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+.bench-seed-display code {
+  font-family: ui-monospace, monospace;
+  background: var(--wash);
+  padding: 2px 6px;
+  border-radius: 5px;
+  font-weight: 600;
 }
 
 .bench-grid {
@@ -1790,6 +1894,12 @@ footer {
 @media (max-width: 560px) {
   .bench-grid {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bench-start > label,
+  .bench-seed-field {
+    width: 100%;
+    max-width: none;
   }
 
   .bench-3d-canvas {

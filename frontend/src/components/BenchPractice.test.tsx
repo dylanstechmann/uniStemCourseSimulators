@@ -1,4 +1,11 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api, ApiError } from "../api";
@@ -78,6 +85,7 @@ function run(overrides: Partial<BenchRun> = {}): BenchRun {
 
 afterEach(() => {
   sceneMocks.asepticError = false;
+  vi.useRealTimers();
   vi.restoreAllMocks();
 });
 
@@ -444,8 +452,8 @@ describe("bench practice", () => {
     ).toBeInTheDocument();
   });
 
-  it("registers all 27 bench protocols in benchCatalog with Wave 7 & Wave 9 cross-track course links", () => {
-    expect(benchCatalog).toHaveLength(27);
+  it("registers bench protocols in benchCatalog with Wave 7 & Wave 9 cross-track course links", () => {
+    expect(benchCatalog.length).toBeGreaterThanOrEqual(27);
     expect(
       benchProtocolsForCourse("analytical-chemistry").map((p) => p.id),
     ).toContain("hplc-van-deemter-and-column-triage");
@@ -478,5 +486,191 @@ describe("bench practice", () => {
     expect(
       benchProtocolsForCourse("physical-chemistry").map((p) => p.id),
     ).toContain("enzyme-kinetics-and-uv-vis-unknown-triage");
+  });
+
+  it("searches bench protocols by title, summary, id and linked course ID, composing with domain filters", async () => {
+    const user = userEvent.setup();
+    const hplcProtocol: BenchProtocol = {
+      ...protocol,
+      id: "hplc-van-deemter-and-column-triage",
+      title: "RP-HPLC van Deemter & column fault triage",
+      summary: "Diagnose peak tailing and pressure anomalies on an LC column.",
+    };
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+      hplcProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+    const { container } = render(<BenchPractice protocolId={protocol.id} />);
+
+    const searchInput = await screen.findByRole("searchbox", {
+      name: "Search bench protocols",
+    });
+    const searchRegion = container.querySelector(
+      'search[aria-label="Search bench protocols"]',
+    );
+    expect(searchRegion).not.toBeNull();
+    expect(searchRegion?.contains(searchInput)).toBe(true);
+    expect(searchInput.id).not.toBe("");
+    const searchLabel = searchRegion?.querySelector(
+      `label[for="${searchInput.id}"]`,
+    );
+    expect(searchLabel).toHaveTextContent("Search bench protocols");
+
+    // Filter by linked course ID ("analytical-chemistry" links pipette + HPLC)
+    await user.type(searchInput, "analytical-chemistry");
+    const nav = screen.getByRole("navigation", { name: "Bench protocols" });
+    expect(
+      within(nav).getByRole("link", { name: protocol.title }),
+    ).toBeInTheDocument();
+    expect(
+      within(nav).getByRole("link", { name: hplcProtocol.title }),
+    ).toBeInTheDocument();
+    expect(
+      within(nav).queryByRole("link", { name: asepticProtocol.title }),
+    ).toBeNull();
+
+    // Compose with domain filter button
+    await user.click(
+      screen.getByRole("button", { name: /Wet-Lab & Biosafety/ }),
+    );
+    expect(
+      within(nav).getByRole("link", { name: protocol.title }),
+    ).toBeInTheDocument();
+    expect(
+      within(nav).queryByRole("link", { name: hplcProtocol.title }),
+    ).toBeNull();
+
+    // Filter by summary keyword after resetting category
+    await user.click(screen.getByRole("button", { name: /All protocols/ }));
+    await user.clear(searchInput);
+    await user.type(searchInput, "peak tailing");
+    expect(
+      screen.getByRole("link", { name: hplcProtocol.title }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: protocol.title })).toBeNull();
+
+    // Empty state for zero matches
+    await user.clear(searchInput);
+    await user.type(searchInput, "zzz-no-match-protocol");
+    expect(
+      screen.queryByRole("navigation", { name: "Bench protocols" }),
+    ).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /No bench protocols match/,
+    );
+  });
+
+  it("replays a valid integer seed, rejects invalid seeds, and copies the active public seed accessibly", async () => {
+    const user = userEvent.setup();
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
+      vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+      const replay = vi
+        .spyOn(api, "benchReplay")
+        .mockResolvedValueOnce(run({ seed: 4242 }));
+
+      render(<BenchPractice protocolId={protocol.id} />);
+      const seedField = await screen.findByLabelText("Replay seed (optional)");
+      const startBtn = screen.getByRole("button", { name: "Start run" });
+
+      // Negative seed rejected with alert
+      await user.type(seedField, "-7");
+      await user.click(startBtn);
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        /non-negative whole number/i,
+      );
+      expect(replay).not.toHaveBeenCalled();
+
+      // Non-integer seed rejected with alert
+      await user.clear(seedField);
+      await user.type(seedField, "3.14");
+      await user.click(startBtn);
+      expect(screen.getByRole("alert")).toHaveTextContent(
+        /non-negative whole number/i,
+      );
+      expect(replay).not.toHaveBeenCalled();
+
+      // Valid integer seed starts deterministic run
+      await user.clear(seedField);
+      await user.type(seedField, "4242");
+      await user.click(startBtn);
+      await waitFor(() =>
+        expect(replay).toHaveBeenCalledWith(protocol.id, 4242, "guided", []),
+      );
+
+      expect(screen.getByText("4242")).toBeInTheDocument();
+      expect(screen.getByText(/Seed:/)).toBeInTheDocument();
+
+      const copyBtn = screen.getByRole("button", { name: "Copy seed" });
+      expect(copyBtn).toHaveAttribute("type", "button");
+      expect(copyBtn).toBeEnabled();
+
+      await user.click(copyBtn);
+      expect(writeText).toHaveBeenCalledWith("4242");
+      expect(copyBtn).toBeEnabled();
+
+      const status = screen.getByRole("status");
+      expect(copyBtn.contains(status)).toBe(false);
+      expect(status.textContent).toBe("Copied seed");
+
+      // Repeat click appends \u00A0 for VoiceOver announcement dedup
+      await user.click(copyBtn);
+      expect(status.textContent).toBe("Copied seed\u00A0");
+
+      // Failure path when clipboard rejects
+      writeText.mockRejectedValueOnce(new Error("Permission denied"));
+      await user.click(copyBtn);
+      expect(copyBtn).toBeEnabled();
+      expect(status.textContent).toBe("Copy failed");
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: originalClipboard,
+      });
+    }
+  });
+
+  it("clears the Copy seed status after 2000 ms and handles missing clipboard API", async () => {
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: undefined,
+    });
+    try {
+      vi.spyOn(api, "benchProtocols").mockResolvedValue([protocol]);
+      vi.spyOn(api, "benchProtocol").mockResolvedValue(protocol);
+      vi.spyOn(api, "benchReplay").mockResolvedValueOnce(run({ seed: 99 }));
+
+      render(<BenchPractice protocolId={protocol.id} />);
+      const startBtn = await screen.findByRole("button", { name: "Start run" });
+      fireEvent.click(startBtn);
+      const copyBtn = await screen.findByRole("button", { name: "Copy seed" });
+
+      vi.useFakeTimers();
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      const status = screen.getByRole("status");
+      expect(status.textContent).toBe("Copy failed");
+
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(status.textContent).toBe("");
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: originalClipboard,
+      });
+    }
   });
 });

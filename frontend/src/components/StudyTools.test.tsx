@@ -1,7 +1,14 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import katex from "katex";
-import { beforeAll, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { studyTools } from "../studyTools";
 import type { CourseSummary } from "../types";
 import { StudyTools } from "./StudyTools";
@@ -606,5 +613,138 @@ describe("materials and chemical engineering tools", () => {
       ).not.toBeNull(),
     );
     expect(container.querySelector(".katex-error")).toBeNull();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("searches study tools by title, description, equation, id and linked courses, composing with track filters", async () => {
+    const user = userEvent.setup();
+    const { container } = render(
+      <StudyTools
+        toolId="dilution"
+        courses={[
+          course("biophysics", "Biophysics"),
+          course("analytical-chemistry", "Analytical Chemistry"),
+        ]}
+      />,
+    );
+
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Search study tools",
+    });
+    const searchRegion = container.querySelector(
+      'search[aria-label="Search study tools"]',
+    );
+    expect(searchRegion).not.toBeNull();
+    expect(searchRegion?.contains(searchInput)).toBe(true);
+    expect(searchInput.id).not.toBe("");
+    const searchLabel = searchRegion?.querySelector(
+      `label[for="${searchInput.id}"]`,
+    );
+    expect(searchLabel).toHaveTextContent("Search study tools");
+
+    // Search by linked course title
+    await user.type(searchInput, "Biophysics");
+    const nav = screen.getByRole("navigation", {
+      name: "Scientific calculators",
+    });
+    expect(
+      within(nav).getByRole("link", { name: "Worm-like chain (WLC) force" }),
+    ).toBeInTheDocument();
+    expect(within(nav).queryByRole("link", { name: "Dilution" })).toBeNull();
+
+    // Compose with track filter button (mismatching track -> graceful empty state)
+    await user.click(
+      screen.getByRole("button", { name: /Facilities, Energy & Nuclear/ }),
+    );
+    expect(
+      screen.queryByRole("navigation", { name: "Scientific calculators" }),
+    ).toBeNull();
+    expect(screen.getByText(/No study tools match/)).toBeInTheDocument();
+
+    // Reset track filter and search by equation text
+    await user.click(screen.getByRole("button", { name: /All tools/ }));
+    await user.clear(searchInput);
+    await user.type(searchInput, "C₁V₁");
+    expect(screen.getByRole("link", { name: "Dilution" })).toBeInTheDocument();
+    expect(
+      screen.queryByRole("link", { name: "Worm-like chain (WLC) force" }),
+    ).toBeNull();
+  });
+
+  it("copies equation LaTeX accessibly without disabling the button and handles repeat clicks, errors and timer cleanup", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+    const dilutionTool = studyTools.find((tool) => tool.id === "dilution")!;
+
+    try {
+      const { container } = render(
+        <StudyTools toolId="dilution" courses={[]} />,
+      );
+      const equationBox = container.querySelector(
+        ".tool-equation",
+      ) as HTMLElement;
+      expect(equationBox).not.toBeNull();
+
+      const copyBtn = within(equationBox).getByRole("button", {
+        name: "Copy LaTeX",
+      });
+      expect(copyBtn).toHaveAttribute("type", "button");
+      expect(copyBtn).toBeEnabled();
+
+      vi.useFakeTimers();
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(writeText).toHaveBeenCalledWith(dilutionTool.equationTex);
+      expect(copyBtn).toBeEnabled();
+
+      const status = within(equationBox).getByRole("status");
+      expect(copyBtn.contains(status)).toBe(false);
+      expect(status.textContent).toBe("Copied LaTeX");
+
+      // Advance partway, click again -> timer resets and \u00A0 dedup is appended
+      act(() => {
+        vi.advanceTimersByTime(1200);
+      });
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(status.textContent).toBe("Copied LaTeX\u00A0");
+
+      // Should still be visible 1200ms after second click (old timer was cleared)
+      act(() => {
+        vi.advanceTimersByTime(1200);
+      });
+      expect(status.textContent).toBe("Copied LaTeX\u00A0");
+
+      // Clears after full 2000ms from second click
+      act(() => {
+        vi.advanceTimersByTime(900);
+      });
+      expect(within(equationBox).queryByRole("status")).toBeNull();
+
+      // Failure path when clipboard rejects
+      writeText.mockRejectedValueOnce(new Error("Clipboard denied"));
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(copyBtn).toBeEnabled();
+      expect(within(equationBox).getByRole("status").textContent).toBe(
+        "Copy failed",
+      );
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: originalClipboard,
+      });
+    }
   });
 });
