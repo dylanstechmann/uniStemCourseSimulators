@@ -51,7 +51,7 @@ def test_current_snapshot_matches_the_live_package_digest():
     snapshot = CURRENT.read_text(encoding="utf-8")
 
     assert actual["course_id"] == "physics-em"
-    assert actual["content_version"] == "0.8.1"
+    assert actual["content_version"] == "0.9.0"
     assert re.search(
         r"Public package archive SHA-256:\*\*\s*`([0-9a-f]{64})`", snapshot
     ).group(1) == actual["package_sha256"]

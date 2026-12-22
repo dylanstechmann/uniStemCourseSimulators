@@ -1,6 +1,6 @@
 # Physics II: Electricity & Magnetism scope crosswalk
 
-This crosswalk compares the local package, version 0.8.0, with two openly published undergraduate courses: MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism, Spring 2007 ([class topics](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/pages/class-topics/)), and Open Yale Courses PHYS 201 Fundamentals of Physics II, taught by Ramamurti Shankar ([course page](https://oyc.yale.edu/physics/phys-201)). It was compiled with AI assistance on 2026-10-26 and extended on 2026-12-11 from each comparator's public session titles, lecture overviews and chapter titles, and from the local readings and practice. It is an agent-run comparison, not a review by the owner or by a physics instructor. It does not compare lecture content, problem sets, exams or workload, and topic alignment establishes no equivalence, credit or endorsement.
+This crosswalk compares the local package, version 0.9.0, with two openly published undergraduate courses: MIT OpenCourseWare 8.02 Physics II: Electricity and Magnetism, Spring 2007 ([class topics](https://ocw.mit.edu/courses/8-02-physics-ii-electricity-and-magnetism-spring-2007/pages/class-topics/)), and Open Yale Courses PHYS 201 Fundamentals of Physics II, taught by Ramamurti Shankar ([course page](https://oyc.yale.edu/physics/phys-201)). It was compiled with AI assistance on 2026-10-26 and extended on 2026-12-11 from each comparator's public session titles, lecture overviews and chapter titles, and from the local readings and practice. It is an agent-run comparison, not a review by the owner or by a physics instructor. It does not compare lecture content, problem sets, exams or workload, and topic alignment establishes no equivalence, credit or endorsement.
 
 PHYS 201 also teaches geometric optics and quantum mechanics, so only its electromagnetism lectures and its wave-optics lecture bear on this package. Status labels: **covered** means a local reading develops the topic with a worked example and practice; **shallow** means the topic appears only in an optional activity or a brief mention; **absent** means no local instruction; **deferred** means deliberately outside the declared boundary for now. Local numbers are lesson IDs (physics-em-N), and each links to its reading.
 
@@ -33,6 +33,10 @@ PHYS 201 also teaches geometric optics and quantum mechanics, so only its electr
 | Quantum mechanics | — | 19–25 | — | Outside this package's boundary |
 | Laboratory work | TEAL experiments and group work | — | [Virtual lab 1](labs/01-calibration-loading-and-time-constants.md) | Shallow: one synthetic-data lab |
 | Homework and exams | Three exams and a final (sessions 13, 24, 34 and 36) | Weekly homework, a midterm and a final | — | Absent by policy: all practice is formative-only |
+
+## What 0.9.0 changed
+
+The Wave 11 KaTeX upgrade converts all 22 core reading modules (`modules/*.md`) to unified multi-line display (`$$ ... $$`, 189 blocks) and inline (`$ ... $`, 1,671 expressions) KaTeX derivations with full step-by-step Maxwell, Gauss, Ampère, Biot–Savart, Faraday/Lenz, RC/RL/LC/RLC, dipole, phasor, electrode-interface and standing-wave derivations. No scope boundaries, comparator mappings, learning objectives, synthetic numerical values, practice keys or limitations changed.
 
 ## What 0.8.0 changed
 

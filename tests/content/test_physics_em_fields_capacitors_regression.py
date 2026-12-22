@@ -23,10 +23,10 @@ def test_fields_and_capacitors_lesson_maps_outcome_and_preserves_keys():
     assert len(text.split()) > 1_000
     for concept in (
         "potential difference between points",
-        "ΔU = qΔV",
+        r"\Delta U = q\,\Delta V",
         "parallel plates",
-        "C ≈ εA/d",
-        "U = ½ Q|ΔV|",
+        r"C \approx \varepsilon A/d",
+        r"\frac{1}{2}\,Q\,|\Delta V|",
         "fringing",
     ):
         assert concept.lower() in text.lower()

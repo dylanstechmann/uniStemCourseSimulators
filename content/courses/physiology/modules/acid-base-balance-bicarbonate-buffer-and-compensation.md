@@ -1,6 +1,6 @@
 # Acid–base balance: the bicarbonate buffer, ventilation and the kidney
 
-Metabolism produces acid and carbon dioxide continuously, yet the pH of arterial blood stays within a narrow band around 7.40. Two organs share the work. The lungs control how much CO₂ leaves, and the kidney controls how much bicarbonate is kept and how much new bicarbonate is made. This lesson turns that division of labour into one equation, the Henderson–Hasselbalch relation, and uses it to reason about disturbances, compensation and the slow ledger that the kidney must balance. It builds on the [alveolar ventilation relation](11-respiratory-mechanics-and-gas-exchange.md), the [loop-gain relation](08-homeostasis-balance-and-feedback-gain.md) and the [buffer chemistry](../../general-chemistry-2/modules/01-acid-base-equilibria-and-buffers.md) of General Chemistry II.
+Metabolism produces acid and carbon dioxide continuously, yet the $\mathrm{pH}$ of arterial blood stays within a narrow band around $7.40$. Two organs share the work: the lungs control how much $\mathrm{CO}_2$ leaves, and the kidney controls how much bicarbonate is reclaimed and how much new bicarbonate is generated. This lesson turns that division of labour into one equation—the Henderson–Hasselbalch relation—and uses it to analyze disturbances, ventilatory and renal compensation, and the slow daily acid ledger that the kidney must balance. It builds on the [alveolar ventilation relation](11-respiratory-mechanics-and-gas-exchange.md), the [loop-gain relation](08-homeostasis-balance-and-feedback-gain.md), and the [buffer chemistry](../../general-chemistry-2/modules/01-acid-base-equilibria-and-buffers.md) of General Chemistry II.
 
 ## Learning objectives
 
@@ -13,86 +13,181 @@ By the end of this lesson, you should be able to:
 
 ## One buffer, two controlled terms
 
-Carbon dioxide dissolves in water and slowly hydrates to carbonic acid, which dissociates; the enzyme carbonic anhydrase brings the reaction to equilibrium quickly inside red cells and in the kidney:
+Carbon dioxide dissolves in plasma water and hydrates to carbonic acid, which rapidly dissociates; the enzyme carbonic anhydrase accelerates the hydration step inside erythrocytes and renal tubular cells:
 
-**CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻.**
+$$
+\mathrm{CO}_2\;\text{(dissolved)} + \mathrm{H}_2\mathrm{O} \;\rightleftharpoons\; \mathrm{H}_2\mathrm{CO}_3 \;\rightleftharpoons\; \mathrm{H}^+ + \mathrm{HCO}_3^-.
+$$
 
-Combining the equilibrium constants into one effective constant, and writing dissolved CO₂ as α × P_CO₂, gives
+Combining the hydration and dissociation equilibria into one effective acid constant $\mathrm{p}K' = 6.1$ and applying Henry's law for dissolved $\mathrm{CO}_2$ ($[\mathrm{CO}_2]_{\mathrm{diss}} = \alpha P_{\mathrm{CO}_2}$, with $\alpha = 0.03\;\mathrm{mmol\cdot L^{-1}\cdot mmHg^{-1}}$ at $37\;{^\circ\mathrm{C}}$) yields the **Henderson–Hasselbalch equation**:
 
-**pH = 6.1 + log₁₀( [HCO₃⁻] / (0.03 × P_CO₂) ),**
+$$
+\begin{aligned}
+\mathrm{pH} &= \mathrm{p}K' + \log_{10}\!\left(\frac{[\mathrm{HCO}_3^-]}{\alpha P_{\mathrm{CO}_2}}\right) = 6.1 + \log_{10}\!\left(\frac{[\mathrm{HCO}_3^-]}{0.03\,P_{\mathrm{CO}_2}}\right), \\
+[\mathrm{H}^+] &= 10^{-\mathrm{pH}}\;\mathrm{mol/L} = 10^{9 - \mathrm{pH}}\;\mathrm{nmol/L}.
+\end{aligned}
+$$
 
-with [HCO₃⁻] in mmol/L, P_CO₂ in mmHg, and α = 0.03 mmol/L per mmHg at body temperature. These are standard textbook values used here as round teaching constants. For [HCO₃⁻] = 24 and P_CO₂ = 40, dissolved CO₂ is 0.03 × 40 = 1.2 mmol/L, the ratio is 24/1.2 = 20, and pH = 6.1 + log₁₀ 20 = 7.40, which is a hydrogen-ion concentration of about 39.7 nmol/L.
+Here $[\mathrm{HCO}_3^-]$ is in $\mathrm{mmol/L}$ and $P_{\mathrm{CO}_2}$ is in $\mathrm{mmHg}$, using standard round textbook constants. At synthetic baseline $[\mathrm{HCO}_3^-] = 24\;\mathrm{mmol/L}$ and $P_{\mathrm{CO}_2} = 40\;\mathrm{mmHg}$:
 
-Two things make this system useful. The pK′ of 6.1 is far below 7.4, so by itself a closed bicarbonate solution would buffer only weakly at this pH. In the body, however, the system is **open**: ventilation holds P_CO₂ and the kidney holds [HCO₃⁻], so each term is regulated rather than allowed to drift. And because pH depends on the logarithm of a **ratio**, only the ratio matters. Doubling P_CO₂ at fixed bicarbonate halves the ratio and lowers pH by log₁₀ 2 = 0.30; doubling both terms together leaves pH unchanged.
+$$
+\begin{aligned}
+\alpha P_{\mathrm{CO}_2} &= (0.03)(40) = 1.2\;\mathrm{mmol/L}, \qquad \frac{[\mathrm{HCO}_3^-]}{\alpha P_{\mathrm{CO}_2}} = \frac{24}{1.2} = 20, \\
+\mathrm{pH} &= 6.1 + \log_{10}(20) = 7.401 \approx 7.40, \qquad [\mathrm{H}^+] = 10^{9 - 7.401} \approx 39.7\;\mathrm{nmol/L}.
+\end{aligned}
+$$
+
+Two properties make this buffer biologically effective. Because $\mathrm{p}K' = 6.1$ sits $1.3$ units below $7.4$, a closed bicarbonate beaker would buffer poorly at physiological $\mathrm{pH}$. In vivo, however, the buffer is **open**: pulmonary ventilation independently regulates $P_{\mathrm{CO}_2}$ while the kidney regulates $[\mathrm{HCO}_3^-]$. Moreover, because $\mathrm{pH}$ depends solely on the **ratio** $[\mathrm{HCO}_3^-] / (\alpha P_{\mathrm{CO}_2})$, scaling both terms identically leaves $\mathrm{pH}$ invariant, whereas doubling $P_{\mathrm{CO}_2}$ alone shifts $\mathrm{pH}$ by $-\log_{10} 2$:
+
+$$
+\Delta\mathrm{pH}\bigl(P_{\mathrm{CO}_2} \to 2 P_{\mathrm{CO}_2}\bigr) = -\log_{10}(2) \approx -0.30, \qquad \mathrm{pH}(48,\;80) = 6.1 + \log_{10}\!\left(\frac{48}{2.4}\right) = \mathrm{pH}(24,\;40).
+$$
 
 ## Four primary disturbances
 
-A disturbance is named for the term that moves first.
+A primary disturbance is named for whichever term in the ratio shifts first.
 
 | Primary change | Name | Typical cause in the model |
 | --- | --- | --- |
-| P_CO₂ rises | respiratory acidosis | alveolar ventilation too low for the CO₂ produced |
-| P_CO₂ falls | respiratory alkalosis | alveolar ventilation too high |
-| [HCO₃⁻] falls | metabolic acidosis | added acid consumes bicarbonate, or bicarbonate is lost |
-| [HCO₃⁻] rises | metabolic alkalosis | acid is lost or base is added |
+| $P_{\mathrm{CO}_2}$ rises | respiratory acidosis | alveolar ventilation too low for the $\mathrm{CO}_2$ produced |
+| $P_{\mathrm{CO}_2}$ falls | respiratory alkalosis | alveolar ventilation too high |
+| $[\mathrm{HCO}_3^-]$ falls | metabolic acidosis | added acid consumes bicarbonate, or bicarbonate is lost |
+| $[\mathrm{HCO}_3^-]$ rises | metabolic alkalosis | acid is lost or base is added |
 
-The respiratory cause follows from the [alveolar relation](11-respiratory-mechanics-and-gas-exchange.md): P_ACO₂ ≈ 0.863 × V̇_CO₂ / V̇_A. If alveolar ventilation falls to 60% of its value with CO₂ production unchanged, P_CO₂ rises from 40 to 40/0.6 = 66.7 mmHg. With bicarbonate still 24 mmol/L the ratio is 24/2.0 = 12 and pH = 6.1 + log₁₀ 12 = 7.18. That change takes minutes.
+The respiratory term links directly to the [alveolar relation](11-respiratory-mechanics-and-gas-exchange.md), $P_{A\mathrm{CO}_2} \approx 0.863\,\dot{V}_{\mathrm{CO}_2}/\dot{V}_A$. If alveolar ventilation drops to $60\%$ of baseline at fixed $\dot{V}_{\mathrm{CO}_2}$ while $[\mathrm{HCO}_3^-] = 24\;\mathrm{mmol/L}$ remains unchanged, $\mathrm{pH}$ falls within minutes:
 
-**The same pH can come from different disturbances.** [HCO₃⁻] = 24 with P_CO₂ = 80 gives a ratio of 24/2.4 = 10 and pH 7.10. [HCO₃⁻] = 12 with P_CO₂ = 40 gives 12/1.2 = 10 and the same pH 7.10. One is respiratory, the other metabolic, and pH alone cannot tell them apart: a second number is needed.
+$$
+\begin{aligned}
+P_{\mathrm{CO}_2}' &= \frac{40}{0.6} = 66.7\;\mathrm{mmHg}, \qquad \alpha P_{\mathrm{CO}_2}' = (0.03)(66.7) = 2.0\;\mathrm{mmol/L}, \\
+\frac{[\mathrm{HCO}_3^-]}{\alpha P_{\mathrm{CO}_2}'} &= \frac{24}{2.0} = 12 \implies \mathrm{pH} = 6.1 + \log_{10}(12) = 7.18.
+\end{aligned}
+$$
+
+**The same $\mathrm{pH}$ can come from different disturbances.** Compare acute respiratory acidosis ($[\mathrm{HCO}_3^-] = 24$, $P_{\mathrm{CO}_2} = 80$) with uncompensated metabolic acidosis ($[\mathrm{HCO}_3^-] = 12$, $P_{\mathrm{CO}_2} = 40$):
+
+$$
+\frac{24}{0.03 \times 80} = \frac{24}{2.4} = 10, \qquad \frac{12}{0.03 \times 40} = \frac{12}{1.2} = 10 \implies \mathrm{pH} = 6.1 + \log_{10}(10) = 7.10.
+$$
+
+Both produce identical $\mathrm{pH} = 7.10$; therefore $\mathrm{pH}$ alone never identifies the disturbance without at least a second measured variable ($P_{\mathrm{CO}_2}$ or $[\mathrm{HCO}_3^-]$).
 
 ## Compensation moves the other term
 
-A compensation does not fix the cause. It moves the *other* term in the same direction, so that the ratio returns toward 20. In the metabolic case above (bicarbonate 12 mmol/L), the lungs can respond by raising ventilation until P_CO₂ falls to, say, 28 mmHg. The ratio becomes 12/0.84 = 14.3 and pH = 6.1 + log₁₀ 14.3 = 7.255. By the same P_ACO₂ relation with V̇_CO₂ = 200 mL/min, the required alveolar ventilation rises from 0.863 × 200/40 = 4.32 to 0.863 × 200/28 = 6.16 L/min, an increase of 43%.
+Compensation does not remove the primary cause; it moves the *other* controlled term in the same direction to steer the ratio back toward $20$. In the metabolic acidosis above ($[\mathrm{HCO}_3^-] = 12\;\mathrm{mmol/L}$), hyperventilation lowers $P_{\mathrm{CO}_2}$ from $40$ to $28\;\mathrm{mmHg}$ (at $\dot{V}_{\mathrm{CO}_2} = 200\;\mathrm{mL/min}$):
 
-The result is better than 7.100 but not 7.401. This is the steady-state error of a proportional controller, and the [loop-gain relation](08-homeostasis-balance-and-feedback-gain.md) applies directly. The uncompensated deviation is d = 7.401 − 7.100 = 0.301; the compensated deviation is e = 7.401 − 7.255 = 0.146. Then G = d/e − 1 = 1.06, and the compensation removed 1 − e/d = 51% of the disturbance. A higher gain would leave less error; it cannot leave none.
+$$
+\begin{aligned}
+\frac{[\mathrm{HCO}_3^-]}{\alpha P_{\mathrm{CO}_2}} &= \frac{12}{(0.03)(28)} = \frac{12}{0.84} = 14.3 \implies \mathrm{pH}_{\mathrm{comp}} = 6.1 + \log_{10}(14.3) = 7.255, \\
+\dot{V}_{A,0} &= 0.863\,\frac{200}{40} = 4.32\;\mathrm{L/min} \longrightarrow \dot{V}_{A,\mathrm{comp}} = 0.863\,\frac{200}{28} = 6.16\;\mathrm{L/min} \quad (+43\%).
+\end{aligned}
+$$
 
-The two organs also differ in speed. Ventilation changes P_CO₂ within minutes. The kidney changes bicarbonate over days. A chronic respiratory acidosis with P_CO₂ = 60 mmHg and renal retention that has raised bicarbonate to 30 mmol/L gives a ratio of 30/1.8 = 16.7 and pH = 7.32, much nearer 7.40 than the 6.1 + log₁₀(24/1.8) = 7.22 that the acute case would show.
+The compensated $\mathrm{pH}$ ($7.255$) improves substantially over $7.100$ without returning fully to $7.401$—the classic residual error of proportional negative feedback from the [loop-gain relation](08-homeostasis-balance-and-feedback-gain.md):
+
+$$
+\begin{aligned}
+d &= 7.401 - 7.100 = 0.301, \qquad e = 7.401 - 7.255 = 0.146, \\
+G &= \frac{d}{e} - 1 = \frac{0.301}{0.146} - 1 = 1.06, \qquad \text{fraction removed} = 1 - \frac{e}{d} = 0.51 \quad (51\%).
+\end{aligned}
+$$
+
+Higher gain shrinks residual error $e$ but cannot drive it to zero in a proportional loop.
+
+The two organs also act on sharply different timescales: ventilation alters $P_{\mathrm{CO}_2}$ within minutes, whereas renal bicarbonate handling adjusts $[\mathrm{HCO}_3^-]$ over days. Comparing acute versus chronic respiratory acidosis at $P_{\mathrm{CO}_2} = 60\;\mathrm{mmHg}$ ($\alpha P_{\mathrm{CO}_2} = 1.8\;\mathrm{mmol/L}$):
+
+$$
+\begin{aligned}
+\text{Acute }([\mathrm{HCO}_3^-] = 24\;\mathrm{mmol/L}):&\quad \mathrm{pH} = 6.1 + \log_{10}\!\left(\frac{24}{1.8}\right) = 7.22, \\
+\text{Chronic }([\mathrm{HCO}_3^-] = 30\;\mathrm{mmol/L}):&\quad \frac{30}{1.8} = 16.7 \implies \mathrm{pH} = 6.1 + \log_{10}(16.7) = 7.32.
+\end{aligned}
+$$
 
 ## The kidney as a ledger
 
-The renal term is a quantity of bicarbonate, so it is best handled as a ledger. Two parts matter.
+Because the renal term governs a total body pool of bicarbonate, it is analyzed directly as a daily molar ledger with two coupled requirements: reclaiming filtered bicarbonate and excreting daily non-volatile acid.
 
-**Reclaiming filtered bicarbonate.** With a glomerular filtration rate of 180 L/day and plasma bicarbonate of 24 mmol/L, the filtered load is 180 × 24 = 4320 mmol/day. Almost all of it must be reabsorbed. A reabsorption shortfall of only 1% loses 43.2 mmol/day, which is large next to the acid load below. This is the same arithmetic as [clearance and tubular handling](06-renal-clearance-and-tubular-handling.md): excretion equals filtered load minus reabsorption, and a small fractional error in a large flow is a large absolute error.
+**Reclaiming filtered bicarbonate.** At $\mathrm{GFR} = 180\;\mathrm{L/day}$ and $[\mathrm{HCO}_3^-] = 24\;\mathrm{mmol/L}$, a $1\%$ reabsorption shortfall leaks substantial base—the same conservation structure as [clearance and tubular handling](06-renal-clearance-and-tubular-handling.md):
 
-**Excreting the daily acid load.** In the model a person produces 70 mmol/day of non-volatile acid. To keep bicarbonate constant, net acid excretion (titratable acid plus ammonium, minus any bicarbonate excreted) must equal 70 mmol/day. Suppose it is only 60. The shortfall of 10 mmol/day is taken from a bicarbonate pool that, in this simplified model, is spread through 14 L of extracellular fluid, ignoring intracellular and bone buffers. Bicarbonate then falls by 10/14 = 0.71 mmol/L per day, to 24 − 5 = 19 mmol/L after seven days. At P_CO₂ = 40 the pH would be 6.1 + log₁₀(19/1.2) = 7.30. A modest, steady mismatch is invisible in a day and obvious in a week.
+$$
+\dot{F}_{\mathrm{HCO}_3^-} = (180\;\mathrm{L/day})(24\;\mathrm{mmol/L}) = 4320\;\mathrm{mmol/day}, \qquad 0.01\,\dot{F}_{\mathrm{HCO}_3^-} = 43.2\;\mathrm{mmol/day}.
+$$
 
-This is a reserve problem of the kind described in [compensation and reserve](14-compensation-and-reserve.md): a normal bicarbonate value says the ledger balances, not how much capacity was used to balance it. General textbook statements that kidney function declines on average with age belong in that discussion; no age-related figure is cited or used here.
+**Excreting the daily acid load.** Suppose metabolic production generates $\dot{H}_{\mathrm{prod}} = 70\;\mathrm{mmol/day}$ of non-volatile acid while net acid excretion (titratable acid plus $\mathrm{NH}_4^+$ minus excreted $\mathrm{HCO}_3^-$) is only $\mathrm{NAE} = 60\;\mathrm{mmol/day}$. Spreading the $10\;\mathrm{mmol/day}$ shortfall across a simplified $V_{\mathrm{ECF}} = 14\;\mathrm{L}$ extracellular bicarbonate pool (omitting intracellular and bone buffers) over $7\;\mathrm{days}$ gives
+
+$$
+\begin{aligned}
+\frac{\Delta [\mathrm{HCO}_3^-]}{\Delta t} &= -\frac{\dot{H}_{\mathrm{prod}} - \mathrm{NAE}}{V_{\mathrm{ECF}}} = -\frac{70 - 60}{14} = -\frac{10}{14} = -0.71\;\mathrm{mmol\cdot L^{-1}\cdot day^{-1}}, \\
+[\mathrm{HCO}_3^-]\,(\text{day }7) &= 24 - 7\left(\frac{10}{14}\right) = 24 - 5 = 19\;\mathrm{mmol/L}, \\
+\mathrm{pH}\,(\text{day }7,\; P_{\mathrm{CO}_2} = 40) &= 6.1 + \log_{10}\!\left(\frac{19}{1.2}\right) = 7.30.
+\end{aligned}
+$$
+
+A modest daily mismatch that is barely perceptible in $24\;\mathrm{h}$ becomes unmistakable over a week. This is a reserve problem of the kind analyzed in [compensation and reserve](14-compensation-and-reserve.md): a normal bicarbonate concentration confirms that the daily ledger currently balances, not how much renal reserve was used to balance it. General textbook statements that kidney function declines on average with age belong in that reserve framework; no age-related figure is cited or used here.
 
 ## Reading ion data: the anion gap
 
-Blood is electrically neutral, so measured cations plus unmeasured cations equal measured anions plus unmeasured anions. Rearranged, the **anion gap**
+Macroscopic electroneutrality in plasma requires total cation charge density to equal total anion charge density ($\sum \text{cations} = \sum \text{anions}$). Grouping measured electrolytes ($\mathrm{Na}^+, \mathrm{Cl}^-, \mathrm{HCO}_3^-$) separately from unmeasured cations ($\mathrm{UC}$) and unmeasured anions ($\mathrm{UA}$) defines the **anion gap** ($\mathrm{AG}$):
 
-**AG = [Na⁺] − [Cl⁻] − [HCO₃⁻]**
+$$
+\begin{aligned}
+[\mathrm{Na}^+] + \mathrm{UC} &= [\mathrm{Cl}^-] + [\mathrm{HCO}_3^-] + \mathrm{UA}, \\
+\mathrm{AG} &= [\mathrm{Na}^+] - [\mathrm{Cl}^-] - [\mathrm{HCO}_3^-] = \mathrm{UA} - \mathrm{UC}.
+\end{aligned}
+$$
 
-equals unmeasured anions minus unmeasured cations. With Na⁺ = 140, Cl⁻ = 104 and HCO₃⁻ = 24 mmol/L, AG = 12 in this model. Two acidoses with bicarbonate at 12 look different on this ledger. If chloride stays 104, AG = 140 − 104 − 12 = 24: the lost bicarbonate was replaced by an unmeasured anion, as when an acid with its own anion is added. If chloride rises to 116, AG = 140 − 116 − 12 = 12: chloride replaced the bicarbonate and the gap is unchanged. The gap is bookkeeping, not a measurement of pH or of any one cause; it can be unchanged in a real disturbance and it says nothing about the respiratory term.
+Comparing baseline synthetic plasma ($[\mathrm{Na}^+] = 140$, $[\mathrm{Cl}^-] = 104$, $[\mathrm{HCO}_3^-] = 24\;\mathrm{mmol/L}$) with two distinct metabolic acidoses at $[\mathrm{HCO}_3^-] = 12\;\mathrm{mmol/L}$:
+
+$$
+\begin{aligned}
+\text{Baseline:}&\quad \mathrm{AG} = 140 - 104 - 24 = 12\;\mathrm{mmol/L}, \\
+\text{Added unmeasured acid anion }([\mathrm{Cl}^-] = 104):&\quad \mathrm{AG} = 140 - 104 - 12 = 24\;\mathrm{mmol/L}, \\
+\text{Hyperchloremic replacement }([\mathrm{Cl}^-] = 116):&\quad \mathrm{AG} = 140 - 116 - 12 = 12\;\mathrm{mmol/L}.
+\end{aligned}
+$$
+
+When an added acid supplies its own unmeasured conjugate anion, $\mathrm{AG}$ climbs from $12$ to $24$; when $\mathrm{Cl}^-$ replaces lost $\mathrm{HCO}_3^-$ mole-for-mole, $\mathrm{AG}$ stays unchanged at $12$. The anion gap is strictly an electroneutrality ledger, not a measurement of $\mathrm{pH}$ or of any single diagnosis, and it contains no information about $P_{\mathrm{CO}_2}$.
 
 ## Carrying CO₂ and the Fick balance for CO₂
 
-Blood carries CO₂ mostly as bicarbonate, with smaller amounts dissolved and bound to proteins as carbamino compounds. Hemoglobin that has released oxygen binds more H⁺ and CO₂, which is why oxygen unloading in tissue helps CO₂ loading (the Haldane effect), and the lower pH and higher CO₂ shift oxygen binding the other way (the Bohr effect, named in one sentence in the [biochemistry lesson on binding](../../biochemistry/modules/07-binding-equilibria-and-cooperativity.md)). Both are the same coupling seen from two sides.
+Blood transports $\mathrm{CO}_2$ predominantly as dissolved bicarbonate ($\mathrm{HCO}_3^-$), with smaller fractions physically dissolved and bound to proteins as carbamino compounds. Deoxygenated hemoglobin binds more $\mathrm{H}^+$ and $\mathrm{CO}_2$, so $\mathrm{O}_2$ unloading in systemic capillaries promotes $\mathrm{CO}_2$ uptake (**Haldane effect**), while lower $\mathrm{pH}$ and higher $P_{\mathrm{CO}_2}$ promote $\mathrm{O}_2$ unloading (**Bohr effect**, noted in the [biochemistry lesson on binding](../../biochemistry/modules/07-binding-equilibria-and-cooperativity.md)). Both are reciprocal thermodynamic faces of allosteric linkage.
 
-The Fick principle works for CO₂ as for O₂: V̇_CO₂ = Q̇ × (C_vCO₂ − C_aCO₂). With cardiac output 5 L/min and CO₂ production 200 mL/min the venous–arterial content difference is 200/5 = 40 mL/L. If production rises to 250 mL/min at the same output the difference is 50 mL/L.
+Applying the steady-state Fick mass balance to whole-body $\mathrm{CO}_2$ elimination at cardiac output $\dot{Q} = 5\;\mathrm{L/min}$:
+
+$$
+\begin{aligned}
+\dot{V}_{\mathrm{CO}_2} &= \dot{Q}\,(C_{v\mathrm{CO}_2} - C_{a\mathrm{CO}_2}) \implies C_{v\mathrm{CO}_2} - C_{a\mathrm{CO}_2} = \frac{\dot{V}_{\mathrm{CO}_2}}{\dot{Q}}, \\
+\dot{V}_{\mathrm{CO}_2} = 200\;\mathrm{mL/min}:&\quad C_{v\mathrm{CO}_2} - C_{a\mathrm{CO}_2} = \frac{200}{5} = 40\;\mathrm{mL/L}, \\
+\dot{V}_{\mathrm{CO}_2} = 250\;\mathrm{mL/min}:&\quad C_{v\mathrm{CO}_2} - C_{a\mathrm{CO}_2} = \frac{250}{5} = 50\;\mathrm{mL/L}.
+\end{aligned}
+$$
 
 ## Common mistakes
 
-- Treating the pK′ of 6.1 as evidence that the system buffers poorly at pH 7.4, instead of noting that it is open and that both terms are regulated.
-- Reading a normal pH as a normal acid–base state, when two offsetting changes can hide in the ratio.
-- Assuming the same pH implies the same disturbance.
-- Calling a compensation a cure, or expecting it to restore pH exactly.
-- Treating pH as a linear scale: a fall of 0.30 pH units is a doubling of [H⁺], not a 30% rise.
-- Reading the anion gap as a measure of pH.
+- Treating $\mathrm{p}K' = 6.1$ as evidence that plasma bicarbonate buffers weakly at $\mathrm{pH}\;7.4$, forgetting that the physiological system is open with independent regulation of both terms.
+- Reading a normal $\mathrm{pH}$ as a normal acid–base state when offsetting changes in $[\mathrm{HCO}_3^-]$ and $P_{\mathrm{CO}_2}$ preserve their ratio.
+- Assuming identical $\mathrm{pH}$ implies the same primary disturbance.
+- Calling compensation a cure or expecting proportional compensation to restore $\mathrm{pH}$ completely to $7.40$.
+- Treating $\mathrm{pH}$ as linear: a drop of $0.30$ units doubles $[\mathrm{H}^+]$, rather than raising it by $30\%$.
+- Reading the anion gap as a direct measure of $\mathrm{pH}$.
 
 ## Worked example
 
-**Problem.** A synthetic person with [HCO₃⁻] = 24 mmol/L and P_CO₂ = 40 mmHg develops a metabolic acid load that lowers bicarbonate to 15 mmol/L, then hyperventilates until P_CO₂ = 30 mmHg. Find the uncompensated pH, the compensated pH and the loop gain.
+**Problem.** A synthetic person starting at $[\mathrm{HCO}_3^-] = 24\;\mathrm{mmol/L}$ and $P_{\mathrm{CO}_2} = 40\;\mathrm{mmHg}$ ($\mathrm{pH}_0 = 7.401$) experiences a metabolic acid load lowering $[\mathrm{HCO}_3^-]$ to $15\;\mathrm{mmol/L}$, then compensates by hyperventilating to $P_{\mathrm{CO}_2} = 30\;\mathrm{mmHg}$. Find the uncompensated $\mathrm{pH}$, compensated $\mathrm{pH}$, loop gain $G$, and fraction of deviation removed.
 
-**Step 1: uncompensated.** The ratio is 15/1.2 = 12.5, so pH = 6.1 + log₁₀ 12.5 = 7.197 and d = 7.401 − 7.197 = 0.204.
+**Step 1–4: uncompensated state, compensated state, proportional loop gain, and interpretation.**
 
-**Step 2: compensated.** Dissolved CO₂ falls to 0.03 × 30 = 0.90 mmol/L, the ratio is 15/0.90 = 16.7, and pH = 6.1 + 1.222 = 7.322, so e = 7.401 − 7.322 = 0.079.
+$$
+\begin{aligned}
+\text{Uncompensated }(P_{\mathrm{CO}_2} = 40):&\quad \frac{15}{1.2} = 12.5 \implies \mathrm{pH} = 6.1 + \log_{10}(12.5) = 7.197, \\
+&\quad d = 7.401 - 7.197 = 0.204, \\
+\text{Compensated }(P_{\mathrm{CO}_2} = 30):&\quad \alpha P_{\mathrm{CO}_2} = (0.03)(30) = 0.90\;\mathrm{mmol/L}, \quad \frac{15}{0.90} = 16.7, \\
+&\quad \mathrm{pH} = 6.1 + 1.222 = 7.322, \qquad e = 7.401 - 7.322 = 0.079, \\
+\text{Loop gain:}&\quad G = \frac{d}{e} - 1 = \frac{0.204}{0.079} - 1 = 1.58, \qquad 1 - \frac{0.079}{0.204} = 0.61 \quad (61\%).
+\end{aligned}
+$$
 
-**Step 3: gain.** G = d/e − 1 = 0.204/0.079 − 1 = 1.58, and the compensation removed 1 − 0.079/0.204 = 61% of the disturbance.
-
-**Step 4: reading the result.** The remaining 0.079 pH units is the built-in steady-state error of proportional control, not a failure to respond; and the lung's term alone cannot restore bicarbonate.
+The residual $0.079\;\mathrm{pH}$ error is the built-in steady-state offset of proportional ventilatory control rather than a failure to respond, and pulmonary compensation alone cannot replenish depleted bicarbonate.
 
 ## Limits of this lesson
 
-All values are synthetic and round. The bicarbonate system is treated as a single plasma compartment; non-bicarbonate buffers (hemoglobin, proteins, phosphate, bone) and the changing CO₂ content of blood are not modelled. The ledger uses one extracellular volume and invented excretion rates, the loop gain is a single-number summary of a nonlinear control, and the anion-gap reference value is a round teaching figure. The lesson explains reasoning about acid–base data and gives no medical advice.
+All values are synthetic and round. The bicarbonate buffer is modeled as a single plasma compartment; non-bicarbonate buffers (hemoglobin, plasma proteins, phosphate, bone) and full blood $\mathrm{CO}_2$ dissociation curves are omitted. The daily acid ledger uses one extracellular volume and invented excretion rates, the loop gain summarizes a nonlinear chemoreceptor control with one scalar, and the baseline anion gap is a round teaching figure. The lesson explains reasoning about acid–base data and gives no medical advice.

@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import App from "./App";
 import { api } from "./api";
 import type {
@@ -11,6 +11,14 @@ import type {
   Lesson,
   ReviewQueue,
 } from "./types";
+
+beforeAll(async () => {
+  await Promise.all([
+    import("./components/StudyTools"),
+    import("./components/BenchPractice"),
+    import("./components/MathMarkdown"),
+  ]);
+}, 30_000);
 
 afterEach(() => {
   window.location.hash = "";
@@ -89,6 +97,83 @@ describe("shared scientific tools route", () => {
     );
     await userEvent.click(screen.getByRole("button", { name: "Calculate" }));
     expect(screen.getByText("10 s")).toBeInTheDocument();
+  });
+
+  it("splits hash query parameters for StudyTools preset deep links and auto-calculates", async () => {
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    window.location.hash = "/tools/diffusion?length=2&diffusivity=1e-12";
+    render(<App />);
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: "Diffusion timescale" },
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("spinbutton", { name: "Diffusion distance (μm)" }),
+    ).toHaveValue(2);
+    expect(
+      screen.getByText("Characteristic diffusion time").nextElementSibling,
+    ).toHaveTextContent("4 s");
+  });
+
+  it("splits hash query parameters for BenchPractice replay deep links", async () => {
+    const benchProtocol = {
+      id: "micropipette-gravimetric-verification",
+      version: "0.1.0",
+      title: "Gravimetric verification of a 1000 µL micropipette",
+      layer: 0,
+      summary: "Check a pipette by weighing water.",
+      scenario: "Routine gravimetric verification.",
+      actions: [{ name: "fit_tip", label: "Fit tip", params: [] }],
+      limitations: ["Formative practice only."],
+      sources: [],
+    };
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([benchProtocol]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(benchProtocol);
+
+    window.location.hash =
+      "/bench/micropipette-gravimetric-verification?seed=4242&mode=practice";
+    render(<App />);
+
+    expect(
+      await screen.findByRole(
+        "heading",
+        { name: benchProtocol.title },
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Replay seed (optional)")).toHaveValue("4242");
+    expect(screen.getByRole("combobox", { name: "Mode" })).toHaveValue(
+      "practice",
+    );
   });
 });
 

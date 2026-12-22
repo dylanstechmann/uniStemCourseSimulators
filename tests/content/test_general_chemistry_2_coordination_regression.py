@@ -24,7 +24,7 @@ def test_coordination_primer_maps_outcomes_and_preserves_legacy_choices():
         "coordination sphere",
         "coordination number counts the donor atoms",
         "tetrahedral or square-planar",
-        "Δₒ",
+        r"\Delta_{\mathrm{o}}",
         "protein environment",
         "redox potential",
     ):

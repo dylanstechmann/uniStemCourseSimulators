@@ -70,7 +70,7 @@ def project_results():
 
 
 def test_route_is_scheduled_optional_and_ungraded():
-    assert MANIFEST["version"] == "0.7.1" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.8.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed" and MANIFEST["grading_policy"]["mode"] == "formative-only"
     rehearsal = ASSESSMENTS["general-chemistry-2-project-rehearsal-practice"]
     project = ASSESSMENTS["general-chemistry-2-redox-project"]
@@ -194,4 +194,4 @@ def test_lab_link_is_package_pinned_and_guide_links_resolve():
     ).read_bytes()
     # A bracketed concentration followed by a parenthesis, [M](1+K_fl), used to render as a link.
     solubility = repository.lesson("general-chemistry-2", "general-chemistry-2-14").markdown
-    assert "S=[M]·(1+K_fl)" in solubility and not re.search(r"\]\((?!#/course/|/api/v1/|https?://)[^)]+\)", solubility)
+    assert r"[\mathrm{M^+}]\,(1 + K_f l)" in solubility and not re.search(r"\]\((?!#/course/|/api/v1/|https?://)[^)]+\)", solubility)

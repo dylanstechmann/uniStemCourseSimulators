@@ -4,35 +4,75 @@ Kidney function and endocrine feedback can be analyzed with the same bookkeeping
 
 ## Clearance is a volume rate
 
-For a substance $x$, renal clearance is
+For a substance $x$, renal clearance $C_x$ is defined as the excretion rate $U_x\dot{V}$ divided by plasma concentration $P_x$:
 
-$$C_x=\frac{U_x\,\dot V}{P_x}$$
+$$
+C_x = \frac{U_x\,\dot{V}}{P_x}, \qquad [C_x] = \frac{(\mathrm{mass/vol})(\mathrm{vol/time})}{\mathrm{mass/vol}} = \frac{\mathrm{vol}}{\mathrm{time}}.
+$$
 
-where $U_x$ is urine concentration, $\dot V$ is urine volume per time, and $P_x$ is plasma concentration. The numerator $U_x\dot V$ is the excretion rate (amount per time). Dividing by plasma concentration (amount per volume) leaves volume per time. Clearance is the hypothetical volume of plasma that would contain the amount excreted each minute if it had been completely cleared of $x$; it is not the literal volume of plasma that passed through a filter.
+Here $U_x$ is urine concentration, $\dot{V}$ is urine volume per unit time, and $P_x$ is plasma concentration. The numerator $U_x\dot{V}$ is the mass excretion rate (amount per time); dividing by plasma concentration leaves volume per time. Clearance is the hypothetical volume of plasma that would contain the amount excreted each minute if it had been completely cleared of $x$; it is not the literal volume of plasma that physically passed through a filter.
 
-**Worked example.** Let $U_x=50$ mg/L, $\dot V=1$ mL/min, and $P_x=2$ mg/L. Convert the urine flow first: $1$ mL/min is $0.001$ L/min. Excretion is $50\times0.001=0.05$ mg/min, so $C_x=0.05/(2\text{ mg/L})=0.025$ L/min, or 25 mL/min. Keeping liters and milliliters consistent prevents a factor-of-1,000 error.
+**Worked example.** Let $U_x = 50\;\mathrm{mg/L}$, $\dot{V} = 1\;\mathrm{mL/min} = 0.001\;\mathrm{L/min}$, and $P_x = 2\;\mathrm{mg/L}$. Converting flow to liters per minute before multiplying prevents a factor-of-$1000$ unit error:
+
+$$
+\begin{aligned}
+\text{excretion rate} &= U_x\,\dot{V} = (50\;\mathrm{mg/L})(0.001\;\mathrm{L/min}) = 0.05\;\mathrm{mg/min}, \\
+C_x &= \frac{0.05\;\mathrm{mg/min}}{2\;\mathrm{mg/L}} = 0.025\;\mathrm{L/min} = 25\;\mathrm{mL/min}.
+\end{aligned}
+$$
 
 ## Filtered load and tubular handling
 
-If a substance is freely filtered, its filtered load is $GFR\,P_x$, with units of amount per time. A simple tubular balance is
+If a substance is freely filtered across the glomerulus, its **filtered load** is $\mathrm{GFR}\cdot P_x$ (amount per time). Conservation of mass along the nephron tubule writes the excretion rate as
 
-$$\text{excretion rate}=\text{filtered load}+\text{secretion}-\text{reabsorption}.$$
+$$
+\begin{aligned}
+\text{filtered load} &= \mathrm{GFR}\cdot P_x, \\
+\text{excretion rate} &= U_x\,\dot{V} = \text{filtered load} + \text{secretion} - \text{reabsorption}.
+\end{aligned}
+$$
 
-For example, with a constructed filtration rate of 100 mL/min and plasma concentration of 2 mg/L, convert 100 mL/min to 0.1 L/min: the filtered load is $0.1\times2=0.2$ mg/min. If urine concentration is 50 mg/L and urine flow is 4 mL/min (0.004 L/min), excretion is also $50\times0.004=0.2$ mg/min. Clearance is then 100 mL/min, matching the stipulated filtration rate in this no-net-tubular-handling example.
+For example, with a constructed filtration rate $\mathrm{GFR} = 100\;\mathrm{mL/min} = 0.1\;\mathrm{L/min}$ and plasma concentration $P_x = 2\;\mathrm{mg/L}$, suppose urine concentration is $U_x = 50\;\mathrm{mg/L}$ and urine flow is $\dot{V} = 4\;\mathrm{mL/min} = 0.004\;\mathrm{L/min}$:
 
-When its assumptions hold, comparing clearance with filtration rate gives a useful direction check: $C_x<GFR$ is consistent with net reabsorption, $C_x>GFR$ with net secretion, and $C_x\approx GFR$ with little net tubular handling. This is a net comparison. Reabsorption and secretion can both occur while partially canceling, and clearance alone does not reveal where along the nephron either process occurred. Interpretation also depends on a representative urine collection, plasma and urine measurements in a suitable state, and the marker's filtration and tubular behavior. A real marker may be secreted or reabsorbed, and a changing concentration may not reflect a steady rate.
+$$
+\begin{aligned}
+\text{filtered load} &= (0.1\;\mathrm{L/min})(2\;\mathrm{mg/L}) = 0.2\;\mathrm{mg/min}, \\
+U_x\,\dot{V} &= (50\;\mathrm{mg/L})(0.004\;\mathrm{L/min}) = 0.2\;\mathrm{mg/min}, \\
+C_x &= \frac{0.2\;\mathrm{mg/min}}{2\;\mathrm{mg/L}} = 0.1\;\mathrm{L/min} = 100\;\mathrm{mL/min} = \mathrm{GFR}.
+\end{aligned}
+$$
+
+Dividing the tubular balance by $P_x$ yields a direct diagnostic comparison between $C_x$ and $\mathrm{GFR}$:
+
+$$
+C_x = \mathrm{GFR} + \frac{\text{secretion} - \text{reabsorption}}{P_x} \implies \begin{cases} C_x < \mathrm{GFR}: & \text{net reabsorption}, \\ C_x \approx \mathrm{GFR}: & \text{little net tubular handling}, \\ C_x > \mathrm{GFR}: & \text{net secretion}. \end{cases}
+$$
+
+This is strictly a net comparison. Reabsorption and secretion can both occur while partially canceling, and clearance alone does not reveal where along the nephron either process occurred. Interpretation also depends on a representative urine collection, steady plasma and urine concentrations, and the marker's filtration and tubular behavior. A real marker may be partially protein-bound, secreted, or reabsorbed, and a changing plasma concentration may not reflect a steady rate.
 
 ## Endocrine signals and feedback sensitivity
 
 An endocrine loop contains a regulated variable, sensors, a control center, effectors, and feedback. A hormone concentration is an input to receptors and downstream pathways; equal concentrations do not guarantee equal tissue responses when receptor number, receptor sensitivity, or downstream transduction differs. Secretion also depends on feedback signals and may include delays, thresholds, and multiple interacting organs.
 
-Consider a simple synthetic negative-feedback model in which secretion is suppressed when sensed signal $sH$ reaches a threshold of 10 arbitrary units. If sensor sensitivity $s=1$, the threshold is reached at $H=10$. If sensitivity falls to $s=0.5$, it takes $H=20$ to reach the same sensed signal. In this simplified model, the steady hormone concentration rises even though the sensor still participates in negative feedback. This explains the direction in the practice question; it does not imply that every real endocrine loop has a single threshold or responds linearly.
+Consider a simple synthetic negative-feedback model in which hormone secretion is suppressed once the sensed signal $sH$ reaches a threshold $\Theta = 10$ arbitrary units, where $s > 0$ is sensor sensitivity and $H$ is hormone concentration:
+
+$$
+sH^* = \Theta \implies H^* = \frac{\Theta}{s}, \qquad \begin{cases} s = 1.0: & H^* = \dfrac{10}{1.0} = 10, \\ s = 0.5: & H^* = \dfrac{10}{0.5} = 20. \end{cases}
+$$
+
+In this simplified model, halving sensor sensitivity doubles the steady hormone concentration $H^*$ required to reach the same sensed signal, even though the sensor still participates in negative feedback. This explains the direction in the practice question; it does not imply that every real endocrine loop has a single threshold or responds linearly.
 
 Distinguish a changed set point from loss of control. A shifted set point means the loop regulates around a different level. Reduced sensor or effector gain can also leave a larger steady deviation after a disturbance, while delay can produce overshoot or oscillation. These mechanisms require different models; the observed concentration by itself does not identify which one occurred.
 
 ## Integrating amount balance with feedback
 
-For a body pool of amount $M$, write $dM/dt=\text{input}-\text{output}$. At steady state, input equals output, but the pool can still have substantial turnover. Kidney excretion is one possible output term; hormones can alter filtration, transport, or other rates and thereby change that output. Immediately after a perturbation, input and output need not balance, so the pool changes until the responses alter one or both flows.
+For a body pool of amount $M$, conservation of mass writes
+
+$$
+\frac{dM}{dt} = \text{input}-\text{output}, \qquad \frac{dM}{dt} = 0 \implies \text{input} = \text{output} = C_x P_x + \dot{M}_{\mathrm{other}}.
+$$
+
+At steady state, input equals output, yet the pool can still sustain substantial turnover. Kidney excretion ($C_x P_x$) is one output term; hormones can alter filtration, tubular transport, or other rates and thereby change that output. Immediately after a perturbation, input and output need not balance, so $M$ changes until feedback responses alter one or both flows.
 
 An integrated analysis should name the measured state, identify the direct manipulated variable, write the amount balance, and then trace the feedback response. It should also ask what is being held fixed and whether the observation is transient or steady. Compensation can preserve a measured concentration while requiring greater control effort or reducing reserve; a normal-looking output therefore does not alone establish that every underlying process is unchanged.
 
@@ -47,4 +87,10 @@ An integrated analysis should name the measured state, identify the direct manip
 
 ## Check your model
 
-Use units to audit the arithmetic: concentration times volume per time gives amount per time, and dividing by plasma concentration gives volume per time. Then separate the renal calculation from the endocrine interpretation. The public clearance item gives $24\text{ mg/L}\times1.5\text{ mL/min}/(3\text{ mg/L})=12$ mL/min after consistent units. In the sensor example, halving sensitivity doubles the hormone level needed to reach the same sensed threshold. These are formative model checks, not diagnostic rules.
+Use units to audit the arithmetic: concentration times volume per time gives amount per time, and dividing by plasma concentration gives volume per time. Then separate the renal calculation from the endocrine interpretation. For the public clearance item ($U_x = 24\;\mathrm{mg/L}$, $\dot{V} = 1.5\;\mathrm{mL/min}$, $P_x = 3\;\mathrm{mg/L}$):
+
+$$
+C_x = \frac{(24\;\mathrm{mg/L})(1.5\;\mathrm{mL/min})}{3\;\mathrm{mg/L}} = 12\;\mathrm{mL/min},
+$$
+
+where the concentration units ($\mathrm{mg/L}$) cancel directly and leave $\mathrm{mL/min}$. In the sensor example, halving sensitivity $s$ doubles the hormone level $H^*$ needed to reach the same sensed threshold $\Theta$. These are formative model checks, not diagnostic rules.

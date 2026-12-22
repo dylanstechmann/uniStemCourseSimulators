@@ -158,13 +158,217 @@ function CopySeedButton({ seed }: { seed: number }) {
   );
 }
 
+const BENCH_FORMATIVE_DISCLAIMER =
+  "Formative practice only. A run is not a grade, a competency record or a certification, and it cannot train hand skills. Follow your own laboratory's procedures and supervisors at a real bench.";
+
+function parseInitialBenchQuery(initialQuery?: string): {
+  mode: Mode;
+  seedInput: string;
+} {
+  if (!initialQuery) return { mode: "guided", seedInput: "" };
+  const params = new URLSearchParams(initialQuery);
+  const rawMode = params.get("mode");
+  const mode: Mode =
+    rawMode === "guided" || rawMode === "practice" ? rawMode : "guided";
+  const rawSeed = params.get("seed");
+  let seedInput = "";
+  if (rawSeed !== null) {
+    const parsed = parseReplaySeed(rawSeed);
+    if (parsed.ok && parsed.seed !== null) {
+      seedInput = String(parsed.seed);
+    }
+  }
+  return { mode, seedInput };
+}
+
+function escapeMarkdownCell(value: string): string {
+  return value.replace(/\|/g, "\\|").replace(/\r?\n/g, " ");
+}
+
+function buildDebriefMarkdown(protocol: BenchProtocol, run: BenchRun): string {
+  const debrief = run.debrief;
+  if (!debrief) return "";
+  const resultLabel = (met: boolean | null) =>
+    met === null ? "Not applicable" : met ? "Met" : "Missed";
+  const lines: string[] = [
+    `# Bench Practice Debrief: ${protocol.title}`,
+    "",
+    `- **Protocol ID:** \`${protocol.id}\` (v${run.protocol_version})`,
+    `- **Replay seed:** \`${run.seed}\``,
+    `- **Mode:** ${run.mode}`,
+    `- **Elapsed simulated time:** ${run.clock_minutes.toFixed(1)} min`,
+    "",
+    `> ${BENCH_FORMATIVE_DISCLAIMER}`,
+    "",
+    "## Checkpoint summary",
+    "",
+    `${debrief.met_count} of ${debrief.applicable_count} applicable checkpoints met. Missed: ${debrief.missed.critical} critical, ${debrief.missed.major} major, ${debrief.missed.minor} minor. ${
+      debrief.all_critical_met
+        ? "Every critical checkpoint was met."
+        : "At least one critical checkpoint was missed."
+    }`,
+    "",
+  ];
+
+  if (debrief.checkpoints.length > 0) {
+    lines.push(
+      "| Checkpoint | Severity | Result | Detail |",
+      "| --- | --- | --- | --- |",
+      ...debrief.checkpoints.map(
+        (row) =>
+          `| ${escapeMarkdownCell(row.description)} | ${escapeMarkdownCell(row.severity)} | ${resultLabel(row.met)} | ${escapeMarkdownCell(row.detail)} |`,
+      ),
+      "",
+    );
+  }
+
+  lines.push("## What you could not see", "");
+  if (debrief.revealed.length > 0) {
+    lines.push(...debrief.revealed.map((item) => `- ${item}`));
+  } else {
+    lines.push("- None revealed.");
+  }
+  lines.push("");
+
+  lines.push("## Action log", "");
+  if (run.log.length > 0) {
+    for (const entry of run.log) {
+      const eventSummary =
+        entry.events.length > 0
+          ? ` — ${entry.events.map((event) => event.text).join("; ")}`
+          : "";
+      lines.push(
+        `${entry.index + 1}. **${entry.label}** (${entry.clock_minutes.toFixed(1)} min)${eventSummary}`,
+      );
+    }
+  } else {
+    lines.push("- No actions recorded.");
+  }
+  if (debrief.note) {
+    lines.push("", `_${debrief.note}_`);
+  }
+  return lines.join("\n");
+}
+
+function buildDebriefJsonPayload(protocol: BenchProtocol, run: BenchRun) {
+  return {
+    schema_version: "bench-debrief-v1",
+    disclaimer: BENCH_FORMATIVE_DISCLAIMER,
+    protocol: {
+      id: protocol.id,
+      title: protocol.title,
+      version: run.protocol_version,
+    },
+    run: {
+      seed: run.seed,
+      mode: run.mode,
+      finished: run.finished,
+      clock_minutes: run.clock_minutes,
+      panels: run.panels,
+      log: run.log,
+    },
+    debrief: run.debrief,
+  };
+}
+
+function CopyTextButton({
+  label,
+  copiedMessage,
+  getText,
+  resetKey,
+}: {
+  label: string;
+  copiedMessage: string;
+  getText: () => string;
+  resetKey?: string | number;
+}) {
+  const [feedback, setFeedback] = useState<{
+    state: "idle" | "copied" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastMessageRef = useRef("");
+
+  useEffect(() => {
+    setFeedback({ state: "idle", message: "" });
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+  }, [resetKey]);
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  async function handleCopy() {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    let ok = false;
+    try {
+      if (typeof navigator.clipboard?.writeText === "function") {
+        await navigator.clipboard.writeText(getText());
+        ok = true;
+      }
+    } catch {
+      // Clipboard access denied or unavailable; fall through with ok = false.
+    }
+    let message = ok ? copiedMessage : "Copy failed";
+    if (message === lastMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastMessageRef.current = message;
+    setFeedback({ state: ok ? "copied" : "failed", message });
+    timerRef.current = setTimeout(() => {
+      setFeedback({ state: "idle", message: "" });
+      timerRef.current = null;
+    }, 2000);
+  }
+
+  return (
+    <span className="copy-control">
+      <button
+        type="button"
+        className="copy-button"
+        onClick={() => void handleCopy()}
+        data-copied={feedback.state === "copied" ? "" : undefined}
+        data-failed={feedback.state === "failed" ? "" : undefined}
+      >
+        {label}
+      </button>
+      <span
+        className="copy-status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-state={feedback.state}
+      >
+        {feedback.message ? (
+          <span role="status">{feedback.message}</span>
+        ) : null}
+      </span>
+    </span>
+  );
+}
+
 function initialValue(param: BenchParam): BenchParamValue {
   if (param.type === "boolean") return false;
   if (param.type === "choice") return param.options?.[0]?.value ?? "";
   return "";
 }
 
-export function BenchPractice({ protocolId }: { protocolId?: string }) {
+export function BenchPractice({
+  protocolId,
+  initialQuery,
+}: {
+  protocolId?: string;
+  initialQuery?: string;
+}) {
   const [protocols, setProtocols] = useState<BenchProtocolSummary[]>([]);
   const [category, setCategory] = useState<BenchCategory | "all">("all");
   const [query, setQuery] = useState("");
@@ -306,15 +510,28 @@ export function BenchPractice({ protocolId }: { protocolId?: string }) {
           protocol above to switch from {selected.title}.
         </p>
       )}
-      {selected && <ProtocolRunner key={selected.id} id={selected.id} />}
+      {selected && (
+        <ProtocolRunner
+          key={`${selected.id}:${initialQuery ?? ""}`}
+          id={selected.id}
+          initialQuery={initialQuery}
+        />
+      )}
     </>
   );
 }
 
-function ProtocolRunner({ id }: { id: string }) {
+function ProtocolRunner({
+  id,
+  initialQuery,
+}: {
+  id: string;
+  initialQuery?: string;
+}) {
+  const [initialParams] = useState(() => parseInitialBenchQuery(initialQuery));
   const [protocol, setProtocol] = useState<BenchProtocol | null>(null);
-  const [mode, setMode] = useState<Mode>("guided");
-  const [seedInput, setSeedInput] = useState("");
+  const [mode, setMode] = useState<Mode>(initialParams.mode);
+  const [seedInput, setSeedInput] = useState(initialParams.seedInput);
   const [session, setSession] = useState<{
     actions: BenchAction[];
     run: BenchRun;
@@ -434,6 +651,18 @@ function ProtocolRunner({ id }: { id: string }) {
               Seed: <code>{run.seed}</code>
             </span>
             <CopySeedButton seed={run.seed} />
+            <CopyTextButton
+              label="Copy replay link"
+              copiedMessage="Copied replay link"
+              resetKey={`${id}:${run.seed}:${run.mode}`}
+              getText={() => {
+                const params = new URLSearchParams({
+                  seed: String(run.seed),
+                  mode: run.mode,
+                });
+                return `${window.location.origin}${window.location.pathname}#/bench/${encodeURIComponent(id)}?${params.toString()}`;
+              }}
+            />
           </div>
         )}
       </div>
@@ -541,7 +770,7 @@ function ProtocolRunner({ id }: { id: string }) {
                 onAct={(action) => void submit([...actions, action])}
               />
             ) : (
-              <Debrief run={run} />
+              <Debrief protocol={protocol} run={run} />
             )}
             {run.mode === "guided" && actions.length > 0 && !run.finished && (
               <button
@@ -742,11 +971,34 @@ function RunLog({ run }: { run: BenchRun }) {
   );
 }
 
-function Debrief({ run }: { run: BenchRun }) {
+function Debrief({
+  protocol,
+  run,
+}: {
+  protocol: BenchProtocol;
+  run: BenchRun;
+}) {
   const debrief = run.debrief;
   if (!debrief) return null;
   const label = (met: boolean | null) =>
     met === null ? "Not applicable" : met ? "Met" : "Missed";
+  function handleDownloadJson() {
+    const payload = buildDebriefJsonPayload(protocol, run);
+    const blob = new Blob([JSON.stringify(payload, null, 2)], {
+      type: "application/json;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    try {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${protocol.id}-seed-${run.seed}-debrief.json`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+  }
   return (
     <section className="card bench-debrief" aria-labelledby="debrief-title">
       <h3 id="debrief-title">Debrief</h3>
@@ -758,6 +1010,17 @@ function Debrief({ run }: { run: BenchRun }) {
           ? "Every critical checkpoint was met."
           : "At least one critical checkpoint was missed."}
       </p>
+      <div className="bench-debrief-actions">
+        <CopyTextButton
+          label="Copy debrief (Markdown)"
+          copiedMessage="Copied debrief"
+          resetKey={`${protocol.id}:${run.seed}:${run.log.length}`}
+          getText={() => buildDebriefMarkdown(protocol, run)}
+        />
+        <button type="button" onClick={handleDownloadJson}>
+          Download debrief (.json)
+        </button>
+      </div>
       {debrief.revealed.length > 0 && (
         <>
           <h4>What you could not see</h4>

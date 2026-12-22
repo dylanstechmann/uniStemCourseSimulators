@@ -1,37 +1,86 @@
 # Nephron segments and regulated transport
 
-Clearance summarizes an output relative to a plasma concentration. It does not identify where transport occurred or separate changes in solute amount from changes in water flow. This reading connects [tubular handling](06-renal-clearance-and-tubular-handling.md) and [integrated regulation](04-renal-endocrine-and-integrated-regulation.md) to a segment-by-segment conservation ledger. It uses invented fractions to teach bookkeeping, not measured nephron transport percentages or clinical reference values.
+Clearance summarizes urinary excretion relative to plasma concentration, yet it neither localizes where tubular transport occurred nor separates changes in solute mass rate from changes in water volume flow. This reading connects [tubular handling](06-renal-clearance-and-tubular-handling.md) and [integrated regulation](04-renal-endocrine-and-integrated-regulation.md) to a serial segment-by-segment conservation ledger. It uses invented fractional removals to teach exact mass and volume bookkeeping, not measured human nephron percentages or clinical reference values.
 
 ## Connect mechanisms to separate ledgers
 
-Tubular epithelia have different transport properties along the nephron. Basolateral sodium–potassium ATPase helps maintain the sodium electrochemical gradient that supports several apical transport processes. Proximal reabsorption recovers much of the filtered solute and water, including nutrient cotransport. Loop segments differ in water permeability and salt transport; active salt recovery in the thick ascending region and relatively water-permeable descending regions contribute to the medullary concentrating system. Countercurrent exchange in the vasa recta helps preserve that gradient, with urea also contributing to medullary osmotic organization.
+Tubular epithelia exhibit distinct transport properties along the nephron. Basolateral $\mathrm{Na}^+/\mathrm{K}^+$-ATPase maintains the electrochemical sodium gradient that powers multiple apical cotransporters and exchangers. Proximal reabsorption reclaims the majority of filtered solute and water, including coupled nutrient uptake. Loop of Henle segments decouple water and salt transport: water-permeable descending regions and active salt-reclaiming thick ascending regions collaborate with countercurrent exchange in the vasa recta and urea recycling to build and preserve a medullary osmotic gradient.
 
-Late distal and collecting segments provide regulated fine control. Aldosterone promotes sodium recovery and potassium secretion in its responsive segments. Vasopressin, also called antidiuretic hormone or ADH, increases aquaporin-mediated water permeability in collecting-duct principal cells. More permeability permits movement down an existing osmotic gradient; it does not create that gradient by itself. Renin–angiotensin signaling also couples circulatory conditions to renal and endocrine responses. These mechanisms interact; the following independent fraction changes deliberately isolate ledger consequences rather than reproduce a whole hormonal response.
+Late distal and collecting segments perform regulated fine tuning. Aldosterone promotes sodium reabsorption and potassium secretion in responsive distal cells. Vasopressin (antidiuretic hormone, ADH) inserts aquaporin water channels into collecting-duct principal cells, increasing water permeability. Greater permeability permits water movement down an existing osmotic gradient; it does not create that gradient by itself. Renin–angiotensin signaling also links circulatory status to renal and endocrine effectors. In vivo these mechanisms interact; the isolated parameter perturbations below separate ledger effects cleanly rather than reproducing a complete hormonal axis.
 
-The mechanism summary is supported by link-only [OpenStax A&P 2e tubular reabsorption](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption) and [endocrine regulation](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function). No source table, diagram or numerical reabsorption fractions are reproduced below.
+The mechanism summary is supported by link-only [OpenStax A&P 2e tubular reabsorption](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-6-tubular-reabsorption) and [endocrine regulation](https://openstax.org/books/anatomy-and-physiology-2e/pages/25-8-endocrine-regulation-of-kidney-function). No source table, diagram, or numerical reabsorption fractions are reproduced below.
 
 ## Fractions apply to what arrives
 
-Let J0 be a filtered solute amount rate. If segment i reabsorbs fraction fi of the amount delivered to that segment, with no secretion in this selected solute model, its outgoing rate is Ji=(1−fi)J(i−1). Thus final excretion is J0 times the product of all retained fractions. Adding the fi values would be wrong because their denominators differ. A fraction of delivered load is not the same as a fraction of original filtered load.
+Let $J_0 = \mathrm{GFR}\cdot P_{\mathrm{Na}}$ denote the filtered solute amount rate entering segment $1$. If serial segment $i \in \{1, \dots, n\}$ reabsorbs fraction $f_i \in [0, 1]$ of the solute *delivered* to it (with zero secretion in this sodium model), the recovered rate $R_i$, outgoing rate $J_i$, and overall conservation identity are
 
-Use a separate water-flow ledger with segment fractions wi. Urine volume flow is the initial filtrate flow times the product of (1−wi). Final urine concentration is final solute amount rate divided by final water volume rate, with compatible units. A high or low concentration alone does not tell you whether the excreted amount rose or fell. Additional secretion would enter as a distinct amount term at the relevant segment, not a negative water fraction.
+$$
+\begin{aligned}
+R_i &= f_i J_{i-1}, \qquad J_i = (1 - f_i)J_{i-1}, \\
+J_n &= J_0 \prod_{i=1}^{n}(1 - f_i), \qquad \mathrm{FE} = \frac{J_n}{J_0} = \prod_{i=1}^{n}(1 - f_i), \qquad \sum_{i=1}^{n} R_i + J_n = J_0.
+\end{aligned}
+$$
+
+Summing the fractional removals $\sum_i f_i$ is mathematically invalid because each $f_i$ acts on a different delivered denominator $J_{i-1}$, not on the original filtered load $J_0$.
+
+Maintain a completely separate volume-flow ledger for water with segment removal fractions $w_i \in [0, 1]$ and initial filtrate flow $\dot{V}_0 = \mathrm{GFR}$:
+
+$$
+\dot{V}_i = (1 - w_i)\dot{V}_{i-1}, \qquad \dot{V}_n = \dot{V}_0 \prod_{i=1}^{n}(1 - w_i), \qquad U_{\mathrm{Na}} = \frac{J_n}{\dot{V}_n},
+$$
+
+using compatible volume units ($\mathrm{L/min}$ with $\mathrm{mmol/min}$ gives $\mathrm{mmol/L}$). A high or low urinary concentration $U_{\mathrm{Na}}$ alone never determines whether excreted solute rate $J_n$ rose or fell without knowing $\dot{V}_n$. If secretion occurred for another solute, it would enter as a positive additive mass flux $+S_i$ in the solute ledger, never as a negative water fraction.
 
 ## Worked synthetic sequence
 
-Stipulate filtration flow 100 mL/min and plasma sodium concentration 140 mmol/L. The filtered sodium load is 0.100×140=14 mmol/min. Invent four successive sodium reabsorption fractions 0.6, 0.75, 0.8 and 0.9. Delivered rates after each stage are 5.6, 1.4, 0.28 and 0.028 mmol/min. Fractional excretion is 0.028/14=0.002, or 0.2 percent. Check each removed amount plus its outgoing amount returns that stage's incoming amount.
+Stipulate $\dot{V}_0 = \mathrm{GFR} = 100\;\mathrm{mL/min} = 0.100\;\mathrm{L/min}$ and plasma sodium $P_{\mathrm{Na}} = 140\;\mathrm{mmol/L}$, with invented four-segment sodium removal fractions $(f_1, f_2, f_3, f_4) = (0.6, 0.75, 0.8, 0.9)$ and water removal fractions $(w_1, w_2, w_3, w_4) = (0.6, 0.5, 0, 0.95)$:
 
-For a separate water ledger in the same toy sequence, use fractions 0.6, 0.5, zero and 0.95. Volume flows become 40, 20, 20 and 1 mL/min. Final sodium concentration is 0.028 mmol/min divided by 0.001 L/min, or 28 mmol/L. These input fractions are mathematical choices; they are not a complete validated anatomical or hormonal model. In particular, assigning a zero water fraction to one aggregated stage is an explicit simplification.
+$$
+\begin{aligned}
+J_0 &= (0.100\;\mathrm{L/min})(140\;\mathrm{mmol/L}) = 14\;\mathrm{mmol/min}, \\
+\text{Sodium flow }J_i:&\quad 14 \xrightarrow{f_1=0.6} 5.6 \xrightarrow{f_2=0.75} 1.4 \xrightarrow{f_3=0.8} 0.28 \xrightarrow{f_4=0.9} J_4 = 0.028\;\mathrm{mmol/min}, \\
+\mathrm{FE}_{\mathrm{Na}} &= \frac{0.028}{14} = 0.002 \quad (0.2\%), \\
+\text{Water flow }\dot{V}_i:&\quad 100 \xrightarrow{w_1=0.6} 40 \xrightarrow{w_2=0.5} 20 \xrightarrow{w_3=0} 20 \xrightarrow{w_4=0.95} \dot{V}_4 = 1\;\mathrm{mL/min} = 0.001\;\mathrm{L/min}, \\
+U_{\mathrm{Na}} &= \frac{J_4}{\dot{V}_4} = \frac{0.028\;\mathrm{mmol/min}}{0.001\;\mathrm{L/min}} = 28\;\mathrm{mmol/L}.
+\end{aligned}
+$$
+
+At every stage $i$, removed amount $R_i$ plus delivered output $J_i$ recovers incoming amount $J_{i-1}$ exactly (for example, $8.4 + 5.6 = 14\;\mathrm{mmol/min}$). These fractions are mathematical teaching choices—including the idealized $w_3 = 0$ water-impermeable segment—not a validated anatomical or hormonal model.
 
 ## Water and sodium perturbations can look different
 
-Change only final water recovery from 0.95 to 0.5 while retaining the stipulated sodium fractions. Final water flow becomes 10 mL/min and sodium concentration 2.8 mmol/L, while sodium excretion remains 0.028 mmol/min. A tenfold concentration decrease here reflects water dilution, not a tenfold reduction in sodium loss. Conversely, changing final sodium recovery from 0.9 to 0.8 doubles sodium excretion at a fixed water ledger. The toy independence makes the distinction transparent; a real endocrine perturbation can alter several processes together.
+Isolating a single terminal parameter exposes why concentration and excretion rate must never be conflated:
 
-Clearance adds another ratio: sodium clearance equals excretion divided by plasma concentration. In the original example, 0.028/140 L/min is 0.0002 L/min, or 0.2 mL/min. Its ratio to filtration flow is the same fractional excretion 0.002 under the freely filtered/no-other-source assumptions. Do not interpret a clearance volume as the actual urine volume or as a segment's anatomical flow.
+$$
+\begin{aligned}
+\text{Water-only perturbation }(w_4: 0.95 \to 0.5):&\quad \dot{V}_4' = 10\;\mathrm{mL/min}, \quad J_4' = 0.028\;\mathrm{mmol/min}, \quad U_{\mathrm{Na}}' = \frac{0.028}{0.010} = 2.8\;\mathrm{mmol/L}, \\
+\text{Sodium-only perturbation }(f_4: 0.9 \to 0.8):&\quad \dot{V}_4'' = 1\;\mathrm{mL/min}, \quad J_4'' = 0.056\;\mathrm{mmol/min}, \quad U_{\mathrm{Na}}'' = \frac{0.056}{0.001} = 56\;\mathrm{mmol/L}.
+\end{aligned}
+$$
+
+Dropping final water recovery from $0.95$ to $0.5$ cuts urinary sodium concentration tenfold ($28 \to 2.8\;\mathrm{mmol/L}$) solely via water dilution while leaving sodium excretion completely unchanged at $0.028\;\mathrm{mmol/min}$. Conversely, reducing terminal sodium recovery from $0.9$ to $0.8$ doubles sodium excretion ($0.028 \to 0.056\;\mathrm{mmol/min}$) at fixed water flow.
+
+Sodium clearance $C_{\mathrm{Na}}$ adds a third ratio that recovers fractional excretion when the solute is freely filtered with no external source:
+
+$$
+C_{\mathrm{Na}} = \frac{J_4}{P_{\mathrm{Na}}} = \frac{0.028\;\mathrm{mmol/min}}{140\;\mathrm{mmol/L}} = 0.0002\;\mathrm{L/min} = 0.2\;\mathrm{mL/min}, \qquad \frac{C_{\mathrm{Na}}}{\mathrm{GFR}} = \frac{0.2}{100} = 0.002 = \mathrm{FE}_{\mathrm{Na}}.
+$$
+
+Do not interpret clearance volume ($0.2\;\mathrm{mL/min}$) as actual urine volume ($1\;\mathrm{mL/min}$) or as an anatomical tubular flow.
 
 ## Distinct rehearsal and state balance
 
-For rehearsal, use filtration 80 mL/min, plasma sodium 125 mmol/L, sodium fractions 0.5, 0.8, 0.75, 0.9 and water fractions 0.5, 0.5, zero, 0.96. Derive filtered load, final excretion, fractional excretion, urine flow and urine concentration. Then change only the final water fraction to 0.8. Compare amount and concentration explicitly before describing a response.
+For rehearsal, set $\mathrm{GFR} = 80\;\mathrm{mL/min}$, $P_{\mathrm{Na}} = 125\;\mathrm{mmol/L}$, sodium fractions $(0.5, 0.8, 0.75, 0.9)$, and water fractions $(0.5, 0.5, 0, 0.96)$. Compute filtered load, final excretion, fractional excretion, urine flow, and urine concentration; then change only final water fraction $w_4$ from $0.96$ to $0.8$ and contrast amount rate against concentration explicitly.
 
-A body-pool balance must also include intake and other losses: dN/dt=amount input−renal excretion−other output. Steady sodium concentration does not by itself establish unchanged sodium amount because the water volume can change too. To model concentration N/V, differentiate both numerator and denominator. Hormonal feedback and reserve determine how the flows respond over time; the [feedback reading](delayed-feedback-and-water-balance.md) develops one limited normalized example.
+At the whole-body level, total body sodium amount $N$ and fluid volume $V$ obey coupled conservation balances, so plasma concentration $C = N/V$ changes whenever *either* numerator or denominator changes:
 
-The [renal-ledger assignment](../assignments/coursework-03-nephron-ledger.md) uses new inputs and asks for conservation, unit, perturbation and body-pool reasoning. [MIT OCW HST.542J Organ Transport Systems Spring 2004 calendar](https://ocw.mit.edu/courses/hst-542j-quantitative-physiology-organ-transport-systems-spring-2004/pages/calendar/) supplies a link-only renal/integration scope comparator. Text, fractions and tasks here are original and developed with substantial AI assistance. This is a selected quantitative model, with no actual renal measurement, health interpretation or treatment target. Qualified review and measured workload remain open; the course is partial and unreviewed.
+$$
+\begin{aligned}
+\frac{dN}{dt} &= \dot{N}_{\mathrm{in}} - J_{\mathrm{renal}} - \dot{N}_{\mathrm{other}}, \\
+\frac{dC}{dt} &= \frac{d}{dt}\!\left(\frac{N}{V}\right) = \frac{1}{V}\frac{dN}{dt} - \frac{N}{V^2}\frac{dV}{dt} = \frac{1}{V}\!\left(\frac{dN}{dt} - C\frac{dV}{dt}\right).
+\end{aligned}
+$$
+
+Thus a steady concentration ($dC/dt = 0$) does not guarantee unchanged sodium amount $N$ if $N$ and $V$ shift proportionally. Hormonal feedback and reserve determine how these flows evolve over time; the [feedback reading](delayed-feedback-and-water-balance.md) develops one limited normalized example.
+
+The [renal-ledger assignment](../assignments/coursework-03-nephron-ledger.md) uses new inputs and asks for conservation, unit, perturbation, and body-pool reasoning. [MIT OCW HST.542J Organ Transport Systems Spring 2004 calendar](https://ocw.mit.edu/courses/hst-542j-quantitative-physiology-organ-transport-systems-spring-2004/pages/calendar/) supplies a link-only renal/integration scope comparator. Text, fractions, and tasks here are original and developed with substantial AI assistance. This is a selected quantitative model, with no actual renal measurement, health interpretation, or treatment target. Qualified review and measured workload remain open; the course is partial and unreviewed.

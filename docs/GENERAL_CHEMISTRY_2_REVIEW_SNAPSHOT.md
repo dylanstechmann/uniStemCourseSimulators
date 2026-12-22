@@ -2,13 +2,13 @@
 
 This identifies the public package; it does not approve chemical interpretation or course depth.
 
-- **Course package:** `general-chemistry-2` 0.7.1
-- **Public package archive SHA-256:** `8b1f622a5cc076d9deaa8f74e08b90cfbbd40ee822c5d8922f0db4904b0c4c17`
-- **Manifest SHA-256:** `8cc230170402cdf768dc0094ba4ffc70afeb20bc9381a6d0655a00e66b83416c`
-- **Archive inventory:** 33 files, 561,879 bytes
+- **Course package:** `general-chemistry-2` 0.8.0
+- **Public package archive SHA-256:** `18963a9fcdb1b1c23f4f245325f0cca3f15bbb6d6a17dea6d994efb0b3e6d498`
+- **Manifest SHA-256:** `5659a42f842db4d729ebe895828a3fc6cbe294a96c9bd8468148ee53d55e3af1`
+- **Archive inventory:** 33 files, 624,358 bytes
 - **Calculated:** 2026-12-22
 - **Reproduce:** `python tools/course_package_digest.py --course-id general-chemistry-2`
 
-The 0.7.0 entropy lesson adds an original week-2 foundation on reversible heat, microstates, the second law for system plus surroundings, the third law and absolute standard molar entropies, with three objectives, 12 practice items and four cards. It precedes the existing free-energy lesson and closes the entropy gap recorded in the General Chemistry I 0.7.0 crosswalk. All examples are synthetic; the course remains partial, unreviewed and formative-only. The prior 0.6.0 snapshot remains preserved.
+Version 0.8.0 upgrades all 19 core reading modules (`content/courses/general-chemistry-2/modules/*.md`) with multi-line KaTeX display derivations (`143` display blocks) and consistent inline LaTeX notation (`1,362` inline expressions) covering acid–base equilibria and buffers, titration curves, coupled diprotic speciation and proton-coupled complexation, entropy and Gibbs free energy, empirical/integrated/reversible/sequential kinetics and ligand-exchange mechanism discrimination, galvanic cells, Nernst potentials and Faraday stoichiometry, and coordination, ligand-field spin/spectral models, and competing solubility equilibria, and updates `accessibility.math_format` to `latex-with-text-alternative`. No question banks, seeded `authored-variants-v1` alternates, retrieval cards, rubrics, CSVs, lesson IDs, or worked-example numerical values were altered.
 
-Version 0.7.1 adds 12 deterministic `authored-variants-v1` seeded numeric alternates to `question-banks/practice.json` without changing base questions or keys; the prior [0.7.0 snapshot](GENERAL_CHEMISTRY_2_REVIEW_SNAPSHOT-0.7.0.md) is preserved.
+All examples remain synthetic, and the package remains partial, unreviewed and formative-only; the prior [0.7.1 snapshot](GENERAL_CHEMISTRY_2_REVIEW_SNAPSHOT-0.7.1.md), [0.7.0 snapshot](GENERAL_CHEMISTRY_2_REVIEW_SNAPSHOT-0.7.0.md), [0.6.0 snapshot](GENERAL_CHEMISTRY_2_REVIEW_SNAPSHOT-0.6.0.md), and earlier archived snapshots remain preserved verbatim.

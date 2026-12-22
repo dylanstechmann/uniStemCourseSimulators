@@ -1,4 +1,4 @@
-import { act, render, screen, waitFor } from "@testing-library/react";
+import { act, render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 import type { Lesson, Note } from "../types";
@@ -139,5 +139,113 @@ describe("lesson note saving", () => {
     await user.click(screen.getByRole("button", { name: "Save note" }));
     await waitFor(() => expect(callbacks.onSaveNote).toHaveBeenCalledTimes(2));
     expect(await screen.findByText("Note saved.")).toBeInTheDocument();
+  });
+
+  it("renders On this page button jump navigation without mutating hash and renders previous/next lesson controls", async () => {
+    const user = userEvent.setup();
+    const scrollIntoView = vi.fn();
+    Object.defineProperty(Element.prototype, "scrollIntoView", {
+      configurable: true,
+      value: scrollIntoView,
+    });
+    const matchMedia = vi.fn().mockReturnValue({ matches: true });
+    Object.defineProperty(window, "matchMedia", {
+      configurable: true,
+      value: matchMedia,
+    });
+    window.location.hash = "#/course/cell-biology/lesson/lesson-two";
+
+    const richLesson: Lesson = {
+      ...lesson,
+      id: "lesson-two",
+      title: "Buffer capacity",
+      markdown:
+        "## Acid-base equilibria\n\nFirst section.\n\n## Buffering range\n\nSecond section.",
+      worked_example: "Calculate the ratio of base to acid.",
+      retrieval_cards: [
+        {
+          id: "card-1",
+          front: "When is buffer capacity highest?",
+          back: "When pH equals pKa.",
+          learning_objective_ids: [],
+        },
+      ],
+      questions: [
+        {
+          id: "q-1",
+          type: "single_choice",
+          prompt: "Pick the optimal pH range.",
+          options: ["pKa ± 1", "pKa ± 5"],
+          points: 1,
+          learning_objective_ids: [],
+          assessment_role: "formative",
+        },
+      ],
+    };
+
+    render(
+      <LessonStudy
+        {...props()}
+        lesson={richLesson}
+        previousLesson={{
+          id: "lesson-one",
+          title: "Experimental controls",
+          href: "#/course/cell-biology/lesson/lesson-one",
+        }}
+        nextLesson={{
+          id: "lesson-three",
+          title: "Enzyme kinetics",
+          href: "#/course/cell-biology/lesson/lesson-three",
+        }}
+      />,
+    );
+
+    const toc = screen.getByRole("navigation", { name: "On this page" });
+    expect(within(toc).queryAllByRole("link")).toHaveLength(0);
+    const jumpLabels = within(toc)
+      .getAllByRole("button")
+      .map((btn) => btn.textContent);
+    expect(jumpLabels).toEqual([
+      "Acid-base equilibria",
+      "Buffering range",
+      "Worked example",
+      "Retrieval practice",
+      "Practice checks",
+      "Private note",
+    ]);
+
+    await user.click(
+      within(toc).getByRole("button", { name: "Buffering range" }),
+    );
+    expect(window.location.hash).toBe(
+      "#/course/cell-biology/lesson/lesson-two",
+    );
+    expect(scrollIntoView).toHaveBeenCalledWith({ behavior: "auto" });
+    const targetHeading = screen.getByRole("heading", {
+      name: "Buffering range",
+    });
+    expect(targetHeading).toHaveFocus();
+
+    await user.click(
+      within(toc).getByRole("button", { name: "Practice checks" }),
+    );
+    const practiceWrapper = document.getElementById(
+      "lesson-lesson-two-practice-checks",
+    );
+    expect(practiceWrapper).toHaveFocus();
+
+    const sequence = screen.getByRole("navigation", {
+      name: "Lesson sequence",
+    });
+    expect(
+      within(sequence).getByRole("link", {
+        name: /Previous lesson\s*Experimental controls/,
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/lesson/lesson-one");
+    expect(
+      within(sequence).getByRole("link", {
+        name: /Next lesson\s*Enzyme kinetics/,
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/lesson/lesson-three");
   });
 });

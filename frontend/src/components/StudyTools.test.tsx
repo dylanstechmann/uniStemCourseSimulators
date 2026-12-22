@@ -13,11 +13,11 @@ import { studyTools } from "../studyTools";
 import type { CourseSummary } from "../types";
 import { StudyTools } from "./StudyTools";
 
-describe("study tools", () => {
-  beforeAll(async () => {
-    await import("./MathMarkdown");
-  }, 30_000);
+beforeAll(async () => {
+  await import("./MathMarkdown");
+}, 30_000);
 
+describe("study tools", () => {
   it("shows the shortfall when recovered water arrives after a withdrawal", async () => {
     const user = userEvent.setup();
     render(<StudyTools toolId="water-storage-interval" courses={[]} />);
@@ -738,6 +738,109 @@ describe("materials and chemical engineering tools", () => {
       });
       expect(copyBtn).toBeEnabled();
       expect(within(equationBox).getByRole("status").textContent).toBe(
+        "Copy failed",
+      );
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: originalClipboard,
+      });
+    }
+  });
+
+  it("initializes validated preset query params, auto-calculates with chart, ignores invalid params, and copies preset links", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      // Valid query overrides on a plotted calculator auto-calculate and display the SVG curve
+      const { rerender } = render(
+        <StudyTools
+          toolId="wlc-polymer-force"
+          initialQuery="persistenceLength=25&contourLength=1000"
+          courses={[]}
+        />,
+      );
+      expect(
+        screen.getByRole("spinbutton", { name: "Persistence length Lp (nm)" }),
+      ).toHaveValue(25);
+      expect(
+        screen.getByText("Kuhn length b").nextElementSibling,
+      ).toHaveTextContent("50 nm");
+      expect(
+        screen.getByRole("img", {
+          name: "Worm-like chain force–extension curve",
+        }),
+      ).toBeInTheDocument();
+
+      // Valid control override on tolerance-stack auto-calculates with RSS included
+      rerender(
+        <StudyTools
+          toolId="tolerance-stack"
+          initialQuery="variationModel=independent&t1=0.2"
+          courses={[]}
+        />,
+      );
+      expect(
+        screen.getByRole("combobox", { name: "RSS variation model" }),
+      ).toHaveValue("independent");
+      expect(
+        screen.getByRole("spinbutton", {
+          name: "Symmetric tolerance 1 (±mm)",
+        }),
+      ).toHaveValue(0.2);
+      expect(
+        screen.getByText(/Conditional independent RSS/),
+      ).toBeInTheDocument();
+
+      // Invalid/out-of-bounds query params are ignored and do not auto-calculate
+      rerender(
+        <StudyTools
+          toolId="habitat-ledger"
+          initialQuery="photoperiod=99&ppfd=notanumber"
+          courses={[]}
+        />,
+      );
+      expect(
+        screen.getByRole("spinbutton", { name: "Photoperiod (h/day)" }),
+      ).toHaveValue(16);
+      expect(screen.queryByText("11.52 mol/m²/day")).toBeNull();
+
+      // Copy preset link copies current inputs as a hash preset URL with accessible live feedback
+      const copyBtn = screen.getByRole("button", { name: "Copy preset link" });
+      const copyControl = copyBtn.closest(".copy-control") as HTMLElement;
+      expect(copyBtn).toHaveAttribute("type", "button");
+      expect(copyBtn).toBeEnabled();
+
+      vi.useFakeTimers();
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(writeText).toHaveBeenCalledTimes(1);
+      const copiedUrl = writeText.mock.calls[0][0] as string;
+      expect(copiedUrl).toContain("#/tools/habitat-ledger?");
+      expect(copiedUrl).toContain("ppfd=200");
+      expect(copiedUrl).toContain("photoperiod=16");
+      expect(copyBtn).toHaveAttribute("data-copied", "");
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Copied preset link",
+      );
+
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(within(copyControl).queryByRole("status")).toBeNull();
+
+      writeText.mockRejectedValueOnce(new Error("Denied"));
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(copyBtn).toHaveAttribute("data-failed", "");
+      expect(within(copyControl).getByRole("status").textContent).toBe(
         "Copy failed",
       );
     } finally {

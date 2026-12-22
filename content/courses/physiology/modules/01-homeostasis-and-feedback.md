@@ -4,28 +4,58 @@ Homeostasis is the regulation of internal conditions within ranges compatible wi
 
 ## Start with a balance
 
-For an amount $A$ in a compartment,
+For an amount $A$ in a compartment, mass conservation states
 
 $$
-\frac{dA}{dt}=\text{rate in}-\text{rate out}.
+\begin{aligned}
+\frac{dA}{dt} &= \text{rate in} - \text{rate out}, \\
+\frac{dA}{dt} &= 0 \iff \text{rate in} = \text{rate out} \quad (\text{steady state}).
+\end{aligned}
 $$
 
-At steady state, the two rates balance and the amount is constant. A steady state does not require zero flow; continuous input can be balanced by continuous removal. If the rates depend on the state, a perturbation can create a restoring change in the net balance. Units help expose mistakes: a rate in µmol/min divided by a volume in L gives a concentration rate in µmol·L$^{-1}$·min$^{-1}$.
+At steady state, the two rates balance and the amount is constant. A steady state does not require zero flow; continuous input can be balanced by continuous removal. If the rates depend on the state, a perturbation creates a restoring change in the net balance. Units expose algebraic mistakes: a rate in $\mu\mathrm{mol/min}$ divided by a volume in $\mathrm{L}$ gives a concentration rate in $\mu\mathrm{mol}\cdot\mathrm{L}^{-1}\cdot\mathrm{min}^{-1}$.
 
-For a constructed well-mixed compartment with volume $V$, solute input rate $r$, and first-order clearance constant $k$, concentration follows
+For a constructed well-mixed compartment of constant volume $V$, solute input rate $r$, and first-order clearance constant $k$, setting $A = VC$ gives the concentration ODE and steady-state equilibrium $C^*$:
 
 $$
-\frac{dC}{dt}=\frac{r}{V}-kC.
+\begin{aligned}
+V\frac{dC}{dt} &= r - kVC \implies \frac{dC}{dt} = \frac{r}{V} - kC, \\
+0 &= \frac{r}{V} - kC^* \implies C^* = \frac{r}{kV}.
+\end{aligned}
 $$
 
-Setting the derivative to zero gives $C^*=r/(kV)$. With $r=12$ µmol/min, $V=2$ L and $k=0.3$ min$^{-1}$, the equilibrium is 20 µmol/L. At $C=30$ µmol/L, removal is $kVC=18$ µmol/min, greater than the 12 µmol/min input, so concentration falls. At $C=10$ µmol/L, removal is 6 µmol/min and concentration rises. The state-dependent removal opposes deviations around this equilibrium.
+With $r = 12\;\mu\mathrm{mol/min}$, $V = 2\;\mathrm{L}$, and $k = 0.3\;\mathrm{min}^{-1}$, the equilibrium is $C^* = 12 / (0.3 \times 2) = 20\;\mu\mathrm{mol/L}$. Evaluating the net balance above and below $C^*$ shows its restoring sign:
+
+$$
+\begin{aligned}
+C = 30\;\mu\mathrm{mol/L}:&\quad \frac{dC}{dt} = \frac{12}{2} - (0.3)(30) = -3\;\mu\mathrm{mol}\cdot\mathrm{L}^{-1}\cdot\mathrm{min}^{-1}, \\
+C = 10\;\mu\mathrm{mol/L}:&\quad \frac{dC}{dt} = \frac{12}{2} - (0.3)(10) = +3\;\mu\mathrm{mol}\cdot\mathrm{L}^{-1}\cdot\mathrm{min}^{-1}.
+\end{aligned}
+$$
+
+At $C = 30\;\mu\mathrm{mol/L}$, removal is $kVC=18$ µmol/min, greater than the $12\;\mu\mathrm{mol/min}$ input, so concentration falls. At $C = 10\;\mu\mathrm{mol/L}$, removal is $6\;\mu\mathrm{mol/min}$ and concentration rises. State-dependent removal opposes deviations around $C^*$.
 
 ## Feedback direction and response time
 
-Negative feedback reduces a deviation: a rise in the regulated variable evokes a response that tends to lower it, or a fall evokes a response that tends to raise it. Positive feedback amplifies a change; it may be useful for a process that must proceed decisively, but it needs a terminating event or constraint. The sign is defined by the direction of the response relative to the initial deviation, not by whether a hormone, nerve or organ is involved.
+Negative feedback reduces a deviation: a rise in the regulated variable evokes a response that tends to lower it, or a fall evokes one that tends to raise it. Positive feedback amplifies a change; it can drive a process decisively, but requires a terminating event or constraint. Sign is defined by the response direction relative to the initial deviation, not by whether a hormone, nerve, or organ participates.
 
-For the simple clearance model, a deviation $\delta C=C-C^*$ obeys $d(\delta C)/dt=-k\delta C$, so it decays as $e^{-kt}$. The response time scale is $\tau=1/k=3.33$ min for $k=0.3$ min$^{-1}$. After one time constant, about 36.8% of the initial deviation remains. This is a property of this first-order model, not a universal physiological response time.
+For this clearance model, define the deviation $\delta C(t) = C(t) - C^*$. Because $r/V = kC^*$, the constant terms cancel and $\delta C$ decays exponentially:
 
-Homeostatic regulation can preserve a measured variable while changing control effort. For example, if a system can increase removal to offset a larger input, the measured concentration may stay near its reference while the effector operates harder. A normal value alone therefore does not reveal reserve or the effort required to maintain it. Compensation can also be incomplete, delayed or limited by capacity. Later lessons distinguish steady-state balance, feedback gain, transport and physiological reserve using separate constructed models.
+$$
+\begin{aligned}
+\frac{d(\delta C)}{dt} &= \frac{r}{V} - k(C^* + \delta C) = -k\,\delta C, \\
+\delta C(t) &= \delta C(0)\,e^{-kt} = \delta C(0)\,e^{-t/\tau}.
+\end{aligned}
+$$
 
-All values here are synthetic teaching examples. The one-compartment equation omits distribution, multiple pathways, saturable transport and measurement uncertainty. It gives no medical advice and describes no real person's health.
+The first-order response time constant $\tau$ and remaining fraction after one $\tau$ are
+
+$$
+\tau = \frac{1}{k} = \frac{1}{0.3\;\mathrm{min}^{-1}} = 3.33\;\mathrm{min}, \qquad \frac{\delta C(\tau)}{\delta C(0)} = e^{-1} \approx 0.368.
+$$
+
+After one time constant, about 36.8% of the initial deviation remains. This is a property of this first-order model, not a universal physiological response time.
+
+Homeostatic regulation can preserve a measured variable while changing control effort: increasing removal to offset a larger input keeps $C$ near its reference while the effector works harder. A normal value alone therefore does not reveal reserve or effort, and compensation can be incomplete, delayed, or capacity-limited. Later lessons separate steady-state balance, feedback gain, transport, and physiological reserve.
+
+All values here are synthetic teaching examples. The one-compartment equation omits distribution, multiple pathways, saturable transport, and measurement uncertainty. It gives no medical advice and describes no real person's health.

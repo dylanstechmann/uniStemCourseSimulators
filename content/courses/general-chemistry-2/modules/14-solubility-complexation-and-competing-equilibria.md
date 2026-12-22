@@ -8,33 +8,94 @@
 
 ## The solid phase matters
 
-A solubility equilibrium relates dissolved activities while the specified solid phase is available. For hypothetical MX(s)⇌M⁺+X⁻, a concentration-form teaching parameter is K_sp,c=[M⁺][X⁻]. If pure water initially contains neither ion and all ideal assumptions apply, dissolution amount s gives both concentrations s, so s=√K_sp,c. A thermodynamic constant would instead use dimensionless activities and the relevant standard states.
+A solubility equilibrium relates dissolved activities while the specified solid phase is available. For hypothetical $1:1$ salt $\mathrm{MX(s)} \rightleftharpoons \mathrm{M^+} + \mathrm{X^-}$, define the concentration-form teaching parameter $K_{\mathrm{sp},c} = [\mathrm{M^+}][\mathrm{X^-}]$. If pure water initially contains neither ion and all ideal assumptions apply, molar solubility $s$ sets $[\mathrm{M^+}] = [\mathrm{X^-}] = s$:
 
-Stipulate K_sp,c=10⁻⁸ (mol/L)² for invented MX. Pure-water solubility is 10⁻⁴ mol/L. This amount is not a measured solubility for an actual salt. The phase must remain present to impose the equality; if the total added solid is less than the amount required for saturation, it can dissolve fully and leave an undersaturated solution instead.
+$$
+\begin{aligned}
+K_{\mathrm{sp},c} &= [\mathrm{M^+}][\mathrm{X^-}] = s^2 \implies s = \sqrt{K_{\mathrm{sp},c}}, \\[6pt]
+K_{\mathrm{sp},c} &= 10^{-8}\ (\mathrm{mol/L})^2 \implies s = \sqrt{10^{-8}} = 10^{-4}\ \mathrm{mol/L}.
+\end{aligned}
+$$
+
+A thermodynamic constant would instead use dimensionless activities and the relevant standard states. This amount is not a measured solubility for an actual salt. The solid phase must remain present to impose the equality; if the total added solid is less than the amount required for saturation, it can dissolve fully and leave an undersaturated solution instead.
 
 ## Common-ion accounting
 
-With a preexisting free X⁻ concentration of 0.0100 mol/L and no other process, dissolution adds s to both M and X. Solve s(0.0100+s)=10⁻⁸. The positive root is approximately 0.000001 mol/L, with the exact correction slightly below that approximation. Using K_sp,c/0.0100 is justified because s is small beside the initial common ion; the equation makes that check explicit.
+With a preexisting free $\mathrm{X^-}$ concentration of $c_0 = 0.0100\ \mathrm{mol/L}$ and no other process, dissolution adds $s$ to both $[\mathrm{M^+}]$ and $[\mathrm{X^-}]$, giving an exact quadratic with a well-justified small-$s$ approximation:
 
-For a separate hypothetical MX₂(s)⇌M²⁺+2X⁻, stipulate K_sp,c=4×10⁻¹² (mol/L)³ and no preexisting ions. Then [M]=s and [X]=2s, making the product s(2s)²=4s³. The solubility is again 10⁻⁴ mol/L. Taking a square root here would ignore both stoichiometric powers and the factor of four. Ionic strength and activity corrections are deliberately omitted.
+$$
+\begin{aligned}
+K_{\mathrm{sp},c} &= s(c_0 + s) = s(0.0100 + s) = 10^{-8}\ (\mathrm{mol/L})^2, \\[6pt]
+s &= \frac{-0.0100 + \sqrt{(0.0100)^2 + 4 \times 10^{-8}}}{2}
+   \approx 9.999 \times 10^{-7}\ \mathrm{mol/L}
+   \approx \frac{K_{\mathrm{sp},c}}{0.0100} = 1.0 \times 10^{-6}\ \mathrm{mol/L}.
+\end{aligned}
+$$
+
+The positive root is approximately $0.000001\ \mathrm{mol/L}$, with the exact correction slightly below that approximation. Using $K_{\mathrm{sp},c}/0.0100$ is justified because $s \ll 0.0100\ \mathrm{mol/L}$; the quadratic equation makes that check explicit.
+
+For a separate hypothetical $1:2$ salt $\mathrm{MX_2(s)} \rightleftharpoons \mathrm{M^{2+}} + 2\mathrm{X^-}$, stipulate $K_{\mathrm{sp},c} = 4 \times 10^{-12}\ (\mathrm{mol/L})^3$ with no preexisting ions. Stoichiometry gives $[\mathrm{M^{2+}}] = s$ and $[\mathrm{X^-}] = 2s$:
+
+$$
+K_{\mathrm{sp},c} = [\mathrm{M^{2+}}][\mathrm{X^-}]^2 = s(2s)^2 = 4s^3
+  \implies s = \left(\frac{K_{\mathrm{sp},c}}{4}\right)^{1/3}
+             = \left(\frac{4 \times 10^{-12}}{4}\right)^{1/3}
+             = 10^{-4}\ \mathrm{mol/L}.
+$$
+
+Taking a square root here would ignore both stoichiometric powers and the factor of four. Ionic strength and activity corrections are deliberately omitted.
 
 ## Quotient and onset
 
-The current ion product Q_sp,c can be compared with K_sp,c under the same convention. If hypothetical MX has [M]=0.0010 and [X]=0.000020 mol/L, Q_sp,c/K_sp,c=2. The model is supersaturated with respect to that solid, so precipitation is thermodynamically favored. This does not determine nucleation speed or guarantee instantaneous visible precipitation.
+The current ion product $Q_{\mathrm{sp},c}$ can be compared with $K_{\mathrm{sp},c}$ under the same convention. If hypothetical $\mathrm{MX}$ has $[\mathrm{M^+}] = 0.0010\ \mathrm{mol/L}$ and $[\mathrm{X^-}] = 0.000020\ \mathrm{mol/L}$:
 
-At fixed free X=0.0100 mol/L, a metal with the stipulated MX constant reaches saturation at free M=10⁻⁶ mol/L. A second invented salt with K_sp,c=10⁻⁶ under the same one-to-one convention reaches saturation at free metal 10⁻⁴ mol/L. The hundredfold difference creates a conditional threshold interval. It does not yet establish complete separation, purity or practical recovery.
+$$
+\begin{aligned}
+Q_{\mathrm{sp},c} &= [\mathrm{M^+}][\mathrm{X^-}]
+                   = (0.0010)(0.000020) = 2.0 \times 10^{-8}\ (\mathrm{mol/L})^2, \\[6pt]
+\frac{Q_{\mathrm{sp},c}}{K_{\mathrm{sp},c}} &= \frac{2.0 \times 10^{-8}}{1.0 \times 10^{-8}} = 2 > 1.
+\end{aligned}
+$$
+
+The model is supersaturated with respect to that solid, so precipitation is thermodynamically favored. This does not determine nucleation speed or guarantee instantaneous visible precipitation.
+
+At fixed free $[\mathrm{X^-}] = 0.0100\ \mathrm{mol/L}$, a metal with the stipulated $\mathrm{MX}$ constant reaches saturation at free $[\mathrm{M^+}] = K_{\mathrm{sp},c}/[\mathrm{X^-}] = 10^{-6}\ \mathrm{mol/L}$. A second invented salt with $K_{\mathrm{sp},c} = 10^{-6}\ (\mathrm{mol/L})^2$ under the same $1:1$ convention reaches saturation at free metal $10^{-4}\ \mathrm{mol/L}$. The hundredfold difference creates a conditional threshold interval. It does not yet establish complete separation, purity or practical recovery.
 
 ## Complexation changes free metal
 
-Now suppose dissolved M⁺ also binds neutral L to form ML⁺, with K_f=[ML]/([M][L]) in the ideal concentration model. If free ligand l is externally held fixed, total dissolved metal is S=[M]·(1+K_fl). At solid saturation in pure-water MX with no initial X, free X equals total dissolved metal S because each dissolved formula unit releases one X. Therefore K_sp,c=S²/(1+K_fl).
+Now suppose dissolved $\mathrm{M^+}$ also binds neutral ligand $\mathrm{L}$ to form $\mathrm{ML^+}$, with $K_f = [\mathrm{ML^+}]/([\mathrm{M^+}][\mathrm{L}])$ in the ideal concentration model. If free ligand $l \equiv [\mathrm{L}]$ is externally held fixed, total dissolved metal is $S = [\mathrm{M^+}] + [\mathrm{ML^+}] = [\mathrm{M^+}]\,(1 + K_f l)$. At solid saturation in pure-water $\mathrm{MX}$ with no initial $\mathrm{X^-}$, free $[\mathrm{X^-}]$ equals total dissolved metal $S$ because each dissolved formula unit releases one $\mathrm{X^-}$:
 
-Take the same MX constant 10⁻⁸ (mol/L)², K_f=10⁴ L/mol and stipulated free ligand l=0.0100 mol/L. Then K_fl=100 and S=√(101×10⁻⁸)≈1.00499 × 10⁻³ mol/L. Free metal is S/101≈9.95037 × 10⁻⁶ mol/L, while most dissolved metal is complexed. Increased total solubility can coexist with lower free metal concentration.
+$$
+\begin{aligned}
+S &= [\mathrm{M^+}] + [\mathrm{ML^+}] = [\mathrm{M^+}]\,(1 + K_f l), \qquad [\mathrm{X^-}] = S, \\[6pt]
+K_{\mathrm{sp},c} &= [\mathrm{M^+}][\mathrm{X^-}] = \frac{S}{1 + K_f l}\,S = \frac{S^2}{1 + K_f l}
+  \implies S = \sqrt{K_{\mathrm{sp},c}\,(1 + K_f l)}.
+\end{aligned}
+$$
 
-The fixed-free-ligand condition is essential. If ligand is supplied as a closed analytical total L_T, binding consumes it and l=L_T−[ML]. Then the simple fixed-l expression no longer applies without solving ligand balance. A real system may also contain several complexes, ligand protonation and competing solids. The current construction deliberately restricts the species and specifies free ligand rather than pretending ligand depletion is absent by default.
+Take the same $\mathrm{MX}$ constant $K_{\mathrm{sp},c} = 10^{-8}\ (\mathrm{mol/L})^2$, $K_f = 10^4\ \mathrm{L/mol}$, and stipulated free ligand $l = 0.0100\ \mathrm{mol/L}$, so $K_f l = 100$ and $1 + K_f l = 101$:
+
+$$
+\begin{aligned}
+S &= \sqrt{101 \times 10^{-8}}\ \mathrm{mol/L} \approx 1.00499 \times 10^{-3}\ \mathrm{mol/L}, \\[6pt]
+[\mathrm{M^+}] &= \frac{S}{1 + K_f l} = \frac{S}{101} \approx 9.95037 \times 10^{-6}\ \mathrm{mol/L}, \\[6pt]
+[\mathrm{ML^+}] &= S - [\mathrm{M^+}] \approx 9.95037 \times 10^{-4}\ \mathrm{mol/L}.
+\end{aligned}
+$$
+
+Increased total solubility ($S \approx 1.005\ \mathrm{mM} > 0.100\ \mathrm{mM}$) coexists with a roughly tenfold *lower* free metal concentration ($[\mathrm{M^+}] \approx 9.95\ \mu\mathrm{M} < 100\ \mu\mathrm{M}$) because most dissolved metal is complexed.
+
+The fixed-free-ligand condition is essential. If ligand is supplied as a closed analytical total $L_T$, binding consumes it and $l = L_T - [\mathrm{ML^+}]$. Then the simple fixed-$l$ expression no longer applies without solving ligand balance. A real system may also contain several complexes, ligand protonation and competing solids. The current construction deliberately restricts the species and specifies free ligand rather than pretending ligand depletion is absent by default.
 
 ## Charge and amount checks
 
-In this hypothetical case, M⁺ and ML⁺ each carry one positive charge. Their summed concentration S matches free X⁻ concentration S, preserving electroneutrality while neutral L supplies no additional charge. Each complex contains one metal, so metal total is [M]+[ML]. Ligand molecules do not create additional metal when they change how that total is partitioned.
+In this hypothetical case, $\mathrm{M^+}$ and $\mathrm{ML^+}$ each carry one positive charge. Their summed concentration $S$ matches free $\mathrm{X^-}$ concentration $S$, preserving electroneutrality while neutral $\mathrm{L}$ supplies no additional charge:
+
+$$
+[\mathrm{M^+}] + [\mathrm{ML^+}] = S = [\mathrm{X^-}].
+$$
+
+Each complex contains one metal, so total dissolved metal is $[\mathrm{M^+}] + [\mathrm{ML^+}]$. Ligand molecules do not create additional metal when they change how that total is partitioned.
 
 Charge balance would look different for a divalent metal or a charged ligand. A net equilibrium equation can hide spectator ions but cannot remove them from full solution accounting. Changing species charges requires revisiting charge and ligand balances, rather than reusing the same equations because the variable names look similar. Conservation checks help expose a mathematically solvable but chemically incompatible setup.
 
@@ -42,11 +103,11 @@ Charge balance would look different for a divalent metal or a charged ligand. A 
 
 A threshold window at specified free-ion conditions provides a model hypothesis for selectivity. As one metal precipitates, free concentrations and ligand occupancy can change, potentially altering the second threshold. A target purity also depends on the amount remaining in solution, competing phases and recovery. Equilibrium onset is not a complete separation calculation.
 
-Observed solid formation can be delayed, and a measured dissolved concentration can include complexes rather than only the free ion used in K_sp. Distinguish analytical measurement from species activity. Applying a solubility product directly to total metal in a complexing solution generally answers the wrong question. This lesson provides synthetic balances and no actual separation or handling procedure.
+Observed solid formation can be delayed, and a measured dissolved concentration can include complexes rather than only the free ion used in $K_{\mathrm{sp}}$. Distinguish analytical measurement from species activity. Applying a solubility product directly to total metal in a complexing solution generally answers the wrong question. This lesson provides synthetic balances and no actual separation or handling procedure.
 
 ## Worked example
 
-For MX in pure water, use s²=10⁻⁸. For common-ion conditions, retain s in 0.0100+s and check the small-change approximation. For MX₂, use 4s³ rather than s². In the fixed-free-ligand example, form 1+K_fl=101, solve for total S, then divide by 101 for free metal. Check the metal and charge totals before interpreting the larger dissolved amount.
+For $\mathrm{MX}$ in pure water, use $s^2 = 10^{-8}$ to get $s = 10^{-4}\ \mathrm{mol/L}$. For common-ion conditions, retain $s$ in $s(0.0100 + s) = 10^{-8}$ and verify the small-change approximation $s \approx 1.0 \times 10^{-6}\ \mathrm{mol/L}$. For $\mathrm{MX_2}$, use $4s^3 = 4 \times 10^{-12}$ rather than $s^2$. In the fixed-free-ligand example, form $1 + K_f l = 101$, solve for total $S \approx 1.00499 \times 10^{-3}\ \mathrm{mol/L}$, then divide by $101$ for free metal $[\mathrm{M^+}] \approx 9.95037 \times 10^{-6}\ \mathrm{mol/L}$. Check the metal and charge totals before interpreting the larger dissolved amount.
 
 ## Common mistakes
 

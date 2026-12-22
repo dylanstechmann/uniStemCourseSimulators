@@ -24,9 +24,9 @@ def test_magnetic_induction_reading_maps_to_outcome_and_preserves_keys():
     text = (COURSE / lesson["reading"]).read_text(encoding="utf-8")
     assert len(text.split()) > 1_000
     for concept in (
-        "q(**v** × **B**)",
-        "Φᵦ = BA cos θ",
-        "ε = −N dΦᵦ/dt",
+        r"q(\mathbf{v} \times \mathbf{B})",
+        r"\Phi_B = B A \cos\theta",
+        r"-N\,\frac{d\Phi_B}{dt}",
         "opposes the **change in flux**",
         "closed conducting path",
     ):

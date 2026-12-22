@@ -8,44 +8,101 @@
 
 ## Choose orientation before assigning a sign
 
-Magnetic flux through a selected surface is the integral of B dotted with its oriented area element. For a flat loop in a uniform perpendicular field, it reduces to BA with a sign fixed by the normal. A tilted loop instead needs the appropriate component. Flux linkage for N identical turns is N times each turn's flux, not merely the single-turn flux renamed.
+Magnetic flux through an oriented open surface $S$ bounded by a closed contour $\partial S$ is the surface integral $\Phi_B = \iint_S \mathbf{B} \cdot \hat{\mathbf{n}}\,dA$. For a flat loop of area $A$ in a uniform field, $\Phi_B = \mathbf{B} \cdot (A\hat{\mathbf{n}}) = B_n A$, whose sign is fixed by the chosen unit normal $\hat{\mathbf{n}}$. A tilted loop requires the normal component $B\cos\theta$. For $N$ identical turns, total flux linkage is $\Lambda = N\Phi_B$, and Faraday's law binds the signed emf around $\partial S$ (oriented by the right-hand rule relative to $\hat{\mathbf{n}}$) to the time derivative of $\Lambda$:
 
-Stipulate a stationary synthetic 20-turn loop with each turn's area 0.0030 m². Its chosen normal is +z, and positive circulation is counterclockwise when viewed from the +z side looking toward the loop. Let the uniform field be B_z=0.10+0.020t² T, with t in seconds. At t=3, each turn's flux is 0.000840 Wb and linkage is 0.01680 Wb-turn.
+$$
+\Phi_B(t) = \iint_S \mathbf{B}(t) \cdot \hat{\mathbf{n}}\,dA,
+\qquad
+\Lambda(t) = N\Phi_B(t),
+\qquad
+\mathcal{E}(t) = -\frac{d\Lambda}{dt} = -N\,\frac{d\Phi_B}{dt}.
+$$
 
-Faraday's law gives emf in that positive circulation as −d(NΦ)/dt. At t=3, dB/dt=0.120 T/s, so signed emf is −0.00720 V or −7.20 mV. If the contour definition reverses, its area normal must reverse too, and the reported emf sign reverses consistently. The physical opposition does not depend on arbitrarily renaming the positive direction.
+Stipulate a stationary synthetic $N = 20$-turn flat loop with single-turn area $A = 0.0030\,\mathrm{m}^2$, surface normal $\hat{\mathbf{n}} = +\hat{\mathbf{z}}$, and positive circulation counterclockwise as viewed from $+z$. Let the uniform magnetic field be $B_z(t) = 0.10 + 0.020\,t^2\,\mathrm{T}$ (with $t$ in seconds). Evaluating flux, linkage, and signed emf at $t = 3\,\mathrm{s}$ gives
+
+$$
+\begin{aligned}
+B_z(3) &= 0.10 + 0.020(3)^2 = 0.28\,\mathrm{T}, \\
+\Phi_B(3) &= B_z(3)\,A = (0.28\,\mathrm{T})(0.0030\,\mathrm{m}^2) = 0.000840\,\mathrm{Wb} = 840\,\mu\mathrm{Wb}, \\
+\Lambda(3) &= N\Phi_B(3) = 20(0.000840\,\mathrm{Wb}) = 0.01680\,\mathrm{Wb\cdot turn}, \\
+\left.\frac{dB_z}{dt}\right|_{t=3} &= 0.040\,t\Big|_{t=3} = 0.120\,\mathrm{T/s}, \\
+\mathcal{E}(3) &= -N A\left.\frac{dB_z}{dt}\right|_{t=3} = -20(0.0030\,\mathrm{m}^2)(0.120\,\mathrm{T/s}) = -0.00720\,\mathrm{V} = -7.20\,\mathrm{mV}.
+\end{aligned}
+$$
+
+If the positive contour direction is reversed, its associated area normal $\hat{\mathbf{n}}$ reverses too, and the reported sign of $\mathcal{E}$ flips consistently. The physical opposition never depends on arbitrarily renaming the positive orientation.
 
 ## Lenz describes a change
 
-For a closed resistive loop under these assumptions, the negative circulation corresponds to clockwise current as seen from +z. Its induced field points in −z, opposing the increasing +z flux. Lenz's rule concerns the change in flux, not a requirement that induced field always oppose the present field. A decreasing positive flux would call for a positive induced field instead.
+For a closed resistive loop under these assumptions, $\mathcal{E} < 0$ drives a clockwise current as viewed from $+z$. By the right-hand rule, that induced current produces an induced magnetic field pointing in $-\hat{\mathbf{z}}$, opposing the *increase* in $+z$ flux. Lenz's rule governs opposition to the *change* in flux, not automatically to the present field: a decreasing positive flux ($dB_z/dt < 0$) would yield $\mathcal{E} > 0$ and a counterclockwise current generating a $+\hat{\mathbf{z}}$ field to resist the decrease.
 
-An open loop can have an induced emf without a circulating conduction current. A resistance, inductance and complete conductive path are needed to calculate a current history. Dividing a changing emf by resistance alone assumes any inductive transient is negligible. The present signed-emf example does not claim that every real coil current follows that immediate relation.
+An open loop develops an induced emf without sustaining a circulating conduction current. Calculating a current waveform requires a closed conductive path with declared resistance and self-inductance; dividing $\mathcal{E}(t)$ by $R$ alone implicitly assumes that any inductive transient $L\,di/dt$ is negligible.
 
 ## Motion can produce an emf
 
-The [OpenStax motional-emf section](https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf) is a link-only reference for magnetic force in a moving conductor. Consider a separate ideal straight conducting bar of length 0.20 m moving at speed 0.50 m/s perpendicular to a uniform 0.30 T field, with orientation arranged so v×B acts along the bar. Emf magnitude is Blv=0.030 V.
+The [OpenStax motional-emf section](https://openstax.org/books/university-physics-volume-2/pages/13-3-motional-emf) is a link-only reference for magnetic force in a moving conductor. Consider a separate ideal straight conducting bar of length $\ell = 0.20\,\mathrm{m}$ sliding at constant speed $v = 0.50\,\mathrm{m/s}$ perpendicular to a uniform magnetic field $B = 0.30\,\mathrm{T}$, oriented so $\mathbf{v} \times \mathbf{B}$ acts along the bar. Both the Lorentz-force balance in the open bar ($qE = qvB$) and the expanding-area flux derivative in a closed rail loop ($|\mathcal{E}| = \left|\frac{d}{dt}(B\ell x)\right|$) give the same motional emf:
 
-Charge separation in an open moving bar can produce an electric field balancing the magnetic force under the selected steady model. In a complete moving-boundary loop, a consistent flux-change description includes the motion of the boundary, rather than treating its area as fixed. Do not differentiate only B while ignoring an explicitly changing loop area.
+$$
+|\mathcal{E}| = B \ell v = (0.30\,\mathrm{T})(0.20\,\mathrm{m})(0.50\,\mathrm{m/s}) = 0.030\,\mathrm{V} = 30\,\mathrm{mV}.
+$$
 
-For a closed bar-and-rails construction with total resistance 10 Ω and negligible inductance, current magnitude is 3.0 mA. The bar's magnetic force opposing motion has magnitude IlB=0.00018 N. Maintaining the stated speed requires matching external mechanical power Fv=0.000090 W, or 90 µW. Resistive heat I²R is the same 90 µW.
+In an open moving bar, charge separation establishes a static electric field $E = vB$ balancing the magnetic force on carriers. In a moving-boundary closed loop, a consistent flux-change calculation must include the time-varying area $dA/dt = \ell v$ rather than differentiating $B$ alone.
 
-The matching powers provide an energy check beyond the emf formula. The field need not be an energy source simply because it appears in Blv; the prescribed mechanical motion supplies energy in this restricted generator model. Return-path geometry and ideal rails are part of the construction, not an apparatus design. If inductance is significant, magnetic-energy change joins the ledger.
+Closing the bar onto ideal rails with total loop resistance $R = 10\,\Omega$ and negligible inductance yields a steady current $I$, a magnetic drag force $F_{\mathrm{drag}}$ opposing the motion, and an exact match between required external mechanical power and resistive Joule heating:
+
+$$
+\begin{aligned}
+I &= \frac{|\mathcal{E}|}{R} = \frac{0.030\,\mathrm{V}}{10\,\Omega} = 3.0\,\mathrm{mA}, \\
+F_{\mathrm{drag}} &= I \ell B = \left(3.0 \times 10^{-3}\,\mathrm{A}\right)(0.20\,\mathrm{m})(0.30\,\mathrm{T}) = 0.00018\,\mathrm{N}, \\
+P_{\mathrm{mech}} &= F_{\mathrm{drag}}\,v = (0.00018\,\mathrm{N})(0.50\,\mathrm{m/s}) = 0.000090\,\mathrm{W} = 90\,\mu\mathrm{W}, \\
+P_R &= I^2 R = \left(3.0 \times 10^{-3}\,\mathrm{A}\right)^2(10\,\Omega) = 90\,\mu\mathrm{W} = P_{\mathrm{mech}}.
+\end{aligned}
+$$
+
+This power equality provides an independent energy check beyond the emf formula. The magnetic field mediates the conversion rather than serving as an energy reservoir; the external agent pushing the bar at speed $v$ supplies the energy in this restricted generator model. If loop inductance is significant, $\frac{d}{dt}\bigl(\frac{1}{2}LI^2\bigr)$ joins the power ledger.
 
 ## An inductor stores a current state
 
-For an ideal linear inductor in a passive sign convention, voltage is L di/dt and magnetic energy is Li²/2. Finite voltage cannot make its current jump instantaneously. This is the current-state counterpart of a capacitor's finite-current voltage continuity. The inductor voltage sign changes according to whether current is increasing or decreasing, not according to one permanently assigned source polarity.
+For an ideal linear inductor $L$ under the passive sign convention, terminal voltage and stored magnetic energy are
 
-Stipulate a separate series RL network with source 2.0 V, R=20 Ω, L=0.040 H and initial current zero. Its equation is L di/dt+Ri=2.0. Time constant L/R is 0.0020 s, and final current is 0.10 A. At the final state, stored magnetic energy is 0.00020 J, or 200 µJ. The resistor continues dissipating power under a sustained source even after magnetic energy stops changing.
+$$
+v_L(t) = L\,\frac{di}{dt},
+\qquad
+U_L(I) = \int_0^I v_L\,i'\,dt = \int_0^I L i'\,di' = \frac{1}{2} L I^2.
+$$
 
-Thus total source work over an indefinitely driven RL interval is not bounded by the final magnetic energy. At every instant source power equals resistor heat rate plus d(Li²/2)/dt. Integrating over a stated finite interval gives a meaningful energy comparison. Switching the source to a declared passive discharge path gives another model with decreasing current; a real disconnected coil requires more boundary information than the ideal word “open.”
+Finite voltage cannot change $i(t)$ instantaneously, making inductor current continuity the exact dual of capacitor voltage continuity under finite current. The sign of $v_L$ depends on the sign of $di/dt$ (whether current is rising or falling), not on a permanently fixed source polarity.
+
+Stipulate a separate series RL network with ideal source $V_s = 2.0\,\mathrm{V}$, resistance $R = 20\,\Omega$, inductance $L = 0.040\,\mathrm{H}$, and initial current $i(0) = 0$. Solving the first-order ODE from rest gives
+
+$$
+\begin{aligned}
+L\,\frac{di}{dt} + R i &= V_s, \qquad \tau = \frac{L}{R} = \frac{0.040\,\mathrm{H}}{20\,\Omega} = 0.0020\,\mathrm{s} = 2.0\,\mathrm{ms}, \\
+i(t) &= \frac{V_s}{R}\left(1 - e^{-t/\tau}\right) = (0.10\,\mathrm{A})\left(1 - e^{-t / 2.0\,\mathrm{ms}}\right), \\
+I_{\infty} &= \frac{V_s}{R} = 0.10\,\mathrm{A} = 100\,\mathrm{mA}, \\
+U_L(\infty) &= \frac{1}{2} L I_{\infty}^2 = \frac{1}{2}(0.040\,\mathrm{H})(0.10\,\mathrm{A})^2 = 0.00020\,\mathrm{J} = 200\,\mu\mathrm{J}.
+\end{aligned}
+$$
+
+Multiplying the loop equation $V_s = L\,di/dt + Ri$ by $i(t)$ and integrating over any finite time interval $[0, T]$ gives the exact RL energy ledger:
+
+$$
+\begin{aligned}
+V_s\,i(t) &= \frac{d}{dt}\!\left(\frac{1}{2} L i^2\right) + i(t)^2 R, \\
+\int_0^T V_s\,i(t)\,dt &= \frac{1}{2} L\,i(T)^2 + \int_0^T i(t)^2 R\,dt.
+\end{aligned}
+$$
+
+Because the resistor continues dissipating power $I_\infty^2 R = 0.20\,\mathrm{W}$ indefinitely once current settles at $I_\infty$, total source work over a sustained drive grows without bound and is *not* bounded by the final stored magnetic energy $200\,\mu\mathrm{J}$. Comparing energy terms over an explicitly stated finite interval $[0, T]$ yields a well-defined check. Switching the source to a declared passive discharge loop produces a decaying current $i(t) = I_0 e^{-t/\tau}$; opening a real energized coil requires specifying the snubber or breakdown path rather than merely writing "open."
 
 ## Worked example
 
-At t=3, calculate B=0.28 T and each-turn flux 840 µWb, then differentiate the specified field for emf −7.20 mV under the +z/positive-contour convention. For the separate moving bar, find 30 mV and 3 mA, and verify mechanical power equals resistor heat. For the separate RL model, find τ=2 ms, final current 100 mA and stored energy 200 µJ.
+At $t = 3\,\mathrm{s}$, evaluate $B_z = 0.28\,\mathrm{T}$ and single-turn flux $\Phi_B = 840\,\mu\mathrm{Wb}$, then differentiate $B_z(t)$ to obtain signed emf $\mathcal{E} = -7.20\,\mathrm{mV}$ under the $+\hat{\mathbf{z}}$ normal and counterclockwise contour convention. For the separate moving bar, obtain $|\mathcal{E}| = 30\,\mathrm{mV}$, $I = 3.0\,\mathrm{mA}$, and verify $P_{\mathrm{mech}} = F_{\mathrm{drag}}v = 90\,\mu\mathrm{W} = I^2 R$. For the separate RL network, find $\tau = 2.0\,\mathrm{ms}$, steady current $100\,\mathrm{mA}$, and stored energy $200\,\mu\mathrm{J}$.
 
 ## Common mistakes
 
-Do not omit turns, confuse flux with flux linkage, apply a magnitude as a signed emf or oppose the field rather than its change. Do not infer current from an open-loop emf, omit moving area from a flux derivative or equate all sustained-source work to final inductor energy.
+Do not omit turns $N$, confuse single-turn flux $\Phi_B$ with total linkage $N\Phi_B$, report a magnitude as a signed emf, or oppose the field itself rather than its change. Do not infer current from an open-loop emf, omit moving area from a flux derivative, or equate all sustained-source work to final inductor energy.
 
 ## Limits of this lesson
 
-Every field, loop, bar, component and motion is synthetic. Ideal uniform fields, rails, negligible inductance in one example and linear inductance in another are supplied assumptions. No coil switching, hardware handling or biological procedure is given. Original text uses no imported teaching asset and has substantial AI assistance. The package stays partial, unreviewed and formative-only.
+Every field, loop, bar, component, and motion is synthetic. Ideal uniform fields, frictionless rails, negligible inductance in one example, and linear inductance in another are supplied assumptions. No coil switching, hardware handling, or biological procedure is given. Original text uses no imported teaching asset and has substantial AI assistance. The package stays partial, unreviewed and formative-only.

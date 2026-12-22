@@ -178,8 +178,8 @@ def test_reading_floor_and_required_concepts():
     assert 1500 <= words <= 1900, words
     required = [
         "Cell-attached", "Whole-cell", "Inside-out", "Outside-out", "Perforated-patch",
-        "R_seal", "R_s", "C_m", "junction potential", "unitary current",
-        "macroscopic current", "P_open", "Hodgkin–Huxley", "gating current",
+        r"R_{\mathrm{seal}}", "R_s", "C_m", "junction potential", "unitary current",
+        "macroscopic current", r"P_{\mathrm{open}}", "Hodgkin–Huxley", "gating current",
         "dwell times", "state-dependent block", "lumped", "occupancy alone",
     ]
     missing = [term for term in required if term.lower() not in READING.lower()]
@@ -294,7 +294,7 @@ def test_key_prompts_solutions_and_worked_example_are_pinned():
     assert "P_open = α/(α + β) = 0.40/1.00 = 0.400 fraction." in BANK[f"{LESSON}:two-state-open"]["feedback"]["solution"]
     assert "C2 = 2 C1 and O = 3 C2 = 6 C1, so the parts are 1:2:6 and P_open = 6/9 = 0.667 fraction." in BANK[f"{LESSON}:three-state-open"]["feedback"]["solution"]
     assert "The integral Q = ∫I_g dt is the gating charge moved by the voltage sensors." in BANK[f"{LESSON}:gating-charge"]["feedback"]["solution"]
-    assert "**Step 1.** τ = R_s C_m = 12 × 10⁶ Ω × 40 × 10⁻¹² F = 4.80 × 10⁻⁴ s = **0.480 ms**." in READING
+    assert r"\tau &= R_s C_m = \left(12 \times 10^6\;\Omega\right)\!\left(40 \times 10^{-12}\;\mathrm{F}\right) = 4.80 \times 10^{-4}\;\mathrm{s} = \mathbf{0.480\;\mathrm{ms}}" in READING
 
 
 def test_clamp_field_wrong_precision_inside_tolerance_is_reported():
@@ -448,7 +448,7 @@ def test_source_map_registry_and_licence_are_link_only():
 
 
 def test_version_counts_and_no_clinical_advice():
-    assert MANIFEST["version"] == "0.8.1"
+    assert MANIFEST["version"] == "0.9.0"
     assert MANIFEST["maturity"] == "partial" and MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert len(MANIFEST["modules"]) == 28

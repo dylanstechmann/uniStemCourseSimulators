@@ -111,11 +111,174 @@ const ToolEquation = memo(function ToolEquation({
   );
 });
 
+function defaultToolInputs(tool: StudyTool): Record<string, string> {
+  return Object.fromEntries(
+    [...tool.fields, ...(tool.controls ?? [])].map((field) => [
+      field.id,
+      field.initial,
+    ]),
+  );
+}
+
+function resolveInitialToolState(
+  tool: StudyTool,
+  initialQuery?: string,
+): {
+  input: Record<string, string>;
+  result: StudyToolResult | null;
+  error: string;
+} {
+  const merged = defaultToolInputs(tool);
+  if (!initialQuery) {
+    return { input: merged, result: null, error: "" };
+  }
+  const params = new URLSearchParams(initialQuery);
+  let applied = 0;
+
+  for (const field of tool.fields) {
+    const raw = params.get(field.id);
+    if (raw === null) continue;
+    const trimmed = raw.trim();
+    if (!trimmed) continue;
+    const value = Number(trimmed);
+    if (!Number.isFinite(value)) continue;
+    if (field.minimum !== undefined) {
+      if (
+        field.exclusiveMinimum ? value <= field.minimum : value < field.minimum
+      ) {
+        continue;
+      }
+    }
+    if (field.maximum !== undefined && value > field.maximum) {
+      continue;
+    }
+    merged[field.id] = trimmed;
+    applied += 1;
+  }
+
+  for (const control of tool.controls ?? []) {
+    const raw = params.get(control.id);
+    if (raw === null) continue;
+    if (control.options.some((option) => option.value === raw)) {
+      merged[control.id] = raw;
+      applied += 1;
+    }
+  }
+
+  if (applied === 0) {
+    return { input: merged, result: null, error: "" };
+  }
+
+  try {
+    return {
+      input: merged,
+      result: calculateStudyTool(tool, merged),
+      error: "",
+    };
+  } catch (reason) {
+    return {
+      input: merged,
+      result: null,
+      error: reason instanceof Error ? reason.message : "Check the inputs.",
+    };
+  }
+}
+
+function CopyPresetLinkButton({
+  tool,
+  input,
+}: {
+  tool: StudyTool;
+  input: Record<string, string>;
+}) {
+  const [feedback, setFeedback] = useState<{
+    state: "idle" | "copied" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastMessageRef = useRef("");
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  async function handleCopy() {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const params = new URLSearchParams();
+    for (const field of tool.fields) {
+      const value = input[field.id]?.trim();
+      if (value !== undefined && value !== "") {
+        params.set(field.id, value);
+      }
+    }
+    for (const control of tool.controls ?? []) {
+      const value = input[control.id];
+      if (value !== undefined && value !== "") {
+        params.set(control.id, value);
+      }
+    }
+    const qs = params.toString();
+    const presetUrl = `${window.location.origin}${window.location.pathname}#/tools/${encodeURIComponent(tool.id)}${qs ? `?${qs}` : ""}`;
+    let ok = false;
+    try {
+      if (typeof navigator.clipboard?.writeText === "function") {
+        await navigator.clipboard.writeText(presetUrl);
+        ok = true;
+      }
+    } catch {
+      // Clipboard access denied or unavailable; fall through with ok = false.
+    }
+    let message = ok ? "Copied preset link" : "Copy failed";
+    if (message === lastMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastMessageRef.current = message;
+    setFeedback({ state: ok ? "copied" : "failed", message });
+    timerRef.current = setTimeout(() => {
+      setFeedback({ state: "idle", message: "" });
+      timerRef.current = null;
+    }, 2000);
+  }
+
+  return (
+    <span className="copy-control">
+      <button
+        type="button"
+        className="copy-button"
+        onClick={() => void handleCopy()}
+        data-copied={feedback.state === "copied" ? "" : undefined}
+        data-failed={feedback.state === "failed" ? "" : undefined}
+      >
+        Copy preset link
+      </button>
+      <span
+        className="copy-status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-state={feedback.state}
+      >
+        {feedback.message ? (
+          <span role="status">{feedback.message}</span>
+        ) : null}
+      </span>
+    </span>
+  );
+}
+
 export function StudyTools({
   toolId,
+  initialQuery,
   courses,
 }: {
   toolId?: string;
+  initialQuery?: string;
   courses: CourseSummary[];
 }) {
   const [category, setCategory] = useState<StudyToolCategory | "all">("all");
@@ -235,7 +398,11 @@ export function StudyTools({
           calculator above to switch from {selected.title}.
         </p>
       ) : null}
-      <Calculator key={selected.id} tool={selected} />
+      <Calculator
+        key={`${selected.id}:${initialQuery ?? ""}`}
+        tool={selected}
+        initialQuery={initialQuery}
+      />
       <section className="card">
         <h2>Related courses</h2>
         <ul>
@@ -255,17 +422,21 @@ export function StudyTools({
   );
 }
 
-function Calculator({ tool }: { tool: StudyTool }) {
-  const defaults = () =>
-    Object.fromEntries(
-      [...tool.fields, ...(tool.controls ?? [])].map((field) => [
-        field.id,
-        field.initial,
-      ]),
-    );
-  const [input, setInput] = useState(defaults);
-  const [result, setResult] = useState<StudyToolResult | null>(null);
-  const [error, setError] = useState("");
+function Calculator({
+  tool,
+  initialQuery,
+}: {
+  tool: StudyTool;
+  initialQuery?: string;
+}) {
+  const [initialState] = useState(() =>
+    resolveInitialToolState(tool, initialQuery),
+  );
+  const [input, setInput] = useState(initialState.input);
+  const [result, setResult] = useState<StudyToolResult | null>(
+    initialState.result,
+  );
+  const [error, setError] = useState(initialState.error);
   return (
     <section
       className="card study-calculator"
@@ -343,13 +514,14 @@ function Calculator({ tool }: { tool: StudyTool }) {
           <button
             type="button"
             onClick={() => {
-              setInput(defaults());
+              setInput(defaultToolInputs(tool));
               setResult(null);
               setError("");
             }}
           >
             Reset example
           </button>
+          <CopyPresetLinkButton tool={tool} input={input} />
         </div>
         {error && (
           <p role="alert" className="error">

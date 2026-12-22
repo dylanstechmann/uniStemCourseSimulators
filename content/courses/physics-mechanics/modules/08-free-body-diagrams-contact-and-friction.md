@@ -8,7 +8,7 @@
 
 ## Select one body before drawing arrows
 
-A free-body diagram includes forces acting on the selected body, not every force in the surrounding scene. For a synthetic block on a horizontal support, choose x right and y up. Gravity acts downward, support normal upward, an applied horizontal force right and possible friction left when it opposes rightward relative sliding or its tendency. The following original text diagram summarizes that selected case.
+A free-body diagram isolates one declared body and displays only external forces exerted **on** that body, not every interaction in the surrounding scene. For a synthetic block resting on a horizontal support, choose $+\hat{\imath}$ horizontally right and $+\hat{\jmath}$ vertically upward. Gravity acts downward ($-mg\,\hat{\jmath}$), the support supplies an upward normal force ($+N\,\hat{\jmath}$), an applied horizontal push acts right ($+F\,\hat{\imath}$), and friction acts left ($-f\,\hat{\imath}$) when opposing rightward relative sliding or its tendency. The following original text diagram summarizes that selected case.
 
 ```text
              N
@@ -20,43 +20,117 @@ A free-body diagram includes forces acting on the selected body, not every force
              mg
 ```
 
-Description: four arrows act on the block. N points vertically upward, mg vertically downward, F horizontally right and f horizontally left. Their displayed lengths are schematic rather than a force scale. The direction assigned to friction follows the selected relative-motion tendency and must be reconsidered if the interactions change.
+Description: four arrows act on the block. $N$ points vertically upward, $mg$ vertically downward, $F$ horizontally right and $f$ horizontally left. Their displayed lengths are schematic rather than a force scale. The direction assigned to friction follows the selected relative-motion tendency and must be reconsidered if the interactions change.
 
-The support's force on the block and the block's force on the support are a third-law pair on different bodies. They do not cancel within this one-body diagram. Weight and normal also are not a third-law pair, even when their magnitudes are equal. That equality follows from the block's particular vertical force balance, not from an automatic rule that every normal equals mg.
+Writing the component balances directly from the diagram yields
+
+$$
+\sum F_x = F - f = m a_x, \qquad \sum F_y = N - mg = m a_y.
+$$
+
+The support's contact force on the block and the block's contact force on the support are a Newton third-law pair acting on **different** bodies; they never cancel within this one-body diagram. Weight $\vec{W} = -mg\,\hat{\jmath}$ and normal force $\vec{N} = +N\,\hat{\jmath}$ also are not a third-law pair even when $N = mg$. That equality follows strictly from the particular vertical equilibrium balance $a_y = 0$ with no other vertical forces, not from a universal rule that every normal force equals $mg$.
 
 ## Contact conditions first
 
-Take mass m=2.0 kg and g=9.81 m/s² with no vertical acceleration or other vertical forces. Normal magnitude is N=19.62 N. If the applied force has an upward or downward component, or the support accelerates vertically, N must be recalculated. An ordinary nonadhesive support can push but not pull the block; a proposed negative normal is a warning that the assumed contact may be lost.
+Take synthetic mass $m = 2.0\,\mathrm{kg}$ and $g = 9.81\,\mathrm{m/s^2}$ on a horizontal support with $a_y = 0$ and no other vertical forces. Then
 
-The [OpenStax friction section](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) is a link-only reference for the simple static/kinetic distinction. We stipulate synthetic coefficients μ_s=0.40 and μ_k=0.20. They are model inputs rather than measured properties of a particular material pair. Static friction magnitude is bounded by μ_sN; it does not always equal that maximum.
+$$
+N = mg = (2.0\,\mathrm{kg})(9.81\,\mathrm{m/s^2}) = 19.62\,\mathrm{N}.
+$$
+
+If an applied force $\vec{F}$ has a vertical component $F_y$, or the support accelerates vertically at $a_y$, the normal force must be recalculated from $N + F_y - mg = m a_y$, giving $N = m(g + a_y) - F_y$. An ordinary nonadhesive (unilateral) support can push but cannot pull on the block, imposing the contact-feasibility condition
+
+$$
+N \ge 0.
+$$
+
+If a proposed equilibrium calculation yields $N < 0$ (for example, an upward pull of $25\,\mathrm{N}$ on the $2.0\,\mathrm{kg}$ block gives $N = 19.62 - 25 = -5.38\,\mathrm{N} < 0$), contact is lost and the assumed surface constraint does not hold.
+
+The [OpenStax friction section](https://openstax.org/books/university-physics-volume-1/pages/6-2-friction) is a link-only reference for the Coulomb static/kinetic distinction. Here we stipulate synthetic dry-friction coefficients $\mu_s = 0.40$ and $\mu_k = 0.20$. They are model inputs rather than measured properties of a real material pair. Under the Coulomb model,
+
+$$
+\begin{cases}
+|f_s| \le f_{s,\max} = \mu_s N & \text{(static regime: zero relative slip)}, \\
+f_k = \mu_k N \;\text{ opposing relative slip velocity} & \text{(kinetic regime: nonzero relative slip)}.
+\end{cases}
+$$
+
+Static friction is bounded by $\mu_s N$; it adjusts to maintain equilibrium up to that bound and does not automatically equal $\mu_s N$.
 
 ## Static feasibility is an inequality
 
-The bound here is 0.40×19.62=7.848 N. Under a rightward 6.0 N push from rest, a stationary solution needs leftward friction of 6.0 N, below the bound. Thus static equilibrium is feasible in the stipulated model. Assigning the full 7.848 N would produce a spurious leftward acceleration and violate the intended static constraint.
+For the horizontal $2.0\,\mathrm{kg}$ block ($N = 19.62\,\mathrm{N}$), the static-friction upper bound is
 
-A rightward 8.0 N push exceeds the static bound. Once the block slides right and the kinetic model applies, friction magnitude is 0.20×19.62=3.924 N. Net horizontal force is 8.0−3.924=4.076 N, giving acceleration 2.038 m/s². The change of friction law is a declared idealization; it does not resolve every real transition or speed dependence.
+$$
+f_{s,\max} = \mu_s N = (0.40)(19.62\,\mathrm{N}) = 7.848\,\mathrm{N}.
+$$
 
-At a force exactly equal to the static limit, the simple inequality permits a limiting static solution. It does not determine the effect of every perturbation or provide a unique transition history. A model with kinetic friction also needs the sliding direction so that its force sign is specified. Friction opposes relative slipping, not necessarily the center-of-mass velocity in every situation.
+Test equilibrium before assuming sliding:
+
+1. **Rightward push $F = 6.0\,\mathrm{N}$ from rest.** Setting $a_x = 0$ requires leftward static friction $f_s = F = 6.0\,\mathrm{N}$. Because $6.0\,\mathrm{N} \le 7.848\,\mathrm{N}$, static equilibrium is feasible in the stipulated model, and $f_s = 6.0\,\mathrm{N}$ (not $7.848\,\mathrm{N}$). Assigning the full $7.848\,\mathrm{N}$ would predict a spurious leftward acceleration against the push, violating the static constraint.
+2. **Rightward push $F = 8.0\,\mathrm{N}$ from rest.** Static equilibrium would demand $f_s = 8.0\,\mathrm{N} > 7.848\,\mathrm{N}$, which is infeasible. Once the block slides rightward, the kinetic-friction law applies:
+
+$$
+\begin{aligned}
+f_k &= \mu_k N = (0.20)(19.62\,\mathrm{N}) = 3.924\,\mathrm{N}, \\
+F_{\mathrm{net},x} &= F - f_k = 8.0\,\mathrm{N} - 3.924\,\mathrm{N} = 4.076\,\mathrm{N}, \\
+a_x &= \frac{F_{\mathrm{net},x}}{m} = \frac{4.076\,\mathrm{N}}{2.0\,\mathrm{kg}} = 2.038\,\mathrm{m/s^2}.
+\end{aligned}
+$$
+
+The abrupt switch from $\mu_s$ to $\mu_k$ is a declared idealization; it does not resolve micro-slip transitions or velocity-dependent Stribeck behavior. At $F = f_{s,\max}$ exactly, the inequality permits a limiting static state without determining how a real perturbation breaks stasis. Kinetic friction also requires the sliding direction so its sign is specified: friction opposes relative slip at the interface, not necessarily the center-of-mass velocity in every mechanism.
 
 ## Inclined axes reduce confusion
 
-For a separate 2.0 kg block on a 30° incline, choose one axis down the slope and the other normal to it. With no normal acceleration, N=mg cos30°≈16.991418 N. The downhill weight component is mg sin30°=9.81 N. A static solution would need that much uphill friction, but the same μ_s model permits only about 6.796567 N, so it is not feasible.
+Consider a separate synthetic $m = 2.0\,\mathrm{kg}$ block placed on a plane inclined at $\theta = 30^\circ$ with the same stipulated coefficients $\mu_s = 0.40$ and $\mu_k = 0.20$. Choose $+\hat{x}$ down the slope and $+\hat{y}$ outward normal to the slope. With $a_y = 0$, the normal force, downhill weight component, and maximum static friction are
 
-Under downhill kinetic sliding, acceleration is g(sin30°−μ_k cos30°)≈3.205858 m/s². Replacing the normal with mg would overstate friction on this slope. The two components of weight are projections of one force, not extra forces added alongside the original weight vector. A diagram should show either the vector with its component interpretation or a consistent component accounting.
+$$
+\begin{aligned}
+N &= mg\cos\theta = (2.0\,\mathrm{kg})(9.81\,\mathrm{m/s^2})\cos 30^\circ \approx 16.991418\,\mathrm{N}, \\
+W_x &= mg\sin\theta = (2.0\,\mathrm{kg})(9.81\,\mathrm{m/s^2})\sin 30^\circ = 9.81\,\mathrm{N}, \\
+f_{s,\max} &= \mu_s N = (0.40)(16.991418\,\mathrm{N}) \approx 6.796567\,\mathrm{N}.
+\end{aligned}
+$$
+
+Static equilibrium requires uphill friction $f_s = W_x = 9.81\,\mathrm{N}$, which violates $f_s \le f_{s,\max}$ (equivalently, $\tan 30^\circ \approx 0.5774 > \mu_s = 0.40$). The block therefore slides downhill under kinetic friction $f_k = \mu_k N = \mu_k mg\cos\theta$, giving
+
+$$
+\begin{aligned}
+m a_x &= mg\sin\theta - \mu_k mg\cos\theta, \\
+a_x &= g(\sin\theta - \mu_k\cos\theta) = (9.81\,\mathrm{m/s^2})\bigl(\sin 30^\circ - 0.20\cos 30^\circ\bigr) \approx 3.205858\,\mathrm{m/s^2}.
+\end{aligned}
+$$
+
+Replacing $N$ with $mg$ would overstate friction on the incline. Furthermore, $mg\sin\theta$ and $mg\cos\theta$ are projections of the single weight vector $m\vec{g}$, not two additional physical forces drawn alongside $m\vec{g}$.
 
 ## Net force and one interaction differ
 
-In a separate vertical example, a 2.0 kg suspended point mass accelerates upward at 1.0 m/s². T−mg=ma gives tension 21.62 N, while net upward force is only 2.0 N. The measured tension cannot be replaced by net force merely because both are associated with the same acceleration. Likewise, stopping an object by contact while gravity acts requires including both forces in the momentum balance.
+In a separate vertical example, a synthetic $m = 2.0\,\mathrm{kg}$ suspended point mass accelerates upward at $a_y = +1.0\,\mathrm{m/s^2}$. Taking upward as positive,
 
-Newton's inertial-frame relation concerns the vector sum. A zero acceleration can coexist with several nonzero forces that balance, and constant-speed motion does not imply no interactions. An accelerating camera or support can complicate a visually inferred acceleration; explicitly name the frame before concluding that a diagram contradicts motion.
+$$
+\begin{aligned}
+\sum F_y &= T - mg = m a_y = (2.0\,\mathrm{kg})(1.0\,\mathrm{m/s^2}) = 2.0\,\mathrm{N}, \\
+T &= m(g + a_y) = (2.0\,\mathrm{kg})(9.81 + 1.0)\,\mathrm{m/s^2} = 21.62\,\mathrm{N}.
+\end{aligned}
+$$
+
+The rope tension ($21.62\,\mathrm{N}$) and the net upward force ($2.0\,\mathrm{N}$) are distinct quantities; a load cell in the rope reads $T$, not $F_{\mathrm{net}}$. Likewise, stopping a falling body by floor contact while gravity acts requires including both the upward contact force and downward gravity in the momentum balance.
+
+Newton's inertial-frame relation applies strictly to the vector sum $\sum \vec{F}$. Zero acceleration can coexist with several large balancing forces, and constant-velocity motion does not imply the absence of interactions. An accelerating camera or support complicates visually inferred acceleration; explicitly declare the inertial frame before concluding that a free-body diagram contradicts observed motion.
 
 ## Worked example
 
-For the level block, calculate N=19.62 and the static limit 7.848 N. Compare the required friction under a 6 N push with that limit before selecting a model. For 8 N and rightward sliding, use kinetic friction 3.924 and net force 4.076. In the inclined example, project weight, test the static inequality and then compute the downhill acceleration. Finally distinguish tension 21.62 N from the 2 N net force in the suspended example.
+**Problem.** Walk through the contact-feasibility and force-balance workflow for (a) the level $2.0\,\mathrm{kg}$ block pushed by $6.0\,\mathrm{N}$ and by $8.0\,\mathrm{N}$, (b) the $2.0\,\mathrm{kg}$ block on a $30^\circ$ incline ($\mu_s = 0.40$, $\mu_k = 0.20$), and (c) the vertically accelerating $2.0\,\mathrm{kg}$ suspended mass ($a_y = +1.0\,\mathrm{m/s^2}$).
+
+**Step 1 (level block).** Compute $N = 19.62\,\mathrm{N}$ and $f_{s,\max} = 7.848\,\mathrm{N}$. For the $6.0\,\mathrm{N}$ push, $6.0 \le 7.848$, so the block remains at rest with $f_s = 6.0\,\mathrm{N}$. For the $8.0\,\mathrm{N}$ push, static equilibrium fails; under rightward sliding, $f_k = 3.924\,\mathrm{N}$, $F_{\mathrm{net},x} = 4.076\,\mathrm{N}$, and $a_x = 2.038\,\mathrm{m/s^2}$.
+
+**Step 2 (inclined block).** Project weight onto slope-aligned axes ($N \approx 16.991418\,\mathrm{N}$, $W_x = 9.81\,\mathrm{N}$), test $9.81 > f_{s,\max} \approx 6.796567\,\mathrm{N}$ to rule out stasis, and evaluate $a_x = g(\sin 30^\circ - 0.20\cos 30^\circ) \approx 3.205858\,\mathrm{m/s^2}$.
+
+**Step 3 (suspended mass).** Distinguish the rope tension $T = m(g + a_y) = 21.62\,\mathrm{N}$ from the net upward force $F_{\mathrm{net},y} = ma_y = 2.0\,\mathrm{N}$.
 
 ## Common mistakes
 
-Do not put action/reaction partners on the same one-body diagram or set static friction to its maximum by default. Check contact feasibility, relative sliding direction and all normal components. Do not confuse a component of one force with another force or a contact reading with the net force.
+Do not place action–reaction third-law partners on the same one-body diagram or set static friction to $\mu_s N$ by default without checking the inequality $|f_s| \le \mu_s N$. Verify unilateral contact feasibility ($N \ge 0$), relative sliding direction, and all normal components. Do not confuse projections of one force with separate forces, or mistake a contact/tension reading for the net force.
 
 ## Limits of this lesson
 

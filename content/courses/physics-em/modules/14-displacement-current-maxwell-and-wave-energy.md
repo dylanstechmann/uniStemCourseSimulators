@@ -4,60 +4,111 @@ In a charging capacitor, current flows through the connecting wires, but charge 
 
 ## A changing electric flux closes the current balance
 
-For a closed curve (C), the Ampère–Maxwell law is
+For any closed Amperian curve $C$ bounding an open surface $S$, the Ampère–Maxwell law relates the circulation of $\mathbf{B}$ to both conduction current and the time derivative of electric flux through $S$:
 
-**\(\displaystyle \oint_C \mathbf B\cdot d\boldsymbol\ell
-=\mu_0 I_{\mathrm{cond}}+\mu_0\epsilon_0\frac{d\Phi_E}{dt}\).**
+$$
+\oint_C \mathbf{B} \cdot d\boldsymbol{\ell} = \mu_0 I_{\mathrm{cond}} + \mu_0 \varepsilon_0\,\frac{d\Phi_E}{dt} = \mu_0\left(I_{\mathrm{cond}} + I_D\right),
+$$
 
-The second term is often described using the displacement current
+where the **displacement current** $I_D$ and electric flux $\Phi_E$ are defined by
 
-**\(\displaystyle I_D=\epsilon_0\frac{d\Phi_E}{dt}\),**
+$$
+I_D = \varepsilon_0\,\frac{d\Phi_E}{dt},
+\qquad
+\Phi_E = \iint_S \mathbf{E} \cdot d\mathbf{A}.
+$$
 
-where \(\Phi_E=\int \mathbf E\cdot d\mathbf A\) is electric flux through a surface bounded by \(C\). It is a changing-field term in the field equation, not a claim that charge carriers pass through the capacitor gap. The conduction current \(I_{\mathrm{cond}}\) and the flux-change term can contribute differently on different surfaces; their sum gives the same circulation for the chosen boundary curve.
+Displacement current is a changing-field source term in Maxwell's equations, not a claim that free charge carriers physically cross a vacuum capacitor gap. The conduction current $I_{\mathrm{cond}}$ and displacement current $I_D$ can take different values on two different surfaces sharing the same boundary $C$, while their sum yields the identical circulation $\oint_C \mathbf{B} \cdot d\boldsymbol{\ell}$.
 
-Consider a parallel-plate capacitor of plate area \(A\), with edge fringing neglected. If charge \(Q(t)\) is on one plate, the ideal gap field is \(E=Q/(\epsilon_0 A)\). The flux between the full plates is therefore \(\Phi_E=EA=Q/\epsilon_0\), so
+Consider an ideal parallel-plate capacitor of plate area $A$ with edge fringing neglected. When plate charge is $Q(t)$, the uniform gap electric field is $E(t) = Q(t)/(\varepsilon_0 A)$, so the electric flux through a surface cutting completely across the gap is $\Phi_E = E A = Q/\varepsilon_0$. Differentiating recovers the wire conduction current identically:
 
-**\(\displaystyle I_D=\epsilon_0\frac{d}{dt}\left(\frac{Q}{\epsilon_0}\right)
-=\frac{dQ}{dt}=I.\)**
+$$
+I_D = \varepsilon_0\,\frac{d}{dt}\!\left(\frac{Q(t)}{\varepsilon_0}\right) = \frac{dQ}{dt} = I(t).
+$$
 
-The displacement-current magnitude matches the wire current in this ideal charging model. If a loop around the lead is spanned by a surface cutting through the wire, that surface counts the conduction current. A surface bowed through the capacitor gap counts no conduction charge crossing the dielectric, but it captures the changing electric flux. Ampère's uncorrected law would assign incompatible magnetic circulations to those two surfaces; the added term closes the balance.
+If a loop $C$ around the lead is spanned by a flat disk piercing the wire, that surface captures $I_{\mathrm{cond}} = I$ and $I_D = 0$. If the same boundary $C$ is spanned by a bag-shaped surface passing through the capacitor gap, that surface captures $I_{\mathrm{cond}} = 0$ and $I_D = I$. Ampère's uncorrected law assigns incompatible magnetic circulations to those two surfaces; Maxwell's displacement term closes the balance.
 
 ## Magnetic field between circular plates
 
-Suppose circular plates of radius \(R\) charge at a steady current \(I\), with current density uniform over the circular area. For an Amperian circle of radius \(r<R\) centered on the axis, the enclosed fraction of displacement current is
+Suppose circular plates of radius $R$ charge at a steady current $I$, with uniform electric-field growth across the circular cross-section. For a coaxial Amperian circle of radius $r < R$ inside the gap, the enclosed fraction of displacement current scales with enclosed area:
 
-**\(\displaystyle I_{D,\,\mathrm{enc}}=I\frac{\pi r^2}{\pi R^2}
-=I\frac{r^2}{R^2}.\)**
+$$
+I_{D,\mathrm{enc}}(r) = I\,\frac{\pi r^2}{\pi R^2} = I\,\frac{r^2}{R^2} \qquad (r < R).
+$$
 
-Rotational symmetry makes the tangential magnetic field constant around that circle. Ampère–Maxwell then gives
+Rotational symmetry makes the azimuthal magnetic field $B(r)$ constant in magnitude and tangent around the circle. Applying the Ampère–Maxwell law both inside ($r < R$) and outside ($r \ge R$, where the full displacement current $I$ is enclosed) yields
 
-**\(\displaystyle B(2\pi r)=\mu_0 I\frac{r^2}{R^2},\qquad
-B(r)=\frac{\mu_0 I r}{2\pi R^2}\quad (r<R).\)**
+$$
+\begin{aligned}
+B(r)\,(2\pi r) &= \mu_0 I_{D,\mathrm{enc}}(r) = \begin{cases}
+\mu_0 I\,\dfrac{r^2}{R^2}, & r < R, \\[8pt]
+\mu_0 I, & r \ge R,
+\end{cases} \\
+B(r) &= \begin{cases}
+\dfrac{\mu_0 I r}{2\pi R^2}, & r < R, \\[8pt]
+\dfrac{\mu_0 I}{2\pi r}, & r \ge R.
+\end{cases}
+\end{aligned}
+$$
 
-Outside the plate radius, \(r\ge R\), the circle encloses the full displacement current and \(B=\mu_0 I/(2\pi r)\). For a synthetic example with \(I=0.50\,\mathrm{mA}\), \(R=40\,\mathrm{mm}\), and \(r=20\,\mathrm{mm}\), one quarter of the total current is enclosed: \(I_{D,\,\mathrm{enc}}=0.125\,\mathrm{mA}\). Thus \(B=\mu_0(0.125\,\mathrm{mA})/[2\pi(20\,\mathrm{mm})]=1.25\,\mathrm{nT}\). At \(r=50\,\mathrm{mm}>R\), the whole \(0.50\,\mathrm{mA}\) is enclosed and \(B=2.00\,\mathrm{nT}\). The interior result grows linearly from zero; outside, the ideal field falls as \(1/r\).
+For a synthetic charging capacitor with $I = 0.50\,\mathrm{mA} = 5.0 \times 10^{-4}\,\mathrm{A}$ and plate radius $R = 40\,\mathrm{mm}$, evaluating inside at $r = 20\,\mathrm{mm} = R/2$ and outside at $r = 50\,\mathrm{mm} > R$ gives
 
-This calculation assumes circular plates, uniform charging current density, axial symmetry, a small enough plate gap for the stated field model, and negligible fringing. It estimates a magnetic field from a prescribed current; it is not a capacitor or instrument design rule.
+$$
+\begin{aligned}
+r = 20\,\mathrm{mm} &: \quad I_{D,\mathrm{enc}} = (0.50\,\mathrm{mA})\left(\frac{20}{40}\right)^2 = 0.125\,\mathrm{mA}, \\
+&\quad B(20\,\mathrm{mm}) = \frac{\left(4\pi \times 10^{-7}\,\mathrm{T\cdot m/A}\right)\left(0.125 \times 10^{-3}\,\mathrm{A}\right)}{2\pi\left(20 \times 10^{-3}\,\mathrm{m}\right)} = 1.25\,\mathrm{nT}, \\
+r = 50\,\mathrm{mm} &: \quad I_{D,\mathrm{enc}} = 0.50\,\mathrm{mA}, \\
+&\quad B(50\,\mathrm{mm}) = \frac{\left(4\pi \times 10^{-7}\,\mathrm{T\cdot m/A}\right)\left(0.50 \times 10^{-3}\,\mathrm{A}\right)}{2\pi\left(50 \times 10^{-3}\,\mathrm{m}\right)} = 2.00\,\mathrm{nT}.
+\end{aligned}
+$$
+
+The interior magnetic field grows linearly from zero at the axis to its maximum at $r = R$; outside the plates, the ideal field falls as $1/r$. This calculation assumes circular plates, uniform current density, axial symmetry, a small plate gap, and negligible fringing; it is a prescribed-current field model, not a capacitor or instrument design rule.
 
 ## Energy flow in a plane wave
 
-In a sinusoidal plane wave traveling through vacuum far from its sources, the electric field \(\mathbf E\), magnetic field \(\mathbf B\), and propagation direction are mutually perpendicular. Their amplitudes obey \(E_0=cB_0\), where \(c=1/\sqrt{\mu_0\epsilon_0}\). The energy-flux vector is the Poynting vector
+In a sinusoidal electromagnetic plane wave propagating through vacuum far from its sources, $\mathbf{E}$, $\mathbf{B}$, and the propagation direction $\hat{\mathbf{k}}$ are mutually orthogonal ($\mathbf{E} \perp \mathbf{B} \perp \hat{\mathbf{k}}$). Their instantaneous magnitudes and peak amplitudes satisfy $E = c B$ and $E_0 = c B_0$, where the vacuum wave speed is $c = 1/\sqrt{\mu_0\varepsilon_0} = 3.00 \times 10^8\,\mathrm{m/s}$. The instantaneous energy flux (power per unit area) is the **Poynting vector**
 
-**\(\displaystyle \mathbf S=\frac{1}{\mu_0}\mathbf E\times\mathbf B.\)**
+$$
+\mathbf{S} = \frac{1}{\mu_0}\,(\mathbf{E} \times \mathbf{B}), \qquad [\mathbf{S}] = \frac{\mathrm{W}}{\mathrm{m}^2}.
+$$
 
-Its direction is \(\mathbf E\times\mathbf B\), the direction in which the wave transports energy. For fields with peak electric amplitude \(E_0\), the peak flux magnitude is \(E_0B_0/\mu_0\). Since sinusoidal electric and magnetic fields are in phase, averaging over one cycle gives
+Its direction $\mathbf{E} \times \mathbf{B}$ points along propagation $\hat{\mathbf{k}}$. Because the sinusoidal electric and magnetic fields oscillate in phase as $E(z,t) = E_0\cos(kz - \omega t)$ and $B(z,t) = B_0\cos(kz - \omega t)$, the instantaneous flux magnitude is $S(z,t) = \frac{E_0 B_0}{\mu_0}\cos^2(kz - \omega t)$. Integrating over one cycle $T = 2\pi/\omega$ uses $\langle\cos^2\rangle = \frac{1}{2}$:
 
-**\(\displaystyle \langle S\rangle=\frac{E_0B_0}{2\mu_0}
-=\frac{1}{2}c\epsilon_0 E_0^2.\)**
+$$
+\begin{aligned}
+S_{\mathrm{peak}} &= \frac{E_0 B_0}{\mu_0} = c\varepsilon_0 E_0^2, \\
+\langle S \rangle &= \frac{1}{T}\int_0^T S_{\mathrm{peak}}\cos^2(kz - \omega t)\,dt = \frac{E_0 B_0}{2\mu_0} = \frac{1}{2} c\varepsilon_0 E_0^2 = \frac{E_{\mathrm{rms}}^2}{\mu_0 c}.
+\end{aligned}
+$$
 
-For example, if \(E_0=120\,\mathrm{V/m}\), then \(B_0=E_0/c=4.00\times10^{-7}\,\mathrm T=0.400\,\mu\mathrm T\). The peak flux is \(38.2\,\mathrm{W/m^2}\), and the time-average flux is half as large, \(19.1\,\mathrm{W/m^2}\). The factor of one-half comes from averaging the sinusoidal product over a full cycle; it is not an additional material loss.
+For a synthetic wave with peak electric amplitude $E_0 = 120\,\mathrm{V/m}$,
 
-The equal electric and magnetic energy densities provide a cross-check. At an instant, \(u_E=\epsilon_0 E^2/2\) and \(u_B=B^2/(2\mu_0)\). With \(E=cB\), these are equal, so the total wave energy density is \(u_E+u_B=\epsilon_0 E^2\), and the instantaneous plane-wave flux magnitude is \(cu\). The units of \(S\) are power per area. Do not confuse this energy flux with charge current in a wire or with the field-energy stored in a lumped capacitor.
+$$
+\begin{aligned}
+B_0 &= \frac{E_0}{c} = \frac{120\,\mathrm{V/m}}{3.00 \times 10^8\,\mathrm{m/s}} = 4.00 \times 10^{-7}\,\mathrm{T} = 0.400\,\mu\mathrm{T}, \\
+S_{\mathrm{peak}} &= \frac{E_0 B_0}{\mu_0} = \frac{(120\,\mathrm{V/m})\left(4.00 \times 10^{-7}\,\mathrm{T}\right)}{4\pi \times 10^{-7}\,\mathrm{H/m}} \approx 38.2\,\mathrm{W/m}^2, \\
+\langle S \rangle &= \frac{S_{\mathrm{peak}}}{2} \approx 19.1\,\mathrm{W/m}^2.
+\end{aligned}
+$$
+
+The factor of one-half comes strictly from cycle-averaging $\cos^2(kz - \omega t)$, not from material absorption or loss.
+
+Equal electric and magnetic energy densities provide an independent check. Using $E = cB$ and $c^2 = (\mu_0\varepsilon_0)^{-1}$,
+
+$$
+\begin{aligned}
+u_E &= \frac{1}{2}\varepsilon_0 E^2, \qquad u_B = \frac{B^2}{2\mu_0} = \frac{E^2}{2\mu_0 c^2} = \frac{1}{2}\varepsilon_0 E^2 = u_E, \\
+u &= u_E + u_B = \varepsilon_0 E^2, \qquad S = c u.
+\end{aligned}
+$$
+
+The units of $S$ are power per unit area ($\mathrm{W/m}^2$). Do not confuse electromagnetic energy flux with wire conduction current or with static energy stored in a lumped capacitor.
 
 ## A checkable workflow and limits
 
-For a charging-capacitor field calculation, first identify the loop and the surface used to span it. Separate conduction current from the electric-flux term, use the geometry to find enclosed flux, and then apply the symmetry of the field. For a wave, state whether the provided electric amplitude is peak or RMS; convert with \(E_0=\sqrt2 E_{\mathrm{rms}}\) when needed; find \(B_0\); and only then calculate peak or average energy flux. Check vector direction, SI units and the expected factor of one-half.
+For a charging-capacitor magnetic field, first choose the Amperian loop $C$ and spanning surface $S$, separate $I_{\mathrm{cond}}$ from $I_D = \varepsilon_0\,d\Phi_E/dt$, compute the enclosed flux geometrically, and invoke axial symmetry before dividing by $2\pi r$. For a plane wave, verify whether the supplied electric amplitude is peak or RMS ($E_0 = \sqrt{2}\,E_{\mathrm{rms}}$), compute $B_0 = E_0/c$, and then evaluate peak and average Poynting flux while checking direction ($\mathbf{E} \times \mathbf{B}$), SI units, and the cycle-average factor of $\frac{1}{2}$.
 
-These wave relations assume a source-free plane wave in vacuum, sinusoidal steady fields, and no reflecting interface, dispersion or absorption. Dielectrics, conductive media, standing waves, interfaces and radiation from a particular antenna require additional boundary conditions and models. This lesson does not calculate an antenna's radiation pattern or prescribe electrical equipment. All numerical values are synthetic.
+These wave relations assume a source-free monochromatic plane wave in vacuum with no reflecting boundaries, dispersion, or absorption. Dielectrics, conductive media, standing waves, interfaces, and finite antenna radiation patterns require additional boundary conditions and models. This lesson does not design antennas or prescribe electrical equipment. All numerical values are synthetic.
 
 The [source/reflection companion](radiating-sheet-reflection-and-standing-energy.md) develops separate original current-sheet generation and perfect-conductor standing-field models; it does not extend these traveling-wave formulas unchanged to a standing sum.
 

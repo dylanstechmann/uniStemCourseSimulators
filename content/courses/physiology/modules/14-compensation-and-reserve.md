@@ -1,6 +1,6 @@
 # Compensation and reserve: how a regulated value can hide impaired capacity
 
-The preceding lessons showed how the circulation, the lungs and the kidney keep key variables steady through feedback. A regulated variable that sits at its normal value is a reassuring sign, but it measures the outcome of control and says nothing about how hard the controllers are working to produce it. A system can hold arterial pressure at a normal value by drawing on its reserve, and the cost shows up elsewhere: in organ flows, in the oxygen extracted from the blood and in how much room is left for the next disturbance. This lesson works one synthetic example through, using the hemodynamic relations of the earlier lessons, and ends with the question that the course case asks: how a compensated value can coexist with impaired reserve, and what measurement would test that.
+The preceding lessons showed how the circulation, the lungs, and the kidney keep key variables steady through feedback. A regulated variable sitting at its usual value is reassuring, yet it measures only the *output* of control and says nothing about how hard the controllers are working to hold it there. A system can preserve arterial pressure at a normal level by drawing heavily on its reserve, shifting the cost into organ flows, oxygen extraction, and diminished capacity for the next disturbance. This lesson works one synthetic example through using earlier hemodynamic and Fick relations and frames the central question of the course case: how a normal resting value can coexist with impaired reserve, and what measurement tests that explanation.
 
 ## Learning objectives
 
@@ -12,62 +12,112 @@ By the end of this lesson, you should be able to:
 
 ## Holding a value: different routes to the same pressure
 
-Recall MAP − CVP = CO × TPR. A given pressure can be produced by a high output with low resistance or by a lower output with higher resistance. **Synthetic person A** has parallel organ beds with resistances 40, 60, 120 (brain and organs, muscle and skin, gut and kidney), so R_total = 20. With MAP = 100 mmHg and CVP = 4 mmHg, the output is CO = (100 − 4)/20 = 4.8 L/min. The gut-and-kidney bed receives 96/120 = 0.8 L/min.
+Recall the systemic hemodynamic balance $\mathrm{MAP} - \mathrm{CVP} = \mathrm{CO}\times\mathrm{TPR}$. An identical arterial pressure can arise from higher cardiac output against lower resistance or from lower cardiac output against higher resistance. Compare two synthetic resting people who share $\mathrm{MAP} = 100\;\mathrm{mmHg}$ and $\mathrm{CVP} = 4\;\mathrm{mmHg}$ ($\Delta P = 96\;\mathrm{mmHg}$) across three parallel organ beds (brain/organs $R_1$, muscle/skin $R_2$, gut/kidney $R_3$):
 
-**Synthetic person B** has a weaker pump: the maximum output is 4.5 L/min rather than 8. B's control system has responded with strong sympathetic activity that narrows the muscle-and-skin bed (resistance 90) and the gut-and-kidney bed (240), while the brain-and-organs bed is protected at 40. Now R_total = 24.8, and holding the same MAP needs only CO = 96/24.8 = 3.87 L/min, which the weaker pump can supply. At rest, A and B have the same arterial pressure.
+- **Synthetic person A** ($\mathrm{CO}_{\max,A} = 8.0\;\mathrm{L/min}$): bed resistances $(40, 60, 120)\;\mathrm{mmHg\cdot min/L}$.
+- **Synthetic person B** ($\mathrm{CO}_{\max,B} = 4.5\;\mathrm{L/min}$): sympathetic vasoconstriction raises peripheral resistances to $(40, 90, 240)\;\mathrm{mmHg\cdot min/L}$ while protecting the brain/organs bed at $40$, yielding R_total = 24.8 and resting output 3.87 L/min.
+
+Evaluating parallel resistance and resting cardiac output for both:
+
+$$
+\begin{aligned}
+\text{Person A:}&\quad \frac{1}{R_{\mathrm{total},A}} = \frac{1}{40} + \frac{1}{60} + \frac{1}{120} = \frac{1}{20} \implies R_{\mathrm{total},A} = 20.0, \quad \mathrm{CO}_A = \frac{96}{20.0} = 4.80\;\mathrm{L/min}, \\
+\text{Person B:}&\quad \frac{1}{R_{\mathrm{total},B}} = \frac{1}{40} + \frac{1}{90} + \frac{1}{240} = \frac{29}{720} \implies R_{\mathrm{total},B} = 24.8, \quad \mathrm{CO}_B = \frac{96}{24.83} = 3.87\;\mathrm{L/min}.
+\end{aligned}
+$$
+
+Because $3.87\;\mathrm{L/min}$ lies below B's $4.5\;\mathrm{L/min}$ ceiling, A and B exhibit the exact same resting arterial pressure ($100\;\mathrm{mmHg}$).
 
 ## What the held value costs
 
-**Redistribution.** The constricted beds receive less. The gut-and-kidney flow in B is 96/240 = 0.4 L/min, half of A's 0.8. Pressure is regulated; flow to individual organs is what gets traded away. Reduced renal flow also changes the kidney's own signals, which is one way compensation can feed back on itself.
+Holding $\mathrm{MAP}$ constant shifts the burden onto three other physiological quantities: regional perfusion, oxygen extraction, and cardiac reserve.
 
-**Extraction.** With the same oxygen uptake of 250 mL/min and arterial content 200 mL/L, tissues must extract more from a smaller flow. The extraction ratio is 250/(CO × 200): 0.26 for A and 0.32 for B, and the arteriovenous difference is 52 against 65 mL/L. This is the Fick relation of the oxygen-delivery lesson: lower flow means higher extraction and a lower venous saturation.
+$$
+\begin{aligned}
+\text{Gut/kidney flow:}&\quad Q_{3,A} = \frac{96}{120} = 0.80\;\mathrm{L/min}, \qquad Q_{3,B} = \frac{96}{240} = 0.40\;\mathrm{L/min}, \\
+\text{Extraction ratio }(\dot{V}_{\mathrm{O}_2} = 250,\; C_a = 200):&\quad \mathrm{O_2ER}_A = \frac{250}{(4.80)(200)} = 0.26, \qquad \mathrm{O_2ER}_B = \frac{250}{(3.87)(200)} = 0.32, \\
+\text{Arteriovenous difference:}&\quad \Delta C_A = \frac{250}{4.80} = 52\;\mathrm{mL/L}, \qquad \Delta C_B = \frac{250}{3.87} = 65\;\mathrm{mL/L}.
+\end{aligned}
+$$
 
-**Reserve.** **Reserve** is capacity minus current use. A uses 4.8 of a maximum 8 L/min (60%), leaving 3.2 L/min. B uses 3.87 of 4.5 (86%), leaving 0.63. A fraction in use of 60% and one of 86% both correspond to a normal pressure.
+- **Redistribution.** Constricted beds receive less flow: B's gut-and-kidney perfusion is $0.40\;\mathrm{L/min}$, half of A's $0.80\;\mathrm{L/min}$. Arterial pressure is defended; organ perfusion is traded away. Reduced renal flow also alters renal endocrine signaling, feeding back on fluid balance.
+- **Extraction.** By the Fick balance, matching identical oxygen uptake ($250\;\mathrm{mL/min}$) at lower flow requires higher extraction ($0.32$ vs. $0.26$) and wider arteriovenous difference ($65$ vs. $52\;\mathrm{mL/L}$), depressing mixed-venous oxygen saturation.
+- **Reserve.** Define **reserve** $\mathcal{R}$ and fractional capacity utilization $u$ as
+
+$$
+\begin{aligned}
+\mathcal{R} &= \mathrm{CO}_{\max} - \mathrm{CO}_{\mathrm{rest}}, \qquad u = \frac{\mathrm{CO}_{\mathrm{rest}}}{\mathrm{CO}_{\max}}, \\
+\text{Person A:}&\quad \mathcal{R}_A = 8.0 - 4.80 = 3.2\;\mathrm{L/min} \quad (u_A = 60\%), \\
+\text{Person B:}&\quad \mathcal{R}_B = 4.5 - 3.87 = 0.63\;\mathrm{L/min} \quad (u_B = 86\%).
+\end{aligned}
+$$
+
+Utilization of $60\%$ and $86\%$ both sit behind the exact same normal resting arterial pressure.
 
 ## Revealing reserve with a perturbation
 
-Reserve matters when demand rises. Suppose each person starts exercising so that the muscle bed dilates to half its resistance, a standard stress for the circulation.
+Reserve becomes visible when demand increases. Apply an exercise challenge in which the muscle-and-skin bed halves its resistance ($R_{2,A}: 60 \to 30$; $R_{2,B}: 90 \to 45$):
 
-- **A:** the muscle bed goes from 60 to 30, R_total falls to 15, and holding MAP needs CO = 96/15 = 6.4 L/min, within the maximum of 8. Pressure is held.
-- **B:** the muscle bed goes from 90 to 45, R_total falls to 19.5, and holding MAP needs 4.93 L/min, more than the maximum of 4.5. At the maximum output, MAP = 4.5 × 19.5 + 4 = 92 mmHg, a fall of 8 mmHg, and the gut-and-kidney flow drops further to 0.36 L/min.
+$$
+\begin{aligned}
+\text{Person A:}&\quad \frac{1}{R_{\mathrm{total},A}'} = \frac{1}{40} + \frac{1}{30} + \frac{1}{120} = \frac{1}{15} \implies R_{\mathrm{total},A}' = 15.0, \\
+&\quad \mathrm{CO}_{\mathrm{req},A} = \frac{96}{15.0} = 6.4\;\mathrm{L/min} \le 8.0\;\mathrm{L/min} \implies \mathrm{MAP}_A = 100\;\mathrm{mmHg}, \\
+\text{Person B:}&\quad \frac{1}{R_{\mathrm{total},B}'} = \frac{1}{40} + \frac{1}{45} + \frac{1}{240} = \frac{37}{720} \implies R_{\mathrm{total},B}' = 19.5, \\
+&\quad \mathrm{CO}_{\mathrm{req},B} = \frac{96}{19.46} = 4.93\;\mathrm{L/min} > 4.5\;\mathrm{L/min}.
+\end{aligned}
+$$
 
-The same resting pressure now hides two different futures. A challenge converts a hidden difference in reserve into a visible difference in the controlled variable.
+Because Person B hits the $4.5\;\mathrm{L/min}$ pump ceiling, arterial pressure and renal flow both fall:
+
+$$
+\begin{aligned}
+\mathrm{MAP}_B' &= \mathrm{CO}_{\max,B}\,R_{\mathrm{total},B}' + \mathrm{CVP} = (4.5)(19.46) + 4 \approx 92\;\mathrm{mmHg} \quad (\Delta\mathrm{MAP} = -8\;\mathrm{mmHg}), \\
+Q_{3,B}' &= \frac{92 - 4}{240} \approx 0.36\;\mathrm{L/min}.
+\end{aligned}
+$$
+
+The identical resting pressure hid two completely different futures: a standardized perturbation converts a hidden reserve deficit into a measurable fall in the regulated variable.
 
 ## Measurements that test the explanation
 
-A reasoning chain is only as good as the measurement that could contradict it. To test "pressure is preserved at the cost of reduced reserve" one can:
+A physiological hypothesis is only as strong as the measurement capable of falsifying it. To test "pressure is preserved at the cost of reduced reserve," an investigator can:
 
-- apply a **graded challenge** (a standardized posture change or exercise level) and track how far and how fast pressure and heart rate respond;
-- measure the **cost directly**: organ blood flow, venous oxygen saturation, or hormones released by the kidney and sympathetic system;
-- compare the **resting effort** (heart rate, sympathetic nerve activity) with what the controlled value alone would suggest.
+- apply a **graded challenge** (a standardized posture change or controlled exercise workload) and record how far and how rapidly pressure and heart rate respond;
+- measure the **compensatory cost directly**: regional organ blood flow, mixed-venous oxygen saturation, or sympathetic and renal hormone release;
+- compare **resting control effort** (resting heart rate, sympathetic nerve activity) against what the regulated pressure alone would suggest.
 
-A single resting pressure reading cannot test the explanation, however many times it is repeated.
+Repeating a single resting blood-pressure reading cannot test the explanation, no matter how many times it is repeated.
 
 ## Reserve and aging
 
-On average, maximum capacities of several organ systems decline with age while resting values stay within the normal range for most of adult life, so more of the capacity is in use at rest and less is left for challenges. The same logic applies at every level: normal resting values can coexist with reduced reserve. This lesson makes no statement about any person and gives no medical advice.
+On average, maximal capacities of multiple organ systems decline with age while resting regulated variables remain inside usual ranges for much of adult life, so a higher fraction of capacity is consumed at rest and less reserve remains for perturbations. The same accounting holds across scales: normal resting readings can coexist with reduced reserve. This lesson makes no statement about any person and gives no medical advice.
 
 ## Common mistakes
 
-- Treating a normal resting value as proof that the control system is working easily.
-- Looking for the cost of compensation in the regulated variable instead of in organ flows, extraction or effort.
-- Comparing resting values only, when reserve shows under challenge.
-- Ignoring that individual organ flows can differ widely in two people with the same total output and pressure.
-- Confusing capacity with use: reserve is the difference.
-- Assuming that more compensation is always better, when each compensatory step uses reserve.
+- Treating a normal resting regulated value as proof that the control system operates with ample margin.
+- Looking for compensatory cost in the regulated variable instead of in organ flows, oxygen extraction, or controller effort.
+- Comparing resting values alone when differences in reserve emerge only under challenge.
+- Assuming identical total cardiac output and pressure imply identical flow to individual organ beds.
+- Confusing maximal capacity with reserve: reserve is capacity minus current use ($\mathcal{R} = C_{\max} - C_{\mathrm{use}}$).
+- Assuming more compensation is always benign, when each compensatory step consumes finite reserve.
 
 ## Worked example
 
-**Problem.** Two synthetic people have CO = 4.8 L/min and MAP = 100 mmHg at rest. Person A has heart rate 80 per minute and stroke volume 60 mL; person B has heart rate 100 and stroke volume 48 mL. Both can raise heart rate to at most 150 per minute. A challenge lowers stroke volume by a fraction f, and cardiac output is to be held at 4.8 L/min. What is the largest f each can compensate by heart rate alone?
+**Problem.** Two synthetic people both maintain $\mathrm{CO} = 4.8\;\mathrm{L/min}$ and $\mathrm{MAP} = 100\;\mathrm{mmHg}$ at rest. Person A has $\mathrm{HR}_{\mathrm{rest},A} = 80\;\mathrm{min}^{-1}$ and $\mathrm{SV}_A = 60\;\mathrm{mL}$; Person B has $\mathrm{HR}_{\mathrm{rest},B} = 100\;\mathrm{min}^{-1}$ and $\mathrm{SV}_B = 48\;\mathrm{mL}$. Both have maximal heart rate $\mathrm{HR}_{\max} = 150\;\mathrm{min}^{-1}$. A perturbation reduces stroke volume by fraction $f$ while $\mathrm{CO}$ is held at $4.8\;\mathrm{L/min}$ by heart rate alone. Find the largest absorbable stroke-volume loss $f_{\max}$ for each person.
 
-**Step 1: required heart rate.** CO = HR × SV, so holding 4.8 L/min with SV × (1 − f) needs HR = HR_rest/(1 − f).
+**Step 1–4: required heart rate, ceiling condition, and reserve contrast.**
 
-**Step 2: limit.** The largest f occurs when HR reaches 150: HR_rest/(1 − f) = 150, so f_max = 1 − HR_rest/150.
+$$
+\begin{aligned}
+\mathrm{CO} &= \mathrm{HR}\cdot\mathrm{SV}(1 - f) = \mathrm{HR}_{\mathrm{rest}}\cdot\mathrm{SV} \implies \mathrm{HR} = \frac{\mathrm{HR}_{\mathrm{rest}}}{1 - f}, \\
+\frac{\mathrm{HR}_{\mathrm{rest}}}{1 - f_{\max}} &= \mathrm{HR}_{\max} \implies f_{\max} = 1 - \frac{\mathrm{HR}_{\mathrm{rest}}}{\mathrm{HR}_{\max}}, \\
+\text{Person A:}&\quad f_{\max,A} = 1 - \frac{80}{150} = 0.47 \quad (47\%), \\
+\text{Person B:}&\quad f_{\max,B} = 1 - \frac{100}{150} = 0.33 \quad (33\%).
+\end{aligned}
+$$
 
-**Step 3: values.** A: f_max = 1 − 80/150 = 0.47. B: f_max = 1 − 100/150 = 0.33.
-
-**Step 4: reading the result.** The resting outputs and pressures are identical, but A can absorb a 47% loss of stroke volume and B only 33%. A resting reading cannot distinguish them; a graded challenge can.
+Resting outputs and arterial pressures are identical, yet Person A can absorb a $47\%$ stroke-volume drop whereas Person B can absorb only $33\%$. Resting values alone cannot separate them; a graded challenge does.
 
 ## Limits of this lesson
 
-All values are synthetic and round. The beds are independent and passive, apart from the stated changes; real circulations also change venous capacity, vessel stiffness and blood volume, and sympathetic activity acts on the heart and on many vessels at once. The lesson explains reasoning about compensation and does not describe any person or recommend any test or treatment.
+All values are synthetic and round. Vascular beds are treated as independent and passive aside from the stated resistance changes; real circulations simultaneously adjust venous capacitance, arterial compliance, and blood volume, and sympathetic drive acts jointly on myocardium and multiple vascular beds. The lesson explains reasoning about compensation and does not describe any person or recommend any test or treatment.

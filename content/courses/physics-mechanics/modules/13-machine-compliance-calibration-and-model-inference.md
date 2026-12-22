@@ -8,51 +8,113 @@
 
 ## The observed displacement has a model
 
-An actuator or crosshead can move while both the machine and specimen deform. In a synthetic series model, report displacement d_rep=d₀+C_mF+F/k_s, where d₀ is an additive reporting offset, C_m is machine compliance and k_s specimen stiffness. All series elements share the same force under the stated quasistatic constraint. The two force-dependent displacement terms add; their stiffnesses do not add as though they were parallel.
+In a uniaxial mechanical test, an actuator or crosshead moves while both the testing frame (load cell, fixtures, grips) and the specimen deform. In a synthetic quasistatic linear **series** model, the testing machine and the specimen transmit the same axial force $F$ while their elongations add onto any additive reporting offset $d_0$:
 
-Take synthetic k_s=1000 N/m, C_m=0.0010 m/N and d₀=0.0020 m. At force F=0.30 N, machine displacement is 0.00030 m and specimen elongation 0.00030 m. Reported total is 0.00260 m, or 2.60 mm. Subtracting only the zero-load offset leaves both physical deformation terms, not a pure specimen displacement.
+$$
+d_{\mathrm{rep}}(F) = d_0 + \Delta x_{\mathrm{machine}}(F) + \Delta x_{\mathrm{specimen}}(F) = d_0 + C_m F + \frac{F}{k_s} = d_0 + \left(C_m + \frac{1}{k_s}\right) F,
+$$
+
+where $C_m$ ($\mathrm{m/N}$) is the **machine compliance** and $k_s$ ($\mathrm{N/m}$) is the **specimen stiffness** (with specimen compliance $C_s = 1/k_s$). Because the elements act in series, **compliances add** ($C_{\mathrm{total}} = C_m + C_s$), whereas stiffnesses combine reciprocally ($k_{\mathrm{app}}^{-1} = k_m^{-1} + k_s^{-1}$); never add series stiffnesses as if they were parallel springs.
+
+Take synthetic parameters $k_s = 1{,}000\,\mathrm{N/m}$ ($C_s = 0.0010\,\mathrm{m/N}$), $C_m = 0.0010\,\mathrm{m/N}$, and $d_0 = 0.0020\,\mathrm{m}$ ($2.00\,\mathrm{mm}$). At axial load $F = 0.30\,\mathrm{N}$:
+
+$$
+\begin{aligned}
+\Delta x_{\mathrm{machine}} &= C_m F = (0.0010\,\mathrm{m/N})(0.30\,\mathrm{N}) = 0.00030\,\mathrm{m} = 0.30\,\mathrm{mm}, \\
+\Delta x_{\mathrm{specimen}} &= \frac{F}{k_s} = \frac{0.30\,\mathrm{N}}{1{,}000\,\mathrm{N/m}} = 0.00030\,\mathrm{m} = 0.30\,\mathrm{mm}, \\
+d_{\mathrm{rep}} &= 0.0020\,\mathrm{m} + 0.00030\,\mathrm{m} + 0.00030\,\mathrm{m} = 0.00260\,\mathrm{m} = 2.60\,\mathrm{mm}.
+\end{aligned}
+$$
+
+Subtracting only the zero-load offset $d_0 = 2.00\,\mathrm{mm}$ leaves $0.60\,\mathrm{mm}$ — the sum of both physical deformations — rather than the $0.30\,\mathrm{mm}$ specimen elongation alone.
 
 ## Intercept and slope answer different questions
 
-A zero-load observation constrains d₀ in this stipulated model. The slope of reported displacement versus force is C_total=C_m+1/k_s=0.0020 m/N. Its reciprocal is apparent stiffness 500 N/m. Removing a constant offset changes the intercept but leaves that slope unchanged. A calibrated origin alone therefore does not correct the series-compliance bias.
+A zero-load observation constrains the intercept $d_0$ in this stipulated model. The slope of reported displacement versus force is the total series compliance $C_{\mathrm{total}}$, whose reciprocal is the **apparent stiffness** $k_{\mathrm{app}}$:
 
-An independently characterized reference with known specimen compliance C_ref can instead give reference slope C_m+C_ref. Subtract C_ref to infer C_m. The virtual lab stipulates an ideal zero-compliance reference, but an actual finite reference would need its own compliance value. Calling a reference “stiff” does not justify setting its deformation to zero at every accuracy.
+$$
+C_{\mathrm{total}} = \frac{d(d_{\mathrm{rep}})}{dF} = C_m + \frac{1}{k_s} = 0.0010 + 0.0010 = 0.0020\,\mathrm{m/N}, \qquad k_{\mathrm{app}} = \frac{1}{C_{\mathrm{total}}} = 500\,\mathrm{N/m}.
+$$
 
-For the example, reference slope 0.0010 m/N identifies the machine term. Subtract it from total slope 0.0020 for specimen compliance 0.0010, then invert for k_s=1000 N/m. At 0.30 N, specimen elongation is 0.30 mm. An inferred negative specimen compliance after subtraction is not a negative ordinary tensile spring stiffness in this passive model; it flags incompatible assumptions, calibration or observations.
+Zeroing (taring) the displacement channel shifts $d_0$ without changing the slope $C_{\mathrm{total}}$, so origin calibration alone never removes series-compliance bias.
+
+To identify $C_m$, test an independently characterized reference specimen with known compliance $C_{\mathrm{ref}}$, yielding measured reference slope $C_{\mathrm{obs,ref}} = C_m + C_{\mathrm{ref}}$:
+
+$$
+C_m = C_{\mathrm{obs,ref}} - C_{\mathrm{ref}}, \qquad C_s = C_{\mathrm{total}} - C_m, \qquad k_s = \frac{1}{C_{\mathrm{total}} - C_m} \quad (C_{\mathrm{total}} > C_m).
+$$
+
+The virtual lab stipulates an ideal rigid reference ($C_{\mathrm{ref}} = 0$), so $C_{\mathrm{obs,ref}} = C_m$; any finite real reference requires subtracting its own known $C_{\mathrm{ref}}$. Calling a metal bar "stiff" does not justify setting $C_{\mathrm{ref}} = 0$ at arbitrary accuracy.
+
+In the synthetic example, a reference slope $C_m = 0.0010\,\mathrm{m/N}$ gives $C_s = 0.0020 - 0.0010 = 0.0010\,\mathrm{m/N}$, $k_s = 1{,}000\,\mathrm{N/m}$, and gauge elongation $\Delta x_{\mathrm{specimen}} = d_{\mathrm{rep}} - d_0 - C_m F = 0.30\,\mathrm{mm}$ at $F = 0.30\,\mathrm{N}$. Crucially, passive linear elasticity requires $C_s = C_{\mathrm{total}} - C_m > 0$: obtaining $C_{\mathrm{total}} - C_m \le 0$ does not imply a negative specimen stiffness, but instead signals inconsistent calibration, nonlinear drift, or model breakdown.
 
 ## Geometry converts stiffness to modulus
 
-With the stipulated uniform axial gauge length L₀=0.020 m and initial area A₀=1.0×10⁻⁶ m², corrected modulus is E=k_sL₀/A₀=20 MPa. Using apparent stiffness 500 N/m instead gives 10 MPa. The difference is caused by the known series measurement construction, not a changed material parameter. The specimen strain at the chosen load is 0.00030/0.020=0.015 under the assigned linear interval.
+For a uniform bar of stipulated initial gauge length $L_0 = 0.020\,\mathrm{m}$ and cross-sectional area $A_0 = 1.0 \times 10^{-6}\,\mathrm{m^2}$, converting corrected versus apparent stiffness into engineering Young's modulus ($E = k L_0 / A_0$) yields
 
-Geometry itself can be uncertain or nonuniform. If the area convention differs, the inferred modulus differs even with identical force and displacement. A modulus estimate from a corrected stiffness requires the same uniform axial and gauge assumptions used in deriving E=kL/A. It is not automatically a full multiaxial material characterization.
+$$
+\begin{aligned}
+E_{\mathrm{corr}} &= \frac{k_s L_0}{A_0} = \frac{(1{,}000\,\mathrm{N/m})(0.020\,\mathrm{m})}{1.0 \times 10^{-6}\,\mathrm{m^2}} = 20 \times 10^6\,\mathrm{Pa} = 20\,\mathrm{MPa}, \\
+E_{\mathrm{app}} &= \frac{k_{\mathrm{app}} L_0}{A_0} = \frac{(500\,\mathrm{N/m})(0.020\,\mathrm{m})}{1.0 \times 10^{-6}\,\mathrm{m^2}} = 10 \times 10^6\,\mathrm{Pa} = 10\,\mathrm{MPa}, \\
+\varepsilon_s &= \frac{\Delta x_{\mathrm{specimen}}}{L_0} = \frac{0.00030\,\mathrm{m}}{0.020\,\mathrm{m}} = 0.015 \quad (1.5\%).
+\end{aligned}
+$$
+
+The factor-of-two gap between $10\,\mathrm{MPa}$ and $20\,\mathrm{MPa}$ arises solely from uncorrected machine compliance, not from a change in the specimen. Even after compliance correction, any error or convention mismatch in $A_0$ or $L_0$ propagates directly into $E$, and $E = k_s L_0 / A_0$ remains strictly a uniform uniaxial linear-interval summary rather than a full multiaxial constitutive characterization.
 
 ## Directional differences can survive correction
 
-The synthetic lab supplies two orientations of an invented linear specimen with shared L₀=20 mm and A₀=1 mm². Their assigned stiffnesses are 2000 and 1000 N/m, so corrected moduli are 40 and 20 MPa. A shared machine compliance 0.00050 m/N compresses their apparent stiffness ratio from two to one and a half. Correcting that common term recovers the stipulated directional difference rather than removing it.
+The synthetic virtual lab supplies two orientations ($A$ and $B$) of an invented linear specimen sharing $L_0 = 20\,\mathrm{mm} = 0.020\,\mathrm{m}$ and $A_0 = 1\,\mathrm{mm^2} = 1.0 \times 10^{-6}\,\mathrm{m^2}$, with true stiffnesses $k_A = 2{,}000\,\mathrm{N/m}$ ($E_A = 40\,\mathrm{MPa}$) and $k_B = 1{,}000\,\mathrm{N/m}$ ($E_B = 20\,\mathrm{MPa}$), tested on a frame with shared compliance $C_m = 0.00050\,\mathrm{m/N}$ ($0.50\,\mathrm{mm/N}$). Comparing raw total compliances and corrected compliances:
 
-The example shows that a real mechanical difference and a measurement bias can coexist. Neither “all instrument error” nor “all material behavior” follows from two raw slopes alone. Independent reference information and geometry provide distinguishing constraints. In a real tissue, recruitment, nonlinear response, rate dependence or changing boundary conditions could also affect an orientation comparison.
+$$
+\begin{aligned}
+C_{\mathrm{tot},A} &= C_m + \frac{1}{k_A} = 0.50 + 0.50 = 1.00\,\mathrm{mm/N}, \qquad C_{\mathrm{tot},B} = C_m + \frac{1}{k_B} = 0.50 + 1.00 = 1.50\,\mathrm{mm/N}, \\
+\frac{k_{\mathrm{app},A}}{k_{\mathrm{app},B}} &= \frac{C_{\mathrm{tot},B}}{C_{\mathrm{tot},A}} = \frac{1.50}{1.00} = 1.50, \qquad \frac{k_A}{k_B} = \frac{C_{\mathrm{tot},B} - C_m}{C_{\mathrm{tot},A} - C_m} = \frac{1.00}{0.50} = 2.00.
+\end{aligned}
+$$
+
+The shared machine compliance compresses the apparent stiffness ratio from $2.0$ down to $1.5$, yet subtracting $C_m$ recovers the true $2:1$ directional contrast rather than erasing it. A genuine anisotropic difference and a systematic measurement bias can coexist; neither "all instrument error" nor "all material behavior" follows from raw slopes without independent calibration. In real tissues, fiber recruitment, nonlinearity, strain-rate sensitivity, and grip boundary conditions can further complicate orientation comparisons.
 
 ## Inference can be sensitive
 
-Specimen compliance is a difference of measured or inferred slopes. When machine compliance dominates, that difference can be small, making its relative uncertainty large. Inverting it for stiffness magnifies the consequence. A visually straight total-displacement plot does not establish precise specimen stiffness, because a straight line is compatible with many partitions of the same total compliance.
+Because $k_s = (C_{\mathrm{total}} - C_m)^{-1}$ inverts a difference of fitted slopes, uncertainty amplifies sharply whenever the specimen is much stiffer than the frame ($C_s \ll C_m$). Differentiating $k_s$ with respect to an error $\delta C_s = \delta(C_{\mathrm{total}} - C_m)$ gives the relative-sensitivity magnification factor:
 
-For example, doubling specimen stiffness with a fixed machine compliance halves only the specimen term, not the entire observed displacement. In the limit of an infinitely stiff specimen, apparent stiffness approaches 1/C_m rather than infinity. That limiting case is a useful test of a proposed correction formula. In the limit C_m→0, apparent and specimen stiffness coincide.
+$$
+\frac{\delta k_s}{k_s} = -\frac{\delta C_s}{C_s} = -\left(1 + \frac{C_m}{C_s}\right)\frac{\delta C_s}{C_{\mathrm{total}}} = -(1 + k_s C_m)\,\frac{\delta C_s}{C_{\mathrm{total}}}.
+$$
 
-An additive offset can also vary between groups or drift with time. The present construction assumes one shared offset and compliance; balanced repeats do not establish those conditions for a real system. A one-dimensional calibration cannot remove every possible grip slip, force-channel gain, geometry error or nonlinear machine response.
+When $C_m \gg C_s$ ($k_s C_m \gg 1$), a small fractional error in total or reference slope produces a large fractional error in inferred $k_s$. A visually straight $d_{\mathrm{rep}}(F)$ plot does not guarantee precise specimen stiffness, because the same total slope $C_{\mathrm{total}}$ can be partitioned in many ways between $C_m$ and $C_s$.
+
+Limiting cases check the series formula cleanly:
+
+$$
+\begin{aligned}
+\lim_{k_s \to \infty} k_{\mathrm{app}} &= \lim_{k_s \to \infty} \frac{1}{C_m + 1/k_s} = \frac{1}{C_m}, \\
+\lim_{C_m \to 0} k_{\mathrm{app}} &= \lim_{C_m \to 0} \frac{1}{C_m + 1/k_s} = k_s.
+\end{aligned}
+$$
+
+Doubling $k_s$ at fixed $C_m$ halves only the specimen term $F/k_s$, not the total reported displacement. Furthermore, offsets $d_0$ can drift across runs, and a scalar linear calibration cannot eliminate grip slip, force-channel gain error, cross-sectional measurement bias, or nonlinear frame deformation.
 
 ## Evidence for the preserved case
 
-The preserved tendon self-assessment case asks for orientation, geometry, hydration, temperature, strain rate and modulus definition. The lab addresses only a subset: fixed geometry, assigned orientation and a declared linear machine/reference model. It does not validate an actual tendon experiment or prove that a direction-dependent apparent modulus has one universal cause.
+The preserved tendon self-assessment case asks for specimen orientation, geometry, hydration, temperature, strain rate, and modulus definition. The synthetic lab addresses only a narrow subset: fixed geometry, assigned orientation, and a declared linear machine/reference series model. It does not validate an actual tendon measurement or prove that a directional apparent modulus has one universal cause.
 
-Discussion should separate what was supplied independently from what was fitted to the same observations. The reference supplies machine information under a stipulated zero-compliance assumption; specimen slopes then supply corrected directional stiffness. Reporting more digits cannot replace missing calibration or specimen metadata. These distinctions connect the earlier force, energy and material models to the observation used to test them.
+Rigorous reporting separates what was stipulated independently (geometry, reference compliance) from what was fitted to observations (intercepts, slopes). Reporting extra decimal places cannot compensate for missing calibration or specimen metadata; these inference rules link the earlier force, energy, and constitutive models to experimental observation.
 
 ## Worked example
 
-At 0.30 N, add offset 2.0 mm, machine elongation 0.30 mm and specimen elongation 0.30 mm for reported 2.60 mm. Fit total compliance independently of the intercept, subtract the known reference contribution to obtain machine compliance and remove it before inversion. Convert corrected 1000 N/m to 20 MPa with the stated geometry, versus apparent 10 MPa. In the separate lab orientation pair, recover the two-to-one corrected ratio while preserving the shared reporting terms.
+**Problem.** For $d_0 = 0.0020\,\mathrm{m}$, $C_m = 0.0010\,\mathrm{m/N}$, $k_s = 1{,}000\,\mathrm{N/m}$, $L_0 = 0.020\,\mathrm{m}$, and $A_0 = 1.0 \times 10^{-6}\,\mathrm{m^2}$ at $F = 0.30\,\mathrm{N}$, compute $d_{\mathrm{rep}}$, $C_{\mathrm{total}}$, $k_{\mathrm{app}}$, corrected $k_s$, $E_{\mathrm{corr}}$, and $E_{\mathrm{app}}$, and verify how the lab's $C_m = 0.00050\,\mathrm{m/N}$ affects the $2:1$ orientation pair.
+
+**Step 1 (forward displacement ledger).** At $F = 0.30\,\mathrm{N}$, add offset $2.00\,\mathrm{mm}$, machine deformation $0.30\,\mathrm{mm}$, and specimen elongation $0.30\,\mathrm{mm}$ to obtain $d_{\mathrm{rep}} = 2.60\,\mathrm{mm}$.
+
+**Step 2 (slope subtraction and modulus conversion).** Fit total compliance $C_{\mathrm{total}} = 0.0020\,\mathrm{m/N}$ ($k_{\mathrm{app}} = 500\,\mathrm{N/m}$) independently of $d_0$, subtract $C_m = 0.0010\,\mathrm{m/N}$ to recover $C_s = 0.0010\,\mathrm{m/N}$ and $k_s = 1{,}000\,\mathrm{N/m}$, and multiply by $L_0/A_0 = 2.0 \times 10^4\,\mathrm{m^{-1}}$ to obtain $E_{\mathrm{corr}} = 20\,\mathrm{MPa}$ versus $E_{\mathrm{app}} = 10\,\mathrm{MPa}$.
+
+**Step 3 (orientation ratio recovery).** In the synthetic lab pair ($C_{\mathrm{tot},A} = 1.00\,\mathrm{mm/N}$, $C_{\mathrm{tot},B} = 1.50\,\mathrm{mm/N}$, $C_m = 0.50\,\mathrm{mm/N}$), subtracting $C_m$ recovers $k_A/k_B = (1.50 - 0.50)/(1.00 - 0.50) = 2.0$ from the compressed apparent ratio $1.5$.
 
 ## Common mistakes
 
-Do not add series stiffnesses, treat an intercept correction as a slope correction or assume a finite reference is perfectly rigid without a declared model. Check positive corrected compliance, consistent geometry and sensitivity before interpreting a modulus. A residual difference after calibration is not automatically a uniquely identified material cause.
+Do not add series stiffnesses ($k_{\mathrm{app}} \neq k_m + k_s$), mistake zero-load offset subtraction for slope calibration, or assume a finite reference block has $C_{\mathrm{ref}} = 0$ without checking its compliance. Always verify positive corrected specimen compliance ($C_{\mathrm{total}} > C_m$), consistent geometry ($L_0, A_0$), and sensitivity magnification ($1 + k_s C_m$) before interpreting a modulus difference as a unique material mechanism.
 
 ## Limits of this lesson
 

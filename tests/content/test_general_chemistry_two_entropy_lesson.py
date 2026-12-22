@@ -40,7 +40,7 @@ NUMERIC_KEYS = {
 def test_entropy_lesson_is_bounded_and_scheduled_before_free_energy():
     module = next(m for m in MANIFEST["modules"] if m["id"] == "general-chemistry-2-module-22")
     lesson = module["lessons"][0]
-    assert MANIFEST["version"] == "0.7.1"
+    assert MANIFEST["version"] == "0.8.0"
     assert lesson["id"] == LESSON_ID
     assert lesson["reading"] == "modules/22-entropy-second-and-third-laws.md"
     assert lesson["objectives"] == [
@@ -126,22 +126,22 @@ def test_entropy_reading_statements_match_the_model():
         encoding="utf-8"
     )
     for fragment in [
-        "ΔS = q_rev / T",
-        "S = k_B ln W",
-        "ΔS_univ = ΔS_sys + ΔS_surr",
-        "ΔS_univ = ΔS_sys − ΔH_sys/T = −ΔG_sys/T",
-        "ΔS° = Σ ν S°(products) − Σ ν S°(reactants)",
+        r"\Delta S = \frac{q_{\mathrm{rev}}}{T}",
+        r"S &= k_{\mathrm{B}} \ln W",
+        r"\Delta S_{\mathrm{univ}} &= \Delta S_{\mathrm{sys}} + \Delta S_{\mathrm{surr}}",
+        r"= \Delta S_{\mathrm{sys}} - \frac{\Delta H_{\mathrm{sys}}}{T}",
+        r"\Delta S^\circ = \sum_i \nu_i S^\circ(\text{products}) - \sum_j \nu_j S^\circ(\text{reactants})",
         "900 J",
         "3.00 J/K",
         "7.20 kJ/mol",
         "30.0 J/(mol·K)",
         "+108.0 J/(mol·K)",
         "+20.0 J/K",
-        "pure, perfect crystalline substance at `0 K`",
+        r"pure, perfect crystalline substance at $0\ \mathrm{K}$",
         "glasses",
     ]:
         assert fragment in text
-    assert "ΔG_sys/T" in text and "constant temperature and pressure" in text
+    assert r"-\frac{\Delta G_{\mathrm{sys}}}{T}" in text and "constant temperature and pressure" in text
     assert "degrees Celsius" in text and "0.375" in text
     assert not re.search(r"!\[[^\]]*\]\(", text)
     assert len(text.split()) > 700

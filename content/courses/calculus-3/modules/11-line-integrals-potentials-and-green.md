@@ -8,39 +8,124 @@
 
 ## Two kinds of path accumulation
 
-For a scalar C on a curve r(t), the arc-length integral is ∫C(r(t))|r′(t)|dt. It weights by nonnegative length. For a vector field F, work or circulation is ∫F(r(t))·r′(t)dt. It weights by directed displacement. Reversing a single traversal preserves the scalar integral but changes the sign of the vector integral. A physical work interpretation also needs compatible force and displacement units.
+Given a smooth parameterized curve $\mathbf{r}(t)$ for $a \le t \le b$, a scalar field $C$ integrates against the nonnegative arc-length element $ds = \|\mathbf{r}'(t)\|\,dt$, whereas a vector field $\mathbf{F}$ integrates against the oriented tangent displacement $d\mathbf{r} = \mathbf{r}'(t)\,dt$:
 
-For the synthetic straight path r(t)=(3t,4t), 0≤t≤1, and scalar C(x,y)=x, the speed is 5 and C=3t. Thus the scalar integral is ∫₀¹15t dt=7.5 in the corresponding scalar-times-length units. Omitting speed would integrate with respect to the parameter instead of distance. Replacing it with an endpoint displacement is valid only if the chosen calculation actually matches this straight one-way path.
+$$
+\begin{aligned}
+\text{Scalar arc-length integral:} \qquad &\int_C C\,ds = \int_a^b C\bigl(\mathbf{r}(t)\bigr)\,\|\mathbf{r}'(t)\|\,dt, \\
+\text{Oriented vector work/circulation:} \qquad &\int_C \mathbf{F} \cdot d\mathbf{r} = \int_a^b \mathbf{F}\bigl(\mathbf{r}(t)\bigr) \cdot \mathbf{r}'(t)\,dt.
+\end{aligned}
+$$
+
+Reversing a single traversal preserves the scalar arc-length integral ($\int_{-C} C\,ds = \int_C C\,ds$) but negates the vector line integral ($\int_{-C} \mathbf{F}\cdot d\mathbf{r} = -\int_C \mathbf{F}\cdot d\mathbf{r}$). A physical work interpretation also requires compatible force and displacement units.
+
+For the synthetic straight path $\mathbf{r}(t) = (3t, 4t)$, $0 \le t \le 1$, and scalar field $C(x, y) = x$, the tangent velocity is $\mathbf{r}'(t) = (3, 4)$ with constant speed $\|\mathbf{r}'(t)\| = \sqrt{3^2 + 4^2} = 5$, and $C(\mathbf{r}(t)) = 3t$. Thus
+
+$$
+\int_C C\,ds = \int_0^1 (3t)(5)\,dt = \int_0^1 15t\,dt = \left[\frac{15}{2}\,t^2\right]_0^1 = 7.5
+$$
+
+in the corresponding scalar-times-length units. Omitting the speed factor $5$ would integrate with respect to the parameter $t$ instead of arc length $s$. Replacing arc length by endpoint displacement works only because this particular path is a straight one-way segment.
 
 ## A potential supplies endpoint values
 
-The field F=(2xy,x²) is the gradient of φ=x²y. Along a smooth path, F·r′ is dφ(r(t))/dt by the chain rule. Consequently ∫F·dr=φ(end)−φ(start), independent of the particular path within the potential's domain. From (0,0) to (2,1), the work is 4. Along r(t)=(t,t²) from t=0 to 1, the integrand is 4t³, whose integral is 1, matching the different endpoint potential difference.
+A vector field $\mathbf{F}$ is **conservative** on a domain $\Omega$ if $\mathbf{F} = \nabla\varphi$ for some $C^1$ scalar potential $\varphi$ defined on all of $\Omega$. Along any smooth path $\mathbf{r}(t)$ from $\mathbf{a} = \mathbf{r}(a)$ to $\mathbf{b} = \mathbf{r}(b)$ lying inside $\Omega$, the chain rule turns the integrand into an exact time derivative, giving the Fundamental Theorem of Line Integrals:
 
-Path independence does not mean that all endpoints give the same work. It means that fixed endpoints give the same result across admissible paths. A closed loop in this globally defined potential field has zero circulation. A vector field may also have a potential only on a restricted domain; that domain belongs to the claim.
+$$
+\int_C \nabla\varphi \cdot d\mathbf{r}
+= \int_a^b \nabla\varphi\bigl(\mathbf{r}(t)\bigr) \cdot \mathbf{r}'(t)\,dt
+= \int_a^b \frac{d}{dt}\,\varphi\bigl(\mathbf{r}(t)\bigr)\,dt
+= \varphi(\mathbf{b}) - \varphi(\mathbf{a}).
+$$
 
-For a continuously differentiable planar field F=(P,Q), a necessary local condition for a potential is Q_x−P_y=0. On a simply connected open region with the usual smoothness conditions, this condition is also sufficient. A hole can obstruct the global conclusion. “Curl zero” must therefore be paired with domain information, rather than used as a universal path-independence certificate.
+Take the planar field $\mathbf{F}(x, y) = (2xy, x^2)$. Checking partial derivatives confirms $\mathbf{F} = \nabla\varphi$ globally on $\mathbb{R}^2$ for $\varphi(x, y) = x^2 y$. Therefore:
+
+$$
+\begin{aligned}
+\text{From } (0, 0) \text{ to } (2, 1): &\quad \int_C \mathbf{F} \cdot d\mathbf{r} = \varphi(2, 1) - \varphi(0, 0) = (2^2)(1) - 0 = 4, \\[4pt]
+\text{Along } \mathbf{r}(t) = (t, t^2),\; 0 \le t \le 1: &\quad \int_0^1 (2t^3, t^2) \cdot (1, 2t)\,dt = \int_0^1 4t^3\,dt = 1 = \varphi(1, 1) - \varphi(0, 0).
+\end{aligned}
+$$
+
+Path independence does not mean every pair of endpoints yields the same work; it means *fixed* endpoints yield the same work along every admissible path inside $\Omega$. Consequently, every closed loop inside the potential's domain has zero circulation ($\oint_C \nabla\varphi \cdot d\mathbf{r} = 0$). A field may also admit a potential only on a restricted subdomain; that domain is an essential part of the claim.
+
+For a $C^1$ planar field $\mathbf{F} = (P, Q)$ on an open set $\Omega$, equality of mixed partials ($\varphi_{xy} = \varphi_{yx}$) yields the necessary local condition
+
+$$
+\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} = 0.
+$$
+
+If $\Omega$ is **simply connected** (every closed loop in $\Omega$ can be shrunk to a point without leaving $\Omega$), this zero-curl condition is also sufficient for a global potential on $\Omega$. A hole in $\Omega$ can obstruct the global conclusion. "Curl zero" must always be paired with domain topology rather than treated as a universal certificate of path independence.
 
 ## Circulation and Green's theorem
 
-For a positively oriented, simple, closed planar boundary around a suitable region D, Green's circulation theorem gives ∮P dx+Q dy=∬_D(Q_x−P_y)dA, assuming the field is continuously differentiable on an open neighborhood of the region and boundary. Positive orientation means counterclockwise around an ordinary outer boundary so the region stays on the left. Inner boundaries of holes have the opposite orientation under the same left-side convention.
+Let $D \subset \mathbb{R}^2$ be a compact region bounded by a positively oriented, piecewise smooth, simple closed curve $\partial D$, and let $\mathbf{F} = (P, Q)$ be $C^1$ on an open neighborhood of $D$. Green's circulation theorem states
 
-For F=(−y,x), the scalar curl is 2. The counterclockwise unit circle therefore has circulation 2π. Direct parameterization r=(cos t,sin t) gives F·r′=1, integrated from zero to 2π, confirming the result. For the rectangle [0,2]×[0,1], circulation is 2 times area 2, or 4. Reversing orientation negates either answer.
+$$
+\oint_{\partial D} \bigl(P\,dx + Q\,dy\bigr)
+= \iint_D \left(\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y}\right) dA.
+$$
 
-The geometric region used by Green's theorem must match the boundary. A self-crossing curve or a repeatedly traced circle needs an explicitly appropriate treatment; the simple-boundary statement cannot be applied by silently ignoring multiplicity. A finite numerical line integral can be computed for many paths, but that does not establish the hypotheses of a theorem converting it to a region integral.
+Positive orientation keeps the interior of $D$ on the left as one walks along $\partial D$: counterclockwise on an outer boundary, and clockwise on the inner boundary of any hole.
+
+For the rotation field $\mathbf{F}(x, y) = (-y, x)$, the scalar curl is constant: $Q_x - P_y = 1 - (-1) = 2$. Comparing direct parameterization with Green's theorem on the unit disk $D_1$ and rectangle $R = [0, 2] \times [0, 1]$ gives
+
+$$
+\begin{aligned}
+\text{Unit circle } \mathbf{r}(t) = (\cos t, \sin t): &\quad
+\oint_{\partial D_1} \mathbf{F} \cdot d\mathbf{r} = \int_0^{2\pi} (-\sin t, \cos t) \cdot (-\sin t, \cos t)\,dt = \int_0^{2\pi} 1\,dt = 2\pi, \\
+&\quad \iint_{D_1} 2\,dA = 2 \cdot \operatorname{Area}(D_1) = 2\pi; \\[6pt]
+\text{Rectangle } R = [0, 2] \times [0, 1]: &\quad
+\oint_{\partial R} \mathbf{F} \cdot d\mathbf{r} = \iint_R 2\,dA = 2 \times (2 \cdot 1) = 4.
+\end{aligned}
+$$
+
+Reversing either boundary orientation negates the circulation ($-2\pi$ and $-4$). The geometric region in Green's theorem must match the oriented boundary: a self-crossing path or a loop traversed multiple times requires splitting or multiplicity accounting rather than applying the simple-boundary formula blindly.
 
 ## A hole changes the conclusion
 
-The vortex field F=(−y/(x²+y²),x/(x²+y²)) is smooth away from the origin and has zero scalar curl there. On the counterclockwise unit circle its work integrand is again 1, so circulation is 2π. This does not contradict Green's theorem: the field is undefined at the origin inside the disk, so its required smoothness neighborhood is missing.
+Consider the planar vortex field defined on the punctured plane $\mathbb{R}^2 \setminus \{(0, 0)\}$:
 
-On an annulus excluding the origin, the theorem applies with both outer and inner boundaries. The counterclockwise outer-circle circulation is 2π, while the clockwise inner-circle circulation is −2π, giving net zero, consistent with zero curl throughout the annulus. Omitting the inner boundary would change the region's boundary and break the calculation.
+$$
+\mathbf{F}(x, y) = \left(-\frac{y}{x^2 + y^2},\; \frac{x}{x^2 + y^2}\right), \qquad (x, y) \ne (0, 0).
+$$
+
+Direct differentiation away from the origin shows its scalar curl vanishes identically:
+
+$$
+\begin{aligned}
+\frac{\partial Q}{\partial x} &= \frac{(x^2 + y^2) - x(2x)}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \\
+\frac{\partial P}{\partial y} &= -\frac{(x^2 + y^2) - y(2y)}{(x^2 + y^2)^2} = \frac{y^2 - x^2}{(x^2 + y^2)^2}, \\
+\frac{\partial Q}{\partial x} - \frac{\partial P}{\partial y} &= 0 \qquad \forall (x, y) \ne (0, 0).
+\end{aligned}
+$$
+
+Yet on the counterclockwise unit circle $C_1$: $\mathbf{r}(t) = (\cos t, \sin t)$, $0 \le t \le 2\pi$,
+
+$$
+\oint_{C_1} \mathbf{F} \cdot d\mathbf{r}
+= \int_0^{2\pi} (-\sin t, \cos t) \cdot (-\sin t, \cos t)\,dt = 2\pi \ne 0.
+$$
+
+This does **not** contradict Green's theorem: $\mathbf{F}$ is singular at the origin inside the unit disk, so the $C^1$ hypothesis fails on the disk (and $\mathbb{R}^2 \setminus \{(0, 0)\}$ is not simply connected).
+
+On an annulus $A = \{r_0 \le r \le 1\}$ excluding the origin ($0 < r_0 < 1$), $\mathbf{F}$ is smooth throughout $A$, and Green's theorem applies to the complete oriented boundary $\partial A = C_{\text{outer}}^{(\text{CCW})} \cup C_{\text{inner}}^{(\text{CW})}$:
+
+$$
+\oint_{C_{\text{outer}}^{(\text{CCW})}} \mathbf{F} \cdot d\mathbf{r}
++ \oint_{C_{\text{inner}}^{(\text{CW})}} \mathbf{F} \cdot d\mathbf{r}
+= 2\pi + (-2\pi) = 0 = \iint_A (Q_x - P_y)\,dA.
+$$
+
+Omitting the clockwise inner boundary changes the topological boundary of $A$ and breaks the theorem identity.
 
 ## Worked example
 
-Compare the gradient field (2xy,x²) and rotation field (−y,x). For the first, identify φ=x²y and use endpoint differences, obtaining 4 for (0,0) to (2,1). For the second, a counterclockwise unit circle has curl integral 2 times disk area, or 2π, and a direct parameter calculation agrees. Now change to the vortex field: the circle integral still equals 2π, although local curl is zero away from the origin. The missing origin prevents using the disk as a smooth theorem region. Formula, orientation and domain all contribute to the answer.
+Compare the conservative field $\mathbf{F}_1 = (2xy, x^2)$, the rotation field $\mathbf{F}_2 = (-y, x)$, and the vortex field $\mathbf{F}_3 = (-y/(x^2 + y^2),\, x/(x^2 + y^2))$. For $\mathbf{F}_1$, identifying $\varphi = x^2 y$ gives work $\varphi(2, 1) - \varphi(0, 0) = 4$ from $(0, 0)$ to $(2, 1)$ along any smooth path. For $\mathbf{F}_2$, the counterclockwise unit circle has curl integral $2 \times \pi = 2\pi$, matching direct parameterization. For $\mathbf{F}_3$, the unit circle integral is still $2\pi$ even though $Q_x - P_y = 0$ everywhere away from $(0, 0)$: the excised origin prevents applying Green's theorem to the filled disk. Formula, orientation and domain topology all jointly govern the answer.
 
 ## Common mistakes and checks
 
-Do not substitute ds for dr in work, or drop |r′| from a scalar line integral. Do not infer a global potential from zero curl without domain conditions. Specify the loop's orientation and each hole's boundary direction. Check a proposed potential by differentiating every component; matching only one component leaves room for an additional variable-dependent term.
+Do not substitute scalar $ds$ for vector $d\mathbf{r}$ in work integrals, and do not drop $\|\mathbf{r}'(t)\|$ from a scalar line integral. Do not infer a global potential from $Q_x - P_y = 0$ without checking simple connectivity and singularities. State the loop orientation and every hole's boundary direction explicitly. Verify any candidate potential $\varphi$ by differentiating *every* coordinate component ($\varphi_x = P$ and $\varphi_y = Q$); matching only one component leaves an undetermined function of the other variable.
 
 ## Limits of this lesson
 

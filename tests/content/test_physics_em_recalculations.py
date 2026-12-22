@@ -472,17 +472,17 @@ def test_field_source_lesson_statements_match_numerical_biot_savart():
     assert round(loop_torque(100, 0.05, 0.02 / math.sqrt(math.pi), 0.10, math.pi / 2) * 1e4, 2) == 2.0
     assert round(2 * moment * 0.20 * 1e4, 2) == 6.28
     for phrase in (
-        "that is **15.7 μT**",
-        "to **5.55 μT**",
-        "B = **28.3 μT**",
-        "= **14.1 μT**",
-        "**500 μT** at r = 1.0 mm and 1000 μT at the surface",
-        "**1.00 mT** at r = 0.040 m and 0.667 mT at r = 0.060 m",
-        "this is **240 μN/m**",
-        "**1.57 × 10⁻³ A·m²**",
-        "**1.57 × 10⁻⁴ N·m**",
-        "about 1.5%",
-        "= 2.83 μT",
+        r"\mathbf{15.7\,\mu\mathrm{T}}",
+        r"\mathbf{5.55\,\mu\mathrm{T}}",
+        r"B = \mathbf{28.3\,\mu\mathrm{T}}",
+        r"B_{\mathrm{square}} = \mathbf{14.1\,\mu\mathrm{T}}",
+        r"B = \mathbf{500\,\mu\mathrm{T}}$ at $r = 1.0\,\mathrm{mm}$, peaks at $1000\,\mu\mathrm{T}$ at the surface",
+        r"B = \mathbf{1.00\,\mathrm{mT}}$ at $r = 0.040\,\mathrm{m}$ and $0.667\,\mathrm{mT}$ at $r = 0.060\,\mathrm{m}$",
+        r"\mathbf{240\,\mu\mathrm{N/m}}",
+        r"\mathbf{1.57 \times 10^{-3}\,\mathrm{A\cdot m}^2}",
+        r"\mathbf{1.57 \times 10^{-4}\,\mathrm{N\cdot m}}",
+        r"about $1.5\%$",
+        r"= 2.83\,\mu\mathrm{T}.",
     ):
         assert phrase in text, phrase
 

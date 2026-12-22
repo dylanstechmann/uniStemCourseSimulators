@@ -77,9 +77,12 @@ def test_acid_base_reading_numbers_recompute():
     assert 0.863 * 200 / 40 == pytest.approx(4.32, abs=0.0051) and 0.863 * 200 / 28 == pytest.approx(6.16, abs=0.005)
     assert (0.863 * 200 / 28) / (0.863 * 200 / 40) - 1 == pytest.approx(0.43, abs=0.005)
     assert ph(30, 60) == pytest.approx(7.32, abs=0.005) and ph(24, 60) == pytest.approx(7.22, abs=0.005)
-    stated(R24, "pH = 6.1 + log₁₀ 20 = 7.40", "about 39.7 nmol/L", "log₁₀ 2 = 0.30", "ratio is 24/2.0 = 12 and pH = 6.1 + log₁₀ 12 = 7.18",
-           "pH = 6.1 + log₁₀ 14.3 = 7.255", "6.16 L/min", "an increase of 43%", "G = d/e − 1 = 1.06", "removed 1 − e/d = 51%",
-           "ratio of 30/1.8 = 16.7 and pH = 7.32", "7.22 that the acute case would show")
+    stated(R24, r"\mathrm{pH} &= 6.1 + \log_{10}(20) = 7.401 \approx 7.40", r"\approx 39.7\;\mathrm{nmol/L}",
+           r"-\log_{10}(2) \approx -0.30", r"\frac{24}{2.0} = 12 \implies \mathrm{pH} = 6.1 + \log_{10}(12) = 7.18",
+           r"\mathrm{pH}_{\mathrm{comp}} = 6.1 + \log_{10}(14.3) = 7.255", r"6.16\;\mathrm{L/min}", r"(+43\%)",
+           r"G &= \frac{d}{e} - 1 = \frac{0.301}{0.146} - 1 = 1.06", r"1 - \frac{e}{d} = 0.51 \quad (51\%)",
+           r"\frac{30}{1.8} = 16.7 \implies \mathrm{pH} = 6.1 + \log_{10}(16.7) = 7.32",
+           r"\mathrm{pH} = 6.1 + \log_{10}\!\left(\frac{24}{1.8}\right) = 7.22")
 
 
 def test_daily_ledger_and_filtered_load_by_simulation():
@@ -89,13 +92,20 @@ def test_daily_ledger_and_filtered_load_by_simulation():
     assert bicarbonate == pytest.approx(19.0) and ph(bicarbonate, 40) == pytest.approx(7.30, abs=0.005)
     assert 10 / 14 == pytest.approx(0.71, abs=0.005)
     assert 180 * 24 == 4320 and 0.01 * 180 * 24 == pytest.approx(43.2)
-    stated(R24, "180 × 24 = 4320 mmol/day", "loses 43.2 mmol/day", "10/14 = 0.71 mmol/L per day", "24 − 5 = 19 mmol/L", "pH would be 6.1 + log₁₀(19/1.2) = 7.30")
+    stated(R24, r"(180\;\mathrm{L/day})(24\;\mathrm{mmol/L}) = 4320\;\mathrm{mmol/day}",
+           r"0.01\,\dot{F}_{\mathrm{HCO}_3^-} = 43.2\;\mathrm{mmol/day}",
+           r"-\frac{10}{14} = -0.71\;\mathrm{mmol\cdot L^{-1}\cdot day^{-1}}",
+           r"24 - 5 = 19\;\mathrm{mmol/L}",
+           r"6.1 + \log_{10}\!\left(\frac{19}{1.2}\right) = 7.30")
 
 
 def test_anion_gap_and_co2_fick_numbers():
     assert 140 - 104 - 24 == 12 and 140 - 104 - 12 == 24 and 140 - 116 - 12 == 12
     assert 200 / 5 == 40 and 250 / 5 == 50
-    stated(R24, "AG = 12", "AG = 140 − 104 − 12 = 24", "AG = 140 − 116 − 12 = 12", "200/5 = 40 mL/L", "50 mL/L")
+    stated(R24, r"\mathrm{AG} = 140 - 104 - 24 = 12\;\mathrm{mmol/L}",
+           r"\mathrm{AG} = 140 - 104 - 12 = 24\;\mathrm{mmol/L}",
+           r"\mathrm{AG} = 140 - 116 - 12 = 12\;\mathrm{mmol/L}",
+           r"\frac{200}{5} = 40\;\mathrm{mL/L}", r"\frac{250}{5} = 50\;\mathrm{mL/L}")
 
 
 def test_acid_base_worked_example_recomputes():
@@ -104,8 +114,10 @@ def test_acid_base_worked_example_recomputes():
     d, e = 7.401 - uncompensated, 7.401 - compensated
     assert d == pytest.approx(0.204, abs=5e-4) and e == pytest.approx(0.079, abs=5e-4)
     assert d / e - 1 == pytest.approx(1.58, abs=0.01) and 1 - e / d == pytest.approx(0.61, abs=0.005)
-    stated(R24, "pH = 6.1 + log₁₀ 12.5 = 7.197", "d = 7.401 − 7.197 = 0.204", "pH = 6.1 + 1.222 = 7.322", "e = 7.401 − 7.322 = 0.079",
-           "G = d/e − 1 = 0.204/0.079 − 1 = 1.58", "removed 1 − 0.079/0.204 = 61%")
+    stated(R24, r"\mathrm{pH} = 6.1 + \log_{10}(12.5) = 7.197", r"d = 7.401 - 7.197 = 0.204",
+           r"\mathrm{pH} = 6.1 + 1.222 = 7.322", r"e = 7.401 - 7.322 = 0.079",
+           r"G = \frac{d}{e} - 1 = \frac{0.204}{0.079} - 1 = 1.58",
+           r"1 - \frac{0.079}{0.204} = 0.61 \quad (61\%)")
 
 
 def test_cardiac_timing_table_and_optimum_by_integration():
@@ -125,7 +137,8 @@ def test_cardiac_timing_table_and_optimum_by_integration():
     # diastole absorbs most of the shortening when the rate doubles
     t60, t120 = (0.15 + 0.2 * 1.0, 1.0 - 0.35), (0.15 + 0.2 * 0.5, 0.5 - 0.25)
     assert 1 - t120[0] / t60[0] == pytest.approx(0.29, abs=0.005) and 1 - t120[1] / t60[1] == pytest.approx(0.62, abs=0.005)
-    stated(R25, "cut systole by 29% and diastole by 62%", "peaks near 126 beats per minute at about 6.08 L/min")
+    stated(R25, "cut systole by $29\\%$ and diastole by $62\\%$",
+           r"peaks near $126\;\mathrm{beats/min}$ at about $6.08\;\mathrm{L/min}$")
 
 
 def test_stiffer_ventricle_and_worked_example():
@@ -138,8 +151,11 @@ def test_stiffer_ventricle_and_worked_example():
     stiff = filling(90, tau=0.40)
     assert stiff[1] == pytest.approx(99.3, abs=0.05) and stiff[2] == pytest.approx(49.3, abs=0.05) and stiff[3] == pytest.approx(4.44, abs=0.005)
     assert 1 - stiff[3] / co == pytest.approx(0.21, abs=0.005)
-    stated(R25, "= 130 − 80 × 0.216 = 112.7 mL", "so SV = 62.7 mL", "CO = 90 × 62.7 = 5.65 L/min", "EDV = 130 − 80 × 0.384 = 99.3 mL",
-           "SV = 49.3 mL and CO = 4.44 L/min, a loss of about 21%", "SV becomes 56.5 mL and CO 4.24 L/min", "CO is 4.46 L/min against 6.07")
+    stated(R25, r"= 130 - 80(0.216) = 112.7\;\mathrm{mL}", r"\mathrm{SV} = 62.7\;\mathrm{mL}",
+           r"\mathrm{CO} = 90 \times 62.7 = 5.65\;\mathrm{L/min}", r"\mathrm{EDV} = 130 - 80(0.384) = 99.3\;\mathrm{mL}",
+           r"\mathrm{SV} = 49.3\;\mathrm{mL}, \qquad \mathrm{CO} = 4.44\;\mathrm{L/min} \quad (-21\%)",
+           r"\mathrm{SV} = 56.5\;\mathrm{mL}\;(\text{vs. }68.7), \qquad \mathrm{CO} = 4.24\;\mathrm{L/min}",
+           r"\mathrm{CO} = 4.46\;\mathrm{L/min}\;(\text{vs. }6.07)")
 
 
 def test_valve_logic_assigns_the_phases_stated_in_the_reading():
@@ -147,7 +163,8 @@ def test_valve_logic_assigns_the_phases_stated_in_the_reading():
     assert phase(60, 8, 100, falling=True) == "isovolumic relaxation" and phase(60, 8, 100, falling=False) == "isovolumic contraction"
     assert phase(118, 8, 116, falling=False) == "ejection"
     assert (120 - 50, (120 - 50) / 120) == (70, pytest.approx(0.583, abs=5e-4))
-    stated(R25, "EF = 70/120 = 0.583", "volume cannot change", "this is isovolumic relaxation", "the aortic valve is open and the ventricle is ejecting")
+    stated(R25, r"\mathrm{EF} = \frac{\mathrm{SV}}{\mathrm{EDV}} = \frac{70}{120} = 0.583",
+           "volume cannot change", "this is isovolumic relaxation", "the aortic valve is open and the ventricle is ejecting")
 
 
 def test_conduction_and_pacemaker_numbers():
@@ -159,8 +176,10 @@ def test_conduction_and_pacemaker_numbers():
     assert 60 / ((-40 - -60) / 25) == pytest.approx(75) and 60 / ((-40 - -60) / 30) == pytest.approx(90)
     assert (-40 - -60) / (60 / 100) == pytest.approx(33.3, abs=0.05) and (-40 - -60) / 30 == pytest.approx(0.667, abs=5e-4)
     assert 60 / 0.75 == pytest.approx(80)
-    stated(R25, "0.163 s", "0.125 s and the total rises to 0.188 s", "20/25 = 0.80 s, or 75 beats per minute", "raises the rate to 90",
-           "20/0.60 = 33.3 mV/s", "R–R = 0.75 s gives 80 per minute")
+    stated(R25, r"0.163\;\mathrm{s}", r"0.125\;\mathrm{s} \implies t_{\mathrm{tot}}' = 0.050 + 0.125 + 0.013 = 0.188\;\mathrm{s}",
+           r"\frac{20}{25} = 0.80\;\mathrm{s} \implies \mathrm{HR} = 75\;\mathrm{min}^{-1}",
+           r"\mathrm{HR} = 90\;\mathrm{min}^{-1}", r"s = \frac{20}{0.60} = 33.3\;\mathrm{mV/s}",
+           r"$\text{R--R} = 0.75\;\mathrm{s}$ corresponds to $60/0.75 = 80\;\mathrm{beats/min}$")
 
 
 def test_lead_projections_and_einthoven_law():
@@ -176,7 +195,10 @@ def test_lead_projections_and_einthoven_law():
     assert theta == pytest.approx(40.9, abs=0.05) and p == pytest.approx(1.06, abs=0.005)
     assert (lead(p, theta, 0), lead(p, theta, 60), lead(p, theta, 120)) == pytest.approx((0.8, 1.0, 0.2), abs=1e-9)
     assert lead(p, theta, 120) == pytest.approx(1.06 * math.cos(math.radians(-79.1)), abs=5e-3)
-    stated(R25, "II = I + III", "I = 0.6, II = 1.2 and III = 0.6 mV", "θ = 40.9° and p = 1.06 mV", "lead III is II − I = 0.2 mV", "0.866 p")
+    stated(R25, r"\mathrm{II} = \mathrm{I} + \mathrm{III}",
+           r"$\mathrm{I} = 0.6\;\mathrm{mV}$, $\mathrm{II} = 1.2\;\mathrm{mV}$, and $\mathrm{III} = 0.6\;\mathrm{mV}$",
+           r"\theta &= \operatorname{atan2}(0.693,\; 0.800) = 40.9^\circ, \qquad p = \sqrt{0.800^2 + 0.693^2} = 1.06\;\mathrm{mV}",
+           r"\mathrm{III} &= \mathrm{II} - \mathrm{I} = 0.2\;\mathrm{mV}", r"0.866\,p")
 
 
 def test_lessons_are_scheduled_where_the_comparators_place_the_topics():
@@ -196,7 +218,7 @@ def test_lessons_are_scheduled_where_the_comparators_place_the_topics():
             assert f"]({target})" in text and (COURSE / "modules" / target).resolve().exists(), target
         assert "gives no medical advice" in text and "synthetic" in text
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"], MANIFEST["grading_policy"]["mode"]) == (
-        "0.8.1", "partial", "unreviewed", "formative-only")
+        "0.9.0", "partial", "unreviewed", "formative-only")
     objectives = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
     outcomes = {o["id"] for o in MANIFEST["outcomes"]}
     lessons = {x["id"]: x for m in MANIFEST["modules"] for x in m["lessons"]}

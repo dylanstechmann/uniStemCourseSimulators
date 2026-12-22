@@ -370,17 +370,18 @@ def test_gravitation_lesson_statements_match_simulated_orbits():
     assert round((math.sqrt(-2 * potential_per_mass(8.0e6)) - v8) / 1e3, 2) == 2.93
     assert round(G_STIPULATED * 100 * 100 / 1.0**2 * 1e7, 1) == 6.7
     for phrase in (
-        "**g = GM/R² = 9.77 m/s².**",
-        "a quarter, **2.44 m/s²**",
-        "v = **7.56 km/s**",
-        "T = 2πr/v = **5817 s**",
-        "r = (GM T²/4π²)^(1/3) = **4.23 × 10⁷ m**",
+        r"g(R) &= \frac{GM}{R^2} = \frac{4.002 \times 10^{14}\,\mathrm{m^3/s^2}}{(6.4 \times 10^6\,\mathrm{m})^2} = 9.77\,\mathrm{m/s^2}",
+        r"g(2R) &= \frac{GM}{(2R)^2} = \frac{1}{4}\,g(R) = 2.44\,\mathrm{m/s^2}",
+        r"= 7.56\,\mathrm{km/s}",
+        r"= 5817\,\mathrm{s}",
+        r"r = \left(\frac{G M T^2}{4\pi^2}\right)^{1/3}",
+        r"= 4.23 \times 10^7\,\mathrm{m}",
         "about 84% of its surface value",
-        "GMm(1/R − 1/(2r)) = **3.39 × 10¹⁰ J**",
-        "Only 5.4 × 10⁹ J",
+        r"G M m\left(\frac{1}{R} - \frac{1}{2r}\right) = 3.39 \times 10^{10}\,\mathrm{J}",
+        r"Only $5.4 \times 10^9\,\mathrm{J}$",
         "about 9% too large",
-        "= 11.2 km/s**",
-        "T = 2πr/v = 7107 s",
+        r"= 11.2\,\mathrm{km/s}",
+        r"= 7107\,\mathrm{s}",
         "a further 2.93 km/s",
     ):
         assert phrase in text, phrase

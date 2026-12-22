@@ -23,9 +23,9 @@ def test_rc_reading_maps_outcome_and_preserves_legacy_keys():
     text = (COURSE / lesson["reading"]).read_text(encoding="utf-8")
     assert len(text.split()) > 1_000
     for concept in (
-        "τ = RC",
-        "V꜀(t) = Vₛ(1 − e⁻ᵗ⁄τ)",
-        "V꜀(t) = V₀e⁻ᵗ⁄τ",
+        r"\tau = R C",
+        r"V_C(t) &= V_s\left(1 - e^{-t/\tau}\right)",
+        r"V_C(t) = V_0\,e^{-t/\tau}",
         "ohmic resistor",
         "63%",
         "finite input impedance",

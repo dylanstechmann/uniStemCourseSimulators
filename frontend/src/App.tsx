@@ -137,7 +137,10 @@ export default function App() {
         : previous.filter((item) => item !== id),
     );
   }
-  const segments = route.split("/").filter(Boolean);
+  const qIdx = route.indexOf("?");
+  const routePath = qIdx === -1 ? route : route.slice(0, qIdx);
+  const routeQuery = qIdx === -1 ? "" : route.slice(qIdx + 1);
+  const segments = routePath.split("/").filter(Boolean);
   const courseId = segments[0] === "course" ? decode(segments[1]) : undefined;
   const archivedVersion =
     segments[2] === "version" ? decode(segments[3]) : undefined;
@@ -339,11 +342,18 @@ export default function App() {
             </Suspense>
           ) : page === "tools" ? (
             <Suspense fallback={<p role="status">Loading study tools…</p>}>
-              <StudyTools toolId={decode(segments[1])} courses={courses} />
+              <StudyTools
+                toolId={decode(segments[1])}
+                initialQuery={routeQuery}
+                courses={courses}
+              />
             </Suspense>
           ) : page === "bench" ? (
             <Suspense fallback={<p role="status">Loading bench practice…</p>}>
-              <BenchPractice protocolId={decode(segments[1])} />
+              <BenchPractice
+                protocolId={decode(segments[1])}
+                initialQuery={routeQuery}
+              />
             </Suspense>
           ) : page === "notebook" ? (
             <Suspense fallback={<p role="status">Loading notes…</p>}>
