@@ -176,3 +176,88 @@ test("Wave 7 bioethics and biosafety calculators render accessible SVG curves wi
   }
   expect(writes).toEqual([]);
 });
+
+test("Wave 8 newly plotted Study Tools and lazy Bench Practice schematics pass WCAG 2.1 AA and mobile viewport checks", async ({
+  page,
+}) => {
+  const writes: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/api/") &&
+      !["GET", "HEAD", "OPTIONS"].includes(request.method())
+    ) {
+      writes.push(request.url());
+    }
+  });
+
+  for (const target of [
+    {
+      id: "matrix-2x2-eigen-condition",
+      heading: "2×2 matrix eigenvalues & condition number",
+      svgTitle: "2×2 linear map of the unit circle",
+      tableHeader: "Radius ‖Au‖₂",
+    },
+    {
+      id: "projectile-harmonic-dynamics",
+      heading: "Damped spring–mass oscillator",
+      svgTitle: "Damped spring–mass free-release response x(t)",
+      tableHeader: "Displacement x (m)",
+    },
+    {
+      id: "reactor-six-factor",
+      heading: "Six-factor neutron multiplication",
+      svgTitle: "Six-factor keff vs. thermal utilization f",
+      tableHeader: "keff",
+    },
+  ]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`/#/tools/${target.id}`);
+    await expect(
+      page.getByRole("heading", { name: target.heading, exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(
+      page.getByRole("img", { name: target.svgTitle }),
+    ).toBeVisible();
+    await page.getByText("View sampled curve values").click();
+    await expect(
+      page.getByRole("columnheader", { name: target.tableHeader }),
+    ).toBeVisible();
+    const accessibility = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(accessibility.violations).toEqual([]);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  expect(writes).toEqual([]);
+
+  // Verify Wave 8B lazy Bench Practice schematic renders cleanly in live full-stack session
+  await page.setViewportSize({ width: 1280, height: 900 });
+  await page.goto("/#/bench/filter-sterilize-and-qc-a-supplemented-medium");
+  await expect(
+    page.getByRole("heading", { name: "Bench practice", exact: true }),
+  ).toBeVisible();
+  await page.getByRole("button", { name: "Start run", exact: true }).click();
+  await expect(
+    page.getByRole("img", {
+      name: "Supplemented medium filtration, inventory & QC schematic",
+    }),
+  ).toBeVisible();
+  const benchA11y = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+    .analyze();
+  expect(benchA11y.violations).toEqual([]);
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  expect(
+    await page.evaluate(
+      () => document.documentElement.scrollWidth <= window.innerWidth,
+    ),
+  ).toBe(true);
+});

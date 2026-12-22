@@ -1,0 +1,1578 @@
+import type { StudyTool } from "../studyTools";
+import { fmt, sampleIndices } from "./shared";
+import type {
+  CurveMarker,
+  CurvePoint,
+  CurveSeries,
+  StudyToolCurve,
+} from "./shared";
+
+export function buildAutonomousOrFacilitiesCurve(
+  tool: StudyTool,
+  v: Record<string, number>,
+  input: Record<string, string>,
+): StudyToolCurve | null {
+  switch (tool.id) {
+    case "second-order-control-response": {
+      if (v.omegaN <= 0 || v.zeta <= 0) return null;
+      const wn = v.omegaN;
+      const z = v.zeta;
+      const ts =
+        z < 1
+          ? 4 / (z * wn)
+          : 4 / (wn * (z - Math.sqrt(Math.max(0, z * z - 1))));
+      const tMax = Math.max(ts * 1.5, (2 * Math.PI) / wn);
+      const n = 60;
+      const stepPts: CurvePoint[] = [];
+      const evalY = (t: number) => {
+        if (z < 1) {
+          const root = Math.sqrt(1 - z * z);
+          const wd = wn * root;
+          return (
+            1 -
+            Math.exp(-z * wn * t) *
+              (Math.cos(wd * t) + (z / root) * Math.sin(wd * t))
+          );
+        }
+        if (Math.abs(z - 1) < 1e-6) {
+          return 1 - Math.exp(-wn * t) * (1 + wn * t);
+        }
+        const root = Math.sqrt(z * z - 1);
+        const s1 = wn * (z - root);
+        const s2 = wn * (z + root);
+        return (
+          1 - (s2 * Math.exp(-s1 * t) - s1 * Math.exp(-s2 * t)) / (s2 - s1)
+        );
+      };
+      for (let i = 0; i <= n; i += 1) {
+        const t = (i / n) * tMax;
+        stepPts.push({ x: t, y: evalY(t) });
+      }
+      const refLine: CurvePoint[] = [
+        { x: 0, y: 1 },
+        { x: tMax, y: 1 },
+      ];
+      const yMax = Math.max(1.15, ...stepPts.map((p) => p.y)) * 1.08;
+      const markers: CurveMarker[] = [
+        {
+          label: `2% settling ts ≈ ${fmt(ts)} s`,
+          x: ts,
+          y: evalY(ts),
+          tone: "secondary",
+        },
+      ];
+      if (z < 1) {
+        const tp = Math.PI / (wn * Math.sqrt(1 - z * z));
+        markers.unshift({
+          label: `Peak tp = ${fmt(tp)} s`,
+          x: tp,
+          y: evalY(tp),
+          tone: "accent",
+        });
+      }
+      const idxs = sampleIndices(stepPts.length);
+      return {
+        title: "Unit-step response y(t)",
+        caption:
+          "Canonical unit-DC-gain second-order response comparing transient overshoot and settling speed against unity setpoint.",
+        xLabel: "Time t (s)",
+        yLabel: "Normalized output y(t)",
+        xMin: 0,
+        xMax: tMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Step response y(t)",
+            tone: "primary",
+            style: "solid",
+            points: stepPts,
+          },
+          {
+            label: "Unit reference (1.0)",
+            tone: "tertiary",
+            style: "dashed",
+            points: refLine,
+          },
+        ],
+        markers,
+        tableHeaders: ["Time t (s)", "Output y(t)"],
+        tableRows: idxs.map((idx) => [
+          fmt(stepPts[idx].x),
+          fmt(stepPts[idx].y),
+        ]),
+      };
+    }
+
+    case "rlc-impedance-resonance": {
+      if (
+        v.resistance <= 0 ||
+        v.inductance <= 0 ||
+        v.capacitance <= 0 ||
+        v.frequency <= 0
+      )
+        return null;
+      const lH = v.inductance * 1e-3;
+      const cF = v.capacitance * 1e-6;
+      const f0 = 1 / (2 * Math.PI * Math.sqrt(lH * cF));
+      const logF0 = Math.log10(f0);
+      const logFAct = Math.log10(v.frequency);
+      const logMin = Math.min(logF0 - 1, logFAct - 0.3);
+      const logMax = Math.max(logF0 + 1, logFAct + 0.3);
+      const n = 54;
+      const zPts: CurvePoint[] = [];
+      const evalZ = (f: number) => {
+        const w = 2 * Math.PI * f;
+        return Math.hypot(v.resistance, w * lH - 1 / (w * cF));
+      };
+      const zActive = evalZ(v.frequency);
+      const cap = Math.max(v.resistance * 8, zActive * 1.4);
+      for (let i = 0; i <= n; i += 1) {
+        const lf = logMin + (i / n) * (logMax - logMin);
+        zPts.push({ x: lf, y: Math.min(cap, evalZ(10 ** lf)) });
+      }
+      const idxs = sampleIndices(zPts.length);
+      return {
+        title: "Series RLC impedance magnitude vs frequency",
+        caption:
+          "Impedance |Z(f)| reaches its minimum R at resonance f0 where inductive and capacitive reactances cancel.",
+        xLabel: "log₁₀(frequency f in Hz)",
+        yLabel: "Impedance |Z| (Ω)",
+        xMin: logMin,
+        xMax: logMax,
+        yMin: 0,
+        yMax: cap * 1.05,
+        series: [
+          {
+            label: "|Z(f)| (clipped at display cap)",
+            tone: "primary",
+            style: "solid",
+            points: zPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active f = ${fmt(v.frequency)} Hz`,
+            x: logFAct,
+            y: Math.min(cap, zActive),
+            tone: "accent",
+          },
+          {
+            label: `Resonance f0 = ${fmt(f0)} Hz`,
+            x: logF0,
+            y: v.resistance,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: ["log₁₀(f/Hz)", "f (Hz)", "|Z| (Ω)"],
+        tableRows: idxs.map((idx) => [
+          fmt(zPts[idx].x),
+          fmt(10 ** zPts[idx].x),
+          fmt(zPts[idx].y),
+        ]),
+      };
+    }
+
+    case "gamma-shielding-attenuation": {
+      if (v.initialRate < 0 || v.mu <= 0 || v.thickness < 0 || v.buildup < 1)
+        return null;
+      const hvl = Math.LN2 / v.mu;
+      const tvl = Math.LN10 / v.mu;
+      const xMax = Math.max(v.thickness * 1.6, tvl * 1.4, 1);
+      const n = 48;
+      const uncoll: CurvePoint[] = [];
+      const buildupPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const x = (i / n) * xMax;
+        const u = v.initialRate * Math.exp(-v.mu * x);
+        uncoll.push({ x, y: u });
+        buildupPts.push({ x, y: v.buildup * u });
+      }
+      const yMax = Math.max(v.initialRate * v.buildup, 1) * 1.05;
+      const activeBuildup =
+        v.buildup * v.initialRate * Math.exp(-v.mu * v.thickness);
+      const idxs = sampleIndices(uncoll.length);
+      return {
+        title: "Synthetic gamma attenuation vs shield thickness",
+        caption:
+          "Comparison of narrow-beam uncollided decay and buildup-adjusted transmission across slab thickness x.",
+        xLabel: "Shield thickness x (cm)",
+        yLabel: "Synthetic rate (units/h)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Buildup-adjusted B·I₀e^(−μx)",
+            tone: "primary",
+            style: "solid",
+            points: buildupPts,
+          },
+          {
+            label: "Uncollided narrow-beam I₀e^(−μx)",
+            tone: "secondary",
+            style: "dashed",
+            points: uncoll,
+          },
+        ],
+        markers: [
+          {
+            label: `Active x = ${fmt(v.thickness)} cm`,
+            x: v.thickness,
+            y: activeBuildup,
+            tone: "accent",
+          },
+          { label: `HVL = ${fmt(hvl)} cm`, x: hvl, tone: "secondary" },
+          { label: `TVL = ${fmt(tvl)} cm`, x: tvl, tone: "primary" },
+        ],
+        tableHeaders: [
+          "x (cm)",
+          "Uncollided (units/h)",
+          "With buildup (units/h)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(uncoll[idx].x),
+          fmt(uncoll[idx].y),
+          fmt(buildupPts[idx].y),
+        ]),
+      };
+    }
+
+    case "beam-bending-deflection": {
+      if (
+        v.load < 0 ||
+        v.span <= 0 ||
+        v.width <= 0 ||
+        v.height <= 0 ||
+        v.modulus <= 0
+      )
+        return null;
+      const supportType = input.supportType ?? "simply-supported";
+      const bM = v.width * 1e-3;
+      const hM = v.height * 1e-3;
+      const momentI = (bM * hM ** 3) / 12;
+      const ePa = v.modulus * 1e9;
+      const n = 40;
+      const pts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const u = i / n;
+        const x = u * v.span;
+        let deflMm: number;
+        if (supportType === "cantilever") {
+          // Tip load at x = L: delta(x) = P x^2 (3L - x) / (6 E I)
+          deflMm =
+            ((v.load * x * x * (3 * v.span - x)) / (6 * ePa * momentI)) * 1e3;
+        } else {
+          // Simply supported midspan load at L/2 (symmetric)
+          const xs = u <= 0.5 ? x : v.span - x;
+          deflMm =
+            ((v.load * xs * (3 * v.span * v.span - 4 * xs * xs)) /
+              (48 * ePa * momentI)) *
+            1e3;
+        }
+        pts.push({ x, y: -deflMm });
+      }
+      const minY = Math.min(-0.05, ...pts.map((p) => p.y)) * 1.15;
+      const idxs = sampleIndices(pts.length);
+      return {
+        title:
+          supportType === "cantilever"
+            ? "Cantilever elastic deflection profile"
+            : "Simply-supported elastic deflection profile",
+        caption:
+          "Downward Euler–Bernoulli transverse deflection δ(x) along the beam span L under the entered point load.",
+        xLabel: "Position along span x (m)",
+        yLabel: "Vertical deflection (mm)",
+        xMin: 0,
+        xMax: v.span,
+        yMin: minY,
+        yMax: Math.abs(minY) * 0.15,
+        zeroLineY: true,
+        series: [
+          {
+            label: "Elastic beam centerline",
+            tone: "primary",
+            style: "solid",
+            points: pts,
+          },
+        ],
+        markers: [
+          {
+            label:
+              supportType === "cantilever"
+                ? "Max tip deflection"
+                : "Max midspan deflection",
+            x: supportType === "cantilever" ? v.span : v.span / 2,
+            y:
+              supportType === "cantilever"
+                ? pts[pts.length - 1].y
+                : pts[n / 2].y,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: ["Position x (m)", "Deflection δ (mm)"],
+        tableRows: idxs.map((idx) => [fmt(pts[idx].x), fmt(pts[idx].y)]),
+      };
+    }
+
+    case "biosafety-ach-bigelow-clearance": {
+      if (
+        v.ach <= 0 ||
+        v.roomTimeMin < 0 ||
+        v.dValueMin <= 0 ||
+        v.holdTimeMin < 0
+      )
+        return null;
+      const t99 = (60 * Math.log(100)) / v.ach;
+      const t999 = (60 * Math.log(1000)) / v.ach;
+      const xMax = Math.max(t999 * 1.05, v.roomTimeMin * 1.2, 10);
+      const n = 48;
+      const decayPts: CurvePoint[] = [];
+      const ref1Pct: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const t = (i / n) * xMax;
+        decayPts.push({ x: t, y: 100 * Math.exp((-v.ach * t) / 60) });
+        ref1Pct.push({ x: t, y: 1 });
+      }
+      const remActive = 100 * Math.exp((-v.ach * v.roomTimeMin) / 60);
+      const logRed = v.holdTimeMin / v.dValueMin;
+      const idxs = sampleIndices(decayPts.length);
+      return {
+        title: "Well-mixed room airborne clearance decay",
+        caption: `Ideal single-zone airborne fraction remaining at ${fmt(v.ach)} ACH (t₉₉ = ${fmt(t99)} min); paired isothermal Bigelow hold yields ${fmt(logRed)} log₁₀ reduction.`,
+        xLabel: "Elapsed clearance time t (min)",
+        yLabel: "Airborne fraction C(t)/C₀ (%)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: 105,
+        series: [
+          {
+            label: "Well-mixed clearance 100·exp(−ACH·t/60)",
+            tone: "primary",
+            style: "solid",
+            points: decayPts,
+          },
+          {
+            label: "1% remaining (99% clearance)",
+            tone: "secondary",
+            style: "dashed",
+            points: ref1Pct,
+          },
+        ],
+        markers: [
+          {
+            label: `Active t = ${fmt(v.roomTimeMin)} min (${fmt(remActive)}%)`,
+            x: v.roomTimeMin,
+            y: remActive,
+            tone: "accent",
+          },
+          {
+            label: `t₉₉ = ${fmt(t99)} min`,
+            x: t99,
+            y: 1,
+            tone: "tertiary",
+          },
+        ],
+        tableHeaders: ["Time t (min)", "Remaining C(t)/C₀ (%)"],
+        tableRows: idxs.map((idx) => [
+          fmt(decayPts[idx].x),
+          fmt(decayPts[idx].y),
+        ]),
+      };
+    }
+
+    case "carnot-rankine-cycle": {
+      if (
+        v.tHot <= v.tCold ||
+        v.tCold <= 0 ||
+        v.fractionCarnot < 0 ||
+        v.fractionCarnot > 1
+      )
+        return null;
+      const xMin = v.tCold * 1.1;
+      const xMax = Math.max(v.tHot * 1.5, v.tCold * 4);
+      const n = 48;
+      const carnotPts: CurvePoint[] = [];
+      const actualPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const th = xMin + (i / n) * (xMax - xMin);
+        const etaC = (1 - v.tCold / th) * 100;
+        carnotPts.push({ x: th, y: etaC });
+        actualPts.push({ x: th, y: etaC * v.fractionCarnot });
+      }
+      const etaActive = (1 - v.tCold / v.tHot) * 100 * v.fractionCarnot;
+      const idxs = sampleIndices(carnotPts.length);
+      return {
+        title: "Carnot ceiling vs. irreversible thermal efficiency",
+        caption: `Diminishing returns in 1 − TC/TH as hot-reservoir temperature TH increases above cold sink TC = ${fmt(v.tCold)} K.`,
+        xLabel: "Hot reservoir temperature TH (K)",
+        yLabel: "Thermal efficiency η (%)",
+        xMin,
+        xMax,
+        yMin: 0,
+        yMax: 100,
+        series: [
+          {
+            label: "Reversible Carnot ceiling 1 − TC/TH",
+            tone: "primary",
+            style: "solid",
+            points: carnotPts,
+          },
+          {
+            label: `Actual cycle (${fmt(v.fractionCarnot * 100)}% of Carnot)`,
+            tone: "secondary",
+            style: "dashed",
+            points: actualPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active TH = ${fmt(v.tHot)} K (η = ${fmt(etaActive)}%)`,
+            x: v.tHot,
+            y: etaActive,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: ["TH (K)", "Carnot η (%)", "Actual η (%)"],
+        tableRows: idxs.map((idx) => [
+          fmt(carnotPts[idx].x),
+          fmt(carnotPts[idx].y),
+          fmt(actualPts[idx].y),
+        ]),
+      };
+    }
+
+    case "pipe-reynolds-darcy": {
+      if (
+        v.density <= 0 ||
+        v.velocity < 0 ||
+        v.diameter <= 0 ||
+        v.viscosity <= 0 ||
+        v.length < 0 ||
+        v.frictionFactor <= 0
+      )
+        return null;
+      const dM = v.diameter * 1e-3;
+      const mu = v.viscosity * 1e-3;
+      const vCrit = (2300 * mu) / (v.density * dM);
+      const xMax = Math.max(v.velocity * 1.8, vCrit * 2.2, 0.2);
+      const n = 48;
+      const dpPts: CurvePoint[] = [];
+      const lamPts: CurvePoint[] = [];
+      const evalDpKpa = (vel: number, forceLaminar: boolean) => {
+        if (vel <= 0) return 0;
+        const re = (v.density * vel * dM) / mu;
+        const fd = forceLaminar || re < 2300 ? 64 / re : v.frictionFactor;
+        return (fd * (v.length / dM) * (0.5 * v.density * vel * vel)) / 1000;
+      };
+      for (let i = 0; i <= n; i += 1) {
+        const vel = (i / n) * xMax;
+        dpPts.push({ x: vel, y: evalDpKpa(vel, false) });
+        lamPts.push({ x: vel, y: evalDpKpa(vel, true) });
+      }
+      const dpActive = evalDpKpa(v.velocity, false);
+      const yMax = Math.max(0.1, ...dpPts.map((p) => p.y)) * 1.1;
+      const idxs = sampleIndices(dpPts.length);
+      return {
+        title: "Pipe Darcy–Weisbach pressure drop across flow regimes",
+        caption: `Linear Hagen–Poiseuille scaling below Re = 2300 (vcrit = ${fmt(vCrit)} m/s) transitions to quadratic turbulent pressure drop above transition.`,
+        xLabel: "Mean flow velocity v (m/s)",
+        yLabel: "Pressure drop ΔP (kPa)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Piecewise laminar / turbulent ΔP(v)",
+            tone: "primary",
+            style: "solid",
+            points: dpPts,
+          },
+          {
+            label: "Laminar extrapolation (64/Re)",
+            tone: "secondary",
+            style: "dashed",
+            points: lamPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active v = ${fmt(v.velocity)} m/s (ΔP = ${fmt(dpActive)} kPa)`,
+            x: v.velocity,
+            y: dpActive,
+            tone: "accent",
+          },
+          {
+            label: `Re = 2300 transition (${fmt(vCrit)} m/s)`,
+            x: vCrit,
+            y: evalDpKpa(vCrit, true),
+            tone: "tertiary",
+          },
+        ],
+        tableHeaders: [
+          "Velocity v (m/s)",
+          "ΔP actual (kPa)",
+          "ΔP laminar (kPa)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(dpPts[idx].x),
+          fmt(dpPts[idx].y),
+          fmt(lamPts[idx].y),
+        ]),
+      };
+    }
+
+    case "bolt-preload-shaft-torsion": {
+      if (
+        v.torque < 0 ||
+        v.axialForce < 0 ||
+        v.diameterMm <= 0 ||
+        v.yieldMpa <= 0
+      )
+        return null;
+      const dM = v.diameterMm * 1e-3;
+      const area = (Math.PI * dM * dM) / 4;
+      const polarJ = (Math.PI * Math.pow(dM, 4)) / 32;
+      const sigmaAxial = v.axialForce / area / 1e6;
+      const xMax = Math.max(v.torque * 1.8, 100);
+      const n = 48;
+      const vmPts: CurvePoint[] = [];
+      const torsPts: CurvePoint[] = [];
+      const yieldPts: CurvePoint[] = [];
+      const evalVm = (tq: number) => {
+        const tau = (tq * (dM / 2)) / polarJ / 1e6;
+        return Math.hypot(sigmaAxial, Math.sqrt(3) * tau);
+      };
+      for (let i = 0; i <= n; i += 1) {
+        const tq = (i / n) * xMax;
+        const tau = (tq * (dM / 2)) / polarJ / 1e6;
+        vmPts.push({ x: tq, y: evalVm(tq) });
+        torsPts.push({ x: tq, y: Math.sqrt(3) * tau });
+        yieldPts.push({ x: tq, y: v.yieldMpa });
+      }
+      const vmActive = evalVm(v.torque);
+      const yMax = Math.max(v.yieldMpa * 1.15, vmPts[vmPts.length - 1].y * 1.1);
+      const idxs = sampleIndices(vmPts.length);
+      return {
+        title: "Combined axial + torsional von Mises shaft stress",
+        caption: `Axial preload σa = ${fmt(sigmaAxial)} MPa shifts σvM above the pure-torsion line √3·τmax relative to yield σy = ${fmt(v.yieldMpa)} MPa.`,
+        xLabel: "Applied torque T (N·m)",
+        yLabel: "Equivalent stress (MPa)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Combined von Mises σvM(T)",
+            tone: "primary",
+            style: "solid",
+            points: vmPts,
+          },
+          {
+            label: "Pure torsion √3·τmax(T)",
+            tone: "secondary",
+            style: "dashed",
+            points: torsPts,
+          },
+          {
+            label: "Yield strength σy",
+            tone: "tertiary",
+            style: "dotted",
+            points: yieldPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active T = ${fmt(v.torque)} N·m (σvM = ${fmt(vmActive)} MPa)`,
+            x: v.torque,
+            y: vmActive,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: ["Torque T (N·m)", "σvM (MPa)", "√3·τmax (MPa)"],
+        tableRows: idxs.map((idx) => [
+          fmt(vmPts[idx].x),
+          fmt(vmPts[idx].y),
+          fmt(torsPts[idx].y),
+        ]),
+      };
+    }
+
+    case "adc-quantization-nyquist": {
+      if (
+        !Number.isInteger(v.bits) ||
+        v.bits < 1 ||
+        v.bits > 24 ||
+        v.sampleRateHz <= 0 ||
+        v.maxSignalHz <= 0 ||
+        v.sourceTauUs < 0
+      )
+        return null;
+      const nyquistRatio = v.sampleRateHz / (2 * v.maxSignalHz);
+      if (v.sourceTauUs > 0) {
+        const tHalfLsb = v.sourceTauUs * (v.bits + 1) * Math.LN2;
+        const xMax = tHalfLsb * 1.35;
+        const n = 48;
+        const errPts: CurvePoint[] = [];
+        const halfPts: CurvePoint[] = [];
+        const lsbScale = Math.pow(2, v.bits);
+        // Plot log10 residual error in LSBs so 12..24-bit decays stay legible
+        const minLog = -1.5;
+        const maxLog = Math.log10(lsbScale);
+        for (let i = 0; i <= n; i += 1) {
+          const tUs = (i / n) * xMax;
+          const errLsb = lsbScale * Math.exp(-tUs / v.sourceTauUs);
+          errPts.push({
+            x: tUs,
+            y: Math.max(minLog, Math.log10(Math.max(errLsb, 1e-12))),
+          });
+          halfPts.push({ x: tUs, y: Math.log10(0.5) });
+        }
+        const idxs = sampleIndices(errPts.length);
+        return {
+          title: "ADC sample-and-hold RC settling error (log₁₀ LSB)",
+          caption: `Residual RC step error drops below 0.5 LSB (−0.30 log₁₀) at t₁/₂LSB = ${fmt(tHalfLsb)} μs for N = ${v.bits} bits (Nyquist margin fs/(2fmax) = ${fmt(nyquistRatio)}×).`,
+          xLabel: "Acquisition time t (μs)",
+          yLabel: "log₁₀(Settling error / LSB)",
+          xMin: 0,
+          xMax,
+          yMin: minLog,
+          yMax: maxLog * 1.05,
+          zeroLineY: true,
+          series: [
+            {
+              label: "S&H settling error log₁₀(2^N·e^(−t/τ))",
+              tone: "primary",
+              style: "solid",
+              points: errPts,
+            },
+            {
+              label: "0.5 LSB target (−0.301)",
+              tone: "secondary",
+              style: "dashed",
+              points: halfPts,
+            },
+          ],
+          markers: [
+            {
+              label: `t₁/₂LSB = ${fmt(tHalfLsb)} μs`,
+              x: tHalfLsb,
+              y: Math.log10(0.5),
+              tone: "accent",
+            },
+          ],
+          tableHeaders: ["Time t (μs)", "log₁₀(Error/LSB)", "Error (LSB)"],
+          tableRows: idxs.map((idx) => [
+            fmt(errPts[idx].x),
+            fmt(errPts[idx].y),
+            fmt(Math.pow(10, errPts[idx].y)),
+          ]),
+        };
+      }
+      // Fallback when τ = 0: plot SQNR vs resolution N = 4..24 bits
+      const sqnrPts: CurvePoint[] = [];
+      for (let bits = 4; bits <= 24; bits += 1) {
+        sqnrPts.push({ x: bits, y: 6.0206 * bits + 1.7609 });
+      }
+      const sqnrActive = 6.0206 * v.bits + 1.7609;
+      const idxs = sampleIndices(sqnrPts.length);
+      return {
+        title: "Ideal ADC sinusoidal SQNR vs. bit resolution",
+        caption: `Each additional bit increases ideal quantization SQNR by 6.02 dB (Nyquist ratio = ${fmt(nyquistRatio)}×).`,
+        xLabel: "ADC resolution N (bits)",
+        yLabel: "Ideal SQNR (dB)",
+        xMin: 4,
+        xMax: 24,
+        yMin: 20,
+        yMax: 155,
+        series: [
+          {
+            label: "Ideal SQNR = 6.02N + 1.76 dB",
+            tone: "primary",
+            style: "solid",
+            points: sqnrPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active N = ${v.bits} bits (${fmt(sqnrActive)} dB)`,
+            x: v.bits,
+            y: sqnrActive,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: ["Bits N", "Ideal SQNR (dB)"],
+        tableRows: idxs.map((idx) => [
+          fmt(sqnrPts[idx].x),
+          fmt(sqnrPts[idx].y),
+        ]),
+      };
+    }
+
+    case "opamp-gain-gbw-margin": {
+      if (
+        v.rin <= 0 ||
+        v.rf < 0 ||
+        v.gbwMhz <= 0 ||
+        v.slewRate <= 0 ||
+        v.vPeak <= 0
+      )
+        return null;
+      const topology = input.topology || "non-inverting";
+      const noiseGain = 1 + v.rf / v.rin;
+      const signalGain =
+        topology === "inverting" ? Math.max(v.rf / v.rin, 1e-6) : noiseGain;
+      const gbwKhz = v.gbwMhz * 1000;
+      const f3dbKhz = gbwKhz / noiseGain;
+      const fFpKhz = (v.slewRate * 1000) / (2 * Math.PI * v.vPeak);
+      const logMin = Math.log10(Math.max(f3dbKhz / 100, 0.1));
+      const logMax = Math.log10(Math.max(gbwKhz * 1.4, fFpKhz * 1.4));
+      const n = 48;
+      const clPts: CurvePoint[] = [];
+      const olPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const lx = logMin + (i / n) * (logMax - logMin);
+        const fKhz = Math.pow(10, lx);
+        const magCl = signalGain / Math.hypot(1, fKhz / f3dbKhz);
+        const magOl = gbwKhz / fKhz;
+        clPts.push({ x: lx, y: 20 * Math.log10(Math.max(magCl, 1e-6)) });
+        olPts.push({ x: lx, y: 20 * Math.log10(Math.max(magOl, 1e-6)) });
+      }
+      const gain0Db = 20 * Math.log10(signalGain);
+      const yMin = Math.min(-10, ...clPts.map((p) => p.y)) - 5;
+      const yMax = Math.max(gain0Db + 12, 30);
+      const clippedOl = olPts.filter((p) => p.y <= yMax && p.y >= yMin);
+      const idxs = sampleIndices(clPts.length);
+      const markers: CurveMarker[] = [
+        {
+          label: `f−3dB = ${fmt(f3dbKhz)} kHz`,
+          x: Math.log10(f3dbKhz),
+          y: gain0Db - 3.01,
+          tone: "accent",
+        },
+      ];
+      const logFp = Math.log10(fFpKhz);
+      if (logFp >= logMin && logFp <= logMax) {
+        const magAtFp =
+          20 * Math.log10(signalGain / Math.hypot(1, fFpKhz / f3dbKhz));
+        markers.push({
+          label: `Slew-rate fFP = ${fmt(fFpKhz)} kHz`,
+          x: logFp,
+          y: magAtFp,
+          tone: "tertiary",
+        });
+      }
+      const series: CurveSeries[] = [
+        {
+          label: "Closed-loop |ACL(f)| (dB)",
+          tone: "primary",
+          style: "solid",
+          points: clPts,
+        },
+        ...(clippedOl.length >= 2
+          ? [
+              {
+                label: "Open-loop GBW ceiling (dB)",
+                tone: "secondary" as const,
+                style: "dashed" as const,
+                points: clippedOl,
+              },
+            ]
+          : []),
+      ];
+      return {
+        title: `Op-amp closed-loop Bode magnitude (${topology})`,
+        caption: `Dominant-pole closed-loop gain rolls off at −20 dB/dec above f−3dB = GBW/(1 + Rf/Rin) = ${fmt(f3dbKhz)} kHz; full-power slew limit sits at ${fmt(fFpKhz)} kHz.`,
+        xLabel: "log₁₀(Frequency / kHz)",
+        yLabel: "Magnitude |ACL| (dB)",
+        xMin: logMin,
+        xMax: logMax,
+        yMin,
+        yMax,
+        zeroLineY: true,
+        series,
+        markers,
+        tableHeaders: ["Frequency (kHz)", "|ACL| (dB)", "Linear gain (V/V)"],
+        tableRows: idxs.map((idx) => {
+          const fKhz = Math.pow(10, clPts[idx].x);
+          const db = clPts[idx].y;
+          return [fmt(fKhz), fmt(db), fmt(Math.pow(10, db / 20))];
+        }),
+      };
+    }
+
+    case "digital-logic-timing-power": {
+      if (
+        v.clockPeriodNs <= 0 ||
+        v.tcqNs < 0 ||
+        v.tCombMaxNs < 0 ||
+        v.tCombMinNs < 0 ||
+        v.tSetupNs < 0 ||
+        v.tHoldNs < 0 ||
+        v.capPf < 0 ||
+        v.vdd <= 0 ||
+        v.activity < 0 ||
+        v.activity > 1
+      )
+        return null;
+      const tMin = v.tcqNs + v.tCombMaxNs + v.tSetupNs;
+      if (tMin <= 0 || !Number.isFinite(tMin)) return null;
+      const fClkMhz = 1000 / v.clockPeriodNs;
+      const fMaxMhz = 1000 / tMin;
+      const setupSlack = v.clockPeriodNs - tMin;
+      const holdSlack = v.tcqNs + v.tCombMinNs - v.tHoldNs;
+      const pMw = (fMhz: number) =>
+        v.activity * (v.capPf * 1e-12) * v.vdd * v.vdd * (fMhz * 1e6) * 1e3;
+      const xMax = Math.max(fMaxMhz * 1.25, fClkMhz * 1.2, 10);
+      const pSweepMax = pMw(xMax);
+      const yMax = Math.max(pSweepMax * 1.15, 1);
+      if (
+        !Number.isFinite(fClkMhz) ||
+        !Number.isFinite(fMaxMhz) ||
+        !Number.isFinite(xMax) ||
+        !Number.isFinite(yMax)
+      )
+        return null;
+      const n = 40;
+      const pPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const f = (i / n) * xMax;
+        pPts.push({ x: f, y: pMw(f) });
+      }
+      const pClk = pMw(fClkMhz);
+      const pMaxClean = pMw(fMaxMhz);
+      const violations: string[] = [];
+      if (setupSlack < 0)
+        violations.push(`setup violation (slack ${fmt(setupSlack)} ns)`);
+      if (holdSlack < 0)
+        violations.push(`hold violation (slack ${fmt(holdSlack)} ns)`);
+      const timingNote =
+        violations.length > 0
+          ? `Timing violation flagged: ${violations.join(" and ")}.`
+          : `Clean timing margins (setup slack ${fmt(setupSlack)} ns, hold slack ${fmt(holdSlack)} ns).`;
+      const idxs = sampleIndices(pPts.length);
+      return {
+        title: "Dynamic CMOS switching power vs. clock frequency",
+        caption: `Linear α·C·VDD²·f dynamic power scaling up to synchronous timing ceiling fmax = ${fmt(fMaxMhz)} MHz. ${timingNote}`,
+        xLabel: "Clock frequency f (MHz)",
+        yLabel: "Dynamic power Pdyn (mW)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Dynamic power Pdyn(f) (mW)",
+            tone: "primary",
+            style: "solid",
+            points: pPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active target fclk = ${fmt(fClkMhz)} MHz (${fmt(pClk)} mW)`,
+            x: fClkMhz,
+            y: pClk,
+            tone: "accent",
+          },
+          {
+            label: `Max timing-clean fmax = ${fmt(fMaxMhz)} MHz (${fmt(pMaxClean)} mW)`,
+            x: fMaxMhz,
+            y: pMaxClean,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Clock frequency f (MHz)",
+          "Dynamic power Pdyn (mW)",
+          "% of fmax",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(pPts[idx].x),
+          fmt(pPts[idx].y),
+          fmt((pPts[idx].x / fMaxMhz) * 100),
+        ]),
+      };
+    }
+
+    case "workspace-overlap": {
+      if (
+        v.startA < 0 ||
+        v.startA > 480 ||
+        v.durationA <= 0 ||
+        v.startA + v.durationA > 480 ||
+        v.startB < 0 ||
+        v.startB > 480 ||
+        v.durationB <= 0 ||
+        v.startB + v.durationB > 480
+      )
+        return null;
+      const endA = v.startA + v.durationA;
+      const endB = v.startB + v.durationB;
+      const ovStart = Math.max(v.startA, v.startB);
+      const ovEnd = Math.min(endA, endB);
+      const overlap = Math.max(0, ovEnd - ovStart);
+
+      const occA = (t: number) => (t >= v.startA && t < endA ? 1 : 0);
+      const occB = (t: number) => (t >= v.startB && t < endB ? 1 : 0);
+      const occBoth = (t: number) => (occA(t) && occB(t) ? 1 : 0);
+
+      const coreBreaks = Array.from(
+        new Set([0, v.startA, endA, v.startB, endB, 480]),
+      ).sort((a, b) => a - b);
+      let minGap = 480;
+      for (let i = 1; i < coreBreaks.length; i += 1) {
+        const gap = coreBreaks[i] - coreBreaks[i - 1];
+        if (gap > 0 && gap < minGap) minGap = gap;
+      }
+      const eps = Math.min(0.01, minGap * 0.25);
+
+      const tSet = new Set<number>();
+      for (const b of coreBreaks) {
+        tSet.add(b);
+        if (b > 0) tSet.add(b - eps);
+      }
+      for (let k = 0; k <= 12; k += 1) {
+        const gridT = k * 40;
+        if (coreBreaks.every((b) => Math.abs(gridT - b) > eps * 0.5)) {
+          tSet.add(gridT);
+        }
+      }
+      const ts = Array.from(tSet).sort((a, b) => a - b);
+
+      const taskAPts: CurvePoint[] = ts.map((t) => ({ x: t, y: occA(t) }));
+      const taskBPts: CurvePoint[] = ts.map((t) => ({
+        x: t,
+        y: occB(t) * 0.85,
+      }));
+      const conflictPts: CurvePoint[] = ts.map((t) => ({
+        x: t,
+        y: occBoth(t) * 2,
+      }));
+
+      const markers: CurveMarker[] = [
+        {
+          label: `Task A start = ${fmt(v.startA)} min`,
+          x: v.startA,
+          y: 1,
+          tone: "primary",
+        },
+        {
+          label: `Task B start = ${fmt(v.startB)} min`,
+          x: v.startB,
+          y: 0.85,
+          tone: "tertiary",
+        },
+      ];
+      if (overlap > 0) {
+        const ovMid = (ovStart + ovEnd) / 2;
+        markers.push({
+          label: `Conflict midpoint = ${fmt(ovMid)} min (${fmt(overlap)} min)`,
+          x: ovMid,
+          y: 2,
+          tone: "accent",
+        });
+      }
+
+      const tableTimeSet = new Set<number>(coreBreaks);
+      if (tableTimeSet.size < 4) {
+        for (const fallback of [120, 240, 360]) {
+          tableTimeSet.add(fallback);
+        }
+      }
+      const tableTimes = Array.from(tableTimeSet).sort((a, b) => a - b);
+
+      return {
+        title: "Exclusive-zone shift occupancy & conflict timeline",
+        caption:
+          overlap > 0
+            ? `Half-open [start, end) bookings conflict for ${fmt(overlap)} min across [${fmt(ovStart)}, ${fmt(ovEnd)}) within the 480-minute shift.`
+            : "No simultaneous exclusive-zone conflict across the 480-minute shift; touching half-open [start, end) bookings stay disjoint.",
+        xLabel: "Shift time t (min)",
+        yLabel: "Zone occupancy state",
+        xMin: 0,
+        xMax: 480,
+        yMin: 0,
+        yMax: 2.3,
+        series: [
+          {
+            label: "Task A occupancy (0/1)",
+            tone: "primary",
+            style: "solid",
+            points: taskAPts,
+          },
+          {
+            label: "Task B occupancy (0/0.85)",
+            tone: "tertiary",
+            style: "dashed",
+            points: taskBPts,
+          },
+          {
+            label: "Simultaneous conflict (0/2)",
+            tone: "secondary",
+            style: "dotted",
+            points: conflictPts,
+          },
+        ],
+        markers,
+        tableHeaders: [
+          "Shift time t (min)",
+          "Task A (0/1)",
+          "Task B (0/1)",
+          "Conflict (0/1)",
+        ],
+        tableRows: tableTimes.map((t) => [
+          fmt(t),
+          fmt(occA(t)),
+          fmt(occB(t)),
+          fmt(occBoth(t)),
+        ]),
+      };
+    }
+
+    case "reactor-six-factor": {
+      if (
+        v.eta <= 0 ||
+        v.f <= 0 ||
+        v.f > 1 ||
+        v.p <= 0 ||
+        v.p > 1 ||
+        v.epsilon < 1 ||
+        v.pFast <= 0 ||
+        v.pFast > 1 ||
+        v.pThermal <= 0 ||
+        v.pThermal > 1 ||
+        v.betaEff <= 0 ||
+        v.betaEff > 0.1
+      )
+        return null;
+      const scale = v.eta * v.p * v.epsilon * v.pFast * v.pThermal;
+      const kEffActive = scale * v.f;
+      const kPromptCrit = 1 / (1 - v.betaEff);
+      if (
+        !Number.isFinite(scale) ||
+        !Number.isFinite(kEffActive) ||
+        kEffActive <= 0
+      )
+        return null;
+      const rho = (kEffActive - 1) / kEffActive;
+      const rhoDollars = rho / v.betaEff;
+      const xMin = Math.min(0.4, Math.max(0.01, v.f * 0.8));
+      const xMax = 1.0;
+      const n = 48;
+      const kPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const fVal = xMin + (i / n) * (xMax - xMin);
+        kPts.push({ x: fVal, y: scale * fVal });
+      }
+      const critLine: CurvePoint[] = [
+        { x: xMin, y: 1 },
+        { x: xMax, y: 1 },
+      ];
+      const promptLine: CurvePoint[] = [
+        { x: xMin, y: kPromptCrit },
+        { x: xMax, y: kPromptCrit },
+      ];
+      const yVals = [...kPts.map((p) => p.y), 1, kPromptCrit];
+      const yMin = Math.max(0, Math.min(...yVals) * 0.9);
+      const yMax = Math.max(...yVals) * 1.08 + 0.05;
+      if (!Number.isFinite(yMin) || !Number.isFinite(yMax) || yMax <= yMin)
+        return null;
+      const regime =
+        kEffActive >= kPromptCrit
+          ? "prompt-critical or prompt-supercritical"
+          : kEffActive > 1
+            ? "delayed-supercritical"
+            : kEffActive < 1
+              ? "subcritical"
+              : "critical";
+      const markers: CurveMarker[] = [
+        {
+          label: `Active f = ${fmt(v.f)} (keff = ${fmt(kEffActive)})`,
+          x: v.f,
+          y: kEffActive,
+          tone: "accent",
+        },
+      ];
+      const fCrit = 1 / scale;
+      if (fCrit >= xMin && fCrit <= xMax) {
+        markers.push({
+          label: `Critical f = ${fmt(fCrit)} (keff = 1)`,
+          x: fCrit,
+          y: 1,
+          tone: "secondary",
+        });
+      }
+      const idxs = sampleIndices(kPts.length);
+      return {
+        title: "Six-factor keff vs. thermal utilization f",
+        caption: `Lumped six-factor keff sweeps linearly with thermal utilization f; active state is ${regime} with reactivity ρ = ${fmt(rhoDollars)} dollars (${fmt(rho * 1e5)} pcm at βeff = ${fmt(v.betaEff)}). Synthetic zero-dimensional teaching bookkeeping only.`,
+        xLabel: "Thermal utilization f",
+        yLabel: "Effective multiplication factor keff",
+        xMin,
+        xMax,
+        yMin,
+        yMax,
+        series: [
+          {
+            label: "Effective multiplication keff(f)",
+            tone: "primary",
+            style: "solid",
+            points: kPts,
+          },
+          {
+            label: "Critical line (keff = 1.0)",
+            tone: "secondary",
+            style: "dashed",
+            points: critLine,
+          },
+          {
+            label: `Prompt-critical ceiling (1/(1−βeff) = ${fmt(kPromptCrit)})`,
+            tone: "tertiary",
+            style: "dotted",
+            points: promptLine,
+          },
+        ],
+        markers,
+        tableHeaders: ["Thermal utilization f", "keff", "Reactivity ρ ($)"],
+        tableRows: idxs.map((idx) => {
+          const kf = kPts[idx].y;
+          const rDol = (kf - 1) / kf / v.betaEff;
+          return [fmt(kPts[idx].x), fmt(kf), fmt(rDol)];
+        }),
+      };
+    }
+
+    case "habitat-ledger": {
+      if (
+        v.ppfd < 0 ||
+        v.photoperiod < 0 ||
+        v.photoperiod > 24 ||
+        v.lighting < 0 ||
+        v.other < 0 ||
+        v.demand < 0 ||
+        v.recovered < 0 ||
+        v.recovered > v.demand ||
+        v.reservoir < 0
+      )
+        return null;
+      const n = 48;
+      const dliPts: CurvePoint[] = [];
+      const energyPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const h = (i / n) * 24;
+        const dli = (v.ppfd * h * 3600) / 1e6;
+        const energy = (v.lighting * h + v.other * 24) / 1000;
+        dliPts.push({ x: h, y: dli });
+        energyPts.push({ x: h, y: energy });
+      }
+      const dliActive = (v.ppfd * v.photoperiod * 3600) / 1e6;
+      const lightingEnergy = (v.lighting * v.photoperiod) / 1000;
+      const otherEnergy = (v.other * 24) / 1000;
+      const totalEnergy = lightingEnergy + otherEnergy;
+      const makeup = v.demand - v.recovered;
+      const maxDli = dliPts[dliPts.length - 1].y;
+      const maxE = energyPts[energyPts.length - 1].y;
+      const yMax = Math.max(1, maxDli, maxE) * 1.1;
+      if (
+        !Number.isFinite(maxDli) ||
+        !Number.isFinite(maxE) ||
+        !Number.isFinite(yMax)
+      )
+        return null;
+      const idxs = sampleIndices(dliPts.length);
+      return {
+        title: "Habitat daily light integral & electrical load vs. photoperiod",
+        caption: `Extending photoperiod raises DLI and lighting demand above continuous base load (${fmt(otherEnergy)} kWh/day); active schedule uses ${fmt(totalEnergy)} kWh/day (${fmt(lightingEnergy)} lighting + ${fmt(otherEnergy)} continuous) and requires ${fmt(makeup)} L/day water makeup.`,
+        xLabel: "Photoperiod h (h/day)",
+        yLabel: "DLI (mol/m²/day) & energy (kWh/day)",
+        xMin: 0,
+        xMax: 24,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Daily light integral DLI (mol/m²/day)",
+            tone: "primary",
+            style: "solid",
+            points: dliPts,
+          },
+          {
+            label: "Total electrical energy E(h) (kWh/day)",
+            tone: "secondary",
+            style: "dashed",
+            points: energyPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active photoperiod = ${fmt(v.photoperiod)} h/day (DLI = ${fmt(dliActive)})`,
+            x: v.photoperiod,
+            y: dliActive,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: [
+          "Photoperiod (h/day)",
+          "DLI (mol/m²/day)",
+          "Total energy (kWh/day)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(dliPts[idx].x),
+          fmt(dliPts[idx].y),
+          fmt(energyPts[idx].y),
+        ]),
+      };
+    }
+
+    case "habitat-outage": {
+      if (v.load < 0 || v.hours < 0 || v.power < 0 || v.energy < 0) return null;
+      const xMax = Math.max(v.hours * 1.35, 1);
+      const n = 48;
+      const demandPts: CurvePoint[] = [];
+      const deliveredPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const t = (i / n) * xMax;
+        const req = v.load * t;
+        const deliv = Math.min(v.energy, req, v.power * t);
+        demandPts.push({ x: t, y: req });
+        deliveredPts.push({ x: t, y: deliv });
+      }
+      const ceilingPts: CurvePoint[] = [
+        { x: 0, y: v.energy },
+        { x: xMax, y: v.energy },
+      ];
+      const maxDemand = demandPts[demandPts.length - 1].y;
+      const yMax = Math.max(1, maxDemand, v.energy) * 1.1;
+      if (!Number.isFinite(xMax) || !Number.isFinite(yMax)) return null;
+      const demandActive = v.load * v.hours;
+      const deliveredActive = Math.min(
+        v.energy,
+        demandActive,
+        v.power * v.hours,
+      );
+      const unservedActive = Math.max(0, demandActive - deliveredActive);
+      const powerCapAtHours = v.power * v.hours;
+      let regimeCaption: string;
+      if (unservedActive <= 1e-12 * Math.max(1, demandActive)) {
+        regimeCaption = `Fully served regime: backup power and usable storage cover all ${fmt(demandActive)} kWh required across ${fmt(v.hours)} h, retaining ${fmt(Math.max(0, v.energy - deliveredActive))} kWh reserve.`;
+      } else if (v.power < v.load && powerCapAtHours <= v.energy) {
+        regimeCaption = `Power-limited regime: backup power limit (${fmt(v.power)} kW < ${fmt(v.load)} kW load) caps delivery at ${fmt(deliveredActive)} kWh, leaving ${fmt(unservedActive)} kWh unserved while ${fmt(Math.max(0, v.energy - deliveredActive))} kWh remains stored.`;
+      } else if (v.power < v.load) {
+        regimeCaption = `Power- and energy-limited regime: both the ${fmt(v.power)} kW power cap and ${fmt(v.energy)} kWh usable storage ceiling limit delivery to ${fmt(deliveredActive)} kWh (${fmt(unservedActive)} kWh unserved).`;
+      } else {
+        regimeCaption = `Energy-limited regime: usable storage (${fmt(v.energy)} kWh) depletes before the ${fmt(v.hours)} h outage ends, leaving ${fmt(unservedActive)} kWh unserved.`;
+      }
+      const idxs = sampleIndices(demandPts.length);
+      return {
+        title: "Backup outage energy delivery vs. outage duration",
+        caption: regimeCaption,
+        xLabel: "Outage duration t (h)",
+        yLabel: "Cumulative electrical energy (kWh)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Cumulative load demand (kWh)",
+            tone: "primary",
+            style: "solid",
+            points: demandPts,
+          },
+          {
+            label: "Deliverable backup energy (kWh)",
+            tone: "secondary",
+            style: "dashed",
+            points: deliveredPts,
+          },
+          {
+            label: "Usable stored energy ceiling (kWh)",
+            tone: "tertiary",
+            style: "dotted",
+            points: ceilingPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active outage t = ${fmt(v.hours)} h (delivered ${fmt(deliveredActive)} kWh)`,
+            x: v.hours,
+            y: deliveredActive,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: [
+          "Duration t (h)",
+          "Demand (kWh)",
+          "Delivered (kWh)",
+          "Unserved (kWh)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(demandPts[idx].x),
+          fmt(demandPts[idx].y),
+          fmt(deliveredPts[idx].y),
+          fmt(Math.max(0, demandPts[idx].y - deliveredPts[idx].y)),
+        ]),
+      };
+    }
+
+    case "water-storage-interval": {
+      if (
+        v.opening < 0 ||
+        v.local < 0 ||
+        v.recovery < 0 ||
+        v.demand < 0 ||
+        v.capacity < 0 ||
+        v.opening > v.capacity
+      )
+        return null;
+      const available = v.opening + v.local + v.recovery;
+      const xMax = Math.max(available * 1.35, v.demand * 1.35, 1);
+      const n = 48;
+      const closingPts: CurvePoint[] = [];
+      const shortfallPts: CurvePoint[] = [];
+      const deliveredPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const d = (i / n) * xMax;
+        closingPts.push({
+          x: d,
+          y: Math.min(v.capacity, Math.max(0, available - d)),
+        });
+        shortfallPts.push({ x: d, y: Math.max(0, d - available) });
+        deliveredPts.push({ x: d, y: Math.min(available, d) });
+      }
+      const closingActive = Math.min(
+        v.capacity,
+        Math.max(0, available - v.demand),
+      );
+      const deliveredActive = Math.min(available, v.demand);
+      const shortfallActive = Math.max(0, v.demand - available);
+      const overflowActive = Math.max(
+        0,
+        available - deliveredActive - closingActive,
+      );
+      const yMax =
+        Math.max(
+          1,
+          available,
+          v.capacity,
+          shortfallPts[shortfallPts.length - 1].y,
+        ) * 1.1;
+      if (
+        !Number.isFinite(available) ||
+        !Number.isFinite(xMax) ||
+        !Number.isFinite(yMax)
+      )
+        return null;
+      const idxs = sampleIndices(closingPts.length);
+      return {
+        title: "Interval water storage balance vs. requested withdrawal",
+        caption: `Total available water is ${fmt(available)} L against ${fmt(v.capacity)} L storage capacity; active withdrawal delivers ${fmt(deliveredActive)} L with ${fmt(closingActive)} L closing stock, ${fmt(shortfallActive)} L shortfall, and ${fmt(overflowActive)} L overflow.`,
+        xLabel: "Requested withdrawal d (L)",
+        yLabel: "Water volume (L)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Closing stock (L)",
+            tone: "primary",
+            style: "solid",
+            points: closingPts,
+          },
+          {
+            label: "Unmet withdrawal shortfall (L)",
+            tone: "secondary",
+            style: "dashed",
+            points: shortfallPts,
+          },
+          {
+            label: "Delivered withdrawal (L)",
+            tone: "tertiary",
+            style: "dotted",
+            points: deliveredPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active demand = ${fmt(v.demand)} L (closing ${fmt(closingActive)} L)`,
+            x: v.demand,
+            y: closingActive,
+            tone: "accent",
+          },
+          {
+            label: `Available supply = ${fmt(available)} L`,
+            x: available,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Demand d (L)",
+          "Closing stock (L)",
+          "Shortfall (L)",
+          "Delivered (L)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(closingPts[idx].x),
+          fmt(closingPts[idx].y),
+          fmt(shortfallPts[idx].y),
+          fmt(deliveredPts[idx].y),
+        ]),
+      };
+    }
+
+    case "storage-vs-generation-dispatch": {
+      if (
+        v.opening < 0 ||
+        v.capacity < 0 ||
+        v.opening > v.capacity ||
+        v.gen1 < 0 ||
+        v.load1 < 0 ||
+        v.gen2 < 0 ||
+        v.load2 < 0 ||
+        v.inertEnergy < 0 ||
+        v.inertStart < 0 ||
+        v.inertDuration <= 0 ||
+        v.inertStart + v.inertDuration > 480 ||
+        v.zoneStart < 0 ||
+        v.zoneDuration <= 0 ||
+        v.zoneStart + v.zoneDuration > 480
+      )
+        return null;
+      const net1 = v.opening + v.gen1 - v.load1;
+      const carry1 = Math.min(v.capacity, Math.max(0, net1));
+      const spill1 = Math.max(0, net1 - v.capacity);
+      const rawUnmet1 = Math.max(0, -net1);
+      const unmet1 = rawUnmet1 <= 1e-12 * v.load1 ? 0 : rawUnmet1;
+
+      const net2 = carry1 + v.gen2 - v.load2;
+      const carry2 = Math.min(v.capacity, Math.max(0, net2));
+      const spill2 = Math.max(0, net2 - v.capacity);
+      const rawUnmet2 = Math.max(0, -net2);
+      const unmet2 = rawUnmet2 <= 1e-12 * v.load2 ? 0 : rawUnmet2;
+      const cumUnmet2 = unmet1 + unmet2;
+
+      const yMax =
+        Math.max(1, v.capacity, v.opening, carry1, carry2, cumUnmet2) * 1.15;
+      if (
+        !Number.isFinite(net1) ||
+        !Number.isFinite(net2) ||
+        !Number.isFinite(yMax)
+      )
+        return null;
+
+      const inertEnd = v.inertStart + v.inertDuration;
+      const zoneEnd = v.zoneStart + v.zoneDuration;
+      const overlap = Math.max(
+        0,
+        Math.min(inertEnd, zoneEnd) - Math.max(v.inertStart, v.zoneStart),
+      );
+      const custody = input.custodySequence ?? "pending-human-review";
+      const custodyComplete = custody === "acquire-release-human-review";
+      const spillFit =
+        spill1 - v.inertEnergy >= -1e-12 * Math.max(1, spill1, v.inertEnergy);
+      const admissible = custodyComplete && spillFit && overlap === 0;
+      const custodyNote = custodyComplete
+        ? "Custody sequence (acquire → release → human review) is complete for synthetic bookkeeping only"
+        : "Custody sequence is incomplete (human review / prior release required)";
+      const releaseNote = admissible
+        ? "bookkeeping release checks pass"
+        : "bookkeeping release stays blocked";
+
+      const socPts: CurvePoint[] = [
+        { x: 0, y: v.opening },
+        { x: 1, y: carry1 },
+        { x: 2, y: carry2 },
+      ];
+      const unmetPts: CurvePoint[] = [
+        { x: 0, y: 0 },
+        { x: 1, y: unmet1 },
+        { x: 2, y: cumUnmet2 },
+      ];
+      const capPts: CurvePoint[] = [
+        { x: 0, y: v.capacity },
+        { x: 1, y: v.capacity },
+        { x: 2, y: v.capacity },
+      ];
+
+      const tableRows: string[][] = [
+        [fmt(0), fmt(v.opening), fmt(0), fmt(v.capacity)],
+        [
+          fmt(0.5),
+          fmt((v.opening + carry1) / 2),
+          fmt(unmet1 / 2),
+          fmt(v.capacity),
+        ],
+        [fmt(1), fmt(carry1), fmt(unmet1), fmt(v.capacity)],
+        [
+          fmt(1.5),
+          fmt((carry1 + carry2) / 2),
+          fmt(unmet1 + unmet2 / 2),
+          fmt(v.capacity),
+        ],
+        [fmt(2), fmt(carry2), fmt(cumUnmet2), fmt(v.capacity)],
+      ];
+
+      return {
+        title: "Two-interval storage state of charge & cumulative unmet load",
+        caption: `Interval 1 spill is ${fmt(spill1)} kWh vs ${fmt(v.inertEnergy)} kWh inert-task demand (Interval 2 spill ${fmt(spill2)} kWh); same-zone overlap is ${fmt(overlap)} min. ${custodyNote} — ${releaseNote} with zero physical actuation or safety certification.`,
+        xLabel:
+          "Interval checkpoint (0 = Opening, 1 = End Int 1, 2 = End Int 2)",
+        yLabel: "Energy (kWh)",
+        xMin: 0,
+        xMax: 2,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Storage state of charge (kWh)",
+            tone: "primary",
+            style: "solid",
+            points: socPts,
+          },
+          {
+            label: "Cumulative unmet load (kWh)",
+            tone: "secondary",
+            style: "dashed",
+            points: unmetPts,
+          },
+          {
+            label: "Storage capacity ceiling (kWh)",
+            tone: "tertiary",
+            style: "dotted",
+            points: capPts,
+          },
+        ],
+        markers: [
+          {
+            label: `End Int 1: SoC ${fmt(carry1)} kWh (spill ${fmt(spill1)} kWh)`,
+            x: 1,
+            y: carry1,
+            tone: "accent",
+          },
+          {
+            label: `End Int 2: SoC ${fmt(carry2)} kWh (cum. unmet ${fmt(cumUnmet2)} kWh)`,
+            x: 2,
+            y: carry2,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Interval index",
+          "Storage SoC (kWh)",
+          "Cumulative unmet (kWh)",
+          "Capacity ceiling (kWh)",
+        ],
+        tableRows,
+      };
+    }
+
+    default:
+      return null;
+  }
+}
