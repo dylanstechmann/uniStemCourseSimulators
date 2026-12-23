@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 42 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(42);
+  it("covers all 50 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(50);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -160,5 +160,96 @@ describe("interactive Study Tool SVG curves", () => {
     expect(inv).not.toBeNull();
     expect(inv!.title).toContain("inverting");
     expect(inv!.markers.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("builds qPCR log10 curve and rejects out-of-range standard-curve slopes", () => {
+    const { tool, input } = defaultsFor("qpcr-amplification-efficiency");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.xMax).toBe(35);
+    expect(curve!.markers[0].x).toBe(20);
+    expect(buildStudyToolCurve(tool, { ...input, slope: "-1.5" })).toBeNull();
+  });
+
+  it("builds viral-vector Poisson transduction and multi-copy curves over [0, 6] and guards integer k", () => {
+    const { tool, input } = defaultsFor("viral-vector-moi-poisson");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.xMax).toBe(6);
+    expect(curve!.series).toHaveLength(3);
+    expect(buildStudyToolCurve(tool, { ...input, targetK: "1.5" })).toBeNull();
+  });
+
+  it("builds nanocarrier two-compartment curve, caps slow-beta horizon, and reports PEG regime", () => {
+    const { tool, input } = defaultsFor("nanocarrier-two-compartment-pk");
+    const brush = buildStudyToolCurve(tool, input);
+    expect(brush).not.toBeNull();
+    expect(brush!.caption).toContain("brush regime");
+    const slow = buildStudyToolCurve(tool, {
+      ...input,
+      beta: "0.0005",
+      graftSpacing: "5",
+    });
+    expect(slow).not.toBeNull();
+    expect(slow!.xMax).toBeLessThanOrEqual(240);
+    expect(slow!.caption).toContain("mushroom");
+  });
+
+  it("builds planar 2-link manipulability curve showing singularities at 0° and 180°", () => {
+    const { tool, input } = defaultsFor("planar-2link-kinematics-jacobian");
+    const curve = buildStudyToolCurve(tool, { ...input, theta2Deg: "-45" });
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBe(0);
+    expect(curve!.xMax).toBe(180);
+    expect(curve!.markers[0].x).toBe(45);
+    const pts = curve!.series[0].points;
+    expect(pts[0].y).toBeCloseTo(0, 8);
+    expect(pts[pts.length - 1].y).toBeCloseTo(0, 8);
+  });
+
+  it("builds roofline curve with exact ridge point and switches memory vs compute regime captions", () => {
+    const { tool, input } = defaultsFor("cache-amat-amdahl-roofline");
+    const memBound = buildStudyToolCurve(tool, input);
+    expect(memBound).not.toBeNull();
+    expect(memBound!.caption).toContain("memory-bandwidth-bound");
+    const compBound = buildStudyToolCurve(tool, { ...input, intensity: "10" });
+    expect(compBound).not.toBeNull();
+    expect(compBound!.caption).toContain("compute-ceiling-bound");
+  });
+
+  it("builds Biot lumped cooling curve, handles equal terminal deltas, and flags Bi >= 0.1", () => {
+    const { tool, input } = defaultsFor("lumped-biot-heat-exchanger");
+    const valid = buildStudyToolCurve(tool, input);
+    expect(valid).not.toBeNull();
+    expect(valid!.caption).toContain("satisfies the lumped-capacitance");
+    const invalidLumped = buildStudyToolCurve(tool, {
+      ...input,
+      h: "500",
+      dt1: "30",
+      dt2: "30",
+    });
+    expect(invalidLumped).not.toBeNull();
+    expect(invalidLumped!.caption).toContain("exceeds the lumped-capacitance");
+  });
+
+  it("builds Euler buckling vs slenderness curve and distinguishes buckling vs yield regimes", () => {
+    const { tool, input } = defaultsFor("euler-buckling-column-capacity");
+    const buckling = buildStudyToolCurve(tool, input);
+    expect(buckling).not.toBeNull();
+    expect(buckling!.caption).toContain("elastic Euler buckling governs");
+    const yielding = buildStudyToolCurve(tool, { ...input, lengthM: "1.0" });
+    expect(yielding).not.toBeNull();
+    expect(yielding!.caption).toContain("ideal squash yield governs");
+  });
+
+  it("builds Boltzmann two-level excited population & Schottky CV/kB curve and guards integer n", () => {
+    const { tool, input } = defaultsFor("boltzmann-partition-quantum-well");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers).toHaveLength(2);
+    expect(buildStudyToolCurve(tool, { ...input, quantumN: "2.2" })).toBeNull();
   });
 });

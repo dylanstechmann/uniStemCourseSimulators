@@ -1572,6 +1572,344 @@ export function buildAutonomousOrFacilitiesCurve(
       };
     }
 
+    case "planar-2link-kinematics-jacobian": {
+      if (
+        v.l1 <= 0 ||
+        v.l2 <= 0 ||
+        v.theta1Deg < -360 ||
+        v.theta1Deg > 360 ||
+        v.theta2Deg < -180 ||
+        v.theta2Deg > 180
+      )
+        return null;
+      const peakDet = v.l1 * v.l2;
+      if (!Number.isFinite(peakDet) || peakDet <= 0) return null;
+      const n = 60;
+      const manipPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const deg = (i / n) * 180;
+        const detAbs = peakDet * Math.abs(Math.sin((deg * Math.PI) / 180));
+        manipPts.push({ x: deg, y: detAbs });
+      }
+      const absTheta2 = Math.abs(v.theta2Deg);
+      const detActive =
+        peakDet * Math.abs(Math.sin((absTheta2 * Math.PI) / 180));
+      const idxs = sampleIndices(manipPts.length);
+      return {
+        title: "Planar 2-link manipulability |det(J)| vs. elbow angle",
+        caption: `Jacobian determinant |det(J)| = L₁L₂|sin θ₂| peaks at θ₂ = 90° (${fmt(peakDet)} m²) and collapses to zero at the θ₂ = 0° (extended) and θ₂ = 180° (folded) singularities.`,
+        xLabel: "Elbow angle magnitude |θ₂| (°)",
+        yLabel: "Manipulability |det(J)| (m²)",
+        xMin: 0,
+        xMax: 180,
+        yMin: 0,
+        yMax: peakDet * 1.12,
+        series: [
+          {
+            label: "Manipulability |det(J)| = L₁L₂|sin θ₂|",
+            tone: "primary",
+            style: "solid",
+            points: manipPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active |θ₂| = ${fmt(absTheta2)}° (|det J| = ${fmt(detActive)} m²)`,
+            x: absTheta2,
+            y: detActive,
+            tone: "accent",
+          },
+          {
+            label: "Extended singularity (θ₂ = 0°)",
+            x: 0,
+            y: 0,
+            tone: "secondary",
+          },
+          {
+            label: "Folded singularity (θ₂ = 180°)",
+            x: 180,
+            y: 0,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: ["Elbow |θ₂| (°)", "|det(J)| (m²)", "% of peak L₁L₂"],
+        tableRows: idxs.map((idx) => [
+          fmt(manipPts[idx].x),
+          fmt(manipPts[idx].y),
+          fmt((manipPts[idx].y / peakDet) * 100),
+        ]),
+      };
+    }
+
+    case "cache-amat-amdahl-roofline": {
+      if (
+        v.parallelFrac < 0 ||
+        v.parallelFrac > 1 ||
+        v.workers < 1 ||
+        v.l1HitNs < 0 ||
+        v.l1MissRate < 0 ||
+        v.l1MissRate > 1 ||
+        v.l2PenaltyNs < 0 ||
+        v.l2MissRate < 0 ||
+        v.l2MissRate > 1 ||
+        v.dramPenaltyNs < 0 ||
+        v.peakGflops <= 0 ||
+        v.memBwGbs <= 0 ||
+        v.intensity < 0
+      )
+        return null;
+      const ridgeI = v.peakGflops / v.memBwGbs;
+      const xMax = Math.max(3 * ridgeI, 1.5 * v.intensity, 1);
+      if (!Number.isFinite(ridgeI) || !Number.isFinite(xMax) || xMax <= 0)
+        return null;
+      const n = 48;
+      const xSamples = new Set<number>([0, xMax]);
+      if (ridgeI > 0 && ridgeI < xMax) xSamples.add(ridgeI);
+      for (let i = 1; i < n; i += 1) {
+        xSamples.add((i / n) * xMax);
+      }
+      const xs = Array.from(xSamples).sort((a, b) => a - b);
+      const roofPts: CurvePoint[] = xs.map((intens) => ({
+        x: intens,
+        y: Math.min(v.peakGflops, intens * v.memBwGbs),
+      }));
+      const ceilPts: CurvePoint[] = [
+        { x: 0, y: v.peakGflops },
+        { x: xMax, y: v.peakGflops },
+      ];
+      const attainable = Math.min(v.peakGflops, v.intensity * v.memBwGbs);
+      const speedup = 1 / (1 - v.parallelFrac + v.parallelFrac / v.workers);
+      const amat =
+        v.l1HitNs +
+        v.l1MissRate * (v.l2PenaltyNs + v.l2MissRate * v.dramPenaltyNs);
+      const regime =
+        v.intensity < ridgeI
+          ? "memory-bandwidth-bound"
+          : "compute-ceiling-bound";
+      const idxs = sampleIndices(roofPts.length);
+      return {
+        title: "Roofline attainable throughput vs. arithmetic intensity",
+        caption: `Operating point I = ${fmt(v.intensity)} FLOP/B is ${regime} relative to ridge point I* = ${fmt(ridgeI)} FLOP/B; paired Amdahl speedup S(${fmt(v.workers)}) = ${fmt(speedup)}× and AMAT = ${fmt(amat)} ns.`,
+        xLabel: "Arithmetic intensity I (FLOP/B)",
+        yLabel: "Attainable throughput (GFLOP/s)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: v.peakGflops * 1.12,
+        series: [
+          {
+            label: "Roofline min(Ppeak, I·Bmem)",
+            tone: "primary",
+            style: "solid",
+            points: roofPts,
+          },
+          {
+            label: `Peak compute ceiling Ppeak = ${fmt(v.peakGflops)} GFLOP/s`,
+            tone: "secondary",
+            style: "dashed",
+            points: ceilPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active I = ${fmt(v.intensity)} FLOP/B (${fmt(attainable)} GFLOP/s)`,
+            x: v.intensity,
+            y: attainable,
+            tone: "accent",
+          },
+          {
+            label: `Ridge point I* = ${fmt(ridgeI)} FLOP/B`,
+            x: ridgeI,
+            y: v.peakGflops,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Intensity I (FLOP/B)",
+          "Attainable (GFLOP/s)",
+          "% of Ppeak",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(roofPts[idx].x),
+          fmt(roofPts[idx].y),
+          fmt((roofPts[idx].y / v.peakGflops) * 100),
+        ]),
+      };
+    }
+
+    case "lumped-biot-heat-exchanger": {
+      if (
+        v.h <= 0 ||
+        v.lc <= 0 ||
+        v.k <= 0 ||
+        v.fo < 0 ||
+        v.dt1 <= 0 ||
+        v.dt2 <= 0 ||
+        v.uCoeff <= 0 ||
+        v.area <= 0
+      )
+        return null;
+      const bi = (v.h * v.lc) / v.k;
+      const xMax = Math.max(5, 2 * v.fo);
+      if (!Number.isFinite(bi) || !Number.isFinite(xMax) || xMax <= 0)
+        return null;
+      const n = 48;
+      const activePts: CurvePoint[] = [];
+      const refPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const fo = (i / n) * xMax;
+        activePts.push({ x: fo, y: Math.exp(-bi * fo) });
+        refPts.push({ x: fo, y: Math.exp(-0.1 * fo) });
+      }
+      const thetaActive = Math.exp(-bi * v.fo);
+      const dtLm =
+        Math.abs(v.dt1 - v.dt2) <= 1e-12 * Math.max(v.dt1, v.dt2)
+          ? 0.5 * (v.dt1 + v.dt2)
+          : (v.dt1 - v.dt2) / Math.log(v.dt1 / v.dt2);
+      const dutyKw = (v.uCoeff * v.area * dtLm) / 1000;
+      const validityNote =
+        bi < 0.1
+          ? `Bi = ${fmt(bi)} < 0.1 satisfies the lumped-capacitance criterion`
+          : `Bi = ${fmt(bi)} ≥ 0.1 exceeds the lumped-capacitance validity threshold (Bi < 0.1)`;
+      const idxs = sampleIndices(activePts.length);
+      return {
+        title: "Lumped-capacitance temperature decay θ(Fo) = exp(−Bi·Fo)",
+        caption: `${validityNote}; paired counterflow exchanger has ΔTlm = ${fmt(dtLm)} K and heat duty Q = ${fmt(dutyKw)} kW.`,
+        xLabel: "Fourier number Fo",
+        yLabel: "Dimensionless temperature θ",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: 1.06,
+        series: [
+          {
+            label: `Active decay (Bi = ${fmt(bi)})`,
+            tone: "primary",
+            style: "solid",
+            points: activePts,
+          },
+          {
+            label: "Lumped threshold reference (Bi = 0.1)",
+            tone: "secondary",
+            style: "dashed",
+            points: refPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active Fo = ${fmt(v.fo)} (θ = ${fmt(thetaActive)})`,
+            x: v.fo,
+            y: thetaActive,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: ["Fourier Fo", "Active θ(Fo)", "Bi = 0.1 ref θ"],
+        tableRows: idxs.map((idx) => [
+          fmt(activePts[idx].x),
+          fmt(activePts[idx].y),
+          fmt(refPts[idx].y),
+        ]),
+      };
+    }
+
+    case "euler-buckling-column-capacity": {
+      if (
+        v.modulusGpa <= 0 ||
+        v.areaM2 <= 0 ||
+        v.inertiaM4 <= 0 ||
+        v.lengthM <= 0 ||
+        v.kFactor <= 0 ||
+        v.yieldMpa <= 0
+      )
+        return null;
+      const rg = Math.sqrt(v.inertiaM4 / v.areaM2);
+      const lambdaActive = (v.kFactor * v.lengthM) / rg;
+      const eMpa = v.modulusGpa * 1e3;
+      const lambdaTrans = Math.PI * Math.sqrt(eMpa / v.yieldMpa);
+      if (
+        !Number.isFinite(lambdaActive) ||
+        lambdaActive <= 0 ||
+        !Number.isFinite(lambdaTrans)
+      )
+        return null;
+      const xMin = Math.min(10, Math.max(1, lambdaActive * 0.5));
+      const xMax = Math.max(200, 1.4 * lambdaActive);
+      const n = 54;
+      const lamSamples = new Set<number>([xMin, xMax]);
+      if (lambdaTrans > xMin && lambdaTrans < xMax) lamSamples.add(lambdaTrans);
+      for (let i = 1; i < n; i += 1) {
+        lamSamples.add(xMin + (i / n) * (xMax - xMin));
+      }
+      const lambdas = Array.from(lamSamples).sort((a, b) => a - b);
+      const govPts: CurvePoint[] = lambdas.map((lam) => ({
+        x: lam,
+        y: Math.min(v.yieldMpa, (Math.PI * Math.PI * eMpa) / (lam * lam)),
+      }));
+      const yieldPts: CurvePoint[] = [
+        { x: xMin, y: v.yieldMpa },
+        { x: xMax, y: v.yieldMpa },
+      ];
+      const sigmaCrActive =
+        (Math.PI * Math.PI * eMpa) / (lambdaActive * lambdaActive);
+      const sigmaGovActive = Math.min(v.yieldMpa, sigmaCrActive);
+      const modeNote =
+        sigmaCrActive < v.yieldMpa
+          ? "elastic Euler buckling governs"
+          : "ideal squash yield governs";
+      const markers: CurveMarker[] = [
+        {
+          label: `Active λ = ${fmt(lambdaActive)} (σgov = ${fmt(sigmaGovActive)} MPa)`,
+          x: lambdaActive,
+          y: sigmaGovActive,
+          tone: "accent",
+        },
+      ];
+      if (lambdaTrans >= xMin && lambdaTrans <= xMax) {
+        markers.push({
+          label: `Transition slenderness λt = ${fmt(lambdaTrans)}`,
+          x: lambdaTrans,
+          y: v.yieldMpa,
+          tone: "secondary",
+        });
+      }
+      const idxs = sampleIndices(govPts.length);
+      return {
+        title: "Ideal column critical stress vs. slenderness ratio λ",
+        caption: `Ideal yield ceiling σy = ${fmt(v.yieldMpa)} MPa transitions to Euler buckling π²E/λ² above λt = ${fmt(lambdaTrans)}; at active λ = ${fmt(lambdaActive)}, ${modeNote}. Non-operational teaching model only.`,
+        xLabel: "Slenderness ratio λ = KL/rg",
+        yLabel: "Ideal critical stress (MPa)",
+        xMin,
+        xMax,
+        yMin: 0,
+        yMax: v.yieldMpa * 1.15,
+        series: [
+          {
+            label: "Governing ideal stress min(σy, π²E/λ²)",
+            tone: "primary",
+            style: "solid",
+            points: govPts,
+          },
+          {
+            label: `Yield strength ceiling σy = ${fmt(v.yieldMpa)} MPa`,
+            tone: "secondary",
+            style: "dashed",
+            points: yieldPts,
+          },
+        ],
+        markers,
+        tableHeaders: [
+          "Slenderness λ",
+          "Governing stress (MPa)",
+          "Euler σcr (MPa)",
+        ],
+        tableRows: idxs.map((idx) => {
+          const lam = govPts[idx].x;
+          const sCr = (Math.PI * Math.PI * eMpa) / (lam * lam);
+          return [fmt(lam), fmt(govPts[idx].y), fmt(sCr)];
+        }),
+      };
+    }
+
     default:
       return null;
   }

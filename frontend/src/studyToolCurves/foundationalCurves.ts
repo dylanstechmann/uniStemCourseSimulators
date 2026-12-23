@@ -1434,6 +1434,95 @@ export function buildFoundationalCurve(
       };
     }
 
+    case "boltzmann-partition-quantum-well": {
+      if (
+        v.wellWidthNm <= 0 ||
+        !Number.isInteger(v.quantumN) ||
+        v.quantumN < 1 ||
+        v.quantumN > 100 ||
+        v.gapEv <= 0 ||
+        v.degeneracyG < 1 ||
+        v.temperatureK <= 0
+      )
+        return null;
+      const evJ = 1.602176634e-19;
+      const kbEvPerK = 1.380649e-23 / evJ;
+      const xActive = v.gapEv / (kbEvPerK * v.temperatureK);
+      if (!Number.isFinite(xActive) || xActive <= 0) return null;
+      const tauActive = 1 / xActive;
+      const xMin = tauActive < 0.05 ? Math.max(1e-4, tauActive * 0.5) : 0.05;
+      const xMax = Math.max(3, 1.5 / xActive);
+      if (!Number.isFinite(xMax) || xMax <= xMin) return null;
+      const evalAtTau = (tau: number) => {
+        const x = 1 / tau;
+        const b = Math.exp(-x);
+        const p1 = (v.degeneracyG * b) / (1 + v.degeneracyG * b);
+        const cv = p1 === 0 ? 0 : x * x * p1 * (1 - p1);
+        return { p1, cv };
+      };
+      const n = 56;
+      const p1Pts: CurvePoint[] = [];
+      const cvPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const tau = xMin + (i / n) * (xMax - xMin);
+        const { p1, cv } = evalAtTau(tau);
+        p1Pts.push({ x: tau, y: p1 });
+        cvPts.push({ x: tau, y: cv });
+      }
+      const active = evalAtTau(tauActive);
+      const yMax = Math.max(1.05, ...cvPts.map((p) => p.y * 1.12));
+      const planckH = 6.62607015e-34;
+      const electronMass = 9.1093837015e-31;
+      const lM = v.wellWidthNm * 1e-9;
+      const e1Ev = (planckH * planckH) / (8 * electronMass * lM * lM) / evJ;
+      const enEv = v.quantumN * v.quantumN * e1Ev;
+      const idxs = sampleIndices(p1Pts.length);
+      return {
+        title: "Two-level excited occupancy p₁ & Schottky heat capacity CV/kB",
+        caption: `Canonical two-level thermodynamics with upper degeneracy g = ${fmt(v.degeneracyG)}: p₁ approaches g/(1+g) at high τ = kBT/ΔE while CV/kB peaks at the Schottky anomaly. Paired 1D infinite well gives E₁ = ${fmt(e1Ev)} eV and E_${v.quantumN} = ${fmt(enEv)} eV.`,
+        xLabel: "Dimensionless temperature τ = kBT/ΔE",
+        yLabel: "Excited fraction p₁ & CV/kB",
+        xMin,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Excited-state population p₁(τ)",
+            tone: "primary",
+            style: "solid",
+            points: p1Pts,
+          },
+          {
+            label: "Schottky heat capacity CV/kB",
+            tone: "secondary",
+            style: "dashed",
+            points: cvPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active τ = 1/x = ${fmt(tauActive)} (p₁ = ${fmt(active.p1)})`,
+            x: tauActive,
+            y: active.p1,
+            tone: "accent",
+          },
+          {
+            label: `Active CV/kB = ${fmt(active.cv)}`,
+            x: tauActive,
+            y: active.cv,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: ["Dim. temp τ = kBT/ΔE", "Excited p₁", "Schottky CV/kB"],
+        tableRows: idxs.map((idx) => [
+          fmt(p1Pts[idx].x),
+          fmt(p1Pts[idx].y),
+          fmt(cvPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

@@ -330,7 +330,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(42);
+    expect(studyTools).toHaveLength(50);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -767,7 +767,7 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(42);
+    expect(studyTools).toHaveLength(50);
     expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(80);
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
@@ -777,6 +777,7 @@ describe("Wave 4 cross-track study tools", () => {
     expect(studyToolsForCourse("biophysics").map((tool) => tool.id)).toEqual([
       "wlc-polymer-force",
       "nernst-ghk-membrane",
+      "boltzmann-partition-quantum-well",
     ]);
     expect(
       studyToolsForCourse("nuclear-engineering").map((tool) => tool.id),
@@ -1128,5 +1129,258 @@ describe("Wave 5 full-catalog study tools", () => {
     expect(
       studyToolsForCourse("lab-biosafety").map((tool) => tool.id),
     ).toContain("biosafety-ach-bigelow-clearance");
+  });
+});
+
+describe("Wave 13 domain-native study tools", () => {
+  it("reaches 50 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(50);
+    const counts = Object.fromEntries(
+      studyToolCategories.map((cat) => [
+        cat.id,
+        studyTools.filter((tool) => tool.category === cat.id).length,
+      ]),
+    );
+    expect(counts).toEqual({
+      foundational: 19,
+      regenerative: 10,
+      "autonomous-labs": 8,
+      "facilities-nuclear": 13,
+    });
+  });
+
+  it("computes qPCR amplification efficiency, copy number, fold-change, and guards overflow", () => {
+    const res = calculate("qpcr-amplification-efficiency");
+    const amp = 10 ** (1 / 3.32);
+    expect(res[0].value).toBeCloseTo((amp - 1) * 100, 4);
+    expect(res[1].value).toBeCloseTo(amp - 1, 6);
+    expect(res[2].value).toBeCloseTo(amp, 6);
+    expect(res[3].value).toBeCloseTo(1000 * amp ** 20, 0);
+    expect(res[4].value).toBeCloseTo(3 + 20 / 3.32, 6);
+    expect(res[5].value).toBeCloseTo(amp ** 2, 6);
+
+    const exact100 = calculate("qpcr-amplification-efficiency", {
+      slope: String(-1 / Math.log10(2)),
+    });
+    expect(exact100[0].value).toBeCloseTo(100, 6);
+    expect(exact100[5].value).toBeCloseTo(4, 6);
+
+    expect(() =>
+      calculate("qpcr-amplification-efficiency", { slope: "-2.0" }),
+    ).toThrow(/at most -2.5/);
+    expect(() =>
+      calculate("qpcr-amplification-efficiency", { slope: "-5.0" }),
+    ).toThrow(/at least -4.5/);
+    expect(() =>
+      calculate("qpcr-amplification-efficiency", {
+        initialCopies: "1e305",
+        ct: "20",
+      }),
+    ).toThrow(/numeric range/);
+    expect(studyToolsForCourse("molecular-biology").map((t) => t.id)).toContain(
+      "qpcr-amplification-efficiency",
+    );
+  });
+
+  it("computes synthetic viral-vector Poisson occupancy, zero-MOI boundary, and integer k validation", () => {
+    const tool = studyTools.find(
+      (item) => item.id === "viral-vector-moi-poisson",
+    )!;
+    expect(tool.assumptions.toLowerCase()).toContain("non-clinical");
+    expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+
+    const res = calculate("viral-vector-moi-poisson");
+    const eNeg = Math.exp(-1.5);
+    expect(res[0].value).toBeCloseTo(eNeg * 100, 5);
+    expect(res[1].value).toBeCloseTo((1 - eNeg) * 100, 5);
+    expect(res[2].value).toBeCloseTo(1.5 * eNeg * 100, 5);
+    expect(res[3].value).toBeCloseTo((1 - 2.5 * eNeg) * 100, 5);
+    expect(res[4].value).toBeCloseTo(1.5 * eNeg * 100, 5);
+    expect(res[5].value).toBeCloseTo(1e6 * (1 - eNeg), 1);
+
+    const k3 = calculate("viral-vector-moi-poisson", { targetK: "3" });
+    expect(k3[4].value).toBeCloseTo(((1.5 ** 3 * eNeg) / 6) * 100, 5);
+
+    const zeroMoi = calculate("viral-vector-moi-poisson", { moi: "0" });
+    expect(zeroMoi[0].value).toBe(100);
+    expect(zeroMoi[1].value).toBe(0);
+    expect(zeroMoi[3].value).toBe(0);
+    expect(zeroMoi[4].value).toBe(0);
+
+    expect(() =>
+      calculate("viral-vector-moi-poisson", { targetK: "2.5" }),
+    ).toThrow(/integer/);
+    expect(studyToolsForCourse("gene-therapy").map((t) => t.id)).toContain(
+      "viral-vector-moi-poisson",
+    );
+  });
+
+  it("computes synthetic two-compartment PK exposure, terminal half-life, and PEG Flory brush ratio", () => {
+    const tool = studyTools.find(
+      (item) => item.id === "nanocarrier-two-compartment-pk",
+    )!;
+    expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+    expect(tool.assumptions.toLowerCase()).toContain("not clinical");
+
+    const res = calculate("nanocarrier-two-compartment-pk");
+    expect(res[0].value).toBeCloseTo(
+      60 * Math.exp(-4.8) + 40 * Math.exp(-0.6),
+      5,
+    );
+    expect(res[1].value).toBeCloseTo(60 / 1.2 + 40 / 0.15, 5);
+    expect(res[2].value).toBeCloseTo(Math.LN2 / 0.15, 5);
+    expect(res[3].value).toBeCloseTo(0.35 * 45 ** 0.6, 5);
+    expect(res[4].value).toBeCloseTo((0.35 * 45 ** 0.6) / 2.0, 5);
+    expect(res[4].value).toBeGreaterThan(1);
+
+    const mushroom = calculate("nanocarrier-two-compartment-pk", {
+      timeH: "0",
+      graftSpacing: "5",
+    });
+    expect(mushroom[0].value).toBeCloseTo(100, 6);
+    expect(mushroom[4].value).toBeLessThan(1);
+    expect(studyToolsForCourse("nanomedicine").map((t) => t.id)).toContain(
+      "nanocarrier-two-compartment-pk",
+    );
+  });
+
+  it("computes planar 2-link forward kinematics, Jacobian determinant, singularities, and static torques", () => {
+    const res = calculate("planar-2link-kinematics-jacobian");
+    const expectedX = 0.4 * Math.cos(Math.PI / 6);
+    expect(res[0].value).toBeCloseTo(expectedX, 6);
+    expect(res[1].value).toBeCloseTo(0.5, 6);
+    expect(res[2].value).toBeCloseTo(Math.hypot(expectedX, 0.5), 6);
+    expect(res[3].value).toBeCloseTo(0.4 * 0.3 * Math.sin(Math.PI / 3), 6);
+    expect(res[4].value).toBeCloseTo(expectedX * -10, 6);
+    expect(res[5].value).toBe(0);
+
+    const singular = calculate("planar-2link-kinematics-jacobian", {
+      theta2Deg: "0",
+    });
+    expect(singular[3].value).toBe(0);
+    expect(singular[2].value).toBeCloseTo(0.7, 6);
+
+    const folded = calculate("planar-2link-kinematics-jacobian", {
+      theta2Deg: "180",
+    });
+    expect(folded[3].value).toBe(0);
+    expect(folded[2].value).toBeCloseTo(0.1, 6);
+
+    const horizForce = calculate("planar-2link-kinematics-jacobian", {
+      fx: "10",
+      fy: "0",
+    });
+    expect(horizForce[4].value).toBeCloseTo(-5, 6);
+    expect(horizForce[5].value).toBeCloseTo(-3, 6);
+    expect(
+      studyToolsForCourse("autonomous-labs-automation").map((t) => t.id),
+    ).toContain("planar-2link-kinematics-jacobian");
+  });
+
+  it("computes Amdahl speedup, two-level cache AMAT, and roofline ridge-point saturation", () => {
+    const res = calculate("cache-amat-amdahl-roofline");
+    expect(res[0].value).toBeCloseTo(1 / (0.15 + 0.85 / 8), 6);
+    expect(res[1].value).toBeCloseTo(2.3, 6);
+    expect(res[2].value).toBeCloseTo(5.0, 6);
+    expect(res[3].value).toBeCloseTo(100, 6);
+    expect(res[4].value).toBeCloseTo(50, 6);
+
+    const computeBound = calculate("cache-amat-amdahl-roofline", {
+      intensity: "10",
+      parallelFrac: "0",
+    });
+    expect(computeBound[0].value).toBe(1);
+    expect(computeBound[3].value).toBe(200);
+    expect(computeBound[4].value).toBe(100);
+    expect(
+      studyToolsForCourse("computer-architecture-embedded-systems").map(
+        (t) => t.id,
+      ),
+    ).toContain("cache-amat-amdahl-roofline");
+  });
+
+  it("computes Biot lumped decay, validity flag, LMTD (including ΔT1 = ΔT2), and exchanger heat duty", () => {
+    const tool = studyTools.find(
+      (item) => item.id === "lumped-biot-heat-exchanger",
+    )!;
+    expect(tool.assumptions).toContain("Bi < 0.1");
+
+    const res = calculate("lumped-biot-heat-exchanger");
+    const bi = (50 * 0.01) / 15;
+    const dtLm = (40 - 15) / Math.log(40 / 15);
+    expect(res[0].value).toBeCloseTo(bi, 6);
+    expect(res[1].value).toBe(1);
+    expect(res[2].value).toBeCloseTo(Math.exp(-bi * 2), 6);
+    expect(res[3].value).toBeCloseTo(dtLm, 5);
+    expect(res[4].value).toBeCloseTo(400 * 2 * dtLm, 3);
+    expect(res[5].value).toBeCloseTo((400 * 2 * dtLm) / 1000, 5);
+
+    const equalDt = calculate("lumped-biot-heat-exchanger", {
+      dt1: "25",
+      dt2: "25",
+      h: "500",
+    });
+    expect(equalDt[1].value).toBe(0);
+    expect(equalDt[3].value).toBe(25);
+    expect(equalDt[4].value).toBe(20000);
+    expect(
+      studyToolsForCourse("heat-mass-transfer").map((t) => t.id),
+    ).toContain("lumped-biot-heat-exchanger");
+  });
+
+  it("computes Euler column buckling load, stress, slenderness, and governing ideal yield-vs-buckling capacity", () => {
+    const tool = studyTools.find(
+      (item) => item.id === "euler-buckling-column-capacity",
+    )!;
+    expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+    expect(tool.assumptions).toContain("PE stamp");
+
+    const res = calculate("euler-buckling-column-capacity");
+    const rg = Math.sqrt(2e-6 / 0.002);
+    const pCrKn = (Math.PI ** 2 * 200e9 * 2e-6) / 9 / 1e3;
+    expect(res[0].value).toBeCloseTo(rg, 6);
+    expect(res[1].value).toBeCloseTo(3 / rg, 5);
+    expect(res[2].value).toBeCloseTo(pCrKn, 4);
+    expect(res[3].value).toBeCloseTo((pCrKn * 1e3) / 0.002 / 1e6, 4);
+    expect(res[4].value).toBeCloseTo(500, 6);
+    expect(res[5].value).toBeCloseTo(pCrKn, 4);
+
+    const stubby = calculate("euler-buckling-column-capacity", {
+      lengthM: "1.0",
+    });
+    expect(stubby[2].value).toBeGreaterThan(stubby[4].value);
+    expect(stubby[5].value).toBeCloseTo(500, 6);
+    expect(
+      studyToolsForCourse("construction-engineering").map((t) => t.id),
+    ).toContain("euler-buckling-column-capacity");
+  });
+
+  it("computes 1D quantum well energies and canonical 2-level Boltzmann/Schottky thermodynamics", () => {
+    const res = calculate("boltzmann-partition-quantum-well");
+    const e1 =
+      6.62607015e-34 ** 2 / (8 * 9.1093837015e-31 * 1e-18) / 1.602176634e-19;
+    const kbEv = 1.380649e-23 / 1.602176634e-19;
+    const x = 0.05 / (kbEv * 300);
+    const z = 1 + 2 * Math.exp(-x);
+    const p1 = (2 * Math.exp(-x)) / z;
+    expect(res[0].value).toBeCloseTo(e1, 5);
+    expect(res[1].value).toBeCloseTo(4 * e1, 5);
+    expect(res[2].value).toBeCloseTo(x, 5);
+    expect(res[3].value).toBeCloseTo(z, 6);
+    expect(res[4].value).toBeCloseTo(p1, 6);
+    expect(res[5].value).toBeCloseTo(x * x * p1 * (1 - p1), 6);
+
+    const cryogenic = calculate("boltzmann-partition-quantum-well", {
+      temperatureK: "0.01",
+    });
+    expect(cryogenic[4].value).toBe(0);
+    expect(cryogenic[5].value).toBe(0);
+
+    expect(() =>
+      calculate("boltzmann-partition-quantum-well", { quantumN: "1.5" }),
+    ).toThrow(/integer/);
+    expect(
+      studyToolsForCourse("statistical-quantum-physics").map((t) => t.id),
+    ).toContain("boltzmann-partition-quantum-well");
   });
 });
