@@ -2264,8 +2264,75 @@ footer {
 
 .high-contrast .review-kbd-legend kbd,
 .high-contrast .lesson-toc-button,
-.high-contrast .lesson-sequence-link {
+.high-contrast .lesson-sequence-link,
+.high-contrast .gradebook-filters button,
+.high-contrast .notebook-actions button,
+.high-contrast .case-export-actions button {
   border-color: var(--ink);
+}
+
+.gradebook-progress {
+  max-width: 720px;
+  margin: 0.75rem 0 1.15rem;
+}
+
+.gradebook-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0.75rem 0 1rem;
+}
+
+.gradebook-filters button {
+  min-block-size: 40px;
+  min-height: 40px;
+  padding: 0.45rem 0.85rem;
+  font-size: 13px;
+  border-radius: 999px;
+}
+
+.gradebook-filters button[aria-pressed="true"] {
+  background: var(--pine);
+  border-color: var(--pine);
+  color: var(--white);
+  box-shadow: inset 0 -2px 0 var(--lime);
+}
+
+@media (pointer: coarse) {
+  .gradebook-filters button {
+    min-block-size: 44px;
+    min-height: 44px;
+  }
+}
+
+.notebook-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem 1rem;
+  margin-bottom: 1rem;
+}
+
+.notebook-toolbar .notebook-result-count {
+  margin: 0;
+}
+
+.notebook-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+}
+
+.case-export-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem 0.85rem;
+  margin-top: 1rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--line);
 }
 
 @media (max-width: 640px) {
@@ -2275,5 +2342,56 @@ footer {
 
   .lesson-sequence-next {
     text-align: left;
+  }
+}
+
+@media print {
+  .sidebar,
+  .topbar,
+  .skip-link,
+  .tabs,
+  .lesson-navigation,
+  .lesson-sequence,
+  .actions,
+  .topbar-controls,
+  .copy-control,
+  .bench-debrief-actions,
+  .gradebook-filters,
+  .notebook-actions,
+  .case-export-actions,
+  button {
+    display: none !important;
+  }
+
+  .main-shell {
+    margin-left: 0;
+  }
+
+  .page-content {
+    padding: 0;
+    max-width: none;
+  }
+
+  .workspace-grid {
+    grid-template-columns: 1fr;
+  }
+
+  html,
+  body {
+    background: #fff;
+    color: #000;
+  }
+
+  .card {
+    box-shadow: none;
+    border-color: #999;
+  }
+
+  .katex-display,
+  table,
+  .study-tool-chart,
+  .bench-schematic,
+  .card {
+    break-inside: avoid;
   }
 }

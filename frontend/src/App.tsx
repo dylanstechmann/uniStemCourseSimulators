@@ -32,6 +32,25 @@ const StudyTools = lazy(() =>
   })),
 );
 
+const LARGE_TEXT_PREF_KEY = "unistem:pref:large-text";
+const HIGH_CONTRAST_PREF_KEY = "unistem:pref:high-contrast";
+
+function readBooleanPref(key: string): boolean {
+  try {
+    return window.localStorage.getItem(key) === "true";
+  } catch {
+    return false;
+  }
+}
+
+function writeBooleanPref(key: string, value: boolean): void {
+  try {
+    window.localStorage.setItem(key, value ? "true" : "false");
+  } catch {
+    // Storage may be unavailable or restricted; keep in-memory state only.
+  }
+}
+
 function currentRoute() {
   return window.location.hash.slice(1) || "/courses";
 }
@@ -59,9 +78,27 @@ export default function App() {
   const [startupError, setStartupError] = useState("");
   const [startupAttempt, setStartupAttempt] = useState(0);
   const [loading, setLoading] = useState(true);
-  const [largeText, setLargeText] = useState(false);
-  const [highContrast, setHighContrast] = useState(false);
+  const [largeText, setLargeText] = useState(() =>
+    readBooleanPref(LARGE_TEXT_PREF_KEY),
+  );
+  const [highContrast, setHighContrast] = useState(() =>
+    readBooleanPref(HIGH_CONTRAST_PREF_KEY),
+  );
   const mainRef = useRef<HTMLElement>(null);
+  function toggleLargeText() {
+    setLargeText((previous) => {
+      const next = !previous;
+      writeBooleanPref(LARGE_TEXT_PREF_KEY, next);
+      return next;
+    });
+  }
+  function toggleHighContrast() {
+    setHighContrast((previous) => {
+      const next = !previous;
+      writeBooleanPref(HIGH_CONTRAST_PREF_KEY, next);
+      return next;
+    });
+  }
   useEffect(() => {
     const update = () => setRoute(currentRoute());
     window.addEventListener("hashchange", update);
@@ -288,14 +325,16 @@ export default function App() {
           </span>
           <div className="topbar-controls">
             <button
+              type="button"
               aria-pressed={largeText}
-              onClick={() => setLargeText(!largeText)}
+              onClick={toggleLargeText}
             >
               Larger text
             </button>
             <button
+              type="button"
               aria-pressed={highContrast}
-              onClick={() => setHighContrast(!highContrast)}
+              onClick={toggleHighContrast}
             >
               Higher contrast
             </button>

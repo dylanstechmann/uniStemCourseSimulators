@@ -1,9 +1,21 @@
-import { render, screen, waitFor } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { api, ApiError } from "../api";
 import type { CaseDraft, CaseStudy, Course } from "../types";
 import { CaseStudio } from "./CaseStudio";
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 const study: CaseStudy = {
   id: "cell-biology:case",
@@ -157,5 +169,157 @@ describe("case studio", () => {
       screen.getByRole("button", { name: "Retry loading drafts" }),
     );
     expect(await screen.findByRole("textbox")).toBeEnabled();
+  });
+
+  it("copies formatted Markdown to clipboard with accessible feedback, repeat dedupe, timeout reset, and failure handling", async () => {
+    const multiStudy: CaseStudy = {
+      ...study,
+      criteria: [
+        { id: "control", criterion: "Uses a matched delivery control" },
+        { id: "viability", criterion: "Reports membrane viability" },
+      ],
+    };
+    const multiCourse = {
+      ...course,
+      case_studies: [multiStudy],
+    } as Course;
+    vi.spyOn(api, "caseDrafts").mockResolvedValue([draft]);
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    try {
+      render(<CaseStudio course={multiCourse} enrolled enabled />);
+      await screen.findByRole("textbox", { name: "Your response" });
+
+      const copyBtn = screen.getByRole("button", {
+        name: "Copy response (Markdown)",
+      });
+      const copyControl = copyBtn.closest(".copy-control") as HTMLElement;
+      expect(copyBtn).toHaveAttribute("type", "button");
+      expect(copyBtn).toBeEnabled();
+
+      vi.useFakeTimers();
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(writeText).toHaveBeenCalledTimes(1);
+      const copiedMd = writeText.mock.calls[0][0] as string;
+      expect(copiedMd).toContain("`cell-biology` (v0.61.0)");
+      expect(copiedMd).toContain(multiStudy.prompt);
+      expect(copiedMd).toContain(
+        "Ungraded self-check draft — not a score or mastery record",
+      );
+      expect(copiedMd).toContain("A saved response");
+      expect(copiedMd).toContain("- [x] Uses a matched delivery control");
+      expect(copiedMd).toContain("- [ ] Reports membrane viability");
+
+      expect(copyBtn).toHaveAttribute("data-copied", "");
+      expect(copyBtn).toBeEnabled();
+      const status = within(copyControl).getByRole("status");
+      expect(copyBtn.contains(status)).toBe(false);
+      expect(status.textContent).toBe("Copied response");
+
+      // Repeat click before timeout resets timer and appends \u00A0
+      act(() => {
+        vi.advanceTimersByTime(1000);
+      });
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Copied response\u00A0",
+      );
+
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(within(copyControl).queryByRole("status")).toBeNull();
+      expect(copyBtn).not.toHaveAttribute("data-copied");
+
+      // Clipboard rejection shows failed state without disabling button
+      writeText.mockRejectedValueOnce(new Error("Permission denied"));
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(copyBtn).toHaveAttribute("data-failed", "");
+      expect(copyBtn).toBeEnabled();
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Copy failed",
+      );
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: originalClipboard,
+      });
+    }
+  });
+
+  it("downloads draft Markdown cleanly with placeholder text for empty responses and revokes Blob URL", async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn().mockReturnValue("blob:mock-case-draft");
+    const revokeObjectURL = vi.fn();
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+    const anchorClick = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+
+    let capturedDownload = "";
+    const originalAppend = document.body.append.bind(document.body);
+    vi.spyOn(document.body, "append").mockImplementation((...nodes) => {
+      for (const node of nodes) {
+        if (node instanceof HTMLAnchorElement) {
+          capturedDownload = node.download;
+        }
+      }
+      return originalAppend(...nodes);
+    });
+
+    try {
+      // Public reader (not enrolled): Save draft stays absent, export works with placeholder response
+      render(<CaseStudio course={course} enrolled={false} enabled={false} />);
+      expect(screen.queryByRole("button", { name: "Save draft" })).toBeNull();
+
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download draft (.md)",
+      });
+      const downloadControl = downloadBtn.closest(
+        ".copy-control",
+      ) as HTMLElement;
+      expect(downloadBtn).toHaveAttribute("type", "button");
+      await user.click(downloadBtn);
+
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(anchorClick).toHaveBeenCalledTimes(1);
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-case-draft");
+      expect(capturedDownload).toBe("cell-biology-cell-biology:case-draft.md");
+
+      const blob = createObjectURL.mock.calls[0][0] as Blob;
+      expect(blob).toBeInstanceOf(Blob);
+      expect(blob.type).toContain("text/markdown");
+      const md = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+      expect(md).toContain("_No response written yet._");
+      expect(md).toContain("- [ ] Uses a matched delivery control");
+      expect(md).toContain(
+        "Ungraded self-check draft — not a score or mastery record",
+      );
+      expect(within(downloadControl).getByRole("status").textContent).toBe(
+        "Downloaded draft as Markdown.",
+      );
+    } finally {
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
+    }
   });
 });
