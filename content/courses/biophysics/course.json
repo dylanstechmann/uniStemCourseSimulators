@@ -6,7 +6,7 @@
   "domain": "Biophysics",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-13 (0.1.0): Initial AI-assisted original Biophysics course package across 14 proposed weeks (16 modules/lessons, 96 practice items, 64 retrieval cards, 1 synthetic CSV single-molecule virtual lab, 1 optional integrative assay project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to upper-division quantitative rigor with step-by-step first-principles KaTeX derivations, scaling/regime comparison tables, and model-breakdown/confounder diagnostics; added 12 advanced derivation numeric items (96 -> 108 total), 12 retrieval cards (64 -> 76 total), and a deepened quantitative biophysics:case rubric while preserving partial, unreviewed, formative-only status."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to upper-division quantitative rigor with step-by-step first-principles KaTeX derivations, scaling/regime comparison tables, and model-breakdown/confounder diagnostics; added 12 advanced derivation numeric items (96 -> 108 total), 12 retrieval cards (64 -> 76 total), and a deepened quantitative biophysics:case rubric while preserving partial, unreviewed, formative-only status.",
+      "2026-12-23 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on cooperative Hill dimer occupancy and series molecular springs; 2 interactive SVG coordinate-graph checks on Michaelis-Hill saturation and Stokes-Einstein inverse-radius diffusivity scaling; 108 -> 112 items) while preserving partial, unreviewed, formative-only status and non-clinical scope exclusions."
     ]
   },
   "prerequisites": {
@@ -640,7 +641,9 @@
             "biophysics-1:boltzmann-assumptions",
             "biophysics-1:degeneracy-shift",
             "biophysics-1:kbt-ratio-check",
-            "biophysics-1:deep-deriv-calc"
+            "biophysics-1:deep-deriv-calc",
+            "biophysics-1:symbolic-hill-dimer-occupancy",
+            "biophysics-1:graph-michaelis-hill-saturation"
           ],
           "card_ids": [
             "biophysics-1-card-1",
@@ -677,7 +680,8 @@
             "biophysics-2:diffusion-scaling-facts",
             "biophysics-2:mass-scaling",
             "biophysics-2:smoluchowski-trap",
-            "biophysics-2:deep-deriv-calc"
+            "biophysics-2:deep-deriv-calc",
+            "biophysics-2:graph-stokes-einstein-scaling"
           ],
           "card_ids": [
             "biophysics-2-card-1",
@@ -714,7 +718,8 @@
             "biophysics-3:polymer-regime-checks",
             "biophysics-3:low-force-spring",
             "biophysics-3:wlc-extension-limit",
-            "biophysics-3:deep-deriv-calc"
+            "biophysics-3:deep-deriv-calc",
+            "biophysics-3:symbolic-series-molecular-springs"
           ],
           "card_ids": [
             "biophysics-3-card-1",
@@ -1222,9 +1227,11 @@
         "biophysics-1:boltzmann-assumptions",
         "biophysics-1:degeneracy-shift",
         "biophysics-1:kbt-ratio-check",
-        "biophysics-1:deep-deriv-calc"
+        "biophysics-1:deep-deriv-calc",
+        "biophysics-1:symbolic-hill-dimer-occupancy",
+        "biophysics-1:graph-michaelis-hill-saturation"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "biophysics-2-practice",
@@ -1246,9 +1253,10 @@
         "biophysics-2:diffusion-scaling-facts",
         "biophysics-2:mass-scaling",
         "biophysics-2:smoluchowski-trap",
-        "biophysics-2:deep-deriv-calc"
+        "biophysics-2:deep-deriv-calc",
+        "biophysics-2:graph-stokes-einstein-scaling"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "biophysics-3-practice",
@@ -1270,9 +1278,10 @@
         "biophysics-3:polymer-regime-checks",
         "biophysics-3:low-force-spring",
         "biophysics-3:wlc-extension-limit",
-        "biophysics-3:deep-deriv-calc"
+        "biophysics-3:deep-deriv-calc",
+        "biophysics-3:symbolic-series-molecular-springs"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "biophysics-4-practice",
@@ -1648,10 +1657,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Deepened 12 core readings (modules 01-12) with first-principles derivations, quantitative regime tables, and model-breakdown diagnostics; expanded public practice bank to 108 items (+12 derivation numeric checks) and retrieval deck to 76 cards (+12 cards), and deepened the biophysics:case self-assessment rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (108 -> 112 items) across Lessons 1, 2, and 3. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All macromolecular constructs, photon counts, trap traces, candidate parameters, and concentrations are synthetic teaching models rather than physical laboratory measurements.",
     "Clinical translation, diagnostic decision thresholds, therapeutic dosing protocols, regulatory approval pathways (FDA/EMA), wet-lab calibration procedures, and commercialization are explicitly out of scope.",

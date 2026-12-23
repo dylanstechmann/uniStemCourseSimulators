@@ -590,4 +590,162 @@ describe("persisted accessibility reading preferences", () => {
       "high-contrast",
     );
   });
+
+  it("toggles dark mode from the topbar and synchronizes three-state theme preference in AccountPanel", async () => {
+    const user = userEvent.setup();
+    mockPublicStartup();
+
+    render(<App />);
+    await screen.findByText("Public reader");
+
+    const darkModeBtn = screen.getByRole("button", { name: "Dark mode" });
+    expect(darkModeBtn).toHaveAttribute("aria-pressed", "false");
+    expect(
+      document
+        .querySelector('meta[name="color-scheme"]')
+        ?.getAttribute("content"),
+    ).toBe("light dark");
+
+    // Two-state comfort toggle enables dark mode and stores "dark"
+    await user.click(darkModeBtn);
+    expect(darkModeBtn).toHaveAttribute("aria-pressed", "true");
+    expect(window.localStorage.getItem("unistem:pref:color-scheme")).toBe(
+      "dark",
+    );
+    expect(
+      document
+        .querySelector('meta[name="color-scheme"]')
+        ?.getAttribute("content"),
+    ).toBe("dark");
+
+    // Toggling again when OS is light removes stored override (returns to "system")
+    await user.click(darkModeBtn);
+    expect(darkModeBtn).toHaveAttribute("aria-pressed", "false");
+    expect(window.localStorage.getItem("unistem:pref:color-scheme")).toBeNull();
+    expect(
+      document
+        .querySelector('meta[name="color-scheme"]')
+        ?.getAttribute("content"),
+    ).toBe("light dark");
+
+    // Navigate to Account and data to test three-state Theme radio controls
+    await user.click(screen.getByRole("link", { name: "Account and data" }));
+    expect(
+      await screen.findByRole("heading", { name: "Display preferences" }),
+    ).toBeInTheDocument();
+
+    const systemRadio = screen.getByRole("radio", {
+      name: "System (Currently light)",
+    });
+    const darkRadio = screen.getByRole("radio", { name: "Dark" });
+    const lightRadio = screen.getByRole("radio", { name: "Light" });
+    expect(systemRadio).toBeChecked();
+
+    await user.click(darkRadio);
+    expect(darkRadio).toBeChecked();
+    expect(darkModeBtn).toHaveAttribute("aria-pressed", "true");
+    expect(window.localStorage.getItem("unistem:pref:color-scheme")).toBe(
+      "dark",
+    );
+
+    await user.click(lightRadio);
+    expect(lightRadio).toBeChecked();
+    expect(darkModeBtn).toHaveAttribute("aria-pressed", "false");
+    expect(window.localStorage.getItem("unistem:pref:color-scheme")).toBe(
+      "light",
+    );
+
+    await user.click(systemRadio);
+    expect(systemRadio).toBeChecked();
+    expect(window.localStorage.getItem("unistem:pref:color-scheme")).toBeNull();
+  });
+
+  it("renders MyLearningView on #/learning and opens Quick jump from the topbar", async () => {
+    const user = userEvent.setup();
+    const enrolledCourse: Course = {
+      id: "cell-biology",
+      title: "Foundations of Cell and Molecular Biology",
+      description: "Reason about cell experiments.",
+      domain: "Life sciences",
+      level: "Year 1",
+      maturity: "partial",
+      version: "0.2.0",
+      lesson_count: 6,
+      limitations: [],
+      prerequisites: {
+        course_ids: [],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: [],
+        statement: "",
+      },
+      outcomes: [],
+      lesson_objectives: [],
+      modules: [],
+      weeks: [],
+      syllabus_markdown: "Test syllabus.",
+      license: "CC-BY-4.0",
+      review_status: "unreviewed",
+      assessment_policy: {},
+    };
+    const bookmarkedCourse: Course = {
+      ...enrolledCourse,
+      id: "circuits",
+      title: "Circuits I",
+      domain: "Engineering",
+      version: "0.1.0",
+    };
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-1", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([
+      enrolledCourse,
+      bookmarkedCourse,
+    ]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: "cell-biology",
+        content_version: "0.1.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue(["circuits"]);
+
+    window.location.hash = "/learning";
+    const { container } = render(<App />);
+
+    expect(
+      await screen.findByRole("heading", { name: "Enrolled courses" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(/Version update review needed/),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { name: "Bookmarked for later" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Practice gradebook" }),
+    ).toHaveAttribute("href", "#/course/cell-biology/gradebook");
+
+    // Open Quick jump from topbar
+    await user.click(screen.getByRole("button", { name: "Quick jump" }));
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    expect(dialog.open).toBe(true);
+    const jumpSearch = screen.getByRole("searchbox", {
+      name: "Jump to course, tool, or bench lab",
+    });
+    await user.type(jumpSearch, "Circuits I");
+    expect(
+      screen.getByRole("link", { name: /Circuits I.*Course/ }),
+    ).toHaveAttribute("href", "#/course/circuits");
+  });
 });

@@ -1,13 +1,20 @@
 import { useState, type FormEvent } from "react";
 import { api, errorMessage } from "../api";
+import type { ResolvedTheme, ThemePreference } from "../theme";
 import type { Session } from "../types";
 
 export function AccountPanel({
   session,
   onSession,
+  themePreference = "system",
+  systemTheme = "light",
+  onThemeChange,
 }: {
   session: Session;
   onSession: (session: Session) => void;
+  themePreference?: ThemePreference;
+  systemTheme?: ResolvedTheme;
+  onThemeChange?: (preference: ThemePreference) => void;
 }) {
   const [mode, setMode] = useState<"login" | "register">("register");
   const [email, setEmail] = useState("");
@@ -240,6 +247,50 @@ export function AccountPanel({
           </section>
         </div>
       )}
+      <section className="card" aria-labelledby="display-preferences-heading">
+        <h2 id="display-preferences-heading">Display preferences</h2>
+        <p className="muted">
+          Choose how the interface adapts to your operating system color scheme.
+          This preference is stored only in this browser.
+        </p>
+        <fieldset className="theme-fieldset">
+          <legend>Theme</legend>
+          <div className="theme-options">
+            <label className="theme-option">
+              <input
+                type="radio"
+                name="color-scheme-preference"
+                value="system"
+                checked={themePreference === "system"}
+                onChange={() => onThemeChange?.("system")}
+              />
+              <span>
+                System (Currently {systemTheme === "dark" ? "dark" : "light"})
+              </span>
+            </label>
+            <label className="theme-option">
+              <input
+                type="radio"
+                name="color-scheme-preference"
+                value="light"
+                checked={themePreference === "light"}
+                onChange={() => onThemeChange?.("light")}
+              />
+              <span>Light</span>
+            </label>
+            <label className="theme-option">
+              <input
+                type="radio"
+                name="color-scheme-preference"
+                value="dark"
+                checked={themePreference === "dark"}
+                onChange={() => onThemeChange?.("dark")}
+              />
+              <span>Dark</span>
+            </label>
+          </div>
+        </fieldset>
+      </section>
     </>
   );
 }

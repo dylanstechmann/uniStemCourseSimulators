@@ -1,4 +1,4 @@
-"""Robotics and Mechatronics 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Robotics and Mechatronics 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -402,7 +402,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_robotics_mechatronics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -416,8 +416,16 @@ def test_robotics_mechatronics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["mechanical-design"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    assert {qid for qid, q in BANK.items() if q["type"] == "symbolic"} == {
+        f"{CID}-7:symbolic-reflected-inertia",
+        f"{CID}-7:symbolic-motor-speed-torque",
+    }
+    assert {qid for qid, q in BANK.items() if q["type"] == "graph"} == {
+        f"{CID}-7:motor-torque-speed-graph",
+        f"{CID}-9:trapezoidal-velocity-graph",
+    }
     assert set(expected_numeric_map()) == {
         qid for qid, q in BANK.items() if q["type"] == "numeric"
     }
@@ -634,3 +642,53 @@ def test_robotics_mechatronics_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_M1", "P_M2", "P_M3", "P_M4"):
         assert cid in guide
     assert "49.75" in guide
+
+
+@pytest.mark.parametrize(
+    "qid,equivalent_expr,wrong_expr",
+    [
+        (
+            f"{CID}-7:symbolic-reflected-inertia",
+            "(Jm * N^2 + JL) / N^2",
+            "Jm + JL * N^2",
+        ),
+        (
+            f"{CID}-7:symbolic-motor-speed-torque",
+            "(tau_s - tau) / tau_s",
+            "1 + tau / tau_s",
+        ),
+    ],
+)
+def test_robotics_mechatronics_symbolic_items_grade(
+    qid: str, equivalent_expr: str, wrong_expr: str
+):
+    item = BANK[qid]
+    key_expr = item["solution_spec"]["expression"]
+    assert grade(item, AttemptRequest(response=key_expr)).correct, qid
+    assert grade(item, AttemptRequest(response=equivalent_expr)).correct, qid
+    wrong_result = grade(item, AttemptRequest(response=wrong_expr))
+    assert not wrong_result.correct and wrong_result.score == 0, qid
+
+
+@pytest.mark.parametrize(
+    "qid",
+    [
+        f"{CID}-7:motor-torque-speed-graph",
+        f"{CID}-9:trapezoidal-velocity-graph",
+    ],
+)
+def test_robotics_mechatronics_graph_items_grade(qid: str):
+    item = BANK[qid]
+    pts = item["solution_spec"]["points"]
+    correct = {
+        **{f"{p['id']}_x": str(p["x"]) for p in pts},
+        **{f"{p['id']}_y": str(p["y"]) for p in pts},
+    }
+    wrong = {
+        **{f"{p['id']}_x": str(p["x"] + 1000) for p in pts},
+        **{f"{p['id']}_y": str(p["y"] + 1000) for p in pts},
+    }
+    res_ok = grade(item, AttemptRequest(response=correct))
+    assert res_ok.correct and res_ok.score == pytest.approx(item["points"]), qid
+    res_bad = grade(item, AttemptRequest(response=wrong))
+    assert not res_bad.correct and res_bad.score == 0, qid

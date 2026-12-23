@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Fluid Mechanics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV fluid-diagnostics virtual lab, 1 optional coupled pump-loop project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Wave 6F quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.006 / 18.355 / Kundu-Cohen / White rigor), quantitative scaling and regime tables, and experimental-confounder sections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering roughness/minor-loss separation, pump-piping NPSH/cavitation identifiability, and compressible normal-shock checks. Remains partial, unreviewed, and formative-only."
+      "2026-12-19 (0.2.0): Wave 6F quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.006 / 18.355 / Kundu-Cohen / White rigor), quantitative scaling and regime tables, and experimental-confounder sections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering roughness/minor-loss separation, pump-piping NPSH/cavitation identifiability, and compressible normal-shock checks. Remains partial, unreviewed, and formative-only.",
+      "2026-12-23 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on laminar circular-pipe Darcy friction factor 64/Re and horizontal Bernoulli downstream velocity squared; 2 interactive SVG coordinate-graph checks on the laminar parabolic pipe velocity profile and laminar Darcy friction factor vs Reynolds number; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-operational exclusions."
     ]
   },
   "prerequisites": {
@@ -813,7 +814,8 @@
             "fluid-mechanics-5:bernoulli-assumptions",
             "fluid-mechanics-5:hgl-egl-nozzle-behavior",
             "fluid-mechanics-5:angular-momentum-bernoulli-select",
-            "fluid-mechanics-5:euler-impeller-shaft-torque"
+            "fluid-mechanics-5:euler-impeller-shaft-torque",
+            "fluid-mechanics-5:symbolic-bernoulli-velocity-squared"
           ],
           "card_ids": [
             "fluid-mechanics-5-card-1",
@@ -851,7 +853,8 @@
             "fluid-mechanics-6:navier-stokes-pressure-gradient",
             "fluid-mechanics-6:couette-zero-shear-location",
             "fluid-mechanics-6:navier-stokes-exact-select",
-            "fluid-mechanics-6:stokes-startup-wall-shear"
+            "fluid-mechanics-6:stokes-startup-wall-shear",
+            "fluid-mechanics-6:graph-laminar-velocity-profile"
           ],
           "card_ids": [
             "fluid-mechanics-6-card-1",
@@ -927,7 +930,9 @@
             "fluid-mechanics-8:entrance-length-laminar-turbulent",
             "fluid-mechanics-8:moody-fully-rough-regime",
             "fluid-mechanics-8:pipe-flow-moody-select",
-            "fluid-mechanics-8:borda-carnot-expansion-loss"
+            "fluid-mechanics-8:borda-carnot-expansion-loss",
+            "fluid-mechanics-8:symbolic-laminar-darcy-friction",
+            "fluid-mechanics-8:graph-laminar-darcy-friction"
           ],
           "card_ids": [
             "fluid-mechanics-8-card-1",
@@ -1387,9 +1392,10 @@
         "fluid-mechanics-5:bernoulli-assumptions",
         "fluid-mechanics-5:hgl-egl-nozzle-behavior",
         "fluid-mechanics-5:angular-momentum-bernoulli-select",
-        "fluid-mechanics-5:euler-impeller-shaft-torque"
+        "fluid-mechanics-5:euler-impeller-shaft-torque",
+        "fluid-mechanics-5:symbolic-bernoulli-velocity-squared"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "fluid-mechanics-6-practice",
@@ -1411,9 +1417,10 @@
         "fluid-mechanics-6:navier-stokes-pressure-gradient",
         "fluid-mechanics-6:couette-zero-shear-location",
         "fluid-mechanics-6:navier-stokes-exact-select",
-        "fluid-mechanics-6:stokes-startup-wall-shear"
+        "fluid-mechanics-6:stokes-startup-wall-shear",
+        "fluid-mechanics-6:graph-laminar-velocity-profile"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "fluid-mechanics-7-practice",
@@ -1459,9 +1466,11 @@
         "fluid-mechanics-8:entrance-length-laminar-turbulent",
         "fluid-mechanics-8:moody-fully-rough-regime",
         "fluid-mechanics-8:pipe-flow-moody-select",
-        "fluid-mechanics-8:borda-carnot-expansion-loss"
+        "fluid-mechanics-8:borda-carnot-expansion-loss",
+        "fluid-mechanics-8:symbolic-laminar-darcy-friction",
+        "fluid-mechanics-8:graph-laminar-darcy-friction"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "fluid-mechanics-9-practice",
@@ -1740,10 +1749,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6F quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 5, 6, and 8. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All fluid properties, channels, pipe networks, wind-tunnel models, pump curves, and shock traces are synthetic teaching models rather than experimental measurements.",
     "Professional-engineer (PE) hydraulic stamping, ASME/API pipeline code certification, spillway/dam safety licensing, aircraft airworthiness qualification, clinical hemodynamic or arterial-flow diagnosis, human/patient dosing, regulatory approval (FDA/EMA), and commercial equipment distribution are explicitly out of scope.",

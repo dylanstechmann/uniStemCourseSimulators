@@ -283,3 +283,254 @@ test("Persisted accessibility preferences, lesson TOC/sequence, Review Queue Foc
     await deleteGuestSession(page);
   }
 });
+
+test("Wave 13 Dark Mode, high-contrast dark, Quick Jump dialog, and qPCR Study Tool preset with zero CSP errors or API writes", async ({
+  page,
+}) => {
+  const writes = monitorApiWrites(page);
+  const unexpectedConsoleErrors: string[] = [];
+  const pageErrors: string[] = [];
+  page.on("console", (msg) => {
+    if (msg.type() === "error") {
+      const text = msg.text();
+      // KaTeX emits inline strut styles and small data:font/woff2 URIs under strict nginx CSP;
+      // any script-src CSP violation or application console error must still fail.
+      if (
+        !/directive ['"]style-src/i.test(text) &&
+        !/Loading the font ['"]data:font\//i.test(text)
+      ) {
+        unexpectedConsoleErrors.push(text);
+      }
+    }
+  });
+  page.on("pageerror", (err) => {
+    pageErrors.push(String(err));
+  });
+
+  await page.goto(
+    "/#/tools/qpcr-amplification-efficiency?slope=-3.3219&initialCopies=1000&ct=20&deltaDeltaCt=-2.0",
+  );
+  await expect(
+    page.getByRole("heading", {
+      name: "qPCR efficiency & ΔΔCt fold-change",
+      exact: true,
+    }),
+  ).toBeVisible({ timeout: 15_000 });
+  await expect(page.locator(".tool-results")).toBeVisible();
+  await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+  await expect(page.locator(".katex").first()).toBeVisible();
+
+  const darkModeBtn = page.getByRole("button", {
+    name: "Dark mode",
+    exact: true,
+  });
+  await darkModeBtn.click();
+  await expect(darkModeBtn).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
+    "content",
+    "dark",
+  );
+  await expectWcagAA(page);
+
+  await page.reload();
+  await expect(darkModeBtn).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator('meta[name="color-scheme"]')).toHaveAttribute(
+    "content",
+    "dark",
+  );
+
+  // Dark + High contrast WCAG AA check
+  const higherContrastBtn = page.getByRole("button", {
+    name: "Higher contrast",
+    exact: true,
+  });
+  await higherContrastBtn.click();
+  await expect(higherContrastBtn).toHaveAttribute("aria-pressed", "true");
+  await expectWcagAA(page);
+  await higherContrastBtn.click();
+  await expect(higherContrastBtn).toHaveAttribute("aria-pressed", "false");
+
+  // Account Display preferences 3-state selector
+  await page.goto("/#/account");
+  const themeGroup = page.getByRole("group", { name: "Theme", exact: true });
+  await expect(themeGroup).toBeVisible();
+  await expect(
+    themeGroup.getByRole("radio", { name: "Dark", exact: true }),
+  ).toBeChecked();
+  await themeGroup.getByRole("radio", { name: "Light", exact: true }).check();
+  await expect(darkModeBtn).toHaveAttribute("aria-pressed", "false");
+  await themeGroup.getByRole("radio", { name: "Dark", exact: true }).check();
+  await expect(darkModeBtn).toHaveAttribute("aria-pressed", "true");
+
+  // Native modal <dialog closedby="any"> Quick jump palette
+  await page.getByRole("button", { name: "Quick jump", exact: true }).click();
+  const dialog = page.locator("dialog.quick-jump-dialog");
+  await expect(dialog).toBeVisible();
+  expect(
+    await dialog.evaluate(
+      (el) => (el as HTMLDialogElement).open && el.matches(":modal"),
+    ),
+  ).toBe(true);
+  await expectWcagAA(page);
+
+  await dialog
+    .getByLabel("Jump to course, tool, or bench lab")
+    .fill("Cache AMAT");
+  await dialog
+    .getByRole("link", { name: /Cache AMAT, Amdahl & roofline/ })
+    .click();
+  await expect(page).toHaveURL(/#\/tools\/cache-amat-amdahl-roofline$/);
+  await expect(dialog).toBeHidden();
+
+  // Ctrl+K open and native Esc dismiss
+  await page.keyboard.press("Control+k");
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+
+  expect(pageErrors).toEqual([]);
+  expect(unexpectedConsoleErrors).toEqual([]);
+  expect(writes).toEqual([]);
+});
+
+test("Wave 13 My learning dashboard, Catalog filters/sort, Continue reading CTA, and live symbolic + graph grading", async ({
+  page,
+}) => {
+  try {
+    await page.goto("/#/account");
+    await page
+      .getByRole("button", { name: "Start guest session", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Guest session", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    // Enroll in Biophysics (0.3.0) and verify initial resume CTA
+    await page.goto("/#/course/biophysics");
+    await page
+      .getByRole("button", { name: "Enroll in partial course", exact: true })
+      .click();
+    await expect(page.getByText("Enrolled", { exact: true })).toBeVisible({
+      timeout: 20_000,
+    });
+    const resumeLink = page.locator("a.course-resume-link");
+    await expect(resumeLink).toContainText("Start first lesson:");
+    await resumeLink.click();
+    await expect(page).toHaveURL(
+      /#\/course\/biophysics\/lesson\/biophysics-1$/,
+    );
+
+    // Mark lesson 1 as read so Course Workspace switches to "Continue reading:"
+    await page
+      .getByRole("button", { name: "Mark as read", exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Marked as read — undo", exact: true }),
+    ).toBeVisible();
+
+    // Live interactive symbolic grading (algebraically equivalent form)
+    const symbolicCard = page.locator(
+      'section[data-question-id="biophysics-1:symbolic-hill-dimer-occupancy"]',
+    );
+    await expect(symbolicCard).toBeVisible();
+    await symbolicCard
+      .getByLabel("Algebraic expression")
+      .fill("1 / (1 + (Kd / L)^2)");
+    await symbolicCard
+      .getByRole("button", { name: "Submit practice response", exact: true })
+      .click();
+    await expect(
+      symbolicCard.getByRole("heading", { name: /1 \/ 1 practice points/ }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    // Live interactive graph plotting & coordinate grading
+    const graphCard = page.locator(
+      'section[data-question-id="biophysics-1:graph-michaelis-hill-saturation"]',
+    );
+    await expect(graphCard).toBeVisible();
+    await graphCard.locator('input[name="l_0_x"]').fill("0");
+    await graphCard.locator('input[name="l_0_y"]').fill("0");
+    await graphCard.locator('input[name="l_2_x"]').fill("2");
+    await graphCard.locator('input[name="l_2_y"]').fill("0.5");
+    await graphCard.locator('input[name="l_6_x"]').fill("6");
+    await graphCard.locator('input[name="l_6_y"]').fill("0.75");
+    await expect(graphCard.locator("circle.graph-point-marker")).toHaveCount(3);
+    await graphCard
+      .getByRole("button", { name: "Submit practice response", exact: true })
+      .click();
+    await expect(
+      graphCard.getByRole("heading", { name: /3 \/ 3 practice points/ }),
+    ).toBeVisible({ timeout: 15_000 });
+    await expectWcagAA(page);
+
+    // Return to course overview and confirm "Continue reading:" advances to lesson 2
+    await page.goto("/#/course/biophysics");
+    await expect(page.locator("a.course-resume-link")).toContainText(
+      "Continue reading:",
+    );
+
+    // Bookmark Nanomedicine without enrolling
+    await page.goto("/#/course/nanomedicine");
+    await page
+      .getByRole("button", { name: "Bookmark course", exact: true })
+      .click();
+    await expect(
+      page.getByRole("button", { name: "Remove bookmark", exact: true }),
+    ).toBeVisible();
+
+    // Catalog filters ("Enrolled only", "Bookmarked only") and "Sort by"
+    await page.goto("/#/courses");
+    const enrolledOnlyBtn = page.getByRole("button", {
+      name: "Enrolled only",
+      exact: true,
+    });
+    const bookmarkedOnlyBtn = page.getByRole("button", {
+      name: "Bookmarked only",
+      exact: true,
+    });
+    await expect(enrolledOnlyBtn).toBeVisible();
+    await expect(bookmarkedOnlyBtn).toBeVisible();
+    await enrolledOnlyBtn.click();
+    await expect(enrolledOnlyBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".course-grid .course-card")).toHaveCount(1);
+    await enrolledOnlyBtn.click();
+
+    await bookmarkedOnlyBtn.click();
+    await expect(bookmarkedOnlyBtn).toHaveAttribute("aria-pressed", "true");
+    await expect(page.locator(".course-grid .course-card")).toHaveCount(1);
+    await bookmarkedOnlyBtn.click();
+
+    await page.getByLabel("Sort by").selectOption("lessons");
+    await expect(page.getByLabel("Sort by")).toHaveValue("lessons");
+
+    // Upgraded My learning personal study dashboard
+    await page.goto("/#/learning");
+    await expect(
+      page.getByRole("heading", { name: "My learning", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Enrolled courses", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("heading", { name: "Bookmarked for later", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Practice gradebook", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Review queue", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", { name: "Case studio", exact: true }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", {
+        name: "Nanomedicine & Targeted Drug Delivery",
+        exact: true,
+      }),
+    ).toBeVisible();
+    await expectWcagAA(page);
+  } finally {
+    await deleteGuestSession(page);
+  }
+});

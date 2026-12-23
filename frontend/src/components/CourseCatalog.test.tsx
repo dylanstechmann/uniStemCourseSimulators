@@ -673,4 +673,121 @@ describe("catalog maturity and filtering", () => {
       }),
     ).toBeInTheDocument();
   });
+
+  it("supports Enrolled only, Bookmarked only toggles and Sort by ordering", async () => {
+    const user = userEvent.setup();
+    const sortableCourses: CourseSummary[] = [
+      {
+        id: "cell-biology",
+        title: "Foundations of Cell and Molecular Biology",
+        description: "Cell experiments.",
+        domain: "Life sciences",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.1",
+        lesson_count: 4,
+        limitations: [],
+      },
+      {
+        id: "circuits",
+        title: "Circuits I",
+        description: "Circuit models.",
+        domain: "Engineering",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.1",
+        lesson_count: 18,
+        limitations: [],
+      },
+      {
+        id: "analytical-chemistry",
+        title: "Analytical Chemistry",
+        description: "Quantitative measurements.",
+        domain: "Chemistry",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.1",
+        lesson_count: 10,
+        limitations: [],
+      },
+    ];
+
+    const { container, rerender } = render(
+      <CourseCatalog
+        courses={sortableCourses}
+        enrollments={[]}
+        bookmarks={[]}
+      />,
+    );
+    expect(
+      screen.queryByRole("button", { name: "Enrolled only" }),
+    ).not.toBeInTheDocument();
+    expect(
+      screen.queryByRole("button", { name: "Bookmarked only" }),
+    ).not.toBeInTheDocument();
+
+    const grid = container.querySelector(".course-grid") as HTMLElement;
+    const cardTitles = () =>
+      Array.from(grid.querySelectorAll("article h3 a")).map(
+        (el) => el.textContent,
+      );
+
+    expect(cardTitles()).toEqual([
+      "Foundations of Cell and Molecular Biology",
+      "Circuits I",
+      "Analytical Chemistry",
+    ]);
+
+    const sortSelect = screen.getByLabelText("Sort by");
+    await user.selectOptions(sortSelect, "title");
+    expect(cardTitles()).toEqual([
+      "Analytical Chemistry",
+      "Circuits I",
+      "Foundations of Cell and Molecular Biology",
+    ]);
+
+    await user.selectOptions(sortSelect, "lessons");
+    expect(cardTitles()).toEqual([
+      "Circuits I",
+      "Analytical Chemistry",
+      "Foundations of Cell and Molecular Biology",
+    ]);
+
+    await user.selectOptions(sortSelect, "curriculum");
+    expect(cardTitles()).toEqual([
+      "Foundations of Cell and Molecular Biology",
+      "Circuits I",
+      "Analytical Chemistry",
+    ]);
+
+    rerender(
+      <CourseCatalog
+        courses={sortableCourses}
+        enrollments={[
+          {
+            course_id: "cell-biology",
+            content_version: "0.1",
+            created_at: "2026-01-01T00:00:00Z",
+          },
+        ]}
+        bookmarks={["analytical-chemistry"]}
+      />,
+    );
+
+    const enrolledBtn = screen.getByRole("button", { name: "Enrolled only" });
+    const bookmarkedBtn = screen.getByRole("button", {
+      name: "Bookmarked only",
+    });
+    expect(enrolledBtn).toHaveAttribute("aria-pressed", "false");
+    expect(bookmarkedBtn).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(enrolledBtn);
+    expect(enrolledBtn).toHaveAttribute("aria-pressed", "true");
+    expect(cardTitles()).toEqual(["Foundations of Cell and Molecular Biology"]);
+
+    await user.click(enrolledBtn);
+    await user.click(bookmarkedBtn);
+    expect(bookmarkedBtn).toHaveAttribute("aria-pressed", "true");
+    expect(cardTitles()).toEqual(["Analytical Chemistry"]);
+  });
 });

@@ -5296,6 +5296,392 @@
           "Original synthetic feedback control practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "feedback-control-1:symbolic-unity-closed-loop-tf",
+      "type": "symbolic",
+      "prompt": "A synthetic first-order plant with open-loop transfer function G(s) = K / (s + a) is placed inside a negative unity-feedback loop (H(s) = 1). Enter a rational expression for the closed-loop transfer function T(s) = G(s) / (1 + G(s)) using variables K, s, and a.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-1-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "K / (s + a + K)",
+        "variables": [
+          "K",
+          "s",
+          "a"
+        ],
+        "assumptions": {
+          "K": {
+            "positive": true
+          },
+          "s": {
+            "real": true
+          },
+          "a": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Substitute G(s) = K / (s + a) into T(s) = G(s) / (1 + G(s)) and multiply numerator and denominator by (s + a).",
+        "solution": "Clearing (s + a) from T(s) = [K / (s + a)] / [1 + K / (s + a)] yields T(s) = K / (s + a + K), shifting the pole from −a to −(a + K).",
+        "lesson_ids": [
+          "feedback-control-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback-control formative symbolic item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-3:symbolic-step-tracking-error",
+      "type": "symbolic",
+      "prompt": "A synthetic stable Type 0 unity-feedback loop has finite positive DC position error constant Kp = lim_{s→0} L(s). Enter a rational expression for the steady-state unit-step tracking error e_ss in terms of the variable Kp.",
+      "points": 1,
+      "objective_ids": [
+        "feedback-control-3-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1 / (1 + Kp)",
+        "variables": [
+          "Kp"
+        ],
+        "assumptions": {
+          "Kp": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Apply the Final Value Theorem to E(s) = [1 / (1 + L(s))] · (1 / s) assuming all closed-loop poles lie strictly in the open left half-plane.",
+        "solution": "For a stable Type 0 unity-feedback loop, the Final Value Theorem gives e_ss = lim_{s→0} s · E(s) = 1 / (1 + Kp).",
+        "lesson_ids": [
+          "feedback-control-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback-control formative symbolic item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-2:first-order-step-graph",
+      "type": "graph",
+      "prompt": "A synthetic unity-DC-gain first-order system follows y(t) = 1 − exp(−t / τ), reaching 0, 0.632, and 0.950 (to three decimal places) at normalized times t / τ = 0, 1, and 3. Compute the mean of each synthetic response row and plot the three (t / τ, y(t)) checkpoints on the supplied axes.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Normalized time t / τ",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean unit-step response y(t)",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "points": [
+          {
+            "id": "tau_0",
+            "label": "t/τ = 0"
+          },
+          {
+            "id": "tau_1",
+            "label": "t/τ = 1"
+          },
+          {
+            "id": "tau_3",
+            "label": "t/τ = 3"
+          }
+        ],
+        "observations": [
+          {
+            "id": "tau_0",
+            "x": 0,
+            "values": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "tau_1",
+            "x": 1,
+            "values": [
+              0.629,
+              0.632,
+              0.635
+            ]
+          },
+          {
+            "id": "tau_3",
+            "x": 3,
+            "values": [
+              0.947,
+              0.95,
+              0.953
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "feedback-control-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "tau_0",
+            "x": 0,
+            "y": 0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "tau_1",
+            "x": 1,
+            "y": 0.632,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "tau_3",
+            "x": 3,
+            "y": 0.95,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "tau_0_x",
+            "criterion": "Initial normalized time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Initial step instant is plotted at t/τ = 0."
+            ]
+          },
+          {
+            "id": "tau_0_y",
+            "criterion": "Initial step-response amplitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Initial response readings average to y(0) = 0."
+            ]
+          },
+          {
+            "id": "tau_1_x",
+            "criterion": "One-time-constant normalized time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "One time constant is plotted at t/τ = 1."
+            ]
+          },
+          {
+            "id": "tau_1_y",
+            "criterion": "One-time-constant response amplitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Readings at t/τ = 1 average to 0.632 (matching 1 - exp(-1))."
+            ]
+          },
+          {
+            "id": "tau_3_x",
+            "criterion": "Three-time-constant normalized time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Three time constants is plotted at t/τ = 3."
+            ]
+          },
+          {
+            "id": "tau_3_y",
+            "criterion": "Three-time-constant response amplitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Readings at t/τ = 3 average to 0.950 (5% settling band)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each row of synthetic readings and check against y(t) = 1 − exp(−t/τ) at t/τ = 0, 1, and 3.",
+        "solution": "The first-order unit-step checkpoints are (0, 0), (1, 0.632), and (3, 0.950), illustrating 63.2% rise at one time constant and 95.0% settling at three time constants.",
+        "lesson_ids": [
+          "feedback-control-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback-control formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "feedback-control-5:real-pole-locus-graph",
+      "type": "graph",
+      "prompt": "A synthetic closed-loop characteristic equation s + 2 + K = 0 places its real-axis pole at σ = −(2 + K) = −2, −5, and −8 rad/s for loop gains K = 0, 3, and 6. Compute the mean pole estimate for each gain row and plot the three (K, σ) pole locations on the supplied axes.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Loop gain K",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean real-axis pole σ (rad/s)",
+          "minimum": -10,
+          "maximum": 0
+        },
+        "points": [
+          {
+            "id": "k0",
+            "label": "K = 0"
+          },
+          {
+            "id": "k3",
+            "label": "K = 3"
+          },
+          {
+            "id": "k6",
+            "label": "K = 6"
+          }
+        ],
+        "observations": [
+          {
+            "id": "k0",
+            "x": 0,
+            "values": [
+              -2.05,
+              -2.0,
+              -1.95
+            ]
+          },
+          {
+            "id": "k3",
+            "x": 3,
+            "values": [
+              -5.05,
+              -5.0,
+              -4.95
+            ]
+          },
+          {
+            "id": "k6",
+            "x": 6,
+            "values": [
+              -8.05,
+              -8.0,
+              -7.95
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "feedback-control-5-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "k0",
+            "x": 0,
+            "y": -2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "k3",
+            "x": 3,
+            "y": -5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "k6",
+            "x": 6,
+            "y": -8,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "k0_x",
+            "criterion": "Zero-gain coordinate for open-loop pole",
+            "points": 0.5,
+            "evidence": [
+              "Open-loop pole is plotted at gain K = 0."
+            ]
+          },
+          {
+            "id": "k0_y",
+            "criterion": "Zero-gain real-axis pole coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Pole estimates at K = 0 average to σ = -2 rad/s."
+            ]
+          },
+          {
+            "id": "k3_x",
+            "criterion": "Mid-gain coordinate for shifted pole",
+            "points": 0.5,
+            "evidence": [
+              "Mid-gain operating point is plotted at K = 3."
+            ]
+          },
+          {
+            "id": "k3_y",
+            "criterion": "Mid-gain real-axis pole coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Pole estimates at K = 3 average to σ = -5 rad/s."
+            ]
+          },
+          {
+            "id": "k6_x",
+            "criterion": "High-gain coordinate for fast pole",
+            "points": 0.5,
+            "evidence": [
+              "High-gain operating point is plotted at K = 6."
+            ]
+          },
+          {
+            "id": "k6_y",
+            "criterion": "High-gain real-axis pole coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Pole estimates at K = 6 average to σ = -8 rad/s."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve s + 2 + K = 0 for σ = −(2 + K) and confirm that each row's mean matches −2, −5, and −8 rad/s.",
+        "solution": "As loop gain K rises through 0, 3, and 6, the closed-loop real-axis pole moves linearly leftward through (0, −2), (3, −5), and (6, −8) rad/s.",
+        "lesson_ids": [
+          "feedback-control-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic feedback-control formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

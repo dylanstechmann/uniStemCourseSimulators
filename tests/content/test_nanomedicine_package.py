@@ -1,4 +1,4 @@
-"""Nanomedicine 0.2.0 package validation, non-clinical boundaries, CSV & recalculation checks."""
+"""Nanomedicine 0.3.0 package validation, non-clinical boundaries, CSV & recalculation checks."""
 
 from __future__ import annotations
 
@@ -198,13 +198,13 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_nanomedicine_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("nanomedicine", "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("nanomedicine", "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 116 and len(CARDS) == 68 and len(CASES) == 6
+    assert len(BANK) == 120 and len(CARDS) == 68 and len(CASES) == 6
 
     expected_sources = {
         "nanomedicine-mit-ocw-20-380j-spring-2010",
@@ -329,3 +329,28 @@ def test_nanomedicine_core_modules_katex_derivations_and_case_rubric():
     assert integrative["mode"] == "self-assessment"
     assert len(integrative["rubric"]) == 6
     assert all(r["points"] == 0 for r in integrative["rubric"])
+
+
+def test_nanomedicine_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        ("nanomedicine-1:symbolic-laplace-excess-pressure", "(2*gamma)/R", "gamma / R"),
+        ("nanomedicine-5:symbolic-langmuir-corona-coverage", "1 / (1 + 1/(K*c))", "K * c"),
+    ]
+    for qid, equiv, wrong in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        assert grade(item, AttemptRequest(response=item["solution_spec"]["expression"])).correct, qid
+        assert grade(item, AttemptRequest(response=equiv)).correct, qid
+        assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+    for qid in (
+        "nanomedicine-2:graph-dlvo-energy-profile",
+        "nanomedicine-11:graph-compartment-decay",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        good = {**{f"{p['id']}_x": str(p["x"]) for p in pts}, **{f"{p['id']}_y": str(p["y"]) for p in pts}}
+        bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
+        assert grade(item, AttemptRequest(response=good)).correct, qid
+        assert grade(item, AttemptRequest(response=bad)).score == 0, qid

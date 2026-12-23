@@ -415,6 +415,21 @@ export function CourseWorkspace({
         );
   const readPercent =
     totalLessons > 0 ? Math.round((readLessons / totalLessons) * 100) : 0;
+  const completedLessonIds = new Set(
+    progress.filter((item) => item.completed).map((item) => item.lesson_id),
+  );
+  const nextUnreadLesson = flatLessons.find(
+    (item) => !completedLessonIds.has(item.id),
+  );
+  const showResumeAction =
+    enrolled &&
+    !archivedVersion &&
+    !needsVersionReview &&
+    !lessonId &&
+    !showGradebook &&
+    !showReview &&
+    !showCases &&
+    flatLessons.length > 0;
   return (
     <>
       <div className="section-heading">
@@ -479,6 +494,27 @@ export function CourseWorkspace({
               Self-marked reading progress is separate from practice results and
               is not mastery or a grade.
             </p>
+            {showResumeAction && (
+              <div className="course-resume-action">
+                {nextUnreadLesson ? (
+                  <a
+                    className="course-resume-link"
+                    href={`${courseLink}/lesson/${encodeURIComponent(nextUnreadLesson.id)}`}
+                  >
+                    {readLessons === 0
+                      ? `Start first lesson: ${nextUnreadLesson.title}`
+                      : `Continue reading: ${nextUnreadLesson.title}`}
+                  </a>
+                ) : (
+                  <a
+                    className="course-resume-link"
+                    href={`${courseLink}/review`}
+                  >
+                    All lessons marked read — open Review queue
+                  </a>
+                )}
+              </div>
+            )}
           </div>
         )}
       {!archivedVersion &&

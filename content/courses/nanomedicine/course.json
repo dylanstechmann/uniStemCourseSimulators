@@ -6,7 +6,7 @@
   "domain": "Nanomedicine",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "Original Year 4 nanomedicine readings, synthetic metrology/candidate datasets, worked calculations, 102 formative practice items, 54 retrieval cards, and 6 zero-point Case studio entries developed with substantial AI assistance on 2026-12-13. All five MIT OCW comparators are link-only; no external text, figure, code, protocol, problem, or dataset was imported.",
-      "Version 0.2.0 Wave 6B quantitative deepening developed with substantial AI assistance on 2026-12-19: upgraded all 14 core module readings (modules 01–14) to full KaTeX mathematics with First-Principles Derivations and Quantitative Scaling & Design Trade-Off Tables (~1,275–1,785 words each), added 14 derivation-based numeric practice items (116 total) and 14 retrieval cards (68 total), deepened the integrative Lot NM-FAIL-09 Case studio audit rubric, and corrected the Module 6 worked-example Pe_shear arithmetic (0.331). All five MIT OCW comparators remain strictly link-only; clinical trial design, human dosing, regulatory pathways, GMP release, and commercialization remain strictly excluded."
+      "Version 0.2.0 Wave 6B quantitative deepening developed with substantial AI assistance on 2026-12-19: upgraded all 14 core module readings (modules 01–14) to full KaTeX mathematics with First-Principles Derivations and Quantitative Scaling & Design Trade-Off Tables (~1,275–1,785 words each), added 14 derivation-based numeric practice items (116 total) and 14 retrieval cards (68 total), deepened the integrative Lot NM-FAIL-09 Case studio audit rubric, and corrected the Module 6 worked-example Pe_shear arithmetic (0.331). All five MIT OCW comparators remain strictly link-only; clinical trial design, human dosing, regulatory pathways, GMP release, and commercialization remain strictly excluded.",
+      "2026-12-23 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on Young-Laplace excess pressure and single-species Langmuir protein-corona coverage; 2 interactive SVG coordinate-graph checks on a synthetic DLVO energy profile and a synthetic non-clinical one-compartment teaching decay curve; 116 -> 120 items) while preserving partial, unreviewed, formative-only status and strict non-clinical/non-GMP exclusions."
     ]
   },
   "prerequisites": {
@@ -669,7 +670,8 @@
             "nanomedicine-1:shell-fraction",
             "nanomedicine-1:ostwald-mechanism",
             "nanomedicine-1:scaling-validity",
-            "nanomedicine-1:deep-deriv-calc"
+            "nanomedicine-1:deep-deriv-calc",
+            "nanomedicine-1:symbolic-laplace-excess-pressure"
           ],
           "card_ids": [
             "nanomedicine-card-1",
@@ -704,7 +706,8 @@
             "nanomedicine-2:kappa-r-ratio",
             "nanomedicine-2:zeta-water-trap",
             "nanomedicine-2:henry-regime-di",
-            "nanomedicine-2:deep-deriv-calc"
+            "nanomedicine-2:deep-deriv-calc",
+            "nanomedicine-2:graph-dlvo-energy-profile"
           ],
           "card_ids": [
             "nanomedicine-card-4",
@@ -809,7 +812,8 @@
             "nanomedicine-5:tau-relaxation",
             "nanomedicine-5:vroman-mechanism",
             "nanomedicine-5:corona-masking-di",
-            "nanomedicine-5:deep-deriv-calc"
+            "nanomedicine-5:deep-deriv-calc",
+            "nanomedicine-5:symbolic-langmuir-corona-coverage"
           ],
           "card_ids": [
             "nanomedicine-card-13",
@@ -1019,7 +1023,8 @@
             "nanomedicine-11:targeting-efficiency",
             "nanomedicine-11:nonclinical-boundary",
             "nanomedicine-11:auc-misconception",
-            "nanomedicine-11:deep-deriv-calc"
+            "nanomedicine-11:deep-deriv-calc",
+            "nanomedicine-11:graph-compartment-decay"
           ],
           "card_ids": [
             "nanomedicine-card-31",
@@ -1261,9 +1266,10 @@
         "nanomedicine-1:shell-fraction",
         "nanomedicine-1:ostwald-mechanism",
         "nanomedicine-1:scaling-validity",
-        "nanomedicine-1:deep-deriv-calc"
+        "nanomedicine-1:deep-deriv-calc",
+        "nanomedicine-1:symbolic-laplace-excess-pressure"
       ],
-      "points": 8
+      "points": 9
     },
     {
       "id": "nanomedicine-2-practice",
@@ -1286,9 +1292,10 @@
         "nanomedicine-2:kappa-r-ratio",
         "nanomedicine-2:zeta-water-trap",
         "nanomedicine-2:henry-regime-di",
-        "nanomedicine-2:deep-deriv-calc"
+        "nanomedicine-2:deep-deriv-calc",
+        "nanomedicine-2:graph-dlvo-energy-profile"
       ],
-      "points": 8
+      "points": 11
     },
     {
       "id": "nanomedicine-3-practice",
@@ -1359,9 +1366,10 @@
         "nanomedicine-5:tau-relaxation",
         "nanomedicine-5:vroman-mechanism",
         "nanomedicine-5:corona-masking-di",
-        "nanomedicine-5:deep-deriv-calc"
+        "nanomedicine-5:deep-deriv-calc",
+        "nanomedicine-5:symbolic-langmuir-corona-coverage"
       ],
-      "points": 8
+      "points": 9
     },
     {
       "id": "nanomedicine-6-practice",
@@ -1504,9 +1512,10 @@
         "nanomedicine-11:targeting-efficiency",
         "nanomedicine-11:nonclinical-boundary",
         "nanomedicine-11:auc-misconception",
-        "nanomedicine-11:deep-deriv-calc"
+        "nanomedicine-11:deep-deriv-calc",
+        "nanomedicine-11:graph-compartment-decay"
       ],
-      "points": 7
+      "points": 10
     },
     {
       "id": "nanomedicine-12-practice",
@@ -1702,7 +1711,7 @@
     "language": "en",
     "reading_format": "markdown",
     "math_format": "latex-with-text-alternative",
-    "diagram_policy": "Version 0.2.0 contains no imported diagrams; future diagrams require text alternatives and explicit license tracking.",
+    "diagram_policy": "Version 0.3.0 contains no imported diagrams; interactive SVG coordinate-plot practice items supply explicit axis limits, replicate tables, and text alternatives, and future diagrams require text alternatives and explicit license tracking.",
     "known_issues": [
       "Core modules 01–14 use KaTeX LaTeX mathematics while practice prompts, retrieval cards, and lab/assignment sheets retain Unicode text math; full MathML/assistive-technology review remains open."
     ],
@@ -1718,6 +1727,11 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Deepened all 14 core module readings to full KaTeX mathematics with First-Principles Derivations and Quantitative Scaling & Design Trade-Off Tables, added 14 derivation-based numeric items (102 -> 116) and 14 retrieval cards (54 -> 68), expanded the zero-point nanomedicine:case audit rubric, and reconciled Module 6 shear Péclet worked-example arithmetic while preserving partial maturity, unreviewed status, formative-only grading, and strict non-clinical/non-GMP exclusions."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (116 -> 120 items) across Lessons 1, 2, 5, and 11 while preserving partial maturity, unreviewed status, formative-only grading, and strict non-clinical/non-GMP exclusions."
     }
   ],
   "limitations": [

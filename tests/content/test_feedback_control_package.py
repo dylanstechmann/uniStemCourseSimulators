@@ -1,4 +1,4 @@
-"""Feedback Control Systems 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Feedback Control Systems 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -421,7 +421,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_feedback_control_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -433,8 +433,16 @@ def test_feedback_control_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["circuits-1"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    assert {qid for qid, q in BANK.items() if q["type"] == "symbolic"} == {
+        f"{CID}-1:symbolic-unity-closed-loop-tf",
+        f"{CID}-3:symbolic-step-tracking-error",
+    }
+    assert {qid for qid, q in BANK.items() if q["type"] == "graph"} == {
+        f"{CID}-2:first-order-step-graph",
+        f"{CID}-5:real-pole-locus-graph",
+    }
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
     assert set(expected_numeric_map()) == actual_numeric_ids
@@ -648,3 +656,53 @@ def test_feedback_control_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_C1", "P_C2", "P_C3", "P_C4"):
         assert cid in guide
     assert "32.79" in guide
+
+
+@pytest.mark.parametrize(
+    "qid,equivalent_expr,wrong_expr",
+    [
+        (
+            f"{CID}-1:symbolic-unity-closed-loop-tf",
+            "(K / (s + a)) / (1 + K / (s + a))",
+            "K / (s + a - K)",
+        ),
+        (
+            f"{CID}-3:symbolic-step-tracking-error",
+            "(1 + Kp)^(-1)",
+            "Kp / (1 + Kp)",
+        ),
+    ],
+)
+def test_feedback_control_symbolic_items_grade(
+    qid: str, equivalent_expr: str, wrong_expr: str
+):
+    item = BANK[qid]
+    key_expr = item["solution_spec"]["expression"]
+    assert grade(item, AttemptRequest(response=key_expr)).correct, qid
+    assert grade(item, AttemptRequest(response=equivalent_expr)).correct, qid
+    wrong_result = grade(item, AttemptRequest(response=wrong_expr))
+    assert not wrong_result.correct and wrong_result.score == 0, qid
+
+
+@pytest.mark.parametrize(
+    "qid",
+    [
+        f"{CID}-2:first-order-step-graph",
+        f"{CID}-5:real-pole-locus-graph",
+    ],
+)
+def test_feedback_control_graph_items_grade(qid: str):
+    item = BANK[qid]
+    pts = item["solution_spec"]["points"]
+    correct = {
+        **{f"{p['id']}_x": str(p["x"]) for p in pts},
+        **{f"{p['id']}_y": str(p["y"]) for p in pts},
+    }
+    wrong = {
+        **{f"{p['id']}_x": str(p["x"] + 1000) for p in pts},
+        **{f"{p['id']}_y": str(p["y"] + 1000) for p in pts},
+    }
+    res_ok = grade(item, AttemptRequest(response=correct))
+    assert res_ok.correct and res_ok.score == pytest.approx(item["points"]), qid
+    res_bad = grade(item, AttemptRequest(response=wrong))
+    assert not res_bad.correct and res_bad.score == 0, qid

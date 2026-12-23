@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Feedback Control Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV step/frequency/delay virtual lab, 1 optional multi-constraint compensator audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.004 / 6.302 / 16.06 / Åström-Murray / Franklin-Powell-Emami-Naeini rigor), quantitative scaling and regime comparison tables, and model-breakdown/physical-confounder sections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering delay-vs-lag Bode identifiability, Bode waterbed / M_s robustness bounds, and observer-bandwidth noise amplification trade-offs. Remains partial, unreviewed, and formative-only."
+      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.004 / 6.302 / 16.06 / Åström-Murray / Franklin-Powell-Emami-Naeini rigor), quantitative scaling and regime comparison tables, and model-breakdown/physical-confounder sections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering delay-vs-lag Bode identifiability, Bode waterbed / M_s robustness bounds, and observer-bandwidth noise amplification trade-offs. Remains partial, unreviewed, and formative-only.",
+      "2026-12-23 (0.3.0): Wave 13B-2 expansion added 4 original formative items (2 bounded rational-expression symbolic items covering first-order unity-feedback closed-loop transfer function and Type 0 unit-step steady-state error, plus 2 interactive SVG graph items covering first-order step response checkpoints and closed-loop real-axis pole migration; 114 -> 118 total practice items, preserving 17 seeded variants) while keeping partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -662,7 +663,8 @@
             "feedback-control-1:block-mason-select",
             "feedback-control-1:thermal-plant-pole",
             "feedback-control-1:nontouching-loops-def",
-            "feedback-control-1:jacobian-pendulum-pole"
+            "feedback-control-1:jacobian-pendulum-pole",
+            "feedback-control-1:symbolic-unity-closed-loop-tf"
           ],
           "card_ids": [
             "feedback-control-1-card-1",
@@ -699,7 +701,8 @@
             "feedback-control-2:dominant-poles-select",
             "feedback-control-2:first-order-rise-time",
             "feedback-control-2:complex-pole-damping",
-            "feedback-control-2:rhp-zero-undershoot-pct"
+            "feedback-control-2:rhp-zero-undershoot-pct",
+            "feedback-control-2:first-order-step-graph"
           ],
           "card_ids": [
             "feedback-control-2-card-1",
@@ -736,7 +739,8 @@
             "feedback-control-3:system-type-select",
             "feedback-control-3:sensor-gain-sensitivity",
             "feedback-control-3:type1-parabola-error",
-            "feedback-control-3:disturbance-sensitivity-offset"
+            "feedback-control-3:disturbance-sensitivity-offset",
+            "feedback-control-3:symbolic-step-tracking-error"
           ],
           "card_ids": [
             "feedback-control-3-card-1",
@@ -812,7 +816,8 @@
             "feedback-control-5:root-locus-rules-select",
             "feedback-control-5:departure-angle-complex-pole",
             "feedback-control-5:gain-magnitude-condition",
-            "feedback-control-5:complex-pole-departure-angle"
+            "feedback-control-5:complex-pole-departure-angle",
+            "feedback-control-5:real-pole-locus-graph"
           ],
           "card_ids": [
             "feedback-control-5-card-1",
@@ -1289,9 +1294,10 @@
         "feedback-control-1:block-mason-select",
         "feedback-control-1:thermal-plant-pole",
         "feedback-control-1:nontouching-loops-def",
-        "feedback-control-1:jacobian-pendulum-pole"
+        "feedback-control-1:jacobian-pendulum-pole",
+        "feedback-control-1:symbolic-unity-closed-loop-tf"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "feedback-control-2-practice",
@@ -1313,9 +1319,10 @@
         "feedback-control-2:dominant-poles-select",
         "feedback-control-2:first-order-rise-time",
         "feedback-control-2:complex-pole-damping",
-        "feedback-control-2:rhp-zero-undershoot-pct"
+        "feedback-control-2:rhp-zero-undershoot-pct",
+        "feedback-control-2:first-order-step-graph"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "feedback-control-3-practice",
@@ -1337,9 +1344,10 @@
         "feedback-control-3:system-type-select",
         "feedback-control-3:sensor-gain-sensitivity",
         "feedback-control-3:type1-parabola-error",
-        "feedback-control-3:disturbance-sensitivity-offset"
+        "feedback-control-3:disturbance-sensitivity-offset",
+        "feedback-control-3:symbolic-step-tracking-error"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "feedback-control-4-practice",
@@ -1385,9 +1393,10 @@
         "feedback-control-5:root-locus-rules-select",
         "feedback-control-5:departure-angle-complex-pole",
         "feedback-control-5:gain-magnitude-condition",
-        "feedback-control-5:complex-pole-departure-angle"
+        "feedback-control-5:complex-pole-departure-angle",
+        "feedback-control-5:real-pole-locus-graph"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "feedback-control-6-practice",
@@ -1738,10 +1747,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6G quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and physical-confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability, waterbed robustness, and observer-noise criteria. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "Wave 13B-2 added 4 original formative items (2 symbolic rational-expression checks and 2 interactive SVG graph checks; 114 -> 118 total practice items, 17 variants preserved) wired to lessons 1, 2, 3, and 5 while preserving partial, unreviewed, formative-only status and null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All plants, frequency sweeps, step traces, time delays, state matrices, and compensator parameters are synthetic teaching models rather than experimental measurements.",
     "Physical hardware commissioning, industrial PLC or safety-interlock certification, aerospace flight-control qualification, human or patient closed-loop drug-delivery dosing, FDA/EMA regulatory approval, and commercial controller distribution are explicitly out of scope.",

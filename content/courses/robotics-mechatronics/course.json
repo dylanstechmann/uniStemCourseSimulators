@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Robotics and Mechatronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV actuator/EKF telemetry virtual lab, 1 optional coupled 2-DOF manipulator and drive audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Wave 6C quantitative deepening of 12 core readings (modules 01-12) to MIT 2.12 / Modern Robotics (Lynch-Park) derivation depth with step-by-step KaTeX proofs (SO(3) Rodrigues & quaternion kinematics, SE(3) screw exponential & adjoint duality, DH vs PoE & calibration sensitivity, space Jacobian & SVD condition number, virtual work & DLS/null-space proofs, Euler-Lagrange & M_dot-2C passivity, motor K_m & impedance-matched N*, encoder quantization RMS & Allan variance/ZOH lag, cubic/minimum-jerk quintic bounds, computed-torque mismatch sensitivity, Hogan impedance passivity & Raibert-Craig selection matrices, nonholonomic Lie bracket & Joseph-form EKF), quantitative regime tables, hardware confounders, 12 new derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 new retrieval cards (68 -> 80), and a deepened Case studio identifiability prompt (6 cases preserved). Remains partial, unreviewed, and formative-only."
+      "2026-12-19 (0.2.0): Wave 6C quantitative deepening of 12 core readings (modules 01-12) to MIT 2.12 / Modern Robotics (Lynch-Park) derivation depth with step-by-step KaTeX proofs (SO(3) Rodrigues & quaternion kinematics, SE(3) screw exponential & adjoint duality, DH vs PoE & calibration sensitivity, space Jacobian & SVD condition number, virtual work & DLS/null-space proofs, Euler-Lagrange & M_dot-2C passivity, motor K_m & impedance-matched N*, encoder quantization RMS & Allan variance/ZOH lag, cubic/minimum-jerk quintic bounds, computed-torque mismatch sensitivity, Hogan impedance passivity & Raibert-Craig selection matrices, nonholonomic Lie bracket & Joseph-form EKF), quantitative regime tables, hardware confounders, 12 new derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 new retrieval cards (68 -> 80), and a deepened Case studio identifiability prompt (6 cases preserved). Remains partial, unreviewed, and formative-only.",
+      "2026-12-23 (0.3.0): Wave 13B-2 expansion added 4 original formative items (2 bounded rational-expression symbolic items covering gear-reflected effective motor-shaft inertia and ideal DC motor normalized speed-torque relation, plus 2 interactive SVG graph items covering DC motor torque-speed operating points and trapezoidal joint-velocity waypoints; 114 -> 118 total practice items, preserving 17 seeded variants) while keeping partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -890,7 +891,10 @@
             "robotics-mechatronics-7:actuator-physics-select",
             "robotics-mechatronics-7:no-load-speed",
             "robotics-mechatronics-7:motor-constant-km",
-            "robotics-mechatronics-7:deep-deriv-calc"
+            "robotics-mechatronics-7:deep-deriv-calc",
+            "robotics-mechatronics-7:symbolic-reflected-inertia",
+            "robotics-mechatronics-7:symbolic-motor-speed-torque",
+            "robotics-mechatronics-7:motor-torque-speed-graph"
           ],
           "card_ids": [
             "robotics-mechatronics-7-card-1",
@@ -965,7 +969,8 @@
             "robotics-mechatronics-9:trajectory-select",
             "robotics-mechatronics-9:quintic-boundary-count",
             "robotics-mechatronics-9:joint-vs-task-space",
-            "robotics-mechatronics-9:deep-deriv-calc"
+            "robotics-mechatronics-9:deep-deriv-calc",
+            "robotics-mechatronics-9:trapezoidal-velocity-graph"
           ],
           "card_ids": [
             "robotics-mechatronics-9-card-1",
@@ -1434,9 +1439,12 @@
         "robotics-mechatronics-7:actuator-physics-select",
         "robotics-mechatronics-7:no-load-speed",
         "robotics-mechatronics-7:motor-constant-km",
-        "robotics-mechatronics-7:deep-deriv-calc"
+        "robotics-mechatronics-7:deep-deriv-calc",
+        "robotics-mechatronics-7:symbolic-reflected-inertia",
+        "robotics-mechatronics-7:symbolic-motor-speed-torque",
+        "robotics-mechatronics-7:motor-torque-speed-graph"
       ],
-      "points": 10
+      "points": 15
     },
     {
       "id": "robotics-mechatronics-8-practice",
@@ -1482,9 +1490,10 @@
         "robotics-mechatronics-9:trajectory-select",
         "robotics-mechatronics-9:quintic-boundary-count",
         "robotics-mechatronics-9:joint-vs-task-space",
-        "robotics-mechatronics-9:deep-deriv-calc"
+        "robotics-mechatronics-9:deep-deriv-calc",
+        "robotics-mechatronics-9:trapezoidal-velocity-graph"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "robotics-mechatronics-10-practice",
@@ -1739,10 +1748,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6C quantitative deepening of modules 01-12 to MIT 2.12 / Modern Robotics (Lynch-Park) rigor with first-principles KaTeX derivations, quantitative regime comparison tables, hardware-confounder analyses, 12 new recalculated derivation practice items (114 total, 17 variants preserved), 12 new retrieval cards (80 total), and deepened Case studio identifiability rubric (6 cases). Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "Wave 13B-2 added 4 original formative items (2 symbolic rational-expression checks and 2 interactive SVG graph checks; 114 -> 118 total practice items, 17 variants preserved) wired to lessons 7 and 9 while preserving partial, unreviewed, formative-only status and null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All manipulators, motor/gearhead parameters, sensor traces, and EKF covariance matrices are synthetic teaching models rather than physical dyno or field measurements.",
     "Physical robot safety certification, regulatory approval (ISO 10218, ISO/TS 15066, ANSI/RIA R15.06, UL 1740, CE Machinery Regulation, IEC 61508 SIL / ISO 13849 PL), human-robot collaborative contact-force qualification, clinical surgical device clearance, and autonomous vehicle road-deployment approval are explicitly out of scope.",

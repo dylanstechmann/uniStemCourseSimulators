@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Engineering Thermodynamics course package across 14 proposed weeks (17 modules/lessons, 102 practice items, 68 retrieval cards, 1 synthetic CSV cycle/exergy virtual lab, 1 optional integrative cycle screening project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 2.005 / 16.050 / 10.40 / Bejan / Tester-Modell quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative thermodynamics:case rubric while preserving partial, unreviewed, formative-only status."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 2.005 / 16.050 / 10.40 / Bejan / Tester-Modell quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative thermodynamics:case rubric while preserving partial, unreviewed, formative-only status.",
+      "2026-12-23 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on Carnot thermal efficiency and reversible adiabatic nozzle specific enthalpy drop; 2 interactive SVG coordinate-graph checks on an ideal-gas isothermal P-V curve and Carnot efficiency vs temperature ratio; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-operational boundaries."
     ]
   },
   "prerequisites": {
@@ -732,7 +733,8 @@
             "thermodynamics-3:state-vs-path",
             "thermodynamics-3:polytropic-limits",
             "thermodynamics-3:ideal-gas-enthalpy",
-            "thermodynamics-3:polytropic-heat-transfer"
+            "thermodynamics-3:polytropic-heat-transfer",
+            "thermodynamics-3:graph-isothermal-pv-curve"
           ],
           "card_ids": [
             "thermodynamics-3-card-1",
@@ -769,7 +771,8 @@
             "thermodynamics-4:sfee-properties",
             "thermodynamics-4:unit-trap-ke",
             "thermodynamics-4:heat-exchanger-cv",
-            "thermodynamics-4:choked-nozzle-velocity"
+            "thermodynamics-4:choked-nozzle-velocity",
+            "thermodynamics-4:symbolic-nozzle-enthalpy-drop"
           ],
           "card_ids": [
             "thermodynamics-4-card-1",
@@ -806,7 +809,9 @@
             "thermodynamics-5:second-law-statements",
             "thermodynamics-5:kelvin-planck-equivalence",
             "thermodynamics-5:impossible-engine",
-            "thermodynamics-5:carnot-isothermal-work"
+            "thermodynamics-5:carnot-isothermal-work",
+            "thermodynamics-5:symbolic-carnot-efficiency",
+            "thermodynamics-5:graph-carnot-efficiency-ratio"
           ],
           "card_ids": [
             "thermodynamics-5-card-1",
@@ -1322,9 +1327,10 @@
         "thermodynamics-3:state-vs-path",
         "thermodynamics-3:polytropic-limits",
         "thermodynamics-3:ideal-gas-enthalpy",
-        "thermodynamics-3:polytropic-heat-transfer"
+        "thermodynamics-3:polytropic-heat-transfer",
+        "thermodynamics-3:graph-isothermal-pv-curve"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "thermodynamics-4-practice",
@@ -1346,9 +1352,10 @@
         "thermodynamics-4:sfee-properties",
         "thermodynamics-4:unit-trap-ke",
         "thermodynamics-4:heat-exchanger-cv",
-        "thermodynamics-4:choked-nozzle-velocity"
+        "thermodynamics-4:choked-nozzle-velocity",
+        "thermodynamics-4:symbolic-nozzle-enthalpy-drop"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "thermodynamics-5-practice",
@@ -1370,9 +1377,11 @@
         "thermodynamics-5:second-law-statements",
         "thermodynamics-5:kelvin-planck-equivalence",
         "thermodynamics-5:impossible-engine",
-        "thermodynamics-5:carnot-isothermal-work"
+        "thermodynamics-5:carnot-isothermal-work",
+        "thermodynamics-5:symbolic-carnot-efficiency",
+        "thermodynamics-5:graph-carnot-efficiency-ratio"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "thermodynamics-6-practice",
@@ -1723,10 +1732,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Deepened 12 core readings (modules 01-12) with first-principles KaTeX derivations, scaling/regime tables, and engineering-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114), 12 retrieval cards (68 -> 80), and a deepened thermodynamics:case rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 3, 4, and 5. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All working fluids, state tables, flow traces, and cycle candidates are synthetic teaching models rather than physical plant measurements.",
     "Physical boiler, turbine, compressor, furnace, and refrigeration operating procedures, pressure-vessel code compliance (ASME/OSHA/NRC), clinical translation, human dosing, regulatory approval pathways (FDA/EMA), distribution, and commercialization are explicitly out of scope.",

@@ -1,6 +1,6 @@
 # Engineering Thermodynamics
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 Quantitative Year 2 engineering thermodynamics connecting equilibrium $P\text{-}v\text{-}T$ property surfaces, real-gas compressibility and cubic equations of state, closed- and steady-flow First Law balances, Second Law entropy generation and Gouy–Stodola exergy destruction, vapor and gas power cycles, refrigeration cycles, Maxwell property relations, psychrometrics, reacting combustion exergy, and phase/chemical equilibrium across synthetic models.
 
@@ -19,15 +19,15 @@ Recommended sequence: General Chemistry II (`general-chemistry-2`) and Calculus 
 
 ## Proposed 14-week schedule
 
-This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts (114 items total), and retrieval card counts (80 cards total).
+This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts (118 items total), and retrieval card counts (80 cards total).
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
 | 1 | [Thermodynamic Systems, Equilibrium, P-v-T Surfaces & Quality Interpolation](modules/01-systems-pvt-quality.md) | 7 | 5 |
 | 2 | [Ideal Gas vs. Real-Gas Compressibility (Z), van der Waals & Cubic EOS Bounds](modules/02-real-gas-eos-compressibility.md) | 7 | 5 |
-| 3 | [Closed-System First Law, Moving-Boundary Work, Polytropic Processes & Internal Energy](modules/03-closed-system-first-law.md) | 7 | 5 |
-| 4 | [Steady-Flow Control-Volume First Law: Nozzles, Turbines, Compressors, Throttling & Heat Exchangers](modules/04-steady-flow-control-volumes.md) | 7 | 5 |
-| 5 | [Second Law, Kelvin-Planck & Clausius Statements, Carnot Cycle & Clausius Inequality](modules/05-second-law-carnot-clausius.md) | 7 | 5 |
+| 3 | [Closed-System First Law, Moving-Boundary Work, Polytropic Processes & Internal Energy](modules/03-closed-system-first-law.md) | 8 | 5 |
+| 4 | [Steady-Flow Control-Volume First Law: Nozzles, Turbines, Compressors, Throttling & Heat Exchangers](modules/04-steady-flow-control-volumes.md) | 8 | 5 |
+| 5 | [Second Law, Kelvin-Planck & Clausius Statements, Carnot Cycle & Clausius Inequality](modules/05-second-law-carnot-clausius.md) | 9 | 5 |
 | 6 | [Entropy Balances, T ds Relations, Isentropic Efficiencies & Entropy Generation](modules/06-entropy-tds-isentropic-efficiency.md) | 7 | 5 |
 | 7 | [Exergy (Availability), Reversible Work, Irreversibility & Gouy-Stodola Theorem](modules/07-exergy-availability-gouy-stodola.md) | 7 | 5 |
 | 8 | [Vapor Power Cycles: Ideal/Actual Rankine, Superheat, Reheat & Regeneration](modules/08-vapor-power-rankine-cycles.md) | 7 | 5 |
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics), 114 public practice items (across `numeric`, `data_interpretation`, `single_choice`, `multiple_select`, and `structured` formats, with 17 seeded `authored-variants-v1` variants on key quantitative items), 80 retrieval cards, 1 synthetic CSV cycle/exergy virtual lab (`labs/thermodynamics-cycle-exergy-lab.md`), 1 optional integrative cycle screening project guide (`assignments/thermodynamic-cycle-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics), 118 public practice items (across `numeric`, `symbolic`, `graph`, `data_interpretation`, `single_choice`, `multiple_select`, and `structured` formats, with 17 seeded `authored-variants-v1` variants on key quantitative items), 80 retrieval cards, 1 synthetic CSV cycle/exergy virtual lab (`labs/thermodynamics-cycle-exergy-lab.md`), 1 optional integrative cycle screening project guide (`assignments/thermodynamic-cycle-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

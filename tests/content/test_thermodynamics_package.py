@@ -1,4 +1,4 @@
-"""Engineering Thermodynamics 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Engineering Thermodynamics 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -425,7 +425,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_thermodynamics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("thermodynamics", "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("thermodynamics", "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -433,10 +433,18 @@ def test_thermodynamics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
 
     item_types = {q["type"] for q in BANK.values()}
-    assert item_types == {"numeric", "data_interpretation", "single_choice", "multiple_select", "structured"}
+    assert item_types == {
+        "numeric",
+        "data_interpretation",
+        "single_choice",
+        "multiple_select",
+        "structured",
+        "symbolic",
+        "graph",
+    }
     assert sum(1 for q in BANK.values() if "randomization" in q) == 17
 
     expected_sources = {
@@ -637,3 +645,28 @@ def test_thermodynamics_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_CYCLE_A", "P_CYCLE_B", "P_CYCLE_C", "P_CYCLE_D"):
         assert cid in guide
     assert "0.4123" in guide
+
+
+def test_thermodynamics_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        ("thermodynamics-5:symbolic-carnot-efficiency", "1 - Tc / Th", "Tc / Th"),
+        ("thermodynamics-4:symbolic-nozzle-enthalpy-drop", "0.5 * v2^2 - 0.5 * v1^2", "v2^2 - v1^2"),
+    ]
+    for qid, equiv, wrong in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        assert grade(item, AttemptRequest(response=item["solution_spec"]["expression"])).correct, qid
+        assert grade(item, AttemptRequest(response=equiv)).correct, qid
+        assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+    for qid in (
+        "thermodynamics-3:graph-isothermal-pv-curve",
+        "thermodynamics-5:graph-carnot-efficiency-ratio",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        good = {**{f"{p['id']}_x": str(p["x"]) for p in pts}, **{f"{p['id']}_y": str(p["y"]) for p in pts}}
+        bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
+        assert grade(item, AttemptRequest(response=good)).correct, qid
+        assert grade(item, AttemptRequest(response=bad)).score == 0, qid

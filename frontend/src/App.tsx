@@ -10,6 +10,22 @@ import type {
 import { AccountPanel } from "./components/AccountPanel";
 import { CourseCatalog } from "./components/CourseCatalog";
 import { CourseWorkspace } from "./components/CourseWorkspace";
+import { MyLearningView } from "./components/MyLearningView";
+import {
+  openQuickJumpDialog,
+  QuickJumpDialog,
+} from "./components/QuickJumpDialog";
+import {
+  applyThemeMeta,
+  computeComfortToggleTarget,
+  getSystemTheme,
+  readThemePreference,
+  resolveTheme,
+  subscribeThemeChanges,
+  writeThemePreference,
+  type ResolvedTheme,
+  type ThemePreference,
+} from "./theme";
 
 const BenchPractice = lazy(() =>
   import("./components/BenchPractice").then((module) => ({
@@ -84,7 +100,25 @@ export default function App() {
   const [highContrast, setHighContrast] = useState(() =>
     readBooleanPref(HIGH_CONTRAST_PREF_KEY),
   );
+  const [themePreference, setThemePreference] = useState<ThemePreference>(() =>
+    readThemePreference(),
+  );
+  const [systemTheme, setSystemTheme] = useState<ResolvedTheme>(() =>
+    getSystemTheme(),
+  );
+  const effectiveTheme = resolveTheme(themePreference, systemTheme);
   const mainRef = useRef<HTMLElement>(null);
+  const quickJumpRef = useRef<HTMLDialogElement>(null);
+  function updateThemePreference(next: ThemePreference) {
+    setThemePreference(next);
+    writeThemePreference(next);
+    applyThemeMeta(next);
+  }
+  function toggleColorScheme() {
+    updateThemePreference(
+      computeComfortToggleTarget(themePreference, systemTheme),
+    );
+  }
   function toggleLargeText() {
     setLargeText((previous) => {
       const next = !previous;
@@ -99,6 +133,17 @@ export default function App() {
       return next;
     });
   }
+  useEffect(() => {
+    applyThemeMeta(themePreference);
+  }, [themePreference]);
+  useEffect(
+    () =>
+      subscribeThemeChanges({
+        onPreferenceChange: setThemePreference,
+        onSystemThemeChange: setSystemTheme,
+      }),
+    [],
+  );
   useEffect(() => {
     const update = () => setRoute(currentRoute());
     window.addEventListener("hashchange", update);
@@ -326,6 +371,23 @@ export default function App() {
           <div className="topbar-controls">
             <button
               type="button"
+              aria-haspopup="dialog"
+              onClick={() => openQuickJumpDialog(quickJumpRef.current)}
+            >
+              Quick jump
+              <span className="kbd-hint" aria-hidden="true">
+                Ctrl+K
+              </span>
+            </button>
+            <button
+              type="button"
+              aria-pressed={effectiveTheme === "dark"}
+              onClick={toggleColorScheme}
+            >
+              Dark mode
+            </button>
+            <button
+              type="button"
               aria-pressed={largeText}
               onClick={toggleLargeText}
             >
@@ -374,7 +436,13 @@ export default function App() {
               </button>
             </>
           ) : page === "account" ? (
-            <AccountPanel session={session} onSession={setSession} />
+            <AccountPanel
+              session={session}
+              onSession={setSession}
+              themePreference={themePreference}
+              systemTheme={systemTheme}
+              onThemeChange={updateThemePreference}
+            />
           ) : page === "instructor" ? (
             <Suspense fallback={<p role="status">Loading view…</p>}>
               <InstructorReview />
@@ -430,33 +498,13 @@ export default function App() {
               onBookmark={(saved) => bookmark(courseId, saved)}
             />
           ) : page === "learning" ? (
-            <>
-              <span className="eyebrow">Your enrolled packages</span>
-              <h1>My learning</h1>
-              {!session.user && (
-                <p className="notice">
-                  <a href="#/account">Start a guest session or sign in</a> to
-                  save enrollment and practice evidence.
-                </p>
-              )}
-              {enrollments.length ? (
-                <CourseCatalog
-                  compact
-                  courses={courses.filter((course) =>
-                    enrollments.some((item) => item.course_id === course.id),
-                  )}
-                  enrollments={enrollments}
-                  bookmarks={bookmarks}
-                  curriculum={curriculum}
-                  sources={sources}
-                />
-              ) : (
-                <p>
-                  No enrollments yet.{" "}
-                  <a href="#/courses">Explore the course catalog.</a>
-                </p>
-              )}
-            </>
+            <MyLearningView
+              courses={courses}
+              enrollments={enrollments}
+              bookmarks={bookmarks}
+              hasSession={sessionReady && !!session.user}
+              needsVersionReview={needsNotebookReview}
+            />
           ) : (
             <CourseCatalog
               courses={courses}
@@ -472,6 +520,7 @@ export default function App() {
           Course depth and review status are reported explicitly.
         </footer>
       </div>
+      <QuickJumpDialog courses={courses} dialogRef={quickJumpRef} />
     </div>
   );
 }

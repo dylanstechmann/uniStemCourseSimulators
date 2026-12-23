@@ -51,6 +51,8 @@ def correct_response(question):
         return spec["answer"]
     if kind == "numeric":
         return as_written(spec)
+    if kind == "symbolic":
+        return spec["expression"]
     if kind in ("data_interpretation", "structured"):
         return {f["id"]: str(f["answer"]) if f["type"] == "single_choice" else as_written(f)
                 for f in spec["field_specs"]}
@@ -79,6 +81,8 @@ def wrong_response(question):
         scale = abs(spec["answer"]) or 1.0
         shifted = spec["answer"] + 10 * (spec.get("tolerance", 0) + scale * (spec.get("relative_tolerance") or 0) + 0.1 * scale)
         return f"{shifted} {spec.get('unit', '')}".strip()
+    if kind == "symbolic":
+        return f"({spec['expression']}) + 1"
     if kind in ("data_interpretation", "structured"):
         fields = {f["id"]: f for f in question["response_fields"]}
         out = {}
