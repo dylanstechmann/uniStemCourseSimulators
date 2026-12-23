@@ -24,11 +24,11 @@ def test_probability_sampling_reading_and_assessment_keys():
     text = (COURSE / lesson["reading"]).read_text(encoding="utf-8")
     assert len(text.split()) > 1_000
     for concept in (
-        "P(A | B) = P(A ∩ B) / P(B)",
-        "P(A | B) = P(B | A)P(A) / P(B)",
-        "90/135 = 2/3 ≈ 0.667",
-        "SE(X̄) = σ/√n",
-        "estimated SE = s/√n",
+        r"P(A \mid B) &= \frac{P(A \cap B)}{P(B)}",
+        r"P(A \mid B) &= \frac{P(B \mid A)\,P(A)}{P(B)}",
+        r"\frac{90}{135} = \frac{2}{3} \approx 0.667",
+        r"\operatorname{SE}(\bar{X}) &= \sqrt{\operatorname{Var}(\bar{X})} = \frac{\sigma}{\sqrt{n}}",
+        r"\widehat{\operatorname{SE}}(\bar{X}) = \frac{s}{\sqrt{n}}",
         "quadrupling the number of independent observations halves the standard error",
         "measurement accuracy",
         "experimental unit",

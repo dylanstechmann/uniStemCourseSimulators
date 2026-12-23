@@ -1,6 +1,6 @@
 # Differential Equations scope crosswalk
 
-This crosswalk compares the local package, version 0.7.0, with two openly published undergraduate courses: MIT OpenCourseWare 18.03SC Differential Equations, Fall 2011 ([syllabus](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/syllabus/syllabus/), Units I–IV), and Harvard Math 21b Linear Algebra and Differential Equations, taught by Oliver Knill in Spring 2015 ([syllabus](https://people.math.harvard.edu/archive/21b_spring_15/syllabus.html)). It was compiled with AI assistance on 2026-10-27 from each comparator's public session and lecture titles and from the local readings and practice. It is an agent-run comparison, not a review by the owner or by a mathematics instructor. It does not compare lecture content, problem sets, exams or workload, and topic alignment establishes no equivalence, credit or endorsement.
+This crosswalk compares the local package, version 0.8.0, with two openly published undergraduate courses: MIT OpenCourseWare 18.03SC Differential Equations, Fall 2011 ([syllabus](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/syllabus/syllabus/), Units I–IV), and Harvard Math 21b Linear Algebra and Differential Equations, taught by Oliver Knill in Spring 2015 ([syllabus](https://people.math.harvard.edu/archive/21b_spring_15/syllabus.html)). It was compiled with AI assistance on 2026-10-27 from each comparator's public session and lecture titles and from the local readings and practice. It is an agent-run comparison, not a review by the owner or by a mathematics instructor. It does not compare lecture content, problem sets, exams or workload, and topic alignment establishes no equivalence, credit or endorsement.
 
 Math 21b spends its first 24 lectures on linear algebra, which belongs to the local Linear Algebra course, so only its differential-equation lectures (25–33) bear on this package. Status labels: **covered** means a local reading develops the topic with a worked example and practice; **shallow** means the topic appears only in passing; **absent** means no local instruction; **elsewhere** means another local course teaches it. Local numbers are lesson IDs (differential-equations-N), and each links to its reading.
 
@@ -29,6 +29,10 @@ Math 21b spends its first 24 lectures on linear algebra, which belongs to the lo
 ## What 0.7.0 changed
 
 Both comparators teach a general method for forced linear equations, and the package stated forced responses without one. The new week-4 reading follows the characteristic-equation lesson and precedes the resonance lesson, as 18.03SC orders these sessions. It introduces Euler's formula and complex magnitude and angle, the exponential response formula, complex replacement, undetermined coefficients, superposition, the resonant cases with an extra factor of t, and the split into steady state and transient. It derives the amplitude formula the resonance lesson states and reproduces that lesson's 20.83 mm value.
+
+## What 0.8.0 changed
+
+Wave 12 upgrades all 19 core reading modules to multi-line display and inline KaTeX derivations and sets `accessibility.math_format` to `latex-with-text-alternative` without changing the comparator map, lesson objectives, practice items, seeded alternates, retrieval cards or recorded gaps.
 
 ## Remaining gaps
 

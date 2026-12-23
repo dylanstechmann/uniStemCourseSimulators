@@ -383,12 +383,15 @@ def test_synthesis_readings_show_consistent_worked_numbers():
     final = (COURSE / LESSONS["biochemistry-review-final-synthesis"]["reading"]).read_text(encoding="utf-8")
 
     complex_rl = bound(30, 30, 3)
-    assert round(complex_rl, 1) == 21.9 and "[RL] = (63 − 19.21)/2 = 21.9 nM" in midterm
+    assert round(complex_rl, 1) == 21.9 and r"\frac{63 - 19.21}{2} = 21.9\;\mathrm{nM}" in midterm
     folded = 1 / (1 + math.exp(-(20 - 10 * 1.5) / RT_25C))
     vmax = 30 * folded * 20 * 60 / 1000
     assert (round(folded, 3), round(vmax, 1)) == (0.883, 31.8)
-    assert "f_folded = 1/1.133 = 0.883" in midterm and "= 31.8 μM/min" in midterm
-    assert round(31.8 * 6.0 / (14.0 + 6.0), 2) == 9.54 and "9.54 μM/min" in midterm
+    assert (
+        r"f_{\mathrm{folded}} = \frac{1}{1 + 0.133} = \frac{1}{1.133} = 0.883" in midterm
+        and r"= 31.8\;\mu\mathrm{M/min}" in midterm
+    )
+    assert round(31.8 * 6.0 / (14.0 + 6.0), 2) == 9.54 and r"9.54\;\mu\mathrm{M/min}" in midterm
     assert 4.0 / (14.0 / 6.0 - 1) == pytest.approx(3.0)
 
     liver = 7 * 2.5 + 7 * 1.5 - 2 + 2 * 10

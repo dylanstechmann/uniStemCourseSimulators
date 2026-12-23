@@ -1,54 +1,126 @@
 # Coupled systems, equilibria, and stability
 
-A coupled dynamical system tracks several changing states together. For a state vector $\mathbf{x}(t)$, write
+A coupled dynamical system tracks several interacting states simultaneously. For a state vector $\mathbf{x}(t) \in \mathbb{R}^n$, write the autonomous first-order system as
 
-$$\dot{\mathbf{x}}=\mathbf{f}(\mathbf{x}).$$
+$$
+\dot{\mathbf{x}} = \mathbf{f}(\mathbf{x}).
+$$
 
-An equilibrium $\mathbf{x}^*$ satisfies $\mathbf{f}(\mathbf{x}^*)=\mathbf{0}$, so every component has zero instantaneous rate there. An equilibrium is a state, not necessarily the only long-term outcome. To ask whether nearby states return or move away, study small perturbations around it.
+An **equilibrium** $\mathbf{x}^*$ satisfies $\mathbf{f}(\mathbf{x}^*) = \mathbf{0}$, so every component of the rate vector vanishes simultaneously there. An equilibrium is a stationary point, not necessarily the only long-term outcome. To determine whether nearby trajectories return to $\mathbf{x}^*$ or depart from it, analyze small perturbations around that equilibrium.
 
 ## Linearize near an equilibrium
 
-Let $\boldsymbol{\delta}=\mathbf{x}-\mathbf{x}^*$. For a differentiable model, a Taylor expansion gives
+Introduce the perturbation vector $\boldsymbol{\delta}(t) = \mathbf{x}(t) - \mathbf{x}^*$. For a continuously differentiable vector field $\mathbf{f}$, a multivariable **Taylor expansion** around $\mathbf{x}^*$ gives
 
-$$\dot{\boldsymbol{\delta}}=J\boldsymbol{\delta}+O(\lVert\boldsymbol{\delta}\rVert^2), \qquad J=\left.\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\right|_{\mathbf{x}^*}.$$
+$$
+\begin{aligned}
+\dot{\boldsymbol{\delta}} &= \mathbf{f}(\mathbf{x}^* + \boldsymbol{\delta})
+= \underbrace{\mathbf{f}(\mathbf{x}^*)}_{\mathbf{0}} + J\boldsymbol{\delta} + O\!\left(\|\boldsymbol{\delta}\|^2\right), \\
+J &= \left.\frac{\partial\mathbf{f}}{\partial\mathbf{x}}\right|_{\mathbf{x}^*}
+= \begin{bmatrix}
+\dfrac{\partial f_1}{\partial x_1} & \cdots & \dfrac{\partial f_1}{\partial x_n} \\[8pt]
+\vdots & \ddots & \vdots \\[4pt]
+\dfrac{\partial f_n}{\partial x_1} & \cdots & \dfrac{\partial f_n}{\partial x_n}
+\end{bmatrix}_{\mathbf{x}^*}.
+\end{aligned}
+$$
 
-The Jacobian $J$ records how each state rate changes when each state is perturbed. Close enough to the equilibrium, the linear system $\dot{\boldsymbol{\delta}}=J\boldsymbol{\delta}$ captures the leading behavior when its linear modes dominate the higher-order terms. Its solution is assembled from modes of the form $\mathbf{v}e^{\lambda t}$, where $\lambda$ and $\mathbf{v}$ are an eigenvalue and eigenvector of $J$.
+The **Jacobian** matrix $J$ records the sensitivity of every component rate to perturbations in every state variable. Sufficiently close to $\mathbf{x}^*$, the linear system $\dot{\boldsymbol{\delta}} = J\boldsymbol{\delta}$ governs the leading local dynamics whenever its linear modes dominate the $O(\|\boldsymbol{\delta}\|^2)$ remainder. Substituting the modal ansatz $\boldsymbol{\delta}(t) = \mathbf{v}e^{\lambda t}$ yields the eigenvalue problem
 
-The real part of an eigenvalue sets growth or decay of that mode. A negative real part makes the mode decay; a positive real part makes it grow. A nonzero imaginary part adds oscillation. Eigenvalues have inverse-time units, so their numerical values depend on the time unit used in the model.
+$$
+J\mathbf{v} = \lambda\mathbf{v},
+\qquad
+\det(J - \lambda I) = 0.
+$$
+
+For a two-dimensional system, the characteristic polynomial expands directly in terms of the trace $T = \operatorname{tr}(J)$ and determinant $D = \det(J)$:
+
+$$
+\lambda^2 - T\lambda + D = 0
+\implies
+\lambda_{1,2} = \frac{T \pm \sqrt{T^2 - 4D}}{2}.
+$$
+
+The real part $\operatorname{Re}(\lambda)$ sets exponential growth or decay of that mode: $\operatorname{Re}(\lambda) < 0$ produces decay, while $\operatorname{Re}(\lambda) > 0$ produces growth. A nonzero imaginary part $\operatorname{Im}(\lambda)$ adds oscillation at angular frequency $|\operatorname{Im}(\lambda)|$. Eigenvalues have units of inverse time, so their numerical values depend on the time unit chosen for the model.
 
 ## Classify the local modes
 
-For a two-state system, a few common patterns are useful:
+For a two-state system, four local patterns cover the generic (hyperbolic) cases:
 
-- If both eigenvalues are real and negative, nearby perturbations decay without a sustained oscillation (a stable node in the usual two-dimensional case).
-- If the eigenvalues are complex conjugates with negative real part, the state spirals toward the equilibrium while oscillating. The real part sets the exponential envelope; the imaginary part sets the angular frequency.
-- If eigenvalues have real parts of opposite sign, at least one mode grows and the equilibrium is a saddle, hence unstable.
-- If any eigenvalue has positive real part, an arbitrarily small perturbation in its growing direction moves away locally. One positive mode is enough for instability.
+- **Stable node ($\lambda_1, \lambda_2 \in \mathbb{R}$, both negative):** nearby perturbations decay exponentially without sustained oscillation, approaching the equilibrium along the slower eigendirection.
+- **Stable spiral ($\lambda_{1,2} = \alpha \pm i\beta$ with $\alpha < 0$, $\beta \neq 0$):** trajectories spiral inward while oscillating at angular frequency $|\beta|$ inside the decaying envelope $e^{\alpha t}$.
+- **Saddle ($\lambda_1 > 0 > \lambda_2$):** real eigenvalues of opposite sign produce one decaying direction and one growing direction; the equilibrium is unstable.
+- **Any eigenvalue with $\operatorname{Re}(\lambda) > 0$:** an arbitrarily small perturbation with a component in the growing eigenspace departs locally. One positive mode is sufficient for instability.
 
-When every eigenvalue has a strictly negative real part, the linearized modes decay and a smooth nonlinear system is locally asymptotically stable at that hyperbolic equilibrium. If at least one eigenvalue has positive real part and none is on the imaginary axis, the equilibrium is unstable. When an eigenvalue has zero real part—including a zero eigenvalue or a purely imaginary pair—the linearization alone is inconclusive: nonlinear terms may decide whether nearby states return, drift, or depart.
+An equilibrium is **hyperbolic** if no eigenvalue of $J$ has zero real part ($\operatorname{Re}(\lambda_k) \neq 0$ for every $k$). By the Hartman–Grobman linearization principle for smooth systems:
 
-**Worked examples.** For $J=\begin{bmatrix}0&1\\-2&-3\end{bmatrix}$, the characteristic polynomial is $\lambda^2+3\lambda+2=(\lambda+1)(\lambda+2)$. Both modes decay, with time constants 1 and 0.5 time units. For $J=\begin{bmatrix}-1&-2\\2&-1\end{bmatrix}$, the eigenvalues are $-1\pm2i$: perturbations oscillate at angular frequency 2 while their amplitude decays as $e^{-t}$, so the linearized equilibrium is a stable spiral. If a different system has eigenvalues $-2$ and $+0.1$, the positive mode makes the equilibrium unstable; the negative mode cannot cancel it in every direction.
+$$
+\begin{cases}
+\operatorname{Re}(\lambda_k) < 0 \ \text{for all } k & \implies \text{locally asymptotically stable}, \\
+\operatorname{Re}(\lambda_k) > 0 \ \text{for some } k & \implies \text{unstable}, \\
+\max_k \operatorname{Re}(\lambda_k) = 0 & \implies \text{nonhyperbolic (linearization inconclusive)}.
+\end{cases}
+$$
+
+When an eigenvalue has zero real part—including a zero eigenvalue or a purely imaginary pair $\pm i\omega$—linearization alone cannot determine stability; higher-order nonlinear terms may cause trajectories to return, drift, or spiral outward.
+
+**Worked examples.**
+
+1. For $J = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}$, we have $T = -3$ and $D = 2$, so the characteristic polynomial factors as
+
+$$
+\det(J - \lambda I) = \lambda^2 + 3\lambda + 2 = (\lambda + 1)(\lambda + 2) = 0
+\implies \lambda_1 = -1,\quad \lambda_2 = -2.
+$$
+
+Both modes decay with characteristic time constants $\tau_1 = \frac{1}{1} = 1$ and $\tau_2 = \frac{1}{2} = 0.5$ time units, giving a locally asymptotically stable node.
+
+2. For $J = \begin{bmatrix}-1 & -2 \\ 2 & -1\end{bmatrix}$, we have $T = -2$ and $D = 1 + 4 = 5$, so the discriminant is $T^2 - 4D = 4 - 20 = -16 < 0$:
+
+$$
+\lambda_{1,2} = \frac{-2 \pm \sqrt{-16}}{2} = -1 \pm 2i.
+$$
+
+Perturbations oscillate at angular frequency $2$ while their amplitude decays as $e^{-t}$, so the linearized equilibrium is a stable spiral.
+
+3. If a different system has eigenvalues $-2$ and $+0.1$, the positive mode makes the equilibrium unstable; the decaying mode cannot cancel exponential growth along the unstable eigendirection.
 
 ## Locate equilibria with nullclines
 
-In a two-dimensional model $\dot{x}=f_1(x,y)$ and $\dot{y}=f_2(x,y)$, the nullcline for $x$ is where $f_1=0$ and the nullcline for $y$ is where $f_2=0$. Their intersections are equilibria because both state rates vanish there. Away from a nullcline, the sign of each component tells whether its state is increasing or decreasing, which helps sketch local direction fields and identify candidate basins or boundaries.
+In a two-dimensional model $\dot{x} = f_1(x, y)$ and $\dot{y} = f_2(x, y)$, the **$x$-nullcline** is the locus where $f_1(x, y) = 0$ (vertical flow arrows) and the **$y$-nullcline** is the locus where $f_2(x, y) = 0$ (horizontal flow arrows):
 
-Nullclines locate candidates but do not by themselves classify the equilibrium. Compute the Jacobian at each intersection and examine its eigenvalues. A nonlinear system may have several equilibria with different local stability, and trajectories far from one equilibrium can approach another state, hit a physical boundary, or enter a nonlinear cycle. A local eigenvalue result does not establish global behavior.
+$$
+\mathcal{N}_x = \{(x, y) : f_1(x, y) = 0\},
+\qquad
+\mathcal{N}_y = \{(x, y) : f_2(x, y) = 0\},
+\qquad
+\text{equilibria} = \mathcal{N}_x \cap \mathcal{N}_y.
+$$
+
+Their intersections are precisely the equilibria because both component rates vanish there. In each region bounded by nullclines, the signs of $f_1$ and $f_2$ stay constant, indicating whether $x$ and $y$ increase or decrease and helping sketch the direction field and candidate basins of attraction.
+
+Nullclines locate candidate equilibria but do not by themselves classify stability. Evaluate the Jacobian at each intersection and inspect its eigenvalues. A nonlinear system can possess multiple equilibria with different local stability, and trajectories far from one equilibrium can approach another equilibrium, hit a physical boundary, or enter a nonlinear limit cycle. A local eigenvalue calculation never establishes **global behavior**.
 
 ## A two-state linear example
 
-For $\dot{\mathbf{x}}=A\mathbf{x}$, the origin is an equilibrium. If $A$ has eigenvalues $-1\pm2i$ s$^{-1}$, the modal perturbation rotates with period $2\pi/2=\pi$ s while its amplitude shrinks with a 1 s time constant. If instead the eigenvalues are $-2$ and $+0.1$ s$^{-1}$, the origin is unstable because one mode grows. The sign pattern gives the local classification, but eigenvectors are needed to determine which combinations of the original states align with those modes.
+For the linear system $\dot{\mathbf{x}} = A\mathbf{x}$, the origin $\mathbf{x}^* = \mathbf{0}$ is always an equilibrium. If $A$ has eigenvalues $\lambda_{1,2} = -1 \pm 2i\,\mathrm{s}^{-1}$, the modal perturbation rotates with period
+
+$$
+T_{\mathrm{rot}} = \frac{2\pi}{2} = \pi\,\mathrm{s}
+$$
+
+while its envelope shrinks as $e^{-t}$ with a $1\,\mathrm{s}$ time constant. If instead the eigenvalues are $-2\,\mathrm{s}^{-1}$ and $+0.1\,\mathrm{s}^{-1}$, the origin is unstable because one mode grows. The signs of the real parts determine local stability, whereas eigenvectors are needed to specify which linear combinations of the state variables align with the fast, slow, or growing modes.
 
 ## Check the assumptions
 
-Linearization is a local approximation around a particular equilibrium and parameter set. It assumes the model is differentiable there and the state perturbation is small enough for higher-order terms to be secondary. Changing parameters can move equilibria and change the Jacobian; a local classification can then change. A zero or purely imaginary eigenvalue calls for additional analysis such as higher-order terms, a Lyapunov function, or direct study of nearby trajectories.
+Linearization is a strictly **local** approximation around one specific equilibrium and parameter set. It requires $\mathbf{f}$ to be differentiable at $\mathbf{x}^*$ and the perturbation $\|\boldsymbol{\delta}\|$ to remain small enough that quadratic and higher-order terms are negligible. Changing parameters can shift equilibria, alter the Jacobian entries, and trigger bifurcations where local stability changes. A zero or purely imaginary eigenvalue requires nonlinear analysis such as higher-order expansions, a Lyapunov function, or direct trajectory analysis.
 
-Keep the state definitions, equilibrium, time units, and parameter values attached to the Jacobian. For a nonlinear system, report that the conclusion is local and state whether the eigenvalues are hyperbolic (none has zero real part). Do not turn a local stability result into a claim about every initial condition.
+Keep the state definitions, equilibrium coordinates, time units, and parameter values attached to every Jacobian. For any nonlinear system, explicitly state that the conclusion is local and report whether the equilibrium is hyperbolic (no eigenvalue has zero real part). Do not extrapolate a local eigenvalue result into a claim about every initial condition.
 
 ## Common mistakes
 
 - Calling a state an equilibrium when only one component of its rate is zero.
-- Using the Jacobian at the wrong point or forgetting that its entries depend on the equilibrium and parameters.
+- Evaluating the Jacobian at the wrong point or forgetting that its entries depend on the equilibrium and parameters.
 - Calling a mixed-sign pair stable because one eigenvalue is negative.
 - Reading an imaginary component as growth instead of oscillation frequency.
 - Treating zero-real-part modes as stable or unstable from linearization alone.

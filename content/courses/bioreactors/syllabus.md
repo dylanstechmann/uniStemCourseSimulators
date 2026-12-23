@@ -1,6 +1,6 @@
 # Bioreactors & Tissue Culture Engineering
 
-**Maturity: partial. Version: 0.7.3.**
+**Maturity: partial. Version: 0.8.0.**
 
 Scale cell culture and tissue maturation through mass transfer, shear, process monitoring, control, sterile-boundary reasoning, and design-of-experiments principles.
 
@@ -65,3 +65,5 @@ The MIT OCW 10.442 Spring 2005 undergraduate calendar assigns sessions 11–12 t
 The 0.6.0 expansion compares actual growth, continuous-culture, oxygen/control, mixing and factorial readings with [MIT OCW 10.442 Spring 2005 calendar](https://ocw.mit.edu/courses/10-442-biochemical-engineering-spring-2005/pages/calendar/) and [syllabus](https://ocw.mit.edu/courses/10-442-biochemical-engineering-spring-2005/pages/syllabus/): growth/stoichiometry/models/continuous lectures 9–16, design/transfer 17–21 and scale/animal-cell 23–26. The source includes six problem sets and four quizzes and a broader microbial/enzyme curriculum; four local open reports do not reproduce that sequence. New phenomenological laws require explicit admissibility boundaries; an observed probe curve or passing bulk mean does not establish every process parameter or local state. All text/problems/tables are original and AI-assisted; no source asset or measured dataset is imported. Experimental competence, validated process models, broader coursework and qualified review remain open.
 
 The 0.7.0 extension adds a worked finite-stock dissolved-oxygen budget to week 5 inside the oxygen-transfer reading: a synthetic three-vessel interval ledger (`labs/oxygen-budget.csv`, a new learner resource), a 3.0 mg analysis-floor crossing kept separate from unmet demand, one unvalidated probe record, and a spheroid critical-radius sub-table. No new questions, objectives, assessments or weeks were added, and the package remains partial, unreviewed and formative-only.
+
+Version 0.8.0 (Wave 12) upgrades all 18 core reading modules in `modules/*.md` to full multi-line KaTeX display derivations and consistent inline LaTeX notation while preserving all lesson IDs, learning objectives, worked numerical values, question banks, retrieval cards, rubrics, CSVs, and link-only references.

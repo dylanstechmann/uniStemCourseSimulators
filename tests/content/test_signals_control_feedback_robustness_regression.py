@@ -26,12 +26,12 @@ def test_feedback_reading_maps_objectives_and_preserves_loop_items():
     text = (COURSE / lesson["reading"]).read_text(encoding="utf-8")
     assert len(text.split()) > 1_000
     for concept in (
-        "the error **e = r − y**",
+        r"tracking error $E(s) = R(s) - Y(s)$",
         "G/(1 + G)",
         "closed-loop characteristic factor",
-        "S = 1/(1 + G)",
+        r"S(s) &= \frac{E(s)}{R(s)} = \frac{1}{1 + G(s)}",
         "measurement noise is injected",
-        "GM = 1/0.4 = 2.5",
+        r"\frac{1}{0.4} = 2.5",
         "robustness asks whether stability or performance persists",
     ):
         assert concept.lower() in text.lower()

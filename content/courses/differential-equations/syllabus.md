@@ -1,6 +1,6 @@
 # Differential Equations for Living & Engineered Systems
 
-**Maturity: partial. Version: 0.7.1.**
+**Maturity: partial. Version: 0.8.0.**
 
 Build, solve, and interpret first- and second-order differential equations, coupled systems, stability, and numerical integration for biological and robotic dynamics. See the [scope crosswalk](scope-crosswalk.md) for the comparison with MIT OCW 18.03SC and Harvard Math 21b.
 
@@ -65,3 +65,5 @@ MIT OCW 18.03SC Fall 2011 Unit III is a link-only comparator for Fourier series 
 The 0.6.0 expansion compares actual first-order, forced-response, transform and nonlinear readings with [MIT OCW 18.03SC Fall 2011 syllabus](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/syllabus/syllabus/) and its four units. It develops variable-coefficient integrating factors and local/global IVP distinctions; square-input filtering, phase and uniform output-tail certificates; and an exactly reducible nonlinear cycle with a nonhyperbolic boundary. Four reports integrate those with existing methods. The comparator has a broader problem-set/exam sequence; its workload expectation is not assigned to this local package. Local Calculus I/linear-algebra preparation differs from the source course’s multivariable corequisite. General existence proofs, broad Fourier/bifurcation/chaos theory, PDEs and boundary-value theory remain outside this selected scope. All new text/problems are original and AI-assisted; no source assets were imported.
 
 The 0.7.0 second-comparator pass adds the [Harvard Math 21b Spring 2015 syllabus](https://people.math.harvard.edu/archive/21b_spring_15/syllabus.html) (link-only) beside 18.03SC. Its lecture on inhomogeneous differential equations and 18.03SC Unit II's exponential-response, undetermined-coefficients, linear-operator and pure-resonance sessions identified a general method for forced linear equations as a topic both courses teach and this package lacked; the new week-4 reading closes that gap and also introduces Euler's formula, which Unit I's complex-arithmetic sessions teach. Partial differential equations, named only by Harvard 21b, remain a recorded gap. The [scope crosswalk](scope-crosswalk.md) records the comparison as an AI-assisted, unreviewed analysis of titles, not of lecture content or assessment. No source prose, handout, figure or problem is imported.
+
+The 0.8.0 Wave 12 KaTeX upgrade reformats all 19 core reading modules into multi-line display and inline KaTeX derivations while preserving every learning objective, worked-example result, practice item, seeded alternate, retrieval card, lab dataset and limitation unchanged.

@@ -1,6 +1,6 @@
 # Probability, Biostatistics & Experimental Design
 
-**Maturity: partial. Version: 0.9.2.**
+**Maturity: partial. Version: 0.10.0.**
 
 Probability, estimation, hypothesis testing, regression, and design principles for biological and engineering experiments, with reproducibility and uncertainty at the center.
 
@@ -75,3 +75,5 @@ The 0.6.0 expansion compares actual introductory probability, estimation, simple
 The 0.7.0 expansion compares the package with the [University of South Carolina STAT 205 Fall 2011 schedule](https://people.stat.sc.edu/hansont/stat205/SyllabusF11.pdf) as well as MIT 18.05, adding categorical-outcome and one-way ANOVA readings; see the [scope crosswalk](scope-crosswalk.md). No comparator material is copied, and the comparison establishes no equivalence or credit.
 
 The 0.9.0 expansion fills the crosswalk’s explicitly documented logistic-regression and ROC gaps with two original synthetic lessons in weeks 9 and 13. The official [USC STAT 205 Fall 2011 PDF](https://people.stat.sc.edu/hansont/stat205/SyllabusF11.pdf) rows for November 22 (logistic regression) and December 1 (sensitivity, specificity and ROC curves), and the MIT 18.05 Spring 2022 syllabus/calendar, were freshly re-read on 2026-11-28. The MIT pages list likelihood/MLE and linear/multiple regression but no logistic-regression or ROC session. These links compare scope only; no comparator prose, questions, figures, notes or data were imported.
+
+The 0.10.0 Wave 12 KaTeX upgrade reformats all 25 core reading modules into multi-line display and inline KaTeX derivations while preserving every learning objective, worked-example result, practice item, seeded alternate, retrieval card, lab dataset and limitation unchanged.

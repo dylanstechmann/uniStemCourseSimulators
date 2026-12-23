@@ -10,48 +10,117 @@
 
 ## A residual compares two declared quantities
 
-A following error can be e=q_command−q_measured. Its meaning depends on which sensor is measured, how the commanded value is timed and whether the measurement is current. Comparing a new command with an old position value produces a residual that mixes motion and latency. Comparing motor-equivalent position with output position instead tests part of the transmission relationship.
+A following error compares commanded and measured joint angles at a common timestamp $t_k$:
 
-Record coordinate frame, units, sample time and sensor identity beside each channel. An angle reported in degrees and another in radians can produce a large apparent discrepancy without a mechanical fault. A timestamp expressed in milliseconds must be converted before differentiating. A derived field is evidence only to the extent that its inputs and transformation are understood.
+$$
+\begin{aligned}
+e(t_k) &= q_{\mathrm{command}}(t_k) - q_{\mathrm{measured}}(t_k), \\
+e_{\mathrm{async}}(t_k) &= q_{\mathrm{command}}(t_k) - q_{\mathrm{measured}}(t_k - \Delta t_{\mathrm{skew}})
+\approx e(t_k) + \dot{q}(t_k)\,\Delta t_{\mathrm{skew}}.
+\end{aligned}
+$$
 
-For this paper example, a current output-position sample q=0.12 rad compared with a same-time command 0.20 rad gives following error 0.08 rad. That describes lag under the declared convention. It does not alone identify friction, a collision, an invalid trajectory, a torque cap, a bad sensor or a wrong command frame.
+Its operational meaning depends on which sensor provides $q_{\mathrm{measured}}$, how the command is timestamped, and whether both channels are synchronized. Comparing a fresh command against a stale reading creates a composite residual that mixes tracking lag with clock skew $\Delta t_{\mathrm{skew}}$. Comparing motor-equivalent position $q_{\mathrm{motor}}/N$ with an independent output-shaft angle $q_{\mathrm{output}}$ instead isolates a transmission discrepancy:
+
+$$
+\Delta q_{\mathrm{trans}}(t_k) = \frac{q_{\mathrm{motor}}(t_k)}{N} - q_{\mathrm{output}}(t_k).
+$$
+
+Record coordinate frame, units, sample time, and sensor identity alongside every channel. Mixing degrees and radians produces an artificial discrepancy without any mechanical fault, and milliseconds must be converted to seconds before differentiating.
+
+For our paper example, a synchronized output-position sample $q_{\mathrm{measured}} = 0.12\,\mathrm{rad}$ compared with command $q_{\mathrm{command}} = 0.20\,\mathrm{rad}$ yields
+
+$$
+e = 0.20\,\mathrm{rad} - 0.12\,\mathrm{rad} = 0.08\,\mathrm{rad}.
+$$
+
+That residual quantifies lag under the declared sign convention. By itself, it cannot uniquely distinguish friction, collision, an infeasible trajectory, torque saturation, a faulty encoder, or an offset command frame.
 
 ## Plausibility needs an independent bound
 
-Suppose a trusted conditional mechanical bound limits joint speed magnitude to two rad/s during a 0.01 s interval. Position change should then be at most 0.02 rad, apart from stated sensor error allowances. An observed jump 0.10 rad implies differenced speed ten rad/s and violates that noiseless bound. It is a discrepancy requiring explanation, not proof that one named encoder failed.
+Suppose a justified conditional mechanical bound limits joint speed magnitude to $|\dot{q}(t)| \le \omega_{\mathrm{bound}}$ across sample interval $\Delta t$, with measurement allowance $\varepsilon_{\mathrm{sens}} \ge 0$. Any physically plausible adjacent-sample change must satisfy
 
-The assumed speed bound must itself be justified. A commanded speed cap is not necessarily a measured physical cap during back-driving, impact or a control failure. Encoder wrapping, missed counts, reset events and time synchronization can also produce jumps. Adding a position-error allowance changes the permissible change; specify it rather than hiding it inside a threshold.
+$$
+\begin{aligned}
+|\Delta q_k| &= |q_k - q_{k-1}| \le \omega_{\mathrm{bound}}\,\Delta t + 2\varepsilon_{\mathrm{sens}}, \\
+\left|\hat{\omega}_k\right| &= \frac{|q_k - q_{k-1}|}{\Delta t}.
+\end{aligned}
+$$
 
-Two sensors can provide independent information, but they can also share calibration or clock errors. Averaging them reduces an independent random component under a suitable model; it does not remove a common bias. The preserved sensor-uncertainty item assumes independence explicitly. A covariance term is needed when that assumption is absent.
+With $\omega_{\mathrm{bound}} = 2\,\mathrm{rad/s}$, $\Delta t = 0.01\,\mathrm{s}$, and $\varepsilon_{\mathrm{sens}} = 0$, the noiseless step bound and observed $0.10\,\mathrm{rad}$ jump compare as
+
+$$
+\begin{aligned}
+|\Delta q|_{\mathrm{bound}} &= (2\,\mathrm{rad/s})(0.01\,\mathrm{s}) = 0.02\,\mathrm{rad}, \\
+\hat{\omega}_{\mathrm{jump}} &= \frac{0.10\,\mathrm{rad}}{0.01\,\mathrm{s}} = 10\,\mathrm{rad/s} > 2\,\mathrm{rad/s}, \qquad
+0.10\,\mathrm{rad} > 0.02\,\mathrm{rad}.
+\end{aligned}
+$$
+
+This flags a discrepancy requiring investigation, not proof that one specific encoder failed. The assumed speed bound itself must be grounded—a software speed cap does not bound back-driving or impact—and encoder wrap, missed counts, resets, or timestamp drops can produce identical jumps.
+
+Two sensors can provide independent information or share a common bias $b_{\mathrm{shared}}$. For $n$ readings $y_i = y_{\mathrm{true}} + b_{\mathrm{shared}} + \nu_i$ with zero-mean noise $\nu_i$ of variance $\sigma^2$ and pairwise correlation $\rho$, the sample mean $\bar{y} = \frac{1}{n}\sum_{i=1}^n y_i$ obeys
+
+$$
+\mathbb{E}[\bar{y} - y_{\mathrm{true}}] = b_{\mathrm{shared}}, \qquad
+\operatorname{Var}(\bar{y}) = \frac{\sigma^2}{n} + \frac{n - 1}{n}\rho\,\sigma^2.
+$$
+
+Averaging independent sensors ($\rho = 0$) shrinks random variance as $\sigma^2/n$, and in a linear-Gaussian state update (such as a one-dimensional Kalman correction $\hat{x}^+ = \hat{x}^- + K(z - H\hat{x}^-)$) weighting balances process and measurement covariances; however, neither averaging nor filtering eliminates an unmodeled common calibration or clock bias $b_{\mathrm{shared}}$.
 
 ## Build hypotheses that make different predictions
 
-Frame mislocalization can produce consistent Cartesian residuals across repeated targets while joint encoders track their commands. A translation bias can appear approximately constant, whereas a rotation bias grows with lever arm and changes direction across the workspace. Tool-offset error also depends on orientation. Repeating one target may be insufficient to separate these effects.
+Each candidate fault mechanism leaves a distinct mathematical signature across channels:
 
-A transmission discrepancy can depend on direction reversal and load. Motor-side tracking accompanied by output lag is compatible with backlash or compliance, but is not unique evidence for either. An output-side measurement, a declared load model and repeat observations at several configurations help constrain the explanation. A motor encoder alone does not establish the tool position after the gearbox.
+$$
+\begin{aligned}
+\text{Frame mislocalization:} &\quad \delta\mathbf{p}_B = \delta\mathbf{t}_{BP} + \delta\phi\,R'_{BP}\,\mathbf{p}_P \quad (\text{varies with lever arm } r), \\
+\text{Transmission play/compliance:} &\quad \Delta q_{\mathrm{trans}} = q_{\mathrm{motor}}/N - q_{\mathrm{output}} \neq 0 \quad (\text{reverses with load/direction}), \\
+\text{Near-extension velocity cap:} &\quad \dot{\mathbf{q}}_{\mathrm{req}} = J(\mathbf{q})^{-1}\mathbf{v}_d \quad (\text{inward vs.\ tangent asymmetry}), \\
+\text{Actuator torque saturation:} &\quad \hat{\tau}_{\mathrm{out}} = \eta N k_t I_{\mathrm{delivered}} - \tau_{\mathrm{loss}} \quad (\text{current hits } I_{\max}).
+\end{aligned}
+$$
 
-A velocity limit can become active when inverse kinematics requires large joint rates near extension. Inward motion and tangential motion at the same pose can have very different rate demands. Observing this directional difference is useful evidence for a kinematic limitation under known geometry. It does not by itself rule out additional drive or friction effects.
-
-Torque saturation needs another kind of evidence. A delivered-current measurement with known motor constants can support a conditional torque estimate. Commanded current is not proof of delivery, and a motor estimate is not automatically an output-joint torque after unknown transmission losses. A static force map JᵀF also does not establish the dynamic torque needed to accelerate along a requested task-space trajectory.
+- **Frame mislocalization** produces repeatable Cartesian errors across targets even while joint encoders track commands accurately. Translation bias stays nearly constant, whereas orientation bias scales linearly with lever arm $r$ and rotates across the workspace, and tool-offset error rotates with wrist orientation.
+- **Transmission discrepancy** varies with direction reversal and load. Clean motor-side tracking paired with output lag is consistent with backlash or torsional compliance, not unique proof of either; independent output sensing across multiple configurations helps separate them.
+- **Near-extension velocity limits** show strong directional asymmetry: inward radial velocity near $q_2 \approx 0$ demands large joint rates while tangential motion at the same posture stays small.
+- **Torque saturation** requires delivered-current evidence with validated motor constants and drive models; commanded current is not proof of delivery, and static force mapping $J^\top \mathbf{F}$ does not capture inertial acceleration demand $M\ddot{\mathbf{q}} + \mathbf{h}$.
 
 ## Detection is not a validated response
 
-A paper rule can flag stale data, an excessive following error or a computed limit violation. Deciding what the physical machine does after a flag requires a separately validated response for its mechanics and hazards. Removing power can have different consequences for a gravity-loaded joint than for a horizontal table. This lesson identifies that design dependency without specifying an operating intervention.
-
-A successful threshold on synthetic records is evidence that the rule implements its stated arithmetic. It is not an estimate of sensitivity or false-alarm rate on real faults. Those properties need representative observations and a defined fault population. A self-assessment checklist cannot substitute for a reviewed failure analysis.
+A paper threshold can flag stale timestamps, excessive following error, or a plausibility jump. Deciding how a physical machine reacts after a flag requires a separately validated protective design for its mechanics and hazards: cutting motor power behaves very differently on a gravity-loaded vertical arm than on a horizontal table. Likewise, passing a synthetic threshold verifies only that the code implements its declared arithmetic, not sensitivity or false-alarm rates on real hardware fault populations.
 
 ## Worked example
 
-Motor-equivalent angle is 0.20 rad and independently reported output angle is 0.19 rad at the same time. The discrepancy is 0.01 rad. At a 0.30 m lever arm, its small-angle endpoint contribution is approximately 0.003 m, or three mm. That exceeds a much finer nominal encoder count spacing, illustrating why count resolution does not settle transmission accuracy.
+At a shared timestamp, motor-equivalent angle is $q_{\mathrm{motor}}/N = 0.20\,\mathrm{rad}$ and independently measured output angle is $q_{\mathrm{output}} = 0.19\,\mathrm{rad}$ at lever arm $r = 0.30\,\mathrm{m}$:
 
-For a separate uncertainty calculation, joint standard uncertainty 0.001 rad at radius 0.50 m contributes 0.5 mm tangentially. Combine that component with independent frame standard uncertainty 0.8 mm to obtain approximately 0.943398 mm. This is a conditional standard uncertainty, not a deterministic bound or an actual measured error. Two synthetic fiducial x residuals of two mm have mean two mm; identical residuals provide no estimate that their shared bias is absent.
+$$
+\begin{aligned}
+\Delta q_{\mathrm{trans}} &= 0.20 - 0.19 = 0.01\,\mathrm{rad}, \\
+\Delta s_{\mathrm{tip}} &\approx r\,\Delta q_{\mathrm{trans}} = (0.30\,\mathrm{m})(0.01\,\mathrm{rad}) = 0.003\,\mathrm{m} = 3.0\,\mathrm{mm}.
+\end{aligned}
+$$
 
-Revisit the preserved case: an arm reaches a target in simulation but stalls near full extension. First separate geometric reachability, required joint rates and the assumed actuator/dynamic model. Then compare synchronized joint motion, delivered-current information, output position and frame/load checks. The case wording's reference to amplified torque is conditional on dynamic requirements; finite endpoint force mapping alone does not universally diverge. A two-link position arm also lacks continuous redundancy away from singularity, so that proposed option requires a different mechanism or relaxed task.
+This $3.0\,\mathrm{mm}$ tip error far exceeds a finely quantized motor-side encoder step, showing why count resolution does not establish post-gearbox accuracy.
+
+For a separate uncertainty combination, a joint standard uncertainty $u_q = 0.001\,\mathrm{rad}$ at radius $r = 0.50\,\mathrm{m}$ pairs with an independent frame standard uncertainty $u_{\mathrm{frame}} = 0.8\,\mathrm{mm}$, while two fiducial $x$-residuals equal $r_1 = r_2 = 2.0\,\mathrm{mm}$:
+
+$$
+\begin{aligned}
+u_{\mathrm{tan}} &= r\,u_q = (0.50\,\mathrm{m})(0.001\,\mathrm{rad}) = 0.0005\,\mathrm{m} = 0.5\,\mathrm{mm}, \\
+u_{\mathrm{comb}} &= \sqrt{u_{\mathrm{tan}}^2 + u_{\mathrm{frame}}^2} = \sqrt{0.5^2 + 0.8^2}\,\mathrm{mm} = \sqrt{0.89}\,\mathrm{mm} \approx 0.943398\,\mathrm{mm} < 0.5 + 0.8 = 1.3\,\mathrm{mm}, \\
+\bar{r}_x &= \frac{2.0 + 2.0}{2}\,\mathrm{mm} = 2.0\,\mathrm{mm}.
+\end{aligned}
+$$
+
+Here $0.943398\,\mathrm{mm}$ is a conditional standard uncertainty, not a deterministic worst-case bound ($1.3\,\mathrm{mm}$), and two identical $2.0\,\mathrm{mm}$ fiducial residuals provide zero evidence that shared bias is absent.
+
+Revisit the preserved stall case: an arm reaches a target in simulation yet stalls near full extension. Separate geometric reachability, inverse joint-rate demands, and dynamic/actuator limits first; then inspect synchronized joint motion, delivered current, output position, and frame/load checks. The preserved case's reference to amplified torque is conditional on dynamic trajectory requirements: finite endpoint force mapping alone does not universally diverge. A two-link position arm also lacks continuous redundancy away from singularity, so a redundancy-based remedy requires additional usable degrees of freedom or a relaxed task.
 
 ## Common mistakes
 
-Comparing asynchronous channels, treating commands as delivered measurements, averaging away shared bias and labeling one large residual a unique fault all overstate evidence. Another mistake is interpreting a toy threshold as a tested protective function. Keep the observed discrepancy, its possible explanations and the permitted conclusion separate.
+Comparing asynchronous channels, treating commands as delivered measurements, assuming averaging eliminates shared bias, and declaring a single large residual to be proof of one unique fault all overstate the evidence. Interpreting a toy arithmetic threshold as a validated protective function is another error. Keep observed discrepancies, competing physical hypotheses, and justified conclusions strictly separated.
 
 ## Limits of this lesson
 
-The constructions omit real sensor specifications, fault populations, drive dynamics and validated machine responses. Written diagnoses remain self-assessed; the software scores only selected numbers and choices. Existing robotics/control links and the [Modern Robotics torque-control supplement](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/) are link-only. Original examples are CC BY 4.0 with substantial AI assistance. No measurements or third-party assets were imported; qualified subject and accessibility review remain outstanding.
+The constructions omit real sensor specifications, fault populations, drive dynamics, and validated machine responses. Written diagnoses remain self-assessed; software checks score only selected numbers and choices. Existing robotics/control links and the [Modern Robotics torque-control supplement](https://modernrobotics.northwestern.edu/nu-gm-book-resource/11-4-motion-control-with-torque-or-force-inputs-part-1-of-3/) are link-only. Original examples are CC BY 4.0 with substantial AI assistance. No measurements or third-party assets were imported; qualified subject and accessibility review remain outstanding.

@@ -10,9 +10,17 @@ By the end of this lesson, you should be able to:
 2. Estimate the standard error of an effect and the curvature from center-point replicates.
 3. Evaluate a design for aliasing, randomization and the unit of replication.
 
-## The 2³ design
+## The $2^3$ design
 
-**Synthetic experiment:** three factors, each at a low and a high level, in all 8 combinations (2³): A = temperature (36.0 °C and 37.0 °C), B = pH setpoint (6.9 and 7.2) and C = dissolved-oxygen setpoint (30% and 60% of air saturation). The response is the peak viable cell density. Each run is an independent culture.
+In a two-level factorial design with coded levels $x_A, x_B, x_C \in \{-1, +1\}$, all $N = 2^3 = 8$ corners support an orthogonal linear response model containing every main effect and interaction:
+
+$$
+y = \beta_0 + \beta_A x_A + \beta_B x_B + \beta_C x_C
+    + \beta_{AB} x_A x_B + \beta_{AC} x_A x_C + \beta_{BC} x_B x_C
+    + \beta_{ABC} x_A x_B x_C + \varepsilon.
+$$
+
+**Synthetic experiment:** three factors, each at a low ($-1$) and a high ($+1$) level, in all $8$ combinations ($2^3$): $A =$ temperature ($36.0\ ^\circ\mathrm{C}$ and $37.0\ ^\circ\mathrm{C}$), $B =$ pH setpoint ($6.9$ and $7.2$), and $C =$ dissolved-oxygen setpoint ($30\%$ and $60\%$ of air saturation). The response is the peak viable cell density (VCD). Each run is an independent culture.
 
 | Run | A temperature | B pH setpoint | C DO setpoint | Peak VCD (10⁶ cells/mL) |
 |---|---|---|---|---:|
@@ -27,19 +35,82 @@ By the end of this lesson, you should be able to:
 
 ## Main effects
 
-The effect of a factor is the mean response at its high level minus the mean at its low level, averaged over the other factors. For temperature, the four runs at 37.0 °C average 4.400 and the four at 36.0 °C average 3.325, so **A = 1.075** × 10⁶ cells/mL. In the same way B = 0.225 and **C = 0.525**. Every run contributes to every effect, so each effect is a difference of two means of four runs, with standard error σ√(1/4 + 1/4) = 0.707σ. A one-factor-at-a-time study with the same eight runs (a baseline and each factor changed, each in duplicate) would give each effect only two runs per level, a standard error of σ, which is 1.414 times larger, and it would estimate no interactions.
+The main effect $E_j = 2\hat{\beta}_j$ of factor $j$ is the mean response at its high level minus the mean at its low level, averaged over the other factors:
+
+$$
+\begin{aligned}
+E_j &= \bar{y}_{j+} - \bar{y}_{j-}
+     = \frac{1}{N/2}\sum_{i=1}^{N} x_{ij}\,y_i, \\[6pt]
+E_A &= \frac{3.9 + 4.1 + 4.6 + 5.0}{4} - \frac{3.1 + 3.3 + 3.4 + 3.5}{4}
+     = 4.400 - 3.325 = 1.075, \\[4pt]
+E_B &= \frac{3.3 + 4.1 + 3.5 + 5.0}{4} - \frac{3.1 + 3.9 + 3.4 + 4.6}{4}
+     = 3.975 - 3.750 = 0.225, \\[4pt]
+E_C &= \frac{3.4 + 4.6 + 3.5 + 5.0}{4} - \frac{3.1 + 3.9 + 3.3 + 4.1}{4}
+     = 4.125 - 3.600 = 0.525.
+\end{aligned}
+$$
+
+Thus $A = 1.075 \times 10^6\ \mathrm{cells/mL}$, $B = 0.225$, and $C = 0.525$. Every run contributes to every effect, so each effect is a difference of two means of $4$ runs. Comparing the standard error of a factorial effect against a one-factor-at-a-time (OFAT) study with the same $8$ runs (a baseline and each of three factors changed, each in duplicate, giving $2$ runs per level):
+
+$$
+\mathrm{SE}_{\mathrm{fact}} = \sigma\sqrt{\frac{1}{4} + \frac{1}{4}} = \frac{\sigma}{\sqrt{2}} \approx 0.707\,\sigma,
+\qquad
+\mathrm{SE}_{\mathrm{OFAT}} = \sigma\sqrt{\frac{1}{2} + \frac{1}{2}} = \sigma = \sqrt{2}\,\mathrm{SE}_{\mathrm{fact}} \approx 1.414\,\mathrm{SE}_{\mathrm{fact}},
+$$
+
+and the OFAT study estimates no interactions at all.
 
 ## Interactions
 
-An interaction asks whether the effect of one factor depends on another. Temperature raises the density by 1.35 when the oxygen setpoint is high (the mean of 4.6 − 3.4 and 5.0 − 3.5) and by 0.80 when it is low (the mean of 3.9 − 3.1 and 4.1 − 3.3). The interaction **AC** is half the difference: (1.35 − 0.80)/2 = **0.275**. The warmer culture benefits more from the higher oxygen setpoint, which a one-factor-at-a-time study could not have revealed. The other two-factor interactions are AB = 0.075 and BC = 0.025.
+A two-factor interaction $E_{AC} = 2\hat{\beta}_{AC}$ measures half the change in the simple effect of $A$ between the high and low levels of $C$:
+
+$$
+\begin{aligned}
+\text{Simple effect of } A \text{ at } C+\ (60\%\ \mathrm{DO}):&\quad
+  \frac{(4.6 - 3.4) + (5.0 - 3.5)}{2} = \frac{1.2 + 1.5}{2} = 1.35, \\[4pt]
+\text{Simple effect of } A \text{ at } C-\ (30\%\ \mathrm{DO}):&\quad
+  \frac{(3.9 - 3.1) + (4.1 - 3.3)}{2} = \frac{0.8 + 0.8}{2} = 0.80, \\[6pt]
+E_{AC} &= \frac{1.35 - 0.80}{2} = 0.275.
+\end{aligned}
+$$
+
+The warmer culture benefits more from the higher oxygen setpoint, which a one-factor-at-a-time study could not have revealed. By the same contrast formula, the other two-factor interactions are $AB = 0.075$ and $BC = 0.025$.
 
 ## Noise and curvature: center points
 
-Three additional runs at the center of the region (36.5 °C, pH 7.05, 45% DO) give 4.2, 4.0 and 4.1, with mean 4.10 and standard deviation s = **0.10** on 2 degrees of freedom. The standard error of an effect from a design of N runs is 2s/√N = 2 × 0.10/√8 = **0.0707**. With a two-sided t critical value of 4.303 for 2 degrees of freedom, an effect must exceed about 0.30 to be called different from zero: A (1.075) and C (0.525) do, B (0.225) and AC (0.275) do not, though with only two degrees of freedom the test has little power and AC cannot be dismissed. The center runs also reveal curvature: the center mean (4.10) minus the mean of the factorial runs (3.8625) is **0.2375**, with standard error s√(1/8 + 1/3) = 0.0677, about 3.5 standard errors. A two-level design is blind to curvature, so a bent response means that the best setting may lie inside the region and that a design with more levels is needed next.
+Three independent runs at the center of the design region ($x_A = x_B = x_C = 0$: $36.5\ ^\circ\mathrm{C}$, pH $7.05$, $45\%$ DO) give $y_c \in \{4.2,\, 4.0,\, 4.1\}$ ($n_c = 3$, $\nu = n_c - 1 = 2$ degrees of freedom), with center mean $\bar{y}_c = 4.10$ and sample standard deviation $s = 0.10$. Using $s$ to bound effect uncertainty and test pure quadratic curvature against the factorial corner mean $\bar{y}_f = 3.8625$ ($N_f = 8$):
+
+$$
+\begin{aligned}
+\mathrm{SE}(\text{effect}) &= \frac{2s}{\sqrt{N_f}}
+                            = \frac{2 \times 0.10}{\sqrt{8}}
+                            \approx 0.0707, \\[4pt]
+t_{0.025,\,2}\,\mathrm{SE}(\text{effect}) &= 4.303 \times 0.0707 \approx 0.30, \\[6pt]
+\Delta_{\mathrm{curv}} &= \bar{y}_c - \bar{y}_f = 4.10 - 3.8625 = 0.2375, \\[4pt]
+\mathrm{SE}(\Delta_{\mathrm{curv}}) &= s\sqrt{\frac{1}{N_f} + \frac{1}{n_c}}
+                                     = 0.10\sqrt{\frac{1}{8} + \frac{1}{3}}
+                                     \approx 0.0677, \qquad
+t_{\mathrm{curv}} = \frac{0.2375}{0.0677} \approx 3.5.
+\end{aligned}
+$$
+
+With a two-sided $t$ critical value of $4.303$ on $2$ degrees of freedom, an effect must exceed about $0.30$ to be called different from zero: $A$ ($1.075$) and $C$ ($0.525$) exceed this threshold, while $B$ ($0.225$) and $AC$ ($0.275$) do not—though with only $2$ degrees of freedom the test has low power and $AC$ cannot be dismissed. The center-point difference $\Delta_{\mathrm{curv}} = 0.2375$ is about $3.5$ standard errors, signaling quadratic curvature ($\sum \beta_{jj} \ne 0$). Because a two-level design is blind to curvature, a bent response means the optimum may lie inside the region and a response-surface design (such as a central composite design with axial points) is needed next.
 
 ## Fractions, aliasing, randomization and blocks
 
-A full two-level design needs 2^k runs: 16 for four factors and 32 for five. A **half fraction** (2^(k−1)) halves the runs by aliasing effects: with the defining relation I = ABCD, each main effect is confounded with a three-factor interaction (A with BCD) and two-factor interactions are confounded in pairs (AB with CD), which is acceptable only if three-factor interactions are negligible. Run order should be **randomized** to protect against drift in medium lots, seed trains and instruments, and runs that cannot be made at the same time should be **blocked** (by day, operator or seed batch) so that block differences do not masquerade as effects. The unit of replication is the independent culture, so repeated samples of one vessel are not replicates, and the noise estimate must come from independent runs.
+A full two-level design requires $2^k$ runs: $2^4 = 16$ for four factors and $2^5 = 32$ for five. A **half fraction** ($2^{k-1}$) cuts run count in half at the cost of **aliasing** (confounding). For a $2^{4-1}$ Resolution IV design generated by $D = ABC$, multiplying by $D$ gives the defining relation $I = ABCD$ (since $D^2 = I$), which determines every alias pair:
+
+$$
+I = ABCD
+  \implies \left\{
+  \begin{aligned}
+  A &\equiv BCD, \quad B \equiv ACD, \quad C \equiv ABD, \quad D \equiv ABC, \\
+  AB &\equiv CD, \quad AC \equiv BD, \quad AD \equiv BC.
+  \end{aligned}
+  \right.
+$$
+
+Each main effect is aliased with a three-factor interaction and two-factor interactions are aliased in pairs, which is workable only if three-factor interactions are negligible and follow-up fold-over runs resolve ambiguous pairs. Run order should be **randomized** to protect against drift in medium lots, seed trains, and instruments, and runs that cannot be executed simultaneously should be **blocked** (by day, operator, or seed batch) so block differences do not masquerade as factor effects. The unit of replication is the independent culture, so repeated samples of one vessel are not replicates, and the noise estimate must come from independent runs.
 
 ## Common mistakes
 
@@ -52,15 +123,26 @@ A full two-level design needs 2^k runs: 16 for four factors and 32 for five. A *
 
 ## Worked example
 
-**Problem.** A synthetic 2² design for a titer (g/L) with A = feed rate and B = seed density gives (1) = 2.0, a = 3.0, b = 2.6 and ab = 4.2. Find the effects and the interaction, and the number of runs for a five-factor full design and its half fraction.
+**Problem.** A synthetic $2^2$ design for a titer ($\mathrm{g/L}$) with $A =$ feed rate and $B =$ seed density gives $(1) = 2.0$, $a = 3.0$, $b = 2.6$, and $ab = 4.2$. Find the main effects and interaction, and the number of runs for a five-factor full design and its half fraction.
 
-**Step 1: effect of A.** ½[(a − (1)) + (ab − b)] = ½[1.0 + 1.6] = 1.30 g/L.
-
-**Step 2: effect of B.** ½[(b − (1)) + (ab − a)] = ½[0.6 + 1.2] = 0.90 g/L.
-
-**Step 3: interaction.** ½[(ab − b) − (a − (1))] = ½[1.6 − 1.0] = 0.30 g/L.
-
-**Step 4: runs.** 2⁵ = 32 for the full design and 2⁴ = 16 for the half fraction.
+$$
+\begin{aligned}
+\text{Step 1 (effect of } A\text{):}\quad
+  E_A &= \tfrac{1}{2}\bigl[(a - (1)) + (ab - b)\bigr]
+       = \tfrac{1}{2}[(3.0 - 2.0) + (4.2 - 2.6)]
+       = \tfrac{1}{2}[1.0 + 1.6] = 1.30\ \mathrm{g/L}, \\[6pt]
+\text{Step 2 (effect of } B\text{):}\quad
+  E_B &= \tfrac{1}{2}\bigl[(b - (1)) + (ab - a)\bigr]
+       = \tfrac{1}{2}[(2.6 - 2.0) + (4.2 - 3.0)]
+       = \tfrac{1}{2}[0.6 + 1.2] = 0.90\ \mathrm{g/L}, \\[6pt]
+\text{Step 3 (interaction } AB\text{):}\quad
+  E_{AB} &= \tfrac{1}{2}\bigl[(ab - b) - (a - (1))\bigr]
+          = \tfrac{1}{2}[1.6 - 1.0] = 0.30\ \mathrm{g/L}, \\[6pt]
+\text{Step 4 (run counts for } k = 5\text{):}\quad
+  2^5 &= 32\ \text{(full design)}, \qquad
+  2^{5-1} = 2^4 = 16\ \text{(half fraction)}.
+\end{aligned}
+$$
 
 ## Limits of this lesson
 

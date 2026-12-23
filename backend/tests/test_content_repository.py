@@ -261,7 +261,10 @@ def test_biochemistry_week8_nucleotide_lesson_and_practice_are_delivered():
     }
     assert len(lesson.questions) == 9
     assert len(lesson.retrieval_cards) == 5
-    assert "AMP synthesis from IMP uses aspartate and GTP" in lesson.markdown
+    assert (
+        r"$\mathrm{AMP}$ synthesis from $\mathrm{IMP}$ uses aspartate and $\mathrm{GTP}$"
+        in lesson.markdown
+    )
     assert all("solution_spec" not in question.model_dump() for question in lesson.questions)
 
 
@@ -282,7 +285,7 @@ def test_biochemistry_week10_gluconeogenesis_lesson_and_practice_are_delivered()
     }
     assert len(lesson.questions) == 7
     assert len(lesson.retrieval_cards) == 4
-    assert "4 ATP, 2 GTP and 2 NADH" in lesson.markdown
+    assert r"$4\;\mathrm{ATP}$, $2\;\mathrm{GTP}$ and $2\;\mathrm{NADH}$" in lesson.markdown
     assert all("solution_spec" not in question.model_dump() for question in lesson.questions)
 
 

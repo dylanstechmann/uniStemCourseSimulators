@@ -28,9 +28,9 @@ def test_lti_reading_maps_objectives_and_preserves_pole_and_gain_items():
     for concept in (
         "linearity and time invariance are separate properties",
         "zero-state input–output behavior",
-        "G(s) = 6/(s + 2)",
-        "the pole is **s = −2**",
-        "G(0) = 6/(0 + 2) = 3",
+        r"G(s) = \frac{6}{s + 2}",
+        r"places the pole at $s = -2$",
+        r"\frac{6}{0 + 2} = 3",
         "initial value contributes a zero-input response",
     ):
         assert concept.lower() in text.lower()

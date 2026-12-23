@@ -1,6 +1,6 @@
 # Probability, Biostatistics & Experimental Design scope crosswalk
 
-This crosswalk compares the local package through version 0.9.1, with two published courses: MIT OpenCourseWare 18.05 Introduction to Probability and Statistics, Spring 2022 ([calendar](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/)), and the University of South Carolina STAT 205 Elementary Statistics for the Biological and Life Sciences, Fall 2011 ([syllabus and schedule](https://people.stat.sc.edu/hansont/stat205/SyllabusF11.pdf), taught by Dr. Tim Hanson). It was compiled with AI assistance on 2026-10-31 from session titles and the syllabus's topic list; the official USC PDF rows and MIT syllabus/calendar were freshly re-read on 2026-11-28 for the 0.9.0 comparison. It is an agent-run comparison, not a review by the owner or a statistics instructor, and topic alignment establishes no equivalence, credit or endorsement.
+This crosswalk compares the local package through version 0.10.0, with two published courses: MIT OpenCourseWare 18.05 Introduction to Probability and Statistics, Spring 2022 ([calendar](https://ocw.mit.edu/courses/18-05-introduction-to-probability-and-statistics-spring-2022/pages/calendar/)), and the University of South Carolina STAT 205 Elementary Statistics for the Biological and Life Sciences, Fall 2011 ([syllabus and schedule](https://people.stat.sc.edu/hansont/stat205/SyllabusF11.pdf), taught by Dr. Tim Hanson). It was compiled with AI assistance on 2026-10-31 from session titles and the syllabus's topic list; the official USC PDF rows and MIT syllabus/calendar were freshly re-read on 2026-11-28 for the 0.9.0 comparison. It is an agent-run comparison, not a review by the owner or a statistics instructor, and topic alignment establishes no equivalence, credit or endorsement.
 
 18.05 is a calculus-based course with a strong Bayesian unit. STAT 205 is a non-calculus course for life-science students, with a unit on 2 × 2 tables and diagnostic testing. Status labels: **covered** means a local reading develops the topic with a worked example and practice; **shallow** means part of it is taught; **absent** means no local instruction; **local extension** means neither comparator names it.
 
@@ -33,6 +33,10 @@ In 0.8.0, [lesson 9](modules/09-variability-technical-error-and-pseudoreplicatio
 ## What 0.9.0 changed
 
 The fresh 2026-11-28 read confirms that STAT 205 schedules logistic regression on November 22 and sensitivity, specificity and ROC curves on December 1. MIT 18.05's official syllabus/calendar list Bernoulli variables, likelihood/MLE and linear/multiple regression, but no logistic-regression or ROC session. Lesson 28 now supplies original Bernoulli likelihood, logit/odds conversions, score/Hessian and one Newton update, predictor-scale odds ratios, case-control intercept limits and separation. Lesson 29 supplies empirical ROC thresholds with ties, geometric and pair-concordance AUC, reversed scores, discrimination/calibration and threshold/held-out/group boundaries. Neither addition reproduces a comparator's full model fitting, assessment or computing sequence. All tables and questions are original; source use is link-only and no assets are imported.
+
+## What 0.10.0 changed
+
+Wave 12 upgrades all 25 core reading modules to multi-line display and inline KaTeX derivations and sets `accessibility.math_format` to `latex-with-text-alternative` without changing the comparator map, lesson objectives, practice items, seeded alternates, retrieval cards or recorded gaps.
 
 ## Remaining gaps
 

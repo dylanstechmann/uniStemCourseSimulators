@@ -12,12 +12,12 @@ No course or candidate is activated by this command. `--check` detects report dr
 | analog-electronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | analytical-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | autonomous-labs-automation | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| biochemistry | 0.8.1 | partial | unreviewed | formative-only | 11 |
+| biochemistry | 0.9.0 | partial | unreviewed | formative-only | 11 |
 | bioethics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | biomaterials | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | biomedical-engineering-design | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | biophysics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| bioreactors | 0.7.3 | partial | unreviewed | formative-only | 0 |
+| bioreactors | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | biotherapeutic-manufacturing | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | calculus-1 | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | calculus-2 | 0.8.0 | partial | unreviewed | formative-only | 0 |
@@ -28,13 +28,13 @@ No course or candidate is activated by this command. `--check` detects report dr
 | cellular-biomechanics | 0.6.0 | partial | unreviewed | formative-only | 0 |
 | chemical-engineering-foundations | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | chemical-process-design-scale-up | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| circuits | 0.8.1 | partial | unreviewed | formative-only | 0 |
+| circuits | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | circuits-1 | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | circuits-2 | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | computer-architecture-embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | construction-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | developmental-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| differential-equations | 0.7.1 | partial | unreviewed | formative-only | 0 |
+| differential-equations | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | digital-electronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | drug-discovery-translation | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | dynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -75,14 +75,14 @@ No course or candidate is activated by this command. `--check` detects report dr
 | precalculus | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | programming | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | regenerative-medicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| robotics | 0.8.2 | partial | unreviewed | formative-only | 0 |
+| robotics | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | robotics-mechatronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | signals-and-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| signals-control | 0.6.2 | partial | unreviewed | formative-only | 0 |
+| signals-control | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | statics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.10.0 | partial | unreviewed | formative-only | 0 |
 | statistical-quantum-physics | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| statistics | 0.9.2 | partial | unreviewed | formative-only | 0 |
+| statistics | 0.10.0 | partial | unreviewed | formative-only | 0 |
 | stem-cell-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | structural-design-site-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | thermodynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -97,7 +97,7 @@ Machine-check points describe deterministic fields only. Human-portfolio points 
 
 Authored version 0.4.85; 52 cases/items; 520 machine-check points; 1 fixed form(s); 75 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `94e2360f746beb9cddde7d45d95fe94b4ac2d36e74368357e4825d8f721c3220`.
+Metadata SHA-256: `9365dfedc8567df2cc8fdbc179754bde877ae7bf90827cdb9eb453a50711c468`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -107,37 +107,37 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | biochemistry/assessment-specs/final-candidate.md | `963bf2f7f6225e67fec1b2c2195b659b2bfbf7427d078d09adadb75cd8a1dc67` |
 | biochemistry/labs/01-enzyme-kinetics-and-inhibition-from-data.md | `c019753567c768388283ad7038dbf3343b0437604a469f63b31b402ba6afa1e6` |
 | biochemistry/labs/02-protein-purification-from-fractionation-data.md | `3db95014530f7357e4122e2e30c2290621da3561d122c4be135e1c1b24e567c6` |
-| biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `b7488720b5d7ed0c1fd68faebbbcdc3c5cd782ec90cd9b0e2c3d00c20a53579f` |
-| biochemistry/modules/02-enzyme-mechanisms-and-inhibition.md | `1d822c9aff1733764642e88d9d18fbaa58d6f162a6d2ea9bc08dcb264c288e02` |
-| biochemistry/modules/03-bioenergetics-and-central-carbon-metabolism.md | `0bcc365fd10e69cf0ebc590a5db5ef7a76d88c45f74bbcf4529fbc4c42534dcb` |
-| biochemistry/modules/04-pathway-regulation-and-metabolic-integration.md | `a3197df71764f3a8fd51fe28f11eaeb0b1c07020c0b0664b5a89182ea26ed183` |
-| biochemistry/modules/05-enzyme-kinetics-from-data-and-inhibition-modes.md | `94b8ef84ff47a0ab60c2dc5d01ea5bd66bd66be1880df3f53decfce9f54c9d12` |
-| biochemistry/modules/06-free-energy-coupling-and-redox.md | `b95f680e251971a59041393fb3577c551a3a3f2299fd59f749b18da9f6b3e9d0` |
-| biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `ee28bdc64b4a34cfc7835d33fa8e7ceef62f00ae86adbc1f77c63fe401ab66ef` |
-| biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `060246405ab0eecd1d0ef075ee09ae5e5ce75ad3a8d90d9eeff23dfa3f179291` |
-| biochemistry/modules/09-protein-folding-and-stability.md | `a3f271810295bf73812651dafe1d8540a4c5c6dec4ca585d9e555e48f21cdf09` |
-| biochemistry/modules/10-glycolysis-energy-charge-and-amp-signal.md | `70c1e6a8df92355859c3a61cb378325ea775ff2b89aa428884479fdeefd5ff07` |
-| biochemistry/modules/11-mitochondrial-bioenergetics-and-atp-yield.md | `0749822f0f9af0a7459fb7c6a511a9c81f19b9fa047d3658af7cd65528e4727b` |
-| biochemistry/modules/12-flux-control-and-layers-of-regulation.md | `95fccd6913f6d4d1d87d4328d2ae9418e126266290521bec44a95ed86bf806b2` |
-| biochemistry/modules/13-reading-a-metabolic-perturbation.md | `8cf47acd9f31574863ede0555912d889e0e2a174e07e43dbd8464c34e6048e95` |
-| biochemistry/modules/14-protein-purification-and-activity-data.md | `cd2a0fde70c40f49ceff4c76b8631b4e26e1bf9fb4134c97624beff1b38a02ab` |
-| biochemistry/modules/15-citric-acid-cycle-carbon-and-redox.md | `47cef0d865ee7f3672edbfad62dc31fe7080b65f4870654e2b32b1cc6714aa86` |
-| biochemistry/modules/16-gluconeogenesis-bypass-and-reciprocal-control.md | `1ecdd1661d79acd23beb3b4443096baa198521a65260122b1280d5225bd4e89a` |
-| biochemistry/modules/17-glycogen-storage-and-mobilization.md | `bead4979d13b2bf8cf56168370272859a58159ab0fc5eb9bc84761048083d369` |
-| biochemistry/modules/18-pentose-phosphate-pathway.md | `49b5d9209d7b341d21e28c4bd14223b2b084c711910ac0db3f350328b4bc19b5` |
-| biochemistry/modules/19-fatty-acid-beta-oxidation.md | `82b36835c49b577c194dceb6c4064b6319e79839ad979e267b532bd84c1a61de` |
-| biochemistry/modules/20-amino-nitrogen-and-urea-cycle.md | `0952aa98effc614676579026502d8e5025bc065f3fba223e1f816ba88a761a46` |
-| biochemistry/modules/21-amino-acid-carbon-skeletons.md | `a46aec8418dd7f194ed98a1f291f7fda8ffe8971ef667cac92c0891eecf42d8a` |
-| biochemistry/modules/22-ketone-body-synthesis-and-use.md | `97cf0aaafdb7356cca923835ccfe5e4934a1ff2d56f3bb3f7c9146ffb65146b5` |
-| biochemistry/modules/23-fatty-acid-synthesis.md | `d34fbc1915ee62a9c524365aa4405544b341b55b21312a5ba44ce1bf8600edd0` |
-| biochemistry/modules/24-cholesterol-and-lipoproteins.md | `e7a6c4634e48c1b8a0ea3c6b11aa7de59ad816b1e4f860f7c5302e7e76cd755a` |
-| biochemistry/modules/25-nucleotide-biosynthesis-and-salvage.md | `8f3441f4dd4826cf2fbbb85f6da7196fee3a1df30b8e264da4a6beee12da9ddf` |
+| biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `739251d7d9fd5a5c0f0c5eb1bce5f92c682f3e909f996ec520c7939f9d3e4afe` |
+| biochemistry/modules/02-enzyme-mechanisms-and-inhibition.md | `a95c2987d1795e1aab59d0ff39d8c122dad4b8c60bd26be849ef22ad0ec916ea` |
+| biochemistry/modules/03-bioenergetics-and-central-carbon-metabolism.md | `118093f76aa70868300a975445abd2739df6e09a428c4e91fe1a77f0d6a1faa0` |
+| biochemistry/modules/04-pathway-regulation-and-metabolic-integration.md | `7244cda65572386fa139d0aacf3dc7366b806138d1c35b84e62800f47b87f92f` |
+| biochemistry/modules/05-enzyme-kinetics-from-data-and-inhibition-modes.md | `b790b6fd94ba2863cd2bbb3c70bf98e52a00dedffdc9d520ef94923b23ae2607` |
+| biochemistry/modules/06-free-energy-coupling-and-redox.md | `3581ce5e4aebdefb98f93830bfe99c5962b23b053a633bc26289e072332c35be` |
+| biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `53e3b1a1bb81cad03f9ff50ad7a3b62012982833d87797558f6d31967f76c794` |
+| biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `ab1eb221e45232ea294daf89d1fd7e1e70e06411d6a479f8390b5693c96c13ac` |
+| biochemistry/modules/09-protein-folding-and-stability.md | `f4534273f6b57fc6920eaeb696cabe3010cb7069f05517ff637edd0553dd8318` |
+| biochemistry/modules/10-glycolysis-energy-charge-and-amp-signal.md | `21229a8f364278dd5b9544d58848bf8d40a6bd7ac04a75d3ce1360c549ed5e78` |
+| biochemistry/modules/11-mitochondrial-bioenergetics-and-atp-yield.md | `63095c6c570e8893dbcad7de7657d21b6f2726e6774c121835f76e4ab15d8bfd` |
+| biochemistry/modules/12-flux-control-and-layers-of-regulation.md | `ed77271103ca62b2b00134973ce2f843d46bfd7ec673dc2ad8a7f22eebcfb4ae` |
+| biochemistry/modules/13-reading-a-metabolic-perturbation.md | `cccdc03c7f09883af71d5e2e376b5cde7f4884d822d2fbca3dc753813f4835b4` |
+| biochemistry/modules/14-protein-purification-and-activity-data.md | `12545fc79c0725c030d301a3026a8957f6b0cb4281667439bd8314a9da5c42c3` |
+| biochemistry/modules/15-citric-acid-cycle-carbon-and-redox.md | `bfe5085cd0f98927758284480dc2e0e3878ce86dc32508e30f23ec07e18a67cf` |
+| biochemistry/modules/16-gluconeogenesis-bypass-and-reciprocal-control.md | `1047affbffe59f4cbc5f6f9782033435bf6f8317770acb55f867e462f660bb6e` |
+| biochemistry/modules/17-glycogen-storage-and-mobilization.md | `ba3b678b0b412d9e041742326b9d05efe7dfe2313292f660a8f07d231ff2d3ff` |
+| biochemistry/modules/18-pentose-phosphate-pathway.md | `42020643553de627dcabf1b997ec992b2629778ac9dc1cbc6aaa2c3dd40bce68` |
+| biochemistry/modules/19-fatty-acid-beta-oxidation.md | `afdc18fb9c97f6f21ba064a960eaba742b10e02f16ccb59bd6a9cb0250353cf2` |
+| biochemistry/modules/20-amino-nitrogen-and-urea-cycle.md | `02156bc2a7c29b0293c1b8aa2b93deb5ad65a73174c8b2255f12780ffa71e85f` |
+| biochemistry/modules/21-amino-acid-carbon-skeletons.md | `9a614377f2816059b93195ba5c8ff6728fa0da52b58db60aac1f8be8371b2105` |
+| biochemistry/modules/22-ketone-body-synthesis-and-use.md | `be986ca02490314bcdf5273e00e804491debaf557053772d53960f902e68a511` |
+| biochemistry/modules/23-fatty-acid-synthesis.md | `80d1ea9bc91af26ceebf222128a81d31d66e03f519fdf72b960f2e7cc8f7475a` |
+| biochemistry/modules/24-cholesterol-and-lipoproteins.md | `7aa7d64e295586df67ccab245523f8984f0771f6f6da4d6b14fc1505f0e47dd9` |
+| biochemistry/modules/25-nucleotide-biosynthesis-and-salvage.md | `a0f9983f2b30c2f5cca8188e23c75383e9ccaf460dc1c7ef630ad9daf0e8f859` |
 
 ### biochemistry-homework-01-candidate-v1
 
 Authored version 0.4.85; 8 cases/items; 80 machine-check points; 1 fixed form(s); 11 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `85859cd15492b72639be72d11292dfd9361daa0fd40fc66030050745f5fbd655`.
+Metadata SHA-256: `6bc019e3cbc4f30d144f39c513b4191a5cfed078539c7f282c3654c8418b2e6a`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -145,16 +145,16 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | --- | --- |
 | biochemistry/assessment-specs/homework-01-candidate-data.csv | `c3f0e97d33fcdd58f946e3d90dffea7b8a650ad4ff592334619eafd7e392ada8` |
 | biochemistry/assessment-specs/homework-01-candidate.md | `17d5cd4c04dbfc475ffe2619b649fb9efbab5210ce5eda4e18934f80b72a7d88` |
-| biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `b7488720b5d7ed0c1fd68faebbbcdc3c5cd782ec90cd9b0e2c3d00c20a53579f` |
-| biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `060246405ab0eecd1d0ef075ee09ae5e5ce75ad3a8d90d9eeff23dfa3f179291` |
-| biochemistry/modules/20-amino-nitrogen-and-urea-cycle.md | `0952aa98effc614676579026502d8e5025bc065f3fba223e1f816ba88a761a46` |
-| biochemistry/modules/21-amino-acid-carbon-skeletons.md | `a46aec8418dd7f194ed98a1f291f7fda8ffe8971ef667cac92c0891eecf42d8a` |
+| biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `739251d7d9fd5a5c0f0c5eb1bce5f92c682f3e909f996ec520c7939f9d3e4afe` |
+| biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `ab1eb221e45232ea294daf89d1fd7e1e70e06411d6a479f8390b5693c96c13ac` |
+| biochemistry/modules/20-amino-nitrogen-and-urea-cycle.md | `02156bc2a7c29b0293c1b8aa2b93deb5ad65a73174c8b2255f12780ffa71e85f` |
+| biochemistry/modules/21-amino-acid-carbon-skeletons.md | `9a614377f2816059b93195ba5c8ff6728fa0da52b58db60aac1f8be8371b2105` |
 
 ### biochemistry-homework-02-candidate-v1
 
 Authored version 0.4.85; 7 cases/items; 70 machine-check points; 1 fixed form(s); 10 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `090760e1f15890469429cd793381f3278687d49f2dd817545aa3f2aabdf6491b`.
+Metadata SHA-256: `0faccc52c8dbc63c69977dbd9ba6f0050dbef7044a9c5bd599d1fbd0f6abe7bd`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -163,15 +163,15 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | biochemistry/assessment-specs/homework-02-candidate-data.csv | `7ba247a96643cee3dca04e099278ce0a9a0601eb7fbb84f66223359118372e0b` |
 | biochemistry/assessment-specs/homework-02-candidate.md | `0f364504d8b880bd94173cbcc2ce460e4b26f6840e3350ce459889b590148e7f` |
 | biochemistry/labs/02-protein-purification-from-fractionation-data.md | `3db95014530f7357e4122e2e30c2290621da3561d122c4be135e1c1b24e567c6` |
-| biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `ee28bdc64b4a34cfc7835d33fa8e7ceef62f00ae86adbc1f77c63fe401ab66ef` |
-| biochemistry/modules/09-protein-folding-and-stability.md | `a3f271810295bf73812651dafe1d8540a4c5c6dec4ca585d9e555e48f21cdf09` |
-| biochemistry/modules/14-protein-purification-and-activity-data.md | `cd2a0fde70c40f49ceff4c76b8631b4e26e1bf9fb4134c97624beff1b38a02ab` |
+| biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `53e3b1a1bb81cad03f9ff50ad7a3b62012982833d87797558f6d31967f76c794` |
+| biochemistry/modules/09-protein-folding-and-stability.md | `f4534273f6b57fc6920eaeb696cabe3010cb7069f05517ff637edd0553dd8318` |
+| biochemistry/modules/14-protein-purification-and-activity-data.md | `12545fc79c0725c030d301a3026a8957f6b0cb4281667439bd8314a9da5c42c3` |
 
 ### biochemistry-homework-03-candidate-v1
 
 Authored version 0.4.85; 5 cases/items; 50 machine-check points; 1 fixed form(s); 5 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `86712db058129f629ae995b859d781b2de26825385d9ff64ad8e1ee92aec8920`.
+Metadata SHA-256: `fcb99baa69d9f6eb1e7af7b8d75cfc5c9b0db03dbc51bcd7bf4cb68654bb62fa`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -179,8 +179,8 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | --- | --- |
 | biochemistry/assessment-specs/homework-03-candidate-data.csv | `9981071ecd419357442fa2c3d5f148b297c360c8e2829611b7a78d17fcc0c870` |
 | biochemistry/assessment-specs/homework-03-candidate.md | `8361ad4c94d7be6b3946a5276a0cf486c831e19bee7bc92968f38c6d975989c8` |
-| biochemistry/modules/02-enzyme-mechanisms-and-inhibition.md | `1d822c9aff1733764642e88d9d18fbaa58d6f162a6d2ea9bc08dcb264c288e02` |
-| biochemistry/modules/05-enzyme-kinetics-from-data-and-inhibition-modes.md | `94b8ef84ff47a0ab60c2dc5d01ea5bd66bd66be1880df3f53decfce9f54c9d12` |
+| biochemistry/modules/02-enzyme-mechanisms-and-inhibition.md | `a95c2987d1795e1aab59d0ff39d8c122dad4b8c60bd26be849ef22ad0ec916ea` |
+| biochemistry/modules/05-enzyme-kinetics-from-data-and-inhibition-modes.md | `b790b6fd94ba2863cd2bbb3c70bf98e52a00dedffdc9d520ef94923b23ae2607` |
 
 ### biochemistry-homework-04-candidate-v1
 
@@ -200,7 +200,7 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 
 Authored version 0.4.85; 9 cases/items; 90 machine-check points; 1 fixed form(s); 12 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `093387560d3da116d15c686eb4a70ae97553dca60f063b624f8ee23559ae5c2a`.
+Metadata SHA-256: `4f2235a360744aa6fd2e6af949880cab7d8071c358be272a9cb4ff1c14fdcc70`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -208,16 +208,16 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | --- | --- |
 | biochemistry/assessment-specs/homework-05-candidate-data.csv | `69b33d5e1657d7a1386086d80c5ab185bc16dcc19a86ec0ce12eb3e0ac201db7` |
 | biochemistry/assessment-specs/homework-05-candidate.md | `addfb2445392892740fb8aba53a36410073bb982a4462ff27c2bf4006ce878c4` |
-| biochemistry/modules/03-bioenergetics-and-central-carbon-metabolism.md | `0bcc365fd10e69cf0ebc590a5db5ef7a76d88c45f74bbcf4529fbc4c42534dcb` |
-| biochemistry/modules/06-free-energy-coupling-and-redox.md | `b95f680e251971a59041393fb3577c551a3a3f2299fd59f749b18da9f6b3e9d0` |
-| biochemistry/modules/15-citric-acid-cycle-carbon-and-redox.md | `47cef0d865ee7f3672edbfad62dc31fe7080b65f4870654e2b32b1cc6714aa86` |
-| biochemistry/modules/25-nucleotide-biosynthesis-and-salvage.md | `8f3441f4dd4826cf2fbbb85f6da7196fee3a1df30b8e264da4a6beee12da9ddf` |
+| biochemistry/modules/03-bioenergetics-and-central-carbon-metabolism.md | `118093f76aa70868300a975445abd2739df6e09a428c4e91fe1a77f0d6a1faa0` |
+| biochemistry/modules/06-free-energy-coupling-and-redox.md | `3581ce5e4aebdefb98f93830bfe99c5962b23b053a633bc26289e072332c35be` |
+| biochemistry/modules/15-citric-acid-cycle-carbon-and-redox.md | `bfe5085cd0f98927758284480dc2e0e3878ce86dc32508e30f23ec07e18a67cf` |
+| biochemistry/modules/25-nucleotide-biosynthesis-and-salvage.md | `a0f9983f2b30c2f5cca8188e23c75383e9ccaf460dc1c7ef630ad9daf0e8f859` |
 
 ### biochemistry-homework-06-candidate-v1
 
 Authored version 0.4.85; 5 cases/items; 50 machine-check points; 1 fixed form(s); 5 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `32b547c02b12ccc94b3c5e11d7582dc04d632cfe0ffc4cbca9f788d53afffe9d`.
+Metadata SHA-256: `aca77683a84d535b14c7b5edc29b7c0464f16d69fd27bad9f06ea4b081a41213`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -225,14 +225,14 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | --- | --- |
 | biochemistry/assessment-specs/homework-06-candidate-data.csv | `2fda6459e40c94e6ec727e34ada208aa91b4bd1dc08fdefaa6032ebce900fe62` |
 | biochemistry/assessment-specs/homework-06-candidate.md | `1081e6c1ab1c5809fc59e139142a3e61a10e8e3eef0cd7e6db7fde48b5b0d8bf` |
-| biochemistry/modules/10-glycolysis-energy-charge-and-amp-signal.md | `70c1e6a8df92355859c3a61cb378325ea775ff2b89aa428884479fdeefd5ff07` |
-| biochemistry/modules/16-gluconeogenesis-bypass-and-reciprocal-control.md | `1ecdd1661d79acd23beb3b4443096baa198521a65260122b1280d5225bd4e89a` |
+| biochemistry/modules/10-glycolysis-energy-charge-and-amp-signal.md | `21229a8f364278dd5b9544d58848bf8d40a6bd7ac04a75d3ce1360c549ed5e78` |
+| biochemistry/modules/16-gluconeogenesis-bypass-and-reciprocal-control.md | `1047affbffe59f4cbc5f6f9782033435bf6f8317770acb55f867e462f660bb6e` |
 
 ### biochemistry-homework-07-candidate-v1
 
 Authored version 0.4.85; 9 cases/items; 90 machine-check points; 1 fixed form(s); 16 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `66ca84fcb40777ff32ed2974602f316557e1dd549b469397d75ed641c5f7891c`.
+Metadata SHA-256: `fd43bc75e664adaf79a44ec8b8324ba679bdb39a278a8ffcdde880bdfe731270`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -240,18 +240,18 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | --- | --- |
 | biochemistry/assessment-specs/homework-07-candidate-data.csv | `3cbf2ac1c087d414bd5c812cbdfb9c0fe84f597c4258b78dd5416693f9e8af0e` |
 | biochemistry/assessment-specs/homework-07-candidate.md | `fb20321996b1534512a0ee27dc9775f42b7eb42658f975ade6c8db8d52d56551` |
-| biochemistry/modules/04-pathway-regulation-and-metabolic-integration.md | `a3197df71764f3a8fd51fe28f11eaeb0b1c07020c0b0664b5a89182ea26ed183` |
-| biochemistry/modules/11-mitochondrial-bioenergetics-and-atp-yield.md | `0749822f0f9af0a7459fb7c6a511a9c81f19b9fa047d3658af7cd65528e4727b` |
-| biochemistry/modules/17-glycogen-storage-and-mobilization.md | `bead4979d13b2bf8cf56168370272859a58159ab0fc5eb9bc84761048083d369` |
-| biochemistry/modules/19-fatty-acid-beta-oxidation.md | `82b36835c49b577c194dceb6c4064b6319e79839ad979e267b532bd84c1a61de` |
-| biochemistry/modules/22-ketone-body-synthesis-and-use.md | `97cf0aaafdb7356cca923835ccfe5e4934a1ff2d56f3bb3f7c9146ffb65146b5` |
-| biochemistry/modules/24-cholesterol-and-lipoproteins.md | `e7a6c4634e48c1b8a0ea3c6b11aa7de59ad816b1e4f860f7c5302e7e76cd755a` |
+| biochemistry/modules/04-pathway-regulation-and-metabolic-integration.md | `7244cda65572386fa139d0aacf3dc7366b806138d1c35b84e62800f47b87f92f` |
+| biochemistry/modules/11-mitochondrial-bioenergetics-and-atp-yield.md | `63095c6c570e8893dbcad7de7657d21b6f2726e6774c121835f76e4ab15d8bfd` |
+| biochemistry/modules/17-glycogen-storage-and-mobilization.md | `ba3b678b0b412d9e041742326b9d05efe7dfe2313292f660a8f07d231ff2d3ff` |
+| biochemistry/modules/19-fatty-acid-beta-oxidation.md | `afdc18fb9c97f6f21ba064a960eaba742b10e02f16ccb59bd6a9cb0250353cf2` |
+| biochemistry/modules/22-ketone-body-synthesis-and-use.md | `be986ca02490314bcdf5273e00e804491debaf557053772d53960f902e68a511` |
+| biochemistry/modules/24-cholesterol-and-lipoproteins.md | `7aa7d64e295586df67ccab245523f8984f0771f6f6da4d6b14fc1505f0e47dd9` |
 
 ### biochemistry-homework-08-candidate-v1
 
 Authored version 0.4.85; 10 cases/items; 100 machine-check points; 1 fixed form(s); 13 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `ad0593b9485fdc12bf253bdd470eda344d047d108f56a03960b9bc9a09c97bdc`.
+Metadata SHA-256: `5946a85e0f3f060708416178991af35a9e7bdefb8e01d92be4338083acaa9bb7`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -259,16 +259,16 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | --- | --- |
 | biochemistry/assessment-specs/homework-08-candidate-data.csv | `f39f826db0939d5395db1eb61b7475579d2cc84272a77a1071a84713906997e9` |
 | biochemistry/assessment-specs/homework-08-candidate.md | `b60ea86d604b8b3f9776ba1b3cc10240d5693f5e5fe301c98cb387ebbe96772b` |
-| biochemistry/modules/12-flux-control-and-layers-of-regulation.md | `95fccd6913f6d4d1d87d4328d2ae9418e126266290521bec44a95ed86bf806b2` |
-| biochemistry/modules/13-reading-a-metabolic-perturbation.md | `8cf47acd9f31574863ede0555912d889e0e2a174e07e43dbd8464c34e6048e95` |
-| biochemistry/modules/18-pentose-phosphate-pathway.md | `49b5d9209d7b341d21e28c4bd14223b2b084c711910ac0db3f350328b4bc19b5` |
-| biochemistry/modules/23-fatty-acid-synthesis.md | `d34fbc1915ee62a9c524365aa4405544b341b55b21312a5ba44ce1bf8600edd0` |
+| biochemistry/modules/12-flux-control-and-layers-of-regulation.md | `ed77271103ca62b2b00134973ce2f843d46bfd7ec673dc2ad8a7f22eebcfb4ae` |
+| biochemistry/modules/13-reading-a-metabolic-perturbation.md | `cccdc03c7f09883af71d5e2e376b5cde7f4884d822d2fbca3dc753813f4835b4` |
+| biochemistry/modules/18-pentose-phosphate-pathway.md | `42020643553de627dcabf1b997ec992b2629778ac9dc1cbc6aaa2c3dd40bce68` |
+| biochemistry/modules/23-fatty-acid-synthesis.md | `80d1ea9bc91af26ceebf222128a81d31d66e03f519fdf72b960f2e7cc8f7475a` |
 
 ### biochemistry-midterm-candidate-v1
 
 Authored version 0.4.85; 12 cases/items; 120 machine-check points; 1 fixed form(s); 29 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `74fb286d0f19832574e651ca057fdd40f2d47a190dc58ab825f7f1f27e8f126c`.
+Metadata SHA-256: `4c7ac9c271408d49a3e655540d669393b8509b00beca7183102c7b30d428c1a7`.
 
 Unresolved gates: independent-recalculation, grader-mutation-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -278,21 +278,21 @@ Unresolved gates: independent-recalculation, grader-mutation-review, qualified-b
 | biochemistry/assessment-specs/midterm-candidate.md | `1b1ff7c789dc80d416ceb4167c8c7629457be249ab0751857fc2dc5c7cb40311` |
 | biochemistry/labs/01-enzyme-kinetics-and-inhibition-from-data.md | `c019753567c768388283ad7038dbf3343b0437604a469f63b31b402ba6afa1e6` |
 | biochemistry/labs/02-protein-purification-from-fractionation-data.md | `3db95014530f7357e4122e2e30c2290621da3561d122c4be135e1c1b24e567c6` |
-| biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `b7488720b5d7ed0c1fd68faebbbcdc3c5cd782ec90cd9b0e2c3d00c20a53579f` |
-| biochemistry/modules/02-enzyme-mechanisms-and-inhibition.md | `1d822c9aff1733764642e88d9d18fbaa58d6f162a6d2ea9bc08dcb264c288e02` |
-| biochemistry/modules/05-enzyme-kinetics-from-data-and-inhibition-modes.md | `94b8ef84ff47a0ab60c2dc5d01ea5bd66bd66be1880df3f53decfce9f54c9d12` |
-| biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `ee28bdc64b4a34cfc7835d33fa8e7ceef62f00ae86adbc1f77c63fe401ab66ef` |
-| biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `060246405ab0eecd1d0ef075ee09ae5e5ce75ad3a8d90d9eeff23dfa3f179291` |
-| biochemistry/modules/09-protein-folding-and-stability.md | `a3f271810295bf73812651dafe1d8540a4c5c6dec4ca585d9e555e48f21cdf09` |
-| biochemistry/modules/14-protein-purification-and-activity-data.md | `cd2a0fde70c40f49ceff4c76b8631b4e26e1bf9fb4134c97624beff1b38a02ab` |
-| biochemistry/modules/20-amino-nitrogen-and-urea-cycle.md | `0952aa98effc614676579026502d8e5025bc065f3fba223e1f816ba88a761a46` |
-| biochemistry/modules/21-amino-acid-carbon-skeletons.md | `a46aec8418dd7f194ed98a1f291f7fda8ffe8971ef667cac92c0891eecf42d8a` |
+| biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `739251d7d9fd5a5c0f0c5eb1bce5f92c682f3e909f996ec520c7939f9d3e4afe` |
+| biochemistry/modules/02-enzyme-mechanisms-and-inhibition.md | `a95c2987d1795e1aab59d0ff39d8c122dad4b8c60bd26be849ef22ad0ec916ea` |
+| biochemistry/modules/05-enzyme-kinetics-from-data-and-inhibition-modes.md | `b790b6fd94ba2863cd2bbb3c70bf98e52a00dedffdc9d520ef94923b23ae2607` |
+| biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `53e3b1a1bb81cad03f9ff50ad7a3b62012982833d87797558f6d31967f76c794` |
+| biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `ab1eb221e45232ea294daf89d1fd7e1e70e06411d6a479f8390b5693c96c13ac` |
+| biochemistry/modules/09-protein-folding-and-stability.md | `f4534273f6b57fc6920eaeb696cabe3010cb7069f05517ff637edd0553dd8318` |
+| biochemistry/modules/14-protein-purification-and-activity-data.md | `12545fc79c0725c030d301a3026a8957f6b0cb4281667439bd8314a9da5c42c3` |
+| biochemistry/modules/20-amino-nitrogen-and-urea-cycle.md | `02156bc2a7c29b0293c1b8aa2b93deb5ad65a73174c8b2255f12780ffa71e85f` |
+| biochemistry/modules/21-amino-acid-carbon-skeletons.md | `9a614377f2816059b93195ba5c8ff6728fa0da52b58db60aac1f8be8371b2105` |
 
 ### biochemistry-protein-state-project-candidate-v1
 
 Authored version 0.4.85; 5 cases/items; 100 proposed human-review points; 1 fixed form(s); 8 distinct objective links. Declared review: unreviewed.
 
-Metadata SHA-256: `3e5141e5adff7aa0e724c73dbb0372fbfc7a7684f6a559ac332141ae9c71da43`.
+Metadata SHA-256: `fcae1b22ccab391e00e3efbc25d2e95b3c89b9fe087a4c586a545a8553598806`.
 
 Unresolved gates: independent-recalculation, human-rubric-mutation-and-calibration-review, qualified-biochemical-review, assessment-blueprint-review, accessibility-and-fairness-review, measured-workload, candidate-specific-protected-delivery-verification, operator-release-and-retake-policy.
 
@@ -301,10 +301,10 @@ Unresolved gates: independent-recalculation, human-rubric-mutation-and-calibrati
 | biochemistry/assessment-specs/protein-state-binding-conditions.csv | `3c319c7d08c1a2e6c4649b290376e20ffa7f6ed3a6684501d6599e8ba2e9b426` |
 | biochemistry/assessment-specs/protein-state-binding-project-draft.md | `85da0738e86dfb1e34bf76bc124f3fcd95dc0116fb10d17baf072e896ebbea1f` |
 | biochemistry/assessment-specs/protein-state-binding-project-rubric.md | `570b3402e297193c83f171a07e168a351f18c4dc8e3087a9304d711415f04edd` |
-| biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `b7488720b5d7ed0c1fd68faebbbcdc3c5cd782ec90cd9b0e2c3d00c20a53579f` |
-| biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `ee28bdc64b4a34cfc7835d33fa8e7ceef62f00ae86adbc1f77c63fe401ab66ef` |
-| biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `060246405ab0eecd1d0ef075ee09ae5e5ce75ad3a8d90d9eeff23dfa3f179291` |
-| biochemistry/modules/09-protein-folding-and-stability.md | `a3f271810295bf73812651dafe1d8540a4c5c6dec4ca585d9e555e48f21cdf09` |
+| biochemistry/modules/01-protein-structure-and-molecular-recognition.md | `739251d7d9fd5a5c0f0c5eb1bce5f92c682f3e909f996ec520c7939f9d3e4afe` |
+| biochemistry/modules/07-binding-equilibria-and-cooperativity.md | `53e3b1a1bb81cad03f9ff50ad7a3b62012982833d87797558f6d31967f76c794` |
+| biochemistry/modules/08-amino-acids-charge-and-isoelectric-points.md | `ab1eb221e45232ea294daf89d1fd7e1e70e06411d6a479f8390b5693c96c13ac` |
+| biochemistry/modules/09-protein-folding-and-stability.md | `f4534273f6b57fc6920eaeb696cabe3010cb7069f05517ff637edd0553dd8318` |
 
 ### cell-biology-final-review-v1
 

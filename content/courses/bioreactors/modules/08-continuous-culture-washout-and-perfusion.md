@@ -12,52 +12,143 @@ By the end of this lesson, you should be able to:
 
 ## The chemostat
 
-Fresh medium with nutrient concentration S₀ enters a well-mixed vessel at a flow F, and culture leaves at the same flow. The **dilution rate** is D = F/V per hour, and its inverse 1/D is the mean residence time. Cells are removed at rate D X and made at rate μ X, so at steady state μ = D. With Monod growth, μ = μ_max S/(K_s + S) = D gives the nutrient concentration
+Fresh sterile medium with nutrient concentration $S_0$ enters a constant-volume, well-mixed vessel of volume $V$ at volumetric flow $F$, and culture leaves at the same flow $F$. Defining the **dilution rate** $D = F/V$ ($\mathrm{h^{-1}}$) and the mean residence time $\tau = 1/D$ ($\mathrm{h}$), the unsteady biomass and substrate balances are
 
-**S_ss = D K_s / (μ_max − D),**
+$$
+\begin{aligned}
+\frac{\mathrm{d}X}{\mathrm{d}t} &= \bigl(\mu(S) - D\bigr) X, \\[6pt]
+\frac{\mathrm{d}S}{\mathrm{d}t} &= D(S_0 - S) - \frac{\mu(S)}{Y}\,X.
+\end{aligned}
+$$
 
-and, with a constant yield, the cell concentration **X_ss = Y (S₀ − S_ss)**. **Synthetic values:** μ_max = 0.04 per hour, K_s = 0.5 mM, S₀ = 20 mM and Y = 1.5 × 10⁵ cells/mL per mM. At D = 0.02 per hour (a residence time of 50 h), S_ss = 0.02 × 0.5/(0.04 − 0.02) = **0.50 mM** and X_ss = 1.5 × 10⁵ × (20 − 0.50) = **2.925 × 10⁶ cells/mL**. At D = 0.03 per hour the nutrient left over rises to 1.50 mM and the cell density falls to 2.775 × 10⁶ cells/mL.
+At a nontrivial steady state ($X_{\mathrm{ss}} > 0$, $\mathrm{d}X/\mathrm{d}t = \mathrm{d}S/\mathrm{d}t = 0$), specific growth rate must match dilution rate ($\mu(S_{\mathrm{ss}}) = D$). Substituting the Monod law $\mu(S_{\mathrm{ss}}) = \mu_{\max} S_{\mathrm{ss}} / (K_s + S_{\mathrm{ss}}) = D$ and solving for $S_{\mathrm{ss}}$ and $X_{\mathrm{ss}}$ gives:
+
+$$
+\begin{aligned}
+\frac{\mu_{\max} S_{\mathrm{ss}}}{K_s + S_{\mathrm{ss}}} = D
+  &\implies S_{\mathrm{ss}} = \frac{D K_s}{\mu_{\max} - D}, \\[6pt]
+D(S_0 - S_{\mathrm{ss}}) = \frac{D}{Y}\,X_{\mathrm{ss}}
+  &\implies X_{\mathrm{ss}} = Y\,(S_0 - S_{\mathrm{ss}})
+                           = Y\!\left(S_0 - \frac{D K_s}{\mu_{\max} - D}\right).
+\end{aligned}
+$$
+
+**Synthetic values:** $\mu_{\max} = 0.04\ \mathrm{h^{-1}}$, $K_s = 0.5\ \mathrm{mM}$, $S_0 = 20\ \mathrm{mM}$, and $Y = 1.5 \times 10^5\ \mathrm{cells/mL}$ per $\mathrm{mM}$. Comparing two dilution rates ($D = 0.02\ \mathrm{h^{-1}}$, residence time $\tau = 50\ \mathrm{h}$, and $D = 0.03\ \mathrm{h^{-1}}$, residence time $\tau = 33.3\ \mathrm{h}$):
+
+$$
+\begin{aligned}
+D = 0.02\ \mathrm{h^{-1}}:\quad
+  S_{\mathrm{ss}} &= \frac{0.02 \times 0.5}{0.04 - 0.02} = 0.50\ \mathrm{mM}, &
+  X_{\mathrm{ss}} &= (1.5 \times 10^5)(20 - 0.50) = 2.925 \times 10^6\ \mathrm{cells/mL}, \\[6pt]
+D = 0.03\ \mathrm{h^{-1}}:\quad
+  S_{\mathrm{ss}} &= \frac{0.03 \times 0.5}{0.04 - 0.03} = 1.50\ \mathrm{mM}, &
+  X_{\mathrm{ss}} &= (1.5 \times 10^5)(20 - 1.50) = 2.775 \times 10^6\ \mathrm{cells/mL}.
+\end{aligned}
+$$
+
+Notice that raising $D$ increases the residual nutrient $S_{\mathrm{ss}}$ and lowers the steady-state cell density $X_{\mathrm{ss}}$.
 
 ## Washout
 
-The steady state exists only while D is smaller than the largest growth rate the feed can support. Setting S = S₀ in Monod gives the critical dilution rate
+A positive steady state ($X_{\mathrm{ss}} > 0$) exists only while $S_{\mathrm{ss}} < S_0$, i.e., while $D$ stays below the maximum growth rate supported by the feed concentration $S_0$. Setting $S_{\mathrm{ss}} = S_0$ gives the **critical (washout) dilution rate** $D_{\mathrm{crit}}$:
 
-**D_crit = μ_max S₀ / (K_s + S₀) = 0.04 × 20/(0.5 + 20) = 0.0390 per hour.**
+$$
+D_{\mathrm{crit}}
+  = \mu(S_0)
+  = \frac{\mu_{\max} S_0}{K_s + S_0}
+  = \frac{0.04 \times 20}{0.5 + 20}
+  \approx 0.0390\ \mathrm{h^{-1}}.
+$$
 
-Above it, cells are removed faster than they can grow, even at the highest nutrient concentration the feed provides, and the culture **washes out**. D_crit is slightly below μ_max because the feed concentration is finite. A chemostat is therefore always operated below D_crit, with a margin, since a disturbance that lowers μ for a while can push the culture past it.
+Whenever $D \ge D_{\mathrm{crit}}$, $\mu(S) - D < 0$ for every $S \le S_0$, so cells are removed faster than they can divide even at the full feed concentration and the culture **washes out** toward $(X, S) = (0, S_0)$. Because $S_0$ is finite, $D_{\mathrm{crit}} < \mu_{\max}$. A chemostat is therefore always operated below $D_{\mathrm{crit}}$ with a safety margin, since a disturbance that lowers $\mu$ temporarily can push the culture past washout.
 
 ## Output and the best dilution rate
 
-Cell output per volume per hour is D X_ss. Raising D increases the factor D but lowers X_ss, so the output has a maximum:
+The volumetric biomass output (productivity) is $P_X(D) = D X_{\mathrm{ss}}(D)$. Raising $D$ increases the flow factor $D$ while lowering $X_{\mathrm{ss}}$, creating an interior maximum. Differentiating $P_X(D)$ with respect to $D$ and setting the derivative to zero yields the optimal dilution rate $D_{\mathrm{opt}}$:
 
-**D_opt = μ_max (1 − √(K_s/(K_s + S₀))) = 0.04 × (1 − √(0.5/20.5)) = 0.0338 per hour.**
+$$
+\begin{aligned}
+P_X(D) &= D X_{\mathrm{ss}}(D)
+        = Y\!\left(D S_0 - \frac{D^2 K_s}{\mu_{\max} - D}\right), \\[6pt]
+\frac{\mathrm{d}P_X}{\mathrm{d}D} = 0
+  &\iff S_0 - K_s\,\frac{2D(\mu_{\max} - D) + D^2}{(\mu_{\max} - D)^2} = 0
+   \iff \frac{K_s + S_0}{K_s} = \frac{\mu_{\max}^2}{(\mu_{\max} - D)^2}, \\[6pt]
+D_{\mathrm{opt}} &= \mu_{\max}\!\left(1 - \sqrt{\frac{K_s}{K_s + S_0}}\right)
+                  = 0.04\left(1 - \sqrt{\frac{0.5}{20.5}}\right)
+                  \approx 0.0338\ \mathrm{h^{-1}}.
+\end{aligned}
+$$
 
-Output is 5.85 × 10⁴ cells/(mL·h) at D = 0.02, 8.32 × 10⁴ at D = 0.03 and 8.76 × 10⁴ at D_opt, where X_ss = 2.595 × 10⁶ cells/mL and S_ss = 2.70 mM. Operating at the optimum is rarely wise in practice, because the culture is closer to washout, and what is wanted is often a product made per cell, not the cells themselves.
+Evaluating volumetric output across the three operating points:
+
+$$
+\begin{aligned}
+D = 0.02\ \mathrm{h^{-1}}:\quad P_X &= (0.02)(2.925 \times 10^6) = 5.85 \times 10^4\ \mathrm{cells/(mL\cdot h)}, \\[4pt]
+D = 0.03\ \mathrm{h^{-1}}:\quad P_X &= (0.03)(2.775 \times 10^6) = 8.32 \times 10^4\ \mathrm{cells/(mL\cdot h)}, \\[4pt]
+D = D_{\mathrm{opt}} \approx 0.0338\ \mathrm{h^{-1}}:\quad
+  S_{\mathrm{ss}} &\approx 2.70\ \mathrm{mM}, \quad
+  X_{\mathrm{ss}} \approx 2.595 \times 10^6\ \mathrm{cells/mL}, \quad
+  P_X \approx 8.76 \times 10^4\ \mathrm{cells/(mL\cdot h)}.
+\end{aligned}
+$$
+
+Operating right at $D_{\mathrm{opt}}$ is rarely wise in practice, because $D_{\mathrm{opt}} = 0.0338\ \mathrm{h^{-1}}$ sits close to the washout cliff ($D_{\mathrm{crit}} = 0.0390\ \mathrm{h^{-1}}$), and commercial processes usually optimize secreted product rather than biomass flux alone.
 
 ## Perfusion with cell retention
 
-In a perfusion culture a membrane, filter or settling device returns the cells to the vessel while spent medium leaves, so ideal complete retention decouples hydraulic dilution from viable-cell export. Finite leakage, bleed and death still require a viable balance; the [retention/maintenance reading](retention-maintenance-and-viable-balances.md) develops that distinction with invented normalized inputs. One nutrient-supply metric is the **cell-specific perfusion rate** (CSPR): the volume of medium fed per cell per day. At a perfusion of 0.04 vessel volumes per hour and 5.0 × 10⁶ cells/mL, CSPR = 0.04 × 24/5.0 × 10⁶ mL per cell per day = **192 pL/(cell·day)**. The minimum CSPR is set by consumption: with a glucose uptake of 2.0 × 10⁻¹⁰ mmol/(cell·h) and a feed of 25 mM from which 20 mM may be consumed (leaving 5 mM), the cell needs at least 2.0 × 10⁻¹⁰/(20 × 10⁻³) × 24 mL per cell per day = **240 pL/(cell·day)**. A perfusion rate below that starves the culture of glucose; one far above it wastes medium. Retention devices can fail (a filter fouls, cells leak or die in the loop), so finite retention efficiency adds a viable-cell loss term. Actual depletion depends on growth, death, bleed and leakage rather than hydraulic dilution alone.
+In a perfusion culture a membrane, filter, or settling device returns cells to the vessel while spent medium leaves, so ideal complete retention decouples hydraulic dilution $D$ from viable-cell export. Finite leakage, bleed, and death still require a viable balance; the [retention/maintenance reading](retention-maintenance-and-viable-balances.md) develops that distinction with invented normalized inputs.
+
+One nutrient-supply metric is the **cell-specific perfusion rate ($\mathrm{CSPR}$)**: the volume of fresh medium fed per cell per day. Balancing daily medium supply against specific cellular substrate consumption defines the minimum sustainable $\mathrm{CSPR}$:
+
+$$
+\begin{aligned}
+\mathrm{CSPR} &= \frac{D \times 24\ \mathrm{h/day}}{X_v}, \\[6pt]
+\mathrm{CSPR}_{\min} &= \frac{q_S \times 24\ \mathrm{h/day}}{S_{\mathrm{in}} - S_{\min}}.
+\end{aligned}
+$$
+
+Evaluating both at a synthetic perfusion rate $D = 0.04\ \mathrm{h^{-1}}$ and $X_v = 5.0 \times 10^6\ \mathrm{cells/mL}$, versus a glucose uptake $q_G = 2.0 \times 10^{-10}\ \mathrm{mmol/(cell\cdot h)}$ with $20\ \mathrm{mM} = 20 \times 10^{-3}\ \mathrm{mmol/mL}$ usable glucose from a $25\ \mathrm{mM}$ feed (leaving $5\ \mathrm{mM}$):
+
+$$
+\begin{aligned}
+\mathrm{CSPR} &= \frac{0.04 \times 24}{5.0 \times 10^6}\ \mathrm{mL/(cell\cdot day)}
+                 \times 10^9\ \frac{\mathrm{pL}}{\mathrm{mL}}
+               = 192\ \mathrm{pL/(cell\cdot day)}, \\[6pt]
+\mathrm{CSPR}_{\min} &= \frac{2.0 \times 10^{-10}\ \mathrm{mmol/(cell\cdot h)}}{20 \times 10^{-3}\ \mathrm{mmol/mL}}
+                        \times 24\ \frac{\mathrm{h}}{\mathrm{day}}
+                        \times 10^9\ \frac{\mathrm{pL}}{\mathrm{mL}}
+                      = 240\ \mathrm{pL/(cell\cdot day)}.
+\end{aligned}
+$$
+
+A perfusion rate below $\mathrm{CSPR}_{\min} = 240\ \mathrm{pL/(cell\cdot day)}$ starves the culture of glucose (so $192\ \mathrm{pL/(cell\cdot day)}$ is insufficient here); one far above it wastes medium. Retention devices can fail (a filter fouls, cells leak or die in the loop), so finite retention efficiency adds a viable-cell loss term. Actual depletion depends on growth, death, bleed, and leakage rather than hydraulic dilution alone.
 
 ## Common mistakes
 
-- Setting D above D_crit and expecting a steady state.
-- Using μ_max instead of D_crit as the washout limit.
-- Reading X_ss as increasing with D, when it falls.
-- Optimizing the cell output D X_ss without a margin from washout.
-- Confusing the dilution rate (per hour) with a flow in mL per hour.
+- Setting $D$ above $D_{\mathrm{crit}}$ and expecting a steady state.
+- Using $\mu_{\max}$ instead of $D_{\mathrm{crit}}$ as the washout limit.
+- Reading $X_{\mathrm{ss}}$ as increasing with $D$, when it falls.
+- Optimizing the cell output $D X_{\mathrm{ss}}$ without a margin from washout.
+- Confusing the dilution rate ($\mathrm{h^{-1}}$) with a volumetric flow ($\mathrm{mL/h}$).
 - Assuming that a perfusion device retains every cell.
 
 ## Worked example
 
-**Problem.** A synthetic chemostat has μ_max = 0.05 per hour, K_s = 1.0 mM, S₀ = 10 mM and Y = 1.0 × 10⁵ cells/mL per mM. Find D_crit and, at D = 0.03 per hour, S_ss, X_ss, the output and the residence time.
+**Problem.** A synthetic chemostat has $\mu_{\max} = 0.05\ \mathrm{h^{-1}}$, $K_s = 1.0\ \mathrm{mM}$, $S_0 = 10\ \mathrm{mM}$, and $Y = 1.0 \times 10^5\ \mathrm{cells/mL}$ per $\mathrm{mM}$. Find $D_{\mathrm{crit}}$ and, at $D = 0.03\ \mathrm{h^{-1}}$, $S_{\mathrm{ss}}$, $X_{\mathrm{ss}}$, the output $D X_{\mathrm{ss}}$, and the residence time $\tau$.
 
-**Step 1: washout.** D_crit = 0.05 × 10/(1.0 + 10) = 0.0455 per hour, so D = 0.03 is below it.
-
-**Step 2: nutrient.** S_ss = 0.03 × 1.0/(0.05 − 0.03) = 1.50 mM.
-
-**Step 3: cells and output.** X_ss = 1.0 × 10⁵ × (10 − 1.50) = 0.850 × 10⁶ cells/mL, and D X_ss = 2.55 × 10⁴ cells/(mL·h).
-
-**Step 4: residence time.** 1/D = 33.3 h.
+$$
+\begin{aligned}
+\text{Step 1 (washout):}\quad
+  D_{\mathrm{crit}} &= \frac{0.05 \times 10}{1.0 + 10} \approx 0.0455\ \mathrm{h^{-1}} > 0.03\ \mathrm{h^{-1}}, \\[6pt]
+\text{Step 2 (nutrient):}\quad
+  S_{\mathrm{ss}} &= \frac{0.03 \times 1.0}{0.05 - 0.03} = 1.50\ \mathrm{mM}, \\[6pt]
+\text{Step 3 (cells and output):}\quad
+  X_{\mathrm{ss}} &= (1.0 \times 10^5)(10 - 1.50) = 0.850 \times 10^6\ \mathrm{cells/mL}, \\[4pt]
+  D X_{\mathrm{ss}} &= (0.03)(0.850 \times 10^6) = 2.55 \times 10^4\ \mathrm{cells/(mL\cdot h)}, \\[6pt]
+\text{Step 4 (residence time):}\quad
+  \tau &= \frac{1}{D} = \frac{1}{0.03\ \mathrm{h^{-1}}} \approx 33.3\ \mathrm{h}.
+\end{aligned}
+$$
 
 ## Limits of this lesson
 

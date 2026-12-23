@@ -168,14 +168,15 @@ def test_transfer_lesson_statements_match_simulation_and_quadrature():
     assert peak_frequency(2, 10) == pytest.approx(math.sqrt(8), abs=1e-6)
     assert gain(2, 10, math.sqrt(8)) == pytest.approx(1 / 6)
     for phrase in (
-        "equals **0.0720**",
-        "which is **0.432** at t = 1",
-        "0.5 − 0.25 + 0.0338 = **0.2838**",
-        "the gain at ω = 3 is **0.0791** and the phase lag is arctan(12/4) = **71.6°**",
-        "**ω_r = √5 ≈ 2.236** and the peak gain is 1/12 = 0.0833",
-        "w = (1/3)(0.6065)(0.9975) = 0.2017",
-        "The gain is 0.1644 and the lag is arctan 6 = 80.5°",
-        "ω_r = √(10 − 2²/2) = √8 = 2.828",
+        r"\approx 0.0720",
+        r"y_{\mathrm{step}}(1) = \frac{1 - e^{-2}}{2} \approx 0.432.",
+        r"y(1) = 0.5 - 0.25 + 0.0338 = 0.2838.",
+        r"|W(3i)| &= \frac{1}{\sqrt{160}} \approx 0.0791, \qquad \phi(3) = \arctan\!\left(\frac{12}{4}\right) \approx 71.6^\circ,",
+        r"\omega_r = \sqrt{5} \approx 2.236,",
+        r"= \frac{1}{12} \approx 0.0833.",
+        r"w(0.5) = \frac{1}{3}(0.6065)(0.9975) \approx 0.2017.",
+        r"|W(3i)| &= \frac{1}{\sqrt{37}} \approx 0.1644, \qquad \phi(3) = \arctan(6) \approx 80.5^\circ.",
+        r"\omega_r = \sqrt{10 - \frac{2^2}{2}} = \sqrt{8} \approx 2.828,",
     ):
         assert phrase in text, phrase
 

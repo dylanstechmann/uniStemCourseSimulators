@@ -12,29 +12,57 @@ By the end of this lesson, you should be able to:
 
 ## Flux and pool size
 
-Consider a pathway in which a substrate S, held constant, is converted by enzyme 1 to an intermediate A, and enzyme 2 converts A to a product that leaves. With first-order rates, v₁ = k₁S and v₂ = k₂A, the steady state has v₁ = v₂ = J, the **flux**, so
+Consider a pathway in which a clamped substrate $S$ is converted by enzyme $1$ to an intermediate $A$, and enzyme $2$ converts $A$ to a product that leaves. With first-order rates $v_1 = k_1 S$ and $v_2 = k_2 A$, the dynamic balance $dA/dt = v_1 - v_2$ reaches steady state ($v_1 = v_2 = J$) at
 
-**J = k₁S,** **A_ss = J / k₂ = k₁S / k₂.**
+$$
+\begin{aligned}
+\frac{dA}{dt} &= k_1 S - k_2 A = 0, \\
+J &= k_1 S, \qquad A_{\mathrm{ss}} = \frac{J}{k_2} = \frac{k_1 S}{k_2}.
+\end{aligned}
+$$
 
-**Synthetic values:** k₁S = 2.0 mM/min and k₂ = 0.5 per minute. Then J = 2.0 mM/min and A_ss = 4.0 mM.
+**Synthetic values:** let $k_1 S = 2.0\;\mathrm{mM/min}$ and $k_2 = 0.5\;\mathrm{min}^{-1}$. Comparing the baseline state against doubling enzyme $1$ versus halving enzyme $2$ demonstrates that two distinct perturbations produce the same pool size $A_{\mathrm{ss}} = 8.0\;\mathrm{mM}$ with different fluxes:
 
-Two different changes double the pool of A. If enzyme 1 doubles (k₁S = 4.0), J rises to 4.0 mM/min and A_ss to 8.0 mM. If enzyme 2 is halved (k₂ = 0.25), J stays at 2.0 mM/min and A_ss also rises to 8.0 mM. The pool size is the same in the two cases but the flux is not, so a measured rise in an intermediate cannot say which happened. Flux has to be measured as a rate, for example with an isotope tracer or from the uptake and release of the pathway's end points.
+$$
+\begin{aligned}
+\text{Baseline }(k_1 S = 2.0,\; k_2 = 0.5): &\quad J = 2.0\;\mathrm{mM/min}, & A_{\mathrm{ss}} &= \frac{2.0}{0.5} = 4.0\;\mathrm{mM}, \\
+\text{Double enzyme 1 }(k_1 S = 4.0,\; k_2 = 0.5): &\quad J = 4.0\;\mathrm{mM/min}, & A_{\mathrm{ss}} &= \frac{4.0}{0.5} = 8.0\;\mathrm{mM}, \\
+\text{Halve enzyme 2 }(k_1 S = 2.0,\; k_2 = 0.25): &\quad J = 2.0\;\mathrm{mM/min}, & A_{\mathrm{ss}} &= \frac{2.0}{0.25} = 8.0\;\mathrm{mM}.
+\end{aligned}
+$$
+
+The pool size is identical in the two perturbed cases ($8.0\;\mathrm{mM}$) while the flux differs by a factor of two, so a measured rise in an intermediate cannot say which happened. Flux has to be measured as a rate, for example with an isotope tracer or from the uptake and release of the pathway's end points.
 
 ## Control coefficients
 
-The **flux control coefficient** of enzyme i is the fractional change in flux produced by a small fractional change in that enzyme's amount:
+The **flux control coefficient** $C_i^J$ of enzyme $i$ is the local fractional change in steady-state flux $J$ per small fractional change in that enzyme's amount $E_i$, and across all $n$ enzymes in a complete pathway these coefficients satisfy the **summation theorem**:
 
-**C_i = (ΔJ/J) / (ΔE_i/E_i).**
+$$
+\begin{aligned}
+C_i^J &= \frac{\partial \ln J}{\partial \ln E_i} = \frac{E_i}{J}\frac{\partial J}{\partial E_i} \approx \frac{\Delta J / J}{\Delta E_i / E_i}, \\
+\sum_{i=1}^{n} C_i^J &= 1.
+\end{aligned}
+$$
 
-A coefficient of 1 means that flux changes in proportion to the enzyme (the enzyme alone limits the pathway), and 0 means that flux does not respond to it. The **summation theorem** states that, for the whole pathway, **Σ C_i = 1**. Control is therefore a budget that is shared out among the steps, and a high coefficient for one enzyme implies lower coefficients for the others.
+A coefficient of $1$ means that flux changes in proportion to the enzyme (the enzyme alone limits the pathway), and $0$ means that flux does not respond to it. Control is therefore a budget that is shared out among the steps, and a high coefficient for one enzyme implies lower coefficients for the others.
 
-**Synthetic pathway of four enzymes:** the measured coefficients are C₁ = 0.5, C₂ = 0.25 and C₃ = 0.15. By summation, C₄ = 1 − (0.5 + 0.25 + 0.15) = 0.10. A 20% increase in enzyme 1 is predicted to raise flux by about 0.5 × 20% = 10%. Doubling enzyme 3 gives about 0.15 × 100% = 15% by the same linear estimate. Because control shifts as enzymes change, the linear estimate is reliable only for small changes. Large changes usually produce smaller gains than the estimate, because the enzyme being increased loses control to the others.
+**Synthetic pathway of four enzymes:** given $C_1 = 0.50$, $C_2 = 0.25$, and $C_3 = 0.15$, summation determines $C_4$, and linear small-perturbation estimates give
+
+$$
+\begin{aligned}
+C_4 &= 1 - (0.50 + 0.25 + 0.15) = 0.10, \\
+\text{20\% increase in } E_1: &\quad \frac{\Delta J}{J} \approx 0.50 \times 20\% = +10\%, \\
+\text{Linear extrapolation for doubling } E_3: &\quad \frac{\Delta J}{J} \approx 0.15 \times 100\% = +15\%.
+\end{aligned}
+$$
+
+Because control shifts as enzymes change, the linear estimate is reliable only for small changes. Large changes usually produce smaller gains than the linear estimate, because the enzyme being increased loses control to the others.
 
 ## Why "rate-limiting step" misleads
 
 - The step with the lowest maximal activity need not have the most control. An enzyme working far below saturation and close to equilibrium, or one inhibited by its product, can have a very different coefficient from one that is saturated.
 - Control depends on conditions: the same pathway can have different coefficients in a fed and a starved cell, with different substrate levels or effectors.
-- Control is often distributed: several enzymes may each have coefficients of 0.1 to 0.5, so increasing one enzyme gives modest returns.
+- Control is often distributed: several enzymes may each have coefficients of $0.1$ to $0.5$, so increasing one enzyme gives modest returns.
 - A step can be tightly regulated by effectors without controlling flux, and a step can control flux without being regulated.
 
 For the pathway designer or the metabolic engineer, the practical message is that overexpressing a single enzyme often fails to raise output much; the coefficient predicts how much.
@@ -46,33 +74,49 @@ A cell regulates a pathway at several levels, each with a characteristic time sc
 | Layer | Example | Time scale |
 |---|---|---|
 | Substrate availability and product inhibition | rate follows substrate and product concentration | milliseconds to seconds |
-| Allosteric effectors | AMP activating PFK-1, ATP inhibiting it | seconds |
+| Allosteric effectors | $\mathrm{AMP}$ activating $\text{PFK-1}$, $\mathrm{ATP}$ inhibiting it | seconds |
 | Covalent modification | phosphorylation of an enzyme by a kinase | seconds to minutes |
 | Enzyme abundance | gene expression, translation, degradation | hours to days |
 | Compartmentation and hormonal signals | transporters, organelles, insulin or glucagon signaling | seconds to hours |
 
-Changes in enzyme amount follow the protein's turnover. If an enzyme has a half-life of 2 days, its first-order loss rate is ln 2/2 = 0.347 per day, and after the rate of synthesis changes, the enzyme reaches 90% of its new level only after ln 10/0.347 = 6.6 days. An enzyme with a 12-hour half-life takes 1.7 days. Slow layers set the long-run capacity, and fast layers adjust the flux within that capacity. The nutrient-sensing pathways described in the geroscience course act through several layers at once, which is one reason their effects are hard to attribute to one step.
+Changes in enzyme amount $E(t)$ after a step change in synthesis rate $k_{\mathrm{syn}}$ with first-order degradation constant $k_{\mathrm{deg}} = \ln(2)/t_{1/2}$ follow exponential relaxation toward the new steady state $E_{\mathrm{new}} = k_{\mathrm{syn}}/k_{\mathrm{deg}}$:
+
+$$
+\begin{aligned}
+\frac{dE}{dt} &= k_{\mathrm{syn}} - k_{\mathrm{deg}} E \implies \frac{E(t) - E_0}{E_{\mathrm{new}} - E_0} = 1 - e^{-k_{\mathrm{deg}} t}, \\
+t_{90} &= \frac{\ln(10)}{k_{\mathrm{deg}}} = t_{1/2}\,\frac{\ln 10}{\ln 2} \approx 3.32\,t_{1/2}, \\
+t_{1/2} = 2\;\mathrm{days}: &\quad k_{\mathrm{deg}} = \frac{\ln 2}{2} = 0.347\;\mathrm{day}^{-1}, \qquad t_{90} = \frac{\ln 10}{0.347} = 6.6\;\mathrm{days}, \\
+t_{1/2} = 12\;\mathrm{h}\;(0.5\;\mathrm{days}): &\quad t_{90} = 0.5 \times \frac{\ln 10}{\ln 2} = 1.7\;\mathrm{days}.
+\end{aligned}
+$$
+
+Slow layers set the long-run capacity, and fast layers adjust the flux within that capacity. The nutrient-sensing pathways described in the geroscience course act through several layers at once, which is one reason their effects are hard to attribute to one step.
 
 ## Common mistakes
 
 - Reading a rise in an intermediate as a rise in flux.
 - Assuming the enzyme with the lowest activity or the one with allosteric regulation controls the flux.
-- Using control coefficients that do not sum to 1 for a complete pathway.
+- Using control coefficients that do not sum to $1$ for a complete pathway.
 - Extending a linear prediction to a tenfold change in enzyme amount.
 - Expecting a change in enzyme amount to act as fast as an allosteric effector.
 - Treating coefficients measured in one condition as fixed.
 
 ## Worked example
 
-**Problem.** In a second synthetic pathway the control coefficients are C = 0.6, 0.3, 0.1 and 0.0 for enzymes 1 to 4. What does doubling enzyme 2 do to flux, what does a 30% inhibition of enzyme 1 do, and what does doubling enzyme 4 do?
+**Problem.** In a second synthetic pathway the control coefficients are $C_1 = 0.6$, $C_2 = 0.3$, $C_3 = 0.1$, and $C_4 = 0.0$ for enzymes $1$ to $4$. What does doubling enzyme $2$ do to flux, what does a $30\%$ inhibition of enzyme $1$ do, and what does doubling enzyme $4$ do?
 
-**Step 1: check.** The coefficients sum to 1.0, as required.
+**Step 1–4: check summation and evaluate the linear flux-change approximations.**
 
-**Step 2: doubling enzyme 2.** ΔJ/J ≈ 0.3 × 100% = 30%.
+$$
+\begin{aligned}
+\sum_{i=1}^{4} C_i &= 0.6 + 0.3 + 0.1 + 0.0 = 1.0, \\
+\text{Double } E_2\;(\Delta E_2/E_2 = +100\%): &\quad \frac{\Delta J}{J} \approx 0.3 \times (+100\%) = +30\%, \\
+\text{Inhibit } E_1\;(\Delta E_1/E_1 = -30\%): &\quad \frac{\Delta J}{J} \approx 0.6 \times (-30\%) = -18\%, \\
+\text{Double } E_4\;(\Delta E_4/E_4 = +100\%): &\quad \frac{\Delta J}{J} \approx 0.0 \times (+100\%) = 0\%.
+\end{aligned}
+$$
 
-**Step 3: a 30% inhibition of enzyme 1.** ΔJ/J ≈ 0.6 × (−30%) = -18%.
-
-**Step 4: doubling enzyme 4.** ΔJ/J ≈ 0.0 × 100% = 0%. Changing this enzyme leaves flux unchanged, although its pool or its product might change.
+Changing enzyme $4$ leaves pathway flux unchanged locally, although its substrate pool or downstream intermediates may adjust.
 
 ## Limits of this lesson
 

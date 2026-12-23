@@ -70,7 +70,7 @@ def replay(rows, removed=()):
 
 
 def test_oxygen_budget_resource_fixture_and_course_links():
-    assert MANIFEST["version"] == "0.7.3"
+    assert MANIFEST["version"] == "0.8.0"
     assert RESOURCE in MANIFEST["learner_resources"]
     payload = (COURSE / RESOURCE).read_bytes()
     repository = ContentRepository(ROOT / "content")

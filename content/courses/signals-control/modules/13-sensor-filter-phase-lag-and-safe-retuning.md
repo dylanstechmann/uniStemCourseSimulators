@@ -12,17 +12,52 @@ By the end of this lesson, you should be able to:
 
 ## The synthetic loop
 
-The plant is the incubator of the earlier lessons (time in minutes): G(s) = 0.5 e^(−s)/(10s + 1), with a PI controller tuned by cancelling the plant lag. With the aggressive setting λ = 0.5 min, K_p = 10/(0.5 × (0.5 + 1)) = 13.33 W/°C and T_i = 10 min. The loop is an integrator with a delay, L₀(s) = 0.6667 e^(−s)/s. Its gain crossover is **ω_gc = 0.6667 rad/min**, and the phase margin is 90° − 38.20° = **51.8°**. By the rule ζ ≈ PM/100 the closed loop has an overshoot of about 15%: fast and reasonably damped.
+The plant is the synthetic incubator of the earlier lessons (time in minutes): $G(s) = \frac{0.5\,e^{-s}}{10s + 1}$, controlled by a lag-cancellation PI controller ($T_i = \tau = 10\,\mathrm{min}$) with the aggressive speed setting $\lambda = 0.5\,\mathrm{min}$:
+
+$$
+\begin{aligned}
+K_p &= \frac{10}{0.5 \times (0.5 + 1)} = \frac{40}{3} \approx 13.33\,\mathrm{W}/^\circ\mathrm{C}, \qquad T_i = 10\,\mathrm{min}, \\
+L_0(s) &= C(s)\,G(s) = \frac{K_p K}{\tau}\,\frac{e^{-s}}{s} = \frac{2}{3}\,\frac{e^{-s}}{s} = \frac{0.6667\,e^{-s}}{s}, \\
+\omega_{\mathrm{gc}} &= \mathbf{0.6667\,\mathrm{rad/min}}, \qquad \mathrm{PM}_0 = 90^\circ - \frac{180^\circ}{\pi}(0.6667 \times 1) = 90^\circ - 38.20^\circ = \mathbf{51.8^\circ}.
+\end{aligned}
+$$
+
+By the approximation $\zeta \approx \mathrm{PM}/100$, the unfiltered closed loop has $\zeta \approx 0.52$ and an overshoot of about $15\%$: fast and reasonably well damped.
 
 ## What the filter does
 
-The probe is noisy, so a first-order filter F(s) = 1/(τ_f s + 1) with τ_f = 1 min is added in the feedback path. The loop is now L₁ = L₀ F, and the filter has two effects at the old crossover frequency. Its phase is −atan(0.6667 × 1) = **−33.69°**, almost 34° more lag, and its magnitude is below 1, which moves the crossover down. Solving 0.6667/(ω√(1 + ω²)) = 1 gives the new crossover **ω_gc = 0.5774 rad/min**, where the phase is −90° − 33.08° − 30.00° = −153.08°. The **phase margin falls from 51.8° to 26.9°** and the rule of thumb predicts an overshoot of about 42%. The loop is not unstable, but it rings, and with a plant whose gain is 30% higher than modelled the margin would be only 14.2°. The delay margin is 0.4698/0.5774 = 0.81 min.
+Because the probe is noisy, a first-order low-pass measurement filter $F(s) = \frac{1}{\tau_f s + 1}$ with $\tau_f = 1\,\mathrm{min}$ is inserted in the feedback path, forming the modified open loop
+
+$$
+L_1(s) = L_0(s)\,F(s) = \frac{0.6667\,e^{-s}}{s(\tau_f s + 1)}.
+$$
+
+At the original crossover $\omega_{\mathrm{gc},0} = 0.6667\,\mathrm{rad/min}$, the filter alone introduces phase lag $-\arctan(0.6667 \times 1) = \mathbf{-33.69^\circ}$—almost $34^\circ$ of extra lag—while its attenuation $|F(j\omega)| < 1$ pulls the gain crossover down to a new frequency $\omega_{\mathrm{gc},1}$ satisfying $|L_1(j\omega_{\mathrm{gc},1})| = 1$. Squaring both sides yields a quadratic in $\omega_{\mathrm{gc},1}^2$ that solves in closed form for $\tau_f = 1\,\mathrm{min}$:
+
+$$
+\begin{aligned}
+\frac{2/3}{\omega_{\mathrm{gc},1}\sqrt{1 + \omega_{\mathrm{gc},1}^2}} &= 1 \implies \omega_{\mathrm{gc},1}^4 + \omega_{\mathrm{gc},1}^2 - \frac{4}{9} = 0, \\
+\omega_{\mathrm{gc},1}^2 &= \frac{-1 + \sqrt{1 + 16/9}}{2} = \frac{-1 + 5/3}{2} = \frac{1}{3} \implies \omega_{\mathrm{gc},1} = \frac{1}{\sqrt{3}} = \mathbf{0.5774\,\mathrm{rad/min}}.
+\end{aligned}
+$$
+
+Evaluating total phase, new phase margin, and delay margin at $\omega_{\mathrm{gc},1} = 0.5774\,\mathrm{rad/min}$:
+
+$$
+\begin{aligned}
+\angle L_1(j\omega_{\mathrm{gc},1}) &= -90^\circ - \frac{180^\circ}{\pi}(0.5774) - \arctan(0.5774) = -90^\circ - 33.08^\circ - 30.00^\circ = -153.08^\circ, \\
+\mathrm{PM}_1 &= 180^\circ - 153.08^\circ = \mathbf{26.9^\circ} = 0.4698\,\mathrm{rad}, \\
+\mathrm{DM}_1 &= \frac{0.4698\,\mathrm{rad}}{0.5774\,\mathrm{rad/min}} = 0.81\,\mathrm{min}.
+\end{aligned}
+$$
+
+Thus the **phase margin falls from $51.8^\circ$ to $26.9^\circ$**, and $\zeta \approx \mathrm{PM}_1/100 \approx 0.27$ predicts an overshoot of about $42\%$. The loop is not unstable, yet it rings sharply; if the real plant gain is $30\%$ higher than modeled, the phase margin drops to just $14.2^\circ$.
 
 ## The trade-off
 
-The filter is not a mistake; it removes noise. With the original gain, the effect of the filter time on the margin and on the noise passed at 6 rad/min (a period of about 1 min) is:
+The filter is not a mistake; it suppresses high-frequency sensor noise by the amplitude ratio $|F(j\omega_n)| = \frac{1}{\sqrt{1 + (\omega_n\tau_f)^2}}$. Holding $K_p = 13.33\,\mathrm{W}/^\circ\mathrm{C}$ fixed and sweeping $\tau_f$ contrasts stability margin against noise transmission at $\omega_n = 6\,\mathrm{rad/min}$ (period about $1\,\mathrm{min}$):
 
-| τ_f (min) | ω_gc (rad/min) | Phase margin | Noise amplitude ratio at 6 rad/min |
+| $\tau_f$ ($\mathrm{min}$) | $\omega_{\mathrm{gc}}$ ($\mathrm{rad/min}$) | Phase margin | Noise amplitude ratio at $6\,\mathrm{rad/min}$ |
 |---|---|---|---|
 | 0 | 0.667 | 51.8° | 1.000 |
 | 0.25 | 0.658 | 43.0° | 0.555 |
@@ -30,40 +65,76 @@ The filter is not a mistake; it removes noise. With the original gain, the effec
 | 1 | 0.577 | 26.9° | 0.164 |
 | 2 | 0.481 | 18.6° | 0.083 |
 
-A faster filter (τ_f = 0.25 min) keeps a margin of 43.0° but passes 3.4 times more of the noise than the 1 min filter. There is no free choice: either the filter is slow and the gain is lower, or the filter is fast and the noise is passed. Three options restore the margin: lower the gain, shorten the filter, or add phase lead (a derivative term), which amplifies exactly the noise the filter was added to remove. A fourth option is to move the filter out of the loop: smooth the logged or displayed signal and leave the control signal with its original, faster sensor.
+A faster filter ($\tau_f = 0.25\,\mathrm{min}$) preserves a $43.0^\circ$ margin but passes $0.555/0.164 \approx 3.4$ times more noise at $6\,\mathrm{rad/min}$ than the $1\,\mathrm{min}$ filter. There is no free choice inside the loop: either the filter is slow and the loop gain must be lowered, or the filter is fast and more noise passes to the actuator. Three in-loop options restore margin—lower $K_p$, shorten $\tau_f$, or add phase lead (derivative action, which re-amplifies the very noise the filter was added to remove). A fourth option moves the filter **outside** the feedback loop: smooth the logged or displayed signal while keeping the faster, lightly filtered measurement inside the controller.
 
 ## Lowering the gain
 
-To restore a phase margin of 45° with τ_f = 1 min, the phase at the crossover must be −135°: 90° + 57.30 ω + atan(ω) = 135° gives **ω_gc = 0.4026 rad/min**. The loop gain needed is 0.4340 = ω√(1 + ω²), so K_p = 0.4340 × 10/0.5 = **8.68 W/°C**, a reduction of **35%** from 13.33. The loop is slower (a crossover of 0.40 instead of 0.67 rad/min) but well damped, and with a plant gain 30% higher than modelled the margin is still 34.4°.
+To restore $\mathrm{PM} = 45^\circ$ while keeping $\tau_f = 1\,\mathrm{min}$, first find the crossover frequency where $\angle L_1 = -135^\circ$, then scale $K_p$ so $|L_1(j\omega_{\mathrm{gc}})| = 1$ there:
+
+$$
+\begin{aligned}
+90^\circ + \frac{180^\circ}{\pi}\,\omega_{\mathrm{gc}} + \arctan(\omega_{\mathrm{gc}}) &= 135^\circ \quad \bigl(\text{i.e., } 90^\circ + 57.30\,\omega_{\mathrm{gc}} + \arctan(\omega_{\mathrm{gc}}) = 135^\circ\bigr) \\
+&\implies \omega_{\mathrm{gc}} = \mathbf{0.4026\,\mathrm{rad/min}}, \\
+\frac{K_p K}{\tau} &= \omega_{\mathrm{gc}}\sqrt{1 + \omega_{\mathrm{gc}}^2} = 0.4340, \\
+K_p &= \frac{0.4340 \times 10}{0.5} = \mathbf{8.68\,\mathrm{W}/^\circ\mathrm{C}}, \qquad \frac{13.33 - 8.68}{13.33} = \mathbf{35\%}\text{ reduction}.
+\end{aligned}
+$$
+
+The retuned loop is slower ($\omega_{\mathrm{gc}} = 0.40$ instead of $0.67\,\mathrm{rad/min}$) but well damped, and even if the plant gain is $30\%$ higher than modeled, the phase margin remains $34.4^\circ$.
 
 ## A safe retuning sequence
 
-1. **Record the baseline.** Before changing anything, log a small setpoint step (about 1 °C, small enough that the heater does not saturate): the overshoot, the settling time, the heater power and the fraction of time at its limits.
+1. **Record the baseline.** Before changing anything, log a small setpoint step (about $1\,^\circ\mathrm{C}$, small enough that the heater does not saturate): record the overshoot, the settling time, the heater power and the fraction of time spent at actuator limits.
 2. **Predict before acting.** Compute the phase lost to the filter at the present crossover and the new margin. Do not leave the old gain in place with the new filter.
-3. **Change one thing at a time.** Lower K_p in stages (here 13.3, then about 11.0, then 8.7 W/°C), each time repeating the small step.
-4. **Measure the margins.** Check the phase margin and the gain margin with a frequency test (small sinusoids in the heater power, as in the Bode lesson) or a relay test, and accept a stage only if the phase margin is at least 45° and the gain margin at least 2.
-5. **Test saturation and disturbances.** Run a large start-up step with the anti-windup clamp active and watch the overshoot, then apply a disturbance (open the door, change the room temperature) and confirm the loop recovers without oscillation.
-6. **Check robustness and log it.** Repeat with the plant gain varied by ±30% if the plant can be changed, and record the final settings, margins and tests.
+3. **Change one thing at a time.** Lower $K_p$ in stages (here $13.3$, then about $11.0$, then $8.7\,\mathrm{W}/^\circ\mathrm{C}$), repeating the small step test at each stage.
+4. **Measure the margins.** Check the phase margin and gain margin with a frequency test (small sinusoids in heater power, as in the Bode lesson) or a relay test, accepting a stage only if $\mathrm{PM} \ge 45^\circ$ and $\mathrm{GM} \ge 2$.
+5. **Test saturation and disturbances.** Run a large start-up step with the anti-windup clamp active and check overshoot, then apply a disturbance (open the door, shift room temperature) and verify recovery without oscillation.
+6. **Check robustness and log it.** Repeat with the plant gain varied by $\pm 30\%$ if testable, and record the final settings, margins and test results.
 
 ## Common mistakes
 
-- Adding a filter to the feedback path and leaving the gain unchanged.
-- Judging a filter only by the noise it removes, not by the phase it adds at the crossover.
-- Restoring the margin by adding derivative action without checking the noise it passes.
-- Retuning without a baseline measurement, so that no change can be attributed.
-- Changing the gain and the filter in the same step.
-- Accepting a tuning on a small-step test alone, without testing saturation and a disturbance.
+- Adding a filter to the feedback path and leaving controller gain unchanged.
+- Judging a filter solely by the noise it removes rather than the phase lag it introduces at crossover.
+- Restoring margin by adding derivative action without checking high-frequency noise amplification.
+- Retuning without a baseline measurement, so no change can be attributed cleanly.
+- Changing gain and filter time constant in the same step.
+- Accepting a tuning from a small-step test alone, without testing saturation and load disturbances.
 
 ## Worked example
 
-**Problem.** A synthetic plant has K = 1.2, τ = 5 min and θ = 2 min, with a PI controller tuned by cancellation with λ = 2 min. A filter with τ_f = 1.5 min is added. Find the phase margin before and after, and the gain that restores 45°.
+**Problem.** A synthetic plant has $K = 1.2$, $\tau = 5\,\mathrm{min}$ and $\theta = 2\,\mathrm{min}$, with a PI controller tuned by lag cancellation using $\lambda = 2\,\mathrm{min}$. A measurement filter with $\tau_f = 1.5\,\mathrm{min}$ is added. Find the phase margin before and after the filter, and the gain $K_p$ that restores $\mathrm{PM} = 45^\circ$.
 
-**Step 1: tuning.** K_p = 5/(1.2 × (2 + 2)) = 1.0417, loop gain K_pK/τ = 0.2500, so ω_gc = 0.2500 rad/min and PM = 90° − 28.65° = **61.4°**.
+**Step 1: baseline PI loop (before filter).**
 
-**Step 2: with the filter.** Solving 0.2500/(ω√(1 + (1.5ω)²)) = 1 gives ω_gc = 0.2357 rad/min, and the phase margin is **43.5°**, a loss of 17.8°.
+$$
+\begin{aligned}
+K_p &= \frac{5}{1.2 \times (2 + 2)} = 1.0417, \qquad \frac{K_p K}{\tau} = 0.2500\,\mathrm{rad/min}, \\
+\omega_{\mathrm{gc},0} &= 0.2500\,\mathrm{rad/min}, \qquad \mathrm{PM}_0 = 90^\circ - \frac{180^\circ}{\pi}(0.2500 \times 2) = 90^\circ - 28.65^\circ = \mathbf{61.4^\circ}.
+\end{aligned}
+$$
 
-**Step 3: restoring 45°.** The crossover for a phase of −135° is 0.2280 rad/min, which needs a loop gain of 0.2409, so K_p = 0.2409 × 5/1.2 = **1.004**, compared with 1.0417.
+**Step 2: with the $\tau_f = 1.5\,\mathrm{min}$ filter.** Solving $|L_1(j\omega_{\mathrm{gc},1})| = 1$ gives
+
+$$
+\begin{aligned}
+\frac{0.2500}{\omega_{\mathrm{gc},1}\sqrt{1 + (1.5\,\omega_{\mathrm{gc},1})^2}} &= 1 \implies \omega_{\mathrm{gc},1} = 0.2357\,\mathrm{rad/min}, \\
+\mathrm{PM}_1 &= 90^\circ - \frac{180^\circ}{\pi}(0.2357 \times 2) - \arctan(1.5 \times 0.2357) = \mathbf{43.5^\circ},
+\end{aligned}
+$$
+
+a phase-margin loss of $61.4^\circ - 43.5^\circ = 17.8^\circ$.
+
+**Step 3: restoring $\mathrm{PM} = 45^\circ$.** Finding $\omega_{\mathrm{gc}}$ where $\angle L_1 = -135^\circ$ and solving for $K_p$:
+
+$$
+\begin{aligned}
+\frac{180^\circ}{\pi}(2\,\omega_{\mathrm{gc}}) + \arctan(1.5\,\omega_{\mathrm{gc}}) &= 45^\circ \implies \omega_{\mathrm{gc}} = 0.2280\,\mathrm{rad/min}, \\
+\frac{K_p K}{\tau} &= \omega_{\mathrm{gc}}\sqrt{1 + (1.5\,\omega_{\mathrm{gc}})^2} = 0.2409 \implies K_p = \frac{0.2409 \times 5}{1.2} = \mathbf{1.004},
+\end{aligned}
+$$
+
+compared with the baseline gain $1.0417$.
 
 ## Limits of this lesson
 
-All numbers are synthetic. The lesson treats a lag-plus-delay plant tuned by cancellation and a first-order filter; the rule ζ ≈ PM/100 is an approximation, and the retuning sequence is an outline of how to reason, not a procedure for any real incubator or process, whose limits, alarms and safety interlocks come first.
+All numbers are synthetic. The lesson treats a lag-plus-delay plant tuned by cancellation and a first-order filter; the rule $\zeta \approx \mathrm{PM}/100$ is an approximation, and the retuning sequence is an outline of how to reason, not a procedure for any real incubator or process, whose limits, alarms and safety interlocks come first.

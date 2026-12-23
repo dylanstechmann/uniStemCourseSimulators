@@ -848,31 +848,37 @@ def test_statistics_quoted_p_values_match_an_independent_t_distribution():
     comparing = reading("statistics", "statistics-10")
     t_welch = 2.8 / _SE_WELCH
     assert f"{_two_sided_p(t_welch, _DF_WELCH):.3f}" == "0.054" and "0.054" in comparing
-    assert f"{_two_sided_p(2.8 / (1.5 / math.sqrt(6)), 5):.3f}" == "0.006" and "p ≈ 0.006" in comparing
+    assert f"{_two_sided_p(2.8 / (1.5 / math.sqrt(6)), 5):.3f}" == "0.006" and r"p \approx 0.006" in comparing
     se_worked = math.sqrt(5.0 ** 2 / 8 + 7.0 ** 2 / 8)
     df_worked = (5.0 ** 2 / 8 + 7.0 ** 2 / 8) ** 2 / ((5.0 ** 2 / 8) ** 2 / 7 + (7.0 ** 2 / 8) ** 2 / 7)
     assert f"{df_worked:.2f}" == "12.67" and f"{_two_sided_p(6.0 / se_worked, df_worked):.3f}" == "0.071"
-    assert "Welch df = 12.67, p ≈ 0.071" in comparing
+    assert r"Welch $\nu \approx 12.67$, giving two-sided $p \approx 0.071$" in comparing
     planning = reading("statistics", "statistics-15")
     sd_reading, sd_animal = math.sqrt(_SB ** 2 + _ST ** 2), math.sqrt(_SB ** 2 + _ST ** 2 / 3)
     t_naive, t_animal = 7.0 / (sd_reading * math.sqrt(2 / 18)), 7.0 / (sd_animal * math.sqrt(2 / 6))
     assert f"p = {_two_sided_p(t_naive, 34):.3f}" == "p = 0.041" and "p = 0.041" in planning
-    assert f"p = **{_two_sided_p(t_animal, 10):.2f}**" in planning
-    assert f"**{_T10 * sd_animal * math.sqrt(2 / 6):.1f}** units" in planning
+    assert f"p = {_two_sided_p(t_animal, 10):.2f}" in planning
+    assert f"(${_T10 * sd_animal * math.sqrt(2 / 6):.1f}$ units)" in planning
 
 
 def test_statistics_power_statements_match_the_exact_t_test():
     power = reading("statistics", "statistics-11")
-    assert two_sample_t_power(6, 2.2, 2.8) == pytest.approx(0.5126, abs=0.002) and "power 0.51" in power
-    assert f"{two_sample_t_power(6, 2.2, 1.4):.2f}" == "0.17" and "0.17 for a true δ of 1.4" in power
+    assert two_sample_t_power(6, 2.2, 2.8) == pytest.approx(0.5126, abs=0.002) and "exact power $0.51$" in power
+    assert (
+        f"{two_sample_t_power(6, 2.2, 1.4):.2f}" == "0.17"
+        and r"only $0.17$ for a true effect of $\delta = 1.4$" in power
+    )
     assert two_sample_t_power(10, 2.2, 2.8) < 0.80 <= two_sample_t_power(11, 2.2, 2.8)
-    assert "the exact t calculation asks for 11" in power
-    assert two_sample_t_power(38, 2.2, 1.4) < 0.80 and "about 39 or more with the exact test" in power
+    assert "The exact noncentral $t$ calculation requires $11$ per group" in power
+    assert (
+        two_sample_t_power(38, 2.2, 1.4) < 0.80
+        and "at least $39$ by normal approximation, and slightly more under the exact $t$ distribution" in power
+    )
     planning = reading("statistics", "statistics-15")
     sd = math.sqrt(_SB ** 2 + _ST ** 2 / 3)
     assert two_sample_t_power(51, sd, 5.0) < 0.80 <= two_sample_t_power(52, sd, 5.0)
-    assert "needs 52 animals per group for m = 3" in planning
-    assert f"{two_sample_t_power(6, sd, 5.0):.2f}" == "0.14" and "would have been only 0.14" in planning
+    assert "needs $52$ animals per group for $m = 3$" in planning
+    assert f"{two_sample_t_power(6, sd, 5.0):.2f}" == "0.14" and "would have been only $0.14$" in planning
 
 
 def test_statistics_planning_table_and_critical_value_in_the_capstone():
@@ -882,7 +888,8 @@ def test_statistics_planning_table_and_critical_value_in_the_capstone():
     assert abs(_z_quantile(1 - 0.05 / 36) - 2.99) < 0.005
     for row in ("| 1 | 97.25 | 62 |", "| 3 | 80.58 | 51 |", "| 6 | 76.42 | 48 |"):
         assert row in planning
-    assert "is m = √" in planning and "= **2.63**" in planning
+    assert r"m^* &= \sqrt{\frac{\sigma_t^2\,c_{\text{animal}}}{\sigma_b^2\,c_{\text{reading}}}}" in planning
+    assert r"\approx 2.63" in planning
 
 
 def test_statistics_lab_interpretation_keys_and_nested_f_test_match_the_dataset():
@@ -903,8 +910,11 @@ def test_statistics_lab_interpretation_keys_and_nested_f_test_match_the_dataset(
 def test_statistics_base_rate_lesson_states_the_natural_frequencies():
     text = reading("statistics", "statistics-14")
     true_positive, false_positive = 10_000 * 0.02 * 0.90, 10_000 * 0.98 * 0.05
-    assert f"**{true_positive:.0f} true positives**" in text and f"**{false_positive:.0f} false positives**" in text
-    assert f"Of the {true_positive + false_positive:.0f} positive tests, {true_positive:.0f} are true" in text
+    assert f"**${true_positive:.0f}$ true positives**" in text and f"**${false_positive:.0f}$ false positives**" in text
+    assert (
+        rf"\frac{{{true_positive:.0f}}}{{{true_positive + false_positive:.0f}}} \approx "
+        f"{true_positive / (true_positive + false_positive):.3f}"
+    ) in text
     assert f"{true_positive / (true_positive + false_positive):.3f}" in text
     assert f"{_ppv(0.5, 0.10):.3f}" in text and f"{_ppv(0.8, 0.01):.2f}" in text
 
@@ -915,16 +925,22 @@ def test_statistics_worked_examples_and_lesson_statements_agree_with_the_arithme
     correct = math.sqrt(6 ** 2 / 5 + 6 ** 2 / (5 * 2))
     naive = math.sqrt(6 ** 2 + 6 ** 2) / math.sqrt(10)
     deff = 1 + (2 - 1) * 0.5
-    for fragment in (f"{correct:.2f}", f"{naive:.2f}", f"{correct / naive:.2f} times too small", f"DEFF = 1 + (2 − 1) × 0.50 = {deff:.2f}", f"n_eff = 10/{deff:.2f} = {10 / deff:.1f}"):
+    for fragment in (
+        f"{correct:.2f}",
+        f"{naive:.2f}",
+        f"${correct / naive:.2f}$ times too small",
+        rf"\mathrm{{DEFF}} = 1 + (2 - 1) \times 0.50 = {deff:.2f}",
+        rf"n_{{\text{{eff}}}} = 10/{deff:.2f} \approx {10 / deff:.1f}",
+    ):
         assert fragment in text, fragment
     assert f"{math.sqrt(10 ** 2 / 4 + 5 ** 2 / 4):.2f}" in text and f"{math.sqrt(10 ** 2 / 12 + 5 ** 2 / 12):.2f}" in text
-    assert f"{(100 + 25 / 3) / 9:.2f}" not in text and "n = (100 + 25/3)/9 = 12 animals" in text
-    assert f"{10 ** 2 / (10 ** 2 + 5 ** 2 / 3):.0%}" == "92%" and "92%" in text
+    assert rf"\frac{{100 + 25/3}}{{3.0^2}} = \frac{{108.33}}{{9}} \approx {(100 + 25 / 3) / 9:.2f} \approx 12\text{{ animals}}" in text
+    assert f"{10 ** 2 / (10 ** 2 + 5 ** 2 / 3):.0%}" == "92%" and r"92\%" in text
     # lesson 11: worked example
     text = reading("statistics", "statistics-11")
-    assert f"{2 * Z80 ** 2 * 3 ** 2 / 2 ** 2:.1f}" == "35.3" and "35.3, so at least 36 per group" in text
+    assert f"{2 * Z80 ** 2 * 3 ** 2 / 2 ** 2:.1f}" == "35.3" and "35.3$, so at least $36$ animals per group" in text
     se = 3 * math.sqrt(2 / 6)
-    assert f"{_phi(2 / se - 1.96):.2f}" == "0.21" and "Φ(−0.81) = 0.21" in text and f"{2 / se - 1.96:.2f}" == "-0.81"
+    assert f"{_phi(2 / se - 1.96):.2f}" == "0.21" and r"\Phi(-0.81) \approx 0.21" in text and f"{2 / se - 1.96:.2f}" == "-0.81"
     assert f"{Z80 * se:.2f}" == "4.85" and f"{_phi(2.8 / _SE_6 - 1.96):.2f}" == "0.60"
     # lesson 12: regression
     text = reading("statistics", "statistics-12")
@@ -932,17 +948,17 @@ def test_statistics_worked_examples_and_lesson_statements_agree_with_the_arithme
     x_hat = (55 - _INTERCEPT) / _SLOPE
     se_x = s / abs(_SLOPE) * math.sqrt(1 + 1 / 6 + (x_hat - 5) ** 2 / 70)
     t4 = _t_quantile(0.975, 4)
-    assert f"= {se_x:.3f}" in text and f"±{t4 * se_x:.2f} μM" in text
-    assert f"({_SLOPE - t4 * _SE_SLOPE:.2f}, {_SLOPE + t4 * _SE_SLOPE:.2f})" in text and f"{s:.3f}" in text
-    assert f"{_INTERCEPT + _SLOPE * 20:.0f}" == "201" and "gives 201" in text
+    assert rf"\approx {se_x:.3f}" in text and rf"\pm {t4 * se_x:.2f}\;\mu\text{{M}}" in text
+    assert rf"({_SLOPE - t4 * _SE_SLOPE:.2f},\; {_SLOPE + t4 * _SE_SLOPE:.2f})" in text and f"{s:.3f}" in text
+    assert f"{_INTERCEPT + _SLOPE * 20:.0f}" == "201" and r"\approx 201" in text
     b, a, r2_saturating, _ = _ols(_CAL_X, [0, 18, 33, 44, 52, 57])
     residuals = [y - (a + b * x) for x, y in zip(_CAL_X, [0, 18, 33, 44, 52, 57])]
-    assert f"R² = {r2_saturating:.3f}" in text
-    assert "(" + ", ".join(f"{r:+.1f}".replace("-", "−") for r in residuals) + ")" in text
+    assert f"$R^2 = {r2_saturating:.3f}$" in text
+    assert "(" + r",\; ".join(f"{r:+.1f}" for r in residuals) + ")" in text
     assert [(r > 0) for r in residuals] == [False, True, True, True, True, False]
     wb, wa, wr2, wse = _ols([1, 2, 3, 4, 5], [3.1, 4.9, 7.2, 8.8, 11.1])
     assert (round(wb, 2), round(wa, 2), f"{wr2:.4f}", f"{wse:.3f}") == (1.99, 1.05, "0.9973", "0.060")
-    assert "R² = 1 − 0.107/39.708 = 0.9973" in text and "SE(b) = 0.189/√10 = 0.060" in text
+    assert r"R^2 = 1 - 0.107/39.708 \approx 0.9973" in text and r"\operatorname{SE}(b) = 0.189/\sqrt{10} \approx 0.060" in text
     # lesson 13: resampling
     text = reading("statistics", "statistics-13")
     values = [11, 14, 13, 18, 15, 17, 16, 19]
@@ -953,11 +969,11 @@ def test_statistics_worked_examples_and_lesson_statements_agree_with_the_arithme
         1 for chosen in itertools.combinations(range(8), 4)
         if abs(sum(values[i] for i in chosen) / 4 - sum(values[i] for i in range(8) if i not in chosen) / 4) >= observed - 1e-12
     )
-    assert (observed, as_extreme) == (2.75, 14) and "14 give a difference of at least 2.75" in text and "p = 14/70 = 0.20" in text
+    assert (observed, as_extreme) == (2.75, 14) and r"$14$ give $|\Delta_\pi| \ge 2.75$" in text and "$14/70 = 0.20$" in text
     ranks = {v: i + 1 for i, v in enumerate(sorted(values))}
     assert sorted(ranks[v] for v in (15, 17, 16, 19)) == [4, 5, 6, 8] and sum(ranks[v] for v in (11, 14, 13, 18)) == 13
     assert 4 ** 4 == 256 and [f"{1 - (1 - 1 / n) ** n:.3f}" for n in (4, 10)] == ["0.684", "0.651"]
-    assert f"{1 - math.exp(-1):.3f}" == "0.632" and "0.684 for n = 4, 0.651 for n = 10" in text
+    assert f"{1 - math.exp(-1):.3f}" == "0.632" and r"\approx 0.684" in text and r"\approx 0.651" in text
 
 
 def test_statistics_older_data_interpretation_key_matches_its_prompt():
@@ -1460,11 +1476,19 @@ def test_bioreactors_growth_and_culture_lessons_state_the_computed_numbers():
     mu5 = _monod(5.0, 0.04, 0.5)
     xmax = 2.0e5 + _YIELD * 19
     _fragments_in(reading("bioreactors", "bioreactors-7"), [
-        f"**{mu5:.4f} per hour**", f"{mu5 / 0.04:.0%} of the maximum", f"the doubling time is {math.log(2) / mu5:.1f} h", f"{math.log(2) / 0.04:.1f} h",
-        "**4.5 mM**", f"**{xmax / 1e6:.2f} × 10⁶ cells/mL**", f"a {xmax / 2.0e5:.2f}-fold increase", f"**{math.log(xmax / 2.0e5) / 0.04:.1f} h**",
-        f"{(2.0e5 + _YIELD * 39) / 1e6:.2f} × 10⁶ cells/mL, about double",
-        f"μ = 0.05 × 2/(1.0 + 2) = {_monod(2.0, 0.05, 1.0):.4f} per hour", "S = 0.8 K_s/0.2 = 4 K_s = 4.0 mM",
-        f"{(3.0e5 + 1.0e5 * 9.5) / 1e6:.2f} × 10⁶ cells/mL", f"{math.log((3.0e5 + 1.0e5 * 9.5) / 3.0e5) / 0.05:.1f} h at the maximum rate",
+        f"\\approx {mu5:.4f}\\ \\mathrm{{h^{{-1}}}}",
+        f"({mu5 / 0.04:.0%}".replace("%", "\\%") + "\\ \\text{of }\\mu_{\\max})",
+        f"\\approx {math.log(2) / mu5:.1f}\\ \\mathrm{{h}},",
+        f"\\approx {math.log(2) / 0.04:.1f}\\ \\mathrm{{h}}",
+        "= 4.5\\ \\mathrm{mM}.",
+        f"= {xmax / 1e6:.2f} \\times 10^6\\ \\mathrm{{cells/mL}},",
+        f"= {xmax / 2.0e5:.2f}\\text{{-fold increase}},",
+        f"\\approx {math.log(xmax / 2.0e5) / 0.04:.1f}\\ \\mathrm{{h}}.",
+        f"= {(2.0e5 + _YIELD * 39) / 1e6:.2f} \\times 10^6\\ \\mathrm{{cells/mL}}$ (about double)",
+        f"\\mu &= 0.05 \\times \\frac{{2}}{{1.0 + 2}} = \\frac{{0.10}}{{3.0}} \\approx {_monod(2.0, 0.05, 1.0):.4f}\\ \\mathrm{{h^{{-1}}}},",
+        "S &= \\frac{0.8}{1 - 0.8}\\,K_s = 4 K_s = 4(1.0\\ \\mathrm{mM}) = 4.0\\ \\mathrm{mM},",
+        f"= {(3.0e5 + 1.0e5 * 9.5) / 1e6:.2f} \\times 10^6\\ \\mathrm{{cells/mL}},",
+        f"The minimum time of ${math.log((3.0e5 + 1.0e5 * 9.5) / 3.0e5) / 0.05:.1f}\\ \\mathrm{{h}}$ assumes growth remains at the maximum rate",
     ])
     s1, s2 = _chemostat_nutrient(0.02, 0.04, 0.5), _chemostat_nutrient(0.03, 0.04, 0.5)
     p1, p2 = 0.02 * _YIELD * (20 - s1), 0.03 * _YIELD * (20 - s2)
@@ -1473,10 +1497,21 @@ def test_bioreactors_growth_and_culture_lessons_state_the_computed_numbers():
     xs2 = 1.0e5 * (10 - ss2)
     text = reading("bioreactors", "bioreactors-8")
     _fragments_in(text, [
-        f"**{s1:.2f} mM**", f"**{_YIELD * (20 - s1) / 1e6:.3f} × 10⁶ cells/mL**", f"{s2:.2f} mM", f"{_YIELD * (20 - s2) / 1e6:.3f} × 10⁶ cells/mL",
-        f"= {0.04 * 20 / 20.5:.4f} per hour", f"= {_D_OPT:.4f} per hour", f"{p1 / 1e4:.2f} × 10⁴", f"{p2 / 1e4:.2f} × 10⁴", f"{p_opt / 1e4:.2f} × 10⁴",
-        f"**{0.04 * 24 / 5.0e6 * 1e9:.0f} pL/(cell·day)**", f"**{2.0e-10 / (20 * 1e-3) * 24 * 1e9:.0f} pL/(cell·day)**",
-        f"= {0.05 * 10 / 11:.4f} per hour", f"{ss2:.2f} mM", f"{xs2 / 1e6:.3f} × 10⁶ cells/mL", f"{1 / 0.03:.1f} h",
+        f"= {s1:.2f}\\ \\mathrm{{mM}},",
+        f"= {_YIELD * (20 - s1) / 1e6:.3f} \\times 10^6\\ \\mathrm{{cells/mL}},",
+        f"= {s2:.2f}\\ \\mathrm{{mM}},",
+        f"= {_YIELD * (20 - s2) / 1e6:.3f} \\times 10^6\\ \\mathrm{{cells/mL}}.",
+        f"\\approx {0.04 * 20 / 20.5:.4f}\\ \\mathrm{{h^{{-1}}}}.",
+        f"\\approx {_D_OPT:.4f}\\ \\mathrm{{h^{{-1}}}}.",
+        f"= {p1 / 1e4:.2f} \\times 10^4\\ \\mathrm{{cells/(mL\\cdot h)}},",
+        f"= {p2 / 1e4:.2f} \\times 10^4\\ \\mathrm{{cells/(mL\\cdot h)}},",
+        f"\\approx {p_opt / 1e4:.2f} \\times 10^4\\ \\mathrm{{cells/(mL\\cdot h)}}.",
+        f"= {0.04 * 24 / 5.0e6 * 1e9:.0f}\\ \\mathrm{{pL/(cell\\cdot day)}},",
+        f"= {2.0e-10 / (20 * 1e-3) * 24 * 1e9:.0f}\\ \\mathrm{{pL/(cell\\cdot day)}}.",
+        f"\\approx {0.05 * 10 / 11:.4f}\\ \\mathrm{{h^{{-1}}}}",
+        f"\\frac{{0.03 \\times 1.0}}{{0.05 - 0.03}} = {ss2:.2f}\\ \\mathrm{{mM}},",
+        f"= {xs2 / 1e6:.3f} \\times 10^6\\ \\mathrm{{cells/mL}},",
+        f"\\approx {1 / 0.03:.1f}\\ \\mathrm{{h}}.",
     ])
 
 
@@ -1484,36 +1519,76 @@ def test_bioreactors_oxygen_control_and_scale_up_lessons_state_the_computed_numb
     our0 = 2.0e-10 * 5.0e5 * 1e3
     fold = 5.0 / (our0 / 0.10)
     _fragments_in(reading("bioreactors", "bioreactors-11"), [
-        f"**{our0:.3f} mmol/(L·h)**", "**1.0 per hour**", f"**{math.log(fold) / 0.03:.1f} h**", f"**{5.0e5 * fold / 1e6:.1f} × 10⁶ cells/mL**",
-        f"**{5.0 * 0.40 / 2.0e-10 / 1e3 / 1e6:.1f} × 10⁶ cells/mL**", f"**{math.log(5.0 * 0.40 / our0) / 0.03:.1f} h**", f"{5.0 * 0.15 / 2.0e-10 / 1e3 / 1e6:.2f} × 10⁶ cells/mL",
-        "**12 min**", f"**{5.0 * 30 / 3600:.3f}**", f"{0.20 - 0.60 / 5:.2f} mmol/L",
+        f"= {our0:.3f}\\ \\mathrm{{mmol/(L\\cdot h)}},",
+        "= 1.0\\ \\mathrm{h^{-1}}.",
+        f"\\approx {math.log(fold) / 0.03:.1f}\\ \\mathrm{{h}},",
+        f"= {5.0e5 * fold / 1e6:.1f} \\times 10^6\\ \\mathrm{{cells/mL}}.",
+        f"= {5.0 * 0.40 / 2.0e-10 / 1e3 / 1e6:.1f} \\times 10^6\\ \\mathrm{{cells/mL}},",
+        f"\\approx {math.log(5.0 * 0.40 / our0) / 0.03:.1f}\\ \\mathrm{{h}},",
+        f"= {5.0 * 0.15 / 2.0e-10 / 1e3 / 1e6:.2f} \\times 10^6\\ \\mathrm{{cells/mL}}.",
+        "= 12\\ \\mathrm{min},",
+        f"\\approx {5.0 * 30 / 3600:.3f} \\ll 1,",
+        f"= {0.20 - 0.60 / 5:.2f}\\ \\mathrm{{mmol/L}},",
     ])
     our02 = 1.5e-10 * 4.0e5 * 1e3
     kr02 = our02 / (0.20 - 0.12)
     fold2 = 4.0 / kr02
-    _fragments_in(reading("bioreactors", "bioreactors-11"), [f"{our02:.3f} mmol/(L·h)", f"{kr02:.2f} per hour", f"{math.log(fold2) / 0.025:.1f} h", f"{4.0e5 * fold2 / 1e6:.2f} × 10⁶ cells/mL", "= 15 min"])
+    _fragments_in(reading("bioreactors", "bioreactors-11"), [
+        f"= {our02:.3f}\\ \\mathrm{{mmol/(L\\cdot h)}},",
+        f"= {kr02:.2f}\\ \\mathrm{{h^{{-1}}}},",
+        f"\\approx {math.log(fold2) / 0.025:.1f}\\ \\mathrm{{h}},",
+        f"\\approx {4.0e5 * fold2 / 1e6:.2f} \\times 10^6\\ \\mathrm{{cells/mL}},",
+        "= 15\\ \\mathrm{min}.",
+    ])
     p1 = _stirred_power_w(200 / 60, 0.060)
     n2 = 200 / 60 * 10 ** (-2 / 3)
     text = reading("bioreactors", "bioreactors-9")
     _fragments_in(text, [
-        f"**{p1:.4f} W**", f"**{p1 / 2.0e-3:.1f} W/m³**", f"**{1000 * (200 / 60) * 0.06 ** 2 / 0.70e-3:,.0f}**", f"{math.pi * (200 / 60) * 0.06:.2f} m/s",
-        f"{20 / (200 / 60):.1f} s", "| Constant P/V | 0.215 | 1 | 2.15 | 21.5 | 4.64 |", "| Constant tip speed | 0.100 | 0.10 | 1 | 10 | 10 |",
-        "| Constant speed (mixing time) | 1 | 100 | 10 | 100 | 1 |", f"N = {n2 * 60:.1f} rpm", f"**{math.pi * n2 * 0.60:.2f} m/s**", f"**{20 / n2:.1f} s**",
-        f"{_stirred_power_w(200 / 60 / 10, 0.60) / 2.0:.2f} W/m³", "2,160 W/m³", f"{math.pi * 200 / 60 * 0.60:.2f} m/s",
+        f"\\approx {p1:.4f}\\ \\mathrm{{W}},",
+        f"= {p1 / 2.0e-3:.1f}\\ \\mathrm{{W/m^3}},",
+        f"\\approx {1000 * (200 / 60) * 0.06 ** 2 / 0.70e-3:,.0f}".replace(",", "{,}") + ",",
+        f"\\approx {math.pi * (200 / 60) * 0.06:.2f}\\ \\mathrm{{m/s}},",
+        f"= {20 / (200 / 60):.1f}\\ \\mathrm{{s}}.",
+        "| Constant P/V | 0.215 | 1 | 2.15 | 21.5 | 4.64 |",
+        "| Constant tip speed | 0.100 | 0.10 | 1 | 10 | 10 |",
+        "| Constant speed (mixing time) | 1 | 100 | 10 | 100 | 1 |",
+        f"$N = {n2 * 60:.1f}\\ \\mathrm{{rpm}}$",
+        f"u_{{\\mathrm{{tip}},2}} \\approx {math.pi * n2 * 0.60:.2f}\\ \\mathrm{{m/s}},",
+        f"t_{{\\mathrm{{mix}},2}} \\approx {20 / n2:.1f}\\ \\mathrm{{s}},",
+        f"= {_stirred_power_w(200 / 60 / 10, 0.60) / 2.0:.2f}\\ \\mathrm{{W/m^3}},",
+        "= 2{,}160\\ \\mathrm{W/m^3},",
+        f"= {math.pi * 200 / 60 * 0.60:.2f}\\ \\mathrm{{m/s}}.",
     ])
     pv1w = _stirred_power_w(4.0, 0.05) / 1.0e-3
     n2w = 4.0 * 5 ** (-2 / 3)
-    _fragments_in(text, [f"{pv1w:.1f} W/m³", f"{n2w * 60:.1f} rpm", f"a factor of {math.pi * n2w * 0.25 / (math.pi * 4.0 * 0.05):.2f}", f"a factor of {(20 / n2w) / (20 / 4.0):.2f}"])
+    _fragments_in(text, [
+        f"= {pv1w:.1f}\\ \\mathrm{{W/m^3}},",
+        f"\\approx {n2w * 60:.1f}\\ \\mathrm{{rpm}},",
+        f"\\lambda^{{1/3}} = 5^{{1/3}} \\approx {math.pi * n2w * 0.25 / (math.pi * 4.0 * 0.05):.2f}),",
+        f"\\lambda^{{2/3}} = 5^{{2/3}} \\approx {(20 / n2w) / (20 / 4.0):.2f}).",
+    ])
     text = reading("bioreactors", "bioreactors-10")
     eta = _kolmogorov_um(_EPS)
     eta_l = _kolmogorov_um(100 * _EPS)
     _fragments_in(text, [
-        f"**{_EPS:.4f} W/kg**", f"**{eta:.1f} μm**", f"**{0.70e-3 * math.sqrt(_EPS / 0.70e-6):.3f} Pa**", f"**{100 * _EPS:.2f} W/kg**", f"**{eta_l:.1f} μm**",
-        f"{0.70e-3 * math.sqrt(100 * _EPS / 0.70e-6):.2f} Pa", f"{eta / 150:.2f} (average) to **{eta_l / 150:.2f}**", f"{(0.70e-6) ** 3 / (50e-6) ** 4:.4f} W/kg",
-        f"**{(0.70e-6) ** 3 / (50e-6) ** 4 * 1000 / 100:.2f} W/m³**",
+        f"= {_EPS:.4f}\\ \\mathrm{{W/kg}},",
+        f"= {eta:.1f}\\ \\mu\\mathrm{{m}},",
+        f"\\approx {0.70e-3 * math.sqrt(_EPS / 0.70e-6):.3f}\\ \\mathrm{{Pa}}.",
+        f"= {100 * _EPS:.2f}\\ \\mathrm{{W/kg}},",
+        f"= {eta_l:.1f}\\ \\mu\\mathrm{{m}},",
+        f"= {0.70e-3 * math.sqrt(100 * _EPS / 0.70e-6):.2f}\\ \\mathrm{{Pa}},",
+        f"\\approx {eta / 150:.2f}\\ \\text{{(average)}}",
+        f"\\approx {eta_l / 150:.2f}\\ \\text{{(local)}}.",
+        f"\\approx {(0.70e-6) ** 3 / (50e-6) ** 4:.4f}\\ \\mathrm{{W/kg}},",
+        f"\\approx {(0.70e-6) ** 3 / (50e-6) ** 4 * 1000 / 100:.2f}\\ \\mathrm{{W/m^3}}.",
     ])
     e2 = 50.0 / 1000
-    _fragments_in(text, [f"{e2:.3f} W/kg", f"{_kolmogorov_um(e2):.1f} μm", f"{_kolmogorov_um(50 * e2):.1f} μm", f"{0.70e-3 * math.sqrt(50 * e2 / 0.70e-6):.2f} Pa"])
+    _fragments_in(text, [
+        f"= {e2:.3f}\\ \\mathrm{{W/kg}},",
+        f"\\approx {_kolmogorov_um(e2):.1f}\\ \\mu\\mathrm{{m}},",
+        f"\\approx {_kolmogorov_um(50 * e2):.1f}\\ \\mu\\mathrm{{m}},",
+        f"\\approx {0.70e-3 * math.sqrt(50 * e2 / 0.70e-6):.2f}\\ \\mathrm{{Pa}},",
+    ])
 
 
 def test_bioreactors_design_of_experiments_and_scale_down_lessons_state_the_computed_numbers():
@@ -1526,26 +1601,55 @@ def test_bioreactors_design_of_experiments_and_scale_down_lessons_state_the_comp
     curv = sum(_CENTER) / 3 - fm
     se_curv = _CENTER_SD * math.sqrt(1 / 8 + 1 / 3)
     _fragments_in(text, [
-        f"average {hi_a:.3f}", f"average {lo_a:.3f}", f"**A = {ea:.3f}**", f"B = {eb:.3f}", f"**C = {ec:.3f}**", f"**AC** is half the difference: (1.35 − 0.80)/2 = **{eac:.3f}**",
-        f"s = **{_CENTER_SD:.2f}**", f"**{2 * _CENTER_SD / math.sqrt(8):.4f}**", f"about {_T_CRIT_2DF * 2 * _CENTER_SD / math.sqrt(8):.2f}", f"is **{curv:.4f}**",
-        f"about {curv / se_curv:.1f} standard errors", f"{math.sqrt(2):.3f} times larger",
+        f"= {hi_a:.3f} - {lo_a:.3f} = {ea:.3f},",
+        f"$B = {eb:.3f}$",
+        f"$C = {ec:.3f}$",
+        f"E_{{AC}} &= \\frac{{1.35 - 0.80}}{{2}} = {eac:.3f}.",
+        f"$s = {_CENTER_SD:.2f}$",
+        f"\\approx {2 * _CENTER_SD / math.sqrt(8):.4f},",
+        f"about ${_T_CRIT_2DF * 2 * _CENTER_SD / math.sqrt(8):.2f}$",
+        f"= 4.10 - 3.8625 = {curv:.4f},",
+        f"about ${curv / se_curv:.1f}$ standard errors",
+        f"\\approx {math.sqrt(2):.3f}\\,\\mathrm{{SE}}_{{\\mathrm{{fact}}}},",
     ])
     runs = {(-1, -1): 2.0, (1, -1): 3.0, (-1, 1): 2.6, (1, 1): 4.2}
     wa = (runs[(1, -1)] - runs[(-1, -1)] + runs[(1, 1)] - runs[(-1, 1)]) / 2
     wb = (runs[(-1, 1)] - runs[(-1, -1)] + runs[(1, 1)] - runs[(1, -1)]) / 2
     wab = ((runs[(1, 1)] - runs[(-1, 1)]) - (runs[(1, -1)] - runs[(-1, -1)])) / 2
-    _fragments_in(text, [f"= {wa:.2f} g/L", f"= {wb:.2f} g/L", f"= {wab:.2f} g/L", "2⁵ = 32", "2⁴ = 16"])
+    _fragments_in(text, [
+        f"= {wa:.2f}\\ \\mathrm{{g/L}},",
+        f"= {wb:.2f}\\ \\mathrm{{g/L}},",
+        f"= {wab:.2f}\\ \\mathrm{{g/L}},",
+        "2^5 &= 32",
+        "2^4 = 16",
+    ])
     text = reading("bioreactors", "bioreactors-13")
     sd, delta = 3.0, 6.0
     n_exact = next(n for n in range(2, 100) if two_sample_t_power(n, sd, delta) >= 0.80)
     _fragments_in(text, [
-        f"= {2.0e-10 * 1.0e7 * 1e3:.1f} mmol/(L·h)", f"**{_OUR_LARGE_S * 120:.4f} mmol/L**", f"{0.10 - _OUR_LARGE_S * 120:.4f} mmol/L", f"**{(0.10 - 0.03) / _OUR_LARGE_S:.0f} s**",
-        f"**{0.10 / _OUR_LARGE_S:.0f} s**", f"{_OUR_LARGE_S * 15:.4f} mmol/L", f"is {_OUR_LARGE_S * 120 / 0.10:.2f} in the large vessel and {_OUR_LARGE_S * 15 / 0.10:.2f}",
-        "**(-7 + (-16))/2 = -11.5**".replace("-", "−"), f"{2 * (1.96 + 0.8416) ** 2 * sd ** 2 / delta ** 2:.2f}", f"a power of {two_sample_t_power(4, sd, delta):.2f} at 4",
-        f"{two_sample_t_power(5, sd, delta):.2f} at 5", f"{two_sample_t_power(n_exact, sd, delta):.2f} at {n_exact}", f"**{n_exact} per group**", f"**{sd / math.sqrt(3):.2f}** points",
+        f"= {2.0e-10 * 1.0e7 * 1e3:.1f}\\ \\mathrm{{mmol/(L\\cdot h)}}",
+        f"\\approx {_OUR_LARGE_S * 120:.4f}\\ \\mathrm{{mmol/L}}",
+        f"= {0.10 - _OUR_LARGE_S * 120:.4f}\\ \\mathrm{{mmol/L}},",
+        f"= {(0.10 - 0.03) / _OUR_LARGE_S:.0f}\\ \\mathrm{{s}},",
+        f"= {0.10 / _OUR_LARGE_S:.0f}\\ \\mathrm{{s}},",
+        f"\\approx {_OUR_LARGE_S * 15:.4f}\\ \\mathrm{{mmol/L}},",
+        f"\\mathrm{{Da}}_{{\\mathrm{{large}}}} &= \\frac{{0.0667}}{{0.10}} \\approx {_OUR_LARGE_S * 120 / 0.10:.2f},",
+        f"\\mathrm{{Da}}_{{\\mathrm{{small}}}} = \\frac{{0.0083}}{{0.10}} \\approx {_OUR_LARGE_S * 15 / 0.10:.2f}.",
+        "E_{\\mathrm{loop}} &= \\frac{-7 + (-16)}{2} = -11.5\\ \\text{points},",
+        f"\\approx {2 * (1.96 + 0.8416) ** 2 * sd ** 2 / delta ** 2:.2f}",
+        f"\\text{{power}}(n=4) &\\approx {two_sample_t_power(4, sd, delta):.2f},",
+        f"\\text{{power}}(n=5) \\approx {two_sample_t_power(5, sd, delta):.2f},",
+        f"\\text{{power}}(n={n_exact}) \\approx {two_sample_t_power(n_exact, sd, delta):.2f}",
+        f"n = {n_exact}\\ \\text{{per group}}.",
+        f"\\approx {sd / math.sqrt(3):.2f}\\ \\text{{points}},",
     ])
     our2 = 2.0e-10 * 6.0e6 * 1e3 / 3600
-    _fragments_in(text, [f"{our2 * 1e4:.2f} × 10⁻⁴ mmol/(L·s)", f"{our2 * 90:.3f} mmol/L", f"{(0.08 - 0.03) / our2:.0f} s", f"Da = {our2 * 90 / 0.08:.2f}"])
+    _fragments_in(text, [
+        f"= {our2 * 1e4:.2f} \\times 10^{{-4}}\\ \\mathrm{{mmol/(L\\cdot s)}},",
+        f"= {our2 * 90:.3f}\\ \\mathrm{{mmol/L}}",
+        f"= {(0.08 - 0.03) / our2:.0f}\\ \\mathrm{{s}},",
+        f"\\mathrm{{Da}} = \\frac{{0.030}}{{0.08}} \\approx {our2 * 90 / 0.08:.2f},",
+    ])
     assert n_exact == 6
 
 
@@ -2836,9 +2940,15 @@ def test_signals_control_poles_second_order_and_bode_lessons_state_the_computed_
     t_sw = _sc_last_exit(_sc_step_second_order(5.0, 4.0, 12.0, 10.0), 3.0)
     y_rhp = dict(_sc_step_second_order(2.0, 1.0, 1.0, 0.5001, zero=0.5))
     _fragments_in(text, [
-        "B = 20/((−2)(−2 + 10)) = **−1.25** and C = 20/((−10)(−10 + 2)) = **0.25**", f"= **{y1[min(y1, key=lambda t: abs(t - 0.5))]:.4f}**", f"(the exact value for this response is {t_s1:.2f} s)",
-        "y(∞) = 5 × 4/10 = **2.0**", f"which at t = 0.5 is **−{abs(y_rhp[min(y_rhp, key=lambda t: abs(t - 0.5))]):.4f}**",
-        "G(0) = 12/(1 × 4) = **3**", f"y(2) = 3 − 4 × {math.exp(-2):.4f} + {math.exp(-8):.4f} = **{yw[min(yw, key=lambda t: abs(t - 2.0))]:.3f}**", f"the exact 2% time is {t_sw:.2f} s",
+        "\\frac{20}{(-2)(-2 + 10)} = \\mathbf{-1.25},",
+        "\\frac{20}{(-10)(-10 + 2)} = \\mathbf{0.25}.",
+        f"= \\mathbf{{{y1[min(y1, key=lambda t: abs(t - 0.5))]:.4f}}}.",
+        f"(the exact value for this response is ${t_s1:.2f}\\,\\mathrm{{s}}$,",
+        "= \\frac{5 \\times 4}{10} = \\mathbf{2.0}.",
+        f"= \\mathbf{{-{abs(y_rhp[min(y_rhp, key=lambda t: abs(t - 0.5))]):.4f}}}.",
+        "= \\frac{12}{1 \\times 4} = \\mathbf{3}.",
+        f"y(2) = 3 - 4\\,e^{{-2}} + e^{{-8}} = 3 - 4 \\times {math.exp(-2):.4f} + {math.exp(-8):.4f} = \\mathbf{{{yw[min(yw, key=lambda t: abs(t - 2.0))]:.3f}}}.",
+        f"is ${t_sw:.2f}\\,\\mathrm{{s}}$.",
     ])
     text = reading("signals-control", "signals-control-8")
     wn, wd = 2 * math.pi * 20, 2 * math.pi * 20 * math.sqrt(1 - 0.0625)
@@ -2846,30 +2956,51 @@ def test_signals_control_poles_second_order_and_bode_lessons_state_the_computed_
     mp_c = dict(_sc_step_second_order(12.0, 100.0, 100.0, 1.0, dt=1e-4))
     mp_c = 100 * (max(mp_c.values()) - 1)
     _fragments_in(text, [
-        f"ωn = 2π × 20 = {wn:.1f} rad/s", f"The poles are −{0.25 * wn:.1f} ± j{wd:.1f}", f"ωd = **{wd:.2f} rad/s**", f"the overshoot is **{_SC_OVERSHOOT:.2f}%**",
-        f"the peak time is **{_SC_PEAK_T:.2f} ms**", f"the settling time is **{4 / (0.25 * wn) * 1000:.1f} ms**", f"ζ = **{z_c:.4f}**", f"the overshoot is {mp_c:.2f}%",
-        "which is **2.0** for ζ = 0.25", f"the amplitude ratio is {abs(1 / ((1j * 0.6) ** 2 + 2 * 0.25 * 1j * 0.6 + 1)):.3f}", f"for ζ = 0.64 it is {abs(1 / ((1j * 0.6) ** 2 + 2 * 0.64 * 1j * 0.6 + 1)):.4f}",
+        f"\\omega_n &= 2\\pi \\times 20 = {wn:.1f}\\,\\mathrm{{rad/s}},",
+        f"= -{0.25 * wn:.1f} \\pm j\\,{wd:.1f}\\,\\mathrm{{rad/s}},",
+        f"= \\mathbf{{{wd:.2f}\\,\\mathrm{{rad/s}}}},",
+        f"= \\mathbf{{{_SC_OVERSHOOT:.2f}\\%}},",
+        f"= \\mathbf{{{_SC_PEAK_T:.2f}\\,\\mathrm{{ms}}}},",
+        f"= \\mathbf{{{4 / (0.25 * wn) * 1000:.1f}\\,\\mathrm{{ms}}}}.",
+        f"$\\zeta = \\mathbf{{{z_c:.4f}}}$",
+        f"an overshoot of ${mp_c:.2f}\\%$",
+        "which equals $\\mathbf{2.0}$ for $\\zeta = 0.25$",
+        f"= {abs(1 / ((1j * 0.6) ** 2 + 2 * 0.25 * 1j * 0.6 + 1)):.3f},",
+        f"at $\\zeta = 0.64$, the amplitude ratio is ${abs(1 / ((1j * 0.6) ** 2 + 2 * 0.64 * 1j * 0.6 + 1)):.4f}$",
     ])
     wn2 = 2 * math.pi * 10
     wd2 = wn2 * math.sqrt(1 - 0.4 ** 2)
     t2, os2 = _sc_second_order_peak(0.4, wn2)
     _fragments_in(text, [
-        f"ωn = 2π × 10 = {wn2:.2f} rad/s and ωd = {wn2:.2f} × √(1 − 0.4²) = {wd2:.2f} rad/s", f"= {os2:.2f}%", f"t_p = π/{wd2:.2f} = {math.pi / wd2:.4f} s = {t2:.2f} ms",
-        f"t_s = 4/(0.4 × {wn2:.2f}) = {4 / (0.4 * wn2):.4f} s = {4 / (0.4 * wn2) * 1000:.1f} ms", f"= **{abs(1 / ((1j * 0.6) ** 2 + 2 * 0.4 * 1j * 0.6 + 1)):.3f}**",
+        f"\\omega_n &= 2\\pi \\times 10 = {wn2:.2f}\\,\\mathrm{{rad/s}},",
+        f"\\omega_d &= {wn2:.2f} \\times \\sqrt{{1 - 0.4^2}} = {wd2:.2f}\\,\\mathrm{{rad/s}}.",
+        f"= {os2:.2f}\\%.",
+        f"t_p &= \\frac{{\\pi}}{{{wd2:.2f}}} = {math.pi / wd2:.4f}\\,\\mathrm{{s}} = {t2:.2f}\\,\\mathrm{{ms}},",
+        f"t_s &= \\frac{{4}}{{0.4 \\times {wn2:.2f}}} = {4 / (0.4 * wn2):.4f}\\,\\mathrm{{s}} = {4 / (0.4 * wn2) * 1000:.1f}\\,\\mathrm{{ms}}.",
+        f"= \\mathbf{{{abs(1 / ((1j * 0.6) ** 2 + 2 * 0.4 * 1j * 0.6 + 1)):.3f}}},",
     ])
     text = reading("signals-control", "signals-control-9")
     g05 = _sc_G(0.5)
     ph_total = -math.degrees(cmath.phase(g05))
     f2 = 1 / (1 + 1j)
     _fragments_in(text, [
-        f"0.5 = **{20 * math.log10(0.5):.2f} dB**".replace("-", "−"), "1/τ = **0.1 rad/min**", f"the magnitude is {0.5 / math.sqrt(2):.4f}, which is {20 * math.log10(0.5 / math.sqrt(2)):.2f} dB".replace("-", "−"),
-        f"= {abs(0.5 / (1 + 5j)):.5f}, which is **−{abs(20 * math.log10(abs(g05))):.2f} dB**", f"−atan(5) = −{math.degrees(math.atan(5)):.2f}°", f"−0.5 × 1 rad = −{math.degrees(0.5):.2f}°",
-        f"the total phase is **−{ph_total:.2f}°**", f"time lag of {math.radians(ph_total):.4f} rad/0.5 = **{math.radians(ph_total) / 0.5:.3f} min**",
-        f"= {abs(f2):.4f} ({20 * math.log10(abs(f2)):.2f} dB) and adds −45°".replace("-", "−"), f"**−{abs(20 * math.log10(abs(g05 * f2))):.2f} dB**", f"**−{ph_total + 45:.2f}°**",
+        f"20\\log_{{10}}(0.5) = \\mathbf{{{20 * math.log10(0.5):.2f}\\,\\mathrm{{dB}}}},",
+        "\\frac{1}{\\tau} = \\mathbf{0.1\\,\\mathrm{rad/min}}",
+        f"= {0.5 / math.sqrt(2):.4f} \\implies 20\\log_{{10}}({0.5 / math.sqrt(2):.4f}) = {20 * math.log10(0.5 / math.sqrt(2)):.2f}\\,\\mathrm{{dB}}.",
+        f"= {abs(0.5 / (1 + 5j)):.5f} \\implies 20\\log_{{10}}({abs(0.5 / (1 + 5j)):.5f}) = \\mathbf{{-{abs(20 * math.log10(abs(g05))):.2f}\\,\\mathrm{{dB}}}},",
+        f"-\\arctan(5) = -{math.degrees(math.atan(5)):.2f}^\\circ,",
+        f"-0.5 \\times 1\\,\\mathrm{{rad}} = -{math.degrees(0.5):.2f}^\\circ,",
+        f"= \\mathbf{{-{ph_total:.2f}^\\circ}}",
+        f"\\frac{{{math.radians(ph_total):.4f}\\,\\mathrm{{rad}}}}{{0.5\\,\\mathrm{{rad/min}}}} = \\mathbf{{{math.radians(ph_total) / 0.5:.3f}\\,\\mathrm{{min}}}}.",
+        f"= {abs(f2):.4f} \\quad ({20 * math.log10(abs(f2)):.2f}\\,\\mathrm{{dB}}), \\qquad \\angle F(j0.5) = -\\arctan(1) = -45^\\circ,",
+        f"= \\mathbf{{-{abs(20 * math.log10(abs(g05 * f2))):.2f}\\,\\mathrm{{dB}}}},",
+        f"= \\mathbf{{-{ph_total + 45:.2f}^\\circ}}.",
     ])
     g2 = _sc_G(0.5, 2.0, 4.0, 0.5)
     _fragments_in(text, [
-        f"= {abs(g2):.4f}, which is **{20 * math.log10(abs(g2)):.2f} dB**".replace("-", "−"), f"a total of **−{-math.degrees(cmath.phase(g2)):.2f}°**", f"= **{-cmath.phase(g2) / 0.5:.3f} min**",
+        f"= {abs(g2):.4f} \\implies 20\\log_{{10}}({abs(g2):.4f}) = \\mathbf{{{20 * math.log10(abs(g2)):.2f}\\,\\mathrm{{dB}}}}.",
+        f"= \\mathbf{{-{(-math.degrees(cmath.phase(g2))):.2f}^\\circ}}",
+        f"= \\mathbf{{{-cmath.phase(g2) / 0.5:.3f}\\,\\mathrm{{min}}}}.",
     ])
 
 
@@ -2882,10 +3013,20 @@ def test_signals_control_margin_pi_sampling_and_capstone_lessons_state_the_compu
     zeta = _SC_PM20 / 100
     mp = 100 * math.exp(-math.pi * zeta / math.sqrt(1 - zeta ** 2))
     _fragments_in(text, [
-        f"ω_gc = √99/10 = **{_SC_WGC20:.3f} rad/min**", f"= −{-math.degrees(cmath.phase(_SC_LOOP20(_SC_WGC20))):.2f}°, so the **phase margin is {_SC_PM20:.1f}°**",
-        f"ω_pc = **{_SC_WPC:.3f} rad/min**", f"The **gain margin is {_SC_GM:.3f}**", f"= **{20 * _SC_GM:.1f} W/°C**", f"{2 * math.pi / _SC_WPC:.2f} min",
-        f"= **{math.radians(_SC_PM20) / _SC_WGC20:.3f} min**", f"| 10 | 5 | {w10:.3f} | {pm10:.1f}° |", f"| 20 | 10 | {_SC_WGC20:.3f} | {_SC_PM20:.1f}° |", f"| 30 | 15 | {w30:.3f} | {pm30:.1f}° |",
-        f"ζ ≈ {zeta:.2f} and an overshoot of about {mp:.0f}%", f"gives ω_gc = {w45:.3f} rad/min", f"**K_p = {kp45:.2f} W/°C**",
+        f"\\omega_{{\\mathrm{{gc}}}} = \\frac{{\\sqrt{{99}}}}{{10}} = \\mathbf{{{_SC_WGC20:.3f}\\,\\mathrm{{rad/min}}}},",
+        f"= -{-math.degrees(cmath.phase(_SC_LOOP20(_SC_WGC20))):.2f}^\\circ,",
+        f"\\mathrm{{PM}} &= 180^\\circ - {-math.degrees(cmath.phase(_SC_LOOP20(_SC_WGC20))):.2f}^\\circ = \\mathbf{{{_SC_PM20:.1f}^\\circ}}",
+        f"\\omega_{{\\mathrm{{pc}}}} = \\mathbf{{{_SC_WPC:.3f}\\,\\mathrm{{rad/min}}}},",
+        f"\\mathrm{{GM}} &= \\frac{{1}}{{0.6116}} = \\mathbf{{{_SC_GM:.3f}}}",
+        f"= \\mathbf{{{20 * _SC_GM:.1f}\\,\\mathrm{{W}}/^\\circ\\mathrm{{C}}}},",
+        f"= {2 * math.pi / _SC_WPC:.2f}\\,\\mathrm{{min}}.",
+        f"= \\mathbf{{{math.radians(_SC_PM20) / _SC_WGC20:.3f}\\,\\mathrm{{min}}}}.",
+        f"| 10 | 5 | {w10:.3f} | {pm10:.1f}° |",
+        f"| 20 | 10 | {_SC_WGC20:.3f} | {_SC_PM20:.1f}° |",
+        f"| 30 | 15 | {w30:.3f} | {pm30:.1f}° |",
+        f"$\\zeta \\approx {zeta:.2f}$ and a step overshoot of about ${mp:.0f}\\%$",
+        f"\\omega_{{\\mathrm{{gc}}}} = {w45:.3f}\\,\\mathrm{{rad/min}},",
+        f"K_p = \\frac{{9.02}}{{0.5}} = \\mathbf{{{kp45:.2f}\\,\\mathrm{{W}}/^\\circ\\mathrm{{C}}}}.",
     ])
     k2 = _sc_G(1.0, 1.2, 5.0, 2.0)
     loop2 = lambda w: 2.0 * _sc_G(w, 1.2, 5.0, 2.0)                           # noqa: E731
@@ -2893,7 +3034,11 @@ def test_signals_control_margin_pi_sampling_and_capstone_lessons_state_the_compu
     wpc2 = _sc_phase_crossover(loop2, 0.5, 1.2)
     gm2 = 1 / abs(loop2(wpc2))
     _fragments_in(text, [
-        f"ω_gc = {w2:.4f} rad/min", f"so the phase margin is **{pm2:.1f}°**", f"ω_pc = {wpc2:.4f} rad/min", f"so the gain margin is **{gm2:.3f}**", f"= **{math.radians(pm2) / w2:.3f} min**",
+        f"= {w2:.4f}\\,\\mathrm{{rad/min}}.",
+        f"= \\mathbf{{{pm2:.1f}^\\circ}}",
+        f"\\omega_{{\\mathrm{{pc}}}} = {wpc2:.4f}\\,\\mathrm{{rad/min}},",
+        f"\\mathrm{{GM}} = \\frac{{1}}{{0.5232}} = \\mathbf{{{gm2:.3f}}}",
+        f"= \\mathbf{{{math.radians(pm2) / w2:.3f}\\,\\mathrm{{min}}}},",
     ])
     assert k2 != 0
     text = reading("signals-control", "signals-control-11")
@@ -2905,21 +3050,42 @@ def test_signals_control_margin_pi_sampling_and_capstone_lessons_state_the_compu
         table.append(f"| {lam:g} | {kp:.3f} | {w:.4f} | {pm:.1f}° |")
     pm_zn, w_zn = _sc_pm(_sc_pi_loop(_SC_KP_ZN, _SC_PU / 1.2))
     _fragments_in(text, table + [
-        f"K_p = 10/(0.5 × (2 + 1)) = **{20 / 3:.3f} W/°C**", f"K_i = {20 / 3:.3f}/10 = **{20 / 30:.3f} W/(°C·min)**", f"ω_gc = {20 / 3:.3f} × 0.5/10 = **{w_c:.4f} rad/min**", f"PM = 90° − {math.degrees(w_c):.2f}° = **{pm_c:.1f}°**",
-        f"K_u = {20 * _SC_GM:.1f} W/°C and P_u = 2π/{_SC_WPC:.3f} = {_SC_PU:.2f} min", f"K_p = 0.45 K_u = **{_SC_KP_ZN:.2f} W/°C**", f"T_i = P_u/1.2 = **{_SC_PU / 1.2:.2f} min**",
-        f"a crossover at {w_zn:.3f} rad/min and a phase margin of only {pm_zn:.1f}°", f"{20 / 30:.3f} × 1.8 × 7 = **{20 / 30 * 1.8 * 7:.1f} W**",
+        f"K_p &= \\frac{{10}}{{0.5 \\times (2 + 1)}} = \\mathbf{{{20 / 3:.3f}\\,\\mathrm{{W}}/^\\circ\\mathrm{{C}}}},",
+        f"K_i = \\frac{{{20 / 3:.3f}}}{{10}} = \\mathbf{{{20 / 30:.3f}\\,\\mathrm{{W}}/(^\\circ\\mathrm{{C}}\\cdot\\mathrm{{min}})}},",
+        f"\\omega_{{\\mathrm{{gc}}}} &= \\frac{{{20 / 3:.3f} \\times 0.5}}{{10}} = \\mathbf{{{w_c:.4f}\\,\\mathrm{{rad/min}}}},",
+        f"= 90^\\circ - {math.degrees(w_c):.2f}^\\circ = \\mathbf{{{pm_c:.1f}^\\circ}}.",
+        f"$K_u = {20 * _SC_GM:.1f}\\,\\mathrm{{W}}/^\\circ\\mathrm{{C}}$ and $P_u = 2\\pi/{_SC_WPC:.3f} = {_SC_PU:.2f}\\,\\mathrm{{min}}$",
+        f"K_p = 0.45\\,K_u = \\mathbf{{{_SC_KP_ZN:.2f}\\,\\mathrm{{W}}/^\\circ\\mathrm{{C}}}},",
+        f"T_i = \\frac{{P_u}}{{1.2}} = \\mathbf{{{_SC_PU / 1.2:.2f}\\,\\mathrm{{min}}}},",
+        f"at $\\omega_{{\\mathrm{{gc}}}} = {w_zn:.3f}\\,\\mathrm{{rad/min}}$ with a phase margin of only ${pm_zn:.1f}^\\circ$",
+        f"\\Delta u_I = {20 / 30:.3f}\\,\\frac{{\\mathrm{{W}}}}{{^\\circ\\mathrm{{C}}\\cdot\\mathrm{{min}}}} \\times 1.8\\,^\\circ\\mathrm{{C}} \\times 7\\,\\mathrm{{min}} = \\mathbf{{{20 / 30 * 1.8 * 7:.1f}\\,\\mathrm{{W}}}}",
     ])
     kp3 = 5 / (1.2 * (3 + 2))
     pm3, w3 = _sc_pm(_sc_pi_loop(kp3, 5.0, k=1.2, tau=5.0, theta=2.0))
-    _fragments_in(text, [f"= **{kp3:.3f}**", f"ω_gc = {kp3:.3f} × 1.2/5 = {w3:.3f} rad/min", f"= **{pm3:.1f}°**"])
+    _fragments_in(text, [
+        f"= \\mathbf{{{kp3:.3f}}},",
+        f"= \\frac{{{kp3:.3f} \\times 1.2}}{{5}} = {w3:.3f}\\,\\mathrm{{rad/min}},",
+        f"= \\mathbf{{{pm3:.1f}^\\circ}}.",
+    ])
     text = reading("signals-control", "signals-control-12")
     zoh_deg = math.degrees((1 / 3) * 0.25)
     pm_s = _sc_pm(_sc_pi_loop(20 / 3, 10.0))[0] - zoh_deg
     _fragments_in(text, [
-        f"appears at |50 − 80| = **{_sc_alias(50.0):.0f} Hz**", f"appears at |140 − 2 × 80| = **{_sc_alias(140.0):.0f} Hz**", f"| 50 | {_sc_alias(50.0):.0f} |", f"| 100 | {_sc_alias(100.0):.0f} |",
-        f"is **{abs(1 / (1 + 2.5j)):.4f}** ({20 * math.log10(abs(1 / (1 + 2.5j))):.1f} dB)".replace("-", "−"), f"= {(1 / 3) * 0.25:.4f} rad = **{zoh_deg:.2f}°**, reducing the margin to {pm_s:.1f}°", "should not exceed **0.3 min**",
-        f"the new command is 22.0 + {20 / 3:.3f} × (0.9 − 1.2) + {20 / 3:.3f} × (0.25/10) × 0.9 = **{22.0 + 20 / 3 * -0.3 + 20 / 3 * 0.025 * 0.9:.2f} W**", f"a = **{math.exp(-0.025):.5f}**", f"gives {10 * (1 - math.exp(-1)):.4f} °C".replace(f"{10 * (1 - math.exp(-1)):.4f}", f"{functools.reduce(lambda y, _: math.exp(-0.025) * y + 0.5 * (1 - math.exp(-0.025)) * 20, range(40), 0.0):.4f}"),
-        f"|60 − 100| = **{_sc_alias(60.0, 100.0):.0f} Hz**", f"= **{abs(1 / (1 + 4j)):.4f}**", "= **0.5 min**", "= **2.7083**",
+        f"|50 - 80| = \\mathbf{{{_sc_alias(50.0):.0f}\\,\\mathrm{{Hz}}}},",
+        f"|140 - 2 \\times 80| = \\mathbf{{{_sc_alias(140.0):.0f}\\,\\mathrm{{Hz}}}}.",
+        f"| 50 | {_sc_alias(50.0):.0f} |",
+        f"| 100 | {_sc_alias(100.0):.0f} |",
+        f"= \\mathbf{{{abs(1 / (1 + 2.5j)):.4f}}} \\quad ({20 * math.log10(abs(1 / (1 + 2.5j))):.1f}\\,\\mathrm{{dB}}).",
+        f"= {(1 / 3) * 0.25:.4f}\\,\\mathrm{{rad}} = \\mathbf{{{zoh_deg:.2f}^\\circ}},",
+        f"- {zoh_deg:.2f}^\\circ = {pm_s:.1f}^\\circ.",
+        "= \\mathbf{0.3\\,\\mathrm{min}}.",
+        f"u[k] = 22.0 + {20 / 3:.3f} \\times (0.9 - 1.2) + {20 / 3:.3f} \\times \\frac{{0.25}}{{10}} \\times 0.9 = \\mathbf{{{22.0 + 20 / 3 * -0.3 + 20 / 3 * 0.025 * 0.9:.2f}\\,\\mathrm{{W}}}}.",
+        f"e^{{-0.025}} = \\mathbf{{{math.exp(-0.025):.5f}}}",
+        f"= {10 * (1 - math.exp(-1)):.4f}\\,^\\circ\\mathrm{{C}},".replace(f"{10 * (1 - math.exp(-1)):.4f}", f"{functools.reduce(lambda y, _: math.exp(-0.025) * y + 0.5 * (1 - math.exp(-0.025)) * 20, range(40), 0.0):.4f}"),
+        f"|60 - 100| = \\mathbf{{{_sc_alias(60.0, 100.0):.0f}\\,\\mathrm{{Hz}}}}.",
+        f"= \\mathbf{{{abs(1 / (1 + 4j)):.4f}}}.",
+        "= \\mathbf{0.5\\,\\mathrm{min}};",
+        "= \\mathbf{2.7083}.",
     ])
     text = reading("signals-control", "signals-control-13")
     pm0, w0 = _SC_PM0, _SC_W0
@@ -2932,14 +3098,26 @@ def test_signals_control_margin_pi_sampling_and_capstone_lessons_state_the_compu
     os1 = 100 * math.exp(-math.pi * zeta1 / math.sqrt(1 - zeta1 ** 2))
     w45 = _sc_pm(lambda w: _sc_pi_loop(_SC_KP45, 10.0, tf=1.0)(w))[1]
     _fragments_in(text, rows + [
-        f"**ω_gc = {w0:.4f} rad/min**", f"= **{pm0:.1f}°**", f"**−{math.degrees(math.atan(w0)):.2f}°**", f"**ω_gc = {w1:.4f} rad/min**", f"**phase margin falls from {pm0:.1f}° to {pm1:.1f}°**",
-        f"overshoot of about {os1:.0f}%", f"The delay margin is {math.radians(pm1):.4f}/{w1:.4f} = {math.radians(pm1) / w1:.2f} min", f"**ω_gc = {w45:.4f} rad/min**", f"= **{_SC_KP45:.2f} W/°C**",
-        f"a reduction of **{100 * (40 / 3 - _SC_KP45) / (40 / 3):.0f}%**",
+        f"\\omega_{{\\mathrm{{gc}}}} &= \\mathbf{{{w0:.4f}\\,\\mathrm{{rad/min}}}},",
+        f"= \\mathbf{{{pm0:.1f}^\\circ}}.",
+        f"= \\mathbf{{-{math.degrees(math.atan(w0)):.2f}^\\circ}}$",
+        f"= \\mathbf{{{w1:.4f}\\,\\mathrm{{rad/min}}}}.",
+        f"**phase margin falls from ${pm0:.1f}^\\circ$ to ${pm1:.1f}^\\circ$**",
+        f"an overshoot of about ${os1:.0f}\\%$",
+        f"\\mathrm{{DM}}_1 &= \\frac{{{math.radians(pm1):.4f}\\,\\mathrm{{rad}}}}{{{w1:.4f}\\,\\mathrm{{rad/min}}}} = {math.radians(pm1) / w1:.2f}\\,\\mathrm{{min}}.",
+        f"\\omega_{{\\mathrm{{gc}}}} = \\mathbf{{{w45:.4f}\\,\\mathrm{{rad/min}}}},",
+        f"= \\mathbf{{{_SC_KP45:.2f}\\,\\mathrm{{W}}/^\\circ\\mathrm{{C}}}},",
+        f"= \\mathbf{{{100 * (40 / 3 - _SC_KP45) / (40 / 3):.0f}\\%}}\\text{{ reduction}}.",
     ])
     kp2 = 5 / (1.2 * (2 + 2))
     pm2_0, _ = _sc_pm(_sc_pi_loop(kp2, 5.0, k=1.2, tau=5.0, theta=2.0))
     pm2_1, w2_1 = _sc_pm(_sc_pi_loop(kp2, 5.0, k=1.2, tau=5.0, theta=2.0, tf=1.5))
-    _fragments_in(text, [f"= **{pm2_0:.1f}°**", f"ω_gc = {w2_1:.4f} rad/min, and the phase margin is **{pm2_1:.1f}°**, a loss of {pm2_0 - pm2_1:.1f}°"])
+    _fragments_in(text, [
+        f"= \\mathbf{{{pm2_0:.1f}^\\circ}}.",
+        f"\\omega_{{\\mathrm{{gc}},1}} = {w2_1:.4f}\\,\\mathrm{{rad/min}},",
+        f"= \\mathbf{{{pm2_1:.1f}^\\circ}},",
+        f"a phase-margin loss of ${pm2_0:.1f}^\\circ - {pm2_1:.1f}^\\circ = {pm2_0 - pm2_1:.1f}^\\circ$.",
+    ])
 
 
 def test_signals_control_lab_text_and_keys_agree_with_the_dataset():
@@ -3265,10 +3443,18 @@ def test_differential_equations_chamber_resonance_and_phase_portrait_lessons_sta
     peak_y = _DE_PEAK_Y
     pulse30 = _de_pulse(30.0)
     _fragments_in(text, [
-        "so τ = **40 min**", f"= **{_DE_STEP60:.4f}** of the new concentration", f"= **{t95:.1f} min**", f"the offset is 0.02 × 40 = **{0.02 * 580.0 - _de_at(_DE_RAMP, 580.0):.1f} mM**",
-        f"ω = 2π/120 = {2 * math.pi / 120:.5f} rad/min and ωτ = {2 * math.pi / 120 * 40:.3f}", f"the amplitude is multiplied by **{_DE_SINE_AMP:.4f}**", f"the phase lag is {math.degrees(_DE_SINE_PHASE):.1f}°",
-        f"the time lag is φ/ω = **{_DE_SINE_PHASE / (2 * math.pi / 120):.1f} min**", f"attenuated to {1 / math.sqrt(1 + (2 * math.pi / 10 * 40) ** 2):.3f} of its amplitude",
-        f"= **{_DE_PEAK_T:.1f} min** at {peak_y:.4f} c₀", f"the chamber has reached {pulse30:.4f} c₀", f"= **{_de_pulse(60.0):.4f} c₀**",
+        "\\tau = \\frac{20}{0.5} = 40\\,\\mathrm{min}",
+        f"\\approx {_DE_STEP60:.4f}$ of the new concentration",
+        f"\\approx {t95:.1f}\\,\\mathrm{{min}},",
+        f"a\\tau = 0.02 \\times 40 = {0.02 * 580.0 - _de_at(_DE_RAMP, 580.0):.1f}\\,\\mathrm{{mM}},",
+        f"\\omega &= \\frac{{2\\pi}}{{120}} \\approx {2 * math.pi / 120:.5f}\\,\\mathrm{{rad/min}}, \\qquad \\omega\\tau = \\frac{{2\\pi}}{{3}} \\approx {2 * math.pi / 120 * 40:.3f},",
+        f"\\approx {_DE_SINE_AMP:.4f},",
+        f"\\phi &= \\arctan({2 * math.pi / 120 * 40:.3f}) \\approx {math.degrees(_DE_SINE_PHASE):.1f}^\\circ",
+        f"\\frac{{\\phi}}{{\\omega}} \\approx {_DE_SINE_PHASE / (2 * math.pi / 120):.1f}\\,\\mathrm{{min}}.",
+        f"\\frac{{1}}{{\\sqrt{{1 + (8\\pi)^2}}}} \\approx {1 / math.sqrt(1 + (2 * math.pi / 10 * 40) ** 2):.3f}",
+        f"rises to ${peak_y:.4f}\\,c_0$ at ${_DE_PEAK_T:.1f}\\,\\mathrm{{min}}$",
+        f"\\approx {pulse30:.4f}\\,c_0,",
+        f"\\approx {_de_pulse(60.0):.4f}\\,c_0.",
     ])
     tau2 = 15 / 0.4
     w2 = 2 * math.pi / 90
@@ -3276,8 +3462,12 @@ def test_differential_equations_chamber_resonance_and_phase_portrait_lessons_sta
     sine2 = _de_chamber(lambda t: math.sin(w2 * t), tau=tau2, t_end=1200.0)
     amp2, ph2 = _de_sine_fit(sine2, w2, 900.0)
     _fragments_in(text, [
-        f"τ = 15/0.4 = **{tau2:.1f} min**", f"= **{_de_at(traj2, 50.0):.4f}**", f"ω = 2π/90 = {w2:.5f} rad/min, ωτ = {w2 * tau2:.3f}", f"= **{amp2:.4f}**",
-        f"φ = atan({w2 * tau2:.3f}) = {math.degrees(ph2):.1f}° and the time lag is φ/ω = **{ph2 / w2:.1f} min**",
+        f"\\frac{{15}}{{0.4}} = {tau2:.1f}\\,\\mathrm{{min}}.",
+        f"\\approx {_de_at(traj2, 50.0):.4f}.",
+        f"\\omega &= \\frac{{2\\pi}}{{90}} \\approx {w2:.5f}\\,\\mathrm{{rad/min}}, \\qquad \\omega\\tau = {w2:.5f} \\times {tau2:.1f} \\approx {w2 * tau2:.3f},",
+        f"\\approx {amp2:.4f}.",
+        f"\\phi = \\arctan({w2 * tau2:.3f}) \\approx {math.degrees(ph2):.1f}^\\circ",
+        f"\\Delta t = \\frac{{\\phi}}{{\\omega}} \\approx {ph2 / w2:.1f}\\,\\mathrm{{min}}.",
     ])
     text = reading("differential-equations", "differential-equations-8")
     wn, zeta = 20.0, 0.15
@@ -3285,9 +3475,17 @@ def test_differential_equations_chamber_resonance_and_phase_portrait_lessons_sta
     delta = math.log(_DE_PEAKS[0][1] / _DE_PEAKS[1][1])
     r_peak = math.sqrt(1 - 2 * zeta ** 2)
     _fragments_in(text, [
-        f"ωn = √(80/0.2) = **{wn:.0f} rad/s** ({wn / (2 * math.pi):.2f} Hz)", f"ζ = 1.2/8 = **{zeta}**", f"ωd = {wd:.3f} rad/s, and the damped period is 2π/ωd = **{2 * math.pi / wd:.4f} s**",
-        f"= **{delta:.4f}**", f"e^(−3δ) = **{_DE_PEAKS[3][1] / _DE_PEAKS[0][1]:.4f}** of its starting value", f"after ten cycles it is {100 * _DE_PEAKS[0][1] ** 0 * math.exp(-10 * delta):.3f}% of it",
-        f"(F/k)/(2ζ) = **{_de_forced_amplitude(1.0):.2f} mm**", f"at r = √(1 − 2ζ²) = {r_peak:.4f}, where X = {_de_forced_amplitude(r_peak):.2f} mm", f"X = **{_de_forced_amplitude(0.5):.2f} mm**", "approximately 2ζωn = **6.0 rad/s**",
+        f"\\omega_n &= \\sqrt{{\\frac{{80}}{{0.2}}}} = {wn:.0f}\\,\\mathrm{{rad/s}} \\quad \\left(f_n = \\frac{{\\omega_n}}{{2\\pi}} \\approx {wn / (2 * math.pi):.2f}\\,\\mathrm{{Hz}}\\right),",
+        f"\\zeta = \\frac{{1.2}}{{8}} = {zeta},",
+        f"\\omega_d &= 20\\sqrt{{1 - 0.15^2}} \\approx {wd:.3f}\\,\\mathrm{{rad/s}}, \\qquad T_d = \\frac{{2\\pi}}{{\\omega_d}} \\approx {2 * math.pi / wd:.4f}\\,\\mathrm{{s}}.",
+        f"\\approx {delta:.4f},",
+        f"e^{{-3\\delta}} \\approx {_DE_PEAKS[3][1] / _DE_PEAKS[0][1]:.4f},",
+        f"and after ten cycles it is ${100 * _DE_PEAKS[0][1] ** 0 * math.exp(-10 * delta):.3f}\\%$ of it.",
+        f"\\approx {_de_forced_amplitude(1.0):.2f}\\,\\mathrm{{mm}}.",
+        f"r_{{\\mathrm{{peak}}}} &= \\sqrt{{1 - 2\\zeta^2}} = \\sqrt{{1 - 2(0.15)^2}} \\approx {r_peak:.4f},",
+        f"\\approx {_de_forced_amplitude(r_peak):.2f}\\,\\mathrm{{mm}}.",
+        f"\\approx {_de_forced_amplitude(0.5):.2f}\\,\\mathrm{{mm}},",
+        "= 2 \\times 0.15 \\times 20 = 6.0\\,\\mathrm{rad/s}.",
     ])
     # the half-power width of the exact amplitude curve is within 3% of the approximation 2*zeta*wn
     amp = lambda w: 1 / math.sqrt((1 - (w / wn) ** 2) ** 2 + (2 * zeta * w / wn) ** 2)          # noqa: E731
@@ -3298,16 +3496,28 @@ def test_differential_equations_chamber_resonance_and_phase_portrait_lessons_sta
     w2n = math.sqrt(20 / 0.05)
     wd2 = w2n * math.sqrt(1 - 0.2 ** 2)
     _fragments_in(text, [
-        f"ωn = √(20/0.05) = **{w2n:.0f} rad/s**", f"ζ = 0.4/(2√(20 × 0.05)) = **0.2**, so ωd = {w2n:.0f} × √(1 − 0.2²) = {wd2:.3f} rad/s", f"= **{2 * math.pi * 0.2 / math.sqrt(1 - 0.04):.4f}**",
-        f"X = {1000 * 0.2 / 20:.1f}/(2 × 0.2) = **{_de_forced_amplitude(1.0, zeta=0.2, wn=w2n, m=0.05, force=0.2):.1f} mm**",
+        f"\\omega_n &= \\sqrt{{\\frac{{20}}{{0.05}}}} = {w2n:.0f}\\,\\mathrm{{rad/s}},",
+        "\\zeta &= \\frac{0.4}{2\\sqrt{20 \\times 0.05}} = \\frac{0.4}{2} = 0.2,",
+        f"\\omega_d &= {w2n:.0f}\\sqrt{{1 - 0.2^2}} = {w2n:.0f}\\sqrt{{0.96}} \\approx {wd2:.3f}\\,\\mathrm{{rad/s}}.",
+        f"\\approx {2 * math.pi * 0.2 / math.sqrt(1 - 0.04):.4f}.",
+        f"X(1) = \\frac{{{1000 * 0.2 / 20:.1f}\\,\\mathrm{{mm}}}}{{2 \\times 0.2}} = {_de_forced_amplitude(1.0, zeta=0.2, wn=w2n, m=0.05, force=0.2):.1f}\\,\\mathrm{{mm}},",
     ])
     text = reading("differential-equations", "differential-equations-9")
     spiral_turn_t, spiral_turn_r = _DE_TURN_T, _DE_TURN_R
     wflow = _de_linear_flow(((-3, 2), (1, -2)), (1.0, 2.0), 0.5)
     _fragments_in(text, [
-        "has trace −4 and determinant **3**", "λ₁ = **−1** and λ₂ = −3", "gives c₁ = **2** and c₂ = 1", f"(**{_de_at(_DE_NODE1, 1.0, 0):.4f}**, {_de_at(_DE_NODE1, 1.0, 1):.4f})",
-        f"a period of 2π/2 = **{spiral_turn_t:.4f}**", f"e^(−0.5 × {spiral_turn_t:.4f}) = **{spiral_turn_r:.4f}**", "The eigenvalues are **3** and −1",
-        f"the state is ({_de_at(_DE_SADDLE2, 2.0, 0):.1f}, {_de_at(_DE_SADDLE2, 2.0, 1):.1f})", "T = −5 and D = **4**", f"x(0.5) = (**{_de_at(wflow, 0.5, 0):.4f}**, {_de_at(wflow, 0.5, 1):.4f})",
+        "T = -4,",
+        "D = (-2)(-2) - (1)(1) = 3,",
+        "$\\lambda_1 = -1$ and $\\lambda_2 = -3$",
+        "so $c_1 = 2$ and $c_2 = 1$",
+        f"\\approx \\begin{{bmatrix}}{_de_at(_DE_NODE1, 1.0, 0):.4f} \\\\ {_de_at(_DE_NODE1, 1.0, 1):.4f}\\end{{bmatrix}}.",
+        f"\\frac{{2\\pi}}{{2}} = \\pi \\approx {spiral_turn_t:.4f},",
+        f"= e^{{-0.5 \\times {spiral_turn_t:.4f}}} = e^{{-\\pi/2}} \\approx {spiral_turn_r:.4f}.",
+        "eigenvalues $\\lambda_1 = 3$ and $\\lambda_2 = -1$",
+        f"to $({_de_at(_DE_SADDLE2, 2.0, 0):.1f}, {_de_at(_DE_SADDLE2, 2.0, 1):.1f})$.",
+        "T = -3 + (-2) = -5,",
+        "D = (-3)(-2) - (2)(1) = 4,",
+        f"\\approx \\begin{{bmatrix}}{_de_at(wflow, 0.5, 0):.4f} \\\\ {_de_at(wflow, 0.5, 1):.4f}\\end{{bmatrix}}.",
     ])
 
 
@@ -3319,16 +3529,27 @@ def test_differential_equations_logistic_switch_stiffness_and_capstone_lessons_s
     logit = lambda n: math.log(n / (8.0 - n))                                      # noqa: E731
     exp72, log72 = 0.2 * math.exp(0.05 * 72), _de_at(_DE_LOGISTIC, 72.0)
     _fragments_in(text, [
-        "(K − N₀)/N₀ = **39**", f"= **{n24:.4f} million**", f"N(48 h) is **{n48 / 8:.4f}** of capacity ({n48:.3f} million)", f"ln(39)/0.05 = **{t_half:.1f} h**", f"= ln(351)/0.05 = {t90:.1f} h",
-        f"ln 2/r = **{math.log(2) / 0.05:.2f} h**", f"rK/4 = **{max(0.05 * x[0] * (1 - x[0] / 8.0) for t, x in _DE_LOGISTIC):.2f} million cells per hour**",
-        f"logit(N₀) = ln(0.2/7.8) = {_mn(logit(0.2), 3)} and logit(N) = {_mn(logit(n24), 3)}", f"so the slope is **{(logit(n24) - logit(0.2)) / 24:.4f} h⁻¹**",
-        f"by {100 * (0.2 * math.exp(1.2) / n24 - 1):.1f}% ({0.2 * math.exp(1.2):.3f} against {n24:.3f} million)", f"the exponential gives {exp72:.2f} million cells, and the logistic gives {log72:.3f} million",
-        f"too high by **{exp72 - log72:.2f} million cells**, about {100 * (exp72 - log72) / log72:.0f}%", f"by 96 h it gives {0.2 * math.exp(0.05 * 96):.1f} million cells",
+        "\\frac{K - N_0}{N_0} = \\frac{7.8}{0.2} = 39",
+        f"\\approx {n24:.4f}\\text{{ million}},",
+        f"\\approx {n48 / 8:.4f}, \\qquad N(48\\,\\mathrm{{h}}) \\approx {n48:.3f}\\text{{ million}}.",
+        f"= \\frac{{\\ln 39}}{{0.05}} \\approx {t_half:.1f}\\,\\mathrm{{h}}.",
+        f"= \\frac{{\\ln(351)}}{{0.05}} \\approx {t90:.1f}\\,\\mathrm{{h}}.",
+        f"= \\frac{{\\ln 2}}{{0.05}} \\approx {math.log(2) / 0.05:.2f}\\,\\mathrm{{h}}.",
+        f"= \\frac{{r K}}{{4}} = \\frac{{0.05 \\times 8}}{{4}} = {max(0.05 * x[0] * (1 - x[0] / 8.0) for t, x in _DE_LOGISTIC):.2f}\\text{{ million cells per hour}}.",
+        f"\\operatorname{{logit}}(N_0) &= \\ln\\!\\left(\\frac{{0.2}}{{7.8}}\\right) \\approx {logit(0.2):.3f},",
+        f"\\operatorname{{logit}}\\bigl(N(24)\\bigr) = \\ln\\!\\left(\\frac{{{n24:.4f}}}{{7.3724}}\\right) \\approx {logit(n24):.3f},",
+        f"= {(logit(n24) - logit(0.2)) / 24:.4f}\\,\\mathrm{{h}}^{{-1}},",
+        f"N_{{\\mathrm{{exp}}}}(24) = 0.2\\,e^{{1.2}} \\approx {0.2 * math.exp(1.2):.3f}\\text{{ million}} \\quad \\text{{vs.}}\\quad N(24) \\approx {n24:.3f}\\text{{ million}} \\quad (+{100 * (0.2 * math.exp(1.2) / n24 - 1):.1f}\\%),",
+        f"N_{{\\mathrm{{exp}}}}(72) = 0.2\\,e^{{3.6}} \\approx {exp72:.2f}\\text{{ million}} \\quad \\text{{vs.}}\\quad N(72) \\approx {log72:.3f}\\text{{ million}} \\quad (+{exp72 - log72:.2f}\\text{{ million}},\\ \\approx {100 * (exp72 - log72) / log72:.0f}\\%),",
+        f"N_{{\\mathrm{{exp}}}}(96) = 0.2\\,e^{{4.8}} \\approx {0.2 * math.exp(0.05 * 96):.1f}\\text{{ million}}",
     ])
     traj2 = _de_logistic(0.1, 5.0, 0.08, 120.0)
     _fragments_in(text, [
-        f"t₁/₂ = ln(49)/0.08 = **{_de_first_crossing(traj2, 2.5):.1f} h**", f"= **{_de_at(traj2, 36.0):.3f} million**", f"ln 2/0.08 = {math.log(2) / 0.08:.2f} h",
-        f"0.1 e^(5.76) = {0.1 * math.exp(0.08 * 72):.1f} million", f"the logistic gives {_de_at(traj2, 72.0):.2f} million",
+        f"t_{{1/2}} = \\frac{{\\ln 49}}{{0.08}} \\approx {_de_first_crossing(traj2, 2.5):.1f}\\,\\mathrm{{h}}.",
+        f"\\approx {_de_at(traj2, 36.0):.3f}\\text{{ million}}.",
+        f"t_d = \\frac{{\\ln 2}}{{0.08}} \\approx {math.log(2) / 0.08:.2f}\\,\\mathrm{{h}},",
+        f"= 0.1\\,e^{{5.76}} \\approx {0.1 * math.exp(0.08 * 72):.1f}\\text{{ million}},",
+        f"\\approx {_de_at(traj2, 72.0):.2f}\\text{{ million}},",
     ])
     text = reading("differential-equations", "differential-equations-11")
     s = _de_symmetric(3.0)
@@ -3339,9 +3560,18 @@ def test_differential_equations_logistic_switch_stiffness_and_capstone_lessons_s
     m15 = -_de_jacobian_eigs(1.5, (s15, s15))[0][0][1]
     end_b = _de_toggle_flow((1.1, 1.3))[-1][1]
     _fragments_in(text, [
-        f"gives **s = {s:.4f}**", f"x = (3 + √5)/2 = **{_DE_TOGGLE_END[0]:.4f}** with y = (3 − √5)/2 = {_DE_TOGGLE_END[1]:.4f}", f"= **{m:.4f}**", f"−1 − m = {_mn(eigs[1], 4)}", f"**−1 + m = {eigs[0]:.4f}**",
-        f"1 − m² = {_mn(det, 3)} < 0", f"c_y = {-j_hi[0][1]:.4f} and c_x = {-j_hi[1][0]:.4f}", f"that is **{_mn(eigs_hi[0], 4)}** and {_mn(eigs_hi[1], 4)}", f"1/{abs(eigs_hi[0]):.4f} = **{1 / abs(eigs_hi[0]):.1f}**",
-        f"m = {m15:.4f} < 1", f"the system settles at ({_DE_TOGGLE_END[0]:.3f}, {_DE_TOGGLE_END[1]:.3f})", f"mirror image ({end_b[0]:.3f}, {end_b[1]:.3f})",
+        f"giving $s \\approx {s:.4f}$.",
+        f"x = \\frac{{3 + \\sqrt{{5}}}}{{2}} \\approx {_DE_TOGGLE_END[0]:.4f}, \\qquad y = \\frac{{3 - \\sqrt{{5}}}}{{2}} \\approx {_DE_TOGGLE_END[1]:.4f},",
+        f"\\approx {m:.4f}.",
+        f"\\lambda_2 = -1 - m \\approx {eigs[1]:.4f} < 0",
+        f"\\lambda_1 = -1 + m \\approx {eigs[0]:.4f} > 0",
+        f"1 - m^2 \\approx {det:.3f} < 0.",
+        f"\\approx {-j_hi[0][1]:.4f}, \\qquad c_x = \\frac{{2(3)({_DE_TOGGLE_END[0]:.4f})}}{{(1 + {_DE_TOGGLE_END[0]:.4f}^2)^2}} \\approx {-j_hi[1][0]:.4f},",
+        f"\\lambda_1 \\approx {eigs_hi[0]:.4f},\\quad \\lambda_2 \\approx {eigs_hi[1]:.4f}.",
+        f"\\frac{{1}}{{{abs(eigs_hi[0]):.4f}}} = {1 / abs(eigs_hi[0]):.1f}\\text{{ protein lifetimes}}.",
+        f"$m \\approx {m15:.4f} < 1$",
+        f"settles at $({_DE_TOGGLE_END[0]:.3f}, {_DE_TOGGLE_END[1]:.3f})$",
+        f"mirror state $({end_b[0]:.3f}, {end_b[1]:.3f})$",
     ])
     s4 = _de_symmetric(4.0)
     j4, _, _ = _de_jacobian_eigs(4.0, (s4, s4))
@@ -3349,7 +3579,13 @@ def test_differential_equations_logistic_switch_stiffness_and_capstone_lessons_s
     hi4 = _bisect(lambda x: x - 4.0 / (1 + (4.0 / (1 + x ** 2)) ** 2), s4 + 0.05, 8.0)
     lo4 = 4.0 / (1 + hi4 ** 2)
     eig4 = _de_jacobian_eigs(4.0, (hi4, lo4))[2]
-    _fragments_in(text, [f"gives **s = {s4:.4f}**", f"= **{m4:.4f}**", f"= **{m4 - 1:.4f}** is positive", f"x = {hi4:.4f} and y = {lo4:.4f}", f"= {_mn(eig4[0], 4)} and {_mn(eig4[1], 4)}"])
+    _fragments_in(text, [
+        f"yields $s \\approx {s4:.4f}$.",
+        f"\\approx {m4:.4f} > 1,",
+        f"\\lambda_1 = -1 + m \\approx {m4 - 1:.4f} > 0,",
+        f"x &= 2 + \\sqrt{{3}} \\approx {hi4:.4f}, \\qquad y = 2 - \\sqrt{{3}} \\approx {lo4:.4f},",
+        f"\\lambda_1 = {eig4[0]:.4f},\\quad \\lambda_2 = {eig4[1]:.4f},",
+    ])
     text = reading("differential-equations", "differential-equations-12")
     disc = math.sqrt(50.1 ** 2 - 4 * 2.5)
     l_slow, l_fast = (-50.1 + disc) / 2, (-50.1 - disc) / 2
@@ -3360,26 +3596,63 @@ def test_differential_equations_logistic_switch_stiffness_and_capstone_lessons_s
     mm = _de_integrate(lambda t, x: [-2.0 * x[0] / (0.5 + x[0])], [5.0], 3.5, 1e-4)
     seq = [(1 - 50 * 0.05) ** k for k in range(4)]
     _fragments_in(text, [
-        f"h < 2/50 = **{_de_euler_threshold(50.0, lambda f: abs(f) < 1):.2f} h**", f"h ≤ **{_de_euler_threshold(50.0, lambda f: f >= 0):.2f} h**", f"= {_mn(1 - 50 * 0.05)}, with magnitude **1.5**", ", ".join(f"{v:.3g}" for v in seq).replace("-", "−"),
-        f"= **{1 / (1 + 50 * 0.05):.4f}**", f"e^(−2.5) = {math.exp(-2.5):.4f}", f"the eigenvalues are **{_mn(l_slow, 5)}** and {_mn(l_fast, 3)} h⁻¹", f"The ratio is |{_mn(l_fast, 3)}/{_mn(l_slow, 5)}| = **{abs(l_fast / l_slow):.0f}**",
-        f"= {2 / abs(l_fast):.4f} h throughout: at least {math.floor(10 / (2 / abs(l_fast))) + 1} equal steps", f"= **{2.0 * 5.0 / 5.5:.3f} mM/h**", f"= **{next(t for t, x in mm if x[0] <= 0.5):.3f} h**", "**h ≤ K_m/V_max = 0.25 h**", "= −2.5 mM",
+        f"$h < \\frac{{2}}{{50}} = {_de_euler_threshold(50.0, lambda f: abs(f) < 1):.2f}\\,\\mathrm{{h}}$",
+        f"$h \\le \\frac{{1}}{{50}} = {_de_euler_threshold(50.0, lambda f: f >= 0):.2f}\\,\\mathrm{{h}}$",
+        f"= {1 - 50 * 0.05:.2f} \\quad (|g_{{\\mathrm{{exp}}}}| = 1.5 > 1)",
+        ",\\; ".join(f"{v:.3g}" for v in seq),
+        f"\\approx {1 / (1 + 50 * 0.05):.4f}",
+        f"e^{{-2.5}} \\approx {math.exp(-2.5):.4f}.",
+        f"\\lambda_{{\\mathrm{{slow}}}} &\\approx {l_slow:.5f}\\,\\mathrm{{h}}^{{-1}}, \\qquad \\lambda_{{\\mathrm{{fast}}}} \\approx {l_fast:.3f}\\,\\mathrm{{h}}^{{-1}},",
+        f"S &= \\left|\\frac{{{l_fast:.3f}}}{{{l_slow:.5f}}}\\right| \\approx {abs(l_fast / l_slow):.0f}.",
+        f"\\approx {2 / abs(l_fast):.4f}\\,\\mathrm{{h}}",
+        f"= {math.floor(10 / (2 / abs(l_fast))) + 1}$ equal steps",
+        f"\\approx {2.0 * 5.0 / 5.5:.3f}\\,\\mathrm{{mM/h}},",
+        f"\\approx {next(t for t, x in mm if x[0] <= 0.5):.3f}\\,\\mathrm{{h}}.",
+        "h \\le \\frac{K_m}{V_{\\max}} = \\frac{0.5}{2.0} = 0.25\\,\\mathrm{h}.",
+        "= -2.5\\,\\mathrm{mM}.",
     ])
     mm3 = _de_integrate(lambda t, x: [-1.5 * x[0] / (0.8 + x[0])], [4.0], 4.5, 1e-4)
-    _fragments_in(text, ["= **0.10 h**", f"= **{_mn(1 - 20 * 0.08, 1)}**", f"= **{1 / (1 + 20 * 0.08):.4f}**", f"e^(−1.6) = {math.exp(-1.6):.4f}", f"= **{next(t for t, x in mm3 if x[0] <= 0.4):.3f} h**"])
+    _fragments_in(text, [
+        "= 0.10\\,\\mathrm{h},",
+        f"= {1 - 20 * 0.08:.1f}",
+        f"\\approx {1 / (1 + 20 * 0.08):.4f},",
+        f"e^{{-1.6}} \\approx {math.exp(-1.6):.4f}.",
+        f"\\approx {next(t for t, x in mm3 if x[0] <= 0.4):.3f}\\,\\mathrm{{h}},",
+    ])
     text = reading("differential-equations", "differential-equations-13")
     b_data = [round(80.0 * math.exp(-0.05 * t), 1) for t in _DE_T]
     sl_b, ic_b = _de_fit_line(_DE_T, b_data)
     hold_sl, hold_ic = _de_fit_line(_DE_T[:3], b_data[:3])
     resid = [y - (_DE_IC + _DE_SL * t) for t, y in zip(_DE_T, _DE_DATA)]
     _fragments_in(text, [
-        "**" + ", ".join(f"{v:.1f}" for v in _DE_DATA) + "**", f"slope **{_mn(_DE_SL, 4)}** per hour and intercept {_DE_IC:.2f}", f"The largest residual is {max(abs(r) for r in resid):.1f}", f"= **{_DE_IC / -_DE_SL:.1f} h**",
-        f"it predicts **{_mn(_DE_IC + _DE_SL * 48, 1)}**", f"k = **{_DE_K_FIT:.4f} h⁻¹**", f"the prediction at 48 h is {100 * math.exp(-0.04 * 48):.1f}", "h ≤ 1/k = **25 h**", "h < 2/k = 50 h", f"the exact answer is {_DE_N24 * math.exp(-0.04 * 48):.2f}",
-        f"38.3 × (1 − 1.92) = **{_mn(_DE_N24 * (1 - 0.04 * 48), 1)}**", f"give **{_DE_N24 * (1 - 0.04 * 12) ** 4:.2f}**", f"3 h steps give {_DE_N24 * (1 - 0.04 * 3) ** 16:.2f}", f"0.75 h steps give {_DE_N24 * (1 - 0.04 * 0.75) ** 64:.2f}",
-        f"predicts {_DE_HOLD_IC + _DE_HOLD_SL * 24:.2f} at 24 h, against an observed 38.3: an error of {_DE_N24 - (_DE_HOLD_IC + _DE_HOLD_SL * 24):.2f}, or {100 * (_DE_N24 - (_DE_HOLD_IC + _DE_HOLD_SL * 24)) / _DE_N24:.0f}% of the observed value",
+        "**" + ", ".join(f"{v:.1f}" for v in _DE_DATA) + "**",
+        f"\\approx {_DE_SL:.4f}\\,\\mathrm{{h}}^{{-1}},",
+        f"\\hat{{a}} = \\bar{{N}} - \\hat{{m}}\\bar{{t}} \\approx {_DE_IC:.2f},",
+        f"\\max_i |N_i - \\hat{{N}}_{{\\mathrm{{lin}}}}(t_i)| = {max(abs(r) for r in resid):.1f}$",
+        f"\\approx {_DE_IC / -_DE_SL:.1f}\\,\\mathrm{{h}},",
+        f"\\approx {_DE_IC + _DE_SL * 48:.1f} < 0,",
+        f"k \\approx {_DE_K_FIT:.4f}\\,\\mathrm{{h}}^{{-1}},",
+        f"\\approx {100 * math.exp(-0.04 * 48):.1f} > 0.",
+        "h \\le \\frac{1}{k} = \\frac{1}{0.04} = 25\\,\\mathrm{h},",
+        "h < \\frac{2}{k} = \\frac{2}{0.04} = 50\\,\\mathrm{h}.",
+        f"= 38.3\\,e^{{-1.92}} \\approx {_DE_N24 * math.exp(-0.04 * 48):.2f}.",
+        f"= 38.3\\,(1 - 1.92) \\approx {_DE_N24 * (1 - 0.04 * 48):.1f}",
+        f"= 38.3\\,(0.52)^4 \\approx {_DE_N24 * (1 - 0.04 * 12) ** 4:.2f},",
+        f"= 38.3\\,(0.88)^{{16}} \\approx {_DE_N24 * (1 - 0.04 * 3) ** 16:.2f},",
+        f"= 38.3\\,(0.97)^{{64}} \\approx {_DE_N24 * (1 - 0.04 * 0.75) ** 64:.2f}.",
+        f"predicts $\\hat{{N}}_{{\\mathrm{{lin}}}}(24) \\approx {_DE_HOLD_IC + _DE_HOLD_SL * 24:.2f}$ against the observed $38.3$:",
+        f"38.3 - {_DE_HOLD_IC + _DE_HOLD_SL * 24:.2f} = {_DE_N24 - (_DE_HOLD_IC + _DE_HOLD_SL * 24):.2f} \\quad \\left(\\frac{{{_DE_N24 - (_DE_HOLD_IC + _DE_HOLD_SL * 24):.2f}}}{{38.3}} \\approx {100 * (_DE_N24 - (_DE_HOLD_IC + _DE_HOLD_SL * 24)) / _DE_N24:.0f}\\% \\text{{ of observed}}\\right).",
     ])
     _fragments_in(text, [
-        ", ".join(f"{v:.1f}" for v in b_data), f"slope is {_mn(sl_b, 3)} per hour with intercept {ic_b:.2f}", f"**{ic_b / -sl_b:.1f} h**", f"= **{_mn(ic_b + sl_b * 48, 1)}**, impossible", "= **20 h**",
-        f"= **{_mn(b_data[-1] * (1 - 0.05 * 48), 1)}**, while the exact value is {b_data[-1] * math.exp(-0.05 * 48):.2f}", f"gives {hold_ic + hold_sl * 24:.1f} against an observed {b_data[-1]:.1f}",
+        ", ".join(f"{v:.1f}" for v in b_data),
+        f"\\hat{{m}} \\approx {sl_b:.3f}\\,\\mathrm{{h}}^{{-1}},",
+        f"\\hat{{a}} \\approx {ic_b:.2f},",
+        f"\\approx {ic_b / -sl_b:.1f}\\,\\mathrm{{h}}.",
+        f"\\approx {ic_b + sl_b * 48:.1f},",
+        "= 20\\,\\mathrm{h},",
+        f"= 24.1\\,(-1.40) \\approx {b_data[-1] * (1 - 0.05 * 48):.1f},",
+        f"= 24.1\\,e^{{-2.4}} \\approx {b_data[-1] * math.exp(-0.05 * 48):.2f}.",
+        f"predicts ${hold_ic + hold_sl * 24:.1f}$ at $t = 24\\,\\mathrm{{h}}$ against the observed ${b_data[-1]:.1f}$,",
     ])
 
 

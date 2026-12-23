@@ -683,7 +683,7 @@ def test_computed_torque_lesson_statements_match_newton_euler_and_simulation():
     sag = pd_sag()
     error, rates = computed_torque_rest_error(0.6)
     bent, straight = inertia_columns((0.0, math.pi / 2)), inertia_columns((0.0, 0.0))
-    assert "e ≈ (0.0898, 0.0046) rad" in text
+    assert r"\mathbf{e} \approx (0.0898,\, 0.0046)\,\mathrm{rad}" in text
     assert sag == pytest.approx([0.0898, 0.0046], abs=6e-5)
     assert "**10.0 rad/s**" in text and "**8.49 rad/s**" in text
     assert math.sqrt(15.5 / bent[0][0]) == pytest.approx(10.0, abs=0.005)
@@ -691,9 +691,10 @@ def test_computed_torque_lesson_statements_match_newton_euler_and_simulation():
     assert "about **0.022 rad** at the shoulder and an error of similar size and opposite sign at the elbow" in text
     assert error[0] == pytest.approx(0.022, abs=0.0005) and -1.1 < error[1] / error[0] < -0.9
     assert max(abs(r) for r in rates) < 1e-6
-    assert "**(4.4145, 0) N·m**" in text and "**τ = (4.3295, 0.050) N·m.**" in text
+    assert r"\mathbf{G}(0, 90^\circ) = \begin{bmatrix} 4.4145 \\ 0 \end{bmatrix}\,\mathrm{N\cdot m}" in text
+    assert r"= \begin{bmatrix} 4.3295 \\ 0.050 \end{bmatrix}\,\mathrm{N\cdot m}" in text
     assert point_mass_torques((0.0, math.pi / 2), (1, 2), (1, 0)) == pytest.approx([4.3295, 0.050], abs=1e-9)
-    assert "1.6 × 9.81 × 0.30 = 4.709 N·m" in text
+    assert r"G_{1,\mathrm{true}} = 1.6 \times 9.81 \times 0.30 = 4.709\,\mathrm{N\cdot m}" in text
     assert point_mass_torques((0.0, math.pi / 2), (0, 0), (0, 0), 0.6)[0] == pytest.approx(4.709, abs=5e-4)
     exact_model = computed_torque_rest_error(0.5, duration=1.0, steps=2000)[0]
     assert max(abs(e) for e in exact_model) < 1e-9

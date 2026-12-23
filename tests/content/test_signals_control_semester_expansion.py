@@ -380,7 +380,7 @@ def test_hold_amplitude_and_input_index_change_the_declared_feedback():
 
 def test_signals_packets_deliver_as_open_partial_coursework():
     assert len(NEW) == 24
-    assert MANIFEST["version"] == "0.6.2" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.7.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     scheduled = [lid for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]]
     assert len(scheduled) == len(set(scheduled)) == 26

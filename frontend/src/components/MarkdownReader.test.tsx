@@ -104,10 +104,14 @@ describe("MarkdownReader content boundary", () => {
       ),
       "utf8",
     );
-    const match = markdown.match(/\$\$R_\{crit\}=([\s\S]*?),\$\$/);
+    const match = markdown.match(
+      /R_\{\\mathrm\{crit\}\}\s*=\s*([^\n]+?),\s*$/m,
+    );
     expect(match).not.toBeNull();
-    const formula = match?.[1];
-    expect(formula).toBe("\\sqrt{6D\\,(c_{bulk}-c_{min})/\\text{uptake}}");
+    const formula = match?.[1].trim();
+    expect(formula).toBe(
+      "\\sqrt{\\frac{6 D\\,(c_{\\mathrm{bulk}} - c_{\\mathrm{min}})}{\\text{uptake}}}",
+    );
     const rendered = katex.renderToString(formula ?? "", {
       displayMode: true,
       throwOnError: true,

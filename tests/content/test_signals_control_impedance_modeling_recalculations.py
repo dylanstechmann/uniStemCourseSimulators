@@ -125,12 +125,12 @@ def test_impedance_reading_is_delivered_in_week_5_and_bounded():
     text = (COURSE / module["lessons"][0]["reading"]).read_text(encoding="utf-8")
     assert len(text.split()) >= 800
     for phrase in (
-        "**Z = 1/(sC)**",
-        "**Z = k/s**",
-        "**Z = ms**",
-        "**C = 1/k**",
-        "**X/F = 1/(ms² + bs + k),**",
-        "**ΔT/U = R_th/(R_th C_th s + 1).**",
+        r"Z_C(s) = \mathbf{\frac{1}{sC}}",
+        r"Z_k(s) = \mathbf{\frac{k}{s}}",
+        r"Z_m(s) = \mathbf{ms}",
+        r"C = \frac{1}{k}",
+        r"\frac{X(s)}{F(s)} &= \frac{1}{ms^2 + bs + k}",
+        r"\frac{\Delta T(s)}{U(s)} &= \frac{R_{\mathrm{th}}}{R_{\mathrm{th}} C_{\mathrm{th}} s + 1}",
         "heat has no inertia",
         "2.004",
         "Limits of this lesson",
@@ -150,17 +150,22 @@ def test_impedance_numeric_keys_match_independent_recalculation():
 def test_lesson_numbers_agree_with_simulation_and_poles():
     text = (COURSE / "modules/16-impedance-models-of-electrical-mechanical-and-thermal-plants.md").read_text(encoding="utf-8")
     # RC example: 10 kOhm and 10 uF.
-    assert round(_rc_time_constant_ms(10e3, 10e-6) / 1000, 3) == 0.1 and "τ = 0.1 s" in text
-    assert round(_rc_corner_hz(10e3, 10e-6), 2) == 1.59 and "1.59 Hz" in text
+    assert round(_rc_time_constant_ms(10e3, 10e-6) / 1000, 3) == 0.1 and r"0.1\,\mathrm{s}" in text
+    assert round(_rc_corner_hz(10e3, 10e-6), 2) == 1.59 and r"1.59\,\mathrm{Hz}" in text
     # RLC example: 10 mH, 1 uF and 50 Ohm.
     wn, zeta = _second_order_from_poles(10e-3 * 1e-6, 50 * 1e-6, 1)
-    assert round(wn) == 10_000 and round(zeta, 3) == 0.25 and "ωn = 10,000 rad/s and ζ = 0.25" in text
+    assert (
+        round(wn) == 10_000
+        and round(zeta, 3) == 0.25
+        and r"10{,}000\,\mathrm{rad/s}" in text
+        and r"\zeta = \frac{50}{2}\sqrt{\frac{1 \times 10^{-6}}{10 \times 10^{-3}}} = 0.25" in text
+    )
     # Mass-spring-damper example: 2 kg, 800 N/m and 16 N s/m.
     wn, zeta = _second_order_from_poles(2, 16, 800)
     assert round(wn, 6) == 20 and round(zeta, 6) == 0.2
-    assert round(_msd_final_deflection_mm(2, 16, 800, 1), 3) == 1.25 and "1.25 mm/N" in text
+    assert round(_msd_final_deflection_mm(2, 16, 800, 1), 3) == 1.25 and r"1.25\,\mathrm{mm/N}" in text
     # Incubator: K = 0.5 K/W and tau = 10 min.
-    assert abs(_thermal_capacitance(0.5, 600) - 1200) < 1 and "1,200 J/K" in text
+    assert abs(_thermal_capacitance(0.5, 600) - 1200) < 1 and r"1{,}200\,\mathrm{J/K}" in text
 
 
 def test_worked_example_overshoot_matches_a_simulated_step():
@@ -171,8 +176,8 @@ def test_worked_example_overshoot_matches_a_simulated_step():
     overshoot = max(s[0] for s in states) - 1.0
     assert abs(overshoot - math.exp(-math.pi * zeta / math.sqrt(1 - zeta**2))) < 1e-4
     text = (COURSE / "modules/16-impedance-models-of-electrical-mechanical-and-thermal-plants.md").read_text(encoding="utf-8")
-    assert f"{100 * overshoot:.1f}%" == "37.2%" and "**37.2%**" in text
-    assert "**20 mm/N**" in text and "**10 rad/s**" in text and "**0.3**" in text
+    assert f"{100 * overshoot:.1f}%" == "37.2%" and r"\mathbf{37.2\%}" in text
+    assert r"\mathbf{20\,\mathrm{mm/N}}" in text and r"\mathbf{10\,\mathrm{rad/s}}" in text and r"\mathbf{0.3}" in text
 
 
 def test_passive_thermal_chain_rises_without_overshoot():

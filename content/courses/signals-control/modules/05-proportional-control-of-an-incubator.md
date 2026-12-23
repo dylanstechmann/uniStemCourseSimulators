@@ -12,55 +12,121 @@ By the end of this lesson, you should be able to:
 
 ## The plant
 
-Let y be the chamber temperature above ambient and u the heater power. Heat balance with loss proportional to y gives
+Let $y(t)$ be the chamber temperature rise above ambient (in $^\circ\mathrm{C}$) and $u(t)$ be the heater power (in $\mathrm{W}$). A lumped heat balance with heat loss proportional to $y$ gives the first-order ordinary differential equation and its zero-state Laplace transfer function:
 
-**τ dy/dt = −y + K u,** with transfer function **G(s) = K / (τs + 1).**
+$$
+\begin{aligned}
+\tau\,\frac{dy(t)}{dt} &= -y(t) + K\,u(t), \\
+(\tau s + 1)\,Y(s) &= K\,U(s) \implies G(s) = \frac{Y(s)}{U(s)} = \frac{K}{\tau s + 1}.
+\end{aligned}
+$$
 
-K is the steady-state gain (°C per W) and τ the time constant. **Synthetic incubator:** K = 0.5 °C/W and τ = 600 s. Holding 37 °C in a 22 °C room needs y = 15 °C, so steady heater power u = y/K = 30 W.
+Here $K$ is the steady-state plant gain (in $^\circ\mathrm{C/W}$) and $\tau$ is the open-loop time constant (in $\mathrm{s}$).
+
+**Synthetic incubator:** $K = 0.5\,^\circ\mathrm{C/W}$ and $\tau = 600\,\mathrm{s}$. Holding $37\,^\circ\mathrm{C}$ in a $22\,^\circ\mathrm{C}$ room requires a temperature rise of $y_{\mathrm{ss}} = 37 - 22 = 15\,^\circ\mathrm{C}$. Setting $\frac{dy}{dt} = 0$ gives the steady heater power:
+
+$$
+u_{\mathrm{ss}} = \frac{y_{\mathrm{ss}}}{K} = \frac{15\,^\circ\mathrm{C}}{0.5\,^\circ\mathrm{C/W}} = 30\,\mathrm{W}.
+$$
 
 ## Proportional control
 
-A proportional controller sets u = K_p (r − y), where r is the setpoint. The closed loop is
+A proportional controller commands heater power in proportion to the temperature error $e(t) = r - y(t)$, where $r$ is the setpoint rise above ambient: $u(t) = K_p\bigl(r - y(t)\bigr)$. Substituting this control law into the plant equation yields the closed-loop ODE and transfer function:
 
-τ dy/dt = −y + K K_p (r − y), so **τ dy/dt = −(1 + KK_p) y + KK_p r.**
+$$
+\begin{aligned}
+\tau\,\frac{dy}{dt} &= -y + K K_p\,(r - y) = -(1 + K K_p)\,y + K K_p\,r, \\
+\tau_{\mathrm{cl}}\,\frac{dy}{dt} + y &= \frac{L}{1 + L}\,r, \qquad L = K K_p, \qquad \tau_{\mathrm{cl}} = \frac{\tau}{1 + L}, \\
+T(s) &= \frac{Y(s)}{R(s)} = \frac{K K_p}{\tau s + 1 + K K_p} = \frac{L}{1 + L}\cdot\frac{1}{\tau_{\mathrm{cl}} s + 1}.
+\end{aligned}
+$$
 
-The loop gain L = KK_p sets everything:
+The dimensionless **loop gain** $L = K K_p$ governs both accuracy and speed for a step setpoint $r$:
 
-- **Steady state:** y = L/(1 + L) × r, so the **steady-state error** is e = r/(1 + L).
-- **Speed:** the closed-loop time constant is **τ/(1 + L)**.
+$$
+\begin{aligned}
+y_{\mathrm{ss}} &= \frac{L}{1 + L}\,r, \qquad e_{\mathrm{ss}} = r - y_{\mathrm{ss}} = \frac{r}{1 + L}, \\
+y(t) &= y_{\mathrm{ss}}\!\left(1 - e^{-t/\tau_{\mathrm{cl}}}\right), \qquad \tau_{\mathrm{cl}} = \frac{\tau}{1 + L}.
+\end{aligned}
+$$
 
-With K_p = 20 W/°C, L = 10: the chamber settles at 13.64 °C above ambient, an error of 1.36 °C, with time constant 54.5 s. With K_p = 100 W/°C, L = 50: the error falls to 0.294 °C and the time constant to 11.8 s.
+Evaluating two proportional gains for the synthetic incubator ($K = 0.5\,^\circ\mathrm{C/W}$, $\tau = 600\,\mathrm{s}$, $r = 15\,^\circ\mathrm{C}$):
 
-Why the error? A proportional controller produces heater power only if there is an error to multiply. Holding the chamber warm requires 30 W, so some error must remain to command it.
+$$
+\begin{aligned}
+K_p = 20\,\mathrm{W}/^\circ\mathrm{C}: &\quad L = 0.5 \times 20 = 10, \quad y_{\mathrm{ss}} = \frac{10}{11}\times 15 = 13.64\,^\circ\mathrm{C}, \quad e_{\mathrm{ss}} = \frac{15}{11} = 1.36\,^\circ\mathrm{C}, \quad \tau_{\mathrm{cl}} = \frac{600}{11} = 54.5\,\mathrm{s}, \\
+K_p = 100\,\mathrm{W}/^\circ\mathrm{C}: &\quad L = 0.5 \times 100 = 50, \quad y_{\mathrm{ss}} = \frac{50}{51}\times 15 = 14.71\,^\circ\mathrm{C}, \quad e_{\mathrm{ss}} = \frac{15}{51} = 0.294\,^\circ\mathrm{C}, \quad \tau_{\mathrm{cl}} = \frac{600}{51} = 11.8\,\mathrm{s}.
+\end{aligned}
+$$
+
+Why does a steady-state error remain? Because at equilibrium the heater must deliver $u_{\mathrm{ss}} = y_{\mathrm{ss}}/K$, and a proportional controller produces heater power only by multiplying a nonzero error:
+
+$$
+u_{\mathrm{ss}} = K_p\,e_{\mathrm{ss}} = \frac{y_{\mathrm{ss}}}{K} \implies e_{\mathrm{ss}} = \frac{y_{\mathrm{ss}}}{K K_p} = \frac{y_{\mathrm{ss}}}{L} > 0.
+$$
+
+Holding the chamber warm requires nearly $30\,\mathrm{W}$, so a persistent offset must remain to command it.
 
 ## Saturation
 
-Real heaters have a maximum power. Suppose u is limited to 50 W. Starting from ambient, K_p = 20 demands 300 W, far beyond the limit: the heater runs flat out and the chamber warms with the open-loop time constant, not the fast closed-loop one, until the error is small enough for the demand to fall below 50 W. Linear predictions of speed hold only within the actuator's range. A gain chosen from the linear formula alone may simply mean "always saturated" during large changes.
+Real heaters have a maximum power $u_{\max}$. Suppose the heater is limited to $u_{\max} = 50\,\mathrm{W}$. Starting from ambient ($y(0) = 0$, $e(0) = 15\,^\circ\mathrm{C}$), a gain of $K_p = 20\,\mathrm{W}/^\circ\mathrm{C}$ demands $u_{\mathrm{cmd}}(0) = 20 \times 15 = 300\,\mathrm{W}$, far beyond the limit. While $K_p(r - y) > u_{\max}$, the loop is effectively open and the chamber warms at the open-loop time constant $\tau = 600\,\mathrm{s}$ rather than $\tau_{\mathrm{cl}} = 54.5\,\mathrm{s}$:
+
+$$
+u(t) = \min\!\bigl(u_{\max},\,\max(0,\,K_p(r - y))\bigr) \implies \tau\,\frac{dy}{dt} = -y + K u_{\max} \quad \text{while } r - y > \frac{u_{\max}}{K_p} = 2.5\,^\circ\mathrm{C}.
+$$
+
+Only once $y(t)$ climbs past $15 - 2.5 = 12.5\,^\circ\mathrm{C}$ does demand drop below $50\,\mathrm{W}$ and linear closed-loop speed resume. Linear predictions of speed hold only within the actuator's unsaturated range. A gain chosen from the linear formula alone may simply mean “always saturated” during large changes.
 
 ## Integral action and windup
 
-Adding a term proportional to the integral of the error, u = K_p e + K_i ∫e dt, removes the steady-state error: the integral keeps growing until the error is zero, and then holds whatever power is needed. The cost is a new risk. During saturation the integral keeps accumulating error that the heater cannot act on (**integrator windup**), and when the temperature finally reaches the setpoint the stored integral drives an overshoot. Practical controllers clamp or stop the integral while the actuator is saturated.
+Adding a term proportional to the time integral of the error forms a **PI controller**:
+
+$$
+u(t) = K_p\,e(t) + K_i \int_0^t e(\tau')\,d\tau', \qquad \dot{u}_I(t) = K_i\,e(t).
+$$
+
+This removes the steady-state error: as long as $e(t) \ne 0$, the integral term keeps changing until $e_{\mathrm{ss}} = 0$, at which point $u_I(\infty) = 30\,\mathrm{W}$ holds the required steady heater power with zero offset. The cost is a new hazard. During saturation, the integral keeps accumulating error that the heater cannot act on (**integrator windup**), and when the temperature finally reaches the setpoint the excess stored integral drives an overshoot. Practical controllers clamp or stop the integral while the actuator is saturated.
 
 ## Noise and gain
 
-A temperature sensor's noise is multiplied by K_p before reaching the heater. At K_p = 100 W/°C, 0.05 °C of sensor noise becomes ±5 W of heater chatter. Higher gain trades a smaller steady-state error for more actuator activity, and in systems with delays (a thick chamber wall, a slow sensor) high gain can produce oscillation. The first-order model has no delay and so cannot show that instability; adding one is the next step in a control course.
+Sensor noise $n(t)$ enters the feedback path as $e(t) = r - \bigl(y(t) + n(t)\bigr)$ and is multiplied directly by $K_p$ before reaching the heater:
+
+$$
+u_{\mathrm{noise}}(t) = -K_p\,n(t) \implies \Delta u = \pm K_p\,\Delta n.
+$$
+
+At $K_p = 100\,\mathrm{W}/^\circ\mathrm{C}$, sensor noise of $\Delta n = \pm 0.05\,^\circ\mathrm{C}$ becomes $\Delta u = \pm 100 \times 0.05 = \pm 5\,\mathrm{W}$ of heater chatter. Higher gain trades a smaller steady-state error for more actuator activity, and in systems with delays (a thick chamber wall, a slow sensor) high gain can produce oscillation. The first-order model has no delay and so cannot show that instability; adding a delay is the next step in a control course.
 
 ## Common mistakes
 
 - Expecting proportional control alone to reach the setpoint exactly.
 - Predicting response time from the linear closed-loop formula while the actuator is saturated.
-- Forgetting that loop gain is the product of controller and plant gains, with units that must cancel.
+- Forgetting that loop gain $L = K K_p$ is the product of controller and plant gains, with units that must cancel.
 - Raising gain without considering sensor noise and delay.
 
 ## Worked example
 
-**Problem.** What proportional gain keeps the steady-state error below 0.2 °C for the 15 °C rise, and what heater demand does it make at start-up?
+**Problem.** What proportional gain keeps the steady-state error below $0.2\,^\circ\mathrm{C}$ for the $15\,^\circ\mathrm{C}$ rise, and what heater demand does it make at start-up?
 
-**Step 1.** Need r/(1 + L) < 0.2, so 1 + L > 75, L > 74.
+**Step 1: required loop gain.** Imposing $e_{\mathrm{ss}} < 0.2\,^\circ\mathrm{C}$ gives
 
-**Step 2.** K_p > 74/0.5 = 148 W/°C.
+$$
+\frac{r}{1 + L} < 0.2\,^\circ\mathrm{C} \implies 1 + L > \frac{15}{0.2} = 75 \implies L > 74.
+$$
 
-**Step 3.** At start-up the demand would be 148 × 15 = 2220 W, against a 50 W heater: deeply saturated. Integral action would meet the accuracy requirement with a much lower K_p, provided windup is handled.
+**Step 2: proportional gain.** Dividing by $K = 0.5\,^\circ\mathrm{C/W}$ yields
+
+$$
+K_p = \frac{L}{K} > \frac{74}{0.5\,^\circ\mathrm{C/W}} = 148\,\mathrm{W}/^\circ\mathrm{C}.
+$$
+
+**Step 3: start-up demand.** Starting from ambient ($e(0) = 15\,^\circ\mathrm{C}$), the linear controller requests
+
+$$
+u_{\mathrm{cmd}}(0^+) = K_p\,r = 148\,\frac{\mathrm{W}}{^\circ\mathrm{C}} \times 15\,^\circ\mathrm{C} = 2220\,\mathrm{W},
+$$
+
+against a $50\,\mathrm{W}$ heater: deeply saturated. Integral action would meet the accuracy requirement with a much lower $K_p$, provided windup is handled.
 
 ## Limits of this lesson
 

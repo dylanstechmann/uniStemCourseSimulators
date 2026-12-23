@@ -192,7 +192,7 @@ def test_roc_geometry_equals_exhaustive_pairs_with_ties_reversal_and_boundaries(
     # Above the largest score no record is positive; below the smallest all are.
     assert sum(y == 1 and score > F(9, 10) for _, y, score in ROC_ROWS) == 0
     assert sum(score >= F(2, 10) for _, _, score in ROC_ROWS) == len(ROC_ROWS)
-    for phrase in ("0.71875", "11.5/16", "0.28125", "2/3=0.667"):
+    for phrase in ("0.71875", r"\frac{11.5}{16}", "0.28125", r"\frac{2}{3} \approx 0.667"):
         assert phrase in ROC_READING
 
 
@@ -245,7 +245,7 @@ def test_exact_objectives_inventory_assessments_and_formative_boundaries():
         assert scheduled["assessment_ids"].count(assessment["id"]) == 1
         loaded = repository.lesson("statistics", lesson_id)
         assert len(loaded.questions) == 12 and len(loaded.retrieval_cards) == 4
-    assert MANIFEST["version"] == MANIFEST["history"][-1]["version"] == "0.9.2"
+    assert MANIFEST["version"] == MANIFEST["history"][-1]["version"] == "0.10.0"
     assert MANIFEST["maturity"] == "partial" and MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["review"]["reviewed_version"] is None and MANIFEST["review"]["reviewers"] == []
     assert MANIFEST["grading_policy"] == {**MANIFEST["grading_policy"], "mode": "formative-only", "categories": []}

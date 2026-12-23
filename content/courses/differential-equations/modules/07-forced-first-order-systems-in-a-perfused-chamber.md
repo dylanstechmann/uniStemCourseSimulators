@@ -13,69 +13,216 @@ By the end of this lesson, you should be able to:
 
 ## The equation and the integrating factor
 
-For a chamber of volume V perfused at a flow Q with feed concentration c(t), the amount balance is V dC/dt = Q(c − C), or
+For a well-mixed chamber of volume $V$ perfused at flow rate $Q$ with time-varying feed concentration $c(t)$ and no internal reaction, solute balance $V\frac{dC}{dt} = Q\bigl(c(t) - C(t)\bigr)$ rearranges into the canonical first-order forced form
 
-**τ dC/dt + C = c(t),  τ = V/Q.**
+$$
+\tau \frac{dC}{dt} + C = c(t), \qquad \tau = \frac{V}{Q}.
+$$
 
-**Synthetic chamber:** V = 20 mL and Q = 0.5 mL/min, so τ = **40 min**. Multiplying the equation by e^(t/τ)/τ turns the left side into the derivative of C e^(t/τ), and integrating gives
+**Synthetic chamber:** $V = 20\,\mathrm{mL}$ and $Q = 0.5\,\mathrm{mL/min}$, so the residence time constant is $\tau = \frac{20}{0.5} = 40\,\mathrm{min}$. Dividing by $\tau$ and multiplying by the integrating factor $\mu(t) = e^{t/\tau}$ turns the left-hand side into an exact derivative:
 
-**C(t) = e^(−t/τ) [ C(0) + (1/τ) ∫ from 0 to t of e^(s/τ) c(s) ds ].**
+$$
+\begin{aligned}
+\frac{d}{dt}\!\left(e^{t/\tau} C(t)\right) &= \frac{1}{\tau}\,e^{t/\tau} c(t), \\
+C(t) &= e^{-t/\tau}\left[C(0) + \frac{1}{\tau}\int_0^t e^{s/\tau} c(s)\,ds\right].
+\end{aligned}
+$$
 
-Every response below is this integral for a particular c(s), with C(0) = 0 unless stated.
+Every response derived below evaluates this exact Duhamel integral for a specific feed schedule $c(s)$, starting from $C(0) = 0$ unless stated otherwise.
 
 ## A step
 
-For c = c₀ from t = 0, the integral gives C = c₀(1 − e^(−t/τ)). After 60 min the chamber has reached 1 − e^(−60/40) = **0.7769** of the new concentration, and the time to reach 95% is −τ ln 0.05 = **119.8 min**, about three time constants. A culture therefore sees a medium change only gradually; two hours after the switch it has covered only 95% of the change.
+For a step input $c(t) = c_0$ switched on at $t = 0$ with $C(0) = 0$,
+
+$$
+\begin{aligned}
+C(t) &= \frac{c_0}{\tau}\,e^{-t/\tau}\int_0^t e^{s/\tau}\,ds
+= \frac{c_0}{\tau}\,e^{-t/\tau}\cdot\tau\bigl(e^{t/\tau} - 1\bigr)
+= c_0\bigl(1 - e^{-t/\tau}\bigr).
+\end{aligned}
+$$
+
+For our synthetic chamber ($\tau = 40\,\mathrm{min}$), after $60\,\mathrm{min}$ the chamber has reached a fraction $1 - e^{-60/40} = 1 - e^{-1.5} \approx 0.7769$ of the new concentration, and solving $1 - e^{-t_{95}/\tau} = 0.95$ gives the $95\%$ transition time:
+
+$$
+\frac{C(60)}{c_0} = 1 - e^{-60/40} \approx 0.7769,
+\qquad
+t_{95} = -\tau\ln(0.05) = 40\ln 20 \approx 119.8\,\mathrm{min},
+$$
+
+roughly three time constants. A culture therefore experiences a medium switch only gradually; two hours after switching feeds it has completed only $95\%$ of the change.
 
 ## A ramp
 
-For c = a t, C = a (t − τ + τ e^(−t/τ)). Once the exponential has died away, C = a(t − τ): the chamber follows the ramp with the same slope but trails it by the time τ, a constant offset of a τ. For a feed that rises at a = 0.02 mM/min, the offset is 0.02 × 40 = **0.8 mM**, so a culture sees a nutrient ramp 40 minutes late.
+For a linearly rising feed $c(t) = a t$ ($t \ge 0$), integrating by parts with $u = s$ and $dv = \frac{1}{\tau}e^{s/\tau}\,ds$ yields
+
+$$
+\begin{aligned}
+C(t) &= a\,e^{-t/\tau}\left(\left[s\,e^{s/\tau}\right]_0^t - \int_0^t e^{s/\tau}\,ds\right) \\
+&= a\,e^{-t/\tau}\bigl(t e^{t/\tau} - \tau e^{t/\tau} + \tau\bigr)
+= a\bigl(t - \tau + \tau e^{-t/\tau}\bigr).
+\end{aligned}
+$$
+
+Once the transient $\tau e^{-t/\tau}$ decays, $C(t) \approx a(t - \tau)$: the chamber tracks the ramp with the exact same slope $a$ but trails behind it by a constant time lag $\tau$, corresponding to a constant concentration offset $a\tau$. For a feed rising at $a = 0.02\,\mathrm{mM/min}$, the steady concentration offset is
+
+$$
+c(t) - C(t) \longrightarrow a\tau = 0.02 \times 40 = 0.8\,\mathrm{mM},
+$$
+
+so the culture experiences the nutrient ramp $40\,\mathrm{min}$ late.
 
 ## A sinusoid
 
-For c = A sin ωt, after the transient has decayed, C = A sin(ωt − φ)/√(1 + (ωτ)²) with φ = atan(ωτ). The chamber attenuates the oscillation and delays it. For a feed that cycles with a period of 120 min, ω = 2π/120 = 0.05236 rad/min and ωτ = 2.094, so the amplitude is multiplied by **0.4309**, the phase lag is 64.5° and the time lag is φ/ω = **21.5 min**. Fast variations are filtered out much more strongly than slow ones; a cycle with a period of 10 min would be attenuated to 0.040 of its amplitude.
+For a sinusoidal feed $c(t) = A\sin(\omega t)$, writing $\sin(\omega t) = \operatorname{Im}\bigl(e^{i\omega t}\bigr)$ and solving the complexified ODE $\tau\dot{Z} + Z = A e^{i\omega t}$ with steady-state trial $Z_p(t) = \frac{A}{1 + i\omega\tau}\,e^{i\omega t}$ gives
+
+$$
+\begin{aligned}
+\frac{1}{1 + i\omega\tau} &= \frac{1 - i\omega\tau}{1 + (\omega\tau)^2}
+= \frac{e^{-i\phi}}{\sqrt{1 + (\omega\tau)^2}},
+\qquad
+\phi = \arctan(\omega\tau), \\
+C_{\mathrm{ss}}(t) &= \operatorname{Im}\!\left(\frac{A\,e^{i(\omega t - \phi)}}{\sqrt{1 + (\omega\tau)^2}}\right)
+= \frac{A}{\sqrt{1 + (\omega\tau)^2}}\sin(\omega t - \phi).
+\end{aligned}
+$$
+
+After the transient $e^{-t/\tau}$ dies out, the chamber acts as a first-order low-pass filter that attenuates the oscillation by $\frac{1}{\sqrt{1 + (\omega\tau)^2}}$ and delays it by phase angle $\phi = \arctan(\omega\tau)$, or time lag $\Delta t = \phi/\omega$. For a feed cycling with period $T = 120\,\mathrm{min}$ and $\tau = 40\,\mathrm{min}$,
+
+$$
+\begin{aligned}
+\omega &= \frac{2\pi}{120} \approx 0.05236\,\mathrm{rad/min}, \qquad \omega\tau = \frac{2\pi}{3} \approx 2.094, \\
+\frac{1}{\sqrt{1 + (\omega\tau)^2}} &\approx 0.4309, \\
+\phi &= \arctan(2.094) \approx 64.5^\circ \approx 1.125\,\mathrm{rad}, \qquad \frac{\phi}{\omega} \approx 21.5\,\mathrm{min}.
+\end{aligned}
+$$
+
+Fast fluctuations are filtered out far more strongly than slow ones: a rapid cycle with period $T = 10\,\mathrm{min}$ has $\omega\tau = \frac{2\pi}{10}(40) = 8\pi \approx 25.13$, so its amplitude is attenuated to
+
+$$
+\frac{1}{\sqrt{1 + (8\pi)^2}} \approx 0.040
+$$
+
+of the feed amplitude.
 
 ## A periodic input with more than one frequency
 
-A sinusoid has one frequency. A periodic waveform with a sharper shape can be written as a sum of sinusoidal harmonics, which lets the same first-order response formula handle more than one frequency at a time. For an idealized square-wave feed that alternates between $+A$ and $-A$ with period $T$, its sine series is
+A single sinusoid contains one frequency. A periodic waveform with sharper transitions can be expanded into a sum of **Fourier harmonics**, allowing the same first-order transfer response to treat multiple frequencies simultaneously by superposition. For an idealized zero-mean square-wave feed alternating between $+A$ and $-A$ with period $T$ and fundamental angular frequency $\omega = 2\pi/T$, the Fourier sine series is
 
-**c(t) = (4A/π)[sin(ωt) + sin(3ωt)/3 + sin(5ωt)/5 + …],  ω = 2π/T.**
+$$
+c(t) = \frac{4A}{\pi}\sum_{\substack{n = 1 \\ n\text{ odd}}}^{\infty} \frac{\sin(n\omega t)}{n}
+= \frac{4A}{\pi}\left[\sin(\omega t) + \frac{\sin(3\omega t)}{3} + \frac{\sin(5\omega t)}{5} + \cdots\right].
+$$
 
-The first-order chamber is linear, so in steady state each term is attenuated and delayed using its own frequency $nω$. The odd $n$th harmonic has input amplitude $4A/(nπ)$, output amplitude
+Because $\tau\frac{dC}{dt} + C = c(t)$ is linear, in periodic steady state each odd harmonic $n$ passes through the chamber at its own angular frequency $n\omega$, with input amplitude $\frac{4A}{n\pi}$, output amplitude $\frac{4A}{n\pi\sqrt{1 + (n\omega\tau)^2}}$, and phase lag $\phi_n = \arctan(n\omega\tau)$:
 
-**4A / [nπ √(1 + (nωτ)²)]**
+$$
+C_{\mathrm{ss}}(t) = \sum_{\substack{n = 1 \\ n\text{ odd}}}^{\infty} \frac{4A}{n\pi\sqrt{1 + (n\omega\tau)^2}}\sin\bigl(n\omega t - \phi_n\bigr),
+\qquad
+\phi_n = \arctan(n\omega\tau).
+$$
 
-and phase lag $atan(nωτ)$. Add the resulting output harmonics to approximate the periodic chamber response. Do not apply the fundamental's gain or phase to every term: the third harmonic is evaluated at $3ω$, the fifth at $5ω$, and so on.
+Adding the filtered output harmonics approximates the periodic chamber response. Never apply the fundamental frequency's gain or phase lag to every harmonic: evaluate the third harmonic at $3\omega$, the fifth at $5\omega$, and so forth.
 
-**Synthetic example.** Let $A=1$ mM, $T=120$ min and $τ=40$ min. Then $ωτ=2π/3≈2.094$. The input fundamental has amplitude $4/π≈1.273$ mM; its output amplitude is $1.273/√(1+2.094²)≈0.549$ mM with a $64.5°$ lag. The third input harmonic has amplitude $4/(3π)≈0.424$ mM; after its stronger attenuation at $3ω$, its output amplitude is about $0.0667$ mM. Higher harmonics contribute progressively less in this example. The ideal square wave jumps, but the chamber concentration remains continuous. At a jump, the Fourier series itself converges to the midpoint of the two one-sided values; finite sums show oscillatory overshoot near the jump.
+**Synthetic example.** Take $A = 1\,\mathrm{mM}$, $T = 120\,\mathrm{min}$, and $\tau = 40\,\mathrm{min}$, so $\omega\tau = \frac{2\pi}{3} \approx 2.094$:
+
+$$
+\begin{aligned}
+n = 1: &\quad c_1 = \frac{4}{\pi} \approx 1.273\,\mathrm{mM}, \qquad C_1 = \frac{4/\pi}{\sqrt{1 + (2\pi/3)^2}} \approx 0.5486 \approx 0.549\,\mathrm{mM}, \qquad \phi_1 \approx 64.5^\circ, \\
+n = 3: &\quad c_3 = \frac{4}{3\pi} \approx 0.4244 \approx 0.424\,\mathrm{mM}, \qquad C_3 = \frac{4/(3\pi)}{\sqrt{1 + (2\pi)^2}} \approx 0.0667\,\mathrm{mM}.
+\end{aligned}
+$$
+
+Higher harmonics decay both from the $1/n$ Fourier input factor and from the extra $1/\sqrt{1 + (n\omega\tau)^2}$ chamber filtering, so they contribute progressively less. Even though the ideal square wave jumps discontinuously, the chamber concentration $C(t)$ remains continuous. At each jump discontinuity, the input Fourier series converges to the midpoint of the two one-sided limits, and finite partial sums display oscillatory overshoot (Gibbs phenomenon) near the jump.
 
 ## A decaying input and a pulse
 
-When the feed concentration decays as c = c₀ e^(−t/T), for example a drug that is being cleared upstream, and T ≠ τ, the integral gives C = c₀ T/(T − τ) (e^(−t/T) − e^(−t/τ)). With T = 100 min the chamber concentration first rises, peaks at t = ln(T/τ)/(1/τ − 1/T) = **61.1 min** at 0.5429 c₀, then falls: the chamber never sees the full feed concentration, because the feed has already dropped.
+When the feed concentration decays exponentially as $c(t) = c_0 e^{-t/T}$ (for example, an upstream bolus clearing with time constant $T \neq \tau$) and $C(0) = 0$, the integrating-factor integral yields a difference of two exponentials:
 
-Linearity gives pulses. A pulse of height c₀ lasting 30 min is a step at t = 0 minus the same step delayed by 30 min. At t = 30 min the chamber has reached 0.5276 c₀, and at t = 60 min it has fallen to c₀ [(1 − e^(−60/40)) − (1 − e^(−30/40))] = c₀ (e^(−0.75) − e^(−1.5)) = **0.2492 c₀**.
+$$
+\begin{aligned}
+C(t) &= \frac{c_0}{\tau}\,e^{-t/\tau}\int_0^t e^{s(1/\tau - 1/T)}\,ds
+= \frac{c_0 T}{T - \tau}\bigl(e^{-t/T} - e^{-t/\tau}\bigr).
+\end{aligned}
+$$
+
+Setting $\frac{dC}{dt} = 0$ gives $\frac{1}{T}e^{-t_{\mathrm{peak}}/T} = \frac{1}{\tau}e^{-t_{\mathrm{peak}}/\tau}$, locating the unique peak time and height:
+
+$$
+t_{\mathrm{peak}} = \frac{\ln(T/\tau)}{\frac{1}{\tau} - \frac{1}{T}}.
+$$
+
+With $T = 100\,\mathrm{min}$ and $\tau = 40\,\mathrm{min}$,
+
+$$
+t_{\mathrm{peak}} = \frac{\ln(100/40)}{\frac{1}{40} - \frac{1}{100}} \approx 61.1\,\mathrm{min},
+\qquad
+C(t_{\mathrm{peak}}) = \frac{100}{60}\bigl(e^{-61.1/100} - e^{-61.1/40}\bigr)\,c_0 \approx 0.5429\,c_0.
+$$
+
+The chamber concentration rises to $0.5429\,c_0$ at $61.1\,\mathrm{min}$ and then falls: it never reaches the initial feed peak $c_0$ because the feed has already dropped before the chamber finishes filling.
+
+Linearity and time invariance directly construct finite pulses from steps. A rectangular pulse of height $c_0$ lasting from $t = 0$ to $t = t_p = 30\,\mathrm{min}$ equals a step at $t = 0$ minus an identical step delayed to $t = 30\,\mathrm{min}$, $c(t) = c_0\bigl[H(t) - H(t - 30)\bigr]$:
+
+$$
+C(t) = \begin{cases}
+c_0\bigl(1 - e^{-t/\tau}\bigr), & 0 \le t \le 30\,\mathrm{min}, \\[6pt]
+c_0\bigl[\bigl(1 - e^{-t/\tau}\bigr) - \bigl(1 - e^{-(t - 30)/\tau}\bigr)\bigr]
+= c_0\bigl(e^{-(t - 30)/\tau} - e^{-t/\tau}\bigr), & t > 30\,\mathrm{min}.
+\end{cases}
+$$
+
+Evaluating at $t = 30\,\mathrm{min}$ (end of the pulse) and $t = 60\,\mathrm{min}$ (after $30\,\mathrm{min}$ of washout) gives
+
+$$
+\begin{aligned}
+C(30) &= c_0\bigl(1 - e^{-30/40}\bigr) = c_0\bigl(1 - e^{-0.75}\bigr) \approx 0.5276\,c_0, \\
+C(60) &= c_0\bigl(e^{-0.75} - e^{-1.5}\bigr) \approx 0.2492\,c_0.
+\end{aligned}
+$$
 
 ## Common mistakes
 
-- Using V/Q with V in millilitres and Q in microlitres per minute, which gives a time constant that is wrong by a factor of 1000.
+- Using $V/Q$ with $V$ in millilitres and $Q$ in microlitres per minute, which gives a time constant that is wrong by a factor of $1000$.
 - Expecting the culture concentration to equal the feed concentration immediately.
-- Applying the sinusoidal steady-state formulas before the transient has decayed (about 3τ).
-- Forgetting that a ramp is followed with a constant lag aτ, not with a constant ratio.
+- Applying the sinusoidal steady-state formulas before the transient has decayed (about $3\tau$).
+- Forgetting that a ramp is followed with a constant lag $a\tau$, not with a constant ratio.
 - Adding the responses of nonlinear terms by superposition; it holds only for linear equations.
 - Applying the fundamental-frequency response to every Fourier harmonic instead of evaluating each at its own frequency.
 - Reading the peak of the decaying-input response as the feed concentration.
 
 ## Worked example
 
-**Problem.** A synthetic chamber has V = 15 mL and Q = 0.4 mL/min. Find τ, the fraction reached 50 min after a step, and the amplitude ratio, phase lag and time lag for a feed cycle with a period of 90 min.
+**Problem.** A synthetic chamber has $V = 15\,\mathrm{mL}$ and $Q = 0.4\,\mathrm{mL/min}$. Find $\tau$, the fraction reached $50\,\mathrm{min}$ after a step, and the amplitude ratio, phase lag and time lag for a feed cycle with a period of $90\,\mathrm{min}$.
 
-**Step 1: time constant.** τ = 15/0.4 = **37.5 min**.
+**Step 1: time constant.**
 
-**Step 2: step.** 1 − e^(−50/37.5) = **0.7364**.
+$$
+\tau = \frac{V}{Q} = \frac{15}{0.4} = 37.5\,\mathrm{min}.
+$$
 
-**Step 3: sinusoid.** ω = 2π/90 = 0.06981 rad/min, ωτ = 2.618, so the amplitude ratio is 1/√(1 + 6.854) = **0.3568**.
+**Step 2: step.**
 
-**Step 4: lag.** φ = atan(2.618) = 69.1° and the time lag is φ/ω = **17.3 min**.
+$$
+\frac{C(50)}{c_0} = 1 - e^{-50/37.5} \approx 0.7364.
+$$
+
+**Step 3: sinusoid.**
+
+$$
+\begin{aligned}
+\omega &= \frac{2\pi}{90} \approx 0.06981\,\mathrm{rad/min}, \qquad \omega\tau = 0.06981 \times 37.5 \approx 2.618, \\
+\frac{1}{\sqrt{1 + (\omega\tau)^2}} &= \frac{1}{\sqrt{1 + 6.854}} \approx 0.3568.
+\end{aligned}
+$$
+
+**Step 4: lag.**
+
+$$
+\phi = \arctan(2.618) \approx 69.1^\circ \approx 1.206\,\mathrm{rad},
+\qquad
+\Delta t = \frac{\phi}{\omega} \approx 17.3\,\mathrm{min}.
+$$
 
 ## Limits of this lesson
 

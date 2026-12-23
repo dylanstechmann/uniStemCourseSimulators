@@ -24,7 +24,7 @@ def test_controller_reading_maps_objectives_and_preserves_pid_items():
     text = (COURSE / lesson["reading"]).read_text(encoding="utf-8")
     assert len(text.split()) > 1_000
     for concept in (
-        "u(t) = Kp e(t) + Ki ∫ e(τ) dτ + Kd de(t)/dt",
+        r"u(t) &= K_p\,e(t) + K_i \int_0^t e(\tau)\,d\tau + K_d\,\frac{de(t)}{dt}",
         "Proportional action responds to the error that exists now",
         "Integral action responds to accumulated error",
         "Derivative action responds to the error's rate of change",

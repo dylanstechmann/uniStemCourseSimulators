@@ -10,42 +10,157 @@
 
 ## Differentiate the position model
 
-For link lengths L₁,L₂ and relative elbow angle q₂, x=L₁cosq₁+L₂cos(q₁+q₂) and y=L₁sinq₁+L₂sin(q₁+q₂). The linear velocity is v=J(q)q̇, with Jacobian rows [−L₁sinq₁−L₂sin(q₁+q₂),−L₂sin(q₁+q₂)] and [L₁cosq₁+L₂cos(q₁+q₂),L₂cos(q₁+q₂)]. Joint rates are radians per second; entries of this position Jacobian have units meters per radian.
+For a planar two-link arm with link lengths $L_1, L_2$, shoulder angle $q_1$, and relative elbow angle $q_2$, differentiating the forward position $\mathbf{p}(\mathbf{q}) = (x, y)^\top$ with respect to time gives the differential kinematics $\mathbf{v} = J(\mathbf{q})\dot{\mathbf{q}}$:
 
-Each column describes the endpoint velocity caused by one unit joint rate while the other joint is held fixed. The columns add linearly at the current configuration. This is a local instantaneous relation. Using one frozen Jacobian for a long motion ignores how its columns rotate and change length as the arm moves.
+$$
+\begin{aligned}
+x &= L_1\cos q_1 + L_2\cos(q_1 + q_2), \qquad
+y = L_1\sin q_1 + L_2\sin(q_1 + q_2), \\
+\begin{bmatrix} \dot{x} \\ \dot{y} \end{bmatrix}
+&=
+\underbrace{
+\begin{bmatrix}
+-L_1\sin q_1 - L_2\sin(q_1 + q_2) & -L_2\sin(q_1 + q_2) \\
+L_1\cos q_1 + L_2\cos(q_1 + q_2) & L_2\cos(q_1 + q_2)
+\end{bmatrix}
+}_{J(\mathbf{q})}
+\begin{bmatrix} \dot{q}_1 \\ \dot{q}_2 \end{bmatrix}.
+\end{aligned}
+$$
 
-A finite-difference check changes one joint by a small angular increment and compares the position difference divided by that increment with the corresponding column. Several increment sizes help distinguish truncation error from floating-point subtraction error. The calculation uses radians internally; a degree-valued increment without conversion changes the derivative scale.
+Joint rates $\dot{q}_1, \dot{q}_2$ are expressed in $\mathrm{rad/s}$; entries of this position Jacobian $J(\mathbf{q})$ carry units of $\mathrm{m/rad}$. Each column $\mathbf{j}_k(\mathbf{q}) = \partial\mathbf{p}/\partial q_k$ represents the endpoint velocity induced by a unit angular rate at joint $k$ while the other joint is locked. The columns superpose linearly at the current pose, so $J(\mathbf{q})$ is a local instantaneous map: holding one frozen Jacobian over a large motion ignores how its columns rotate and scale as $\mathbf{q}$ changes.
+
+A central finite-difference check independently verifies each analytic Jacobian column:
+
+$$
+\mathbf{j}_k(\mathbf{q}) \approx \frac{\mathbf{p}(\mathbf{q} + h\mathbf{e}_k) - \mathbf{p}(\mathbf{q} - h\mathbf{e}_k)}{2h} + \mathcal{O}(h^2),
+$$
+
+with angular step $h$ in radians. Testing several values of $h$ separates $\mathcal{O}(h^2)$ truncation error from floating-point cancellation error; supplying $h$ in degrees without converting to radians scales the derivative erroneously by $\pi/180$.
 
 ## Rank determines the available directions
 
-The determinant is L₁L₂sin q₂. It vanishes at a straight or fully folded configuration. With positive link lengths and other elbow angles, the square position Jacobian is invertible. At q₁=q₂=0, both columns point in the y direction. No finite instantaneous joint rate produces an x velocity there, even though a finite bending motion can change x at second order.
+Evaluating the determinant of $J(\mathbf{q})$ using the angle-difference identity $\sin(q_1 + q_2)\cos q_1 - \cos(q_1 + q_2)\sin q_1 = \sin q_2$ gives
 
-The distinction between position reachability and instantaneous velocity is important. A target can lie in the geometric workspace while a selected motion direction at the current pose is poorly conditioned. At the exact boundary, an outward radial target may also be unreachable. Those statements arise from different checks and should not be substituted for one another.
+$$
+\begin{aligned}
+\det J(\mathbf{q})
+&= \bigl(-L_1\sin q_1 - L_2\sin(q_1 + q_2)\bigr)\bigl(L_2\cos(q_1 + q_2)\bigr) \\
+&\quad - \bigl(-L_2\sin(q_1 + q_2)\bigr)\bigl(L_1\cos q_1 + L_2\cos(q_1 + q_2)\bigr) \\
+&= L_1 L_2\bigl(\sin(q_1 + q_2)\cos q_1 - \cos(q_1 + q_2)\sin q_1\bigr) = L_1 L_2 \sin q_2.
+\end{aligned}
+$$
 
-Near a singularity, a desired velocity in a weak direction can require large joint rates. A tangential direction may remain easy. A determinant gives a quick planar indicator, but its magnitude depends on length scale; singular values describe directional gain more directly. A condition number becomes meaningful only after task coordinates and their units are defined, especially when angular and linear motion are combined.
+The determinant vanishes if and only if $q_2 = 0$ (fully extended) or $q_2 = \pm\pi$ (fully folded). At the straight horizontal pose $q_1 = q_2 = 0$, the Jacobian and its right nullspace are
+
+$$
+J(0, 0) =
+\begin{bmatrix}
+0 & 0 \\
+L_1 + L_2 & L_2
+\end{bmatrix}, \qquad
+J(0, 0)\begin{bmatrix} L_2 \\ -(L_1 + L_2) \end{bmatrix} = \begin{bmatrix} 0 \\ 0 \end{bmatrix}.
+$$
+
+Both columns point strictly along $+y$: no finite instantaneous joint rate produces a nonzero $x$-velocity at first order, even though a finite bending motion pulls the tip inward along $-x$ at second order ($\Delta x \approx -\tfrac{1}{2}L_2 (\Delta q_2)^2$). For $L_1 = 0.30\,\mathrm{m}$ and $L_2 = 0.20\,\mathrm{m}$, $J(0, 0) = \begin{bmatrix} 0 & 0 \\ 0.5 & 0.2 \end{bmatrix}$ and the internal joint motion $\dot{\mathbf{q}} \propto (1, -2.5)^\top$ produces zero instantaneous endpoint velocity.
+
+Position reachability and instantaneous velocity conditioning are distinct checks. Near a singularity, a desired velocity along the weak singular direction demands very large joint rates while tangential motion remains well-conditioned. The singular value decomposition (SVD) $J = U\Sigma V^\top$ with singular values $\sigma_{\max} \ge \sigma_{\min} \ge 0$ quantifies directional gain and condition number $\kappa(J) = \sigma_{\max}/\sigma_{\min}$ directly once coordinate units are declared.
 
 ## Damping trades motion error for smaller commands
 
-An unconstrained inverse enforces Jq̇=v when J is invertible, regardless of actuator limits. Damped least squares instead minimizes ||Jq̇−v||²+λ²||q̇||² in a consistently scaled problem. Its solution is Jᵀ(JJᵀ+λ²I)⁻¹v. The extra term reduces amplification in weak directions but generally leaves a nonzero task-velocity residual. It does not create a motion direction absent from the Jacobian.
+Away from rank loss, the exact inverse $\dot{\mathbf{q}} = J^{-1}\mathbf{v}$ enforces $J\dot{\mathbf{q}} = \mathbf{v}$ regardless of joint-rate limits. Damped least squares (DLS) replaces exact inversion with the regularized quadratic objective
 
-For a singular-direction scalar gain σ, damping changes the inverse gain from 1/σ to σ/(σ²+λ²). A chosen λ has a meaning only relative to the coordinate scale and performance objective. A speed-constrained optimization or uniform slowdown is another policy. Independently clipping each joint rate can change endpoint direction; uniformly scaling all rates preserves the requested direction under the frozen linear mapping but reduces speed.
+$$
+\begin{aligned}
+\min_{\dot{\mathbf{q}}} &\;\; \left(\|J\dot{\mathbf{q}} - \mathbf{v}\|_2^2 + \lambda^2 \|\dot{\mathbf{q}}\|_2^2\right) \\
+\implies &\;\; (J^\top J + \lambda^2 I)\,\dot{\mathbf{q}}_{\mathrm{DLS}} = J^\top \mathbf{v}, \\
+\dot{\mathbf{q}}_{\mathrm{DLS}} &= (J^\top J + \lambda^2 I)^{-1} J^\top \mathbf{v} = J^\top (J J^\top + \lambda^2 I)^{-1}\mathbf{v}.
+\end{aligned}
+$$
+
+In singular-value coordinates ($J = \sum_i \sigma_i \mathbf{u}_i \mathbf{v}_i^\top$), damping replaces the singular inverse gain $1/\sigma_i$ by a bounded filter factor:
+
+$$
+\dot{\mathbf{q}}_{\mathrm{DLS}} = \sum_i \frac{\sigma_i}{\sigma_i^2 + \lambda^2}\,(\mathbf{u}_i^\top \mathbf{v})\,\mathbf{v}_i, \qquad
+\text{achieved component} = \frac{\sigma_i^2}{\sigma_i^2 + \lambda^2}\,(\mathbf{u}_i^\top \mathbf{v}).
+$$
+
+As $\sigma_i \to 0$, the joint rate stays bounded instead of diverging, at the cost of a nonzero task-velocity residual $\mathbf{v} - J\dot{\mathbf{q}}_{\mathrm{DLS}}$. Damping never invents a missing motion direction. Alternatively, a uniform speed scaler $\dot{\mathbf{q}}_{\mathrm{cmd}} = \alpha\,\dot{\mathbf{q}}$ with $\alpha = \min\!\left(1,\, \dot{q}_{\max}/\max_k |\dot{q}_k|\right)$ preserves the requested Cartesian direction under the frozen linear map while reducing speed, whereas clipping individual joints independently rotates the endpoint velocity away from the desired direction.
 
 ## Force mapping follows virtual power
 
-For an endpoint force F expressed in the same base coordinates as v, define τ=JᵀF. Then τᵀq̇=Fᵀv. This equality relates the chosen endpoint force contribution to generalized joint torque. If F is an external force acting on the robot, a static balancing actuator contribution has the opposite sign. State that sign convention before interpreting a motor command.
+For an endpoint force $\mathbf{F}$ expressed in the same base coordinates as $\mathbf{v}$, equating virtual work $\delta W = \boldsymbol{\tau}^\top \delta\mathbf{q} = \mathbf{F}^\top \delta\mathbf{p} = \mathbf{F}^\top J(\mathbf{q})\,\delta\mathbf{q}$ for every admissible virtual displacement $\delta\mathbf{q}$ yields the static force–torque mapping and power identity:
 
-Crucially, JᵀF does not automatically diverge as the Jacobian becomes singular. At a straight horizontal arm, a purely radial x force has zero moment about these ideal joints, so its joint-torque contribution is zero. The structure can still carry internal loads. Large inverse rates for a prescribed velocity and torque requirements for a prescribed force are different questions. Dynamic torque for executing a trajectory can be large because of inertia and acceleration, but needs a dynamic model.
+$$
+\boldsymbol{\tau} = J(\mathbf{q})^\top \mathbf{F}, \qquad
+P = \boldsymbol{\tau}^\top \dot{\mathbf{q}} = (J^\top \mathbf{F})^\top \dot{\mathbf{q}} = \mathbf{F}^\top (J\dot{\mathbf{q}}) = \mathbf{F}^\top \mathbf{v}.
+$$
+
+If $\mathbf{F}$ is the force applied *by the robot* on the environment, then $\boldsymbol{\tau} = J^\top \mathbf{F}$ is the corresponding actuator torque contribution; if $\mathbf{F}_{\mathrm{ext}}$ is an external force acting *on the robot*, the static balancing actuator torque carries the opposite sign ($\boldsymbol{\tau}_{\mathrm{act}} = -J^\top \mathbf{F}_{\mathrm{ext}}$). Always declare the sign convention before interpreting a motor command.
+
+Crucially, $\boldsymbol{\tau} = J^\top \mathbf{F}$ does **not** automatically diverge at a kinematic singularity. For the straight horizontal arm at $q_1 = q_2 = 0$, a purely radial force $\mathbf{F} = (5, 0)^\top\,\mathrm{N}$ has zero moment arm about both ideal joints:
+
+$$
+J(0, 0)^\top \begin{bmatrix} 5 \\ 0 \end{bmatrix}
+=
+\begin{bmatrix} 0 & 0.5 \\ 0 & 0.2 \end{bmatrix}
+\begin{bmatrix} 5 \\ 0 \end{bmatrix}
+=
+\begin{bmatrix} 0 \\ 0 \end{bmatrix}\,\mathrm{N\cdot m}.
+$$
+
+The rigid structure bears the axial load internally without demanding infinite static torque. Large inverse-velocity demands near singularity and dynamic acceleration torques along a trajectory are separate physical questions requiring velocity-limit and dynamic-model checks.
 
 ## Worked example
 
-Take L₁=0.30 m,L₂=0.20 m,q₁=0,q₂=90°. The Jacobian is approximately [−0.2,−0.2;0.3,0], with determinant 0.06 m². Desired inward velocity (−0.01,0) m/s requires q̇₁=0 and q̇₂=0.05 rad/s. For F=(5,0) N, τ=(−1,−1) N·m. Those signed torques describe JᵀF, not a complete actuator command including gravity or friction.
+Take $L_1 = 0.30\,\mathrm{m}$, $L_2 = 0.20\,\mathrm{m}$ at $q_1 = 0^\circ$, $q_2 = 90^\circ$. Evaluating the Jacobian, determinant, inverse velocity for $\mathbf{v}_d = (-0.01, 0)^\top\,\mathrm{m/s}$, and static force map for $\mathbf{F} = (5, 0)^\top\,\mathrm{N}$:
 
-For q̇=(0.1,0.2) rad/s, v=(−0.06,0.03) m/s. With F=(5,2) N, endpoint power is −0.24 W and joint power from JᵀF is also −0.24 W. Separately, a synthetic diagonal Jacobian with weak gain 0.01 and requested weak-axis velocity 0.1 gives inverse rate ten. Damping λ=0.05 gives rate about 0.384615 and achieved weak-axis velocity only 0.00384615. The lower command explicitly sacrifices tracking.
+$$
+\begin{aligned}
+J(0, 90^\circ) &=
+\begin{bmatrix}
+-0.2 & -0.2 \\
+0.3 & 0
+\end{bmatrix}\,\mathrm{m/rad}, \qquad
+\det J = (0.30)(0.20)\sin 90^\circ = 0.06\,\mathrm{m^2}, \\
+\dot{\mathbf{q}} &= J^{-1}\begin{bmatrix} -0.01 \\ 0 \end{bmatrix}
+= \frac{1}{0.06}\begin{bmatrix} 0 & 0.2 \\ -0.3 & -0.2 \end{bmatrix}\begin{bmatrix} -0.01 \\ 0 \end{bmatrix}
+= \begin{bmatrix} 0 \\ 0.05 \end{bmatrix}\,\mathrm{rad/s}, \\
+\boldsymbol{\tau} &= J^\top \begin{bmatrix} 5 \\ 0 \end{bmatrix}
+= \begin{bmatrix} -0.2 & 0.3 \\ -0.2 & 0 \end{bmatrix}\begin{bmatrix} 5 \\ 0 \end{bmatrix}
+= \begin{bmatrix} -1.0 \\ -1.0 \end{bmatrix}\,\mathrm{N\cdot m}.
+\end{aligned}
+$$
+
+Those signed torques represent $J^\top \mathbf{F}$ only, not a complete actuator command including gravity, inertia, or friction.
+
+Now verify virtual power at the same pose with $\dot{\mathbf{q}} = (0.1, 0.2)^\top\,\mathrm{rad/s}$ and $\mathbf{F} = (5, 2)^\top\,\mathrm{N}$:
+
+$$
+\begin{aligned}
+\mathbf{v} &= J\dot{\mathbf{q}} = \begin{bmatrix} -0.2 & -0.2 \\ 0.3 & 0 \end{bmatrix}\begin{bmatrix} 0.1 \\ 0.2 \end{bmatrix} = \begin{bmatrix} -0.06 \\ 0.03 \end{bmatrix}\,\mathrm{m/s}, \\
+\boldsymbol{\tau} &= J^\top\mathbf{F} = \begin{bmatrix} -0.2 & 0.3 \\ -0.2 & 0 \end{bmatrix}\begin{bmatrix} 5 \\ 2 \end{bmatrix} = \begin{bmatrix} -0.4 \\ -1.0 \end{bmatrix}\,\mathrm{N\cdot m}, \\
+P_{\mathrm{task}} &= \mathbf{F}^\top\mathbf{v} = (5)(-0.06) + (2)(0.03) = -0.24\,\mathrm{W}, \\
+P_{\mathrm{joint}} &= \boldsymbol{\tau}^\top\dot{\mathbf{q}} = (-0.4)(0.1) + (-1.0)(0.2) = -0.24\,\mathrm{W}.
+\end{aligned}
+$$
+
+Separately, consider a synthetic diagonal Jacobian with weak singular gain $\sigma = 0.01$, requested weak-axis velocity $v = 0.1$, and damping factor $\lambda = 0.05$:
+
+$$
+\begin{aligned}
+\dot{q}_{\mathrm{exact}} &= \frac{v}{\sigma} = \frac{0.1}{0.01} = 10, \\
+\dot{q}_{\mathrm{DLS}} &= \frac{\sigma\,v}{\sigma^2 + \lambda^2} = \frac{(0.01)(0.1)}{0.01^2 + 0.05^2} = \frac{0.001}{0.0026} \approx 0.384615, \\
+v_{\mathrm{achieved}} &= \sigma\,\dot{q}_{\mathrm{DLS}} = (0.01)(0.384615) \approx 0.00384615 \ll 0.1.
+\end{aligned}
+$$
+
+The lower command prevents velocity blow-up by explicitly sacrificing tracking fidelity along the weak direction.
 
 ## Common mistakes
 
-Using an inverse at rank loss, assuming all task directions become difficult equally, treating damping as exact tracking and claiming every singularity demands infinite force all mislead. Another mistake is comparing a force in one frame with velocity in another. Power equality is an effective check on frame, transpose and sign conventions.
+Inverting $J$ at rank loss, assuming all task directions degrade equally near a singularity, treating damped least squares as exact velocity tracking, and claiming every singularity requires infinite static joint torque all mislead. Comparing a force expressed in one frame with a velocity expressed in another also breaks consistency. Checking power equality $\boldsymbol{\tau}^\top \dot{\mathbf{q}} = \mathbf{F}^\top \mathbf{v}$ quickly catches frame, transpose, and sign errors.
 
 ## Limits of this lesson
 
-The analysis is local, planar and rigid. It omits actuator dynamics, compliance, collisions and time-varying constraints. The preserved stall-case checklist broadly mentions amplified velocity/torque demands; this lesson limits that wording to inverse-velocity demands and separately modeled dynamics, not universal divergence of JᵀF. The [Modern Robotics singularity supplement](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/) is link-only. Original calculations are CC BY 4.0, with no imported assets or qualified review.
+The analysis is local, planar, and rigid. It omits actuator dynamics, compliance, collisions, and time-varying constraints. The preserved stall-case checklist broadly mentions amplified velocity/torque demands; this lesson limits that wording to inverse-velocity demands and separately modeled dynamics, not universal divergence of $J^\top \mathbf{F}$. The [Modern Robotics singularity supplement](https://modernrobotics.northwestern.edu/nu-gm-book-resource/5-3-singularities/) is link-only. Original calculations are CC BY 4.0, with no imported assets or qualified review.
