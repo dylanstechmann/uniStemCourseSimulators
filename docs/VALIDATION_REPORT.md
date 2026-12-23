@@ -7268,3 +7268,56 @@ The full gates were then run green by the coordinator on this exact content befo
 PR #8 merged the branch as the actual merge commit `0591dd9d2b0fef5213fc733339c75e056c603f26`, and checkpoint tag `checkpoint/physics-em-driven-rlc-0.8.0-2026-12-11` points to `2386496f068e3f977c0885079170bf1c13b699a5`.
 
 The independent final review returned GO; it found only cosmetic notes (the ASCII comparator dash, a test name mentioning the guide, and handoff exact/root wording), none affecting behavior or evidence. These remain agent-run consistency checks, not independent scientific review.
+
+
+## Radiation detection course and facilities-nuclear tools (2026-12-23)
+
+Added the `radiation-detection-measurement` `0.2.0` partial package (17 modules/lessons, 6 outcomes, 51 objectives, 114 questions, 80 cards, 6 case prompts, 19 assessments and 5 synthetic CSVs), its connected detector-shield audit capstone, nine registry source records, curriculum-map and settlement mappings, and five facilities-nuclear Study tools (Bateman decay/counting, one-group inhour/prompt jump, counting statistics/Currie MDA, quality-dependent DNBR margin and natural-circulation margin). The unit grammar now recognizes `pC`, `Bq`, `cps`, `cpm`, `eV`, `keV` and `MeV` for authored responses. All content is synthetic teaching material; it does not authorize detector, sealed-source, reactor or radiation-protection work.
+
+The package's initial gap report exposed eight objectives without practice coverage. Practice items were aligned to those objectives without changing the 114-question total: unequal-time net-rate uncertainty, count-rate model diagnosis, GM plateau/deadtime limits, CZT trade-offs, rise-time particle discrimination, linear quench correction with propagated activity uncertainty, the combined uncertainty budget, and the source-to-count-rate chain. `quench-linear-1` became a three-field data-interpretation item (57 numeric, 18 data interpretation); its independent test now recomputes efficiency, activity and uncertainty. The reports now show `radiation-detection-measurement` with zero gaps and the global totals at 0 unpracticed objectives out of 4,583.
+
+The review remediation expanded every reading to at least 1,000 words, requiring derivations and fully worked examples in modules 1–12, and corrected the Currie/dead-time, capstone arithmetic, module-2 buildup, module-4 dead-time, module-7 FWHM and module-11 activation examples. Module and lesson IDs were normalized so module `N` owns lesson `N`; question-bank, card, rubric, source-map and curriculum references were updated together, and a package test enforces the alignment. The counting and DNBR Study tools now state the paired-time Currie convention, correct gross and background separately for dead time, and avoid implying an axial or cosine DNBR profile.
+
+| Actual command/check | Result |
+| --- | --- |
+| `tools/validate_content.py` | PASS: **81 courses, 1,593 lessons, 10,190 questions, 6,512 cards, 490 cases; 0 errors and 0 depth warnings**. A later worktree re-run was interrupted by an unrelated drvfs EIO; the equivalent temporary copy validated the current contents. |
+| `tests/content/test_radiation_detection_measurement_package.py` | PASS: **98 passed**; all 17 readings are at least 1,000 words, modules 1–12 require derivation and fully worked-example headings, and independent formulas, CSV/capstone values, source links, objective alignment and curriculum mappings are checked. |
+| `test_assessment_candidates.py`, `test_course_plan_completion.py`, `test_gap_report_is_current`, `test_degree_tracks_and_curriculum_map.py` fast cases | PASS: **92 report-integrity tests** including the gap report, plus **2 curriculum-map tests**; objective-coverage and assessment-candidate `--check` runs pass. Destructive repository-copy mutation cases were deselected because each copies a 55 MB repository and the drvfs mount was timing out. |
+| `backend/tests/test_authored_items.py` and `backend/tests/test_check_content.py` | PASS: **17,120 passed, 2 skipped** (symbolic response builders unavailable); `test_check_content.py` alone **16 passed**. |
+| Frontend `npx vitest run` | PASS: **24 files, 313 tests** in a clean temporary copy with copied dependencies. Targeted `studyTools.test.ts` + `studyToolCurves.test.ts`: **152 passed**. |
+| Frontend `npm run typecheck`, `npm run lint`, `npm run build` | PASS. Lint/Prettier and production build ran in the clean temporary copy; the security bundle scan reported **3,889 source files, 0 findings**. |
+| `frontend/e2e/study-tools.spec.ts`, `study-workflows.spec.ts`, `tracks-and-catalog.spec.ts` | PASS: **10 Playwright tests** (5 radiation/Study Tools, 3 workflows, 2 tracks/catalog) against local FastAPI and Vite, including axe WCAG checks, 390 px viewports and zero-API-write assertions. |
+| `git diff --check`; status review | `git diff --check` remains blocked by an intermittent drvfs EIO on a git loose object. Status and explicit file checks cover the intended course, test, frontend, backend-unit-grammar and documentation changes; the generated `tsconfig.tsbuildinfo` was removed. |
+
+The required targeted suites pass. The full `tests/content/test_content_validation.py` run was not completed: 46 fast cases passed before timeout, while its per-case 55 MB repository-copy tests were not rerun. The full backend monorepo suite and an independent subject review were also not completed. No commit, tag or push occurred. Counts measure authored material only and do not establish semester depth, measured workload, scientific correctness, radiation safety or university equivalence.
+
+### Re-review correction pass (2026-12-23)
+
+A further arithmetic and model-consistency pass corrected the re-review findings and several same-class errors found by scanning modules 01–16. Module 1 now uses the stated attenuation factor consistently: the unattenuated rate is 9068 cps, the attenuated example is 8.80e3 cps and 5.28e6 counts in 600 s. Module 3's unequal-time example now allocates counting time by gross and blank observed rates, and its short-blank comparison uses 150 counts in 60 s, a 0.04167 cps^2 variance term, 0.135 cps^2 combined variance and 1.44% relative uncertainty. Module 4 states the paralyzable relation as m = n exp(-n tau) rather than the inverted form. Module 6 separates a 2.0% statistical sigma from a 4.7% FWHM and computes the 7.0% measured FWHM excess as 5.2%. Module 8 uses b = 0.78776 keV/channel, a = -281.333 keV and E(1024) = 525.333 keV. Module 11 now distinguishes the saturation number $N_{\mathrm{sat}}=7.79\times10^6$ nuclei from the saturation activity $A_{\mathrm{sat}}=1.00\times10^5$ Bq, and gives $9.79\times10^4$ Bq at the end of irradiation, $4.53\times10^4$ Bq after 60 s cooling, and $3.13\times10^3$/$1.45\times10^3$ cps before/after cooling; its `course.json` mirror gives the corresponding $1.48\times10^{11}$ Bq end-of-irradiation activity. Module 14 uses a 6.8% total when the 6% transferred-efficiency term is combined with the 2.5% attenuation term, and its four-term course example rounds to 2.54%. Module 15 keeps the MDA fixed at 0.9151 Bq under the 0.5 cm shield perturbation while scaling only the shield-dependent net rate, inferred activity and heat proxy. Module 16 now reports all three thickness separations, states that there is no positive-thickness crossing (absolute separation falls only asymptotically while relative separation grows), and makes the design conclusion conditional on absolute versus relative uncertainty. The L6 package test now corrects gross and background separately for dead time and locks the corrected net rate, blank expectation, variance, MDA and activity.
+
+| Actual command/check | Result |
+| --- | --- |
+| `tests/content/test_radiation_detection_measurement_package.py` | PASS: **98 passed**. |
+| `tools/validate_content.py` | PASS: **81 courses, 1,593 lessons, 10,190 questions, 6,512 cards, 490 cases; 0 errors and 0 depth warnings**. Run from the synced temporary copy because the worktree mount returned an unrelated drvfs EIO. |
+| `tools/objective_coverage.py --check`; `tools/assessment_candidates.py --check` | PASS (both generated reports current). |
+| `test_assessment_candidates.py`, `test_course_plan_completion.py`, `test_gap_report_is_current` | PASS: **92 passed**. |
+| `test_degree_tracks_and_curriculum_map.py` including repository-copy mutation cases | PASS: **8 passed** in the temporary copy after the worktree run hit an unrelated drvfs EIO during `copytree`; combined report-test total **100 passed**. |
+| Ruff on changed Python tests | PASS: `All checks passed!` |
+| Frontend | Not rerun; no frontend files changed in this pass. |
+
+The full `tests/content/test_content_validation.py` suite and the full backend monorepo suite were not rerun in this pass, and no independent subject review was performed. No commit, tag or push occurred.
+
+#### Final material-blocker correction (2026-12-23)
+
+The two remaining material blockers were corrected after the re-review table above. Module 11 now separates the saturation number of product nuclei, $N_{\mathrm{sat}}=RN_t/\lambda=7.79\times10^6$ nuclei, from the saturation activity, $A_{\mathrm{sat}}=\lambda N_{\mathrm{sat}}=RN_t=1.00\times10^5$ Bq. Its worked example gives $A=9.79\times10^4$ Bq at the end of the 300 s irradiation, $4.53\times10^4$ Bq after 60 s cooling, and detector rates of $3.13\times10^3$ cps before cooling and $1.45\times10^3$ cps after cooling. The `course.json` mirror now gives the corresponding $1.48\times10^{11}$ Bq end-of-irradiation activity at its stated two-half-life irradiation. Module 16 now states that $T_2/T_1=1.15e^{0.004x}>1$ for all positive thickness, so there is no positive-thickness crossing; absolute separation falls only asymptotically while relative separation grows. The design conclusion now distinguishes fixed absolute uncertainty, which favors the thinner slab, from fixed relative uncertainty, which favors the thicker slab.
+
+| Focused check after these edits | Actual result |
+| --- | --- |
+| `tests/content/test_radiation_detection_measurement_package.py` | PASS: **98 passed**. |
+| `tools/validate_content.py` | PASS: **81 courses, 1,593 lessons, 10,190 questions, 6,512 cards, 490 cases; 0 errors and 0 depth warnings**. Run from the synced temporary copy because of an unrelated worktree drvfs EIO. |
+| `test_assessment_candidates.py`, `test_course_plan_completion.py`, `test_gap_report_is_current` | PASS: **92 passed**. |
+| `test_degree_tracks_and_curriculum_map.py` | PASS: **8 passed** in the temporary copy. |
+| `tools/objective_coverage.py --check`; `tools/assessment_candidates.py --check` | PASS. |
+| Ruff on changed tests | PASS: `All checks passed!` |
+
+The full `tests/content/test_content_validation.py` suite and full backend monorepo suite were not rerun, and no independent subject review was performed. No commit, tag or push occurred.

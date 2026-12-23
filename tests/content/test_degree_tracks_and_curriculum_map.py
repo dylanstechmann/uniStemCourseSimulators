@@ -112,9 +112,9 @@ def test_degree_tracks_and_new_catalog_nodes_validate_and_stay_acyclic():
     catalog_nodes = {node["id"]: node for node in curriculum["catalog_only"]}
     assert len(catalog_nodes) == 0
 
-    # Authored packages must never also reside in catalog_only, and all 80 courses must be authored and tracked.
+    # Authored packages must never also reside in catalog_only, and all 81 courses must be authored and tracked.
     authored_ids = {p.parent.name for p in (ROOT / "content/courses").glob("*/course.json")}
-    assert len(authored_ids) == 80
+    assert len(authored_ids) == 81
     assert ({"biophysics", "nanomedicine", "biomaterials", "materials-science"} | PROMOTED_NEW_NODE_IDS) <= authored_ids
     assert not (authored_ids & set(catalog_nodes))
     tracked_ids = {

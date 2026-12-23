@@ -74,6 +74,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | power-systems-lab-energy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | precalculus | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | programming | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| radiation-detection-measurement | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | regenerative-medicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | robotics | 0.9.0 | partial | unreviewed | formative-only | 0 |
 | robotics-mechatronics | 0.2.0 | partial | unreviewed | formative-only | 0 |

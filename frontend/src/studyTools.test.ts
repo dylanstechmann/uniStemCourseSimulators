@@ -330,7 +330,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(42);
+    expect(studyTools).toHaveLength(47);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -767,8 +767,8 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(42);
-    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(80);
+    expect(studyTools).toHaveLength(47);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(81);
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
       expect(validCategories.has(tool.category)).toBe(true);
@@ -780,7 +780,12 @@ describe("Wave 4 cross-track study tools", () => {
     ]);
     expect(
       studyToolsForCourse("nuclear-engineering").map((tool) => tool.id),
-    ).toEqual(["reactor-six-factor", "gamma-shielding-attenuation"]);
+    ).toEqual([
+      "reactor-six-factor",
+      "gamma-shielding-attenuation",
+      "bateman-decay-counting",
+      "one-group-inhour-prompt-jump",
+    ]);
     expect(studyToolsForCourse("nonexistent-course")).toEqual([]);
   });
 
@@ -1128,5 +1133,100 @@ describe("Wave 5 full-catalog study tools", () => {
     expect(
       studyToolsForCourse("lab-biosafety").map((tool) => tool.id),
     ).toContain("biosafety-ach-bigelow-clearance");
+  });
+});
+
+describe("radiation detection and measurement study tools", () => {
+  it("integrates Bateman parent/daughter activities and detector counts", () => {
+    const res = calculate("bateman-decay-counting");
+    expect(res[2].value).toBeCloseTo(840.8964, 3);
+    expect(res[3].value).toBeCloseTo(584.8116, 3);
+    expect(res[4].value).toBeCloseTo(1425.708, 3);
+    expect(res[5].value).toBeCloseTo(214327.85, 1);
+    expect(
+      calculate("bateman-decay-counting", { daughterHalfLife: "12" })[5].value,
+    ).toBeGreaterThan(0);
+  });
+
+  it("solves the one-group inhour period and prompt jump below prompt critical", () => {
+    const res = calculate("one-group-inhour-prompt-jump");
+    expect(res[0].value).toBeCloseTo(0.230769, 5);
+    expect(res[1].value).toBeCloseTo(1.3, 5);
+    expect(res[2].value).toBeCloseTo(0.0239502, 6);
+    expect(res[3].value).toBeCloseTo(41.7533, 3);
+    expect(res[4].value).toBeCloseTo(500, 4);
+    expect(() =>
+      calculate("one-group-inhour-prompt-jump", { rhoPcm: "700" }),
+    ).toThrow(/sub-prompt/);
+  });
+
+  it("computes net counting statistics, paired-time Currie limits and MDA", () => {
+    const res = calculate("counting-statistics-mda");
+    expect(res[0].value).toBeCloseTo(2.0, 8);
+    expect(res[1].value).toBeCloseTo(0.0816497, 7);
+    expect(res[2].value).toBeCloseTo(24.4949, 4);
+    expect(res[3].value).toBeCloseTo(600, 8);
+    expect(res[4].value).toBeCloseTo(1200, 8);
+    expect(res[5].value).toBeCloseTo(56.9845, 3);
+    expect(res[6].value).toBeCloseTo(116.6789, 3);
+    expect(res[7].value).toBeCloseTo(0.915129, 5);
+    expect(res[8].value).toBe(1);
+  });
+
+  it("applies dead time separately to gross and background rates", () => {
+    const res = calculate("counting-statistics-mda", { deadTimeUs: "100" });
+    expect(res[0].value).toBeCloseTo(2.00080026, 7);
+    expect(res[3].value).toBeCloseTo(600.060006, 5);
+    expect(res[4].value).toBeCloseTo(1200.120012, 5);
+    expect(res[7].value).toBeCloseTo(0.9151737, 6);
+    expect(() =>
+      calculate("counting-statistics-mda", { deadTimeUs: "400000" }),
+    ).toThrow(/dead-time product/);
+  });
+
+  it("keeps the Bateman near-equal-rate limit continuous across the old 1e-12 threshold", () => {
+    const epsBelow = 0.5e-12;
+    const epsAbove = 2e-12;
+    const below = calculate("bateman-decay-counting", {
+      parentHalfLife: "10",
+      daughterHalfLife: `${10 / (1 + epsBelow)}`,
+    });
+    const above = calculate("bateman-decay-counting", {
+      parentHalfLife: "10",
+      daughterHalfLife: `${10 / (1 + epsAbove)}`,
+    });
+    expect(below[5].value).toBeGreaterThan(0);
+    expect(above[5].value).toBeGreaterThan(0);
+    expect(
+      Math.abs(above[5].value - below[5].value) / below[5].value,
+    ).toBeLessThan(1e-5);
+  });
+
+  it("evaluates quality-dependent uniform and Tong-corrected DNBR margins", () => {
+    const res = calculate("dnbr-quality-margin");
+    expect(res[0].value).toBeCloseTo(0.0882609, 6);
+    expect(res[1].value).toBeCloseTo(2.18694, 4);
+    expect(res[2].value).toBeCloseTo(1.91837, 4);
+    expect(res[3].value).toBeCloseTo(1.65677, 4);
+    expect(res[4].value).toBeCloseTo(1.45331, 4);
+    expect(res[5].value).toBeCloseTo(1.37026, 4);
+    expect(res[6].value).toBeCloseTo(3.80777, 3);
+    expect(() =>
+      calculate("dnbr-quality-margin", { cx: "5", qualityIn: "0.4" }),
+    ).toThrow(/Quality factor/);
+  });
+
+  it("computes closed-loop natural-circulation flow, buoyancy and subcooling margin", () => {
+    const res = calculate("natural-circulation-margin");
+    expect(res[0].value).toBeCloseTo(49.1645, 3);
+    expect(res[1].value).toBeCloseTo(45.1998, 3);
+    expect(res[2].value).toBeCloseTo(3.87363, 4);
+    expect(res[3].value).toBeCloseTo(295.1998, 3);
+    expect(res[4].value).toBeCloseTo(34.8002, 3);
+    expect(res[5].value).toBeCloseTo(23.5467, 3);
+    expect(res[6].value).toBeCloseTo(2.35467, 4);
+    expect(() =>
+      calculate("natural-circulation-margin", { tSat: "200" }),
+    ).toThrow(/Saturation temperature/);
   });
 });

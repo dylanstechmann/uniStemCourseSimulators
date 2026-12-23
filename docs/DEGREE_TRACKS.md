@@ -1,6 +1,6 @@
 # Goal-Driven Interdisciplinary Degree Tracks
 
-`uniStemCourseSimulators` organizes all **80 authored partial course packages** (`0` remaining `catalog_only` planning nodes) into **four goal-driven interdisciplinary degree tracks** in [`content/curriculum-map.json`](../content/curriculum-map.json) and the catalog UI (`CourseCatalog.tsx`).
+`uniStemCourseSimulators` organizes all **81 authored partial course packages** (`0` remaining `catalog_only` planning nodes) into **four goal-driven interdisciplinary degree tracks** in [`content/curriculum-map.json`](../content/curriculum-map.json) and the catalog UI (`CourseCatalog.tsx`).
 
 > **Self-Study & Open-Source Building Notice (Non-Credentialing):**  
 > These tracks exist solely for **genuine self-study, quantitative engineering literacy, practical execution, and open-source hardware/software/lab building**. They are **not** university degrees, HR certificates, academic credit, transfer equivalency, or accredited engineering/medical qualifications. All authored packages remain `partial`, `unreviewed`, and `formative-only`, and clinical translation, regulatory approval pathways, commercial distribution, and physical facility/reactor operating authorization remain strictly out of scope.
@@ -14,7 +14,7 @@
 | `track-foundational-stem-engineering-core` | **Foundational STEM & Quantitative Engineering Core** | Build the calculus, linear algebra, differential equations, statistics, chemistry, physics, programming, cell biology, and measurement core needed across all advanced tracks. | 25 authored packages, 0 queued `catalog-only` nodes |
 | `track-regenerative-medicine-bioengineering` | **Regenerative Medicine, Anti-Aging & Bioengineering** | Connect molecular/cellular biology, biophysics, biomaterials, bioreactors, nanomedicine, and geroscience to open-source scaffold fabrication, perfusion rigs, and phenotyping assays. | 31 authored packages, 0 queued `catalog-only` nodes |
 | `track-autonomous-labs-robotics` | **Autonomous Labs, Instrumentation & Robotics** | Combine multivariable math, E&M, circuits, signals/control, programming, fabrication, biophysics, and robotics with embedded firmware and closed-loop assay automation. | 26 authored packages, 0 queued `catalog-only` nodes |
-| `track-lab-facilities-energy-nuclear-materials` | **Lab Facilities, Construction, Energy, Materials & Nuclear Engineering** | Integrate chemistry, mechanics, materials, transport, chemical process design, construction systems, microgrid energy budgeting, and nuclear engineering for low-cost facility and energy design literacy. | 28 authored packages, 0 queued `catalog-only` nodes |
+| `track-lab-facilities-energy-nuclear-materials` | **Lab Facilities, Construction, Energy, Materials & Nuclear Engineering** | Integrate chemistry, mechanics, materials, transport, chemical process design, construction systems, microgrid energy budgeting, and nuclear engineering for low-cost facility and energy design literacy. | 29 authored packages, 0 queued `catalog-only` nodes |
 
 ---
 
@@ -70,11 +70,12 @@
 - **Staged Progression:**
   - **Foundation:** `calculus-1`, `calculus-2`, `calculus-3`, `differential-equations`, `general-chemistry-1`, `general-chemistry-2`, `physics-mechanics`, `physics-em`, `programming`.
   - **Core:** `statics-materials`, `materials-science` (`0.2.0`), `materials-engineering-fabrication` (`0.3.0`), `transport`, `chemical-engineering-foundations` (`0.2.0`), `chemical-process-design-scale-up` (`0.2.0`), `agriculture-construction-habitats`, `lab-biosafety`.
-  - **Advanced:** `thermodynamics` *(Wave 2 `0.1.0`)*, `construction-engineering` *(Wave 2 `0.1.0`)*, `nuclear-engineering` *(Wave 2 `0.1.0`)*, `power-systems-lab-energy` *(Wave 2 `0.1.0`)*, `analytical-chemistry` *(Wave 2 `0.1.0`)*, `fluid-mechanics`, `heat-mass-transfer`, `nuclear-thermal-hydraulics-materials`, `physical-chemistry`, `mechanics-of-materials`, `structural-design-site-systems` *(all authored in Wave 3 `0.1.0`)*.
+  - **Advanced:** `thermodynamics` *(Wave 2 `0.1.0`)*, `construction-engineering` *(Wave 2 `0.1.0`)*, `nuclear-engineering` *(Wave 2 `0.1.0`)*, `power-systems-lab-energy` *(Wave 2 `0.1.0`)*, `analytical-chemistry` *(Wave 2 `0.1.0`)*, `fluid-mechanics`, `heat-mass-transfer`, `nuclear-thermal-hydraulics-materials`, `physical-chemistry`, `mechanics-of-materials`, `structural-design-site-systems` *(all authored in Wave 3 `0.1.0`)*, `radiation-detection-measurement` (`0.2.0`).
 - **Open-Source & Cost-Reducing Hands-On Projects:**
   1. **Open-Source Modular Lab & Closed-Loop Habitat Build:** Containerized/modular lab framing, water-recovery accounting, and open-source construction tooling for lower-cost research workspaces (`agriculture-construction-habitats`, `construction-engineering`; link-only context: `owner-open-construction-equipment`, `owner-habitat-resource-sandbox`).
   2. **Microgrid Energy-Budget, Heat-Recovery & Thermal-Hydraulics Sizing:** Coupled solar/storage outage budgets, waste-heat recovery loops, and steady-state thermal-hydraulic sizing models (`transport`, `power-systems-lab-energy`, `nuclear-thermal-hydraulics-materials`, `chemical-process-design-scale-up`).
   3. **Local Materials Testing & Low-Cost Equipment Sourcing:** Open-hardware mechanical/corrosion test coupons, tolerance stack verification, and salvage/commodity sourcing audits (`materials-science`, `materials-engineering-fabrication`, `statics-materials`).
+  4. **Synthetic Counting, Spectroscopy & Shield-Transmission Audit:** Spreadsheet-level peak calibration, counting-statistics/MDA, dead-time correction, and transmission checks for teaching detectors, using synthetic data only and no sealed-source handling or radiation-protection authorization (`radiation-detection-measurement`; link-only context: `owner-regen-workbench`).
 
 ---
 
@@ -82,7 +83,7 @@
 
 All 16 requested STEM and engineering disciplines now have full authored partial packages across `content/courses/` and `content/curriculum-map.json` (zero remaining `catalog_only` nodes):
 
-| # | Discipline | Authored Packages (80 Total) | Remaining `catalog_only` Nodes |
+| # | Discipline | Authored Packages (81 Total) | Remaining `catalog_only` Nodes |
 | ---: | :--- | :--- | :--- |
 | 1 | **Biology** | `cell-biology`, `genetics`, `cell-culture-practice`, `geroscience`, `physiology`, `molecular-biology` *(Wave 2)*, `immunology` *(Wave 2)*, `stem-cell-biology` *(Wave 2)*, `developmental-biology` *(Wave 3)*, `microbiology` *(Wave 3)*, `cell-culture-stem-cell-lab` *(Wave 3)* | — |
 | 2 | **Biochemistry** | `biochemistry` (`0.8.0`) | — |
@@ -99,4 +100,4 @@ All 16 requested STEM and engineering disciplines now have full authored partial
 | 13 | **Computer Engineering** | `programming`, `computer-architecture-embedded-systems` *(Wave 2)*, `embedded-systems` *(Wave 3)*, `digital-electronics` *(Wave 3)*, `numerical-methods` *(Wave 3)*, `precalculus` *(Wave 3)* | — |
 | 14 | **Autonomous Labs & Robotics** | `robotics`, `autonomous-labs-automation` *(Wave 2)*, `robotics-mechatronics` *(Wave 3)*, `engineering-design-experimental-methods` *(Wave 3)* | — |
 | 15 | **Construction Engineering** | `agriculture-construction-habitats`, `construction-engineering` *(Wave 2)*, `structural-design-site-systems` *(Wave 3)* | — |
-| 16 | **Nuclear Engineering** | `nuclear-engineering` *(Wave 2)*, `nuclear-thermal-hydraulics-materials` *(Wave 3)* | — |
+| 16 | **Nuclear Engineering** | `nuclear-engineering` *(Wave 2)*, `nuclear-thermal-hydraulics-materials` *(Wave 3)*, `radiation-detection-measurement` | — |

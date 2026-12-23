@@ -92,6 +92,16 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
             "to structural alloy selection in fabrication-yard."
         ),
     },
+    "radiation-detection-measurement": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard",),
+        "rationale": (
+            "Synthetic radiation detection, counting statistics, gamma spectroscopy, dead-time "
+            "and Currie detection-limit models support closed-loop habitat radiation monitoring, "
+            "decay-heat proxy budgets and shielding verification ledgers, with secondary detector "
+            "and shield-material screening alignment to fabrication-yard."
+        ),
+    },
     "power-systems-lab-energy": {
         "primary_zone": "life-support",
         "secondary_zones": ("robotics-bay", "fabrication-yard", "farm"),

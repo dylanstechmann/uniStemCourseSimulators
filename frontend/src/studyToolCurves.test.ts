@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 42 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(42);
+  it("covers all 47 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(47);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -160,5 +160,70 @@ describe("interactive Study Tool SVG curves", () => {
     expect(inv).not.toBeNull();
     expect(inv!.title).toContain("inverting");
     expect(inv!.markers.length).toBeGreaterThanOrEqual(1);
+  });
+
+  it("keeps default and near-prompt inhour curves readable with in-range markers", () => {
+    const { tool, input } = defaultsFor("one-group-inhour-prompt-jump");
+    for (const rhoPcm of ["150", "640"]) {
+      const curve = buildStudyToolCurve(tool, { ...input, rhoPcm });
+      expect(curve).not.toBeNull();
+      expect(curve!.yLabel).toContain("log");
+      expect(curve!.yMax - curve!.yMin).toBeGreaterThan(1);
+      expect(curve!.yMax - curve!.yMin).toBeLessThan(15);
+      const marker = curve!.markers[0];
+      const markerY = marker.y ?? Number.NaN;
+      expect(marker.x).toBeGreaterThanOrEqual(curve!.xMin);
+      expect(marker.x).toBeLessThanOrEqual(curve!.xMax);
+      expect(markerY).toBeGreaterThanOrEqual(curve!.yMin);
+      expect(markerY).toBeLessThanOrEqual(curve!.yMax);
+    }
+  });
+
+  it("sweeps DNBR over quality with the active marker in range and no axial claim", () => {
+    const { tool, input } = defaultsFor("dnbr-quality-margin");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xLabel).toContain("Equilibrium quality");
+    expect(curve!.caption.toLowerCase()).toContain("no axial position");
+    expect(curve!.caption.toLowerCase()).not.toContain("axial cosine");
+    const marker = curve!.markers[0];
+    const markerY = marker.y ?? Number.NaN;
+    expect(marker.x).toBeGreaterThanOrEqual(curve!.xMin);
+    expect(marker.x).toBeLessThanOrEqual(curve!.xMax);
+    expect(markerY).toBeGreaterThanOrEqual(curve!.yMin);
+    expect(markerY).toBeLessThanOrEqual(curve!.yMax);
+  });
+
+  it("keeps the counting curve marker in range and uses paired-time limits", () => {
+    const { tool, input } = defaultsFor("counting-statistics-mda");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.caption).toContain("V = μb(1 + tg/tb)");
+    const marker = curve!.markers[0];
+    const markerY = marker.y ?? Number.NaN;
+    expect(marker.x).toBeGreaterThanOrEqual(curve!.xMin);
+    expect(marker.x).toBeLessThanOrEqual(curve!.xMax);
+    expect(markerY).toBeGreaterThanOrEqual(curve!.yMin);
+    expect(markerY).toBeLessThanOrEqual(curve!.yMax);
+  });
+
+  it("keeps the Bateman curve continuous near the old equal-rate threshold", () => {
+    const { tool, input } = defaultsFor("bateman-decay-counting");
+    const below = buildStudyToolCurve(tool, {
+      ...input,
+      parentHalfLife: "10",
+      daughterHalfLife: `${10 / (1 + 0.5e-12)}`,
+    });
+    const above = buildStudyToolCurve(tool, {
+      ...input,
+      parentHalfLife: "10",
+      daughterHalfLife: `${10 / (1 + 2e-12)}`,
+    });
+    expect(below).not.toBeNull();
+    expect(above).not.toBeNull();
+    expect(
+      Math.abs((above!.markers[0].y ?? 0) - (below!.markers[0].y ?? 0)) /
+        Math.abs(below!.markers[0].y ?? 1),
+    ).toBeLessThan(1e-5);
   });
 });

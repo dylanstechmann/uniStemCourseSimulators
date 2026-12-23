@@ -1,0 +1,1767 @@
+{
+  "schema_version": "1.0",
+  "id": "radiation-detection-measurement",
+  "title": "Radiation Detection, Spectroscopy & Measurement",
+  "description": "First-principles radiation detection and measurement linking source quantities and detector taxonomy, photon/charged-particle/neutron cross sections, Poisson counting statistics, dead time and pile-up, gas-filled, scintillation and semiconductor detector physics, pulse processing, MCA energy calibration, gamma photopeak and efficiency analysis, alpha/beta windowing and liquid scintillation quench correction, neutron detection and foil activation, Currie Lc/Ld/MDA limits, detector selection and uncertainty budgets, and a synthetic ex-core detector-shield-decay-heat integration audit. Original, unreviewed, and formative-only.",
+  "domain": "Nuclear engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-23 (0.2.0): Initial AI-assisted original Radiation Detection, Spectroscopy & Measurement course package across 14 proposed weeks (17 modules/lessons, 114 practice items with 17 seeded authored-variants-v1 variants, 80 retrieval cards, 3 synthetic CSV lab tables, optional synthetic ex-core detector-shield-decay-heat integration capstone guide with rehearsal and candidate CSVs and separate worked example, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "nuclear-engineering",
+      "statistics"
+    ],
+    "recommended_course_ids": [
+      "instrumentation-and-sensors",
+      "differential-equations",
+      "analytical-chemistry"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Introductory nuclear physics and radioactive decay (or completion of nuclear-engineering)",
+      "Poisson statistics, uncertainty propagation and linear regression",
+      "Basic electronics and instrumentation concepts"
+    ],
+    "statement": "Recommended sequence: Nuclear Engineering: Neutron Transport & Reactor Physics and Statistics; recommend Instrumentation & Sensors, Differential Equations and Analytical Chemistry. These project-planned dependencies do not establish any university admission, licensing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "radiation-detection-measurement-outcome-1",
+      "description": "Explain radiation quantities, source spectra, detector taxonomy, and photon, charged-particle and neutron interaction cross sections to predict energy deposition and attenuation.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "radiation-detection-measurement-outcome-2",
+      "description": "Quantify counting statistics, background subtraction, non-paralyzable dead-time and pile-up losses, and Currie Lc/Ld/MDA detection limits with consistent uncertainty propagation.",
+      "bloom": "apply"
+    },
+    {
+      "id": "radiation-detection-measurement-outcome-3",
+      "description": "Compare gas-filled, scintillation and semiconductor detector physics (gas gain, light yield, charge collection, leakage, depletion and resolution) to select detectors for alpha, beta, gamma, X-ray and neutron measurements.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "radiation-detection-measurement-outcome-4",
+      "description": "Perform pulse shaping, energy and efficiency calibration, photopeak/FWHM fitting, escape and coincidence-summing corrections, alpha/beta windowing, liquid-scintillation quench correction, and neutron foil-activation calculations.",
+      "bloom": "apply"
+    },
+    {
+      "id": "radiation-detection-measurement-outcome-5",
+      "description": "Reconcile synthetic gamma-spectroscopy, counting and shielding traces using Currie detection limits, shield transmission and decay-heat proxies while preserving missing channels and model limitations.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "radiation-detection-measurement-outcome-6",
+      "description": "Design and audit a synthetic ex-core detector-shield-decay-heat integration concept, separating calibration hierarchy, uncertainty budgets and parameter identifiability from radiation-safety, licensing or waste-classification claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "radiation-detection-measurement-1-objective-1",
+      "description": "Convert activity, emission probability, fluence rate and absorbed dose proxies among counts, Bq, and energy deposition.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-1"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-1-objective-2",
+      "description": "Compare alpha, beta, gamma/X-ray and neutron source spectra and identify the detector class suited to each radiation type.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-1"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-1-objective-3",
+      "description": "Distinguish intrinsic, geometric, photopeak and total detection efficiency in a measurement chain.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-1"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-2-objective-1",
+      "description": "Relate mass attenuation coefficients and photon interaction mechanisms (photoelectric, Compton, pair production) to energy and atomic number.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-1"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-2-objective-2",
+      "description": "Compute exponential photon transmission and mean free path for a synthetic shield and explain when buildup invalidates narrow-beam estimates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-1"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-2-objective-3",
+      "description": "Determine charged-particle range/stopping behavior and neutron reaction Q-value energy partition from conservation laws.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-1"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-3-objective-1",
+      "description": "Apply Poisson statistics to count uncertainty, relative precision and required counting time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-3-objective-2",
+      "description": "Compute net count rate and its uncertainty from gross and background measurements with unequal counting times.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-3-objective-3",
+      "description": "Propagate input uncertainties through efficiency, emission probability and decay-correction factors using quadrature.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-4-objective-1",
+      "description": "Apply non-paralyzable and paralyzable dead-time models to measured and true count rates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-4-objective-2",
+      "description": "Estimate pile-up probability and spectral distortion from pulse shaping time and event rate.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-4-objective-3",
+      "description": "Diagnose count-rate nonlinearity using dual-source or absorber methods without assuming a single saturation model.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-5-objective-1",
+      "description": "Compare ionization, proportional and Geiger-Müller operating regions by gas gain and pulse formation physics.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-5-objective-2",
+      "description": "Compute collected charge and gas gain from deposited energy, W-value and multiplication factor.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-5-objective-3",
+      "description": "Explain space charge, quenching, plateau selection and GM dead-time limitations for beta/gamma surveys.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-6-objective-1",
+      "description": "Trace scintillation light production, optical collection and photoelectron statistics through a PMT or SiPM readout.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-6-objective-2",
+      "description": "Compute photoelectron yield, PMT dynode gain and statistical energy resolution from light yield and collection efficiency.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-6-objective-3",
+      "description": "Evaluate afterglow, non-proportionality, temperature drift and SiPM dark-count/crosstalk trade-offs in detector selection.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-7-objective-1",
+      "description": "Explain depletion, electric field, charge collection and leakage-current effects in HPGe, Si and CZT detectors.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-7-objective-2",
+      "description": "Compute Fano-limited energy resolution, FWHM and peak separation for a semiconductor spectroscopy line.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-7-objective-3",
+      "description": "Compare HPGe cryogenic operation, Si low-energy X-ray use and CZT room-temperature trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-8-objective-1",
+      "description": "Relate shaping time to electronic noise, ballistic deficit and pile-up in a pulse-processing chain.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-8-objective-2",
+      "description": "Construct a linear MCA energy calibration from two or more reference peaks and apply gain/offset diagnostics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-8-objective-3",
+      "description": "Compare lower-level discrimination and rise-time discrimination for alpha/beta/gamma separation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-9-objective-1",
+      "description": "Fit photopeaks to extract centroid, FWHM and peak area with continuum background subtraction.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-9-objective-2",
+      "description": "Compute full-energy-peak efficiency from a calibrated gamma source and propagate its uncertainty to activity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-9-objective-3",
+      "description": "Correct or bound escape peaks and coincidence-summing losses in close-geometry spectroscopy.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-10-objective-1",
+      "description": "Design alpha/beta guard and window logic and quantify spillover between windows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-10-objective-2",
+      "description": "Explain liquid-scintillation energy transfer, chemical/color/photon quench and quench-indicator calibration.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-10-objective-3",
+      "description": "Apply a linear or efficiency-curve quench correction and propagate its uncertainty to activity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-11-objective-1",
+      "description": "Compare He-3(n,p)T, B-10(n,alpha)Li-7 and Li-6(n,alpha)T conversion reactions and detector configurations.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-11-objective-2",
+      "description": "Explain moderation, thermalization, wall effects and gamma discrimination in thermal-neutron counters.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-11-objective-3",
+      "description": "Compute activation-foil saturation activity and decay during irradiation from fluence rate and cross section.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-4"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-12-objective-1",
+      "description": "Identify background components and apply shielding, coincidence/anticoincidence and pulse-shape discrimination strategies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-12-objective-2",
+      "description": "Compute Currie critical level Lc, detection limit Ld and minimum detectable activity (MDA) for a defined blank and counting time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-12-objective-3",
+      "description": "Evaluate QC charts, blank stability, efficiency checks and source-decay corrections for a measurement program.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-5"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-13-objective-1",
+      "description": "Reconcile synthetic gross/background counts, live time and dead-time corrections with Poisson uncertainty.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-2"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-13-objective-2",
+      "description": "Fit an energy calibration and photopeak FWHM from synthetic gamma-spectroscopy channels while preserving missing channels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-5"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-13-objective-3",
+      "description": "Compute shield transmission and Currie MDA for the synthetic lab and state which outputs remain non-identifiable.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-5"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-14-objective-1",
+      "description": "Select a detector and geometry from a requirement table covering energy resolution, efficiency, rate capability and portability.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-3"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-14-objective-2",
+      "description": "Order a calibration hierarchy from primary standards to field checks and identify traceability gaps.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-6"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-14-objective-3",
+      "description": "Build a combined relative uncertainty budget from counting, calibration, efficiency, decay-data and dead-time terms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-6"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-15-objective-1",
+      "description": "Define a synthetic ex-core detector, shield and decay-heat chain and list its explicit idealizations and data provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-6"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-15-objective-2",
+      "description": "Screen authored rehearsal and candidate datasets against declared synthetic acceptance thresholds without treating them as licensing criteria.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-6"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-15-objective-3",
+      "description": "Separate algebraic threshold screening from radiation-safety, calibration-traceability and waste-classification claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-6"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-16-objective-1",
+      "description": "Chain source activity, gamma emission, shield transmission, detector efficiency and counting rate in one balanced calculation.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-5"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-16-objective-2",
+      "description": "Relate a decay-heat proxy to detector count rate and test dimensional consistency across the chain.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-5"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-16-objective-3",
+      "description": "Explain why one count-rate and one transmission observation cannot uniquely identify activity, efficiency, attenuation coefficient and buildup simultaneously.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-6"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-17-objective-1",
+      "description": "Diagnose collinearity between activity, photopeak efficiency, attenuation coefficient and buildup from scalar observations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-5"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-17-objective-2",
+      "description": "Design orthogonal probes (multi-energy peaks, multi-thickness transmission, calibrated source swap, live-time sweep) to break degeneracies.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-6"
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-17-objective-3",
+      "description": "State which conclusions survive model ambiguity and which require additional measurements or assumptions.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "radiation-detection-measurement-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Radiation quantities, source spectra & detector taxonomy",
+        "lesson_ids": [
+          "radiation-detection-measurement-1"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Photon, charged-particle & neutron interactions via cross sections",
+        "lesson_ids": [
+          "radiation-detection-measurement-2"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Poisson counting statistics, background subtraction & uncertainty propagation",
+        "lesson_ids": [
+          "radiation-detection-measurement-3"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Dead time, pile-up & resolving time",
+        "lesson_ids": [
+          "radiation-detection-measurement-4"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Ionization, proportional & Geiger-Mueller counters",
+        "lesson_ids": [
+          "radiation-detection-measurement-5"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Scintillation detectors: PMT/SiPM, light yield, gain & resolution",
+        "lesson_ids": [
+          "radiation-detection-measurement-6"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Semiconductor detectors: HPGe, Si & CZT depletion, leakage & resolution",
+        "lesson_ids": [
+          "radiation-detection-measurement-7"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Pulse shaping, discrimination, MCA & energy calibration",
+        "lesson_ids": [
+          "radiation-detection-measurement-8"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Gamma spectroscopy: photopeak fitting, FWHM, efficiency, escape & summing",
+        "lesson_ids": [
+          "radiation-detection-measurement-9"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Alpha/beta windows, liquid scintillation & quench correction",
+        "lesson_ids": [
+          "radiation-detection-measurement-10"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Neutron detection: He-3, BF3, Li-6, moderators & activation foils",
+        "lesson_ids": [
+          "radiation-detection-measurement-11"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Background, Currie Lc/Ld/MDA & measurement QC plus synthetic lab",
+        "lesson_ids": [
+          "radiation-detection-measurement-12",
+          "radiation-detection-measurement-13"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-12-practice",
+          "radiation-detection-measurement-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Detector selection, calibration hierarchy & uncertainty budgets plus capstone guide",
+        "lesson_ids": [
+          "radiation-detection-measurement-14",
+          "radiation-detection-measurement-15"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-14-practice",
+          "radiation-detection-measurement-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative detector-shield-decay-heat synthesis, identifiability & capstone case",
+        "lesson_ids": [
+          "radiation-detection-measurement-16",
+          "radiation-detection-measurement-17"
+        ],
+        "assessment_ids": [
+          "radiation-detection-measurement-16-practice",
+          "radiation-detection-measurement-17-practice",
+          "radiation-detection-measurement-integrative-project",
+          "radiation-detection-measurement-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, virtual lab, and optional project durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "radiation-detection-measurement-module-1",
+      "title": "Radiation Quantities, Source Spectra & Detector Taxonomy",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-openstax-uphy3-ch10"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-1",
+          "title": "Radiation Quantities, Source Spectra & Detector Taxonomy",
+          "reading": "modules/01-radiation-quantities-sources-detectors.md",
+          "worked_example": "A 1.85 MBq Cs-137 check source emits 0.851 gamma per decay into a 3.2% intrinsic full-energy-peak efficiency detector subtending a geometric fraction of 0.18; the expected photopeak count rate is 1.85e6 * 0.851 * 0.032 * 0.18 = 9068 counts/s before dead-time or attenuation losses.",
+          "objectives": [
+            "radiation-detection-measurement-1-objective-1",
+            "radiation-detection-measurement-1-objective-2",
+            "radiation-detection-measurement-1-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-1:decay-activity-12y",
+            "radiation-detection-measurement-1:decay-activity-3d",
+            "radiation-detection-measurement-1:solid-angle-fraction",
+            "radiation-detection-measurement-1:intrinsic-peak-efficiency",
+            "radiation-detection-measurement-1:source-chain-trace",
+            "radiation-detection-measurement-1:quantities-select",
+            "radiation-detection-measurement-1:detector-for-alpha"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-1-card-1",
+            "radiation-detection-measurement-1-card-2",
+            "radiation-detection-measurement-1-card-3",
+            "radiation-detection-measurement-1-card-4",
+            "radiation-detection-measurement-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-2",
+      "title": "Photon, Charged-Particle & Neutron Interactions via Cross Sections",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-nist-xcom",
+        "rdm-openstax-uphy3-ch10"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-2",
+          "title": "Photon, Charged-Particle & Neutron Interactions via Cross Sections",
+          "reading": "modules/02-interactions-cross-sections.md",
+          "worked_example": "For a narrow 662 keV beam through 4.2 cm of synthetic absorber with mu = 0.196 cm^-1, transmission is exp(-0.196 * 4.2) = 0.439; adding buildup B = 2.0 raises the broad-beam estimate to B * exp(-mu x) = 0.878 before geometry corrections.",
+          "objectives": [
+            "radiation-detection-measurement-2-objective-1",
+            "radiation-detection-measurement-2-objective-2",
+            "radiation-detection-measurement-2-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-2:photon-transmission-lead",
+            "radiation-detection-measurement-2:photon-transmission-aluminum",
+            "radiation-detection-measurement-2:photon-transmission-gold",
+            "radiation-detection-measurement-2:reaction-proton-partition",
+            "radiation-detection-measurement-2:attenuation-mechanism",
+            "radiation-detection-measurement-2:interactions-select",
+            "radiation-detection-measurement-2:compton-dominance"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-2-card-1",
+            "radiation-detection-measurement-2-card-2",
+            "radiation-detection-measurement-2-card-3",
+            "radiation-detection-measurement-2-card-4",
+            "radiation-detection-measurement-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-3",
+      "title": "Poisson Counting Statistics, Uncertainty Propagation & Background Subtraction",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-mit-ocw-22-01-spring-2024-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-3",
+          "title": "Poisson Counting Statistics, Uncertainty Propagation & Background Subtraction",
+          "reading": "modules/03-counting-statistics-background.md",
+          "worked_example": "Gross 12,000 counts in 600 s minus background 2,400 counts in 600 s gives net rate 16.0 cps with sigma = sqrt(12000/600^2 + 2400/600^2) = 0.200 cps; the relative standard uncertainty is 1.25% only because background was measured with equal precision.",
+          "objectives": [
+            "radiation-detection-measurement-3-objective-1",
+            "radiation-detection-measurement-3-objective-2",
+            "radiation-detection-measurement-3-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-3:poisson-counting-time",
+            "radiation-detection-measurement-3:net-rate-sigma-equal",
+            "radiation-detection-measurement-3:net-rate-sigma-unequal",
+            "radiation-detection-measurement-3:net-rate-snr",
+            "radiation-detection-measurement-3:background-variance",
+            "radiation-detection-measurement-3:statistics-select",
+            "radiation-detection-measurement-3:unequal-background-time"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-3-card-1",
+            "radiation-detection-measurement-3-card-2",
+            "radiation-detection-measurement-3-card-3",
+            "radiation-detection-measurement-3-card-4",
+            "radiation-detection-measurement-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-4",
+      "title": "Dead Time, Pile-Up & Resolving Time",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-mit-ocw-22-01-spring-2024-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-4",
+          "title": "Dead Time, Pile-Up & Resolving Time",
+          "reading": "modules/04-dead-time-pileup-resolving-time.md",
+          "worked_example": "A counter with tau = 20 microseconds records 45,000 cps; the non-paralyzable true rate is 45000 / (1 - 45000 * 20e-6) = 450,000 cps, a 90% loss, whereas a paralyzable model instead requires solving m = n exp(-n tau), which can turn over at high rate.",
+          "objectives": [
+            "radiation-detection-measurement-4-objective-1",
+            "radiation-detection-measurement-4-objective-2",
+            "radiation-detection-measurement-4-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-4:deadtime-nonparalyzable-high",
+            "radiation-detection-measurement-4:deadtime-nonparalyzable-low",
+            "radiation-detection-measurement-4:pileup-fraction-low",
+            "radiation-detection-measurement-4:pileup-fraction-high",
+            "radiation-detection-measurement-4:deadtime-model-choice",
+            "radiation-detection-measurement-4:deadtime-select",
+            "radiation-detection-measurement-4:paralyzable-turnover"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-4-card-1",
+            "radiation-detection-measurement-4-card-2",
+            "radiation-detection-measurement-4-card-3",
+            "radiation-detection-measurement-4-card-4",
+            "radiation-detection-measurement-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-5",
+      "title": "Ionization, Proportional & Geiger-Müller Counters",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-usna-er463-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-5",
+          "title": "Ionization, Proportional & Geiger-Müller Counters",
+          "reading": "modules/05-gas-filled-detectors.md",
+          "worked_example": "A 1.0 MeV beta depositing all energy in argon with W = 26 eV creates 38,462 ion pairs; at proportional gain 2.0e4 the collected charge is 38462 * 1.602e-19 * 2.0e4 = 0.123 pC before shaping losses.",
+          "objectives": [
+            "radiation-detection-measurement-5-objective-1",
+            "radiation-detection-measurement-5-objective-2",
+            "radiation-detection-measurement-5-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-5:pulse-charge-proportional",
+            "radiation-detection-measurement-5:pulse-charge-xray",
+            "radiation-detection-measurement-5:gm-deadtime-correction",
+            "radiation-detection-measurement-5:gm-window-efficiency",
+            "radiation-detection-measurement-5:gas-charge-window",
+            "radiation-detection-measurement-5:gas-select",
+            "radiation-detection-measurement-5:gm-energy-loss"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-5-card-1",
+            "radiation-detection-measurement-5-card-2",
+            "radiation-detection-measurement-5-card-3",
+            "radiation-detection-measurement-5-card-4",
+            "radiation-detection-measurement-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-6",
+      "title": "Scintillation Detectors: PMT/SiPM, Light Yield, Gain & Resolution",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-openstax-uphy3-ch10"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-6",
+          "title": "Scintillation Detectors: PMT/SiPM, Light Yield, Gain & Resolution",
+          "reading": "modules/06-scintillation-detectors.md",
+          "worked_example": "A 662 keV gamma in a crystal with 38,000 photons/MeV and 22% combined collection-QE produces 662e-3 * 38000 * 0.22 = 5,534 photoelectrons; the statistical resolution floor 2.355 / sqrt(5534) is 3.17% before excess-noise and transport contributions.",
+          "objectives": [
+            "radiation-detection-measurement-6-objective-1",
+            "radiation-detection-measurement-6-objective-2",
+            "radiation-detection-measurement-6-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-6:nai-photoelectrons-662",
+            "radiation-detection-measurement-6:plastic-photoelectrons-662",
+            "radiation-detection-measurement-6:scint-fwhm-statistical",
+            "radiation-detection-measurement-6:pmt-dynode-gain",
+            "radiation-detection-measurement-6:scint-readout",
+            "radiation-detection-measurement-6:scint-select",
+            "radiation-detection-measurement-6:scint-resolution-excess"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-6-card-1",
+            "radiation-detection-measurement-6-card-2",
+            "radiation-detection-measurement-6-card-3",
+            "radiation-detection-measurement-6-card-4",
+            "radiation-detection-measurement-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-7",
+      "title": "Semiconductor Detectors: HPGe, Si & CZT Depletion, Leakage & Resolution",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-nist-xcom",
+        "rdm-usna-er463-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-7",
+          "title": "Semiconductor Detectors: HPGe, Si & CZT Depletion, Leakage & Resolution",
+          "reading": "modules/07-semiconductor-detectors.md",
+          "worked_example": "A 1.332 MeV gamma in HPGe with Fano factor 0.12 and 2.96 eV per electron-hole pair yields 450,000 pairs; the Fano-limited FWHM is 2.355 * 2.96 eV * sqrt(0.12 * 1.332e6 / 2.96) = 1.62 keV, far below the observed 2.1 keV linewidth.",
+          "objectives": [
+            "radiation-detection-measurement-7-objective-1",
+            "radiation-detection-measurement-7-objective-2",
+            "radiation-detection-measurement-7-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-7:hpege-resolution-sigma",
+            "radiation-detection-measurement-7:fano-fwhm-hpge-1332",
+            "radiation-detection-measurement-7:fano-fwhm-hpge-122",
+            "radiation-detection-measurement-7:escape-peak-single",
+            "radiation-detection-measurement-7:germanium-fano",
+            "radiation-detection-measurement-7:semiconductor-select",
+            "radiation-detection-measurement-7:hpege-cooling"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-7-card-1",
+            "radiation-detection-measurement-7-card-2",
+            "radiation-detection-measurement-7-card-3",
+            "radiation-detection-measurement-7-card-4",
+            "radiation-detection-measurement-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-8",
+      "title": "Pulse Shaping, Discrimination, MCA & Energy Calibration",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-purdue-nucl-205"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-8",
+          "title": "Pulse Shaping, Discrimination, MCA & Energy Calibration",
+          "reading": "modules/08-pulse-processing-mca-calibration.md",
+          "worked_example": "Two calibration peaks at channels 512 and 2048 for 122 keV and 1332 keV give slope b = 1210 / 1536 = 0.78776 keV/channel and offset a = 122 - 0.78776 * 512 = -281.333 keV; an unknown peak at channel 1024 then reads 525.333 keV.",
+          "objectives": [
+            "radiation-detection-measurement-8-objective-1",
+            "radiation-detection-measurement-8-objective-2",
+            "radiation-detection-measurement-8-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-8:mca-energy-linear",
+            "radiation-detection-measurement-8:mca-energy-second",
+            "radiation-detection-measurement-8:mca-channel-for-energy",
+            "radiation-detection-measurement-8:pileup-shaping-1us",
+            "radiation-detection-measurement-8:mca-live-time",
+            "radiation-detection-measurement-8:pulse-select",
+            "radiation-detection-measurement-8:live-time-pileup"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-8-card-1",
+            "radiation-detection-measurement-8-card-2",
+            "radiation-detection-measurement-8-card-3",
+            "radiation-detection-measurement-8-card-4",
+            "radiation-detection-measurement-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-9",
+      "title": "Gamma Spectroscopy: Photopeak Fitting, FWHM, Efficiency, Escape & Coincidence Summing",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-usna-er463-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-9",
+          "title": "Gamma Spectroscopy: Photopeak Fitting, FWHM, Efficiency, Escape & Coincidence Summing",
+          "reading": "modules/09-gamma-spectroscopy-analysis.md",
+          "worked_example": "A 1332 keV peak with 1.85 keV FWHM has resolution 0.139%; a 60Co source of 37 kBq measured for 300 s with a 6.2e-4 photopeak efficiency and 0.999 gamma emission yields 37e3 * 300 * 0.999 * 6.2e-4 = 6875 net peak counts, reduced further by true-coincidence summing in close geometry.",
+          "objectives": [
+            "radiation-detection-measurement-9-objective-1",
+            "radiation-detection-measurement-9-objective-2",
+            "radiation-detection-measurement-9-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-9:photopeak-resolution",
+            "radiation-detection-measurement-9:double-escape-peak",
+            "radiation-detection-measurement-9:coincidence-summing-corrected",
+            "radiation-detection-measurement-9:photopeak-efficiency-cobalt",
+            "radiation-detection-measurement-9:escape-summing",
+            "radiation-detection-measurement-9:gamma-spec-select",
+            "radiation-detection-measurement-9:escape-peak-identification"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-9-card-1",
+            "radiation-detection-measurement-9-card-2",
+            "radiation-detection-measurement-9-card-3",
+            "radiation-detection-measurement-9-card-4",
+            "radiation-detection-measurement-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-10",
+      "title": "Alpha/Beta Counting Windows, Liquid Scintillation & Quench Correction",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-purdue-nucl-205",
+        "rdm-usna-er463-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-10",
+          "title": "Alpha/Beta Counting Windows, Liquid Scintillation & Quench Correction",
+          "reading": "modules/10-alpha-beta-liquid-scintillation.md",
+          "worked_example": "An alpha window scores 1050 cpm in a mixed source while a beta window with 8.0% alpha spillover scores 620 cpm; if beta spillover into the alpha window is 1.5%, solving the two-window balance gives the alpha and beta components separately rather than assigning all counts to one nuclide.",
+          "objectives": [
+            "radiation-detection-measurement-10-objective-1",
+            "radiation-detection-measurement-10-objective-2",
+            "radiation-detection-measurement-10-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-10:alpha-window-spillover-1",
+            "radiation-detection-measurement-10:alpha-window-spillover-2",
+            "radiation-detection-measurement-10:quench-linear-1",
+            "radiation-detection-measurement-10:quench-linear-2",
+            "radiation-detection-measurement-10:window-quench-trace",
+            "radiation-detection-measurement-10:alpha-beta-select",
+            "radiation-detection-measurement-10:quench-spectrum-shift"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-10-card-1",
+            "radiation-detection-measurement-10-card-2",
+            "radiation-detection-measurement-10-card-3",
+            "radiation-detection-measurement-10-card-4",
+            "radiation-detection-measurement-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-11",
+      "title": "Neutron Detection: He-3, BF3, Li-6, Moderators & Activation Foils",
+      "source_ids": [
+        "rdm-mit-ocw-22-106-syllabus",
+        "rdm-bnl-nudat3",
+        "rdm-openstax-uphy3-ch10"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-11",
+          "title": "Neutron Detection: He-3, BF3, Li-6, Moderators & Activation Foils",
+          "reading": "modules/11-neutron-detection.md",
+          "worked_example": "A 6.5 g gold-like synthetic foil (N = 2.0e22 atoms) with sigma = 98.7 b irradiated at 1.0e11 cm^-2 s^-1 for 2 half-lives of a 54 s product has a production/saturation rate R = N * sigma * phi = 2.0e22 * 98.7e-24 * 1.0e11 = 1.97e11 s^-1, equivalent to a saturation activity of 1.97e11 Bq. The saturation factor at 2 half-lives is 0.75, so the end-of-irradiation activity is A = R * (1 - exp(-lambda*t)) = 1.97e11 * 0.75 = 1.48e11 Bq, illustrating why foils are counted only after controlled cooling.",
+          "objectives": [
+            "radiation-detection-measurement-11-objective-1",
+            "radiation-detection-measurement-11-objective-2",
+            "radiation-detection-measurement-11-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-11:foil-activation-saturated",
+            "radiation-detection-measurement-11:foil-activation-short",
+            "radiation-detection-measurement-11:li6-alpha-partition",
+            "radiation-detection-measurement-11:b10-alpha-partition",
+            "radiation-detection-measurement-11:foil-and-reaction",
+            "radiation-detection-measurement-11:neutron-select",
+            "radiation-detection-measurement-11:moderator-role"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-11-card-1",
+            "radiation-detection-measurement-11-card-2",
+            "radiation-detection-measurement-11-card-3",
+            "radiation-detection-measurement-11-card-4",
+            "radiation-detection-measurement-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-12",
+      "title": "Background, Currie Lc/Ld/MDA & Measurement QC",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-purdue-nucl-205"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-12",
+          "title": "Background, Currie Lc/Ld/MDA & Measurement QC",
+          "reading": "modules/12-background-currie-mda-qc.md",
+          "worked_example": "With blank mean mu_b = 1200 counts and equal gross/blank times, V = mu_b(1 + tg/tb) = 2400, Lc = 1.645*sqrt(2400) = 80.6 counts and Ld = 2.71 + 3.29*sqrt(2400) = 163.9 counts above blank; for 600 s count time, efficiency 0.25 and emission probability 0.85, MDA = 163.9/(600*0.25*0.85) = 1.285 Bq.",
+          "objectives": [
+            "radiation-detection-measurement-12-objective-1",
+            "radiation-detection-measurement-12-objective-2",
+            "radiation-detection-measurement-12-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-12:currie-mda-equal-time",
+            "radiation-detection-measurement-12:currie-mda-long-count",
+            "radiation-detection-measurement-12:currie-ld-counts",
+            "radiation-detection-measurement-12:background-snr",
+            "radiation-detection-measurement-12:currie-decision",
+            "radiation-detection-measurement-12:currie-select",
+            "radiation-detection-measurement-12:below-mda-reporting"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-12-card-1",
+            "radiation-detection-measurement-12-card-2",
+            "radiation-detection-measurement-12-card-3",
+            "radiation-detection-measurement-12-card-4",
+            "radiation-detection-measurement-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-13",
+      "title": "Virtual Lab: Synthetic Gamma Spectroscopy, Counting Statistics & Detection Limits",
+      "source_ids": [
+        "rdm-mit-ocw-22-s902-syllabus",
+        "rdm-mit-ocw-22-01-spring-2024-syllabus",
+        "rdm-usna-er463-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-13",
+          "title": "Virtual Lab: Synthetic Gamma Spectroscopy, Counting Statistics & Detection Limits",
+          "reading": "modules/13-virtual-lab-gamma-counting-spectroscopy.md",
+          "worked_example": "Using lab row L1 (gross 1200 counts/600 s, background 600 counts/600 s, tau = 20 microseconds), the separately corrected rates are 2.000080 and 1.000020 cps, so the net rate is 1.000060 cps rather than 1.000000 cps. With efficiency 0.25 and emission probability 0.85 the inferred activity is 4.706 Bq; the equal-time Currie MDA is 0.9151 Bq.",
+          "objectives": [
+            "radiation-detection-measurement-13-objective-1",
+            "radiation-detection-measurement-13-objective-2",
+            "radiation-detection-measurement-13-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-13:lab-currie-mda",
+            "radiation-detection-measurement-13:lab-deadtime-corrected",
+            "radiation-detection-measurement-13:lab-reconciliation",
+            "radiation-detection-measurement-13:lab-memo-structured",
+            "radiation-detection-measurement-13:lab-select",
+            "radiation-detection-measurement-13:lab-missing-channel"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-13-card-1",
+            "radiation-detection-measurement-13-card-2",
+            "radiation-detection-measurement-13-card-3",
+            "radiation-detection-measurement-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-14",
+      "title": "Detector Selection, Calibration Hierarchy & Uncertainty Budgets",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-nist-xcom",
+        "rdm-purdue-nucl-205"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-14",
+          "title": "Detector Selection, Calibration Hierarchy & Uncertainty Budgets",
+          "reading": "modules/14-detector-selection-uncertainty-budgets.md",
+          "worked_example": "An activity result with 1.2% counting, 2.0% efficiency-calibration, 0.6% dead-time and 0.8% emission-probability uncertainties has combined relative uncertainty sqrt(1.2^2 + 2.0^2 + 0.6^2 + 0.8^2) = 2.54%, dominated by the efficiency calibration rather than counting time.",
+          "objectives": [
+            "radiation-detection-measurement-14-objective-1",
+            "radiation-detection-measurement-14-objective-2",
+            "radiation-detection-measurement-14-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-14:detector-fom",
+            "radiation-detection-measurement-14:uncertainty-budget",
+            "radiation-detection-measurement-14:budget-dominant-term",
+            "radiation-detection-measurement-14:selection-budget-structured",
+            "radiation-detection-measurement-14:selection-select",
+            "radiation-detection-measurement-14:detector-selection-tradeoff"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-14-card-1",
+            "radiation-detection-measurement-14-card-2",
+            "radiation-detection-measurement-14-card-3",
+            "radiation-detection-measurement-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-15",
+      "title": "Capstone Project Guide: Synthetic Ex-Core Detector, Shield & Decay-Heat Integration Audit",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-purdue-nucl-205",
+        "rdm-bnl-nudat3"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-15",
+          "title": "Capstone Project Guide: Synthetic Ex-Core Detector, Shield & Decay-Heat Integration Audit",
+          "reading": "assignments/capstone-integration-audit-guide.md",
+          "worked_example": "Rehearsal candidate R_DET_1 passes all five synthetic screens (dead-time-corrected net rate 1.5001 cps, efficiency-calibrated activity 7.0593 Bq below the 8.0 Bq screen, shield transmission 0.2397 below 0.25, paired-time Currie MDA 0.9151 Bq below 3.0 Bq, and decay-heat proxy 1.5065 W below 4.0 W); candidate R_DET_2 fails the rate, transmission and MDA screens, so the audit reports each link rather than collapsing to one score.",
+          "objectives": [
+            "radiation-detection-measurement-15-objective-1",
+            "radiation-detection-measurement-15-objective-2",
+            "radiation-detection-measurement-15-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-15:capstone-peak-efficiency",
+            "radiation-detection-measurement-15:capstone-deadtime-rate",
+            "radiation-detection-measurement-15:capstone-transmission-check",
+            "radiation-detection-measurement-15:capstone-memo-structured",
+            "radiation-detection-measurement-15:capstone-select",
+            "radiation-detection-measurement-15:capstone-scope"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-15-card-1",
+            "radiation-detection-measurement-15-card-2",
+            "radiation-detection-measurement-15-card-3",
+            "radiation-detection-measurement-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-16",
+      "title": "Cumulative Synthesis: Detector-Shield-Decay-Heat Coupling & Model Identifiability",
+      "source_ids": [
+        "rdm-mit-ocw-22-106-syllabus",
+        "rdm-nist-xcom",
+        "rdm-bnl-nudat3"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-16",
+          "title": "Cumulative Synthesis: Detector-Shield-Decay-Heat Coupling & Model Identifiability",
+          "reading": "modules/15-cumulative-synthesis-detector-shield-decay.md",
+          "worked_example": "A synthetic chain: 5.0e4 Bq activity with 0.85 gamma emission, shield transmission 0.18, photopeak efficiency 3.1e-4 and decay-heat proxy 0.60 MeV/gamma gives expected peak rate 5.0e4 * 0.85 * 0.18 * 3.1e-4 = 2.37 cps and a proxy thermal power 5.0e4 * 0.60 * 1.602e-13 = 4.81e-9 W; doubling activity and halving efficiency leaves the count rate invariant, so an independent efficiency or calorimetric check is required.",
+          "objectives": [
+            "radiation-detection-measurement-16-objective-1",
+            "radiation-detection-measurement-16-objective-2",
+            "radiation-detection-measurement-16-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-16:synthesis-buildup-transmission",
+            "radiation-detection-measurement-16:synthesis-heat-proxy",
+            "radiation-detection-measurement-16:synthesis-identifiability-trace",
+            "radiation-detection-measurement-16:synthesis-audit-structured",
+            "radiation-detection-measurement-16:synthesis-select",
+            "radiation-detection-measurement-16:synthesis-identifiability"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-16-card-1",
+            "radiation-detection-measurement-16-card-2",
+            "radiation-detection-measurement-16-card-3",
+            "radiation-detection-measurement-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "radiation-detection-measurement-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Counting Systems",
+      "source_ids": [
+        "rdm-mit-ocw-22-09",
+        "rdm-mit-ocw-22-106-syllabus",
+        "rdm-purdue-nucl-205"
+      ],
+      "lessons": [
+        {
+          "id": "radiation-detection-measurement-17",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Counting Systems",
+          "reading": "modules/16-case-analysis-model-identifiability.md",
+          "worked_example": "Models D1 (mu = 0.20 cm^-1, B = 1.0) and D2 (mu = 0.22 cm^-1, B = 1.127) are tuned to match transmission 0.301 at 6 cm; at 2 cm D1 predicts 0.670 and D2 predicts 0.726, an 8.3% separation, so multi-thickness data can discriminate them only if thickness and detector positioning uncertainties are below that separation.",
+          "objectives": [
+            "radiation-detection-measurement-17-objective-1",
+            "radiation-detection-measurement-17-objective-2",
+            "radiation-detection-measurement-17-objective-3"
+          ],
+          "question_ids": [
+            "radiation-detection-measurement-17:case-model-d1-transmission",
+            "radiation-detection-measurement-17:case-resolution-comparison",
+            "radiation-detection-measurement-17:case-second-thickness",
+            "radiation-detection-measurement-17:case-discrimination-structured",
+            "radiation-detection-measurement-17:case-select",
+            "radiation-detection-measurement-17:case-orthogonal-probe"
+          ],
+          "card_ids": [
+            "radiation-detection-measurement-17-card-1",
+            "radiation-detection-measurement-17-card-2",
+            "radiation-detection-measurement-17-card-3",
+            "radiation-detection-measurement-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "radiation-detection-measurement-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Radiation Quantities, Source Spectra & Detector Taxonomy practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "radiation-detection-measurement-1-objective-1",
+        "radiation-detection-measurement-1-objective-2",
+        "radiation-detection-measurement-1-objective-3",
+        "radiation-detection-measurement-outcome-1"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-1:decay-activity-12y",
+        "radiation-detection-measurement-1:decay-activity-3d",
+        "radiation-detection-measurement-1:solid-angle-fraction",
+        "radiation-detection-measurement-1:intrinsic-peak-efficiency",
+        "radiation-detection-measurement-1:source-chain-trace",
+        "radiation-detection-measurement-1:quantities-select",
+        "radiation-detection-measurement-1:detector-for-alpha"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Photon, Charged-Particle & Neutron Interactions via Cross Sections practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "radiation-detection-measurement-2-objective-1",
+        "radiation-detection-measurement-2-objective-2",
+        "radiation-detection-measurement-2-objective-3",
+        "radiation-detection-measurement-outcome-1"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-2:photon-transmission-lead",
+        "radiation-detection-measurement-2:photon-transmission-aluminum",
+        "radiation-detection-measurement-2:photon-transmission-gold",
+        "radiation-detection-measurement-2:reaction-proton-partition",
+        "radiation-detection-measurement-2:attenuation-mechanism",
+        "radiation-detection-measurement-2:interactions-select",
+        "radiation-detection-measurement-2:compton-dominance"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Poisson Counting Statistics, Uncertainty Propagation & Background Subtraction practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "radiation-detection-measurement-3-objective-1",
+        "radiation-detection-measurement-3-objective-2",
+        "radiation-detection-measurement-3-objective-3",
+        "radiation-detection-measurement-outcome-2"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-3:poisson-counting-time",
+        "radiation-detection-measurement-3:net-rate-sigma-equal",
+        "radiation-detection-measurement-3:net-rate-sigma-unequal",
+        "radiation-detection-measurement-3:net-rate-snr",
+        "radiation-detection-measurement-3:background-variance",
+        "radiation-detection-measurement-3:statistics-select",
+        "radiation-detection-measurement-3:unequal-background-time"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Dead Time, Pile-Up & Resolving Time practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "radiation-detection-measurement-4-objective-1",
+        "radiation-detection-measurement-4-objective-2",
+        "radiation-detection-measurement-4-objective-3",
+        "radiation-detection-measurement-outcome-2"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-4:deadtime-nonparalyzable-high",
+        "radiation-detection-measurement-4:deadtime-nonparalyzable-low",
+        "radiation-detection-measurement-4:pileup-fraction-low",
+        "radiation-detection-measurement-4:pileup-fraction-high",
+        "radiation-detection-measurement-4:deadtime-model-choice",
+        "radiation-detection-measurement-4:deadtime-select",
+        "radiation-detection-measurement-4:paralyzable-turnover"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Ionization, Proportional & Geiger-Müller Counters practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "radiation-detection-measurement-5-objective-1",
+        "radiation-detection-measurement-5-objective-2",
+        "radiation-detection-measurement-5-objective-3",
+        "radiation-detection-measurement-outcome-3"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-5:pulse-charge-proportional",
+        "radiation-detection-measurement-5:pulse-charge-xray",
+        "radiation-detection-measurement-5:gm-deadtime-correction",
+        "radiation-detection-measurement-5:gm-window-efficiency",
+        "radiation-detection-measurement-5:gas-charge-window",
+        "radiation-detection-measurement-5:gas-select",
+        "radiation-detection-measurement-5:gm-energy-loss"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Scintillation Detectors: PMT/SiPM, Light Yield, Gain & Resolution practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "radiation-detection-measurement-6-objective-1",
+        "radiation-detection-measurement-6-objective-2",
+        "radiation-detection-measurement-6-objective-3",
+        "radiation-detection-measurement-outcome-3"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-6:nai-photoelectrons-662",
+        "radiation-detection-measurement-6:plastic-photoelectrons-662",
+        "radiation-detection-measurement-6:scint-fwhm-statistical",
+        "radiation-detection-measurement-6:pmt-dynode-gain",
+        "radiation-detection-measurement-6:scint-readout",
+        "radiation-detection-measurement-6:scint-select",
+        "radiation-detection-measurement-6:scint-resolution-excess"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Semiconductor Detectors: HPGe, Si & CZT Depletion, Leakage & Resolution practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "radiation-detection-measurement-7-objective-1",
+        "radiation-detection-measurement-7-objective-2",
+        "radiation-detection-measurement-7-objective-3",
+        "radiation-detection-measurement-outcome-3"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-7:hpege-resolution-sigma",
+        "radiation-detection-measurement-7:fano-fwhm-hpge-1332",
+        "radiation-detection-measurement-7:fano-fwhm-hpge-122",
+        "radiation-detection-measurement-7:escape-peak-single",
+        "radiation-detection-measurement-7:germanium-fano",
+        "radiation-detection-measurement-7:semiconductor-select",
+        "radiation-detection-measurement-7:hpege-cooling"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pulse Shaping, Discrimination, MCA & Energy Calibration practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "radiation-detection-measurement-8-objective-1",
+        "radiation-detection-measurement-8-objective-2",
+        "radiation-detection-measurement-8-objective-3",
+        "radiation-detection-measurement-outcome-4"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-8:mca-energy-linear",
+        "radiation-detection-measurement-8:mca-energy-second",
+        "radiation-detection-measurement-8:mca-channel-for-energy",
+        "radiation-detection-measurement-8:pileup-shaping-1us",
+        "radiation-detection-measurement-8:mca-live-time",
+        "radiation-detection-measurement-8:pulse-select",
+        "radiation-detection-measurement-8:live-time-pileup"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Gamma Spectroscopy: Photopeak Fitting, FWHM, Efficiency, Escape & Coincidence Summing practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "radiation-detection-measurement-9-objective-1",
+        "radiation-detection-measurement-9-objective-2",
+        "radiation-detection-measurement-9-objective-3",
+        "radiation-detection-measurement-outcome-4"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-9:photopeak-resolution",
+        "radiation-detection-measurement-9:double-escape-peak",
+        "radiation-detection-measurement-9:coincidence-summing-corrected",
+        "radiation-detection-measurement-9:photopeak-efficiency-cobalt",
+        "radiation-detection-measurement-9:escape-summing",
+        "radiation-detection-measurement-9:gamma-spec-select",
+        "radiation-detection-measurement-9:escape-peak-identification"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Alpha/Beta Counting Windows, Liquid Scintillation & Quench Correction practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "radiation-detection-measurement-10-objective-1",
+        "radiation-detection-measurement-10-objective-2",
+        "radiation-detection-measurement-10-objective-3",
+        "radiation-detection-measurement-outcome-4"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-10:alpha-window-spillover-1",
+        "radiation-detection-measurement-10:alpha-window-spillover-2",
+        "radiation-detection-measurement-10:quench-linear-1",
+        "radiation-detection-measurement-10:quench-linear-2",
+        "radiation-detection-measurement-10:window-quench-trace",
+        "radiation-detection-measurement-10:alpha-beta-select",
+        "radiation-detection-measurement-10:quench-spectrum-shift"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Neutron Detection: He-3, BF3, Li-6, Moderators & Activation Foils practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "radiation-detection-measurement-11-objective-1",
+        "radiation-detection-measurement-11-objective-2",
+        "radiation-detection-measurement-11-objective-3",
+        "radiation-detection-measurement-outcome-4"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-11:foil-activation-saturated",
+        "radiation-detection-measurement-11:foil-activation-short",
+        "radiation-detection-measurement-11:li6-alpha-partition",
+        "radiation-detection-measurement-11:b10-alpha-partition",
+        "radiation-detection-measurement-11:foil-and-reaction",
+        "radiation-detection-measurement-11:neutron-select",
+        "radiation-detection-measurement-11:moderator-role"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Background, Currie Lc/Ld/MDA & Measurement QC practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "radiation-detection-measurement-12-objective-1",
+        "radiation-detection-measurement-12-objective-2",
+        "radiation-detection-measurement-12-objective-3",
+        "radiation-detection-measurement-outcome-2",
+        "radiation-detection-measurement-outcome-5"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-12:currie-mda-equal-time",
+        "radiation-detection-measurement-12:currie-mda-long-count",
+        "radiation-detection-measurement-12:currie-ld-counts",
+        "radiation-detection-measurement-12:background-snr",
+        "radiation-detection-measurement-12:currie-decision",
+        "radiation-detection-measurement-12:currie-select",
+        "radiation-detection-measurement-12:below-mda-reporting"
+      ],
+      "points": 9
+    },
+    {
+      "id": "radiation-detection-measurement-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Gamma Spectroscopy, Counting Statistics & Detection Limits (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "radiation-detection-measurement-13-objective-1",
+        "radiation-detection-measurement-13-objective-2",
+        "radiation-detection-measurement-13-objective-3",
+        "radiation-detection-measurement-outcome-2",
+        "radiation-detection-measurement-outcome-5"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-13:lab-currie-mda",
+        "radiation-detection-measurement-13:lab-deadtime-corrected",
+        "radiation-detection-measurement-13:lab-reconciliation",
+        "radiation-detection-measurement-13:lab-memo-structured",
+        "radiation-detection-measurement-13:lab-select",
+        "radiation-detection-measurement-13:lab-missing-channel"
+      ],
+      "points": 10
+    },
+    {
+      "id": "radiation-detection-measurement-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Detector Selection, Calibration Hierarchy & Uncertainty Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "radiation-detection-measurement-14-objective-1",
+        "radiation-detection-measurement-14-objective-2",
+        "radiation-detection-measurement-14-objective-3",
+        "radiation-detection-measurement-outcome-3",
+        "radiation-detection-measurement-outcome-6"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-14:detector-fom",
+        "radiation-detection-measurement-14:uncertainty-budget",
+        "radiation-detection-measurement-14:budget-dominant-term",
+        "radiation-detection-measurement-14:selection-budget-structured",
+        "radiation-detection-measurement-14:selection-select",
+        "radiation-detection-measurement-14:detector-selection-tradeoff"
+      ],
+      "points": 10
+    },
+    {
+      "id": "radiation-detection-measurement-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic ex-core detector-shield-decay-heat data reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "radiation-detection-measurement-15-objective-1",
+        "radiation-detection-measurement-15-objective-2",
+        "radiation-detection-measurement-15-objective-3",
+        "radiation-detection-measurement-outcome-6"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-15:capstone-peak-efficiency",
+        "radiation-detection-measurement-15:capstone-deadtime-rate",
+        "radiation-detection-measurement-15:capstone-transmission-check",
+        "radiation-detection-measurement-15:capstone-memo-structured",
+        "radiation-detection-measurement-15:capstone-select",
+        "radiation-detection-measurement-15:capstone-scope"
+      ],
+      "points": 10
+    },
+    {
+      "id": "radiation-detection-measurement-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Detector-Shield-Decay-Heat Coupling & Model Identifiability practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "radiation-detection-measurement-16-objective-1",
+        "radiation-detection-measurement-16-objective-2",
+        "radiation-detection-measurement-16-objective-3",
+        "radiation-detection-measurement-outcome-5",
+        "radiation-detection-measurement-outcome-6"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-16:synthesis-buildup-transmission",
+        "radiation-detection-measurement-16:synthesis-heat-proxy",
+        "radiation-detection-measurement-16:synthesis-identifiability-trace",
+        "radiation-detection-measurement-16:synthesis-audit-structured",
+        "radiation-detection-measurement-16:synthesis-select",
+        "radiation-detection-measurement-16:synthesis-identifiability"
+      ],
+      "points": 10
+    },
+    {
+      "id": "radiation-detection-measurement-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Counting Systems practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "radiation-detection-measurement-17-objective-1",
+        "radiation-detection-measurement-17-objective-2",
+        "radiation-detection-measurement-17-objective-3",
+        "radiation-detection-measurement-outcome-5",
+        "radiation-detection-measurement-outcome-6"
+      ],
+      "question_ids": [
+        "radiation-detection-measurement-17:case-model-d1-transmission",
+        "radiation-detection-measurement-17:case-resolution-comparison",
+        "radiation-detection-measurement-17:case-second-thickness",
+        "radiation-detection-measurement-17:case-discrimination-structured",
+        "radiation-detection-measurement-17:case-select",
+        "radiation-detection-measurement-17:case-orthogonal-probe"
+      ],
+      "points": 10
+    },
+    {
+      "id": "radiation-detection-measurement-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic ex-core detector, shield & decay-heat integration audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "radiation-detection-measurement-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Radiation detection model-discrimination and identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/gamma-counting-spectroscopy-synthetic.csv",
+    "labs/gamma-spectroscopy-channels-synthetic.csv",
+    "labs/shield-transmission-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assessment-specs/detector-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-23",
+      "summary": "Initial AI-assisted original Radiation Detection, Spectroscopy & Measurement course package across 14 proposed weeks (17 modules/lessons, 114 practice items with 17 variants, 80 retrieval cards, 3 synthetic CSV lab tables, optional synthetic ex-core detector-shield-decay-heat integration capstone guide with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All sources, spectra, detector responses, efficiencies, calibration peaks, shielding parameters, blanks and activities are synthetic teaching models rather than measurements of real instruments or radionuclides.",
+    "Radiation source handling, detector operation authorization, calibration traceability, radiation-protection programs, NRC/international licensing, waste classification, human-dose compliance, clinical or environmental compliance, and commercial deployment are explicitly out of scope.",
+    "Full Monte Carlo detector transport, detailed pulse-shape simulation, real decay-scheme libraries and operational instrument procedures are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "The capstone decay-heat proxy uses an arbitrary synthetic scale S = 1.0e12 and is not a thermal-hydraulic calculation."
+  ],
+  "intentionally_omitted": [
+    "Radiation safety program management, source licensing, dose limits and operational health physics.",
+    "Real instrument calibration procedures, manufacturer-specific detector settings and traceability certificates.",
+    "Operational detector deployment, real shielding construction and reactor/accelerator facility integration.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

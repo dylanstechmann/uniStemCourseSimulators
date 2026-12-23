@@ -1572,6 +1572,417 @@ export function buildAutonomousOrFacilitiesCurve(
       };
     }
 
+    case "bateman-decay-counting": {
+      if (
+        v.parentActivity <= 0 ||
+        v.parentHalfLife <= 0 ||
+        v.daughterHalfLife <= 0 ||
+        v.elapsedTime < 0 ||
+        v.countTime <= 0 ||
+        v.efficiency <= 0 ||
+        v.efficiency > 1
+      )
+        return null;
+      const l1 = Math.LN2 / v.parentHalfLife;
+      const l2 = Math.LN2 / v.daughterHalfLife;
+      const tMax = Math.max(
+        6 * v.parentHalfLife,
+        6 * v.daughterHalfLife,
+        v.elapsedTime * 1.5,
+        1,
+      );
+      const n = 60;
+      const parentPts: CurvePoint[] = [];
+      const daughterPts: CurvePoint[] = [];
+      const totalPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const x = (i / n) * tMax;
+        const a1 = v.parentActivity * Math.exp(-l1 * x);
+        const a2 =
+          Math.abs(l2 - l1) <= 1e-8 * Math.max(l1, l2)
+            ? v.parentActivity * l1 * x * Math.exp(-l1 * x)
+            : ((v.parentActivity * l2) / (l2 - l1)) *
+              (Math.exp(-l1 * x) - Math.exp(-l2 * x));
+        parentPts.push({ x, y: a1 });
+        daughterPts.push({ x, y: a2 });
+        totalPts.push({ x, y: a1 + a2 });
+      }
+      const a1Now = v.parentActivity * Math.exp(-l1 * v.elapsedTime);
+      const a2Now =
+        Math.abs(l2 - l1) <= 1e-8 * Math.max(l1, l2)
+          ? v.parentActivity *
+            l1 *
+            v.elapsedTime *
+            Math.exp(-l1 * v.elapsedTime)
+          : ((v.parentActivity * l2) / (l2 - l1)) *
+            (Math.exp(-l1 * v.elapsedTime) - Math.exp(-l2 * v.elapsedTime));
+      const yMax =
+        Math.max(v.parentActivity, ...totalPts.map((pt) => pt.y)) * 1.06;
+      const idxs = sampleIndices(parentPts.length);
+      return {
+        title: "Synthetic two-member Bateman chain",
+        caption:
+          "Parent decay, in-grown daughter activity and total activity for a closed A → B → stable chain; the marker locates the counting window start.",
+        xLabel: "Time t (h)",
+        yLabel: "Activity (Bq)",
+        xMin: 0,
+        xMax: tMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Parent A₁(t)",
+            tone: "primary",
+            style: "solid",
+            points: parentPts,
+          },
+          {
+            label: "Daughter A₂(t)",
+            tone: "secondary",
+            style: "solid",
+            points: daughterPts,
+          },
+          {
+            label: "Total A₁ + A₂",
+            tone: "tertiary",
+            style: "dashed",
+            points: totalPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Window start t = ${fmt(v.elapsedTime)} h`,
+            x: v.elapsedTime,
+            y: a1Now + a2Now,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: [
+          "Time t (h)",
+          "Parent A₁ (Bq)",
+          "Daughter A₂ (Bq)",
+          "Total (Bq)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(parentPts[idx].x),
+          fmt(parentPts[idx].y),
+          fmt(daughterPts[idx].y),
+          fmt(totalPts[idx].y),
+        ]),
+      };
+    }
+    case "one-group-inhour-prompt-jump": {
+      const rhoNow = v.rhoPcm * 1e-5;
+      if (
+        rhoNow <= 0 ||
+        v.betaEff <= 0 ||
+        rhoNow >= v.betaEff ||
+        v.lambda <= 0 ||
+        v.promptGenTime <= 0
+      )
+        return null;
+      const betaPcm = v.betaEff * 1e5;
+      const xMin = Math.min(1, v.rhoPcm * 0.9);
+      const xMax = Math.max(betaPcm * 0.999, v.rhoPcm * 1.001);
+      const n = 80;
+      const periodPts: CurvePoint[] = [];
+      const logPts: CurvePoint[] = [];
+      const solvePeriod = (rhoPcm: number) => {
+        const rho = rhoPcm * 1e-5;
+        const a = v.promptGenTime;
+        const b = v.lambda * a + v.betaEff - rho;
+        const c = -rho * v.lambda;
+        const omega = (-b + Math.sqrt(b * b - 4 * a * c)) / (2 * a);
+        return omega > 0 ? 1 / omega : NaN;
+      };
+      for (let i = 0; i <= n; i += 1) {
+        const x = xMin + (i / n) * (xMax - xMin);
+        const y = solvePeriod(x);
+        if (!Number.isFinite(y) || y <= 0) continue;
+        periodPts.push({ x, y });
+        logPts.push({ x, y: Math.log10(y) });
+      }
+      if (logPts.length < 2) return null;
+      const pNow = solvePeriod(v.rhoPcm);
+      const jumpNow = v.betaEff / (v.betaEff - rhoNow);
+      const logNow = Math.log10(pNow);
+      const yMin = Math.min(...logPts.map((pt) => pt.y), logNow) - 0.15;
+      const yMax = Math.max(...logPts.map((pt) => pt.y), logNow) + 0.15;
+      const idxs = sampleIndices(periodPts.length);
+      return {
+        title: "One-group inhour period vs reactivity",
+        caption:
+          "Asymptotic stable period from the one-delayed-group inhour equation on a base-10 logarithmic axis, so the full positive sub-prompt range remains visible; the marker locates the active reactivity.",
+        xLabel: "Reactivity ρ (pcm)",
+        yLabel: "log₁₀(T / s)",
+        xMin,
+        xMax,
+        yMin,
+        yMax,
+        series: [
+          {
+            label: "log₁₀ stable period",
+            tone: "primary",
+            style: "solid",
+            points: logPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active ρ = ${fmt(v.rhoPcm)} pcm (T ≈ ${fmt(pNow)} s, PJ ≈ ${fmt(jumpNow)})`,
+            x: v.rhoPcm,
+            y: logNow,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: [
+          "Reactivity ρ (pcm)",
+          "Stable period T (s)",
+          "Prompt jump PJ",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(periodPts[idx].x),
+          fmt(periodPts[idx].y),
+          fmt(v.betaEff / (v.betaEff - periodPts[idx].x * 1e-5)),
+        ]),
+      };
+    }
+    case "counting-statistics-mda": {
+      if (
+        v.grossCounts < 0 ||
+        v.grossTime <= 0 ||
+        v.backgroundCounts < 0 ||
+        v.backgroundTime <= 0 ||
+        v.efficiency <= 0 ||
+        v.efficiency > 1 ||
+        v.emissionProbability <= 0 ||
+        v.emissionProbability > 1
+      )
+        return null;
+      const tau = v.deadTimeUs * 1e-6;
+      const correctedBackground = (counts: number) => {
+        const observed = counts / v.backgroundTime;
+        if (observed * tau >= 1) return NaN;
+        return observed / (1 - observed * tau);
+      };
+      const nbMax = Math.max(v.backgroundCounts * 2.2, 100);
+      const n = 60;
+      const lcPts: CurvePoint[] = [];
+      const ldPts: CurvePoint[] = [];
+      const pairedVariance = (counts: number) =>
+        correctedBackground(counts) *
+        v.grossTime *
+        (1 + v.grossTime / v.backgroundTime);
+      for (let i = 0; i <= n; i += 1) {
+        const x = (i / n) * nbMax;
+        const variance = pairedVariance(x);
+        if (!Number.isFinite(variance)) continue;
+        lcPts.push({ x, y: 1.645 * Math.sqrt(variance) });
+        ldPts.push({ x, y: 2.71 + 3.29 * Math.sqrt(variance) });
+      }
+      if (lcPts.length < 2) return null;
+      const lcNow = 1.645 * Math.sqrt(pairedVariance(v.backgroundCounts));
+      const ldNow = 2.71 + 3.29 * Math.sqrt(pairedVariance(v.backgroundCounts));
+      const yMax = Math.max(...ldPts.map((pt) => pt.y)) * 1.06;
+      const idxs = sampleIndices(lcPts.length);
+      return {
+        title: "Currie Lc and Ld counts vs blank counts",
+        caption:
+          "Paired-time Currie decision limit Lc and detection limit Ld as functions of acquired blank counts, using V = μb(1 + tg/tb) and separate non-paralyzable corrections for gross and background rates; the marker shows the active background count.",
+        xLabel: "Background counts Nb",
+        yLabel: "Limit in counts",
+        xMin: 0,
+        xMax: nbMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Decision limit Lc",
+            tone: "secondary",
+            style: "dashed",
+            points: lcPts,
+          },
+          {
+            label: "Detection limit Ld",
+            tone: "primary",
+            style: "solid",
+            points: ldPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active Nb = ${fmt(v.backgroundCounts)} (Lc ≈ ${fmt(lcNow)}, Ld ≈ ${fmt(ldNow)} counts)`,
+            x: v.backgroundCounts,
+            y: ldNow,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: ["Background counts Nb", "Lc (counts)", "Ld (counts)"],
+        tableRows: idxs.map((idx) => [
+          fmt(lcPts[idx].x),
+          fmt(lcPts[idx].y),
+          fmt(ldPts[idx].y),
+        ]),
+      };
+    }
+    case "dnbr-quality-margin": {
+      if (
+        v.qChf0 <= 0 ||
+        v.massFlux <= 0 ||
+        v.refMassFlux <= 0 ||
+        v.massFlow <= 0 ||
+        v.hFg <= 0 ||
+        v.powerAtZ <= 0 ||
+        v.qLocal <= 0 ||
+        v.ftong < 1 ||
+        v.screen <= 0
+      )
+        return null;
+      const fluxRatio = Math.pow(v.massFlux / v.refMassFlux, 0.35);
+      const xeNow = v.qualityIn + v.powerAtZ / (v.massFlow * v.hFg);
+      const xMin = Math.max(-1, v.qualityIn - 0.15);
+      const xMax = Math.min(1, Math.max(v.qualityIn + 0.55, xeNow + 0.05));
+      const n = 60;
+      const dnbrPts: CurvePoint[] = [];
+      const dnbrAt = (xe: number) =>
+        (v.qChf0 * (1 - v.cx * xe) * fluxRatio) / (v.ftong * v.qLocal);
+      for (let i = 0; i <= n; i += 1) {
+        const xe = xMin + (i / n) * (xMax - xMin);
+        if (1 - v.cx * xe <= 0) continue;
+        dnbrPts.push({ x: xe, y: dnbrAt(xe) });
+      }
+      if (dnbrPts.length < 2 || 1 - v.cx * xeNow <= 0) return null;
+      const dnbrNow = dnbrAt(xeNow);
+      const minPt = dnbrPts.reduce((a, b) => (b.y < a.y ? b : a));
+      const yMax =
+        Math.max(...dnbrPts.map((pt) => pt.y), dnbrNow, v.screen) * 1.1;
+      const idxs = sampleIndices(dnbrPts.length);
+      return {
+        title: "Synthetic DNBR vs equilibrium quality",
+        caption:
+          "Local quality-dependent CHF proxy divided by the user-supplied local heat flux; the sweep varies equilibrium quality at fixed mass flux and Tong factor. No axial position or cosine profile is inferred.",
+        xLabel: "Equilibrium quality xe",
+        yLabel: "DNBR",
+        xMin,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Local DNBR(xe)",
+            tone: "primary",
+            style: "solid",
+            points: dnbrPts,
+          },
+          {
+            label: `Screening bound ${fmt(v.screen)}`,
+            tone: "tertiary",
+            style: "dashed",
+            points: [
+              { x: xMin, y: v.screen },
+              { x: xMax, y: v.screen },
+            ],
+          },
+        ],
+        markers: [
+          {
+            label: `Active xe = ${fmt(xeNow)} (DNBR ≈ ${fmt(dnbrNow)})`,
+            x: xeNow,
+            y: dnbrNow,
+            tone: "accent",
+          },
+          {
+            label: `Minimum DNBR ≈ ${fmt(minPt.y)} at xe = ${fmt(minPt.x)}`,
+            x: minPt.x,
+            y: minPt.y,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: ["Equilibrium quality xe", "DNBR(xe)", "Screening bound"],
+        tableRows: idxs.map((idx) => [
+          fmt(dnbrPts[idx].x),
+          fmt(dnbrPts[idx].y),
+          fmt(v.screen),
+        ]),
+      };
+    }
+    case "natural-circulation-margin": {
+      if (
+        v.decayPower <= 0 ||
+        v.dz <= 0 ||
+        v.rLoop <= 0 ||
+        v.rho0 <= 0 ||
+        v.beta <= 0 ||
+        v.cp <= 0 ||
+        v.gravity <= 0 ||
+        v.tSat <= v.tCold
+      )
+        return null;
+      const flowAt = (qMw: number) =>
+        Math.cbrt(
+          (2 * v.rho0 * v.rho0 * v.beta * v.gravity * qMw * 1e6 * v.dz) /
+            (v.cp * v.rLoop),
+        );
+      const dTAt = (qMw: number) =>
+        qMw <= 0 ? 0 : (qMw * 1e6) / (flowAt(qMw) * v.cp);
+      const dTNow = dTAt(v.decayPower);
+      const allowedRise = v.tSat - v.tCold;
+      const qMax = v.decayPower * Math.pow(allowedRise / dTNow, 1.5);
+      const xMax = Math.max(2 * v.decayPower, 1.1 * qMax);
+      const n = 60;
+      const flowPts: CurvePoint[] = [];
+      const tempPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const x = (i / n) * xMax;
+        flowPts.push({ x, y: flowAt(x) });
+        tempPts.push({ x, y: dTAt(x) });
+      }
+      const yMax = Math.max(...flowPts.map((pt) => pt.y)) * 1.08;
+      const idxs = sampleIndices(flowPts.length);
+      return {
+        title: "Natural-circulation mass flow vs decay power",
+        caption:
+          "One-third power scaling of passive loop mass flow with decay heat; the marker locates the active decay power and dashed marker the zero-subcooling capacity.",
+        xLabel: "Decay power Q̇ (MW)",
+        yLabel: "Loop mass flow ṁ (kg/s)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Loop mass flow ṁ(Q̇)",
+            tone: "primary",
+            style: "solid",
+            points: flowPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active Q̇ = ${fmt(v.decayPower)} MW (ṁ ≈ ${fmt(flowAt(v.decayPower))} kg/s, ΔT ≈ ${fmt(dTNow)} K)`,
+            x: v.decayPower,
+            y: flowAt(v.decayPower),
+            tone: "accent",
+          },
+          {
+            label: `Zero-subcooling Q̇max ≈ ${fmt(qMax)} MW`,
+            x: qMax,
+            y: flowAt(qMax),
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Decay power Q̇ (MW)",
+          "Mass flow ṁ (kg/s)",
+          "Temperature rise ΔT (K)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(flowPts[idx].x),
+          fmt(flowPts[idx].y),
+          fmt(tempPts[idx].y),
+        ]),
+      };
+    }
     default:
       return null;
   }

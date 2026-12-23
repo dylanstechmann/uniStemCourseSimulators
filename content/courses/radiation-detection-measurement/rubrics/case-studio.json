@@ -1,0 +1,186 @@
+{
+ "schema_version": "1.0",
+ "course_id": "radiation-detection-measurement",
+ "cases": [
+  {
+   "id": "radiation-detection-measurement:project-m1-pipeline",
+   "prompt": "Capstone milestone 1 (suggested week 13). Set up the synthetic counting pipeline for the rehearsal and candidate CSV files: compute net rate, Poisson uncertainty, non-paralyzable dead-time correction, efficiency-corrected activity, shield transmission, Currie MDA and the scaled decay-heat proxy. Document units, formulas and missing-value handling.",
+   "mode": "self-assessment",
+   "objective_ids": [
+    "radiation-detection-measurement-15-objective-1"
+   ],
+   "rubric": [
+    {
+     "id": "project-m1-criterion-1",
+     "criterion": "I computed each link with correct units and formulas (net rate variance, n = m/(1 - m*tau), activity, transmission, MDA, proxy).",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m1-criterion-2",
+     "criterion": "I preserved missing CSV values and stated how they were handled rather than silently zero-filling.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m1-criterion-3",
+     "criterion": "I labeled the data synthetic-original and recorded input provenance and formula assumptions.",
+     "points": 0,
+     "levels": []
+    }
+   ]
+  },
+  {
+   "id": "radiation-detection-measurement:project-m2-rehearsal",
+   "prompt": "Capstone milestone 2 (suggested week 13). Reconcile the rehearsal candidates R_DET_1 and R_DET_2 against the five synthetic screens and compare your arithmetic with the separate worked example. Explain why R_DET_2 fails more than one link while passing others.",
+   "mode": "self-assessment",
+   "objective_ids": [
+    "radiation-detection-measurement-15-objective-1",
+    "radiation-detection-measurement-15-objective-2"
+   ],
+   "rubric": [
+    {
+     "id": "project-m2-criterion-1",
+     "criterion": "I reproduced the five computed values for R_DET_1 and R_DET_2 within rounding and compared them with the worked example.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m2-criterion-2",
+     "criterion": "I identified the per-link pass/fail pattern rather than reporting a single aggregate score.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m2-criterion-3",
+     "criterion": "I explained the physical or algebraic reason each failed link failed.",
+     "points": 0,
+     "levels": []
+    }
+   ]
+  },
+  {
+   "id": "radiation-detection-measurement:project-m3-candidates",
+   "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_DET_1 through P_DET_4, propagate counting and efficiency uncertainty into the activity, and report whether each activity exceeds its MDA rather than treating a positive net count as a detection.",
+   "mode": "self-assessment",
+   "objective_ids": [
+    "radiation-detection-measurement-15-objective-2"
+   ],
+   "rubric": [
+    {
+     "id": "project-m3-criterion-1",
+     "criterion": "I computed all five outputs for every candidate and flagged invalid or negative net cases correctly.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m3-criterion-2",
+     "criterion": "I propagated counting, efficiency and emission-probability uncertainty into activity and compared it with the MDA.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m3-criterion-3",
+     "criterion": "I reported below-MDA results as upper bounds and documented the screening thresholds used.",
+     "points": 0,
+     "levels": []
+    }
+   ]
+  },
+  {
+   "id": "radiation-detection-measurement:project-m4-sensitivity",
+   "prompt": "Capstone milestone 4 (suggested week 13). Perform a sensitivity and identifiability analysis: vary dead time, efficiency, buildup and attenuation within stated plausible ranges, determine which candidate pass/fail decisions flip, and explain why one thickness and one count rate cannot identify all parameters.",
+   "mode": "self-assessment",
+   "objective_ids": [
+    "radiation-detection-measurement-15-objective-2",
+    "radiation-detection-measurement-15-objective-3"
+   ],
+   "rubric": [
+    {
+     "id": "project-m4-criterion-1",
+     "criterion": "I varied at least four model parameters and identified which pass/fail decisions are sensitive to each.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m4-criterion-2",
+     "criterion": "I quantified a flip threshold or robustness margin for at least one near-boundary candidate.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m4-criterion-3",
+     "criterion": "I explained the activity-efficiency and mu-buildup degeneracies and proposed orthogonal probes.",
+     "points": 0,
+     "levels": []
+    }
+   ]
+  },
+  {
+   "id": "radiation-detection-measurement:project-m5-scope",
+   "prompt": "Capstone milestone 5 (suggested week 14). Write the scope and limitations section: state at least two idealizing assumptions, propose an analytical check for each, and separate synthetic threshold screening from radiation-safety, licensing, calibration traceability, waste-classification and human-dose compliance claims.",
+   "mode": "self-assessment",
+   "objective_ids": [
+    "radiation-detection-measurement-15-objective-3"
+   ],
+   "rubric": [
+    {
+     "id": "project-m5-criterion-1",
+     "criterion": "I stated at least two idealizations (for example, non-paralyzable dead time, single-thickness narrow-beam shield, constant efficiency, point geometry, Gaussian Currie approximation).",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m5-criterion-2",
+     "criterion": "I proposed a non-operational analytical check for each idealization.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "project-m5-criterion-3",
+     "criterion": "I explicitly disclaimed radiation safety, licensing, waste classification, human-dose compliance and calibration traceability.",
+     "points": 0,
+     "levels": []
+    }
+   ]
+  },
+  {
+   "id": "radiation-detection-measurement:case",
+   "prompt": "A synthetic counting station reports a single peak count rate (consistent with multiple activity-efficiency pairs), one single-thickness transmission value, and a decay-heat proxy built with an arbitrary scale S. Explain quantitatively why these scalar observations do not uniquely identify activity, efficiency, attenuation coefficient and buildup factor, compute the separation between two candidate models at a second thickness, and design orthogonal probes with an uncertainty budget without making licensing, safety or calibration-traceability claims.",
+   "mode": "self-assessment",
+   "objective_ids": [
+    "radiation-detection-measurement-13-objective-2",
+    "radiation-detection-measurement-16-objective-3",
+    "radiation-detection-measurement-17-objective-1",
+    "radiation-detection-measurement-17-objective-2",
+    "radiation-detection-measurement-17-objective-3"
+   ],
+   "rubric": [
+    {
+     "id": "case-criterion-1",
+     "criterion": "I showed that the peak rate depends on the product A*epsilon*T and that the heat proxy includes an arbitrary scale, so scalar observations leave a degenerate parameter set.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "case-criterion-2",
+     "criterion": "I computed the single-thickness mu-buildup trade-off and the quantitative separation (about 8.3% at 2 cm for the D1/D2 example) between competing models at a second thickness.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "case-criterion-3",
+     "criterion": "I designed orthogonal probes (multi-thickness transmission, multiple energies, calibrated source swap, live-time sweep) and compared their predicted separation with uncertainty.",
+     "points": 0,
+     "levels": []
+    },
+    {
+     "id": "case-criterion-4",
+     "criterion": "I reported model-consistent bounds where discrimination fails and explicitly separated synthetic algebra from radiation-safety, licensing and traceability claims.",
+     "points": 0,
+     "levels": []
+    }
+   ]
+  }
+ ]
+}
