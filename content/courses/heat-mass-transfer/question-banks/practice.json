@@ -5975,6 +5975,416 @@
           "Original synthetic heat and mass transfer practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "heat-mass-transfer-1:symbolic-composite-wall-flux",
+      "type": "symbolic",
+      "prompt": "A synthetic steady 1D composite plane wall without internal generation consists of Layer 1 (thickness L1, thermal conductivity k1) in perfect contact with Layer 2 (thickness L2, thermal conductivity k2), with outer face temperatures T1 (hot side) and T3 (cold side). Enter a rational expression for the steady heat flux q'' from T1 toward T3 using variables T1, T3, L1, k1, L2, and k2.",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(T1 - T3) / (L1 / k1 + L2 / k2)",
+        "variables": [
+          "T1",
+          "T3",
+          "L1",
+          "k1",
+          "L2",
+          "k2"
+        ],
+        "assumptions": {
+          "T1": {
+            "real": true
+          },
+          "T3": {
+            "real": true
+          },
+          "L1": {
+            "positive": true
+          },
+          "k1": {
+            "positive": true
+          },
+          "L2": {
+            "positive": true
+          },
+          "k2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Sum the series conductive resistances per unit area R''_1 = L1/k1 and R''_2 = L2/k2, then divide the temperature drop (T1 - T3) by the total resistance.",
+        "solution": "For steady 1D conduction through two series plane layers with zero contact resistance, R''_tot = L1/k1 + L2/k2, so q'' = (T1 - T3) / (L1/k1 + L2/k2) = k1*k2*(T1 - T3) / (L1*k2 + L2*k1).",
+        "lesson_ids": [
+          "heat-mass-transfer-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer formative symbolic item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-8:symbolic-overall-u-plane-wall",
+      "type": "symbolic",
+      "prompt": "A synthetic clean plane heat-exchanger wall of thickness L and thermal conductivity k separates an inner fluid with convection coefficient hi from an outer fluid with convection coefficient ho (neglecting fouling). Enter a rational expression for the overall heat-transfer coefficient U using variables hi, L, k, and ho.",
+      "points": 1,
+      "objective_ids": [
+        "heat-mass-transfer-8-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1 / (1 / hi + L / k + 1 / ho)",
+        "variables": [
+          "hi",
+          "L",
+          "k",
+          "ho"
+        ],
+        "assumptions": {
+          "hi": {
+            "positive": true
+          },
+          "L": {
+            "positive": true
+          },
+          "k": {
+            "positive": true
+          },
+          "ho": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Add the area-specific inner convective, conductive, and outer convective resistances (1/hi + L/k + 1/ho), then invert the total resistance.",
+        "solution": "Because 1/U = 1/hi + L/k + 1/ho in series, U = 1 / (1/hi + L/k + 1/ho) = (hi*k*ho) / (k*ho + hi*ho*L + hi*k).",
+        "lesson_ids": [
+          "heat-mass-transfer-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer formative symbolic item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-1:composite-wall-profile-graph",
+      "type": "graph",
+      "prompt": "A synthetic steady 1D two-layer plane wall (Layer 1: L1 = 0.04 m, k1 = 2.0 W/(m·K); Layer 2: L2 = 0.06 m, k2 = 1.0 W/(m·K)) operates between T(0) = 100 °C and T(0.10 m) = 20 °C, giving steady interface temperature 80 °C at x = 0.04 m. Compute each node's mean synthetic sensor reading and plot the three (x, T(x)) temperature nodes on the supplied axes.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Wall position x (m)",
+          "minimum": 0,
+          "maximum": 0.12
+        },
+        "y_axis": {
+          "label": "Mean temperature T (°C)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "inner_face",
+            "label": "Inner face (x = 0 m)"
+          },
+          {
+            "id": "interface",
+            "label": "Layer interface (x = 0.04 m)"
+          },
+          {
+            "id": "outer_face",
+            "label": "Outer face (x = 0.10 m)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "inner_face",
+            "x": 0,
+            "values": [
+              99.6,
+              100.0,
+              100.4
+            ]
+          },
+          {
+            "id": "interface",
+            "x": 0.04,
+            "values": [
+              79.5,
+              80.0,
+              80.5
+            ]
+          },
+          {
+            "id": "outer_face",
+            "x": 0.1,
+            "values": [
+              19.7,
+              20.0,
+              20.3
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "heat-mass-transfer-1-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "inner_face",
+            "x": 0,
+            "y": 100,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "interface",
+            "x": 0.04,
+            "y": 80,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "outer_face",
+            "x": 0.1,
+            "y": 20,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "inner_face_x",
+            "criterion": "Inner face position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Inner face is positioned at x = 0 m."
+            ]
+          },
+          {
+            "id": "inner_face_y",
+            "criterion": "Inner face mean temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Inner face readings average to 100 °C."
+            ]
+          },
+          {
+            "id": "interface_x",
+            "criterion": "Layer interface position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Layer interface is positioned at x = 0.04 m."
+            ]
+          },
+          {
+            "id": "interface_y",
+            "criterion": "Layer interface mean temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Interface readings average to 80 °C (matching q'' = 1000 W/m² across Layer 1)."
+            ]
+          },
+          {
+            "id": "outer_face_x",
+            "criterion": "Outer face position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Outer face is positioned at x = 0.10 m."
+            ]
+          },
+          {
+            "id": "outer_face_y",
+            "criterion": "Outer face mean temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Outer face readings average to 20 °C."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic readings at x = 0, 0.04, and 0.10 m and verify that Layer 1 drops 20 °C while Layer 2 drops 60 °C because R''_2 = 3·R''_1.",
+        "solution": "The steady composite-wall temperature nodes are (0 m, 100 °C), (0.04 m, 80 °C), and (0.10 m, 20 °C); the steeper temperature gradient lies across the lower-conductivity second layer.",
+        "lesson_ids": [
+          "heat-mass-transfer-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "heat-mass-transfer-3:lumped-cooling-graph",
+      "type": "graph",
+      "prompt": "A synthetic low-Biot solid (Bi < 0.1) cools exponentially from T_i = 100 °C toward ambient fluid T_∞ = 20 °C with half-cooling interval τ·ln(2) = 10 s, so T(t) = 20 + 80·exp(−t/τ) passes through 100, 60, and 40 °C at t = 0, τ·ln(2) = 10 s, and 2τ·ln(2) = 20 s. Compute each checkpoint's mean reading and plot the three (t, T(t)) coordinates on the supplied axes.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Elapsed cooling time t (s)",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "y_axis": {
+          "label": "Mean lumped temperature T (°C)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "t0",
+            "label": "t = 0 s"
+          },
+          {
+            "id": "t1",
+            "label": "t = 10 s (τ ln 2)"
+          },
+          {
+            "id": "t2",
+            "label": "t = 20 s (2τ ln 2)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t0",
+            "x": 0,
+            "values": [
+              99.8,
+              100.0,
+              100.2
+            ]
+          },
+          {
+            "id": "t1",
+            "x": 10,
+            "values": [
+              59.7,
+              60.0,
+              60.3
+            ]
+          },
+          {
+            "id": "t2",
+            "x": 20,
+            "values": [
+              39.8,
+              40.0,
+              40.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "heat-mass-transfer-3-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t0",
+            "x": 0,
+            "y": 100,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "t1",
+            "x": 10,
+            "y": 60,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "t2",
+            "x": 20,
+            "y": 40,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t0_x",
+            "criterion": "Initial cooling time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Initial checkpoint is placed at t = 0 s."
+            ]
+          },
+          {
+            "id": "t0_y",
+            "criterion": "Initial mean lumped temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Initial readings average to 100 °C."
+            ]
+          },
+          {
+            "id": "t1_x",
+            "criterion": "First half-cooling time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "First half-cooling checkpoint is placed at t = 10 s."
+            ]
+          },
+          {
+            "id": "t1_y",
+            "criterion": "First half-cooling mean temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Readings at t = τ·ln(2) average to 60 °C (excess halved from 80 to 40 °C)."
+            ]
+          },
+          {
+            "id": "t2_x",
+            "criterion": "Second half-cooling time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Second half-cooling checkpoint is placed at t = 20 s."
+            ]
+          },
+          {
+            "id": "t2_y",
+            "criterion": "Second half-cooling mean temperature coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Readings at t = 2τ·ln(2) average to 40 °C (excess quartered to 20 °C)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Each interval of τ·ln(2) = 10 s halves the temperature excess (T − 20 °C): 80 °C → 40 °C → 20 °C, matching the row averages.",
+        "solution": "The three lumped-capacitance cooling checkpoints are (0 s, 100 °C), (10 s, 60 °C), and (20 s, 40 °C), decaying exponentially toward T_∞ = 20 °C.",
+        "lesson_ids": [
+          "heat-mass-transfer-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic heat and mass transfer formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

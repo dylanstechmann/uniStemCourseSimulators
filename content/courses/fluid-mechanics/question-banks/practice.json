@@ -5965,6 +5965,396 @@
           "Original synthetic fluid mechanics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "fluid-mechanics-8:symbolic-laminar-darcy-friction",
+      "type": "symbolic",
+      "prompt": "For steady, fully developed, incompressible laminar Hagen-Poiseuille flow in a circular pipe at Reynolds number Re (Re < 2300), enter a symbolic expression for the Darcy friction factor f in terms of Re.",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-8-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "64 / Re",
+        "variables": [
+          "Re"
+        ],
+        "assumptions": {
+          "Re": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Equate the Hagen-Poiseuille head loss 32 μ L V / (ρ g D²) to the Darcy-Weisbach form f (L/D) V² / (2g) and express the result using Re = ρ V D / μ.",
+        "solution": "Comparing Hagen-Poiseuille and Darcy-Weisbach head losses gives f = 64 μ / (ρ V D) = 64 / Re, independent of wall roughness in fully developed laminar flow.",
+        "lesson_ids": [
+          "fluid-mechanics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic fluid mechanics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-5:symbolic-bernoulli-velocity-squared",
+      "type": "symbolic",
+      "prompt": "Along a horizontal streamline in steady, incompressible, inviscid flow of fluid density rho, a fluid element moves from station 1 (pressure P1, speed v1) to station 2 (pressure P2, speed v2). Enter a symbolic expression for v2² in terms of v1, P1, P2, and rho.",
+      "points": 1,
+      "objective_ids": [
+        "fluid-mechanics-5-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "v1^2 + 2 * (P1 - P2) / rho",
+        "variables": [
+          "v1",
+          "P1",
+          "P2",
+          "rho"
+        ],
+        "assumptions": {
+          "v1": {
+            "nonnegative": true
+          },
+          "P1": {
+            "real": true
+          },
+          "P2": {
+            "real": true
+          },
+          "rho": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Write Bernoulli's equation P1 + (1/2)·rho·v1² = P2 + (1/2)·rho·v2² for a horizontal streamline and solve for v2².",
+        "solution": "Rearranging P1 + (1/2)ρv1² = P2 + (1/2)ρv2² yields v2² = v1² + 2(P1 − P2)/ρ.",
+        "lesson_ids": [
+          "fluid-mechanics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic fluid mechanics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-6:graph-laminar-velocity-profile",
+      "type": "graph",
+      "prompt": "Using the synthetic fully developed laminar Hagen-Poiseuille pipe velocity replicates below, compute each radial station's mean normalized velocity u/u_max = 1 − (r/R)² and plot the three (r/R, u/u_max) coordinates at r/R = 0, 0.5, and 1.0.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Dimensionless radius r / R",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "y_axis": {
+          "label": "Normalized velocity u / u_max",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "points": [
+          {
+            "id": "centerline",
+            "label": "r/R = 0"
+          },
+          {
+            "id": "mid_radius",
+            "label": "r/R = 0.5"
+          },
+          {
+            "id": "pipe_wall",
+            "label": "r/R = 1.0"
+          }
+        ],
+        "observations": [
+          {
+            "id": "centerline",
+            "x": 0,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          },
+          {
+            "id": "mid_radius",
+            "x": 0.5,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          },
+          {
+            "id": "pipe_wall",
+            "x": 1,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "fluid-mechanics-6-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "centerline",
+            "x": 0,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "mid_radius",
+            "x": 0.5,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "pipe_wall",
+            "x": 1,
+            "y": 0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "centerline_x",
+            "criterion": "Pipe centerline radial coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The centerline station is plotted at r/R = 0."
+            ]
+          },
+          {
+            "id": "centerline_y",
+            "criterion": "Centerline mean normalized velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.98, 1.00, 1.02] average to u/u_max = 1.00."
+            ]
+          },
+          {
+            "id": "mid_radius_x",
+            "criterion": "Mid-radius radial coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-radius station is plotted at r/R = 0.5."
+            ]
+          },
+          {
+            "id": "mid_radius_y",
+            "criterion": "Mid-radius mean normalized velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to u/u_max = 0.75 = 1 − 0.5²."
+            ]
+          },
+          {
+            "id": "pipe_wall_x",
+            "criterion": "Pipe-wall radial coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The stationary wall is plotted at r/R = 1.0."
+            ]
+          },
+          {
+            "id": "pipe_wall_y",
+            "criterion": "Pipe-wall no-slip velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "No-slip boundary replicates average to u/u_max = 0.00."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three normalized velocity replicates at each radial position and check 1 − (r/R)².",
+        "solution": "The parabolic laminar profile passes through (0, 1.00), (0.5, 0.75), and (1.0, 0.00), satisfying symmetry at the centerline and no-slip at the pipe wall.",
+        "lesson_ids": [
+          "fluid-mechanics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic fluid mechanics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "fluid-mechanics-8:graph-laminar-darcy-friction",
+      "type": "graph",
+      "prompt": "Using the synthetic laminar circular-pipe friction-factor replicates below at Re = 400, 800, and 1600, compute each Reynolds number's mean Darcy friction factor f = 64/Re and plot the three (Re, f) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Reynolds number Re",
+          "minimum": 0,
+          "maximum": 2000
+        },
+        "y_axis": {
+          "label": "Darcy friction factor f",
+          "minimum": 0,
+          "maximum": 0.2
+        },
+        "points": [
+          {
+            "id": "re_400",
+            "label": "Re = 400"
+          },
+          {
+            "id": "re_800",
+            "label": "Re = 800"
+          },
+          {
+            "id": "re_1600",
+            "label": "Re = 1600"
+          }
+        ],
+        "observations": [
+          {
+            "id": "re_400",
+            "x": 400,
+            "values": [
+              0.156,
+              0.16,
+              0.164
+            ]
+          },
+          {
+            "id": "re_800",
+            "x": 800,
+            "values": [
+              0.078,
+              0.08,
+              0.082
+            ]
+          },
+          {
+            "id": "re_1600",
+            "x": 1600,
+            "values": [
+              0.039,
+              0.04,
+              0.041
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "fluid-mechanics-8-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "re_400",
+            "x": 400,
+            "y": 0.16,
+            "x_tolerance": 0,
+            "y_tolerance": 0.005
+          },
+          {
+            "id": "re_800",
+            "x": 800,
+            "y": 0.08,
+            "x_tolerance": 0,
+            "y_tolerance": 0.005
+          },
+          {
+            "id": "re_1600",
+            "x": 1600,
+            "y": 0.04,
+            "x_tolerance": 0,
+            "y_tolerance": 0.005
+          }
+        ],
+        "rubric": [
+          {
+            "id": "re_400_x",
+            "criterion": "Reynolds number coordinate at Re = 400",
+            "points": 0.5,
+            "evidence": [
+              "The first laminar regime point is plotted at Re = 400."
+            ]
+          },
+          {
+            "id": "re_400_y",
+            "criterion": "Mean Darcy friction factor at Re = 400",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.156, 0.160, 0.164] average to f = 0.160 = 64/400."
+            ]
+          },
+          {
+            "id": "re_800_x",
+            "criterion": "Reynolds number coordinate at Re = 800",
+            "points": 0.5,
+            "evidence": [
+              "The second laminar regime point is plotted at Re = 800."
+            ]
+          },
+          {
+            "id": "re_800_y",
+            "criterion": "Mean Darcy friction factor at Re = 800",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.078, 0.080, 0.082] average to f = 0.080 = 64/800."
+            ]
+          },
+          {
+            "id": "re_1600_x",
+            "criterion": "Reynolds number coordinate at Re = 1600",
+            "points": 0.5,
+            "evidence": [
+              "The third laminar regime point is plotted at Re = 1600."
+            ]
+          },
+          {
+            "id": "re_1600_y",
+            "criterion": "Mean Darcy friction factor at Re = 1600",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.039, 0.040, 0.041] average to f = 0.040 = 64/1600."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three friction-factor replicates in each row and verify that doubling Re halves f = 64/Re.",
+        "solution": "Laminar pipe friction decreases inversely with Reynolds number: (400, 0.160), (800, 0.080), and (1600, 0.040).",
+        "lesson_ids": [
+          "fluid-mechanics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic fluid mechanics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

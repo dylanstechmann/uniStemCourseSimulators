@@ -16,7 +16,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | bioethics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | biomaterials | 0.7.1 | partial | unreviewed | formative-only | 0 |
 | biomedical-engineering-design | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| biophysics | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| biophysics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | bioreactors | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | biotherapeutic-manufacturing | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | calculus-1 | 0.8.0 | partial | unreviewed | formative-only | 0 |
@@ -40,14 +40,14 @@ No course or candidate is activated by this command. `--check` detects report dr
 | dynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | embedded-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | engineering-design-experimental-methods | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| feedback-control | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| fluid-mechanics | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| feedback-control | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| fluid-mechanics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | gene-therapy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-1 | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | general-chemistry-2 | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | genetics | 0.11.0 | partial | unreviewed | formative-only | 0 |
 | geroscience | 0.13.0 | partial | unreviewed | formative-only | 0 |
-| heat-mass-transfer | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| heat-mass-transfer | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | immunology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | instrumentation-and-sensors | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | lab-biosafety | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -60,7 +60,7 @@ No course or candidate is activated by this command. `--check` detects report dr
 | medicinal-chemistry | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | microbiology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | molecular-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| nanomedicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| nanomedicine | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | nuclear-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | nuclear-thermal-hydraulics-materials | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | numerical-methods | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -76,16 +76,16 @@ No course or candidate is activated by this command. `--check` detects report dr
 | programming | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | regenerative-medicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | robotics | 0.9.0 | partial | unreviewed | formative-only | 0 |
-| robotics-mechatronics | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| robotics-mechatronics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | signals-and-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | signals-control | 0.7.0 | partial | unreviewed | formative-only | 0 |
 | statics | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | statics-materials | 0.10.0 | partial | unreviewed | formative-only | 0 |
-| statistical-quantum-physics | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| statistical-quantum-physics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | statistics | 0.10.0 | partial | unreviewed | formative-only | 0 |
 | stem-cell-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | structural-design-site-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| thermodynamics | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| thermodynamics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | tissue-engineered-drug-discovery | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | transport | 0.8.0 | partial | unreviewed | formative-only | 0 |
 

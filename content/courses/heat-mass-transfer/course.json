@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Heat and Mass Transfer course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV convection/exchanger/mass-transfer virtual lab, 1 optional coupled thermal-diffusive project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12, lessons heat-mass-transfer-1 through heat-mass-transfer-12) to MIT 2.51 / 10.302 / Lienhard / Incropera-DeWitt / Bird-Stewart-Lightfoot quantitative derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown confounders (also resolving the M09 equilibrium radiation-shield temperature calculation); added 12 derivation-level numeric practice items (102 -> 114 total, preserving 34 seeded variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative heat-mass-transfer:case rubric while preserving partial, unreviewed, formative-only status and null workload."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12, lessons heat-mass-transfer-1 through heat-mass-transfer-12) to MIT 2.51 / 10.302 / Lienhard / Incropera-DeWitt / Bird-Stewart-Lightfoot quantitative derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown confounders (also resolving the M09 equilibrium radiation-shield temperature calculation); added 12 derivation-level numeric practice items (102 -> 114 total, preserving 34 seeded variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative heat-mass-transfer:case rubric while preserving partial, unreviewed, formative-only status and null workload.",
+      "2026-12-23 (0.3.0): Wave 13B-2 expansion added 4 original formative items (2 bounded rational-expression symbolic items covering composite plane-wall heat flux and overall plane-wall U, plus 2 interactive SVG graph items covering steady composite-wall temperature profiles and lumped-capacitance cooling checkpoints; 114 -> 118 total practice items, preserving 34 seeded variants) while keeping partial, unreviewed, formative-only status and null workload."
     ]
   },
   "prerequisites": {
@@ -660,7 +661,9 @@
             "heat-mass-transfer-1:conduction-principles-select",
             "heat-mass-transfer-1:fourier-minus-sign",
             "heat-mass-transfer-1:parallel-path-bounds",
-            "heat-mass-transfer-1:critical-radius-heat-loss-ratio"
+            "heat-mass-transfer-1:critical-radius-heat-loss-ratio",
+            "heat-mass-transfer-1:symbolic-composite-wall-flux",
+            "heat-mass-transfer-1:composite-wall-profile-graph"
           ],
           "card_ids": [
             "heat-mass-transfer-1-card-1",
@@ -734,7 +737,8 @@
             "heat-mass-transfer-3:transient-regimes-select",
             "heat-mass-transfer-3:biot-vs-nusselt",
             "heat-mass-transfer-3:semi-infinite-limit",
-            "heat-mass-transfer-3:heisler-one-term-centerline"
+            "heat-mass-transfer-3:heisler-one-term-centerline",
+            "heat-mass-transfer-3:lumped-cooling-graph"
           ],
           "card_ids": [
             "heat-mass-transfer-3-card-1",
@@ -921,7 +925,8 @@
             "heat-mass-transfer-8:exchanger-select",
             "heat-mass-transfer-8:lmtd-equal-delta-limit",
             "heat-mass-transfer-8:ntu-cmin-denominator",
-            "heat-mass-transfer-8:balanced-counterflow-fouled-area"
+            "heat-mass-transfer-8:balanced-counterflow-fouled-area",
+            "heat-mass-transfer-8:symbolic-overall-u-plane-wall"
           ],
           "card_ids": [
             "heat-mass-transfer-8-card-1",
@@ -1278,9 +1283,11 @@
         "heat-mass-transfer-1:conduction-principles-select",
         "heat-mass-transfer-1:fourier-minus-sign",
         "heat-mass-transfer-1:parallel-path-bounds",
-        "heat-mass-transfer-1:critical-radius-heat-loss-ratio"
+        "heat-mass-transfer-1:critical-radius-heat-loss-ratio",
+        "heat-mass-transfer-1:symbolic-composite-wall-flux",
+        "heat-mass-transfer-1:composite-wall-profile-graph"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "heat-mass-transfer-2-practice",
@@ -1326,9 +1333,10 @@
         "heat-mass-transfer-3:transient-regimes-select",
         "heat-mass-transfer-3:biot-vs-nusselt",
         "heat-mass-transfer-3:semi-infinite-limit",
-        "heat-mass-transfer-3:heisler-one-term-centerline"
+        "heat-mass-transfer-3:heisler-one-term-centerline",
+        "heat-mass-transfer-3:lumped-cooling-graph"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "heat-mass-transfer-4-practice",
@@ -1447,9 +1455,10 @@
         "heat-mass-transfer-8:exchanger-select",
         "heat-mass-transfer-8:lmtd-equal-delta-limit",
         "heat-mass-transfer-8:ntu-cmin-denominator",
-        "heat-mass-transfer-8:balanced-counterflow-fouled-area"
+        "heat-mass-transfer-8:balanced-counterflow-fouled-area",
+        "heat-mass-transfer-8:symbolic-overall-u-plane-wall"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "heat-mass-transfer-9-practice",
@@ -1728,10 +1737,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6F quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and experimental confounders; added 12 derivation-level numeric items (102 -> 114, 34 variants preserved), 12 retrieval cards (68 -> 80), and deepened heat-mass-transfer:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "Wave 13B-2 added 4 original formative items (2 symbolic rational-expression checks and 2 interactive SVG graph checks; 114 -> 118 total practice items, 34 variants preserved) wired to lessons 1, 3, and 8 while preserving partial, unreviewed, formative-only status and null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All geometries, conductivities, convection coefficients, emissivities, diffusivities, and trace records are synthetic teaching models rather than experimental measurements.",
     "Clinical thermal-ablation or hyperthermia dosing, medical-device FDA or EMA regulatory approval, clinical trials, pharmaceutical drug-release commercialization, industrial ASME pressure-vessel or boiler safety certification, and operational plant commissioning recipes are explicitly out of scope.",

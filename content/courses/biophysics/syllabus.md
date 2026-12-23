@@ -1,6 +1,6 @@
 # Biophysics
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 Quantitative physical biology connecting statistical thermodynamics, diffusion, polymer elasticity, ionic electrostatics, membrane mechanics, ion-channel transport, molecular motors, reaction-diffusion gradients, optical/single-molecule spectroscopy, and nonequilibrium bounds across synthetic models.
 
@@ -23,9 +23,9 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Thermal Energy, Boltzmann Distributions & Two-State Macromolecular Folding](modules/01-thermal-energy-boltzmann-folding.md) | 7 | 5 |
-| 2 | [Random Walks, Diffusion Scaling, Stokes-Einstein & Smoluchowski Capture](modules/02-random-walks-diffusion-smoluchowski.md) | 7 | 5 |
-| 3 | [Polymer Biophysics: Freely Jointed vs. Worm-Like Chain & Entropic Elasticity](modules/03-polymer-biophysics-fjc-wlc.md) | 7 | 5 |
+| 1 | [Thermal Energy, Boltzmann Distributions & Two-State Macromolecular Folding](modules/01-thermal-energy-boltzmann-folding.md) | 9 | 5 |
+| 2 | [Random Walks, Diffusion Scaling, Stokes-Einstein & Smoluchowski Capture](modules/02-random-walks-diffusion-smoluchowski.md) | 8 | 5 |
+| 3 | [Polymer Biophysics: Freely Jointed vs. Worm-Like Chain & Entropic Elasticity](modules/03-polymer-biophysics-fjc-wlc.md) | 8 | 5 |
 | 4 | [Electrostatics in Ionic Solutions: Debye-Huckel Screening, Gouy-Chapman & Donnan Equilibrium](modules/04-electrostatics-debye-donnan.md) | 7 | 5 |
 | 5 | [Membrane Thermodynamics: Packing Parameter, Helfrich Bending & Phase Transitions](modules/05-membrane-thermodynamics-helfrich.md) | 7 | 5 |
 | 6 | [Ion Channels & Electrochemical Transport: Nernst, Goldman-Hodgkin-Katz & PNP Scaling](modules/06-ion-channels-ghk-pnp.md) | 7 | 5 |
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.2.0, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and model-breakdown diagnostics), 108 public practice items (numeric, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic single-molecule CSV lab (`labs/biophysics-single-molecule-lab.md`), 1 optional integrative assay project guide (`assignments/biophysics-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 16 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative regime tables, and model-breakdown diagnostics), 112 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice), 76 retrieval cards, 1 synthetic single-molecule CSV lab (`labs/biophysics-single-molecule-lab.md`), 1 optional integrative assay project guide (`assignments/biophysics-assay-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

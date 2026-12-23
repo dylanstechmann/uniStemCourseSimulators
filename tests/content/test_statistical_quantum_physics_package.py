@@ -1,4 +1,4 @@
-"""Statistical Mechanics & Quantum Physics 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Statistical Mechanics & Quantum Physics 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -436,7 +436,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_statistical_quantum_physics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -454,8 +454,16 @@ def test_statistical_quantum_physics_package_structure_provenance_and_exclusions
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
     assert len(MANIFEST["assessments"]) == 19
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    assert {qid for qid, q in BANK.items() if q["type"] == "symbolic"} == {
+        f"{CID}-8:symbolic-well-transition-ratio",
+        f"{CID}-2:symbolic-excited-population",
+    }
+    assert {qid for qid, q in BANK.items() if q["type"] == "graph"} == {
+        f"{CID}-8:square-well-energy-graph",
+        f"{CID}-6:fermi-dirac-occupancy-graph",
+    }
 
     actual_numeric_ids = {qid for qid, q in BANK.items() if q["type"] == "numeric"}
     assert set(expected_numeric_map()) == actual_numeric_ids
@@ -675,3 +683,53 @@ def test_statistical_quantum_physics_csv_traces_rehearsal_and_project_candidates
     for cid in ("P_S1", "P_S2", "P_S3", "P_S4"):
         assert cid in guide
     assert "4.212" in guide
+
+
+@pytest.mark.parametrize(
+    "qid,equivalent_expr,wrong_expr",
+    [
+        (
+            f"{CID}-8:symbolic-well-transition-ratio",
+            "(n - 1) * (n + 1)",
+            "n^2 + 1",
+        ),
+        (
+            f"{CID}-2:symbolic-excited-population",
+            "1 / (1 + 1 / (g * w))",
+            "(g * w) / (1 - g * w)",
+        ),
+    ],
+)
+def test_statistical_quantum_physics_symbolic_items_grade(
+    qid: str, equivalent_expr: str, wrong_expr: str
+):
+    item = BANK[qid]
+    key_expr = item["solution_spec"]["expression"]
+    assert grade(item, AttemptRequest(response=key_expr)).correct, qid
+    assert grade(item, AttemptRequest(response=equivalent_expr)).correct, qid
+    wrong_result = grade(item, AttemptRequest(response=wrong_expr))
+    assert not wrong_result.correct and wrong_result.score == 0, qid
+
+
+@pytest.mark.parametrize(
+    "qid",
+    [
+        f"{CID}-8:square-well-energy-graph",
+        f"{CID}-6:fermi-dirac-occupancy-graph",
+    ],
+)
+def test_statistical_quantum_physics_graph_items_grade(qid: str):
+    item = BANK[qid]
+    pts = item["solution_spec"]["points"]
+    correct = {
+        **{f"{p['id']}_x": str(p["x"]) for p in pts},
+        **{f"{p['id']}_y": str(p["y"]) for p in pts},
+    }
+    wrong = {
+        **{f"{p['id']}_x": str(p["x"] + 1000) for p in pts},
+        **{f"{p['id']}_y": str(p["y"] + 1000) for p in pts},
+    }
+    res_ok = grade(item, AttemptRequest(response=correct))
+    assert res_ok.correct and res_ok.score == pytest.approx(item["points"]), qid
+    res_bad = grade(item, AttemptRequest(response=wrong))
+    assert not res_bad.correct and res_bad.score == 0, qid

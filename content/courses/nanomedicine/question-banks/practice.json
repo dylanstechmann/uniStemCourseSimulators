@@ -5381,6 +5381,393 @@
           }
         ]
       }
+    },
+    {
+      "id": "nanomedicine-1:symbolic-laplace-excess-pressure",
+      "type": "symbolic",
+      "prompt": "For a synthetic spherical nanodroplet of radius R and interfacial tension gamma in mechanical equilibrium, enter a symbolic expression for the Young-Laplace internal excess pressure Delta P in terms of gamma and R.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-1-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "2 * gamma / R",
+        "variables": [
+          "gamma",
+          "R"
+        ],
+        "assumptions": {
+          "gamma": {
+            "positive": true
+          },
+          "R": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Equate virtual pressure-volume work Delta P · 4πR² dR with interfacial energy increase gamma · 8πR dR.",
+        "solution": "Balancing pressure work against surface free energy for a sphere gives ΔP = 2γ/R, so shrinking droplet radius increases internal overpressure inversely.",
+        "lesson_ids": [
+          "nanomedicine-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic nanomedicine symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-5:symbolic-langmuir-corona-coverage",
+      "type": "symbolic",
+      "prompt": "In a synthetic single-species reversible Langmuir protein-corona adsorption model with association equilibrium constant K and bulk protein concentration c, enter a symbolic expression for the fractional surface coverage theta in terms of K and c.",
+      "points": 1,
+      "objective_ids": [
+        "nanomedicine-5-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(K * c) / (1 + K * c)",
+        "variables": [
+          "K",
+          "c"
+        ],
+        "assumptions": {
+          "K": {
+            "positive": true
+          },
+          "c": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Balance forward adsorption K·c·(1 − theta) against desorption theta and solve algebraically for theta.",
+        "solution": "At equilibrium, K·c·(1 − θ) = θ solves to θ = (K·c)/(1 + K·c), which saturates toward 1 at high K·c.",
+        "lesson_ids": [
+          "nanomedicine-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic nanomedicine symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-2:graph-dlvo-energy-profile",
+      "type": "graph",
+      "prompt": "Using the synthetic DLVO net interaction energy replicate calculations below for two model spheres as a function of surface separation h, compute each separation's mean energy V_net (in k_B T) and plot the three (h, V_net) coordinates showing the repulsive barrier peak and secondary drop.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Surface separation h (nm)",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "y_axis": {
+          "label": "Net DLVO energy V_net (k_B T)",
+          "minimum": -4,
+          "maximum": 20
+        },
+        "points": [
+          {
+            "id": "inner_flank",
+            "label": "h = 1 nm"
+          },
+          {
+            "id": "barrier_peak",
+            "label": "h = 3 nm (peak)"
+          },
+          {
+            "id": "secondary_drop",
+            "label": "h = 8 nm (drop)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "inner_flank",
+            "x": 1,
+            "values": [
+              5.8,
+              6.0,
+              6.2
+            ]
+          },
+          {
+            "id": "barrier_peak",
+            "x": 3,
+            "values": [
+              17.6,
+              18.0,
+              18.4
+            ]
+          },
+          {
+            "id": "secondary_drop",
+            "x": 8,
+            "values": [
+              -2.2,
+              -2.0,
+              -1.8
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "nanomedicine-2-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "inner_flank",
+            "x": 1,
+            "y": 6,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "barrier_peak",
+            "x": 3,
+            "y": 18,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "secondary_drop",
+            "x": 8,
+            "y": -2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "inner_flank_x",
+            "criterion": "Inner-flank separation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The inner-flank point is plotted at separation h = 1 nm."
+            ]
+          },
+          {
+            "id": "inner_flank_y",
+            "criterion": "Inner-flank mean DLVO energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [5.8, 6.0, 6.2] average to +6.0 k_B T."
+            ]
+          },
+          {
+            "id": "barrier_peak_x",
+            "criterion": "Barrier-peak separation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The repulsive barrier maximum is plotted at h = 3 nm."
+            ]
+          },
+          {
+            "id": "barrier_peak_y",
+            "criterion": "Barrier-peak mean DLVO energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [17.6, 18.0, 18.4] average to +18.0 k_B T."
+            ]
+          },
+          {
+            "id": "secondary_drop_x",
+            "criterion": "Secondary-minimum separation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The secondary minimum is plotted at separation h = 8 nm."
+            ]
+          },
+          {
+            "id": "secondary_drop_y",
+            "criterion": "Secondary-minimum mean DLVO energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-2.2, -2.0, -1.8] average to -2.0 k_B T."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each row's three synthetic energy replicates while keeping the negative sign at the shallow secondary minimum.",
+        "solution": "The mean DLVO coordinates are (1, +6.0), (3, +18.0), and (8, -2.0), capturing a kinetic repulsive barrier peak followed by a weak attractive secondary minimum.",
+        "lesson_ids": [
+          "nanomedicine-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic nanomedicine interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nanomedicine-11:graph-compartment-decay",
+      "type": "graph",
+      "prompt": "Using the explicitly synthetic non-clinical one-compartment teaching dataset below (first-order elimination with half-life t_1/2 = 2 h and initial concentration C(0) = 40 μg/mL; educational mass-balance model only, not clinical or patient data), calculate each time point's mean concentration and plot (t, C(t)) at t = 0, 2, and 4 h.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Time t (h)",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "y_axis": {
+          "label": "Synthetic concentration C(t) (μg/mL)",
+          "minimum": 0,
+          "maximum": 48
+        },
+        "points": [
+          {
+            "id": "t_0h",
+            "label": "t = 0 h"
+          },
+          {
+            "id": "t_2h",
+            "label": "t = 2 h"
+          },
+          {
+            "id": "t_4h",
+            "label": "t = 4 h"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t_0h",
+            "x": 0,
+            "values": [
+              39.6,
+              40.0,
+              40.4
+            ]
+          },
+          {
+            "id": "t_2h",
+            "x": 2,
+            "values": [
+              19.7,
+              20.0,
+              20.3
+            ]
+          },
+          {
+            "id": "t_4h",
+            "x": 4,
+            "values": [
+              9.8,
+              10.0,
+              10.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "nanomedicine-11-objective-1",
+        "nanomedicine-11-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t_0h",
+            "x": 0,
+            "y": 40,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "t_2h",
+            "x": 2,
+            "y": 20,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "t_4h",
+            "x": 4,
+            "y": 10,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t_0h_x",
+            "criterion": "Initial time coordinate at t = 0 h",
+            "points": 0.5,
+            "evidence": [
+              "The initial teaching state is plotted at t = 0 h."
+            ]
+          },
+          {
+            "id": "t_0h_y",
+            "criterion": "Initial mean synthetic concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [39.6, 40.0, 40.4] average to 40.0 μg/mL."
+            ]
+          },
+          {
+            "id": "t_2h_x",
+            "criterion": "One-half-life time coordinate at t = 2 h",
+            "points": 0.5,
+            "evidence": [
+              "The first half-life sample is plotted at t = 2 h."
+            ]
+          },
+          {
+            "id": "t_2h_y",
+            "criterion": "One-half-life mean synthetic concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.7, 20.0, 20.3] average to 20.0 μg/mL (half of C(0))."
+            ]
+          },
+          {
+            "id": "t_4h_x",
+            "criterion": "Two-half-life time coordinate at t = 4 h",
+            "points": 0.5,
+            "evidence": [
+              "The second half-life sample is plotted at t = 4 h."
+            ]
+          },
+          {
+            "id": "t_4h_y",
+            "criterion": "Two-half-life mean synthetic concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.8, 10.0, 10.2] average to 10.0 μg/mL (one-quarter of C(0))."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic replicates at each time point and verify that concentration halves every 2 h.",
+        "solution": "With t_1/2 = 2 h, the synthetic non-clinical teaching concentrations average to (0, 40.0), (2, 20.0), and (4, 10.0) μg/mL; this idealized curve carries no clinical interpretation.",
+        "lesson_ids": [
+          "nanomedicine-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic non-clinical nanomedicine interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -5227,6 +5227,389 @@
           "Original synthetic statistical-quantum-physics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "statistical-quantum-physics-8:symbolic-well-transition-ratio",
+      "type": "symbolic",
+      "prompt": "In a synthetic 1D infinite square quantum well, stationary-state energies satisfy E_n = n² · E_1 for positive integer quantum number n. Enter an algebraic expression for the normalized transition energy (E_n − E_1) / E_1 from level n to the ground state in terms of the variable n.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "n^2 - 1",
+        "variables": [
+          "n"
+        ],
+        "assumptions": {
+          "n": {
+            "integer": true,
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Substitute E_n = n²·E_1 into (E_n − E_1) / E_1 and cancel the ground-state energy E_1.",
+        "solution": "With E_n = n²·E_1, the normalized transition energy is (E_n − E_1) / E_1 = n² − 1 = (n − 1)(n + 1) for positive integer n.",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics formative symbolic item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-2:symbolic-excited-population",
+      "type": "symbolic",
+      "prompt": "A synthetic two-level canonical system has a non-degenerate ground state (E_0 = 0, weight 1) and an excited level of degeneracy g with Boltzmann weight w = exp(−β·ε). Enter a rational expression for the canonical excited-state population fraction P_1 in terms of variables g and w.",
+      "points": 1,
+      "objective_ids": [
+        "statistical-quantum-physics-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(g * w) / (1 + g * w)",
+        "variables": [
+          "g",
+          "w"
+        ],
+        "assumptions": {
+          "g": {
+            "positive": true
+          },
+          "w": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Construct the single-site partition function z_1 = 1 + g·w, then divide the excited-level statistical weight g·w by z_1.",
+        "solution": "Summing the ground and excited Boltzmann weights gives z_1 = 1 + g·w, so the excited-state occupation fraction is P_1 = (g * w) / (1 + g * w).",
+        "lesson_ids": [
+          "statistical-quantum-physics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics formative symbolic item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-8:square-well-energy-graph",
+      "type": "graph",
+      "prompt": "For a synthetic 1D infinite square quantum well, quantized eigenvalues follow E_n / E_1 = n² at n = 1, 2, 3 (exact ratios 1, 4, and 9). Average the three synthetic spectroscopic readings per level and plot the (n, E_n / E_1) coordinates on the supplied axes.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Quantum number n",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean normalized energy E_n / E_1",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "points": [
+          {
+            "id": "n1",
+            "label": "n = 1 (ground)"
+          },
+          {
+            "id": "n2",
+            "label": "n = 2 (first excited)"
+          },
+          {
+            "id": "n3",
+            "label": "n = 3 (second excited)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "n1",
+            "x": 1,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          },
+          {
+            "id": "n2",
+            "x": 2,
+            "values": [
+              3.96,
+              4.0,
+              4.04
+            ]
+          },
+          {
+            "id": "n3",
+            "x": 3,
+            "values": [
+              8.94,
+              9.0,
+              9.06
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-8-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "n1",
+            "x": 1,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "n2",
+            "x": 2,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "n3",
+            "x": 3,
+            "y": 9,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "n1_x",
+            "criterion": "Ground-state quantum number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Ground state is plotted at n = 1."
+            ]
+          },
+          {
+            "id": "n1_y",
+            "criterion": "Ground-state energy ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Ground-state readings average to E_1 / E_1 = 1."
+            ]
+          },
+          {
+            "id": "n2_x",
+            "criterion": "First-excited quantum number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "First excited state is plotted at n = 2."
+            ]
+          },
+          {
+            "id": "n2_y",
+            "criterion": "First-excited energy ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "First-excited readings average to E_2 / E_1 = 4."
+            ]
+          },
+          {
+            "id": "n3_x",
+            "criterion": "Second-excited quantum number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Second excited state is plotted at n = 3."
+            ]
+          },
+          {
+            "id": "n3_y",
+            "criterion": "Second-excited energy ratio coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Second-excited readings average to E_3 / E_1 = 9."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each row of synthetic readings and verify quadratic scaling E_n / E_1 = n² across n = 1, 2, 3.",
+        "solution": "The normalized 1D infinite-well levels are (1, 1), (2, 4), and (3, 9), showing quadratic spacing rather than the uniform spacing of a harmonic oscillator.",
+        "lesson_ids": [
+          "statistical-quantum-physics-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "statistical-quantum-physics-6:fermi-dirac-occupancy-graph",
+      "type": "graph",
+      "prompt": "For a synthetic ideal Fermi gas at finite temperature, the Fermi–Dirac occupancy f(u) = 1 / (exp(u) + 1) evaluated at reduced energy u = (E − μ) / (k_B T) = −2, 0, +2 equals 0.881, 0.500, and 0.119 (rounded to three decimal places). Compute the mean of each row and plot the three (u, f) occupancy points on the supplied axes.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Reduced energy (E - μ) / (k_B T)",
+          "minimum": -4,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean Fermi–Dirac occupancy f",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "u_neg2",
+            "label": "u = -2"
+          },
+          {
+            "id": "u_zero",
+            "label": "u = 0"
+          },
+          {
+            "id": "u_pos2",
+            "label": "u = +2"
+          }
+        ],
+        "observations": [
+          {
+            "id": "u_neg2",
+            "x": -2,
+            "values": [
+              0.878,
+              0.881,
+              0.884
+            ]
+          },
+          {
+            "id": "u_zero",
+            "x": 0,
+            "values": [
+              0.497,
+              0.5,
+              0.503
+            ]
+          },
+          {
+            "id": "u_pos2",
+            "x": 2,
+            "values": [
+              0.116,
+              0.119,
+              0.122
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "statistical-quantum-physics-6-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "u_neg2",
+            "x": -2,
+            "y": 0.881,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "u_zero",
+            "x": 0,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "u_pos2",
+            "x": 2,
+            "y": 0.119,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "u_neg2_x",
+            "criterion": "Below-chemical-potential reduced energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Lower reduced energy is plotted at u = -2."
+            ]
+          },
+          {
+            "id": "u_neg2_y",
+            "criterion": "Below-chemical-potential mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Occupancy at u = -2 averages to 0.881 (matching 1 / (exp(-2) + 1))."
+            ]
+          },
+          {
+            "id": "u_zero_x",
+            "criterion": "Chemical-potential reduced energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Chemical potential level is plotted at u = 0."
+            ]
+          },
+          {
+            "id": "u_zero_y",
+            "criterion": "Chemical-potential mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Occupancy at E = μ averages to exactly 0.500."
+            ]
+          },
+          {
+            "id": "u_pos2_x",
+            "criterion": "Above-chemical-potential reduced energy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Upper reduced energy is plotted at u = +2."
+            ]
+          },
+          {
+            "id": "u_pos2_y",
+            "criterion": "Above-chemical-potential mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Occupancy at u = +2 averages to 0.119 (particle-hole mirror 1 - 0.881)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each row and check symmetry around u = 0: f(−u) + f(+u) = 1 (0.881 + 0.119 = 1.000) with f(0) = 0.500.",
+        "solution": "The three Fermi–Dirac occupancy checkpoints are (−2, 0.881), (0, 0.500), and (+2, 0.119), displaying exact particle–hole symmetry about E = μ.",
+        "lesson_ids": [
+          "statistical-quantum-physics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic statistical-quantum-physics formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
     }
   ]
 }

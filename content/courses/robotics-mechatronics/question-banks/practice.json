@@ -5215,6 +5215,396 @@
           "Original synthetic robotics and mechatronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "robotics-mechatronics-7:symbolic-reflected-inertia",
+      "type": "symbolic",
+      "prompt": "A synthetic motor rotor with inertia Jm drives a rigid load of inertia JL through an ideal massless gearhead of reduction ratio N (where ω_m = N·ω_L). Enter a rational expression for the effective total inertia J_eff reflected to the motor shaft using variables Jm, JL, and N.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "Jm + JL / N^2",
+        "variables": [
+          "Jm",
+          "JL",
+          "N"
+        ],
+        "assumptions": {
+          "Jm": {
+            "positive": true
+          },
+          "JL": {
+            "positive": true
+          },
+          "N": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Equate total rotational kinetic energy (1/2)·J_eff·ω_m² = (1/2)·Jm·ω_m² + (1/2)·JL·(ω_m / N)² to reflect load inertia by 1/N².",
+        "solution": "Reflecting the load inertia through gear ratio N divides JL by N², giving J_eff = Jm + JL / N² = (Jm * N² + JL) / N².",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics-mechatronics formative symbolic item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-7:symbolic-motor-speed-torque",
+      "type": "symbolic",
+      "prompt": "A synthetic ideal permanent-magnet DC motor driven at constant terminal voltage has no-load speed ω_0 and stall torque tau_s, obeying the linear steady-state torque–speed curve ω(tau) = ω_0 · (1 − tau / tau_s). Enter a rational expression for the normalized shaft speed ω / ω_0 using variables tau and tau_s.",
+      "points": 1,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "1 - tau / tau_s",
+        "variables": [
+          "tau",
+          "tau_s"
+        ],
+        "assumptions": {
+          "tau": {
+            "nonnegative": true
+          },
+          "tau_s": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the ideal linear speed–torque line ω = ω_0 − (ω_0 / tau_s)·tau by the no-load speed ω_0.",
+        "solution": "Normalizing shaft speed by ω_0 yields ω / ω_0 = 1 − tau / tau_s = (tau_s − tau) / tau_s, declining linearly from 1 at tau = 0 to 0 at tau = tau_s.",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics-mechatronics formative symbolic item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-7:motor-torque-speed-graph",
+      "type": "graph",
+      "prompt": "A synthetic ideal DC motor with no-load speed ω_0 = 100 rad/s and stall torque τ_s = 2.0 N·m operates linearly along ω(τ) = 100·(1 − τ / 2.0), yielding 100, 50, and 0 rad/s at τ = 0, 1.0, and 2.0 N·m. Compute the mean shaft speed for each synthetic bench row and plot the three (τ, ω) operating points on the supplied axes.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Motor torque τ (N·m)",
+          "minimum": 0,
+          "maximum": 2.4
+        },
+        "y_axis": {
+          "label": "Mean shaft speed ω (rad/s)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "no_load",
+            "label": "τ = 0 N·m (no-load)"
+          },
+          {
+            "id": "half_stall",
+            "label": "τ = 1.0 N·m (half-stall)"
+          },
+          {
+            "id": "stall",
+            "label": "τ = 2.0 N·m (stall)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "no_load",
+            "x": 0,
+            "values": [
+              99.6,
+              100.0,
+              100.4
+            ]
+          },
+          {
+            "id": "half_stall",
+            "x": 1.0,
+            "values": [
+              49.6,
+              50.0,
+              50.4
+            ]
+          },
+          {
+            "id": "stall",
+            "x": 2.0,
+            "values": [
+              0,
+              0,
+              0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-7-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "no_load",
+            "x": 0,
+            "y": 100,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "half_stall",
+            "x": 1.0,
+            "y": 50,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "stall",
+            "x": 2.0,
+            "y": 0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "no_load_x",
+            "criterion": "No-load motor torque coordinate",
+            "points": 0.5,
+            "evidence": [
+              "No-load point is plotted at τ = 0 N·m."
+            ]
+          },
+          {
+            "id": "no_load_y",
+            "criterion": "No-load mean shaft speed coordinate",
+            "points": 0.5,
+            "evidence": [
+              "No-load speed readings average to 100 rad/s."
+            ]
+          },
+          {
+            "id": "half_stall_x",
+            "criterion": "Half-stall motor torque coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Peak-power half-stall point is plotted at τ = 1.0 N·m."
+            ]
+          },
+          {
+            "id": "half_stall_y",
+            "criterion": "Half-stall mean shaft speed coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Half-stall speed readings average to 50 rad/s."
+            ]
+          },
+          {
+            "id": "stall_x",
+            "criterion": "Stall motor torque coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Stall operating point is plotted at τ = 2.0 N·m."
+            ]
+          },
+          {
+            "id": "stall_y",
+            "criterion": "Stall mean shaft speed coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Stall shaft speed readings average to 0 rad/s."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each row of speed readings and verify that ω drops linearly from 100 rad/s at τ = 0 N·m through 50 rad/s at half-stall to 0 at stall.",
+        "solution": "The three DC motor operating points are (0 N·m, 100 rad/s), (1.0 N·m, 50 rad/s), and (2.0 N·m, 0 rad/s), with maximum mechanical output power occurring at the half-stall midpoint.",
+        "lesson_ids": [
+          "robotics-mechatronics-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics-mechatronics formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "robotics-mechatronics-9:trapezoidal-velocity-graph",
+      "type": "graph",
+      "prompt": "A synthetic rest-to-rest trapezoidal joint-velocity trajectory ramps up at 2.0 rad/s² from t = 0 to 1 s and cruises at v_max = 2.0 rad/s from t = 1 to 3 s, giving waypoints 0, 2.0, and 2.0 rad/s at t = 0, 1, and 3 s. Compute the mean velocity for each waypoint row and plot the three (t, v(t)) waypoints on the supplied axes.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Trajectory time t (s)",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean joint velocity v(t) (rad/s)",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "points": [
+          {
+            "id": "t0",
+            "label": "t = 0 s (start)"
+          },
+          {
+            "id": "t1",
+            "label": "t = 1 s (cruise start)"
+          },
+          {
+            "id": "t3",
+            "label": "t = 3 s (cruise end)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t0",
+            "x": 0,
+            "values": [
+              0,
+              0,
+              0
+            ]
+          },
+          {
+            "id": "t1",
+            "x": 1,
+            "values": [
+              1.98,
+              2.0,
+              2.02
+            ]
+          },
+          {
+            "id": "t3",
+            "x": 3,
+            "values": [
+              1.97,
+              2.0,
+              2.03
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "robotics-mechatronics-9-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t0",
+            "x": 0,
+            "y": 0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "t1",
+            "x": 1,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "t3",
+            "x": 3,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t0_x",
+            "criterion": "Initial trajectory time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Start of ramp-up is plotted at t = 0 s."
+            ]
+          },
+          {
+            "id": "t0_y",
+            "criterion": "Initial joint velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Start velocity readings average to 0 rad/s."
+            ]
+          },
+          {
+            "id": "t1_x",
+            "criterion": "Cruise-start trajectory time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Cruise phase begins at t = 1 s."
+            ]
+          },
+          {
+            "id": "t1_y",
+            "criterion": "Cruise-start mean joint velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Cruise-start velocity readings average to 2.0 rad/s."
+            ]
+          },
+          {
+            "id": "t3_x",
+            "criterion": "Cruise-end trajectory time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Cruise phase ends at t = 3 s before deceleration."
+            ]
+          },
+          {
+            "id": "t3_y",
+            "criterion": "Cruise-end mean joint velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Cruise-end velocity readings average to 2.0 rad/s."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each row of synthetic encoder readings and verify constant cruise velocity v_max = 2.0 rad/s across t = 1 s to t = 3 s.",
+        "solution": "The three trapezoidal velocity waypoints are (0 s, 0 rad/s), (1 s, 2.0 rad/s), and (3 s, 2.0 rad/s), marking rest start, end of constant-acceleration ramp, and end of constant-speed cruise.",
+        "lesson_ids": [
+          "robotics-mechatronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic robotics-mechatronics formative graph item developed with AI assistance for Wave 13 (0.3.0); no external problem, prose, code, or dataset imported."
+        ]
+      }
     }
   ]
 }
