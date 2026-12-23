@@ -23,9 +23,9 @@ def test_nhst_reading_and_objective_evidence():
     assert len(text.split()) > 1_000
     for concept in (
         "probability of obtaining data at least as incompatible",
-        "It does not mean there is a 3% probability that H0 is true.",
-        "FWER = 1 − (1 − α)^m.",
-        "0.05/20 = 0.0025",
+        r"It does not mean there is a $3\%$ probability that $H_0$ is true.",
+        r"= 1 - (1 - \alpha)^m",
+        r"\frac{0.05}{20} = 0.0025",
         "Exploration is useful",
         "fail to reject",
     ):

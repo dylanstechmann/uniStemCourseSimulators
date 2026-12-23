@@ -71,14 +71,30 @@ def ec50(kd, tau):
 def test_membrane_reading_numbers_recompute():
     single, double, small_head = packing(0.35, 0.70, 1.67), packing(0.92, 0.70, 1.75), packing(0.92, 0.45, 1.75)
     assert [aggregate(p) for p in (single, double, small_head)] == ["spherical micelles", "bilayer", "inverted"]
-    stated(R33, f"= {single:.3f}, below 1/3", f"= {double:.3f}, so it forms a bilayer", f"gives P = {small_head:.2f}")
+    stated(
+        R33,
+        f"= {single:.3f} < \\frac{{1}}{{3}}",
+        f"= {double:.3f}",
+        f"= {small_head:.2f} > 1",
+    )
     sequence = "LLVAIFGLLAVLMSCAVLW"
     mean = sum(SCALE[residue] for residue in sequence) / len(sequence)
     assert len(sequence) == 19 and sum(SCALE[r] == 1 for r in sequence) == 16 and mean > 0.5
-    stated(R33, f"16/19 = {mean:.3f}", f"{19 * 0.15:.2f} nm long", "3.0/0.15 = 20 residues", f"560/800 = {560 / 800:.2f}")
+    stated(
+        R33,
+        f"\\frac{{16}}{{19}} = {mean:.3f}",
+        f"{19 * 0.15:.2f}\\;\\mathrm{{nm}}",
+        r"\frac{3.0\;\mathrm{nm}}{0.15\;\mathrm{nm/residue}} = 20\;\text{residues}",
+        f"\\frac{{560}}{{800}} = {560 / 800:.2f}",
+    )
     assert round(3.0 / 0.15) == 20 and (760 - 200) / (1000 - 200) == pytest.approx(0.70)
-    stated(R33, "⟨r²⟩ = 4.0 µm² after 1 s, a root-mean-square displacement of 2.0 µm", f"moves {math.sqrt(4 * 0.05):.2f} µm in the same second",
-           f"takes {4.0 / (4 * 0.05):.0f} s to reach 2.0 µm", "⟨r²⟩ = 4 × 0.10 × 10 = 4.0 µm²")
+    stated(
+        R33,
+        r"\langle r^2 \rangle = 4(1.0)(1) = 4.0\;\mu\mathrm{m}^2, \qquad r_{\mathrm{rms}} = 2.0\;\mu\mathrm{m}",
+        f"r_{{\\mathrm{{rms}}}}(1\\;\\mathrm{{s}}) = \\sqrt{{4(0.05)(1)}} = {math.sqrt(4 * 0.05):.2f}\\;\\mu\\mathrm{{m}}",
+        f"t(r_{{\\mathrm{{rms}}}} = 2.0\\;\\mu\\mathrm{{m}}) = \\frac{{4.0}}{{4(0.05)}} = {4.0 / (4 * 0.05):.0f}\\;\\mathrm{{s}}",
+        r"\langle r^2 \rangle = 4 \times 0.10 \times 10 = 4.0\;\mu\mathrm{m}^2",
+    )
 
 
 def test_two_dimensional_random_walk_gives_four_d_t():
@@ -101,7 +117,7 @@ def test_leaflet_asymmetry_halves_in_half_the_flip_half_time():
     outer = integrate(lambda x: k * (1 - 2 * x), 1.0, half_time)
     assert outer == pytest.approx(0.625, abs=1e-6)
     assert integrate(lambda x: k * (1 - 2 * x), 1.0, half_time / 2) - 0.5 == pytest.approx(0.25, abs=1e-6)
-    stated(R33, "x − 1/2 decays as e^(−2kt)", "the asymmetry halves every t½/2")
+    stated(R33, r"x - 1/2$ decays as $e^{-2kt}$", r"halves every $t_{1/2}/2$")
 
 
 def test_signalling_reading_numbers_recompute():
@@ -114,11 +130,26 @@ def test_signalling_reading_numbers_recompute():
     top = (0.2 * tau / (1 + 0.2 * tau)) / (tau / (1 + tau))
     half_occupancy = (kd / (1 + tau)) / (kd / (1 + tau) + kd)
     assert half_occupancy == pytest.approx(1 / (2 + tau))
-    stated(R34, f"θ = 15/(15 + 5.0) = {theta:.2f}", f"7.5/7.75 = {normalized:.3f}", "5.0/10 = 0.50 nM", f"5.0/2.8 = {5.0 / 2.8:.2f} nM",
-           f"= {top:.3f}", f"about {round(100 * (1 - top))} per cent", "half-maximal at 1/11 occupancy")
+    stated(
+        R34,
+        f"\\theta = \\frac{{15}}{{15 + 5.0}} = {theta:.2f}",
+        f"\\frac{{7.5}}{{7.75}} = {normalized:.3f}",
+        r"\frac{5.0}{10} = 0.50\;\mathrm{nM}",
+        f"\\frac{{5.0}}{{2.8}} = {5.0 / 2.8:.2f}\\;\\mathrm{{nM}}",
+        f"= {top:.3f}",
+        f"about ${round(100 * (1 - top))}$ per cent",
+        r"half-maximal at $\theta_{1/2} = 1/11$ occupancy",
+    )
     lifetime_slow, lifetime_fast = 1 / 0.05, 1 / 2.0
-    stated(R34, f"lasts {lifetime_slow:.0f} s on average", f"it lasts {lifetime_fast} s", f"20 × 20 = {20 * 20:.0f} cAMP",
-           f"20 × 0.5 = {20 * 0.5:.0f} with it", f"produces {30 * 400:,} cAMP", f"at most {30 * 400 // 4 * 2:,} catalytic subunits")
+    stated(
+        R34,
+        f"= {lifetime_slow:.0f}\\;\\mathrm{{s}}",
+        f"= {lifetime_fast}\\;\\mathrm{{s}}",
+        f"20 \\times 20 = {20 * 20:.0f}\\;\\mathrm{{cAMP}}",
+        f"20 \\times 0.5 = {20 * 0.5:.0f}\\;\\mathrm{{cAMP}}",
+        f"30 \\times 400 = {30 * 400:,}".replace(",", "{,}") + r"\;\mathrm{cAMP}",
+        f"= {30 * 400 // 4 * 2:,}".replace(",", "{,}") + r"\;\text{catalytic subunits}",
+    )
 
 
 def test_g_protein_timer_and_camp_balance_by_integration():
@@ -131,7 +162,11 @@ def test_g_protein_timer_and_camp_balance_by_integration():
         assert level == pytest.approx(expected, rel=1e-6)
         one_tau = integrate(lambda c: synthesis - removal * c, 0.0, 1 / removal)
         assert one_tau / expected == pytest.approx(1 - math.exp(-1), rel=1e-6)
-    stated(R34, "the steady state is 0.40 µM and the time constant 0.33 s", "fourfold, to 1.6 µM")
+    stated(
+        R34,
+        r"[\mathrm{cAMP}]_{\mathrm{ss}} = \frac{1.2}{3.0} = 0.40\;\mu\mathrm{M}, \qquad \tau_{\mathrm{cAMP}} = \frac{1}{3.0} = 0.33\;\mathrm{s}",
+        r"[\mathrm{cAMP}]_{\mathrm{ss}} = \frac{1.2}{0.75} = 1.6\;\mu\mathrm{M}",
+    )
 
 
 def test_lessons_are_scheduled_before_the_lessons_that_use_them():
@@ -150,7 +185,7 @@ def test_lessons_are_scheduled_before_the_lessons_that_use_them():
         stated(text, "link-only scope comparators", "partial, unreviewed and formative-only", "gives no laboratory protocol", "substantial AI assistance")
     assert "medical advice" in R34 and "Nothing here describes a drug, a dose or a treatment" in R34
     assert (MANIFEST["version"], MANIFEST["maturity"], MANIFEST["review"]["status"], MANIFEST["grading_policy"]["mode"]) == (
-        "0.8.1", "partial", "unreviewed", "formative-only")
+        "0.9.0", "partial", "unreviewed", "formative-only")
     objectives = {o["id"]: o for o in MANIFEST["lesson_objectives"]}
     outcomes = {o["id"] for o in MANIFEST["outcomes"]}
     lessons = {x["id"]: x for m in MANIFEST["modules"] for x in m["lessons"]}

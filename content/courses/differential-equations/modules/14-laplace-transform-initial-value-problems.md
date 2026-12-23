@@ -1,6 +1,6 @@
 # Laplace transforms for initial-value problems: initial data and delayed steps
 
-Laplace transforms turn a constant-coefficient linear differential equation into an algebraic equation in a new variable, (s). The initial values enter that algebra directly, and a shifted unit step represents a force that begins after a delay. This lesson develops those tools for first- and second-order initial-value problems, then checks the answers against direct solutions and initial conditions. All numerical examples are synthetic.
+Laplace transforms turn a constant-coefficient linear differential equation into an algebraic equation in a new complex frequency variable $s$. The initial values enter that algebra directly, and a shifted unit step represents a forcing input that turns on after a delay. This lesson develops those transform tools for first- and second-order initial-value problems, then verifies every answer against direct time-domain solutions and initial conditions. All numerical examples are synthetic.
 
 This is one bounded part of the broader transform unit in MIT OpenCourseWare's undergraduate [18.03SC, Differential Equations (Fall 2011), Unit III](https://ocw.mit.edu/courses/18-03sc-differential-equations-fall-2011/pages/unit-iii-fourier-series-and-laplace-transform/). The linked course is a curriculum comparator only; this lesson does not reproduce its text or problems. Fourier series, impulse inputs, convolution, and a full transfer-function treatment remain outside this lesson; the companion week-6 reading takes up impulses, convolution and transfer functions.
 
@@ -14,94 +14,134 @@ By the end of this lesson, you should be able to:
 
 ## Transform rules used here
 
-For a function (y(t)), write its Laplace transform as (Y(s)=\mathcal{L}\{y(t)\}). For piecewise-continuous functions that do not grow faster than an exponential, the transform is defined for sufficiently large (s) by
+For a function $y(t)$ defined for $t \ge 0$, write its Laplace transform as $Y(s) = \mathcal{L}\{y(t)\}$. For piecewise-continuous functions of exponential order (meaning $|y(t)| \le M e^{c t}$ for some constants $M, c$), the improper integral converges for all $\operatorname{Re}(s) > c$:
 
-\[
-Y(s)=\int_0^\infty e^{-st}y(t)\,dt.
-\]
+$$
+Y(s) = \mathcal{L}\{y(t)\} = \int_0^\infty e^{-st} y(t)\,dt.
+$$
 
-The derivative rules follow from integration by parts:
+The derivative rules follow directly from integration by parts, using $\lim_{t \to \infty} e^{-st} y(t) = 0$ for sufficiently large $\operatorname{Re}(s)$:
 
-\[
-\mathcal{L}\{y'\}=sY(s)-y(0),\qquad
-\mathcal{L}\{y''\}=s^2Y(s)-s y(0)-y'(0).
-\]
+$$
+\begin{aligned}
+\mathcal{L}\{y'(t)\} &= \int_0^\infty e^{-st} y'(t)\,dt
+= \bigl[e^{-st} y(t)\bigr]_0^\infty + s\int_0^\infty e^{-st} y(t)\,dt
+= s Y(s) - y(0), \\[4pt]
+\mathcal{L}\{y''(t)\} &= s\,\mathcal{L}\{y'(t)\} - y'(0)
+= s\bigl(s Y(s) - y(0)\bigr) - y'(0)
+= s^2 Y(s) - s\,y(0) - y'(0).
+\end{aligned}
+$$
 
-The initial values are part of these formulas. Dropping either term changes the initial-value problem. A small transform table is enough for the examples below:
+The initial data $y(0)$ and $y'(0)$ are built directly into these formulas; dropping either boundary term solves a different initial-value problem. A compact transform table covers all examples in this lesson:
 
-| Time function | Laplace transform |
+| Time function $f(t)$ ($t \ge 0$) | Laplace transform $F(s) = \mathcal{L}\{f(t)\}$ |
 |---|---|
-| (1) | (1/s) |
-| (e^{at}) | (1/(s-a)) |
-| \(\sin(\omega t)\) | \(\omega/(s^2+\omega^2)\) |
-| \(\cos(\omega t)\) | \(s/(s^2+\omega^2)\) |
-| (H(t-a)g(t-a)), (a\geq0) | (e^{-as}G(s)), where (G=\mathcal{L}\{g\}) |
+| $1$ | $\dfrac{1}{s}$ |
+| $e^{at}$ | $\dfrac{1}{s - a}$ |
+| $t\,e^{at}$ | $\dfrac{1}{(s - a)^2}$ |
+| $\sin(\omega t)$ | $\dfrac{\omega}{s^2 + \omega^2}$ |
+| $\cos(\omega t)$ | $\dfrac{s}{s^2 + \omega^2}$ |
+| $H(t - a)\,g(t - a)$ ($a \ge 0$) | $e^{-as} G(s)$, where $G(s) = \mathcal{L}\{g(t)\}$ |
 
-Here (H(t-a)) is zero before (t=a) and one after it. The shift formula applies when the delayed part is written as a function of the elapsed time (t-a). For example, (H(t-3)(t-3)e^{-2(t-3)}) transforms to (e^{-3s}/(s+2)^2). Writing the delay this way keeps the response zero before the input begins.
+Here the Heaviside unit step function $H(t - a)$ equals $0$ for $t < a$ and $1$ for $t \ge a$. The second shifting rule follows by substituting $\tau = t - a$ into the transform integral:
+
+$$
+\mathcal{L}\bigl\{H(t - a)\,g(t - a)\bigr\}
+= \int_a^\infty e^{-st} g(t - a)\,dt
+= e^{-as}\int_0^\infty e^{-s\tau} g(\tau)\,d\tau
+= e^{-as} G(s).
+$$
+
+Always express the delayed signal as a function of the elapsed time $(t - a)$ before applying the rule. For example, $H(t - 3)(t - 3)\,e^{-2(t - 3)}$ has unshifted base function $g(\tau) = \tau e^{-2\tau}$ with $G(s) = \frac{1}{(s + 2)^2}$, so its transform is $\frac{e^{-3s}}{(s + 2)^2}$. Writing the delay with $H(t - a)$ guarantees that the forced contribution stays strictly zero before $t = a$.
 
 ## Worked example: nonzero initial data
 
-Solve
+Solve the homogeneous initial-value problem with nonzero initial displacement:
 
-\[
-y''+3y'+2y=0,\qquad y(0)=1,\quad y'(0)=0.
-\]
+$$
+y'' + 3y' + 2y = 0, \qquad y(0) = 1, \quad y'(0) = 0.
+$$
 
-Let (Y=\mathcal{L}\{y\}). Transform each term and insert the initial values:
+Let $Y(s) = \mathcal{L}\{y(t)\}$. Transform every term while inserting $y(0) = 1$ and $y'(0) = 0$, solve algebraically for $Y(s)$, and decompose by partial fractions:
 
-\[
-(s^2Y-s)+3(sY-1)+2Y=0,
-\]
+$$
+\begin{aligned}
+\bigl(s^2 Y(s) - s \cdot 1 - 0\bigr) + 3\bigl(s Y(s) - 1\bigr) + 2 Y(s) &= 0, \\
+(s^2 + 3s + 2)\,Y(s) &= s + 3, \\
+Y(s) = \frac{s + 3}{(s + 1)(s + 2)} &= \frac{A}{s + 1} + \frac{B}{s + 2}.
+\end{aligned}
+$$
 
-so
+Using the Heaviside cover-up evaluation at the simple poles $s = -1$ and $s = -2$ gives
 
-\[
-Y(s)=\frac{s+3}{(s+1)(s+2)}=\frac{2}{s+1}-\frac{1}{s+2}.
-\]
+$$
+A = \left.\frac{s + 3}{s + 2}\right|_{s = -1} = \frac{2}{1} = 2,
+\qquad
+B = \left.\frac{s + 3}{s + 1}\right|_{s = -2} = \frac{1}{-1} = -1,
+$$
 
-Taking the inverse transform gives
+so $Y(s) = \frac{2}{s + 1} - \frac{1}{s + 2}$. Inverting term by term yields
 
-\[
-y(t)=2e^{-t}-e^{-2t}.
-\]
+$$
+y(t) = 2e^{-t} - e^{-2t}.
+$$
 
-The initial checks are (y(0)=2-1=1) and (y'(0)=-2+2=0). Directly, the characteristic equation is ((r+1)(r+2)=0), so the general homogeneous solution is (A e^{-t}+B e^{-2t}). Applying the same initial values gives (A=2), (B=-1), matching the transform result. This independent solution check catches algebra and sign errors.
+**Independent check.** Testing the initial data gives $y(0) = 2 - 1 = 1$ and $y'(0) = -2 + 2 = 0$. Directly in the time domain, the characteristic equation $(r + 1)(r + 2) = 0$ yields $y(t) = A e^{-t} + B e^{-2t}$, and imposing $A + B = 1$, $-A - 2B = 0$ reproduces $A = 2$, $B = -1$. This independent verification immediately catches algebra and sign slips.
 
 ## Worked example: a delayed constant input
 
-Consider a normalized second-order system initially at rest:
+Consider a normalized second-order system initially at rest driven by a unit step that turns on at $t = 2$:
 
-\[
-x''+3x'+2x=H(t-2),\qquad x(0)=0,\quad x'(0)=0.
-\]
+$$
+x'' + 3x' + 2x = H(t - 2), \qquad x(0) = 0, \quad x'(0) = 0.
+$$
 
-The transform of the delayed step is (e^{-2s}/s), so
+Because both initial conditions are zero and $\mathcal{L}\{H(t - 2)\} = \frac{e^{-2s}}{s}$, transforming both sides yields
 
-\[
-X(s)=\frac{e^{-2s}}{s(s+1)(s+2)}
-=e^{-2s}\left(\frac{1}{2s}-\frac{1}{s+1}+\frac{1}{2(s+2)}\right).
-\]
+$$
+\begin{aligned}
+(s^2 + 3s + 2)\,X(s) &= \frac{e^{-2s}}{s}, \\
+X(s) &= \frac{e^{-2s}}{s(s + 1)(s + 2)}
+= e^{-2s}\left(\frac{1}{2s} - \frac{1}{s + 1} + \frac{1}{2(s + 2)}\right).
+\end{aligned}
+$$
 
-First invert the expression in parentheses, then apply the time shift:
+Here the cover-up residues on $\frac{1}{s(s+1)(s+2)}$ are $\frac{1}{1 \cdot 2} = \frac{1}{2}$ at $s = 0$, $\frac{1}{(-1)(1)} = -1$ at $s = -1$, and $\frac{1}{(-2)(-1)} = \frac{1}{2}$ at $s = -2$. Invert the rational factor inside the parentheses first to obtain $g(\tau) = \frac{1}{2} - e^{-\tau} + \frac{1}{2}e^{-2\tau}$, then apply the time shift $\tau = t - 2$ associated with $e^{-2s}$:
 
-\[
-x(t)=H(t-2)\left[\frac12-e^{-(t-2)}+\frac12e^{-2(t-2)}\right].
-\]
+$$
+x(t) = H(t - 2)\left[\frac{1}{2} - e^{-(t - 2)} + \frac{1}{2}e^{-2(t - 2)}\right].
+$$
 
-Before (t=2), the response is zero. At the switching time, the bracket equals zero. Its derivative with respect to elapsed time is (e^{-\tau}-e^{-2\tau}), also zero at \(\tau=0\). Thus displacement and velocity are continuous across the delayed force; the acceleration changes when the force turns on.
+**Continuity and ODE verification.** Before $t = 2$, $x(t) \equiv 0$ and $x'(t) \equiv 0$. For $t > 2$, writing $\tau = t - 2 \ge 0$ gives
 
-As a direct check after the switch, set \(\tau=t-2\). The response (g(\tau)=\tfrac12-e^{-\tau}+\tfrac12e^{-2\tau}\) has (g(0)=g'(0)=0), and substituting it into (g''+3g'+2g) gives (1). Before the switch, (x=0) and the forcing is zero. The piecewise solution therefore satisfies the original equation and initial data on both intervals.
+$$
+\begin{aligned}
+g(\tau) &= \frac{1}{2} - e^{-\tau} + \frac{1}{2}e^{-2\tau}, & g(0) &= \frac{1}{2} - 1 + \frac{1}{2} = 0, \\
+g'(\tau) &= e^{-\tau} - e^{-2\tau}, & g'(0) &= 1 - 1 = 0, \\
+g''(\tau) &= -e^{-\tau} + 2e^{-2\tau}, & g''(0^+) &= -1 + 2 = 1.
+\end{aligned}
+$$
+
+Thus both displacement $x(t)$ and velocity $x'(t)$ are continuous across the switch $t = 2$, while the acceleration $x''(t)$ jumps by $+1$ when the unit force turns on. Substituting into the left-hand side for $\tau > 0$ confirms
+
+$$
+g''(\tau) + 3g'(\tau) + 2g(\tau)
+= (-e^{-\tau} + 2e^{-2\tau}) + 3(e^{-\tau} - e^{-2\tau}) + 2\!\left(\frac{1}{2} - e^{-\tau} + \frac{1}{2}e^{-2\tau}\right) = 1.
+$$
+
+Before $t = 2$, $x = 0$ satisfies the homogeneous equation with zero forcing. The piecewise trajectory therefore satisfies the ODE and initial conditions on both intervals.
 
 ## Partial fractions and checks
 
-After isolating (Y(s)), factor its denominator and write a sum of simpler terms. For distinct linear factors, coefficients can be found by clearing the denominator and substituting each root, or by equating polynomial coefficients. A factor (1/s) represents a constant steady response; factors such as (1/(s+a)) represent decaying exponentials. Keep the initial-value terms in the numerator until the algebra is complete.
+After isolating $Y(s)$ as a proper rational function (possibly multiplied by delay exponentials $e^{-as}$), factor its denominator completely and decompose into elementary fractions. For distinct linear factors $\frac{N(s)}{\prod_k (s - r_k)} = \sum_k \frac{A_k}{s - r_k}$, each residue follows by clearing denominators and evaluating at $s = r_k$, or by equating polynomial coefficients. A pole at $s = 0$ ($1/s$) yields a constant steady-state term, whereas poles at $s = -a$ ($1/(s + a)$) produce decaying exponentials $e^{-at}$. Keep all initial-value terms inside the numerator of $Y(s)$ until the algebraic isolation is complete.
 
-Before accepting an inverse transform, check:
+Before accepting any inverse Laplace transform, verify four checks:
 
-- The result has the correct initial value and, for a second-order problem, the correct initial slope.
-- Substitution into the differential equation recovers the stated forcing on each time interval.
-- A delayed response stays zero before the stated switch and has the required continuity at the switch.
-- The long-time behavior agrees with the poles and any constant-forcing steady state.
+- The solution matches the stated initial value $y(0)$ and, for second-order problems, the stated initial slope $y'(0)$.
+- Direct substitution into the original differential equation recovers the stated forcing on every time interval.
+- Any delayed forcing produces a response that stays zero before the switch and satisfies the appropriate continuity across the switch.
+- The long-time limit agrees with the pole locations and with any constant-forcing steady state.
 
 ## Limits of this lesson
 

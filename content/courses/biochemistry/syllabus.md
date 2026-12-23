@@ -1,6 +1,6 @@
 # Biochemistry I: Proteins, Enzymes & Metabolism
 
-**Maturity: partial. Version: 0.8.1.**
+**Maturity: partial. Version: 0.9.0.**
 
 A mechanistic and quantitative introduction to protein structure, enzyme kinetics, thermodynamics, central metabolism, and pathway regulation.
 
@@ -95,3 +95,5 @@ For 0.6.0 the actual protein/enzyme and free-energy/mitochondrial/metabolic read
 For 0.7.0 a second comparator, the public [University of Guelph BIOC*3560 Winter 2023 outline](https://www.uoguelph.ca/mcb/system/files/BIOC3560_W23_SG_Final_0.pdf) (link-only; no open license stated), was set beside the 7.05 calendar in the [scope crosswalk](scope-crosswalk.md). Both teach membrane structure (7.05 session 12; Guelph Part E) and signal transduction (7.05 sessions 14–15; Guelph Part F), which the package lacked as readings. Two original readings add them in weeks 8 and 12 with six objectives, 25 practice items and eight cards. Their lipids, sequences, receptors, rates and concentrations are synthetic, and the hydropathy scale and transducer law are stipulated teaching models.
 
 For 0.8.0 three original quantitative readings close the remaining primary gaps recorded in the 0.7.0 crosswalk: allosteric MWC/KNF models and hemoglobin T/R cooperativity (week 4, lesson 35), the Bohr effect, 2,3-BPG allostery and CO₂ transport (week 4, lesson 36), and carbohydrate structure, stereochemistry and polysaccharides (week 9, lesson 37). They add 9 objectives, 27 practice items and 12 retrieval cards with link-only references to [MIT OCW 7.05 Readings](https://ocw.mit.edu/courses/7-05-general-biochemistry-spring-2020/pages/readings/), [RCSB PDB-101 Hemoglobin](https://pdb101.rcsb.org/motm/41), [OpenStax Anatomy and Physiology 2e Section 22.5](https://openstax.org/books/anatomy-and-physiology-2e/pages/22-5-transport-of-gases), and [OpenStax Biology 2e Section 3.2](https://openstax.org/books/biology-2e/pages/3-2-carbohydrates). All constants, rotations, rates and concentrations are synthetic or textbook-level models; proteolytic activation, ion-channel gating and primary research-article reading remain recorded gaps.
+
+For 0.9.0 (Wave 12), all 35 core reading modules in `modules/*.md` were upgraded to multi-line KaTeX display derivations (216 display blocks) and consistent inline LaTeX notation (3,121 inline expressions), updating `accessibility.math_format` to `latex-with-text-alternative` while preserving all lesson IDs, learning objectives, synthetic worked-example values, question banks, seeded variants, retrieval cards, labs, assignments, rubrics, inactive candidates, and non-clinical/formative boundaries.

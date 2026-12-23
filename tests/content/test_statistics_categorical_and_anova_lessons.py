@@ -57,7 +57,15 @@ def test_lesson_26_two_by_two_numbers():
     assert round(math.exp(math.log(odds_ratio) - 1.96 * se), 3) == 0.113 and round(math.exp(math.log(odds_ratio) + 1.96 * se), 3) == 0.721
     assert round(x2, 2) == 7.27 and round(math.erfc(math.sqrt(x2 / 2)), 4) == 0.0070
     assert round(math.sqrt(0.3 * 0.7 / 40 + 0.6 * 0.4 / 40), 3) == 0.106
-    stated(R26, "= 0.286", "0.113 to 0.721", "= 7.27", "p = 0.0070", "= 0.106, giving −0.51 to −0.09")
+    stated(
+        R26,
+        r"\approx 0.286",
+        r"[0.113,\; 0.721]",
+        r"\approx 7.27",
+        r"\approx 0.0070",
+        r"\approx 0.106",
+        r"(-0.51,\; -0.09)",
+    )
 
 
 def test_lesson_26_fisher_and_simpson():
@@ -72,7 +80,16 @@ def test_lesson_26_fisher_and_simpson():
     assert pooled[0] / (pooled[0] + pooled[1]) < pooled[2] / (pooled[2] + pooled[3])
     mh = sum(a * d / sum(s) for (a, b, c, d), s in zip(strata, strata)) / sum(b * c / sum(s) for (a, b, c, d), s in zip(strata, strata))
     assert round(mh, 2) == 1.45
-    stated(R26, "7 × 36/12,870 = 0.0196", "1 × 9/12,870 = 0.0007", "0.0203", "p = 0.0406", "= 1.45", "78.0%", "82.6%")
+    stated(
+        R26,
+        r"\frac{7 \times 36}{12{,}870} \approx 0.0196",
+        r"\frac{1 \times 9}{12{,}870} \approx 0.0007",
+        "0.0203",
+        "p = 0.0406",
+        r"\approx 1.45",
+        r"78.0\%",
+        r"82.6\%",
+    )
     x2 = chi2(((9, 51), (21, 39)))
     assert round(x2, 2) == 6.40 and round(math.erfc(math.sqrt(x2 / 2)), 3) == 0.011
     stated(R26, "= 6.40", "p = 0.011", "0.328", "0.429")
@@ -92,14 +109,29 @@ def test_lesson_27_anova_table_and_comparisons():
     assert round(se, 2) == 1.52
     assert round(10 / se, 2) == 6.58 and round(5 / se, 2) == 3.29 and round(p_t(5 / se, 15), 4) == 0.0050
     assert round(3 * p_t(5 / se, 15), 3) == 0.015 and round(1 - 0.95 ** 3, 3) == 0.143
-    stated(R27, "SS_B = Σ nⱼ(ȳⱼ − ȳ)² = 6(−5)² + 6(0)² + 6(5)² = 300", "F = 150.0/6.93 = 21.6", "p = 3.8 × 10⁻⁵", "0.743",
-           "t = 5.0/1.52 = 3.29, p = 0.0050", "0.015", "1 − 0.95³ = 0.143")
+    stated(
+        R27,
+        r"\mathrm{SS}_B &= \sum_{j=1}^{3} n_j(\bar{y}_j - \bar{y})^2 = 6(-5)^2 + 6(0)^2 + 6(5)^2 = 150 + 0 + 150 = 300",
+        r"F &= \frac{\mathrm{MS}_B}{\mathrm{MS}_W} = \frac{150.0}{6.933} \approx 21.6",
+        r"p = 3.8 \times 10^{-5}",
+        "0.743",
+        r"t = \frac{5.0}{1.52} \approx 3.29",
+        "p = 0.0050",
+        "0.015",
+        r"1 - 0.95^3 \approx 0.143",
+    )
     means4, var4 = [10.0, 12.0, 13.0, 15.0], [4.0, 5.0, 3.0, 4.0]
     ssb4 = 5 * sum((m - 12.5) ** 2 for m in means4)
     ssw4 = 4 * sum(var4)
     f4 = (ssb4 / 3) / (ssw4 / 16)
     assert (ssb4, ssw4) == (65.0, 64.0) and round(f4, 2) == 5.42 and round(p_f(f4, 3, 16), 4) == 0.0092
-    stated(R27, "= 65.0", "SS_W = 4 × (4.0 + 5.0 + 3.0 + 4.0) = 64.0", "F = 21.7/4.00 = 5.42", "p = 0.0092")
+    stated(
+        R27,
+        "= 65.0",
+        r"\mathrm{SS}_W &= 4(4.0 + 5.0 + 3.0 + 4.0) = 4(16.0) = 64.0",
+        r"F &= \frac{\mathrm{MS}_B}{\mathrm{MS}_W} = \frac{21.7}{4.00} = 5.42",
+        "p = 0.0092",
+    )
 
 
 KEYS = {
@@ -153,10 +185,10 @@ def test_new_choice_items_accept_only_the_key():
 
 
 def test_schedule_version_and_crosswalk():
-    assert MANIFEST["version"] == "0.9.2"
+    assert MANIFEST["version"] == "0.10.0"
     weeks = {w["week"]: w for w in MANIFEST["duration"]["weeks"]}
     assert weeks[5]["lesson_ids"].index("statistics-26") == weeks[5]["lesson_ids"].index("statistics-10") + 1
     assert weeks[6]["lesson_ids"].index("statistics-27") == weeks[6]["lesson_ids"].index("statistics-7") + 1
     stated(CROSSWALK, "USC STAT 205", "agent-run comparison", "Logistic regression", "Covered in 0.9.0")
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.9.2." in syllabus and "scope-crosswalk.md" in syllabus
+    assert "Version: 0.10.0." in syllabus and "scope-crosswalk.md" in syllabus

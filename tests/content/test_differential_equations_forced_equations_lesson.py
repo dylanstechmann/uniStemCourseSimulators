@@ -72,16 +72,26 @@ def test_initial_fit_and_stated_particular_solutions_appear():
     full = lambda t: 3 * math.exp(-3 * t) + 3 * math.exp(-t) - 6 * math.exp(-2 * t)  # noqa: E731
     assert full(0) == pytest.approx(0, abs=1e-12)
     assert (full(1e-6) - full(-1e-6)) / 2e-6 == pytest.approx(0, abs=1e-6)
-    stated(READING, "p(−3) = 9 − 9 + 2 = 2, so x_p = 3e^(−3t)", "c₁ = 3 and c₂ = −6", "a = 2, b = −2, and x_p = 2t − 2",
-           "x_p = 5t e^(−t)", "= 0.1 t sin 4t")
+    stated(
+        READING,
+        r"$p(-3) = (-3)^2 + 3(-3) + 2 = 9 - 9 + 2 = 2$",
+        r"x_p(t) = \frac{6e^{-3t}}{2} = 3e^{-3t}.",
+        r"\implies c_1 = 3, \quad c_2 = -6,",
+        r"\implies a = 2, \quad b = -2, \qquad x_p(t) = 2t - 2.",
+        r"x_p(t) = \frac{5 t e^{-t}}{1} = 5t e^{-t}.",
+        r"= 0.1\,t\sin(4t).",
+    )
 
 
 def test_complex_replacement_reproduces_the_resonance_lesson_values():
     at_resonance = complex(80 - 0.2 * 20**2, 1.2 * 20)
     off_resonance = complex(80 - 0.2 * 10**2, 1.2 * 10)
     assert at_resonance == pytest.approx(24j)
-    stated(READING, f"0.5/24 m = {0.5 / abs(at_resonance) * 1000:.2f} mm with a {math.degrees(cmath.phase(at_resonance)):.0f}° lag",
-           f"giving {0.5 / abs(off_resonance) * 1000:.2f} mm and an {math.degrees(cmath.phase(off_resonance)):.1f}° lag")
+    stated(
+        READING,
+        f"X = \\frac{{0.5}}{{24}}\\,\\mathrm{{m}} \\approx {0.5 / abs(at_resonance) * 1000:.2f}\\,\\mathrm{{mm}}, \\qquad \\phi = {math.degrees(cmath.phase(at_resonance)):.0f}^\\circ",
+        f"\\approx {0.5 / abs(off_resonance) * 1000:.2f}\\,\\mathrm{{mm}}, \\qquad \\phi = \\arctan\\!\\left(\\frac{{12}}{{60}}\\right) \\approx {math.degrees(cmath.phase(off_resonance)):.1f}^\\circ",
+    )
     assert f"**{0.5 / abs(at_resonance) * 1000:.2f} mm**" in RESONANCE  # the value the resonance lesson states
 
 
@@ -102,10 +112,15 @@ def test_worked_example_matches_an_integration_from_rest():
     assert (force / k) / math.sqrt((1 - ratio**2) ** 2 + (2 * zeta * ratio) ** 2) == pytest.approx(amplitude)
     stated(
         READING,
-        f"= 18 + j16, so |p(j8)| = √580 = {abs(gain):.2f} N/m and the lag is arctan(16/18) = {math.degrees(lag):.1f}°",
-        f"an amplitude of {amplitude * 1000:.1f} mm", "ζ = 2.0/(2√(50 × 0.5)) = 0.2 and r = 0.8",
-        f"roots are −2 ± j{damped:.2f}", f"A = −{abs(a) * 1000:.1f} mm and B = −{abs(b) * 1000:.1f} mm",
-        f"falls to {100 * math.exp(-alpha * 2.5):.1f}% of its starting size by 2.5 s",
+        "= 18 + j16,",
+        f"|p(j8)| &= \\sqrt{{18^2 + 16^2}} = \\sqrt{{580}} \\approx {abs(gain):.2f}\\,\\mathrm{{N/m}}",
+        f"\\phi &= \\arctan\\!\\left(\\frac{{16}}{{18}}\\right) \\approx {math.degrees(lag):.1f}^\\circ",
+        f"X \\approx 0.0415\\,\\mathrm{{m}} = {amplitude * 1000:.1f}\\,\\mathrm{{mm}}",
+        r"\zeta = \frac{2.0}{2\sqrt{50 \times 0.5}} = 0.2",
+        r"r = \frac{8}{10} = 0.8",
+        f"r_{{1,2}} = -2 \\pm j\\sqrt{{100 - 4}} = -2 \\pm j\\,{damped:.2f}\\,\\mathrm{{s}}^{{-1}}",
+        f"A \\approx -{abs(a) * 1000:.1f}\\,\\mathrm{{mm}}, \\qquad B \\approx -{abs(b) * 1000:.1f}\\,\\mathrm{{mm}}.",
+        f"\\approx {100 * math.exp(-alpha * 2.5):.1f}\\%$ of its starting amplitude",
     )
 
 
@@ -117,7 +132,7 @@ def test_lesson_is_scheduled_between_the_characteristic_equation_and_resonance()
     for target in ("02-second-order-systems-and-mechanical-response.md", "08-resonance-and-damping-of-a-spring-mass-damper.md",
                    "14-laplace-transform-initial-value-problems.md"):
         assert f"]({target})" in READING
-    assert "j" in READING and "e^(jθ) = cos θ + j sin θ" in READING
+    assert "j" in READING and r"e^{j\theta} = \cos\theta + j\sin\theta" in READING
     assert tuple(int(part) for part in MANIFEST["version"].split(".")) >= (0, 7, 0)
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"], MANIFEST["grading_policy"]["mode"]) == (
         "partial", "unreviewed", "formative-only")

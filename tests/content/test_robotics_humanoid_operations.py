@@ -94,8 +94,8 @@ def audit(rows):
 
 
 def test_manifest_version_history_lessons_and_assessments():
-    assert MANIFEST["version"] == "0.8.2"
-    assert MANIFEST["history"][-1]["version"] == "0.8.2"
+    assert MANIFEST["version"] == "0.9.0"
+    assert MANIFEST["history"][-1]["version"] == "0.9.0"
     assert any(
         entry["version"] == "0.8.1" and "humanoid" in entry["summary"].lower()
         for entry in MANIFEST["history"]
@@ -129,7 +129,7 @@ def test_manifest_version_history_lessons_and_assessments():
     assert MANIFEST["duration"]["instructional_weeks"] == 15
 
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.8.2." in syllabus
+    assert "Version: 0.9.0." in syllabus
     assert "25 lesson/activity routes, 148 public practice items, 87 retrieval cards" in syllabus
     assert "humanoid" in syllabus.lower()
 
@@ -216,7 +216,7 @@ def test_resource_is_served_byte_for_byte_and_links_resolve():
 
 def test_scope_crosswalk_records_present_concepts_and_absent_evidence():
     crosswalk = (COURSE / "scope-crosswalk.md").read_text(encoding="utf-8")
-    assert "Version: 0.8.2" in crosswalk or "version 0.8.2" in crosswalk
+    assert "Version: 0.9.0" in crosswalk or "version 0.9.0" in crosswalk
     assert "Present as concepts" in crosswalk
     assert "inspection carry" in crosswalk.lower()
     assert "tool handoff" in crosswalk.lower()

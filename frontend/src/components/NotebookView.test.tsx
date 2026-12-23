@@ -152,4 +152,105 @@ describe("cross-course notebook", () => {
       ["", undefined, 0],
     ]);
   });
+
+  it("downloads visible notes as UTF-8 Markdown with filter metadata and announces status", async () => {
+    const user = userEvent.setup();
+    const createObjectURL = vi.fn().mockReturnValue("blob:mock-notes");
+    const revokeObjectURL = vi.fn();
+    const originalCreateObjectURL = URL.createObjectURL;
+    const originalRevokeObjectURL = URL.revokeObjectURL;
+    URL.createObjectURL = createObjectURL;
+    URL.revokeObjectURL = revokeObjectURL;
+    const anchorClick = vi
+      .spyOn(HTMLAnchorElement.prototype, "click")
+      .mockImplementation(() => {});
+
+    let capturedDownload = "";
+    const originalAppend = document.body.append.bind(document.body);
+    vi.spyOn(document.body, "append").mockImplementation((...nodes) => {
+      for (const node of nodes) {
+        if (node instanceof HTMLAnchorElement) {
+          capturedDownload = node.download;
+        }
+      }
+      return originalAppend(...nodes);
+    });
+
+    try {
+      vi.spyOn(api, "notebook").mockResolvedValue(page);
+      render(
+        <NotebookView
+          hasSession
+          courses={[course]}
+          needsVersionReview={false}
+        />,
+      );
+      await screen.findByText("1 saved note");
+
+      await user.selectOptions(
+        screen.getByRole("combobox", { name: "Course" }),
+        course.id,
+      );
+      await user.type(
+        screen.getByRole("searchbox", { name: "Search saved note text" }),
+        "vehicle",
+      );
+      await screen.findByText("1 matching note");
+
+      const downloadBtn = screen.getByRole("button", {
+        name: "Download notes (.md)",
+      });
+      expect(downloadBtn).toHaveAttribute("type", "button");
+      await user.click(downloadBtn);
+
+      expect(createObjectURL).toHaveBeenCalledTimes(1);
+      expect(anchorClick).toHaveBeenCalledTimes(1);
+      expect(revokeObjectURL).toHaveBeenCalledWith("blob:mock-notes");
+      expect(capturedDownload).toBe("uni-stem-study-notes.md");
+
+      const blob = createObjectURL.mock.calls[0][0] as Blob;
+      expect(blob).toBeInstanceOf(Blob);
+      expect(blob.type).toContain("text/markdown");
+      const text = await new Promise<string>((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(String(reader.result));
+        reader.onerror = () => reject(reader.error);
+        reader.readAsText(blob);
+      });
+      expect(text).toContain("# uniStemCourseSimulators — Private Study Notes");
+      expect(text).toContain("search “vehicle”");
+      expect(text).toContain(`course “${course.title}”`);
+      expect(text).toContain(course.title);
+      expect(text).toContain("Membranes and transport");
+      expect(text).toContain("2026-10-11T12:00:00Z");
+      expect(text).toContain("Use the matched vehicle control.");
+      expect(screen.getByRole("status").textContent).toBe(
+        "Downloaded 1 note as Markdown.",
+      );
+
+      // Repeat click appends \u00A0 so screen readers re-announce
+      await user.click(downloadBtn);
+      expect(screen.getByRole("status").textContent).toBe(
+        "Downloaded 1 note as Markdown.\u00A0",
+      );
+    } finally {
+      URL.createObjectURL = originalCreateObjectURL;
+      URL.revokeObjectURL = originalRevokeObjectURL;
+    }
+  });
+
+  it("hides the Markdown download button when there are no visible notes", async () => {
+    vi.spyOn(api, "notebook").mockResolvedValue({
+      ...page,
+      items: [],
+      total: 0,
+    });
+    render(
+      <NotebookView hasSession courses={[course]} needsVersionReview={false} />,
+    );
+    await screen.findByText("0 saved notes");
+    expect(
+      screen.queryByRole("button", { name: "Download notes (.md)" }),
+    ).toBeNull();
+  });
 });

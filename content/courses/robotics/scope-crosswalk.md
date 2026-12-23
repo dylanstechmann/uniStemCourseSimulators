@@ -1,6 +1,10 @@
 # Robotics & Mechatronics scope crosswalk
 
-This crosswalk covers version 0.8.2. It records the local boundary of the humanoid-operations extension and does not claim equivalence to MIT 2.12, any commercial humanoid platform, any construction standard or any safety certification. It is an agent-run metadata note, not robotics, human-factors or owner review.
+This crosswalk covers version 0.9.0. It records the local boundary of the humanoid-operations extension and does not claim equivalence to MIT 2.12, any commercial humanoid platform, any construction standard or any safety certification. It is an agent-run metadata note, not robotics, human-factors or owner review.
+
+## What 0.9.0 changed
+
+Version 0.9.0 (Wave 12) upgrades all 18 core reading modules (`modules/*.md`) to university-grade multi-line display (`185` blocks) and inline (`1,046` expressions) KaTeX derivations and sets `accessibility.math_format` to `latex-with-text-alternative`. No topic scope, learning objective, synthetic numerical value, practice item, retrieval card, dataset, or limitation changed.
 
 ## Humanoid operations extension (0.8.1)
 

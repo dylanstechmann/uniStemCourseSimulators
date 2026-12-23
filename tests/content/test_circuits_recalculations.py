@@ -731,7 +731,7 @@ def test_op_amp_operations_lesson_statements_match_nodal_calculations():
         "**97.0 Hz**": design_corner,
         "**1.93**": design_1khz,
         "**1.13 kHz**": f0 / 1000,
-        "Q = **0.707**": q,
+        "Q = 0.707": q,
         "**0.0159 Hz**": half_power_frequency(
             lambda f: inverting_node([(1, 100e3)], parallel(10e6, capacitor(f, 1e-6))), 1e-4, 1
         ),

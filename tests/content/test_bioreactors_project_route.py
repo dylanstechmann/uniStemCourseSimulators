@@ -58,7 +58,7 @@ def crossing(k, our0, mu, ccrit):
 
 
 def test_route_is_scheduled_optional_and_ungraded():
-    assert MANIFEST["version"] == "0.7.3" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.8.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed" and MANIFEST["grading_policy"]["mode"] == "formative-only"
     rehearsal = ASSESSMENTS["bioreactors-project-rehearsal-practice"]
     project = ASSESSMENTS["bioreactors-oxygen-project"]

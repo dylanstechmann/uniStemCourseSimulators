@@ -1,6 +1,6 @@
 # Power and sample size: what an experiment can detect, and what a non-significant result means
 
-A statistical test answers a narrow question, "are these data unlikely under no effect?", and whether it can answer "yes" when there really is an effect depends on how much information the experiment holds. That property is the power of the test: the probability of a significant result when a particular true effect exists. Power is chosen at the design stage by choosing the sample size, and it is the reason that small experiments produce results that are both frequently inconclusive and, when they are significant, frequently exaggerated. This lesson computes power and sample size for a two-group comparison, shows how they depend on the effect and on the noise, and draws out the two consequences that matter for reading the literature: a non-significant result from a small study means little, and a significant one from a small study overstates the effect.
+A statistical test answers a narrow question—“are these data unlikely under no effect?”—and whether it can answer “yes” when a real effect exists depends on how much information the experiment holds. That property is the **power** of the test: the probability of obtaining a statistically significant result when a specified true effect $\delta$ exists. Power is chosen at the design stage by selecting the sample size and variance-reduction strategy, and it explains why small experiments produce results that are both frequently inconclusive and, when they happen to cross significance, frequently exaggerated. This lesson computes power and sample size for a two-group comparison, shows how they depend on effect size and noise, and draws out two consequences for reading scientific literature: a non-significant result from a small study means little, and a significant one from a small study overstates the effect.
 
 ## Learning objectives
 
@@ -12,55 +12,108 @@ By the end of this lesson, you should be able to:
 
 ## Power and the noise in the estimate
 
-For two groups of size n with common standard deviation σ, the standard error of the difference is SE = σ√(2/n). If the true difference is δ, the test statistic is centered near δ/SE (the **signal-to-noise ratio**), and the test succeeds when this value plus chance fluctuation exceeds the critical value.
+For two independent groups of size $n$ with common standard deviation $\sigma$, the standard error of the difference in sample means is $\operatorname{SE} = \sigma\sqrt{2/n}$. If the true mean difference is $\delta > 0$, the standardized test statistic $Z = \hat{\Delta}/\operatorname{SE}$ has mean $\delta/\operatorname{SE}$—the **signal-to-noise ratio** (noncentrality parameter)—and variance $1$ under the normal approximation. For a two-sided test at level $\alpha$ with critical value $z_{1-\alpha/2}$ (ignoring the negligible opposite-tail rejection probability), the approximate power is
 
-**Synthetic planning values:** σ = 2.2, δ = 2.8, n = 6 per group. Then SE = 2.2 × √(2/6) = 1.270 and δ/SE = **2.204**. In a normal approximation with a two-sided 5% test (critical value 1.96), power = Φ(δ/SE − 1.96) = Φ(0.244) = 0.60. The exact calculation, using the noncentral t distribution with 10 degrees of freedom (critical value 2.228), gives 0.51, a little lower: the normal approximation is optimistic for small n. With power near one half, such an experiment would miss a real difference of this size about half the time.
+$$
+\operatorname{SE} = \sigma\sqrt{\frac{2}{n}}, \qquad \operatorname{Power}(\delta) = P\!\left(|Z| > z_{1-\alpha/2} \;\middle|\; \Delta = \delta\right) \approx \Phi\!\left(\frac{\delta}{\operatorname{SE}} - z_{1-\alpha/2}\right),
+$$
+
+where $\Phi$ is the standard normal cumulative distribution function.
+
+**Synthetic planning values:** $\sigma = 2.2$, $\delta = 2.8$, and $n = 6$ per group at two-sided $\alpha = 0.05$ ($z_{0.975} = 1.96$):
+
+$$
+\begin{aligned}
+\operatorname{SE} &= 2.2\sqrt{\frac{2}{6}} \approx 1.270, \qquad \frac{\delta}{\operatorname{SE}} = \frac{2.8}{1.270} \approx 2.204, \\
+\operatorname{Power}_{\text{normal}} &\approx \Phi(2.204 - 1.96) = \Phi(0.244) \approx 0.60.
+\end{aligned}
+$$
+
+The exact calculation using the noncentral $t$ distribution on $\nu = 2n - 2 = 10$ degrees of freedom (critical value $t^*_{0.025,\,10} = 2.228$) gives $\operatorname{Power}_{\text{exact}} \approx 0.51$, somewhat lower because estimating $\sigma$ adds tail weight: the normal approximation is optimistic for small $n$. With power near one half, such an experiment misses a real difference of size $2.8$ roughly half the time.
 
 ## Sample size
 
-Solving for n at a target power gives the normal-approximation formula already used in earlier lessons:
+Setting $\Phi(\delta/\operatorname{SE} - z_{1-\alpha/2}) = 1 - \beta$ implies $\delta/\operatorname{SE} = z_{1-\alpha/2} + z_{1-\beta}$, and solving $\operatorname{SE} = \sigma\sqrt{2/n}$ for $n$ yields the two-group normal-approximation sample-size formula:
 
-**n per group = 2 (z₁₋α/₂ + z₁₋β)² σ² / δ²,**
+$$
+\begin{aligned}
+\frac{\delta}{\sigma\sqrt{2/n}} &= z_{1-\alpha/2} + z_{1-\beta} \implies n_{\text{per group}} = \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\,\sigma^2}{\delta^2}, \\
+n_{\text{per group}} &= \frac{2\,(1.96 + 0.8416)^2\,(2.2)^2}{(2.8)^2} \approx 9.69 \longrightarrow 10\text{ per group},
+\end{aligned}
+$$
 
-with z₁₋α/₂ = 1.96 and z₁₋β = 0.8416 for 80% power. Here n = 2 × (1.96 + 0.8416)² × 2.2² / 2.8² = 9.69, so 10 per group by this formula, and the exact t calculation asks for 11. Two scaling rules follow directly: **n grows with the square of σ/δ**. Halving the effect to δ = 1.4 quadruples the requirement to 38.8 per group (about 39 or more with the exact test), and doubling the standard deviation does the same. The smallest effect worth detecting, not the effect hoped for, should drive the calculation, and σ should come from similar data, not from optimism.
+using $z_{0.975} = 1.96$ for $\alpha = 0.05$ and $z_{0.80} = 0.8416$ for $80\%$ power ($\beta = 0.20$). The exact noncentral $t$ calculation requires $11$ per group. Two fundamental scaling laws follow directly from the quadratic ratio $(\sigma/\delta)^2$:
 
-Conversely, with n = 6 per group the effect detectable with 80% power is (z₁₋α/₂ + z₁₋β) × SE = 3.56, or 1.6 standard deviations: only a large effect would be reliably found.
+$$
+n \propto \left(\frac{\sigma}{\delta}\right)^2: \qquad \delta \mapsto \frac{\delta}{2} \implies n \mapsto 4n \approx 38.8 \;\; (\ge 39\text{ per group}), \qquad \sigma \mapsto 2\sigma \implies n \mapsto 4n.
+$$
+
+Halving the target effect to $\delta = 1.4$ quadruples the required sample size to $38.8$ per group (at least $39$ by normal approximation, and slightly more under the exact $t$ distribution), and doubling $\sigma$ does the same. The smallest effect worth detecting scientifically—not an optimistic hoped-for effect—should anchor $\delta$, and $\sigma$ should come from comparable prior data rather than optimistic guesses.
+
+Inverting the same relation for fixed $n = 6$ gives the **minimum detectable effect (MDE)** at $80\%$ power:
+
+$$
+\delta_{0.80} = (z_{1-\alpha/2} + z_{1-\beta})\,\operatorname{SE} = (1.96 + 0.8416)(1.270) \approx 3.56 \approx 1.6\,\sigma.
+$$
+
+With $6$ per group, only a very large effect ($\approx 1.6$ standard deviations) can be detected reliably.
 
 ## Two consequences of low power
 
-**A non-significant result is inconclusive.** With power 0.51 for the planning effect, and much less for smaller effects (0.17 for a true δ of 1.4), a non-significant result is uninformative about whether an effect exists. The confidence interval, not the verdict, shows what is compatible with the data.
+**A non-significant result is inconclusive.** With exact power $0.51$ for the planning effect $\delta = 2.8$, and only $0.17$ for a true effect of $\delta = 1.4$, failing to reach $p < 0.05$ provides weak evidence against a real difference. The confidence interval, not the binary verdict, shows which effect sizes remain compatible with the data.
 
-**A significant result from a small study overstates the effect.** With n = 6 per group, an observed difference must exceed t_crit × SE = 2.228 × 1.270 = **2.83** to be significant. If the true difference is 1.4, then every significant result is at least 2.83/1.4 = **2.0 times** the truth. Selecting significant results from underpowered studies therefore inflates published effects (the "winner's curse"), and replications, which are not selected, find smaller effects.
+**A significant result from a small study overstates the effect.** With $n = 6$ per group ($\nu = 10$, $t^* = 2.228$), any statistically significant observed difference must cross the significance threshold:
 
-## Power is not only about n
+$$
+|\hat{\Delta}| > t^*_{0.025,\,10}\,\operatorname{SE} = 2.228 \times 1.270 \approx 2.83, \qquad \frac{|\hat{\Delta}_{\min,\text{sig}}|}{\delta_{\text{true}}} = \frac{2.83}{1.4} \approx 2.0.
+$$
 
-- **Reduce σ** by better measurement, matched or paired designs, or adjusting for known covariates.
-- **Increase the effect** the experiment can detect, for example with a more sensitive readout.
-- **Use the right n.** The relevant n is the number of independent units, as in the lesson on variability.
-- **Pre-specify** the primary comparison, because testing many outcomes with the same n lowers the power for each after multiplicity is accounted for.
-- **Do not compute "observed power"** from the study's own p-value; it carries no information beyond the p-value.
+If the true difference is $\delta = 1.4$, then *every* statistically significant estimate from this study is at least $2.0$ times the truth. Conditioning publication or follow-up on statistical significance in underpowered studies systematically inflates reported magnitudes (the **winner's curse** or Type M error), and unbiased replications naturally find smaller effects.
+
+## Power is not only about $n$
+
+- **Reduce $\sigma$** through better measurement precision, matched or paired designs, blocking, or adjustment for prognostic covariates.
+- **Increase the signal** $\delta$ the experiment can register, for example with a more responsive readout.
+- **Use the right $n$.** The $n$ in the formula is the number of independent experimental units, as shown in the lesson on variability and pseudoreplication.
+- **Pre-specify** the primary comparison, because testing many outcomes with a fixed $n$ increases $z_{1-\alpha/(2m)}$ under multiplicity control and lowers per-test power.
+- **Do not compute “observed power”** by plugging $\hat{\Delta}$ back into the power formula: it is a deterministic one-to-one decreasing function of the observed $p$-value,
+
+$$
+\widehat{\operatorname{Power}}_{\text{obs}} = \Phi\!\left(|z_{\text{obs}}| - z_{1-\alpha/2}\right), \qquad |z_{\text{obs}}| = \Phi^{-1}\!\left(1 - \frac{p}{2}\right),
+$$
+
+so it carries zero information beyond the $p$-value already reported.
 
 ## Common mistakes
 
-- Computing sample size from the effect that was observed in a pilot, which is itself noisy and often inflated.
-- Treating "not significant" as "no effect".
-- Using technical replicates as the n in a power calculation.
-- Forgetting that halving the target effect quadruples n.
+- Computing sample size from the effect observed in a small pilot, which is noisy and often inflated by selection.
+- Treating “not significant” as “no effect.”
+- Plugging technical replicate counts into $n$ instead of independent experimental units.
+- Forgetting that halving the target effect quadruples $n$.
 - Treating the normal-approximation sample size as exact for small samples.
-- Reporting power after the fact from the observed effect.
+- Reporting post-hoc “observed power” from the study's own observed effect.
 
 ## Worked example
 
-**Problem.** An experiment will compare two groups with σ = 3 and a smallest effect of interest δ = 2. How many animals per group are needed for 80% power? What power would 6 per group have, and what effect would 6 per group reliably detect?
+**Problem.** An experiment will compare two independent groups with $\sigma = 3$ and a smallest effect of interest $\delta = 2$. How many animals per group are needed for $80\%$ power at two-sided $\alpha = 0.05$? What power would $n = 6$ per group have, and what effect would $n = 6$ per group reliably detect?
 
-**Step 1: sample size.** n = 2 × (1.96 + 0.8416)² × 3² / 2² = 35.3, so at least 36 per group.
+$$
+\begin{aligned}
+n_{\text{per group}} &= \frac{2\,(1.96 + 0.8416)^2\,(3)^2}{2^2} \approx 35.3 \longrightarrow 36\text{ per group}, \\
+\operatorname{SE}_{n=6} &= 3\sqrt{\frac{2}{6}} \approx 1.73, \qquad \frac{\delta}{\operatorname{SE}_{n=6}} = \frac{2}{1.73} \approx 1.15, \\
+\operatorname{Power}_{n=6} &\approx \Phi(1.15 - 1.96) = \Phi(-0.81) \approx 0.21, \\
+\delta_{0.80,\;n=6} &= (1.96 + 0.8416)(1.73) \approx 4.85.
+\end{aligned}
+$$
 
-**Step 2: power at 6 per group.** SE = 3 × √(2/6) = 1.73; δ/SE = 1.15; power ≈ Φ(−0.81) = 0.21.
+**Step 1: sample size.** $n = 2(1.96 + 0.8416)^2(3^2)/2^2 \approx 35.3$, so at least $36$ animals per group.
 
-**Step 3: detectable effect.** With 6 per group, 80% power needs δ ≈ (1.96 + 0.8416) × 1.73 = 4.85, more than twice the effect of interest.
+**Step 2: power at $6$ per group.** $\operatorname{SE} = 3\sqrt{2/6} \approx 1.73$, $\delta/\operatorname{SE} \approx 1.15$, and approximate power is $\Phi(-0.81) \approx 0.21$.
 
-**Step 4: decision.** Either use 36 per group, reduce σ, or accept that the experiment can answer only a question about a much larger effect.
+**Step 3: detectable effect.** With $6$ per group, $80\%$ power requires $\delta \approx (1.96 + 0.8416)(1.73) \approx 4.85$, more than twice the effect of interest.
+
+**Step 4: decision.** Either enroll at least $36$ per group, reduce $\sigma$ through design, or acknowledge explicitly that a $6$-per-group study can reliably answer only a question about a much larger effect.
 
 ## Limits of this lesson
 
-All values are synthetic. The normal approximation assumes known σ and symmetric tests; exact power for t-tests, and power for other designs and analyses, requires the appropriate distributions or simulation. The effect size for planning is a judgment about what matters scientifically, which no calculation supplies.
+All values are synthetic. The normal approximation assumes known $\sigma$ and symmetric two-sided tests; exact power for $t$-tests, and power for unequal variances, nested designs, binary outcomes, or survival endpoints, requires the corresponding exact distributions or simulation. Choosing the smallest scientifically meaningful effect $\delta$ is a substantive judgment that no formula supplies.

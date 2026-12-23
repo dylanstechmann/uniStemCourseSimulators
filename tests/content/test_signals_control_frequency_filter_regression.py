@@ -26,12 +26,12 @@ def test_frequency_filter_reading_maps_objectives_and_preserves_keys():
     text = (COURSE / lesson["reading"]).read_text(encoding="utf-8")
     assert len(text.split()) > 1_000
     for concept in (
-        "G(jω) = 1/(1 + jωτ)",
-        "fc = 1/(2πτ)",
-        "phase of **−45°**",
+        r"G(j\omega) &= \frac{1}{1 + j\omega\tau}",
+        r"f_c = 1/(2\pi\tau)",
+        r"\angle G(j\omega_c) = -\arctan(1) = -45^\circ",
         "must act on the analog signal before the sampler",
-        "|120 − 200| = 80 Hz",
-        "cannot determine whether that component came from a genuine 80 Hz",
+        r"|120\,\mathrm{Hz} - 200\,\mathrm{Hz}| = 80\,\mathrm{Hz}",
+        r"cannot determine whether that component came from a genuine $80\,\mathrm{Hz}$",
     ):
         assert concept.lower() in text.lower()
 

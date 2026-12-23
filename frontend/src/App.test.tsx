@@ -22,6 +22,12 @@ beforeAll(async () => {
 
 afterEach(() => {
   window.location.hash = "";
+  vi.restoreAllMocks();
+  try {
+    window.localStorage.clear();
+  } catch {
+    // Ignore restricted storage during cleanup.
+  }
 });
 
 describe("startup recovery", () => {
@@ -476,5 +482,112 @@ describe("reader keyboard navigation", () => {
       "lesson-one",
     );
     expect(currentCourseRequest).not.toHaveBeenCalled();
+  });
+});
+
+describe("persisted accessibility reading preferences", () => {
+  function mockPublicStartup() {
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue([]);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue({
+      schema_version: "1.0",
+      description: "Test map",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+    });
+  }
+
+  it("hydrates larger text and higher contrast preferences from localStorage on mount", async () => {
+    window.localStorage.setItem("unistem:pref:large-text", "true");
+    window.localStorage.setItem("unistem:pref:high-contrast", "true");
+    mockPublicStartup();
+
+    const { container } = render(<App />);
+    await screen.findByText("Public reader");
+
+    expect(screen.getByRole("button", { name: "Larger text" })).toHaveAttribute(
+      "aria-pressed",
+      "true",
+    );
+    expect(
+      screen.getByRole("button", { name: "Higher contrast" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    const shell = container.querySelector(".app-shell");
+    expect(shell).toHaveClass("large-text");
+    expect(shell).toHaveClass("high-contrast");
+  });
+
+  it("persists reading preference toggles to localStorage on click", async () => {
+    const user = userEvent.setup();
+    mockPublicStartup();
+
+    const { container } = render(<App />);
+    await screen.findByText("Public reader");
+
+    const largerTextBtn = screen.getByRole("button", { name: "Larger text" });
+    const higherContrastBtn = screen.getByRole("button", {
+      name: "Higher contrast",
+    });
+    expect(largerTextBtn).toHaveAttribute("aria-pressed", "false");
+    expect(higherContrastBtn).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(largerTextBtn);
+    await user.click(higherContrastBtn);
+    expect(largerTextBtn).toHaveAttribute("aria-pressed", "true");
+    expect(higherContrastBtn).toHaveAttribute("aria-pressed", "true");
+    expect(window.localStorage.getItem("unistem:pref:large-text")).toBe("true");
+    expect(window.localStorage.getItem("unistem:pref:high-contrast")).toBe(
+      "true",
+    );
+    expect(container.querySelector(".app-shell")).toHaveClass(
+      "large-text",
+      "high-contrast",
+    );
+
+    await user.click(largerTextBtn);
+    await user.click(higherContrastBtn);
+    expect(largerTextBtn).toHaveAttribute("aria-pressed", "false");
+    expect(higherContrastBtn).toHaveAttribute("aria-pressed", "false");
+    expect(window.localStorage.getItem("unistem:pref:large-text")).toBe(
+      "false",
+    );
+    expect(window.localStorage.getItem("unistem:pref:high-contrast")).toBe(
+      "false",
+    );
+  });
+
+  it("falls back gracefully without throwing when localStorage access fails", async () => {
+    const user = userEvent.setup();
+    vi.spyOn(Storage.prototype, "getItem").mockImplementation(() => {
+      throw new DOMException("Storage blocked", "SecurityError");
+    });
+    vi.spyOn(Storage.prototype, "setItem").mockImplementation(() => {
+      throw new DOMException("Storage blocked", "SecurityError");
+    });
+    mockPublicStartup();
+
+    const { container } = render(<App />);
+    await screen.findByText("Public reader");
+
+    const largerTextBtn = screen.getByRole("button", { name: "Larger text" });
+    const higherContrastBtn = screen.getByRole("button", {
+      name: "Higher contrast",
+    });
+    expect(largerTextBtn).toHaveAttribute("aria-pressed", "false");
+    expect(higherContrastBtn).toHaveAttribute("aria-pressed", "false");
+
+    await user.click(largerTextBtn);
+    await user.click(higherContrastBtn);
+    expect(largerTextBtn).toHaveAttribute("aria-pressed", "true");
+    expect(higherContrastBtn).toHaveAttribute("aria-pressed", "true");
+    expect(container.querySelector(".app-shell")).toHaveClass(
+      "large-text",
+      "high-contrast",
+    );
   });
 });

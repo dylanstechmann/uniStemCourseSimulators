@@ -63,9 +63,9 @@ def test_oxygen_transfer_uptake_units_and_dynamic_balance():
     )
     text = (COURSE / lesson["reading"]).read_text(encoding="utf-8")
     for concept in (
-        "OTR=k_La(C^*-C)",
-        "OUR=q_{O_2}X_v",
-        r"\frac{dC}{dt}",
+        r"\mathrm{OTR} &= k_L a\,(C^* - C)",
+        r"\mathrm{OUR} = q_{\mathrm{O}_2} X_v",
+        r"\frac{\mathrm{d}C}{\mathrm{d}t}",
         "chosen target",
         "bulk probe",
     ):

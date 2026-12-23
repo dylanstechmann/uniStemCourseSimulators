@@ -1,6 +1,6 @@
 # Closed-loop poles as the gain changes: Routh–Hurwitz and the root locus
 
-The feedback lesson showed that closing a loop replaces the plant's poles with the roots of 1 + G(s). With a proportional controller of gain K, the loop is K·G(s), so the closed-loop poles move as K changes. This lesson answers two questions about that motion without solving a polynomial for every gain. The **Routh–Hurwitz criterion** tells for which gains every closed-loop pole lies in the left half-plane. The **root locus** sketches where the poles travel as K goes from zero to large values. All plants and numbers are synthetic teaching models.
+The feedback lesson showed that closing a loop replaces the plant's poles with the roots of $1 + G(s) = 0$. With a proportional controller of gain $K$, the open loop is $L(s) = K G(s)$, so the closed-loop poles trace paths in the complex $s$-plane as $K$ varies. This lesson answers two questions about that motion without factoring a polynomial at every gain. The **Routh–Hurwitz criterion** determines the exact gain range for which every closed-loop pole lies in the open left half-plane. The **root locus** sketches where the poles travel as $K$ increases from $0$ to $\infty$. All plants and numbers are synthetic teaching models.
 
 The undergraduate [MIT OCW 2.004 Dynamics and Control II (Spring 2008) calendar](https://www.ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/pages/calendar/) spends lectures 25–29 on Routh–Hurwitz stability and root-locus development, directly after closed-loop steady-state error and before Bode plots. This lesson follows that placement within the local feedback week and uses 2.004 as a scope comparator only. It reproduces no MIT material.
 
@@ -14,70 +14,135 @@ By the end of this lesson, you should be able to:
 
 ## The characteristic polynomial with a gain
 
-Take the synthetic plant **G(s) = 1/((s + 1)(s + 2)(s + 3))**, which could stand for three first-order lags in series (a heater, a vessel wall and a sensor), under proportional control with gain K and negative unity feedback. The closed-loop poles are the roots of 1 + K G(s) = 0, which after clearing the denominator is
+Take the synthetic third-order plant $G(s) = \frac{1}{(s + 1)(s + 2)(s + 3)}$—representing three cascaded first-order lags (such as a heater, vessel wall, and sensor)—under proportional gain $K$ and unity negative feedback. Clearing the denominator of $1 + K G(s) = 0$ yields the closed-loop characteristic polynomial:
 
-**s³ + 6s² + 11s + (6 + K) = 0.**
+$$
+\begin{aligned}
+1 + \frac{K}{(s + 1)(s + 2)(s + 3)} &= 0, \\
+(s + 1)(s + 2)(s + 3) + K &= s^3 + 6s^2 + 11s + (6 + K) = 0.
+\end{aligned}
+$$
 
-At K = 0 the poles are the open-loop poles −1, −2 and −3. As K grows, only the constant term changes, and the roots move.
+At $K = 0$, the closed-loop poles coincide with the open-loop poles $s = -1, -2, -3$. As $K$ increases, only the constant coefficient $6 + K$ changes, yet all three roots move.
 
-A first check needs no array. For a polynomial with real coefficients, **every coefficient must have the same sign** for all roots to lie in the left half-plane. For K > −6 all four coefficients are positive, so the check passes. The condition is necessary but not sufficient beyond second order: a cubic with all-positive coefficients can still have two unstable roots.
+A quick necessary check needs no array: for a real-coefficient polynomial to have all roots strictly in the left half-plane, **every coefficient must be nonzero and share the same sign**. Here $1 > 0$, $6 > 0$, $11 > 0$, and $6 + K > 0$ require $K > -6$. Beyond second order, however, all-positive coefficients are necessary but **not sufficient**: a cubic with strictly positive coefficients can still possess a complex-conjugate pair of unstable right-half-plane roots.
 
 ## The Routh array
 
-For a cubic a₃s³ + a₂s² + a₁s + a₀, write the coefficients in two rows and compute the rest:
+For a general cubic $a_3 s^3 + a_2 s^2 + a_1 s + a_0$ ($a_3 > 0$), forming the Routh array gives the exact stability condition $a_2 a_1 - a_3 a_0 > 0$ alongside $a_2 > 0$ and $a_0 > 0$:
 
 | Row | First column | Second column |
 | --- | --- | --- |
-| s³ | a₃ = 1 | a₁ = 11 |
-| s² | a₂ = 6 | a₀ = 6 + K |
-| s¹ | (a₂a₁ − a₃a₀)/a₂ = (66 − 6 − K)/6 | 0 |
-| s⁰ | a₀ = 6 + K | |
+| $s^3$ | $a_3 = 1$ | $a_1 = 11$ |
+| $s^2$ | $a_2 = 6$ | $a_0 = 6 + K$ |
+| $s^1$ | $\dfrac{a_2 a_1 - a_3 a_0}{a_2} = \dfrac{66 - (6 + K)}{6} = \dfrac{60 - K}{6}$ | $0$ |
+| $s^0$ | $a_0 = 6 + K$ | |
 
-The **number of sign changes in the first column equals the number of right-half-plane roots**. All roots lie in the left half-plane exactly when every first-column entry is positive. Here that requires 60 − K > 0 and 6 + K > 0. For a positive gain, the loop is **stable for 0 < K < 60**.
+By the **Routh–Hurwitz criterion**, when no first-column entry vanishes, the **number of sign changes in the first column equals the number of open right-half-plane roots**. All roots lie in $\Re(s) < 0$ if and only if every first-column entry is strictly positive:
 
-- At **K = 10** the first column is 1, 6, 8.33, 16, so there are no sign changes and the loop is stable.
-- At **K = 100** it is 1, 6, −6.67, 106, so there are two sign changes and **two right-half-plane poles**.
-- At **K = 60** the s¹ entry is zero. The row above gives the **auxiliary polynomial** 6s² + 66 = 0, so s = ±j√11. The loop is marginally stable and would oscillate at **ω = √11 ≈ 3.32 rad/s**.
+$$
+\frac{60 - K}{6} > 0 \quad \text{and} \quad 6 + K > 0 \implies -6 < K < 60, \qquad \text{or } \mathbf{0 < K < 60} \text{ for positive gain}.
+$$
+
+Checking three representative gains illustrates stability, instability, and the marginal crossing:
+
+- At $K = 10$, the first column is $(1,\,6,\,8.33,\,16)$: zero sign changes, so the closed loop is asymptotically stable.
+- At $K = 100$, the first column is $(1,\,6,\,-6.67,\,106)$: two sign changes ($+6 \to -6.67 \to +106$), indicating **two right-half-plane poles**.
+- At $K = 60$, the $s^1$ row vanishes identically. Forming the even **auxiliary polynomial** from the preceding $s^2$ row locates the pure imaginary crossing roots directly:
+
+$$
+A(s) = 6s^2 + (6 + 60) = 6s^2 + 66 = 0 \implies s = \pm j\sqrt{11} \approx \pm j\,3.32\,\mathrm{rad/s}.
+$$
+
+Thus at $K = 60$ the loop is marginally stable and oscillates at $\omega = \sqrt{11} \approx 3.32\,\mathrm{rad/s}$.
 
 ## Sketching the root locus
 
-The root locus traces all closed-loop poles as K runs from 0 to ∞. A few rules give its shape without a computer:
+The **root locus** is the set of all $s \in \mathbb{C}$ satisfying $1 + K G(s) = 0$ for $K > 0$, equivalently the **angle and magnitude conditions**:
 
-1. **Start and end.** There is one branch per open-loop pole. Branches start at the open-loop poles (K = 0) and end at open-loop zeros or travel to infinity. This plant has three poles and no zeros, so all three branches go to infinity.
-2. **Real-axis segments.** A real-axis point lies on the locus if an **odd** number of real open-loop poles and zeros lie to its right. That gives the segments between −1 and −2, and to the left of −3.
-3. **Asymptotes.** Branches that go to infinity approach straight lines. Their number is n − m (poles minus zeros) = 3. They meet at the **centroid** σ = (Σpoles − Σzeros)/(n − m) = (−1 − 2 − 3)/3 = **−2**, at angles of ±60° and 180°.
-4. **Breakaway point.** Two branches on the segment between −1 and −2 meet and leave the axis where K = −(s + 1)(s + 2)(s + 3) is largest along that segment. Setting dK/ds = 0 gives 3s² + 12s + 11 = 0, whose root in the segment is **s = −1.423**. There K = **0.385**: the two dominant poles are equal, which is the critically damped point.
-5. **Imaginary-axis crossing.** The Routh calculation already found it, at ±j3.32 when K = 60.
+$$
+\angle G(s) = (2\ell + 1)\pi \quad (\ell \in \mathbb{Z}), \qquad K = \frac{1}{|G(s)|}.
+$$
 
-Putting these together: as K rises from zero, the poles at −1 and −2 move toward each other, meet at −1.423, then split into a complex pair. The pair heads toward the ±60° asymptotes and crosses into the right half-plane at K = 60. The pole that starts at −3 moves left along the axis.
+Five construction rules sketch the locus of $G(s) = \frac{1}{(s + 1)(s + 2)(s + 3)}$ without numerical root finding:
+
+1. **Start and end.** There are $n = 3$ open-loop poles ($-1, -2, -3$) and $m = 0$ finite zeros. The $3$ branches start at the open-loop poles ($K = 0$) and all $n - m = 3$ branches travel to infinity as $K \to \infty$.
+2. **Real-axis segments.** A point on the real axis belongs to the locus iff an **odd** number of real open-loop poles and zeros lie to its right. Here that selects $(-2, -1)$ and $(-\infty, -3)$.
+3. **Asymptotes and centroid.** The $n - m = 3$ infinite branches approach straight lines intersecting the real axis at the **centroid** $\sigma_a$ with angles $\theta_\ell$:
+
+$$
+\begin{aligned}
+\sigma_a &= \frac{\sum p_k - \sum z_i}{n - m} = \frac{(-1) + (-2) + (-3) - 0}{3} = \mathbf{-2}, \\
+\theta_\ell &= \frac{(2\ell + 1)\cdot 180^\circ}{n - m} = \pm 60^\circ,\; 180^\circ \qquad (\ell = 0, 1, 2).
+\end{aligned}
+$$
+
+4. **Breakaway point.** On $(-2, -1)$, two branches collide and depart into the complex plane where $K(s) = -(s + 1)(s + 2)(s + 3) = -(s^3 + 6s^2 + 11s + 6)$ attains a local maximum:
+
+$$
+\begin{aligned}
+\frac{dK}{ds} &= -(3s^2 + 12s + 11) = 0 \implies s = \frac{-12 \pm \sqrt{144 - 132}}{6} = -2 \pm \frac{1}{\sqrt{3}}, \\
+s_b &= -2 + \frac{1}{\sqrt{3}} = \mathbf{-1.423} \in (-2, -1), \qquad K_b = K(s_b) = \frac{2}{3\sqrt{3}} = \mathbf{0.385}.
+\end{aligned}
+$$
+
+   At $K = 0.385$, the two dominant poles coincide at $s = -1.423$ (critically damped).
+5. **Imaginary-axis crossing.** From the Routh auxiliary polynomial above, the two complex branches cross the imaginary axis at $s = \pm j\sqrt{11} \approx \pm j\,3.32$ when $K = 60$.
+
+Putting all five pieces together: as $K$ increases from $0$, the poles from $-1$ and $-2$ move toward one another, meet at $s = -1.423$ ($K = 0.385$), split into a complex-conjugate pair bending toward the $\pm 60^\circ$ asymptotes, and cross into the right half-plane at $K = 60$. Meanwhile, the third pole moves monotonically leftward from $-3$ toward $-\infty$.
 
 ## Reading a design gain from the locus
 
-The locus turns a design question into geometry. A damping ratio ζ corresponds to a ray from the origin at angle arccos ζ from the negative real axis. For **ζ = 0.5** that ray is at 60°. The complex branch meets it at **K ≈ 8.00**, where the dominant poles are −0.917 ± j1.588 and the third pole is at −4.17. The third pole is about 4.5 times farther left, so the pair's second-order behavior dominates the response, with roughly 16% overshoot from the second-order lesson. Check the arithmetic: the three poles sum to −6, the negative of the s² coefficient, as they must.
+Constant damping ratio $\zeta$ corresponds to a ray in the left half-plane making angle $\beta = \arccos\zeta$ with the negative real axis. For $\zeta = 0.5$, $\beta = \arccos(0.5) = 60^\circ$. Intersecting that ray with the complex locus branch yields
+
+$$
+K \approx \mathbf{8.00}, \qquad s_{1,2} = -0.917 \pm j\,1.588, \qquad s_3 = -4.17, \qquad s_1 + s_2 + s_3 = -6.
+$$
+
+Because the real pole at $-4.17$ is roughly $4.5$ times farther left than the complex pair's real part ($-0.917$), the complex pair dominates the transient, giving approximately $16\%$ step overshoot from the second-order formula. Notice the root-sum invariance check: by Vieta's formula, $s_1 + s_2 + s_3 = -a_2 = -6$ for every value of $K$.
 
 ## Stability limit and gain margin
 
-The gain margin from the margins lesson measures how much the loop gain can grow before the loop reaches the stability boundary. Routh gives the same number directly: at a nominal gain K₀, **GM = 60/K₀**. For K₀ = 10, GM = 6, or 20 log₁₀ 6 ≈ 15.6 dB. The frequency-response method agrees. The phase of G(jω) reaches −180° at ω = √11, where |G(j√11)| = 1/(√12·√15·√20) = 1/60, so the loop K·G has unit magnitude there exactly when K = 60.
+The Routh gain limit $K_{\max} = 60$ connects directly to the frequency-domain gain margin at any nominal gain $K_0 \in (0, 60)$:
+
+$$
+\begin{aligned}
+\mathrm{GM} &= \frac{60}{K_0} \qquad \bigl(\text{for } K_0 = 10:\; \mathrm{GM} = 6 \implies 20\log_{10} 6 \approx 15.6\,\mathrm{dB}\bigr), \\
+\bigl|G(j\sqrt{11})\bigr| &= \frac{1}{\sqrt{1^2 + 11}\,\sqrt{2^2 + 11}\,\sqrt{3^2 + 11}} = \frac{1}{\sqrt{12}\cdot\sqrt{15}\cdot\sqrt{20}} = \frac{1}{\sqrt{3600}} = \frac{1}{60}.
+\end{aligned}
+$$
+
+At $\omega_{\mathrm{pc}} = \sqrt{11}\,\mathrm{rad/s}$, $\angle G(j\sqrt{11}) = -\arctan(\sqrt{11}) - \arctan(\sqrt{11}/2) - \arctan(\sqrt{11}/3) = -180^\circ$ and $|K G(j\sqrt{11})| = 1$ precisely when $K = 60$, confirming full agreement between Routh–Hurwitz and Bode margin analysis.
 
 ## Common mistakes
 
 - Treating all-positive coefficients as proof of stability for third- and higher-order polynomials.
-- Counting negative entries rather than sign changes in the Routh first column.
+- Counting negative entries rather than **sign changes** in the Routh first column.
 - Placing real-axis locus segments to the left of an even number of poles and zeros.
-- Computing the centroid from poles only when the loop has zeros.
-- Reading the breakaway gain as a stability limit; it marks where poles become complex, not where they become unstable.
-- Applying Routh directly to a loop with a pure time delay, whose characteristic equation is not a polynomial.
+- Computing the centroid from poles only when the open loop also has finite zeros.
+- Reading the breakaway gain $K_b$ as a stability limit; it marks where poles become complex, not where they become unstable.
+- Applying Routh–Hurwitz directly to a loop containing a pure time delay, whose characteristic equation is transcendental rather than polynomial.
 
 ## Worked example
 
-**Problem.** For the same plant with gain K₀ = 20, is the loop stable, what is its gain margin, and roughly where are its dominant poles relative to the ζ = 0.5 design?
+**Problem.** For the same plant $G(s) = \frac{1}{(s + 1)(s + 2)(s + 3)}$ with proportional gain $K_0 = 20$, determine whether the closed loop is stable, compute its gain margin, and compare its dominant poles with the $\zeta = 0.5$ design.
 
-**Step 1: Routh.** With K = 20 the first column is 1, 6, (66 − 26)/6 = 6.67 and 26. There are no sign changes, so the loop is stable.
+**Step 1: Routh first column.** Substituting $K = 20$ into the array gives
 
-**Step 2: margin.** GM = 60/20 = **3**, about 9.5 dB.
+$$
+a_3 = 1, \qquad a_2 = 6, \qquad b_1 = \frac{66 - 26}{6} = \frac{40}{6} = 6.67, \qquad a_0 = 6 + 20 = 26.
+$$
 
-**Step 3: locus position.** K = 20 is above the ζ = 0.5 gain of 8.00, so the complex pair has moved farther along its branch toward the imaginary axis. Damping is lower, and the response will overshoot more than the ζ = 0.5 design. Raising K buys speed and steady-state accuracy at the cost of damping and margin.
+All four entries are strictly positive (zero sign changes), so the closed loop is asymptotically stable.
+
+**Step 2: gain margin.**
+
+$$
+\mathrm{GM} = \frac{60}{20} = \mathbf{3}, \qquad \mathrm{GM}_{\mathrm{dB}} = 20\log_{10}(3) \approx 9.5\,\mathrm{dB}.
+$$
+
+**Step 3: position along the root locus.** Since $K_0 = 20$ lies well above the $\zeta = 0.5$ gain of $8.00$, the complex pair has moved further along its branch toward the imaginary axis (smaller damping angle $\beta > 60^\circ$), reducing damping $\zeta$ and increasing step overshoot relative to the $\zeta = 0.5$ design. Raising $K$ buys speed and smaller steady-state error at the cost of damping and stability margin.
 
 ## Limits of this lesson
 
-All plants and numbers are synthetic, and the analysis assumes a linear, time-invariant, rational model with proportional control and no actuator saturation. A pure time delay e^(−sT) makes the characteristic equation transcendental. Routh cannot then be applied directly, and the delay-margin analysis of the margins lesson is needed (a Padé approximation would be only an approximation). Root-locus rules give a sketch, not exact pole positions; precise values here come from solving the polynomial. A model that is stable for a gain range says nothing about unmodeled dynamics, and nothing here is a controller setting or a statement about any real device.
+All plants and numbers are synthetic, and the analysis assumes a linear, time-invariant, rational model with proportional control and no actuator saturation. A pure time delay $e^{-sT}$ makes the characteristic equation transcendental ($D(s) + K N(s) e^{-sT} = 0$). Routh–Hurwitz cannot then be applied directly, and the frequency/delay-margin analysis of the margins lesson is needed (a Padé approximation would be only an approximation). Root-locus rules give a geometric sketch rather than exact pole coordinates; precise numerical values here come from solving the polynomial. A model that is stable for a gain range says nothing about unmodeled dynamics, and nothing here is a controller setting or a statement about any real device.

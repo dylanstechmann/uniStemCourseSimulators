@@ -345,7 +345,7 @@ def test_two_pole_noise_integral_transient_and_positive_covariance_optimum():
 
 def test_device_feedback_and_digital_packets_deliver_as_open_partial_coursework():
     assert len(NEW) == 38
-    assert MANIFEST["version"] == "0.8.1" and MANIFEST["maturity"] == "partial"
+    assert MANIFEST["version"] == "0.9.0" and MANIFEST["maturity"] == "partial"
     assert MANIFEST["review"]["status"] == "unreviewed"
     scheduled = [lid for w in MANIFEST["duration"]["weeks"] for lid in w["lesson_ids"]]
     assert len(scheduled) == len(set(scheduled)) == 29

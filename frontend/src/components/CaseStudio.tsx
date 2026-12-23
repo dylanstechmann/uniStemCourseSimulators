@@ -1,6 +1,49 @@
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import { api, ApiError, errorMessage } from "../api";
 import type { CaseDraft, CaseStudy, Course } from "../types";
+
+function buildCaseDraftMarkdown({
+  courseId,
+  version,
+  study,
+  response,
+  checked,
+}: {
+  courseId: string;
+  version: string;
+  study: CaseStudy;
+  response: string;
+  checked: string[];
+}): string {
+  const lines: string[] = [
+    `# Case Studio Draft: ${study.id}`,
+    "",
+    `- **Course ID:** \`${courseId}\` (v${version})`,
+    `- **Case ID:** \`${study.id}\``,
+    "",
+    "> Ungraded self-check draft — not a score or mastery record",
+    "",
+    "## Case prompt",
+    "",
+    study.prompt,
+    "",
+    "## Your response",
+    "",
+    response.trim() ? response : "_No response written yet._",
+    "",
+    "## Self-check criteria",
+    "",
+  ];
+  if (study.criteria.length > 0) {
+    for (const criterion of study.criteria) {
+      const mark = checked.includes(criterion.id) ? "x" : " ";
+      lines.push(`- [${mark}] ${criterion.criterion}`);
+    }
+  } else {
+    lines.push("- _No criteria listed._");
+  }
+  return `${lines.join("\n")}\n`;
+}
 
 function CaseEditor({
   courseId,
@@ -29,10 +72,90 @@ function CaseEditor({
   const [error, setError] = useState("");
   const [conflict, setConflict] = useState(false);
   const [message, setMessage] = useState("");
+  const [copyFeedback, setCopyFeedback] = useState<{
+    state: "idle" | "copied" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
+  const [downloadStatus, setDownloadStatus] = useState("");
+  const copyTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastCopyMessageRef = useRef("");
+  const lastDownloadMessageRef = useRef("");
+
+  useEffect(() => {
+    return () => {
+      if (copyTimerRef.current !== null) {
+        clearTimeout(copyTimerRef.current);
+      }
+    };
+  }, []);
+
   const changed =
     response !== (saved?.response || "") ||
     JSON.stringify([...checked].sort()) !==
       JSON.stringify([...(saved?.checked_criteria || [])].sort());
+
+  async function handleCopyMarkdown() {
+    if (copyTimerRef.current !== null) {
+      clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+    const markdown = buildCaseDraftMarkdown({
+      courseId,
+      version,
+      study,
+      response,
+      checked,
+    });
+    let ok = false;
+    try {
+      if (typeof navigator.clipboard?.writeText === "function") {
+        await navigator.clipboard.writeText(markdown);
+        ok = true;
+      }
+    } catch {
+      // Clipboard access denied or unavailable; fall through with ok = false.
+    }
+    let nextMessage = ok ? "Copied response" : "Copy failed";
+    if (nextMessage === lastCopyMessageRef.current) {
+      nextMessage += "\u00A0";
+    }
+    lastCopyMessageRef.current = nextMessage;
+    setCopyFeedback({ state: ok ? "copied" : "failed", message: nextMessage });
+    copyTimerRef.current = setTimeout(() => {
+      setCopyFeedback({ state: "idle", message: "" });
+      copyTimerRef.current = null;
+    }, 2000);
+  }
+
+  function handleDownloadMarkdown() {
+    const markdown = buildCaseDraftMarkdown({
+      courseId,
+      version,
+      study,
+      response,
+      checked,
+    });
+    const blob = new Blob([markdown], {
+      type: "text/markdown;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    try {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `${courseId}-${study.id}-draft.md`;
+      document.body.append(link);
+      link.click();
+      link.remove();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    let nextMessage = "Downloaded draft as Markdown.";
+    if (nextMessage === lastDownloadMessageRef.current) {
+      nextMessage += "\u00A0";
+    }
+    lastDownloadMessageRef.current = nextMessage;
+    setDownloadStatus(nextMessage);
+  }
 
   async function save(event: React.FormEvent) {
     event.preventDefault();
@@ -40,6 +163,12 @@ function CaseEditor({
     setBusy(true);
     setError("");
     setMessage("");
+    setDownloadStatus("");
+    if (copyTimerRef.current !== null) {
+      clearTimeout(copyTimerRef.current);
+      copyTimerRef.current = null;
+    }
+    setCopyFeedback({ state: "idle", message: "" });
     try {
       const result = await api.saveCaseDraft(courseId, study.id, {
         content_version: version,
@@ -154,6 +283,44 @@ function CaseEditor({
           </div>
         )}
         <p role="status">{message}</p>
+        <div className="case-export-actions">
+          <span className="copy-control">
+            <button
+              type="button"
+              className="copy-button"
+              onClick={() => void handleCopyMarkdown()}
+              data-copied={copyFeedback.state === "copied" ? "" : undefined}
+              data-failed={copyFeedback.state === "failed" ? "" : undefined}
+            >
+              Copy response (Markdown)
+            </button>
+            <span
+              className="copy-status"
+              aria-live="polite"
+              aria-atomic="true"
+              data-state={copyFeedback.state}
+            >
+              {copyFeedback.message ? (
+                <span role="status">{copyFeedback.message}</span>
+              ) : null}
+            </span>
+          </span>
+          <span className="copy-control">
+            <button type="button" onClick={handleDownloadMarkdown}>
+              Download draft (.md)
+            </button>
+            <span
+              className="copy-status"
+              aria-live="polite"
+              aria-atomic="true"
+              data-state={downloadStatus ? "copied" : "idle"}
+            >
+              {downloadStatus ? (
+                <span role="status">{downloadStatus}</span>
+              ) : null}
+            </span>
+          </span>
+        </div>
       </form>
     </section>
   );

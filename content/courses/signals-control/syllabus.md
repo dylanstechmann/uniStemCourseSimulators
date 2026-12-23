@@ -1,6 +1,6 @@
 # Signals, Systems & Feedback Control
 
-**Maturity: partial. Version: 0.6.2.**
+**Maturity: partial. Version: 0.7.0.**
 
 Continuous and discrete signals, linear systems, frequency response, feedback, stability, and controller design for sensors, actuators, and biological regulation.
 
@@ -67,3 +67,5 @@ The title reflects a selected combination of signals/systems and feedback-contro
 Read source-map.json for module provenance and content/SOURCES_AND_LICENSES.md for the software/content license boundary. The discrete-time primer and course boundary were compared with MIT OCW 6.003 (Fall 2011) and 2.004 Dynamics and Control II (Spring 2008); no source asset was imported. Listed source courses are public curriculum comparators; no affiliation or equivalency is implied.
 
 The 0.6.0 expansion compares actual convolution, Laplace, proportional root-locus and first-order sampled readings with [6.003 Fall 2011 calendar](https://ocw.mit.edu/courses/6-003-signals-and-systems-fall-2011/pages/calendar/) Fourier/discrete/sampling lectures 14–22 and [2.004 Spring 2008 calendar](https://ocw.mit.edu/courses/2-004-dynamics-and-control-ii-spring-2008/pages/calendar/) root-locus/frequency lectures 25–34. Selected undergraduate [16.30 Fall 2010 lecture topics](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/) 2–4,5–16 and 20 support the bounded classical/state/digital companions. Existing models were covered; explicit Fourier-energy, proper compensator, state-information/observer and coupled sampled-stability derivations were absent or shallow. Local prerequisites differ from 6.003's 6.02,2.004's mechanics/E&M background and 16.30's classical-design/software expectations. Four reports and a synthetic lab do not reproduce their separate homework/exam/lab sequences or complete scope. No source prose, problem, code, figure or data is imported. The title remains a selected signals/control bridge, not three complete MIT courses; qualified review and measured workload remain open.
+
+The 0.7.0 Wave 12 mathematical-rigor pass upgrades all 20 core reading modules (`modules/*.md`) to unified multi-line display (`$$ ... $$`, 207 blocks) and inline (`$ ... $`, 1,427 expressions) KaTeX derivations and sets `accessibility.math_format` to `latex-with-text-alternative` while preserving every learning objective, synthetic numerical value, worked example, link-only reference, question bank item, retrieval card and limitation statement.

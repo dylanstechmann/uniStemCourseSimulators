@@ -8,39 +8,107 @@
 
 ## A calibration has a domain
 
-An affine calibration V_out=b+Gv_d can describe a channel only where it remains linear. With a stated output clamp, its observation model becomes clip(b+Gv_d+A_cv_c,V_min,V_max). An endpoint plateau can be compatible with many larger input amplitudes, so the affine inverse cannot be applied to every recorded value indiscriminately.
+An affine calibration $V_{\mathrm{out}} = b + G v_d$ can describe a channel only where it remains strictly inside its linear range. With a stated output clamp $[V_{\min}, V_{\max}]$ and common-mode leakage $A_c v_c$, the full observation model is piecewise:
 
-For a synthetic high-gain channel, stipulate G=100, b=0.10 V, A_c=0.010, output limits −1 to +1 V and valid common-mode range −1.5 to +1.5 V. With v_c=0, independently known differential inputs −5,0,+5 mV produce outputs −0.40,0.10,+0.60 V. All three are unsaturated and identify gain 100 and offset 0.10 V.
+$$
+V_{\mathrm{out}} = \mathrm{clip}\bigl(b + G v_d + A_c v_c,\; V_{\min},\; V_{\max}\bigr) =
+\begin{cases}
+V_{\min}, & b + G v_d + A_c v_c \le V_{\min}, \\
+b + G v_d + A_c v_c, & V_{\min} < b + G v_d + A_c v_c < V_{\max}, \\
+V_{\max}, & b + G v_d + A_c v_c \ge V_{\max}.
+\end{cases}
+$$
 
-Those parameters are declared constructions and public answer examples, not measurements of a particular front end. The common-mode coefficient is a separate supplied term rather than something proved absent by the zero-common-mode calibration. A known differential sweep alone cannot determine common-mode rejection or input-range validity under every operating condition.
+An endpoint plateau can be compatible with many larger input amplitudes, so the affine inverse $v_d = (V_{\mathrm{out}} - b)/G$ cannot be applied to every recorded value indiscriminately.
+
+For a synthetic high-gain channel, stipulate $G = 100$, $b = 0.10\,\mathrm{V}$, $A_c = 0.010$, output limits $V_{\min} = -1\,\mathrm{V}$ to $V_{\max} = +1\,\mathrm{V}$ and valid common-mode range $-1.5\,\mathrm{V}$ to $+1.5\,\mathrm{V}$. With $v_c = 0$, independently known differential inputs $v_d \in \{-5, 0, +5\}\,\mathrm{mV}$ produce outputs $\{-0.40, +0.10, +0.60\}\,\mathrm{V}$. All three lie strictly inside $(-1, +1)\,\mathrm{V}$ and recover exact gain and offset:
+
+$$
+\begin{aligned}
+G &= \frac{V_{\mathrm{out}}(+5\,\mathrm{mV}) - V_{\mathrm{out}}(-5\,\mathrm{mV})}{+0.005\,\mathrm{V} - (-0.005\,\mathrm{V})} = \frac{0.60\,\mathrm{V} - (-0.40\,\mathrm{V})}{0.010\,\mathrm{V}} = 100\,\mathrm{V/V}, \\
+b &= V_{\mathrm{out}}(0\,\mathrm{mV}) = 0.10\,\mathrm{V}.
+\end{aligned}
+$$
+
+Those parameters are declared constructions and public answer examples, not measurements of a particular front end. The common-mode coefficient $A_c$ is a separate supplied term rather than something proved absent by the zero-common-mode calibration. A known differential sweep alone cannot determine common-mode rejection or input-range validity under every operating condition.
 
 ## Headroom is not necessarily symmetric
 
-For v_c=0, positive linear headroom reaches v_d=(1−0.10)/100=9 mV. Negative headroom reaches (−1−0.10)/100=−11 mV. The limits differ because of the nonzero offset even though the output rails are symmetric. Using ±10 mV as a symmetric input range would overlook one side's early clipping and understate the other side's available interval.
+For $v_c = 0$, setting $b + G v_d$ equal to the upper and lower rails defines the exact unsaturated differential input interval:
 
-At +15 mV, the unclipped affine prediction is 1.60 V and the stipulated report is +1 V. Inverting that plateau as though linear gives (1−0.10)/100=9 mV, which does not recover the known 15 mV input. This is lost information, not a calibration precision error that can be corrected by adding more displayed digits.
+$$
+\begin{aligned}
+v_{d,\max} &= \frac{V_{\max} - b}{G} = \frac{+1.00\,\mathrm{V} - 0.10\,\mathrm{V}}{100} = +0.009\,\mathrm{V} = +9\,\mathrm{mV}, \\
+v_{d,\min} &= \frac{V_{\min} - b}{G} = \frac{-1.00\,\mathrm{V} - 0.10\,\mathrm{V}}{100} = -0.011\,\mathrm{V} = -11\,\mathrm{mV}.
+\end{aligned}
+$$
 
-For a separate low-gain condition G=20 with the same offset and clamp, the ±15 mV sweep remains unsaturated, spanning −0.20 to +0.40 V. That comparison can constrain the source input under the declared stable-source model. It also shows why an informative controlled gain change can distinguish range saturation from a changed generator, without claiming every actual movement artifact has that cause.
+The limits differ ($+9\,\mathrm{mV}$ vs. $-11\,\mathrm{mV}$) because of the nonzero offset $b = +0.10\,\mathrm{V}$ even though the output rails are symmetric ($\pm 1\,\mathrm{V}$). Using $\pm 10\,\mathrm{mV}$ as a symmetric input range would overlook positive-side early clipping and understate the negative-side available interval.
+
+At $v_d = +15\,\mathrm{mV}$, the unclipped affine prediction is $0.10 + 100(0.015) = 1.60\,\mathrm{V}$ and the stipulated report clamps to $+1\,\mathrm{V}$. Applying the linear inverse to that clipped plateau yields
+
+$$
+\hat{v}_{d,\mathrm{naive}} = \frac{1.00\,\mathrm{V} - 0.10\,\mathrm{V}}{100} = +9\,\mathrm{mV} \ne +15\,\mathrm{mV}.
+$$
+
+This is lost information, not a calibration precision error that can be corrected by adding more displayed digits.
+
+For a separate low-gain condition $G_{\mathrm{low}} = 20$ with the same offset $b = 0.10\,\mathrm{V}$ and clamp $\pm 1\,\mathrm{V}$, the $\pm 15\,\mathrm{mV}$ sweep remains completely unsaturated:
+
+$$
+V_{\mathrm{out,low}}(\pm 15\,\mathrm{mV}) = 0.10\,\mathrm{V} + 20(\pm 0.015\,\mathrm{V}) \in [-0.20\,\mathrm{V},\; +0.40\,\mathrm{V}] \subset (-1\,\mathrm{V},\, +1\,\mathrm{V}).
+$$
+
+That comparison can constrain the source input under the declared stable-source model. It also shows why an informative controlled gain change can distinguish range saturation from a changed generator, without claiming every actual movement artifact has that cause.
 
 ## Residuals expose a wrong fit domain
 
-Suppose a linear least-squares fit includes the high-gain channel's full −15,−5,0,+5,+15 mV sweep. The corresponding outputs are −1,−0.4,0.1,0.6,+1 V. Fitting all five as linear gives slope 70 and intercept 0.06 V rather than the unsaturated slope 100 and intercept 0.10. More points have not improved the model because some points violate its domain.
+Suppose an ordinary least-squares straight-line fit pools all five points of the high-gain channel's full sweep, $v_d = (-15, -5, 0, +5, +15)\,\mathrm{mV}$ with observed outputs $V = (-1.0, -0.40, +0.10, +0.60, +1.0)\,\mathrm{V}$. Because the mean input is $\bar{v}_d = 0$, the five-point OLS slope and intercept are
+
+$$
+\begin{aligned}
+\hat{G}_{\mathrm{all}} &= \frac{\sum_{k=1}^{5} v_{d,k} V_k}{\sum_{k=1}^{5} v_{d,k}^2} = \frac{(-0.015)(-1) + (-0.005)(-0.4) + 0 + (0.005)(0.6) + (0.015)(1)}{2(0.015)^2 + 2(0.005)^2} = \frac{0.035}{0.0005} = 70\,\mathrm{V/V}, \\
+\hat{b}_{\mathrm{all}} &= \frac{1}{5}\sum_{k=1}^{5} V_k = \frac{-1.0 - 0.4 + 0.1 + 0.6 + 1.0}{5} = \frac{0.30}{5} = 0.06\,\mathrm{V},
+\end{aligned}
+$$
+
+rather than the unsaturated slope $100$ and intercept $0.10\,\mathrm{V}$. More points have not improved the model because the clipped endpoints violate its linear domain and leave large structured residuals $r_k = V_k - (\hat{b}_{\mathrm{all}} + \hat{G}_{\mathrm{all}} v_{d,k})$.
 
 Inspect residuals, declared rails and independent input values instead of reporting only one fit statistic. A straight-line fit can compromise between interior and clipped data while hiding the physical reason for deviations. Conversely, a residual pattern can also come from nonlinear source response, reference error or drift. It suggests a model check rather than uniquely identifying saturation without the accompanying evidence.
 
 ## A separate baseline construction
 
-The lab stipulates another condition with zero differential and common-mode inputs but an offset b(t)=0.10+0.30exp(−t/0.50) V. At t=0.50 s it is approximately 0.210364 V. The excess above the final 0.10 V is a fraction exp(−1) of its initial excess. Subtracting the final baseline is necessary before fitting the logarithmic decay.
+The lab stipulates another condition with zero differential and common-mode inputs ($v_d = 0$, $v_c = 0$) and a time-varying exponential offset $b(t)$ settling toward $b_\infty = 0.10\,\mathrm{V}$ with initial excess $\Delta b_0 = 0.30\,\mathrm{V}$ and time constant $\tau_b = 0.50\,\mathrm{s}$:
 
-This exponential is a synthetic observation-model component, not a claim about one actual electrode polarization law. Its 0.50 s parameter is distinct from the preceding filter examples. A smooth baseline decay could arise from interface, bias-return, filter-state or other mechanisms. Independent equivalent-network or dummy-input information would be needed to connect a fitted parameter to a physical cause.
+$$
+\begin{aligned}
+b(t) &= b_\infty + \Delta b_0\,e^{-t/\tau_b} = 0.10 + 0.30\,e^{-t/0.50}\;\mathrm{V}, \\
+b(0.50\,\mathrm{s}) &= 0.10 + 0.30\,e^{-1} \approx 0.210364\,\mathrm{V}.
+\end{aligned}
+$$
+
+The excess above the final $0.10\,\mathrm{V}$ baseline is a fraction $e^{-1}$ of its initial excess at $t = \tau_b$. Subtracting $b_\infty$ before taking logarithms is essential to recover the true time constant:
+
+$$
+\frac{b(t) - b_\infty}{b(0) - b_\infty} = e^{-t/\tau_b} \implies \tau_b = -\frac{t}{\ln\!\left(\dfrac{b(t) - b_\infty}{b(0) - b_\infty}\right)}.
+$$
+
+Omitting $b_\infty$ (computing $-t/\ln(b(t)/b(0))$) biases the inferred decay time constant substantially. This exponential is a synthetic observation-model component, not a claim about one actual electrode polarization law. Its $0.50\,\mathrm{s}$ parameter is distinct from the preceding filter examples. A smooth baseline decay could arise from interface, bias-return, filter-state or other mechanisms. Independent equivalent-network or dummy-input information would be needed to connect a fitted parameter to a physical cause.
 
 The construction assumes the baseline condition is separate from the steady calibration sweep, so their offsets should not be pooled as though taken under one unchanged state. A real drift during calibration can bias slope and intercept if timing correlates with input. Record which parameters were held fixed and which were deliberately varied when interpreting a comparison.
 
 ## Common-mode checks add a constraint
 
-At v_d=0 and common modes −1 and +1 V, the same settled high-gain model produces 0.09 and 0.11 V. Their slope with common mode is 0.010 V/V, and combining it with differential gain 100 gives nominal CMRR 80 dB. A constant baseline cancels in the difference, but the validity of the input common-mode range remains an independent assumption.
+At $v_d = 0$ and common modes $v_c = -1\,\mathrm{V}$ and $v_c = +1\,\mathrm{V}$, the same settled high-gain model produces $V_{\mathrm{out}} = 0.09\,\mathrm{V}$ and $0.11\,\mathrm{V}$. Differencing cancels the constant baseline $b$ and isolates the common-mode leakage slope and nominal $\mathrm{CMRR}$:
 
-A high nominal rejection ratio does not prevent saturation if the actual input range or an internal stage is exceeded. Nor does one common-mode test establish rejection at all frequencies. The new data deliberately isolate selected terms; they do not validate the entire front end. Parameter recovery is conditional on the declared linear and clamp model.
+$$
+\begin{aligned}
+A_c &= \frac{V_{\mathrm{out}}(+1\,\mathrm{V}) - V_{\mathrm{out}}(-1\,\mathrm{V})}{+1\,\mathrm{V} - (-1\,\mathrm{V})} = \frac{0.11\,\mathrm{V} - 0.09\,\mathrm{V}}{2\,\mathrm{V}} = 0.010\,\mathrm{V/V}, \\
+\mathrm{CMRR}_{\mathrm{dB}} &= 20\log_{10}\!\left|\frac{G}{A_c}\right| = 20\log_{10}\!\left(\frac{100}{0.010}\right) = 80\,\mathrm{dB}.
+\end{aligned}
+$$
+
+A constant baseline cancels in the difference, but the validity of the input common-mode range ($\pm 1.5\,\mathrm{V}$) remains an independent assumption. A high nominal rejection ratio does not prevent saturation if the actual input range or an internal stage is exceeded. Nor does one common-mode test establish rejection at all frequencies. The new data deliberately isolate selected terms; they do not validate the entire front end. Parameter recovery is conditional on the declared linear and clamp model.
 
 ## Evidence for the preserved case
 
@@ -50,7 +118,7 @@ An adequate discussion distinguishes known reference inputs from fitted outputs,
 
 ## Worked example
 
-Fit the three unsaturated points to recover G=100 and b=0.10. Compute +9 and −11 mV headroom before interpreting the ±15 mV reports. Compare the five-point compromised fit with interior calibration. For the independent drifting condition, subtract the 0.10 V final baseline and infer the exponential time scale from excess ratios. Use common-mode points to recover the separate leakage coefficient.
+Fit the three unsaturated points $(-5, 0, +5)\,\mathrm{mV}$ to recover $G = 100$ and $b = 0.10\,\mathrm{V}$. Compute $+9\,\mathrm{mV}$ and $-11\,\mathrm{mV}$ headroom before interpreting the $\pm 15\,\mathrm{mV}$ reports. Compare the five-point compromised fit ($G = 70$, $b = 0.06\,\mathrm{V}$) with interior calibration. For the independent drifting condition, subtract the $0.10\,\mathrm{V}$ final baseline and infer the exponential time scale ($\tau_b = 0.50\,\mathrm{s}$) from excess ratios. Use common-mode points ($\pm 1\,\mathrm{V} \mapsto 0.09, 0.11\,\mathrm{V}$) to recover the separate leakage coefficient ($0.010\,\mathrm{V/V}$, $80\,\mathrm{dB}$).
 
 ## Common mistakes
 

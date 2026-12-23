@@ -25,7 +25,7 @@ def test_design_reading_objectives_and_preserved_practice():
         "Randomize at the level where the intervention is assigned.",
         "three to each condition at random within every day",
         "residual-versus-fitted plot",
-        "24 experimental units",
+        "$24$ experimental units",
         "cannot separate their effects",
     ):
         assert concept.lower() in text.lower()

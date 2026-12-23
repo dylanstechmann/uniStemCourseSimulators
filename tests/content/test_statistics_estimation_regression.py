@@ -24,8 +24,8 @@ def test_estimation_reading_objectives_and_preserved_practice():
     for concept in (
         "repeated many times",
         "does not mean there is a 95% probability",
-        "2.0/√25 = 0.40 mm",
-        "[3.17, 4.83] mm",
+        r"\frac{2.0}{\sqrt{25}} = 0.40\text{ mm}",
+        r"[3.17,\; 4.83]\text{ mm}",
         "Precision is not accuracy.",
         "regression to the mean",
     ):

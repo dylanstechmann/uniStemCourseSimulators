@@ -1,4 +1,7 @@
+import { useId, useState } from "react";
 import type { Attempt, Course, Gradebook } from "../types";
+
+type ObjectiveStatusFilter = "all" | "needs_practice" | "met";
 
 export function GradebookView({
   gradebook,
@@ -9,7 +12,35 @@ export function GradebookView({
   attempts: Attempt[];
   course: Course;
 }) {
+  const [statusFilter, setStatusFilter] =
+    useState<ObjectiveStatusFilter>("all");
+  const progressLabelId = useId();
   const objectives = [...course.outcomes, ...course.lesson_objectives];
+  const evidenceEntries = Object.entries(gradebook.objective_evidence);
+  const totalObjectives = evidenceEntries.length;
+  const totalItems = evidenceEntries.reduce(
+    (sum, [, evidence]) => sum + evidence.item_count,
+    0,
+  );
+  const attemptedItems = evidenceEntries.reduce(
+    (sum, [, evidence]) => sum + evidence.attempted_items,
+    0,
+  );
+  const metCount = evidenceEntries.filter(
+    ([, evidence]) => evidence.status === "provisional_practice_mastery",
+  ).length;
+  const needsCount = totalObjectives - metCount;
+  const coveragePct =
+    totalItems > 0 ? Math.round((attemptedItems / totalItems) * 100) : 0;
+  const filteredEvidence = evidenceEntries.filter(([, evidence]) => {
+    if (statusFilter === "met") {
+      return evidence.status === "provisional_practice_mastery";
+    }
+    if (statusFilter === "needs_practice") {
+      return evidence.status !== "provisional_practice_mastery";
+    }
+    return true;
+  });
   return (
     <>
       {gradebook.course_grade && (
@@ -78,31 +109,83 @@ export function GradebookView({
           )}
           % best points. This is a study signal, not a mastery certification.
         </p>
-        <div
-          className="table-scroll"
-          role="region"
-          aria-label="Scrollable practice evidence table"
-          tabIndex={0}
-        >
-          <table>
-            <caption>
-              Best reviewed result per distinct formative question; retries do
-              not count as new items. Automatic scores remain in attempt
-              history.
-            </caption>
-            <thead>
-              <tr>
-                <th scope="col">Objective</th>
-                <th scope="col">Attempts</th>
-                <th scope="col">Correct results</th>
-                <th scope="col">Distinct items</th>
-                <th scope="col">Best points on attempted items</th>
-                <th scope="col">Practice indicator</th>
-              </tr>
-            </thead>
-            <tbody>
-              {Object.entries(gradebook.objective_evidence).map(
-                ([id, evidence]) => (
+        {totalItems > 0 && (
+          <div className="track-progress gradebook-progress">
+            <div className="track-progress-header">
+              <span id={progressLabelId} className="track-progress-label">
+                Distinct practice coverage: {attemptedItems} of {totalItems}{" "}
+                distinct items attempted ({coveragePct}%) · {metCount} of{" "}
+                {totalObjectives} provisional indicators met
+              </span>
+            </div>
+            <progress
+              className="track-progress-bar"
+              value={attemptedItems}
+              max={totalItems}
+              aria-labelledby={progressLabelId}
+            />
+          </div>
+        )}
+        {totalObjectives > 0 && (
+          <div
+            className="gradebook-filters"
+            role="group"
+            aria-label="Filter objectives by practice status"
+          >
+            <button
+              type="button"
+              aria-pressed={statusFilter === "all"}
+              onClick={() => setStatusFilter("all")}
+            >
+              All objectives ({totalObjectives})
+            </button>
+            <button
+              type="button"
+              aria-pressed={statusFilter === "needs_practice"}
+              onClick={() => setStatusFilter("needs_practice")}
+            >
+              Needs practice ({needsCount})
+            </button>
+            <button
+              type="button"
+              aria-pressed={statusFilter === "met"}
+              onClick={() => setStatusFilter("met")}
+            >
+              Indicator met ({metCount})
+            </button>
+          </div>
+        )}
+        {totalObjectives > 0 && filteredEvidence.length === 0 ? (
+          <p className="muted" role="status">
+            {statusFilter === "met"
+              ? "No objectives meet the provisional practice indicator yet. Switch to All objectives or Needs practice to review remaining objectives."
+              : "All listed objectives currently meet the provisional practice indicator. Switch to All objectives or Indicator met to review them."}
+          </p>
+        ) : (
+          <div
+            className="table-scroll"
+            role="region"
+            aria-label="Scrollable practice evidence table"
+            tabIndex={0}
+          >
+            <table>
+              <caption>
+                Best reviewed result per distinct formative question; retries do
+                not count as new items. Automatic scores remain in attempt
+                history.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Objective</th>
+                  <th scope="col">Attempts</th>
+                  <th scope="col">Correct results</th>
+                  <th scope="col">Distinct items</th>
+                  <th scope="col">Best points on attempted items</th>
+                  <th scope="col">Practice indicator</th>
+                </tr>
+              </thead>
+              <tbody>
+                {filteredEvidence.map(([id, evidence]) => (
                   <tr key={id}>
                     <th scope="row">
                       {objectives.find((objective) => objective.id === id)
@@ -120,15 +203,13 @@ export function GradebookView({
                     </td>
                     <td>{evidence.status.replaceAll("_", " ")}</td>
                   </tr>
-                ),
-              )}
-            </tbody>
-          </table>
-        </div>
-        {Object.keys(gradebook.objective_evidence).length === 0 && (
-          <p>No practice evidence recorded yet.</p>
+                ))}
+              </tbody>
+            </table>
+          </div>
         )}
-        {Object.keys(gradebook.objective_evidence).length > 0 && (
+        {totalObjectives === 0 && <p>No practice evidence recorded yet.</p>}
+        {totalObjectives > 0 && (
           <p className="muted">
             Correct-result counts reflect attempt history; repeated attempts do
             not increase distinct-item coverage.

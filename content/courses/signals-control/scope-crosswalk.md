@@ -18,3 +18,7 @@ The scope crosswalk is a maintainer and learner reference. Existing lesson IDs r
 ## Selected state and implementation extension (0.6.0)
 
 The [16.30 Fall 2010 syllabus](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/syllabus/) and [lecture topics](https://ocw.mit.edu/courses/16-30-feedback-control-systems-fall-2010/pages/lecture-notes/) supply link-only support for a narrow two-state feedback/observer and hidden-mode treatment, plus classical lead and digital connections. Its classical-design/MATLAB/Simulink prerequisites and broader LQR/LQG/nonlinear/robust curriculum are not reproduced. This does not add a third complete source course to the local promise. The exact sampled PI foundation derives one declared old-integrator matrix and its second-order Schur conditions; timing, delay and saturation changes require new equations. The earlier direct-feedthrough recurrence and one-step held plant are explicitly distinguished. Continuous/discrete Fourier examples fix normalization and energy tails without claiming the complete 6.003 transform sequence. All examples are original; no source assessment or software is imported.
+
+## What 0.7.0 changed
+
+Wave 12 upgrades all 20 core reading modules (`modules/*.md`) to multi-line display (`207` blocks) and inline (`1,427` expressions) KaTeX derivations and sets `accessibility.math_format` to `latex-with-text-alternative` without changing the comparator map, lesson objectives, practice items, seeded alternates, retrieval cards or recorded scope gaps.

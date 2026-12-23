@@ -31,7 +31,7 @@ def test_biochemistry_review_snapshot_matches_public_package():
     )
 
     assert actual["course_id"] == "biochemistry"
-    assert actual["content_version"] == "0.8.1"
+    assert actual["content_version"] == "0.9.0"
     assert re.search(
         r"Public package archive SHA-256:\*\*\s*`([0-9a-f]{64})`", snapshot
     ).group(1) == actual["package_sha256"]
@@ -109,5 +109,8 @@ def test_binding_equilibrium_worked_example_closes_mass_balance():
     assert complex_amount == 15.0
     assert receptor_free * ligand_free / complex_amount == kd
     assert complex_amount <= min(receptor_total, ligand_total)
-    assert "(95 − √(95² − 4·20·60))/2 = (95 − 65)/2 = 15 nM" in lesson
+    assert (
+        r"x &= \frac{95 - \sqrt{95^2 - 4 \cdot 20 \cdot 60}}{2} "
+        r"= \frac{95 - \sqrt{9025 - 4800}}{2} = \frac{95 - 65}{2} = 15\;\mathrm{nM}"
+    ) in lesson
     assert "a 1 nM, or 6.7%, overestimate" in lesson

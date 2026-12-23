@@ -40,6 +40,9 @@ def test_free_energy_examples_reproduce_the_displayed_values():
     assert nadh_oxygen_delta_g0 == pytest.approx(-219, abs=0.2)
     assert isomerization_delta_g == pytest.approx(-2.72, abs=0.01)
     assert isomerization_equilibrium == pytest.approx(0.144, abs=0.001)
-    assert "Strictly, Q is dimensionless" in lesson
-    assert "aᵢ = [i]/c°" in lesson
-    assert "Q = a_ADP a_Pᵢ/a_ATP = 3.0×10⁻⁴" in lesson
+    assert "Strictly, $Q$ is dimensionless" in lesson
+    assert r"$a_i = [i]/c^\circ$" in lesson
+    assert (
+        r"Q &= \frac{a_{\mathrm{ADP}}\,a_{\mathrm{P_i}}}{a_{\mathrm{ATP}}} "
+        r"= \frac{(3.0 \times 10^{-4})(3.0 \times 10^{-3})}{3.0 \times 10^{-3}} = 3.0 \times 10^{-4}"
+    ) in lesson

@@ -1,8 +1,37 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { api, errorMessage } from "../api";
 import type { CourseSummary, NotebookNote, NotebookPage } from "../types";
 
 const pageSize = 50;
+
+function buildNotebookMarkdown(
+  items: NotebookNote[],
+  filterSummary: string | null,
+): string {
+  const lines: string[] = [
+    "# uniStemCourseSimulators — Private Study Notes",
+    "",
+    "> Private study notes exported from your session. Notes are ungraded personal study records.",
+    "",
+  ];
+  if (filterSummary) {
+    lines.push(`- **Filter:** ${filterSummary}`);
+  }
+  lines.push(`- **Exported notes:** ${items.length}`, "");
+  for (const note of items) {
+    lines.push(
+      `## ${note.course_title} — ${note.lesson_title}`,
+      "",
+      `- **Course ID:** \`${note.course_id}\``,
+      `- **Lesson ID:** \`${note.lesson_id}\``,
+      `- **Saved:** ${note.updated_at}`,
+      "",
+      note.body,
+      "",
+    );
+  }
+  return `${lines.join("\n").trimEnd()}\n`;
+}
 
 export function NotebookView({
   hasSession,
@@ -20,8 +49,11 @@ export function NotebookView({
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const [refreshKey, setRefreshKey] = useState(0);
+  const [exportStatus, setExportStatus] = useState("");
+  const lastExportMessageRef = useRef("");
 
   useEffect(() => {
+    setExportStatus("");
     let active = true;
     if (!hasSession) {
       setPage(null);
@@ -76,6 +108,40 @@ export function NotebookView({
   const hasFilters = Boolean(query.trim() || courseId);
   const items: NotebookNote[] = page?.items ?? [];
   const total = page?.total ?? 0;
+  const filterParts: string[] = [];
+  if (query.trim()) {
+    filterParts.push(`search “${query.trim()}”`);
+  }
+  if (courseId) {
+    const selectedCourse = courses.find((course) => course.id === courseId);
+    filterParts.push(`course “${selectedCourse?.title || courseId}”`);
+  }
+  const filterSummary = filterParts.length > 0 ? filterParts.join(", ") : null;
+
+  function handleDownloadNotes() {
+    const markdown = buildNotebookMarkdown(items, filterSummary);
+    const blob = new Blob([markdown], {
+      type: "text/markdown;charset=utf-8",
+    });
+    const url = URL.createObjectURL(blob);
+    try {
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = "uni-stem-study-notes.md";
+      document.body.append(link);
+      link.click();
+      link.remove();
+    } finally {
+      URL.revokeObjectURL(url);
+    }
+    const noun = items.length === 1 ? "note" : "notes";
+    let message = `Downloaded ${items.length} ${noun} as Markdown.`;
+    if (message === lastExportMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastExportMessageRef.current = message;
+    setExportStatus(message);
+  }
 
   return (
     <>
@@ -147,11 +213,30 @@ export function NotebookView({
           ) : null}
           {!loading && !error ? (
             <>
-              <p className="notebook-result-count" aria-live="polite">
-                {hasFilters
-                  ? `${total} matching ${total === 1 ? "note" : "notes"}`
-                  : `${total} saved ${total === 1 ? "note" : "notes"}`}
-              </p>
+              <div className="notebook-toolbar">
+                <p className="notebook-result-count" aria-live="polite">
+                  {hasFilters
+                    ? `${total} matching ${total === 1 ? "note" : "notes"}`
+                    : `${total} saved ${total === 1 ? "note" : "notes"}`}
+                </p>
+                {items.length > 0 && (
+                  <div className="notebook-actions">
+                    <button type="button" onClick={handleDownloadNotes}>
+                      Download notes (.md)
+                    </button>
+                    <span
+                      className="copy-status"
+                      aria-live="polite"
+                      aria-atomic="true"
+                      data-state={exportStatus ? "copied" : "idle"}
+                    >
+                      {exportStatus ? (
+                        <span role="status">{exportStatus}</span>
+                      ) : null}
+                    </span>
+                  </div>
+                )}
+              </div>
               {items.length ? (
                 <div className="notebook-results">
                   {items.map((note) => (

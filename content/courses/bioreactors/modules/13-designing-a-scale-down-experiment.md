@@ -12,45 +12,123 @@ By the end of this lesson, you should be able to:
 
 ## The excursion that mixing allows
 
-**Synthetic observation:** a large vessel holds 1.0 × 10⁷ cells/mL with an uptake of 2.0 × 10⁻¹⁰ mmol/(cell·h), so OUR = 2.0 mmol/(L·h) = 5.56 × 10⁻⁴ mmol/(L·s). The bulk dissolved oxygen is 0.1 mmol/L, the critical level is 0.03 mmol/L, and tracer tests give a mixing time of 120 s (against 15 s in the small vessel). In a region with no oxygen supply, the dissolved oxygen falls at the rate OUR. A cell that stays 120 s in such a region sees a fall of OUR × t = 5.56 × 10⁻⁴ × 120 = **0.0667 mmol/L**, from 0.1 to 0.0333 mmol/L, just above the critical level. The dissolved oxygen reaches the critical level after (0.1 − 0.03)/(OUR) = **126 s** and zero after 0.1/OUR = **180 s**, so a cell whose residence in the unsupplied zone is 50% longer than average is anoxic. In the small vessel a cell stays in such a region for only about 15 s, and the fall is only 0.0083 mmol/L. The ratio of the oxygen consumed in one mixing time to the bulk oxygen, Da = OUR × t_mix/C_bulk, is 0.67 in the large vessel and 0.08 in the small one; when it approaches 1, cells deplete the oxygen before mixing restores it. The mechanism is plausible, but plausibility is not evidence: the cell-line explanation is not excluded.
+In a poorly mixed region receiving negligible oxygen transfer ($\mathrm{OTR} \approx 0$), dissolved oxygen drops linearly at the cellular uptake rate $\mathrm{OUR}$ until the fluid packet returns to the aerated zone. Over a residence time equal to the mixing time $t_{\mathrm{mix}}$, this zero-order depletion model defines the concentration drop $\Delta C$, the time to reach the critical concentration $C_{\mathrm{crit}}$, the time to complete anoxia, and the dimensionless oxygen Damköhler number $\mathrm{Da}$:
+
+$$
+\begin{aligned}
+\frac{\mathrm{d}C}{\mathrm{d}t} &= -\mathrm{OUR}
+  \implies \Delta C(t_{\mathrm{mix}}) = \mathrm{OUR}\cdot t_{\mathrm{mix}}, \\[6pt]
+t_{\mathrm{crit}} &= \frac{C_{\mathrm{bulk}} - C_{\mathrm{crit}}}{\mathrm{OUR}}, \qquad
+t_{\mathrm{anox}} = \frac{C_{\mathrm{bulk}}}{\mathrm{OUR}}, \qquad
+\mathrm{Da} = \frac{\mathrm{OUR}\cdot t_{\mathrm{mix}}}{C_{\mathrm{bulk}}} = \frac{t_{\mathrm{mix}}}{t_{\mathrm{anox}}}.
+\end{aligned}
+$$
+
+**Synthetic observation:** a large vessel holds $X = 1.0 \times 10^7\ \mathrm{cells/mL}$ ($1.0 \times 10^{10}\ \mathrm{cells/L}$) with specific uptake $q = 2.0 \times 10^{-10}\ \mathrm{mmol/(cell\cdot h)}$, bulk dissolved oxygen $C_{\mathrm{bulk}} = 0.10\ \mathrm{mmol/L}$, critical level $C_{\mathrm{crit}} = 0.03\ \mathrm{mmol/L}$, and tracer mixing time $t_{\mathrm{mix}} = 120\ \mathrm{s}$ (against $15\ \mathrm{s}$ in the small vessel):
+
+$$
+\begin{aligned}
+\mathrm{OUR} &= (2.0 \times 10^{-10})(1.0 \times 10^{10})
+              = 2.0\ \mathrm{mmol/(L\cdot h)}
+              = \frac{2.0}{3600}\ \mathrm{mmol/(L\cdot s)}
+              \approx 5.56 \times 10^{-4}\ \mathrm{mmol/(L\cdot s)}, \\[6pt]
+\Delta C(120\ \mathrm{s}) &= (5.56 \times 10^{-4})(120) \approx 0.0667\ \mathrm{mmol/L}
+  \implies C(120\ \mathrm{s}) = 0.10 - 0.0667 = 0.0333\ \mathrm{mmol/L}, \\[4pt]
+t_{\mathrm{crit}} &= \frac{0.10 - 0.03}{5.56 \times 10^{-4}} = 126\ \mathrm{s}, \qquad
+t_{\mathrm{anox}} = \frac{0.10}{5.56 \times 10^{-4}} = 180\ \mathrm{s}, \\[6pt]
+\Delta C(15\ \mathrm{s}) &= (5.56 \times 10^{-4})(15) \approx 0.0083\ \mathrm{mmol/L}, \\[4pt]
+\mathrm{Da}_{\mathrm{large}} &= \frac{0.0667}{0.10} \approx 0.67, \qquad
+\mathrm{Da}_{\mathrm{small}} = \frac{0.0083}{0.10} \approx 0.08.
+\end{aligned}
+$$
+
+In the large vessel, a cell spending $120\ \mathrm{s}$ in an unsupplied zone falls to $0.0333\ \mathrm{mmol/L}$—just above $C_{\mathrm{crit}} = 0.03\ \mathrm{mmol/L}$—and any cell spending $50\%$ longer than average ($180\ \mathrm{s}$) becomes completely anoxic. In the small vessel the excursion is only $0.0083\ \mathrm{mmol/L}$ ($\mathrm{Da} = 0.08$). When $\mathrm{Da}$ approaches $1$, cells deplete oxygen before mixing restores it. The mixing mechanism is plausible, but plausibility is not evidence: the cell-line explanation is not yet excluded.
 
 ## A scale-down experiment
 
-A two-compartment scale-down system couples a stirred tank, which is well mixed and controlled, to a recirculation loop in which no oxygen is supplied, with a loop residence time of 120 s matched to the excursion computed above, at the same cell density, uptake, medium and perfusion. The control arm is the same tank without the loop, or with the loop oxygenated. The two arms differ in one thing, the excursion, and everything else (seed bank, medium lot, controller settings, sampling) is matched.
+A two-compartment scale-down system couples a stirred tank, which is well mixed and controlled, to a plug-flow recirculation loop in which no oxygen is supplied, with a loop residence time $\tau_{\mathrm{loop}} = V_{\mathrm{loop}}/Q_{\mathrm{recirc}} = 120\ \mathrm{s}$ matched to the excursion computed above, at the same cell density, uptake, medium, and perfusion rate. The control arm is the same tank without the loop, or with the loop oxygenated. The two arms differ in one thing—the excursion—while seed bank, medium lot, controller settings, and sampling are matched.
 
 ## Two factors: environment and passage
 
-A single comparison of loop against control cannot tell mixing from instability if the cells have changed. So the experiment crosses the environment with the passage number of the same seed bank, early and late, where late matches the age of the cells in the large vessel. **Synthetic outcome** (viability, percent):
+A single comparison of loop against control cannot separate mixing from instability if the cells have changed with age. Crossing environment ($E$: control vs. loop) with passage ($P$: early vs. late from the same seed bank, where late matches the age of cells in the large vessel) produces a $2 \times 2$ factorial design. **Synthetic outcome** (viability, percent):
 
 | Passage | Control (well mixed) | Loop (matched excursion) |
 |---|---:|---:|
 | Early | 95% | 88% |
 | Late | 94% | 78% |
 
-The effect of the loop is the average of its effect at each passage, **(−7 + (−16))/2 = −11.5** points; the effect of passage is **−5.5** points; and the interaction is half the difference between the loop effects, **(−16 − (−7))/2 = −4.5** points. Reading it: in the well-mixed control, late-passage cells keep their viability (−1 points), which argues against general instability of this cell line over the passages tested; the loop lowers viability at both passages, which supports the mixing explanation; and the larger loss at late passage (−16 against −7) suggests that cell sensitivity to the excursion grows with passage, which is a separate finding that needs its own test. Had the passage effect appeared in both arms and the loop effect been small, the data would have pointed to the cell line instead.
+Computing the simple effects, main effects, and interaction from the four cell means ($y_{\mathrm{EC}} = 95$, $y_{\mathrm{EL}} = 88$, $y_{\mathrm{LC}} = 94$, $y_{\mathrm{LL}} = 78$):
+
+$$
+\begin{aligned}
+\Delta_{\mathrm{loop}}(\text{early}) &= 88 - 95 = -7\ \text{points}, \qquad
+\Delta_{\mathrm{loop}}(\text{late}) = 78 - 94 = -16\ \text{points}, \\[6pt]
+E_{\mathrm{loop}} &= \frac{-7 + (-16)}{2} = -11.5\ \text{points}, \\[4pt]
+E_{\mathrm{passage}} &= \frac{(94 - 95) + (78 - 88)}{2} = \frac{-1 + (-10)}{2} = -5.5\ \text{points}, \\[4pt]
+E_{\mathrm{loop \times passage}} &= \frac{-16 - (-7)}{2} = -4.5\ \text{points}.
+\end{aligned}
+$$
+
+Reading the decomposition: in the well-mixed control, late-passage cells retain their viability ($-1$ point), which argues against general instability of this cell line over the passages tested; the loop lowers viability at both passages, supporting the mixing explanation; and the larger drop at late passage ($-16$ vs. $-7$, interaction $-4.5$ points) suggests that sensitivity to oxygen excursions increases with passage, a distinct finding requiring its own follow-up test. Had the passage effect appeared in both arms while the loop effect remained small, the evidence would have pointed to cell-line instability instead.
 
 ## Replication, sampling and measurement
 
-The independent unit is a culture seeded separately from the bank, not a sample from a culture. With a standard deviation of 3 points between cultures and a smallest difference of interest of 6 points, the normal approximation gives n = 2 (1.96 + 0.8416)² 3²/6² = 3.92, so 4 cultures per group, but the exact t calculation gives a power of 0.66 at 4, 0.79 at 5 and 0.88 at 6: **6 per group** are needed for 80%. In the two-by-two design every culture contributes to both main effects, so 3 cultures in each of the four cells (12 in all) give each main effect a standard error of σ/√n = 3/√3 = **1.73** points, the precision of a six-per-group comparison, although the interaction is estimated less precisely. Sampling should be spatial and temporal: dissolved-oxygen probes at several positions, samples from several ports and at fixed times after feed, with the position and time recorded; viability and metabolite methods should be calibrated against known mixtures; and counts should be made blind to the arm.
+The independent unit of replication is a culture seeded separately from the bank, not repeated samples drawn from one vessel. For a two-sided $\alpha = 0.05$ test with $80\%$ power ($\beta = 0.20$), between-culture standard deviation $\sigma = 3.0$ points, and minimum difference of interest $\Delta = 6.0$ points, the normal-theory sample-size formula underestimates the required $n$ because degrees of freedom are small:
+
+$$
+\begin{aligned}
+n_{\mathrm{normal}} &= \frac{2\,(z_{1-\alpha/2} + z_{1-\beta})^2\,\sigma^2}{\Delta^2}
+                     = \frac{2\,(1.96 + 0.8416)^2 \times 3.0^2}{6.0^2}
+                     \approx 3.92 \implies 4\ \text{per group}, \\[6pt]
+\text{Exact two-sample } t\text{ power:}\quad
+  \text{power}(n=4) &\approx 0.66, \quad
+  \text{power}(n=5) \approx 0.79, \quad
+  \text{power}(n=6) \approx 0.88 \implies n = 6\ \text{per group}.
+\end{aligned}
+$$
+
+In the $2 \times 2$ factorial design, every culture contributes to both main effects. Placing $n_{\mathrm{cell}} = 3$ independent cultures in each of the $4$ cells ($12$ cultures total, $6$ at each factor level) achieves the same main-effect precision as a six-per-group two-arm comparison:
+
+$$
+\mathrm{SE}(\text{main effect})
+  = \sigma\sqrt{\frac{1}{2 n_{\mathrm{cell}}} + \frac{1}{2 n_{\mathrm{cell}}}}
+  = \frac{\sigma}{\sqrt{n_{\mathrm{cell}}}}
+  = \frac{3.0}{\sqrt{3}}
+  \approx 1.73\ \text{points},
+$$
+
+although the interaction contrast carries larger variance than a main effect when estimated from the same cells. Sampling should be spatial and temporal: dissolved-oxygen probes at multiple positions, samples from multiple ports at fixed times after feed with position and timestamp recorded, viability and metabolite assays calibrated against known mixtures, and cell counts performed blind to the experimental arm.
 
 ## Common mistakes
 
 - Treating a plausible mechanism as an explanation without a matched control.
 - Changing the environment and the cells at once.
 - Counting samples from one culture as replicates.
-- Taking the number of cultures from a normal approximation without checking the exact power.
+- Taking the number of cultures from a normal approximation without checking the exact $t$ power.
 - Sampling from a single port and assuming that it represents the vessel.
 - Reporting viability without saying how the method was calibrated.
 
 ## Worked example
 
-**Problem.** A synthetic perfusion culture holds 6.0 × 10⁶ cells/mL (2.0 × 10⁻¹⁰ mmol/(cell·h)), with bulk dissolved oxygen 0.08 mmol/L, critical level 0.03 mmol/L and a mixing time of 90 s. In a two-by-two scale-down, the viabilities are early/control 92%, early/loop 90%, late/control 80% and late/loop 78%. Find the oxygen fall in one mixing time, the time to the critical level, the loop and passage effects and the interaction, and say which explanation the data favor.
+**Problem.** A synthetic perfusion culture holds $X = 6.0 \times 10^6\ \mathrm{cells/mL}$ ($q = 2.0 \times 10^{-10}\ \mathrm{mmol/(cell\cdot h)}$), with bulk dissolved oxygen $C_{\mathrm{bulk}} = 0.08\ \mathrm{mmol/L}$, critical level $C_{\mathrm{crit}} = 0.03\ \mathrm{mmol/L}$, and a mixing time $t_{\mathrm{mix}} = 90\ \mathrm{s}$. In a $2 \times 2$ scale-down, viabilities are early/control $92\%$, early/loop $90\%$, late/control $80\%$, and late/loop $78\%$. Find the oxygen fall in one mixing time, the time to the critical level, the loop and passage effects, and the interaction, and say which explanation the data favor.
 
-**Step 1: oxygen.** OUR = 1.2 mmol/(L·h) = 3.33 × 10⁻⁴ mmol/(L·s); the fall in 90 s is 0.030 mmol/L, leaving 0.050 mmol/L; the critical level is reached after 150 s; Da = 0.38.
+$$
+\begin{aligned}
+\text{Step 1 (oxygen excursion):}\quad
+  \mathrm{OUR} &= (2.0 \times 10^{-10})(6.0 \times 10^9) = 1.2\ \mathrm{mmol/(L\cdot h)}
+                = 3.33 \times 10^{-4}\ \mathrm{mmol/(L\cdot s)}, \\[4pt]
+  \Delta C(90\ \mathrm{s}) &= (3.33 \times 10^{-4})(90) = 0.030\ \mathrm{mmol/L}
+    \implies C(90\ \mathrm{s}) = 0.050\ \mathrm{mmol/L}, \\[4pt]
+  t_{\mathrm{crit}} &= \frac{0.08 - 0.03}{3.33 \times 10^{-4}} = 150\ \mathrm{s}, \qquad
+  \mathrm{Da} = \frac{0.030}{0.08} \approx 0.38, \\[6pt]
+\text{Step 2 (factorial effects):}\quad
+  E_{\mathrm{loop}} &= \frac{(90 - 92) + (78 - 80)}{2} = -2.0\ \text{points}, \\[4pt]
+  E_{\mathrm{passage}} &= \frac{(80 - 92) + (78 - 90)}{2} = -12.0\ \text{points}, \\[4pt]
+  E_{\mathrm{loop \times passage}} &= \frac{(78 - 80) - (90 - 92)}{2} = 0.0\ \text{points}.
+\end{aligned}
+$$
 
-**Step 2: effects.** Loop = −2.0 points; passage = −12.0 points; interaction = 0.0 points.
-
-**Step 3: reading.** The passage effect is large in both arms and the loop effect is small, so the data favor cell-line instability over a mixing limitation, even though the mixing time would allow a small excursion.
+**Step 3 (reading the evidence):** The passage effect ($-12.0$ points) is large in both arms while the loop effect ($-2.0$ points) is small and the interaction is zero, so the data favor cell-line instability over a mixing limitation, even though the mixing time permits a modest oxygen excursion ($\mathrm{Da} = 0.38$).
 
 ## Limits of this lesson
 
