@@ -10,10 +10,10 @@ const PLOT_W = WIDTH - PAD.left - PAD.right;
 const PLOT_H = HEIGHT - PAD.top - PAD.bottom;
 
 const TONE_COLOR: Record<string, string> = {
-  primary: "#174b3a",
-  secondary: "#9a3029",
-  tertiary: "#245582",
-  accent: "#7a4d0b",
+  primary: "var(--pine)",
+  secondary: "var(--legend-secondary)",
+  tertiary: "var(--legend-tertiary)",
+  accent: "var(--warn-ink)",
 };
 
 function dashFor(style: CurveSeries["style"]): string | undefined {
@@ -92,8 +92,8 @@ function CurveFigure({
           y={PAD.top}
           width={PLOT_W}
           height={PLOT_H}
-          fill="#ffffff"
-          stroke="#d9e3d9"
+          fill="var(--graph-bg)"
+          stroke="var(--graph-border)"
         />
         {yTicks.map((tick, idx) => {
           const py = mapY(tick);
@@ -104,14 +104,14 @@ function CurveFigure({
                 y1={py}
                 x2={PAD.left + PLOT_W}
                 y2={py}
-                stroke="#edf2ed"
+                stroke="var(--graph-grid)"
               />
               <text
                 x={PAD.left - 8}
                 y={py + 4}
                 textAnchor="end"
                 fontSize="11"
-                fill="#44524a"
+                fill="var(--muted)"
               >
                 {fmtTick(tick)}
               </text>
@@ -127,14 +127,14 @@ function CurveFigure({
                 y1={PAD.top}
                 x2={px}
                 y2={PAD.top + PLOT_H}
-                stroke="#edf2ed"
+                stroke="var(--graph-grid)"
               />
               <text
                 x={px}
                 y={PAD.top + PLOT_H + 16}
                 textAnchor="middle"
                 fontSize="11"
-                fill="#44524a"
+                fill="var(--muted)"
               >
                 {fmtTick(tick)}
               </text>
@@ -147,7 +147,7 @@ function CurveFigure({
             y1={mapY(0)}
             x2={PAD.left + PLOT_W}
             y2={mapY(0)}
-            stroke="#7c8f83"
+            stroke="var(--graph-axis)"
             strokeWidth="1.2"
           />
         )}
@@ -173,7 +173,7 @@ function CurveFigure({
                   cy={mapY(marker.y)}
                   r="4.5"
                   fill={color}
-                  stroke="#ffffff"
+                  stroke="var(--graph-bg)"
                   strokeWidth="1.5"
                 />
               )}
@@ -227,7 +227,7 @@ function CurveFigure({
           textAnchor="middle"
           fontSize="12"
           fontWeight="600"
-          fill="#1c2822"
+          fill="var(--graph-text)"
         >
           {curve.xLabel}
         </text>
@@ -237,7 +237,7 @@ function CurveFigure({
           textAnchor="middle"
           fontSize="12"
           fontWeight="600"
-          fill="#1c2822"
+          fill="var(--graph-text)"
           transform={`rotate(-90 16 ${PAD.top + PLOT_H / 2})`}
         >
           {curve.yLabel}
