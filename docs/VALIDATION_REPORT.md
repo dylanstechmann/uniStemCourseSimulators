@@ -7321,3 +7321,20 @@ The two remaining material blockers were corrected after the re-review table abo
 | Ruff on changed tests | PASS: `All checks passed!` |
 
 The full `tests/content/test_content_validation.py` suite and full backend monorepo suite were not rerun, and no independent subject review was performed. No commit, tag or push occurred.
+
+## Merged wave13 integration (2026-12-23)
+
+Merged remote `18d994f` (Wave 13a–13d: eight additional domain Study Tools, 32 symbolic/graph assessment items, CSP-safe Dark Mode, My learning dashboard, catalog filters/sort, Continue reading and Quick Jump) into the nuclear checkpoint `5c6ca5d` (radiation-detection package, degree/source/settlement mappings, five facilities-nuclear tools and capstone). Eleven conflicted files were resolved semantically as a union: `README.md`, five report/roadmap documents, and five Study Tool source/test files. Both remote and nuclear tool registrations, calculations, curves and E2E cases were retained; the combined catalog has **55** Study Tools (19 foundational, 10 regenerative, 8 autonomous-labs, 18 facilities-nuclear). Documentation totals were updated to the union rather than choosing either side. The integration was performed in a clean temporary clone because the worktree mount returned intermittent drvfs EIO; the final merge commit retains both parents and is pushed normally without force.
+
+| Actual combined check | Result |
+| --- | --- |
+| `tools/validate_content.py` | PASS: **81 courses, 1,593 lessons, 10,222 questions, 6,512 cards, 490 cases; 0 errors and 0 limit/depth warnings**. |
+| `test_radiation_detection_measurement_package.py`, `test_degree_tracks_and_curriculum_map.py`, `test_assessment_candidates.py`, `test_course_plan_completion.py`, `test_cell_biology_integrity.py` | PASS: **211 passed in 65.43 s**, including the 98 radiation package tests and 8 degree-map cases. |
+| Backend `tests/test_authored_items.py` and `tests/test_content_repository.py` | PASS: **17,203 passed, 1 Starlette/httpx deprecation warning in 12.38 s**. |
+| Frontend targeted Study Tool suites | PASS: **3 files, 196 tests in 28.60 s**. |
+| Frontend full `npm test` | PASS: **27 files, 352 tests in 7.47 s**. |
+| Frontend `npm run typecheck`, `npm run lint`, `npm run build` | PASS; ESLint/Prettier clean; production build passed 902 modules with the existing chunk-size advisory. |
+| Playwright `study-tools.spec.ts`, `study-workflows.spec.ts`, `tracks-and-catalog.spec.ts` | PASS: **12 tests in 1.0 min** against local FastAPI (SQLite migrations through 0012) and Vite, including radiation tools, remote Dark Mode/Quick Jump/qPCR, dashboard/filters, symbolic+graph grading, tracks/catalog, axe WCAG AA and zero API writes. |
+| `git diff --cached --check`; staged secrets guard | PASS; `secrets-guard: clean (67 file(s))`. |
+
+The full `tests/content/test_content_validation.py` file, full backend monorepo suite and full Playwright suite were not rerun in this combined pass. No independent subject review was performed; the previously reviewed nuclear scientific content was preserved, and no nuclear formula or content hunk was changed by conflict resolution. Counts measure authored material only and do not establish semester depth, measured workload, scientific correctness, radiation safety or university equivalence.

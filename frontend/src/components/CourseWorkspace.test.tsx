@@ -527,4 +527,115 @@ describe("course schedule activity deep links", () => {
       }),
     ).toHaveAttribute("href", "#/course/cell-biology/version/0.34.0/lesson/l3");
   });
+
+  it("renders Start first lesson, Continue reading, and Review queue resume CTAs inside course reading progress", async () => {
+    const courseWithModules: Course = {
+      ...course,
+      lesson_count: 3,
+      modules: [
+        {
+          id: "mod-1",
+          title: "Module 1",
+          source_ids: [],
+          lessons: [
+            { id: "l1", title: "Lesson One", learning_objective_ids: [] },
+            { id: "l2", title: "Lesson Two", learning_objective_ids: [] },
+          ],
+        },
+        {
+          id: "mod-2",
+          title: "Module 2",
+          source_ids: [],
+          lessons: [
+            { id: "l3", title: "Lesson Three", learning_objective_ids: [] },
+          ],
+        },
+      ],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithModules);
+    vi.spyOn(api, "archivedCourseVersions").mockResolvedValue([]);
+    vi.spyOn(api, "reviewQueue").mockResolvedValue(reviewQueue);
+    vi.spyOn(api, "notes").mockResolvedValue([]);
+    vi.spyOn(api, "attempts").mockResolvedValue([]);
+    vi.spyOn(api, "gradebook").mockResolvedValue(gradebook);
+    vi.spyOn(api, "assessmentPlan").mockResolvedValue(assessmentPlan);
+    vi.spyOn(api, "gradedSubmissions").mockResolvedValue([]);
+
+    // 1. 0 lessons marked read -> "Start first lesson: Lesson One"
+    const progressSpy = vi.spyOn(api, "progress").mockResolvedValue([]);
+    const { unmount } = render(
+      <CourseWorkspace
+        id={courseWithModules.id}
+        showGradebook={false}
+        enrollmentVersion={courseWithModules.version}
+        catalog={[courseWithModules]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByRole("link", {
+        name: "Start first lesson: Lesson One",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/lesson/l1");
+    unmount();
+
+    // 2. First lesson marked read -> "Continue reading: Lesson Two"
+    progressSpy.mockResolvedValue([
+      { lesson_id: "l1", completed: true, evidence: "learner-marked" },
+    ]);
+    const partialRender = render(
+      <CourseWorkspace
+        id={courseWithModules.id}
+        showGradebook={false}
+        enrollmentVersion={courseWithModules.version}
+        catalog={[courseWithModules]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByRole("link", {
+        name: "Continue reading: Lesson Two",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/lesson/l2");
+    partialRender.unmount();
+
+    // 3. All lessons marked read -> "All lessons marked read — open Review queue"
+    progressSpy.mockResolvedValue([
+      { lesson_id: "l1", completed: true, evidence: "learner-marked" },
+      { lesson_id: "l2", completed: true, evidence: "learner-marked" },
+      { lesson_id: "l3", completed: true, evidence: "learner-marked" },
+    ]);
+    render(
+      <CourseWorkspace
+        id={courseWithModules.id}
+        showGradebook={false}
+        enrollmentVersion={courseWithModules.version}
+        catalog={[courseWithModules]}
+        enrolled
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      await screen.findByRole("link", {
+        name: "All lessons marked read — open Review queue",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology/review");
+  });
 });

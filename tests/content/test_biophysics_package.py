@@ -1,4 +1,4 @@
-"""Biophysics 0.2.0 package validation, link-only provenance, CSV & independent recalculations."""
+"""Biophysics 0.3.0 package validation, link-only provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -304,13 +304,13 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_biophysics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("biophysics", "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == ("biophysics", "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
+    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
 
     expected_sources = {
         "mit-ocw-20-430j-fall-2015-calendar",
@@ -424,3 +424,28 @@ def test_biophysics_csv_traces_rehearsal_and_project_candidates():
     guide = (COURSE / "assignments/biophysics-assay-project-guide.md").read_text(encoding="utf-8")
     assert "P_A" in guide and "P_D" in guide
     assert "P_B" in guide and "1.360" in guide
+
+
+def test_biophysics_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        ("biophysics-1:symbolic-hill-dimer-occupancy", "(L/Kd)^2 / (1 + (L/Kd)^2)", "L / (Kd + L)"),
+        ("biophysics-3:symbolic-series-molecular-springs", "1 / (1/k1 + 1/k2)", "k1 + k2"),
+    ]
+    for qid, equiv, wrong in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        assert grade(item, AttemptRequest(response=item["solution_spec"]["expression"])).correct, qid
+        assert grade(item, AttemptRequest(response=equiv)).correct, qid
+        assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+    for qid in (
+        "biophysics-1:graph-michaelis-hill-saturation",
+        "biophysics-2:graph-stokes-einstein-scaling",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        good = {**{f"{p['id']}_x": str(p["x"]) for p in pts}, **{f"{p['id']}_y": str(p["y"]) for p in pts}}
+        bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
+        assert grade(item, AttemptRequest(response=good)).correct, qid
+        assert grade(item, AttemptRequest(response=bad)).score == 0, qid

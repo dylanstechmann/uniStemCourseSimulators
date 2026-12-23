@@ -718,7 +718,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
 
     expected_packages = {
         "biophysics": (
-            "0.2.0",
+            "0.3.0",
             16,
             6,
             [
@@ -728,7 +728,7 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
             ],
         ),
         "nanomedicine": (
-            "0.2.0",
+            "0.3.0",
             17,
             6,
             [

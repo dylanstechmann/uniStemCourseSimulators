@@ -30,6 +30,11 @@ export function CourseCatalog({
   const [level, setLevel] = useState("all");
   const [trackId, setTrackId] = useState("all");
   const [onlyBenchPractice, setOnlyBenchPractice] = useState(false);
+  const [onlyEnrolled, setOnlyEnrolled] = useState(false);
+  const [onlyBookmarked, setOnlyBookmarked] = useState(false);
+  const [sortBy, setSortBy] = useState<"curriculum" | "title" | "lessons">(
+    "curriculum",
+  );
   const [openTracks, setOpenTracks] = useState<Record<string, boolean>>({});
   const catalogHeadingRef = useRef<HTMLHeadingElement>(null);
   const idPrefix = useId();
@@ -37,6 +42,9 @@ export function CourseCatalog({
     () => new Set(enrollments.map((item) => item.course_id)),
     [enrollments],
   );
+  const bookmarkedCourseIds = useMemo(() => new Set(bookmarks), [bookmarks]);
+  const effectiveOnlyEnrolled = onlyEnrolled && enrollments.length > 0;
+  const effectiveOnlyBookmarked = onlyBookmarked && bookmarks.length > 0;
   const courseExtras = useMemo(
     () =>
       new Map(
@@ -104,29 +112,44 @@ export function CourseCatalog({
     ).length;
   }, [selectedTrackCourseIds, nodes, courses]);
   const normalizedSearch = search.trim().toLowerCase();
-  const filtered = useMemo(
-    () =>
-      courses.filter((course) => {
-        const extras = courseExtras.get(course.id);
-        return (
-          (domain === "all" || course.domain === domain) &&
-          (level === "all" || course.level === level) &&
-          (!selectedTrackCourseIds || selectedTrackCourseIds.has(course.id)) &&
-          (!onlyBenchPractice || (extras?.benchCount ?? 0) > 0) &&
-          (!normalizedSearch ||
-            (extras?.searchHaystack.includes(normalizedSearch) ?? false))
-        );
-      }),
-    [
-      courses,
-      courseExtras,
-      normalizedSearch,
-      domain,
-      level,
-      selectedTrackCourseIds,
-      onlyBenchPractice,
-    ],
-  );
+  const filtered = useMemo(() => {
+    const matches = courses.filter((course) => {
+      const extras = courseExtras.get(course.id);
+      return (
+        (domain === "all" || course.domain === domain) &&
+        (level === "all" || course.level === level) &&
+        (!selectedTrackCourseIds || selectedTrackCourseIds.has(course.id)) &&
+        (!onlyBenchPractice || (extras?.benchCount ?? 0) > 0) &&
+        (!effectiveOnlyEnrolled || enrolledCourseIds.has(course.id)) &&
+        (!effectiveOnlyBookmarked || bookmarkedCourseIds.has(course.id)) &&
+        (!normalizedSearch ||
+          (extras?.searchHaystack.includes(normalizedSearch) ?? false))
+      );
+    });
+    if (sortBy === "title") {
+      return [...matches].sort((a, b) => a.title.localeCompare(b.title));
+    }
+    if (sortBy === "lessons") {
+      return [...matches].sort(
+        (a, b) =>
+          b.lesson_count - a.lesson_count || a.title.localeCompare(b.title),
+      );
+    }
+    return matches;
+  }, [
+    courses,
+    courseExtras,
+    normalizedSearch,
+    domain,
+    level,
+    selectedTrackCourseIds,
+    onlyBenchPractice,
+    effectiveOnlyEnrolled,
+    effectiveOnlyBookmarked,
+    enrolledCourseIds,
+    bookmarkedCourseIds,
+    sortBy,
+  ]);
   function handleFilterToTrack(nextTrackId: string) {
     setTrackId(nextTrackId);
     const heading = catalogHeadingRef.current;
@@ -778,6 +801,21 @@ export function CourseCatalog({
               </select>
             </label>
           )}
+          <label>
+            Sort by
+            <select
+              value={sortBy}
+              onChange={(event) =>
+                setSortBy(
+                  event.target.value as "curriculum" | "title" | "lessons",
+                )
+              }
+            >
+              <option value="curriculum">Curriculum order</option>
+              <option value="title">Title (A–Z)</option>
+              <option value="lessons">Most lessons</option>
+            </select>
+          </label>
           <label className="catalog-filter-toggle">
             <input
               type="checkbox"
@@ -786,6 +824,26 @@ export function CourseCatalog({
             />
             <span>Has bench practice</span>
           </label>
+          {enrollments.length > 0 && (
+            <button
+              type="button"
+              className="catalog-toggle-button"
+              aria-pressed={effectiveOnlyEnrolled}
+              onClick={() => setOnlyEnrolled((previous) => !previous)}
+            >
+              Enrolled only
+            </button>
+          )}
+          {bookmarks.length > 0 && (
+            <button
+              type="button"
+              className="catalog-toggle-button"
+              aria-pressed={effectiveOnlyBookmarked}
+              onClick={() => setOnlyBookmarked((previous) => !previous)}
+            >
+              Bookmarked only
+            </button>
+          )}
         </search>
       </div>
       <p className="sr-only" aria-live="polite">

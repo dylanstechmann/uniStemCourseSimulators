@@ -5363,6 +5363,392 @@
           "Original synthetic biophysics practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "biophysics-1:symbolic-hill-dimer-occupancy",
+      "type": "symbolic",
+      "prompt": "In a synthetic two-state cooperative dimer binding model (Hill coefficient n = 2) with free ligand concentration L and half-saturation constant Kd, enter a symbolic expression for the equilibrium fractional occupancy Y in terms of L and Kd.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-1-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "L^2 / (Kd^2 + L^2)",
+        "variables": [
+          "L",
+          "Kd"
+        ],
+        "assumptions": {
+          "L": {
+            "positive": true
+          },
+          "Kd": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Assign statistical weight 1 to the empty dimer and (L/Kd)^2 to the doubly occupied dimer, then divide by the partition sum.",
+        "solution": "Normalizing the cooperative dimer Boltzmann weights gives Y = (L/Kd)² / [1 + (L/Kd)²] = L² / (Kd² + L²), reaching Y = 0.5 at L = Kd.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic biophysics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-3:symbolic-series-molecular-springs",
+      "type": "symbolic",
+      "prompt": "Two linear Hookean molecular springs with spring constants k1 and k2 are linked mechanically in series under a common tension F in the low-force regime. Enter a symbolic expression for the effective series stiffness k_eff in terms of k1 and k2.",
+      "points": 1,
+      "objective_ids": [
+        "biophysics-3-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(k1 * k2) / (k1 + k2)",
+        "variables": [
+          "k1",
+          "k2"
+        ],
+        "assumptions": {
+          "k1": {
+            "positive": true
+          },
+          "k2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "In series, both molecular linkers carry the same force F while their extensions add, so compliances 1/k1 and 1/k2 sum.",
+        "solution": "Since 1/k_eff = 1/k1 + 1/k2 = (k1 + k2)/(k1·k2), inverting gives k_eff = (k1·k2)/(k1 + k2), which is strictly softer than either spring alone.",
+        "lesson_ids": [
+          "biophysics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic biophysics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-1:graph-michaelis-hill-saturation",
+      "type": "graph",
+      "prompt": "Using the synthetic non-cooperative Michaelis-Hill (n = 1, Kd = 2 μM) replicate occupancy readings below, calculate each group's mean fractional occupancy Y = L / (Kd + L) and plot the three (L, Y) coordinates at L = 0, 2, and 6 μM.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Ligand concentration L (μM)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Fractional occupancy Y",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "l_0",
+            "label": "0 μM"
+          },
+          {
+            "id": "l_2",
+            "label": "2 μM"
+          },
+          {
+            "id": "l_6",
+            "label": "6 μM"
+          }
+        ],
+        "observations": [
+          {
+            "id": "l_0",
+            "x": 0,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "l_2",
+            "x": 2,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "l_6",
+            "x": 6,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "biophysics-1-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "l_0",
+            "x": 0,
+            "y": 0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "l_2",
+            "x": 2,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "l_6",
+            "x": 6,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "l_0_x",
+            "criterion": "Zero-ligand concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The baseline condition is plotted at L = 0 μM."
+            ]
+          },
+          {
+            "id": "l_0_y",
+            "criterion": "Zero-ligand mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The three zero-ligand replicates average to Y = 0.00."
+            ]
+          },
+          {
+            "id": "l_2_x",
+            "criterion": "Half-saturation concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The half-saturation condition is plotted at L = 2 μM (equal to Kd)."
+            ]
+          },
+          {
+            "id": "l_2_y",
+            "criterion": "Half-saturation mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to Y = 0.50 at L = Kd."
+            ]
+          },
+          {
+            "id": "l_6_x",
+            "criterion": "High-ligand concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-ligand condition is plotted at L = 6 μM (3 × Kd)."
+            ]
+          },
+          {
+            "id": "l_6_y",
+            "criterion": "High-ligand mean occupancy coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to Y = 0.75 = 6/(2 + 6)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic replicates for each ligand concentration and verify Y = L / (2 + L) before entering (L, Y).",
+        "solution": "For Kd = 2 μM, the mean fractional occupancies are Y(0) = 0.00, Y(2) = 0.50, and Y(6) = 0.75, illustrating hyperbolic saturation.",
+        "lesson_ids": [
+          "biophysics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic biophysics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "biophysics-2:graph-stokes-einstein-scaling",
+      "type": "graph",
+      "prompt": "Using the synthetic Stokes-Einstein aqueous buffer replicate diffusivities below for spherical tracers of radii R = 10, 5, and 2.5 nm, compute each group's mean diffusivity D and plot the three (1/R, D) coordinates showing linear inverse-radius scaling.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Inverse radius 1/R (nm⁻¹)",
+          "minimum": 0,
+          "maximum": 0.5
+        },
+        "y_axis": {
+          "label": "Mean diffusivity D (μm²/s)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "r_10nm",
+            "label": "R = 10 nm"
+          },
+          {
+            "id": "r_5nm",
+            "label": "R = 5 nm"
+          },
+          {
+            "id": "r_2p5nm",
+            "label": "R = 2.5 nm"
+          }
+        ],
+        "observations": [
+          {
+            "id": "r_10nm",
+            "x": 0.1,
+            "values": [
+              23.6,
+              24.0,
+              24.4
+            ]
+          },
+          {
+            "id": "r_5nm",
+            "x": 0.2,
+            "values": [
+              47.5,
+              48.0,
+              48.5
+            ]
+          },
+          {
+            "id": "r_2p5nm",
+            "x": 0.4,
+            "values": [
+              95.0,
+              96.0,
+              97.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "biophysics-2-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "r_10nm",
+            "x": 0.1,
+            "y": 24,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "r_5nm",
+            "x": 0.2,
+            "y": 48,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "r_2p5nm",
+            "x": 0.4,
+            "y": 96,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "r_10nm_x",
+            "criterion": "Large-tracer inverse radius coordinate",
+            "points": 0.5,
+            "evidence": [
+              "R = 10 nm corresponds to 1/R = 0.10 nm⁻¹."
+            ]
+          },
+          {
+            "id": "r_10nm_y",
+            "criterion": "Large-tracer mean diffusivity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [23.6, 24.0, 24.4] average to 24.0 μm²/s."
+            ]
+          },
+          {
+            "id": "r_5nm_x",
+            "criterion": "Mid-tracer inverse radius coordinate",
+            "points": 0.5,
+            "evidence": [
+              "R = 5 nm corresponds to 1/R = 0.20 nm⁻¹."
+            ]
+          },
+          {
+            "id": "r_5nm_y",
+            "criterion": "Mid-tracer mean diffusivity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [47.5, 48.0, 48.5] average to 48.0 μm²/s."
+            ]
+          },
+          {
+            "id": "r_2p5nm_x",
+            "criterion": "Small-tracer inverse radius coordinate",
+            "points": 0.5,
+            "evidence": [
+              "R = 2.5 nm corresponds to 1/R = 0.40 nm⁻¹."
+            ]
+          },
+          {
+            "id": "r_2p5nm_y",
+            "criterion": "Small-tracer mean diffusivity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [95.0, 96.0, 97.0] average to 96.0 μm²/s."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate diffusivities in each row and keep the inverse radius in nm⁻¹ as listed in the table.",
+        "solution": "The sample means are (0.10, 24.0), (0.20, 48.0), and (0.40, 96.0), lying on the Stokes-Einstein line D = (240 nm·μm²/s) · (1/R).",
+        "lesson_ids": [
+          "biophysics-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic biophysics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

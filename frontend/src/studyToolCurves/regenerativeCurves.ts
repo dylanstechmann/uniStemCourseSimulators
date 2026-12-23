@@ -563,6 +563,265 @@ export function buildRegenerativeCurve(
       };
     }
 
+    case "qpcr-amplification-efficiency": {
+      if (
+        v.slope < -4.5 ||
+        v.slope > -2.5 ||
+        v.initialCopies <= 0 ||
+        v.ct < 0 ||
+        v.ct > 50 ||
+        v.deltaDeltaCt < -40 ||
+        v.deltaDeltaCt > 40
+      )
+        return null;
+      const log10N0 = Math.log10(v.initialCopies);
+      const log10PerCycle = -1 / v.slope;
+      const ampFactor = 10 ** log10PerCycle;
+      const effPct = (ampFactor - 1) * 100;
+      const foldChange = ampFactor ** -v.deltaDeltaCt;
+      if (
+        !Number.isFinite(log10N0) ||
+        !Number.isFinite(ampFactor) ||
+        !Number.isFinite(foldChange)
+      )
+        return null;
+      const xMax = Math.max(35, Math.min(50, Math.ceil(v.ct)));
+      const n = 40;
+      const activePts: CurvePoint[] = [];
+      const idealPts: CurvePoint[] = [];
+      const log10Two = Math.log10(2);
+      for (let i = 0; i <= n; i += 1) {
+        const c = (i / n) * xMax;
+        activePts.push({ x: c, y: log10N0 + c * log10PerCycle });
+        idealPts.push({ x: c, y: log10N0 + c * log10Two });
+      }
+      const log10Active = log10N0 + v.ct * log10PerCycle;
+      const yMin = log10N0 - 0.5;
+      const yMax =
+        Math.max(
+          activePts[activePts.length - 1].y,
+          idealPts[idealPts.length - 1].y,
+          log10Active,
+        ) + 0.6;
+      const idxs = sampleIndices(activePts.length);
+      return {
+        title: "qPCR exponential log₁₀ copy number vs. cycle",
+        caption: `Standard-curve slope m = ${fmt(v.slope)} gives E = ${fmt(effPct)}% (1 + E = ${fmt(ampFactor)}) and relative fold-change ${fmt(foldChange)}× at ΔΔCt = ${fmt(v.deltaDeltaCt)}. Synthetic exponential phase only.`,
+        xLabel: "Amplification cycle c",
+        yLabel: "log₁₀ copy number log₁₀ N(c)",
+        xMin: 0,
+        xMax,
+        yMin,
+        yMax,
+        series: [
+          {
+            label: `Active slope log₁₀ N(c) (E = ${fmt(effPct)}%)`,
+            tone: "primary",
+            style: "solid",
+            points: activePts,
+          },
+          {
+            label: "Ideal 100% doubling log₁₀(N₀·2^c)",
+            tone: "secondary",
+            style: "dashed",
+            points: idealPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active Ct = ${fmt(v.ct)} (log₁₀ N = ${fmt(log10Active)})`,
+            x: v.ct,
+            y: log10Active,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: ["Cycle c", "Active log₁₀ N(c)", "Ideal 100% log₁₀ N(c)"],
+        tableRows: idxs.map((idx) => [
+          fmt(activePts[idx].x),
+          fmt(activePts[idx].y),
+          fmt(idealPts[idx].y),
+        ]),
+      };
+    }
+
+    case "viral-vector-moi-poisson": {
+      if (
+        v.moi < 0 ||
+        v.moi > 100 ||
+        v.cellCount < 1 ||
+        !Number.isInteger(v.targetK) ||
+        v.targetK < 1 ||
+        v.targetK > 100
+      )
+        return null;
+      const xMax = Math.max(6, v.moi * 1.2);
+      const n = 48;
+      const transPts: CurvePoint[] = [];
+      const multiPts: CurvePoint[] = [];
+      const singlePts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const lam = (i / n) * xMax;
+        const p0 = Math.exp(-lam);
+        const pTrans = -Math.expm1(-lam);
+        const p1 = lam * p0;
+        const pMulti = Math.max(0, pTrans - p1);
+        transPts.push({ x: lam, y: pTrans * 100 });
+        multiPts.push({ x: lam, y: pMulti * 100 });
+        singlePts.push({ x: lam, y: p1 * 100 });
+      }
+      const p0Act = Math.exp(-v.moi);
+      const pTransAct = -Math.expm1(-v.moi) * 100;
+      const p1Act = v.moi * p0Act * 100;
+      const pMultiAct = Math.max(0, pTransAct - p1Act);
+      const idxs = sampleIndices(transPts.length);
+      return {
+        title: "Synthetic Poisson transduction & multi-copy fractions vs. MOI",
+        caption: `Raising MOI increases total transduced fraction 1 − e^(−λ) while rapidly shifting cells into multi-copy occupancy P(≥2); single-copy occupancy P(1) peaks at 36.8% when MOI = 1. Non-clinical synthetic teaching model only.`,
+        xLabel: "Multiplicity of infection (MOI λ)",
+        yLabel: "Cell population fraction (%)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: 105,
+        series: [
+          {
+            label: "Transduced P(≥1) = 1 − e^(−λ)",
+            tone: "primary",
+            style: "solid",
+            points: transPts,
+          },
+          {
+            label: "Multi-copy P(≥2) = 1 − (1 + λ)e^(−λ)",
+            tone: "secondary",
+            style: "dashed",
+            points: multiPts,
+          },
+          {
+            label: "Single-copy P(1) = λe^(−λ)",
+            tone: "tertiary",
+            style: "dotted",
+            points: singlePts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active MOI = ${fmt(v.moi)} (transduced ${fmt(pTransAct)}%)`,
+            x: v.moi,
+            y: pTransAct,
+            tone: "accent",
+          },
+          {
+            label: `Active multi-copy P(≥2) = ${fmt(pMultiAct)}%`,
+            x: v.moi,
+            y: pMultiAct,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "MOI λ",
+          "Transduced P(≥1) (%)",
+          "Multi-copy P(≥2) (%)",
+          "Single-copy P(1) (%)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(transPts[idx].x),
+          fmt(transPts[idx].y),
+          fmt(multiPts[idx].y),
+          fmt(singlePts[idx].y),
+        ]),
+      };
+    }
+
+    case "nanocarrier-two-compartment-pk": {
+      if (
+        v.ampA < 0 ||
+        v.alpha <= 0 ||
+        v.ampB < 0 ||
+        v.beta <= 0 ||
+        v.timeH < 0 ||
+        v.monomerLength <= 0 ||
+        v.degreeN < 1 ||
+        v.graftSpacing <= 0
+      )
+        return null;
+      const tHalfBeta = Math.LN2 / v.beta;
+      const floryRadius = v.monomerLength * v.degreeN ** 0.6;
+      const brushRatio = floryRadius / v.graftSpacing;
+      const naturalMax = Math.min(240, Math.max(24, 3 * tHalfBeta));
+      const tMax = Math.max(naturalMax, Math.min(1000, v.timeH * 1.15));
+      if (!Number.isFinite(tHalfBeta) || !Number.isFinite(tMax) || tMax <= 0)
+        return null;
+      const n = 50;
+      const totalPts: CurvePoint[] = [];
+      const termPts: CurvePoint[] = [];
+      const evalC = (tau: number) =>
+        v.ampA * Math.exp(-v.alpha * tau) + v.ampB * Math.exp(-v.beta * tau);
+      for (let i = 0; i <= n; i += 1) {
+        const tau = (i / n) * tMax;
+        totalPts.push({ x: tau, y: evalC(tau) });
+        termPts.push({ x: tau, y: v.ampB * Math.exp(-v.beta * tau) });
+      }
+      const cActive = evalC(v.timeH);
+      const yMax = Math.max(1, v.ampA + v.ampB) * 1.08;
+      const markers: CurveMarker[] = [];
+      if (v.timeH <= tMax) {
+        markers.push({
+          label: `Active t = ${fmt(v.timeH)} h (C₁ = ${fmt(cActive)} mg/L)`,
+          x: v.timeH,
+          y: cActive,
+          tone: "accent",
+        });
+      }
+      if (tHalfBeta <= tMax) {
+        markers.push({
+          label: `Terminal t₁/₂,β = ${fmt(tHalfBeta)} h`,
+          x: tHalfBeta,
+          y: evalC(tHalfBeta),
+          tone: "secondary",
+        });
+      }
+      const regimeLabel =
+        brushRatio > 1
+          ? `PEG brush regime (RF/D = ${fmt(brushRatio)} > 1)`
+          : `PEG mushroom/transition regime (RF/D = ${fmt(brushRatio)} ≤ 1)`;
+      const idxs = sampleIndices(totalPts.length);
+      return {
+        title: "Synthetic two-compartment nanocarrier concentration vs. time",
+        caption: `Bi-exponential mass-balance decay with terminal half-life t₁/₂,β = ${fmt(tHalfBeta)} h and ${regimeLabel}. Strictly synthetic teaching model — not clinical dosing.`,
+        xLabel: "Elapsed time τ (h)",
+        yLabel: "Synthetic concentration C₁(τ) (mg/L)",
+        xMin: 0,
+        xMax: tMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Total synthetic C₁(τ) = Ae^(−ατ) + Be^(−βτ)",
+            tone: "primary",
+            style: "solid",
+            points: totalPts,
+          },
+          {
+            label: "Terminal phase Be^(−βτ)",
+            tone: "secondary",
+            style: "dashed",
+            points: termPts,
+          },
+        ],
+        markers,
+        tableHeaders: [
+          "Time τ (h)",
+          "Total C₁(τ) (mg/L)",
+          "Terminal Be^(−βτ) (mg/L)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(totalPts[idx].x),
+          fmt(totalPts[idx].y),
+          fmt(termPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

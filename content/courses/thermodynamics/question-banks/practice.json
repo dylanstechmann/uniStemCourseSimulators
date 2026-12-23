@@ -5354,6 +5354,392 @@
           "Original synthetic engineering thermodynamics practice item developed with AI assistance; no external problem, prose, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "thermodynamics-5:symbolic-carnot-efficiency",
+      "type": "symbolic",
+      "prompt": "For a reversible Carnot heat engine operating between a hot reservoir at absolute temperature Th and a cold reservoir at absolute temperature Tc (with Th > Tc > 0), enter a symbolic expression for the ideal thermal efficiency eta_Carnot in terms of Th and Tc.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-5-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(Th - Tc) / Th",
+        "variables": [
+          "Th",
+          "Tc"
+        ],
+        "assumptions": {
+          "Th": {
+            "positive": true
+          },
+          "Tc": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Substitute the reversible heat-transfer ratio Q_C/Q_H = Tc/Th into eta = 1 − Q_C/Q_H.",
+        "solution": "Using absolute kelvin temperatures, η_Carnot = 1 − Tc/Th = (Th − Tc)/Th.",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic engineering thermodynamics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-4:symbolic-nozzle-enthalpy-drop",
+      "type": "symbolic",
+      "prompt": "A synthetic fluid accelerates steadily through a horizontal, reversible, adiabatic nozzle with zero shaft work from inlet speed v1 to exit speed v2 (in consistent SI units). Enter a symbolic expression for the specific enthalpy drop h1 − h2 in terms of v1 and v2.",
+      "points": 1,
+      "objective_ids": [
+        "thermodynamics-4-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(v2^2 - v1^2) / 2",
+        "variables": [
+          "v1",
+          "v2"
+        ],
+        "assumptions": {
+          "v1": {
+            "positive": true
+          },
+          "v2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Set q = 0, w = 0, and Δz = 0 in the steady-flow energy equation h1 + v1²/2 = h2 + v2²/2.",
+        "solution": "Steady-flow conservation of energy gives h1 − h2 = (v2² − v1²)/2 in consistent SI units (J/kg for speeds in m/s).",
+        "lesson_ids": [
+          "thermodynamics-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic engineering thermodynamics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-3:graph-isothermal-pv-curve",
+      "type": "graph",
+      "prompt": "Using the synthetic ideal-gas isothermal state measurements below (constant product P·V = 12 bar·L), calculate each volume's mean pressure and plot the three (V, P) states at V = 2, 4, and 6 L.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Volume V (L)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Pressure P (bar)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "points": [
+          {
+            "id": "v_2l",
+            "label": "V = 2 L"
+          },
+          {
+            "id": "v_4l",
+            "label": "V = 4 L"
+          },
+          {
+            "id": "v_6l",
+            "label": "V = 6 L"
+          }
+        ],
+        "observations": [
+          {
+            "id": "v_2l",
+            "x": 2,
+            "values": [
+              5.9,
+              6.0,
+              6.1
+            ]
+          },
+          {
+            "id": "v_4l",
+            "x": 4,
+            "values": [
+              2.9,
+              3.0,
+              3.1
+            ]
+          },
+          {
+            "id": "v_6l",
+            "x": 6,
+            "values": [
+              1.9,
+              2.0,
+              2.1
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-3-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "v_2l",
+            "x": 2,
+            "y": 6,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "v_4l",
+            "x": 4,
+            "y": 3,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "v_6l",
+            "x": 6,
+            "y": 2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "v_2l_x",
+            "criterion": "Compressed-state volume coordinate at 2 L",
+            "points": 0.5,
+            "evidence": [
+              "The first isothermal state is plotted at V = 2 L."
+            ]
+          },
+          {
+            "id": "v_2l_y",
+            "criterion": "Compressed-state mean pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [5.9, 6.0, 6.1] average to P = 6.0 bar = 12/2."
+            ]
+          },
+          {
+            "id": "v_4l_x",
+            "criterion": "Intermediate-state volume coordinate at 4 L",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate isothermal state is plotted at V = 4 L."
+            ]
+          },
+          {
+            "id": "v_4l_y",
+            "criterion": "Intermediate-state mean pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.9, 3.0, 3.1] average to P = 3.0 bar = 12/4."
+            ]
+          },
+          {
+            "id": "v_6l_x",
+            "criterion": "Expanded-state volume coordinate at 6 L",
+            "points": 0.5,
+            "evidence": [
+              "The expanded isothermal state is plotted at V = 6 L."
+            ]
+          },
+          {
+            "id": "v_6l_y",
+            "criterion": "Expanded-state mean pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.9, 2.0, 2.1] average to P = 2.0 bar = 12/6."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average each row's replicate pressure readings and verify that P × V = 12 bar·L at every state.",
+        "solution": "For P·V = 12 bar·L, the isothermal states are (2, 6.0), (4, 3.0), and (6, 2.0), tracing a rectangular hyperbola.",
+        "lesson_ids": [
+          "thermodynamics-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic engineering thermodynamics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "thermodynamics-5:graph-carnot-efficiency-ratio",
+      "type": "graph",
+      "prompt": "Using the synthetic reversible Carnot efficiency replicate entries below at absolute temperature ratios T_C/T_H = 0.25, 0.50, and 0.75, compute each ratio's mean efficiency and plot the three (T_C/T_H, η) coordinates.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Temperature ratio T_C / T_H",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_axis": {
+          "label": "Carnot efficiency η",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "ratio_025",
+            "label": "Ratio 0.25"
+          },
+          {
+            "id": "ratio_050",
+            "label": "Ratio 0.50"
+          },
+          {
+            "id": "ratio_075",
+            "label": "Ratio 0.75"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ratio_025",
+            "x": 0.25,
+            "values": [
+              0.74,
+              0.75,
+              0.76
+            ]
+          },
+          {
+            "id": "ratio_050",
+            "x": 0.5,
+            "values": [
+              0.49,
+              0.5,
+              0.51
+            ]
+          },
+          {
+            "id": "ratio_075",
+            "x": 0.75,
+            "values": [
+              0.24,
+              0.25,
+              0.26
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "thermodynamics-5-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ratio_025",
+            "x": 0.25,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "ratio_050",
+            "x": 0.5,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "ratio_075",
+            "x": 0.75,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ratio_025_x",
+            "criterion": "Low temperature-ratio coordinate (0.25)",
+            "points": 0.5,
+            "evidence": [
+              "The first point is plotted at T_C/T_H = 0.25."
+            ]
+          },
+          {
+            "id": "ratio_025_y",
+            "criterion": "Carnot efficiency coordinate at ratio 0.25",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.74, 0.75, 0.76] average to η = 0.75 = 1 − 0.25."
+            ]
+          },
+          {
+            "id": "ratio_050_x",
+            "criterion": "Mid temperature-ratio coordinate (0.50)",
+            "points": 0.5,
+            "evidence": [
+              "The second point is plotted at T_C/T_H = 0.50."
+            ]
+          },
+          {
+            "id": "ratio_050_y",
+            "criterion": "Carnot efficiency coordinate at ratio 0.50",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.49, 0.50, 0.51] average to η = 0.50 = 1 − 0.50."
+            ]
+          },
+          {
+            "id": "ratio_075_x",
+            "criterion": "High temperature-ratio coordinate (0.75)",
+            "points": 0.5,
+            "evidence": [
+              "The third point is plotted at T_C/T_H = 0.75."
+            ]
+          },
+          {
+            "id": "ratio_075_y",
+            "criterion": "Carnot efficiency coordinate at ratio 0.75",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.24, 0.25, 0.26] average to η = 0.25 = 1 − 0.75."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three efficiency replicates per row and check η = 1 − (T_C/T_H).",
+        "solution": "The Carnot bound decreases linearly with slope −1 from η = 1 toward 0: (0.25, 0.75), (0.50, 0.50), and (0.75, 0.25).",
+        "lesson_ids": [
+          "thermodynamics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-23 (0.3.0): Original synthetic engineering thermodynamics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

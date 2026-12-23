@@ -45,7 +45,15 @@ export type StudyToolId =
   | "one-group-inhour-prompt-jump"
   | "counting-statistics-mda"
   | "dnbr-quality-margin"
-  | "natural-circulation-margin";
+  | "natural-circulation-margin"
+  | "qpcr-amplification-efficiency"
+  | "viral-vector-moi-poisson"
+  | "nanocarrier-two-compartment-pk"
+  | "planar-2link-kinematics-jacobian"
+  | "cache-amat-amdahl-roofline"
+  | "lumped-biot-heat-exchanger"
+  | "euler-buckling-column-capacity"
+  | "boltzmann-partition-quantum-well";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -2529,6 +2537,509 @@ export const studyTools: StudyTool[] = [
     ],
     courseIds: ["nuclear-thermal-hydraulics-materials"],
   },
+
+  {
+    id: "qpcr-amplification-efficiency",
+    category: "regenerative",
+    title: "qPCR efficiency & ΔΔCt fold-change",
+    description:
+      "Compute PCR amplification efficiency from a standard-curve slope, idealized exponential copy number at cycle Ct, and relative fold-change from ΔΔCt.",
+    equation: "E = 10^(−1/m) − 1; N(Ct) = N₀(1 + E)^Ct; FC = (1 + E)^(−ΔΔCt)",
+    equationTex:
+      "\\begin{gathered} E = 10^{-1/m} - 1, \\quad N(C_t) = N_0 (1 + E)^{C_t} \\\\ \\mathrm{FC} = (1 + E)^{-\\Delta\\Delta C_t} \\end{gathered}",
+    assumptions:
+      "Idealized constant-efficiency exponential amplification regime before reagent depletion or plateau phase, assuming matched primer efficiencies for ΔΔCt relative expression across a standard-curve slope m ∈ [−4.5, −2.5] (100% efficiency corresponds to m ≈ −3.3219). Synthetic teaching model only — not clinical diagnostics, assay validation, or viral-load release testing.",
+    fields: [
+      {
+        id: "slope",
+        label: "Standard-curve slope m (Ct per log₁₀ copies)",
+        initial: "-3.32",
+        minimum: -4.5,
+        maximum: -2.5,
+      },
+      {
+        id: "initialCopies",
+        label: "Initial template copies N₀",
+        initial: "1000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "ct",
+        label: "Evaluation cycle Ct",
+        initial: "20",
+        minimum: 0,
+        maximum: 50,
+      },
+      {
+        id: "deltaDeltaCt",
+        label: "Relative ΔΔCt",
+        initial: "-2.0",
+        minimum: -40,
+        maximum: 40,
+      },
+    ],
+    courseIds: [
+      "molecular-biology",
+      "genetics",
+      "gene-therapy",
+      "biotherapeutic-manufacturing",
+      "cell-culture-stem-cell-lab",
+    ],
+  },
+  {
+    id: "viral-vector-moi-poisson",
+    category: "regenerative",
+    title: "Viral-vector MOI & Poisson occupancy",
+    description:
+      "Evaluate synthetic Poisson transduction occupancy (zero-copy, transduced, single-copy, multi-copy, and exact k-copy fractions) from multiplicity of infection (MOI).",
+    equation:
+      "P(0) = e^(−MOI); P(≥1) = 1 − e^(−MOI); P(1) = MOI·e^(−MOI); P(≥2) = 1 − (1 + MOI)e^(−MOI); P(k) = MOI^k e^(−MOI)/k!",
+    equationTex:
+      "\\begin{gathered} P(0) = e^{-\\mathrm{MOI}}, \\quad P(\\ge 1) = 1 - e^{-\\mathrm{MOI}}, \\quad P(1) = \\mathrm{MOI}\\,e^{-\\mathrm{MOI}} \\\\ P(\\ge 2) = 1 - (1 + \\mathrm{MOI})e^{-\\mathrm{MOI}}, \\quad P(k) = \\frac{\\mathrm{MOI}^k e^{-\\mathrm{MOI}}}{k!} \\end{gathered}",
+    assumptions:
+      "Synthetic Poisson teaching model assuming independent, well-mixed, equally susceptible cells without receptor saturation, superinfection exclusion, or vector cytotoxicity. Strictly non-clinical and non-operational — does not supply gene-therapy dosing, clinical vector copy-number release limits, or biosafety protocols.",
+    fields: [
+      {
+        id: "moi",
+        label: "Multiplicity of infection (MOI)",
+        initial: "1.5",
+        minimum: 0,
+        maximum: 100,
+      },
+      {
+        id: "cellCount",
+        label: "Cell count Ncells",
+        initial: "1e6",
+        minimum: 1,
+      },
+      {
+        id: "targetK",
+        label: "Target copy threshold k (integer ≥ 1)",
+        initial: "1",
+        minimum: 1,
+        maximum: 100,
+      },
+    ],
+    courseIds: [
+      "gene-therapy",
+      "immunology",
+      "biotherapeutic-manufacturing",
+      "stem-cell-biology",
+      "regenerative-medicine",
+    ],
+  },
+  {
+    id: "nanocarrier-two-compartment-pk",
+    category: "regenerative",
+    title: "Nanocarrier 2-compartment PK & PEG brush",
+    description:
+      "Evaluate a synthetic bi-exponential two-compartment mass-balance curve, total exposure AUC, terminal half-life, and Flory-scaling PEG brush regime ratio.",
+    equation:
+      "C₁(t) = A e^(−αt) + B e^(−βt); AUC₀→∞ = A/α + B/β; t₁/₂,β = ln(2)/β; RF = a N^(3/5); Brush ratio = RF/D",
+    equationTex:
+      "\\begin{gathered} C_1(t) = A e^{-\\alpha t} + B e^{-\\beta t}, \\quad \\mathrm{AUC}_{0\\to\\infty} = \\frac{A}{\\alpha} + \\frac{B}{\\beta}, \\quad t_{1/2,\\beta} = \\frac{\\ln 2}{\\beta} \\\\ R_F = a N^{3/5}, \\quad \\text{Brush ratio} = \\frac{R_F}{D} \\end{gathered}",
+    assumptions:
+      "Strictly synthetic teaching two-compartment mass-balance and Flory good-solvent polymer scaling model (RF = a N^(3/5); RF/D > 1 indicates the brush regime in Flory scaling). Omits nonlinear clearance, tissue biodistribution, and biological variability — NOT clinical pharmacokinetics, human dosing, or therapeutic guidance.",
+    fields: [
+      {
+        id: "ampA",
+        label: "Distribution coefficient A (mg/L)",
+        initial: "60",
+        minimum: 0,
+      },
+      {
+        id: "alpha",
+        label: "Distribution rate α (1/h)",
+        initial: "1.2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "ampB",
+        label: "Terminal coefficient B (mg/L)",
+        initial: "40",
+        minimum: 0,
+      },
+      {
+        id: "beta",
+        label: "Terminal elimination rate β (1/h)",
+        initial: "0.15",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "timeH",
+        label: "Evaluation time t (h)",
+        initial: "4",
+        minimum: 0,
+      },
+      {
+        id: "monomerLength",
+        label: "Monomer length a (nm)",
+        initial: "0.35",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "degreeN",
+        label: "Degree of polymerization N",
+        initial: "45",
+        minimum: 1,
+      },
+      {
+        id: "graftSpacing",
+        label: "Grafting spacing D (nm)",
+        initial: "2.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "nanomedicine",
+      "pharmacology",
+      "drug-discovery-translation",
+      "tissue-engineered-drug-discovery",
+      "biomaterials",
+    ],
+  },
+  {
+    id: "planar-2link-kinematics-jacobian",
+    category: "autonomous-labs",
+    title: "Planar 2-link kinematics & Jacobian",
+    description:
+      "Compute planar 2-DOF forward kinematics, Jacobian determinant (manipulability), radial reach, and static joint torques from an applied end-effector force.",
+    equation:
+      "x = L₁cosθ₁ + L₂cos(θ₁+θ₂); y = L₁sinθ₁ + L₂sin(θ₁+θ₂); det(J) = L₁L₂sinθ₂; τ = JᵀF",
+    equationTex:
+      "\\begin{gathered} x = L_1\\cos\\theta_1 + L_2\\cos(\\theta_1 + \\theta_2), \\quad y = L_1\\sin\\theta_1 + L_2\\sin(\\theta_1 + \\theta_2) \\\\ \\det(J) = L_1 L_2 \\sin\\theta_2, \\quad \\boldsymbol{\\tau} = J^{\\top}\\mathbf{F} \\end{gathered}",
+    assumptions:
+      "Ideal rigid planar 2R serial manipulator with revolute joints in the horizontal plane (omits link gravity, inertia, Coriolis terms, joint friction, and actuator torque ceilings). Kinematic singularities occur at θ₂ = 0° (extended) and θ₂ = ±180° (folded), where det(J) = 0. Synthetic teaching model only — not robot controller sign-off or physical safety certification.",
+    fields: [
+      {
+        id: "l1",
+        label: "Link 1 length L₁ (m)",
+        initial: "0.40",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "l2",
+        label: "Link 2 length L₂ (m)",
+        initial: "0.30",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "theta1Deg",
+        label: "Shoulder angle θ₁ (°)",
+        initial: "30",
+        minimum: -360,
+        maximum: 360,
+      },
+      {
+        id: "theta2Deg",
+        label: "Elbow angle θ₂ (°)",
+        initial: "60",
+        minimum: -180,
+        maximum: 180,
+      },
+      { id: "fx", label: "Tip force Fx (N)", initial: "0" },
+      { id: "fy", label: "Tip force Fy (N)", initial: "-10" },
+    ],
+    courseIds: [
+      "robotics",
+      "robotics-mechatronics",
+      "autonomous-labs-automation",
+      "mechanical-design",
+      "dynamics",
+    ],
+  },
+  {
+    id: "cache-amat-amdahl-roofline",
+    category: "autonomous-labs",
+    title: "Cache AMAT, Amdahl & roofline",
+    description:
+      "Combine Amdahl parallel speedup, two-level cache Average Memory Access Time (AMAT), and roofline ridge-point throughput bounds.",
+    equation:
+      "S(p) = 1/[(1 − f) + f/p]; AMAT = t_hit + m₁(t_L2 + m₂ t_mem); I* = P_peak/B_mem; P = min(P_peak, I·B_mem)",
+    equationTex:
+      "\\begin{gathered} S(p) = \\frac{1}{(1 - f) + f/p}, \\quad \\mathrm{AMAT} = t_{\\text{hit}} + m_1\\left(t_{\\mathrm{L2}} + m_2\\, t_{\\text{mem}}\\right) \\\\ I^* = \\frac{P_{\\text{peak}}}{B_{\\text{mem}}}, \\quad P(I) = \\min\\!\\left(P_{\\text{peak}},\\; I\\cdot B_{\\text{mem}}\\right) \\end{gathered}",
+    assumptions:
+      "Idealized computer-architecture upper-bound models: Amdahl neglects synchronization and communication overheads, two-level AMAT assumes serial miss resolution without prefetching or memory-level parallelism, and the roofline uses a single peak compute and bandwidth ceiling. Synthetic teaching model only — not hardware benchmark certification or silicon sizing.",
+    fields: [
+      {
+        id: "parallelFrac",
+        label: "Parallel fraction f (0–1)",
+        initial: "0.85",
+        minimum: 0,
+        maximum: 1,
+      },
+      {
+        id: "workers",
+        label: "Worker count p",
+        initial: "8",
+        minimum: 1,
+      },
+      {
+        id: "l1HitNs",
+        label: "L1 hit time thit (ns)",
+        initial: "1",
+        minimum: 0,
+      },
+      {
+        id: "l1MissRate",
+        label: "L1 miss rate m₁ (0–1)",
+        initial: "0.05",
+        minimum: 0,
+        maximum: 1,
+      },
+      {
+        id: "l2PenaltyNs",
+        label: "L2 penalty tL2 (ns)",
+        initial: "10",
+        minimum: 0,
+      },
+      {
+        id: "l2MissRate",
+        label: "L2 miss rate m₂ (0–1)",
+        initial: "0.20",
+        minimum: 0,
+        maximum: 1,
+      },
+      {
+        id: "dramPenaltyNs",
+        label: "DRAM penalty tmem (ns)",
+        initial: "80",
+        minimum: 0,
+      },
+      {
+        id: "peakGflops",
+        label: "Peak compute Ppeak (GFLOP/s)",
+        initial: "200",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "memBwGbs",
+        label: "Memory bandwidth Bmem (GB/s)",
+        initial: "40",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "intensity",
+        label: "Arithmetic intensity I (FLOP/B)",
+        initial: "2.5",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "computer-architecture-embedded-systems",
+      "embedded-systems",
+      "digital-electronics",
+      "programming",
+      "numerical-methods",
+    ],
+  },
+  {
+    id: "lumped-biot-heat-exchanger",
+    category: "facilities-nuclear",
+    title: "Lumped Biot transient & LMTD exchanger",
+    description:
+      "Evaluate the Biot number and lumped-capacitance thermal decay alongside counterflow log-mean temperature difference (LMTD) and heat duty.",
+    equation:
+      "Bi = h Lc / k; θ = exp(−Bi·Fo); ΔTlm = (ΔT₁ − ΔT₂)/ln(ΔT₁/ΔT₂); Q = U A ΔTlm",
+    equationTex:
+      "\\begin{gathered} \\mathrm{Bi} = \\frac{h L_c}{k}, \\quad \\theta(\\mathrm{Fo}) = e^{-\\mathrm{Bi}\\cdot\\mathrm{Fo}} \\\\ \\Delta T_{\\mathrm{lm}} = \\frac{\\Delta T_1 - \\Delta T_2}{\\ln(\\Delta T_1 / \\Delta T_2)}, \\quad Q = U A \\Delta T_{\\mathrm{lm}} \\end{gathered}",
+    assumptions:
+      "Lumped-capacitance transient analysis requires Bi < 0.1 for spatially uniform internal temperature; values Bi ≥ 0.1 incur internal conduction gradients. Counterflow LMTD assumes constant U, constant specific heats, negligible axial conduction, and no phase change (reduces continuously to ΔTlm = ΔT₁ when ΔT₁ = ΔT₂). Synthetic teaching model only — not thermal-hydraulic licensing or heat-exchanger fabrication design.",
+    fields: [
+      {
+        id: "h",
+        label: "Convection coefficient h (W/(m²·K))",
+        initial: "50",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "lc",
+        label: "Characteristic length Lc (m)",
+        initial: "0.01",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "k",
+        label: "Thermal conductivity k (W/(m·K))",
+        initial: "15",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "fo",
+        label: "Fourier number Fo",
+        initial: "2.0",
+        minimum: 0,
+      },
+      {
+        id: "dt1",
+        label: "Counterflow terminal ΔT₁ (K)",
+        initial: "40",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "dt2",
+        label: "Counterflow terminal ΔT₂ (K)",
+        initial: "15",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "uCoeff",
+        label: "Overall heat-transfer coefficient U (W/(m²·K))",
+        initial: "400",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "area",
+        label: "Heat-transfer area A (m²)",
+        initial: "2.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "heat-mass-transfer",
+      "thermodynamics",
+      "transport",
+      "chemical-engineering-foundations",
+      "chemical-process-design-scale-up",
+      "nuclear-thermal-hydraulics-materials",
+    ],
+  },
+  {
+    id: "euler-buckling-column-capacity",
+    category: "facilities-nuclear",
+    title: "Euler column buckling & yield capacity",
+    description:
+      "Compute radius of gyration, slenderness ratio, ideal Euler critical buckling load and stress, and governing yield-vs-buckling capacity.",
+    equation:
+      "rg = √(I/A); λ = KL/rg; Pcr = π²EI/(KL)²; σcr = Pcr/A; Pgov = min(Pcr, σy A)",
+    equationTex:
+      "\\begin{gathered} r_g = \\sqrt{\\frac{I}{A}}, \\quad \\lambda = \\frac{K L}{r_g}, \\quad P_{\\mathrm{cr}} = \\frac{\\pi^2 E I}{(K L)^2} \\\\ \\sigma_{\\mathrm{cr}} = \\frac{P_{\\mathrm{cr}}}{A}, \\quad P_{\\mathrm{gov}} = \\min\\!\\left(P_{\\mathrm{cr}},\\; \\sigma_y A\\right) \\end{gathered}",
+    assumptions:
+      "Ideal initially straight, concentrically loaded, elastic-perfectly-plastic prismatic column neglecting residual stresses, initial out-of-straightness, local flange/web buckling, and code resistance factors. Non-operational teaching model only — does NOT provide a structural PE stamp, AISC/Eurocode design capacity, or building-code safety rating.",
+    fields: [
+      {
+        id: "modulusGpa",
+        label: "Young’s modulus E (GPa)",
+        initial: "200",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "areaM2",
+        label: "Cross-sectional area A (m²)",
+        initial: "0.002",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "inertiaM4",
+        label: "Minimum second moment I (m⁴)",
+        initial: "2.0e-6",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "lengthM",
+        label: "Unsupported length L (m)",
+        initial: "3.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "kFactor",
+        label: "Effective-length factor K",
+        initial: "1.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "yieldMpa",
+        label: "Yield strength σy (MPa)",
+        initial: "250",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "construction-engineering",
+      "structural-design-site-systems",
+      "mechanics-of-materials",
+      "statics",
+      "statics-materials",
+    ],
+  },
+  {
+    id: "boltzmann-partition-quantum-well",
+    category: "foundational",
+    title: "Quantum well & Boltzmann 2-level system",
+    description:
+      "Calculate 1D infinite square-well electron energy levels alongside canonical 2-level Boltzmann partition function, excited population, and Schottky heat capacity.",
+    equation:
+      "E₁ = h²/(8 mₑ L²); Eₙ = n² E₁; x = ΔE/(kBT); Z = 1 + g e^(−x); p₁ = g e^(−x)/Z; CV/kB = x² p₁(1 − p₁)",
+    equationTex:
+      "\\begin{gathered} E_1 = \\frac{h^2}{8 m_e L^2}, \\quad E_n = n^2 E_1, \\quad x = \\frac{\\Delta E}{k_B T} \\\\ Z = 1 + g e^{-x}, \\quad p_1 = \\frac{g e^{-x}}{Z}, \\quad \\frac{C_V}{k_B} = x^2 p_1 (1 - p_1) \\end{gathered}",
+    assumptions:
+      "Non-relativistic electron (me = 9.1093837015×10⁻³¹ kg, h = 6.62607015×10⁻³⁴ J·s) in a 1D infinite square well of width L paired with a canonical two-level system (non-degenerate ground state, upper degeneracy g, gap ΔE, kB = 8.617333262×10⁻⁵ eV/K). Synthetic statistical-quantum teaching model only — neglects finite-barrier tunneling, spin-orbit coupling, and inter-particle interactions.",
+    fields: [
+      {
+        id: "wellWidthNm",
+        label: "Well width L (nm)",
+        initial: "1.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "quantumN",
+        label: "Quantum level n (integer ≥ 1)",
+        initial: "2",
+        minimum: 1,
+        maximum: 100,
+      },
+      {
+        id: "gapEv",
+        label: "Two-level energy gap ΔE (eV)",
+        initial: "0.05",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "degeneracyG",
+        label: "Upper-level degeneracy g",
+        initial: "2",
+        minimum: 1,
+      },
+      {
+        id: "temperatureK",
+        label: "Temperature T (K)",
+        initial: "300",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "statistical-quantum-physics",
+      "physical-chemistry",
+      "general-chemistry-1",
+      "biophysics",
+      "materials-science",
+    ],
+  },
 ];
 
 export function studyToolsForCourse(courseId: string): StudyTool[] {
@@ -4061,6 +4572,306 @@ export function calculateStudyTool(
           value: qMax / values.decayPower,
           unit: "",
         },
+      ];
+      break;
+    }
+
+    case "qpcr-amplification-efficiency": {
+      const ampFactor = 10 ** (-1 / values.slope);
+      const efficiency = ampFactor - 1;
+      const log10Copies =
+        Math.log10(values.initialCopies) + values.ct * (-1 / values.slope);
+      if (!Number.isFinite(log10Copies) || log10Copies > 308) {
+        throw new Error(
+          "Projected copy number N(Ct) exceeds the calculator’s numeric range. Use smaller Ct or N₀ values.",
+        );
+      }
+      const copiesAtCt = values.initialCopies * ampFactor ** values.ct;
+      const foldChange = ampFactor ** -values.deltaDeltaCt;
+      if (!Number.isFinite(copiesAtCt) || !Number.isFinite(foldChange)) {
+        throw new Error(
+          "These inputs exceed the calculator’s numeric range. Use smaller values.",
+        );
+      }
+      result = [
+        {
+          label: "Amplification efficiency E (%)",
+          value: efficiency * 100,
+          unit: "%",
+        },
+        {
+          label: "Amplification efficiency E (decimal)",
+          value: efficiency,
+          unit: "",
+        },
+        {
+          label: "Per-cycle amplification factor (1 + E)",
+          value: ampFactor,
+          unit: "",
+        },
+        { label: "Copy number N(Ct)", value: copiesAtCt, unit: "copies" },
+        {
+          label: "Log₁₀ copy number log₁₀ N(Ct)",
+          value: log10Copies,
+          unit: "log₁₀ copies",
+        },
+        {
+          label: "Relative fold-change (1 + E)^(−ΔΔCt)",
+          value: foldChange,
+          unit: "×",
+        },
+      ];
+      break;
+    }
+    case "viral-vector-moi-poisson": {
+      if (!Number.isInteger(values.targetK)) {
+        throw new Error(
+          "Target copy threshold k must be an integer between 1 and 100.",
+        );
+      }
+      const p0 = Math.exp(-values.moi);
+      const pTransduced = -Math.expm1(-values.moi);
+      const p1 = values.moi * p0;
+      const pMulti = Math.max(0, pTransduced - p1);
+      let pK = 0;
+      if (values.moi > 0) {
+        let logFact = 0;
+        for (let i = 2; i <= values.targetK; i += 1) {
+          logFact += Math.log(i);
+        }
+        pK = Math.exp(
+          values.targetK * Math.log(values.moi) - values.moi - logFact,
+        );
+      }
+      result = [
+        { label: "Zero-copy fraction P(0)", value: p0 * 100, unit: "%" },
+        {
+          label: "Transduced fraction 1 − e^(−MOI)",
+          value: pTransduced * 100,
+          unit: "%",
+        },
+        { label: "Single-copy fraction P(1)", value: p1 * 100, unit: "%" },
+        {
+          label: "Multi-copy fraction P(≥2)",
+          value: pMulti * 100,
+          unit: "%",
+        },
+        { label: "Exact k-copy fraction P(k)", value: pK * 100, unit: "%" },
+        {
+          label: "Expected transduced cells",
+          value: values.cellCount * pTransduced,
+          unit: "cells",
+        },
+        {
+          label: "Expected multi-copy cells",
+          value: values.cellCount * pMulti,
+          unit: "cells",
+        },
+        {
+          label: "Expected exact k-copy cells",
+          value: values.cellCount * pK,
+          unit: "cells",
+        },
+      ];
+      break;
+    }
+    case "nanocarrier-two-compartment-pk": {
+      const c1 =
+        values.ampA * Math.exp(-values.alpha * values.timeH) +
+        values.ampB * Math.exp(-values.beta * values.timeH);
+      const auc = values.ampA / values.alpha + values.ampB / values.beta;
+      const tHalfBeta = Math.LN2 / values.beta;
+      const floryRadius = values.monomerLength * values.degreeN ** 0.6;
+      const brushRatio = floryRadius / values.graftSpacing;
+      result = [
+        { label: "Synthetic concentration C₁(t)", value: c1, unit: "mg/L" },
+        {
+          label: "Total synthetic exposure AUC₀→∞",
+          value: auc,
+          unit: "mg·h/L",
+        },
+        { label: "Terminal half-life t₁/₂,β", value: tHalfBeta, unit: "h" },
+        {
+          label: "Flory radius RF = a N^(3/5)",
+          value: floryRadius,
+          unit: "nm",
+        },
+        {
+          label: "PEG brush ratio RF/D (>1 brush)",
+          value: brushRatio,
+          unit: "",
+        },
+      ];
+      break;
+    }
+    case "planar-2link-kinematics-jacobian": {
+      const degToRad = Math.PI / 180;
+      const t1 = values.theta1Deg * degToRad;
+      const t2 = values.theta2Deg * degToRad;
+      const t12 = t1 + t2;
+      const c1 = Math.cos(t1);
+      const s1 = Math.sin(t1);
+      const c12 = Math.cos(t12);
+      const s12 = Math.sin(t12);
+      const rawX = values.l1 * c1 + values.l2 * c12;
+      const rawY = values.l1 * s1 + values.l2 * s12;
+      const lenScale = values.l1 + values.l2;
+      const x = Math.abs(rawX) <= 1e-12 * lenScale ? 0 : rawX;
+      const y = Math.abs(rawY) <= 1e-12 * lenScale ? 0 : rawY;
+      const reach = Math.hypot(x, y);
+      const rawDetJ = values.l1 * values.l2 * Math.sin(t2);
+      const detJ =
+        Math.abs(rawDetJ) <= 1e-12 * values.l1 * values.l2 ? 0 : rawDetJ;
+      const j11 = -values.l1 * s1 - values.l2 * s12;
+      const j12 = -values.l2 * s12;
+      const j21 = values.l1 * c1 + values.l2 * c12;
+      const j22 = values.l2 * c12;
+      const rawTau1 = j11 * values.fx + j21 * values.fy;
+      const rawTau2 = j12 * values.fx + j22 * values.fy;
+      const torqueScale = Math.max(
+        1,
+        lenScale * Math.hypot(values.fx, values.fy),
+      );
+      const tau1 = Math.abs(rawTau1) <= 1e-12 * torqueScale ? 0 : rawTau1;
+      const tau2 = Math.abs(rawTau2) <= 1e-12 * torqueScale ? 0 : rawTau2;
+      result = [
+        { label: "End-effector x", value: x, unit: "m" },
+        { label: "End-effector y", value: y, unit: "m" },
+        { label: "Radial reach r", value: reach, unit: "m" },
+        { label: "Jacobian determinant det(J)", value: detJ, unit: "m²" },
+        { label: "Static shoulder torque τ₁", value: tau1, unit: "N·m" },
+        { label: "Static elbow torque τ₂", value: tau2, unit: "N·m" },
+      ];
+      break;
+    }
+    case "cache-amat-amdahl-roofline": {
+      const speedup =
+        1 / (1 - values.parallelFrac + values.parallelFrac / values.workers);
+      const amat =
+        values.l1HitNs +
+        values.l1MissRate *
+          (values.l2PenaltyNs + values.l2MissRate * values.dramPenaltyNs);
+      const ridgeIntensity = values.peakGflops / values.memBwGbs;
+      const attainableGflops = Math.min(
+        values.peakGflops,
+        values.intensity * values.memBwGbs,
+      );
+      const peakPct = (attainableGflops / values.peakGflops) * 100;
+      result = [
+        { label: "Amdahl speedup S(p)", value: speedup, unit: "×" },
+        {
+          label: "Average memory access time (AMAT)",
+          value: amat,
+          unit: "ns",
+        },
+        {
+          label: "Ridge-point intensity I*",
+          value: ridgeIntensity,
+          unit: "FLOP/B",
+        },
+        {
+          label: "Attainable throughput P(I)",
+          value: attainableGflops,
+          unit: "GFLOP/s",
+        },
+        { label: "Fraction of peak compute", value: peakPct, unit: "%" },
+      ];
+      break;
+    }
+    case "lumped-biot-heat-exchanger": {
+      const bi = (values.h * values.lc) / values.k;
+      const theta = Math.exp(-bi * values.fo);
+      const dtLm =
+        Math.abs(values.dt1 - values.dt2) <=
+        1e-12 * Math.max(values.dt1, values.dt2)
+          ? 0.5 * (values.dt1 + values.dt2)
+          : (values.dt1 - values.dt2) / Math.log(values.dt1 / values.dt2);
+      const heatDutyW = values.uCoeff * values.area * dtLm;
+      result = [
+        { label: "Biot number Bi = h Lc / k", value: bi, unit: "" },
+        {
+          label: "Lumped validity (1 = Bi < 0.1, 0 = Bi ≥ 0.1)",
+          value: bi < 0.1 ? 1 : 0,
+          unit: "",
+        },
+        {
+          label: "Dimensionless temperature θ = exp(−Bi·Fo)",
+          value: theta,
+          unit: "",
+        },
+        {
+          label: "Log-mean temperature difference ΔTlm",
+          value: dtLm,
+          unit: "K",
+        },
+        { label: "Heat exchanger duty Q", value: heatDutyW, unit: "W" },
+        {
+          label: "Heat exchanger duty Q (kW)",
+          value: heatDutyW / 1000,
+          unit: "kW",
+        },
+      ];
+      break;
+    }
+    case "euler-buckling-column-capacity": {
+      const rg = Math.sqrt(values.inertiaM4 / values.areaM2);
+      const effectiveLen = values.kFactor * values.lengthM;
+      const slenderness = effectiveLen / rg;
+      const ePa = values.modulusGpa * 1e9;
+      const pCrN =
+        (Math.PI * Math.PI * ePa * values.inertiaM4) /
+        (effectiveLen * effectiveLen);
+      const pCrKn = pCrN / 1e3;
+      const sigmaCrMpa = pCrN / values.areaM2 / 1e6;
+      const pYieldKn = values.yieldMpa * values.areaM2 * 1e3;
+      const pGovKn = Math.min(pCrKn, pYieldKn);
+      result = [
+        { label: "Radius of gyration rg", value: rg, unit: "m" },
+        {
+          label: "Slenderness ratio λ = KL/rg",
+          value: slenderness,
+          unit: "",
+        },
+        { label: "Euler critical load Pcr", value: pCrKn, unit: "kN" },
+        { label: "Euler critical stress σcr", value: sigmaCrMpa, unit: "MPa" },
+        {
+          label: "Ideal squash yield load σy A",
+          value: pYieldKn,
+          unit: "kN",
+        },
+        {
+          label: "Governing ideal capacity min(Pcr, σy A)",
+          value: pGovKn,
+          unit: "kN",
+        },
+      ];
+      break;
+    }
+    case "boltzmann-partition-quantum-well": {
+      if (!Number.isInteger(values.quantumN)) {
+        throw new Error(
+          "Quantum level n must be an integer between 1 and 100.",
+        );
+      }
+      const planckH = 6.62607015e-34;
+      const electronMass = 9.1093837015e-31;
+      const evJ = 1.602176634e-19;
+      const kbEvPerK = 1.380649e-23 / evJ;
+      const lM = values.wellWidthNm * 1e-9;
+      const e1Ev = (planckH * planckH) / (8 * electronMass * lM * lM) / evJ;
+      const enEv = values.quantumN * values.quantumN * e1Ev;
+      const x = values.gapEv / (kbEvPerK * values.temperatureK);
+      const boltz = Math.exp(-x);
+      const z = 1 + values.degeneracyG * boltz;
+      const p1 = (values.degeneracyG * boltz) / z;
+      const cvOverKb = p1 === 0 ? 0 : x * x * p1 * (1 - p1);
+      result = [
+        { label: "Ground-state well energy E₁", value: e1Ev, unit: "eV" },
+        { label: "Level-n well energy Eₙ = n²E₁", value: enEv, unit: "eV" },
+        { label: "Dimensionless gap x = ΔE/(kBT)", value: x, unit: "" },
+        { label: "Canonical partition function Z", value: z, unit: "" },
+        { label: "Excited-state population p₁", value: p1, unit: "" },
+        { label: "Schottky heat capacity CV/kB", value: cvOverKb, unit: "" },
       ];
       break;
     }
