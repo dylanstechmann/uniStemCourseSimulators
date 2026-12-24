@@ -1,6 +1,6 @@
 # Mechanics of Materials
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 First-principles quantitative mechanics of materials connecting axial stress and strain, generalized Hooke's law, thermal and statically indeterminate bars, circular and thin-walled shaft torsion, shear-moment diagrams and Euler-Bernoulli flexure, Jourawski transverse shear and shear flow, composite and asymmetric bending, thin-walled pressure vessels and combined loading, Mohr's circle of stress and strain rosettes, beam deflection and Castigliano energy methods, Euler and eccentric secant column buckling, Tresca/von Mises/fatigue failure envelopes, and multi-constraint structural screening across synthetic models.
 
@@ -19,20 +19,20 @@ Engineering Statics is a required planned prerequisite (`course_ids: ["statics"]
 
 ## Proposed 14-week schedule
 
-This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts (114 items total), and retrieval card counts (80 cards total).
+This is a proposed unreviewed scope, not a measured semester. Every week lists its readings and activities, public formative item counts (118 items total), and retrieval card counts (80 cards total).
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Axial Stress, Engineering Strain, Poisson's Ratio & Generalized Hooke's Law](modules/01-axial-stress-strain-elasticity-poisson.md) | 7 | 5 |
-| 2 | [Axial Deformation, Stepped Bars, Thermal Strain & Statically Indeterminate Assemblies](modules/02-axial-deformation-thermal-indeterminate-bars.md) | 7 | 5 |
+| 1 | [Axial Stress, Engineering Strain, Poisson's Ratio & Generalized Hooke's Law](modules/01-axial-stress-strain-elasticity-poisson.md) | 8 | 5 |
+| 2 | [Axial Deformation, Stepped Bars, Thermal Strain & Statically Indeterminate Assemblies](modules/02-axial-deformation-thermal-indeterminate-bars.md) | 8 | 5 |
 | 3 | [Torsion of Circular Shafts, Indeterminate Torque Sharing, Thin-Walled Tubes & Power Transmission](modules/03-torsion-circular-shafts-power-transmission.md) | 7 | 5 |
-| 4 | [Shear-Moment Diagrams, Pure Bending Kinematics & Elastic Flexure Stress](modules/04-shear-moment-diagrams-pure-bending-flexure.md) | 7 | 5 |
+| 4 | [Shear-Moment Diagrams, Pure Bending Kinematics & Elastic Flexure Stress](modules/04-shear-moment-diagrams-pure-bending-flexure.md) | 8 | 5 |
 | 5 | [Transverse Shear Stress (Jourawski Formula), Shear Flow in Built-Up Beams & Thin-Walled Shear Center](modules/05-transverse-shear-jourawski-shear-flow.md) | 7 | 5 |
 | 6 | [Composite Beams, Asymmetric Bending, Eccentric Axial Loading & Stress Concentrations](modules/06-composite-beams-asymmetric-bending-eccentric-axial.md) | 7 | 5 |
 | 7 | [Thin-Walled Pressure Vessels & Combined Axial, Torsional, Flexural and Pressure Loading](modules/07-combined-loading-thin-walled-pressure-vessels.md) | 7 | 5 |
 | 8 | [Plane-Stress Transformation, Principal Stresses, Absolute Maximum Shear & Mohr's Circle](modules/08-plane-stress-transformation-mohrs-circle.md) | 7 | 5 |
 | 9 | [Plane-Strain Transformation, Mohr's Circle of Strain & Strain Rosettes](modules/09-plane-strain-transformation-rosettes.md) | 7 | 5 |
-| 10 | [Beam Deflection: Euler-Bernoulli Integration, Boundary Conditions, Superposition & Singularity Functions](modules/10-beam-deflection-integration-superposition-singularity.md) | 7 | 5 |
+| 10 | [Beam Deflection: Euler-Bernoulli Integration, Boundary Conditions, Superposition & Singularity Functions](modules/10-beam-deflection-integration-superposition-singularity.md) | 8 | 5 |
 | 11 | [Elastic Strain Energy, Castigliano's Second Theorem & Statically Indeterminate Beams](modules/11-strain-energy-castigliano-indeterminate-beams.md) | 7 | 5 |
 | 12 | [Column Buckling: Euler Critical Load, Effective Length, Slenderness Ratio & Eccentric Secant Formula](modules/12-column-buckling-euler-eccentric-secant.md); [Virtual Lab: Synthetic Strain-Rosette, Combined-Stress & Column-Buckling Trace Reconciliation](labs/mechanics-rosette-buckling-lab.md) | 13 | 9 |
 | 13 | [Ductile Yield (Tresca & von Mises), Brittle Fracture & High-Cycle Fatigue Criteria](modules/13-ductile-yield-brittle-fracture-fatigue-criteria.md); [Multi-Constraint Structural Shaft-Vessel-Column Audit Project Guide (Optional, Ungraded)](assignments/shaft-beam-pressure-project-guide.md) | 12 | 8 |
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder diagnostics), 114 public practice items (with 18 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV strain-rosette and buckling virtual lab (`labs/mechanics-rosette-buckling-lab.md`), 1 optional structural shaft-vessel-column audit project guide (`assignments/shaft-beam-pressure-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and experimental-confounder diagnostics), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 18 seeded `authored-variants-v1` variants preserved across baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV strain-rosette and buckling virtual lab (`labs/mechanics-rosette-buckling-lab.md`), 1 optional structural shaft-vessel-column audit project guide (`assignments/shaft-beam-pressure-project-guide.md`) with rehearsal and candidate CSVs, and 6 zero-point self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

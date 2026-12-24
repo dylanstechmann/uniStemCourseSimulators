@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Electrical Power, Microgrids & Facility Energy Systems course package across 14 proposed weeks (16 modules/lessons, 96 practice items with seeded authored-variants-v1 variants, 64 retrieval cards, 1 synthetic CSV virtual lab, 1 optional integrative microgrid energy-budget project guide with rehearsal CSV and candidate CSV, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-11 and 12/lesson 13) to MIT 6.061 / 6.334 / 2.60J quantitative derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown confounders; added 12 derivation-level numeric practice items (96 -> 108 total, preserving 15 authored-variants-v1 items), 12 retrieval cards (64 -> 76 total), and a deepened quantitative power-systems-lab-energy:case rubric while preserving partial, unreviewed, formative-only status and null workload."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-11 and 12/lesson 13) to MIT 6.061 / 6.334 / 2.60J quantitative derivation rigor with step-by-step first-principles KaTeX proofs, quantitative scaling/regime tables, and model-breakdown confounders; added 12 derivation-level numeric practice items (96 -> 108 total, preserving 15 authored-variants-v1 items), 12 retrieval cards (64 -> 76 total), and a deepened quantitative power-systems-lab-energy:case rubric while preserving partial, unreviewed, formative-only status and null workload.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on balanced feeder voltage-drop ratio and microgrid storage autonomy duration; 2 interactive SVG coordinate-graph checks on inverter f-P droop scaling and Thevenin battery quadratic I²R heating loss; 108 -> 112 items) while preserving partial, unreviewed, formative-only status and non-licensing/non-operational scope exclusions."
     ]
   },
   "prerequisites": {
@@ -710,7 +711,8 @@
             "power-systems-lab-energy-3:feeder-model-checks",
             "power-systems-lab-energy-3:abcd-determinant",
             "power-systems-lab-energy-3:sil-reactive-balance",
-            "power-systems-lab-energy-3:ferranti-hyperbolic-rise"
+            "power-systems-lab-energy-3:ferranti-hyperbolic-rise",
+            "power-systems-lab-energy-3:symbolic-feeder-voltage-drop-ratio"
           ],
           "card_ids": [
             "power-systems-lab-energy-3-card-1",
@@ -858,7 +860,8 @@
             "power-systems-lab-energy-7:inverter-dq0-checks",
             "power-systems-lab-energy-7:gfl-vs-gfm-audit",
             "power-systems-lab-energy-7:svpwm-ceiling",
-            "power-systems-lab-energy-7:parallel-droop-sharing"
+            "power-systems-lab-energy-7:parallel-droop-sharing",
+            "power-systems-lab-energy-7:graph-inverter-fp-droop-curve"
           ],
           "card_ids": [
             "power-systems-lab-energy-7-card-1",
@@ -895,7 +898,8 @@
             "power-systems-lab-energy-8:pv-storage-principles",
             "power-systems-lab-energy-8:irradiance-scaling",
             "power-systems-lab-energy-8:dod-cycle-tradeoff",
-            "power-systems-lab-energy-8:battery-const-power-current"
+            "power-systems-lab-energy-8:battery-const-power-current",
+            "power-systems-lab-energy-8:graph-battery-ohmic-loss-scaling"
           ],
           "card_ids": [
             "power-systems-lab-energy-8-card-1",
@@ -932,7 +936,8 @@
             "power-systems-lab-energy-9:microgrid-ledger-rules",
             "power-systems-lab-energy-9:firm-gen-bridge",
             "power-systems-lab-energy-9:inverter-kva-headroom",
-            "power-systems-lab-energy-9:roundtrip-pv-recharge"
+            "power-systems-lab-energy-9:roundtrip-pv-recharge",
+            "power-systems-lab-energy-9:symbolic-microgrid-autonomy-duration"
           ],
           "card_ids": [
             "power-systems-lab-energy-9-card-1",
@@ -1266,9 +1271,10 @@
         "power-systems-lab-energy-3:feeder-model-checks",
         "power-systems-lab-energy-3:abcd-determinant",
         "power-systems-lab-energy-3:sil-reactive-balance",
-        "power-systems-lab-energy-3:ferranti-hyperbolic-rise"
+        "power-systems-lab-energy-3:ferranti-hyperbolic-rise",
+        "power-systems-lab-energy-3:symbolic-feeder-voltage-drop-ratio"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "power-systems-lab-energy-4-practice",
@@ -1362,9 +1368,10 @@
         "power-systems-lab-energy-7:inverter-dq0-checks",
         "power-systems-lab-energy-7:gfl-vs-gfm-audit",
         "power-systems-lab-energy-7:svpwm-ceiling",
-        "power-systems-lab-energy-7:parallel-droop-sharing"
+        "power-systems-lab-energy-7:parallel-droop-sharing",
+        "power-systems-lab-energy-7:graph-inverter-fp-droop-curve"
       ],
-      "points": 12
+      "points": 15
     },
     {
       "id": "power-systems-lab-energy-8-practice",
@@ -1386,9 +1393,10 @@
         "power-systems-lab-energy-8:pv-storage-principles",
         "power-systems-lab-energy-8:irradiance-scaling",
         "power-systems-lab-energy-8:dod-cycle-tradeoff",
-        "power-systems-lab-energy-8:battery-const-power-current"
+        "power-systems-lab-energy-8:battery-const-power-current",
+        "power-systems-lab-energy-8:graph-battery-ohmic-loss-scaling"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "power-systems-lab-energy-9-practice",
@@ -1410,9 +1418,10 @@
         "power-systems-lab-energy-9:microgrid-ledger-rules",
         "power-systems-lab-energy-9:firm-gen-bridge",
         "power-systems-lab-energy-9:inverter-kva-headroom",
-        "power-systems-lab-energy-9:roundtrip-pv-recharge"
+        "power-systems-lab-energy-9:roundtrip-pv-recharge",
+        "power-systems-lab-energy-9:symbolic-microgrid-autonomy-duration"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "power-systems-lab-energy-10-practice",
@@ -1644,6 +1653,11 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Deepened 12 core readings (modules 01-11 and 12/lesson 13) with first-principles KaTeX derivations, scaling/regime tables, and engineering confounders; added 12 derivation-level numeric practice items (96 -> 108, preserving 15 seeded variants), 12 retrieval cards (64 -> 76), and a deepened power-systems-lab-energy:case rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (108 -> 112 items) across Lessons 3, 7, 8, and 9. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [

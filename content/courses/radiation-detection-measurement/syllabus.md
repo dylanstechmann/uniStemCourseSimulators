@@ -1,6 +1,6 @@
 # Radiation Detection, Spectroscopy & Measurement
 
-Version: 0.3.0.
+Version: 0.4.0.
 
 ## Course description
 
@@ -48,7 +48,7 @@ All 19 assessments are formative or self-assessment (15 practice, 2 data-analysi
 
 ## Readings and synthetic resources
 
-Each of the 17 lessons has a Markdown reading (250+ words), six or seven public practice items, and four or five retrieval cards. Three synthetic CSV tables support the virtual lab: gross/background counting records, an artificial MCA channel spectrum with two missing channels, and a shield-transmission table. The optional capstone includes rehearsal and candidate CSVs and a separate worked example. All CSV rows are labeled synthetic-original.
+Each of the 17 lessons has a Markdown reading (250+ words), six to nine public practice items (118 total across numeric, symbolic, interactive graph, data-interpretation, structured, single-choice, and multiple-select formats), and four or five retrieval cards. Three synthetic CSV tables support the virtual lab: gross/background counting records, an artificial MCA channel spectrum with two missing channels, and a shield-transmission table. The optional capstone includes rehearsal and candidate CSVs and a separate worked example. All CSV rows are labeled synthetic-original.
 
 ## Library and accessibility notes
 

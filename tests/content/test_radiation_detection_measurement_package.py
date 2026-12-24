@@ -1,4 +1,4 @@
-"""Radiation Detection 0.3.0 package validation, provenance, CSV checks, independent recalculations."""
+"""Radiation Detection 0.4.0 package validation, provenance, CSV checks, independent recalculations."""
 
 from __future__ import annotations
 
@@ -266,7 +266,7 @@ def test_assessment_points_match_question_bank_item_sums():
 
 def test_package_structure_provenance_sources_and_curriculum():
     assert MANIFEST["id"] == CID
-    assert MANIFEST["version"] == "0.3.0"
+    assert MANIFEST["version"] == "0.4.0"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -300,15 +300,19 @@ def test_package_structure_provenance_sources_and_curriculum():
         assert module["source_ids"]
         assert set(module["source_ids"]) <= set(REGISTRY)
 
-    assert len(BANK) == 114
+    assert len(BANK) == 118
     assert {
         "numeric": sum(q["type"] == "numeric" for q in BANK.values()),
+        "symbolic": sum(q["type"] == "symbolic" for q in BANK.values()),
+        "graph": sum(q["type"] == "graph" for q in BANK.values()),
         "single_choice": sum(q["type"] == "single_choice" for q in BANK.values()),
         "multiple_select": sum(q["type"] == "multiple_select" for q in BANK.values()),
         "data_interpretation": sum(q["type"] == "data_interpretation" for q in BANK.values()),
         "structured": sum(q["type"] == "structured" for q in BANK.values()),
     } == {
         "numeric": 57,
+        "symbolic": 2,
+        "graph": 2,
         "single_choice": 17,
         "multiple_select": 17,
         "data_interpretation": 18,
@@ -623,3 +627,40 @@ def test_capstone_rehearsal_and_candidate_screens():
     worked = (COURSE / "assignments/capstone-worked-example.md").read_text(encoding="utf-8")
     for number in ("1.500105", "7.05932", "0.2397", "0.91513", "1.5065", "4.16838", "0.7433", "8.7837"):
         assert number in worked
+
+
+def test_rdm_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (
+            f"{CID}-3:symbolic-net-rate-variance",
+            "(R_g * t_b + R_b * t_g) / (t_g * t_b)",
+            "R_g / t_g - R_b / t_b",
+        ),
+        (
+            f"{CID}-4:symbolic-nonparalyzable-true-rate",
+            "1 / (1 / m - tau)",
+            "m / (1 + m * tau)",
+        ),
+    ]
+    for qid, equiv, wrong in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        assert grade(item, AttemptRequest(response=item["solution_spec"]["expression"])).correct, qid
+        assert grade(item, AttemptRequest(response=equiv)).correct, qid
+        assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+    for qid in (
+        f"{CID}-4:graph-nonparalyzable-saturation",
+        f"{CID}-8:graph-mca-energy-calibration",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
+        for p in pts:
+            assert p["x"] == obs[p["id"]]["x"]
+            assert p["y"] == pytest.approx(sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"]))
+        good = {**{f"{p['id']}_x": str(p["x"]) for p in pts}, **{f"{p['id']}_y": str(p["y"]) for p in pts}}
+        bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
+        assert grade(item, AttemptRequest(response=good)).correct, qid
+        assert grade(item, AttemptRequest(response=bad)).score == 0, qid

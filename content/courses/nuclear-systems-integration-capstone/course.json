@@ -6,7 +6,7 @@
   "domain": "Nuclear engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-23 (0.1.0): Initial AI-assisted original Nuclear Systems Integration Capstone package across eight proposed weeks (8 lessons, 48 practice items, 40 retrieval cards, 4 synthetic CSV tables, a scheduled capstone guide with rehearsal and candidate data, 5 zero-point project milestones and 2 substantive case records). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-23 (0.1.0): Initial AI-assisted original Nuclear Systems Integration Capstone package across eight proposed weeks (8 lessons, 48 practice items, 40 retrieval cards, 4 synthetic CSV tables, a scheduled capstone guide with rehearsal and candidate data, 5 zero-point project milestones and 2 substantive case records). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-24 (0.2.0): Added 4 original formative items (2 symbolic rational-expression checks on mission coolant mass flow rate and reactivity in dollars; 2 interactive SVG coordinate-graph checks on fuel-pin centerline temperature scaling and specific burnup vs. irradiation duration; 48 -> 52 items) while preserving partial, unreviewed, formative-only status and non-operational/non-licensing scope exclusions."
     ]
   },
   "prerequisites": {
@@ -379,7 +380,8 @@
             "nuclear-systems-integration-capstone-1:boundary-select",
             "nuclear-systems-integration-capstone-1:unit-ledger",
             "nuclear-systems-integration-capstone-1:interface-select",
-            "nuclear-systems-integration-capstone-1:exclusion-select"
+            "nuclear-systems-integration-capstone-1:exclusion-select",
+            "nuclear-systems-integration-capstone-1:symbolic-mission-coolant-flow"
           ],
           "card_ids": [
             "nuclear-systems-integration-capstone-1-card-1",
@@ -416,7 +418,8 @@
             "nuclear-systems-integration-capstone-2:burnup",
             "nuclear-systems-integration-capstone-2:reactivity-units",
             "nuclear-systems-integration-capstone-2:feedback-select",
-            "nuclear-systems-integration-capstone-2:depletion-select"
+            "nuclear-systems-integration-capstone-2:depletion-select",
+            "nuclear-systems-integration-capstone-2:symbolic-reactivity-dollars"
           ],
           "card_ids": [
             "nuclear-systems-integration-capstone-2-card-1",
@@ -483,14 +486,15 @@
             "nuclear-systems-integration-capstone-4-objective-2",
             "nuclear-systems-integration-capstone-4-objective-3"
           ],
-          "worked_example": "A q-prime=18 kW/m pin with the declared radii and properties has a 567.84 K total radial rise and an 857.8 C centerline; 2.0e22 n/cm^2 at 3000 barns gives 60 dpa.",
+          "worked_example": "A q-prime=18 kW/m pin with the declared radii and properties has a 567.84 K total radial rise and an 857.8 C centerline; 2.0×10²² n/cm^2 at 3000 barns gives 60 dpa.",
           "question_ids": [
             "nuclear-systems-integration-capstone-4:centerline-temp",
             "nuclear-systems-integration-capstone-4:gap-rise",
             "nuclear-systems-integration-capstone-4:dpa",
             "nuclear-systems-integration-capstone-4:thermal-resistance",
             "nuclear-systems-integration-capstone-4:material-select",
-            "nuclear-systems-integration-capstone-4:failure-select"
+            "nuclear-systems-integration-capstone-4:failure-select",
+            "nuclear-systems-integration-capstone-4:graph-pin-centerline-scaling"
           ],
           "card_ids": [
             "nuclear-systems-integration-capstone-4-card-1",
@@ -564,7 +568,8 @@
             "nuclear-systems-integration-capstone-6:burnup-energy",
             "nuclear-systems-integration-capstone-6:mass-balance",
             "nuclear-systems-integration-capstone-6:fuel-cycle-select",
-            "nuclear-systems-integration-capstone-6:waste-proxy-select"
+            "nuclear-systems-integration-capstone-6:waste-proxy-select",
+            "nuclear-systems-integration-capstone-6:graph-burnup-irradiation-scaling"
           ],
           "card_ids": [
             "nuclear-systems-integration-capstone-6-card-1",
@@ -671,9 +676,10 @@
         "nuclear-systems-integration-capstone-1:boundary-select",
         "nuclear-systems-integration-capstone-1:unit-ledger",
         "nuclear-systems-integration-capstone-1:interface-select",
-        "nuclear-systems-integration-capstone-1:exclusion-select"
+        "nuclear-systems-integration-capstone-1:exclusion-select",
+        "nuclear-systems-integration-capstone-1:symbolic-mission-coolant-flow"
       ],
-      "points": 8
+      "points": 9
     },
     {
       "id": "nuclear-systems-integration-capstone-2-practice",
@@ -694,9 +700,10 @@
         "nuclear-systems-integration-capstone-2:burnup",
         "nuclear-systems-integration-capstone-2:reactivity-units",
         "nuclear-systems-integration-capstone-2:feedback-select",
-        "nuclear-systems-integration-capstone-2:depletion-select"
+        "nuclear-systems-integration-capstone-2:depletion-select",
+        "nuclear-systems-integration-capstone-2:symbolic-reactivity-dollars"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "nuclear-systems-integration-capstone-3-practice",
@@ -740,9 +747,10 @@
         "nuclear-systems-integration-capstone-4:dpa",
         "nuclear-systems-integration-capstone-4:thermal-resistance",
         "nuclear-systems-integration-capstone-4:material-select",
-        "nuclear-systems-integration-capstone-4:failure-select"
+        "nuclear-systems-integration-capstone-4:failure-select",
+        "nuclear-systems-integration-capstone-4:graph-pin-centerline-scaling"
       ],
-      "points": 9
+      "points": 12
     },
     {
       "id": "nuclear-systems-integration-capstone-5-practice",
@@ -786,9 +794,10 @@
         "nuclear-systems-integration-capstone-6:burnup-energy",
         "nuclear-systems-integration-capstone-6:mass-balance",
         "nuclear-systems-integration-capstone-6:fuel-cycle-select",
-        "nuclear-systems-integration-capstone-6:waste-proxy-select"
+        "nuclear-systems-integration-capstone-6:waste-proxy-select",
+        "nuclear-systems-integration-capstone-6:graph-burnup-irradiation-scaling"
       ],
-      "points": 9
+      "points": 12
     },
     {
       "id": "nuclear-systems-integration-capstone-project-rehearsal",
@@ -874,10 +883,15 @@
       "version": "0.1.0",
       "date": "2026-12-23",
       "summary": "Initial AI-assisted original Nuclear Systems Integration Capstone package across eight proposed weeks, with 48 practice items, 40 retrieval cards, four synthetic CSV tables, a scheduled capstone guide, five project milestones and two case records. Remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (48 -> 52 items) across Lessons 1, 2, 4, and 6. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.1.0); it provides no university credit, credential, licensing basis or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, licensing basis or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All sources, powers, assays, temperatures, transmissions, activities and fuel-cycle values are synthetic teaching models rather than measurements or facility data.",
     "The audit does not establish radiation safety, licensing, waste classification, calibration traceability, human-dose compliance or real facility design."

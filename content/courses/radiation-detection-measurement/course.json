@@ -6,7 +6,7 @@
   "domain": "Nuclear engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "2026-12-23 (0.2.0): Initial AI-assisted original Radiation Detection, Spectroscopy & Measurement course package across 14 proposed weeks (17 modules/lessons, 114 practice items with 17 seeded authored-variants-v1 variants, 80 retrieval cards, 3 synthetic CSV lab tables, optional synthetic ex-core detector-shield-decay-heat integration capstone guide with rehearsal and candidate CSVs and separate worked example, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+      "2026-12-23 (0.2.0): Initial AI-assisted original Radiation Detection, Spectroscopy & Measurement course package across 14 proposed weeks (17 modules/lessons, 114 practice items with 17 seeded authored-variants-v1 variants, 80 retrieval cards, 3 synthetic CSV lab tables, optional synthetic ex-core detector-shield-decay-heat integration capstone guide with rehearsal and candidate CSVs and separate worked example, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-24 (0.4.0): Added 4 original formative items (2 symbolic rational-expression checks on Poisson net count-rate variance and non-paralyzable dead-time true rate; 2 interactive SVG coordinate-graph checks on non-paralyzable dead-time saturation and linear MCA energy calibration; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-operational/non-licensing scope exclusions."
     ]
   },
   "prerequisites": {
@@ -650,7 +651,7 @@
           "id": "radiation-detection-measurement-1",
           "title": "Radiation Quantities, Source Spectra & Detector Taxonomy",
           "reading": "modules/01-radiation-quantities-sources-detectors.md",
-          "worked_example": "A 1.85 MBq Cs-137 check source emits 0.851 gamma per decay into a 3.2% intrinsic full-energy-peak efficiency detector subtending a geometric fraction of 0.18; the expected photopeak count rate is 1.85e6 * 0.851 * 0.032 * 0.18 = 9068 counts/s before dead-time or attenuation losses.",
+          "worked_example": "A 1.85 MBq Cs-137 check source emits 0.851 gamma per decay into a 3.2% intrinsic full-energy-peak efficiency detector subtending a geometric fraction of 0.18; the expected photopeak count rate is 1.85×10⁶ * 0.851 * 0.032 * 0.18 = 9068 counts/s before dead-time or attenuation losses.",
           "objectives": [
             "radiation-detection-measurement-1-objective-1",
             "radiation-detection-measurement-1-objective-2",
@@ -739,7 +740,8 @@
             "radiation-detection-measurement-3:net-rate-snr",
             "radiation-detection-measurement-3:background-variance",
             "radiation-detection-measurement-3:statistics-select",
-            "radiation-detection-measurement-3:unequal-background-time"
+            "radiation-detection-measurement-3:unequal-background-time",
+            "radiation-detection-measurement-3:symbolic-net-rate-variance"
           ],
           "card_ids": [
             "radiation-detection-measurement-3-card-1",
@@ -777,7 +779,9 @@
             "radiation-detection-measurement-4:pileup-fraction-high",
             "radiation-detection-measurement-4:deadtime-model-choice",
             "radiation-detection-measurement-4:deadtime-select",
-            "radiation-detection-measurement-4:paralyzable-turnover"
+            "radiation-detection-measurement-4:paralyzable-turnover",
+            "radiation-detection-measurement-4:symbolic-nonparalyzable-true-rate",
+            "radiation-detection-measurement-4:graph-nonparalyzable-saturation"
           ],
           "card_ids": [
             "radiation-detection-measurement-4-card-1",
@@ -802,7 +806,7 @@
           "id": "radiation-detection-measurement-5",
           "title": "Ionization, Proportional & Geiger-Müller Counters",
           "reading": "modules/05-gas-filled-detectors.md",
-          "worked_example": "A 1.0 MeV beta depositing all energy in argon with W = 26 eV creates 38,462 ion pairs; at proportional gain 2.0e4 the collected charge is 38462 * 1.602e-19 * 2.0e4 = 0.123 pC before shaping losses.",
+          "worked_example": "A 1.0 MeV beta depositing all energy in argon with W = 26 eV creates 38,462 ion pairs; at proportional gain 2.0×10⁴ the collected charge is 38462 * 1.602×10⁻¹⁹ * 2.0×10⁴ = 0.123 pC before shaping losses.",
           "objectives": [
             "radiation-detection-measurement-5-objective-1",
             "radiation-detection-measurement-5-objective-2",
@@ -878,7 +882,7 @@
           "id": "radiation-detection-measurement-7",
           "title": "Semiconductor Detectors: HPGe, Si & CZT Depletion, Leakage & Resolution",
           "reading": "modules/07-semiconductor-detectors.md",
-          "worked_example": "A 1.332 MeV gamma in HPGe with Fano factor 0.12 and 2.96 eV per electron-hole pair yields 450,000 pairs; the Fano-limited FWHM is 2.355 * 2.96 eV * sqrt(0.12 * 1.332e6 / 2.96) = 1.62 keV, far below the observed 2.1 keV linewidth.",
+          "worked_example": "A 1.332 MeV gamma in HPGe with Fano factor 0.12 and 2.96 eV per electron-hole pair yields 450,000 pairs; the Fano-limited FWHM is 2.355 * 2.96 eV * sqrt(0.12 * 1.332×10⁶ / 2.96) = 1.62 keV, far below the observed 2.1 keV linewidth.",
           "objectives": [
             "radiation-detection-measurement-7-objective-1",
             "radiation-detection-measurement-7-objective-2",
@@ -929,7 +933,8 @@
             "radiation-detection-measurement-8:pileup-shaping-1us",
             "radiation-detection-measurement-8:mca-live-time",
             "radiation-detection-measurement-8:pulse-select",
-            "radiation-detection-measurement-8:live-time-pileup"
+            "radiation-detection-measurement-8:live-time-pileup",
+            "radiation-detection-measurement-8:graph-mca-energy-calibration"
           ],
           "card_ids": [
             "radiation-detection-measurement-8-card-1",
@@ -954,7 +959,7 @@
           "id": "radiation-detection-measurement-9",
           "title": "Gamma Spectroscopy: Photopeak Fitting, FWHM, Efficiency, Escape & Coincidence Summing",
           "reading": "modules/09-gamma-spectroscopy-analysis.md",
-          "worked_example": "A 1332 keV peak with 1.85 keV FWHM has resolution 0.139%; a 60Co source of 37 kBq measured for 300 s with a 6.2e-4 photopeak efficiency and 0.999 gamma emission yields 37e3 * 300 * 0.999 * 6.2e-4 = 6875 net peak counts, reduced further by true-coincidence summing in close geometry.",
+          "worked_example": "A 1332 keV peak with 1.85 keV FWHM has resolution 0.139%; a 60Co source of 37 kBq measured for 300 s with a 6.2×10⁻⁴ photopeak efficiency and 0.999 gamma emission yields 37e3 * 300 * 0.999 * 6.2×10⁻⁴ = 6875 net peak counts, reduced further by true-coincidence summing in close geometry.",
           "objectives": [
             "radiation-detection-measurement-9-objective-1",
             "radiation-detection-measurement-9-objective-2",
@@ -1030,7 +1035,7 @@
           "id": "radiation-detection-measurement-11",
           "title": "Neutron Detection: He-3, BF3, Li-6, Moderators & Activation Foils",
           "reading": "modules/11-neutron-detection.md",
-          "worked_example": "A 6.5 g gold-like synthetic foil (N = 2.0e22 atoms) with sigma = 98.7 b irradiated at 1.0e11 cm^-2 s^-1 for 2 half-lives of a 54 s product has a production/saturation rate R = N * sigma * phi = 2.0e22 * 98.7e-24 * 1.0e11 = 1.97e11 s^-1, equivalent to a saturation activity of 1.97e11 Bq. The saturation factor at 2 half-lives is 0.75, so the end-of-irradiation activity is A = R * (1 - exp(-lambda*t)) = 1.97e11 * 0.75 = 1.48e11 Bq, illustrating why foils are counted only after controlled cooling.",
+          "worked_example": "A 6.5 g gold-like synthetic foil (N = 2.0×10²² atoms) with sigma = 98.7 b irradiated at 1.0×10¹¹ cm^-2 s^-1 for 2 half-lives of a 54 s product has a production/saturation rate R = N * sigma * phi = 2.0×10²² * 98.7e-24 * 1.0×10¹¹ = 1.97×10¹¹ s^-1, equivalent to a saturation activity of 1.97×10¹¹ Bq. The saturation factor at 2 half-lives is 0.75, so the end-of-irradiation activity is A = R * (1 - exp(-lambda*t)) = 1.97×10¹¹ * 0.75 = 1.48×10¹¹ Bq, illustrating why foils are counted only after controlled cooling.",
           "objectives": [
             "radiation-detection-measurement-11-objective-1",
             "radiation-detection-measurement-11-objective-2",
@@ -1214,7 +1219,7 @@
           "id": "radiation-detection-measurement-16",
           "title": "Cumulative Synthesis: Detector-Shield-Decay-Heat Coupling & Model Identifiability",
           "reading": "modules/15-cumulative-synthesis-detector-shield-decay.md",
-          "worked_example": "A synthetic chain: 5.0e4 Bq activity with 0.85 gamma emission, shield transmission 0.18, photopeak efficiency 3.1e-4 and decay-heat proxy 0.60 MeV/gamma gives expected peak rate 5.0e4 * 0.85 * 0.18 * 3.1e-4 = 2.37 cps and a proxy thermal power 5.0e4 * 0.60 * 1.602e-13 = 4.81e-9 W; doubling activity and halving efficiency leaves the count rate invariant, so an independent efficiency or calorimetric check is required.",
+          "worked_example": "A synthetic chain: 5.0×10⁴ Bq activity with 0.85 gamma emission, shield transmission 0.18, photopeak efficiency 3.1×10⁻⁴ and decay-heat proxy 0.60 MeV/gamma gives expected peak rate 5.0×10⁴ * 0.85 * 0.18 * 3.1×10⁻⁴ = 2.37 cps and a proxy thermal power 5.0×10⁴ * 0.60 * 1.602×10⁻¹³ = 4.81×10⁻⁹ W; doubling activity and halving efficiency leaves the count rate invariant, so an independent efficiency or calorimetric check is required.",
           "objectives": [
             "radiation-detection-measurement-16-objective-1",
             "radiation-detection-measurement-16-objective-2",
@@ -1343,9 +1348,10 @@
         "radiation-detection-measurement-3:net-rate-snr",
         "radiation-detection-measurement-3:background-variance",
         "radiation-detection-measurement-3:statistics-select",
-        "radiation-detection-measurement-3:unequal-background-time"
+        "radiation-detection-measurement-3:unequal-background-time",
+        "radiation-detection-measurement-3:symbolic-net-rate-variance"
       ],
-      "points": 9
+      "points": 10
     },
     {
       "id": "radiation-detection-measurement-4-practice",
@@ -1367,9 +1373,11 @@
         "radiation-detection-measurement-4:pileup-fraction-high",
         "radiation-detection-measurement-4:deadtime-model-choice",
         "radiation-detection-measurement-4:deadtime-select",
-        "radiation-detection-measurement-4:paralyzable-turnover"
+        "radiation-detection-measurement-4:paralyzable-turnover",
+        "radiation-detection-measurement-4:symbolic-nonparalyzable-true-rate",
+        "radiation-detection-measurement-4:graph-nonparalyzable-saturation"
       ],
-      "points": 9
+      "points": 13
     },
     {
       "id": "radiation-detection-measurement-5-practice",
@@ -1463,9 +1471,10 @@
         "radiation-detection-measurement-8:pileup-shaping-1us",
         "radiation-detection-measurement-8:mca-live-time",
         "radiation-detection-measurement-8:pulse-select",
-        "radiation-detection-measurement-8:live-time-pileup"
+        "radiation-detection-measurement-8:live-time-pileup",
+        "radiation-detection-measurement-8:graph-mca-energy-calibration"
       ],
-      "points": 9
+      "points": 12
     },
     {
       "id": "radiation-detection-measurement-9-practice",
@@ -1751,17 +1760,22 @@
       "version": "0.3.0",
       "date": "2026-12-24",
       "summary": "Corrected the Week 10 practice assessment metadata to declare 11 points, matching its seven unmodified question items (previously 9). Added package regression coverage that every assessment's declared points equal the question-bank item sum. No lesson, question, answer key, card, case or CSV changed; the package version was bumped because course.json bytes changed. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 3, 4, and 8. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All sources, spectra, detector responses, efficiencies, calibration peaks, shielding parameters, blanks and activities are synthetic teaching models rather than measurements of real instruments or radionuclides.",
     "Radiation source handling, detector operation authorization, calibration traceability, radiation-protection programs, NRC/international licensing, waste classification, human-dose compliance, clinical or environmental compliance, and commercial deployment are explicitly out of scope.",
     "Full Monte Carlo detector transport, detailed pulse-shape simulation, real decay-scheme libraries and operational instrument procedures are not implemented.",
     "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
     "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
-    "The capstone decay-heat proxy uses an arbitrary synthetic scale S = 1.0e12 and is not a thermal-hydraulic calculation."
+    "The capstone decay-heat proxy uses an arbitrary synthetic scale S = 1.0×10¹² and is not a thermal-hydraulic calculation."
   ],
   "intentionally_omitted": [
     "Radiation safety program management, source licensing, dose limits and operational health physics.",

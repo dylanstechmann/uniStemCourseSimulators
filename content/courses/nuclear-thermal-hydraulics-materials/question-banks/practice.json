@@ -5146,6 +5146,404 @@
           "Original synthetic nuclear thermal-hydraulics and materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-2:symbolic-drift-flux-void",
+      "type": "symbolic",
+      "prompt": "In a synthetic one-dimensional Zuber-Findlay drift-flux two-phase channel with vapor superficial velocity j_g, total mixture volumetric flux j, distribution parameter C_0, and vapor drift velocity V_gj, enter a symbolic expression for the area-averaged void fraction alpha in terms of j_g, C_0, j, and V_gj.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-2-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "j_g / (C_0 * j + V_gj)",
+        "variables": [
+          "j_g",
+          "C_0",
+          "j",
+          "V_gj"
+        ],
+        "assumptions": {
+          "j_g": {
+            "positive": true
+          },
+          "C_0": {
+            "positive": true
+          },
+          "j": {
+            "positive": true
+          },
+          "V_gj": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Relate the weighted vapor velocity j_g / alpha to the drift-flux closure C_0 * j + V_gj and solve for alpha.",
+        "solution": "The Zuber-Findlay drift-flux identity states j_g / alpha = C_0 * j + V_gj, which rearranges directly to alpha = j_g / (C_0 * j + V_gj).",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic nuclear thermal-hydraulics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-6:symbolic-coolant-temp-rise",
+      "type": "symbolic",
+      "prompt": "In a synthetic single-phase natural-circulation cooling loop removing steady thermal power Q with coolant mass flow rate m_dot and constant specific heat capacity c_p, enter a symbolic expression for the steady loop coolant temperature rise dT_loop in terms of Q, m_dot, and c_p.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-6-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "Q / (m_dot * c_p)",
+        "variables": [
+          "Q",
+          "m_dot",
+          "c_p"
+        ],
+        "assumptions": {
+          "Q": {
+            "positive": true
+          },
+          "m_dot": {
+            "positive": true
+          },
+          "c_p": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Write the steady single-phase energy balance Q = m_dot * c_p * dT_loop and solve for dT_loop.",
+        "solution": "Balancing sensible enthalpy pickup against steady heat input gives Q = m_dot * c_p * dT_loop, so dT_loop = Q / (m_dot * c_p).",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic nuclear thermal-hydraulics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-5:graph-chf-quality-scaling",
+      "type": "graph",
+      "prompt": "Using the synthetic linear-quality critical heat flux replicate readings below following q''_CHF(x_e) = 2.50 × (1 − 2.0 x_e) MW/m², compute each group's mean critical heat flux and plot the three (x_e, q''_CHF) coordinates at x_e = 0.00, 0.10, and 0.25.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Equilibrium quality x_e",
+          "minimum": 0,
+          "maximum": 0.3
+        },
+        "y_axis": {
+          "label": "Mean critical heat flux q''_CHF (MW/m²)",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "points": [
+          {
+            "id": "xe_0p00",
+            "label": "x_e = 0.00"
+          },
+          {
+            "id": "xe_0p10",
+            "label": "x_e = 0.10"
+          },
+          {
+            "id": "xe_0p25",
+            "label": "x_e = 0.25"
+          }
+        ],
+        "observations": [
+          {
+            "id": "xe_0p00",
+            "x": 0.0,
+            "values": [
+              2.46,
+              2.5,
+              2.54
+            ]
+          },
+          {
+            "id": "xe_0p10",
+            "x": 0.1,
+            "values": [
+              1.96,
+              2.0,
+              2.04
+            ]
+          },
+          {
+            "id": "xe_0p25",
+            "x": 0.25,
+            "values": [
+              1.22,
+              1.25,
+              1.28
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-5-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "xe_0p00",
+            "x": 0.0,
+            "y": 2.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "xe_0p10",
+            "x": 0.1,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "xe_0p25",
+            "x": 0.25,
+            "y": 1.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "xe_0p00_x",
+            "criterion": "Saturated-liquid zero quality coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The zero-quality condition is plotted at x_e = 0.00."
+            ]
+          },
+          {
+            "id": "xe_0p00_y",
+            "criterion": "Zero-quality mean CHF coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.46, 2.50, 2.54] average to q''_CHF = 2.50 MW/m²."
+            ]
+          },
+          {
+            "id": "xe_0p10_x",
+            "criterion": "Low-quality equilibrium coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-quality boiling condition is plotted at x_e = 0.10."
+            ]
+          },
+          {
+            "id": "xe_0p10_y",
+            "criterion": "Low-quality mean CHF coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.96, 2.00, 2.04] average to q''_CHF = 2.00 MW/m²."
+            ]
+          },
+          {
+            "id": "xe_0p25_x",
+            "criterion": "High-quality equilibrium coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The elevated-quality condition is plotted at x_e = 0.25."
+            ]
+          },
+          {
+            "id": "xe_0p25_y",
+            "criterion": "High-quality mean CHF coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.22, 1.25, 1.28] average to q''_CHF = 1.25 MW/m²."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates for each equilibrium quality and check that q''_CHF declines linearly by 0.50 MW/m² per 0.10 rise in x_e.",
+        "solution": "The sample means are (0.00, 2.50), (0.10, 2.00), and (0.25, 1.25) MW/m², confirming linear degradation of CHF margin with increasing equilibrium quality.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic nuclear thermal-hydraulics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-thermal-hydraulics-materials-10:graph-void-swelling-incubation",
+      "type": "graph",
+      "prompt": "Using the synthetic structural-alloy irradiation replicate swelling measurements below (incubation dose dpa₀ = 10 dpa, steady-state slope S₀ = 0.25 %/dpa), compute each group's mean volumetric void swelling and plot the three (dpa, swelling) coordinates at 10, 20, and 30 dpa.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Irradiation damage dose (dpa)",
+          "minimum": 0,
+          "maximum": 35
+        },
+        "y_axis": {
+          "label": "Mean volumetric void swelling (%)",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "points": [
+          {
+            "id": "dpa_10",
+            "label": "10 dpa"
+          },
+          {
+            "id": "dpa_20",
+            "label": "20 dpa"
+          },
+          {
+            "id": "dpa_30",
+            "label": "30 dpa"
+          }
+        ],
+        "observations": [
+          {
+            "id": "dpa_10",
+            "x": 10,
+            "values": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          {
+            "id": "dpa_20",
+            "x": 20,
+            "values": [
+              2.45,
+              2.5,
+              2.55
+            ]
+          },
+          {
+            "id": "dpa_30",
+            "x": 30,
+            "values": [
+              4.92,
+              5.0,
+              5.08
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "nuclear-thermal-hydraulics-materials-10-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "dpa_10",
+            "x": 10,
+            "y": 0.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "dpa_20",
+            "x": 20,
+            "y": 2.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "dpa_30",
+            "x": 30,
+            "y": 5.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "dpa_10_x",
+            "criterion": "Incubation threshold dose coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The incubation threshold is plotted at 10 dpa."
+            ]
+          },
+          {
+            "id": "dpa_10_y",
+            "criterion": "Incubation threshold mean swelling coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.00, 0.00, 0.00] average to 0.00% swelling at dpa = dpa₀."
+            ]
+          },
+          {
+            "id": "dpa_20_x",
+            "criterion": "Mid-exposure damage dose coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-exposure condition is plotted at 20 dpa."
+            ]
+          },
+          {
+            "id": "dpa_20_y",
+            "criterion": "Mid-exposure mean swelling coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.45, 2.50, 2.55] average to 2.50% = 0.25 × (20 − 10)."
+            ]
+          },
+          {
+            "id": "dpa_30_x",
+            "criterion": "High-exposure damage dose coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-exposure condition is plotted at 30 dpa."
+            ]
+          },
+          {
+            "id": "dpa_30_y",
+            "criterion": "High-exposure mean swelling coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.92, 5.00, 5.08] average to 5.00% = 0.25 × (30 − 10)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each dpa level and check S = max(0, 0.25 × (dpa − 10)).",
+        "solution": "The sample means are (10, 0.00), (20, 2.50), and (30, 5.00)%, showing zero steady swelling up to incubation dpa₀ = 10 dpa followed by a 0.25 %/dpa linear climb.",
+        "lesson_ids": [
+          "nuclear-thermal-hydraulics-materials-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic nuclear materials interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

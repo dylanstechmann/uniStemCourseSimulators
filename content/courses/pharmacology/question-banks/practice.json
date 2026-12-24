@@ -5222,6 +5222,400 @@
           "Original synthetic pharmacology practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "pharmacology-2:symbolic-gaddum-competitive-occupancy",
+      "type": "symbolic",
+      "prompt": "In a synthetic equilibrium competitive-binding receptor model with free agonist concentration C, agonist dissociation constant Kd, reversible competitive antagonist concentration I, and antagonist dissociation constant Ki, enter a symbolic expression for the fractional agonist receptor occupancy theta_A in terms of C, Kd, I, and Ki.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "C / (Kd * (1 + I / Ki) + C)",
+        "variables": [
+          "C",
+          "Kd",
+          "I",
+          "Ki"
+        ],
+        "assumptions": {
+          "C": {
+            "positive": true
+          },
+          "Kd": {
+            "positive": true
+          },
+          "I": {
+            "positive": true
+          },
+          "Ki": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Form the Gaddum equilibrium partition sum with empty state weight 1, agonist-bound weight C/Kd, and competitive antagonist-bound weight I/Ki.",
+        "solution": "Normalizing the Gaddum equilibrium states yields theta_A = (C/Kd) / (1 + C/Kd + I/Ki) = C / (Kd · (1 + I/Ki) + C), shifting apparent affinity by the Schild factor (1 + I/Ki) in this synthetic non-clinical model.",
+        "lesson_ids": [
+          "pharmacology-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic pharmacology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-7:symbolic-steady-state-concentration",
+      "type": "symbolic",
+      "prompt": "In an abstract linear one-compartment mass-balance chamber receiving a constant zero-order solute inflow rate R_in with constant total elimination clearance CL (strictly non-clinical teaching model), enter a symbolic expression for the steady-state chamber concentration C_ss in terms of R_in and CL.",
+      "points": 1,
+      "objective_ids": [
+        "pharmacology-7-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "R_in / CL",
+        "variables": [
+          "R_in",
+          "CL"
+        ],
+        "assumptions": {
+          "R_in": {
+            "positive": true
+          },
+          "CL": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "At steady state dM/dt = 0, constant zero-order inflow rate R_in balances first-order elimination rate CL · C_ss.",
+        "solution": "Setting the abstract one-compartment mass balance R_in - CL · C_ss = 0 yields C_ss = R_in / CL, independent of compartment volume V.",
+        "lesson_ids": [
+          "pharmacology-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic pharmacology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-1:graph-langmuir-bound-isotherm",
+      "type": "graph",
+      "prompt": "Using the synthetic in-vitro receptor suspension replicate specific-binding measurements below (Langmuir isotherm B = B_max · C / (Kd + C) with B_max = 100 nM and Kd = 10 nM), compute each concentration group's mean specific bound concentration B and plot the three (C, B) coordinates at free ligand concentrations C = 10, 30, and 90 nM.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Free ligand concentration C (nM)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "y_axis": {
+          "label": "Mean specific bound concentration B (nM)",
+          "minimum": 0,
+          "maximum": 100
+        },
+        "points": [
+          {
+            "id": "c_10nm",
+            "label": "10 nM"
+          },
+          {
+            "id": "c_30nm",
+            "label": "30 nM"
+          },
+          {
+            "id": "c_90nm",
+            "label": "90 nM"
+          }
+        ],
+        "observations": [
+          {
+            "id": "c_10nm",
+            "x": 10,
+            "values": [
+              48.5,
+              50.0,
+              51.5
+            ]
+          },
+          {
+            "id": "c_30nm",
+            "x": 30,
+            "values": [
+              73.5,
+              75.0,
+              76.5
+            ]
+          },
+          {
+            "id": "c_90nm",
+            "x": 90,
+            "values": [
+              88.5,
+              90.0,
+              91.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-1-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "c_10nm",
+            "x": 10,
+            "y": 50,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          },
+          {
+            "id": "c_30nm",
+            "x": 30,
+            "y": 75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          },
+          {
+            "id": "c_90nm",
+            "x": 90,
+            "y": 90,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "c_10nm_x",
+            "criterion": "Half-saturation ligand concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first binding condition is plotted at C = 10 nM (equal to Kd)."
+            ]
+          },
+          {
+            "id": "c_10nm_y",
+            "criterion": "Half-saturation mean specific binding coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [48.5, 50.0, 51.5] average to B = 50.0 nM = 0.50 × B_max."
+            ]
+          },
+          {
+            "id": "c_30nm_x",
+            "criterion": "Three-Kd ligand concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second binding condition is plotted at C = 30 nM (3 × Kd)."
+            ]
+          },
+          {
+            "id": "c_30nm_y",
+            "criterion": "Three-Kd mean specific binding coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [73.5, 75.0, 76.5] average to B = 75.0 nM = 100 × 30 / 40."
+            ]
+          },
+          {
+            "id": "c_90nm_x",
+            "criterion": "Nine-Kd ligand concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third binding condition is plotted at C = 90 nM (9 × Kd)."
+            ]
+          },
+          {
+            "id": "c_90nm_y",
+            "criterion": "Nine-Kd mean specific binding coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [88.5, 90.0, 91.5] average to B = 90.0 nM = 100 × 90 / 100."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three specific-binding replicates at each free concentration and check B = 100 · C / (10 + C).",
+        "solution": "The sample means are (10, 50.0), (30, 75.0), and (90, 90.0), tracing hyperbolic receptor saturation approaching B_max = 100 nM.",
+        "lesson_ids": [
+          "pharmacology-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic pharmacology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "pharmacology-10:graph-mm-steady-state-hockey-stick",
+      "type": "graph",
+      "prompt": "Using the abstract synthetic Michaelis-Menten one-compartment chamber replicate steady-state concentrations below (V_max = 80 mg/h, K_m = 12 mg/L, where C_ss = K_m · R_in / (V_max - R_in) in this non-clinical model), compute each inflow group's mean C_ss and plot the three (R_in, C_ss) coordinates at R_in = 20, 40, and 60 mg/h.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Zero-order inflow rate R_in (mg/h)",
+          "minimum": 0,
+          "maximum": 80
+        },
+        "y_axis": {
+          "label": "Mean steady-state concentration C_ss (mg/L)",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "points": [
+          {
+            "id": "rin_20",
+            "label": "20 mg/h"
+          },
+          {
+            "id": "rin_40",
+            "label": "40 mg/h"
+          },
+          {
+            "id": "rin_60",
+            "label": "60 mg/h"
+          }
+        ],
+        "observations": [
+          {
+            "id": "rin_20",
+            "x": 20,
+            "values": [
+              3.8,
+              4.0,
+              4.2
+            ]
+          },
+          {
+            "id": "rin_40",
+            "x": 40,
+            "values": [
+              11.6,
+              12.0,
+              12.4
+            ]
+          },
+          {
+            "id": "rin_60",
+            "x": 60,
+            "values": [
+              35.2,
+              36.0,
+              36.8
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "pharmacology-10-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "rin_20",
+            "x": 20,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "rin_40",
+            "x": 40,
+            "y": 12,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "rin_60",
+            "x": 60,
+            "y": 36,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "rin_20_x",
+            "criterion": "Low inflow rate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first inflow condition is plotted at R_in = 20 mg/h (0.25 × V_max)."
+            ]
+          },
+          {
+            "id": "rin_20_y",
+            "criterion": "Low inflow mean concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.8, 4.0, 4.2] average to C_ss = 4.0 mg/L = 12 × 20 / 60."
+            ]
+          },
+          {
+            "id": "rin_40_x",
+            "criterion": "Half-capacity inflow rate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second inflow condition is plotted at R_in = 40 mg/h (0.50 × V_max)."
+            ]
+          },
+          {
+            "id": "rin_40_y",
+            "criterion": "Half-capacity mean concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [11.6, 12.0, 12.4] average to C_ss = 12.0 mg/L = K_m."
+            ]
+          },
+          {
+            "id": "rin_60_x",
+            "criterion": "High inflow rate coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third inflow condition is plotted at R_in = 60 mg/h (0.75 × V_max)."
+            ]
+          },
+          {
+            "id": "rin_60_y",
+            "criterion": "High inflow mean concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [35.2, 36.0, 36.8] average to C_ss = 36.0 mg/L = 12 × 60 / 20."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate steady-state concentrations at each inflow rate and check C_ss = 12 · R_in / (80 - R_in).",
+        "solution": "The sample means are (20, 4.0), (40, 12.0), and (60, 36.0), demonstrating steep super-proportional steady-state growth as inflow approaches capacity V_max = 80 mg/h.",
+        "lesson_ids": [
+          "pharmacology-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic pharmacology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

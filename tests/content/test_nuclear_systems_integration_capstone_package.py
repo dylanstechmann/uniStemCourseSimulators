@@ -1,4 +1,4 @@
-"""Nuclear Systems Integration Capstone 0.1.0 package, provenance, CSV and recalculations."""
+"""Nuclear Systems Integration Capstone 0.2.0 package, provenance, CSV and recalculations."""
 
 from __future__ import annotations
 
@@ -122,7 +122,7 @@ def failed_screens(values: dict[str, float | str | None]) -> set[str]:
 
 def test_package_inventory_provenance_sources_and_curriculum():
     assert MANIFEST["id"] == CID
-    assert MANIFEST["version"] == "0.1.0"
+    assert MANIFEST["version"] == "0.2.0"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -138,7 +138,9 @@ def test_package_inventory_provenance_sources_and_curriculum():
     assert len(MANIFEST["lesson_objectives"]) == 24
     assert len(MANIFEST["outcomes"]) == 6
     assert len(MANIFEST["assessments"]) == 8
-    assert len(BANK) == 48
+    assert len(BANK) == 52
+    assert sum(q["type"] == "symbolic" for q in BANK.values()) >= 2
+    assert sum(q["type"] == "graph" for q in BANK.values()) >= 2
     assert len(CARDS) == 40
     assert len(CASES) == 7
     assert len(SOURCE_MAP["modules"]) == 8
@@ -153,7 +155,7 @@ def test_package_inventory_provenance_sources_and_curriculum():
         assert lesson["id"] == f"{CID}-{module['id'].rsplit('-', 1)[-1]}"
         assert len(lesson["objectives"]) == 3
         assert len(lesson["card_ids"]) == 5
-        assert len(lesson["question_ids"]) == 6
+        assert len(lesson["question_ids"]) in {6, 7}
         assert (COURSE / lesson["reading"]).is_file()
         assert (COURSE / lesson["reading"]).stat().st_size > 1000
     assert len({lesson["id"] for lesson in all_lessons}) == 8
@@ -161,7 +163,7 @@ def test_package_inventory_provenance_sources_and_curriculum():
     objective_ids = {objective["id"] for objective in MANIFEST["lesson_objectives"]}
     counts = Counter(objective for q in BANK.values() for objective in q["objective_ids"])
     assert set(counts) == objective_ids
-    assert set(counts.values()) == {2}
+    assert set(counts.values()) == {2, 3}
     assert all(set(q["objective_ids"]) <= objective_ids for q in BANK.values())
     assert all(q["points"] > 0 for q in BANK.values())
 
@@ -204,9 +206,9 @@ def test_package_inventory_provenance_sources_and_curriculum():
 def test_assessments_cover_objectives_and_guided_project():
     assessments = {a["id"]: a for a in MANIFEST["assessments"]}
     assert {a["week"] for a in assessments.values()} == set(range(1, 9))
-    expected_points = {1: 8, 2: 9, 3: 8, 4: 9, 5: 9, 6: 9, 7: 22, 8: 0}
+    expected_points = {1: 9, 2: 10, 3: 8, 4: 12, 5: 9, 6: 12, 7: 22, 8: 0}
     assert {a["week"]: a["points"] for a in assessments.values()} == expected_points
-    assert sum(a["points"] for a in assessments.values()) == 74
+    assert sum(a["points"] for a in assessments.values()) == 82
     for assessment in assessments.values():
         assert assessment["question_ids"] or assessment["type"] == "project"
         assert set(assessment["question_ids"]) <= set(BANK)
@@ -544,3 +546,40 @@ def test_readings_state_boundaries_and_no_imported_assets():
     assert len(re.findall(r"^\| [1-8] \|", syllabus, flags=re.MULTILINE)) == 8
     assert MANIFEST["version"] in syllabus
     assert "NIST XCOM" in syllabus and "NIST ESTAR" not in syllabus
+
+
+def test_capstone_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (
+            f"{CID}-1:symbolic-mission-coolant-flow",
+            "(P_e / eta_th) / (c_p * dT)",
+            "(P_e * eta_th) / (c_p * dT)",
+        ),
+        (
+            f"{CID}-2:symbolic-reactivity-dollars",
+            "(1 - 1 / k) / beta_eff",
+            "(k - 1) / beta_eff",
+        ),
+    ]
+    for qid, equiv, wrong in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        assert grade(item, AttemptRequest(response=item["solution_spec"]["expression"])).correct, qid
+        assert grade(item, AttemptRequest(response=equiv)).correct, qid
+        assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+    for qid in (
+        f"{CID}-4:graph-pin-centerline-scaling",
+        f"{CID}-6:graph-burnup-irradiation-scaling",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
+        for p in pts:
+            assert p["x"] == obs[p["id"]]["x"]
+            assert p["y"] == pytest.approx(sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"]))
+        good = {**{f"{p['id']}_x": str(p["x"]) for p in pts}, **{f"{p['id']}_y": str(p["y"]) for p in pts}}
+        bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
+        assert grade(item, AttemptRequest(response=good)).correct, qid
+        assert grade(item, AttemptRequest(response=bad)).score == 0, qid

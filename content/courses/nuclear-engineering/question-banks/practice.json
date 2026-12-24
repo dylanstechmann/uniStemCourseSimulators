@@ -5270,6 +5270,392 @@
           "Original synthetic nuclear engineering practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "nuclear-engineering-2:symbolic-macroscopic-mfp",
+      "type": "symbolic",
+      "prompt": "In a synthetic single-nuclide homogeneous medium with atomic number density N and total microscopic neutron cross section sigma_t, enter a symbolic expression for the neutron mean free path lambda in terms of N and sigma_t.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1 / (N * sigma_t)",
+        "variables": [
+          "N",
+          "sigma_t"
+        ],
+        "assumptions": {
+          "N": {
+            "positive": true
+          },
+          "sigma_t": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Combine number density N and microscopic cross section sigma_t into the macroscopic total cross section Sigma_t, then take its reciprocal.",
+        "solution": "The macroscopic total cross section is Sigma_t = N * sigma_t, so the neutron mean free path is lambda = 1 / Sigma_t = 1 / (N * sigma_t).",
+        "lesson_ids": [
+          "nuclear-engineering-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic nuclear engineering symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-7:symbolic-prompt-jump-ratio",
+      "type": "symbolic",
+      "prompt": "For a synthetic point-reactor step reactivity insertion rho below the effective delayed neutron fraction beta (0 < rho < beta), enter a symbolic expression for the prompt-jump neutron population ratio n_plus / n_0 in terms of beta and rho.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-engineering-7-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "beta / (beta - rho)",
+        "variables": [
+          "beta",
+          "rho"
+        ],
+        "assumptions": {
+          "beta": {
+            "positive": true
+          },
+          "rho": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Under the prompt-jump approximation, delayed-neutron precursor concentration remains constant across the step, setting (rho - beta) * n_plus + beta * n_0 = 0.",
+        "solution": "Solving (beta - rho) * n_plus = beta * n_0 yields the prompt-jump ratio n_plus / n_0 = beta / (beta - rho), which diverges as rho approaches beta.",
+        "lesson_ids": [
+          "nuclear-engineering-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic nuclear engineering symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-5:graph-buckling-keff-curve",
+      "type": "graph",
+      "prompt": "Using the synthetic modified one-group criticality replicate readings below for a core with k_inf = 1.20 and migration area M² = 50.0 cm², compute each group's mean effective multiplication factor k_eff = k_inf / (1 + M² B_g²) and plot the three (B_g², k_eff) coordinates at B_g² = 0, 4, and 10 (in units of 10⁻³ cm⁻²).",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Geometric buckling B_g² (10⁻³ cm⁻²)",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "y_axis": {
+          "label": "Mean effective multiplication factor k_eff",
+          "minimum": 0,
+          "maximum": 1.4
+        },
+        "points": [
+          {
+            "id": "bg_0",
+            "label": "0 × 10⁻³ cm⁻²"
+          },
+          {
+            "id": "bg_4",
+            "label": "4 × 10⁻³ cm⁻²"
+          },
+          {
+            "id": "bg_10",
+            "label": "10 × 10⁻³ cm⁻²"
+          }
+        ],
+        "observations": [
+          {
+            "id": "bg_0",
+            "x": 0,
+            "values": [
+              1.19,
+              1.2,
+              1.21
+            ]
+          },
+          {
+            "id": "bg_4",
+            "x": 4,
+            "values": [
+              0.99,
+              1.0,
+              1.01
+            ]
+          },
+          {
+            "id": "bg_10",
+            "x": 10,
+            "values": [
+              0.79,
+              0.8,
+              0.81
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-5-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "bg_0",
+            "x": 0,
+            "y": 1.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "bg_4",
+            "x": 4,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "bg_10",
+            "x": 10,
+            "y": 0.8,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "bg_0_x",
+            "criterion": "Infinite-medium zero buckling coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The zero-leakage infinite-medium case is plotted at B_g² = 0 (10⁻³ cm⁻²)."
+            ]
+          },
+          {
+            "id": "bg_0_y",
+            "criterion": "Infinite-medium mean multiplication coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.19, 1.20, 1.21] average to k_eff = 1.20 = k_inf."
+            ]
+          },
+          {
+            "id": "bg_4_x",
+            "criterion": "Critical buckling coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The critical-buckling condition is plotted at B_g² = 4 (10⁻³ cm⁻²)."
+            ]
+          },
+          {
+            "id": "bg_4_y",
+            "criterion": "Critical mean multiplication coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.99, 1.00, 1.01] average to k_eff = 1.00 = 1.20 / (1 + 0.20)."
+            ]
+          },
+          {
+            "id": "bg_10_x",
+            "criterion": "High-leakage buckling coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-leakage subcritical condition is plotted at B_g² = 10 (10⁻³ cm⁻²)."
+            ]
+          },
+          {
+            "id": "bg_10_y",
+            "criterion": "High-leakage mean multiplication coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.79, 0.80, 0.81] average to k_eff = 0.80 = 1.20 / (1 + 0.50)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates in each row and verify k_eff = 1.20 / (1 + 0.050 × B_g²) with B_g² in units of 10⁻³ cm⁻².",
+        "solution": "The sample means are (0, 1.20), (4, 1.00), and (10, 0.80), crossing criticality k_eff = 1.00 at B_m² = (1.20 − 1) / 50 = 4.0 × 10⁻³ cm⁻².",
+        "lesson_ids": [
+          "nuclear-engineering-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic nuclear engineering interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-engineering-8:graph-xenon-saturation-worth",
+      "type": "graph",
+      "prompt": "Using the synthetic equilibrium xenon-135 replicate worth readings below (asymptotic worth 2800 pcm, crossover flux φ₀ = 1.0 × 10¹³ cm⁻² s⁻¹), compute each group's mean negative reactivity worth magnitude |ρ_Xe| = 2800 · (φ / φ₀) / (1 + φ / φ₀) and plot the three (φ, |ρ_Xe|) coordinates at φ = 1, 3, and 7 (in units of 10¹³ cm⁻² s⁻¹).",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Thermal neutron flux φ (10¹³ cm⁻² s⁻¹)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean equilibrium Xe-135 worth |ρ_Xe| (pcm)",
+          "minimum": 0,
+          "maximum": 3000
+        },
+        "points": [
+          {
+            "id": "phi_1",
+            "label": "1 × 10¹³ cm⁻² s⁻¹"
+          },
+          {
+            "id": "phi_3",
+            "label": "3 × 10¹³ cm⁻² s⁻¹"
+          },
+          {
+            "id": "phi_7",
+            "label": "7 × 10¹³ cm⁻² s⁻¹"
+          }
+        ],
+        "observations": [
+          {
+            "id": "phi_1",
+            "x": 1,
+            "values": [
+              1385,
+              1400,
+              1415
+            ]
+          },
+          {
+            "id": "phi_3",
+            "x": 3,
+            "values": [
+              2080,
+              2100,
+              2120
+            ]
+          },
+          {
+            "id": "phi_7",
+            "x": 7,
+            "values": [
+              2430,
+              2450,
+              2470
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "nuclear-engineering-8-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "phi_1",
+            "x": 1,
+            "y": 1400,
+            "x_tolerance": 0,
+            "y_tolerance": 5
+          },
+          {
+            "id": "phi_3",
+            "x": 3,
+            "y": 2100,
+            "x_tolerance": 0,
+            "y_tolerance": 5
+          },
+          {
+            "id": "phi_7",
+            "x": 7,
+            "y": 2450,
+            "x_tolerance": 0,
+            "y_tolerance": 5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "phi_1_x",
+            "criterion": "Crossover thermal flux coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The half-saturation crossover condition is plotted at φ = 1 (10¹³ cm⁻² s⁻¹)."
+            ]
+          },
+          {
+            "id": "phi_1_y",
+            "criterion": "Crossover mean xenon worth coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1385, 1400, 1415] average to |ρ_Xe| = 1400 pcm (half of 2800 pcm)."
+            ]
+          },
+          {
+            "id": "phi_3_x",
+            "criterion": "Mid-flux thermal neutron coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-flux condition is plotted at φ = 3 (10¹³ cm⁻² s⁻¹)."
+            ]
+          },
+          {
+            "id": "phi_3_y",
+            "criterion": "Mid-flux mean xenon worth coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2080, 2100, 2120] average to |ρ_Xe| = 2100 pcm = 2800 × 3/4."
+            ]
+          },
+          {
+            "id": "phi_7_x",
+            "criterion": "High-flux thermal neutron coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-flux near-saturation condition is plotted at φ = 7 (10¹³ cm⁻² s⁻¹)."
+            ]
+          },
+          {
+            "id": "phi_7_y",
+            "criterion": "High-flux mean xenon worth coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2430, 2450, 2470] average to |ρ_Xe| = 2450 pcm = 2800 × 7/8."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each flux level and verify hyperbolic saturation toward the 2800 pcm asymptote.",
+        "solution": "The sample means are (1, 1400), (3, 2100), and (7, 2450), illustrating equilibrium Xe-135 worth approaching its burnup-limited saturation bound as flux increases.",
+        "lesson_ids": [
+          "nuclear-engineering-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic nuclear engineering interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

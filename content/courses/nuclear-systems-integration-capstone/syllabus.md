@@ -1,6 +1,6 @@
 # Nuclear Systems Integration Capstone
 
-Version: 0.1.0.
+Version: 0.2.0.
 
 ## Course description
 
@@ -42,7 +42,7 @@ All eight assessments are formative or self-assessment: six weekly practice sets
 
 ## Readings and synthetic resources
 
-Each of the eight lessons has a Markdown reading and six public practice items; lessons 7 and 8 also supply the integrated rehearsal questions. Forty retrieval cards support recall. Synthetic CSV tables cover the integrated audit, rehearsal, candidate screens and fuel-cycle mass balance. All rows are labeled synthetic-original. The capstone guide and a separate worked example state their assumptions, units and screen thresholds.
+Each of the eight lessons has a Markdown reading and six or seven public practice items (52 total across numeric, symbolic, interactive graph, data-interpretation, structured, single-choice, and multiple-select formats); lessons 7 and 8 also supply the integrated rehearsal questions. Forty retrieval cards support recall. Synthetic CSV tables cover the integrated audit, rehearsal, candidate screens and fuel-cycle mass balance. All rows are labeled synthetic-original. The capstone guide and a separate worked example state their assumptions, units and screen thresholds.
 
 ## Linked Study Tools
 
