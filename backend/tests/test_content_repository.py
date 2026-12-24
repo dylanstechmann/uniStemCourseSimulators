@@ -712,6 +712,11 @@ def test_real_repository_exposes_degree_tracks_and_expanded_course_routes():
         "track-chemical-bioprocess-materials-engineering",
         "track-molecular-drug-discovery-pharmacology",
         "track-civil-structural-closed-loop-habitats",
+        "track-biomedical-engineering",
+        "track-computer-science-scientific-ai-labs",
+        "track-physics-optics-applied-biophysics",
+        "track-chemistry-analytical-materials-science",
+        "track-applied-mathematics-quantitative-modeling",
     ]
     for track in curriculum.degree_tracks:
         disclaimer = track.non_credential_disclaimer.lower()
