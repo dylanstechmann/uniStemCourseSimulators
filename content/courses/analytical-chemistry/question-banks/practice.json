@@ -5181,6 +5181,404 @@
           "Original synthetic analytical chemistry derivation item added in v0.2.0 (Wave 6L) with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "analytical-chemistry-4:symbolic-beer-lambert-concentration",
+      "type": "symbolic",
+      "prompt": "In an ideal monochromatic synthetic spectrophotometric cell obeying the Beer-Lambert law A = eps * b * c (with negligible stray light and zero blank offset), enter a symbolic expression for the analyte concentration c in terms of absorbance A, molar absorptivity eps, and optical path length b.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-4-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "A / (eps * b)",
+        "variables": [
+          "A",
+          "eps",
+          "b"
+        ],
+        "assumptions": {
+          "A": {
+            "positive": true
+          },
+          "eps": {
+            "positive": true
+          },
+          "b": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Solve the linear Beer-Lambert relation A = eps * b * c algebraically for c.",
+        "solution": "Dividing absorbance A by the sensitivity factor eps * b gives c = A / (eps * b) in the linear monochromatic Beer-Lambert regime.",
+        "lesson_ids": [
+          "analytical-chemistry-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic analytical chemistry symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:symbolic-van-deemter-plate-height",
+      "type": "symbolic",
+      "prompt": "In a synthetic packed chromatographic column characterized by eddy-diffusion term A, longitudinal-diffusion coefficient B, mass-transfer resistance coefficient C, and mobile-phase linear velocity u, enter a symbolic expression for the van Deemter plate height H in terms of A, B, C, and u.",
+      "points": 1,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "A + B / u + C * u",
+        "variables": [
+          "A",
+          "B",
+          "C",
+          "u"
+        ],
+        "assumptions": {
+          "A": {
+            "nonnegative": true
+          },
+          "B": {
+            "positive": true
+          },
+          "C": {
+            "positive": true
+          },
+          "u": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Add the velocity-independent eddy-diffusion term A, the inverse-velocity longitudinal-diffusion term B / u, and the linear mass-transfer term C * u.",
+        "solution": "The van Deemter plate-height equation is H = A + B / u + C * u, which achieves its minimum plate height H_min = A + 2·sqrt(B·C) at u_opt = sqrt(B / C).",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic analytical chemistry symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-2:graph-calibration-absorbance-concentration",
+      "type": "graph",
+      "prompt": "Using the synthetic neat spectrophotometric calibration replicate readings below (optical path length b = 1.00 cm, molar absorptivity ε = 0.0250 μM⁻¹·cm⁻¹, blank-corrected linear response A = 0.0250 · C), compute each standard's mean absorbance A and plot the three (C, A) coordinates at C = 10, 20, and 40 μM.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Standard concentration C (μM)",
+          "minimum": 0,
+          "maximum": 45
+        },
+        "y_axis": {
+          "label": "Mean blank-corrected absorbance A (AU)",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "points": [
+          {
+            "id": "c_10",
+            "label": "10 μM"
+          },
+          {
+            "id": "c_20",
+            "label": "20 μM"
+          },
+          {
+            "id": "c_40",
+            "label": "40 μM"
+          }
+        ],
+        "observations": [
+          {
+            "id": "c_10",
+            "x": 10,
+            "values": [
+              0.242,
+              0.25,
+              0.258
+            ]
+          },
+          {
+            "id": "c_20",
+            "x": 20,
+            "values": [
+              0.488,
+              0.5,
+              0.512
+            ]
+          },
+          {
+            "id": "c_40",
+            "x": 40,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "analytical-chemistry-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "c_10",
+            "x": 10,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          },
+          {
+            "id": "c_20",
+            "x": 20,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          },
+          {
+            "id": "c_40",
+            "x": 40,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.015
+          }
+        ],
+        "rubric": [
+          {
+            "id": "c_10_x",
+            "criterion": "Low standard concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first calibration standard is plotted at C = 10 μM."
+            ]
+          },
+          {
+            "id": "c_10_y",
+            "criterion": "Low standard mean absorbance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.242, 0.250, 0.258] average to A = 0.250 AU."
+            ]
+          },
+          {
+            "id": "c_20_x",
+            "criterion": "Mid standard concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second calibration standard is plotted at C = 20 μM."
+            ]
+          },
+          {
+            "id": "c_20_y",
+            "criterion": "Mid standard mean absorbance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.488, 0.500, 0.512] average to A = 0.500 AU."
+            ]
+          },
+          {
+            "id": "c_40_x",
+            "criterion": "High standard concentration coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third calibration standard is plotted at C = 40 μM."
+            ]
+          },
+          {
+            "id": "c_40_y",
+            "criterion": "High standard mean absorbance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.980, 1.000, 1.020] average to A = 1.000 AU."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three blank-corrected replicate absorbances at each standard concentration and verify A = 0.0250 · C.",
+        "solution": "The sample means are (10, 0.250), (20, 0.500), and (40, 1.000), defining a linear Beer-Lambert calibration line of slope 0.0250 AU/μM through the origin.",
+        "lesson_ids": [
+          "analytical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic analytical chemistry interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analytical-chemistry-8:graph-van-deemter-plate-height-velocity",
+      "type": "graph",
+      "prompt": "Using the synthetic packed HPLC column replicate plate-height measurements below (van Deemter constants A = 2.0 μm, B = 4.0 μm·mm/s, C = 1.0 μm·s/mm, so H(u) = 2.0 + 4.0/u + 1.0·u with u_opt = 2.0 mm/s), compute each mobile-phase velocity's mean plate height H and plot the three (u, H) coordinates at u = 0.5, 2.0, and 4.0 mm/s.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Mobile-phase linear velocity u (mm/s)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "y_axis": {
+          "label": "Mean plate height H (μm)",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "points": [
+          {
+            "id": "u_0p5",
+            "label": "0.5 mm/s"
+          },
+          {
+            "id": "u_2p0",
+            "label": "2.0 mm/s"
+          },
+          {
+            "id": "u_4p0",
+            "label": "4.0 mm/s"
+          }
+        ],
+        "observations": [
+          {
+            "id": "u_0p5",
+            "x": 0.5,
+            "values": [
+              10.2,
+              10.5,
+              10.8
+            ]
+          },
+          {
+            "id": "u_2p0",
+            "x": 2.0,
+            "values": [
+              5.85,
+              6.0,
+              6.15
+            ]
+          },
+          {
+            "id": "u_4p0",
+            "x": 4.0,
+            "values": [
+              6.8,
+              7.0,
+              7.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "analytical-chemistry-8-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "u_0p5",
+            "x": 0.5,
+            "y": 10.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "u_2p0",
+            "x": 2.0,
+            "y": 6.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "u_4p0",
+            "x": 4.0,
+            "y": 7.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "u_0p5_x",
+            "criterion": "Low mobile-phase velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The diffusion-dominated velocity is plotted at u = 0.5 mm/s."
+            ]
+          },
+          {
+            "id": "u_0p5_y",
+            "criterion": "Low velocity mean plate-height coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [10.2, 10.5, 10.8] average to H = 10.5 μm."
+            ]
+          },
+          {
+            "id": "u_2p0_x",
+            "criterion": "Optimal mobile-phase velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The optimal linear velocity is plotted at u_opt = 2.0 mm/s."
+            ]
+          },
+          {
+            "id": "u_2p0_y",
+            "criterion": "Optimal velocity mean plate-height coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [5.85, 6.00, 6.15] average to H_min = 6.0 μm."
+            ]
+          },
+          {
+            "id": "u_4p0_x",
+            "criterion": "High mobile-phase velocity coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mass-transfer-dominated velocity is plotted at u = 4.0 mm/s."
+            ]
+          },
+          {
+            "id": "u_4p0_y",
+            "criterion": "High velocity mean plate-height coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [6.8, 7.0, 7.2] average to H = 7.0 μm."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate plate heights at each mobile-phase velocity and verify H(u) = 2.0 + 4.0/u + 1.0·u.",
+        "solution": "The sample means are (0.5, 10.5), (2.0, 6.0), and (4.0, 7.0), tracing the asymmetric van Deemter curve with minimum plate height H_min = 6.0 μm at u_opt = 2.0 mm/s.",
+        "lesson_ids": [
+          "analytical-chemistry-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic analytical chemistry interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

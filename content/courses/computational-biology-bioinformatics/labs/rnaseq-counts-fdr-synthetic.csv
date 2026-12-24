@@ -1,0 +1,11 @@
+gene_id,data_status,length_kb,raw_count_ctrl,raw_count_trt,lib_size_ctrl,lib_size_trt,dispersion_alpha,raw_p_value,batch_confounded,notes
+SYN_G01,synthetic-original,2.0,200,1000,2000000,2500000,0.10,0.0004,no,strongly upregulated synthetic gene passing Bonferroni and BH at q=0.05
+SYN_G02,synthetic-original,1.5,600,150,2000000,2500000,0.12,0.0020,no,downregulated synthetic gene passing Bonferroni and BH at q=0.05
+SYN_G03,synthetic-original,4.0,400,1250,2000000,2500000,0.08,0.0110,no,moderately upregulated gene failing Bonferroni but passing BH at q=0.05
+SYN_G04,synthetic-original,1.0,100,350,2000000,2500000,0.15,0.0180,no,upregulated gene passing BH step-up at rank 4 of 8
+SYN_G05,synthetic-original,2.5,500,750,2000000,2500000,0.10,0.0450,no,mild fold change failing BH at q=0.05 despite raw p below 0.05
+SYN_G06,synthetic-original,3.0,300,375,2000000,2500000,0.10,0.2800,no,null gene with identical CPM in control and treatment
+SYN_G07,synthetic-original,2.0,800,950,2000000,2500000,0.05,0.6200,no,null gene with small random variation
+SYN_G08,synthetic-original,5.0,250,320,2000000,2500000,0.20,0.8400,no,null gene with elevated negative-binomial dispersion
+SYN_G09,synthetic-original,,160,400,2000000,2500000,0.10,,no,missing transcript length and uncomputed p-value; do not zero-fill
+SYN_G10,synthetic-original,2.0,120,900,2000000,2500000,0.10,0.0008,yes,treatment completely confounded with sequencing lane batch; exclude from unconfounded biological claims

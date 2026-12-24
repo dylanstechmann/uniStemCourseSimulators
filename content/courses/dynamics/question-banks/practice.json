@@ -5997,6 +5997,392 @@
           "Original synthetic engineering dynamics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "dynamics-12:symbolic-sdof-natural-freq-squared",
+      "type": "symbolic",
+      "prompt": "In a synthetic undamped translational single-degree-of-freedom oscillator consisting of rigid mass m attached to a linear elastic spring of stiffness k (m·x'' + k·x = 0), enter a symbolic expression for the squared undamped circular natural frequency ω_n² in terms of k and m.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-12-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "k / m",
+        "variables": [
+          "k",
+          "m"
+        ],
+        "assumptions": {
+          "k": {
+            "positive": true
+          },
+          "m": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the equation of motion m·x'' + k·x = 0 by m to write x'' + ω_n²·x = 0.",
+        "solution": "Normalizing m·x'' + k·x = 0 by mass m gives x'' + (k / m)·x = 0, identifying ω_n² = k / m.",
+        "lesson_ids": [
+          "dynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic engineering dynamics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-10:symbolic-rotational-kinetic-energy",
+      "type": "symbolic",
+      "prompt": "A synthetic planar rigid body with mass moment of inertia I about a fixed pivot axis rotates at angular velocity w. Enter a symbolic expression for its rotational kinetic energy T_rot in terms of I and w.",
+      "points": 1,
+      "objective_ids": [
+        "dynamics-10-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "I * w**2 / 2",
+        "variables": [
+          "I",
+          "w"
+        ],
+        "assumptions": {
+          "I": {
+            "positive": true
+          },
+          "w": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Integrate (1/2) r² w² dm over every material element of the body, recalling I = ∫ r² dm.",
+        "solution": "Summing elemental kinetic energies about the fixed pivot gives T_rot = (1/2) (∫ r² dm) w² = I · w² / 2.",
+        "lesson_ids": [
+          "dynamics-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic engineering dynamics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-1:graph-projectile-elevation-time",
+      "type": "graph",
+      "prompt": "Using the synthetic drag-free projectile elevation replicates below for a particle launched from y(0) = 0 with initial vertical speed v_y0 = 19.6 m/s under constant downward gravity g = 9.80 m/s² (y(t) = 19.6·t - 4.90·t²), compute each time instant's mean elevation y and plot the three (t, y) coordinates at t = 1, 2, and 3 s.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Elapsed flight time t (s)",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean projectile elevation y (m)",
+          "minimum": 0,
+          "maximum": 24
+        },
+        "points": [
+          {
+            "id": "t_1s",
+            "label": "t = 1 s"
+          },
+          {
+            "id": "t_2s",
+            "label": "t = 2 s"
+          },
+          {
+            "id": "t_3s",
+            "label": "t = 3 s"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t_1s",
+            "x": 1,
+            "values": [
+              14.5,
+              14.7,
+              14.9
+            ]
+          },
+          {
+            "id": "t_2s",
+            "x": 2,
+            "values": [
+              19.4,
+              19.6,
+              19.8
+            ]
+          },
+          {
+            "id": "t_3s",
+            "x": 3,
+            "values": [
+              14.5,
+              14.7,
+              14.9
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "dynamics-1-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t_1s",
+            "x": 1,
+            "y": 14.7,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "t_2s",
+            "x": 2,
+            "y": 19.6,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "t_3s",
+            "x": 3,
+            "y": 14.7,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t_1s_x",
+            "criterion": "Ascent elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The ascending point is plotted at t = 1 s."
+            ]
+          },
+          {
+            "id": "t_1s_y",
+            "criterion": "Ascent mean elevation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [14.5, 14.7, 14.9] average to y = 14.7 m = 19.6(1) - 4.90(1)²."
+            ]
+          },
+          {
+            "id": "t_2s_x",
+            "criterion": "Apex elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The trajectory apex is plotted at t = 2 s."
+            ]
+          },
+          {
+            "id": "t_2s_y",
+            "criterion": "Apex mean elevation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.4, 19.6, 19.8] average to y = 19.6 m = 19.6(2) - 4.90(2)²."
+            ]
+          },
+          {
+            "id": "t_3s_x",
+            "criterion": "Descent elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The descending point is plotted at t = 3 s."
+            ]
+          },
+          {
+            "id": "t_3s_y",
+            "criterion": "Descent mean elevation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [14.5, 14.7, 14.9] average to y = 14.7 m, matching symmetric parabolic descent."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three elevation replicates at each time and verify parabolic symmetry about the apex t = 2 s.",
+        "solution": "The sample means are (1, 14.7), (2, 19.6), and (3, 14.7), tracing the symmetric quadratic elevation trajectory y(t) = 19.6·t - 4.90·t².",
+        "lesson_ids": [
+          "dynamics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic engineering dynamics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "dynamics-12:graph-harmonic-oscillator-displacement",
+      "type": "graph",
+      "prompt": "Using the synthetic displacement replicates below for an undamped SDOF harmonic oscillator released from rest at x(0) = +10.0 mm with natural period T = 1.20 s (x(t) = 10.0·cos(2π·t / 1.20) mm), compute each time's mean displacement x and plot the three (t, x) coordinates at t = 0.2, 0.6, and 1.0 s.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Elapsed time t (s)",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "y_axis": {
+          "label": "Mean oscillator displacement x (mm)",
+          "minimum": -12,
+          "maximum": 12
+        },
+        "points": [
+          {
+            "id": "t_0p2s",
+            "label": "t = 0.2 s (T/6)"
+          },
+          {
+            "id": "t_0p6s",
+            "label": "t = 0.6 s (T/2)"
+          },
+          {
+            "id": "t_1p0s",
+            "label": "t = 1.0 s (5T/6)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t_0p2s",
+            "x": 0.2,
+            "values": [
+              4.8,
+              5.0,
+              5.2
+            ]
+          },
+          {
+            "id": "t_0p6s",
+            "x": 0.6,
+            "values": [
+              -10.2,
+              -10.0,
+              -9.8
+            ]
+          },
+          {
+            "id": "t_1p0s",
+            "x": 1.0,
+            "values": [
+              4.8,
+              5.0,
+              5.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "dynamics-12-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t_0p2s",
+            "x": 0.2,
+            "y": 5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "t_0p6s",
+            "x": 0.6,
+            "y": -10,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          },
+          {
+            "id": "t_1p0s",
+            "x": 1.0,
+            "y": 5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t_0p2s_x",
+            "criterion": "One-sixth-period elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first harmonic sample is plotted at t = 0.2 s (T/6)."
+            ]
+          },
+          {
+            "id": "t_0p2s_y",
+            "criterion": "One-sixth-period mean displacement coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.8, 5.0, 5.2] average to x = +5.0 mm = 10.0·cos(π/3)."
+            ]
+          },
+          {
+            "id": "t_0p6s_x",
+            "criterion": "Half-period elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The negative peak is plotted at t = 0.6 s (T/2)."
+            ]
+          },
+          {
+            "id": "t_0p6s_y",
+            "criterion": "Half-period mean displacement coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [-10.2, -10.0, -9.8] average to x = -10.0 mm = 10.0·cos(π)."
+            ]
+          },
+          {
+            "id": "t_1p0s_x",
+            "criterion": "Five-sixths-period elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The rebound sample is plotted at t = 1.0 s (5T/6)."
+            ]
+          },
+          {
+            "id": "t_1p0s_y",
+            "criterion": "Five-sixths-period mean displacement coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.8, 5.0, 5.2] average to x = +5.0 mm = 10.0·cos(5π/3)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three signed displacement replicates at each time and verify x(t) = 10.0·cos(2π·t / 1.20) mm.",
+        "solution": "The sample means are (0.2, +5.0), (0.6, -10.0), and (1.0, +5.0), showing symmetric sinusoidal oscillation through the negative trough at T/2.",
+        "lesson_ids": [
+          "dynamics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic engineering dynamics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

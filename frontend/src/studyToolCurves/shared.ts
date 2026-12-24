@@ -32,10 +32,41 @@ export type StudyToolCurve = {
   tableRows: string[][];
 };
 
+const SUPERSCRIPT_DIGITS: Record<string, string> = {
+  "-": "⁻",
+  "0": "⁰",
+  "1": "¹",
+  "2": "²",
+  "3": "³",
+  "4": "⁴",
+  "5": "⁵",
+  "6": "⁶",
+  "7": "⁷",
+  "8": "⁸",
+  "9": "⁹",
+};
+
 export function fmt(n: number): string {
   if (!Number.isFinite(n)) return "—";
   if (Math.abs(n) < 1e-12) return "0";
   return Number(n.toPrecision(4)).toString();
+}
+
+export function fmtSci(n: number): string {
+  if (!Number.isFinite(n)) return "—";
+  if (n === 0) return "0";
+  const abs = Math.abs(n);
+  if (abs >= 1e-4 && abs < 1e6) {
+    return Number(n.toPrecision(4)).toString();
+  }
+  const [mantissaRaw, expRaw] = n.toExponential(3).split("e");
+  const mantissa = Number(mantissaRaw).toString();
+  const exp = Number(expRaw);
+  const expStr = String(exp)
+    .split("")
+    .map((ch) => SUPERSCRIPT_DIGITS[ch] ?? ch)
+    .join("");
+  return `${mantissa}×10${expStr}`;
 }
 
 export function parseValues(

@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "microfluidics-lab-on-a-chip",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "microfluidics-lab-on-a-chip-1-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-1",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-1-objective-1"
+      ],
+      "front": "How does the wetted surface-to-volume ratio S/V scale under isometric miniaturization?",
+      "back": "Surface area scales as L² and volume as L³, so S/V scales as L⁻¹ (4/D_h); shrinking a channel 100× raises wall area per unit volume 100×."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-1-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-1",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-1-objective-2"
+      ],
+      "front": "Write the hydraulic diameter and exact Reynolds number for a rectangular microchannel.",
+      "back": "D_h = 2 w h / (w + h), and substituting U = Q/(w h) gives Re = 2 ρ Q / [μ (w + h)]; typical microfluidic flows operate at Re < 10."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-1-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-1",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-1-objective-2"
+      ],
+      "front": "What does a Bond number Bo ≪ 1 signify inside a 100 μm microchannel?",
+      "back": "Bo = Δρ g L² / γ compares hydrostatic gravity to interfacial tension; Bo ≪ 1 means capillary forces dominate, menisci stay spherical, and bubbles resist buoyancy."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-1-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-1",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-1-objective-3"
+      ],
+      "front": "Order the momentum, thermal, and small-molecule mass diffusion times across a 50 μm water channel.",
+      "back": "Since τ ~ h²/D and ν > α_th ≫ D, momentum equilibrates in milliseconds (~2.5 ms), heat in tens of milliseconds (~18 ms), and small-molecule solute in seconds (~2.5 s)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-1-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-1",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-1-objective-3"
+      ],
+      "front": "How fast does hydrodynamic flow become fully developed at low Reynolds number?",
+      "back": "The laminar entrance length scales as L_e ≈ 0.06 Re D_h; at Re = 1 and D_h = 80 μm, L_e ≈ 5 μm, so Poiseuille flow develops almost immediately after the inlet."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-2",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-2-objective-1"
+      ],
+      "front": "State the Hagen-Poiseuille hydraulic resistance of a circular capillary and its radius sensitivity.",
+      "back": "R_h,circ = 8 μ L / (π r⁴) = 128 μ L / (π D⁴); halving inner radius r multiplies hydraulic resistance by 2⁴ = 16."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-2",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-2-objective-1"
+      ],
+      "front": "State the wide parallel-plate slit hydraulic resistance formula and its validity condition.",
+      "back": "R_h,slit = 12 μ L / (w h³), valid when channel height is much smaller than width (h ≪ w) so vertical sidewall drag is negligible."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-2",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-2-objective-2"
+      ],
+      "front": "How is finite-aspect-ratio sidewall drag included in rectangular microchannel resistance?",
+      "back": "For h ≤ w, R_h,rect ≈ 12 μ L / [w h³ (1 − 0.630 h/w)]; at h/w = 0.25, sidewall drag increases resistance by 1/0.8425 = 18.7% above the slit limit."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-2",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-2-objective-3"
+      ],
+      "front": "How does a small fractional channel height error δh/h propagate into slit hydraulic resistance?",
+      "back": "Taking d(ln R_h) gives δR_h / R_h ≈ −3 (δh / h), so a −10% shallow channel raises resistance by more than +30%."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-2",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-2-objective-3"
+      ],
+      "front": "Name three physical mechanisms that cause ΔP-versus-Q to deviate nonlinearly from rigid Stokes flow.",
+      "back": "Finite fluid inertia at Re ≳ 10 (raises ΔP/Q), elastic PDMS roof bulging under pressure (lowers ΔP/Q), and non-Newtonian shear-thinning rheology or thermal viscosity drift."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-3",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-3-objective-1"
+      ],
+      "front": "Map pressure, volumetric flow rate, hydraulic resistance, and compliance to electrical circuit quantities.",
+      "back": "Pressure P maps to voltage V, flow rate Q to current I, hydraulic resistance R_h to electrical resistance R, and compliance C_h = dV/dP to capacitance C."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-3",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-3-objective-1"
+      ],
+      "front": "Write the hydraulic flow-divider equation for two parallel channels R_1 and R_2 fed by total flow Q_tot.",
+      "back": "Q_1 = Q_tot · R_2 / (R_1 + R_2) and Q_2 = Q_tot · R_1 / (R_1 + R_2); flow splits inversely with branch resistance."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-3",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-3-objective-2"
+      ],
+      "front": "What concentration leaves a laminar Y-junction merging streams (Q_A, c_A) and (Q_B, c_B)?",
+      "back": "By solute mass conservation after complete downstream diffusion, c_mix = (Q_A c_A + Q_B c_B) / (Q_A + Q_B)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-3",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-3-objective-2"
+      ],
+      "front": "Contrast a symmetric Christmas-tree gradient generator with a resistive ladder serial diluter.",
+      "back": "A balanced Christmas-tree generates linear arithmetic concentration steps j/k · c_max, whereas a resistive ladder with ratio φ = Q_s/(Q_s + Q_b) produces geometric dilutions c_0 φⁿ."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-3",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-3-objective-3"
+      ],
+      "front": "Why does constant-pressure drive with a low-resistance trunk decouple parallel lanes better than a syringe pump?",
+      "back": "Under constant ΔP with R_trunk ≪ R_par, junction pressure stays nearly pinned if one lane clogs, whereas a constant-flow syringe forces all diverted flow into the remaining open lanes."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-4",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-4-objective-1"
+      ],
+      "front": "Define the channel Péclet number Pe and state what Pe ≫ 1 indicates physically.",
+      "back": "Pe = U w / D compares transverse diffusion time (w²/D) to convective transit time (w/U); Pe ≫ 1 means advection outruns diffusion and streams stay unmixed over many widths."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-4",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-4-objective-2"
+      ],
+      "front": "Write the half-width diffusive mixing time and mixing length for a plain symmetric Y-channel.",
+      "back": "With w_diff = w/2, t_mix = w² / (8 D) and L_mix = U t_mix = U w² / (8 D) = Pe · w / 8."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-4",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-4-objective-3"
+      ],
+      "front": "How much shorter is L_mix when two reagents are split into N alternating lamella pairs across width w?",
+      "back": "Each lamella half-width drops to w/(2 N), reducing diffusion time and mixing length by a factor of N² (for example, N = 4 cuts L_mix by 16×)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-4",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-4-objective-3"
+      ],
+      "front": "How do staggered herringbone floor grooves accelerate laminar microfluidic mixing?",
+      "back": "Asymmetric grooves induce transverse helical folding that thins striation width exponentially, reducing mixing length scaling from linear in Pe down to logarithmic in Pe."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-4",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-4-objective-1"
+      ],
+      "front": "Why does Pe = U w / D become independent of width w at fixed volumetric flow rate Q and height h?",
+      "back": "Substituting U = Q / (w h) cancels w identically to yield Pe = Q / (h D), though L_mix = Pe · w / 8 still scales linearly with w."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-5",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-5-objective-1"
+      ],
+      "front": "Write the Taylor-Aris effective axial diffusivity for circular capillaries and wide parallel plates.",
+      "back": "Circular tube: D_eff = D (1 + Pe_R² / 48) with Pe_R = U R / D; parallel plates: D_eff = D (1 + Pe_h² / 210) with Pe_h = U h / D."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-5",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-5-objective-2"
+      ],
+      "front": "What residence-time condition is required for the Gaussian Taylor-Aris formula to hold?",
+      "back": "Mean residence time t_res = L/U must be much longer than the transverse molecular diffusion time (t_res ≫ R²/D or h²/D) so molecules sample all streamlines repeatedly."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-5",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-5-objective-2"
+      ],
+      "front": "How does an impulse plug's axial standard deviation σ_x grow with residence time in the Taylor-Aris regime?",
+      "back": "Spatial variance grows linearly as σ_x² = 2 D_eff t_res, so standard deviation grows as σ_x = sqrt(2 D_eff L / U)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-5",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-5-objective-3"
+      ],
+      "front": "Explain the Taylor-Aris macromolecule paradox: why do slowly diffusing proteins broaden *more* than small dyes?",
+      "back": "At high Pe, D_eff ≈ U² R² / (48 D) has D in the denominator; slow radial diffusion keeps proteins stuck longer on fast centerline and slow wall streamlines."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-5",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-5-objective-3"
+      ],
+      "front": "What physical trade-off creates the minimum in the van Deemter plate height curve H(U)?",
+      "back": "H = 2 D / U + R² U / (24 D) balances pure axial diffusion at low U against parabolic Taylor shear broadening at high U, minimizing at U_opt = sqrt(48) D / R."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-6",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-6-objective-1"
+      ],
+      "front": "State the wall shear stress formulas for a wide rectangular slit and a circular microvessel.",
+      "back": "Wide slit: τ_w = 6 μ Q / (w h²) = (h/2)(ΔP/L); circular tube: τ_w = 4 μ Q / (π r³) = (r/2)(ΔP/L)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-6",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-6-objective-1"
+      ],
+      "front": "Convert 1.0 Pa of wall shear stress into the mechanobiology unit dyn/cm².",
+      "back": "1.0 Pa = 1.0 N/m² = 10 dyn/cm²; thus 0.50–2.00 Pa corresponds to 5.0–20.0 dyn/cm²."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-6",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-6-objective-2"
+      ],
+      "front": "Contrast how a −10% lumen height reduction affects τ_w under constant flow Q versus constant pressure ΔP.",
+      "back": "At constant Q, τ_w ∝ h⁻² jumps +23.5%; at constant ΔP, τ_w = (h/2)(ΔP/L) ∝ h drops −10% because flow rate falls as h³."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-6",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-6-objective-3"
+      ],
+      "front": "Why should cultured-monolayer shear chambers use high width-to-height aspect ratios (w/h ≥ 5–10)?",
+      "back": "No-slip vertical sidewalls pull floor shear down to zero near corners; wide shallow aspect ratios maximize the central uniform-shear plateau across the monolayer."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-6",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-6-objective-2"
+      ],
+      "front": "Why does τ_w = (h/2)(ΔP/L) remain exact for non-Newtonian fluids in a wide parallel-plate slit?",
+      "back": "It follows directly from steady axial momentum balance between pressure force ΔP(w h) and top/bottom wall drag 2 w L τ_w, without assuming constant viscosity."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-7",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-7-objective-1"
+      ],
+      "front": "Write Young's equation and distinguish hydrophilic from hydrophobic wetting.",
+      "back": "γ_SV − γ_SL = γ_LV cos θ; θ < 90° (cos θ > 0) is hydrophilic spontaneous wetting, while θ > 90° (cos θ < 0) is hydrophobic resistance."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-7",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-7-objective-1"
+      ],
+      "front": "Write the Young-Laplace capillary pressure for circular and uniform rectangular microchannels.",
+      "back": "Circular capillary: ΔP_cap = 2 γ cos θ / r; rectangular channel: ΔP_cap = 2 γ cos θ (1/h + 1/w)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-7",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-7-objective-2"
+      ],
+      "front": "State Washburn's law for spontaneous capillary wicking and why filling decelerates over time.",
+      "back": "L(t) = sqrt(γ r cos θ · t / (2 μ)); capillary driving pressure stays constant while viscous resistance grows linearly with wetted length L, so dL/dt ∝ t⁻¹/²."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-7",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-7-objective-2"
+      ],
+      "front": "How can a hydrophilic channel stop fluid passively at a sudden width expansion?",
+      "back": "The meniscus pins at the sharp opening corner until it bulges to effective angle min(θ_a + β, 180°); if that negative curvature outweighs roof/floor pull, flow halts until ΔP_burst."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-7",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-7-objective-3"
+      ],
+      "front": "Why can a single trapped air bubble stall a microfluidic perfusion channel?",
+      "back": "Contact-angle hysteresis creates a net Laplace pinning barrier ΔP_pin = 2 γ (cos θ_r − cos θ_a)(1/h + 1/w) that often reaches several kilopascals in shallow channels."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-8",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-8-objective-1"
+      ],
+      "front": "Define the Capillary number Ca and list the three canonical droplet breakup regimes.",
+      "back": "Ca = μ_c U_c / γ compares continuous-phase viscous shear to interfacial tension: squeezing (Ca ≲ 0.01), dripping (0.01 ≲ Ca ≲ 0.1), and jetting (Ca ≳ 0.1)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-8",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-8-objective-2"
+      ],
+      "front": "Write Garstecki's T-junction squeezing plug-length law and its primary control parameter.",
+      "back": "L_d / w = 1 + α (Q_d / Q_c) for Ca ≲ 0.01; plug length is controlled almost purely by geometry and the flow-rate ratio Q_d / Q_c rather than viscosity."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-8",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-8-objective-2"
+      ],
+      "front": "How is confined droplet generation frequency calculated from Q_d and plug length L_d?",
+      "back": "Using first-order plug volume V_d ≈ L_d w h, conservation gives f_d = Q_d / V_d = Q_d / (L_d w h)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-8",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-8-objective-3"
+      ],
+      "front": "What are two essential functions of surfactants in water-in-oil droplet microfluidics?",
+      "back": "Surfactants lower equilibrium interfacial tension γ and form steric interfacial barriers that prevent monodisperse droplets from coalescing during storage or thermal cycling."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-8",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-8-objective-3"
+      ],
+      "front": "What is Bretherton lubrication drag and why does it complicate parallel droplet arrays?",
+      "back": "Moving plugs ride on a thin oil film of thickness ∝ h Ca²/³, adding extra pressure drop per plug ∝ (γ/h) Ca²/³ that dynamically alters downstream resistance as droplet count varies."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-9",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-9-objective-1"
+      ],
+      "front": "What is the Debye screening length λ_D and how does it compare with microchannel height?",
+      "back": "λ_D = sqrt(ε k_B T / (2 N_A e² I)) is the nanometer-scale thickness of the diffuse electric double layer (~1–10 nm in 1–100 mM buffers), far thinner than 50 μm channels."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-9",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-9-objective-1"
+      ],
+      "front": "Write the Helmholtz-Smoluchowski electro-osmotic velocity formula and explain its dispersion advantage.",
+      "back": "u_EOF = −(ε ζ / μ) E = μ_EOF E; in the thin-EDL limit, velocity is uniform (plug-like) across the channel, eliminating parabolic Taylor-Aris band broadening."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-9",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-9-objective-2"
+      ],
+      "front": "How does volumetric Joule heating scale with electric field E and buffer conductivity σ?",
+      "back": "Volumetric power density is q''' = σ E²; doubling electric field quadruples heating, and high-salt saline (σ ≈ 1.5 S/m) generates 30× more heat than 0.05 S/m buffer."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-9",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-9-objective-3"
+      ],
+      "front": "Write the time-averaged DEP force equation and state why a spatially non-uniform field is required.",
+      "back": "F_DEP = 2π ε_m r_p³ Re[f_CM(ω)] ∇|E_rms|²; in a uniform field ∇|E_rms|² = 0 so the net induced-dipole force vanishes identically."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-9",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-9-objective-3"
+      ],
+      "front": "Distinguish positive DEP (pDEP) from negative DEP (nDEP) and define the crossover frequency.",
+      "back": "Re[f_CM] > 0 produces pDEP (attraction toward high-field electrode edges), Re[f_CM] < 0 produces nDEP (repulsion to low-field minima), and Re[f_CM(f_co)] = 0 is the crossover frequency."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-10",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-10-objective-1"
+      ],
+      "front": "Write the solution-diffusion law for oxygen flux through a PDMS membrane.",
+      "back": "J_O2 = P_PDMS Δp_O2 / δ; PDMS has high permeability (~600 Barrer ≈ 0.20 μmol/(m·s·MPa)), so thinning δ boosts transmembrane oxygen delivery inversely."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-10",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-10-objective-2"
+      ],
+      "front": "Define the convective oxygen depletion length L_dep and Damköhler number in an impermeable chip.",
+      "back": "L_dep = Q c_in / (q_cell w) and Da_conv = L / L_dep = q_cell w L / (Q c_in); if Da_conv > 1 without gas-permeable walls, downstream cells exhaust dissolved oxygen."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-10",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-10-objective-2"
+      ],
+      "front": "How does a thin PDMS roof decouple monolayer oxygenation from wall shear stress?",
+      "back": "In Φ_O2 = P_PDMS Δp_O2 / (δ q_cell) + Q c_in / (q_cell w L), the PDMS term is independent of Q, keeping low-shear monolayers oxygenated without speeding up perfusion."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-10",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-10-objective-3"
+      ],
+      "front": "Write the equilibrium surviving aqueous fraction for lipophilic drug partitioning into PDMS.",
+      "back": "c_eq / c_0 = 1 / (1 + K_pw V_poly / V_liq); large polymer-to-liquid volume ratios and high K_pw can strip >90% of hydrophobic drugs from solution."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-10",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-10-objective-3"
+      ],
+      "front": "What are the main advantages and limitations of switching from PDMS to COC or glass?",
+      "back": "COC and glass eliminate hydrophobic small-molecule sorption, evaporation, and elastic wall bulging, but are gas-impermeable and require convective or hybrid oxygenation."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-11",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-11-objective-1"
+      ],
+      "front": "Compare typical Z-height tolerances of SU-8 soft lithography, micro-CNC milling, and LCD resin 3D printing.",
+      "back": "Soft lithography achieves ±1–3 μm, micro-CNC milling ±10–25 μm in rigid PMMA/COC, and desktop SLA/LCD resin printing ±15–30 μm (suitable for larger manifolds, not 50 μm slits)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-11",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-11-objective-1"
+      ],
+      "front": "Why does channel height uncertainty carry a factor of 9 in the R_h variance budget and 4 in the τ_w budget?",
+      "back": "Because R_h ∝ h⁻³ has sensitivity exponent −3 (3² = 9) while τ_w ∝ h⁻² at fixed Q has exponent −2 (2² = 4) when propagating independent variances."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-11",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-11-objective-2"
+      ],
+      "front": "Write the isothermal hydraulic compliance of a trapped air bubble of volume V_air at pressure P_0.",
+      "back": "C_air = V_air / P_0; at atmospheric pressure (10⁵ Pa), even a 10 μL bubble adds 100 μL/MPa of compliance."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-11",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-11-objective-3"
+      ],
+      "front": "Write the hydraulic RC step response and 95% settling time for a syringe-driven microchannel.",
+      "back": "Q_out(t) = Q_in (1 − exp(−t / τ_h)) with τ_h = R_h C_h; reaching 95% of commanded flow takes t_95 = −ln(0.05) τ_h ≈ 3.00 τ_h."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-11",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-11-objective-3"
+      ],
+      "front": "Why do pneumatic pressure controllers settle much faster than syringe pumps on high-resistance chips?",
+      "back": "Setting pressure directly at the chip inlet bypasses upstream syringe fluid compressibility and long tubing compliance, leaving only rapid regulator and on-chip transients."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-12",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-12-objective-1"
+      ],
+      "front": "How is active rectangular microchannel volume converted directly from millimeters to microliters?",
+      "back": "1 mm³ equals exactly 1 μL, so V_active (μL) = w(mm) × h(mm) × L(mm); a 0.20 × 0.05 × 25 mm channel holds 0.25 μL."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-12",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-12-objective-2"
+      ],
+      "front": "Distinguish ideal volume reduction F_ideal from effective volume reduction F_vol.",
+      "back": "F_ideal = V_ref / V_active ignores plumbing, whereas F_vol = V_ref / (V_active + V_dead) = F_ideal · η_vol accounts for tubing, ports, and priming dead volume."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-12",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-12-objective-2"
+      ],
+      "front": "How does multiplexing M parallel assays onto one primed manifold improve reagent utilization?",
+      "back": "Sharing priming volume V_dead,shared across M lanes lowers dead volume per assay to V_dead,shared / M, lifting both η_vol and effective fold savings."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-12",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-12-objective-3"
+      ],
+      "front": "Write the break-even assay count N_be comparing a microfluidic chip against a 96-well plate.",
+      "back": "N_be = C_mold / [(p_r V_ref + c_plate) − (p_r V_per + c_chip)]; break-even exists only when per-assay marginal savings Δc_assay are strictly positive."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-card-5",
+      "lesson_id": "microfluidics-lab-on-a-chip-12",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-12-objective-3"
+      ],
+      "front": "How does a microfluidic chip clog rate (usable yield Y < 1) affect real cost per valid assay?",
+      "back": "Consumable and reagent spend from failed runs must be borne by valid outputs, inflating effective cost per valid assay by 1/Y (doubling cost at 50% yield)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-13-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-13",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-13-objective-1"
+      ],
+      "front": "Why must row M5 (Re = 222.2) in synthetic Lab Table 1 be excluded from linear Stokes resistance calibration?",
+      "back": "At Re = 222.2 ≫ 10, convective inertia and entrance losses add +46% pressure drop beyond rigid Stokes theory, biasing any linear resistance regression."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-13-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-13",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-13-objective-2"
+      ],
+      "front": "Why must row D6 (Ca = 0.120) in Lab Table 2 be excluded from the Garstecki squeezing slope fit?",
+      "back": "Garstecki's L_d/w = 1 + α(Q_d/Q_c) holds only in the low-Ca squeezing regime (Ca ≲ 0.01); at Ca = 0.120 viscous shear enters dripping/jetting and shrinks droplets sharply."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-13-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-13",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-13-objective-3"
+      ],
+      "front": "What is the required policy for blank cells in Lab rows M4, D4, and G4?",
+      "back": "Preserve blanks as missing in the dataset, never silently fill them with zero, and label any equation-based estimate explicitly as a model prediction rather than an observation."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-13-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-13",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-13-objective-3"
+      ],
+      "front": "Contrast how L_mix and (D_eff − D) respond when velocity U increases by 8× across Lab Table 3 (G1 to G5).",
+      "back": "Diffusive mixing length L_mix scales linearly with U (8× increase), while the Taylor-Aris shear term (D_eff − D) scales quadratically with U² (64× increase)."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-14-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-14",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-14-objective-1"
+      ],
+      "front": "When should a designer choose COC or glass over PDMS for a microfluidic bioassay?",
+      "back": "Choose rigid low-sorption COC or glass whenever accurate lipophilic drug dosing, high pressure (>30 kPa), or strict dimensional stability outweighs passive PDMS gas permeability."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-14-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-14",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-14-objective-2"
+      ],
+      "front": "What anchors the top of a traceable low-flow microfluidic calibration hierarchy?",
+      "back": "Primary gravimetric mass-per-time weighing (Q_grav = Δm_corr / (ρ Δt)) with buoyancy and evaporation suppression anchors SI traceability above transfer sensors and on-chip gauges."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-14-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-14",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-14-objective-3"
+      ],
+      "front": "Why does height metrology usually yield a bigger uncertainty reduction in ΔP than upgrading a flow sensor?",
+      "back": "Because u_h enters u_r(ΔP) weighted by 3² = 9, a 3% height error contributes 81 (%²) of variance versus only 4 (%²) from a 2% flow sensor."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-14-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-14",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-14-objective-3"
+      ],
+      "front": "How does an unmonitored +2 °C temperature rise affect open-loop constant-pressure water flow?",
+      "back": "Aqueous viscosity drops roughly 2.2% per °C (−4.4% total), lowering hydraulic resistance and raising open-loop flow rate by about +4.6%."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-15-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-15",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-1"
+      ],
+      "front": "List the five synthetic screening links audited in the organ-on-a-chip capstone.",
+      "back": "1) Pressure drop ΔP ≤ 5000 Pa & Re < 10; 2) wall shear 0.50–2.00 Pa; 3) multi-lamination mixing ψ_mix ≤ 1.0; 4) oxygen ratio Φ_O2 ≥ 1.50; 5) reagent reduction F_vol ≥ 50×."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-15-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-15",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-2"
+      ],
+      "front": "Why must capstone audits report per-link pass/fail patterns instead of one composite average score?",
+      "back": "A chip like R_CHIP_2 passes pressure and volume while failing shear, mixing, and oxygen; one composite number hides lethal physical bottlenecks."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-15-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-15",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-2"
+      ],
+      "front": "Why do P_CHIP_1 and P_CHIP_4 fail the wall shear screen in opposite directions?",
+      "back": "Thin P_CHIP_1 (h = 35 μm, Q = 7.5 μL/min) over-shears cells at 3.06 Pa (> 2.00 Pa), while slow P_CHIP_4 (Q = 1.5 μL/min) under-shears at 0.30 Pa (< 0.50 Pa) and starves oxygen."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-15-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-15",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-3"
+      ],
+      "front": "What claims are strictly excluded even when R_CHIP_1 or P_CHIP_2 passes all five synthetic capstone screens?",
+      "back": "Passing algebraic teaching screens never establishes clinical safety, GMP cleanroom qualification, biocompatibility, zero drug sorption, or medical-device certification."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-16-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-16",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-16-objective-1"
+      ],
+      "front": "State the coupled height-scaling exponents for ΔP, τ_h, τ_w, and L_mix at fixed syringe flow Q.",
+      "back": "At fixed Q: ΔP ∝ h⁻³, hydraulic RC time τ_h ∝ h⁻³, wall shear τ_w ∝ h⁻², and diffusive mixing length L_mix ∝ h⁻¹."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-16-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-16",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-16-objective-2"
+      ],
+      "front": "Write the coupled shear-mixing Pareto identity linking L_mix directly to target shear τ_w and width w.",
+      "back": "Substituting Q/h = τ_w w h / (6 μ) into L_mix gives L_mix = τ_w w² h / (48 μ D N²), proving that widening w at constant shear quadruples L_mix unless N grows."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-16-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-16",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-16-objective-2"
+      ],
+      "front": "How does a −10% height error perturb nominal R_CHIP_1 across ΔP, τ_w, and τ_h?",
+      "back": "ΔP and τ_h both jump +34.7% (1186.9 to 1599.0 Pa; 14.24 to 19.19 s), while wall shear jumps +23.5% (1.000 to 1.235 Pa) and mixing length rises +11.1%."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-16-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-16",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-16-objective-3"
+      ],
+      "front": "Why can passing an end-to-end algebraic synthesis still leave real biological chip performance unverified?",
+      "back": "Lumped chains neglect 3D liquid-side oxygen gradients, PDMS drug adsorption, cell-monolayer roughness, resin leaching, and unmonitored thermal or compliance transients."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-17-card-1",
+      "lesson_id": "microfluidics-lab-on-a-chip-17",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-17-objective-1"
+      ],
+      "front": "Why can a single steady (ΔP, Q) measurement never uniquely identify viscosity μ, height h, and PDMS bulging β?",
+      "back": "One scalar observation produces a rank-1 sensitivity Jacobian [1, −3, −1] with a 2D degenerate null space; repeating the same setpoint never increases Jacobian rank."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-17-card-2",
+      "lesson_id": "microfluidics-lab-on-a-chip-17",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-17-objective-2"
+      ],
+      "front": "How does a multi-pressure sweep discriminate rigid model M1 from compliant PDMS bulging model M2?",
+      "back": "Rigid M1 keeps conductance Q/ΔP flat, whereas compliant M2 expands h(ΔP) = h_0(1 + β ΔP) so Q/ΔP rises as (1 + β ΔP)³—creating +29.8% separation at 20,000 Pa."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-17-card-3",
+      "lesson_id": "microfluidics-lab-on-a-chip-17",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-17-objective-2"
+      ],
+      "front": "What orthogonal probes separate molecular diffusivity D from parabolic Taylor-Aris dispersion?",
+      "back": "Sweeping mean velocity U and plotting measured D_eff versus U² yields molecular D as the intercept and shear dispersion coefficient as the slope."
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-17-card-4",
+      "lesson_id": "microfluidics-lab-on-a-chip-17",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-17-objective-3"
+      ],
+      "front": "How does PDMS roof bulging shift wall shear stress oppositely under constant ΔP versus constant Q?",
+      "back": "At constant ΔP, bulging increases τ_w = (h/2)(ΔP/L) linearly with h (+20%); at constant syringe Q, bulging widens cross-section and lowers τ_w = 6 μ Q/(w h²) as h⁻² (−31%)."
+    }
+  ]
+}

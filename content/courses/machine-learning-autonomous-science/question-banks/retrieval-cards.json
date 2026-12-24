@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "machine-learning-autonomous-science",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "machine-learning-autonomous-science-1-card-1",
+      "lesson_id": "machine-learning-autonomous-science-1",
+      "objective_ids": [
+        "machine-learning-autonomous-science-1-objective-1"
+      ],
+      "front": "Distinguish population risk R(h) from empirical risk R_hat_n(h).",
+      "back": "Population risk R(h) = E[l(h(x), y)] integrates loss over the unknown joint distribution P(x, y), whereas empirical risk averages loss over the finite training sample D_n."
+    },
+    {
+      "id": "machine-learning-autonomous-science-1-card-2",
+      "lesson_id": "machine-learning-autonomous-science-1",
+      "objective_ids": [
+        "machine-learning-autonomous-science-1-objective-1"
+      ],
+      "front": "What predictor uniquely minimizes population risk under squared-error loss vs. absolute-error loss?",
+      "back": "Squared-error (L2) loss is uniquely minimized by the conditional mean E[y | x]; absolute-error (L1) loss is minimized by the conditional median, which is more robust to isolated outliers."
+    },
+    {
+      "id": "machine-learning-autonomous-science-1-card-3",
+      "lesson_id": "machine-learning-autonomous-science-1",
+      "objective_ids": [
+        "machine-learning-autonomous-science-1-objective-2"
+      ],
+      "front": "Write the ordinary least squares normal equations and state the geometric meaning of X*w_hat.",
+      "back": "X^T X w_hat = X^T y; when X has full column rank, X*w_hat = P*y is the orthogonal projection of the response vector y onto the column space col(X)."
+    },
+    {
+      "id": "machine-learning-autonomous-science-1-card-4",
+      "lesson_id": "machine-learning-autonomous-science-1",
+      "objective_ids": [
+        "machine-learning-autonomous-science-1-objective-3"
+      ],
+      "front": "How does excess risk decompose into approximation error and estimation error?",
+      "back": "R(h_hat) - R(h*) = [R(h_H*) - R(h*)] (approximation error of model class H) + [R(h_hat) - R(h_H*)] (finite-sample estimation error from minimizing empirical risk)."
+    },
+    {
+      "id": "machine-learning-autonomous-science-1-card-5",
+      "lesson_id": "machine-learning-autonomous-science-1",
+      "objective_ids": [
+        "machine-learning-autonomous-science-1-objective-3"
+      ],
+      "front": "Why is OLS training MSE systematically optimistic by the factor (1 - p/n)?",
+      "back": "Fitting p linear parameters absorbs p degrees of freedom of sample noise, giving E[MSE_train] = sigma^2*(1 - p/n) while unbiased noise estimation divides SSE by n - p."
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-card-1",
+      "lesson_id": "machine-learning-autonomous-science-2",
+      "objective_ids": [
+        "machine-learning-autonomous-science-2-objective-1"
+      ],
+      "front": "State the exact three-term bias-variance decomposition of expected squared test error at x0.",
+      "back": "E[(y0 - f_hat(x0))^2] = sigma^2 (irreducible noise) + Bias^2(x0) + Var(x0), where Bias = f(x0) - E[f_hat(x0)] and Var = E[(f_hat(x0) - E[f_hat(x0)])^2]."
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-card-2",
+      "lesson_id": "machine-learning-autonomous-science-2",
+      "objective_ids": [
+        "machine-learning-autonomous-science-2-objective-2"
+      ],
+      "front": "How does ridge regression act on the singular values d_j of the centered design matrix X?",
+      "back": "Ridge multiplies each principal component projection by the spectral filter factor d_j^2 / (d_j^2 + lambda), damping small noisy singular directions while preserving strong ones."
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-card-3",
+      "lesson_id": "machine-learning-autonomous-science-2",
+      "objective_ids": [
+        "machine-learning-autonomous-science-2-objective-2"
+      ],
+      "front": "Give the formula for effective degrees of freedom df(lambda) in ridge regression.",
+      "back": "df(lambda) = tr(X (X^T X + lambda I)^(-1) X^T) = sum_j d_j^2 / (d_j^2 + lambda), decreasing smoothly from rank(X) at lambda = 0 toward 0 as lambda -> infinity."
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-card-4",
+      "lesson_id": "machine-learning-autonomous-science-2",
+      "objective_ids": [
+        "machine-learning-autonomous-science-2-objective-3"
+      ],
+      "front": "Write the LASSO soft-thresholding solution for an orthonormal design matrix (X^T X = I).",
+      "back": "w_j = sign(z_j) * max(|z_j| - lambda, 0), setting coordinates with |z_j| <= lambda identically to zero and yielding continuous variable selection."
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-card-5",
+      "lesson_id": "machine-learning-autonomous-science-2",
+      "objective_ids": [
+        "machine-learning-autonomous-science-2-objective-3"
+      ],
+      "front": "Why must predictors be standardized before applying ridge or LASSO penalties, and why is w0 unpenalized?",
+      "back": "Penalizing raw norms depends on feature units (e.g., mM vs. uM), so standardization ensures scale fairness; leaving w0 unpenalized keeps predictions invariant to vertical shifts in y."
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-card-1",
+      "lesson_id": "machine-learning-autonomous-science-3",
+      "objective_ids": [
+        "machine-learning-autonomous-science-3-objective-1"
+      ],
+      "front": "Define L-smoothness and mu-strong convexity in terms of the Hessian matrix.",
+      "back": "For twice-differentiable f, L-smoothness means Hessian <= L*I (upper curvature bound) and mu-strong convexity means Hessian >= mu*I with mu > 0 (unique global minimum)."
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-card-2",
+      "lesson_id": "machine-learning-autonomous-science-3",
+      "objective_ids": [
+        "machine-learning-autonomous-science-3-objective-1"
+      ],
+      "front": "What is the exact constant-step-size stability limit for gradient descent on an L-smooth convex objective?",
+      "back": "Monotonic descent requires 0 < eta < 2/L; exceeding 2/L causes |1 - eta*L| > 1 and exponentially diverging oscillations along the steepest eigenvector."
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-card-3",
+      "lesson_id": "machine-learning-autonomous-science-3",
+      "objective_ids": [
+        "machine-learning-autonomous-science-3-objective-2"
+      ],
+      "front": "State the optimal constant learning rate eta* and contraction factor rho for a quadratic with condition number kappa = L/mu.",
+      "back": "eta* = 2 / (L + mu) achieves worst-case contraction factor rho = (L - mu)/(L + mu) = (kappa - 1)/(kappa + 1), requiring O(kappa * ln(1/eps)) steps."
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-card-4",
+      "lesson_id": "machine-learning-autonomous-science-3",
+      "objective_ids": [
+        "machine-learning-autonomous-science-3-objective-3"
+      ],
+      "front": "How does mini-batch size B affect unbiased SGD gradient variance and the constant-step-size noise floor?",
+      "back": "Mini-batch gradient variance scales as sigma_g^2 / B, and constant-step-size SGD converges to a stationary excess-risk ball proportional to L * eta * sigma_g^2 / (2 * mu * B)."
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-card-5",
+      "lesson_id": "machine-learning-autonomous-science-3",
+      "objective_ids": [
+        "machine-learning-autonomous-science-3-objective-3"
+      ],
+      "front": "How can a practitioner eliminate the stationary variance floor of constant-step-size SGD?",
+      "back": "Either decay the learning rate schedule (e.g., eta_t proportional to 1/t with sum eta_t = inf, sum eta_t^2 < inf) or increase batch size B over training."
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-card-1",
+      "lesson_id": "machine-learning-autonomous-science-4",
+      "objective_ids": [
+        "machine-learning-autonomous-science-4-objective-1"
+      ],
+      "front": "How is a binary logistic regression coefficient w_j interpreted in terms of odds?",
+      "back": "Because ln(p/(1 - p)) = w^T x + b, increasing feature x_j by 1 unit adds w_j to the log-odds and multiplies the odds p/(1 - p) by exp(w_j)."
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-card-2",
+      "lesson_id": "machine-learning-autonomous-science-4",
+      "objective_ids": [
+        "machine-learning-autonomous-science-4-objective-2"
+      ],
+      "front": "What is the gradient and Hessian of binary logistic cross-entropy, and why is it convex?",
+      "back": "Gradient is (1/n) X^T (p - y) and Hessian is (1/n) X^T diag(p_i(1 - p_i)) X; since p_i(1 - p_i) > 0 everywhere, the Hessian is positive semidefinite and the loss is convex."
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-card-3",
+      "lesson_id": "machine-learning-autonomous-science-4",
+      "objective_ids": [
+        "machine-learning-autonomous-science-4-objective-2"
+      ],
+      "front": "Why does unregularized logistic regression fail to attain a finite optimum on linearly separable data?",
+      "back": "Scaling a separating vector w = c*u as c -> infinity drives cross-entropy toward 0, pushing weights to infinity and producing overconfident saturated probabilities; L2 regularization fixes this."
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-card-4",
+      "lesson_id": "machine-learning-autonomous-science-4",
+      "objective_ids": [
+        "machine-learning-autonomous-science-4-objective-3"
+      ],
+      "front": "State the softmax probability formula and the log-sum-exp numerical stabilization trick.",
+      "back": "p_k = exp(z_k) / sum_j exp(z_j); subtracting m = max_j z_j from every logit leaves p_k unchanged mathematically while preventing floating-point overflow."
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-card-5",
+      "lesson_id": "machine-learning-autonomous-science-4",
+      "objective_ids": [
+        "machine-learning-autonomous-science-4-objective-3"
+      ],
+      "front": "What is the gradient of K-class softmax cross-entropy with respect to logit z_k?",
+      "back": "For one-hot label y, dL / dz_k = p_k - y_k, identical in structure to binary logistic regression and linear squared error."
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-card-1",
+      "lesson_id": "machine-learning-autonomous-science-5",
+      "objective_ids": [
+        "machine-learning-autonomous-science-5-objective-1"
+      ],
+      "front": "Write Bayes' formula expressing precision P as a function of prevalence pi, TPR, and FPR.",
+      "back": "P = (pi * TPR) / (pi * TPR + (1 - pi) * FPR); at low prevalence pi, even a small FPR severely depresses precision."
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-card-2",
+      "lesson_id": "machine-learning-autonomous-science-5",
+      "objective_ids": [
+        "machine-learning-autonomous-science-5-objective-1"
+      ],
+      "front": "Why do ROC curves hide false-discovery burden under severe rare-event class imbalance?",
+      "back": "TPR and FPR condition on the true class, making ROC invariant to prevalence pi; precision-recall curves directly reflect how many predicted hits are true positives."
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-card-3",
+      "lesson_id": "machine-learning-autonomous-science-5",
+      "objective_ids": [
+        "machine-learning-autonomous-science-5-objective-2"
+      ],
+      "front": "Give the general F_beta formula and explain how beta = 2 differs from beta = 0.5.",
+      "back": "F_beta = (1 + beta^2)*P*R / (beta^2*P + R); beta = 2 weights recall 4x as heavily as precision, whereas beta = 0.5 weights precision 4x as heavily as recall."
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-card-4",
+      "lesson_id": "machine-learning-autonomous-science-5",
+      "objective_ids": [
+        "machine-learning-autonomous-science-5-objective-3"
+      ],
+      "front": "Derive the Bayes-optimal decision threshold tau* for false-positive cost C_FP and false-negative cost C_FN.",
+      "back": "Predicting positive minimizes expected cost when (1 - p)*C_FP <= p*C_FN, yielding tau* = C_FP / (C_FP + C_FN) for well-calibrated probabilities p."
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-card-5",
+      "lesson_id": "machine-learning-autonomous-science-5",
+      "objective_ids": [
+        "machine-learning-autonomous-science-5-objective-3"
+      ],
+      "front": "What calibration error occurs if training data are oversampled to 50% prevalence without prior-odds adjustment?",
+      "back": "Raw predicted probabilities shift upward in log-odds by ln(pi_train/(1 - pi_train)) - ln(pi_true/(1 - pi_true)), requiring exact log-odds prior correction before thresholding."
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-card-1",
+      "lesson_id": "machine-learning-autonomous-science-6",
+      "objective_ids": [
+        "machine-learning-autonomous-science-6-objective-1"
+      ],
+      "front": "Define perfect probability calibration and contrast it with sharpness and ranking discrimination.",
+      "back": "Perfect calibration means P(Y = 1 | p_hat = q) = q for all q; a constant base-rate predictor is perfectly calibrated yet has zero sharpness and zero ranking discrimination."
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-card-2",
+      "lesson_id": "machine-learning-autonomous-science-6",
+      "objective_ids": [
+        "machine-learning-autonomous-science-6-objective-1"
+      ],
+      "front": "State the three terms of the Murphy Brier score decomposition.",
+      "back": "BS = Reliability (calibration error, lower is better) - Resolution (spread of bin frequencies from base rate, higher is better) + Uncertainty (y_bar*(1 - y_bar))."
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-card-3",
+      "lesson_id": "machine-learning-autonomous-science-6",
+      "objective_ids": [
+        "machine-learning-autonomous-science-6-objective-2"
+      ],
+      "front": "Define Expected Calibration Error (ECE) and state how post-hoc temperature scaling affects AUROC.",
+      "back": "ECE = sum_m (n_m / N) * |acc_m - conf_m| across M probability bins; dividing logits by T > 0 softens overconfident probabilities while preserving exact ranking and AUROC."
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-card-4",
+      "lesson_id": "machine-learning-autonomous-science-6",
+      "objective_ids": [
+        "machine-learning-autonomous-science-6-objective-3"
+      ],
+      "front": "Distinguish aleatoric uncertainty from epistemic uncertainty via the law of total variance.",
+      "back": "Var(y | x, D) = E_theta[Var(y | x, theta)] (irreducible aleatoric measurement noise) + Var_theta(E[y | x, theta]) (reducible epistemic model uncertainty that drives active learning)."
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-card-5",
+      "lesson_id": "machine-learning-autonomous-science-6",
+      "objective_ids": [
+        "machine-learning-autonomous-science-6-objective-3"
+      ],
+      "front": "State the split conformal prediction interval rule and its key distributional assumption.",
+      "back": "Using calibration residual quantile q_hat_{1-alpha} = ceil((n_cal + 1)(1 - alpha))-th residual, [f_hat(x) - q_hat, f_hat(x) + q_hat] guarantees >= 1 - alpha marginal coverage under exchangeability."
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-card-1",
+      "lesson_id": "machine-learning-autonomous-science-7",
+      "objective_ids": [
+        "machine-learning-autonomous-science-7-objective-1"
+      ],
+      "front": "How many trainable parameters (weights plus biases) are in a dense layer mapping d_in inputs to d_out outputs?",
+      "back": "Each of the d_out output units has d_in weights and 1 bias, giving d_out * (d_in + 1) scalar parameters."
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-card-2",
+      "lesson_id": "machine-learning-autonomous-science-7",
+      "objective_ids": [
+        "machine-learning-autonomous-science-7-objective-2"
+      ],
+      "front": "Write the reverse-mode backpropagation recurrence for hidden-layer error signal delta^(l) and weight gradient.",
+      "back": "delta^(l) = (W^(l+1)^T delta^(l+1)) * phi_l'(z^(l)), with dL/dW^(l) = delta^(l) (a^(l-1))^T and dL/db^(l) = delta^(l)."
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-card-3",
+      "lesson_id": "machine-learning-autonomous-science-7",
+      "objective_ids": [
+        "machine-learning-autonomous-science-7-objective-2"
+      ],
+      "front": "Why do deep sigmoid networks suffer vanishing gradients, and what is the dying-ReLU failure mode?",
+      "back": "Sigmoid derivative satisfies sigma'(z) <= 0.25, shrinking gradients exponentially with depth; a ReLU unit pushed to z < 0 for all inputs has slope 0 and stops receiving weight updates."
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-card-4",
+      "lesson_id": "machine-learning-autonomous-science-7",
+      "objective_ids": [
+        "machine-learning-autonomous-science-7-objective-3"
+      ],
+      "front": "Compare Xavier/Glorot weight initialization variance with He (Kaiming) initialization variance.",
+      "back": "Glorot sets Var(W) = 2 / (n_in + n_out) for symmetric linear/tanh activations; He sets Var(W) = 2 / n_in to compensate for ReLU zeroing half of symmetric pre-activations."
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-card-5",
+      "lesson_id": "machine-learning-autonomous-science-7",
+      "objective_ids": [
+        "machine-learning-autonomous-science-7-objective-3"
+      ],
+      "front": "How do residual skip connections improve gradient flow in deep neural architectures?",
+      "back": "Writing a^(l) = a^(l-1) + F(a^(l-1)) adds an identity matrix I to the layer Jacobian, creating a direct gradient path that resists vanishing norms across depth."
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-card-1",
+      "lesson_id": "machine-learning-autonomous-science-8",
+      "objective_ids": [
+        "machine-learning-autonomous-science-8-objective-1"
+      ],
+      "front": "Write the output spatial dimension formula and parameter count of a 2D convolutional layer.",
+      "back": "H_out = floor((H_in + 2*P - D*(K - 1) - 1) / S) + 1; trainable parameters equal C_out * (C_in * K^2 + 1), completely independent of image height and width."
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-card-2",
+      "lesson_id": "machine-learning-autonomous-science-8",
+      "objective_ids": [
+        "machine-learning-autonomous-science-8-objective-2"
+      ],
+      "front": "State the receptive-field recurrence for stacked convolutional/pooling layers.",
+      "back": "Starting from r0 = 1, j0 = 1, each layer updates r_l = r_{l-1} + (K_l - 1)*j_{l-1} and cumulative stride j_l = j_{l-1}*S_l."
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-card-3",
+      "lesson_id": "machine-learning-autonomous-science-8",
+      "objective_ids": [
+        "machine-learning-autonomous-science-8-objective-2"
+      ],
+      "front": "Why do CNNs replace a single 5 x 5 convolution with two stacked stride-1 3 x 3 convolutions?",
+      "back": "Two 3 x 3 layers achieve the identical 5 x 5 receptive field with 28% fewer weights (18 C^2 vs. 25 C^2) plus an additional nonlinear activation layer."
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-card-4",
+      "lesson_id": "machine-learning-autonomous-science-8",
+      "objective_ids": [
+        "machine-learning-autonomous-science-8-objective-3"
+      ],
+      "front": "Define semantic segmentation IoU and Dice, and write the exact conversion between them.",
+      "back": "IoU = TP / (TP + FP + FN) and Dice = 2*TP / (2*TP + FP + FN); algebraically, Dice = 2*IoU / (1 + IoU) and IoU = Dice / (2 - Dice), so Dice >= IoU always."
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-card-5",
+      "lesson_id": "machine-learning-autonomous-science-8",
+      "objective_ids": [
+        "machine-learning-autonomous-science-8-objective-3"
+      ],
+      "front": "What critical microscopy phenotyping error can high semantic IoU hide?",
+      "back": "Touching nuclei joined by a 1-pixel foreground bridge can score high pixel IoU while severely undercounting individual cells, requiring instance segmentation."
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-card-1",
+      "lesson_id": "machine-learning-autonomous-science-9",
+      "objective_ids": [
+        "machine-learning-autonomous-science-9-objective-1"
+      ],
+      "front": "Compare the smoothness assumptions of the RBF, Matern-3/2, and Matern-5/2 covariance kernels.",
+      "back": "RBF produces infinitely differentiable (C^infinity) sample paths; Matern-3/2 is once mean-square differentiable (C^1); Matern-5/2 is twice differentiable (C^2) and often preferred for physical surrogates."
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-card-2",
+      "lesson_id": "machine-learning-autonomous-science-9",
+      "objective_ids": [
+        "machine-learning-autonomous-science-9-objective-2"
+      ],
+      "front": "Write the exact zero-mean Gaussian process posterior mean and latent posterior variance equations.",
+      "back": "mu_* = k_*^T (K + sigma_n^2 I)^(-1) y and sigma_*^2 = k_** - k_*^T (K + sigma_n^2 I)^(-1) k_*; predictive observation variance adds +sigma_n^2."
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-card-3",
+      "lesson_id": "machine-learning-autonomous-science-9",
+      "objective_ids": [
+        "machine-learning-autonomous-science-9-objective-2"
+      ],
+      "front": "What does a non-positive posterior variance k_** - q_* <= 0 signal in a GP pipeline?",
+      "back": "Because K + sigma_n^2 I must be positive definite, k_** - q_* <= 0 indicates numerical corruption, missing jitter, or an invalid kernel matrix and must be flagged immediately."
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-card-4",
+      "lesson_id": "machine-learning-autonomous-science-9",
+      "objective_ids": [
+        "machine-learning-autonomous-science-9-objective-3"
+      ],
+      "front": "Write the GP log marginal likelihood and explain its built-in Occam's razor trade-off.",
+      "back": "ln p(y | X, theta) = -0.5*y^T K_y^(-1) y (data fit) - 0.5*ln|K_y| (complexity penalty) - (n/2)*ln(2*pi), balancing residual fit against kernel flexibility."
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-card-5",
+      "lesson_id": "machine-learning-autonomous-science-9",
+      "objective_ids": [
+        "machine-learning-autonomous-science-9-objective-3"
+      ],
+      "front": "What is Automatic Relevance Determination (ARD) in multivariate GP kernels?",
+      "back": "ARD assigns a separate lengthscale ell_j to each input coordinate x_j; optimizing marginal likelihood pushes ell_j large on irrelevant covariates, automatically downweighting them."
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-card-1",
+      "lesson_id": "machine-learning-autonomous-science-10",
+      "objective_ids": [
+        "machine-learning-autonomous-science-10-objective-1"
+      ],
+      "front": "Write the GP-UCB acquisition function and explain the role of exploration weight kappa.",
+      "back": "alpha_UCB(x) = mu(x) + kappa*sigma(x); small kappa favors local exploitation near high predicted means, while larger kappa prioritizes high-uncertainty exploration."
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-card-2",
+      "lesson_id": "machine-learning-autonomous-science-10",
+      "objective_ids": [
+        "machine-learning-autonomous-science-10-objective-2"
+      ],
+      "front": "Write the closed-form Expected Improvement (EI) formula in terms of standardized score z = (mu - y+ - xi)/sigma.",
+      "back": "EI(x) = (mu - y+ - xi)*Phi(z) + sigma*phi(z) for sigma > 0 (and 0 at sigma = 0), strictly increasing in both mu and sigma."
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-card-3",
+      "lesson_id": "machine-learning-autonomous-science-10",
+      "objective_ids": [
+        "machine-learning-autonomous-science-10-objective-2"
+      ],
+      "front": "How does Expected Improvement behave at the boundary mu = y+ (with xi = 0), and why can EI prefer a point with mu < y+?",
+      "back": "At z = 0, EI = sigma * phi(0) = 0.3989*sigma; a candidate with mu < y+ can beat a low-variance incumbent neighbor if its wide upper tail yields larger expected magnitude of gain."
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-card-4",
+      "lesson_id": "machine-learning-autonomous-science-10",
+      "objective_ids": [
+        "machine-learning-autonomous-science-10-objective-3"
+      ],
+      "front": "Why does setting y+ = max_i y_i fail in standard EI under substantial experimental noise?",
+      "back": "A lucky positive noise spike inflates y+ artificially, driving z negative everywhere and stalling exploration; noisy EI or plug-in max_i mu(x_i) corrects this."
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-card-5",
+      "lesson_id": "machine-learning-autonomous-science-10",
+      "objective_ids": [
+        "machine-learning-autonomous-science-10-objective-3"
+      ],
+      "front": "Why does high-dimensional isotropic BO waste queries on search-space boundaries?",
+      "back": "In high dimensions, almost all hypercube volume sits near corners where isotropic distances stay large and posterior variance remains near sigma_f^2, pulling UCB/EI to extreme edges."
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-card-1",
+      "lesson_id": "machine-learning-autonomous-science-11",
+      "objective_ids": [
+        "machine-learning-autonomous-science-11-objective-1"
+      ],
+      "front": "State the two core physical symmetries that scalar molecular energy surrogates must satisfy.",
+      "back": "Permutation invariance (relabeling atom indices leaves scalar properties unchanged) and E(3) rigid Euclidean invariance (3D translations and rotations leave scalar energies unchanged)."
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-card-2",
+      "lesson_id": "machine-learning-autonomous-science-11",
+      "objective_ids": [
+        "machine-learning-autonomous-science-11-objective-1"
+      ],
+      "front": "Write the Tanimoto similarity kernel for binary Morgan/ECFP fingerprints a and b.",
+      "back": "k_Tanimoto(a, b) = (a^T b) / (||a||_1 + ||b||_1 - a^T b) = N_ab / (N_a + N_b - N_ab), a valid positive-semidefinite kernel on [0, 1]."
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-card-3",
+      "lesson_id": "machine-learning-autonomous-science-11",
+      "objective_ids": [
+        "machine-learning-autonomous-science-11-objective-2"
+      ],
+      "front": "How do message-passing neural networks (MPNNs) achieve permutation invariance and choose readout pooling?",
+      "back": "Symmetric neighbor aggregation (sum/mean) guarantees index-order invariance; sum readout matches extensive energies while mean readout matches intensive per-atom properties."
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-card-4",
+      "lesson_id": "machine-learning-autonomous-science-11",
+      "objective_ids": [
+        "machine-learning-autonomous-science-11-objective-3"
+      ],
+      "front": "What is an activity cliff, and why does scaffold splitting expose generalization limits hidden by random splits?",
+      "back": "An activity cliff is a pair of structurally similar molecules with sharply different activities; scaffold splitting holds out whole chemical cores instead of letting close analogs straddle train and test."
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-card-5",
+      "lesson_id": "machine-learning-autonomous-science-11",
+      "objective_ids": [
+        "machine-learning-autonomous-science-11-objective-3"
+      ],
+      "front": "How does Mahalanobis distance D_M diagnose applicability domain better than raw Euclidean distance?",
+      "back": "D_M = sqrt((x* - x_bar)^T Sigma^(-1) (x* - x_bar)) normalizes feature scales and accounts for inter-descriptor correlations, flagging out-of-manifold candidates."
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-card-1",
+      "lesson_id": "machine-learning-autonomous-science-12",
+      "objective_ids": [
+        "machine-learning-autonomous-science-12-objective-1"
+      ],
+      "front": "Why can a GP batch designer update posterior variance before running the current plate?",
+      "back": "GP posterior variance sigma_1^2(x) = sigma_0^2(x) - Cov(x, x1)^2 / (sigma_0^2(x1) + sigma_n^2) depends only on selected locations X, not on the unobserved responses y."
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-card-2",
+      "lesson_id": "machine-learning-autonomous-science-12",
+      "objective_ids": [
+        "machine-learning-autonomous-science-12-objective-1"
+      ],
+      "front": "How does the Kriging Believer heuristic construct a diverse parallel batch of size q?",
+      "back": "After picking x1, it temporarily inserts the hallucinated outcome y_tilde = mu(x1), collapsing local variance around x1 via the rank-1 update so x2, ..., xq spread to distinct peaks."
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-card-3",
+      "lesson_id": "machine-learning-autonomous-science-12",
+      "objective_ids": [
+        "machine-learning-autonomous-science-12-objective-2"
+      ],
+      "front": "Write the BALD active-learning objective and explain how it separates epistemic from aleatoric uncertainty.",
+      "back": "BALD(x) = H(p_bar) - (1/M)*sum_m H(p_m); subtracting expected conditional entropy cancels irreducible noise where ensemble members agree, isolating model disagreement."
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-card-4",
+      "lesson_id": "machine-learning-autonomous-science-12",
+      "objective_ids": [
+        "machine-learning-autonomous-science-12-objective-3"
+      ],
+      "front": "Define the experimental stopping benefit-to-cost ratio BCR_stop and its myopic halt rule.",
+      "back": "BCR_stop = V0 * max(EI) / c_assay; the myopic economic rule halts when BCR_stop < 1.00 (expected marginal value fails to cover assay round cost) or hard budget is exhausted."
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-card-5",
+      "lesson_id": "machine-learning-autonomous-science-12",
+      "objective_ids": [
+        "machine-learning-autonomous-science-12-objective-3"
+      ],
+      "front": "Why is GP mutual information batch selection guaranteed to achieve at least (1 - 1/e) of optimal under greedy search?",
+      "back": "IG(S) = 0.5*ln det(I + sigma_n^(-2) K_SS) is monotone submodular, so Nemhauser's theorem guarantees greedy selection captures at least 63.2% of the global combinatorial optimum."
+    },
+    {
+      "id": "machine-learning-autonomous-science-13-card-1",
+      "lesson_id": "machine-learning-autonomous-science-13",
+      "objective_ids": [
+        "machine-learning-autonomous-science-13-objective-1"
+      ],
+      "front": "List the four recurring forms of dataset leakage in scientific ML pipelines.",
+      "back": "Preprocessing leakage (fit scalers/PCA before splitting), group/replicate/scaffold leakage across random splits, post-outcome target leakage, and adaptive test-set overfitting."
+    },
+    {
+      "id": "machine-learning-autonomous-science-13-card-2",
+      "lesson_id": "machine-learning-autonomous-science-13",
+      "objective_ids": [
+        "machine-learning-autonomous-science-13-objective-2"
+      ],
+      "front": "Distinguish covariate shift, label (prior) shift, and concept drift by joint distribution factorization.",
+      "back": "Covariate shift changes P(x) with P(y|x) fixed; label shift changes P(y) with P(x|y) fixed; concept drift changes the input-output law P(y|x) itself."
+    },
+    {
+      "id": "machine-learning-autonomous-science-13-card-3",
+      "lesson_id": "machine-learning-autonomous-science-13",
+      "objective_ids": [
+        "machine-learning-autonomous-science-13-objective-2"
+      ],
+      "front": "Write the Population Stability Index (PSI) and Kish effective sample size n_eff formulas.",
+      "back": "PSI = sum_b (q_b - p_b)*ln(q_b / p_b) monitors 1D feature shift; n_eff = (sum w_i)^2 / sum(w_i^2) diagnoses variance blowup under importance weighting."
+    },
+    {
+      "id": "machine-learning-autonomous-science-13-card-4",
+      "lesson_id": "machine-learning-autonomous-science-13",
+      "objective_ids": [
+        "machine-learning-autonomous-science-13-objective-3"
+      ],
+      "front": "Why can a model pass univariate PSI checks on every feature yet collapse under spurious shortcut shift?",
+      "back": "1D PSI misses multivariate correlation flips and unmeasured concept drift; if a model memorized a plate/illumination shortcut, reversing that batch correlation collapses OOD accuracy."
+    },
+    {
+      "id": "machine-learning-autonomous-science-14-card-1",
+      "lesson_id": "machine-learning-autonomous-science-14",
+      "objective_ids": [
+        "machine-learning-autonomous-science-14-objective-1"
+      ],
+      "front": "In the virtual lab DBTL table, why must row B5 be flagged invalid instead of clipped?",
+      "back": "Row B5 has gp_prior_var = 4.00 and gp_info_gain = 4.36, giving negative posterior variance -0.36 <= 0; clipping silently hides a broken covariance matrix or failed Cholesky solve."
+    },
+    {
+      "id": "machine-learning-autonomous-science-14-card-2",
+      "lesson_id": "machine-learning-autonomous-science-14",
+      "objective_ids": [
+        "machine-learning-autonomous-science-14-objective-2"
+      ],
+      "front": "How must missing observed_accuracy cells in labs/calibration-reliability-synthetic.csv (bins 5-6) be handled?",
+      "back": "Preserve blank cells as missing and compute ECE over the 8 populated bins (0.050); silently zero-filling them manufactures fake errors and inflates ECE to 0.140."
+    },
+    {
+      "id": "machine-learning-autonomous-science-14-card-3",
+      "lesson_id": "machine-learning-autonomous-science-14",
+      "objective_ids": [
+        "machine-learning-autonomous-science-14-objective-2"
+      ],
+      "front": "In labs/shift-leakage-audit-synthetic.csv, what two gaps separate S1, S3, and S4?",
+      "back": "S1 (0.90) minus S3 (0.78) quantifies +0.12 leakage inflation from leaky preprocessing/random splits; S3 (0.78) minus S4 (0.62) quantifies -0.16 prospective plate-shift degradation."
+    },
+    {
+      "id": "machine-learning-autonomous-science-14-card-4",
+      "lesson_id": "machine-learning-autonomous-science-14",
+      "objective_ids": [
+        "machine-learning-autonomous-science-14-objective-3"
+      ],
+      "front": "What does a complete passing reconciliation across all three virtual-lab CSVs NOT establish?",
+      "back": "It verifies arithmetic consistency and missing-data hygiene on synthetic tables, never real wet-lab validity, autonomous robot safety, or clinical decision support."
+    },
+    {
+      "id": "machine-learning-autonomous-science-15-card-1",
+      "lesson_id": "machine-learning-autonomous-science-15",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-1"
+      ],
+      "front": "List the five synthetic screening gates in the DBTL capstone audit.",
+      "back": "RMSE_val <= 1.25 units, positive-definiteness guard sigma_*^2 > 0 with UCB >= 12.0 units, BCR_stop >= 1.00, weighted ECE <= 0.050, and OOD shift drop delta_F1 <= 0.100."
+    },
+    {
+      "id": "machine-learning-autonomous-science-15-card-2",
+      "lesson_id": "machine-learning-autonomous-science-15",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-2"
+      ],
+      "front": "Why must rehearsal candidate R_ML_2 be reported per-link instead of via a single aggregate score?",
+      "back": "R_ML_2 passes RMSE (1.00) and UCB (12.60) yet fails BCR (0.035), ECE (0.080), and shift (0.150); collapsing links hides fatal calibration and stopping failures."
+    },
+    {
+      "id": "machine-learning-autonomous-science-15-card-3",
+      "lesson_id": "machine-learning-autonomous-science-15",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-2"
+      ],
+      "front": "Why is candidate P_ML_2's clean pass across all five screens still flagged as fragile in M4?",
+      "back": "P_ML_2 sits only +2.36% above the BCR_stop = 1.00 screen (1.0236), so a small drop in utility scale V0 or epistemic std sigma_* flips its run/stop decision."
+    },
+    {
+      "id": "machine-learning-autonomous-science-15-card-4",
+      "lesson_id": "machine-learning-autonomous-science-15",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-3"
+      ],
+      "front": "What scope exclusions must Milestone M5 state explicitly for the synthetic capstone?",
+      "back": "All rows and screens are synthetic-original and formative only, providing no autonomous physical-actuator authorization, wet-lab safety clearance, or clinical decision support."
+    },
+    {
+      "id": "machine-learning-autonomous-science-16-card-1",
+      "lesson_id": "machine-learning-autonomous-science-16",
+      "objective_ids": [
+        "machine-learning-autonomous-science-16-objective-1"
+      ],
+      "front": "Write the exact analytical partial derivatives of Expected Improvement with respect to mu and sigma_*.",
+      "back": "d(EI)/d(mu) = Phi(z) and d(EI)/d(sigma_*) = phi(z), where z = (mu - y+)/sigma_*; all derivative cross-terms cancel identically."
+    },
+    {
+      "id": "machine-learning-autonomous-science-16-card-2",
+      "lesson_id": "machine-learning-autonomous-science-16",
+      "objective_ids": [
+        "machine-learning-autonomous-science-16-objective-2"
+      ],
+      "front": "How does the sensitivity of EI to epistemic std sigma_* differ between z = +3.0 and z = 0.0?",
+      "back": "At z = +3.0, phi(3.0) = 0.0044 is tiny so mean error dominates; at z = 0.0, phi(0) = 0.3989 is maximal so sigma_* calibration errors shift EI and BCR nearly one-for-one."
+    },
+    {
+      "id": "machine-learning-autonomous-science-16-card-3",
+      "lesson_id": "machine-learning-autonomous-science-16",
+      "objective_ids": [
+        "machine-learning-autonomous-science-16-objective-2"
+      ],
+      "front": "In the worked synthesis perturbation of R_ML_1, what happened when sigma_* dropped by 0.15 units?",
+      "back": "Expected Improvement dropped from 0.7051 to 0.6489 units, pushing BCR_stop from 1.0576 down to 0.9734 and flipping the decision from continue to stop with RMSE/ECE unchanged."
+    },
+    {
+      "id": "machine-learning-autonomous-science-16-card-4",
+      "lesson_id": "machine-learning-autonomous-science-16",
+      "objective_ids": [
+        "machine-learning-autonomous-science-16-objective-3"
+      ],
+      "front": "Name a structural degeneracy inside BCR_stop = V0 * EI / c_assay.",
+      "back": "Doubling both the arbitrary utility scale V0 and assay cost c_assay—or doubling V0 while halving EI—produces the exact same scalar BCR_stop."
+    },
+    {
+      "id": "machine-learning-autonomous-science-17-card-1",
+      "lesson_id": "machine-learning-autonomous-science-17",
+      "objective_ids": [
+        "machine-learning-autonomous-science-17-objective-1"
+      ],
+      "front": "Why are GP lengthscale ell and observation noise sigma_n^2 structurally unidentifiable from variance at a single distance d0?",
+      "back": "One scalar constraint sigma^2(d0; ell, sigma_n^2) = v0 leaves a 1D curve of (ell, sigma_n^2) pairs matching v0 exactly, giving a rank-1 Jacobian for two unknowns."
+    },
+    {
+      "id": "machine-learning-autonomous-science-17-card-2",
+      "lesson_id": "machine-learning-autonomous-science-17",
+      "objective_ids": [
+        "machine-learning-autonomous-science-17-objective-2"
+      ],
+      "front": "Why is a technical replicate at d = 0.0 the strongest orthogonal probe to separate Model G1 from Model G2?",
+      "back": "At d = 0, exp(-d^2/ell^2) = 1 independently of ell, so d(sigma^2(0))/d(ell) = 0; replicates isolate sigma_n^2 directly with a 7.14x predictive observation variance ratio."
+    },
+    {
+      "id": "machine-learning-autonomous-science-17-card-3",
+      "lesson_id": "machine-learning-autonomous-science-17",
+      "objective_ids": [
+        "machine-learning-autonomous-science-17-objective-2"
+      ],
+      "front": "Contrast structural identifiability with practical identifiability using the d = 1.5 probe.",
+      "back": "Although G1 and G2 differ structurally at d = 1.5 (separation 0.2255), under estimation uncertainty u_v = 0.25 the gap is only 0.90 sigma and thus practically unidentifiable alone."
+    },
+    {
+      "id": "machine-learning-autonomous-science-17-card-4",
+      "lesson_id": "machine-learning-autonomous-science-17",
+      "objective_ids": [
+        "machine-learning-autonomous-science-17-objective-3"
+      ],
+      "front": "Why does rejecting Model G2 in favor of Model G1 not validate G1 as the true assay model?",
+      "back": "Model discrimination only ranks candidates inside the assumed family; both G1 and G2 assume stationary RBF kernels and homoscedastic Gaussian noise, which can still be misspecified."
+    }
+  ]
+}

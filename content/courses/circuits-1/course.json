@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Electrical Circuits I course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV multi-domain circuits virtual lab, 1 optional coupled power-interface project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of core modules 01-12 with first-principles KaTeX derivations (Maxwell-to-lumped asymptotics/incidence-matrix Tellegen theorem, series-parallel duality/divider output impedance/Kennelly Delta-Y proof, SPD nodal matrix/supernode MNA/active singularity, Euler planar formula/SPD mesh matrix/duality, operator superposition/power cross-term/test-source Thevenin proof, maximum-power calculus/power-efficiency parabola/Wheatstone linearization, finite-A_0 op-amp gain/feedback impedance scaling/CMRR sensitivity, stored-energy integrals/continuity proof/charge-sharing loss paradox, integrating-factor RC-RL/Thevenin tau/step-charging efficiency, second-order RLC closed-form steps/critical-damping optimality, Euler phasor lifting/resonant Q_0 peaking, and double-frequency AC power/RMS orthogonality/conjugate matching/feeder I^2 R loss scaling), quantitative regime scaling tables, and bench confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened circuits-1:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of core modules 01-12 with first-principles KaTeX derivations (Maxwell-to-lumped asymptotics/incidence-matrix Tellegen theorem, series-parallel duality/divider output impedance/Kennelly Delta-Y proof, SPD nodal matrix/supernode MNA/active singularity, Euler planar formula/SPD mesh matrix/duality, operator superposition/power cross-term/test-source Thevenin proof, maximum-power calculus/power-efficiency parabola/Wheatstone linearization, finite-A_0 op-amp gain/feedback impedance scaling/CMRR sensitivity, stored-energy integrals/continuity proof/charge-sharing loss paradox, integrating-factor RC-RL/Thevenin tau/step-charging efficiency, second-order RLC closed-form steps/critical-damping optimality, Euler phasor lifting/resonant Q_0 peaking, and double-frequency AC power/RMS orthogonality/conjugate matching/feeder I^2 R loss scaling), quantitative regime scaling tables, and bench confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened circuits-1:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on resistive voltage divider output and equivalent two-resistor parallel resistance; 2 interactive SVG coordinate-graph checks on Thevenin linear terminal V(I) load-line and RC capacitor charging voltage vs. time; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-certification/non-mains scope exclusions."
     ]
   },
   "prerequisites": {
@@ -696,7 +697,9 @@
             "circuits-1-2:divider-parallel-select",
             "circuits-1-2:current-divider-choice",
             "circuits-1-2:wye-to-delta-balanced",
-            "circuits-1-2:divider-loading-droop-rmin"
+            "circuits-1-2:divider-loading-droop-rmin",
+            "circuits-1-2:symbolic-voltage-divider",
+            "circuits-1-2:symbolic-parallel-resistance"
           ],
           "card_ids": [
             "circuits-1-2-card-1",
@@ -807,7 +810,8 @@
             "circuits-1-5:superposition-thevenin-select",
             "circuits-1-5:negative-rth-meaning",
             "circuits-1-5:zero-source-shortcut",
-            "circuits-1-5:superposition-power-crossterm"
+            "circuits-1-5:superposition-power-crossterm",
+            "circuits-1-5:graph-thevenin-load-line"
           ],
           "card_ids": [
             "circuits-1-5-card-1",
@@ -954,7 +958,8 @@
             "circuits-1-9:first-order-select",
             "circuits-1-9:tau-scaling-choice",
             "circuits-1-9:pulse-continuity",
-            "circuits-1-9:rc-partial-step-efficiency"
+            "circuits-1-9:rc-partial-step-efficiency",
+            "circuits-1-9:graph-rc-charging-voltage"
           ],
           "card_ids": [
             "circuits-1-9-card-1",
@@ -1299,9 +1304,11 @@
         "circuits-1-2:divider-parallel-select",
         "circuits-1-2:current-divider-choice",
         "circuits-1-2:wye-to-delta-balanced",
-        "circuits-1-2:divider-loading-droop-rmin"
+        "circuits-1-2:divider-loading-droop-rmin",
+        "circuits-1-2:symbolic-voltage-divider",
+        "circuits-1-2:symbolic-parallel-resistance"
       ],
-      "points": 10
+      "points": 12
     },
     {
       "id": "circuits-1-3-practice",
@@ -1371,9 +1378,10 @@
         "circuits-1-5:superposition-thevenin-select",
         "circuits-1-5:negative-rth-meaning",
         "circuits-1-5:zero-source-shortcut",
-        "circuits-1-5:superposition-power-crossterm"
+        "circuits-1-5:superposition-power-crossterm",
+        "circuits-1-5:graph-thevenin-load-line"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "circuits-1-6-practice",
@@ -1467,9 +1475,10 @@
         "circuits-1-9:first-order-select",
         "circuits-1-9:tau-scaling-choice",
         "circuits-1-9:pulse-continuity",
-        "circuits-1-9:rc-partial-step-efficiency"
+        "circuits-1-9:rc-partial-step-efficiency",
+        "circuits-1-9:graph-rc-charging-voltage"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "circuits-1-10-practice",
@@ -1724,10 +1733,15 @@
       "version": "0.2.0",
       "date": "2026-12-20",
       "summary": "Wave 6J quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and bench confounders; added 12 derivation-level numeric items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened circuits-1:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 2, 5, and 9. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All circuits, component values, transient traces, and power-interface candidates are synthetic teaching models rather than physical bench measurements.",
     "Hardware prototyping authorization, UL/IEC regulatory compliance, mains power wiring procedures, PCB layout/EMI certification, clinical medical-device design or human dosing, and commercial manufacturing are explicitly out of scope.",

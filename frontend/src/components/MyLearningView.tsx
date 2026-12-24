@@ -1,5 +1,5 @@
-import { useMemo } from "react";
-import type { CourseSummary, Enrollment } from "../types";
+import { useId, useMemo } from "react";
+import type { CourseSummary, CurriculumMap, Enrollment } from "../types";
 import { MaturityBadge } from "./MaturityBadge";
 
 export function MyLearningView({
@@ -8,16 +8,27 @@ export function MyLearningView({
   bookmarks,
   hasSession,
   needsVersionReview,
+  curriculum,
 }: {
   courses: CourseSummary[];
   enrollments: Enrollment[];
   bookmarks: string[];
   hasSession: boolean;
   needsVersionReview: boolean;
+  curriculum?: CurriculumMap | null;
 }) {
+  const idPrefix = useId();
   const courseById = useMemo(
     () => new Map(courses.map((course) => [course.id, course])),
     [courses],
+  );
+  const nodesById = useMemo(
+    () => new Map((curriculum?.nodes ?? []).map((node) => [node.id, node])),
+    [curriculum?.nodes],
+  );
+  const degreeTracks = useMemo(
+    () => curriculum?.degree_tracks ?? [],
+    [curriculum?.degree_tracks],
   );
   const enrolledEntries = useMemo(
     () =>
@@ -50,6 +61,82 @@ export function MyLearningView({
     (entry) => entry.updateAvailable,
   ).length;
   const showVersionAlert = needsVersionReview || outdatedCount > 0;
+  const activeTrackProgress = useMemo(() => {
+    return degreeTracks
+      .map((track) => {
+        const allIds = [
+          ...new Set([
+            ...track.foundation_course_ids,
+            ...track.core_course_ids,
+            ...track.advanced_or_queued_course_ids,
+          ]),
+        ];
+        const totalCount = allIds.length;
+        const enrolledCount = allIds.filter((id) => enrolledIds.has(id)).length;
+        const foundationEnrolled = track.foundation_course_ids.filter((id) =>
+          enrolledIds.has(id),
+        ).length;
+        const coreEnrolled = track.core_course_ids.filter((id) =>
+          enrolledIds.has(id),
+        ).length;
+        const advancedEnrolled = track.advanced_or_queued_course_ids.filter(
+          (id) => enrolledIds.has(id),
+        ).length;
+        const completionRatio = totalCount > 0 ? enrolledCount / totalCount : 0;
+        const completionPct = Math.round(completionRatio * 100);
+
+        const unenrolledAuthored = allIds
+          .filter((id) => !enrolledIds.has(id))
+          .map((id) => {
+            const node = nodesById.get(id);
+            const courseSummary = courseById.get(id);
+            const isAuthored = node
+              ? Boolean(node.package_id)
+              : Boolean(
+                  courseSummary && courseSummary.maturity !== "catalog-only",
+                );
+            if (!isAuthored) return null;
+            const prereqIds = node?.prerequisites.course_ids ?? [];
+            const ready = prereqIds.every((prereqId) =>
+              enrolledIds.has(prereqId),
+            );
+            return {
+              id,
+              packageId: node?.package_id ?? courseSummary?.id ?? id,
+              title: courseSummary?.title ?? node?.title ?? id,
+              ready,
+            };
+          })
+          .filter((item): item is NonNullable<typeof item> => item !== null);
+
+        const nextReadyCourses = unenrolledAuthored
+          .filter((item) => item.ready)
+          .slice(0, 3);
+
+        return {
+          track,
+          totalCount,
+          enrolledCount,
+          foundationEnrolled,
+          foundationTotal: track.foundation_course_ids.length,
+          coreEnrolled,
+          coreTotal: track.core_course_ids.length,
+          advancedEnrolled,
+          advancedTotal: track.advanced_or_queued_course_ids.length,
+          completionRatio,
+          completionPct,
+          hasUnenrolledAuthored: unenrolledAuthored.length > 0,
+          nextReadyCourses,
+        };
+      })
+      .filter((entry) => entry.enrolledCount >= 1)
+      .sort(
+        (a, b) =>
+          b.completionRatio - a.completionRatio ||
+          b.enrolledCount - a.enrolledCount ||
+          a.track.title.localeCompare(b.track.title),
+      );
+  }, [degreeTracks, enrolledIds, nodesById, courseById]);
 
   return (
     <>
@@ -83,6 +170,118 @@ export function MyLearningView({
             : "One or more enrolled courses have a newer content version available."}{" "}
           Open each updated course to review changes and update your enrollment.
         </aside>
+      )}
+      {degreeTracks.length > 0 && (
+        <section
+          className="learning-section"
+          aria-labelledby="learning-tracks-heading"
+        >
+          <h2 id="learning-tracks-heading">Degree track progress</h2>
+          {activeTrackProgress.length > 0 ? (
+            <div className="learning-track-grid">
+              {activeTrackProgress.map((entry) => {
+                const {
+                  track,
+                  totalCount,
+                  enrolledCount,
+                  foundationEnrolled,
+                  foundationTotal,
+                  coreEnrolled,
+                  coreTotal,
+                  advancedEnrolled,
+                  advancedTotal,
+                  completionPct,
+                  hasUnenrolledAuthored,
+                  nextReadyCourses,
+                } = entry;
+                const trackHref = `#/courses?track=${encodeURIComponent(track.id)}`;
+                const toolsHref = `#/tools?track=${encodeURIComponent(track.id)}`;
+                const benchHref = `#/bench?track=${encodeURIComponent(track.id)}`;
+                const progressLabelId = `${idPrefix}-learning-track-progress-${track.id}`;
+                const emptyNextNote =
+                  enrolledCount >= totalCount
+                    ? "All courses in this track are currently enrolled."
+                    : !hasUnenrolledAuthored
+                      ? "All currently authored courses in this track are enrolled; remaining topics are queued."
+                      : "Enroll in earlier prerequisite courses to unlock the next authored courses in this track.";
+
+                return (
+                  <article className="card learning-track-card" key={track.id}>
+                    <span className="eyebrow">
+                      Self-study degree track · No credit
+                    </span>
+                    <h3>
+                      <a href={trackHref}>{track.title}</a>
+                    </h3>
+                    <div className="track-progress">
+                      <div className="track-progress-header">
+                        <span
+                          id={progressLabelId}
+                          className="track-progress-label"
+                        >
+                          {enrolledCount} of {totalCount} courses enrolled ·
+                          Foundation {foundationEnrolled}/{foundationTotal} ·
+                          Core {coreEnrolled}/{coreTotal} · Advanced{" "}
+                          {advancedEnrolled}/{advancedTotal}
+                        </span>
+                        <span className="track-progress-pct" aria-hidden="true">
+                          {completionPct}%
+                        </span>
+                      </div>
+                      <progress
+                        className="track-progress-bar"
+                        value={enrolledCount}
+                        max={Math.max(1, totalCount)}
+                        aria-labelledby={progressLabelId}
+                      />
+                    </div>
+                    <div className="learning-next-courses">
+                      <h4>Next prerequisite-ready courses</h4>
+                      {nextReadyCourses.length > 0 ? (
+                        <ul className="learning-next-course-list">
+                          {nextReadyCourses.map((nextCourse) => (
+                            <li key={nextCourse.id}>
+                              <a
+                                className="learning-next-course-link"
+                                href={`#/course/${encodeURIComponent(nextCourse.packageId)}`}
+                              >
+                                {nextCourse.title}
+                              </a>
+                            </li>
+                          ))}
+                        </ul>
+                      ) : (
+                        <p className="muted learning-next-empty">
+                          {emptyNextNote}
+                        </p>
+                      )}
+                    </div>
+                    <div className="card-bottom learning-card-actions">
+                      <a href={trackHref}>
+                        Open track
+                        <span className="sr-only">: {track.title}</span>
+                      </a>
+                      <a href={toolsHref}>
+                        Track study tools{" "}
+                        <span className="sr-only">for {track.title}</span>
+                      </a>
+                      <a href={benchHref}>
+                        Track bench labs{" "}
+                        <span className="sr-only">for {track.title}</span>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="empty">
+              No active degree tracks yet.{" "}
+              <a href="#/courses">Explore self-study degree tracks</a> to pick a
+              track and enroll in its foundation courses.
+            </p>
+          )}
+        </section>
       )}
       <section
         className="learning-section"

@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "course_id": "machine-learning-autonomous-science",
+  "cases": [
+    {
+      "id": "machine-learning-autonomous-science:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Implement the five-link synthetic DBTL audit pipeline for assignments/capstone-rehearsal.csv and assessment-specs/dbtl-audit-candidates.csv: compute grouped validation RMSE, enforce the positive-definiteness guard sigma_*^2 = k_** - q_* > 0 before UCB and Expected Improvement, evaluate BCR_stop = V0*EI/c_assay, weighted ECE, and OOD shift drop delta_F1. Document units, formulas, and missing/invalid row guards.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed all five links with consistent formulas and units (RMSE, sigma_*^2 > 0, UCB, closed-form EI, BCR_stop, weighted ECE, delta_F1).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I enforced the strict sigma_*^2 > 0 guard before taking square roots or evaluating UCB/EI, and avoided silent zero-filling of missing cells.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all records synthetic-original and documented the arbitrary synthetic utility scale V0.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_ML_1 and R_ML_2 against all five synthetic screens and verify your calculations against assignments/capstone-worked-example.md. Explain mathematically why R_ML_2 passes RMSE and UCB while failing BCR_stop, ECE, and OOD shift.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-1",
+        "machine-learning-autonomous-science-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five computed metrics for R_ML_1 and R_ML_2 within rounding and matched the separate worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported each candidate's per-link pass/fail pattern instead of collapsing failures into one composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I explained why R_ML_2's negative z = -1.50 crushes EI/BCR despite UCB = 12.60 exceeding 12.0.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_ML_1 through P_ML_4 in assessment-specs/dbtl-audit-candidates.csv, flag P_ML_4 for invalid negative posterior variance (sigma_*^2 = -0.20) rather than fabricating UCB/EI values, and report the limiting link for every candidate.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed exact values for P_ML_1, P_ML_2, and P_ML_3 and correctly identified each candidate's failed screen set.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I flagged P_ML_4 as invalid-posterior-variance and reported UCB, EI, and BCR_stop as unevaluated (n/a).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_ML_1's calibration/shift failures from P_ML_3's broad accuracy/acquisition/calibration failures.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Perform a sensitivity and identifiability audit: perturb epistemic std sigma_*, utility scale V0, assay cost c_assay, and exploration multiplier kappa within plausible ranges to quantify which near-boundary decisions (specifically P_ML_2's slim BCR_stop = 1.0236 margin and R_ML_1's 1.0576 margin) flip from pass to fail, and explain the (ell, sigma_n^2) GP degeneracy.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-2",
+        "machine-learning-autonomous-science-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I varied at least four parameters (sigma_*, V0, c_assay, kappa) and used d(EI)/d(sigma_*) = phi(z) to check flip thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I quantified the exact percentage shift in V0 or c_assay that flips P_ML_2 below BCR_stop = 1.00.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I explained the V0/c_assay and (ell, sigma_n^2) degeneracies and identified orthogonal probes to break kernel-noise collinearity.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and limitations memo: state at least two idealizing assumptions of the synthetic DBTL pipeline, propose a non-operational analytical check for each, and explicitly separate synthetic algebraic screening from autonomous physical-actuator authorization, wet-lab safety clearance, regulatory approval, and clinical decision support.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I stated at least two idealizations (e.g., stationary RBF kernel, homoscedastic Gaussian noise, arbitrary utility scale V0, bin-constant ECE, static OOD shift).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check for each stated idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed autonomous physical-actuator authorization, wet-lab safety approval, clinical decision support, and regulatory validation.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science:case",
+      "prompt": "Two competing 1D RBF GP surrogates (Model G1: ell1 = 1.00, sigma_n1^2 = 0.250; Model G2: ell2 = 1.25, sigma_n2^2 = 2.092; shared sigma_f^2 = 4.00) match posterior latent variance 2.615 at validation distance d0 = 1.0. Show quantitatively why single-distance validation leaves (ell, sigma_n^2) structurally non-identifiable, compare probe separations at d = 0.0 (technical replicate) versus d = 1.5 (extrapolation) against estimation uncertainty u_v = 0.25, design a minimal orthogonal probe plan, and separate model discrimination from physical validation or operational actuation claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "machine-learning-autonomous-science-14-objective-3",
+        "machine-learning-autonomous-science-16-objective-3",
+        "machine-learning-autonomous-science-17-objective-1",
+        "machine-learning-autonomous-science-17-objective-2",
+        "machine-learning-autonomous-science-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I derived the single-distance degeneracy curve sigma_n^2(ell) at d0 = 1.0 and showed why the Jacobian is rank-deficient.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed the exact latent separations at d = 0.0 (1.1383, 4.55 sigma) and d = 1.5 (0.2255, 0.90 sigma) plus the 7.14x replicate observation-variance ratio.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed a minimal two-probe orthogonal plan (d = 0.0 technical replicate plus intermediate distance) restoring full Jacobian rank.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I identified which bounds survive ambiguity and separated pairwise model discrimination from physical validation, autonomous actuation, and clinical decision support.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

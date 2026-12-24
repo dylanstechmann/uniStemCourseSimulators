@@ -4,7 +4,8 @@ export type SchematicGroup =
   | "wetlab-core"
   | "wetlab-culture"
   | "wave9-engineering"
-  | "wave10-core-science";
+  | "wave10-core-science"
+  | "wave15-optics-microfluidics";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   // Wave 4–5 & 14D hardware & engineering schematics (6)
@@ -46,6 +47,10 @@ export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
   "pendulum-gyro-and-forced-oscillator-triage": "wave10-core-science",
   "numerical-ode-stability-and-conditioning-triage": "wave10-core-science",
   "experimental-design-and-governance-audit-triage": "wave10-core-science",
+  // Wave 15C-2 optics/microscopy & microfluidic droplet triage schematics (2)
+  "fluorescence-microscope-alignment-and-snr-triage":
+    "wave15-optics-microfluidics",
+  "microfluidic-droplet-chip-and-bubble-triage": "wave15-optics-microfluidics",
 };
 
 export const SCHEMATIC_PROTOCOLS = new Set(

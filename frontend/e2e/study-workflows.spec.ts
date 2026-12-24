@@ -666,3 +666,115 @@ test("Wave 14 Quick Jump Degree Track deep-link, Expand/Collapse all, and 33rd G
     writes.filter((req) => !req.includes("/api/v1/bench/protocols/")),
   ).toEqual([]);
 });
+
+test("Wave 15: 15-track deep links into Study Tools/Bench Practice, My learning track progress + next ready courses, and optics/microfluidics bench schematics pass WCAG AA", async ({
+  page,
+}) => {
+  try {
+    // 1. Track-scoped deep link from Catalog -> Study Tools -> Clear track filter
+    await page.goto("/#/courses?track=track-biomedical-engineering");
+    const bmeCard = page.locator("details.track-card", {
+      hasText: "Biomedical Engineering (BME)",
+    });
+    await expect(bmeCard).toHaveAttribute("open", "", { timeout: 15_000 });
+    await expect(
+      bmeCard.getByRole("button", {
+        name: "Copy track link for Biomedical Engineering (BME)",
+      }),
+    ).toBeVisible();
+    await bmeCard
+      .getByRole("link", {
+        name: "Open track study tools for Biomedical Engineering (BME)",
+      })
+      .click();
+    await expect(page).toHaveURL(
+      /#\/tools\?track=track-biomedical-engineering$/,
+    );
+    const toolsTrackBanner = page.locator(".track-filter-banner");
+    await expect(toolsTrackBanner).toBeVisible();
+    await expect(toolsTrackBanner).toContainText(
+      "Biomedical Engineering (BME)",
+    );
+    await expect(
+      page.getByRole("link", {
+        name: "Microchannel Hagen–Poiseuille resistance, shear stress & Péclet mixing",
+      }),
+    ).toBeVisible();
+    await page
+      .getByRole("link", {
+        name: "Microchannel Hagen–Poiseuille resistance, shear stress & Péclet mixing",
+      })
+      .click();
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+    await expectWcagAA(page);
+
+    // 2. Track-scoped deep link into Bench Practice + both Wave 15 schematics in Dark mode
+    await page.goto("/#/bench?track=track-biomedical-engineering");
+    const benchTrackBanner = page.locator(".track-filter-banner");
+    await expect(benchTrackBanner).toBeVisible({ timeout: 15_000 });
+    await expect(benchTrackBanner).toContainText(
+      "Biomedical Engineering (BME)",
+    );
+    await expect(
+      page.getByRole("link", {
+        name: "Fluorescence microscope Köhler alignment, bleaching & SNR triage",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.getByRole("link", {
+        name: "Microfluidic flow-focusing chip priming, bubble purge & droplet CV triage",
+      }),
+    ).toBeVisible();
+
+    await page
+      .getByRole("link", {
+        name: "Fluorescence microscope Köhler alignment, bleaching & SNR triage",
+      })
+      .click();
+    await page.getByRole("button", { name: "Start run", exact: true }).click();
+    await expect(page.locator(".bench-schematic svg")).toBeVisible();
+    await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+    await expectWcagAA(page);
+
+    await page.goto(
+      "/#/bench/microfluidic-droplet-chip-and-bubble-triage?seed=19&mode=guided",
+    );
+    await page.getByRole("button", { name: "Start run", exact: true }).click();
+    await expect(page.locator(".bench-schematic svg")).toBeVisible();
+    await expectWcagAA(page);
+    // Toggle back to Light mode cleanly
+    await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+
+    // 3. Guest enrollment -> My learning Degree Track Progress + next prerequisite-ready courses
+    await page.goto("/#/account");
+    await page
+      .getByRole("button", { name: "Start guest session", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Guest session", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    await page.goto("/#/course/calculus-1");
+    await page
+      .getByRole("button", { name: "Enroll in partial course", exact: true })
+      .click();
+    await expect(page.getByText("Enrolled", { exact: true })).toBeVisible({
+      timeout: 20_000,
+    });
+
+    await page.goto("/#/learning");
+    await expect(
+      page.getByRole("heading", { name: "Degree track progress", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+    const trackCard = page.locator(".learning-track-card").first();
+    await expect(trackCard).toBeVisible();
+    await expect(trackCard.locator("progress")).toBeVisible();
+    await expect(
+      trackCard.locator(".learning-next-course-link").first(),
+    ).toBeVisible();
+    await expectWcagAA(page);
+  } finally {
+    await deleteGuestSession(page);
+  }
+});

@@ -166,6 +166,18 @@ const Wave10CoreScienceSchematic = lazy(async () => {
   };
 });
 
+const Wave15OpticsMicrofluidicsSchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave15OpticsMicrofluidicsViews");
+  return {
+    default: makeGroupComponent({
+      "fluorescence-microscope-alignment-and-snr-triage":
+        mod.buildFluorescenceMicroscopeView,
+      "microfluidic-droplet-chip-and-bubble-triage":
+        mod.buildMicrofluidicDropletView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -176,6 +188,7 @@ const GROUP_COMPONENTS: Record<
   "wetlab-culture": WetLabCultureSchematic,
   "wave9-engineering": Wave9EngineeringSchematic,
   "wave10-core-science": Wave10CoreScienceSchematic,
+  "wave15-optics-microfluidics": Wave15OpticsMicrofluidicsSchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

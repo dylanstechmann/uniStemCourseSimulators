@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 59 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(59);
+  it("covers all 63 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(63);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -393,4 +393,129 @@ describe("Wave 14 nuclear integration curves", () => {
       }),
     ).toBeNull();
   });
+});
+
+describe("Wave 15C-1 new course study tool curves", () => {
+  const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+
+  it("builds fluorescence SNR vs. signal photon count curve below ideal shot-noise ceiling", () => {
+    const { tool, input } = defaultsFor("optics-abbe-gaussian-snr");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers.length).toBeGreaterThanOrEqual(2);
+    const active = curve!.markers[0];
+    expect(active.x).toBe(400);
+    expect(active.y).toBeCloseTo(400 / Math.sqrt(449), 5);
+    for (let i = 0; i < curve!.series[0].points.length; i += 1) {
+      expect(curve!.series[0].points[i].y).toBeLessThanOrEqual(
+        curve!.series[1].points[i].y + 1e-12,
+      );
+    }
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        na: "1.5",
+        refractiveIndex: "1.33",
+      }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, objectDistMm: "50" }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        signalPhotons: "0",
+        backgroundPhotons: "0",
+        readNoiseE: "0",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds microfluidic ΔP vs. channel height curve demonstrating 8× h⁻³ scaling at h/2", () => {
+    const { tool, input } = defaultsFor("microfluidic-poiseuille-peclet");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xMin).toBeCloseTo(25, 6);
+    expect(curve!.xMax).toBeCloseTo(100, 6);
+    expect(curve!.series[0].points[0].y).toBeCloseTo(1.6 * 8, 5);
+    expect(curve!.markers[0].x).toBe(50);
+    expect(curve!.markers[0].y).toBeCloseTo(1.6, 5);
+    expect(curve!.markers[1].y).toBeCloseTo(12.8, 5);
+    expect(buildStudyToolCurve(tool, { ...input, heightUm: "0" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, flowRateUlMin: "-2" }),
+    ).toBeNull();
+  });
+
+  it("builds Hill transcriptional switch curve and formats tiny E-values without raw E-notation", () => {
+    const { tool, input } = defaultsFor("bioinformatics-fba-hill-fdr");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers[0].x).toBeCloseTo(1.2, 6);
+    expect(curve!.markers[1].x).toBe(1);
+    expect(curve!.markers[1].y).toBe(50);
+
+    const highBit = buildStudyToolCurve(tool, { ...input, bitScore: "60" });
+    expect(highBit).not.toBeNull();
+    expect(highBit!.caption).toContain("×10");
+    expect(highBit!.caption).not.toMatch(rawENotation);
+
+    expect(buildStudyToolCurve(tool, { ...input, rankK: "2.5" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        rankK: "1001",
+        totalHypothesesM: "1000",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds 1D GP posterior band & UCB profile showing exploration vs. exploitation shift", () => {
+    const { tool, input } = defaultsFor("bayes-opt-gp-acquisition");
+    const explore = buildStudyToolCurve(tool, input);
+    expect(explore).not.toBeNull();
+    expect(explore!.xMin).toBe(0);
+    expect(explore!.xMax).toBe(1);
+    expect(explore!.series).toHaveLength(3);
+    expect(explore!.markers[0].x).toBeGreaterThan(0.6);
+    expect(explore!.caption).toContain("shifts argmax UCB");
+
+    const exploit = buildStudyToolCurve(tool, { ...input, kappa: "0" });
+    expect(exploit).not.toBeNull();
+    expect(exploit!.markers[0].x).toBeCloseTo(exploit!.markers[1].x, 6);
+    expect(exploit!.caption).toContain("exploitation dominates");
+
+    expect(buildStudyToolCurve(tool, { ...input, gpStd: "0" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, { ...input, precision: "1.5" }),
+    ).toBeNull();
+  });
+
+  it.each([
+    "optics-abbe-gaussian-snr",
+    "microfluidic-poiseuille-peclet",
+    "bioinformatics-fba-hill-fdr",
+    "bayes-opt-gp-acquisition",
+  ] as StudyToolId[])(
+    "emits zero raw E-notation across captions, labels, markers, and tables for %s",
+    (id) => {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input)!;
+      const texts = [
+        curve.title,
+        curve.caption,
+        curve.xLabel,
+        curve.yLabel,
+        ...curve.series.map((s) => s.label),
+        ...curve.markers.map((m) => m.label),
+        ...curve.tableHeaders,
+        ...curve.tableRows.flat(),
+      ];
+      for (const text of texts) {
+        expect(text).not.toMatch(rawENotation);
+      }
+    },
+  );
 });

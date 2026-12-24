@@ -25,6 +25,74 @@ function classifyTrackGroup(trackId: string): "missions" | "disciplines" {
     : "disciplines";
 }
 
+function CopyTrackLinkButton({ track }: { track: DegreeTrack }) {
+  const [feedback, setFeedback] = useState<{
+    state: "idle" | "copied" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastMessageRef = useRef("");
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  async function handleCopy() {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const trackUrl = `${window.location.origin}${window.location.pathname}#/courses?track=${encodeURIComponent(track.id)}`;
+    let ok = false;
+    try {
+      if (typeof navigator.clipboard?.writeText === "function") {
+        await navigator.clipboard.writeText(trackUrl);
+        ok = true;
+      }
+    } catch {
+      // Clipboard access denied or unavailable; fall through with ok = false.
+    }
+    let message = ok ? "Copied track link" : "Copy failed";
+    if (message === lastMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastMessageRef.current = message;
+    setFeedback({ state: ok ? "copied" : "failed", message });
+    timerRef.current = setTimeout(() => {
+      setFeedback({ state: "idle", message: "" });
+      timerRef.current = null;
+    }, 2000);
+  }
+
+  return (
+    <span className="copy-control">
+      <button
+        type="button"
+        className="copy-button"
+        onClick={() => void handleCopy()}
+        data-copied={feedback.state === "copied" ? "" : undefined}
+        data-failed={feedback.state === "failed" ? "" : undefined}
+      >
+        Copy track link <span className="sr-only">for {track.title}</span>
+      </button>
+      <span
+        className="copy-status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-state={feedback.state}
+      >
+        {feedback.message ? (
+          <span role="status">{feedback.message}</span>
+        ) : null}
+      </span>
+    </span>
+  );
+}
+
 export function CourseCatalog({
   courses,
   enrollments,
@@ -442,11 +510,19 @@ export function CourseCatalog({
                       </span>
                     </div>
                     <div className="track-resource-links">
-                      <a className="track-resource-link" href="#/tools">
-                        Open study tools
+                      <a
+                        className="track-resource-link"
+                        href={`#/tools?track=${encodeURIComponent(track.id)}`}
+                      >
+                        Open track study tools{" "}
+                        <span className="sr-only">for {track.title}</span>
                       </a>
-                      <a className="track-resource-link" href="#/bench">
-                        Open bench practice
+                      <a
+                        className="track-resource-link"
+                        href={`#/bench?track=${encodeURIComponent(track.id)}`}
+                      >
+                        Open track bench labs{" "}
+                        <span className="sr-only">for {track.title}</span>
                       </a>
                     </div>
                   </div>
@@ -461,6 +537,7 @@ export function CourseCatalog({
                     >
                       Filter catalog to this track
                     </button>
+                    <CopyTrackLinkButton track={track} />
                   </div>
                   {isTrackOpen && (
                     <details className="track-prereq-map">

@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "optics-photonics-microscopy",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "optics-photonics-microscopy-1-card-1",
+      "lesson_id": "optics-photonics-microscopy-1",
+      "objective_ids": [
+        "optics-photonics-microscopy-1-objective-1"
+      ],
+      "front": "State Fermat's principle of stationary optical path.",
+      "back": "A physical ray path makes the first variation of optical path length integral n(r) ds stationary (delta OPL = 0), which can be a minimum, saddle, or maximum."
+    },
+    {
+      "id": "optics-photonics-microscopy-1-card-2",
+      "lesson_id": "optics-photonics-microscopy-1",
+      "objective_ids": [
+        "optics-photonics-microscopy-1-objective-1"
+      ],
+      "front": "Give the condition and formula for total internal reflection (TIR).",
+      "back": "When light travels from higher index n1 to lower index n2 at angle exceeding theta_c = arcsin(n2 / n1), no real refracted ray exists and 100% reflection occurs."
+    },
+    {
+      "id": "optics-photonics-microscopy-1-card-3",
+      "lesson_id": "optics-photonics-microscopy-1",
+      "objective_ids": [
+        "optics-photonics-microscopy-1-objective-2"
+      ],
+      "front": "What is the determinant of any paraxial 2x2 ABCD ray-transfer matrix?",
+      "back": "By the Lagrange-Helmholtz invariant, det(ABCD) = A*D - B*C = n_in / n_out, which equals 1 whenever input and output media share the same refractive index."
+    },
+    {
+      "id": "optics-photonics-microscopy-1-card-4",
+      "lesson_id": "optics-photonics-microscopy-1",
+      "objective_ids": [
+        "optics-photonics-microscopy-1-objective-3"
+      ],
+      "front": "What physical properties do B = 0, C = 0, and -1/C denote in an ABCD matrix?",
+      "back": "B = 0 marks conjugate imaging (with lateral magnification A); C = 0 marks an afocal telescope; in air, f_eff = -1/C is the effective focal length."
+    },
+    {
+      "id": "optics-photonics-microscopy-1-card-5",
+      "lesson_id": "optics-photonics-microscopy-1",
+      "objective_ids": [
+        "optics-photonics-microscopy-1-objective-3"
+      ],
+      "front": "State the paraxial stability criterion for a periodic optical resonator.",
+      "back": "Rays remain bounded over arbitrarily many round trips if and only if -1 <= (A + D)/2 <= 1, equivalent to 0 <= g1*g2 <= 1 for a two-mirror cavity."
+    },
+    {
+      "id": "optics-photonics-microscopy-2-card-1",
+      "lesson_id": "optics-photonics-microscopy-2",
+      "objective_ids": [
+        "optics-photonics-microscopy-2-objective-1"
+      ],
+      "front": "How does longitudinal (axial) magnification relate to lateral magnification in air?",
+      "back": "Differentiating 1/s_o + 1/s_i = 1/f gives m_L = ds_i/ds_o = -m_T^2, so axial magnification scales as the square of transverse magnification."
+    },
+    {
+      "id": "optics-photonics-microscopy-2-card-2",
+      "lesson_id": "optics-photonics-microscopy-2",
+      "objective_ids": [
+        "optics-photonics-microscopy-2-objective-2"
+      ],
+      "front": "What defines the front and rear principal planes H1 and H2 of a thick lens?",
+      "back": "H1 and H2 are the pair of conjugate reference planes having unit lateral magnification (m_T = +1), from which the thin-lens conjugate formula holds exactly."
+    },
+    {
+      "id": "optics-photonics-microscopy-2-card-3",
+      "lesson_id": "optics-photonics-microscopy-2",
+      "objective_ids": [
+        "optics-photonics-microscopy-2-objective-2"
+      ],
+      "front": "Write the thick-lens lensmaker equation for optical power in air.",
+      "back": "1/f = (n - 1) * [1/R1 - 1/R2 + (n - 1)*d / (n*R1*R2)], reducing to the thin-lens equation as thickness d approaches zero."
+    },
+    {
+      "id": "optics-photonics-microscopy-2-card-4",
+      "lesson_id": "optics-photonics-microscopy-2",
+      "objective_ids": [
+        "optics-photonics-microscopy-2-objective-3"
+      ],
+      "front": "How does a contact achromatic doublet cancel primary chromatic dispersion?",
+      "back": "It pairs a stronger positive low-dispersion crown lens (high Abbe V1) with a weaker negative high-dispersion flint lens (low V2) so Phi_1/V1 + Phi_2/V2 = 0."
+    },
+    {
+      "id": "optics-photonics-microscopy-2-card-5",
+      "lesson_id": "optics-photonics-microscopy-2",
+      "objective_ids": [
+        "optics-photonics-microscopy-2-objective-3"
+      ],
+      "front": "Name the five primary monochromatic Seidel aberrations and which one persists on axis.",
+      "back": "Spherical aberration, coma, astigmatism, Petzval field curvature, and distortion; only spherical aberration persists on the optical axis (h = 0), scaling as NA^3."
+    },
+    {
+      "id": "optics-photonics-microscopy-3-card-1",
+      "lesson_id": "optics-photonics-microscopy-3",
+      "objective_ids": [
+        "optics-photonics-microscopy-3-objective-1"
+      ],
+      "front": "Write Michelson's fringe visibility in terms of two beam irradiances and coherence.",
+      "back": "V = (I_max - I_min) / (I_max + I_min) = [2*sqrt(I1*I2) / (I1 + I2)] * |gamma_12(tau)|, dropping whenever beams are unbalanced or delay exceeds coherence time."
+    },
+    {
+      "id": "optics-photonics-microscopy-3-card-2",
+      "lesson_id": "optics-photonics-microscopy-3",
+      "objective_ids": [
+        "optics-photonics-microscopy-3-objective-1"
+      ],
+      "front": "How does temporal coherence length L_c relate to center wavelength and bandwidth?",
+      "back": "L_c ~ lambda_0^2 / Delta_lambda (times an order-unity lineshape factor), so broadband LEDs have micrometer coherence lengths while narrow lasers span meters."
+    },
+    {
+      "id": "optics-photonics-microscopy-3-card-3",
+      "lesson_id": "optics-photonics-microscopy-3",
+      "objective_ids": [
+        "optics-photonics-microscopy-3-objective-2"
+      ],
+      "front": "How far does a Michelson mirror move when m bright fringes pass the detector in air?",
+      "back": "Because the beam traverses the arm twice (OPD = 2 * Delta_L), m fringes correspond to mirror travel Delta_L = m * lambda / 2."
+    },
+    {
+      "id": "optics-photonics-microscopy-3-card-4",
+      "lesson_id": "optics-photonics-microscopy-3",
+      "objective_ids": [
+        "optics-photonics-microscopy-3-objective-3"
+      ],
+      "front": "Give the Fabry-Perot Airy transmission function and reflective finesse.",
+      "back": "T(delta) = 1 / [1 + F * sin^2(delta/2)] with F = 4*R/(1 - R)^2; the ratio of fringe spacing to FWHM is finesse = pi*sqrt(R)/(1 - R)."
+    },
+    {
+      "id": "optics-photonics-microscopy-3-card-5",
+      "lesson_id": "optics-photonics-microscopy-3",
+      "objective_ids": [
+        "optics-photonics-microscopy-3-objective-3"
+      ],
+      "front": "How do Fabry-Perot free spectral range and resolving power scale with mirror spacing d?",
+      "back": "FSR = c / (2*n*d) = lambda^2 / (2*n*d) shrinks inversely with d, while chromatic resolving power R = m * finesse grows linearly with order m = 2*n*d/lambda."
+    },
+    {
+      "id": "optics-photonics-microscopy-4-card-1",
+      "lesson_id": "optics-photonics-microscopy-4",
+      "objective_ids": [
+        "optics-photonics-microscopy-4-objective-1"
+      ],
+      "front": "Define the Fresnel number N_F and distinguish Fresnel from Fraunhofer diffraction.",
+      "back": "N_F = a^2 / (lambda * z); N_F >= 1 is near-field Fresnel diffraction with strong quadratic aperture phase, while N_F << 1 is far-field Fraunhofer Fourier diffraction."
+    },
+    {
+      "id": "optics-photonics-microscopy-4-card-2",
+      "lesson_id": "optics-photonics-microscopy-4",
+      "objective_ids": [
+        "optics-photonics-microscopy-4-objective-2"
+      ],
+      "front": "Give the central bright fringe width of a single slit of width a in Fraunhofer diffraction.",
+      "back": "First zeros occur at sin(theta) = +-lambda/a, so the angular central width is 2*lambda/a and linear width on a screen at distance z is 2*lambda*z/a."
+    },
+    {
+      "id": "optics-photonics-microscopy-4-card-3",
+      "lesson_id": "optics-photonics-microscopy-4",
+      "objective_ids": [
+        "optics-photonics-microscopy-4-objective-2"
+      ],
+      "front": "State the Airy disk angular radius and enclosed power for a circular aperture of diameter D.",
+      "back": "The first zero of J1(u) at u = 3.8317 gives theta_1 = 1.22 * lambda / D, and the central Airy disk contains 83.8% of total transmitted optical power."
+    },
+    {
+      "id": "optics-photonics-microscopy-4-card-4",
+      "lesson_id": "optics-photonics-microscopy-4",
+      "objective_ids": [
+        "optics-photonics-microscopy-4-objective-3"
+      ],
+      "front": "How is the primary focal length of a Fresnel zone plate determined from its first zone?",
+      "back": "Constructive interference of alternating half-period zones gives primary focal length f1 = r1^2 / lambda, with weaker foci at f1/3, f1/5, and so on."
+    },
+    {
+      "id": "optics-photonics-microscopy-4-card-5",
+      "lesson_id": "optics-photonics-microscopy-4",
+      "objective_ids": [
+        "optics-photonics-microscopy-4-objective-3"
+      ],
+      "front": "State Babinet's principle for complementary diffracting screens.",
+      "back": "Since U1 + U2 = U_free, away from the unscattered central focus an opaque obstacle (like a wire) produces the exact same far-field diffraction intensity as its complementary aperture."
+    },
+    {
+      "id": "optics-photonics-microscopy-5-card-1",
+      "lesson_id": "optics-photonics-microscopy-5",
+      "objective_ids": [
+        "optics-photonics-microscopy-5-objective-1"
+      ],
+      "front": "Explain Abbe's criterion for coherent image formation of a periodic specimen.",
+      "back": "At least two consecutive diffraction orders (such as 0th and 1st) must enter the objective back focal plane to interfere in the image plane and reconstruct the period."
+    },
+    {
+      "id": "optics-photonics-microscopy-5-card-2",
+      "lesson_id": "optics-photonics-microscopy-5",
+      "objective_ids": [
+        "optics-photonics-microscopy-5-objective-2"
+      ],
+      "front": "Compare Abbe, PSF FWHM, and Rayleigh lateral resolution formulas.",
+      "back": "Abbe limit d_Abbe = 0.50*lambda/NA, ideal Airy FWHM ~ 0.514*lambda/NA, and Rayleigh two-point criterion d_R = 0.61*lambda/NA (giving a 26.5% central dip)."
+    },
+    {
+      "id": "optics-photonics-microscopy-5-card-3",
+      "lesson_id": "optics-photonics-microscopy-5",
+      "objective_ids": [
+        "optics-photonics-microscopy-5-objective-2"
+      ],
+      "front": "Write the Rayleigh axial depth-of-field formula and explain its NA scaling.",
+      "back": "d_z = 2*n*lambda / NA^2; because axial depth scales as 1/NA^2 while lateral resolution scales as 1/NA, higher NA tightens axial sectioning quadratically faster."
+    },
+    {
+      "id": "optics-photonics-microscopy-5-card-4",
+      "lesson_id": "optics-photonics-microscopy-5",
+      "objective_ids": [
+        "optics-photonics-microscopy-5-objective-3"
+      ],
+      "front": "State the Abbe Nyquist digital pixel-sampling criterion in object space.",
+      "back": "To sample spatial frequencies up to cutoff f_c = 2*NA/lambda without aliasing, object-space pixel pitch must satisfy p_obj = p_cam / M <= lambda / (4*NA)."
+    },
+    {
+      "id": "optics-photonics-microscopy-5-card-5",
+      "lesson_id": "optics-photonics-microscopy-5",
+      "objective_ids": [
+        "optics-photonics-microscopy-5-objective-3"
+      ],
+      "front": "What is empty magnification, and why does it hurt fluorescence microscopy?",
+      "back": "Magnifying past Nyquist adds zero optical detail beyond f_c while spreading the finite photon budget across M^2 more pixels, lowering per-pixel SNR."
+    },
+    {
+      "id": "optics-photonics-microscopy-6-card-1",
+      "lesson_id": "optics-photonics-microscopy-6",
+      "objective_ids": [
+        "optics-photonics-microscopy-6-objective-1"
+      ],
+      "front": "Define the Rayleigh range z_R and confocal parameter of a fundamental Gaussian beam.",
+      "back": "z_R = pi * w0^2 / lambda is the axial distance where spot radius expands by sqrt(2) and area doubles; the confocal parameter b = 2*z_R marks the focused depth."
+    },
+    {
+      "id": "optics-photonics-microscopy-6-card-2",
+      "lesson_id": "optics-photonics-microscopy-6",
+      "objective_ids": [
+        "optics-photonics-microscopy-6-objective-1"
+      ],
+      "front": "How do Gaussian spot radius w(z), wavefront curvature R(z), and far-field divergence behave?",
+      "back": "w(z) = w0*sqrt(1 + (z/z_R)^2), R(z) = z*(1 + (z_R/z)^2) with minimum |R| = 2*z_R at z = +-z_R, and far-field half-angle divergence is theta_0 = lambda/(pi*w0)."
+    },
+    {
+      "id": "optics-photonics-microscopy-6-card-3",
+      "lesson_id": "optics-photonics-microscopy-6",
+      "objective_ids": [
+        "optics-photonics-microscopy-6-objective-2"
+      ],
+      "front": "State Kogelnik's ABCD propagation law and focused spot formula for a Gaussian beam.",
+      "back": "Complex parameter 1/q = 1/R + i*lambda/(pi*w^2) transforms as q2 = (A*q1 + B)/(C*q1 + D); a well-collimated beam of waist w1 focuses via lens f to w2 = lambda*f/(pi*w1)."
+    },
+    {
+      "id": "optics-photonics-microscopy-6-card-4",
+      "lesson_id": "optics-photonics-microscopy-6",
+      "objective_ids": [
+        "optics-photonics-microscopy-6-objective-3"
+      ],
+      "front": "Write the peak on-axis irradiance of a Gaussian beam and encircled power inside r = w.",
+      "back": "Peak irradiance is I0 = 2*P / (pi*w^2) (twice the average over pi*w^2), and a circle of radius r = w encloses 1 - exp(-2) = 86.5% of total beam power."
+    },
+    {
+      "id": "optics-photonics-microscopy-6-card-5",
+      "lesson_id": "optics-photonics-microscopy-6",
+      "objective_ids": [
+        "optics-photonics-microscopy-6-objective-3"
+      ],
+      "front": "How does the beam-quality factor M^2 >= 1 modify Gaussian divergence and Rayleigh range?",
+      "back": "A real beam with waist w0 diverges M^2 times faster (theta = M^2*lambda/(pi*w0)), shrinks Rayleigh range by 1/M^2, and focuses to an M^2 times wider spot."
+    },
+    {
+      "id": "optics-photonics-microscopy-7-card-1",
+      "lesson_id": "optics-photonics-microscopy-7",
+      "objective_ids": [
+        "optics-photonics-microscopy-7-objective-1"
+      ],
+      "front": "State Malus's law and how an ideal polarizer affects unpolarized light.",
+      "back": "For linearly polarized input at angle theta to the transmission axis, I(theta) = I0*cos^2(theta); unpolarized light averages <cos^2> = 1/2, transmitting 50%."
+    },
+    {
+      "id": "optics-photonics-microscopy-7-card-2",
+      "lesson_id": "optics-photonics-microscopy-7",
+      "objective_ids": [
+        "optics-photonics-microscopy-7-objective-1"
+      ],
+      "front": "Define Brewster's angle and normal-incidence Fresnel reflectance.",
+      "back": "At tan(theta_B) = n2/n1, p-polarized reflectance vanishes (R_p = 0) so reflected light is purely s-polarized; at normal incidence, R0 = [(n2 - n1)/(n2 + n1)]^2."
+    },
+    {
+      "id": "optics-photonics-microscopy-7-card-3",
+      "lesson_id": "optics-photonics-microscopy-7",
+      "objective_ids": [
+        "optics-photonics-microscopy-7-objective-2"
+      ],
+      "front": "What do zero-order quarter-wave and half-wave plates do to linear polarization?",
+      "back": "A quarter-wave plate (d = lambda/(4*Delta_n)) at 45 degrees converts linear to circular polarization; a half-wave plate (d = lambda/(2*Delta_n)) at angle theta rotates |H> to 2*theta."
+    },
+    {
+      "id": "optics-photonics-microscopy-7-card-4",
+      "lesson_id": "optics-photonics-microscopy-7",
+      "objective_ids": [
+        "optics-photonics-microscopy-7-objective-2"
+      ],
+      "front": "How does a polarizer plus 45-degree quarter-wave plate act as an optical isolator?",
+      "back": "Forward light becomes circular, reflects off a mirror, and passes back through the QWP to become orthogonally polarized (total pi shift), blocking back-reflection at the polarizer."
+    },
+    {
+      "id": "optics-photonics-microscopy-7-card-5",
+      "lesson_id": "optics-photonics-microscopy-7",
+      "objective_ids": [
+        "optics-photonics-microscopy-7-objective-3"
+      ],
+      "front": "When must 4x4 Mueller-Stokes calculus replace 2x2 Jones calculus?",
+      "back": "Whenever light is unpolarized, partially polarized, or scattered by depolarizing turbid media; Jones vectors represent strictly coherent, completely polarized fields."
+    },
+    {
+      "id": "optics-photonics-microscopy-8-card-1",
+      "lesson_id": "optics-photonics-microscopy-8",
+      "objective_ids": [
+        "optics-photonics-microscopy-8-objective-1"
+      ],
+      "front": "What causes the fluorescence Stokes shift between absorption and emission wavelengths?",
+      "back": "Picosecond non-radiative vibrational relaxation in the S1 excited state dissipates energy as heat before photon emission, red-shifting lambda_em > lambda_ex."
+    },
+    {
+      "id": "optics-photonics-microscopy-8-card-2",
+      "lesson_id": "optics-photonics-microscopy-8",
+      "objective_ids": [
+        "optics-photonics-microscopy-8-objective-1"
+      ],
+      "front": "Relate fluorescence lifetime, quantum yield, and molecular brightness.",
+      "back": "Lifetime tau = 1/(k_r + k_nr), quantum yield Phi_F = k_r/(k_r + k_nr), and unsaturated molecular brightness equals the product B_mol = epsilon * Phi_F."
+    },
+    {
+      "id": "optics-photonics-microscopy-8-card-3",
+      "lesson_id": "optics-photonics-microscopy-8",
+      "objective_ids": [
+        "optics-photonics-microscopy-8-objective-2"
+      ],
+      "front": "Define filter optical density (OD) and how cascaded filters combine in series.",
+      "back": "OD = -log10(T); because transmittances multiply in series, optical densities add directly (OD_tot = OD_dichroic + OD_em), enabling 10^-6 or better excitation rejection."
+    },
+    {
+      "id": "optics-photonics-microscopy-8-card-4",
+      "lesson_id": "optics-photonics-microscopy-8",
+      "objective_ids": [
+        "optics-photonics-microscopy-8-objective-3"
+      ],
+      "front": "Write the two-channel linear spectral unmixing formulas for bleed-through correction.",
+      "back": "With mixing matrix [[1, beta_21], [beta_12, 1]] and Delta = 1 - beta_12*beta_21, x1 = (y1 - beta_21*y2)/Delta and x2 = (y2 - beta_12*y1)/Delta."
+    },
+    {
+      "id": "optics-photonics-microscopy-8-card-5",
+      "lesson_id": "optics-photonics-microscopy-8",
+      "objective_ids": [
+        "optics-photonics-microscopy-8-objective-3"
+      ],
+      "front": "Why does spectral unmixing inflate dim-channel noise even while removing mean bias?",
+      "back": "Subtracting beta_12 * y1 adds independent donor shot-noise variance beta_12^2 * Var(y1) into Var(x2), and clipping or pH-shifted spectra break linear unmixing."
+    },
+    {
+      "id": "optics-photonics-microscopy-9-card-1",
+      "lesson_id": "optics-photonics-microscopy-9",
+      "objective_ids": [
+        "optics-photonics-microscopy-9-objective-1"
+      ],
+      "front": "List the two interleaved conjugate-plane sets in aligned Köhler illumination.",
+      "back": "Image planes: field diaphragm, specimen, intermediate image, camera. Illuminating (Fourier) planes: light source, condenser iris, objective BFP, exit pupil."
+    },
+    {
+      "id": "optics-photonics-microscopy-9-card-2",
+      "lesson_id": "optics-photonics-microscopy-9",
+      "objective_ids": [
+        "optics-photonics-microscopy-9-objective-1"
+      ],
+      "front": "Compare the roles of the field diaphragm and condenser aperture diaphragm.",
+      "back": "Closing the field iris trims illuminated field to cut glare without reducing NA; closing the condenser iris boosts edge contrast and depth of field while degrading brightfield resolution."
+    },
+    {
+      "id": "optics-photonics-microscopy-9-card-3",
+      "lesson_id": "optics-photonics-microscopy-9",
+      "objective_ids": [
+        "optics-photonics-microscopy-9-objective-2"
+      ],
+      "front": "Define the optical transfer function (OTF) and modulation transfer function (MTF).",
+      "back": "OTF is the normalized Fourier transform of the intensity PSF (equivalently the pupil autocorrelation); MTF = |OTF| equals output-to-input sinusoidal contrast ratio."
+    },
+    {
+      "id": "optics-photonics-microscopy-9-card-4",
+      "lesson_id": "optics-photonics-microscopy-9",
+      "objective_ids": [
+        "optics-photonics-microscopy-9-objective-2"
+      ],
+      "front": "Give the clear-circular-aperture diffraction MTF at half cutoff frequency (nu = 0.50).",
+      "back": "MTF_diff(nu) = (2/pi)*[arccos(nu) - nu*sqrt(1 - nu^2)] evaluates to 0.3910 at nu = 0.50, showing over 60% contrast loss halfway to f_c = 2*NA/lambda."
+    },
+    {
+      "id": "optics-photonics-microscopy-9-card-5",
+      "lesson_id": "optics-photonics-microscopy-9",
+      "objective_ids": [
+        "optics-photonics-microscopy-9-objective-3"
+      ],
+      "front": "What is spurious resolution in a defocused optical system?",
+      "back": "Strong defocus pushes the real OTF negative (pi phase reversal), causing periodic bars to reappear with bright and dark stripes inverted."
+    },
+    {
+      "id": "optics-photonics-microscopy-10-card-1",
+      "lesson_id": "optics-photonics-microscopy-10",
+      "objective_ids": [
+        "optics-photonics-microscopy-10-objective-1"
+      ],
+      "front": "Write spectral responsivity R_lambda in terms of quantum efficiency and wavelength.",
+      "back": "R_lambda = eta * q * lambda / (h * c) ~ eta * lambda(nm) / 1239.84 A/W, setting the maximum primary photocurrent per watt of incident optical power."
+    },
+    {
+      "id": "optics-photonics-microscopy-10-card-2",
+      "lesson_id": "optics-photonics-microscopy-10",
+      "objective_ids": [
+        "optics-photonics-microscopy-10-objective-2"
+      ],
+      "front": "State the complete photodetector pixel SNR equation across sCMOS, EMCCD, and PMT.",
+      "back": "SNR = S / sqrt[F_n^2 * (S + B + D*t) + (sigma_r / G)^2], where F_n^2 = 1 for sCMOS and ~2 for high-gain EMCCD multiplication."
+    },
+    {
+      "id": "optics-photonics-microscopy-10-card-3",
+      "lesson_id": "optics-photonics-microscopy-10",
+      "objective_ids": [
+        "optics-photonics-microscopy-10-objective-2"
+      ],
+      "front": "Compare sCMOS and EMCCD SNR performance in bright shot-noise-limited fluorescence.",
+      "back": "When S >> sigma_r^2, the EMCCD excess noise factor F_n^2 = 2 doubles shot variance (effectively halving QE), so low-read-noise sCMOS outperforms EMCCD by ~41%."
+    },
+    {
+      "id": "optics-photonics-microscopy-10-card-4",
+      "lesson_id": "optics-photonics-microscopy-10",
+      "objective_ids": [
+        "optics-photonics-microscopy-10-objective-3"
+      ],
+      "front": "How does a photon-transfer curve (PTC) calibrate camera gain without a power meter?",
+      "back": "Uniform flat-field pairs obey sigma_ADU^2 = (1/g)*mu_ADU + sigma_r_ADU^2, so the slope equals 1/g (giving gain g in e-/ADU) and the intercept gives read variance."
+    },
+    {
+      "id": "optics-photonics-microscopy-10-card-5",
+      "lesson_id": "optics-photonics-microscopy-10",
+      "objective_ids": [
+        "optics-photonics-microscopy-10-objective-3"
+      ],
+      "front": "How do full-well capacity N_FW and PRNU limit high-signal quantitative imaging?",
+      "back": "Dynamic range is N_FW / sigma_r; exceeding N_FW clips pixels and ruins linearity, while uncorrected PRNU caps spatial SNR near 1/PRNU unless flat-fielded."
+    },
+    {
+      "id": "optics-photonics-microscopy-11-card-1",
+      "lesson_id": "optics-photonics-microscopy-11",
+      "objective_ids": [
+        "optics-photonics-microscopy-11-objective-1"
+      ],
+      "front": "Write the reflection diffraction grating equation and blaze condition.",
+      "back": "d*(sin(theta_i) + sin(theta_m)) = m*lambda; a blaze angle tilts groove facets so specular facet reflection steers power into the desired nonzero order."
+    },
+    {
+      "id": "optics-photonics-microscopy-11-card-2",
+      "lesson_id": "optics-photonics-microscopy-11",
+      "objective_ids": [
+        "optics-photonics-microscopy-11-objective-2"
+      ],
+      "front": "Write angular dispersion and reciprocal linear dispersion (plate factor).",
+      "back": "Angular dispersion D_theta = m / (d*cos(theta_m)); with camera focal length f, reciprocal linear dispersion is P = d*cos(theta_m) / (m*f) in nm/mm."
+    },
+    {
+      "id": "optics-photonics-microscopy-11-card-3",
+      "lesson_id": "optics-photonics-microscopy-11",
+      "objective_ids": [
+        "optics-photonics-microscopy-11-objective-2"
+      ],
+      "front": "Why does grating order overlap occur, and how is free spectral range defined?",
+      "back": "Because d*(sin(theta_i)+sin(theta_m)) depends only on m*lambda, order m+1 at m*lambda/(m+1) overlaps order m; FSR = lambda/m, requiring order-sorting filters."
+    },
+    {
+      "id": "optics-photonics-microscopy-11-card-4",
+      "lesson_id": "optics-photonics-microscopy-11",
+      "objective_ids": [
+        "optics-photonics-microscopy-11-objective-3"
+      ],
+      "front": "Give the chromatic resolving power of a grating with N illuminated grooves in order m.",
+      "back": "R = lambda/Delta_lambda = m*N = W*(sin(theta_i) + sin(theta_m))/lambda, fundamentally governed by total illuminated grating width W."
+    },
+    {
+      "id": "optics-photonics-microscopy-11-card-5",
+      "lesson_id": "optics-photonics-microscopy-11",
+      "objective_ids": [
+        "optics-photonics-microscopy-11-objective-3"
+      ],
+      "front": "Contrast grating-limited resolution with entrance-slit-limited spectral bandpass.",
+      "back": "An entrance slit of width w_s imposes bandpass Delta_lambda_slit = P*w_s, which routinely exceeds grating diffraction width to preserve photon throughput."
+    },
+    {
+      "id": "optics-photonics-microscopy-12-card-1",
+      "lesson_id": "optics-photonics-microscopy-12",
+      "objective_ids": [
+        "optics-photonics-microscopy-12-objective-1"
+      ],
+      "front": "Why does widefield fluorescence microscopy lack intrinsic optical sectioning?",
+      "back": "At defocus z, illumination area grows as z^2 while irradiance falls as 1/z^2, so every out-of-focus plane emits identical total integrated power into the objective."
+    },
+    {
+      "id": "optics-photonics-microscopy-12-card-2",
+      "lesson_id": "optics-photonics-microscopy-12",
+      "objective_ids": [
+        "optics-photonics-microscopy-12-objective-1"
+      ],
+      "front": "Define 1 Airy unit (1 AU) for a confocal pinhole and why 1 AU is chosen in practice.",
+      "back": "d_AU = M_pin * 1.22*lambda/NA; setting the pinhole near 1 AU keeps ~84% of focal Airy energy while strongly rejecting defocused haze (~1.4*n*lambda/NA^2 axial FWHM)."
+    },
+    {
+      "id": "optics-photonics-microscopy-12-card-3",
+      "lesson_id": "optics-photonics-microscopy-12",
+      "objective_ids": [
+        "optics-photonics-microscopy-12-objective-2"
+      ],
+      "front": "State the Gaussian light-sheet (SPIM) trade-off between axial thickness and field of view.",
+      "back": "Uniform sheet FOV = 2*z_R = 2*pi*n*w0^2 / lambda_ex, so halving sheet waist w0 improves axial sectioning 2x while shrinking uniform FOV by 4x."
+    },
+    {
+      "id": "optics-photonics-microscopy-12-card-4",
+      "lesson_id": "optics-photonics-microscopy-12",
+      "objective_ids": [
+        "optics-photonics-microscopy-12-objective-2"
+      ],
+      "front": "Why does SPIM dramatically reduce photobleaching compared with single-photon confocal?",
+      "back": "SPIM illuminates only the single imaged focal slice orthogonally, whereas single-photon confocal excites and bleaches the entire double-cone on every z-slice."
+    },
+    {
+      "id": "optics-photonics-microscopy-12-card-5",
+      "lesson_id": "optics-photonics-microscopy-12",
+      "objective_ids": [
+        "optics-photonics-microscopy-12-objective-3"
+      ],
+      "front": "Explain two-photon (2PE) optical sectioning and pulsed enhancement factor G_2P.",
+      "back": "Because 2PE scales as I^2 (integrated plane excitation ~1/z^2), excitation confines to focus without a pinhole; ultrashort pulses enhance signal by G_2P = 1/(f_rep * tau_p)."
+    },
+    {
+      "id": "optics-photonics-microscopy-13-card-1",
+      "lesson_id": "optics-photonics-microscopy-13",
+      "objective_ids": [
+        "optics-photonics-microscopy-13-objective-1"
+      ],
+      "front": "Compare Rayleigh-regime optical gradient and scattering forces and 3D trap requirements.",
+      "back": "In the Rayleigh regime (a << lambda), gradient force pulls n_p > n_m particles to intensity maxima as a^3 while scattering pushes downstream as a^6; high NA (>= 1.0–1.2) is needed for axial stability."
+    },
+    {
+      "id": "optics-photonics-microscopy-13-card-2",
+      "lesson_id": "optics-photonics-microscopy-13",
+      "objective_ids": [
+        "optics-photonics-microscopy-13-objective-2"
+      ],
+      "front": "List the three independent methods to calibrate harmonic optical-trap stiffness kappa.",
+      "back": "Equipartition (kappa = k_B*T / <x^2>), steady Stokes drag (kappa = 6*pi*eta*a*v / x_eq), and Lorentzian corner frequency (kappa = 2*pi*gamma*f_c)."
+    },
+    {
+      "id": "optics-photonics-microscopy-13-card-3",
+      "lesson_id": "optics-photonics-microscopy-13",
+      "objective_ids": [
+        "optics-photonics-microscopy-13-objective-2"
+      ],
+      "front": "Why is Lorentzian power-spectrum corner-frequency calibration insensitive to QPD scale?",
+      "back": "Corner frequency f_c = kappa / (2*pi*gamma) depends solely on the frequency roll-off transition (in Hz), not on the photodiode's voltage-to-nanometer calibration factor."
+    },
+    {
+      "id": "optics-photonics-microscopy-13-card-4",
+      "lesson_id": "optics-photonics-microscopy-13",
+      "objective_ids": [
+        "optics-photonics-microscopy-13-objective-3"
+      ],
+      "front": "How do camera exposure blur and Faxén near-wall drag bias optical tweezers calibrations?",
+      "back": "Exposure blur attenuates high-frequency variance (biasing equipartition kappa high); omitting Faxén's wall factor underestimates true drag gamma (biasing drag/PSD kappa low)."
+    },
+    {
+      "id": "optics-photonics-microscopy-14-card-1",
+      "lesson_id": "optics-photonics-microscopy-14",
+      "objective_ids": [
+        "optics-photonics-microscopy-14-objective-1"
+      ],
+      "front": "How does a compact tube lens alter an infinity-corrected objective's magnification?",
+      "back": "Effective magnification scales linearly with tube-lens focal length: M_eff = M_rated * (f_tube / f_ref), letting compact tubes match tiny CMOS pixels to Nyquist."
+    },
+    {
+      "id": "optics-photonics-microscopy-14-card-2",
+      "lesson_id": "optics-photonics-microscopy-14",
+      "objective_ids": [
+        "optics-photonics-microscopy-14-objective-2"
+      ],
+      "front": "Write the nominal displacement per motor step of a leadscrew-driven flexure stage.",
+      "back": "Delta_x_step = P_screw / (N_rev * R_lev), where P_screw is leadscrew pitch, N_rev is steps per revolution, and R_lev is the flexure lever reduction ratio."
+    },
+    {
+      "id": "optics-photonics-microscopy-14-card-3",
+      "lesson_id": "optics-photonics-microscopy-14",
+      "objective_ids": [
+        "optics-photonics-microscopy-14-objective-2"
+      ],
+      "front": "Write the dark- and flat-field radiometric correction formula and note corner noise impact.",
+      "back": "I_corr = [(I_raw - I_dark) / (I_flat - I_dark)] * mean(I_flat - I_dark); dividing dark vignetted corners by low transmittance T amplifies local pixel noise by 1/T."
+    },
+    {
+      "id": "optics-photonics-microscopy-14-card-4",
+      "lesson_id": "optics-photonics-microscopy-14",
+      "objective_ids": [
+        "optics-photonics-microscopy-14-objective-3"
+      ],
+      "front": "Why do stage micrometers and unidirectional stepping matter on open-hardware microscopes?",
+      "back": "Micrometer calibration overrides nominal tube tolerances and shortened finite-conjugate drift, while unidirectional approach absorbs gearbox backlash; link-only builds confer no clinical validation."
+    },
+    {
+      "id": "optics-photonics-microscopy-15-card-1",
+      "lesson_id": "optics-photonics-microscopy-15",
+      "objective_ids": [
+        "optics-photonics-microscopy-15-objective-1"
+      ],
+      "front": "Why must 16-bit saturated bead peaks (65535 ADU) be quarantined before PSF fitting?",
+      "back": "Peak clipping flattens the PSF top and lowers the apparent half-maximum level into the wider wings, artificially broadening measured FWHM and biasing inferred NA low."
+    },
+    {
+      "id": "optics-photonics-microscopy-15-card-2",
+      "lesson_id": "optics-photonics-microscopy-15",
+      "objective_ids": [
+        "optics-photonics-microscopy-15-objective-2"
+      ],
+      "front": "How does row F3 of the synthetic lab illustrate false dual-color co-localization?",
+      "back": "In F3 (y1 = 2500, y2 = 450, beta_12 = 0.18), unmixing yields x2 = 0 e-, showing 100% of raw Channel 2 signal was spectral bleed-through from Channel 1."
+    },
+    {
+      "id": "optics-photonics-microscopy-15-card-3",
+      "lesson_id": "optics-photonics-microscopy-15",
+      "objective_ids": [
+        "optics-photonics-microscopy-15-objective-2"
+      ],
+      "front": "How should missing CSV cells (B4, F4, pixels 550–560) and sub-SNR-3 rows (F6) be handled?",
+      "back": "Preserve blanks explicitly without silent zero-fill (computing unaffected links like F4 unmixing while leaving SNR missing), and report below-SNR-3 rows as upper bounds."
+    },
+    {
+      "id": "optics-photonics-microscopy-15-card-4",
+      "lesson_id": "optics-photonics-microscopy-15",
+      "objective_ids": [
+        "optics-photonics-microscopy-15-objective-3"
+      ],
+      "front": "What limitation remains after a two-point linear pixel-to-wavelength grating calibration?",
+      "back": "Fitting two lines uses zero excess degrees of freedom, so spectrograph dispersion curvature cannot be tested until a third independent reference line is checked."
+    },
+    {
+      "id": "optics-photonics-microscopy-16-card-1",
+      "lesson_id": "optics-photonics-microscopy-16",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-1"
+      ],
+      "front": "Give the isotropic objective solid-angle collection fraction as a function of NA and n.",
+      "back": "eta_coll = [1 - sqrt(1 - (NA/n)^2)] / 2; oil immersion (n = 1.515, NA = 1.40) collects 30.8% of emitted light compared with only 4.2% at NA = 0.40 in air."
+    },
+    {
+      "id": "optics-photonics-microscopy-16-card-2",
+      "lesson_id": "optics-photonics-microscopy-16",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-1"
+      ],
+      "front": "How does doubling magnification M past Nyquist affect per-pixel fluorescence SNR?",
+      "back": "Object area per pixel drops as M^-2 (4x fewer photons), cutting shot-limited SNR by 2x and read-noise-limited SNR by 4x while adding zero optical spatial frequencies."
+    },
+    {
+      "id": "optics-photonics-microscopy-16-card-3",
+      "lesson_id": "optics-photonics-microscopy-16",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-2"
+      ],
+      "front": "Why must capstone optical-train audits report all five links rather than one score?",
+      "back": "As rehearsal R_OPT_2 demonstrates, high pixel SNR (28.95) can mask severe resolution failure, Nyquist aliasing (r_N = 1.68), and 14% bleed-through; clipped P_OPT_3 invalidates linear SNR."
+    },
+    {
+      "id": "optics-photonics-microscopy-16-card-4",
+      "lesson_id": "optics-photonics-microscopy-16",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-3"
+      ],
+      "front": "What calibration and operational claims are excluded from the synthetic capstone audit?",
+      "back": "Synthetic thresholds never authorize Class 3B/4 laser alignment, eye-safety OD ratings, clinical diagnostic imaging, or NIST-traceable optical metrology."
+    },
+    {
+      "id": "optics-photonics-microscopy-17-card-1",
+      "lesson_id": "optics-photonics-microscopy-17",
+      "objective_ids": [
+        "optics-photonics-microscopy-17-objective-1"
+      ],
+      "front": "Distinguish structural identifiability from practical identifiability in microscopy models.",
+      "back": "Structural identifiability requires full Jacobian rank (no noise-free null space); practical identifiability additionally requires predicted model separation to exceed combined measurement uncertainty."
+    },
+    {
+      "id": "optics-photonics-microscopy-17-card-2",
+      "lesson_id": "optics-photonics-microscopy-17",
+      "objective_ids": [
+        "optics-photonics-microscopy-17-objective-1"
+      ],
+      "front": "Why is S = c_fluor * I_ex * T_filt * eta_QE unidentifiable from a single pixel intensity?",
+      "back": "Its log-sensitivity Jacobian row is J = (1, 1, 1, 1) of rank 1 < 4, leaving a 3D multiplicative null space where compensating parameter rescalings reproduce identical brightness."
+    },
+    {
+      "id": "optics-photonics-microscopy-17-card-3",
+      "lesson_id": "optics-photonics-microscopy-17",
+      "objective_ids": [
+        "optics-photonics-microscopy-17-objective-2"
+      ],
+      "front": "How do multi-wavelength bead widths and axial z-stacks separate NA from spherical aberration?",
+      "back": "Pure pupil underfilling scales lateral FWHM linearly with lambda and stays axially symmetric (d_z ~ 1/NA^2), whereas spherical aberration adds wavelength-independent blur and asymmetric axial rings."
+    },
+    {
+      "id": "optics-photonics-microscopy-17-card-4",
+      "lesson_id": "optics-photonics-microscopy-17",
+      "objective_ids": [
+        "optics-photonics-microscopy-17-objective-3"
+      ],
+      "front": "Why does rejecting Model M1 not prove Model M2 is uniquely exact?",
+      "back": "Model discrimination rules out falsified competitors under stated uncertainties, but unmodeled mechanisms (such as finite bead diameter or coverslip tilt) can remain consistent until probed orthogonally."
+    }
+  ]
+}

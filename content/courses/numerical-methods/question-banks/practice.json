@@ -5766,6 +5766,392 @@
           "Original synthetic numerical methods practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "numerical-methods-9:symbolic-richardson-extrapolation",
+      "type": "symbolic",
+      "prompt": "A synthetic second-order composite quadrature rule with leading error O(h^2) produces coarse estimate I1 at step size h and refined estimate I2 at step size h/2. Using Richardson extrapolation to cancel the O(h^2) error term, enter a symbolic expression for the extrapolated fourth-order estimate in terms of I1 and I2.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-9-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(4 * I2 - I1) / 3",
+        "variables": [
+          "I1",
+          "I2"
+        ],
+        "assumptions": {
+          "I1": {
+            "real": true
+          },
+          "I2": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Write I1 = I + c · h^2 and I2 = I + c · (h/2)^2 = I + c · h^2 / 4, then eliminate the c · h^2 term linearly.",
+        "solution": "Multiplying I2 = I + c · h^2 / 4 by 4 and subtracting I1 = I + c · h^2 gives 4 · I2 - I1 = 3 · I, so the Richardson-extrapolated estimate is (4 * I2 - I1) / 3 = I2 + (I2 - I1) / 3.",
+        "lesson_ids": [
+          "numerical-methods-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic numerical methods symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-10:symbolic-forward-euler-amplification",
+      "type": "symbolic",
+      "prompt": "Apply one explicit Forward Euler step of positive step size h to the synthetic linear Dahlquist test equation y'(t) = lam * y(t), where lam is a real eigenvalue parameter. Enter a symbolic expression for the single-step stability amplification factor R = y_{n+1} / y_n in terms of h and lam.",
+      "points": 1,
+      "objective_ids": [
+        "numerical-methods-10-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "1 + h * lam",
+        "variables": [
+          "h",
+          "lam"
+        ],
+        "assumptions": {
+          "h": {
+            "positive": true
+          },
+          "lam": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Substitute f(t_n, y_n) = lam * y_n into y_{n+1} = y_n + h * f(t_n, y_n) and factor out y_n.",
+        "solution": "Forward Euler yields y_{n+1} = y_n + h * lam * y_n = (1 + h * lam) * y_n, so the stability amplification factor is R = 1 + h * lam (stable along the real axis for -2 <= h * lam <= 0).",
+        "lesson_ids": [
+          "numerical-methods-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic numerical methods symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-10:graph-global-truncation-error-step-size",
+      "type": "graph",
+      "prompt": "Using the synthetic second-order ODE integrator global truncation error measurements below (asymptotic scaling E(h) = 100 · h² in ×10⁻³ units), compute each step-size group's mean global error E and plot the three (h, E) coordinates at h = 0.10, 0.20, and 0.30.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Step size h (dimensionless)",
+          "minimum": 0,
+          "maximum": 0.35
+        },
+        "y_axis": {
+          "label": "Mean global truncation error E (×10⁻³)",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "points": [
+          {
+            "id": "h_0p10",
+            "label": "h = 0.10"
+          },
+          {
+            "id": "h_0p20",
+            "label": "h = 0.20"
+          },
+          {
+            "id": "h_0p30",
+            "label": "h = 0.30"
+          }
+        ],
+        "observations": [
+          {
+            "id": "h_0p10",
+            "x": 0.1,
+            "values": [
+              0.95,
+              1.0,
+              1.05
+            ]
+          },
+          {
+            "id": "h_0p20",
+            "x": 0.2,
+            "values": [
+              3.9,
+              4.0,
+              4.1
+            ]
+          },
+          {
+            "id": "h_0p30",
+            "x": 0.3,
+            "values": [
+              8.8,
+              9.0,
+              9.2
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "numerical-methods-10-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "h_0p10",
+            "x": 0.1,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "h_0p20",
+            "x": 0.2,
+            "y": 4.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "h_0p30",
+            "x": 0.3,
+            "y": 9.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "h_0p10_x",
+            "criterion": "Fine step-size coordinate h = 0.10",
+            "points": 0.5,
+            "evidence": [
+              "The first grid level is plotted at h = 0.10."
+            ]
+          },
+          {
+            "id": "h_0p10_y",
+            "criterion": "Fine step-size mean global error coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.95, 1.00, 1.05] average to E = 1.00 ×10⁻³."
+            ]
+          },
+          {
+            "id": "h_0p20_x",
+            "criterion": "Medium step-size coordinate h = 0.20",
+            "points": 0.5,
+            "evidence": [
+              "The second grid level is plotted at h = 0.20."
+            ]
+          },
+          {
+            "id": "h_0p20_y",
+            "criterion": "Medium step-size mean global error coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.90, 4.00, 4.10] average to E = 4.00 ×10⁻³."
+            ]
+          },
+          {
+            "id": "h_0p30_x",
+            "criterion": "Coarse step-size coordinate h = 0.30",
+            "points": 0.5,
+            "evidence": [
+              "The third grid level is plotted at h = 0.30."
+            ]
+          },
+          {
+            "id": "h_0p30_y",
+            "criterion": "Coarse step-size mean global error coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [8.80, 9.00, 9.20] average to E = 9.00 ×10⁻³."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic replicate global errors at each step size and verify quadratic scaling E(h) = 100 · h² (in ×10⁻³ units).",
+        "solution": "The sample means are (0.10, 1.00), (0.20, 4.00), and (0.30, 9.00), confirming second-order O(h²) global truncation-error growth as step size increases.",
+        "lesson_ids": [
+          "numerical-methods-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic numerical methods interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "numerical-methods-11:graph-forward-euler-amplitude-decay",
+      "type": "graph",
+      "prompt": "Using the synthetic Forward Euler discrete amplitude measurements below for y' = −2.0 · y with initial condition y₀ = 1.00 and stable step size h = 0.25 (amplification factor R = 1 + h·λ = 0.50), compute each step index's mean amplitude |y_n| = (0.50)^n and plot the three (n, |y_n|) coordinates at step indices n = 1, 2, and 3.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Discrete step index n",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean discrete amplitude |y_n|",
+          "minimum": 0,
+          "maximum": 0.6
+        },
+        "points": [
+          {
+            "id": "step_1",
+            "label": "n = 1"
+          },
+          {
+            "id": "step_2",
+            "label": "n = 2"
+          },
+          {
+            "id": "step_3",
+            "label": "n = 3"
+          }
+        ],
+        "observations": [
+          {
+            "id": "step_1",
+            "x": 1,
+            "values": [
+              0.49,
+              0.5,
+              0.51
+            ]
+          },
+          {
+            "id": "step_2",
+            "x": 2,
+            "values": [
+              0.24,
+              0.25,
+              0.26
+            ]
+          },
+          {
+            "id": "step_3",
+            "x": 3,
+            "values": [
+              0.12,
+              0.125,
+              0.13
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "numerical-methods-11-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "step_1",
+            "x": 1,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "step_2",
+            "x": 2,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "step_3",
+            "x": 3,
+            "y": 0.125,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "step_1_x",
+            "criterion": "First discrete step index coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first time step is plotted at n = 1."
+            ]
+          },
+          {
+            "id": "step_1_y",
+            "criterion": "First step mean amplitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.49, 0.50, 0.51] average to |y_1| = 0.500."
+            ]
+          },
+          {
+            "id": "step_2_x",
+            "criterion": "Second discrete step index coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second time step is plotted at n = 2."
+            ]
+          },
+          {
+            "id": "step_2_y",
+            "criterion": "Second step mean amplitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.24, 0.25, 0.26] average to |y_2| = 0.250."
+            ]
+          },
+          {
+            "id": "step_3_x",
+            "criterion": "Third discrete step index coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third time step is plotted at n = 3."
+            ]
+          },
+          {
+            "id": "step_3_y",
+            "criterion": "Third step mean amplitude coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.120, 0.125, 0.130] average to |y_3| = 0.125."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic replicate amplitudes for each step index and confirm geometric decay |y_n| = 0.50^n.",
+        "solution": "The sample means are (1, 0.500), (2, 0.250), and (3, 0.125), illustrating monotone geometric amplitude contraction when 0 < 1 + h·λ < 1.",
+        "lesson_ids": [
+          "numerical-methods-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic numerical methods interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

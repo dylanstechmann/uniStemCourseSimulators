@@ -1,6 +1,6 @@
 # Electrical Circuits I
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 First-principles quantitative electrical circuit analysis covering the lumped-matter abstraction and Maxwell-to-circuit asymptotics, passive sign convention, KCL/KVL and graph-theoretic Tellegen power conservation, resistive reduction, divider output impedance, and Kennelly $\Delta$–Y transformations, systematic SPD nodal analysis with supernodes and asymmetric linear dependent sources, Euler planar mesh analysis and topological duality, operator linearity, superposition, Thévenin/Norton port equivalents, maximum power transfer calculus and Wheatstone bridge linearization, ideal and finite-gain operational amplifiers with feedback impedance and CMRR scaling, capacitor/inductor energy storage, continuity, and charge-sharing loss, integrating-factor first-order $RC$/$RL$ ZIR/ZSR transients, second-order $RLC$ damping regimes and critical-damping optimality, Euler-exponential phasors and complex impedance, AC double-frequency instantaneous power, complex power, conjugate matching, and power-factor correction, coupled multi-constraint trade-offs, and black-box identifiability.
 
@@ -24,14 +24,14 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
 | 1 | [Lumped-Circuit Abstraction, Reference Directions, KCL, KVL, and Power Conservation](modules/01-lumped-abstraction-kcl-kvl-power.md) | 7 | 5 |
-| 2 | [Resistive Reduction, Loaded Voltage/Current Dividers, and Delta-Wye Transformations](modules/02-series-parallel-divider-delta-wye.md) | 7 | 5 |
+| 2 | [Resistive Reduction, Loaded Voltage/Current Dividers, and Delta-Wye Transformations](modules/02-series-parallel-divider-delta-wye.md) | 9 | 5 |
 | 3 | [Systematic Nodal Analysis, Supernodes, and Linear Dependent Sources](modules/03-nodal-analysis-supernodes-dependent-sources.md) | 7 | 5 |
 | 4 | [Planar Mesh Analysis, Supermeshes, Source Transformation, and Duality](modules/04-mesh-analysis-supermeshes-duality.md) | 7 | 5 |
-| 5 | [Linearity, Superposition, and Thevenin/Norton Equivalents with Dependent Sources](modules/05-linearity-superposition-thevenin-norton.md) | 7 | 5 |
+| 5 | [Linearity, Superposition, and Thevenin/Norton Equivalents with Dependent Sources](modules/05-linearity-superposition-thevenin-norton.md) | 8 | 5 |
 | 6 | [Maximum Power Transfer, Efficiency Trade-Offs, and Wheatstone Bridge Diagnostics](modules/06-maximum-power-transfer-bridge-port-efficiency.md) | 7 | 5 |
 | 7 | [Operational Amplifiers: Virtual Short, Standard Topologies, and Finite-Gain Error](modules/07-operational-amplifiers-ideal-finite-gain.md) | 7 | 5 |
 | 8 | [Energy-Storage Elements: Capacitors, Inductors, Continuity, and Stored Energy](modules/08-capacitors-inductors-continuity-stored-energy.md) | 7 | 5 |
-| 9 | [First-Order RC and RL Transients: ZIR/ZSR Decomposition, Time Constants, and Step Switching](modules/09-first-order-rc-rl-transients-forced-response.md) | 7 | 5 |
+| 9 | [First-Order RC and RL Transients: ZIR/ZSR Decomposition, Time Constants, and Step Switching](modules/09-first-order-rc-rl-transients-forced-response.md) | 8 | 5 |
 | 10 | [Second-Order RLC Natural and Step Transients: Overdamped, Critically Damped, and Underdamped Regimes](modules/10-second-order-rlc-natural-step-transients.md) | 7 | 5 |
 | 11 | [Sinusoidal Steady State, Phasors, Complex Impedance, and AC Network Analysis](modules/11-phasors-complex-impedance-ac-steady-state.md) | 7 | 5 |
 | 12 | [AC Instantaneous Power, Complex Power, Power Factor Correction, and Maximum AC Transfer](modules/12-ac-instantaneous-complex-power-pf-correction.md); [Virtual Lab: Synthetic DC Thevenin, RC Transient, and AC Phasor Power Reconciliation](labs/circuits-transient-phasor-lab.md) | 13 | 9 |
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons (core modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and bench confounders), 114 public practice items (with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV multi-domain circuits virtual lab (`labs/circuits-transient-phasor-lab.md`), 1 optional power-interface audit project guide (`assignments/power-interface-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (core modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and bench confounders), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 17 seeded `authored-variants-v1` variants), 80 retrieval cards, 1 synthetic CSV multi-domain circuits virtual lab (`labs/circuits-transient-phasor-lab.md`), 1 optional power-interface audit project guide (`assignments/power-interface-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

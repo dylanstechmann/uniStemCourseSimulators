@@ -557,6 +557,26 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("farm", "life-support"),
         "rationale": "Upper-division structural design, geotechnical foundations, earth retention, and site stormwater systems anchor heavy facility framing in the fabrication yard while interfacing with agricultural site grading/drainage and life-support envelopes.",
     },
+    "optics-photonics-microscopy": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("training-center", "robotics-bay"),
+        "rationale": "Ray/wave optics, Abbe/Rayleigh microscopy resolution, fluorescence filter-cube SNR budgets, and open-hardware microscope calibration directly support bio-lab optical phenotyping, training-center physics metrology, and robotics-bay machine-vision alignment.",
+    },
+    "microfluidics-lab-on-a-chip": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "robotics-bay"),
+        "rationale": "Low-Reynolds Hagen-Poiseuille resistance networks, Peclet laminar mixing, droplet microfluidics, and PDMS organ-on-a-chip oxygen transport slash assay reagent volumes in bio-lab workflows while connecting to medical-research screening models and automated fluidics in robotics-bay.",
+    },
+    "computational-biology-bioinformatics": {
+        "primary_zone": "medical-research",
+        "secondary_zones": ("bio-lab", "gene-editing-evidence"),
+        "rationale": "Dynamic-programming sequence alignment, Karlin-Altschul statistics, RNA-seq differential expression, Benjamini-Hochberg FDR control, metabolic FBA, Hill regulatory ODEs, and synthetic aging-clock leakage audits anchor medical-research computational analysis alongside bio-lab and gene-editing-evidence workflows.",
+    },
+    "machine-learning-autonomous-science": {
+        "primary_zone": "robotics-bay",
+        "secondary_zones": ("bio-lab", "training-center", "medical-research"),
+        "rationale": "Regularized empirical risk minimization, gradient conditioning, probability calibration, microscopy segmentation metrics, Gaussian-process Bayesian optimization for DBTL assay loops, and distribution-shift audits anchor autonomous experimentation in robotics-bay while supporting bio-lab, training-center, and medical-research modeling.",
+    },
 }
 
 

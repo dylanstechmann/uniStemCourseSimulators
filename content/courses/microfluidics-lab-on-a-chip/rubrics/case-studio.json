@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "microfluidics-lab-on-a-chip",
+  "cases": [
+    {
+      "id": "microfluidics-lab-on-a-chip:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link microfluidic audit pipeline for the rehearsal and candidate CSVs: compute finite-aspect-ratio hydraulic resistance and pressure drop, Reynolds number, wall shear stress, multi-lamination diffusive mixing length and ratio, coupled PDMS plus convective oxygen supply-to-demand ratio, and effective reagent volume reduction factor. Document SI unit conversions, formulas, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all inputs accurately to SI units and implemented all five coupled equations (R_h,rect, Re, τ_w, L_mix, Φ_O2, F_vol).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified the sidewall correction factor (1 − 0.630 h/w) with h ≤ w and used the tabulated lamination count N in w_diff = w/(2N).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all rows synthetic-original and documented every idealizing assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_CHIP_1 and R_CHIP_2 against all five synthetic screens and verify agreement with assignments/capstone-worked-example.md. Explain physically why R_CHIP_2 passes pressure and reagent miniaturization while failing shear, mixing, and oxygen.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-1",
+        "microfluidics-lab-on-a-chip-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five quantitative outputs for R_CHIP_1 and R_CHIP_2 within rounding against the worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported the exact per-link pass/fail pattern rather than collapsing into a single composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I linked R_CHIP_2's failures to specific design parameters (thin 40 μm height at 10 μL/min, N = 2 mixing, and thick 750 μm PDMS roof).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_CHIP_1 through P_CHIP_4, propagate independent height (±4%), viscosity (±2.2%), and flow (±2%) uncertainties into ΔP and τ_w, and identify each candidate's limiting physical bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-2",
+        "microfluidics-lab-on-a-chip-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five outputs accurately for P_CHIP_1 through P_CHIP_4 and identified P_CHIP_2 as the unique all-pass candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated height, viscosity, and flow uncertainties in quadrature and quantified height's dominant variance share.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_CHIP_1's over-shear/over-pressure failure from P_CHIP_4's under-shear/hypoxia failure and P_CHIP_3's mixing/oxygen/dead-volume failures.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Perform a sensitivity and identifiability audit: perturb channel height h (±10%), PDMS roof thickness δ (±20%), and dead volume V_dead across candidates, identify which pass/fail flags flip, and explain why a single steady pressure-flow reading cannot separate height tolerance, viscosity drift, and PDMS wall bulging.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-2",
+        "microfluidics-lab-on-a-chip-16-objective-2",
+        "microfluidics-lab-on-a-chip-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I varied h, δ, and V_dead quantitatively and identified robustness margins and screen-flip thresholds.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I contrasted constant-flow versus constant-pressure shear sensitivity and explained the shear-versus-mixing Pareto conflict.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed μ/h³/β degeneracy and proposed minimal orthogonal probes to restore identifiability.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and limitations memo: state at least two idealizing assumptions (for example, rigid PDMS walls, zero liquid-side oxygen boundary layer, negligible lipophilic drug sorption, uniform zero-order cellular uptake), propose an analytical check for each, and explicitly separate synthetic threshold screening from clinical diagnostics, GMP manufacturing, biocompatibility, and medical-device certification claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I stated at least two explicit physical idealizations in the five-link synthetic model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check or bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed clinical diagnostics, GMP cleanroom compliance, human toxicity prediction, biocompatibility, and medical-device certification.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip:case",
+      "prompt": "A synthetic PDMS perfusion chip delivers 50.00 μL/min at ΔP_0 = 10,000 Pa—consistent with both rigid model M1 (R_h,1 = 200.0 Pa·min/μL) and compliant bulging model M2 (R_h,2 = 266.2 Pa·min/μL, β = 1.0×10⁻⁵ Pa⁻¹)—and a single outlet fluorescence width at fixed speed. Show via sensitivity Jacobian rank why scalar observations leave μ, h_0, β, and D degenerate, compute the quantitative model separation at 2,000 Pa and 20,000 Pa against a 1.0 μL/min sensor noise floor, design minimal orthogonal probes, and report conservative wall-shear bounds without making clinical, GMP, or device-certification claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-13-objective-3",
+        "microfluidics-lab-on-a-chip-16-objective-3",
+        "microfluidics-lab-on-a-chip-17-objective-1",
+        "microfluidics-lab-on-a-chip-17-objective-2",
+        "microfluidics-lab-on-a-chip-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I demonstrated Jacobian rank deficiency for single-point pressure-flow and single-velocity dispersion readings and showed why repetition at one setpoint does not break degeneracy.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed M1 versus M2 predictions at 20,000 Pa (100.00 vs 129.83 μL/min, +29.8%, 29.8σ) and 2,000 Pa (10.00 vs 7.97 μL/min, −20.3%, 2.0σ) and linked probe choice to the noise model.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (multi-pressure sweep, optical profilometry or reference-fluid swap, and multi-velocity D_eff-vs-U² sweep) and noted remaining confounders.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I contrasted the opposite signs of PDMS bulging on wall shear stress at fixed ΔP (+20%) versus fixed Q (−31%) and explicitly disclaimed clinical, GMP, and medical-device certification claims.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

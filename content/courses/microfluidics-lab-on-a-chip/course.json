@@ -1,0 +1,1780 @@
+{
+  "schema_version": "1.0",
+  "id": "microfluidics-lab-on-a-chip",
+  "title": "Microfluidics, BioMEMS & Lab-on-a-Chip Systems",
+  "description": "First-principles microfluidics, BioMEMS, and lab-on-a-chip systems linking microscale scaling laws and low-Reynolds-number physics, Stokes flow and circular/rectangular Hagen-Poiseuille hydraulic resistance, lumped hydraulic circuits and serial dilution gradient generators, Péclet laminar diffusive mixing, Taylor-Aris axial dispersion, wall shear stress on cultured monolayers, interfacial tension and capillary burst valves, two-phase droplet microfluidics, electro-osmotic flow and dielectrophoresis, PDMS gas permeability and organ-on-a-chip oxygen transport, soft-lithography/CNC/resin-3D-printing microfabrication tolerances and hydraulic RC compliance, microliter reagent cost-reduction audits, synthetic virtual labs, cumulative coupled synthesis, and model-identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Bioengineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-24 (0.2.0): Initial AI-assisted original Microfluidics, BioMEMS & Lab-on-a-Chip Systems course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 interactive SVG coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic organ-on-a-chip capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly non-clinical, non-GMP, non-medical-device-certification, and link-only third-party references; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "fluid-mechanics",
+      "differential-equations"
+    ],
+    "recommended_course_ids": [
+      "heat-mass-transfer",
+      "biomaterials",
+      "bioreactors"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Incompressible laminar Navier-Stokes momentum balance and dimensional analysis (or completion of fluid-mechanics)",
+      "Ordinary and partial differential equations including first-order RC transients and diffusion equations (or completion of differential-equations)",
+      "Introductory convective-diffusive mass transfer and polymer/biomaterial surface interactions"
+    ],
+    "statement": "Recommended sequence: Fluid Mechanics and Differential Equations; recommend Heat and Mass Transfer, Biomaterials, and Bioreactors. These project-planned dependencies do not establish university admission, credit transfer, clinical qualification, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "microfluidics-lab-on-a-chip-outcome-1",
+      "description": "Apply microscale scaling laws, Stokes flow, Hagen-Poiseuille hydraulic resistance, and lumped hydraulic circuit analogies to predict pressure drop, flow partitioning, and concentration profiles in laminar microfluidic networks.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-outcome-2",
+      "description": "Quantify laminar advection-diffusion transport, Péclet mixing lengths, Taylor-Aris axial dispersion, and wall shear stress on cultured monolayers across microchannel geometries.",
+      "bloom": "apply"
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-outcome-3",
+      "description": "Analyze interfacial tension, Young-Laplace capillary burst valves, two-phase droplet regimes (Capillary number and T-junction/flow-focusing scaling), and electrokinetic actuation (EOF and DEP).",
+      "bloom": "analyze"
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-outcome-4",
+      "description": "Evaluate PDMS gas permeability, organ-on-a-chip oxygen transport, open-hardware microfabrication tolerances, hydraulic RC compliance, and microliter reagent cost-reduction audits.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-outcome-5",
+      "description": "Reconcile synthetic microfluidic hydraulic-resistance, droplet-scaling, and diffusive-mixing datasets with uncertainty propagation while preserving missing observations and regime limits.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-outcome-6",
+      "description": "Design and audit a synthetic microfluidic organ-on-a-chip integration concept, separating combined uncertainty budgets and parameter identifiability from clinical, GMP, or medical-device certification claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "microfluidics-lab-on-a-chip-1-objective-1",
+      "description": "Compute isometric surface-to-volume ratios and hydraulic diameters across circular and rectangular microchannels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-1-objective-2",
+      "description": "Evaluate Reynolds number, Bond number, and hydrodynamic entrance length to determine when viscous and capillary forces dominate.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-1-objective-3",
+      "description": "Compare momentum, thermal, mass-diffusion, and Stokes-settling time scales and explain kinematic reversibility at low Reynolds number.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-objective-1",
+      "description": "Derive and evaluate Hagen-Poiseuille hydraulic resistance for circular capillaries and wide parallel-plate slits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-objective-2",
+      "description": "Apply the finite-aspect-ratio rectangular sidewall correction to compute pressure drop and verify linear ΔP-versus-Q scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-objective-3",
+      "description": "Quantify cubic height sensitivity and diagnose nonlinear deviations from rigid Stokes flow such as inertia or PDMS wall bulging.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-objective-1",
+      "description": "Reduce series and parallel microfluidic networks using hydraulic-electrical circuit equivalents and flow-divider equations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-objective-2",
+      "description": "Calculate mixed stream concentrations in laminar merging nodes, Christmas-tree trees, and geometric ladder serial diluters.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-objective-3",
+      "description": "Diagnose cross-talk caused by partial channel blockages under constant-pressure versus constant-flow pumping.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-objective-1",
+      "description": "Derive and compute the channel Péclet number comparing convective transit time to transverse molecular diffusion time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-objective-2",
+      "description": "Calculate laminar co-flow diffusive mixing time and axial mixing length as a function of Péclet number.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-objective-3",
+      "description": "Quantify N² mixing-length acceleration from multi-lamination and contrast it with passive chaotic advection.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-objective-1",
+      "description": "Compute Taylor-Aris effective axial diffusivity in circular capillaries and wide parallel-plate slits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-objective-2",
+      "description": "Predict outlet Gaussian plug standard deviation and verify the asymptotic transverse-equilibration validity condition.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-objective-3",
+      "description": "Evaluate chromatographic plate height (HETP) and explain why slower-diffusing macromolecules suffer worse shear dispersion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-objective-1",
+      "description": "Calculate wall shear stress and wall shear rate for Newtonian flow in slit microchannels and circular microvessels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-objective-2",
+      "description": "Apply the control-volume force balance linking pressure gradient to wall shear stress and contrast constant-Q versus constant-ΔP height sensitivity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-objective-3",
+      "description": "Evaluate aspect-ratio shear uniformity and monolayer-thickness lumen narrowing in microfluidic mechanobiology channels.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-objective-1",
+      "description": "Apply Young's equation and Young-Laplace curvature pressure to circular, rectangular, and hybrid-wall microchannels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-objective-2",
+      "description": "Compute hydrophobic and geometric capillary burst-valve thresholds and Washburn spontaneous wicking times.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-objective-3",
+      "description": "Diagnose contact-angle hysteresis bubble pinning, surfactant threshold shifts, and corner-filament valve bypass.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-objective-1",
+      "description": "Compute the Capillary number Ca and classify droplet breakup into squeezing, dripping, and jetting regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-objective-2",
+      "description": "Apply Garstecki's T-junction squeezing scaling to compute plug length, droplet volume, and generation frequency.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-objective-3",
+      "description": "Evaluate flow-focusing advantages, surfactant stabilization, Bretherton film drag, and high-Ca scaling breakdown.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-objective-1",
+      "description": "Calculate Debye screening thickness, Helmholtz-Smoluchowski electro-osmotic mobility, and flat plug velocity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-objective-2",
+      "description": "Quantify volumetric and total Joule heating power and evaluate buffer conductivity constraints in electrokinetic chips.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-objective-3",
+      "description": "Compute the real Clausius-Mossotti factor, DEP drift speed, and frequency-selective pDEP/nDEP crossover sorting.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-objective-1",
+      "description": "Calculate solution-diffusion oxygen flux through PDMS membranes and diagnose liquid-side diffusion limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-objective-2",
+      "description": "Formulate coupled convective-diffusive organ-on-a-chip oxygen balances, depletion lengths, and Damköhler numbers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-objective-3",
+      "description": "Evaluate equilibrium small-molecule partitioning into PDMS, evaporative osmolarity drift, and rigid thermoplastic trade-offs.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-objective-1",
+      "description": "Propagate microfabrication height, width, length, and viscosity tolerances across soft lithography, micro-CNC, and resin 3D printing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-objective-2",
+      "description": "Compute isothermal trapped-bubble and system hydraulic compliance C_h and compare open-hardware fabrication feasibility.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-objective-3",
+      "description": "Derive hydraulic RC startup time constants and 95% settling times comparing syringe pumps against pneumatic pressure controllers.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-objective-1",
+      "description": "Compute active channel volume, system dead volume, and effective reagent reduction factor relative to 96-well plates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-objective-2",
+      "description": "Evaluate reagent utilization efficiency and diagnose tubing dead-volume penalties in single-lane versus multiplexed chips.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-objective-3",
+      "description": "Calculate per-assay marginal savings, break-even run counts, and yield-adjusted economics for lab-on-a-chip workflows.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-13-objective-1",
+      "description": "Reconcile synthetic rectangular pressure-flow records against Stokes resistance while flagging inertial breakdowns and preserving blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-5"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-13-objective-2",
+      "description": "Fit Garstecki droplet squeezing scaling across valid low-Ca rows while excluding high-Ca transitions and unmeasured blanks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-5"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-13-objective-3",
+      "description": "Reconcile linear Péclet mixing lengths against quadratic Taylor-Aris broadening and document non-identifiable parameters.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-5"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-14-objective-1",
+      "description": "Select microfluidic substrates and pumping modes from multi-constraint tables covering sorption, pressure, compliance, and oxygenation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-4",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-14-objective-2",
+      "description": "Order a low-flow metrology hierarchy from SI-traceable gravimetric weighing to on-chip sensors and compute gravimetric flow.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-5",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-14-objective-3",
+      "description": "Construct combined quadrature uncertainty budgets for ΔP and τ_w and identify dominant variance drivers for metrology upgrades.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-5",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-15-objective-1",
+      "description": "Implement the five-link synthetic organ-on-a-chip audit chain with consistent SI conversions and synthetic-original provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-15-objective-2",
+      "description": "Screen rehearsal and evaluation chip candidates against declared teaching thresholds and report per-link failure patterns.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-15-objective-3",
+      "description": "Separate synthetic algebraic screening strictly from clinical diagnostics, GMP manufacturing, biocompatibility, and device certification claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-16-objective-1",
+      "description": "Chain hydraulic resistance, wall shear stress, multi-lamination mixing, oxygen transport, and RC settling into one coupled balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-5",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-16-objective-2",
+      "description": "Quantify coupled perturbation sensitivities and shear-versus-mixing Pareto trade-offs across channel geometry and thermal drift.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-5",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-16-objective-3",
+      "description": "Identify which conclusions survive coupled model synthesis and where scalar measurements leave internal chip states unverified.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-17-objective-1",
+      "description": "Diagnose structural non-identifiability and Jacobian rank deficiency between viscosity, channel height, and PDMS roof bulging.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-5",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-17-objective-2",
+      "description": "Design minimal orthogonal probes (multi-pressure sweep, profilometry, reference-fluid swap, velocity sweep) and compute discrimination SNR.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-17-objective-3",
+      "description": "Distinguish model discrimination from physical validation and compute conservative shear bounds under competing rigid and compliant models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Microscale scaling laws, surface-to-volume dominance & low-Reynolds physics",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-1"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Stokes flow & circular/rectangular Hagen-Poiseuille hydraulic resistance",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-2"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Lumped hydraulic circuits, flow dividers & serial dilution gradient generators",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-3"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Péclet number, laminar co-flow & diffusive mixing length",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-4"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Taylor-Aris axial dispersion & residence-time broadening",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-5"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Wall shear stress & cultured monolayer mechanobiology",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-6"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Interfacial tension, Young-Laplace pressure & capillary burst valves",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-7"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Two-phase droplet microfluidics: Capillary number, T-junctions & flow-focusing",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-8"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Electrokinetics: electro-osmotic flow & dielectrophoresis",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-9"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "PDMS gas permeability, sorption & organ-on-a-chip oxygen transport",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-10"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Microfabrication tolerances (soft lithography, CNC, resin 3D printing) & hydraulic compliance",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-11"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Reagent-volume cost-reduction audit plus synthetic virtual lab",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-12",
+          "microfluidics-lab-on-a-chip-13"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-12-practice",
+          "microfluidics-lab-on-a-chip-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Architecture selection, metrology hierarchy & uncertainty budgets plus capstone guide",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-14",
+          "microfluidics-lab-on-a-chip-15"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-14-practice",
+          "microfluidics-lab-on-a-chip-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative coupled transport synthesis, model identifiability & capstone case",
+        "lesson_ids": [
+          "microfluidics-lab-on-a-chip-16",
+          "microfluidics-lab-on-a-chip-17"
+        ],
+        "assessment_ids": [
+          "microfluidics-lab-on-a-chip-16-practice",
+          "microfluidics-lab-on-a-chip-17-practice",
+          "microfluidics-lab-on-a-chip-integrative-project",
+          "microfluidics-lab-on-a-chip-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "microfluidics-lab-on-a-chip-module-1",
+      "title": "Microscale Scaling Laws, Surface-to-Volume Dominance & Low-Reynolds-Number Physics",
+      "source_ids": [
+        "mloc-mit-6-777j",
+        "mloc-mit-6-777j-syllabus",
+        "mloc-mit-2-25"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-1",
+          "title": "Microscale Scaling Laws, Surface-to-Volume Dominance & Low-Reynolds-Number Physics",
+          "reading": "modules/01-microscale-scaling-laws-and-low-reynolds-physics.md",
+          "worked_example": "A 200 μm wide, 50 μm high water microchannel flowing at 10.0 μL/min has hydraulic diameter D_h = 80 μm, surface-to-volume ratio S/V = 50 1/mm, Reynolds number Re = 1.333, hydrodynamic entrance length L_e = 6.4 μm, and Bond number Bo = 3.41×10⁻⁴, confirming laminar capillary-dominated physics.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-1-objective-1",
+            "microfluidics-lab-on-a-chip-1-objective-2",
+            "microfluidics-lab-on-a-chip-1-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-1:sv-ratio-rect",
+            "microfluidics-lab-on-a-chip-1:reynolds-rect",
+            "microfluidics-lab-on-a-chip-1:bond-number-water",
+            "microfluidics-lab-on-a-chip-1:stokes-settling-cell",
+            "microfluidics-lab-on-a-chip-1:scaling-entrance-trace",
+            "microfluidics-lab-on-a-chip-1:scaling-select",
+            "microfluidics-lab-on-a-chip-1:low-re-reversibility"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-1-card-1",
+            "microfluidics-lab-on-a-chip-1-card-2",
+            "microfluidics-lab-on-a-chip-1-card-3",
+            "microfluidics-lab-on-a-chip-1-card-4",
+            "microfluidics-lab-on-a-chip-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-2",
+      "title": "Stokes Flow & Circular/Rectangular Hagen-Poiseuille Hydraulic Resistance",
+      "source_ids": [
+        "mloc-mit-2-25",
+        "mloc-mit-6-777j",
+        "mloc-nist-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-2",
+          "title": "Stokes Flow & Circular/Rectangular Hagen-Poiseuille Hydraulic Resistance",
+          "reading": "modules/02-stokes-flow-and-hagen-poiseuille-resistance.md",
+          "worked_example": "For synthetic channel M1 (w = 200 μm, h = 50 μm, L = 20 mm, μ = 1.0×10⁻³ Pa·s, Q = 10.0 μL/min), the wide-slit resistance is 160.0 Pa·min/μL while the finite-aspect-ratio correction (1 − 0.630 h/w = 0.8425) raises resistance to 189.91 Pa·min/μL and pressure drop to 1899.1 Pa.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-2-objective-1",
+            "microfluidics-lab-on-a-chip-2-objective-2",
+            "microfluidics-lab-on-a-chip-2-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-2:rh-slit-baseline",
+            "microfluidics-lab-on-a-chip-2:dp-rect-corrected",
+            "microfluidics-lab-on-a-chip-2:rh-circular-capillary",
+            "microfluidics-lab-on-a-chip-2:dp-circular-halved",
+            "microfluidics-lab-on-a-chip-2:height-sensitivity-audit",
+            "microfluidics-lab-on-a-chip-2:poiseuille-select",
+            "microfluidics-lab-on-a-chip-2:stokes-breakdown-cause",
+            "microfluidics-lab-on-a-chip-2:symbolic-slit-hydraulic-resistance",
+            "microfluidics-lab-on-a-chip-2:graph-pressure-drop-vs-flow-rate"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-2-card-1",
+            "microfluidics-lab-on-a-chip-2-card-2",
+            "microfluidics-lab-on-a-chip-2-card-3",
+            "microfluidics-lab-on-a-chip-2-card-4",
+            "microfluidics-lab-on-a-chip-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-3",
+      "title": "Lumped Hydraulic Circuit Equivalents, Flow-Splitting Networks & Serial Dilution Gradient Generators",
+      "source_ids": [
+        "mloc-mit-6-777j",
+        "mloc-mit-2-25",
+        "mloc-nist-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-3",
+          "title": "Lumped Hydraulic Circuit Equivalents, Flow-Splitting Networks & Serial Dilution Gradient Generators",
+          "reading": "modules/03-lumped-hydraulic-circuits-and-gradient-generators.md",
+          "worked_example": "A 3000 Pa pressure source driving trunk R_trunk = 50 Pa·min/μL and parallel branches R_1 = 200 and R_2 = 300 Pa·min/μL yields R_tot = 170 Pa·min/μL, Q_tot = 17.65 μL/min, and branch flows 10.59 and 7.06 μL/min; doubling R_2 via a partial clog shifts Branch 1 upward by 6.3% to 11.25 μL/min.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-3-objective-1",
+            "microfluidics-lab-on-a-chip-3-objective-2",
+            "microfluidics-lab-on-a-chip-3-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-3:parallel-rh-pair",
+            "microfluidics-lab-on-a-chip-3:flow-divider-branch",
+            "microfluidics-lab-on-a-chip-3:merging-node-concentration",
+            "microfluidics-lab-on-a-chip-3:ladder-serial-dilution",
+            "microfluidics-lab-on-a-chip-3:trunk-clog-diagnostic",
+            "microfluidics-lab-on-a-chip-3:circuits-select",
+            "microfluidics-lab-on-a-chip-3:syringe-vs-pressure-clog"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-3-card-1",
+            "microfluidics-lab-on-a-chip-3-card-2",
+            "microfluidics-lab-on-a-chip-3-card-3",
+            "microfluidics-lab-on-a-chip-3-card-4",
+            "microfluidics-lab-on-a-chip-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-4",
+      "title": "Péclet Number, Laminar Co-Flow & Diffusive Mixing Length",
+      "source_ids": [
+        "mloc-mit-10-302",
+        "mloc-mit-2-25",
+        "mloc-mit-6-777j"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-4",
+          "title": "Péclet Number, Laminar Co-Flow & Diffusive Mixing Length",
+          "reading": "modules/04-peclet-number-and-laminar-diffusive-mixing.md",
+          "worked_example": "A 100 μm Y-channel carrying small-molecule dye (D = 500 μm²/s) at U = 2.0 mm/s has Pe = 400, half-width diffusive mixing time t_mix = 2.50 s, and mixing length L_mix = 5.00 mm; a 10× slower protein needs 50.0 mm unsplit, which N = 5 multi-lamination pairs cut by 25× down to 2.00 mm.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-4-objective-1",
+            "microfluidics-lab-on-a-chip-4-objective-2",
+            "microfluidics-lab-on-a-chip-4-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-4:peclet-coflow",
+            "microfluidics-lab-on-a-chip-4:diffusive-mixing-time",
+            "microfluidics-lab-on-a-chip-4:mixing-length-plain",
+            "microfluidics-lab-on-a-chip-4:mixing-length-multilam",
+            "microfluidics-lab-on-a-chip-4:protein-vs-dye-mixer",
+            "microfluidics-lab-on-a-chip-4:peclet-select",
+            "microfluidics-lab-on-a-chip-4:peclet-width-cancellation",
+            "microfluidics-lab-on-a-chip-4:symbolic-peclet-number",
+            "microfluidics-lab-on-a-chip-4:graph-mixing-length-vs-peclet"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-4-card-1",
+            "microfluidics-lab-on-a-chip-4-card-2",
+            "microfluidics-lab-on-a-chip-4-card-3",
+            "microfluidics-lab-on-a-chip-4-card-4",
+            "microfluidics-lab-on-a-chip-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-5",
+      "title": "Taylor-Aris Axial Dispersion & Residence-Time Broadening in Microchannels",
+      "source_ids": [
+        "mloc-mit-10-302",
+        "mloc-mit-2-25",
+        "mloc-nist-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-5",
+          "title": "Taylor-Aris Axial Dispersion & Residence-Time Broadening in Microchannels",
+          "reading": "modules/05-taylor-aris-axial-dispersion.md",
+          "worked_example": "In parallel-plate flow (h = 50 μm, U = 2.0 mm/s, D = 500 μm²/s, L = 40 mm), Pe_h = 200 amplifies effective axial diffusivity 191× to D_eff = 95,738 μm²/s, stretching an impulse plug to outlet standard deviation σ_x = 1.96 mm compared with 0.141 mm under shear-free EOF.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-5-objective-1",
+            "microfluidics-lab-on-a-chip-5-objective-2",
+            "microfluidics-lab-on-a-chip-5-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-5:taylor-aris-slit",
+            "microfluidics-lab-on-a-chip-5:taylor-aris-circular",
+            "microfluidics-lab-on-a-chip-5:plug-broadening-sigma",
+            "microfluidics-lab-on-a-chip-5:plate-height-hetp",
+            "microfluidics-lab-on-a-chip-5:dispersion-macromolecule-paradox",
+            "microfluidics-lab-on-a-chip-5:taylor-aris-select",
+            "microfluidics-lab-on-a-chip-5:van-deemter-optimum"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-5-card-1",
+            "microfluidics-lab-on-a-chip-5-card-2",
+            "microfluidics-lab-on-a-chip-5-card-3",
+            "microfluidics-lab-on-a-chip-5-card-4",
+            "microfluidics-lab-on-a-chip-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-6",
+      "title": "Wall Shear Stress, Velocity Gradients & Mechanobiology of Cultured Monolayers",
+      "source_ids": [
+        "mloc-mit-2-25",
+        "mloc-nih-ncats-chip",
+        "mloc-mit-6-777j"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-6",
+          "title": "Wall Shear Stress, Velocity Gradients & Mechanobiology of Cultured Monolayers",
+          "reading": "modules/06-wall-shear-stress-and-cellular-monolayers.md",
+          "worked_example": "Perfusing R_CHIP_1 (w = 200 μm, h = 50 μm, μ = 1.0×10⁻³ Pa·s) at Q = 5.0 μL/min creates wall shear stress τ_w = 1.000 Pa (10.0 dyn/cm²) and wall shear rate 1000 1/s; a 5 μm confluent cell monolayer narrows effective lumen height to 45 μm and raises shear +23.5% to 1.235 Pa under constant syringe flow.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-6-objective-1",
+            "microfluidics-lab-on-a-chip-6-objective-2",
+            "microfluidics-lab-on-a-chip-6-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-6:wall-shear-slit",
+            "microfluidics-lab-on-a-chip-6:wall-shear-circular",
+            "microfluidics-lab-on-a-chip-6:wall-shear-rate",
+            "microfluidics-lab-on-a-chip-6:shear-from-dp-balance",
+            "microfluidics-lab-on-a-chip-6:monolayer-thickness-shear",
+            "microfluidics-lab-on-a-chip-6:shear-select",
+            "microfluidics-lab-on-a-chip-6:aspect-ratio-uniformity"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-6-card-1",
+            "microfluidics-lab-on-a-chip-6-card-2",
+            "microfluidics-lab-on-a-chip-6-card-3",
+            "microfluidics-lab-on-a-chip-6-card-4",
+            "microfluidics-lab-on-a-chip-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-7",
+      "title": "Interfacial Tension, Young-Laplace Pressure & Capillary Burst Valves",
+      "source_ids": [
+        "mloc-mit-2-25",
+        "mloc-mit-6-777j",
+        "mloc-mit-6-777j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-7",
+          "title": "Interfacial Tension, Young-Laplace Pressure & Capillary Burst Valves",
+          "reading": "modules/07-interfacial-tension-laplace-pressure-capillary-valves.md",
+          "worked_example": "A hydrophobic PDMS burst valve (w = 80 μm, h = 40 μm, θ_a = 110°, γ = 0.072 N/m) holds back ΔP_burst = 1846.9 Pa before breaking through, whereas a 25 μm radius hydrophilic glass capillary (θ = 30°) pulls water with 4988.3 Pa and wicks 20 mm in 0.513 s by Washburn's law.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-7-objective-1",
+            "microfluidics-lab-on-a-chip-7-objective-2",
+            "microfluidics-lab-on-a-chip-7-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-7:burst-valve-hydrophobic",
+            "microfluidics-lab-on-a-chip-7:laplace-capillary-pull",
+            "microfluidics-lab-on-a-chip-7:washburn-wick-time",
+            "microfluidics-lab-on-a-chip-7:bubble-pinning-barrier",
+            "microfluidics-lab-on-a-chip-7:surfactant-valve-shift",
+            "microfluidics-lab-on-a-chip-7:capillary-select",
+            "microfluidics-lab-on-a-chip-7:hybrid-pdms-glass-capillary"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-7-card-1",
+            "microfluidics-lab-on-a-chip-7-card-2",
+            "microfluidics-lab-on-a-chip-7-card-3",
+            "microfluidics-lab-on-a-chip-7-card-4",
+            "microfluidics-lab-on-a-chip-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-8",
+      "title": "Two-Phase Droplet Microfluidics: Capillary Number, T-Junctions & Flow-Focusing",
+      "source_ids": [
+        "mloc-mit-2-25",
+        "mloc-mit-6-777j",
+        "mloc-nist-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-8",
+          "title": "Two-Phase Droplet Microfluidics: Capillary Number, T-Junctions & Flow-Focusing",
+          "reading": "modules/08-two-phase-droplet-microfluidics.md",
+          "worked_example": "In synthetic T-junction run D3 (w = 100 μm, h = 50 μm, μ_c = 5.0×10⁻³ Pa·s, γ = 0.025 N/m, Q_c = Q_d = 4.0 μL/min), Ca = 0.00267 lies deep inside the squeezing regime, yielding Garstecki plug length L_d = 220 μm (α = 1.20), plug volume 0.00110 μL, and generation frequency 60.61 Hz.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-8-objective-1",
+            "microfluidics-lab-on-a-chip-8-objective-2",
+            "microfluidics-lab-on-a-chip-8-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-8:capillary-number-tjunction",
+            "microfluidics-lab-on-a-chip-8:garstecki-plug-length",
+            "microfluidics-lab-on-a-chip-8:droplet-generation-freq",
+            "microfluidics-lab-on-a-chip-8:droplet-volume-ul",
+            "microfluidics-lab-on-a-chip-8:squeezing-to-jetting-check",
+            "microfluidics-lab-on-a-chip-8:droplet-select",
+            "microfluidics-lab-on-a-chip-8:flow-focusing-advantage"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-8-card-1",
+            "microfluidics-lab-on-a-chip-8-card-2",
+            "microfluidics-lab-on-a-chip-8-card-3",
+            "microfluidics-lab-on-a-chip-8-card-4",
+            "microfluidics-lab-on-a-chip-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-9",
+      "title": "Electrokinetics: Electro-Osmotic Flow (EOF) & Dielectrophoresis (DEP)",
+      "source_ids": [
+        "mloc-mit-6-777j",
+        "mloc-mit-6-777j-syllabus",
+        "mloc-mit-10-302"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-9",
+          "title": "Electrokinetics: Electro-Osmotic Flow (EOF) & Dielectrophoresis (DEP)",
+          "reading": "modules/09-electro-osmotic-flow-and-dielectrophoresis.md",
+          "worked_example": "Applying 400 V across a 20 mm glass microchannel (E = 20,000 V/m, ζ = −50 mV, ε_r = 78.5, μ = 1.0×10⁻³ Pa·s, σ = 0.050 S/m) drives flat plug velocity u_EOF = 0.695 mm/s with only 0.0020 W of Joule heat, while a 5 μm bead (Re[f_CM] = −0.40) moves at 231.7 μm/s under ∇|E_rms|² = 1.0×10¹⁴ V²/m³.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-9-objective-1",
+            "microfluidics-lab-on-a-chip-9-objective-2",
+            "microfluidics-lab-on-a-chip-9-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-9:eof-velocity",
+            "microfluidics-lab-on-a-chip-9:joule-heating-power",
+            "microfluidics-lab-on-a-chip-9:dep-clausius-mossotti-dc",
+            "microfluidics-lab-on-a-chip-9:dep-lateral-speed",
+            "microfluidics-lab-on-a-chip-9:eof-buffer-conductivity-trap",
+            "microfluidics-lab-on-a-chip-9:electrokinetics-select",
+            "microfluidics-lab-on-a-chip-9:dep-crossover-sorting"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-9-card-1",
+            "microfluidics-lab-on-a-chip-9-card-2",
+            "microfluidics-lab-on-a-chip-9-card-3",
+            "microfluidics-lab-on-a-chip-9-card-4",
+            "microfluidics-lab-on-a-chip-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-10",
+      "title": "PDMS Gas Permeability, Small-Molecule Partitioning & Organ-on-a-Chip Oxygen Transport",
+      "source_ids": [
+        "mloc-nih-ncats-chip",
+        "mloc-mit-10-302",
+        "mloc-mit-6-777j"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-10",
+          "title": "PDMS Gas Permeability, Small-Molecule Partitioning & Organ-on-a-Chip Oxygen Transport",
+          "reading": "modules/10-pdms-permeability-and-organ-on-a-chip-oxygen-transport.md",
+          "worked_example": "In R_CHIP_1 (w = 200 μm, L = 25 mm, Q = 5.0 μL/min, c_in = 200 μM, q_cell = 10.0 μmol/(m²·s)), convective inflow alone depletes oxygen at 8.33 mm (Da_conv = 3.0), whereas adding a 200 μm PDMS roof supplies 0.0750 nmol/s and raises aerobic ratio Φ_O2 to 1.833—though lipophilic drug sorption (K_pw = 4, V_ratio = 6) leaves only 4.0% free.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-10-objective-1",
+            "microfluidics-lab-on-a-chip-10-objective-2",
+            "microfluidics-lab-on-a-chip-10-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-10:pdms-o2-flux",
+            "microfluidics-lab-on-a-chip-10:impermeable-depletion-length",
+            "microfluidics-lab-on-a-chip-10:pdms-drug-sorption-fraction",
+            "microfluidics-lab-on-a-chip-10:coupled-o2-balance",
+            "microfluidics-lab-on-a-chip-10:thermoplastic-vs-pdms-tradeoff",
+            "microfluidics-lab-on-a-chip-10:pdms-organchip-select",
+            "microfluidics-lab-on-a-chip-10:liquid-side-o2-limit"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-10-card-1",
+            "microfluidics-lab-on-a-chip-10-card-2",
+            "microfluidics-lab-on-a-chip-10-card-3",
+            "microfluidics-lab-on-a-chip-10-card-4",
+            "microfluidics-lab-on-a-chip-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-11",
+      "title": "Microfabrication Tolerances (Soft Lithography, CNC, Resin 3D Printing) & Hydraulic Compliance",
+      "source_ids": [
+        "mloc-mit-6-777j",
+        "mloc-mit-6-777j-syllabus",
+        "mloc-nist-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-11",
+          "title": "Microfabrication Tolerances (Soft Lithography, CNC, Resin 3D Printing) & Hydraulic Compliance",
+          "reading": "modules/11-microfabrication-tolerances-open-hardware-and-compliance.md",
+          "worked_example": "Propagating soft-lithography tolerances (u_h = 3.0%, u_w = 1.0%, u_μ = 2.0%) yields u_r(R_h) = 9.27%, dominated by 9 u_h²; coupling a 20 μm shallow channel (R_h = 1.78×10¹⁴ Pa·s/m³) with compliant silicone tubing (C_h = 2000 μL/MPa) produces RC time constant τ_h = 356 s and 95% settling time 17.8 min.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-11-objective-1",
+            "microfluidics-lab-on-a-chip-11-objective-2",
+            "microfluidics-lab-on-a-chip-11-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-11:rh-tolerance-quadrature",
+            "microfluidics-lab-on-a-chip-11:tau-tolerance-quadrature",
+            "microfluidics-lab-on-a-chip-11:bubble-compliance-ul-mpa",
+            "microfluidics-lab-on-a-chip-11:hydraulic-rc-settling-t95",
+            "microfluidics-lab-on-a-chip-11:resin-3d-print-feasibility",
+            "microfluidics-lab-on-a-chip-11:fab-compliance-select",
+            "microfluidics-lab-on-a-chip-11:syringe-step-premature-readout"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-11-card-1",
+            "microfluidics-lab-on-a-chip-11-card-2",
+            "microfluidics-lab-on-a-chip-11-card-3",
+            "microfluidics-lab-on-a-chip-11-card-4",
+            "microfluidics-lab-on-a-chip-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-12",
+      "title": "Reagent-Volume Miniaturization & Lab-on-a-Chip Cost-Reduction Audit",
+      "source_ids": [
+        "mloc-mit-6-777j",
+        "mloc-nih-ncats-chip",
+        "mloc-nist-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-12",
+          "title": "Reagent-Volume Miniaturization & Lab-on-a-Chip Cost-Reduction Audit",
+          "reading": "modules/12-reagent-volume-and-cost-reduction-audit.md",
+          "worked_example": "A multiplexed 10-lane chip (0.25 μL active per lane plus 7.50 μL shared manifold dead volume, 1.00 μL/assay) achieves 200-fold savings versus a 200 μL 96-well plate (25% utilization), cutting synthetic marginal cost from 10.10 to 1.65 CU/assay and breaking even on a 420 CU mold in 50 assays.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-12-objective-1",
+            "microfluidics-lab-on-a-chip-12-objective-2",
+            "microfluidics-lab-on-a-chip-12-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-12:active-channel-vol",
+            "microfluidics-lab-on-a-chip-12:effective-volume-fold",
+            "microfluidics-lab-on-a-chip-12:reagent-utilization-eff",
+            "microfluidics-lab-on-a-chip-12:breakeven-assay-count",
+            "microfluidics-lab-on-a-chip-12:tubing-dead-volume-penalty",
+            "microfluidics-lab-on-a-chip-12:cost-audit-select",
+            "microfluidics-lab-on-a-chip-12:yield-adjusted-cost"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-12-card-1",
+            "microfluidics-lab-on-a-chip-12-card-2",
+            "microfluidics-lab-on-a-chip-12-card-3",
+            "microfluidics-lab-on-a-chip-12-card-4",
+            "microfluidics-lab-on-a-chip-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-13",
+      "title": "Virtual Lab: Synthetic Microchannel Hydraulic Resistance, Droplet Scaling & Mixing Calibration",
+      "source_ids": [
+        "mloc-nist-fluid",
+        "mloc-mit-2-25",
+        "mloc-mit-10-302"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-13",
+          "title": "Virtual Lab: Synthetic Microchannel Hydraulic Resistance, Droplet Scaling & Mixing Calibration",
+          "reading": "modules/13-virtual-lab-hydraulic-resistance-and-droplet-calibration.md",
+          "worked_example": "Reconciling the three synthetic lab CSVs verifies M1–M3 and M6 within Stokes flow while flagging M5 (Re = 222.2, +46.4% inertial excess), fits Garstecki squeezing slope α = 1.20 across D1–D3 and D5 while excluding high-Ca D6 (Ca = 0.120), contrasts 8× linear L_mix against 64× quadratic Taylor-Aris broadening across G1–G5, and preserves blank rows M4, D4, and G4 un-imputed.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-13-objective-1",
+            "microfluidics-lab-on-a-chip-13-objective-2",
+            "microfluidics-lab-on-a-chip-13-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-13:lab-m3-pressure",
+            "microfluidics-lab-on-a-chip-13:lab-d5-freq",
+            "microfluidics-lab-on-a-chip-13:lab-m5-reynolds-reconciliation",
+            "microfluidics-lab-on-a-chip-13:lab-audit-structured",
+            "microfluidics-lab-on-a-chip-13:lab-select",
+            "microfluidics-lab-on-a-chip-13:lab-d4-prediction-rule"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-13-card-1",
+            "microfluidics-lab-on-a-chip-13-card-2",
+            "microfluidics-lab-on-a-chip-13-card-3",
+            "microfluidics-lab-on-a-chip-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-14",
+      "title": "Microfluidic Architecture Selection, Metrology Hierarchy & Combined Uncertainty Budgets",
+      "source_ids": [
+        "mloc-nist-fluid",
+        "mloc-mit-6-777j",
+        "mloc-nih-ncats-chip"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-14",
+          "title": "Microfluidic Architecture Selection, Metrology Hierarchy & Combined Uncertainty Budgets",
+          "reading": "modules/14-chip-architecture-selection-and-uncertainty-budgets.md",
+          "worked_example": "Combining u_h = 3.0%, u_w = 1.5%, u_L = 0.5%, u_Q = 2.0%, and thermal u_μ = 2.2% yields u_r(ΔP) = 9.61% (height contributing 87.7% of variance) and u_r(τ_w) = 6.86%, while gravimetric weighing of 0.150 g water over 1800 s verifies Q_grav = 5.009 μL/min against a nominal 5.00 μL/min pump.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-14-objective-1",
+            "microfluidics-lab-on-a-chip-14-objective-2",
+            "microfluidics-lab-on-a-chip-14-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-14:budget-dp-combined",
+            "microfluidics-lab-on-a-chip-14:gravimetric-flow-check",
+            "microfluidics-lab-on-a-chip-14:variance-share-upgrade",
+            "microfluidics-lab-on-a-chip-14:architecture-selection-structured",
+            "microfluidics-lab-on-a-chip-14:selection-select",
+            "microfluidics-lab-on-a-chip-14:correlated-temp-drift"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-14-card-1",
+            "microfluidics-lab-on-a-chip-14-card-2",
+            "microfluidics-lab-on-a-chip-14-card-3",
+            "microfluidics-lab-on-a-chip-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-15",
+      "title": "Capstone Project Guide: Synthetic Organ-on-a-Chip Perfusion, Transport & Cost Integration Audit",
+      "source_ids": [
+        "mloc-nih-ncats-chip",
+        "mloc-mit-6-777j",
+        "mloc-nist-fluid"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-15",
+          "title": "Capstone Project Guide: Synthetic Organ-on-a-Chip Perfusion, Transport & Cost Integration Audit",
+          "reading": "assignments/capstone-microfluidic-audit-guide.md",
+          "worked_example": "Rehearsal candidate R_CHIP_1 passes all five synthetic screens (ΔP = 1186.9 Pa, Re = 0.667, τ_w = 1.000 Pa, ψ_mix = 0.260, Φ_O2 = 1.833, F_vol = 72.7×), whereas R_CHIP_2 passes pressure (2780.3 Pa) and volume (62.5×) while failing shear (2.50 Pa), mixing (8.14), and oxygen (1.07), requiring explicit per-link reporting.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-15-objective-1",
+            "microfluidics-lab-on-a-chip-15-objective-2",
+            "microfluidics-lab-on-a-chip-15-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-15:capstone-rchip1-dp",
+            "microfluidics-lab-on-a-chip-15:capstone-rchip2-o2",
+            "microfluidics-lab-on-a-chip-15:capstone-pchip1-audit",
+            "microfluidics-lab-on-a-chip-15:capstone-memo-structured",
+            "microfluidics-lab-on-a-chip-15:capstone-select",
+            "microfluidics-lab-on-a-chip-15:capstone-single-fix-pchip1"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-15-card-1",
+            "microfluidics-lab-on-a-chip-15-card-2",
+            "microfluidics-lab-on-a-chip-15-card-3",
+            "microfluidics-lab-on-a-chip-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-16",
+      "title": "Cumulative Synthesis: Coupled Hydraulic-Transport-Oxygen-Compliance Microsystem Balance",
+      "source_ids": [
+        "mloc-mit-2-25",
+        "mloc-mit-10-302",
+        "mloc-nih-ncats-chip"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-16",
+          "title": "Cumulative Synthesis: Coupled Hydraulic-Transport-Oxygen-Compliance Microsystem Balance",
+          "reading": "modules/15-cumulative-synthesis-coupled-microfluidic-transport.md",
+          "worked_example": "Perturbing nominal R_CHIP_1 height by −10% (50 to 45 μm) at fixed Q = 5.0 μL/min raises ΔP +34.7% (1186.9 to 1599.0 Pa), lengthens hydraulic RC settling +34.7% (14.24 to 19.19 s), boosts wall shear +23.5% (1.000 to 1.235 Pa), and extends mixing length +11.1% (6.51 to 7.23 mm), demonstrating coupled exponent hierarchy.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-16-objective-1",
+            "microfluidics-lab-on-a-chip-16-objective-2",
+            "microfluidics-lab-on-a-chip-16-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-16:synthesis-perturbed-dp",
+            "microfluidics-lab-on-a-chip-16:synthesis-rc-perturbed",
+            "microfluidics-lab-on-a-chip-16:synthesis-pareto-mixing-shear",
+            "microfluidics-lab-on-a-chip-16:synthesis-audit-structured",
+            "microfluidics-lab-on-a-chip-16:synthesis-select",
+            "microfluidics-lab-on-a-chip-16:synthesis-identifiability-bridge"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-16-card-1",
+            "microfluidics-lab-on-a-chip-16-card-2",
+            "microfluidics-lab-on-a-chip-16-card-3",
+            "microfluidics-lab-on-a-chip-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Microfluidic Chips",
+      "source_ids": [
+        "mloc-nist-fluid",
+        "mloc-mit-2-25",
+        "mloc-mit-10-302"
+      ],
+      "lessons": [
+        {
+          "id": "microfluidics-lab-on-a-chip-17",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Microfluidic Chips",
+          "reading": "modules/16-case-analysis-microfluidic-model-identifiability.md",
+          "worked_example": "Rigid model M1 (R_h,1 = 200.0 Pa·min/μL) and PDMS-bulging model M2 (R_h,2 = 266.2 Pa·min/μL, β = 1.0×10⁻⁵ Pa⁻¹) both predict exactly 50.00 μL/min at 10,000 Pa; probing at 20,000 Pa yields 100.00 versus 129.83 μL/min (+29.8%, 29.8σ at 1 μL/min noise), cleanly discriminating bulging from rigid flow.",
+          "objectives": [
+            "microfluidics-lab-on-a-chip-17-objective-1",
+            "microfluidics-lab-on-a-chip-17-objective-2",
+            "microfluidics-lab-on-a-chip-17-objective-3"
+          ],
+          "question_ids": [
+            "microfluidics-lab-on-a-chip-17:case-model-m2-high-dp",
+            "microfluidics-lab-on-a-chip-17:case-model-m2-low-dp",
+            "microfluidics-lab-on-a-chip-17:case-discrimination-snr",
+            "microfluidics-lab-on-a-chip-17:case-discrimination-structured",
+            "microfluidics-lab-on-a-chip-17:case-select",
+            "microfluidics-lab-on-a-chip-17:case-conservative-shear-bound"
+          ],
+          "card_ids": [
+            "microfluidics-lab-on-a-chip-17-card-1",
+            "microfluidics-lab-on-a-chip-17-card-2",
+            "microfluidics-lab-on-a-chip-17-card-3",
+            "microfluidics-lab-on-a-chip-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "microfluidics-lab-on-a-chip-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Microscale Scaling Laws, Surface-to-Volume Dominance & Low-Reynolds-Number Physics practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-1-objective-1",
+        "microfluidics-lab-on-a-chip-1-objective-2",
+        "microfluidics-lab-on-a-chip-1-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-1:sv-ratio-rect",
+        "microfluidics-lab-on-a-chip-1:reynolds-rect",
+        "microfluidics-lab-on-a-chip-1:bond-number-water",
+        "microfluidics-lab-on-a-chip-1:stokes-settling-cell",
+        "microfluidics-lab-on-a-chip-1:scaling-entrance-trace",
+        "microfluidics-lab-on-a-chip-1:scaling-select",
+        "microfluidics-lab-on-a-chip-1:low-re-reversibility"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stokes Flow & Circular/Rectangular Hagen-Poiseuille Hydraulic Resistance practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-2-objective-1",
+        "microfluidics-lab-on-a-chip-2-objective-2",
+        "microfluidics-lab-on-a-chip-2-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-2:rh-slit-baseline",
+        "microfluidics-lab-on-a-chip-2:dp-rect-corrected",
+        "microfluidics-lab-on-a-chip-2:rh-circular-capillary",
+        "microfluidics-lab-on-a-chip-2:dp-circular-halved",
+        "microfluidics-lab-on-a-chip-2:height-sensitivity-audit",
+        "microfluidics-lab-on-a-chip-2:poiseuille-select",
+        "microfluidics-lab-on-a-chip-2:stokes-breakdown-cause",
+        "microfluidics-lab-on-a-chip-2:symbolic-slit-hydraulic-resistance",
+        "microfluidics-lab-on-a-chip-2:graph-pressure-drop-vs-flow-rate"
+      ],
+      "points": 13
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Lumped Hydraulic Circuit Equivalents, Flow-Splitting Networks & Serial Dilution Gradient Generators practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-3-objective-1",
+        "microfluidics-lab-on-a-chip-3-objective-2",
+        "microfluidics-lab-on-a-chip-3-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-1"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-3:parallel-rh-pair",
+        "microfluidics-lab-on-a-chip-3:flow-divider-branch",
+        "microfluidics-lab-on-a-chip-3:merging-node-concentration",
+        "microfluidics-lab-on-a-chip-3:ladder-serial-dilution",
+        "microfluidics-lab-on-a-chip-3:trunk-clog-diagnostic",
+        "microfluidics-lab-on-a-chip-3:circuits-select",
+        "microfluidics-lab-on-a-chip-3:syringe-vs-pressure-clog"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Péclet Number, Laminar Co-Flow & Diffusive Mixing Length practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-4-objective-1",
+        "microfluidics-lab-on-a-chip-4-objective-2",
+        "microfluidics-lab-on-a-chip-4-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-4:peclet-coflow",
+        "microfluidics-lab-on-a-chip-4:diffusive-mixing-time",
+        "microfluidics-lab-on-a-chip-4:mixing-length-plain",
+        "microfluidics-lab-on-a-chip-4:mixing-length-multilam",
+        "microfluidics-lab-on-a-chip-4:protein-vs-dye-mixer",
+        "microfluidics-lab-on-a-chip-4:peclet-select",
+        "microfluidics-lab-on-a-chip-4:peclet-width-cancellation",
+        "microfluidics-lab-on-a-chip-4:symbolic-peclet-number",
+        "microfluidics-lab-on-a-chip-4:graph-mixing-length-vs-peclet"
+      ],
+      "points": 13
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Taylor-Aris Axial Dispersion & Residence-Time Broadening in Microchannels practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-5-objective-1",
+        "microfluidics-lab-on-a-chip-5-objective-2",
+        "microfluidics-lab-on-a-chip-5-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-5:taylor-aris-slit",
+        "microfluidics-lab-on-a-chip-5:taylor-aris-circular",
+        "microfluidics-lab-on-a-chip-5:plug-broadening-sigma",
+        "microfluidics-lab-on-a-chip-5:plate-height-hetp",
+        "microfluidics-lab-on-a-chip-5:dispersion-macromolecule-paradox",
+        "microfluidics-lab-on-a-chip-5:taylor-aris-select",
+        "microfluidics-lab-on-a-chip-5:van-deemter-optimum"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Wall Shear Stress, Velocity Gradients & Mechanobiology of Cultured Monolayers practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-6-objective-1",
+        "microfluidics-lab-on-a-chip-6-objective-2",
+        "microfluidics-lab-on-a-chip-6-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-2"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-6:wall-shear-slit",
+        "microfluidics-lab-on-a-chip-6:wall-shear-circular",
+        "microfluidics-lab-on-a-chip-6:wall-shear-rate",
+        "microfluidics-lab-on-a-chip-6:shear-from-dp-balance",
+        "microfluidics-lab-on-a-chip-6:monolayer-thickness-shear",
+        "microfluidics-lab-on-a-chip-6:shear-select",
+        "microfluidics-lab-on-a-chip-6:aspect-ratio-uniformity"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Interfacial Tension, Young-Laplace Pressure & Capillary Burst Valves practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-7-objective-1",
+        "microfluidics-lab-on-a-chip-7-objective-2",
+        "microfluidics-lab-on-a-chip-7-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-7:burst-valve-hydrophobic",
+        "microfluidics-lab-on-a-chip-7:laplace-capillary-pull",
+        "microfluidics-lab-on-a-chip-7:washburn-wick-time",
+        "microfluidics-lab-on-a-chip-7:bubble-pinning-barrier",
+        "microfluidics-lab-on-a-chip-7:surfactant-valve-shift",
+        "microfluidics-lab-on-a-chip-7:capillary-select",
+        "microfluidics-lab-on-a-chip-7:hybrid-pdms-glass-capillary"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Two-Phase Droplet Microfluidics: Capillary Number, T-Junctions & Flow-Focusing practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-8-objective-1",
+        "microfluidics-lab-on-a-chip-8-objective-2",
+        "microfluidics-lab-on-a-chip-8-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-8:capillary-number-tjunction",
+        "microfluidics-lab-on-a-chip-8:garstecki-plug-length",
+        "microfluidics-lab-on-a-chip-8:droplet-generation-freq",
+        "microfluidics-lab-on-a-chip-8:droplet-volume-ul",
+        "microfluidics-lab-on-a-chip-8:squeezing-to-jetting-check",
+        "microfluidics-lab-on-a-chip-8:droplet-select",
+        "microfluidics-lab-on-a-chip-8:flow-focusing-advantage"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electrokinetics: Electro-Osmotic Flow (EOF) & Dielectrophoresis (DEP) practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-9-objective-1",
+        "microfluidics-lab-on-a-chip-9-objective-2",
+        "microfluidics-lab-on-a-chip-9-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-3"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-9:eof-velocity",
+        "microfluidics-lab-on-a-chip-9:joule-heating-power",
+        "microfluidics-lab-on-a-chip-9:dep-clausius-mossotti-dc",
+        "microfluidics-lab-on-a-chip-9:dep-lateral-speed",
+        "microfluidics-lab-on-a-chip-9:eof-buffer-conductivity-trap",
+        "microfluidics-lab-on-a-chip-9:electrokinetics-select",
+        "microfluidics-lab-on-a-chip-9:dep-crossover-sorting"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "PDMS Gas Permeability, Small-Molecule Partitioning & Organ-on-a-Chip Oxygen Transport practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-10-objective-1",
+        "microfluidics-lab-on-a-chip-10-objective-2",
+        "microfluidics-lab-on-a-chip-10-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-10:pdms-o2-flux",
+        "microfluidics-lab-on-a-chip-10:impermeable-depletion-length",
+        "microfluidics-lab-on-a-chip-10:pdms-drug-sorption-fraction",
+        "microfluidics-lab-on-a-chip-10:coupled-o2-balance",
+        "microfluidics-lab-on-a-chip-10:thermoplastic-vs-pdms-tradeoff",
+        "microfluidics-lab-on-a-chip-10:pdms-organchip-select",
+        "microfluidics-lab-on-a-chip-10:liquid-side-o2-limit"
+      ],
+      "points": 10
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Microfabrication Tolerances (Soft Lithography, CNC, Resin 3D Printing) & Hydraulic Compliance practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-11-objective-1",
+        "microfluidics-lab-on-a-chip-11-objective-2",
+        "microfluidics-lab-on-a-chip-11-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-11:rh-tolerance-quadrature",
+        "microfluidics-lab-on-a-chip-11:tau-tolerance-quadrature",
+        "microfluidics-lab-on-a-chip-11:bubble-compliance-ul-mpa",
+        "microfluidics-lab-on-a-chip-11:hydraulic-rc-settling-t95",
+        "microfluidics-lab-on-a-chip-11:resin-3d-print-feasibility",
+        "microfluidics-lab-on-a-chip-11:fab-compliance-select",
+        "microfluidics-lab-on-a-chip-11:syringe-step-premature-readout"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Reagent-Volume Miniaturization & Lab-on-a-Chip Cost-Reduction Audit practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-12-objective-1",
+        "microfluidics-lab-on-a-chip-12-objective-2",
+        "microfluidics-lab-on-a-chip-12-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-4"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-12:active-channel-vol",
+        "microfluidics-lab-on-a-chip-12:effective-volume-fold",
+        "microfluidics-lab-on-a-chip-12:reagent-utilization-eff",
+        "microfluidics-lab-on-a-chip-12:breakeven-assay-count",
+        "microfluidics-lab-on-a-chip-12:tubing-dead-volume-penalty",
+        "microfluidics-lab-on-a-chip-12:cost-audit-select",
+        "microfluidics-lab-on-a-chip-12:yield-adjusted-cost"
+      ],
+      "points": 9
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Microchannel Hydraulic Resistance, Droplet Scaling & Mixing Calibration (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-13-objective-1",
+        "microfluidics-lab-on-a-chip-13-objective-2",
+        "microfluidics-lab-on-a-chip-13-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-5"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-13:lab-m3-pressure",
+        "microfluidics-lab-on-a-chip-13:lab-d5-freq",
+        "microfluidics-lab-on-a-chip-13:lab-m5-reynolds-reconciliation",
+        "microfluidics-lab-on-a-chip-13:lab-audit-structured",
+        "microfluidics-lab-on-a-chip-13:lab-select",
+        "microfluidics-lab-on-a-chip-13:lab-d4-prediction-rule"
+      ],
+      "points": 10
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Microfluidic Architecture Selection, Metrology Hierarchy & Combined Uncertainty Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-14-objective-1",
+        "microfluidics-lab-on-a-chip-14-objective-2",
+        "microfluidics-lab-on-a-chip-14-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-4",
+        "microfluidics-lab-on-a-chip-outcome-5",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-14:budget-dp-combined",
+        "microfluidics-lab-on-a-chip-14:gravimetric-flow-check",
+        "microfluidics-lab-on-a-chip-14:variance-share-upgrade",
+        "microfluidics-lab-on-a-chip-14:architecture-selection-structured",
+        "microfluidics-lab-on-a-chip-14:selection-select",
+        "microfluidics-lab-on-a-chip-14:correlated-temp-drift"
+      ],
+      "points": 10
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic organ-on-a-chip perfusion, transport & cost audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-15-objective-1",
+        "microfluidics-lab-on-a-chip-15-objective-2",
+        "microfluidics-lab-on-a-chip-15-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-15:capstone-rchip1-dp",
+        "microfluidics-lab-on-a-chip-15:capstone-rchip2-o2",
+        "microfluidics-lab-on-a-chip-15:capstone-pchip1-audit",
+        "microfluidics-lab-on-a-chip-15:capstone-memo-structured",
+        "microfluidics-lab-on-a-chip-15:capstone-select",
+        "microfluidics-lab-on-a-chip-15:capstone-single-fix-pchip1"
+      ],
+      "points": 10
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Hydraulic-Transport-Oxygen-Compliance Microsystem Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-16-objective-1",
+        "microfluidics-lab-on-a-chip-16-objective-2",
+        "microfluidics-lab-on-a-chip-16-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-5",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-16:synthesis-perturbed-dp",
+        "microfluidics-lab-on-a-chip-16:synthesis-rc-perturbed",
+        "microfluidics-lab-on-a-chip-16:synthesis-pareto-mixing-shear",
+        "microfluidics-lab-on-a-chip-16:synthesis-audit-structured",
+        "microfluidics-lab-on-a-chip-16:synthesis-select",
+        "microfluidics-lab-on-a-chip-16:synthesis-identifiability-bridge"
+      ],
+      "points": 10
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Microfluidic Chips practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "microfluidics-lab-on-a-chip-17-objective-1",
+        "microfluidics-lab-on-a-chip-17-objective-2",
+        "microfluidics-lab-on-a-chip-17-objective-3",
+        "microfluidics-lab-on-a-chip-outcome-5",
+        "microfluidics-lab-on-a-chip-outcome-6"
+      ],
+      "question_ids": [
+        "microfluidics-lab-on-a-chip-17:case-model-m2-high-dp",
+        "microfluidics-lab-on-a-chip-17:case-model-m2-low-dp",
+        "microfluidics-lab-on-a-chip-17:case-discrimination-snr",
+        "microfluidics-lab-on-a-chip-17:case-discrimination-structured",
+        "microfluidics-lab-on-a-chip-17:case-select",
+        "microfluidics-lab-on-a-chip-17:case-conservative-shear-bound"
+      ],
+      "points": 10
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic organ-on-a-chip perfusion, transport & cost integration audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "microfluidics-lab-on-a-chip-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Microfluidic model-discrimination and parameter-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/microchannel-pressure-flow-synthetic.csv",
+    "labs/droplet-tjunction-scaling-synthetic.csv",
+    "labs/diffusion-mixing-gradient-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Initial AI-assisted original Microfluidics, BioMEMS & Lab-on-a-Chip Systems course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional synthetic organ-on-a-chip capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, and strictly non-clinical/non-GMP."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All channels, pressure-flow curves, droplet sweeps, mixing lengths, oxygen fluxes, reagent costs, and candidate chips are original synthetic teaching models rather than measurements of real BioMEMS devices or biological specimens.",
+    "Strictly non-clinical, non-GMP, and non-diagnostic: clinical assays, patient specimens, FDA/IVD/CE regulatory clearance, ISO 13485 medical-device certification, biocompatibility testing, sterilization validation, and cleanroom chemical-safety procedures are explicitly out of scope.",
+    "Full 3D fluid-structure interaction (FSI), non-Newtonian whole-blood rheology, multi-shell cellular impedance spectroscopy, and transient wall-sorption PDE solvers are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "Cost-reduction audits use arbitrary synthetic unitless currency (CU) rather than live vendor quotes or healthcare reimbursement pricing."
+  ],
+  "intentionally_omitted": [
+    "Clinical diagnostics, human patient testing, point-of-care regulatory clearance, and medical-device certification (FDA, CE, ISO 13485).",
+    "Good Manufacturing Practice (GMP) cleanroom manufacturing, sterilization protocols, biocompatibility extractables/leachables testing, and chemical-safety operating procedures.",
+    "Accredited NIST low-flow calibration certificates and vendor-specific instrument manuals.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

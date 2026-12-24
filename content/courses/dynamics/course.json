@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Engineering Dynamics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV inertial/impact/vibration virtual lab, 1 optional coupled rotor-pendulum-isolator project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core modules 01-12 with first-principles KaTeX derivations (Frenet-Serret path coordinates/curvature/quadratic drag, rotating polar basis/Coriolis/compound pulley constraints, projected n-t and polar kinetics/banked-curve friction envelope/Kepler equal-area law, line-integral work-energy/curl-free potentials/stability curvature/dissipation, multi-particle impulse-momentum/oblique reduced-mass energy loss/variable-mass rocket & conveyor flow, planar rigid-body velocity/algebraic IC proof/curved rolling constraints, Transport Theorem/5-term Coriolis/curved-slot relative normal, inertia tensor/Steiner parallel-axis proof/planar principal-axis rotation, planar Newton-Euler/center of percussion/rolling-slip mu_s threshold, Konig kinetic-energy decomposition/eccentric impact loss/rolling-race universality, 3D H_G = I_G omega/Euler equations/steady precession vs. nutation/Dzhanibekov intermediate-axis instability proof, and SDOF free damped roots/exact log-decrement spacing/Coulomb dry-friction linear-envelope decay & deadband arrest), quantitative regime scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened dynamics:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core modules 01-12 with first-principles KaTeX derivations (Frenet-Serret path coordinates/curvature/quadratic drag, rotating polar basis/Coriolis/compound pulley constraints, projected n-t and polar kinetics/banked-curve friction envelope/Kepler equal-area law, line-integral work-energy/curl-free potentials/stability curvature/dissipation, multi-particle impulse-momentum/oblique reduced-mass energy loss/variable-mass rocket & conveyor flow, planar rigid-body velocity/algebraic IC proof/curved rolling constraints, Transport Theorem/5-term Coriolis/curved-slot relative normal, inertia tensor/Steiner parallel-axis proof/planar principal-axis rotation, planar Newton-Euler/center of percussion/rolling-slip mu_s threshold, Konig kinetic-energy decomposition/eccentric impact loss/rolling-race universality, 3D H_G = I_G omega/Euler equations/steady precession vs. nutation/Dzhanibekov intermediate-axis instability proof, and SDOF free damped roots/exact log-decrement spacing/Coulomb dry-friction linear-envelope decay & deadband arrest), quantitative regime scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened dynamics:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on undamped spring-mass squared natural frequency and rigid-body rotational kinetic energy; 2 interactive SVG coordinate-graph checks on parabolic projectile elevation y(t) vs. time and undamped harmonic oscillator displacement vs. time; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-certification/non-crashworthiness scope exclusions."
     ]
   },
   "prerequisites": {
@@ -660,7 +661,8 @@
             "dynamics-1:kinematics-select",
             "dynamics-1:inflection-normal",
             "dynamics-1:vdv-exponential",
-            "dynamics-1:quadratic-drag-stopping-distance"
+            "dynamics-1:quadratic-drag-stopping-distance",
+            "dynamics-1:graph-projectile-elevation-time"
           ],
           "card_ids": [
             "dynamics-1-card-1",
@@ -993,7 +995,8 @@
             "dynamics-10:rb-energy-momentum-select",
             "dynamics-10:center-of-percussion",
             "dynamics-10:rolling-race-inertia",
-            "dynamics-10:eccentric-impact-ke-loss"
+            "dynamics-10:eccentric-impact-ke-loss",
+            "dynamics-10:symbolic-rotational-kinetic-energy"
           ],
           "card_ids": [
             "dynamics-10-card-1",
@@ -1067,7 +1070,9 @@
             "dynamics-12:free-vib-select",
             "dynamics-12:critical-damping-fastest",
             "dynamics-12:static-deflection-fn",
-            "dynamics-12:coulomb-decay-peak-x2"
+            "dynamics-12:coulomb-decay-peak-x2",
+            "dynamics-12:symbolic-sdof-natural-freq-squared",
+            "dynamics-12:graph-harmonic-oscillator-displacement"
           ],
           "card_ids": [
             "dynamics-12-card-1",
@@ -1276,9 +1281,10 @@
         "dynamics-1:kinematics-select",
         "dynamics-1:inflection-normal",
         "dynamics-1:vdv-exponential",
-        "dynamics-1:quadratic-drag-stopping-distance"
+        "dynamics-1:quadratic-drag-stopping-distance",
+        "dynamics-1:graph-projectile-elevation-time"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "dynamics-2-practice",
@@ -1492,9 +1498,10 @@
         "dynamics-10:rb-energy-momentum-select",
         "dynamics-10:center-of-percussion",
         "dynamics-10:rolling-race-inertia",
-        "dynamics-10:eccentric-impact-ke-loss"
+        "dynamics-10:eccentric-impact-ke-loss",
+        "dynamics-10:symbolic-rotational-kinetic-energy"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "dynamics-11-practice",
@@ -1540,9 +1547,11 @@
         "dynamics-12:free-vib-select",
         "dynamics-12:critical-damping-fastest",
         "dynamics-12:static-deflection-fn",
-        "dynamics-12:coulomb-decay-peak-x2"
+        "dynamics-12:coulomb-decay-peak-x2",
+        "dynamics-12:symbolic-sdof-natural-freq-squared",
+        "dynamics-12:graph-harmonic-oscillator-displacement"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "dynamics-13-lab",
@@ -1725,10 +1734,15 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Wave 6K quantitative deepening of modules 01-12 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened dynamics:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 1, 10, and 12. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All bodies, inertia tensors, coefficients of restitution, damping ratios, isolator stiffnesses, and motion traces are synthetic teaching models rather than experimental measurements.",
     "Physical hardware certification, industrial machine-safety qualification, vehicle crashworthiness compliance, autonomous robot or flight-control approval, and clinical biomechanics human dosing or clinical trials are explicitly out of scope.",

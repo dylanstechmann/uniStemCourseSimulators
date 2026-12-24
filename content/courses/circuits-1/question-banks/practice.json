@@ -5419,6 +5419,396 @@
           "Original synthetic Electrical Circuits I practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "circuits-1-2:symbolic-voltage-divider",
+      "type": "symbolic",
+      "prompt": "In an unloaded synthetic two-resistor DC voltage divider driven by source voltage Vs across series upper resistor R1 and lower resistor R2, enter a symbolic expression for the output voltage Vout across R2 in terms of Vs, R1, and R2.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-2-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "Vs * R2 / (R1 + R2)",
+        "variables": [
+          "Vs",
+          "R1",
+          "R2"
+        ],
+        "assumptions": {
+          "Vs": {
+            "real": true
+          },
+          "R1": {
+            "positive": true
+          },
+          "R2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Find the series branch current I = Vs / (R1 + R2) by Ohm's law, then multiply by the lower resistor R2.",
+        "solution": "With zero load current drawn from the output node, series current is I = Vs / (R1 + R2), giving Vout = I · R2 = Vs · R2 / (R1 + R2).",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic electrical circuits symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-2:symbolic-parallel-resistance",
+      "type": "symbolic",
+      "prompt": "Two positive ohmic resistors R1 and R2 are connected in parallel between the same pair of nodes in a synthetic DC network. Enter a symbolic expression for their equivalent parallel resistance Req in terms of R1 and R2.",
+      "points": 1,
+      "objective_ids": [
+        "circuits-1-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "R1 * R2 / (R1 + R2)",
+        "variables": [
+          "R1",
+          "R2"
+        ],
+        "assumptions": {
+          "R1": {
+            "positive": true
+          },
+          "R2": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Add the two parallel branch conductances Geq = 1/R1 + 1/R2 and invert to obtain Req = 1 / Geq.",
+        "solution": "Summing branch conductances yields 1/Req = 1/R1 + 1/R2 = (R1 + R2) / (R1 · R2), whose reciprocal is Req = R1 · R2 / (R1 + R2).",
+        "lesson_ids": [
+          "circuits-1-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic electrical circuits symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-5:graph-thevenin-load-line",
+      "type": "graph",
+      "prompt": "Using the synthetic one-port DC terminal voltage replicates below for a linear Thevenin source (V_th = 12.0 V, R_th = 4.00 Ω, obeying V(I) = V_th - R_th · I), compute each current level's mean terminal voltage V and plot the three (I, V) load-line coordinates at I = 0, 1, and 2 A.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Delivered terminal current I (A)",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean terminal voltage V (V)",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "points": [
+          {
+            "id": "i_0a",
+            "label": "I = 0 A"
+          },
+          {
+            "id": "i_1a",
+            "label": "I = 1 A"
+          },
+          {
+            "id": "i_2a",
+            "label": "I = 2 A"
+          }
+        ],
+        "observations": [
+          {
+            "id": "i_0a",
+            "x": 0,
+            "values": [
+              11.9,
+              12.0,
+              12.1
+            ]
+          },
+          {
+            "id": "i_1a",
+            "x": 1,
+            "values": [
+              7.9,
+              8.0,
+              8.1
+            ]
+          },
+          {
+            "id": "i_2a",
+            "x": 2,
+            "values": [
+              3.9,
+              4.0,
+              4.1
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-5-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "i_0a",
+            "x": 0,
+            "y": 12,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "i_1a",
+            "x": 1,
+            "y": 8,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "i_2a",
+            "x": 2,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "i_0a_x",
+            "criterion": "Open-circuit current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The open-circuit condition is plotted at I = 0 A."
+            ]
+          },
+          {
+            "id": "i_0a_y",
+            "criterion": "Open-circuit mean terminal voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [11.9, 12.0, 12.1] average to V = 12.0 V = V_th."
+            ]
+          },
+          {
+            "id": "i_1a_x",
+            "criterion": "Mid-load current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-load condition is plotted at I = 1 A."
+            ]
+          },
+          {
+            "id": "i_1a_y",
+            "criterion": "Mid-load mean terminal voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [7.9, 8.0, 8.1] average to V = 8.0 V = 12.0 - 4.0 × 1."
+            ]
+          },
+          {
+            "id": "i_2a_x",
+            "criterion": "Heavy-load current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The heavy-load condition is plotted at I = 2 A."
+            ]
+          },
+          {
+            "id": "i_2a_y",
+            "criterion": "Heavy-load mean terminal voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.9, 4.0, 4.1] average to V = 4.0 V = 12.0 - 4.0 × 2."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three terminal voltage replicates at each current and verify the linear drop V(I) = 12.0 - 4.00 · I.",
+        "solution": "The sample means are (0, 12.0), (1, 8.0), and (2, 4.0), forming the downward Thevenin load-line with intercept V_th = 12.0 V and slope -R_th = -4.00 Ω.",
+        "lesson_ids": [
+          "circuits-1-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic electrical circuits interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "circuits-1-9:graph-rc-charging-voltage",
+      "type": "graph",
+      "prompt": "Using the synthetic capacitor charging voltage replicates below for an initially uncharged RC circuit (V_s = 10.0 V, R_th = 2.00 kΩ, C = 1.00 μF, time constant τ = 2.00 ms, obeying v_C(t) = 10.0 · (1 - exp(-t/τ))), compute each time point's mean capacitor voltage v_C and plot the three (t, v_C) coordinates at t = 2, 4, and 6 ms.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Elapsed time t (ms)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean capacitor voltage v_C (V)",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "points": [
+          {
+            "id": "t_2ms",
+            "label": "t = 2 ms (1 tau)"
+          },
+          {
+            "id": "t_4ms",
+            "label": "t = 4 ms (2 tau)"
+          },
+          {
+            "id": "t_6ms",
+            "label": "t = 6 ms (3 tau)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t_2ms",
+            "x": 2,
+            "values": [
+              6.29,
+              6.32,
+              6.35
+            ]
+          },
+          {
+            "id": "t_4ms",
+            "x": 4,
+            "values": [
+              8.62,
+              8.65,
+              8.68
+            ]
+          },
+          {
+            "id": "t_6ms",
+            "x": 6,
+            "values": [
+              9.47,
+              9.5,
+              9.53
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "circuits-1-9-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t_2ms",
+            "x": 2,
+            "y": 6.32,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "t_4ms",
+            "x": 4,
+            "y": 8.65,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "t_6ms",
+            "x": 6,
+            "y": 9.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t_2ms_x",
+            "criterion": "One-time-constant elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first charging checkpoint is plotted at t = 2 ms (1 τ)."
+            ]
+          },
+          {
+            "id": "t_2ms_y",
+            "criterion": "One-time-constant mean capacitor voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [6.29, 6.32, 6.35] average to v_C = 6.32 V (~63.2% of 10.0 V)."
+            ]
+          },
+          {
+            "id": "t_4ms_x",
+            "criterion": "Two-time-constant elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second charging checkpoint is plotted at t = 4 ms (2 τ)."
+            ]
+          },
+          {
+            "id": "t_4ms_y",
+            "criterion": "Two-time-constant mean capacitor voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [8.62, 8.65, 8.68] average to v_C = 8.65 V (~86.5% of 10.0 V)."
+            ]
+          },
+          {
+            "id": "t_6ms_x",
+            "criterion": "Three-time-constant elapsed time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third charging checkpoint is plotted at t = 6 ms (3 τ)."
+            ]
+          },
+          {
+            "id": "t_6ms_y",
+            "criterion": "Three-time-constant mean capacitor voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [9.47, 9.50, 9.53] average to v_C = 9.50 V (~95.0% of 10.0 V)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three voltage replicates at t = 1 τ, 2 τ, and 3 τ and confirm exponential approach toward V_s = 10.0 V.",
+        "solution": "The sample means are (2, 6.32), (4, 8.65), and (6, 9.50), tracing the saturating first-order RC step response 10.0 · (1 - exp(-t/2)).",
+        "lesson_ids": [
+          "circuits-1-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic electrical circuits interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

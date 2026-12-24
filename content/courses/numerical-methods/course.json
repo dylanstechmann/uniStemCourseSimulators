@@ -6,7 +6,7 @@
   "domain": "Computing",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Numerical Methods for Scientific Computing course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV solver-trace virtual lab, 1 optional coupled PDE/solver audit project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 18.330 / 18.335 / Trefethen-Bau / Burden-Faires rigor), quantitative scaling and regime tables, and floating-point/solver confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 seeded variants), 12 retrieval cards (68 -> 80), and deepened Case studio rubric covering truncation-vs-roundoff h_opt separation, normal-equation kappa(A^T A) vs QR/SVD conditioning diagnostics, and stiff explicit-vs-L-stable BDF step-limit audits. Remains partial, unreviewed, and formative-only."
+      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 18.330 / 18.335 / Trefethen-Bau / Burden-Faires rigor), quantitative scaling and regime tables, and floating-point/solver confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 seeded variants), 12 retrieval cards (68 -> 80), and deepened Case studio rubric covering truncation-vs-roundoff h_opt separation, normal-equation kappa(A^T A) vs QR/SVD conditioning diagnostics, and stiff explicit-vs-L-stable BDF step-limit audits. Remains partial, unreviewed, and formative-only.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on Forward Euler stability amplification factor and second-order Richardson extrapolation; 2 interactive SVG coordinate-graph checks on global truncation error scaling vs. step size h and Forward Euler discrete amplitude decay vs. step index; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-certified/non-clinical scope exclusions."
     ]
   },
   "prerequisites": {
@@ -968,7 +969,8 @@
             "numerical-methods-9:quad-diff-select",
             "numerical-methods-9:simpson-exactness",
             "numerical-methods-9:finite-diff-noise",
-            "numerical-methods-9:forward-diff-hopt-error"
+            "numerical-methods-9:forward-diff-hopt-error",
+            "numerical-methods-9:symbolic-richardson-extrapolation"
           ],
           "card_ids": [
             "numerical-methods-9-card-1",
@@ -1006,7 +1008,9 @@
             "numerical-methods-10:rk-concepts-select",
             "numerical-methods-10:butcher-consistency",
             "numerical-methods-10:rk-non-smooth",
-            "numerical-methods-10:gronwall-global-error-bound"
+            "numerical-methods-10:gronwall-global-error-bound",
+            "numerical-methods-10:symbolic-forward-euler-amplification",
+            "numerical-methods-10:graph-global-truncation-error-step-size"
           ],
           "card_ids": [
             "numerical-methods-10-card-1",
@@ -1044,7 +1048,8 @@
             "numerical-methods-11:stiff-bdf-select",
             "numerical-methods-11:bdf2-formula",
             "numerical-methods-11:implicit-jacobian",
-            "numerical-methods-11:bdf2-stiff-root"
+            "numerical-methods-11:bdf2-stiff-root",
+            "numerical-methods-11:graph-forward-euler-amplitude-decay"
           ],
           "card_ids": [
             "numerical-methods-11-card-1",
@@ -1487,9 +1492,10 @@
         "numerical-methods-9:quad-diff-select",
         "numerical-methods-9:simpson-exactness",
         "numerical-methods-9:finite-diff-noise",
-        "numerical-methods-9:forward-diff-hopt-error"
+        "numerical-methods-9:forward-diff-hopt-error",
+        "numerical-methods-9:symbolic-richardson-extrapolation"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "numerical-methods-10-practice",
@@ -1511,9 +1517,11 @@
         "numerical-methods-10:rk-concepts-select",
         "numerical-methods-10:butcher-consistency",
         "numerical-methods-10:rk-non-smooth",
-        "numerical-methods-10:gronwall-global-error-bound"
+        "numerical-methods-10:gronwall-global-error-bound",
+        "numerical-methods-10:symbolic-forward-euler-amplification",
+        "numerical-methods-10:graph-global-truncation-error-step-size"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "numerical-methods-11-practice",
@@ -1535,9 +1543,10 @@
         "numerical-methods-11:stiff-bdf-select",
         "numerical-methods-11:bdf2-formula",
         "numerical-methods-11:implicit-jacobian",
-        "numerical-methods-11:bdf2-stiff-root"
+        "numerical-methods-11:bdf2-stiff-root",
+        "numerical-methods-11:graph-forward-euler-amplitude-decay"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "numerical-methods-12-practice",
@@ -1744,10 +1753,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6G quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and floating-point/solver confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 9, 10, and 11. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All matrices, error norms, stability traces, and PDE configurations are synthetic teaching models rather than production benchmarks.",
     "Safety-critical software certification (DO-178C, IEC 62304, nuclear/aerospace qualification), clinical translation protocols, FDA/EMA regulatory approval pathways, IND/NDA filings, drug commercialization, clinical trial execution, and human or patient dosing calculations are explicitly out of scope.",

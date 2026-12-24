@@ -1,6 +1,6 @@
 # Physical Chemistry
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 University-level quantitative physical chemistry connecting real-gas virial/cubic equations of state and fugacity, First/Second/Third Laws, Maxwell relations, phase and reaction equilibrium, Debye–Huckel electrolyte theory, quantum postulates and model systems (particle-in-a-box, harmonic oscillator, tunneling, rigid rotor, hydrogen atom), variational/perturbation approximations, LCAO-MO and Huckel $\pi$-theory, molecular spectroscopy, statistical partition functions, kinetic theory, and Eyring/Lindemann chemical kinetics across synthetic models.
 
@@ -23,12 +23,12 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Real Gases, Virial & Cubic Equations of State, and Fugacity](modules/01-real-gases-virial-eos-fugacity.md) | 7 | 5 |
-| 2 | [First Law, Exact Differentials, Enthalpy & Kirchhoff Thermochemistry](modules/02-first-law-exact-differentials-thermochemistry.md) | 7 | 5 |
+| 1 | [Real Gases, Virial & Cubic Equations of State, and Fugacity](modules/01-real-gases-virial-eos-fugacity.md) | 9 | 5 |
+| 2 | [First Law, Exact Differentials, Enthalpy & Kirchhoff Thermochemistry](modules/02-first-law-exact-differentials-thermochemistry.md) | 8 | 5 |
 | 3 | [Second and Third Laws, Calorimetric Entropy, and Residual Entropy](modules/03-second-third-laws-entropy-residual.md) | 7 | 5 |
 | 4 | [Helmholtz & Gibbs Energies, Maxwell Relations & Thermodynamic Identities](modules/04-helmholtz-gibbs-maxwell-relations.md) | 7 | 5 |
 | 5 | [Chemical Potential, Phase Equilibria, Clapeyron & Binary Solutions](modules/05-chemical-potential-phase-solutions.md) | 7 | 5 |
-| 6 | [Chemical Reaction Equilibrium, van 't Hoff Shifts & Debye-Huckel Electrochemistry](modules/06-reaction-equilibrium-debye-huckel-electrochemistry.md) | 7 | 5 |
+| 6 | [Chemical Reaction Equilibrium, van 't Hoff Shifts & Debye-Huckel Electrochemistry](modules/06-reaction-equilibrium-debye-huckel-electrochemistry.md) | 8 | 5 |
 | 7 | [Quantum Foundations: Postulates, Operators, Commutators & Particle-in-a-Box](modules/07-quantum-postulates-operators-particle-in-box.md) | 7 | 5 |
 | 8 | [Quantum Harmonic Oscillator, Barrier Tunneling & Rigid Rotor](modules/08-harmonic-oscillator-tunneling-rigid-rotor.md) | 7 | 5 |
 | 9 | [Hydrogenic Orbitals, Electron Spin, Variational & Perturbation Methods](modules/09-hydrogen-atom-variational-perturbation.md) | 7 | 5 |
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons (modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 114 public practice items (including 34 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab (`labs/pchem-spectro-thermo-lab.md`), 1 optional reaction-channel audit project guide (`assignments/pchem-reaction-channel-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, including 34 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab (`labs/pchem-spectro-thermo-lab.md`), 1 optional reaction-channel audit project guide (`assignments/pchem-reaction-channel-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

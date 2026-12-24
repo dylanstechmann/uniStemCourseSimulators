@@ -57,7 +57,11 @@ export type StudyToolId =
   | "decay-heat-shutdown-budget"
   | "activation-saturation-activity"
   | "fuel-pin-radial-conduction"
-  | "multilayer-shield-transmission";
+  | "multilayer-shield-transmission"
+  | "optics-abbe-gaussian-snr"
+  | "microfluidic-poiseuille-peclet"
+  | "bioinformatics-fba-hill-fdr"
+  | "bayes-opt-gp-acquisition";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -3278,6 +3282,300 @@ export const studyTools: StudyTool[] = [
       "materials-science",
     ],
   },
+  {
+    id: "optics-abbe-gaussian-snr",
+    category: "foundational",
+    title:
+      "Microscope resolution (Abbe/Rayleigh), thin lens & fluorescence SNR",
+    description:
+      "Calculate diffraction-limited Abbe and Rayleigh lateral resolution, axial resolution proxy, Gaussian thin-lens image position and magnification, and fluorescence shot- plus read-noise SNR.",
+    equation:
+      "dAbbe = λ/(2 NA); dRayleigh = 0.61 λ/NA; dz = 2 n λ/NA²; 1/si = 1/f − 1/so; M = −si/so; SNR = Ns/√(Ns + Nbg + σr²)",
+    equationTex:
+      "\\begin{gathered} d_{\\mathrm{Abbe}} = \\frac{\\lambda}{2\\,\\mathrm{NA}}, \\quad d_{\\mathrm{Rayleigh}} = \\frac{0.61\\,\\lambda}{\\mathrm{NA}}, \\quad d_z = \\frac{2 n \\lambda}{\\mathrm{NA}^2} \\\\ \\frac{1}{s_i} = \\frac{1}{f} - \\frac{1}{s_o}, \\quad M = -\\frac{s_i}{s_o}, \\quad \\mathrm{SNR} = \\frac{N_s}{\\sqrt{N_s + N_{\\mathrm{bg}} + \\sigma_r^2}} \\end{gathered}",
+    assumptions:
+      "Ideal aberration-free, paraxial scalar diffraction with NA = n·sin θ ≤ n, thin-lens Gaussian optics (so ≠ f; positive si denotes a real image and negative si a virtual image), and unit-quantum-efficiency (QE = 1) Poisson photon shot noise plus uncorrelated Gaussian camera read noise. Limitations: omits dark current, EMCCD excess noise, spherical/chromatic aberrations, photobleaching, and tissue scattering. Synthetic optical teaching model only — non-operational, not clinical microscopy certification, laser-safety sign-off, or instrument calibration.",
+    fields: [
+      {
+        id: "wavelengthNm",
+        label: "Emission wavelength λ (nm)",
+        initial: "520",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "na",
+        label: "Objective numerical aperture NA",
+        initial: "1.2",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "refractiveIndex",
+        label: "Immersion refractive index n",
+        initial: "1.33",
+        minimum: 1,
+      },
+      {
+        id: "focalLengthMm",
+        label: "Thin-lens focal length f (mm)",
+        initial: "50",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "objectDistMm",
+        label: "Object distance so (mm)",
+        initial: "75",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "signalPhotons",
+        label: "Signal photons Ns (photons)",
+        initial: "400",
+        minimum: 0,
+      },
+      {
+        id: "backgroundPhotons",
+        label: "Background photons Nbg (photons)",
+        initial: "40",
+        minimum: 0,
+      },
+      {
+        id: "readNoiseE",
+        label: "Camera read noise σr (e⁻)",
+        initial: "3.0",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "optics-photonics-microscopy",
+      "physics-em",
+      "biophysics",
+      "cell-biology",
+    ],
+  },
+  {
+    id: "microfluidic-poiseuille-peclet",
+    category: "regenerative",
+    title:
+      "Microchannel Hagen–Poiseuille resistance, shear stress & Péclet mixing",
+    description:
+      "Compute wide-slit rectangular microchannel hydraulic resistance, Hagen–Poiseuille pressure drop, mean velocity, wall shear stress, Reynolds and Péclet numbers, and diffusive mixing length.",
+    equation:
+      "Rh = 12 μ L/(w h³); ΔP = Rh Q; U = Q/(w h); τw = 6 μ Q/(w h²); Re = ρ U Dh/μ; Pe = U w/D; Lmix = Pe·w",
+    equationTex:
+      "\\begin{gathered} R_h = \\frac{12\\mu L}{w h^3}, \\quad \\Delta P = R_h Q, \\quad U = \\frac{Q}{w h}, \\quad \\tau_w = \\frac{6\\mu Q}{w h^2} \\\\ D_h = \\frac{2 w h}{w + h}, \\quad \\mathrm{Re} = \\frac{\\rho U D_h}{\\mu}, \\quad \\mathrm{Pe} = \\frac{U w}{D}, \\quad L_{\\mathrm{mix}} = \\mathrm{Pe}\\,w \\end{gathered}",
+    assumptions:
+      "Steady, fully developed, incompressible, laminar Newtonian aqueous flow (ρ = 1000 kg/m³) in a rigid rectangular microchannel using the wide-slit parallel-plate resistance approximation (most accurate for shallow channels h ≪ w) and cross-width diffusive mixing scaling Lmix = (U w / D)·w for side-by-side co-flow. Limitations: neglects finite-aspect-ratio sidewall drag correction, PDMS elastic channel swelling, entrance/fitting losses, non-Newtonian shear thinning, and Taylor–Aris dispersion. Synthetic microfluidics teaching model only — non-operational, not medical-device fluidic qualification or cleanroom fabrication sign-off.",
+    fields: [
+      {
+        id: "heightUm",
+        label: "Channel height h (μm)",
+        initial: "50",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "widthUm",
+        label: "Channel width w (μm)",
+        initial: "200",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "lengthMm",
+        label: "Channel length L (mm)",
+        initial: "20",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "flowRateUlMin",
+        label: "Volumetric flow rate Q (μL/min)",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "viscosityMPaS",
+        label: "Dynamic viscosity μ (mPa·s)",
+        initial: "1.0",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "diffusivityUm2S",
+        label: "Solute diffusivity D (μm²/s)",
+        initial: "500",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "microfluidics-lab-on-a-chip",
+      "fluid-mechanics",
+      "bioreactors",
+      "transport",
+    ],
+  },
+  {
+    id: "bioinformatics-fba-hill-fdr",
+    category: "regenerative",
+    title:
+      "Gene-regulation Hill switch, sequence E-value & Benjamini–Hochberg FDR",
+    description:
+      "Evaluate cooperative Hill transcriptional activation, Karlin–Altschul sequence alignment E-value from bit-score and search space, and Benjamini–Hochberg false-discovery-rate p-value threshold.",
+    equation:
+      "θ = xⁿ/(Kⁿ + xⁿ); V = Vmax θ; s = n(1 − θ); log₂(EC₉₀/EC₁₀) = (log₂ 81)/n; E = (M·N)·2^(−S′); pBH = (k/m) α",
+    equationTex:
+      "\\begin{gathered} \\theta = \\frac{x^n}{K^n + x^n}, \\quad V = V_{\\max}\\,\\theta, \\quad s = n(1 - \\theta), \\quad \\log_2\\!\\left(\\frac{\\mathrm{EC}_{90}}{\\mathrm{EC}_{10}}\\right) = \\frac{\\log_2 81}{n} \\\\ E = (M N)\\,2^{-S'}, \\quad p_{\\mathrm{BH}} = \\frac{k}{m}\\,\\alpha \\end{gathered}",
+    assumptions:
+      "Equilibrium cooperative Hill activation without basal leak or transcription-factor depletion; Karlin–Altschul E-value uses effective search space M·N (entered in ×10⁶ residue-pairs) and alignment bit-score S′; Benjamini–Hochberg step-up threshold controls FDR at level α under independent or positively regression-dependent (PRDS) test statistics. Limitations: omits stochastic transcriptional bursting, chromatin accessibility, compositional sequence bias, and arbitrary multi-test dependence. Synthetic computational-biology teaching model only — non-operational, not clinical genomic variant calling or diagnostic reporting.",
+    fields: [
+      {
+        id: "activatorNm",
+        label: "Activator concentration x (nM)",
+        initial: "60",
+        minimum: 0,
+      },
+      {
+        id: "kdNm",
+        label: "Dissociation constant K (nM)",
+        initial: "50",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "hillN",
+        label: "Hill coefficient n",
+        initial: "3",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 20,
+      },
+      {
+        id: "vMax",
+        label: "Max expression Vmax (a.u.)",
+        initial: "100",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "searchSpaceM",
+        label: "Database search space M·N (×10⁶ residues²)",
+        initial: "100",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "bitScore",
+        label: "Alignment bit-score S′ (bits)",
+        initial: "36",
+        minimum: 0,
+        maximum: 900,
+      },
+      {
+        id: "rankK",
+        label: "Sorted p-value rank k (integer ≥ 1)",
+        initial: "25",
+        minimum: 1,
+      },
+      {
+        id: "totalHypothesesM",
+        label: "Total hypotheses m (integer ≥ k)",
+        initial: "1000",
+        minimum: 1,
+      },
+      {
+        id: "fdrAlpha",
+        label: "Target FDR α (0–1)",
+        initial: "0.05",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+    ],
+    courseIds: [
+      "computational-biology-bioinformatics",
+      "genetics",
+      "molecular-biology",
+      "statistics",
+    ],
+  },
+  {
+    id: "bayes-opt-gp-acquisition",
+    category: "autonomous-labs",
+    title:
+      "Bayesian optimization UCB acquisition, F1/Dice metrics & ridge shrinkage",
+    description:
+      "Compute Gaussian-process Upper Confidence Bound (UCB) acquisition score and standardized improvement alongside binary F1, Dice-from-IoU equivalence, and 1D ridge shrinkage.",
+    equation:
+      "UCB = μ + κσ; z = (μ − fbest)/σ; F₁ = 2PR/(P + R); Dice = 2J/(1 + J); sridge = 1/(1 + λ/s²)",
+    equationTex:
+      "\\begin{gathered} \\mathrm{UCB} = \\mu + \\kappa\\sigma, \\quad z = \\frac{\\mu - f_{\\mathrm{best}}}{\\sigma}, \\quad F_1 = \\frac{2 P R}{P + R} \\\\ \\mathrm{Dice} = \\frac{2 J}{1 + J}, \\quad s_{\\mathrm{ridge}} = \\frac{1}{1 + \\lambda / s^2} \\end{gathered}",
+    assumptions:
+      "Single-point Gaussian-process predictive marginal (mean μ, std σ > 0, exploration weight κ ≥ 0), threshold-fixed binary precision/recall (F₁ = 0 when P = R = 0), exact Jaccard-to-Dice identity Dice = 2J/(1 + J), and 1D orthogonal singular-value ridge shrinkage 1/(1 + λ/s²) for normalized penalty ratio λ/s². Limitations: assumes well-calibrated Gaussian surrogate uncertainty without kernel misspecification, batch-acquisition correlation, or class-imbalance threshold tuning. Synthetic machine-learning teaching model only — non-operational, not autonomous closed-loop actuation, hardware safety gating, or clinical decision support.",
+    fields: [
+      {
+        id: "gpMean",
+        label: "GP posterior mean μ",
+        initial: "0.78",
+      },
+      {
+        id: "gpStd",
+        label: "GP posterior std σ",
+        initial: "0.12",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "kappa",
+        label: "Exploration weight κ",
+        initial: "2.0",
+        minimum: 0,
+      },
+      {
+        id: "fBest",
+        label: "Incumbent best fbest",
+        initial: "0.72",
+      },
+      {
+        id: "precision",
+        label: "Precision P (0–1)",
+        initial: "0.85",
+        minimum: 0,
+        maximum: 1,
+      },
+      {
+        id: "recall",
+        label: "Recall R (0–1)",
+        initial: "0.75",
+        minimum: 0,
+        maximum: 1,
+      },
+      {
+        id: "iou",
+        label: "True-positive IoU J (0–1)",
+        initial: "0.65",
+        minimum: 0,
+        maximum: 1,
+      },
+      {
+        id: "lambdaRatio",
+        label: "Ridge penalty ratio λ/s² (≥ 0)",
+        initial: "0.25",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "machine-learning-autonomous-science",
+      "autonomous-labs-automation",
+      "numerical-methods",
+      "statistics",
+    ],
+  },
 ];
 
 export function studyToolsForCourse(courseId: string): StudyTool[] {
@@ -5296,6 +5594,181 @@ export function calculateStudyTool(
         { label: "Canonical partition function Z", value: z, unit: "" },
         { label: "Excited-state population p₁", value: p1, unit: "" },
         { label: "Schottky heat capacity CV/kB", value: cvOverKb, unit: "" },
+      ];
+      break;
+    }
+    case "optics-abbe-gaussian-snr": {
+      if (values.na > values.refractiveIndex) {
+        throw new Error(
+          "Objective numerical aperture NA cannot exceed the immersion refractive index n (NA = n·sin θ ≤ n).",
+        );
+      }
+      if (
+        Math.abs(values.objectDistMm - values.focalLengthMm) <=
+        1e-12 * Math.max(values.objectDistMm, values.focalLengthMm)
+      ) {
+        throw new Error(
+          "Object distance so equals focal length f; the thin-lens image forms at infinity (1/si = 0).",
+        );
+      }
+      const noiseVar =
+        values.signalPhotons +
+        values.backgroundPhotons +
+        values.readNoiseE * values.readNoiseE;
+      if (!Number.isFinite(noiseVar) || noiseVar <= 0) {
+        throw new Error(
+          "At least one of signal photons, background photons, or camera read noise must be positive so the noise floor is non-zero.",
+        );
+      }
+      const dAbbe = values.wavelengthNm / (2 * values.na);
+      const dRayleigh = (0.61 * values.wavelengthNm) / values.na;
+      const dAxial =
+        (2 * values.refractiveIndex * values.wavelengthNm) /
+        (values.na * values.na);
+      const mag =
+        -values.focalLengthMm / (values.objectDistMm - values.focalLengthMm);
+      const si = -mag * values.objectDistMm;
+      const snr = values.signalPhotons / Math.sqrt(noiseVar);
+      result = [
+        { label: "Abbe lateral resolution dAbbe", value: dAbbe, unit: "nm" },
+        {
+          label: "Rayleigh lateral resolution dRayleigh",
+          value: dRayleigh,
+          unit: "nm",
+        },
+        { label: "Axial resolution proxy dz", value: dAxial, unit: "nm" },
+        { label: "Thin-lens image distance si", value: si, unit: "mm" },
+        { label: "Lateral magnification M = −si/so", value: mag, unit: "×" },
+        { label: "Fluorescence shot+read SNR", value: snr, unit: "" },
+      ];
+      break;
+    }
+    case "microfluidic-poiseuille-peclet": {
+      const hM = values.heightUm * 1e-6;
+      const wM = values.widthUm * 1e-6;
+      const lM = values.lengthMm * 1e-3;
+      const qM3S = (values.flowRateUlMin * 1e-9) / 60;
+      const muPaS = values.viscosityMPaS * 1e-3;
+      const dM2S = values.diffusivityUm2S * 1e-12;
+      const rhSi = (12 * muPaS * lM) / (wM * hM * hM * hM);
+      const rhKpaSPerUl = rhSi / 1e12;
+      const deltaPKpa = (rhSi * qM3S) / 1000;
+      const uMS = qM3S / (wM * hM);
+      const uMmS = uMS * 1000;
+      const tauWPa = (6 * muPaS * qM3S) / (wM * hM * hM);
+      const dhM = (2 * wM * hM) / (wM + hM);
+      const re = (1000 * uMS * dhM) / muPaS;
+      const pe = (uMS * wM) / dM2S;
+      const lMixMm = pe * values.widthUm * 1e-3;
+      result = [
+        {
+          label: "Slit hydraulic resistance Rh",
+          value: rhKpaSPerUl,
+          unit: "kPa·s/μL",
+        },
+        { label: "Pressure drop ΔP", value: deltaPKpa, unit: "kPa" },
+        { label: "Mean channel velocity U", value: uMmS, unit: "mm/s" },
+        { label: "Wall shear stress τw", value: tauWPa, unit: "Pa" },
+        { label: "Reynolds number Re (aqueous)", value: re, unit: "" },
+        { label: "Péclet number Pe = U w/D", value: pe, unit: "" },
+        {
+          label: "Diffusive mixing length Lmix = Pe·w",
+          value: lMixMm,
+          unit: "mm",
+        },
+      ];
+      break;
+    }
+    case "bioinformatics-fba-hill-fdr": {
+      if (!Number.isInteger(values.rankK)) {
+        throw new Error("Sorted p-value rank k must be an integer at least 1.");
+      }
+      if (!Number.isInteger(values.totalHypothesesM)) {
+        throw new Error("Total hypotheses m must be an integer at least 1.");
+      }
+      if (values.rankK > values.totalHypothesesM) {
+        throw new Error(
+          "Sorted p-value rank k cannot exceed total hypotheses m.",
+        );
+      }
+      let theta = 0;
+      if (values.activatorNm > 0) {
+        if (values.activatorNm >= values.kdNm) {
+          theta = 1 / (1 + (values.kdNm / values.activatorNm) ** values.hillN);
+        } else {
+          const rn = (values.activatorNm / values.kdNm) ** values.hillN;
+          theta = rn / (1 + rn);
+        }
+      }
+      const exprV = values.vMax * theta;
+      const sensitivity = values.hillN * (1 - theta);
+      const switchSpanLog2 = Math.log2(81) / values.hillN;
+      const eValue = values.searchSpaceM * 1e6 * 2 ** -values.bitScore;
+      if (!Number.isFinite(eValue)) {
+        throw new Error(
+          "Karlin–Altschul E-value exceeds the calculator’s numeric range. Use a smaller search space.",
+        );
+      }
+      if (eValue === 0) {
+        throw new Error(
+          "Karlin–Altschul E-value underflows to zero in double precision. Use a smaller bit-score or larger search space.",
+        );
+      }
+      const pBh = (values.rankK / values.totalHypothesesM) * values.fdrAlpha;
+      result = [
+        { label: "Hill occupancy θ", value: theta * 100, unit: "%" },
+        { label: "Predicted expression V", value: exprV, unit: "a.u." },
+        {
+          label: "Local Hill sensitivity n(1 − θ)",
+          value: sensitivity,
+          unit: "",
+        },
+        {
+          label: "Switch span log₂(EC₉₀/EC₁₀)",
+          value: switchSpanLog2,
+          unit: "log₂-fold",
+        },
+        { label: "Karlin–Altschul E-value", value: eValue, unit: "" },
+        {
+          label: "Benjamini–Hochberg threshold pBH",
+          value: pBh,
+          unit: "",
+        },
+      ];
+      break;
+    }
+    case "bayes-opt-gp-acquisition": {
+      const ucb = values.gpMean + values.kappa * values.gpStd;
+      const zScore = (values.gpMean - values.fBest) / values.gpStd;
+      const f1 =
+        values.precision + values.recall === 0
+          ? 0
+          : (2 * values.precision * values.recall) /
+            (values.precision + values.recall);
+      const dice = (2 * values.iou) / (1 + values.iou);
+      const ridgeShrink = 1 / (1 + values.lambdaRatio);
+      result = [
+        {
+          label: "Upper Confidence Bound UCB = μ + κσ",
+          value: ucb,
+          unit: "",
+        },
+        {
+          label: "Standardized improvement z = (μ − fbest)/σ",
+          value: zScore,
+          unit: "",
+        },
+        { label: "Harmonic F₁ score", value: f1, unit: "" },
+        {
+          label: "Dice coefficient from IoU 2J/(1 + J)",
+          value: dice,
+          unit: "",
+        },
+        {
+          label: "1D ridge shrinkage factor 1/(1 + λ/s²)",
+          value: ridgeShrink,
+          unit: "",
+        },
       ];
       break;
     }

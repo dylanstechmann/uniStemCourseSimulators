@@ -33,7 +33,9 @@ from .hplc_column_triage import HplcColumnTriage
 from .hpsc_maintenance import HpscMaintenance
 from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
 from .media_prep import SupplementedMediumPreparation
+from .microfluidic_droplet_triage import MicrofluidicDropletTriageModel
 from .microgrid_relay_triage import MicrogridRelayTriageModel
+from .microscope_alignment_triage import FluorescenceMicroscopeTriageModel
 from .numerical_solver_triage import NumericalSolverTriageModel
 from .opamp_bench_triage import ElectronicBenchOpAmpTriage
 from .passaging import AdherentPassage
@@ -57,6 +59,7 @@ MODELS: dict[str, type[ProtocolModel]] = {
         AfmMechanobiologyTriageModel, CalorimetryGasTriageModel, ForcedOscillatorTriageModel,
         NumericalSolverTriageModel, ExperimentalAuditTriageModel,
         GammaMcaDeadtimeTriageModel,
+        FluorescenceMicroscopeTriageModel, MicrofluidicDropletTriageModel,
     )
 }
 

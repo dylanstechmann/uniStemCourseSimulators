@@ -176,7 +176,9 @@ describe("shared scientific tools route", () => {
         { timeout: 5000 },
       ),
     ).toBeInTheDocument();
-    expect(screen.getByLabelText("Replay seed (optional)")).toHaveValue("4242");
+    expect(await screen.findByLabelText("Replay seed (optional)")).toHaveValue(
+      "4242",
+    );
     expect(screen.getByRole("combobox", { name: "Mode" })).toHaveValue(
       "practice",
     );
@@ -936,5 +938,227 @@ describe("degree track hash deep-linking and QuickJump integration", () => {
       /Regenerative Medicine, Anti-Aging & Bioengineering/,
     );
     expect(trackCards[0].open).toBe(true);
+  });
+
+  it("routes #/tools?track=<id>, #/bench?track=<id>, and passes curriculum into MyLearningView on #/learning", async () => {
+    const benchProtocol = {
+      id: "electronic-bench-power-and-opamp-triage",
+      version: "0.1.0",
+      title: "Dual-rail bench PSU bring-up and op-amp amplifier fault triage",
+      layer: 0,
+      summary: "Check power rails and op-amp output offset.",
+      scenario: "Bench amplifier bring-up.",
+      actions: [
+        { name: "enable_power_rails", label: "Enable rails", params: [] },
+      ],
+      limitations: ["Formative practice only."],
+      sources: [],
+    };
+    const cellProtocol = {
+      ...benchProtocol,
+      id: "aseptic-medium-change-with-hidden-contamination",
+      title: "Aseptic medium change with hidden contamination",
+    };
+    const catalogCourses: Course[] = [
+      {
+        id: "cell-biology",
+        title: "Foundations of Cell and Molecular Biology",
+        description: "Reason about cell experiments.",
+        domain: "Life sciences",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.2.0",
+        lesson_count: 6,
+        limitations: [],
+        prerequisites: {
+          course_ids: [],
+          recommended_course_ids: [],
+          concurrent_course_ids: [],
+          knowledge: [],
+          statement: "",
+        },
+        outcomes: [],
+        lesson_objectives: [],
+        modules: [],
+        weeks: [],
+        syllabus_markdown: "Test syllabus.",
+        license: "CC-BY-4.0",
+        review_status: "unreviewed",
+        assessment_policy: {},
+      },
+      {
+        id: "circuits",
+        title: "Circuits I",
+        description: "Analyze resistive and RC circuits.",
+        domain: "Engineering",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.1.0",
+        lesson_count: 8,
+        limitations: [],
+        prerequisites: {
+          course_ids: [],
+          recommended_course_ids: [],
+          concurrent_course_ids: [],
+          knowledge: [],
+          statement: "",
+        },
+        outcomes: [],
+        lesson_objectives: [],
+        modules: [],
+        weeks: [],
+        syllabus_markdown: "Test syllabus.",
+        license: "CC-BY-4.0",
+        review_status: "unreviewed",
+        assessment_policy: {},
+      },
+    ];
+    const trackCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Cross-view track map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regenerative-medicine-bioengineering",
+          title: "Regenerative Medicine, Anti-Aging & Bioengineering",
+          goal: "Cell biology and biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology", "cell-culture-practice"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-electrical-computer-engineering",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuit analysis and embedded systems.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["circuits", "circuits-1"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: { id: "guest-track", email: null, is_guest: true },
+      csrf_token: "token",
+    });
+    vi.spyOn(api, "courses").mockResolvedValue(catalogCourses);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue(trackCurriculum);
+    vi.spyOn(api, "enrollments").mockResolvedValue([
+      {
+        course_id: "circuits",
+        content_version: "0.1.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+    ]);
+    vi.spyOn(api, "bookmarks").mockResolvedValue([]);
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      benchProtocol,
+      cellProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockResolvedValue(benchProtocol);
+
+    // 1. #/tools?track=<id>
+    window.location.hash = "/tools?track=track-electrical-computer-engineering";
+    const { unmount } = render(<App />);
+    expect(
+      await screen.findByText(
+        /Filtered to degree track:/,
+        {},
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Degree track")).toHaveValue(
+      "track-electrical-computer-engineering",
+    );
+    expect(
+      screen.getByRole("link", { name: "RC charging and discharging" }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Dilution" })).toBeNull();
+    unmount();
+
+    // 2. #/bench/<id>?seed=4242&mode=practice&track=<id>
+    window.location.hash =
+      "/bench/electronic-bench-power-and-opamp-triage?seed=4242&mode=practice&track=track-electrical-computer-engineering";
+    const { unmount: unmountBench } = render(<App />);
+    expect(
+      await screen.findByText(
+        /Filtered to degree track:/,
+        {},
+        { timeout: 5000 },
+      ),
+    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Degree track")).toHaveValue(
+      "track-electrical-computer-engineering",
+    );
+    expect(await screen.findByLabelText("Replay seed (optional)")).toHaveValue(
+      "4242",
+    );
+    expect(screen.getByRole("combobox", { name: "Mode" })).toHaveValue(
+      "practice",
+    );
+    expect(
+      screen.getByRole("link", { name: benchProtocol.title }),
+    ).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: cellProtocol.title })).toBeNull();
+    unmountBench();
+
+    // 3. #/learning receives curriculum and shows Degree track progress
+    window.location.hash = "/learning";
+    render(<App />);
+    expect(
+      await screen.findByRole("heading", { name: "Degree track progress" }),
+    ).toBeInTheDocument();
+    expect(
+      await screen.findByRole("link", {
+        name: "Track study tools for Electrical & Computer Engineering",
+      }),
+    ).toHaveAttribute(
+      "href",
+      "#/tools?track=track-electrical-computer-engineering",
+    );
   });
 });

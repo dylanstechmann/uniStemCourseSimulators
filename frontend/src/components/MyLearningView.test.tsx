@@ -1,6 +1,6 @@
 import { render, screen, within } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import type { CourseSummary, Enrollment } from "../types";
+import type { CourseSummary, CurriculumMap, Enrollment } from "../types";
 import { MyLearningView } from "./MyLearningView";
 
 const courses: CourseSummary[] = [
@@ -154,5 +154,356 @@ describe("MyLearningView personal study dashboard", () => {
       />,
     );
     expect(screen.getByText(/Bookmark courses from the/)).toBeInTheDocument();
+  });
+
+  it("renders sorted active Degree track progress with native progress bars, prerequisite-ready next courses, and track quick links", () => {
+    const extendedCourses: CourseSummary[] = [
+      ...courses,
+      {
+        id: "molecular-biology",
+        title: "Molecular Biology",
+        description: "Gene expression and regulation.",
+        domain: "Life sciences",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.2.0",
+        lesson_count: 10,
+        limitations: ["Partial package."],
+      },
+      {
+        id: "biomaterials",
+        title: "Biomaterials & Polymer Scaffolds",
+        description: "Polymer scaffolds for tissue engineering.",
+        domain: "Bioengineering",
+        level: "Year 3",
+        maturity: "partial",
+        version: "0.2.0",
+        lesson_count: 12,
+        limitations: ["Partial package."],
+      },
+      {
+        id: "embedded-systems",
+        title: "Embedded Systems",
+        description: "Microcontrollers and real-time sensing.",
+        domain: "Engineering",
+        level: "Year 3",
+        maturity: "partial",
+        version: "0.1.0",
+        lesson_count: 8,
+        limitations: ["Partial package."],
+      },
+    ];
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Test track curriculum.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "molecular-biology",
+          title: "Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Molecular mechanisms.",
+          prerequisites: {
+            course_ids: ["cell-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "Requires cell biology.",
+          },
+          package_id: "molecular-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biophysics",
+          title: "Biophysics",
+          domain: "Life sciences",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Mechanics and transport.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "No course prerequisites.",
+          },
+          package_id: "biophysics",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "biomaterials",
+          title: "Biomaterials & Polymer Scaffolds",
+          domain: "Bioengineering",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Scaffolds.",
+          prerequisites: {
+            course_ids: ["molecular-biology"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "Requires molecular biology.",
+          },
+          package_id: "biomaterials",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "queued-bioprinting",
+          title: "Tissue Engineering & Bioprinting",
+          domain: "Bioengineering",
+          level: "Year 4",
+          maturity: "catalog-only",
+          description: "Queued capstone.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: null,
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "embedded-systems",
+          title: "Embedded Systems",
+          domain: "Engineering",
+          level: "Year 3",
+          maturity: "partial",
+          description: "Embedded firmware.",
+          prerequisites: {
+            course_ids: ["circuits"],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "Requires Circuits I.",
+          },
+          package_id: "embedded-systems",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Cell biology to biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: ["molecular-biology", "biophysics"],
+          advanced_or_queued_course_ids: ["biomaterials", "queued-bioprinting"],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-ece",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuits and embedded systems.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["circuits"],
+          core_course_ids: ["embedded-systems"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-unstarted",
+          title: "Unstarted Track",
+          goal: "No enrolled courses yet.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["embedded-systems"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+    const enrollments: Enrollment[] = [
+      {
+        course_id: "cell-biology",
+        content_version: "0.4.0",
+        created_at: "2026-01-01T00:00:00Z",
+      },
+      {
+        course_id: "circuits",
+        content_version: "0.3.0",
+        created_at: "2026-01-02T00:00:00Z",
+      },
+    ];
+
+    render(
+      <MyLearningView
+        courses={extendedCourses}
+        enrollments={enrollments}
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+        curriculum={curriculum}
+      />,
+    );
+
+    const tracksSection = screen
+      .getByRole("heading", { name: "Degree track progress", level: 2 })
+      .closest("section")!;
+    const cards = Array.from(
+      tracksSection.querySelectorAll("article.learning-track-card"),
+    ) as HTMLElement[];
+
+    // Only active tracks (>= 1 enrolled course) shown, sorted by completion % desc (ECE 50% > Regen 20%).
+    expect(cards).toHaveLength(2);
+    expect(
+      within(cards[0]).getByRole("heading", {
+        name: "Electrical & Computer Engineering",
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+    expect(
+      within(cards[1]).getByRole("heading", {
+        name: "Regenerative Medicine & Bioengineering",
+        level: 3,
+      }),
+    ).toBeInTheDocument();
+    expect(within(tracksSection).queryByText("Unstarted Track")).toBeNull();
+
+    // Verify native <progress> attributes and stage counts on first card (ECE: 1/2)
+    const eceProgress = within(cards[0]).getByRole("progressbar", {
+      name: "1 of 2 courses enrolled · Foundation 1/1 · Core 0/1 · Advanced 0/0",
+    });
+    expect(eceProgress.tagName).toBe("PROGRESS");
+    expect(eceProgress).toHaveAttribute("value", "1");
+    expect(eceProgress).toHaveAttribute("max", "2");
+    expect(eceProgress).not.toHaveAttribute("tabindex");
+    expect(eceProgress.textContent).toBe("");
+    expect(
+      within(cards[0]).getByText("Self-study degree track · No credit"),
+    ).toBeInTheDocument();
+
+    // Prerequisite-ready next course on ECE: Embedded Systems (circuits is enrolled)
+    expect(
+      within(cards[0]).getByRole("link", { name: "Embedded Systems" }),
+    ).toHaveAttribute("href", "#/course/embedded-systems");
+
+    // Prerequisite-ready next courses on Regen:
+    // - Molecular Biology (prereq cell-biology is enrolled) -> INCLUDED
+    // - Biophysics (0 prereqs) -> INCLUDED
+    // - Biomaterials (prereq molecular-biology NOT enrolled) -> EXCLUDED
+    // - Tissue Engineering & Bioprinting (catalog-only, package_id null) -> EXCLUDED
+    const regenNext = cards[1].querySelector(
+      ".learning-next-courses",
+    ) as HTMLElement;
+    expect(
+      within(regenNext).getByRole("link", { name: "Molecular Biology" }),
+    ).toHaveAttribute("href", "#/course/molecular-biology");
+    expect(
+      within(regenNext).getByRole("link", { name: "Biophysics" }),
+    ).toHaveAttribute("href", "#/course/biophysics");
+    expect(
+      within(regenNext).queryByRole("link", {
+        name: "Biomaterials & Polymer Scaffolds",
+      }),
+    ).toBeNull();
+    expect(
+      within(regenNext).queryByText("Tissue Engineering & Bioprinting"),
+    ).toBeNull();
+
+    // Quick-action links with unique disambiguated accessible names
+    expect(
+      within(cards[1]).getByRole("link", {
+        name: "Open track: Regenerative Medicine & Bioengineering",
+      }),
+    ).toHaveAttribute("href", "#/courses?track=track-regen");
+    expect(
+      within(cards[1]).getByRole("link", {
+        name: "Track study tools for Regenerative Medicine & Bioengineering",
+      }),
+    ).toHaveAttribute("href", "#/tools?track=track-regen");
+    expect(
+      within(cards[1]).getByRole("link", {
+        name: "Track bench labs for Regenerative Medicine & Bioengineering",
+      }),
+    ).toHaveAttribute("href", "#/bench?track=track-regen");
+  });
+
+  it("shows a compact prompt to explore self-study degree tracks when enrolled in 0 track courses", () => {
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Empty progress map.",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-ece",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuits.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["circuits"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    render(
+      <MyLearningView
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        hasSession
+        needsVersionReview={false}
+        curriculum={curriculum}
+      />,
+    );
+
+    const tracksSection = screen
+      .getByRole("heading", { name: "Degree track progress", level: 2 })
+      .closest("section")!;
+    expect(
+      within(tracksSection).getByRole("link", {
+        name: "Explore self-study degree tracks",
+      }),
+    ).toHaveAttribute("href", "#/courses");
   });
 });

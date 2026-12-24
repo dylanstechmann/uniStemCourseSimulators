@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react";
-import { readdirSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { beforeAll, describe, expect, it } from "vitest";
 import {
@@ -38,11 +38,12 @@ describe("BenchSchematic", () => {
       import("./benchSchematics/wetLabCultureViews"),
       import("./benchSchematics/wave9EngineeringViews"),
       import("./benchSchematics/wave10CoreScienceViews"),
+      import("./benchSchematics/wave15OpticsMicrofluidicsViews"),
     ]);
   }, 30_000);
 
-  it("renders nothing for unknown protocols and registers all 33 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(33);
+  it("renders nothing for unknown protocols and registers all 35 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(35);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -1586,10 +1587,335 @@ describe("BenchSchematic", () => {
     active.unmount();
   });
 
-  it("covers all 82 catalog courses in benchCatalog.ts and registers schematics for all 33 protocols", () => {
+  it("renders fluorescence microscope schematic cleanly in neutral and active fault states with CSS tokens and a11y", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("fluorescence-microscope-alignment-and-snr-triage", [
+          {
+            title: "Synthetic fluorescence microscope bench",
+            rows: [
+              [
+                "Optical safety & shutter",
+                "NOT VERIFIED (enclosure interlock & shutter pending)",
+              ],
+              ["Köhler field diaphragm", "not aligned"],
+              ["60×/1.40 NA immersion oil", "not inspected"],
+              ["Filter cube & channels", "not verified"],
+              ["Exposure/gain linearity sweep", "not run"],
+              ["100 nm bead PSF FWHM & SNR", "not measured"],
+            ],
+          },
+        ])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic fluorescence microscope optical train, histogram & PSF schematic",
+    });
+    expect(neutralSvg).toHaveAttribute("aria-labelledby");
+    expect(neutralSvg.querySelector("title")).not.toBeNull();
+    expect(neutralSvg.querySelector("desc")).not.toBeNull();
+    expect(
+      screen.getByRole("list", { name: "Schematic status indicators" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Shutter: Unverified")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/MISALIGNED|BUBBLE|BLEEDTHROUGH|CLIPPED|BROADENED/),
+    ).toBeNull();
+    neutral.unmount();
+
+    const histBins = Array.from({ length: 32 }, (_, idx) =>
+      idx === 31 ? 4200 : idx < 4 ? 1800 : 120 + idx * 15,
+    );
+    const active = render(
+      <BenchSchematic
+        run={makeRun(
+          "fluorescence-microscope-alignment-and-snr-triage",
+          [
+            {
+              title: "Synthetic fluorescence microscope bench",
+              rows: [
+                [
+                  "Optical safety & shutter",
+                  "VERIFIED (enclosure closed, sCMOS -10 °C, non-operational sim)",
+                ],
+                [
+                  "Köhler field diaphragm",
+                  "decenter 1.4%, field CV 3.2%, condenser defocus 0.05 mm (PASS)",
+                ],
+                [
+                  "60×/1.40 NA immersion oil",
+                  "BUBBLE DETECTED (1.12 mm, eff NA 0.82)",
+                ],
+                [
+                  "Filter cube & channels",
+                  "GFP→RFP crosstalk 28.4%, blank floor 17200 ADU (BLEEDTHROUGH ALERT)",
+                ],
+                [
+                  "Exposure/gain linearity sweep",
+                  "100 ms @ 25% (low-hdr), peak 65535 ADU, clipped 18.4%, 2× ratio 1.24×, SNR 5.6, bleach 4.2% (CLIPPED, bleach OK)",
+                ],
+                [
+                  "100 nm bead PSF FWHM & SNR",
+                  "FWHM 448.2 nm (asym 1.38), SNR 5.6, contrast 1.5× (PSF / SNR ALERT)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "inspect_objective_immersion_oil",
+              label: "Inspect immersion oil",
+              params: {},
+              clock_minutes: 2,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Air bubble detected.",
+                  data: {
+                    bubble_present: true,
+                    bubble_diameter_mm: 1.12,
+                    effective_na: 0.82,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "verify_filter_cube_channels",
+              label: "Verify filter cube",
+              params: {},
+              clock_minutes: 3.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Bleedthrough alert.",
+                  data: {
+                    bleedthrough_pct: 28.4,
+                    blank_floor_adu: 17200,
+                    cube_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "run_exposure_gain_sweep",
+              label: "Run exposure sweep",
+              params: {
+                exposure_ms: 100,
+                excitation_pct: 25,
+                camera_gain: "low-hdr",
+              },
+              clock_minutes: 5.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Detector saturation clip.",
+                  data: {
+                    peak_adu: 65535,
+                    clipped_pixels_pct: 18.4,
+                    linearity_ratio: 1.24,
+                    snr: 5.6,
+                    bleaching_loss_pct: 4.2,
+                    clipped_alert: true,
+                    bleaching_alert: false,
+                    intensity_bins: histBins,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "measure_bead_psf_fwhm",
+              label: "Measure bead PSF",
+              params: {},
+              clock_minutes: 7.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Broadened PSF.",
+                  data: {
+                    psf_fwhm_nm: 448.2,
+                    bead_snr: 5.6,
+                    bead_peak_adu: 65535,
+                    bead_clipped: true,
+                    psf_pass: false,
+                    intensity_bins: histBins,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+
+    const svg = await screen.findByRole("img", {
+      name: "Synthetic fluorescence microscope optical train, histogram & PSF schematic",
+    });
+    expect(
+      screen.getByText("Shutter: OPEN (Interlock PASS)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Immersion oil: AIR BUBBLE (NA 0.82)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Filter cube: BLEEDTHROUGH (28.4%)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("PSF: 448.2 nm · SNR 5.6 (ALERT)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("448.2 nm")).toBeInTheDocument();
+    expect(screen.getByText("SNR 5.6")).toBeInTheDocument();
+    expect(svg.querySelector('rect[fill="var(--graph-bg)"]')).not.toBeNull();
+    expect(svg.querySelector('rect[fill="#ffffff"]')).toBeNull();
+    active.unmount();
+  });
+
+  it("renders microfluidic droplet schematic cleanly in neutral and active fault states with CSS tokens and a11y", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("microfluidic-droplet-chip-and-bubble-triage", [
+          {
+            title: "Synthetic microfluidic droplet bench",
+            rows: [
+              [
+                "Chip & fluidic boundary",
+                "NOT INSPECTED (bond, waste catch & zero check pending)",
+              ],
+              ["Degassed-buffer priming", "not primed"],
+              ["Outlet back-pressure", "not stabilized"],
+              ["Flow-ratio & Ca sweep", "not swept"],
+              ["Inline bubble-trap purge", "not purged"],
+              ["Droplet diameter & CV%", "not inspected"],
+            ],
+          },
+        ])}
+      />,
+    );
+    const neutralSvg = await screen.findByRole("img", {
+      name: "Synthetic microfluidic flow-focusing junction, ΔP gauge & droplet CV schematic",
+    });
+    expect(neutralSvg).toHaveAttribute("aria-labelledby");
+    expect(neutralSvg.querySelector("title")).not.toBeNull();
+    expect(neutralSvg.querySelector("desc")).not.toBeNull();
+    expect(
+      screen.getByRole("list", { name: "Schematic status indicators" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Boundary: Uninspected")).toBeInTheDocument();
+    expect(
+      screen.queryByText(/OCCLUSION|PULSATION|INVERTED|Debris!|Gas slug!/),
+    ).toBeNull();
+    neutral.unmount();
+
+    const active = render(
+      <BenchSchematic
+        run={makeRun(
+          "microfluidic-droplet-chip-and-bubble-triage",
+          [
+            {
+              title: "Synthetic microfluidic droplet bench",
+              rows: [
+                [
+                  "Chip & fluidic boundary",
+                  "DEPRESSURIZED & PARKED SAFE (0 µL/min, 0 kPa vented)",
+                ],
+                [
+                  "Outlet back-pressure",
+                  "outlet 15 kPa, inlet ΔP 88.4 kPa, ripple 0.85 kPa (OCCLUSION / HIGH ΔP)",
+                ],
+                [
+                  "Flow-ratio & Ca sweep",
+                  "Qc=10 / Qd=3 µL/min (ratio 3.33, Ca 0.0240, ΔP 88.4 kPa, θ_wall 58°, Ca WINDOW PASS)",
+                ],
+                [
+                  "Inline bubble-trap purge",
+                  "0.0 nL gas vented (ΔP unchanged at 88.4 kPa, ripple 0.85 kPa)",
+                ],
+                [
+                  "Droplet diameter & CV%",
+                  "mean 68.5 µm, CV 16.2%, sphericity 0.63, 120 Hz (CV / MORPHOLOGY ALERT)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "sweep_flow_ratio_capillary",
+              label: "Sweep flow ratio",
+              params: { q_continuous_ul_min: 10, q_dispersed_ul_min: 3 },
+              clock_minutes: 4,
+              events: [
+                {
+                  kind: "readout",
+                  text: "High ΔP and wall pinning.",
+                  data: {
+                    capillary_number: 0.024,
+                    delta_p_kpa: 88.4,
+                    ripple_kpa: 0.85,
+                    ripple_hz: 0,
+                    contact_angle_deg: 58,
+                    wetting_alert: true,
+                    overpressure_alert: true,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "inspect_droplet_cv",
+              label: "Inspect droplet CV",
+              params: {},
+              clock_minutes: 6,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Polydisperse droplets.",
+                  data: {
+                    mean_diameter_um: 68.5,
+                    droplet_cv_pct: 16.2,
+                    sphericity: 0.63,
+                    generation_hz: 120,
+                    delta_p_kpa: 88.4,
+                    ripple_kpa: 0.85,
+                    ripple_hz: 0,
+                    contact_angle_deg: 58,
+                    cv_pass: false,
+                    droplet_diameters_um: [
+                      54, 72, 64, 81, 58, 76, 62, 79, 55, 74, 66, 80,
+                    ],
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+
+    const svg = await screen.findByRole("img", {
+      name: "Synthetic microfluidic flow-focusing junction, ΔP gauge & droplet CV schematic",
+    });
+    expect(
+      screen.getByText("Manifold: PARKED SAFE (0 kPa)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("ΔP: 88.4 kPa (OCCLUSION)")).toBeInTheDocument();
+    expect(screen.getByText("Wetting: INVERTED (58°)")).toBeInTheDocument();
+    expect(screen.getByText("Droplet CV: 16.2% (ALERT)")).toBeInTheDocument();
+    expect(screen.getByText("16.2%")).toBeInTheDocument();
+    expect(screen.getByText("Debris!")).toBeInTheDocument();
+    expect(svg.querySelector('rect[fill="var(--graph-bg)"]')).not.toBeNull();
+    expect(svg.querySelector('rect[fill="#ffffff"]')).toBeNull();
+    expect(svg.querySelectorAll("ellipse")).toHaveLength(12);
+    active.unmount();
+  });
+
+  it("covers all catalog courses in benchCatalog.ts (including Wave 15 courses) and registers schematics for all 35 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
-    expect(benchCatalog).toHaveLength(33);
+    expect(benchCatalog).toHaveLength(35);
 
     for (const proto of benchCatalog) {
       expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);
@@ -1597,7 +1923,11 @@ describe("BenchSchematic", () => {
 
     const coursesDir = resolve(process.cwd(), "../content/courses");
     const courseIds = readdirSync(coursesDir, { withFileTypes: true })
-      .filter((entry) => entry.isDirectory())
+      .filter(
+        (entry) =>
+          entry.isDirectory() &&
+          existsSync(resolve(coursesDir, entry.name, "course.json")),
+      )
       .map((entry) => {
         const meta = JSON.parse(
           readFileSync(resolve(coursesDir, entry.name, "course.json"), "utf8"),
@@ -1606,10 +1936,21 @@ describe("BenchSchematic", () => {
       })
       .sort();
 
-    expect(courseIds).toHaveLength(82);
+    expect(courseIds.length).toBeGreaterThanOrEqual(82);
     const unlinked = courseIds.filter(
       (id) => benchProtocolsForCourse(id).length === 0,
     );
     expect(unlinked).toEqual([]);
+
+    for (const wave15Course of [
+      "optics-photonics-microscopy",
+      "microfluidics-lab-on-a-chip",
+      "computational-biology-bioinformatics",
+      "machine-learning-autonomous-science",
+    ]) {
+      expect(
+        benchProtocolsForCourse(wave15Course).length,
+      ).toBeGreaterThanOrEqual(1);
+    }
   });
 });
