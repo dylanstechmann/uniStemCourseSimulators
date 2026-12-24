@@ -1,0 +1,1790 @@
+{
+  "schema_version": "1.0",
+  "id": "machine-learning-autonomous-science",
+  "title": "Machine Learning, Optimization & Active Experimentation for Science & Labs",
+  "description": "First-principles machine learning, convex optimization, probabilistic calibration, and active experimentation for scientific discovery and autonomous laboratory loops, linking empirical risk minimization, bias-variance and ridge/LASSO regularization, gradient descent step-size conditioning and SGD variance, logistic/softmax classifiers, precision-recall under severe class imbalance, probability calibration (Brier score, ECE) and uncertainty quantification, neural-network backpropagation, convolutional microscopy segmentation (IoU/Dice), Gaussian process covariance kernels and posterior variance, Bayesian optimization acquisition functions (UCB, Expected Improvement) for DBTL loops, molecular/materials surrogates, batch active learning and stopping budgets, dataset leakage and distribution-shift failure audits, a synthetic DBTL/calibration lab, and an integrative audit and model-identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Computing",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-24 (0.2.0): Initial AI-assisted original Machine Learning, Optimization & Active Experimentation for Science & Labs course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 public practice items including 17 deterministic authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic rational-expression checks, and 2 fixed-axis interactive SVG graph checks, 80 retrieval cards, 3 synthetic CSV virtual-lab tables, optional synthetic DBTL surrogate-calibration-budget capstone guide with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessment entries). All third-party comparators and references are strictly link-only; zero external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "programming",
+      "linear-algebra",
+      "statistics",
+      "calculus-3"
+    ],
+    "recommended_course_ids": [
+      "numerical-methods",
+      "autonomous-labs-automation"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Python scientific scripting and reproducible data pipelines (programming)",
+      "Matrix decompositions, positive definiteness, and linear projections (linear-algebra)",
+      "Probability distributions, Bayes' theorem, variance, and statistical inference (statistics)",
+      "Multivariable gradients, Jacobians, Hessians, and constrained optimization (calculus-3)"
+    ],
+    "statement": "Recommended sequence: Programming, Linear Algebra, Statistics, and Calculus 3; recommend Numerical Methods and Autonomous Labs & Automation. These project-planned dependencies do not establish any university admission, accreditation, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "machine-learning-autonomous-science-outcome-1",
+      "description": "Formulate supervised learning problems as empirical risk minimization, decompose generalization error into bias, variance, and irreducible noise, and apply convex optimization conditioning (eta < 2/L) and regularization (ridge/LASSO) to scientific datasets.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "machine-learning-autonomous-science-outcome-2",
+      "description": "Build and evaluate probabilistic classifiers (logistic/softmax), precision-recall trade-offs under severe class imbalance, and probability calibration metrics (Brier score, expected calibration error) alongside uncertainty quantification.",
+      "bloom": "apply"
+    },
+    {
+      "id": "machine-learning-autonomous-science-outcome-3",
+      "description": "Derive and analyze feedforward neural-network backpropagation, gradient conditioning, convolutional feature-map geometry, and semantic segmentation overlap metrics (IoU/Dice) for synthetic microscopy phenotyping.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "machine-learning-autonomous-science-outcome-4",
+      "description": "Construct Gaussian process regression posteriors, kernel covariance models, Bayesian optimization acquisition functions (UCB, Expected Improvement), molecular/materials property surrogates, and batch active-learning stopping budgets for Design-Build-Test-Learn (DBTL) loops.",
+      "bloom": "apply"
+    },
+    {
+      "id": "machine-learning-autonomous-science-outcome-5",
+      "description": "Audit synthetic scientific ML pipelines for dataset leakage, covariate/plate distribution shift, spurious correlations, and calibration drift while preserving missing observations and invalid rows without silent imputation.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "machine-learning-autonomous-science-outcome-6",
+      "description": "Design and audit a coupled synthetic DBTL surrogate, calibration, acquisition, and experimental-budget pipeline, separating algebraic screening and model identifiability from autonomous physical-actuator authorization or clinical decision support.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "machine-learning-autonomous-science-1-objective-1",
+      "description": "Formulate supervised learning tasks via population risk, empirical risk, and Bayes-optimal predictors under squared and absolute losses.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-1-objective-2",
+      "description": "Derive and solve ordinary least squares normal equations and interpret fitted predictions as orthogonal projections.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-1-objective-3",
+      "description": "Decompose excess risk into approximation and estimation error and quantify degrees-of-freedom optimism in training MSE.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-objective-1",
+      "description": "Decompose expected test MSE into irreducible noise, squared bias, and estimator variance across model complexity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-objective-2",
+      "description": "Compute ridge regression estimators, SVD spectral filter factors, and effective degrees of freedom under collinearity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-objective-3",
+      "description": "Apply LASSO soft-thresholding and compare L1 sparsity against L2 shrinkage on standardized scientific features.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-objective-1",
+      "description": "Verify convexity, L-smoothness, and mu-strong convexity to establish exact gradient descent stability bounds (eta < 2/L).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-objective-2",
+      "description": "Compute condition-number-governed contraction rates and iteration bounds for full-batch gradient descent.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-objective-3",
+      "description": "Quantify mini-batch SGD gradient variance scaling and stationary noise floors under constant versus decaying step sizes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-1"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-objective-1",
+      "description": "Compute binary logistic probabilities, log-odds transformations, and odds-ratio effects from linear logits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-objective-2",
+      "description": "Derive binary cross-entropy gradients and Hessian convexity, and explain why L2 regularization prevents separable weight divergence.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-objective-3",
+      "description": "Evaluate shift-stabilized multiclass softmax probabilities and categorical cross-entropy losses for scientific phenotyping.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-objective-1",
+      "description": "Quantify how severe class imbalance alters precision via Bayes' theorem while leaving ROC coordinates invariant.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-objective-2",
+      "description": "Compute precision, recall, F1, and F_beta harmonic scores to evaluate rare-event screening under class imbalance.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-objective-3",
+      "description": "Derive Bayes-optimal cost-sensitive probability thresholds and prior-odds corrections after training-set resampling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-objective-1",
+      "description": "Compute Expected Calibration Error (ECE) and Brier score reliability-resolution-uncertainty decompositions on validation bins.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-objective-2",
+      "description": "Apply post-hoc temperature scaling to overconfident logits while preserving ranking order and AUROC.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-objective-3",
+      "description": "Separate aleatoric from epistemic uncertainty and state the exchangeability requirement of split conformal intervals.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-objective-1",
+      "description": "Count feedforward neural network parameters and explain why nonlinear activations prevent multi-layer affine collapse.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-3"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-objective-2",
+      "description": "Trace forward passes and reverse-mode backpropagation chain-rule gradients through multi-layer ReLU networks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-3"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-objective-3",
+      "description": "Compute Xavier/Glorot and He initialization scales and diagnose vanishing gradients and dying-ReLU regimes.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-3"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-objective-1",
+      "description": "Calculate 2D convolutional output feature-map sizes and spatial weight-sharing parameter counts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-3"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-objective-2",
+      "description": "Compute effective receptive fields across stacked convolution and pooling layers and explain U-Net skip connections.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-3"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-objective-3",
+      "description": "Evaluate semantic segmentation IoU and Dice overlap metrics and diagnose cell-merging limitations in microscopy phenotyping.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-3"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-objective-1",
+      "description": "Evaluate stationary RBF and Matern covariance kernels and relate kernel smoothness and ARD lengthscales to physical priors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-objective-2",
+      "description": "Compute exact Gaussian process posterior means, latent posterior variances, and positive-definiteness stability guards.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-objective-3",
+      "description": "Interpret the GP log marginal likelihood data-fit versus log-determinant complexity trade-off.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-objective-1",
+      "description": "Compute GP-UCB acquisition profiles and tune exploration-exploitation balance across DBTL assay candidates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-objective-2",
+      "description": "Calculate Probability of Improvement and closed-form Expected Improvement from GP posterior means and standard deviations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-objective-3",
+      "description": "Diagnose Bayesian optimization breakdown under noisy incumbents, miscalibrated surrogates, and high-dimensional boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-objective-1",
+      "description": "Compute permutation-invariant compositional statistics and Morgan/ECFP Tanimoto similarity kernels.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-objective-2",
+      "description": "Formulate message-passing neural network updates and Tanimoto GP posterior uncertainty for molecular/materials surrogates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-objective-3",
+      "description": "Evaluate Mahalanobis applicability-domain distance, activity cliffs, and Murcko scaffold splitting versus random splits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4",
+        "machine-learning-autonomous-science-outcome-5"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-objective-1",
+      "description": "Compute rank-1 GP posterior variance updates and submodular mutual information gain for diverse parallel assay batches.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-objective-2",
+      "description": "Calculate BALD epistemic disagreement scores to separate reducible model uncertainty from irreducible aleatoric ambiguity.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-objective-3",
+      "description": "Evaluate experimental stopping benefit-to-cost ratios (BCR_stop) and critique myopic one-step stopping limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4",
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-13-objective-1",
+      "description": "Diagnose preprocessing, replicate/scaffold-group, post-outcome target, and adaptive test-tuning leakage in scientific pipelines.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-5"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-13-objective-2",
+      "description": "Quantify covariate shift via Population Stability Index (PSI) and Kish effective sample size while distinguishing label shift and concept drift.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-5"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-13-objective-3",
+      "description": "Audit spurious batch-correlation shortcuts and identify blind spots of univariate shift diagnostics.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-5"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-14-objective-1",
+      "description": "Reconcile synthetic DBTL campaign tables by enforcing sigma_*^2 > 0 guards before computing UCB, Expected Improvement, and BCR_stop.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4",
+        "machine-learning-autonomous-science-outcome-5"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-14-objective-2",
+      "description": "Compute valid-bin ECE, Murphy Brier components, and shift/leakage F1 gaps while preserving missing cells without zero-filling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-2",
+        "machine-learning-autonomous-science-outcome-5"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-14-objective-3",
+      "description": "Report invalid-row flags, partial evaluability, and explicit non-operational boundaries in a synthetic virtual-lab audit.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-5",
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-15-objective-1",
+      "description": "Construct a reproducible five-link synthetic DBTL audit pipeline documenting units, formulas, validity guards, and synthetic provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-15-objective-2",
+      "description": "Screen rehearsal and evaluation candidates per link against declared synthetic thresholds without collapsing failures into a single score.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-5",
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-15-objective-3",
+      "description": "Separate synthetic algebraic screening and arbitrary utility scaling from physical-actuator authorization and clinical decision support.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-16-objective-1",
+      "description": "Apply analytical Expected Improvement partial derivatives (Phi(z), phi(z)) to predict first-order sensitivity across coupled DBTL links.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-4",
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-16-objective-2",
+      "description": "Quantify how small perturbations in epistemic uncertainty sigma_* or assay cost flip near-boundary stopping decisions.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-5",
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-16-objective-3",
+      "description": "Diagnose multiplicative scaling degeneracies and scalar collapse across coupled surrogate-calibration-acquisition-budget chains.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-17-objective-1",
+      "description": "Derive single-distance GP lengthscale-noise degeneracy curves and distinguish structural from practical identifiability.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-5",
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-17-objective-2",
+      "description": "Quantify model separation across competing probe distances and design minimal orthogonal probes (technical replicates plus intermediate distances).",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-17-objective-3",
+      "description": "Separate model-invariant bounds from non-identifiable parameter claims and distinguish pairwise discrimination from physical validation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "machine-learning-autonomous-science-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Supervised learning & empirical risk minimization",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-1"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Bias-variance decomposition, ridge & LASSO regularization",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-2"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Convex optimization, gradient descent conditioning & SGD variance",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-3"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Logistic & softmax probabilistic classifiers",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-4"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Precision-recall, F-scores & thresholding under severe class imbalance",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-5"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Probability calibration (Brier score, ECE) & uncertainty quantification",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-6"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Feedforward neural networks, backpropagation & gradient conditioning",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-7"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Convolutional feature maps & microscopy semantic segmentation (IoU/Dice)",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-8"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Gaussian process regression, covariance kernels & posterior variance",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-9"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Bayesian optimization acquisition functions (UCB, EI) for DBTL loops",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-10"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Molecular & materials property surrogate modeling",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-11"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Active learning batch selection, stopping budgets & leakage/shift failure audits",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-12",
+          "machine-learning-autonomous-science-13"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-12-practice",
+          "machine-learning-autonomous-science-13-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Synthetic DBTL & calibration virtual lab plus capstone audit guide",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-14",
+          "machine-learning-autonomous-science-15"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-14-lab",
+          "machine-learning-autonomous-science-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative surrogate-DBTL synthesis, kernel-noise identifiability & capstone case",
+        "lesson_ids": [
+          "machine-learning-autonomous-science-16",
+          "machine-learning-autonomous-science-17"
+        ],
+        "assessment_ids": [
+          "machine-learning-autonomous-science-16-practice",
+          "machine-learning-autonomous-science-17-practice",
+          "machine-learning-autonomous-science-integrative-project",
+          "machine-learning-autonomous-science-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "machine-learning-autonomous-science-module-1",
+      "title": "Supervised Learning & Empirical Risk Minimization",
+      "source_ids": [
+        "mlas-mit-6-036",
+        "mlas-mit-6-867",
+        "mlas-mit-6-867-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-1",
+          "title": "Supervised Learning & Empirical Risk Minimization",
+          "reading": "modules/01-supervised-learning-erm.md",
+          "worked_example": "Fitting an affine OLS line to four synthetic enzyme-rate pairs (1, 3.0), (2, 5.2), (3, 6.8), and (4, 9.0) gives slope 1.96, intercept 1.10, and training MSE 0.0180 squared units, whereas the unbiased degrees-of-freedom variance estimate SSE/(n - 2) is twice as large (0.0360) and a held-out extrapolation point at x = 5 incurs squared error 0.0900.",
+          "objectives": [
+            "machine-learning-autonomous-science-1-objective-1",
+            "machine-learning-autonomous-science-1-objective-2",
+            "machine-learning-autonomous-science-1-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-1:erm-mse-residuals",
+            "machine-learning-autonomous-science-1:erm-mae-residuals",
+            "machine-learning-autonomous-science-1:ols-slope-normal-eq",
+            "machine-learning-autonomous-science-1:expected-training-mse-optimism",
+            "machine-learning-autonomous-science-1:erm-dof-reconciliation",
+            "machine-learning-autonomous-science-1:erm-principles-select",
+            "machine-learning-autonomous-science-1:erm-excess-risk-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-1-card-1",
+            "machine-learning-autonomous-science-1-card-2",
+            "machine-learning-autonomous-science-1-card-3",
+            "machine-learning-autonomous-science-1-card-4",
+            "machine-learning-autonomous-science-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-2",
+      "title": "Bias-Variance Decomposition, Ridge & LASSO Regularization",
+      "source_ids": [
+        "mlas-mit-6-036",
+        "mlas-mit-6-867",
+        "mlas-mit-18-065"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-2",
+          "title": "Bias-Variance Decomposition, Ridge & LASSO Regularization",
+          "reading": "modules/02-bias-variance-regularization.md",
+          "worked_example": "On an orthonormal two-feature synthetic assay with OLS coordinates z1 = 4.20 and z2 = 0.65 at penalty lambda = 0.80, ridge shrinks both proportionally to 2.3333 and 0.3611 (effective degrees of freedom 1.1111), whereas LASSO soft-thresholding keeps w1 = 3.4000 and sets w2 identically to zero; in a companion decomposition, adding 0.21 squared bias cuts variance by 1.47, reducing expected test MSE by 47.7%.",
+          "objectives": [
+            "machine-learning-autonomous-science-2-objective-1",
+            "machine-learning-autonomous-science-2-objective-2",
+            "machine-learning-autonomous-science-2-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-2:bias-variance-total-mse",
+            "machine-learning-autonomous-science-2:ridge-1d-estimate",
+            "machine-learning-autonomous-science-2:ridge-effective-dof",
+            "machine-learning-autonomous-science-2:lasso-soft-threshold",
+            "machine-learning-autonomous-science-2:ridge-lasso-orthonormal-audit",
+            "machine-learning-autonomous-science-2:regularization-properties-select",
+            "machine-learning-autonomous-science-2:lasso-collinear-choice",
+            "machine-learning-autonomous-science-2:symbolic-ridge-1d-estimator",
+            "machine-learning-autonomous-science-2:graph-bias-variance-ucurve"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-2-card-1",
+            "machine-learning-autonomous-science-2-card-2",
+            "machine-learning-autonomous-science-2-card-3",
+            "machine-learning-autonomous-science-2-card-4",
+            "machine-learning-autonomous-science-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-3",
+      "title": "Convex Optimization, Gradient Descent Conditioning & SGD Variance",
+      "source_ids": [
+        "mlas-mit-18-065",
+        "mlas-mit-6-036",
+        "mlas-mit-6-867"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-3",
+          "title": "Convex Optimization, Gradient Descent Conditioning & SGD Variance",
+          "reading": "modules/03-convex-optimization-gd-sgd.md",
+          "worked_example": "A strongly convex synthetic spectroscopic quadratic with Hessian bounds L = 20.0 and mu = 2.0 (condition number 10.0) has strict stability limit eta_max = 0.100, optimal constant step size 0.09091, and contraction rate 9/11 = 0.8182 requiring 23 steps for a 100-fold error drop; constant-step SGD at eta = 0.05, gradient variance 16.0, and batch size 32 stalls at excess-risk floor 0.125 unless eta decays or batch size doubles.",
+          "objectives": [
+            "machine-learning-autonomous-science-3-objective-1",
+            "machine-learning-autonomous-science-3-objective-2",
+            "machine-learning-autonomous-science-3-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-3:gd-stability-ceiling",
+            "machine-learning-autonomous-science-3:gd-optimal-contraction",
+            "machine-learning-autonomous-science-3:gd-iterations-100x",
+            "machine-learning-autonomous-science-3:sgd-stationary-noise-floor",
+            "machine-learning-autonomous-science-3:gd-conditioning-audit",
+            "machine-learning-autonomous-science-3:convex-opt-select",
+            "machine-learning-autonomous-science-3:feature-scaling-kappa-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-3-card-1",
+            "machine-learning-autonomous-science-3-card-2",
+            "machine-learning-autonomous-science-3-card-3",
+            "machine-learning-autonomous-science-3-card-4",
+            "machine-learning-autonomous-science-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-4",
+      "title": "Logistic & Softmax Probabilistic Classifiers",
+      "source_ids": [
+        "mlas-mit-6-036",
+        "mlas-mit-6-867",
+        "mlas-scikit-docs"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-4",
+          "title": "Logistic & Softmax Probabilistic Classifiers",
+          "reading": "modules/04-logistic-softmax-classifiers.md",
+          "worked_example": "A synthetic enzyme-inhibition logistic classifier with weights (1.60, -0.90) and intercept -0.40 evaluated at x = (1.50, 0.80) produces logit z = 1.28, probability 0.78245, odds 3.5966, and positive-label cross-entropy 0.24533 nats, while shift-stabilizing a 3-class phenotype logit vector (2.0, 1.0, 0.0) gives class probabilities (0.66524, 0.24473, 0.09003) without exponent overflow.",
+          "objectives": [
+            "machine-learning-autonomous-science-4-objective-1",
+            "machine-learning-autonomous-science-4-objective-2",
+            "machine-learning-autonomous-science-4-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-4:logistic-sigmoid-prob",
+            "machine-learning-autonomous-science-4:logistic-odds-multiplier",
+            "machine-learning-autonomous-science-4:binary-cross-entropy-single",
+            "machine-learning-autonomous-science-4:softmax-class-probability",
+            "machine-learning-autonomous-science-4:softmax-shift-and-separability",
+            "machine-learning-autonomous-science-4:logistic-softmax-select",
+            "machine-learning-autonomous-science-4:logistic-threshold-boundary-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-4-card-1",
+            "machine-learning-autonomous-science-4-card-2",
+            "machine-learning-autonomous-science-4-card-3",
+            "machine-learning-autonomous-science-4-card-4",
+            "machine-learning-autonomous-science-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-5",
+      "title": "Precision-Recall, F-Scores & Thresholding Under Severe Class Imbalance",
+      "source_ids": [
+        "mlas-mit-6-036",
+        "mlas-scikit-docs",
+        "mlas-nist-ai-rmf"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-5",
+          "title": "Precision-Recall, F-Scores & Thresholding Under Severe Class Imbalance",
+          "reading": "modules/05-precision-recall-class-imbalance.md",
+          "worked_example": "On a synthetic 10,000-compound screen with 1.0% hit prevalence (100 actives), achieving TP = 80 and FP = 120 yields 98.60% accuracy (worse than an all-negative trivial rule at 99.00%), precision 0.4000, recall 0.8000, F1 = 0.5333, and F2 = 0.6667; when missing a hit costs 4 times a false confirmation, the Bayes-optimal threshold drops from 0.50 to 0.200.",
+          "objectives": [
+            "machine-learning-autonomous-science-5-objective-1",
+            "machine-learning-autonomous-science-5-objective-2",
+            "machine-learning-autonomous-science-5-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-5:rare-event-bayes-precision",
+            "machine-learning-autonomous-science-5:f1-from-pr",
+            "machine-learning-autonomous-science-5:f2-recall-weighted",
+            "machine-learning-autonomous-science-5:cost-sensitive-threshold",
+            "machine-learning-autonomous-science-5:imbalanced-confusion-audit",
+            "machine-learning-autonomous-science-5:imbalance-metrics-select",
+            "machine-learning-autonomous-science-5:f1-harmonic-collapse-choice",
+            "machine-learning-autonomous-science-5:symbolic-f1-harmonic-mean"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-5-card-1",
+            "machine-learning-autonomous-science-5-card-2",
+            "machine-learning-autonomous-science-5-card-3",
+            "machine-learning-autonomous-science-5-card-4",
+            "machine-learning-autonomous-science-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-6",
+      "title": "Probability Calibration (Brier Score, ECE) & Uncertainty Quantification",
+      "source_ids": [
+        "mlas-mit-6-867",
+        "mlas-nist-ai-rmf",
+        "mlas-scikit-docs"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-6",
+          "title": "Probability Calibration (Brier Score, ECE) & Uncertainty Quantification",
+          "reading": "modules/06-calibration-uncertainty-quantification.md",
+          "worked_example": "Across 500 synthetic validation assays binned into three reliability groups with sizes (200, 150, 150) and overconfident gaps (0.04, 0.05, 0.10), Expected Calibration Error is 0.0610 and the three-term Murphy Brier score equals 0.00439 - 0.07112 + 0.24788 = 0.18115; scaling a raw logit z = 2.40 by post-hoc temperature T = 1.50 lowers predicted probability from 0.9168 to 0.8320 without changing AUROC.",
+          "objectives": [
+            "machine-learning-autonomous-science-6-objective-1",
+            "machine-learning-autonomous-science-6-objective-2",
+            "machine-learning-autonomous-science-6-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-6:ece-three-bins",
+            "machine-learning-autonomous-science-6:brier-score-four-samples",
+            "machine-learning-autonomous-science-6:temperature-scaling-prob",
+            "machine-learning-autonomous-science-6:total-predictive-std",
+            "machine-learning-autonomous-science-6:calibration-reliability-audit",
+            "machine-learning-autonomous-science-6:calibration-uq-select",
+            "machine-learning-autonomous-science-6:conformal-exchangeability-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-6-card-1",
+            "machine-learning-autonomous-science-6-card-2",
+            "machine-learning-autonomous-science-6-card-3",
+            "machine-learning-autonomous-science-6-card-4",
+            "machine-learning-autonomous-science-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-7",
+      "title": "Feedforward Neural Networks, Backpropagation Chain Rule & Gradient Conditioning",
+      "source_ids": [
+        "mlas-mit-6-036",
+        "mlas-mit-18-065",
+        "mlas-mit-6-867"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-7",
+          "title": "Feedforward Neural Networks, Backpropagation Chain Rule & Gradient Conditioning",
+          "reading": "modules/07-neural-networks-backpropagation.md",
+          "worked_example": "Tracing a 2-layer scalar ReLU network (w1 = 0.50, b1 = 0.20, w2 = 1.50, b2 = 0.10) at input x = 2.0 and target y = 4.0 produces forward pre-activation 1.20, prediction 1.90, squared loss 2.205, output adjoint -2.10, hidden adjoint -3.15, and exact input-weight gradient dL/dw1 = -6.30, while a 128-input ReLU layer uses He std sqrt(2/128) = 0.125 to preserve activation variance.",
+          "objectives": [
+            "machine-learning-autonomous-science-7-objective-1",
+            "machine-learning-autonomous-science-7-objective-2",
+            "machine-learning-autonomous-science-7-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-7:mlp-parameter-count",
+            "machine-learning-autonomous-science-7:backprop-2layer-relu-dw1",
+            "machine-learning-autonomous-science-7:he-initialization-std",
+            "machine-learning-autonomous-science-7:glorot-initialization-std",
+            "machine-learning-autonomous-science-7:backprop-dying-relu-audit",
+            "machine-learning-autonomous-science-7:nn-backprop-select",
+            "machine-learning-autonomous-science-7:small-data-mlp-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-7-card-1",
+            "machine-learning-autonomous-science-7-card-2",
+            "machine-learning-autonomous-science-7-card-3",
+            "machine-learning-autonomous-science-7-card-4",
+            "machine-learning-autonomous-science-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-8",
+      "title": "Convolutional Feature Maps & Semantic Segmentation Metrics (IoU/Dice) for Microscopy",
+      "source_ids": [
+        "mlas-mit-6-036",
+        "mlas-mit-18-065",
+        "mlas-nist-ai-rmf"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-8",
+          "title": "Convolutional Feature Maps & Semantic Segmentation Metrics (IoU/Dice) for Microscopy",
+          "reading": "modules/08-cnn-microscopy-segmentation.md",
+          "worked_example": "Passing a 64 x 64 three-channel synthetic fluorescence tile through 16 stride-1 3 x 3 filters (448 parameters), 2 x 2 stride-2 max pooling, and 32 unpadded 3 x 3 filters produces a 30 x 30 x 32 map with an 8 x 8 pixel receptive field; on a 10,000-pixel nuclei mask with TP = 720, FP = 180, and FN = 100, foreground IoU is 0.7200 and Dice is 2(0.72)/1.72 = 0.83721.",
+          "objectives": [
+            "machine-learning-autonomous-science-8-objective-1",
+            "machine-learning-autonomous-science-8-objective-2",
+            "machine-learning-autonomous-science-8-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-8:conv2d-output-size",
+            "machine-learning-autonomous-science-8:conv2d-param-count",
+            "machine-learning-autonomous-science-8:cnn-receptive-field",
+            "machine-learning-autonomous-science-8:segmentation-iou-pixels",
+            "machine-learning-autonomous-science-8:segmentation-dice-and-merging",
+            "machine-learning-autonomous-science-8:cnn-segmentation-select",
+            "machine-learning-autonomous-science-8:unet-skip-connection-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-8-card-1",
+            "machine-learning-autonomous-science-8-card-2",
+            "machine-learning-autonomous-science-8-card-3",
+            "machine-learning-autonomous-science-8-card-4",
+            "machine-learning-autonomous-science-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-9",
+      "title": "Gaussian Process Regression, Covariance Kernels & Posterior Variance",
+      "source_ids": [
+        "mlas-mit-6-867",
+        "mlas-mit-6-867-syllabus",
+        "mlas-scikit-docs"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-9",
+          "title": "Gaussian Process Regression, Covariance Kernels & Posterior Variance",
+          "reading": "modules/09-gaussian-processes-kernels.md",
+          "worked_example": "A zero-mean 1D RBF Gaussian process (prior signal variance 4.0, lengthscale 1.0, observation noise variance 0.25) conditioned on two symmetric synthetic assays y1 = 6.0 at x = 0 and y2 = 10.0 at x = 2 yields midpoint posterior mean 8.1017 units, latent posterior variance 1.54303 squared units (std 1.2422), and noisy observation std 1.3390 units via exact Schur conditioning.",
+          "objectives": [
+            "machine-learning-autonomous-science-9-objective-1",
+            "machine-learning-autonomous-science-9-objective-2",
+            "machine-learning-autonomous-science-9-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-9:rbf-kernel-eval",
+            "machine-learning-autonomous-science-9:matern32-kernel-eval",
+            "machine-learning-autonomous-science-9:gp-1pt-posterior-var",
+            "machine-learning-autonomous-science-9:gp-1pt-posterior-mean",
+            "machine-learning-autonomous-science-9:gp-2pt-symmetric-audit",
+            "machine-learning-autonomous-science-9:gp-kernels-select",
+            "machine-learning-autonomous-science-9:matern-vs-rbf-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-9-card-1",
+            "machine-learning-autonomous-science-9-card-2",
+            "machine-learning-autonomous-science-9-card-3",
+            "machine-learning-autonomous-science-9-card-4",
+            "machine-learning-autonomous-science-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-10",
+      "title": "Bayesian Optimization Acquisition Functions (UCB, Expected Improvement) for DBTL Loops",
+      "source_ids": [
+        "mlas-mit-6-867",
+        "mlas-scikit-docs",
+        "mlas-nist-ai-rmf"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-10",
+          "title": "Bayesian Optimization Acquisition Functions (UCB, Expected Improvement) for DBTL Loops",
+          "reading": "modules/10-bayesian-optimization-dbtl.md",
+          "worked_example": "Against incumbent best yield y+ = 10.00 units, exploitation-leaning Candidate A (mu = 10.40, sigma = 0.40) scores higher Probability of Improvement (0.8413 vs. 0.4013) than exploration-leaning Candidate B (mu = 9.60, sigma = 1.60), yet Candidate B wins both GP-UCB at kappa = 2.0 (12.80 vs. 11.20 units) and Expected Improvement (0.4582 vs. 0.4333 units) thanks to its large epistemic upper tail.",
+          "objectives": [
+            "machine-learning-autonomous-science-10-objective-1",
+            "machine-learning-autonomous-science-10-objective-2",
+            "machine-learning-autonomous-science-10-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-10:bo-ucb-score",
+            "machine-learning-autonomous-science-10:bo-pi-score",
+            "machine-learning-autonomous-science-10:bo-ei-exploit",
+            "machine-learning-autonomous-science-10:bo-ei-explore",
+            "machine-learning-autonomous-science-10:bo-zero-z-ei-audit",
+            "machine-learning-autonomous-science-10:bo-acquisition-select",
+            "machine-learning-autonomous-science-10:bo-highdim-boundary-choice",
+            "machine-learning-autonomous-science-10:graph-gp-ucb-profile"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-10-card-1",
+            "machine-learning-autonomous-science-10-card-2",
+            "machine-learning-autonomous-science-10-card-3",
+            "machine-learning-autonomous-science-10-card-4",
+            "machine-learning-autonomous-science-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-11",
+      "title": "Molecular & Materials Property Surrogate Modeling",
+      "source_ids": [
+        "mlas-mit-6-867",
+        "mlas-mit-6-036",
+        "mlas-scikit-docs"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-11",
+          "title": "Molecular & Materials Property Surrogate Modeling",
+          "reading": "modules/11-molecular-materials-surrogates.md",
+          "worked_example": "Two synthetic organic semiconductor fingerprints with 48 and 40 active bits sharing 24 common bits yield Tanimoto similarity 24/64 = 0.3750; under a scaled Tanimoto bandgap GP (prior variance 0.64 eV^2, noise variance 0.04 eV^2), observing one compound cuts the query's variance by only 13.2% to posterior std 0.7452 eV, signaling extrapolation outside the close-analog domain.",
+          "objectives": [
+            "machine-learning-autonomous-science-11-objective-1",
+            "machine-learning-autonomous-science-11-objective-2",
+            "machine-learning-autonomous-science-11-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-11:tanimoto-similarity-bits",
+            "machine-learning-autonomous-science-11:tanimoto-gp-bandgap-std",
+            "machine-learning-autonomous-science-11:stoichiometric-electronegativity-std",
+            "machine-learning-autonomous-science-11:mahalanobis-applicability-distance",
+            "machine-learning-autonomous-science-11:scaffold-split-and-tanimoto",
+            "machine-learning-autonomous-science-11:molecular-surrogate-select",
+            "machine-learning-autonomous-science-11:mpnn-permutation-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-11-card-1",
+            "machine-learning-autonomous-science-11-card-2",
+            "machine-learning-autonomous-science-11-card-3",
+            "machine-learning-autonomous-science-11-card-4",
+            "machine-learning-autonomous-science-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-12",
+      "title": "Active Learning Batch Selection & Experimental Stopping Budgets",
+      "source_ids": [
+        "mlas-mit-6-867",
+        "mlas-mit-6-867-syllabus",
+        "mlas-nist-ai-rmf"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-12",
+          "title": "Active Learning Batch Selection & Experimental Stopping Budgets",
+          "reading": "modules/12-active-learning-stopping-budgets.md",
+          "worked_example": "Selecting batch point x1 (variance 3.00, noise 0.20) reduces correlated candidate x2's posterior variance from 2.80 down to 2.80 - 2.40^2/3.20 = 1.00 before the plate runs; meanwhile a 2-model ensemble predicting (0.90, 0.10) scores BALD = 0.3681 nats versus 0.0000 for pure aleatoric (0.50, 0.50), and max EI = 0.45 units at V0 = 8.0 and cost 4.0 gives BCR_stop = 0.900, triggering campaign halt.",
+          "objectives": [
+            "machine-learning-autonomous-science-12-objective-1",
+            "machine-learning-autonomous-science-12-objective-2",
+            "machine-learning-autonomous-science-12-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-12:rank1-batch-variance-update",
+            "machine-learning-autonomous-science-12:bald-epistemic-nats",
+            "machine-learning-autonomous-science-12:stopping-bcr-ratio",
+            "machine-learning-autonomous-science-12:gp-1pt-info-gain-nats",
+            "machine-learning-autonomous-science-12:batch-stopping-audit",
+            "machine-learning-autonomous-science-12:active-learning-select",
+            "machine-learning-autonomous-science-12:bald-vs-entropy-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-12-card-1",
+            "machine-learning-autonomous-science-12-card-2",
+            "machine-learning-autonomous-science-12-card-3",
+            "machine-learning-autonomous-science-12-card-4",
+            "machine-learning-autonomous-science-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-13",
+      "title": "Dataset Leakage, Distribution Shift & Spurious-Correlation Failure Audits",
+      "source_ids": [
+        "mlas-nist-ai-rmf",
+        "mlas-scikit-docs",
+        "mlas-mit-6-036"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-13",
+          "title": "Dataset Leakage, Distribution Shift & Spurious-Correlation Failure Audits",
+          "reading": "modules/13-leakage-shift-spurious-audits.md",
+          "worked_example": "Auditing a synthetic assay pipeline separates +0.120 F1 of leaky global-scaling/random-split inflation (0.900 vs. 0.780 clean scaffold-grouped ID) from -0.160 F1 of genuine OOD plate shift (0.780 to 0.620), while three-bin Population Stability Index reaches 0.5498 (major covariate shift) and four uneven importance weights (0.20, 0.20, 0.60, 3.00) collapse Kish effective sample size to 1.695.",
+          "objectives": [
+            "machine-learning-autonomous-science-13-objective-1",
+            "machine-learning-autonomous-science-13-objective-2",
+            "machine-learning-autonomous-science-13-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-13:psi-three-bins",
+            "machine-learning-autonomous-science-13:kish-effective-sample-size",
+            "machine-learning-autonomous-science-13:leakage-vs-shift-audit",
+            "machine-learning-autonomous-science-13:spurious-audit-structured",
+            "machine-learning-autonomous-science-13:leakage-shift-select",
+            "machine-learning-autonomous-science-13:post-outcome-leakage-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-13-card-1",
+            "machine-learning-autonomous-science-13-card-2",
+            "machine-learning-autonomous-science-13-card-3",
+            "machine-learning-autonomous-science-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-14",
+      "title": "Virtual Lab: Synthetic DBTL Bayesian Optimization, Calibration & Stopping Audit",
+      "source_ids": [
+        "mlas-scikit-docs",
+        "mlas-nist-ai-rmf",
+        "mlas-mit-6-867"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-14",
+          "title": "Virtual Lab: Synthetic DBTL Bayesian Optimization, Calibration & Stopping Audit",
+          "reading": "modules/14-virtual-lab-dbtl-bo-calibration.md",
+          "worked_example": "In labs/dbtl-bo-campaigns-synthetic.csv, row B1 passes the sigma_*^2 > 0 guard (1.44), yielding UCB = 13.00 units, EI = 0.7051 units, and BCR_stop = 1.0576, whereas row B5 (4.00 - 4.36 = -0.36) is flagged invalid, B4 preserves blank noise/cost, and B6 stops at BCR = 0.0540; preserving missing calibration bins 5 and 6 yields exact valid-bin ECE = 0.0500 and Brier score 0.1630.",
+          "objectives": [
+            "machine-learning-autonomous-science-14-objective-1",
+            "machine-learning-autonomous-science-14-objective-2",
+            "machine-learning-autonomous-science-14-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-14:lab-b1-ei",
+            "machine-learning-autonomous-science-14:lab-cal-ece-valid",
+            "machine-learning-autonomous-science-14:lab-b6-stopping-reconciliation",
+            "machine-learning-autonomous-science-14:lab-audit-structured",
+            "machine-learning-autonomous-science-14:lab-reconciliation-select",
+            "machine-learning-autonomous-science-14:lab-b2-vs-b1-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-14-card-1",
+            "machine-learning-autonomous-science-14-card-2",
+            "machine-learning-autonomous-science-14-card-3",
+            "machine-learning-autonomous-science-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-15",
+      "title": "Capstone Project Guide: Synthetic DBTL Surrogate, Calibration & Stopping-Budget Audit",
+      "source_ids": [
+        "mlas-nist-ai-rmf",
+        "mlas-mit-6-867",
+        "mlas-scikit-docs"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-15",
+          "title": "Capstone Project Guide: Synthetic DBTL Surrogate, Calibration & Stopping-Budget Audit",
+          "reading": "assignments/capstone-dbtl-audit-guide.md",
+          "worked_example": "Rehearsal candidate R_ML_1 passes all five synthetic capstone screens (RMSE 1.100, UCB 13.000, BCR_stop 1.0576, ECE 0.0350, OOD shift drop 0.0600), whereas R_ML_2 passes RMSE (1.000) and UCB (12.600) while failing BCR (0.0352), ECE (0.0800), and shift (0.1500), and candidate P_ML_4 triggers the mandatory invalid-posterior-variance flag (-0.20) rather than silent clipping.",
+          "objectives": [
+            "machine-learning-autonomous-science-15-objective-1",
+            "machine-learning-autonomous-science-15-objective-2",
+            "machine-learning-autonomous-science-15-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-15:capstone-rml1-rmse",
+            "machine-learning-autonomous-science-15:capstone-rml2-ece",
+            "machine-learning-autonomous-science-15:capstone-pml2-bcr-audit",
+            "machine-learning-autonomous-science-15:capstone-audit-structured",
+            "machine-learning-autonomous-science-15:capstone-select",
+            "machine-learning-autonomous-science-15:capstone-scope-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-15-card-1",
+            "machine-learning-autonomous-science-15-card-2",
+            "machine-learning-autonomous-science-15-card-3",
+            "machine-learning-autonomous-science-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-16",
+      "title": "Cumulative Synthesis: Coupled Surrogate-Calibration-Acquisition-Budget Chains",
+      "source_ids": [
+        "mlas-mit-6-867",
+        "mlas-mit-18-065",
+        "mlas-nist-ai-rmf"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-16",
+          "title": "Cumulative Synthesis: Coupled Surrogate-Calibration-Acquisition-Budget Chains",
+          "reading": "modules/15-cumulative-synthesis-surrogate-dbtl.md",
+          "worked_example": "Applying the exact Expected Improvement sensitivity derivative d(EI)/d(sigma_*) = phi(z) = 0.37738 to rehearsal candidate R_ML_1 shows that lowering epistemic std by -0.15 units (from 1.20 to 1.05) trims EI from 0.7051 to 0.6485 linearly (0.6489 exact) and pulls BCR_stop down from 1.0576 to 0.9734, flipping the coupled run/stop decision with RMSE and ECE unchanged.",
+          "objectives": [
+            "machine-learning-autonomous-science-16-objective-1",
+            "machine-learning-autonomous-science-16-objective-2",
+            "machine-learning-autonomous-science-16-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-16:synthesis-ei-linear-perturb",
+            "machine-learning-autonomous-science-16:synthesis-bcr-flipped-exact",
+            "machine-learning-autonomous-science-16:synthesis-coupled-flip-audit",
+            "machine-learning-autonomous-science-16:synthesis-chain-structured",
+            "machine-learning-autonomous-science-16:synthesis-select",
+            "machine-learning-autonomous-science-16:synthesis-boundary-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-16-card-1",
+            "machine-learning-autonomous-science-16-card-2",
+            "machine-learning-autonomous-science-16-card-3",
+            "machine-learning-autonomous-science-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "machine-learning-autonomous-science-module-17",
+      "title": "Case Analysis: Model Discrimination & Kernel-Noise-Prior Identifiability",
+      "source_ids": [
+        "mlas-mit-6-867",
+        "mlas-mit-6-867-syllabus",
+        "mlas-nist-ai-rmf"
+      ],
+      "lessons": [
+        {
+          "id": "machine-learning-autonomous-science-17",
+          "title": "Case Analysis: Model Discrimination & Kernel-Noise-Prior Identifiability",
+          "reading": "modules/16-case-analysis-model-identifiability.md",
+          "worked_example": "Competing 1D RBF GP surrogates G1 (ell = 1.00, noise variance 0.250) and G2 (ell = 1.25, noise variance 2.092) share prior variance 4.00 and match latent variance 2.615 at validation distance d = 1.0, yet separate by 1.1383 (4.55 sigma at u_v = 0.25, 7.14-fold predictive observation variance ratio) at an orthogonal technical replicate probe d = 0.0 versus only 0.2255 (0.90 sigma) at extrapolation d = 1.5.",
+          "objectives": [
+            "machine-learning-autonomous-science-17-objective-1",
+            "machine-learning-autonomous-science-17-objective-2",
+            "machine-learning-autonomous-science-17-objective-3"
+          ],
+          "question_ids": [
+            "machine-learning-autonomous-science-17:case-g1-g2-replicate-sep",
+            "machine-learning-autonomous-science-17:case-obs-var-ratio-d0",
+            "machine-learning-autonomous-science-17:case-extrapolation-d15-audit",
+            "machine-learning-autonomous-science-17:case-identifiability-structured",
+            "machine-learning-autonomous-science-17:case-identifiability-select",
+            "machine-learning-autonomous-science-17:case-orthogonal-probe-choice"
+          ],
+          "card_ids": [
+            "machine-learning-autonomous-science-17-card-1",
+            "machine-learning-autonomous-science-17-card-2",
+            "machine-learning-autonomous-science-17-card-3",
+            "machine-learning-autonomous-science-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "machine-learning-autonomous-science-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Supervised Learning & Empirical Risk Minimization practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "machine-learning-autonomous-science-1-objective-1",
+        "machine-learning-autonomous-science-1-objective-2",
+        "machine-learning-autonomous-science-1-objective-3",
+        "machine-learning-autonomous-science-outcome-1"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-1:erm-mse-residuals",
+        "machine-learning-autonomous-science-1:erm-mae-residuals",
+        "machine-learning-autonomous-science-1:ols-slope-normal-eq",
+        "machine-learning-autonomous-science-1:expected-training-mse-optimism",
+        "machine-learning-autonomous-science-1:erm-dof-reconciliation",
+        "machine-learning-autonomous-science-1:erm-principles-select",
+        "machine-learning-autonomous-science-1:erm-excess-risk-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bias-Variance Decomposition, Ridge & LASSO Regularization practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "machine-learning-autonomous-science-2-objective-1",
+        "machine-learning-autonomous-science-2-objective-2",
+        "machine-learning-autonomous-science-2-objective-3",
+        "machine-learning-autonomous-science-outcome-1"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-2:bias-variance-total-mse",
+        "machine-learning-autonomous-science-2:ridge-1d-estimate",
+        "machine-learning-autonomous-science-2:ridge-effective-dof",
+        "machine-learning-autonomous-science-2:lasso-soft-threshold",
+        "machine-learning-autonomous-science-2:ridge-lasso-orthonormal-audit",
+        "machine-learning-autonomous-science-2:regularization-properties-select",
+        "machine-learning-autonomous-science-2:lasso-collinear-choice",
+        "machine-learning-autonomous-science-2:symbolic-ridge-1d-estimator",
+        "machine-learning-autonomous-science-2:graph-bias-variance-ucurve"
+      ],
+      "points": 14
+    },
+    {
+      "id": "machine-learning-autonomous-science-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Convex Optimization, Gradient Descent Conditioning & SGD Variance practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "machine-learning-autonomous-science-3-objective-1",
+        "machine-learning-autonomous-science-3-objective-2",
+        "machine-learning-autonomous-science-3-objective-3",
+        "machine-learning-autonomous-science-outcome-1"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-3:gd-stability-ceiling",
+        "machine-learning-autonomous-science-3:gd-optimal-contraction",
+        "machine-learning-autonomous-science-3:gd-iterations-100x",
+        "machine-learning-autonomous-science-3:sgd-stationary-noise-floor",
+        "machine-learning-autonomous-science-3:gd-conditioning-audit",
+        "machine-learning-autonomous-science-3:convex-opt-select",
+        "machine-learning-autonomous-science-3:feature-scaling-kappa-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Logistic & Softmax Probabilistic Classifiers practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "machine-learning-autonomous-science-4-objective-1",
+        "machine-learning-autonomous-science-4-objective-2",
+        "machine-learning-autonomous-science-4-objective-3",
+        "machine-learning-autonomous-science-outcome-2"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-4:logistic-sigmoid-prob",
+        "machine-learning-autonomous-science-4:logistic-odds-multiplier",
+        "machine-learning-autonomous-science-4:binary-cross-entropy-single",
+        "machine-learning-autonomous-science-4:softmax-class-probability",
+        "machine-learning-autonomous-science-4:softmax-shift-and-separability",
+        "machine-learning-autonomous-science-4:logistic-softmax-select",
+        "machine-learning-autonomous-science-4:logistic-threshold-boundary-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Precision-Recall, F-Scores & Thresholding Under Severe Class Imbalance practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "machine-learning-autonomous-science-5-objective-1",
+        "machine-learning-autonomous-science-5-objective-2",
+        "machine-learning-autonomous-science-5-objective-3",
+        "machine-learning-autonomous-science-outcome-2"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-5:rare-event-bayes-precision",
+        "machine-learning-autonomous-science-5:f1-from-pr",
+        "machine-learning-autonomous-science-5:f2-recall-weighted",
+        "machine-learning-autonomous-science-5:cost-sensitive-threshold",
+        "machine-learning-autonomous-science-5:imbalanced-confusion-audit",
+        "machine-learning-autonomous-science-5:imbalance-metrics-select",
+        "machine-learning-autonomous-science-5:f1-harmonic-collapse-choice",
+        "machine-learning-autonomous-science-5:symbolic-f1-harmonic-mean"
+      ],
+      "points": 10
+    },
+    {
+      "id": "machine-learning-autonomous-science-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Probability Calibration (Brier Score, ECE) & Uncertainty Quantification practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "machine-learning-autonomous-science-6-objective-1",
+        "machine-learning-autonomous-science-6-objective-2",
+        "machine-learning-autonomous-science-6-objective-3",
+        "machine-learning-autonomous-science-outcome-2"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-6:ece-three-bins",
+        "machine-learning-autonomous-science-6:brier-score-four-samples",
+        "machine-learning-autonomous-science-6:temperature-scaling-prob",
+        "machine-learning-autonomous-science-6:total-predictive-std",
+        "machine-learning-autonomous-science-6:calibration-reliability-audit",
+        "machine-learning-autonomous-science-6:calibration-uq-select",
+        "machine-learning-autonomous-science-6:conformal-exchangeability-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Feedforward Neural Networks, Backpropagation Chain Rule & Gradient Conditioning practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "machine-learning-autonomous-science-7-objective-1",
+        "machine-learning-autonomous-science-7-objective-2",
+        "machine-learning-autonomous-science-7-objective-3",
+        "machine-learning-autonomous-science-outcome-3"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-7:mlp-parameter-count",
+        "machine-learning-autonomous-science-7:backprop-2layer-relu-dw1",
+        "machine-learning-autonomous-science-7:he-initialization-std",
+        "machine-learning-autonomous-science-7:glorot-initialization-std",
+        "machine-learning-autonomous-science-7:backprop-dying-relu-audit",
+        "machine-learning-autonomous-science-7:nn-backprop-select",
+        "machine-learning-autonomous-science-7:small-data-mlp-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Convolutional Feature Maps & Semantic Segmentation Metrics (IoU/Dice) for Microscopy practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "machine-learning-autonomous-science-8-objective-1",
+        "machine-learning-autonomous-science-8-objective-2",
+        "machine-learning-autonomous-science-8-objective-3",
+        "machine-learning-autonomous-science-outcome-3"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-8:conv2d-output-size",
+        "machine-learning-autonomous-science-8:conv2d-param-count",
+        "machine-learning-autonomous-science-8:cnn-receptive-field",
+        "machine-learning-autonomous-science-8:segmentation-iou-pixels",
+        "machine-learning-autonomous-science-8:segmentation-dice-and-merging",
+        "machine-learning-autonomous-science-8:cnn-segmentation-select",
+        "machine-learning-autonomous-science-8:unet-skip-connection-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Gaussian Process Regression, Covariance Kernels & Posterior Variance practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "machine-learning-autonomous-science-9-objective-1",
+        "machine-learning-autonomous-science-9-objective-2",
+        "machine-learning-autonomous-science-9-objective-3",
+        "machine-learning-autonomous-science-outcome-4"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-9:rbf-kernel-eval",
+        "machine-learning-autonomous-science-9:matern32-kernel-eval",
+        "machine-learning-autonomous-science-9:gp-1pt-posterior-var",
+        "machine-learning-autonomous-science-9:gp-1pt-posterior-mean",
+        "machine-learning-autonomous-science-9:gp-2pt-symmetric-audit",
+        "machine-learning-autonomous-science-9:gp-kernels-select",
+        "machine-learning-autonomous-science-9:matern-vs-rbf-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Bayesian Optimization Acquisition Functions (UCB, Expected Improvement) for DBTL Loops practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "machine-learning-autonomous-science-10-objective-1",
+        "machine-learning-autonomous-science-10-objective-2",
+        "machine-learning-autonomous-science-10-objective-3",
+        "machine-learning-autonomous-science-outcome-4"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-10:bo-ucb-score",
+        "machine-learning-autonomous-science-10:bo-pi-score",
+        "machine-learning-autonomous-science-10:bo-ei-exploit",
+        "machine-learning-autonomous-science-10:bo-ei-explore",
+        "machine-learning-autonomous-science-10:bo-zero-z-ei-audit",
+        "machine-learning-autonomous-science-10:bo-acquisition-select",
+        "machine-learning-autonomous-science-10:bo-highdim-boundary-choice",
+        "machine-learning-autonomous-science-10:graph-gp-ucb-profile"
+      ],
+      "points": 13
+    },
+    {
+      "id": "machine-learning-autonomous-science-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Molecular & Materials Property Surrogate Modeling practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "machine-learning-autonomous-science-11-objective-1",
+        "machine-learning-autonomous-science-11-objective-2",
+        "machine-learning-autonomous-science-11-objective-3",
+        "machine-learning-autonomous-science-outcome-4",
+        "machine-learning-autonomous-science-outcome-5"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-11:tanimoto-similarity-bits",
+        "machine-learning-autonomous-science-11:tanimoto-gp-bandgap-std",
+        "machine-learning-autonomous-science-11:stoichiometric-electronegativity-std",
+        "machine-learning-autonomous-science-11:mahalanobis-applicability-distance",
+        "machine-learning-autonomous-science-11:scaffold-split-and-tanimoto",
+        "machine-learning-autonomous-science-11:molecular-surrogate-select",
+        "machine-learning-autonomous-science-11:mpnn-permutation-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Active Learning Batch Selection & Experimental Stopping Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "machine-learning-autonomous-science-12-objective-1",
+        "machine-learning-autonomous-science-12-objective-2",
+        "machine-learning-autonomous-science-12-objective-3",
+        "machine-learning-autonomous-science-outcome-4",
+        "machine-learning-autonomous-science-outcome-6"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-12:rank1-batch-variance-update",
+        "machine-learning-autonomous-science-12:bald-epistemic-nats",
+        "machine-learning-autonomous-science-12:stopping-bcr-ratio",
+        "machine-learning-autonomous-science-12:gp-1pt-info-gain-nats",
+        "machine-learning-autonomous-science-12:batch-stopping-audit",
+        "machine-learning-autonomous-science-12:active-learning-select",
+        "machine-learning-autonomous-science-12:bald-vs-entropy-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "machine-learning-autonomous-science-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Dataset Leakage, Distribution Shift & Spurious-Correlation Failure Audits practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "machine-learning-autonomous-science-13-objective-1",
+        "machine-learning-autonomous-science-13-objective-2",
+        "machine-learning-autonomous-science-13-objective-3",
+        "machine-learning-autonomous-science-outcome-5"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-13:psi-three-bins",
+        "machine-learning-autonomous-science-13:kish-effective-sample-size",
+        "machine-learning-autonomous-science-13:leakage-vs-shift-audit",
+        "machine-learning-autonomous-science-13:spurious-audit-structured",
+        "machine-learning-autonomous-science-13:leakage-shift-select",
+        "machine-learning-autonomous-science-13:post-outcome-leakage-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "machine-learning-autonomous-science-14-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic DBTL Bayesian Optimization, Calibration & Stopping Audit (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "machine-learning-autonomous-science-14-objective-1",
+        "machine-learning-autonomous-science-14-objective-2",
+        "machine-learning-autonomous-science-14-objective-3",
+        "machine-learning-autonomous-science-outcome-2",
+        "machine-learning-autonomous-science-outcome-4",
+        "machine-learning-autonomous-science-outcome-5",
+        "machine-learning-autonomous-science-outcome-6"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-14:lab-b1-ei",
+        "machine-learning-autonomous-science-14:lab-cal-ece-valid",
+        "machine-learning-autonomous-science-14:lab-b6-stopping-reconciliation",
+        "machine-learning-autonomous-science-14:lab-audit-structured",
+        "machine-learning-autonomous-science-14:lab-reconciliation-select",
+        "machine-learning-autonomous-science-14:lab-b2-vs-b1-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "machine-learning-autonomous-science-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic DBTL surrogate-calibration-budget data reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "machine-learning-autonomous-science-15-objective-1",
+        "machine-learning-autonomous-science-15-objective-2",
+        "machine-learning-autonomous-science-15-objective-3",
+        "machine-learning-autonomous-science-outcome-5",
+        "machine-learning-autonomous-science-outcome-6"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-15:capstone-rml1-rmse",
+        "machine-learning-autonomous-science-15:capstone-rml2-ece",
+        "machine-learning-autonomous-science-15:capstone-pml2-bcr-audit",
+        "machine-learning-autonomous-science-15:capstone-audit-structured",
+        "machine-learning-autonomous-science-15:capstone-select",
+        "machine-learning-autonomous-science-15:capstone-scope-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "machine-learning-autonomous-science-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Surrogate-Calibration-Acquisition-Budget Chains practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "machine-learning-autonomous-science-16-objective-1",
+        "machine-learning-autonomous-science-16-objective-2",
+        "machine-learning-autonomous-science-16-objective-3",
+        "machine-learning-autonomous-science-outcome-4",
+        "machine-learning-autonomous-science-outcome-5",
+        "machine-learning-autonomous-science-outcome-6"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-16:synthesis-ei-linear-perturb",
+        "machine-learning-autonomous-science-16:synthesis-bcr-flipped-exact",
+        "machine-learning-autonomous-science-16:synthesis-coupled-flip-audit",
+        "machine-learning-autonomous-science-16:synthesis-chain-structured",
+        "machine-learning-autonomous-science-16:synthesis-select",
+        "machine-learning-autonomous-science-16:synthesis-boundary-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "machine-learning-autonomous-science-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Kernel-Noise-Prior Identifiability practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "machine-learning-autonomous-science-17-objective-1",
+        "machine-learning-autonomous-science-17-objective-2",
+        "machine-learning-autonomous-science-17-objective-3",
+        "machine-learning-autonomous-science-outcome-5",
+        "machine-learning-autonomous-science-outcome-6"
+      ],
+      "question_ids": [
+        "machine-learning-autonomous-science-17:case-g1-g2-replicate-sep",
+        "machine-learning-autonomous-science-17:case-obs-var-ratio-d0",
+        "machine-learning-autonomous-science-17:case-extrapolation-d15-audit",
+        "machine-learning-autonomous-science-17:case-identifiability-structured",
+        "machine-learning-autonomous-science-17:case-identifiability-select",
+        "machine-learning-autonomous-science-17:case-orthogonal-probe-choice"
+      ],
+      "points": 10
+    },
+    {
+      "id": "machine-learning-autonomous-science-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic DBTL surrogate, calibration & stopping-budget audit milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "machine-learning-autonomous-science-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Gaussian process kernel-noise-prior model discrimination and identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/dbtl-bo-campaigns-synthetic.csv",
+    "labs/calibration-reliability-synthetic.csv",
+    "labs/shift-leakage-audit-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assessment-specs/dbtl-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations and fixed-axis coordinate graphs use bounded JSON specs.",
+    "known_issues": [
+      "LaTeX equations, interactive coordinate graphs, and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Initial AI-assisted original Machine Learning, Optimization & Active Experimentation for Science & Labs course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 outcomes, 118 formative practice items including 17 seeded variants, 2 AST-allowlisted symbolic checks, and 2 interactive coordinate graphs, 80 retrieval cards, 5 synthetic CSV tables, optional DBTL capstone guide with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, degree, certificate, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All assay responses, molecular fingerprints, microscopy segmentation masks, Gaussian process posteriors, calibration bins, and shift tables are synthetic teaching models (synthetic-original) rather than real laboratory, materials, or clinical datasets.",
+    "Autonomous physical-actuator authorization, robotic liquid-handler or synthesis-platform control, wet-lab safety procedures, chemical toxicity/synthesizability approval, clinical decision support, diagnostic triage, and regulatory compliance are explicitly out of scope.",
+    "Large-scale distributed GPU training, foundation-model pretraining, quantum-chemical DFT calculations, and real experimental instrumentation drivers are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "The synthetic stopping-budget ratio uses an arbitrary bookkeeping utility scale V0 and does not represent real laboratory economics."
+  ],
+  "intentionally_omitted": [
+    "Autonomous physical-actuator authorization, robotic laboratory execution, and wet-lab safety procedures.",
+    "Clinical decision support, diagnostic classification, therapeutic efficacy claims, and regulatory submissions.",
+    "Large-scale distributed cluster engineering and redistribution of proprietary third-party benchmark datasets.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

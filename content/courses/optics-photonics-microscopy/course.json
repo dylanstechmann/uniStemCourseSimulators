@@ -1,0 +1,1769 @@
+{
+  "schema_version": "1.0",
+  "id": "optics-photonics-microscopy",
+  "title": "Optics, Photonics & Scientific Microscopy",
+  "description": "First-principles optics, photonics, and scientific microscopy linking Fermat's principle and paraxial ABCD ray matrices, thin/thick lens imaging and Seidel aberrations, wave superposition and Michelson/Fabry-Perot interferometry, Fraunhofer and Fresnel diffraction, Abbe and Rayleigh microscopy resolution, Gaussian beams and Rayleigh range, polarization and Jones calculus, fluorescence Stokes shift and dichroic filter-cube bleed-through, Köhler illumination and OTF/MTF contrast transfer, sCMOS/EMCCD/PMT shot-noise and read-noise SNR budgets, optical grating spectroscopy, confocal/light-sheet/two-photon optical sectioning, optical tweezers trap stiffness, open-hardware low-cost microscope alignment and calibration, a synthetic quantitative fluorescence/resolution virtual lab, cumulative optical-train synthesis, and model-identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Physics",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-24 (0.2.0): Initial AI-assisted original Optics, Photonics & Scientific Microscopy course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 formative practice items including 18 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic rational-expression items, and 2 fixed-axis interactive SVG coordinate-graph items, 80 retrieval cards, 3 synthetic CSV virtual-lab tables, optional synthetic 5-link fluorescence-microscope optical-train capstone guide with rehearsal/candidate CSVs and separate worked example, and 6 self-assessment Case Studio prompts). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "physics-em",
+      "calculus-3"
+    ],
+    "recommended_course_ids": [
+      "signals-and-systems",
+      "biophysics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Maxwell's equations, electromagnetic plane waves, and dielectric boundary conditions (or completion of physics-em)",
+      "Multivariable calculus, vector fields, partial derivatives, and 2D Fourier integrals (or completion of calculus-3)",
+      "Linear shift-invariant systems, convolution, sampling, and introductory statistical uncertainty propagation"
+    ],
+    "statement": "Recommended sequence: Electromagnetism (physics-em) and Multivariable Calculus (calculus-3); recommended complements Signals and Systems (signals-and-systems) and Biophysics (biophysics). These project-planned dependencies do not establish university admission, licensing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "optics-photonics-microscopy-outcome-1",
+      "description": "Derive paraxial ray trajectories, thick-lens cardinal points, and primary aberration trade-offs using Fermat's principle and ABCD transfer matrices.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "optics-photonics-microscopy-outcome-2",
+      "description": "Quantify optical interference, temporal/spatial coherence, Fraunhofer and Fresnel diffraction patterns, and diffraction-limited microscopy resolution (Abbe and Rayleigh criteria).",
+      "bloom": "apply"
+    },
+    {
+      "id": "optics-photonics-microscopy-outcome-3",
+      "description": "Model Gaussian laser beam propagation, polarization transformations via Jones calculus, and dispersive grating spectroscopy with consistent phase and energy conservation.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "optics-photonics-microscopy-outcome-4",
+      "description": "Analyze fluorescence excitation/emission filter trains, Köhler illumination and OTF/MTF contrast transfer, photodetector shot/read-noise SNR budgets, and optical sectioning or optical trapping tradeoffs.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "optics-photonics-microscopy-outcome-5",
+      "description": "Reconcile synthetic bead-PSF, fluorescence bleed-through, photodetector SNR, and grating-calibration datasets while preserving missing channels, saturation flags, and open-hardware calibration limits.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "optics-photonics-microscopy-outcome-6",
+      "description": "Audit a coupled synthetic fluorescence-microscope optical train for resolution, contrast, bleed-through, SNR, and parameter identifiability while separating formative teaching models from laser-operation authorization, clinical diagnostics, or metrology certification.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "optics-photonics-microscopy-1-objective-1",
+      "description": "Derive Snell's law and optical path length conditions from Fermat's principle of stationary optical path.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-1"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-1-objective-2",
+      "description": "Cascade free-space, thin-lens, curved-interface, and dielectric-slab 2x2 ABCD ray-transfer matrices and verify determinant conservation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-1"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-1-objective-3",
+      "description": "Extract effective focal length, imaging conditions, and paraxial resonator stability criteria from a system ABCD matrix.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-1"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-2-objective-1",
+      "description": "Apply the Gaussian and Newtonian thin-lens equations to compute image distance, lateral and longitudinal magnification, and conjugate relations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-1"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-2-objective-2",
+      "description": "Calculate thick-lens optical power, back focal length, and principal-plane shifts for finite-thickness elements and doublets.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-1"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-2-objective-3",
+      "description": "Distinguish chromatic dispersion (Abbe number achromatic condition) and primary monochromatic Seidel aberrations (spherical, coma, astigmatism, field curvature, distortion).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-1"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-3-objective-1",
+      "description": "Compute two-beam interference irradiance, fringe visibility, and temporal coherence length from spectral bandwidth.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-3-objective-2",
+      "description": "Relate mirror displacement, optical path difference, and refractive-index changes to fringe shifts in a Michelson interferometer.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-3-objective-3",
+      "description": "Derive and evaluate Fabry-Perot Airy transmission, free spectral range, coefficient of finesse, and spectral resolving power.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-4-objective-1",
+      "description": "Classify near-field Fresnel and far-field Fraunhofer diffraction regimes using the Fresnel number N_F = a^2 / (lambda * z).",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-4-objective-2",
+      "description": "Compute Fraunhofer intensity distributions, zero crossings, and central-lobe widths for single slits, double slits, and circular apertures (Airy pattern).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-4-objective-3",
+      "description": "Evaluate Fresnel half-period zone radii and primary focal length of a Fresnel zone plate and apply Babinet's principle.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-5-objective-1",
+      "description": "Explain Abbe's theory of coherent image formation as spatial-frequency filtering in the objective back focal plane and derive the cutoff spatial frequency.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-5-objective-2",
+      "description": "Compute Abbe (lambda / (2*NA)), Rayleigh (0.61*lambda / NA), and axial depth-of-field resolution limits for air and immersion objectives.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-5-objective-3",
+      "description": "Verify Nyquist lateral sampling pitch for digital detectors and distinguish empty magnification from genuine optical resolution gains.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-2"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-6-objective-1",
+      "description": "Compute beam waist w0, Rayleigh range z_R = pi*w0^2/lambda, spot radius w(z), wavefront radius of curvature R(z), and far-field divergence.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-6-objective-2",
+      "description": "Propagate Gaussian beams through thin lenses and optical systems using the ABCD complex beam parameter q and evaluate focused spot sizes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-6-objective-3",
+      "description": "Calculate Gouy phase shift, peak on-axis irradiance I0 = 2*P/(pi*w0^2), and beam-quality factor M^2 impacts on divergence and focus.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-7-objective-1",
+      "description": "Apply Malus's law, Brewster's angle, and Fresnel reflectance equations for s- and p-polarized plane waves at dielectric interfaces.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-7-objective-2",
+      "description": "Represent linear, circular, and elliptical polarization states as normalized Jones vectors and propagate them through polarizers and waveplates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-7-objective-3",
+      "description": "Diagnose birefringence retardance, optical-isolator action, and depolarizing regimes where Stokes-Mueller calculus replaces Jones calculus.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-8-objective-1",
+      "description": "Quantify fluorophore excitation/emission photon energies, Stokes shift, quantum yield, molecular brightness, and fluorescence lifetime.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-8-objective-2",
+      "description": "Compute excitation-filter, dichroic-mirror, and emission-filter optical-density (OD) blocking budgets and stray-light rejection ratios.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-8-objective-3",
+      "description": "Perform two-channel linear spectral unmixing of fluorescence bleed-through and diagnose noise inflation, photobleaching, and clipping artifacts.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-9-objective-1",
+      "description": "Map the illuminating and image-forming conjugate planes of Köhler illumination and explain how field and condenser diaphragms balance uniformity, contrast, and resolution.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-9-objective-2",
+      "description": "Compute the incoherent diffraction-limited MTF of a circular aperture, cutoff spatial frequency f_c = 2*NA/lambda, and cascaded system MTF with pixel sampling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-9-objective-3",
+      "description": "Relate wavefront aberration and defocus to OTF phase reversals (spurious resolution) and contrast loss at mid-spatial frequencies.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-10-objective-1",
+      "description": "Convert optical power and wavelength to photon flux, photoelectron rate via quantum efficiency, and spectral responsivity R_lambda = eta*q*lambda/(h*c).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-10-objective-2",
+      "description": "Evaluate the photodetector SNR equation combining signal shot noise, background shot noise, dark current, excess noise factor, and readout noise.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-10-objective-3",
+      "description": "Identify shot-noise-limited versus read-noise-limited regimes, photon-transfer gain calibration, PRNU ceilings, and full-well saturation limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-11-objective-1",
+      "description": "Apply the diffraction grating equation d*(sin(theta_i) + sin(theta_m)) = m*lambda to calculate diffraction angles, blaze conditions, and order overlap.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-11-objective-2",
+      "description": "Compute angular dispersion, reciprocal linear dispersion (plate factor), and free spectral range Delta_lambda_FSR = lambda / m of a spectrograph.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-11-objective-3",
+      "description": "Evaluate chromatic resolving power R = m*N = lambda/Delta_lambda and compare grating-limited resolution against entrance-slit-limited bandpass.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-3"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-12-objective-1",
+      "description": "Size a confocal pinhole in Airy units (AU) and compute back-projected pinhole diameter, axial sectioning thickness, and background rejection tradeoffs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-12-objective-2",
+      "description": "Relate light-sheet (SPIM) Gaussian waist to axial thickness and uniform field of view (2*z_R) and compare photobleaching budgets against widefield and confocal imaging.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-12-objective-3",
+      "description": "Explain quadratic intensity scaling (I^2) and pulsed duty-cycle gain in two-photon excitation microscopy and compare deep-tissue scattering penetration.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-13-objective-1",
+      "description": "Distinguish Rayleigh (a << lambda) dipole gradient/scattering forces from ray-optics (a >> lambda) momentum-transfer trapping and explain why high NA is required for 3D stability.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-13-objective-2",
+      "description": "Calibrate harmonic trap stiffness kappa using equipartition, Stokes viscous drag, and Lorentzian power-spectrum corner frequency.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-13-objective-3",
+      "description": "Diagnose near-wall Faxén drag bias, camera/detector low-pass filtering bias, and local laser-heating viscosity drift in synthetic trap calibration.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-4"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-14-objective-1",
+      "description": "Compute objective-plus-tube-lens effective magnification, object-space pixel size, and Nyquist sampling margin for finite-conjugate and infinity-corrected open-hardware optics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-1"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-14-objective-2",
+      "description": "Convert flexure-stage step counts, stage-micrometer measurements, and dark/flat-field maps into calibrated lateral scale and vignetting corrections.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-5"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-14-objective-3",
+      "description": "Diagnose backlash hysteresis, polymer creep, Bayer RGB sampling limits, and corner noise amplification in low-cost open-hardware microscopes (OpenFlexure link-only context) without claiming clinical validation.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-6"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-15-objective-1",
+      "description": "Extract lateral PSF FWHM and Nyquist compliance from synthetic sub-diffraction bead rows while preserving missing rows and quarantining saturated peaks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-5"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-15-objective-2",
+      "description": "Reconcile synthetic two-channel fluorescence bleed-through unmixing and detector shot/read-noise SNR budgets across varying exposure and noise rows.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-5"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-15-objective-3",
+      "description": "Perform a two-point linear wavelength calibration on a synthetic grating table, preserve missing pixels, and state which optical parameters remain non-identifiable.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-5"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-16-objective-1",
+      "description": "Couple illumination flux, fluorophore brightness, objective collection solid angle, filter transmittance, and camera QE into one end-to-end photoelectron and SNR chain.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-5"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-16-objective-2",
+      "description": "Screen authored rehearsal and candidate optical-train configurations against five declared synthetic thresholds without collapsing per-link failures into one score.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-6"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-16-objective-3",
+      "description": "Separate algebraic optical-train screening and quadrature uncertainty budgets from laser-operation authorization, clinical diagnostics, or traceable metrology claims.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-6"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-17-objective-1",
+      "description": "Diagnose structural and practical parameter degeneracies in PSF broadening, multiplicative fluorescence chains, and single-channel bleed-through via log-sensitivity Jacobians.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-5"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-17-objective-2",
+      "description": "Design orthogonal experimental probes (axial z-stacks, photon-transfer sweeps, single-dye controls, multi-line grating checks) to restore sensitivity-matrix rank.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-6"
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-17-objective-3",
+      "description": "Report model-consistent parameter bounds where discrimination fails and distinguish synthetic model discrimination from absolute validation or clinical approval.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "optics-photonics-microscopy-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Fermat's principle, Snell's law & paraxial ABCD ray matrices",
+        "lesson_ids": [
+          "optics-photonics-microscopy-1"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Thin/thick lens imaging, principal planes & Seidel aberrations",
+        "lesson_ids": [
+          "optics-photonics-microscopy-2"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Wave superposition, temporal coherence & Michelson/Fabry–Pérot interferometry",
+        "lesson_ids": [
+          "optics-photonics-microscopy-3"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Scalar diffraction: Huygens–Fresnel integral, Fraunhofer & Fresnel regimes",
+        "lesson_ids": [
+          "optics-photonics-microscopy-4"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Fourier optics, Abbe diffraction theory & Rayleigh microscopy resolution",
+        "lesson_ids": [
+          "optics-photonics-microscopy-5"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Gaussian beams, Rayleigh range & complex q-parameter propagation",
+        "lesson_ids": [
+          "optics-photonics-microscopy-6"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Polarization states, Fresnel reflectance, waveplates & Jones calculus",
+        "lesson_ids": [
+          "optics-photonics-microscopy-7"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Fluorescence physics, Stokes shift, dichroic filter cubes & bleed-through",
+        "lesson_ids": [
+          "optics-photonics-microscopy-8"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Köhler illumination, conjugate planes & optical transfer function (MTF)",
+        "lesson_ids": [
+          "optics-photonics-microscopy-9"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Photodetectors (sCMOS, EMCCD, PMT): shot noise & read-noise SNR budgets",
+        "lesson_ids": [
+          "optics-photonics-microscopy-10"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Optical spectroscopy, grating equation, dispersion & resolving power",
+        "lesson_ids": [
+          "optics-photonics-microscopy-11"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Optical sectioning (confocal, light-sheet, two-photon) & optical tweezers trap stiffness",
+        "lesson_ids": [
+          "optics-photonics-microscopy-12",
+          "optics-photonics-microscopy-13"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-12-practice",
+          "optics-photonics-microscopy-13-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Open-hardware microscope alignment/calibration & synthetic fluorescence/resolution virtual lab",
+        "lesson_ids": [
+          "optics-photonics-microscopy-14",
+          "optics-photonics-microscopy-15"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-14-practice",
+          "optics-photonics-microscopy-15-lab"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative optical-train synthesis, capstone audit & model-identifiability case analysis",
+        "lesson_ids": [
+          "optics-photonics-microscopy-16",
+          "optics-photonics-microscopy-17"
+        ],
+        "assessment_ids": [
+          "optics-photonics-microscopy-16-capstone-rehearsal",
+          "optics-photonics-microscopy-17-practice",
+          "optics-photonics-microscopy-integrative-project",
+          "optics-photonics-microscopy-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone audit durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "optics-photonics-microscopy-module-1",
+      "title": "Fermat's Principle, Snell's Law & Paraxial ABCD Ray Matrices",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-2-71-syllabus",
+        "opm-openstax-uphy3"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-1",
+          "title": "Fermat's Principle, Snell's Law & Paraxial ABCD Ray Matrices",
+          "reading": "modules/01-fermat-paraxial-ray-matrices.md",
+          "worked_example": "Cascading two synthetic thin lenses in air (f1 = 100 mm, f2 = 200 mm, spacing d = 40 mm) yields ABCD matrix [[0.60, 40 mm], [-0.013 mm^-1, 0.80]] with determinant 1.00, effective focal length -1/C = 76.92 mm, and back focal length -A/C = 46.15 mm; a 12 mm glass plate (n = 1.50) shifts a converging focus downstream by t*(1 - 1/n) = 4.0 mm.",
+          "objectives": [
+            "optics-photonics-microscopy-1-objective-1",
+            "optics-photonics-microscopy-1-objective-2",
+            "optics-photonics-microscopy-1-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-1:snell-refraction-angle",
+            "optics-photonics-microscopy-1:critical-angle-tir",
+            "optics-photonics-microscopy-1:doublet-effective-focal-length",
+            "optics-photonics-microscopy-1:glass-slab-focus-shift",
+            "optics-photonics-microscopy-1:abcd-relay-trace",
+            "optics-photonics-microscopy-1:fermat-stationarity-mc",
+            "optics-photonics-microscopy-1:abcd-properties-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-1-card-1",
+            "optics-photonics-microscopy-1-card-2",
+            "optics-photonics-microscopy-1-card-3",
+            "optics-photonics-microscopy-1-card-4",
+            "optics-photonics-microscopy-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-2",
+      "title": "Thin/Thick Lens Imaging, Principal Planes & Seidel Aberrations",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-2-71-syllabus",
+        "opm-openstax-uphy3"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-2",
+          "title": "Thin/Thick Lens Imaging, Principal Planes & Seidel Aberrations",
+          "reading": "modules/02-thin-thick-lens-imaging-aberrations.md",
+          "worked_example": "A synthetic contact achromatic doublet (f_tot = 100.0 mm) pairing crown glass (V1 = 64.0) with flint glass (V2 = 36.0) requires f1 = +43.75 mm and f2 = -77.78 mm; a biconvex thick lens (n = 1.50, R1 = +50 mm, R2 = -50 mm, d = 15 mm) gives f = 52.63 mm with rear principal plane shift h2 = -5.26 mm and physical back focal length 47.37 mm.",
+          "objectives": [
+            "optics-photonics-microscopy-2-objective-1",
+            "optics-photonics-microscopy-2-objective-2",
+            "optics-photonics-microscopy-2-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-2:thin-lens-image-distance",
+            "optics-photonics-microscopy-2:longitudinal-magnification",
+            "optics-photonics-microscopy-2:thick-lens-focal-length",
+            "optics-photonics-microscopy-2:achromat-crown-focal-length",
+            "optics-photonics-microscopy-2:symbolic-thin-lens-magnification",
+            "optics-photonics-microscopy-2:thick-lens-cardinal-trace",
+            "optics-photonics-microscopy-2:seidel-petzval-mc",
+            "optics-photonics-microscopy-2:aberrations-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-2-card-1",
+            "optics-photonics-microscopy-2-card-2",
+            "optics-photonics-microscopy-2-card-3",
+            "optics-photonics-microscopy-2-card-4",
+            "optics-photonics-microscopy-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-3",
+      "title": "Wave Superposition, Temporal Coherence & Michelson/Fabry–Pérot Interferometry",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-8-03sc",
+        "opm-openstax-uphy3"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-3",
+          "title": "Wave Superposition, Temporal Coherence & Michelson/Fabry–Pérot Interferometry",
+          "reading": "modules/03-wave-superposition-interferometry.md",
+          "worked_example": "A synthetic air-spaced Fabry-Perot etalon (d = 2.50 mm, R = 0.90, lambda = 500.0 nm) has free spectral range 0.0500 nm (59.96 GHz), finesse 29.80, interference order 10000, and resolving power 2.98×10⁵ (linewidth 1.68 pm); in a Michelson interferometer at 632.8 nm, counting 400 fringes corresponds to 126.56 μm mirror travel.",
+          "objectives": [
+            "optics-photonics-microscopy-3-objective-1",
+            "optics-photonics-microscopy-3-objective-2",
+            "optics-photonics-microscopy-3-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-3:fringe-visibility-unbalanced",
+            "optics-photonics-microscopy-3:michelson-mirror-displacement",
+            "optics-photonics-microscopy-3:coherence-length-led",
+            "optics-photonics-microscopy-3:fabry-perot-finesse",
+            "optics-photonics-microscopy-3:fabry-perot-fsr-trace",
+            "optics-photonics-microscopy-3:michelson-index-slab-mc",
+            "optics-photonics-microscopy-3:interferometry-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-3-card-1",
+            "optics-photonics-microscopy-3-card-2",
+            "optics-photonics-microscopy-3-card-3",
+            "optics-photonics-microscopy-3-card-4",
+            "optics-photonics-microscopy-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-4",
+      "title": "Scalar Diffraction: Huygens–Fresnel Integral, Fraunhofer & Fresnel Regimes",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-8-03sc",
+        "opm-openstax-uphy3"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-4",
+          "title": "Scalar Diffraction: Huygens–Fresnel Integral, Fraunhofer & Fresnel Regimes",
+          "reading": "modules/04-fraunhofer-fresnel-diffraction.md",
+          "worked_example": "A 200 μm diameter circular pinhole (a = 100 μm) illuminated at 500 nm has Fresnel number N_F = 2.00 at z = 10.0 mm (near-field Fresnel regime) and N_F = 0.020 at z = 1.00 m (far-field Fraunhofer regime), where the Airy disk radius reaches 1.22 * lambda * z / D = 3.05 mm; a Fresnel zone plate with r1 = 0.500 mm focuses at f1 = r1^2 / lambda = 500 mm.",
+          "objectives": [
+            "optics-photonics-microscopy-4-objective-1",
+            "optics-photonics-microscopy-4-objective-2",
+            "optics-photonics-microscopy-4-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-4:fresnel-number-pinhole",
+            "optics-photonics-microscopy-4:single-slit-central-width",
+            "optics-photonics-microscopy-4:airy-disk-radius-screen",
+            "optics-photonics-microscopy-4:zone-plate-focal-length",
+            "optics-photonics-microscopy-4:double-slit-missing-order",
+            "optics-photonics-microscopy-4:babinet-principle-mc",
+            "optics-photonics-microscopy-4:diffraction-regimes-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-4-card-1",
+            "optics-photonics-microscopy-4-card-2",
+            "optics-photonics-microscopy-4-card-3",
+            "optics-photonics-microscopy-4-card-4",
+            "optics-photonics-microscopy-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-5",
+      "title": "Fourier Optics, Abbe Diffraction Theory & Rayleigh Microscopy Resolution",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-2-71-syllabus",
+        "opm-mit-20-309"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-5",
+          "title": "Fourier Optics, Abbe Diffraction Theory & Rayleigh Microscopy Resolution",
+          "reading": "modules/05-abbe-rayleigh-microscopy-resolution.md",
+          "worked_example": "Imaging 520 nm fluorescence onto 6.50 μm pixels with a 60x oil objective (n = 1.515, NA = 1.40) yields Abbe limit 185.7 nm, Rayleigh limit 226.6 nm, axial depth 803.9 nm, and Abbe Nyquist pitch 92.9 nm versus projected pixel pitch 108.3 nm, whereas a 20x air objective (NA = 0.50) gives Rayleigh limit 634.4 nm and axial depth 4.16 μm.",
+          "objectives": [
+            "optics-photonics-microscopy-5-objective-1",
+            "optics-photonics-microscopy-5-objective-2",
+            "optics-photonics-microscopy-5-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-5:rayleigh-resolution-oil",
+            "optics-photonics-microscopy-5:axial-depth-of-field",
+            "optics-photonics-microscopy-5:nyquist-minimum-magnification",
+            "optics-photonics-microscopy-5:abbe-cutoff-frequency",
+            "optics-photonics-microscopy-5:symbolic-abbe-resolution",
+            "optics-photonics-microscopy-5:graph-rayleigh-resolution-vs-na",
+            "optics-photonics-microscopy-5:sampling-audit-trace",
+            "optics-photonics-microscopy-5:empty-magnification-mc",
+            "optics-photonics-microscopy-5:microscopy-resolution-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-5-card-1",
+            "optics-photonics-microscopy-5-card-2",
+            "optics-photonics-microscopy-5-card-3",
+            "optics-photonics-microscopy-5-card-4",
+            "optics-photonics-microscopy-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-6",
+      "title": "Gaussian Beams, Rayleigh Range & Complex q-Parameter Propagation",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-8-03sc"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-6",
+          "title": "Gaussian Beams, Rayleigh Range & Complex q-Parameter Propagation",
+          "reading": "modules/06-gaussian-beams-rayleigh-range.md",
+          "worked_example": "A collimated 532 nm synthetic Gaussian beam (P = 0.020 W, w1 = 2.00 mm, z_R1 = 23.62 m) focused by an f = 50.0 mm lens reaches waist w2 = 4.23 μm, Rayleigh range 105.8 μm, far-field divergence 0.040 rad, and peak on-axis irradiance 2*P/(pi*w2^2) = 7.10×10⁴ W/cm^2.",
+          "objectives": [
+            "optics-photonics-microscopy-6-objective-1",
+            "optics-photonics-microscopy-6-objective-2",
+            "optics-photonics-microscopy-6-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-6:rayleigh-range-waist",
+            "optics-photonics-microscopy-6:focused-gaussian-waist",
+            "optics-photonics-microscopy-6:peak-irradiance-waist",
+            "optics-photonics-microscopy-6:gaussian-spot-at-z",
+            "optics-photonics-microscopy-6:gaussian-m2-trace",
+            "optics-photonics-microscopy-6:gaussian-curvature-mc",
+            "optics-photonics-microscopy-6:gaussian-beams-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-6-card-1",
+            "optics-photonics-microscopy-6-card-2",
+            "optics-photonics-microscopy-6-card-3",
+            "optics-photonics-microscopy-6-card-4",
+            "optics-photonics-microscopy-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-7",
+      "title": "Polarization States, Fresnel Reflectance, Waveplates & Jones Calculus",
+      "source_ids": [
+        "opm-mit-8-03sc",
+        "opm-mit-2-71",
+        "opm-openstax-uphy3"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-7",
+          "title": "Polarization States, Fresnel Reflectance, Waveplates & Jones Calculus",
+          "reading": "modules/07-polarization-jones-calculus.md",
+          "worked_example": "Horizontally polarized light (80.0 W/m^2) passing polarizers at 30 degrees and 90 degrees transmits 80 * cos^2(30) * cos^2(60) = 15.0 W/m^2; air-to-glass (n = 1.52) has Brewster angle 56.66 degrees (R_p = 0, R_s = 15.7%) and normal reflectance 4.26%; a quartz quarter-wave plate (Delta_n = 0.0091 at 532 nm) has zero-order thickness 14.62 μm.",
+          "objectives": [
+            "optics-photonics-microscopy-7-objective-1",
+            "optics-photonics-microscopy-7-objective-2",
+            "optics-photonics-microscopy-7-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-7:malus-three-polarizer",
+            "optics-photonics-microscopy-7:brewster-angle-glass",
+            "optics-photonics-microscopy-7:normal-fresnel-reflectance",
+            "optics-photonics-microscopy-7:quarter-wave-thickness",
+            "optics-photonics-microscopy-7:jones-hwp-trace",
+            "optics-photonics-microscopy-7:mueller-vs-jones-mc",
+            "optics-photonics-microscopy-7:polarization-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-7-card-1",
+            "optics-photonics-microscopy-7-card-2",
+            "optics-photonics-microscopy-7-card-3",
+            "optics-photonics-microscopy-7-card-4",
+            "optics-photonics-microscopy-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-8",
+      "title": "Fluorescence Physics, Stokes Shift, Dichroic Filter Cubes & Bleed-Through",
+      "source_ids": [
+        "opm-mit-20-309",
+        "opm-waters-microscopy"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-8",
+          "title": "Fluorescence Physics, Stokes Shift, Dichroic Filter Cubes & Bleed-Through",
+          "reading": "modules/08-fluorescence-stokes-filter-cubes.md",
+          "worked_example": "A synthetic fluorophore excited at 488 nm and emitting at 520 nm loses 0.156 eV Stokes shift; cascading OD 2.0 dichroic and OD 5.0 barrier filters yields OD 7.0 (10⁻⁷ excitation leakage); unmixing dual-channel counts (y1 = 1200 e-, y2 = 520 e-, beta_12 = 0.12, beta_21 = 0.04) recovers x1 = 1184.9 e- and x2 = 377.8 e-, showing 37.6% raw Ch2 bleed-through inflation.",
+          "objectives": [
+            "optics-photonics-microscopy-8-objective-1",
+            "optics-photonics-microscopy-8-objective-2",
+            "optics-photonics-microscopy-8-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-8:stokes-energy-shift",
+            "optics-photonics-microscopy-8:fluorescence-quantum-yield",
+            "optics-photonics-microscopy-8:filter-od-transmittance",
+            "optics-photonics-microscopy-8:two-channel-unmixing-full",
+            "optics-photonics-microscopy-8:brightness-filter-trace",
+            "optics-photonics-microscopy-8:bleedthrough-noise-mc",
+            "optics-photonics-microscopy-8:fluorescence-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-8-card-1",
+            "optics-photonics-microscopy-8-card-2",
+            "optics-photonics-microscopy-8-card-3",
+            "optics-photonics-microscopy-8-card-4",
+            "optics-photonics-microscopy-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-9",
+      "title": "Köhler Illumination, Conjugate Planes & Optical Transfer Function (MTF)",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-20-309",
+        "opm-waters-microscopy"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-9",
+          "title": "Köhler Illumination, Conjugate Planes & Optical Transfer Function (MTF)",
+          "reading": "modules/09-kohler-illumination-otf-mtf.md",
+          "worked_example": "An aberration-free objective (NA = 0.80, lambda = 500 nm) has cutoff f_c = 3.20 μm^-1 and diffraction MTF(0.50) = 0.3910 at 1.60 μm^-1; cascading a 0.125 μm square object-space pixel aperture (MTF_pix = 0.9355) produces system MTF = 0.3658, reducing an 80% input grating contrast to 29.3% before noise.",
+          "objectives": [
+            "optics-photonics-microscopy-9-objective-1",
+            "optics-photonics-microscopy-9-objective-2",
+            "optics-photonics-microscopy-9-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-9:circular-mtf-midfreq",
+            "optics-photonics-microscopy-9:pixel-aperture-mtf",
+            "optics-photonics-microscopy-9:cascaded-output-contrast",
+            "optics-photonics-microscopy-9:brightfield-kohler-resolution",
+            "optics-photonics-microscopy-9:mtf-system-trace",
+            "optics-photonics-microscopy-9:spurious-resolution-mc",
+            "optics-photonics-microscopy-9:kohler-mtf-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-9-card-1",
+            "optics-photonics-microscopy-9-card-2",
+            "optics-photonics-microscopy-9-card-3",
+            "optics-photonics-microscopy-9-card-4",
+            "optics-photonics-microscopy-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-10",
+      "title": "Photodetectors (sCMOS, EMCCD, PMT): Shot Noise & Read-Noise SNR Budgets",
+      "source_ids": [
+        "opm-mit-20-309",
+        "opm-waters-microscopy"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-10",
+          "title": "Photodetectors (sCMOS, EMCCD, PMT): Shot Noise & Read-Noise SNR Budgets",
+          "reading": "modules/10-photodetectors-scmos-pmt-snr.md",
+          "worked_example": "At 200 incident photons over 0.10 s with zero background, a synthetic sCMOS (QE = 0.85, F_n^2 = 1, read noise 2.0 e-) achieves S = 170 e- and SNR = 12.89, beating an EMCCD (QE = 0.90, F_n^2 = 2.0, SNR = 9.49) by 36% because excess noise doubles EMCCD shot variance; at 520 nm the sCMOS responsivity is 0.3565 A/W and dynamic range is 15000.",
+          "objectives": [
+            "optics-photonics-microscopy-10-objective-1",
+            "optics-photonics-microscopy-10-objective-2",
+            "optics-photonics-microscopy-10-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-10:photodiode-responsivity",
+            "optics-photonics-microscopy-10:scmos-pixel-snr",
+            "optics-photonics-microscopy-10:emccd-excess-noise-snr",
+            "optics-photonics-microscopy-10:dynamic-range-ratio",
+            "optics-photonics-microscopy-10:graph-detector-snr-vs-signal",
+            "optics-photonics-microscopy-10:ptc-gain-trace",
+            "optics-photonics-microscopy-10:prnu-ceiling-mc",
+            "optics-photonics-microscopy-10:photodetector-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-10-card-1",
+            "optics-photonics-microscopy-10-card-2",
+            "optics-photonics-microscopy-10-card-3",
+            "optics-photonics-microscopy-10-card-4",
+            "optics-photonics-microscopy-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-11",
+      "title": "Optical Spectroscopy, Grating Equation, Dispersion & Resolving Power",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-8-03sc",
+        "opm-openstax-uphy3"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-11",
+          "title": "Optical Spectroscopy, Grating Equation, Dispersion & Resolving Power",
+          "reading": "modules/11-optical-spectroscopy-grating-dispersion.md",
+          "worked_example": "A synthetic 1200 mm^-1 reflection grating (d = 833.3 nm, illuminated width 25 mm, f = 300 mm) at normal incidence diffracts 500 nm in first order to 36.87 degrees with plate factor 2.222 nm/mm and theoretical resolution 16.7 pm (R = 30000); a 50 μm entrance slit broadens bandpass to 0.111 nm while 250 nm in second order overlaps unless pre-filtered.",
+          "objectives": [
+            "optics-photonics-microscopy-11-objective-1",
+            "optics-photonics-microscopy-11-objective-2",
+            "optics-photonics-microscopy-11-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-11:grating-diffraction-angle",
+            "optics-photonics-microscopy-11:reciprocal-linear-dispersion",
+            "optics-photonics-microscopy-11:grating-resolving-power",
+            "optics-photonics-microscopy-11:slit-bandpass-nm",
+            "optics-photonics-microscopy-11:order-overlap-trace",
+            "optics-photonics-microscopy-11:grating-width-resolution-mc",
+            "optics-photonics-microscopy-11:spectroscopy-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-11-card-1",
+            "optics-photonics-microscopy-11-card-2",
+            "optics-photonics-microscopy-11-card-3",
+            "optics-photonics-microscopy-11-card-4",
+            "optics-photonics-microscopy-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-12",
+      "title": "Optical Sectioning: Confocal Pinholes, Light-Sheet (SPIM) & Two-Photon Concepts",
+      "source_ids": [
+        "opm-mit-20-309",
+        "opm-waters-microscopy"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-12",
+          "title": "Optical Sectioning: Confocal Pinholes, Light-Sheet (SPIM) & Two-Photon Concepts",
+          "reading": "modules/12-confocal-light-sheet-two-photon.md",
+          "worked_example": "A synthetic 60x oil confocal microscope (NA = 1.40, lambda = 520 nm) requires a 27.19 μm physical 1 AU pinhole and yields ~563 nm axial FWHM; a water SPIM Gaussian sheet with waist 2.00 μm at 488 nm spans 68.5 μm uniform FOV (shrinking 4x if waist halves); a 100 fs, 80 MHz two-photon train boosts I^2 excitation 1.25×10⁵-fold over CW power.",
+          "objectives": [
+            "optics-photonics-microscopy-12-objective-1",
+            "optics-photonics-microscopy-12-objective-2",
+            "optics-photonics-microscopy-12-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-12:confocal-pinhole-diameter",
+            "optics-photonics-microscopy-12:confocal-axial-fwhm",
+            "optics-photonics-microscopy-12:light-sheet-fov",
+            "optics-photonics-microscopy-12:two-photon-pulsed-gain",
+            "optics-photonics-microscopy-12:sectioning-tradeoff-trace",
+            "optics-photonics-microscopy-12:widefield-bleaching-mc",
+            "optics-photonics-microscopy-12:sectioning-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-12-card-1",
+            "optics-photonics-microscopy-12-card-2",
+            "optics-photonics-microscopy-12-card-3",
+            "optics-photonics-microscopy-12-card-4",
+            "optics-photonics-microscopy-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-13",
+      "title": "Optical Forces, Gradient vs. Scattering Regimes & Optical Tweezers Trap Stiffness",
+      "source_ids": [
+        "opm-mit-20-309",
+        "opm-mit-2-71"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-13",
+          "title": "Optical Forces, Gradient vs. Scattering Regimes & Optical Tweezers Trap Stiffness",
+          "reading": "modules/13-optical-tweezers-trap-stiffness.md",
+          "worked_example": "A synthetic 0.500 μm radius bead in water (gamma = 9.425×10⁻⁹ N*s/m) showing Lorentzian corner frequency f_c = 800 Hz has trap stiffness kappa = 4.737×10⁻⁵ N/m (47.4 pN/μm), thermal RMS amplitude 9.35 nm at 300 K, and 19.9 nm deflection at 100 μm/s flow; at wall height h = 2a, Faxén drag rises 1.386x above bulk Stokes drag.",
+          "objectives": [
+            "optics-photonics-microscopy-13-objective-1",
+            "optics-photonics-microscopy-13-objective-2",
+            "optics-photonics-microscopy-13-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-13:stiffness-corner-frequency",
+            "optics-photonics-microscopy-13:equipartition-rms-displacement",
+            "optics-photonics-microscopy-13:stokes-drag-deflection",
+            "optics-photonics-microscopy-13:tweezers-diagnostics-structured",
+            "optics-photonics-microscopy-13:rayleigh-scaling-mc",
+            "optics-photonics-microscopy-13:tweezers-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-13-card-1",
+            "optics-photonics-microscopy-13-card-2",
+            "optics-photonics-microscopy-13-card-3",
+            "optics-photonics-microscopy-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-14",
+      "title": "Open-Hardware Microscope Alignment, Flexure Mechanics & Stage/Pixel Calibration",
+      "source_ids": [
+        "opm-openflexure",
+        "opm-waters-microscopy",
+        "opm-mit-20-309"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-14",
+          "title": "Open-Hardware Microscope Alignment, Flexure Mechanics & Stage/Pixel Calibration",
+          "reading": "modules/14-open-hardware-microscope-alignment-calibration.md",
+          "worked_example": "Pairing a 40x (160 mm reference) objective with a compact 50 mm tube lens and 1.55 μm CMOS sensor yields 12.5x magnification and 124.0 nm nominal pixels (oversampling 200 nm Nyquist), while a 100 μm stage micrometer spanning 794 pixels measures 125.94 nm/px (+1.57% scale correction); a 2048-step M3 flexure with 2:1 lever steps 122.1 nm/step.",
+          "objectives": [
+            "optics-photonics-microscopy-14-objective-1",
+            "optics-photonics-microscopy-14-objective-2",
+            "optics-photonics-microscopy-14-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-14:compact-tube-pixel-size",
+            "optics-photonics-microscopy-14:flexure-step-size",
+            "optics-photonics-microscopy-14:flatfield-calibration-trace",
+            "optics-photonics-microscopy-14:openhardware-audit-structured",
+            "optics-photonics-microscopy-14:stage-micrometer-mc",
+            "optics-photonics-microscopy-14:openhardware-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-14-card-1",
+            "optics-photonics-microscopy-14-card-2",
+            "optics-photonics-microscopy-14-card-3",
+            "optics-photonics-microscopy-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-15",
+      "title": "Virtual Lab: Synthetic Quantitative Fluorescence, Bead-PSF Resolution & Photodetector SNR",
+      "source_ids": [
+        "opm-waters-microscopy",
+        "opm-mit-20-309",
+        "opm-openflexure"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-15",
+          "title": "Virtual Lab: Synthetic Quantitative Fluorescence, Bead-PSF Resolution & Photodetector SNR",
+          "reading": "modules/15-virtual-lab-quantitative-fluorescence-resolution.md",
+          "worked_example": "Reconciling the three synthetic lab CSVs verifies B1 (NA = 0.65, p_obj = 160 nm < 200 nm Nyquist, unclipped), quarantines clipped bead B5 (65535 ADU inflating FWHM to 310 nm), unmixes F1 (x2 = 377.8 e-, SNR1 = 33.46), flags F3 as 100% bleed-through (x2 = 0), reports F6 (SNR = 2.28 < 3) as an upper bound, preserves blank cells (B4, F4, pixels 550–560), and calibrates unknown pixel 740 to 544.15 nm.",
+          "objectives": [
+            "optics-photonics-microscopy-15-objective-1",
+            "optics-photonics-microscopy-15-objective-2",
+            "optics-photonics-microscopy-15-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-15:lab-grating-unknown-wavelength",
+            "optics-photonics-microscopy-15:lab-f1-unmixed-ch2",
+            "optics-photonics-microscopy-15:lab-f1-snr-reconciliation",
+            "optics-photonics-microscopy-15:lab-hygiene-structured",
+            "optics-photonics-microscopy-15:lab-b5-clipping-mc",
+            "optics-photonics-microscopy-15:lab-reconciliation-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-15-card-1",
+            "optics-photonics-microscopy-15-card-2",
+            "optics-photonics-microscopy-15-card-3",
+            "optics-photonics-microscopy-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-16",
+      "title": "Cumulative Synthesis & Capstone Optical-Train Audit: Resolution, Bleed-Through & SNR Coupling",
+      "source_ids": [
+        "opm-mit-2-71",
+        "opm-mit-20-309",
+        "opm-waters-microscopy",
+        "opm-openflexure"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-16",
+          "title": "Capstone Project Guide: Cumulative Synthesis & Optical-Train Audit",
+          "reading": "assignments/capstone-microscope-audit-guide.md",
+          "worked_example": "Rehearsal R_OPT_1 passes all five synthetic optical-train screens (d_R = 264.3 nm <= 350, r_N = 0.923 <= 1.00, f_sat = 0.029 <= 0.80, SNR = 27.83 >= 10, bleed = 0.06 <= 0.10), whereas R_OPT_2 fails resolution, Nyquist, and bleed-through despite SNR = 28.95, and candidate P_OPT_3 saturates at f_sat = 1.377 so linear SNR is invalid.",
+          "objectives": [
+            "optics-photonics-microscopy-16-objective-1",
+            "optics-photonics-microscopy-16-objective-2",
+            "optics-photonics-microscopy-16-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-16:objective-collection-fraction",
+            "optics-photonics-microscopy-16:capstone-ropt1-snr",
+            "optics-photonics-microscopy-16:capstone-ropt2-audit",
+            "optics-photonics-microscopy-16:capstone-memo-structured",
+            "optics-photonics-microscopy-16:magnification-snr-mc",
+            "optics-photonics-microscopy-16:capstone-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-16-card-1",
+            "optics-photonics-microscopy-16-card-2",
+            "optics-photonics-microscopy-16-card-3",
+            "optics-photonics-microscopy-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Quantitative Microscopy",
+      "source_ids": [
+        "opm-waters-microscopy",
+        "opm-mit-20-309",
+        "opm-mit-2-71"
+      ],
+      "lessons": [
+        {
+          "id": "optics-photonics-microscopy-17",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Quantitative Microscopy",
+          "reading": "modules/17-case-analysis-model-identifiability.md",
+          "worked_example": "Models M1 (underfilled NA_eff = 0.5568, zero aberration) and M2 (full NA = 0.65, quadrature blur 247.62 nm) both match 480.0 nm lateral bead FWHM at 520 nm; at 640 nm they separate by 27.4 nm (590.8 vs. 563.4 nm, 3.23 sigma at 8 nm uncertainty), and an axial z-stack at 520 nm separates them by 7.04 sigma (3354 vs. 2708 nm), decisively rejecting M1 while keeping untested alternatives open.",
+          "objectives": [
+            "optics-photonics-microscopy-17-objective-1",
+            "optics-photonics-microscopy-17-objective-2",
+            "optics-photonics-microscopy-17-objective-3"
+          ],
+          "question_ids": [
+            "optics-photonics-microscopy-17:case-m2-aberration-blur",
+            "optics-photonics-microscopy-17:case-m2-second-wavelength",
+            "optics-photonics-microscopy-17:case-discrimination-zscore",
+            "optics-photonics-microscopy-17:case-identifiability-structured",
+            "optics-photonics-microscopy-17:orthogonal-probe-mc",
+            "optics-photonics-microscopy-17:identifiability-select"
+          ],
+          "card_ids": [
+            "optics-photonics-microscopy-17-card-1",
+            "optics-photonics-microscopy-17-card-2",
+            "optics-photonics-microscopy-17-card-3",
+            "optics-photonics-microscopy-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "optics-photonics-microscopy-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fermat's Principle, Snell's Law & Paraxial ABCD Ray Matrices practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "optics-photonics-microscopy-1-objective-1",
+        "optics-photonics-microscopy-1-objective-2",
+        "optics-photonics-microscopy-1-objective-3",
+        "optics-photonics-microscopy-outcome-1"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-1:snell-refraction-angle",
+        "optics-photonics-microscopy-1:critical-angle-tir",
+        "optics-photonics-microscopy-1:doublet-effective-focal-length",
+        "optics-photonics-microscopy-1:glass-slab-focus-shift",
+        "optics-photonics-microscopy-1:abcd-relay-trace",
+        "optics-photonics-microscopy-1:fermat-stationarity-mc",
+        "optics-photonics-microscopy-1:abcd-properties-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "optics-photonics-microscopy-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thin/Thick Lens Imaging, Principal Planes & Seidel Aberrations practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "optics-photonics-microscopy-2-objective-1",
+        "optics-photonics-microscopy-2-objective-2",
+        "optics-photonics-microscopy-2-objective-3",
+        "optics-photonics-microscopy-outcome-1"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-2:thin-lens-image-distance",
+        "optics-photonics-microscopy-2:longitudinal-magnification",
+        "optics-photonics-microscopy-2:thick-lens-focal-length",
+        "optics-photonics-microscopy-2:achromat-crown-focal-length",
+        "optics-photonics-microscopy-2:symbolic-thin-lens-magnification",
+        "optics-photonics-microscopy-2:thick-lens-cardinal-trace",
+        "optics-photonics-microscopy-2:seidel-petzval-mc",
+        "optics-photonics-microscopy-2:aberrations-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "optics-photonics-microscopy-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Wave Superposition, Temporal Coherence & Michelson/Fabry–Pérot Interferometry practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "optics-photonics-microscopy-3-objective-1",
+        "optics-photonics-microscopy-3-objective-2",
+        "optics-photonics-microscopy-3-objective-3",
+        "optics-photonics-microscopy-outcome-2"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-3:fringe-visibility-unbalanced",
+        "optics-photonics-microscopy-3:michelson-mirror-displacement",
+        "optics-photonics-microscopy-3:coherence-length-led",
+        "optics-photonics-microscopy-3:fabry-perot-finesse",
+        "optics-photonics-microscopy-3:fabry-perot-fsr-trace",
+        "optics-photonics-microscopy-3:michelson-index-slab-mc",
+        "optics-photonics-microscopy-3:interferometry-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "optics-photonics-microscopy-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Scalar Diffraction: Huygens–Fresnel Integral, Fraunhofer & Fresnel Regimes practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "optics-photonics-microscopy-4-objective-1",
+        "optics-photonics-microscopy-4-objective-2",
+        "optics-photonics-microscopy-4-objective-3",
+        "optics-photonics-microscopy-outcome-2"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-4:fresnel-number-pinhole",
+        "optics-photonics-microscopy-4:single-slit-central-width",
+        "optics-photonics-microscopy-4:airy-disk-radius-screen",
+        "optics-photonics-microscopy-4:zone-plate-focal-length",
+        "optics-photonics-microscopy-4:double-slit-missing-order",
+        "optics-photonics-microscopy-4:babinet-principle-mc",
+        "optics-photonics-microscopy-4:diffraction-regimes-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "optics-photonics-microscopy-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fourier Optics, Abbe Diffraction Theory & Rayleigh Microscopy Resolution practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "optics-photonics-microscopy-5-objective-1",
+        "optics-photonics-microscopy-5-objective-2",
+        "optics-photonics-microscopy-5-objective-3",
+        "optics-photonics-microscopy-outcome-2"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-5:rayleigh-resolution-oil",
+        "optics-photonics-microscopy-5:axial-depth-of-field",
+        "optics-photonics-microscopy-5:nyquist-minimum-magnification",
+        "optics-photonics-microscopy-5:abbe-cutoff-frequency",
+        "optics-photonics-microscopy-5:symbolic-abbe-resolution",
+        "optics-photonics-microscopy-5:graph-rayleigh-resolution-vs-na",
+        "optics-photonics-microscopy-5:sampling-audit-trace",
+        "optics-photonics-microscopy-5:empty-magnification-mc",
+        "optics-photonics-microscopy-5:microscopy-resolution-select"
+      ],
+      "points": 14
+    },
+    {
+      "id": "optics-photonics-microscopy-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Gaussian Beams, Rayleigh Range & Complex q-Parameter Propagation practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "optics-photonics-microscopy-6-objective-1",
+        "optics-photonics-microscopy-6-objective-2",
+        "optics-photonics-microscopy-6-objective-3",
+        "optics-photonics-microscopy-outcome-3"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-6:rayleigh-range-waist",
+        "optics-photonics-microscopy-6:focused-gaussian-waist",
+        "optics-photonics-microscopy-6:peak-irradiance-waist",
+        "optics-photonics-microscopy-6:gaussian-spot-at-z",
+        "optics-photonics-microscopy-6:gaussian-m2-trace",
+        "optics-photonics-microscopy-6:gaussian-curvature-mc",
+        "optics-photonics-microscopy-6:gaussian-beams-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "optics-photonics-microscopy-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Polarization States, Fresnel Reflectance, Waveplates & Jones Calculus practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "optics-photonics-microscopy-7-objective-1",
+        "optics-photonics-microscopy-7-objective-2",
+        "optics-photonics-microscopy-7-objective-3",
+        "optics-photonics-microscopy-outcome-3"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-7:malus-three-polarizer",
+        "optics-photonics-microscopy-7:brewster-angle-glass",
+        "optics-photonics-microscopy-7:normal-fresnel-reflectance",
+        "optics-photonics-microscopy-7:quarter-wave-thickness",
+        "optics-photonics-microscopy-7:jones-hwp-trace",
+        "optics-photonics-microscopy-7:mueller-vs-jones-mc",
+        "optics-photonics-microscopy-7:polarization-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "optics-photonics-microscopy-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fluorescence Physics, Stokes Shift, Dichroic Filter Cubes & Bleed-Through practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "optics-photonics-microscopy-8-objective-1",
+        "optics-photonics-microscopy-8-objective-2",
+        "optics-photonics-microscopy-8-objective-3",
+        "optics-photonics-microscopy-outcome-4"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-8:stokes-energy-shift",
+        "optics-photonics-microscopy-8:fluorescence-quantum-yield",
+        "optics-photonics-microscopy-8:filter-od-transmittance",
+        "optics-photonics-microscopy-8:two-channel-unmixing-full",
+        "optics-photonics-microscopy-8:brightness-filter-trace",
+        "optics-photonics-microscopy-8:bleedthrough-noise-mc",
+        "optics-photonics-microscopy-8:fluorescence-select"
+      ],
+      "points": 11
+    },
+    {
+      "id": "optics-photonics-microscopy-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Köhler Illumination, Conjugate Planes & Optical Transfer Function (MTF) practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "optics-photonics-microscopy-9-objective-1",
+        "optics-photonics-microscopy-9-objective-2",
+        "optics-photonics-microscopy-9-objective-3",
+        "optics-photonics-microscopy-outcome-4"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-9:circular-mtf-midfreq",
+        "optics-photonics-microscopy-9:pixel-aperture-mtf",
+        "optics-photonics-microscopy-9:cascaded-output-contrast",
+        "optics-photonics-microscopy-9:brightfield-kohler-resolution",
+        "optics-photonics-microscopy-9:mtf-system-trace",
+        "optics-photonics-microscopy-9:spurious-resolution-mc",
+        "optics-photonics-microscopy-9:kohler-mtf-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "optics-photonics-microscopy-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Photodetectors (sCMOS, EMCCD, PMT): Shot Noise & Read-Noise SNR Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "optics-photonics-microscopy-10-objective-1",
+        "optics-photonics-microscopy-10-objective-2",
+        "optics-photonics-microscopy-10-objective-3",
+        "optics-photonics-microscopy-outcome-4"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-10:photodiode-responsivity",
+        "optics-photonics-microscopy-10:scmos-pixel-snr",
+        "optics-photonics-microscopy-10:emccd-excess-noise-snr",
+        "optics-photonics-microscopy-10:dynamic-range-ratio",
+        "optics-photonics-microscopy-10:graph-detector-snr-vs-signal",
+        "optics-photonics-microscopy-10:ptc-gain-trace",
+        "optics-photonics-microscopy-10:prnu-ceiling-mc",
+        "optics-photonics-microscopy-10:photodetector-select"
+      ],
+      "points": 12
+    },
+    {
+      "id": "optics-photonics-microscopy-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Optical Spectroscopy, Grating Equation, Dispersion & Resolving Power practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "optics-photonics-microscopy-11-objective-1",
+        "optics-photonics-microscopy-11-objective-2",
+        "optics-photonics-microscopy-11-objective-3",
+        "optics-photonics-microscopy-outcome-3"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-11:grating-diffraction-angle",
+        "optics-photonics-microscopy-11:reciprocal-linear-dispersion",
+        "optics-photonics-microscopy-11:grating-resolving-power",
+        "optics-photonics-microscopy-11:slit-bandpass-nm",
+        "optics-photonics-microscopy-11:order-overlap-trace",
+        "optics-photonics-microscopy-11:grating-width-resolution-mc",
+        "optics-photonics-microscopy-11:spectroscopy-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "optics-photonics-microscopy-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Optical Sectioning: Confocal Pinholes, Light-Sheet (SPIM) & Two-Photon Concepts practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "optics-photonics-microscopy-12-objective-1",
+        "optics-photonics-microscopy-12-objective-2",
+        "optics-photonics-microscopy-12-objective-3",
+        "optics-photonics-microscopy-outcome-4"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-12:confocal-pinhole-diameter",
+        "optics-photonics-microscopy-12:confocal-axial-fwhm",
+        "optics-photonics-microscopy-12:light-sheet-fov",
+        "optics-photonics-microscopy-12:two-photon-pulsed-gain",
+        "optics-photonics-microscopy-12:sectioning-tradeoff-trace",
+        "optics-photonics-microscopy-12:widefield-bleaching-mc",
+        "optics-photonics-microscopy-12:sectioning-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "optics-photonics-microscopy-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Optical Forces, Gradient vs. Scattering Regimes & Optical Tweezers Trap Stiffness practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "optics-photonics-microscopy-13-objective-1",
+        "optics-photonics-microscopy-13-objective-2",
+        "optics-photonics-microscopy-13-objective-3",
+        "optics-photonics-microscopy-outcome-4"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-13:stiffness-corner-frequency",
+        "optics-photonics-microscopy-13:equipartition-rms-displacement",
+        "optics-photonics-microscopy-13:stokes-drag-deflection",
+        "optics-photonics-microscopy-13:tweezers-diagnostics-structured",
+        "optics-photonics-microscopy-13:rayleigh-scaling-mc",
+        "optics-photonics-microscopy-13:tweezers-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "optics-photonics-microscopy-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Hardware Microscope Alignment, Flexure Mechanics & Stage/Pixel Calibration practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "optics-photonics-microscopy-14-objective-1",
+        "optics-photonics-microscopy-14-objective-2",
+        "optics-photonics-microscopy-14-objective-3",
+        "optics-photonics-microscopy-outcome-1",
+        "optics-photonics-microscopy-outcome-5",
+        "optics-photonics-microscopy-outcome-6"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-14:compact-tube-pixel-size",
+        "optics-photonics-microscopy-14:flexure-step-size",
+        "optics-photonics-microscopy-14:flatfield-calibration-trace",
+        "optics-photonics-microscopy-14:openhardware-audit-structured",
+        "optics-photonics-microscopy-14:stage-micrometer-mc",
+        "optics-photonics-microscopy-14:openhardware-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "optics-photonics-microscopy-15-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic Quantitative Fluorescence, Bead-PSF Resolution & Photodetector SNR (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "optics-photonics-microscopy-15-objective-1",
+        "optics-photonics-microscopy-15-objective-2",
+        "optics-photonics-microscopy-15-objective-3",
+        "optics-photonics-microscopy-outcome-5"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-15:lab-grating-unknown-wavelength",
+        "optics-photonics-microscopy-15:lab-f1-unmixed-ch2",
+        "optics-photonics-microscopy-15:lab-f1-snr-reconciliation",
+        "optics-photonics-microscopy-15:lab-hygiene-structured",
+        "optics-photonics-microscopy-15:lab-b5-clipping-mc",
+        "optics-photonics-microscopy-15:lab-reconciliation-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "optics-photonics-microscopy-16-capstone-rehearsal",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone Rehearsal & Synthesis: Five-Link Optical-Train Reconciliation (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-1",
+        "optics-photonics-microscopy-16-objective-2",
+        "optics-photonics-microscopy-16-objective-3",
+        "optics-photonics-microscopy-outcome-5",
+        "optics-photonics-microscopy-outcome-6"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-16:objective-collection-fraction",
+        "optics-photonics-microscopy-16:capstone-ropt1-snr",
+        "optics-photonics-microscopy-16:capstone-ropt2-audit",
+        "optics-photonics-microscopy-16:capstone-memo-structured",
+        "optics-photonics-microscopy-16:magnification-snr-mc",
+        "optics-photonics-microscopy-16:capstone-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "optics-photonics-microscopy-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Quantitative Microscopy practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "optics-photonics-microscopy-17-objective-1",
+        "optics-photonics-microscopy-17-objective-2",
+        "optics-photonics-microscopy-17-objective-3",
+        "optics-photonics-microscopy-outcome-5",
+        "optics-photonics-microscopy-outcome-6"
+      ],
+      "question_ids": [
+        "optics-photonics-microscopy-17:case-m2-aberration-blur",
+        "optics-photonics-microscopy-17:case-m2-second-wavelength",
+        "optics-photonics-microscopy-17:case-discrimination-zscore",
+        "optics-photonics-microscopy-17:case-identifiability-structured",
+        "optics-photonics-microscopy-17:orthogonal-probe-mc",
+        "optics-photonics-microscopy-17:identifiability-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "optics-photonics-microscopy-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic quantitative fluorescence-microscope optical-train audit project milestones M1–M5 in Case Studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "optics-photonics-microscopy-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Quantitative microscopy model-discrimination and parameter-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/fluorescence-bead-psf-synthetic.csv",
+    "labs/detector-snr-bleedthrough-synthetic.csv",
+    "labs/grating-calibration-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text physical explanations.",
+    "known_issues": [
+      "LaTeX equations, interactive coordinate graph prompts, and CSV tables require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Initial AI-assisted original Optics, Photonics & Scientific Microscopy course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 outcomes, 118 formative practice items including 18 seeded variants, 2 rational symbolic items, and 2 interactive coordinate-graph items, 80 retrieval cards, 5 synthetic CSV files, capstone guide and worked example, and 6 Case Studio self-checks). Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, degree, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All lenses, fluorophores, filter-cube optical densities, bead PSF scans, camera noise parameters, grating spectra, and optical-train candidates are original synthetic teaching models rather than measurements of commercial instruments or biological specimens.",
+    "Laser-operation authorization, Class 3B/4 laser alignment, ANSI Z136 eye-safety classification, biosafety clearance, clinical or medical diagnostic imaging, regulatory IVD validation, and NIST-traceable metrology certification are explicitly out of scope.",
+    "Full vector electromagnetic FDTD/FEM solvers, closed-loop adaptive optics, super-resolution hardware control, and real laboratory instrument procedures are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded deterministic tolerances.",
+    "References to MIT OCW, OpenStax, OpenFlexure, and Waters (2009) are strictly link-only topical comparators/references; zero external prose, figures, CAD, or datasets were imported."
+  ],
+  "intentionally_omitted": [
+    "Laser safety governance, Class 3B/4 alignment protocols, eye-protection OD sign-offs, and physical laser operation authorization.",
+    "Clinical, pathological, or medical diagnostic imaging workflows, patient-sample handling, and biosafety approvals.",
+    "Traceable optical metrology certification, commercial lens manufacturing tolerances, and proprietary hardware calibration files.",
+    "Summative graded examinations, protected assessment keys, academic credit, and qualified human subject-matter review."
+  ]
+}

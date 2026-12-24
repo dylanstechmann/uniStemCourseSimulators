@@ -210,6 +210,10 @@ def test_all_authored_courses_expose_their_existing_case_studies():
     # The capstone adds six cases beyond the base case: five milestone cases plus two substantive cases overall.
     milestone_cases["nuclear-systems-integration-capstone"] = 6
     milestone_cases["radiation-detection-measurement"] = 5
+    milestone_cases["optics-photonics-microscopy"] = 5
+    milestone_cases["microfluidics-lab-on-a-chip"] = 5
+    milestone_cases["computational-biology-bioinformatics"] = 5
+    milestone_cases["machine-learning-autonomous-science"] = 5
     # Physics E&M authored six milestones for its six project tasks.
     milestone_cases["physics-em"] = 6
     additional_cases = {"biomaterials": 1, "cell-culture-practice": 7, "agriculture-construction-habitats": 5, "materials-science": 5, "chemical-engineering-foundations": 5, "materials-engineering-fabrication": 5,

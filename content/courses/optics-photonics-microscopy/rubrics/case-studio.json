@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "course_id": "optics-photonics-microscopy",
+  "cases": [
+    {
+      "id": "optics-photonics-microscopy:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 14). Set up the five-link optical-train screening pipeline for assignments/capstone-rehearsal.csv and assignments/capstone-candidates.csv: compute Rayleigh resolution d_R, object-space pixel pitch p_obj and Nyquist ratio r_N, detected photoelectrons S and saturation fraction f_sat (with hard clipping guard at S + B >= N_FW), pixel SNR, and bleed-through check. Document units, formulas, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed all five coupled links with consistent nm/μm unit conversions (d_R, p_obj, r_N, S, f_sat, SNR, bleed-through).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I enforced the saturation clipping guard (S + B >= N_FW) before evaluating linear SNR so clipped pixels are flagged rather than assigned spurious high SNR.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all inputs synthetic-original and recorded physical idealizations and formula provenance.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 14). Reconcile rehearsal configurations R_OPT_1 and R_OPT_2 against the five synthetic screens and verify every figure against assignments/capstone-worked-example.md. Explain physically why R_OPT_2 attains a higher pixel SNR than R_OPT_1 while failing resolution, Nyquist sampling, and bleed-through.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-1",
+        "optics-photonics-microscopy-16-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five quantitative outputs for R_OPT_1 and R_OPT_2 within rounding against the separate worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported the exact per-link pass/fail pattern rather than collapsing links into a single score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I explained the magnification-area (M^-2) photon-collection trade-off behind R_OPT_2's high SNR versus spatial aliasing.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 14). Complete the five-link audit table for candidates P_OPT_1 through P_OPT_4, propagate quadrature calibration uncertainty (shot noise plus illumination drift and throughput uncertainty), and flag P_OPT_3's full-well saturation clipping explicitly.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five links accurately for P_OPT_1 through P_OPT_4 and quarantined P_OPT_3's clipped saturation (f_sat = 1.377).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I propagated counting and systematic uncertainties in quadrature and identified the dominant uncertainty term for P_OPT_1.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I identified which failure modes govern P_OPT_2 (SNR and bleed-through) and P_OPT_4 (resolution and Nyquist sampling).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 14). Run a sensitivity and identifiability audit: perturb effective NA, magnification, filter transmittance, quantum efficiency, and background within plausible teaching tolerances to test which boundary decisions flip (especially R_OPT_1's r_N = 0.923 margin), and explain why a single scalar signal S cannot separate Phi_pix, T_filt, and eta_QE.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-2",
+        "optics-photonics-microscopy-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I perturbed at least four optical-train parameters and quantified flip thresholds for near-boundary candidates such as R_OPT_1.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I demonstrated the multiplicative degeneracy in S = Phi_pix * T_filt * eta_QE via log-sensitivity analysis.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I proposed orthogonal calibration probes (photon-transfer curve, stage micrometer, single-dye bleed-through controls, optical power meter).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and limitations memo: document at least two physical idealizations (aberration-free scalar PSF, zero PRNU/photobleaching, wavelength-flat transmittance, unclipped linearity), propose a non-operational analytical check for each, and explicitly separate synthetic threshold screening from laser-operation authorization, eye-safety classification, clinical diagnostics, and traceable metrology.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optics-photonics-microscopy-16-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I stated at least two explicit physical idealizations and explained how each can bias the five-link screening table.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a non-operational analytical or synthetic calibration check for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed laser-operation authorization, eye-safety certification, clinical/medical diagnostics, and traceable metrology.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "optics-photonics-microscopy:case",
+      "prompt": "A synthetic 40x (NA = 0.65) fluorescence microscope measures a broadened lateral bead FWHM of 480.0 nm at lambda = 520 nm alongside a single scalar pixel intensity S. Explain quantitatively via Jacobian sensitivity why single-plane single-wavelength observations cannot separate pupil underfilling (Model M1, NA_eff = 0.5568) from coverslip spherical aberration (Model M2, NA = 0.65, w_aberr = 247.62 nm) or separate flux from throughput and QE; compute the quantitative separation at lambda_2 = 640 nm and in an axial z-stack, design minimal orthogonal probes, and report model-consistent bounds without claiming clinical diagnostic or laser-safety approval.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "optics-photonics-microscopy-15-objective-1",
+        "optics-photonics-microscopy-16-objective-3",
+        "optics-photonics-microscopy-17-objective-1",
+        "optics-photonics-microscopy-17-objective-2",
+        "optics-photonics-microscopy-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I showed structural rank deficiency in both single-plane PSF broadening and multiplicative brightness S = c_fluor * I_ex * T_filt * eta_QE.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed exact model separation at 640 nm (590.8 vs. 563.4 nm, 27.4 nm difference) and axial depth at 520 nm (3354 vs. 2708 nm) relative to stated uncertainties.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed orthogonal probes (axial bead z-stacks, photon-transfer variance sweeps, single-dye controls, multi-line grating checks) and distinguished structural from practical identifiability.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I separated rejecting M1 from proving M2 uniquely exact, reported model-consistent bounds, and disclaimed laser-operation authorization, clinical diagnostics, and traceable calibration.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

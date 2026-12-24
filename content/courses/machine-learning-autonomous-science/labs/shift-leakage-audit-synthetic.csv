@@ -1,0 +1,6 @@
+split_id,data_status,split_protocol,tp,fp,fn,tn,ece,notes
+S1,synthetic-original,random-leaked-preprocessing,90,10,10,890,0.025,global scaling before split plus random replicate mixing
+S2,synthetic-original,random-clean-pipeline,84,16,16,884,0.032,in-fold scaling but random split still mixes chemical analogs
+S3,synthetic-original,scaffold-grouped-id,78,22,22,878,0.041,clean in-distribution scaffold-grouped validation baseline
+S4,synthetic-original,plate-shifted-ood,62,38,38,862,0.095,prospective shifted plate lot; F1 drops 0.16 and ECE doubles
+S5,synthetic-original,spurious-batch-shortcut,50,50,50,850,0.140,reversed batch illumination shortcut; collapse to low precision

@@ -1,0 +1,5 @@
+candidate_id,data_status,raw_count_ctrl,raw_count_trt,lib_size_ctrl,lib_size_trt,bh_rank_k,bh_total_m,raw_p_value,u_max_mmol_gh,o_max_mmol_gh,atpm_mmol_gh,activator_nM,hill_K_nM,clock_nested_mae,leakage_status,notes
+P_BIO_1,synthetic-original,250,1500,2000000,2500000,1,20,0.0012,8.0,6.0,4.0,40.0,20.0,4.2,clean,candidate passing all five synthetic screens
+P_BIO_2,synthetic-original,300,1500,2000000,2500000,4,20,0.0350,6.0,12.0,4.0,12.0,20.0,4.6,clean,"fails BH FDR and Hill occupancy screens; passes expression, FBA and clock audit"
+P_BIO_3,synthetic-original,400,600,2000000,2500000,2,20,0.0040,10.0,10.0,4.0,35.0,20.0,1.8,leaked,fails expression magnitude and fails clock audit due to pre-split feature leakage
+P_BIO_4,synthetic-original,200,900,2000000,2500000,2,20,,1.0,0.0,4.0,30.0,20.0,4.4,clean,missing raw p-value and infeasible FBA ATP maintenance deficit; do not zero-fill

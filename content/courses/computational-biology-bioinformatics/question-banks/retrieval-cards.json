@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computational-biology-bioinformatics",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "computational-biology-bioinformatics-1-card-1",
+      "lesson_id": "computational-biology-bioinformatics-1",
+      "objective_ids": [
+        "computational-biology-bioinformatics-1-objective-1"
+      ],
+      "front": "How is the reverse complement of a DNA sequence constructed, and why does strand tracking matter?",
+      "back": "Reverse the 5'-to-3' base order and swap A with T and C with G; regulatory motifs and coding open reading frames can reside on either antiparallel strand."
+    },
+    {
+      "id": "computational-biology-bioinformatics-1-card-2",
+      "lesson_id": "computational-biology-bioinformatics-1",
+      "objective_ids": [
+        "computational-biology-bioinformatics-1-objective-2"
+      ],
+      "front": "Write the log-odds substitution matrix entry formula and its two key sign requirements for local alignment.",
+      "back": "s(a, b) = round(lambda_s * log2(p_ab / (q_a * q_b))); local alignment requires negative random expectation E_R[s] < 0 and positive relative entropy H_mat > 0."
+    },
+    {
+      "id": "computational-biology-bioinformatics-1-card-3",
+      "lesson_id": "computational-biology-bioinformatics-1",
+      "objective_ids": [
+        "computational-biology-bioinformatics-1-objective-2"
+      ],
+      "front": "Contrast the index direction of PAM versus BLOSUM matrices for evolutionary distance.",
+      "back": "Higher PAM numbers (e.g., PAM250) extrapolate more Markov mutations for distant homologs, whereas lower BLOSUM numbers (e.g., BLOSUM45) pool more divergent alignment blocks."
+    },
+    {
+      "id": "computational-biology-bioinformatics-1-card-4",
+      "lesson_id": "computational-biology-bioinformatics-1",
+      "objective_ids": [
+        "computational-biology-bioinformatics-1-objective-3"
+      ],
+      "front": "Define Shannon entropy H(p) and uniform-background DNA motif information content I.",
+      "back": "H(p) = -sum(p_a * log2(p_a)) in bits; against uniform DNA background q_a = 0.25, information content is I = 2 - H(p), ranging from 0 bits (uniform) to 2 bits (fully conserved)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-1-card-5",
+      "lesson_id": "computational-biology-bioinformatics-1",
+      "objective_ids": [
+        "computational-biology-bioinformatics-1-objective-1"
+      ],
+      "front": "What does a dinucleotide odds ratio rho_CG << 1 indicate biologically and statistically?",
+      "back": "rho_CG = p_CG / (q_C * q_G) << 1 shows CpG depletion (driven by methylation and deamination in vertebrates), violating single-base i.i.d. sequence models."
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-card-1",
+      "lesson_id": "computational-biology-bioinformatics-2",
+      "objective_ids": [
+        "computational-biology-bioinformatics-2-objective-1"
+      ],
+      "front": "How do Needleman-Wunsch global alignment and Smith-Waterman local alignment differ in initialization and backtracking?",
+      "back": "Needleman-Wunsch initializes boundary penalties -i*d, -j*d and backtracks from (m, n); Smith-Waterman initializes boundaries to 0, floors recurrence cells at 0, and backtracks from the global maximum cell until hitting 0."
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-card-2",
+      "lesson_id": "computational-biology-bioinformatics-2",
+      "objective_ids": [
+        "computational-biology-bioinformatics-2-objective-2"
+      ],
+      "front": "Write the affine gap penalty formula and explain why it models indels better than linear penalties.",
+      "back": "gamma(k) = g_open + (k - 1)*g_ext charges more to initiate a gap than to extend it, matching biological multi-residue insertions or deletions instead of penalizing one k-gap identically to k separate single-base gaps."
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-card-3",
+      "lesson_id": "computational-biology-bioinformatics-2",
+      "objective_ids": [
+        "computational-biology-bioinformatics-2-objective-3"
+      ],
+      "front": "How does Gotoh's algorithm maintain O(mn) time complexity for affine gap penalties?",
+      "back": "It tracks three state matrices M(i, j), I_x(i, j), and I_y(i, j) encoding whether the alignment ends in a match/mismatch or an open gap in x or y, needing O(1) operations per cell."
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-card-4",
+      "lesson_id": "computational-biology-bioinformatics-2",
+      "objective_ids": [
+        "computational-biology-bioinformatics-2-objective-3"
+      ],
+      "front": "What complexity improvement does Hirschberg's divide-and-conquer alignment achieve?",
+      "back": "Hirschberg reduces space complexity of exact global alignment from O(mn) to O(min(m, n)) while preserving O(mn) total time via geometric recursion."
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-card-5",
+      "lesson_id": "computational-biology-bioinformatics-2",
+      "objective_ids": [
+        "computational-biology-bioinformatics-2-objective-2"
+      ],
+      "front": "Name two biological sequence phenomena that standard pairwise O(mn) dynamic programming cannot represent.",
+      "back": "Structural rearrangements (inversions, translocations, tandem duplications) and nested non-local RNA secondary-structure base pairing (requiring O(n^3) grammar algorithms)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-card-1",
+      "lesson_id": "computational-biology-bioinformatics-3",
+      "objective_ids": [
+        "computational-biology-bioinformatics-3-objective-1"
+      ],
+      "front": "Summarize the three heuristic stages of protein BLASTP.",
+      "back": "Neighborhood word seeding (w-mers scoring >= T), two-hit diagonal ungapped extension with X-drop termination to form HSPs, and banded gapped DP followed by Karlin-Altschul statistical scoring."
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-card-2",
+      "lesson_id": "computational-biology-bioinformatics-3",
+      "objective_ids": [
+        "computational-biology-bioinformatics-3-objective-2"
+      ],
+      "front": "Write the Karlin-Altschul E-value and standardized bit-score formulas.",
+      "back": "E = K * m' * n' * exp(-lambda * S) = m' * n' * 2^(-S'), where standardized bit score S' = (lambda * S - ln K) / ln 2 is independent of database size."
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-card-3",
+      "lesson_id": "computational-biology-bioinformatics-3",
+      "objective_ids": [
+        "computational-biology-bioinformatics-3-objective-2"
+      ],
+      "front": "How does increasing bit score S' by 10 bits or quadrupling database size n' affect the E-value?",
+      "back": "Adding 10 bits divides E by 2^10 = 1,024; quadrupling effective database length n' quadruples E while leaving bit score S' completely unchanged."
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-card-4",
+      "lesson_id": "computational-biology-bioinformatics-3",
+      "objective_ids": [
+        "computational-biology-bioinformatics-3-objective-3"
+      ],
+      "front": "How are Karlin-Altschul p-values and E-values related, and when do they diverge?",
+      "back": "p = 1 - exp(-E) is the probability of at least one random hit; p closely equals E when E <= 0.01, but diverges at larger E where E can exceed 1 while p remains bounded in [0, 1]."
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-card-5",
+      "lesson_id": "computational-biology-bioinformatics-3",
+      "objective_ids": [
+        "computational-biology-bioinformatics-3-objective-1"
+      ],
+      "front": "Why can spaced seeds outperform contiguous k-mer seeds of identical weight w?",
+      "back": "Spaced seeds spread matches across a wider span with don't-care positions, decorrelating overlapping seed failures and raising sensitivity at the same random hit rate."
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-card-1",
+      "lesson_id": "computational-biology-bioinformatics-4",
+      "objective_ids": [
+        "computational-biology-bioinformatics-4-objective-1"
+      ],
+      "front": "What five components define a discrete Hidden Markov Model, and what sojourn-time distribution does a single state imply?",
+      "back": "Hidden states Q, alphabet Sigma, initial distribution pi, transitions A, and emissions E; a single state with self-transition a_kk implies a memoryless geometric dwell time with mean 1 / (1 - a_kk)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-card-2",
+      "lesson_id": "computational-biology-bioinformatics-4",
+      "objective_ids": [
+        "computational-biology-bioinformatics-4-objective-2"
+      ],
+      "front": "Compare the mathematical objectives and DP operators of the Viterbi and Forward algorithms.",
+      "back": "Viterbi uses max to find the single most probable joint state path argmax_z P(x, z); Forward uses sum to compute the exact marginal sequence likelihood P(x) = sum_z P(x, z)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-card-3",
+      "lesson_id": "computational-biology-bioinformatics-4",
+      "objective_ids": [
+        "computational-biology-bioinformatics-4-objective-3"
+      ],
+      "front": "How does Forward-Backward posterior decoding compute site-level state probabilities?",
+      "back": "P(z_t = k | x) = f_k(t) * b_k(t) / P(x); choosing argmax_k at each site maximizes expected per-position accuracy, though the resulting sequence may occasionally cross zero-probability transitions."
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-card-4",
+      "lesson_id": "computational-biology-bioinformatics-4",
+      "objective_ids": [
+        "computational-biology-bioinformatics-4-objective-2"
+      ],
+      "front": "Why must genomic HMM recurrences operate in log space or with per-step scaling?",
+      "back": "Multiplying thousands of emission and transition probabilities underflows IEEE 754 double precision to zero; log-Viterbi additions and log-sum-exp prevent numerical underflow."
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-card-5",
+      "lesson_id": "computational-biology-bioinformatics-4",
+      "objective_ids": [
+        "computational-biology-bioinformatics-4-objective-3"
+      ],
+      "front": "State two limitations of standard first-order HMMs for eukaryotic gene finding.",
+      "back": "Memoryless geometric state durations misfit realistic exon/intron length distributions, and first-order Markov dynamics cannot represent long-range splicing or chromatin-loop dependencies."
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-card-1",
+      "lesson_id": "computational-biology-bioinformatics-5",
+      "objective_ids": [
+        "computational-biology-bioinformatics-5-objective-1"
+      ],
+      "front": "Convert between Phred quality score Q and estimated base-calling error probability p_err.",
+      "back": "Q = -10 * log10(p_err) and p_err = 10^(-Q/10); Q = 20 corresponds to 1% error (0.01) and Q = 30 corresponds to 0.1% error (0.001)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-card-2",
+      "lesson_id": "computational-biology-bioinformatics-5",
+      "objective_ids": [
+        "computational-biology-bioinformatics-5-objective-1"
+      ],
+      "front": "Distinguish base Phred quality Q from read Mapping Quality (MAPQ).",
+      "back": "Base Q estimates whether an individual nucleotide call is wrong; MAPQ estimates whether the entire read was aligned to the wrong genomic locus, dropping near 0 on exact multi-mapping repeats."
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-card-3",
+      "lesson_id": "computational-biology-bioinformatics-5",
+      "objective_ids": [
+        "computational-biology-bioinformatics-5-objective-2"
+      ],
+      "front": "State the Lander-Waterman Poisson coverage probability of zero coverage at average depth c = N*L/G.",
+      "back": "P(K = 0) = exp(-c), so the expected covered fraction is 1 - exp(-c); at c = 6, about 0.25% of the genome remains uncovered purely by Poisson randomness."
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-card-4",
+      "lesson_id": "computational-biology-bioinformatics-5",
+      "objective_ids": [
+        "computational-biology-bioinformatics-5-objective-2"
+      ],
+      "front": "Write the Lander-Waterman expected contig count formula and describe how it behaves as coverage increases.",
+      "back": "E[N_contigs] = N * exp(-c * (1 - T/L)); contig count initially increases at very low coverage, peaks near c*(1 - T/L) = 1, and declines exponentially as reads bridge gaps."
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-card-5",
+      "lesson_id": "computational-biology-bioinformatics-5",
+      "objective_ids": [
+        "computational-biology-bioinformatics-5-objective-3"
+      ],
+      "front": "Why do GC amplification bias, PCR duplicates, and long repeats break idealized Lander-Waterman predictions?",
+      "back": "GC bias creates overdispersed coverage gaps exceeding exp(-c), PCR duplicates inflate nominal depth without new molecules, and repeats longer than read/insert span collapse assembly graphs at any depth."
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-card-1",
+      "lesson_id": "computational-biology-bioinformatics-6",
+      "objective_ids": [
+        "computational-biology-bioinformatics-6-objective-1"
+      ],
+      "front": "Distinguish CPM, RPKM, and TPM normalization in bulk RNA-seq.",
+      "back": "CPM normalizes library size only; RPKM divides by library size then transcript length (variable sample totals); TPM divides by length first (RPK) and scales to sum to exactly 1,000,000 in every sample."
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-card-2",
+      "lesson_id": "computational-biology-bioinformatics-6",
+      "objective_ids": [
+        "computational-biology-bioinformatics-6-objective-2"
+      ],
+      "front": "Why can neither CPM nor TPM eliminate extreme compositional RNA-seq bias?",
+      "back": "Both are closed proportions summing to a constant; if a single hyper-abundant transcript absorbs 50% of reads in treatment, every unchanged gene's CPM and TPM drops by half unless robust size factors are used."
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-card-3",
+      "lesson_id": "computational-biology-bioinformatics-6",
+      "objective_ids": [
+        "computational-biology-bioinformatics-6-objective-3"
+      ],
+      "front": "Derive the negative-binomial count variance from the gamma-Poisson mixture.",
+      "back": "With Y | lambda ~ Poisson(lambda) and Var(lambda) = alpha * mu^2, the Law of Total Variance yields Var(Y) = E[lambda] + Var(lambda) = mu + alpha * mu^2."
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-card-4",
+      "lesson_id": "computational-biology-bioinformatics-6",
+      "objective_ids": [
+        "computational-biology-bioinformatics-6-objective-3"
+      ],
+      "front": "Why does sequencing deeper fail to replace biological replicates in high-count RNA-seq?",
+      "back": "When alpha * mu >> 1, biological variance alpha * mu^2 dominates shot noise mu, so relative variation plateaus at BCV = sqrt(alpha) regardless of read depth; only adding biological replicates lowers group-mean SE."
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-card-5",
+      "lesson_id": "computational-biology-bioinformatics-6",
+      "objective_ids": [
+        "computational-biology-bioinformatics-6-objective-2"
+      ],
+      "front": "Why must raw integer counts plus size-factor offsets—not TPMs—be supplied to DESeq2 or edgeR?",
+      "back": "Negative-binomial GLMs require raw discrete counts to preserve the true mean-variance scaling; pre-transforming to TPM destroys library-size shot-noise information."
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-card-1",
+      "lesson_id": "computational-biology-bioinformatics-7",
+      "objective_ids": [
+        "computational-biology-bioinformatics-7-objective-1"
+      ],
+      "front": "Contrast Family-Wise Error Rate (FWER) with False Discovery Rate (FDR).",
+      "back": "FWER = P(V >= 1) bounds the probability of any single false positive, whereas FDR = E[V / max(R, 1)] bounds the expected proportion of false positives among rejected hypotheses."
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-card-2",
+      "lesson_id": "computational-biology-bioinformatics-7",
+      "objective_ids": [
+        "computational-biology-bioinformatics-7-objective-1"
+      ],
+      "front": "Why does the Bonferroni threshold alpha / m control FWER even when genes are strongly correlated?",
+      "back": "Boole's union bound P(union A_i) <= sum P(A_i) requires zero independence assumptions across tests."
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-card-3",
+      "lesson_id": "computational-biology-bioinformatics-7",
+      "objective_ids": [
+        "computational-biology-bioinformatics-7-objective-2"
+      ],
+      "front": "State the Benjamini-Hochberg step-up rejection rule for m sorted p-values at target FDR q.",
+      "back": "Find the largest rank k* with p_(k*) <= (k* / m) * q by scanning downward from m to 1, and reject all hypotheses 1 through k*."
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-card-4",
+      "lesson_id": "computational-biology-bioinformatics-7",
+      "objective_ids": [
+        "computational-biology-bioinformatics-7-objective-2"
+      ],
+      "front": "How are monotonic BH-adjusted p-values (q-values) computed from sorted raw p-values?",
+      "back": "Set padj_(m) = min(1, p_(m)) and step downward via padj_(k) = min(padj_(k+1), (m / k) * p_(k))."
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-card-5",
+      "lesson_id": "computational-biology-bioinformatics-7",
+      "objective_ids": [
+        "computational-biology-bioinformatics-7-objective-3"
+      ],
+      "front": "What diagnostic assumption must hold for both Bonferroni and BH FDR to remain valid?",
+      "back": "Truly null p-values must be well calibrated (Uniform(0, 1)); unmodeled batch confounding or post-hoc filtering on fold changes inflates small null p-values and breaks error control."
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-card-1",
+      "lesson_id": "computational-biology-bioinformatics-8",
+      "objective_ids": [
+        "computational-biology-bioinformatics-8-objective-1"
+      ],
+      "front": "Write the standard single-cell log-library normalization formula and state why 1 is added.",
+      "back": "Z_ig = ln(1 + s * U_ig / L_i) (commonly s = 10,000); adding 1 maps U_ig = 0 cleanly to 0, preserving sparse matrix storage while stabilizing high-count variance."
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-card-2",
+      "lesson_id": "computational-biology-bioinformatics-8",
+      "objective_ids": [
+        "computational-biology-bioinformatics-8-objective-2"
+      ],
+      "front": "Relate the SVD singular values of a centered N x P cell-by-gene matrix to PCA eigenvalues and variance explained.",
+      "back": "Sample covariance eigenvalues are lambda_j = sigma_j^2 / (N - 1), and proportion of variance explained by PC j is PVE_j = sigma_j^2 / sum(sigma_m^2)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-card-3",
+      "lesson_id": "computational-biology-bioinformatics-8",
+      "objective_ids": [
+        "computational-biology-bioinformatics-8-objective-3"
+      ],
+      "front": "Why can no batch-correction algorithm rescue a 100% confounded condition-by-batch single-cell design?",
+      "back": "When every treated cell is in Batch 1 and every control cell is in Batch 2, the design matrix is rank-deficient and only beta_cond + beta_batch is estimable; forcing batch alignment erases biology."
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-card-4",
+      "lesson_id": "computational-biology-bioinformatics-8",
+      "objective_ids": [
+        "computational-biology-bioinformatics-8-objective-2"
+      ],
+      "front": "Why should donor-level differential expression in scRNA-seq use pseudobulk aggregation rather than cell-level tests?",
+      "back": "Cells from the same donor are correlated technical/cellular subsamples; treating thousands of cells as independent replicates causes severe pseudoreplication and false-positive p-values."
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-card-5",
+      "lesson_id": "computational-biology-bioinformatics-8",
+      "objective_ids": [
+        "computational-biology-bioinformatics-8-objective-3"
+      ],
+      "front": "Name two common pitfalls in single-cell visualization and post-clustering testing.",
+      "back": "Interpreting global inter-cluster distances or visual areas on nonlinear UMAP plots quantitatively, and 'double-dipping' by testing DE on the same genes used to define clusters."
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-card-1",
+      "lesson_id": "computational-biology-bioinformatics-9",
+      "objective_ids": [
+        "computational-biology-bioinformatics-9-objective-1"
+      ],
+      "front": "Write the metabolic mass-balance ODE and steady-state FBA null-space condition.",
+      "back": "dc/dt = S * v; at quasi-steady state S * v = 0, placing every feasible flux vector in the right null space ker(S) of dimension n - rank(S)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-card-2",
+      "lesson_id": "computational-biology-bioinformatics-9",
+      "objective_ids": [
+        "computational-biology-bioinformatics-9-objective-1"
+      ],
+      "front": "What biological invariants correspond to the left null space u^T * S = 0 of a stoichiometric matrix?",
+      "back": "Conserved moiety pools (such as total ATP + ADP + AMP or NAD+ + NADH), because d(u^T c)/dt = u^T S v = 0 for every flux vector."
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-card-3",
+      "lesson_id": "computational-biology-bioinformatics-9",
+      "objective_ids": [
+        "computational-biology-bioinformatics-9-objective-2"
+      ],
+      "front": "In the course's core synthetic FBA network, what distinguishes the oxygen-limited overflow vertex from the carbon-limited respiratory vertex?",
+      "back": "Oxygen-limited overflow hits o_max first with v_ferm > 0 and v_bio = (2*u_max + 10*o_max - m_ATPM)/20; carbon-limited respiration hits v_ferm = 0 first with v_bio = (22*u_max - m_ATPM)/30."
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-card-4",
+      "lesson_id": "computational-biology-bioinformatics-9",
+      "objective_ids": [
+        "computational-biology-bioinformatics-9-objective-2"
+      ],
+      "front": "When does an FBA linear program with non-growth maintenance m_ATPM become strictly infeasible?",
+      "back": "Whenever maximum achievable ATP production across all bounded uptake and respiratory routes falls strictly below m_ATPM, leaving no nonnegative flux vector satisfying energy balance."
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-card-5",
+      "lesson_id": "computational-biology-bioinformatics-9",
+      "objective_ids": [
+        "computational-biology-bioinformatics-9-objective-3"
+      ],
+      "front": "What does Flux Variability Analysis (FVA) diagnose, and when does FBA's biomass-maximization objective break down?",
+      "back": "FVA bounds [min v_j, max v_j] at optimal growth to expose alternate optima; biomass maximization breaks down in non-growing post-mitotic cells, unadapted knockouts, or kinetically bottlenecked pathways."
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-card-1",
+      "lesson_id": "computational-biology-bioinformatics-10",
+      "objective_ids": [
+        "computational-biology-bioinformatics-10-objective-1"
+      ],
+      "front": "Write the cooperative Hill activation and repression promoter occupancy functions.",
+      "back": "Activation: theta_act(x) = x^n / (K^n + x^n); repression: theta_rep(x) = K^n / (K^n + x^n); both equal 0.50 at x = K."
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-card-2",
+      "lesson_id": "computational-biology-bioinformatics-10",
+      "objective_ids": [
+        "computational-biology-bioinformatics-10-objective-1"
+      ],
+      "front": "How does Hill coefficient n govern ultrasensitivity between 10% and 90% activation?",
+      "back": "The input fold-change ratio is x_90 / x_10 = 81^(1/n), shrinking from 81-fold at n = 1 to 9-fold at n = 2 and 3-fold at n = 4."
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-card-3",
+      "lesson_id": "computational-biology-bioinformatics-10",
+      "objective_ids": [
+        "computational-biology-bioinformatics-10-objective-2"
+      ],
+      "front": "Compare simple constitutive regulation response time with negative autoregulation.",
+      "back": "Simple regulation has rise half-time t_1/2 = ln(2)/gamma independent of synthesis rate beta; negative autoregulation boosts local relaxation rate to gamma_eff = gamma*(1 + n*theta) > gamma, speeding response."
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-card-4",
+      "lesson_id": "computational-biology-bioinformatics-10",
+      "objective_ids": [
+        "computational-biology-bioinformatics-10-objective-3"
+      ],
+      "front": "State the exact pitchfork bistability condition for the dimensionless symmetric mutual-repression toggle switch.",
+      "back": "The symmetric fixed point u*(1 + (u*)^n) = alpha becomes an unstable saddle when (n - 1)*(u*)^n > 1, which requires cooperativity n > 1 (impossible for n = 1; requires alpha > 2 at n = 2)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-card-5",
+      "lesson_id": "computational-biology-bioinformatics-10",
+      "objective_ids": [
+        "computational-biology-bioinformatics-10-objective-3"
+      ],
+      "front": "List two regimes where deterministic Hill ODEs break down.",
+      "back": "Low molecule copy numbers where discrete stochastic bursts flip states or broaden distributions, and significant transcriptional delays that turn negative feedback into sustained oscillations."
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-card-1",
+      "lesson_id": "computational-biology-bioinformatics-11",
+      "objective_ids": [
+        "computational-biology-bioinformatics-11-objective-1"
+      ],
+      "front": "Write the constitutive birth-death steady-state distribution, mean, variance, and Fano factor.",
+      "back": "Poisson with mean mu = k / gamma, variance sigma^2 = mu, Fano factor F = sigma^2 / mu = 1, and relative noise CV = 1 / sqrt(mu)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-card-2",
+      "lesson_id": "computational-biology-bioinformatics-11",
+      "objective_ids": [
+        "computational-biology-bioinformatics-11-objective-2"
+      ],
+      "front": "Write the exact two-stage transcription-translation protein Fano factor formula.",
+      "back": "F_P = 1 + b / (1 + gamma_p / gamma_m), where translational burst size b = k_p / gamma_m; in the fast-mRNA limit (gamma_m >> gamma_p), F_P approaches 1 + b."
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-card-3",
+      "lesson_id": "computational-biology-bioinformatics-11",
+      "objective_ids": [
+        "computational-biology-bioinformatics-11-objective-2"
+      ],
+      "front": "How does the Elowitz dual-reporter assay separate intrinsic from extrinsic noise?",
+      "back": "Shared cellular fluctuations create covariance CV_ext^2 = Cov(X_1, X_2)/(E[X_1]E[X_2]), while independent promoter noise creates within-cell differences CV_int^2 = E[(X_1 - X_2)^2]/(2*E[X_1]E[X_2]), summing to CV_tot^2."
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-card-4",
+      "lesson_id": "computational-biology-bioinformatics-11",
+      "objective_ids": [
+        "computational-biology-bioinformatics-11-objective-3"
+      ],
+      "front": "State the two exact random sampling formulas in one step of Gillespie's Direct Method SSA.",
+      "back": "Waiting time tau = (1 / a_0) * ln(1 / r_1) with total propensity a_0 = sum(a_j), and winning channel J is chosen proportionally to a_j / a_0 using r_2 * a_0."
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-card-5",
+      "lesson_id": "computational-biology-bioinformatics-11",
+      "objective_ids": [
+        "computational-biology-bioinformatics-11-objective-3"
+      ],
+      "front": "When is tau-leaping or the Chemical Langevin Equation used instead of exact Gillespie SSA?",
+      "back": "When total propensity a_0 is huge so firing individual molecular events one by one is computationally prohibitive, provided propensities remain nearly constant across step dt."
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-card-1",
+      "lesson_id": "computational-biology-bioinformatics-12",
+      "objective_ids": [
+        "computational-biology-bioinformatics-12-objective-1"
+      ],
+      "front": "Write the Jukes-Cantor evolutionary distance correction and state its saturation limit.",
+      "back": "d_JC = -(3/4) * ln(1 - (4/3) * p); it corrects observed p-distance for multiple hits and diverges as p approaches 0.75 (random DNA saturation)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-card-2",
+      "lesson_id": "computational-biology-bioinformatics-12",
+      "objective_ids": [
+        "computational-biology-bioinformatics-12-objective-2"
+      ],
+      "front": "How does Neighbor-Joining avoid UPGMA's molecular-clock failure?",
+      "back": "NJ selects pairs minimizing Q_ij = (N - 2)*D_ij - r_i - r_j, subtracting row distance sums so unequal branch lengths do not falsely group slow-evolving taxa."
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-card-3",
+      "lesson_id": "computational-biology-bioinformatics-12",
+      "objective_ids": [
+        "computational-biology-bioinformatics-12-objective-2"
+      ],
+      "front": "What is long-branch attraction in maximum-parsimony phylogenetics?",
+      "back": "Two unrelated fast-evolving lineages accumulate convergent mutations independently and are falsely grouped together by parsimony, whereas probabilistic ML models mitigate this bias."
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-card-4",
+      "lesson_id": "computational-biology-bioinformatics-12",
+      "objective_ids": [
+        "computational-biology-bioinformatics-12-objective-3"
+      ],
+      "front": "Write the diploid heterozygous (RA) versus homozygous reference (RR) read-pileup likelihoods under base error eps.",
+      "back": "P(data | RR) proportional to (1 - eps)^(D - k) * eps^k, while P(data | RA) proportional to (0.5)^D for D reads with k alternate observations."
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-card-5",
+      "lesson_id": "computational-biology-bioinformatics-12",
+      "objective_ids": [
+        "computational-biology-bioinformatics-12-objective-3"
+      ],
+      "front": "Name three core QC filters used to flag false-positive variant calls, plus the course's clinical boundary.",
+      "back": "Allele balance (near 50% for germline hets), Fisher strand bias (support on both strands), and MAPQ / read-end position; all course exercises are synthetic and strictly non-clinical."
+    },
+    {
+      "id": "computational-biology-bioinformatics-13-card-1",
+      "lesson_id": "computational-biology-bioinformatics-13",
+      "objective_ids": [
+        "computational-biology-bioinformatics-13-objective-1"
+      ],
+      "front": "Why does ordinary least squares fail in p >> n epigenetic/proteomic clocks, and how does Elastic Net solve it?",
+      "back": "X^T X is singular whenever p > n; Elastic Net adds l1 sparsity and l2 quadratic shrinkage, stabilizing correlated feature blocks while controlling overfitting."
+    },
+    {
+      "id": "computational-biology-bioinformatics-13-card-2",
+      "lesson_id": "computational-biology-bioinformatics-13",
+      "objective_ids": [
+        "computational-biology-bioinformatics-13-objective-1"
+      ],
+      "front": "Write the Ridge effective degrees of freedom formula in terms of singular values d_j and penalty lambda_R.",
+      "back": "df(lambda_R) = sum(d_j^2 / (d_j^2 + lambda_R)), which shrinks noise-dominated small-singular-value directions toward zero."
+    },
+    {
+      "id": "computational-biology-bioinformatics-13-card-3",
+      "lesson_id": "computational-biology-bioinformatics-13",
+      "objective_ids": [
+        "computational-biology-bioinformatics-13-objective-2"
+      ],
+      "front": "Explain pre-split feature-selection leakage and how strict nested cross-validation prevents it.",
+      "back": "Screening features on all samples before CV lets validation labels guide feature choice, creating optimistic MAE that collapses externally; nested CV fits scaling, screening, and tuning strictly inside each outer training fold."
+    },
+    {
+      "id": "computational-biology-bioinformatics-13-card-4",
+      "lesson_id": "computational-biology-bioinformatics-13",
+      "objective_ids": [
+        "computational-biology-bioinformatics-13-objective-3"
+      ],
+      "front": "Why must synthetic aging-clock residuals be orthogonalized against y, and what non-clinical scope rule applies?",
+      "back": "Regularization shrinks predictions toward the mean, biasing raw residuals (y_hat - y) negatively with y; all course clocks are synthetic, non-diagnostic models with zero clinical or biological-age advisory validity."
+    },
+    {
+      "id": "computational-biology-bioinformatics-14-card-1",
+      "lesson_id": "computational-biology-bioinformatics-14",
+      "objective_ids": [
+        "computational-biology-bioinformatics-14-objective-1"
+      ],
+      "front": "How must missing transcript length (SYN_G09) and missing oxygen bound (FBA_6) be handled in the virtual lab?",
+      "back": "Preserve blanks explicitly and report affected links (TPM, FBA_6 optimum) as missing/uncomputed rather than silently zero-filling or fabricating values."
+    },
+    {
+      "id": "computational-biology-bioinformatics-14-card-2",
+      "lesson_id": "computational-biology-bioinformatics-14",
+      "objective_ids": [
+        "computational-biology-bioinformatics-14-objective-2"
+      ],
+      "front": "Why must SYN_G10 (p = 0.0008, batch_confounded = yes) be excluded from unconfounded biological DE claims?",
+      "back": "Because treatment and sequencing lane are 100% collinear in SYN_G10, its small raw p-value cannot distinguish technical batch shift from biological regulation."
+    },
+    {
+      "id": "computational-biology-bioinformatics-14-card-3",
+      "lesson_id": "computational-biology-bioinformatics-14",
+      "objective_ids": [
+        "computational-biology-bioinformatics-14-objective-2"
+      ],
+      "front": "What differentiates FBA_5 from FBA_6 in `labs/metabolic-flux-fba-synthetic.csv`?",
+      "back": "FBA_5 has complete bounds (u_max = 1, o_max = 0, m_ATPM = 4) proving strict LP infeasibility (max ATP 2 < 4), whereas FBA_6 has a missing o_max bound that cannot be solved without specification."
+    },
+    {
+      "id": "computational-biology-bioinformatics-14-card-4",
+      "lesson_id": "computational-biology-bioinformatics-14",
+      "objective_ids": [
+        "computational-biology-bioinformatics-14-objective-3"
+      ],
+      "front": "What does the +5.10 MAE optimism gap between LEAK_1-3 (1.70) and LEAK_EXT (6.80) demonstrate?",
+      "back": "Internal CV metrics from a pre-split screened pipeline severely understate true out-of-sample error and must be rejected in favor of clean nested CV."
+    },
+    {
+      "id": "computational-biology-bioinformatics-15-card-1",
+      "lesson_id": "computational-biology-bioinformatics-15",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-1"
+      ],
+      "front": "List the five coupled algebraic screening links in the synthetic multi-omics capstone.",
+      "back": "CPM-normalized |log2FC| >= 1.00, non-missing BH FDR p <= 0.05*k/m, feasible FBA v_bio* >= 2.00 mmol/(g*h), Hill n = 2 occupancy theta >= 0.50, and clean clock nested MAE <= 5.0."
+    },
+    {
+      "id": "computational-biology-bioinformatics-15-card-2",
+      "lesson_id": "computational-biology-bioinformatics-15",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-2"
+      ],
+      "front": "Why does candidate P_BIO_3 fail the capstone clock audit even though its reported MAE is 1.8 <= 5.0?",
+      "back": "Its leakage_status is 'leaked' (pre-split feature screening), which invalidates its apparent MAE regardless of the numeric value."
+    },
+    {
+      "id": "computational-biology-bioinformatics-15-card-3",
+      "lesson_id": "computational-biology-bioinformatics-15",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-2"
+      ],
+      "front": "Why must capstone results report per-link pass/fail status instead of one aggregate score?",
+      "back": "A composite average hides qualitative failures such as ATP infeasibility (P_BIO_4), missing p-values (P_BIO_4), or data leakage (R_BIO_2, P_BIO_3)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-15-card-4",
+      "lesson_id": "computational-biology-bioinformatics-15",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-3"
+      ],
+      "front": "What is explicitly outside the scope of passing all five synthetic capstone screens?",
+      "back": "Clinical biomarker qualification, patient diagnostics, therapeutic efficacy claims, wet-lab protocol approval, and metabolic-engineering biosafety certification."
+    },
+    {
+      "id": "computational-biology-bioinformatics-16-card-1",
+      "lesson_id": "computational-biology-bioinformatics-16",
+      "objective_ids": [
+        "computational-biology-bioinformatics-16-objective-1"
+      ],
+      "front": "How does a PWM motif loss Delta S_PWM < 0 alter Hill dissociation constant K in the simplified Boltzmann mapping?",
+      "back": "K_mut = K_wt * 2^(-Delta S_PWM), so losing 1 bit doubles K and losing 2 bits quadruples K."
+    },
+    {
+      "id": "computational-biology-bioinformatics-16-card-2",
+      "lesson_id": "computational-biology-bioinformatics-16",
+      "objective_ids": [
+        "computational-biology-bioinformatics-16-objective-2"
+      ],
+      "front": "Write the local Hill activation elasticity to dissociation constant K and note where buffering is strongest.",
+      "back": "E_K^theta = -n * (1 - theta); sensitivity approaches zero in deep saturation (x >> K, theta -> 1), buffering expression against moderate mutations in K."
+    },
+    {
+      "id": "computational-biology-bioinformatics-16-card-3",
+      "lesson_id": "computational-biology-bioinformatics-16",
+      "objective_ids": [
+        "computational-biology-bioinformatics-16-objective-2"
+      ],
+      "front": "Why can a finite promoter mutation drop FBA growth flux far more steeply than wild-type local linear elasticity predicts?",
+      "back": "A finite drop in transporter capacity u_max can push the cell across an FBA vertex from oxygen-limited overflow (low carbon control) into carbon-limited respiration (high carbon control amplified by fixed m_ATPM)."
+    },
+    {
+      "id": "computational-biology-bioinformatics-16-card-4",
+      "lesson_id": "computational-biology-bioinformatics-16",
+      "objective_ids": [
+        "computational-biology-bioinformatics-16-objective-3"
+      ],
+      "front": "List two idealizations that limit direct quantitative translation from mRNA fold change to metabolic flux.",
+      "back": "Post-transcriptional translation/degradation divergence between mRNA and active enzyme abundance, and allosteric or thermodynamic kinetic bottlenecks outside stoichiometric FBA."
+    },
+    {
+      "id": "computational-biology-bioinformatics-17-card-1",
+      "lesson_id": "computational-biology-bioinformatics-17",
+      "objective_ids": [
+        "computational-biology-bioinformatics-17-objective-1"
+      ],
+      "front": "Distinguish structural non-identifiability from practical non-identifiability.",
+      "back": "Structural non-identifiability is an exact parameter symmetry leaving observables invariant even at zero noise; practical non-identifiability occurs when finite noise overwhelms a poorly conditioned Fisher information direction."
+    },
+    {
+      "id": "computational-biology-bioinformatics-17-card-2",
+      "lesson_id": "computational-biology-bioinformatics-17",
+      "objective_ids": [
+        "computational-biology-bioinformatics-17-objective-1"
+      ],
+      "front": "Why can steady-state expression y_ss = beta / gamma never identify beta and gamma separately, and what probe breaks it?",
+      "back": "Scaling (c*beta, c*gamma) leaves y_ss invariant (Jacobian null space [1, 1]^T); a transient step-induction or shut-off time course isolates gamma through relaxation time ln(2)/gamma."
+    },
+    {
+      "id": "computational-biology-bioinformatics-17-card-3",
+      "lesson_id": "computational-biology-bioinformatics-17",
+      "objective_ids": [
+        "computational-biology-bioinformatics-17-objective-2"
+      ],
+      "front": "Why does adding 100 replicates at x_0 = 20 nM fail to discriminate Hill M1 (n=1, K=20) from M2 (n=2, K=20)?",
+      "back": "Both models predict exactly theta = 0.50 at x_0 = 20 nM (zero separation numerator); an orthogonal second dose (such as 40 or 60 nM) is required to achieve nonzero separation above measurement noise."
+    },
+    {
+      "id": "computational-biology-bioinformatics-17-card-4",
+      "lesson_id": "computational-biology-bioinformatics-17",
+      "objective_ids": [
+        "computational-biology-bioinformatics-17-objective-3"
+      ],
+      "front": "Why is model discrimination not equivalent to literal model validation?",
+      "back": "Rejecting Model M1 in favor of M2 shows M2 fits the tested orthogonal probe better, not that M2 captures every unmodeled biological mechanism or carries clinical validity."
+    }
+  ]
+}

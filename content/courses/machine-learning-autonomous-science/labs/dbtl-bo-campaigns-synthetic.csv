@@ -1,0 +1,7 @@
+round_id,data_status,gp_prior_var,gp_info_gain,gp_mean,incumbent_best,ucb_kappa,obs_noise_var,assay_cost_units,value_per_yield_unit,notes
+B1,synthetic-original,4.00,2.56,10.60,10.20,2.0,0.25,4.0,6.0,complete baseline round; passes stopping BCR >= 1.00
+B2,synthetic-original,4.00,1.75,9.80,10.20,2.0,0.25,4.0,6.0,high uncertainty below incumbent; fails BCR screen
+B3,synthetic-original,4.00,3.36,11.40,10.80,2.0,0.25,4.0,6.0,exploitation-leaning candidate; passes stopping BCR >= 1.00
+B4,synthetic-original,4.00,2.31,10.90,10.40,2.0,,,6.0,missing obs_noise_var and assay_cost_units; do not impute
+B5,synthetic-original,4.00,4.36,11.20,10.50,2.0,0.25,4.0,6.0,invalid negative posterior variance k_** - q_* < 0; flag row
+B6,synthetic-original,4.00,3.64,10.50,11.20,2.0,0.25,4.0,6.0,below stopping threshold BCR << 1.00; recommend halt

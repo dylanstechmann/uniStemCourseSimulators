@@ -1,0 +1,1770 @@
+{
+  "schema_version": "1.0",
+  "id": "computational-biology-bioinformatics",
+  "title": "Computational Biology, Bioinformatics & Systems Modeling",
+  "description": "University-level computational biology, bioinformatics, and systems modeling linking sequence log-odds substitution matrices (PAM/BLOSUM), global/local dynamic programming with affine gaps, BLAST Karlin-Altschul statistics, Hidden Markov Models (Viterbi/Forward decoding), read-mapping QC and Lander-Waterman coverage, RNA-seq normalization (CPM/TPM) and negative-binomial differential expression, Bonferroni/Benjamini-Hochberg multiple-testing control, single-cell PCA/clustering and batch confounding, stoichiometric Flux Balance Analysis (FBA), Hill gene-regulatory ODE networks, stochastic gene expression and Gillespie SSA, phylogenetics and variant-calling QC, synthetic aging-clock leakage audits, a synthetic multi-table virtual lab, and multi-omics identifiability analysis. Original, unreviewed, formative-only, and strictly non-clinical.",
+  "domain": "Life sciences",
+  "level": "Year 3",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-24 (0.2.0): Initial AI-assisted original Computational Biology, Bioinformatics & Systems Modeling course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 formative practice items including 17 deterministic authored-variants-v1 numeric variants, 2 AST-allowlisted SymPy symbolic rational-expression checks, and 2 fixed-axis interactive SVG graph coordinate checks, 80 retrieval cards, 5 synthetic-original CSV lab and capstone tables, separate capstone worked example, and 6 Case Studio self-assessment prompts). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported. Strictly non-clinical and non-diagnostic."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "programming",
+      "statistics",
+      "genetics"
+    ],
+    "recommended_course_ids": [
+      "molecular-biology",
+      "linear-algebra",
+      "differential-equations"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Algorithmic programming, arrays, and dynamic programming (or completion of programming)",
+      "Probability distributions, hypothesis testing, multiple regression, and cross-validation (or completion of statistics)",
+      "Nucleic acid structure, transcription/translation, mutation, and genetic variation (or completion of genetics)"
+    ],
+    "statement": "Recommended sequence: Programming, Statistics, and Genetics; recommend Molecular Biology, Linear Algebra, and Differential Equations. These project-planned dependencies do not establish university admission, credentialing, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "computational-biology-bioinformatics-outcome-1",
+      "description": "Analyze biological sequence similarity, log-odds substitution scoring, global/local dynamic programming with affine gaps, BLAST Karlin-Altschul statistics, and hidden Markov model decoding.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "computational-biology-bioinformatics-outcome-2",
+      "description": "Quantify sequencing coverage, alignment quality control, RNA-seq normalization (CPM/TPM), negative-binomial differential expression, and multiple-testing error control (Bonferroni and Benjamini-Hochberg FDR).",
+      "bloom": "apply"
+    },
+    {
+      "id": "computational-biology-bioinformatics-outcome-3",
+      "description": "Evaluate high-dimensional single-cell count matrices, PCA/clustering, batch-effect confounding, phylogenetic distance/parsimony reconstructions, and variant-calling quality filters.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "computational-biology-bioinformatics-outcome-4",
+      "description": "Formulate and solve stoichiometric mass-balance and flux balance analysis (FBA) models, nonlinear Hill gene-regulatory ODE networks, and stochastic birth-death/Gillespie kinetic models.",
+      "bloom": "apply"
+    },
+    {
+      "id": "computational-biology-bioinformatics-outcome-5",
+      "description": "Audit synthetic predictive aging-clock regressions for data leakage and cross-validation bias, and reconcile coupled synthetic RNA-seq/FDR and FBA lab tables while preserving missing records and explicit non-clinical boundaries.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "computational-biology-bioinformatics-outcome-6",
+      "description": "Synthesize multi-omics sequence, expression, metabolic-flux, and regulatory constraints into an auditable systems model, diagnosing structural/practical parameter non-identifiability and proposing orthogonal perturbation probes.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "computational-biology-bioinformatics-1-objective-1",
+      "description": "Compute DNA reverse complements, nucleotide frequencies, and dinucleotide odds ratios to diagnose deviations from i.i.d. sequence models.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-1-objective-2",
+      "description": "Derive log-odds substitution matrix entries and contrast PAM Markov extrapolation against BLOSUM ungapped block clustering.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-1-objective-3",
+      "description": "Quantify Shannon entropy, motif information content, and matrix relative entropy to evaluate alignment signal-to-noise limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-objective-1",
+      "description": "Formulate and execute Needleman-Wunsch global and Smith-Waterman local dynamic programming recurrences and backtracking.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-objective-2",
+      "description": "Contrast linear and affine gap penalties and explain why local alignment requires negative expected random score E_R[s] < 0.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-objective-3",
+      "description": "Apply Gotoh's three-state affine-gap recurrence and evaluate O(mn) time versus Hirschberg O(min(m, n)) space complexity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-objective-1",
+      "description": "Evaluate BLAST word/neighborhood seeding sensitivity versus specificity trade-offs using disjoint-block bounds and spaced seeds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-objective-2",
+      "description": "Convert raw alignment scores to standardized bit scores S' and compute Karlin-Altschul E-values across changing database sizes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-objective-3",
+      "description": "Relate Karlin-Altschul E-values to p-values via p = 1 - exp(-E) and diagnose compositional-bias statistical breakdown.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-objective-1",
+      "description": "Specify discrete biological Hidden Markov Models and compute geometric state sojourn-length expectations.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-objective-2",
+      "description": "Execute Viterbi optimal-path decoding and Forward marginal-likelihood summation using log-space and log-sum-exp arithmetic.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-objective-3",
+      "description": "Compute Forward-Backward posterior state probabilities and evaluate when posterior decoding differs from Viterbi paths.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-1"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-objective-1",
+      "description": "Convert between Phred quality scores and base-error probabilities and distinguish base Q from mapping quality MAPQ.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-objective-2",
+      "description": "Compute Lander-Waterman Poisson coverage depth, uncovered genome fraction, and expected contig counts under overlap constraints.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-objective-3",
+      "description": "Diagnose how PCR duplicates, GC amplification bias, and long genomic repeats violate idealized shotgun coverage models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-objective-1",
+      "description": "Compute CPM, RPK, and TPM normalized expression quantities and log2 fold changes across unequal sequencing library depths.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-objective-2",
+      "description": "Explain why TPM preserves sample-total invariance yet remains vulnerable to extreme compositional RNA-seq shifts.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-objective-3",
+      "description": "Derive negative-binomial overdispersion Var(Y) = mu + alpha*mu^2 and evaluate replicate count versus sequencing depth trade-offs.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-objective-1",
+      "description": "Quantify global FWER inflation under simultaneous null testing and apply Bonferroni and Sidak FWER thresholds.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-objective-2",
+      "description": "Execute the Benjamini-Hochberg step-up procedure, linear rank thresholds, and monotonic adjusted p-values (q-values).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-objective-3",
+      "description": "Audit null p-value calibration, batch inflation, and post-hoc filtering errors that invalidate multiple-testing control.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-2"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-objective-1",
+      "description": "Apply single-cell log-library normalization and UMI/mitochondrial quality-control filters to sparse count matrices.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-objective-2",
+      "description": "Compute PCA eigenvalues and variance explained from SVD singular values and evaluate graph clustering and UMAP limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-objective-3",
+      "description": "Diagnose rank-deficient condition-by-batch confounding, pseudoreplication, and post-clustering double-dipping in scRNA-seq.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-objective-1",
+      "description": "Construct metabolic stoichiometric matrices S and interpret right null-space degrees of freedom and left null-space conserved moieties.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-objective-2",
+      "description": "Solve linear-programming Flux Balance Analysis (FBA) models across oxygen-limited overflow, carbon-limited, anaerobic, and infeasible regimes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-objective-3",
+      "description": "Evaluate alternate optima via Flux Variability Analysis (FVA) and state the biological limits of biomass maximization.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-objective-1",
+      "description": "Derive cooperative Hill activation and repression promoter occupancy functions and evaluate ultrasensitivity across Hill coefficients.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-objective-2",
+      "description": "Compare simple constitutive regulation rise times against linearized negative-autoregulation speedup.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-objective-3",
+      "description": "Analyze mutual-repression toggle-switch nullclines and Jacobian eigenvalues to determine the cooperativity threshold for bistability.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-objective-1",
+      "description": "Formulate the Chemical Master Equation for birth-death gene expression and compute steady-state Poisson noise metrics.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-objective-2",
+      "description": "Quantify two-stage translational bursting Fano inflation and decompose intrinsic versus extrinsic noise in dual-reporter assays.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-objective-3",
+      "description": "Compute reaction propensities, mean waiting times, and channel selection probabilities in Gillespie's exact Direct Method SSA.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-4"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-objective-1",
+      "description": "Compute Jukes-Cantor evolutionary distances from observed sequence mismatches and identify mutational saturation limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-objective-2",
+      "description": "Execute Neighbor-Joining Q-matrix selection and distance updates and contrast NJ against UPGMA and maximum parsimony.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-objective-3",
+      "description": "Compute diploid variant-calling likelihood ratios and evaluate allele-balance, strand-bias, and MAPQ filters under non-clinical boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-3"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-13-objective-1",
+      "description": "Formulate Ridge, LASSO, and Elastic Net objectives for p >> n synthetic aging clocks and compute Ridge effective degrees of freedom.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-13-objective-2",
+      "description": "Compute held-out MAE, RMSE, and R^2 and diagnose pre-split feature-selection leakage and batch shift via strict nested CV.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-13-objective-3",
+      "description": "Diagnose regression-to-the-mean clock residual bias and enforce strictly synthetic, non-diagnostic interpretation boundaries.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-14-objective-1",
+      "description": "Reconcile synthetic RNA-seq CPM/TPM, negative-binomial variance, and Bonferroni vs BH FDR rejections while quarantining batch-confounded genes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-14-objective-2",
+      "description": "Verify core FBA steady-state optima across aerobic/anaerobic regimes and distinguish LP infeasibility from missing constraint bounds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-14-objective-3",
+      "description": "Quantify synthetic clock leakage optimism gaps and preserve missing CSV records without silent zero-filling.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-5"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-15-objective-1",
+      "description": "Assemble a reproducible five-link synthetic multi-omics audit pipeline covering expression, BH FDR, FBA, Hill occupancy, and clock leakage hygiene.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-15-objective-2",
+      "description": "Reconcile rehearsal and candidate datasets per link, flagging infeasible FBA states, blank p-values, and leaked clocks independently.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-15-objective-3",
+      "description": "Separate synthetic algebraic screening from clinical diagnostics, biological-age medical testing, therapeutic claims, and wet-lab authorization.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-16-objective-1",
+      "description": "Couple PWM binding affinity shifts through Hill promoter occupancy and transporter capacity into FBA biomass flux predictions.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-16-objective-2",
+      "description": "Compute multi-scale local log-elasticities and explain why finite perturbations crossing FBA vertices diverge from linear predictions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-16-objective-3",
+      "description": "Evaluate post-transcriptional, maintenance-cliff, and non-clinical caveats across coupled multi-omics models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-17-objective-1",
+      "description": "Distinguish structural non-identifiability (Jacobian rank deficiency) from practical noise-limited conditioning in biological models.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-17-objective-2",
+      "description": "Quantify competing-model separation relative to assay uncertainty and design orthogonal probes that restore parameter identifiability.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-17-objective-3",
+      "description": "Report model-consistent parameter bounds and separate relative model discrimination from literal validation or clinical claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "computational-biology-bioinformatics-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Biological sequence representations & log-odds substitution matrices",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-1"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Global & local dynamic programming (Needleman-Wunsch, Smith-Waterman, affine gaps)",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-2"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "BLAST heuristic seeding & Karlin-Altschul E-value statistics",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-3"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Hidden Markov models (Viterbi, Forward & Backward decoding)",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-4"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Read-mapping QC & Lander-Waterman coverage statistics",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-5"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "RNA-seq normalization (CPM/TPM) & negative-binomial differential expression",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-6"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Multiple-testing control (Bonferroni FWER & Benjamini-Hochberg FDR)",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-7"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Single-cell count matrices: PCA, clustering & batch-effect confounding",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-8"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Stoichiometric matrices & Flux Balance Analysis (FBA)",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-9"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Hill gene-regulatory ODE networks (toggle switch, negative autoregulation)",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-10"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Stochastic gene expression & Gillespie SSA concepts",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-11"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Phylogenetics, variant-calling QC & synthetic aging-clock leakage audits",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-12",
+          "computational-biology-bioinformatics-13"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-12-practice",
+          "computational-biology-bioinformatics-13-practice"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Synthetic RNA-seq/FDR & FBA virtual lab plus multi-omics capstone guide",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-14",
+          "computational-biology-bioinformatics-15"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-14-lab",
+          "computational-biology-bioinformatics-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative multi-omics synthesis, model-identifiability case analysis & capstone",
+        "lesson_ids": [
+          "computational-biology-bioinformatics-16",
+          "computational-biology-bioinformatics-17"
+        ],
+        "assessment_ids": [
+          "computational-biology-bioinformatics-16-practice",
+          "computational-biology-bioinformatics-17-practice",
+          "computational-biology-bioinformatics-integrative-project",
+          "computational-biology-bioinformatics-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, formative practice, virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "computational-biology-bioinformatics-module-1",
+      "title": "Biological Sequence Representations & Log-Odds Substitution Matrices",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-6-047",
+        "cbb-ncbi-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-1",
+          "title": "Biological Sequence Representations & Log-Odds Substitution Matrices",
+          "reading": "modules/01-sequences-log-odds-matrices.md",
+          "worked_example": "In a synthetic alignment block with tryptophan background frequency q_W = 0.015 and homologous pair probability p_WW = 0.0090, the odds ratio is 0.0090 / 0.000225 = 40.0, yielding log2(40.0) = 5.32 bits (rounding to +11 half-bits). For a 20-site DNA motif column with counts [16, 2, 1, 1], Shannon entropy is 1.022 bits, giving 0.978 bits of information content against uniform background.",
+          "objectives": [
+            "computational-biology-bioinformatics-1-objective-1",
+            "computational-biology-bioinformatics-1-objective-2",
+            "computational-biology-bioinformatics-1-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-1:log-odds-bits",
+            "computational-biology-bioinformatics-1:half-bit-score",
+            "computational-biology-bioinformatics-1:shannon-entropy",
+            "computational-biology-bioinformatics-1:information-content",
+            "computational-biology-bioinformatics-1:dinucleotide-odds-trace",
+            "computational-biology-bioinformatics-1:pam-vs-blosum-choice",
+            "computational-biology-bioinformatics-1:sequence-logodds-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-1-card-1",
+            "computational-biology-bioinformatics-1-card-2",
+            "computational-biology-bioinformatics-1-card-3",
+            "computational-biology-bioinformatics-1-card-4",
+            "computational-biology-bioinformatics-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-2",
+      "title": "Global & Local Dynamic Programming: Needleman-Wunsch, Smith-Waterman & Affine Gaps",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-6-047",
+        "cbb-mit-7-91j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-2",
+          "title": "Global & Local Dynamic Programming: Needleman-Wunsch, Smith-Waterman & Affine Gaps",
+          "reading": "modules/02-dynamic-programming-alignment.md",
+          "worked_example": "Aligning synthetic DNA sequences ACGTA and AGTA globally with match +2, mismatch -1, and gap penalty 2 yields optimal Needleman-Wunsch score 4*(+2) - 2 = +6 via A-GTA. Locally aligning TTTACGTGGG against CCCACGTAAA isolates the conserved ACGT block at Smith-Waterman score +8, whereas an affine penalty with g_open = 6 and g_ext = 1 charges 10 for one length-5 gap versus 30 for five isolated gaps.",
+          "objectives": [
+            "computational-biology-bioinformatics-2-objective-1",
+            "computational-biology-bioinformatics-2-objective-2",
+            "computational-biology-bioinformatics-2-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-2:nw-global-score",
+            "computational-biology-bioinformatics-2:sw-local-score",
+            "computational-biology-bioinformatics-2:affine-gap-cost",
+            "computational-biology-bioinformatics-2:dp-table-cells",
+            "computational-biology-bioinformatics-2:affine-vs-linear-trace",
+            "computational-biology-bioinformatics-2:sw-zero-floor-choice",
+            "computational-biology-bioinformatics-2:dp-alignment-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-2-card-1",
+            "computational-biology-bioinformatics-2-card-2",
+            "computational-biology-bioinformatics-2-card-3",
+            "computational-biology-bioinformatics-2-card-4",
+            "computational-biology-bioinformatics-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-3",
+      "title": "BLAST Heuristic Seeding & Karlin-Altschul E-Value Statistics",
+      "source_ids": [
+        "cbb-ncbi-blast",
+        "cbb-ncbi-handbook",
+        "cbb-mit-7-91j"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-3",
+          "title": "BLAST Heuristic Seeding & Karlin-Altschul E-Value Statistics",
+          "reading": "modules/03-blast-seeding-karlin-altschul.md",
+          "worked_example": "A synthetic ungapped alignment scoring S = 110 with Karlin-Altschul parameters lambda = 0.318 and K = 0.134 yields standardized bit score S' = (34.98 + 2.01) / 0.6931 = 53.37 bits. Across effective search space 250 × 4.0×10⁷ = 1.0×10¹⁰, the E-value is 8.60×10⁻⁷; quadrupling database size quadruples E to 3.44×10⁻⁶ while leaving S' unchanged.",
+          "objectives": [
+            "computational-biology-bioinformatics-3-objective-1",
+            "computational-biology-bioinformatics-3-objective-2",
+            "computational-biology-bioinformatics-3-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-3:bit-score-from-raw",
+            "computational-biology-bioinformatics-3:evalue-from-bitscore",
+            "computational-biology-bioinformatics-3:pvalue-from-evalue",
+            "computational-biology-bioinformatics-3:seed-block-sensitivity",
+            "computational-biology-bioinformatics-3:database-scaling-trace",
+            "computational-biology-bioinformatics-3:blast-evalue-vs-pvalue-choice",
+            "computational-biology-bioinformatics-3:blast-stats-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-3-card-1",
+            "computational-biology-bioinformatics-3-card-2",
+            "computational-biology-bioinformatics-3-card-3",
+            "computational-biology-bioinformatics-3-card-4",
+            "computational-biology-bioinformatics-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-4",
+      "title": "Hidden Markov Models: Viterbi & Forward Decoding for Motif & Gene Finding",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-6-047",
+        "cbb-mit-7-91j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-4",
+          "title": "Hidden Markov Models: Viterbi & Forward Decoding for Motif & Gene Finding",
+          "reading": "modules/04-hidden-markov-models-viterbi-forward.md",
+          "worked_example": "In a synthetic two-state GC-island HMM with symmetric self-transitions 0.80 and emissions 0.80/0.20, observing (GC, AT) gives tied Viterbi path probabilities 0.064 for HH, HL, and LL. Summing all four paths via the Forward algorithm yields f_H(2) = 0.068 and f_L(2) = 0.128 (marginal likelihood 0.196), giving posterior probability 65.3% for ending in state L.",
+          "objectives": [
+            "computational-biology-bioinformatics-4-objective-1",
+            "computational-biology-bioinformatics-4-objective-2",
+            "computational-biology-bioinformatics-4-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-4:hmm-sojourn-length",
+            "computational-biology-bioinformatics-4:viterbi-joint-prob",
+            "computational-biology-bioinformatics-4:forward-total-likelihood",
+            "computational-biology-bioinformatics-4:posterior-state-prob",
+            "computational-biology-bioinformatics-4:logsumexp-underflow-trace",
+            "computational-biology-bioinformatics-4:viterbi-vs-posterior-choice",
+            "computational-biology-bioinformatics-4:hmm-properties-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-4-card-1",
+            "computational-biology-bioinformatics-4-card-2",
+            "computational-biology-bioinformatics-4-card-3",
+            "computational-biology-bioinformatics-4-card-4",
+            "computational-biology-bioinformatics-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-5",
+      "title": "Read-Mapping Quality Control & Lander-Waterman Coverage Statistics",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-6-047",
+        "cbb-ncbi-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-5",
+          "title": "Read-Mapping Quality Control & Lander-Waterman Coverage Statistics",
+          "reading": "modules/05-read-mapping-lander-waterman.md",
+          "worked_example": "Sequencing a synthetic 4.0×10⁶ bp microbial genome with 1.6×10⁵ uniform 150-bp reads achieves average depth c = 6.0x. Under Lander-Waterman Poisson statistics, exp(-6.0) = 0.248% (9,915 bp) remains uncovered and requiring 30-bp overlap (sigma = 0.80) predicts 1.6×10⁵ * exp(-4.80) = 1,317 contigs; trimming 30 trailing Q = 10 bases removes 96% of expected read errors.",
+          "objectives": [
+            "computational-biology-bioinformatics-5-objective-1",
+            "computational-biology-bioinformatics-5-objective-2",
+            "computational-biology-bioinformatics-5-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-5:phred-error-prob",
+            "computational-biology-bioinformatics-5:coverage-depth",
+            "computational-biology-bioinformatics-5:lander-waterman-uncovered-pct",
+            "computational-biology-bioinformatics-5:lander-waterman-contigs",
+            "computational-biology-bioinformatics-5:read-trim-qc-trace",
+            "computational-biology-bioinformatics-5:repeat-coverage-choice",
+            "computational-biology-bioinformatics-5:mapping-qc-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-5-card-1",
+            "computational-biology-bioinformatics-5-card-2",
+            "computational-biology-bioinformatics-5-card-3",
+            "computational-biology-bioinformatics-5-card-4",
+            "computational-biology-bioinformatics-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-6",
+      "title": "RNA-Seq Normalization (CPM/TPM) & Negative-Binomial Differential Expression",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-7-91j-syllabus",
+        "cbb-mit-6-047"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-6",
+          "title": "RNA-Seq Normalization (CPM/TPM) & Negative-Binomial Differential Expression",
+          "reading": "modules/06-rnaseq-normalization-nb-de.md",
+          "worked_example": "For a synthetic three-gene mini-transcriptome of lengths [2.0, 1.0, 4.0] kb and control counts [400, 100, 500], RPK values [200, 100, 125] sum to 425, giving Gene 1 TPM = 470,588. At mean count 500 and biological dispersion alpha = 0.08, negative-binomial variance 500 + 0.08 * 500^2 = 20,500 exceeds Poisson variance 41-fold.",
+          "objectives": [
+            "computational-biology-bioinformatics-6-objective-1",
+            "computational-biology-bioinformatics-6-objective-2",
+            "computational-biology-bioinformatics-6-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-6:cpm-calculation",
+            "computational-biology-bioinformatics-6:log2-fold-change",
+            "computational-biology-bioinformatics-6:nb-variance",
+            "computational-biology-bioinformatics-6:tpm-normalization-multi",
+            "computational-biology-bioinformatics-6:nb-dispersion-vs-depth-trace",
+            "computational-biology-bioinformatics-6:tpm-vs-rpkm-choice",
+            "computational-biology-bioinformatics-6:rnaseq-de-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-6-card-1",
+            "computational-biology-bioinformatics-6-card-2",
+            "computational-biology-bioinformatics-6-card-3",
+            "computational-biology-bioinformatics-6-card-4",
+            "computational-biology-bioinformatics-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-7",
+      "title": "Multiple-Testing Control: Bonferroni FWER & Benjamini-Hochberg FDR",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-6-047",
+        "cbb-mit-7-91j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-7",
+          "title": "Multiple-Testing Control: Bonferroni FWER & Benjamini-Hochberg FDR",
+          "reading": "modules/07-multiple-testing-bonferroni-fdr.md",
+          "worked_example": "Testing ten synthetic genes with sorted p-values [0.001, 0.004, 0.014, 0.019, 0.024, 0.042, 0.18, 0.35, 0.61, 0.88] at level 0.05 yields 2 Bonferroni rejections (<= 0.005) versus 5 Benjamini-Hochberg step-up rejections (p_(5) = 0.024 <= 0.025, while p_(6) = 0.042 > 0.030), with monotonic rank-4 adjusted q-value 0.0475.",
+          "objectives": [
+            "computational-biology-bioinformatics-7-objective-1",
+            "computational-biology-bioinformatics-7-objective-2",
+            "computational-biology-bioinformatics-7-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-7:bonferroni-threshold",
+            "computational-biology-bioinformatics-7:fwer-unadjusted-pct",
+            "computational-biology-bioinformatics-7:bh-discovery-count",
+            "computational-biology-bioinformatics-7:bh-adjusted-pvalue",
+            "computational-biology-bioinformatics-7:bh-vs-bonferroni-trace",
+            "computational-biology-bioinformatics-7:stepup-monotonicity-choice",
+            "computational-biology-bioinformatics-7:multiple-testing-select",
+            "computational-biology-bioinformatics-7:symbolic-bh-threshold",
+            "computational-biology-bioinformatics-7:graph-bh-cutoff-line"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-7-card-1",
+            "computational-biology-bioinformatics-7-card-2",
+            "computational-biology-bioinformatics-7-card-3",
+            "computational-biology-bioinformatics-7-card-4",
+            "computational-biology-bioinformatics-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-8",
+      "title": "Single-Cell Count Matrices: PCA, Clustering & Batch-Effect Confounding",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-6-047",
+        "cbb-mit-20-320"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-8",
+          "title": "Single-Cell Count Matrices: PCA, Clustering & Batch-Effect Confounding",
+          "reading": "modules/08-single-cell-pca-clustering-batch.md",
+          "worked_example": "A synthetic 101-cell centered count matrix with nonzero singular values [40, 20, 10, 10] has covariance eigenvalues [16, 4, 1, 1], so PC1 explains 72.73% and PC1+PC2 explain 90.91% of total variance. If PC1 separates Batch 1 (100% treated) from Batch 2 (100% control), the design is rank-deficient and no batch-correction algorithm can recover the biological effect uniquely.",
+          "objectives": [
+            "computational-biology-bioinformatics-8-objective-1",
+            "computational-biology-bioinformatics-8-objective-2",
+            "computational-biology-bioinformatics-8-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-8:sc-log-norm",
+            "computational-biology-bioinformatics-8:pca-eigenvalue-from-sv",
+            "computational-biology-bioinformatics-8:pca-pve-pc1",
+            "computational-biology-bioinformatics-8:pca-cumulative-pve",
+            "computational-biology-bioinformatics-8:batch-confounding-trace",
+            "computational-biology-bioinformatics-8:umap-vs-pca-choice",
+            "computational-biology-bioinformatics-8:single-cell-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-8-card-1",
+            "computational-biology-bioinformatics-8-card-2",
+            "computational-biology-bioinformatics-8-card-3",
+            "computational-biology-bioinformatics-8-card-4",
+            "computational-biology-bioinformatics-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-9",
+      "title": "Stoichiometric Matrices & Flux Balance Analysis (FBA)",
+      "source_ids": [
+        "cbb-mit-20-320",
+        "cbb-mit-7-91j",
+        "cbb-mit-7-91j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-9",
+          "title": "Stoichiometric Matrices & Flux Balance Analysis (FBA)",
+          "reading": "modules/09-stoichiometric-matrix-fba.md",
+          "worked_example": "In the synthetic 3-metabolite, 5-flux FBA core network with maintenance m_ATPM = 4.0 mmol/(g*h), setting u_max = 10.0 and o_max = 12.0 hits the oxygen-limited overflow vertex at optimal biomass flux 6.80 mmol/(g*h) with 1.20 mmol/(g*h) fermentation overflow, whereas lowering u_max to 5.0 shifts to carbon-limited respiration at 3.533 mmol/(g*h) and zero overflow.",
+          "objectives": [
+            "computational-biology-bioinformatics-9-objective-1",
+            "computational-biology-bioinformatics-9-objective-2",
+            "computational-biology-bioinformatics-9-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-9:fba-oxygen-limited",
+            "computational-biology-bioinformatics-9:fba-carbon-limited",
+            "computational-biology-bioinformatics-9:fba-overflow-flux",
+            "computational-biology-bioinformatics-9:nullspace-dimension",
+            "computational-biology-bioinformatics-9:fba-anaerobic-trace",
+            "computational-biology-bioinformatics-9:fva-alternate-optima-choice",
+            "computational-biology-bioinformatics-9:fba-concepts-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-9-card-1",
+            "computational-biology-bioinformatics-9-card-2",
+            "computational-biology-bioinformatics-9-card-3",
+            "computational-biology-bioinformatics-9-card-4",
+            "computational-biology-bioinformatics-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-10",
+      "title": "Hill Gene-Regulatory ODE Networks: Toggle Switch & Negative Autoregulation",
+      "source_ids": [
+        "cbb-mit-20-320",
+        "cbb-mit-7-91j",
+        "cbb-mit-7-91j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-10",
+          "title": "Hill Gene-Regulatory ODE Networks: Toggle Switch & Negative Autoregulation",
+          "reading": "modules/10-hill-regulatory-ode-networks.md",
+          "worked_example": "A cooperative dimeric Hill promoter (n = 2, K = 20 nM) yields fractional occupancies 0.20, 0.50, and 0.80 at activator concentrations 10, 20, and 40 nM. In the dimensionless symmetric mutual-repression toggle switch at n = 2 and alpha = 10, the symmetric fixed point u* = 2.0 has Jacobian eigenvalue lambda_1 = -1 + 8/5 = +0.60 > 0, confirming bistable memory.",
+          "objectives": [
+            "computational-biology-bioinformatics-10-objective-1",
+            "computational-biology-bioinformatics-10-objective-2",
+            "computational-biology-bioinformatics-10-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-10:hill-activation-occupancy",
+            "computational-biology-bioinformatics-10:hill-repression-rate",
+            "computational-biology-bioinformatics-10:simple-response-halftime",
+            "computational-biology-bioinformatics-10:toggle-jacobian-eigenvalue",
+            "computational-biology-bioinformatics-10:nar-speedup-trace",
+            "computational-biology-bioinformatics-10:toggle-cooperativity-choice",
+            "computational-biology-bioinformatics-10:hill-ode-select",
+            "computational-biology-bioinformatics-10:symbolic-hill-activation",
+            "computational-biology-bioinformatics-10:graph-hill-occupancy-curve"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-10-card-1",
+            "computational-biology-bioinformatics-10-card-2",
+            "computational-biology-bioinformatics-10-card-3",
+            "computational-biology-bioinformatics-10-card-4",
+            "computational-biology-bioinformatics-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-11",
+      "title": "Stochastic Gene Expression & Gillespie SSA Concepts",
+      "source_ids": [
+        "cbb-mit-20-320",
+        "cbb-mit-7-91j",
+        "cbb-mit-7-91j-syllabus"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-11",
+          "title": "Stochastic Gene Expression & Gillespie SSA Concepts",
+          "reading": "modules/11-stochastic-gene-expression-gillespie.md",
+          "worked_example": "A synthetic gene with k_m = 0.50, gamma_m = 0.25, k_p = 3.0, and gamma_p = 0.05 1/min has burst size b = 12.0, steady-state mean 120.0 proteins, and exact two-stage Fano factor 1 + 12.0 / 1.20 = 11.0 (CV = 30.3%). At state (M = 2, P = 100), total Gillespie propensity a_0 = 12.0 1/min yields mean waiting time 0.0833 min and 50% probability that protein synthesis fires next.",
+          "objectives": [
+            "computational-biology-bioinformatics-11-objective-1",
+            "computational-biology-bioinformatics-11-objective-2",
+            "computational-biology-bioinformatics-11-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-11:burst-fano-factor",
+            "computational-biology-bioinformatics-11:poisson-cv-percent",
+            "computational-biology-bioinformatics-11:gillespie-mean-wait",
+            "computational-biology-bioinformatics-11:gillespie-reaction-prob",
+            "computational-biology-bioinformatics-11:dual-reporter-noise-trace",
+            "computational-biology-bioinformatics-11:gillespie-exactness-choice",
+            "computational-biology-bioinformatics-11:stochastic-expression-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-11-card-1",
+            "computational-biology-bioinformatics-11-card-2",
+            "computational-biology-bioinformatics-11-card-3",
+            "computational-biology-bioinformatics-11-card-4",
+            "computational-biology-bioinformatics-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-12",
+      "title": "Phylogenetic Tree Reconstruction & Variant-Calling Quality Control",
+      "source_ids": [
+        "cbb-mit-6-047",
+        "cbb-ncbi-handbook",
+        "cbb-mit-7-91j"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-12",
+          "title": "Phylogenetic Tree Reconstruction & Variant-Calling Quality Control",
+          "reading": "modules/12-phylogenetics-variant-calling-qc.md",
+          "worked_example": "Two synthetic 400-bp DNA sequences differing at 120 sites (p = 0.300) have Jukes-Cantor evolutionary distance -0.75 * ln(0.600) = 0.3831 substitutions/site, 27.7% above raw divergence due to multiple hits. At a synthetic 10x diploid site with 5 alternate reads and base error 0.01, the heterozygous-to-reference likelihood ratio is 1.03×10⁷, yet any site failing allele-balance or strand-bias QC must be flagged.",
+          "objectives": [
+            "computational-biology-bioinformatics-12-objective-1",
+            "computational-biology-bioinformatics-12-objective-2",
+            "computational-biology-bioinformatics-12-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-12:jukes-cantor-distance",
+            "computational-biology-bioinformatics-12:nj-q-criterion",
+            "computational-biology-bioinformatics-12:nj-reduced-distance",
+            "computational-biology-bioinformatics-12:variant-allele-balance",
+            "computational-biology-bioinformatics-12:het-likelihood-ratio-trace",
+            "computational-biology-bioinformatics-12:upgma-vs-nj-choice",
+            "computational-biology-bioinformatics-12:phylo-variant-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-12-card-1",
+            "computational-biology-bioinformatics-12-card-2",
+            "computational-biology-bioinformatics-12-card-3",
+            "computational-biology-bioinformatics-12-card-4",
+            "computational-biology-bioinformatics-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-13",
+      "title": "Epigenetic & Proteomic Aging-Clock Regression & Data-Leakage Audits",
+      "source_ids": [
+        "cbb-mit-6-047",
+        "cbb-mit-7-91j",
+        "cbb-mit-20-320"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-13",
+          "title": "Epigenetic & Proteomic Aging-Clock Regression & Data-Leakage Audits",
+          "reading": "modules/13-aging-clock-regression-leakage-audit.md",
+          "worked_example": "In `labs/aging-clock-cv-synthetic.csv` (p = 2,000 synthetic features, n = 120), clean nested 5-fold CV averages MAE 4.50 and R^2 0.690, whereas pre-split feature screening yields deceptive CV MAE 1.70 (R^2 0.930) that collapses to MAE 6.80 (R^2 0.34) on an unseen synthetic cohort. All synthetic clock regressions are strictly non-diagnostic.",
+          "objectives": [
+            "computational-biology-bioinformatics-13-objective-1",
+            "computational-biology-bioinformatics-13-objective-2",
+            "computational-biology-bioinformatics-13-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-13:eval-mae-calc",
+            "computational-biology-bioinformatics-13:ridge-effective-df",
+            "computational-biology-bioinformatics-13:eval-r2-leakage-trace",
+            "computational-biology-bioinformatics-13:clock-audit-structured",
+            "computational-biology-bioinformatics-13:elastic-net-grouping-choice",
+            "computational-biology-bioinformatics-13:aging-clock-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-13-card-1",
+            "computational-biology-bioinformatics-13-card-2",
+            "computational-biology-bioinformatics-13-card-3",
+            "computational-biology-bioinformatics-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-14",
+      "title": "Virtual Lab: Synthetic RNA-Seq/FDR, Flux Balance Analysis & Leakage Audit",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-20-320",
+        "cbb-ncbi-handbook"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-14",
+          "title": "Virtual Lab: Synthetic RNA-Seq/FDR, Flux Balance Analysis & Leakage Audit",
+          "reading": "modules/14-virtual-lab-rnaseq-fdr-fba.md",
+          "worked_example": "Reconciling `labs/rnaseq-counts-fdr-synthetic.csv` gives SYN_G01 control TPM 66,225.2 and 4 unconfounded BH discoveries among SYN_G01-SYN_G08 while preserving SYN_G09 blanks and quarantining batch-confounded SYN_G10. In `labs/metabolic-flux-fba-synthetic.csv`, FBA_1 hits 6.80 mmol/(g*h) overflow, FBA_5 proves ATP infeasibility (2 < 4), and FBA_6 preserves a missing oxygen bound.",
+          "objectives": [
+            "computational-biology-bioinformatics-14-objective-1",
+            "computational-biology-bioinformatics-14-objective-2",
+            "computational-biology-bioinformatics-14-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-14:lab-syn-g01-tpm",
+            "computational-biology-bioinformatics-14:lab-fba-4-overflow",
+            "computational-biology-bioinformatics-14:lab-bh-reconciliation",
+            "computational-biology-bioinformatics-14:lab-hygiene-structured",
+            "computational-biology-bioinformatics-14:lab-leakage-gap-choice",
+            "computational-biology-bioinformatics-14:lab-synthesis-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-14-card-1",
+            "computational-biology-bioinformatics-14-card-2",
+            "computational-biology-bioinformatics-14-card-3",
+            "computational-biology-bioinformatics-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-15",
+      "title": "Capstone Project Guide: Synthetic Multi-Omics Transcriptome, Metabolic Flux & Clock Audit",
+      "source_ids": [
+        "cbb-mit-7-91j",
+        "cbb-mit-20-320",
+        "cbb-mit-6-047"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-15",
+          "title": "Capstone Project Guide: Synthetic Multi-Omics Transcriptome, Metabolic Flux & Clock Audit",
+          "reading": "assignments/capstone-multiomics-audit-guide.md",
+          "worked_example": "Rehearsal candidate R_BIO_1 passes all five synthetic multi-omics screens (log2FC = +2.000, p = 0.0030 <= 0.0050, FBA v_bio* = 6.80 mmol/(g*h), Hill theta = 0.6923, clean nested MAE = 3.8). Rehearsal candidate R_BIO_2 fails BH FDR (0.0220 > 0.0075), anaerobic FBA growth (0.80 < 2.00), and the clock leakage gate (leaked despite MAE 1.9), illustrating per-link audit reporting.",
+          "objectives": [
+            "computational-biology-bioinformatics-15-objective-1",
+            "computational-biology-bioinformatics-15-objective-2",
+            "computational-biology-bioinformatics-15-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-15:capstone-rbio1-hill",
+            "computational-biology-bioinformatics-15:capstone-pbio2-fba",
+            "computational-biology-bioinformatics-15:capstone-rehearsal-trace",
+            "computational-biology-bioinformatics-15:capstone-audit-structured",
+            "computational-biology-bioinformatics-15:capstone-scope-choice",
+            "computational-biology-bioinformatics-15:capstone-screens-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-15-card-1",
+            "computational-biology-bioinformatics-15-card-2",
+            "computational-biology-bioinformatics-15-card-3",
+            "computational-biology-bioinformatics-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-16",
+      "title": "Cumulative Synthesis: Sequence, Expression, Regulatory ODE & Metabolic Flux Coupling",
+      "source_ids": [
+        "cbb-mit-20-320",
+        "cbb-mit-7-91j",
+        "cbb-mit-6-047"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-16",
+          "title": "Cumulative Synthesis: Sequence, Expression, Regulatory ODE & Metabolic Flux Coupling",
+          "reading": "modules/15-cumulative-synthesis-multiomics-coupling.md",
+          "worked_example": "A synthetic 1-bit motif loss doubles K from 20 to 40 nM, lowering n = 2 Hill occupancy at x = 40 nM from 0.80 to 0.50 (log2FC = -0.678) and transporter capacity u_max from 10.0 to 6.25 mmol/(g*h). That finite drop pushes the cell across the FBA overflow boundary into carbon-limited respiration, cutting v_bio* by 34.6% (6.80 to 4.45 mmol/(g*h)) versus -5.9% predicted by local elasticity.",
+          "objectives": [
+            "computational-biology-bioinformatics-16-objective-1",
+            "computational-biology-bioinformatics-16-objective-2",
+            "computational-biology-bioinformatics-16-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-16:synthesis-mutant-k",
+            "computational-biology-bioinformatics-16:synthesis-mutant-vbio",
+            "computational-biology-bioinformatics-16:synthesis-elasticity-trace",
+            "computational-biology-bioinformatics-16:synthesis-chain-structured",
+            "computational-biology-bioinformatics-16:synthesis-buffering-choice",
+            "computational-biology-bioinformatics-16:synthesis-coupling-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-16-card-1",
+            "computational-biology-bioinformatics-16-card-2",
+            "computational-biology-bioinformatics-16-card-3",
+            "computational-biology-bioinformatics-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics-module-17",
+      "title": "Case Analysis: Model Identifiability, Confounding & Orthogonal Perturbation Probes",
+      "source_ids": [
+        "cbb-mit-20-320",
+        "cbb-mit-7-91j",
+        "cbb-mit-6-047"
+      ],
+      "lessons": [
+        {
+          "id": "computational-biology-bioinformatics-17",
+          "title": "Case Analysis: Model Identifiability, Confounding & Orthogonal Perturbation Probes",
+          "reading": "modules/16-case-analysis-model-identifiability.md",
+          "worked_example": "Hill models M1 (n = 1, K = 20 nM) and M2 (n = 2, K = 20 nM) are 100% indistinguishable at x_0 = 20 nM (both 0.50), yet separate by 13.33 percentage points at orthogonal probe x_1 = 40 nM (SNR = 3.33 sigma at sigma_meas = 0.040). Likewise, step induction at t = 20 min separates two steady-state-matched ODE models (gamma = 0.02 vs 0.08 1/min) by 46.84 nM.",
+          "objectives": [
+            "computational-biology-bioinformatics-17-objective-1",
+            "computational-biology-bioinformatics-17-objective-2",
+            "computational-biology-bioinformatics-17-objective-3"
+          ],
+          "question_ids": [
+            "computational-biology-bioinformatics-17:case-hill-separation",
+            "computational-biology-bioinformatics-17:case-transient-sep",
+            "computational-biology-bioinformatics-17:case-snr-discrimination-trace",
+            "computational-biology-bioinformatics-17:case-identifiability-structured",
+            "computational-biology-bioinformatics-17:case-jacobian-nullspace-choice",
+            "computational-biology-bioinformatics-17:case-probes-select"
+          ],
+          "card_ids": [
+            "computational-biology-bioinformatics-17-card-1",
+            "computational-biology-bioinformatics-17-card-2",
+            "computational-biology-bioinformatics-17-card-3",
+            "computational-biology-bioinformatics-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "computational-biology-bioinformatics-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Biological Sequence Representations & Log-Odds Substitution Matrices practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "computational-biology-bioinformatics-1-objective-1",
+        "computational-biology-bioinformatics-1-objective-2",
+        "computational-biology-bioinformatics-1-objective-3",
+        "computational-biology-bioinformatics-outcome-1"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-1:log-odds-bits",
+        "computational-biology-bioinformatics-1:half-bit-score",
+        "computational-biology-bioinformatics-1:shannon-entropy",
+        "computational-biology-bioinformatics-1:information-content",
+        "computational-biology-bioinformatics-1:dinucleotide-odds-trace",
+        "computational-biology-bioinformatics-1:pam-vs-blosum-choice",
+        "computational-biology-bioinformatics-1:sequence-logodds-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Global & Local Dynamic Programming: Needleman-Wunsch, Smith-Waterman & Affine Gaps practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "computational-biology-bioinformatics-2-objective-1",
+        "computational-biology-bioinformatics-2-objective-2",
+        "computational-biology-bioinformatics-2-objective-3",
+        "computational-biology-bioinformatics-outcome-1"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-2:nw-global-score",
+        "computational-biology-bioinformatics-2:sw-local-score",
+        "computational-biology-bioinformatics-2:affine-gap-cost",
+        "computational-biology-bioinformatics-2:dp-table-cells",
+        "computational-biology-bioinformatics-2:affine-vs-linear-trace",
+        "computational-biology-bioinformatics-2:sw-zero-floor-choice",
+        "computational-biology-bioinformatics-2:dp-alignment-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "BLAST Heuristic Seeding & Karlin-Altschul E-Value Statistics practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "computational-biology-bioinformatics-3-objective-1",
+        "computational-biology-bioinformatics-3-objective-2",
+        "computational-biology-bioinformatics-3-objective-3",
+        "computational-biology-bioinformatics-outcome-1"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-3:bit-score-from-raw",
+        "computational-biology-bioinformatics-3:evalue-from-bitscore",
+        "computational-biology-bioinformatics-3:pvalue-from-evalue",
+        "computational-biology-bioinformatics-3:seed-block-sensitivity",
+        "computational-biology-bioinformatics-3:database-scaling-trace",
+        "computational-biology-bioinformatics-3:blast-evalue-vs-pvalue-choice",
+        "computational-biology-bioinformatics-3:blast-stats-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hidden Markov Models: Viterbi & Forward Decoding for Motif & Gene Finding practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "computational-biology-bioinformatics-4-objective-1",
+        "computational-biology-bioinformatics-4-objective-2",
+        "computational-biology-bioinformatics-4-objective-3",
+        "computational-biology-bioinformatics-outcome-1"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-4:hmm-sojourn-length",
+        "computational-biology-bioinformatics-4:viterbi-joint-prob",
+        "computational-biology-bioinformatics-4:forward-total-likelihood",
+        "computational-biology-bioinformatics-4:posterior-state-prob",
+        "computational-biology-bioinformatics-4:logsumexp-underflow-trace",
+        "computational-biology-bioinformatics-4:viterbi-vs-posterior-choice",
+        "computational-biology-bioinformatics-4:hmm-properties-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Read-Mapping Quality Control & Lander-Waterman Coverage Statistics practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "computational-biology-bioinformatics-5-objective-1",
+        "computational-biology-bioinformatics-5-objective-2",
+        "computational-biology-bioinformatics-5-objective-3",
+        "computational-biology-bioinformatics-outcome-2"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-5:phred-error-prob",
+        "computational-biology-bioinformatics-5:coverage-depth",
+        "computational-biology-bioinformatics-5:lander-waterman-uncovered-pct",
+        "computational-biology-bioinformatics-5:lander-waterman-contigs",
+        "computational-biology-bioinformatics-5:read-trim-qc-trace",
+        "computational-biology-bioinformatics-5:repeat-coverage-choice",
+        "computational-biology-bioinformatics-5:mapping-qc-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "RNA-Seq Normalization (CPM/TPM) & Negative-Binomial Differential Expression practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "computational-biology-bioinformatics-6-objective-1",
+        "computational-biology-bioinformatics-6-objective-2",
+        "computational-biology-bioinformatics-6-objective-3",
+        "computational-biology-bioinformatics-outcome-2"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-6:cpm-calculation",
+        "computational-biology-bioinformatics-6:log2-fold-change",
+        "computational-biology-bioinformatics-6:nb-variance",
+        "computational-biology-bioinformatics-6:tpm-normalization-multi",
+        "computational-biology-bioinformatics-6:nb-dispersion-vs-depth-trace",
+        "computational-biology-bioinformatics-6:tpm-vs-rpkm-choice",
+        "computational-biology-bioinformatics-6:rnaseq-de-select"
+      ],
+      "points": 11
+    },
+    {
+      "id": "computational-biology-bioinformatics-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Multiple-Testing Control: Bonferroni FWER & Benjamini-Hochberg FDR practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "computational-biology-bioinformatics-7-objective-1",
+        "computational-biology-bioinformatics-7-objective-2",
+        "computational-biology-bioinformatics-7-objective-3",
+        "computational-biology-bioinformatics-outcome-2"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-7:bonferroni-threshold",
+        "computational-biology-bioinformatics-7:fwer-unadjusted-pct",
+        "computational-biology-bioinformatics-7:bh-discovery-count",
+        "computational-biology-bioinformatics-7:bh-adjusted-pvalue",
+        "computational-biology-bioinformatics-7:bh-vs-bonferroni-trace",
+        "computational-biology-bioinformatics-7:stepup-monotonicity-choice",
+        "computational-biology-bioinformatics-7:multiple-testing-select",
+        "computational-biology-bioinformatics-7:symbolic-bh-threshold",
+        "computational-biology-bioinformatics-7:graph-bh-cutoff-line"
+      ],
+      "points": 13
+    },
+    {
+      "id": "computational-biology-bioinformatics-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Single-Cell Count Matrices: PCA, Clustering & Batch-Effect Confounding practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "computational-biology-bioinformatics-8-objective-1",
+        "computational-biology-bioinformatics-8-objective-2",
+        "computational-biology-bioinformatics-8-objective-3",
+        "computational-biology-bioinformatics-outcome-3"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-8:sc-log-norm",
+        "computational-biology-bioinformatics-8:pca-eigenvalue-from-sv",
+        "computational-biology-bioinformatics-8:pca-pve-pc1",
+        "computational-biology-bioinformatics-8:pca-cumulative-pve",
+        "computational-biology-bioinformatics-8:batch-confounding-trace",
+        "computational-biology-bioinformatics-8:umap-vs-pca-choice",
+        "computational-biology-bioinformatics-8:single-cell-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stoichiometric Matrices & Flux Balance Analysis (FBA) practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "computational-biology-bioinformatics-9-objective-1",
+        "computational-biology-bioinformatics-9-objective-2",
+        "computational-biology-bioinformatics-9-objective-3",
+        "computational-biology-bioinformatics-outcome-4"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-9:fba-oxygen-limited",
+        "computational-biology-bioinformatics-9:fba-carbon-limited",
+        "computational-biology-bioinformatics-9:fba-overflow-flux",
+        "computational-biology-bioinformatics-9:nullspace-dimension",
+        "computational-biology-bioinformatics-9:fba-anaerobic-trace",
+        "computational-biology-bioinformatics-9:fva-alternate-optima-choice",
+        "computational-biology-bioinformatics-9:fba-concepts-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Hill Gene-Regulatory ODE Networks: Toggle Switch & Negative Autoregulation practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "computational-biology-bioinformatics-10-objective-1",
+        "computational-biology-bioinformatics-10-objective-2",
+        "computational-biology-bioinformatics-10-objective-3",
+        "computational-biology-bioinformatics-outcome-4"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-10:hill-activation-occupancy",
+        "computational-biology-bioinformatics-10:hill-repression-rate",
+        "computational-biology-bioinformatics-10:simple-response-halftime",
+        "computational-biology-bioinformatics-10:toggle-jacobian-eigenvalue",
+        "computational-biology-bioinformatics-10:nar-speedup-trace",
+        "computational-biology-bioinformatics-10:toggle-cooperativity-choice",
+        "computational-biology-bioinformatics-10:hill-ode-select",
+        "computational-biology-bioinformatics-10:symbolic-hill-activation",
+        "computational-biology-bioinformatics-10:graph-hill-occupancy-curve"
+      ],
+      "points": 13
+    },
+    {
+      "id": "computational-biology-bioinformatics-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Stochastic Gene Expression & Gillespie SSA Concepts practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "computational-biology-bioinformatics-11-objective-1",
+        "computational-biology-bioinformatics-11-objective-2",
+        "computational-biology-bioinformatics-11-objective-3",
+        "computational-biology-bioinformatics-outcome-4"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-11:burst-fano-factor",
+        "computational-biology-bioinformatics-11:poisson-cv-percent",
+        "computational-biology-bioinformatics-11:gillespie-mean-wait",
+        "computational-biology-bioinformatics-11:gillespie-reaction-prob",
+        "computational-biology-bioinformatics-11:dual-reporter-noise-trace",
+        "computational-biology-bioinformatics-11:gillespie-exactness-choice",
+        "computational-biology-bioinformatics-11:stochastic-expression-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Phylogenetic Tree Reconstruction & Variant-Calling Quality Control practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "computational-biology-bioinformatics-12-objective-1",
+        "computational-biology-bioinformatics-12-objective-2",
+        "computational-biology-bioinformatics-12-objective-3",
+        "computational-biology-bioinformatics-outcome-3"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-12:jukes-cantor-distance",
+        "computational-biology-bioinformatics-12:nj-q-criterion",
+        "computational-biology-bioinformatics-12:nj-reduced-distance",
+        "computational-biology-bioinformatics-12:variant-allele-balance",
+        "computational-biology-bioinformatics-12:het-likelihood-ratio-trace",
+        "computational-biology-bioinformatics-12:upgma-vs-nj-choice",
+        "computational-biology-bioinformatics-12:phylo-variant-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "computational-biology-bioinformatics-13-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Epigenetic & Proteomic Aging-Clock Regression & Data-Leakage Audits practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "computational-biology-bioinformatics-13-objective-1",
+        "computational-biology-bioinformatics-13-objective-2",
+        "computational-biology-bioinformatics-13-objective-3",
+        "computational-biology-bioinformatics-outcome-5"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-13:eval-mae-calc",
+        "computational-biology-bioinformatics-13:ridge-effective-df",
+        "computational-biology-bioinformatics-13:eval-r2-leakage-trace",
+        "computational-biology-bioinformatics-13:clock-audit-structured",
+        "computational-biology-bioinformatics-13:elastic-net-grouping-choice",
+        "computational-biology-bioinformatics-13:aging-clock-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computational-biology-bioinformatics-14-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic RNA-Seq/FDR, Flux Balance Analysis & Leakage Audit (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "computational-biology-bioinformatics-14-objective-1",
+        "computational-biology-bioinformatics-14-objective-2",
+        "computational-biology-bioinformatics-14-objective-3",
+        "computational-biology-bioinformatics-outcome-5"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-14:lab-syn-g01-tpm",
+        "computational-biology-bioinformatics-14:lab-fba-4-overflow",
+        "computational-biology-bioinformatics-14:lab-bh-reconciliation",
+        "computational-biology-bioinformatics-14:lab-hygiene-structured",
+        "computational-biology-bioinformatics-14:lab-leakage-gap-choice",
+        "computational-biology-bioinformatics-14:lab-synthesis-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computational-biology-bioinformatics-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic multi-omics expression, FDR, FBA, Hill & clock audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-1",
+        "computational-biology-bioinformatics-15-objective-2",
+        "computational-biology-bioinformatics-15-objective-3",
+        "computational-biology-bioinformatics-outcome-6"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-15:capstone-rbio1-hill",
+        "computational-biology-bioinformatics-15:capstone-pbio2-fba",
+        "computational-biology-bioinformatics-15:capstone-rehearsal-trace",
+        "computational-biology-bioinformatics-15:capstone-audit-structured",
+        "computational-biology-bioinformatics-15:capstone-scope-choice",
+        "computational-biology-bioinformatics-15:capstone-screens-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computational-biology-bioinformatics-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Sequence, Expression, Regulatory ODE & Metabolic Flux Coupling practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "computational-biology-bioinformatics-16-objective-1",
+        "computational-biology-bioinformatics-16-objective-2",
+        "computational-biology-bioinformatics-16-objective-3",
+        "computational-biology-bioinformatics-outcome-6"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-16:synthesis-mutant-k",
+        "computational-biology-bioinformatics-16:synthesis-mutant-vbio",
+        "computational-biology-bioinformatics-16:synthesis-elasticity-trace",
+        "computational-biology-bioinformatics-16:synthesis-chain-structured",
+        "computational-biology-bioinformatics-16:synthesis-buffering-choice",
+        "computational-biology-bioinformatics-16:synthesis-coupling-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computational-biology-bioinformatics-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Identifiability, Confounding & Orthogonal Perturbation Probes practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "computational-biology-bioinformatics-17-objective-1",
+        "computational-biology-bioinformatics-17-objective-2",
+        "computational-biology-bioinformatics-17-objective-3",
+        "computational-biology-bioinformatics-outcome-6"
+      ],
+      "question_ids": [
+        "computational-biology-bioinformatics-17:case-hill-separation",
+        "computational-biology-bioinformatics-17:case-transient-sep",
+        "computational-biology-bioinformatics-17:case-snr-discrimination-trace",
+        "computational-biology-bioinformatics-17:case-identifiability-structured",
+        "computational-biology-bioinformatics-17:case-jacobian-nullspace-choice",
+        "computational-biology-bioinformatics-17:case-probes-select"
+      ],
+      "points": 10
+    },
+    {
+      "id": "computational-biology-bioinformatics-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic multi-omics transcriptome, metabolic flux & clock audit project milestones M1-M5 in Case Studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "computational-biology-bioinformatics-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Systems biology model-discrimination and parameter-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/rnaseq-counts-fdr-synthetic.csv",
+    "labs/metabolic-flux-fba-synthetic.csv",
+    "labs/aging-clock-cv-synthetic.csv",
+    "labs/capstone-rehearsal-synthetic.csv",
+    "labs/capstone-candidates-synthetic.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Initial AI-assisted original Computational Biology, Bioinformatics & Systems Modeling course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 outcomes, 118 practice items including 17 seeded variants, 2 symbolic items, and 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV datasets, capstone guide and worked example, and 6 Case Studio self-checks). Strictly non-clinical, non-diagnostic, synthetic-only, partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational course package (version 0.2.0); it provides no university credit, credential, certificate, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All sequences, alignments, RNA-seq count tables, metabolic stoichiometric networks, Hill regulatory parameters, phylogenetic distances, variant pileups, and aging-clock splits are strictly synthetic-original teaching datasets rather than real clinical, patient, or experimental measurements.",
+    "Clinical bioinformatics, clinical variant pathogenicity classification, patient diagnostics, biological-age medical testing, therapeutic intervention recommendations, patient Protected Health Information (PHI) handling, and wet-lab or biosafety protocol execution are strictly out of scope.",
+    "Large-scale genome assembly engines, deep-learning protein structure predictors, population-scale biobank GWAS pipelines, and spatial reaction-diffusion PDE solvers are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances."
+  ],
+  "intentionally_omitted": [
+    "Clinical variant pathogenicity interpretation (ACMG/AMP), diagnostic sequencing workflows, and patient health decision support.",
+    "Clinical epigenetic/proteomic aging-clock biomarker claims, lifespan prognosis, or personal health and longevity advice.",
+    "Wet-lab molecular biology protocols, engineered genetic-circuit biosafety approval, and biomanufacturing strain qualification.",
+    "Summative graded examinations, protected assessment keys, academic credit, and qualified human subject-matter review."
+  ]
+}

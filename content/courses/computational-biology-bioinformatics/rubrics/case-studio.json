@@ -1,0 +1,186 @@
+{
+  "schema_version": "1.0",
+  "course_id": "computational-biology-bioinformatics",
+  "cases": [
+    {
+      "id": "computational-biology-bioinformatics:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the deterministic five-link synthetic multi-omics audit script for `labs/capstone-rehearsal-synthetic.csv` and `labs/capstone-candidates-synthetic.csv`: compute CPM-normalized log2FC, Benjamini-Hochberg threshold p_crit = 0.05*k/m, feasible core FBA biomass flux v_bio*, cooperative Hill (n = 2) promoter occupancy, and leakage-gated clock audit status. Document units, missing-value preservation, and LP infeasibility checks.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I computed all five links with verified formulas and compatible units (CPM, log2FC, BH cutoff, FBA LP in mmol/(g*h), Hill occupancy, and clock leakage gate).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I preserved missing CSV entries (such as blank raw_p_value) and flagged infeasible ATP maintenance LPs instead of zero-filling or returning negative growth.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I documented synthetic-original data provenance and formula assumptions explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_BIO_1 and R_BIO_2 against all five synthetic screens and verify every figure against `assignments/capstone-worked-example.md`. Explain why R_BIO_2 fails BH FDR, FBA growth, and the clock leakage audit even while passing expression shift and Hill occupancy.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-1",
+        "computational-biology-bioinformatics-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five numerical values for R_BIO_1 and R_BIO_2 within rounding and matched the worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported per-link pass/fail status rather than collapsing into one composite score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I explained why R_BIO_2's leakage_status = leaked fails the clock screen despite MAE 1.9 <= 5.0.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_BIO_1 through P_BIO_4 in `labs/capstone-candidates-synthetic.csv`, identifying the active FBA regime (oxygen-limited vs carbon-limited vs infeasible), flagging P_BIO_3's pre-split leakage, and preserving P_BIO_4's blank raw_p_value and ATP infeasibility.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed exact values and active FBA regimes for P_BIO_1, P_BIO_2 (carbon-limited 4.2667), and P_BIO_3, and flagged P_BIO_4 as fba-infeasible and missing-p.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I rejected P_BIO_3 on both expression magnitude (+0.263 < 1.0) and clock leakage regardless of its 1.8 MAE.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I documented all five screening thresholds as authored pedagogical inequalities.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Perform a sensitivity and identifiability audit across the capstone candidates: vary oxygen bound o_max, Hill dissociation constant K (and cooperativity n), BH total tests m, and nested CV protocol to determine which pass/fail flags flip near boundaries and which parameters remain collinear.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-2",
+        "computational-biology-bioinformatics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I perturbed at least four parameters across expression, FDR, FBA, and Hill links and documented which candidate screens flip.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I demonstrated that P_BIO_2's FBA flux has zero sensitivity to raising o_max above 12 because carbon uptake binds first.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I explained structural degeneracies (steady-state beta/gamma, single-dose Hill n/K, and parallel FBA isoenzymes) and proposed orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope, idealizations, and non-clinical boundary statement: list at least two modeling idealizations per domain, propose non-clinical analytical checks, and explicitly disclaim clinical diagnosis, biological-age advice, therapeutic efficacy, patient PHI handling, and wet-lab biosafety authorization.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-biology-bioinformatics-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I identified concrete idealizations (such as CPM compositional sensitivity, steady-state FBA optimality, Hill quasi-steady state, and linear clock correlation).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed non-clinical analytical or simulation checks for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed clinical diagnosis, therapeutic recommendations, biological-age medical testing, and wet-lab operational deployment.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "computational-biology-bioinformatics:case",
+      "prompt": "A synthetic systems-biology study reports a single steady-state protein concentration (consistent with infinitely many beta, gamma pairs), a single promoter occupancy theta = 0.50 at activator dose x_0 = 20 nM (matched by both n = 1 and n = 2 Hill models), a bulk growth flux from an FBA model with two parallel isoenzymes, and a single-cell differential-expression table from a batch-confounded experiment. Quantify the discrimination separation between Hill M1 and M2 at x_1 = 40 nM relative to sigma_meas = 0.040, compute the transient separation between two steady-state-matched ODE models at t = 20 min, and design the minimal set of orthogonal probes that restore identifiability without making clinical or literal-validation claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "computational-biology-bioinformatics-14-objective-3",
+        "computational-biology-bioinformatics-16-objective-3",
+        "computational-biology-bioinformatics-17-objective-1",
+        "computational-biology-bioinformatics-17-objective-2",
+        "computational-biology-bioinformatics-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I proved the steady-state (c*beta, c*gamma) null-space symmetry and computed the 46.84 nM transient separation at t = 20 min between gamma = 0.02 and 0.08 1/min.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed the Hill M1 vs M2 occupancy separation at x_1 = 40 nM (13.33 pp, SNR = 3.33 sigma at sigma_meas = 0.040) and explained why extra replicates at x_0 = 20 nM give zero SNR.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed orthogonal probes (multi-dose titration, step-response kinetics, asymmetric isoenzyme perturbation, balanced cross-batch design) that lift Jacobian rank.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I separated relative model discrimination from literal model validation and maintained strict synthetic, non-clinical boundaries.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}
