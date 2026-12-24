@@ -5485,6 +5485,396 @@
           "Original synthetic structural and site-civil conceptual item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "structural-design-site-systems-2:symbolic-simply-supported-udl-moment",
+      "type": "symbolic",
+      "prompt": "A synthetic simply supported single-span structural beam of span length L carries a uniform downward distributed line load w across its entire length. Enter a symbolic expression for the maximum positive midspan bending moment M_max in terms of w and L.",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-2-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "w * L**2 / 8",
+        "variables": [
+          "w",
+          "L"
+        ],
+        "assumptions": {
+          "w": {
+            "positive": true
+          },
+          "L": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Use symmetric end reactions R = w·L / 2 and sum moments about midspan x = L / 2: M(L/2) = R·(L/2) - w·(L/2)·(L/4).",
+        "solution": "With support reactions w·L / 2, taking a free-body cut at midspan gives M_max = (w·L / 2)(L / 2) - w·(L / 2)(L / 4) = w·L² / 8.",
+        "lesson_ids": [
+          "structural-design-site-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic structural design symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-8:symbolic-rational-peak-runoff",
+      "type": "symbolic",
+      "prompt": "In dimensionally consistent units (without an extra unit-conversion factor), enter the Rational Method symbolic expression for peak stormwater runoff discharge Q_p in terms of dimensionless runoff coefficient C, rainfall intensity i, and watershed drainage area A.",
+      "points": 1,
+      "objective_ids": [
+        "structural-design-site-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "C * i * A",
+        "variables": [
+          "C",
+          "i",
+          "A"
+        ],
+        "assumptions": {
+          "C": {
+            "positive": true
+          },
+          "i": {
+            "positive": true
+          },
+          "A": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply the effective rainfall excess rate C · i by the contributing catchment area A.",
+        "solution": "When a uniform storm duration equals or exceeds the catchment time of concentration, the full area A contributes at runoff fraction C, giving Q_p = C · i · A.",
+        "lesson_ids": [
+          "structural-design-site-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic site civil hydrology symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-2:graph-beam-parabolic-moment",
+      "type": "graph",
+      "prompt": "Using the synthetic strain-derived bending moment replicates below along a simply supported beam of span L = 8.00 m under uniform load w = 12.0 kN/m (M(x) = w·x·(L - x) / 2 = 6.0·x·(8.0 - x) kN·m), compute each station's mean bending moment M(x) and plot the three (x, M(x)) coordinates at x = 2, 4, and 6 m.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Span position x (m)",
+          "minimum": 0,
+          "maximum": 8
+        },
+        "y_axis": {
+          "label": "Mean bending moment M(x) (kN·m)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "x_2m",
+            "label": "x = 2 m (L/4)"
+          },
+          {
+            "id": "x_4m",
+            "label": "x = 4 m (L/2)"
+          },
+          {
+            "id": "x_6m",
+            "label": "x = 6 m (3L/4)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "x_2m",
+            "x": 2,
+            "values": [
+              71.4,
+              72.0,
+              72.6
+            ]
+          },
+          {
+            "id": "x_4m",
+            "x": 4,
+            "values": [
+              95.2,
+              96.0,
+              96.8
+            ]
+          },
+          {
+            "id": "x_6m",
+            "x": 6,
+            "values": [
+              71.4,
+              72.0,
+              72.6
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "structural-design-site-systems-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "x_2m",
+            "x": 2,
+            "y": 72,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "x_4m",
+            "x": 4,
+            "y": 96,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "x_6m",
+            "x": 6,
+            "y": 72,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "x_2m_x",
+            "criterion": "Left quarter-span position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The left quarter-span station is plotted at x = 2 m."
+            ]
+          },
+          {
+            "id": "x_2m_y",
+            "criterion": "Left quarter-span mean moment coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [71.4, 72.0, 72.6] average to M(2) = 72.0 kN·m = (3/4)·M_max."
+            ]
+          },
+          {
+            "id": "x_4m_x",
+            "criterion": "Midspan position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The midspan peak station is plotted at x = 4 m."
+            ]
+          },
+          {
+            "id": "x_4m_y",
+            "criterion": "Midspan mean bending moment coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [95.2, 96.0, 96.8] average to M(4) = 96.0 kN·m = w·L² / 8."
+            ]
+          },
+          {
+            "id": "x_6m_x",
+            "criterion": "Right quarter-span position coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The right quarter-span station is plotted at x = 6 m."
+            ]
+          },
+          {
+            "id": "x_6m_y",
+            "criterion": "Right quarter-span mean moment coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [71.4, 72.0, 72.6] average to M(6) = 72.0 kN·m, matching parabolic symmetry."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three moment replicates at each span station and verify M(x) = 6.0 · x · (8.0 - x) kN·m.",
+        "solution": "The sample means are (2, 72.0), (4, 96.0), and (6, 72.0), mapping the symmetric parabolic bending-moment diagram with peak w·L² / 8 = 96.0 kN·m.",
+        "lesson_ids": [
+          "structural-design-site-systems-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic structural design interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "structural-design-site-systems-8:graph-runoff-vs-coefficient",
+      "type": "graph",
+      "prompt": "Using the synthetic Rational Method peak discharge replicates below for an A = 6.00 ha urban catchment under uniform design storm intensity i = 90.0 mm/h (SI form Q_p = C·i·A / 360 = 1.50·C m³/s), compute each land-cover scenario's mean peak runoff Q_p and plot the three (C, Q_p) coordinates at C = 0.20, 0.50, and 0.80.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Runoff coefficient C (dimensionless)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_axis": {
+          "label": "Mean peak runoff Q_p (m³/s)",
+          "minimum": 0,
+          "maximum": 1.6
+        },
+        "points": [
+          {
+            "id": "c_0p20",
+            "label": "Pervious lawn (C = 0.20)"
+          },
+          {
+            "id": "c_0p50",
+            "label": "Mixed residential (C = 0.50)"
+          },
+          {
+            "id": "c_0p80",
+            "label": "Paved commercial (C = 0.80)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "c_0p20",
+            "x": 0.2,
+            "values": [
+              0.29,
+              0.3,
+              0.31
+            ]
+          },
+          {
+            "id": "c_0p50",
+            "x": 0.5,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          },
+          {
+            "id": "c_0p80",
+            "x": 0.8,
+            "values": [
+              1.17,
+              1.2,
+              1.23
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "structural-design-site-systems-8-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "c_0p20",
+            "x": 0.2,
+            "y": 0.3,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "c_0p50",
+            "x": 0.5,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "c_0p80",
+            "x": 0.8,
+            "y": 1.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "c_0p20_x",
+            "criterion": "Pervious lawn runoff coefficient coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The pervious lawn land-cover scenario is plotted at C = 0.20."
+            ]
+          },
+          {
+            "id": "c_0p20_y",
+            "criterion": "Pervious lawn mean peak runoff coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.29, 0.30, 0.31] average to Q_p = 0.30 m³/s = 1.50 × 0.20."
+            ]
+          },
+          {
+            "id": "c_0p50_x",
+            "criterion": "Mixed residential runoff coefficient coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mixed residential scenario is plotted at C = 0.50."
+            ]
+          },
+          {
+            "id": "c_0p50_y",
+            "criterion": "Mixed residential mean peak runoff coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to Q_p = 0.75 m³/s = 1.50 × 0.50."
+            ]
+          },
+          {
+            "id": "c_0p80_x",
+            "criterion": "Paved commercial runoff coefficient coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The paved commercial scenario is plotted at C = 0.80."
+            ]
+          },
+          {
+            "id": "c_0p80_y",
+            "criterion": "Paved commercial mean peak runoff coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.17, 1.20, 1.23] average to Q_p = 1.20 m³/s = 1.50 × 0.80."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three discharge replicates for each runoff coefficient and check Q_p = 1.50 · C m³/s.",
+        "solution": "The sample means are (0.20, 0.30), (0.50, 0.75), and (0.80, 1.20), demonstrating linear peak-runoff amplification as imperviousness raises C.",
+        "lesson_ids": [
+          "structural-design-site-systems-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic site civil hydrology interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

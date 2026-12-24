@@ -1,6 +1,6 @@
 # Engineering Dynamics
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 First-principles quantitative engineering dynamics linking Cartesian and intrinsic path ($n$-$t$) particle kinematics, polar/cylindrical ($r$-$\theta$-$z$) motion and constrained cable systems, Newton–Euler particle kinetics, conservative work–energy potentials and efficiency, linear/angular impulse–momentum and oblique impact, planar rigid-body velocity via instantaneous centers, rotating-frame Coriolis acceleration, composite mass moments of inertia, planar rigid-body kinetics, rigid-body work–energy and eccentric impact, 3D Euler/gyroscopic moment equations, and undamped/damped free (viscous and Coulomb) and harmonically forced SDOF mechanical vibrations across synthetic models.
 
@@ -23,7 +23,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 | Week | Readings and activities | Items | Cards |
 | --- | --- | ---: | ---: |
-| 1 | [Rectilinear & Curvilinear Particle Kinematics in Cartesian & Path (n-t) Coordinates](modules/01-particle-kinematics-cartesian-path.md) | 7 | 5 |
+| 1 | [Rectilinear & Curvilinear Particle Kinematics in Cartesian & Path (n-t) Coordinates](modules/01-particle-kinematics-cartesian-path.md) | 8 | 5 |
 | 2 | [Polar (r-theta), Cylindrical Coordinates & Relative Constrained Particle Motion](modules/02-polar-cylindrical-relative-particle-kinematics.md) | 7 | 5 |
 | 3 | [Newton–Euler Particle Kinetics in Inertial, Path (n-t), and Polar (r-theta) Frames](modules/03-particle-kinetics-newton-euler.md) | 7 | 5 |
 | 4 | [Particle Work–Energy, Conservative Potentials, Power & Efficiency](modules/04-particle-work-energy-conservative-potentials.md) | 7 | 5 |
@@ -32,15 +32,15 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 | 7 | [Planar Relative Acceleration, Rotating Frames & Coriolis Acceleration](modules/07-planar-relative-acceleration-coriolis.md) | 7 | 5 |
 | 8 | [Mass Moments of Inertia, Parallel-Axis Theorem, Radius of Gyration & Composite Bodies](modules/08-mass-moments-of-inertia-parallel-axis.md) | 7 | 5 |
 | 9 | [Planar Rigid-Body Kinetics: Newton–Euler Equations for Translation, Fixed-Axis & General Plane Motion](modules/09-planar-rigid-body-kinetics-newton-euler.md) | 7 | 5 |
-| 10 | [Planar Rigid-Body Work–Energy, Rolling Resistance & Eccentric Impact / Angular Impulse–Momentum](modules/10-rigid-body-work-energy-angular-momentum.md) | 7 | 5 |
+| 10 | [Planar Rigid-Body Work–Energy, Rolling Resistance & Eccentric Impact / Angular Impulse–Momentum](modules/10-rigid-body-work-energy-angular-momentum.md) | 8 | 5 |
 | 11 | [Three-Dimensional Rigid-Body Kinematics, Inertia Tensor, Principal Axes & Euler Gyroscopic Equations](modules/11-three-dimensional-kinematics-euler-gyroscopic.md) | 7 | 5 |
-| 12 | [SDOF Undamped & Viscously Damped Free Mechanical Vibrations](modules/12-sdof-free-damped-vibrations.md); [Virtual Lab: Synthetic Inertial, Impact & Damped-Oscillation Trace Reconciliation](labs/dynamics-kinetics-vibration-lab.md) | 13 | 9 |
+| 12 | [SDOF Undamped & Viscously Damped Free Mechanical Vibrations](modules/12-sdof-free-damped-vibrations.md); [Virtual Lab: Synthetic Inertial, Impact & Damped-Oscillation Trace Reconciliation](labs/dynamics-kinetics-vibration-lab.md) | 15 | 9 |
 | 13 | [Harmonically Forced SDOF Vibrations, Resonance Magnification, Transmissibility & Coupled Trade-Offs](modules/13-forced-vibrations-transmissibility-tradeoffs.md); [Coupled Rotor–Pendulum–Vibration-Isolator Audit Project Guide (Optional, Ungraded)](assignments/rotor-isolator-audit-project-guide.md) | 12 | 8 |
 | 14 | [Cumulative Quantitative Synthesis: Coupled Kinematics, Kinetics, Impact & Vibration Limits](modules/14-cumulative-quantitative-synthesis.md); [Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Mechanical Systems](modules/15-model-identifiability-case-analysis.md) | 12 | 8 |
 
 ## Assessment and study policy
 
-Current formative inventory: 17 modules/lessons (core modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 114 public practice items (with 34 seeded `authored-variants-v1` variants across the 34 baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV motion/impact/vibration virtual lab (`labs/dynamics-kinetics-vibration-lab.md`), 1 optional coupled rotor–pendulum–isolator audit project guide (`assignments/rotor-isolator-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (with deepened viscous-vs.-Coulomb, rolling-slip, and gyroscopic precession/nutation identifiability criteria in `dynamics:case`). All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (core modules 01–12 deepened in 0.2.0 with first-principles KaTeX derivations, quantitative regime-scaling tables, and experimental confounders), 118 public practice items (numeric, symbolic, interactive graph, data interpretation, multiple-select, and single-choice, with 34 seeded `authored-variants-v1` variants across the 34 baseline numeric items plus 12 derivation-level numeric items), 80 retrieval cards, 1 synthetic CSV motion/impact/vibration virtual lab (`labs/dynamics-kinetics-vibration-lab.md`), 1 optional coupled rotor–pendulum–isolator audit project guide (`assignments/rotor-isolator-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries (with deepened viscous-vs.-Coulomb, rolling-slip, and gyroscopic precession/nutation identifiability criteria in `dynamics:case`). All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

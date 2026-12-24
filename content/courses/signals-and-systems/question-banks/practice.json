@@ -5178,6 +5178,396 @@
           "Original synthetic signals and systems practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "signals-and-systems-12:symbolic-rc-lpf-mag-squared",
+      "type": "symbolic",
+      "prompt": "A synthetic first-order passive RC low-pass filter has frequency response H(j·w) = 1 / (1 + j·w·R·C) for angular frequency w, resistance R, and capacitance C. Enter a rational symbolic expression for the squared magnitude |H(j·w)|² in terms of w, R, and C.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "1 / (1 + (w * R * C)**2)",
+        "variables": [
+          "w",
+          "R",
+          "C"
+        ],
+        "assumptions": {
+          "w": {
+            "real": true
+          },
+          "R": {
+            "positive": true
+          },
+          "C": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Compute |H(j·w)|² = H(j·w) · H(-j·w) = 1 / ((1 + j·w·R·C)(1 - j·w·R·C)).",
+        "solution": "Multiplying by the complex conjugate gives |H(j·w)|² = 1 / (1 + (w · R · C)²), which equals 1/2 (-3.01 dB) at w = 1 / (R · C).",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic signals and systems symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:symbolic-two-point-moving-average",
+      "type": "symbolic",
+      "prompt": "A causal two-point discrete-time moving-average FIR filter has impulse response h[0] = 1/2, h[1] = 1/2, and h[n] = 0 otherwise. Letting x0 denote the current input sample x[n] and x1 denote the previous input sample x[n - 1], enter a symbolic expression for the filter output y[n] in terms of x0 and x1.",
+      "points": 1,
+      "objective_ids": [
+        "signals-and-systems-4-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(x0 + x1) / 2",
+        "variables": [
+          "x0",
+          "x1"
+        ],
+        "assumptions": {
+          "x0": {
+            "real": true
+          },
+          "x1": {
+            "real": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Evaluate the finite convolution sum y[n] = h[0] · x[n] + h[1] · x[n - 1] with x0 = x[n] and x1 = x[n - 1].",
+        "solution": "Substituting h[0] = h[1] = 1/2 into the convolution sum yields y[n] = (1/2)x0 + (1/2)x1 = (x0 + x1) / 2.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic signals and systems symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-12:graph-lpf-magnitude-vs-norm-freq",
+      "type": "graph",
+      "prompt": "Using the synthetic sinusoidal sweep magnitude replicates below for a first-order continuous-time low-pass filter (|H(j·w)| = 1 / sqrt(1 + (w/w_c)²)), compute each normalized frequency's mean magnitude gain |H(j·w)| and plot the three (w/w_c, |H(j·w)|) coordinates at w/w_c = 0, 1, and 2.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Normalized frequency w / w_c",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean magnitude gain |H(jw)|",
+          "minimum": 0,
+          "maximum": 1.2
+        },
+        "points": [
+          {
+            "id": "ratio_0",
+            "label": "w/w_c = 0 (DC)"
+          },
+          {
+            "id": "ratio_1",
+            "label": "w/w_c = 1 (cutoff)"
+          },
+          {
+            "id": "ratio_2",
+            "label": "w/w_c = 2 (stopband)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "ratio_0",
+            "x": 0,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          },
+          {
+            "id": "ratio_1",
+            "x": 1,
+            "values": [
+              0.69,
+              0.71,
+              0.73
+            ]
+          },
+          {
+            "id": "ratio_2",
+            "x": 2,
+            "values": [
+              0.43,
+              0.45,
+              0.47
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-12-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "ratio_0",
+            "x": 0,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "ratio_1",
+            "x": 1,
+            "y": 0.71,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "ratio_2",
+            "x": 2,
+            "y": 0.45,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "ratio_0_x",
+            "criterion": "DC normalized frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The DC passband point is plotted at w/w_c = 0."
+            ]
+          },
+          {
+            "id": "ratio_0_y",
+            "criterion": "DC mean magnitude gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.98, 1.00, 1.02] average to |H(j0)| = 1.00."
+            ]
+          },
+          {
+            "id": "ratio_1_x",
+            "criterion": "Cutoff normalized frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The -3 dB corner point is plotted at w/w_c = 1."
+            ]
+          },
+          {
+            "id": "ratio_1_y",
+            "criterion": "Cutoff mean magnitude gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.69, 0.71, 0.73] average to |H(j·w_c)| = 0.71 (~1/sqrt(2))."
+            ]
+          },
+          {
+            "id": "ratio_2_x",
+            "criterion": "Stopband normalized frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The stopband test point is plotted at w/w_c = 2."
+            ]
+          },
+          {
+            "id": "ratio_2_y",
+            "criterion": "Stopband mean magnitude gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.43, 0.45, 0.47] average to |H(j·2w_c)| = 0.45 (~1/sqrt(5))."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three magnitude replicates at each normalized frequency and check against 1 / sqrt(1 + (w/w_c)²).",
+        "solution": "The sample means are (0, 1.00), (1, 0.71), and (2, 0.45), capturing unity DC gain, -3.01 dB attenuation at cutoff, and monotonic roll-off.",
+        "lesson_ids": [
+          "signals-and-systems-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic signals and systems interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "signals-and-systems-4:graph-discrete-exponential-impulse",
+      "type": "graph",
+      "prompt": "Using the synthetic impulse-test replicates below for the causal BIBO-stable discrete-time IIR filter y[n] - 0.5·y[n - 1] = 2.0·x[n] (impulse response h[n] = 2.0·(0.5)^n · u[n]), compute each sample index's mean impulse response h[n] and plot the three (n, h[n]) coordinates at n = 0, 1, and 2.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Discrete sample index n",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean impulse response h[n]",
+          "minimum": 0,
+          "maximum": 2.4
+        },
+        "points": [
+          {
+            "id": "n_0",
+            "label": "n = 0"
+          },
+          {
+            "id": "n_1",
+            "label": "n = 1"
+          },
+          {
+            "id": "n_2",
+            "label": "n = 2"
+          }
+        ],
+        "observations": [
+          {
+            "id": "n_0",
+            "x": 0,
+            "values": [
+              1.96,
+              2.0,
+              2.04
+            ]
+          },
+          {
+            "id": "n_1",
+            "x": 1,
+            "values": [
+              0.97,
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "id": "n_2",
+            "x": 2,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "signals-and-systems-4-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "n_0",
+            "x": 0,
+            "y": 2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "n_1",
+            "x": 1,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "n_2",
+            "x": 2,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "n_0_x",
+            "criterion": "Initial sample index coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The initial impulse response sample is plotted at n = 0."
+            ]
+          },
+          {
+            "id": "n_0_y",
+            "criterion": "Initial mean impulse response coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.96, 2.00, 2.04] average to h[0] = 2.00."
+            ]
+          },
+          {
+            "id": "n_1_x",
+            "criterion": "First-lag sample index coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first-lag sample is plotted at n = 1."
+            ]
+          },
+          {
+            "id": "n_1_y",
+            "criterion": "First-lag mean impulse response coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.97, 1.00, 1.03] average to h[1] = 1.00 = 2.0 × 0.5."
+            ]
+          },
+          {
+            "id": "n_2_x",
+            "criterion": "Second-lag sample index coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second-lag sample is plotted at n = 2."
+            ]
+          },
+          {
+            "id": "n_2_y",
+            "criterion": "Second-lag mean impulse response coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to h[2] = 0.50 = 2.0 × 0.5²."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicates at each index n and confirm geometric halving h[n] = 2.0 · (0.5)^n.",
+        "solution": "The sample means are (0, 2.00), (1, 1.00), and (2, 0.50), illustrating an absolutely summable geometric decay with pole radius |a| = 0.5 < 1.",
+        "lesson_ids": [
+          "signals-and-systems-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic signals and systems interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -6,7 +6,7 @@
   "domain": "Chemistry",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Physical Chemistry course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 34 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV thermo-spectro-kinetic virtual lab, 1 optional coupled reaction-channel project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-20 (0.2.0): Wave 6I quantitative deepening of modules 01-12 with first-principles KaTeX derivations (virial/fugacity/JT inversion, Euler reciprocity/internal pressure/Kirchhoff/adiabatic work, Carnot/Debye T^3/Boltzmann residual entropy, Legendre/Maxwell/Gibbs-Helmholtz/stability convexity, Gibbs-Duhem/Clausius-Clapeyron/regular solutions/colligative laws, reaction Gibbs/van 't Hoff/Poisson-Boltzmann Debye-Huckel/activity Nernst, quantum postulates/Hermiticity/Robertson-Schrodinger/box eigenstates, harmonic ladder/exact+WKB tunneling/rigid rotor, hydrogenic radial separation/variational/RSPT1-2, H_2^+ LCAO-MO secular/Frost-circle Huckel, dipole selection rules/Morse Birge-Sponer/P-R branches/Franck-Condon, and canonical factorization/Sackur-Tetrode/statistical K(T)/equipartition freeze-out), quantitative regime scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened physical-chemistry:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+      "2026-12-20 (0.2.0): Wave 6I quantitative deepening of modules 01-12 with first-principles KaTeX derivations (virial/fugacity/JT inversion, Euler reciprocity/internal pressure/Kirchhoff/adiabatic work, Carnot/Debye T^3/Boltzmann residual entropy, Legendre/Maxwell/Gibbs-Helmholtz/stability convexity, Gibbs-Duhem/Clausius-Clapeyron/regular solutions/colligative laws, reaction Gibbs/van 't Hoff/Poisson-Boltzmann Debye-Huckel/activity Nernst, quantum postulates/Hermiticity/Robertson-Schrodinger/box eigenstates, harmonic ladder/exact+WKB tunneling/rigid rotor, hydrogenic radial separation/variational/RSPT1-2, H_2^+ LCAO-MO secular/Frost-circle Huckel, dipole selection rules/Morse Birge-Sponer/P-R branches/Franck-Condon, and canonical factorization/Sackur-Tetrode/statistical K(T)/equipartition freeze-out), quantitative regime scaling tables, and experimental confounders; added 12 derivation-level numeric practice items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened physical-chemistry:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on ideal-gas pressure and van der Waals pressure; 2 interactive SVG coordinate-graph checks on a synthetic real-gas PV isotherm vs. molar volume and a linear van 't Hoff ln K vs. 1000/T plot; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-regulatory scope exclusions."
     ]
   },
   "prerequisites": {
@@ -661,7 +662,9 @@
             "physical-chemistry-1:virial-select",
             "physical-chemistry-1:corresponding-states",
             "physical-chemistry-1:fugacity-integral",
-            "physical-chemistry-1:vdw-jt-inversion-pressure"
+            "physical-chemistry-1:vdw-jt-inversion-pressure",
+            "physical-chemistry-1:symbolic-vdw-pressure",
+            "physical-chemistry-1:graph-pv-isotherm-molar-volume"
           ],
           "card_ids": [
             "physical-chemistry-1-card-1",
@@ -699,7 +702,8 @@
             "physical-chemistry-2:exact-diff-select",
             "physical-chemistry-2:euler-reciprocity",
             "physical-chemistry-2:kirchhoff-limits",
-            "physical-chemistry-2:adiabatic-rev-work"
+            "physical-chemistry-2:adiabatic-rev-work",
+            "physical-chemistry-2:symbolic-ideal-gas-pressure"
           ],
           "card_ids": [
             "physical-chemistry-2-card-1",
@@ -851,7 +855,8 @@
             "physical-chemistry-6:eq-electro-select",
             "physical-chemistry-6:pressure-shift-kx",
             "physical-chemistry-6:dh-charge-scaling",
-            "physical-chemistry-6:nernst-activity-potential"
+            "physical-chemistry-6:nernst-activity-potential",
+            "physical-chemistry-6:graph-vant-hoff-linear-plot"
           ],
           "card_ids": [
             "physical-chemistry-6-card-1",
@@ -1293,9 +1298,11 @@
         "physical-chemistry-1:virial-select",
         "physical-chemistry-1:corresponding-states",
         "physical-chemistry-1:fugacity-integral",
-        "physical-chemistry-1:vdw-jt-inversion-pressure"
+        "physical-chemistry-1:vdw-jt-inversion-pressure",
+        "physical-chemistry-1:symbolic-vdw-pressure",
+        "physical-chemistry-1:graph-pv-isotherm-molar-volume"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "physical-chemistry-2-practice",
@@ -1317,9 +1324,10 @@
         "physical-chemistry-2:exact-diff-select",
         "physical-chemistry-2:euler-reciprocity",
         "physical-chemistry-2:kirchhoff-limits",
-        "physical-chemistry-2:adiabatic-rev-work"
+        "physical-chemistry-2:adiabatic-rev-work",
+        "physical-chemistry-2:symbolic-ideal-gas-pressure"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "physical-chemistry-3-practice",
@@ -1413,9 +1421,10 @@
         "physical-chemistry-6:eq-electro-select",
         "physical-chemistry-6:pressure-shift-kx",
         "physical-chemistry-6:dh-charge-scaling",
-        "physical-chemistry-6:nernst-activity-potential"
+        "physical-chemistry-6:nernst-activity-potential",
+        "physical-chemistry-6:graph-vant-hoff-linear-plot"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "physical-chemistry-7-practice",
@@ -1742,10 +1751,15 @@
       "version": "0.2.0",
       "date": "2026-12-20",
       "summary": "Wave 6I quantitative deepening of modules 01-12 with first-principles KaTeX derivations, scaling tables, and experimental confounders; added 12 derivation-level numeric items (102 -> 114, preserving 34 variants), 12 retrieval cards (68 -> 80), and deepened physical-chemistry:case identifiability rubric. Remains partial, unreviewed, and formative-only with null workload."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 1, 2, and 6. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All gases, thermodynamic constants, quantum potentials, spectroscopic constants, and kinetic traces are synthetic teaching models rather than experimental bench measurements.",
     "Clinical translation protocols, FDA/EMA/IND/NDA regulatory approval pathways, drug distribution or commercialization, human/patient dosing calculations, and hazardous wet-lab synthesis recipes are strictly out of scope.",

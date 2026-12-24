@@ -531,7 +531,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_dynamics_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -539,7 +539,9 @@ def test_dynamics_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["statics"]
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 34
 
     expected_sources = {

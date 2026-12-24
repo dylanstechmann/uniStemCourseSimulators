@@ -6,7 +6,7 @@
   "domain": "Chemical engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "Original readings, generic-species scenarios, synthetic datasets, worked examples, practice, retrieval cards and zero-point cases developed with substantial AI assistance on 2026-11-26. All third-party sources are link-only; no source content, code, figure, table, problem or data imported.",
-      "2026-12-22 (0.3.0): Wave 9A-1 first-principles KaTeX deepening of all 12 core readings (modules/01–12) with control-volume/rank/lever, recycle–purge/reconciliation, SFEE/Rachford–Rice monotonicity, LMTD/countercurrent NTU, TIS RTD, cross-current extraction/minimum work, Gibbs–Duhem/Margules azeotrope & spinodal, shell momentum/Ergun crossover/choked flow, Biot–Fourier/Higbie penetration/Chilton–Colburn, series CSTR/PFR & nonisothermal multiplicity, McCabe–Thiele/Fenske/Kremser, and surge-attenuation holdup inversion derivations; appended 12 derivation-level numeric practice items with seeded authored-variants-v1 alternates (84 -> 96, 100 -> 112 points) and 12 retrieval cards (42 -> 54) while preserving all 14 lessons, worked examples, CSVs, cases and link-only sources."
+      "2026-12-22 (0.3.0): Wave 9A-1 first-principles KaTeX deepening of all 12 core readings (modules/01–12) with control-volume/rank/lever, recycle–purge/reconciliation, SFEE/Rachford–Rice monotonicity, LMTD/countercurrent NTU, TIS RTD, cross-current extraction/minimum work, Gibbs–Duhem/Margules azeotrope & spinodal, shell momentum/Ergun crossover/choked flow, Biot–Fourier/Higbie penetration/Chilton–Colburn, series CSTR/PFR & nonisothermal multiplicity, McCabe–Thiele/Fenske/Kremser, and surge-attenuation holdup inversion derivations; appended 12 derivation-level numeric practice items with seeded authored-variants-v1 alternates (84 -> 96, 100 -> 112 points) and 12 retrieval cards (42 -> 54) while preserving all 14 lessons, worked examples, CSVs, cases and link-only sources.",
+      "2026-12-24 (0.4.0): Added 4 original synthetic formative items (2 symbolic rational-expression checks on isothermal first-order CSTR conversion and recycle-plus-purge splitter purge fraction; 2 interactive SVG coordinate-graph checks on CSTR conversion vs. Damkohler number and CSTR outlet concentration vs. residence time; 96 -> 100 items, 112 -> 120 practice points) while preserving partial, unreviewed, formative-only status, generic species A/B/C/S/I, and non-operational model boundaries."
     ]
   },
   "prerequisites": {
@@ -658,7 +659,8 @@
             "chemical-engineering-foundations-2:recycle-purpose",
             "chemical-engineering-foundations-2:purge-bypass",
             "chemical-engineering-foundations-2:reconciliation-evidence",
-            "chemical-engineering-foundations-2:recycle-purge-overall-conversion"
+            "chemical-engineering-foundations-2:recycle-purge-overall-conversion",
+            "chemical-engineering-foundations-2:symbolic-purge-fraction"
           ],
           "card_ids": [
             "chemical-engineering-foundations-2-card-1",
@@ -767,7 +769,9 @@
             "chemical-engineering-foundations-5:rate-law-selectivity",
             "chemical-engineering-foundations-5:rtd-evidence",
             "chemical-engineering-foundations-5:nonisothermal-boundary",
-            "chemical-engineering-foundations-5:tanks-in-series-conversion"
+            "chemical-engineering-foundations-5:tanks-in-series-conversion",
+            "chemical-engineering-foundations-5:symbolic-cstr-conversion",
+            "chemical-engineering-foundations-5:graph-cstr-conversion-damkohler"
           ],
           "card_ids": [
             "chemical-engineering-foundations-5-card-1",
@@ -992,7 +996,8 @@
             "chemical-engineering-foundations-12:parallel-reactor-choice",
             "chemical-engineering-foundations-12:multiplicity-tangency",
             "chemical-engineering-foundations-12:reaction-coupling-audit",
-            "chemical-engineering-foundations-12:series-cstr-peak-yield"
+            "chemical-engineering-foundations-12:series-cstr-peak-yield",
+            "chemical-engineering-foundations-12:graph-reactor-outlet-concentration-tau"
           ],
           "card_ids": [
             "chemical-engineering-foundations-12-card-1",
@@ -1118,9 +1123,10 @@
         "chemical-engineering-foundations-2:recycle-purpose",
         "chemical-engineering-foundations-2:purge-bypass",
         "chemical-engineering-foundations-2:reconciliation-evidence",
-        "chemical-engineering-foundations-2:recycle-purge-overall-conversion"
+        "chemical-engineering-foundations-2:recycle-purge-overall-conversion",
+        "chemical-engineering-foundations-2:symbolic-purge-fraction"
       ],
-      "points": 8
+      "points": 9
     },
     {
       "id": "chemical-engineering-foundations-3-practice",
@@ -1187,9 +1193,11 @@
         "chemical-engineering-foundations-5:rate-law-selectivity",
         "chemical-engineering-foundations-5:rtd-evidence",
         "chemical-engineering-foundations-5:nonisothermal-boundary",
-        "chemical-engineering-foundations-5:tanks-in-series-conversion"
+        "chemical-engineering-foundations-5:tanks-in-series-conversion",
+        "chemical-engineering-foundations-5:symbolic-cstr-conversion",
+        "chemical-engineering-foundations-5:graph-cstr-conversion-damkohler"
       ],
-      "points": 8
+      "points": 12
     },
     {
       "id": "chemical-engineering-foundations-6-practice",
@@ -1356,9 +1364,10 @@
         "chemical-engineering-foundations-12:parallel-reactor-choice",
         "chemical-engineering-foundations-12:multiplicity-tangency",
         "chemical-engineering-foundations-12:reaction-coupling-audit",
-        "chemical-engineering-foundations-12:series-cstr-peak-yield"
+        "chemical-engineering-foundations-12:series-cstr-peak-yield",
+        "chemical-engineering-foundations-12:graph-reactor-outlet-concentration-tau"
       ],
-      "points": 8
+      "points": 11
     },
     {
       "id": "chemical-engineering-foundations-13-practice",
@@ -1455,6 +1464,11 @@
       "version": "0.3.0",
       "date": "2026-12-22",
       "summary": "Wave 9A-1 first-principles KaTeX deepening across all 12 core readings (modules/01–12) with dimensionless regime/scaling tables and engineering failure-mode audits; appended 12 derivation-level numeric practice items with seeded authored-variants-v1 alternates (84 -> 96 items, 100 -> 112 practice points) and 12 retrieval cards (42 -> 54) while preserving all 14 lessons, verbatim worked examples, 2 synthetic CSV resources, 6 zero-point cases, partial/unreviewed/formative-only status and null workload."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (96 -> 100 items, 112 -> 120 practice points) across Lessons 2, 5, and 12. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [

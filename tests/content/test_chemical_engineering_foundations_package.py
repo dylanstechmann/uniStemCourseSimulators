@@ -296,8 +296,8 @@ DISPLAY_FRAGMENTS = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Engineering Foundations", "0.3.0")
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0"]
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Engineering Foundations", "0.4.0")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -310,23 +310,27 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 96 and len(CARDS) == 54 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 112
+    assert len(BANK) == 100 and len(CARDS) == 54 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(q["points"] for q in BANK.values()) == 120
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
     assert len({criterion["id"] for case in CASES for criterion in case["rubric"]}) == sum(len(case["rubric"]) for case in CASES)
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
+    extra_questions = {2: 1, 5: 2, 12: 1}
+    extra_points = {2: 1, 5: 4, 12: 3}
     for number, lesson in enumerate(LESSONS, start=1):
         assert lesson["id"] == (f"{CID}-project-guide" if number == 8 else f"{CID}-{number}")
         is_core = number not in {7, 8}
         assert len(lesson["objectives"]) == 3
-        assert len(lesson["question_ids"]) == (7 if is_core else 6)
+        assert len(lesson["question_ids"]) == (7 if is_core else 6) + extra_questions.get(number, 0)
         assert len(lesson["card_ids"]) == (4 if is_core else 3)
         aid = f"{CID}-project-rehearsal-practice" if number == 8 else f"{CID}-{number}-practice"
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
-        expected_points = 9 if number in {11, 14} else (8 if is_core else 7)
+        expected_points = (9 if number in {11, 14} else (8 if is_core else 7)) + extra_points.get(number, 0)
         assert assessment["mode"] == "practice" and assessment["points"] == expected_points
         assert assessment["points"] == sum(BANK[qid]["points"] for qid in assessment["question_ids"])
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])

@@ -4032,6 +4032,388 @@
           }
         ]
       }
+    },
+    {
+      "id": "chemical-engineering-foundations-2:symbolic-purge-fraction",
+      "type": "symbolic",
+      "prompt": "At a steady-state synthetic flowsheet splitter dividing a separator overhead stream of generic species A and inert species I into a purge stream of molar flow rate F_p and a recycle stream of molar flow rate F_r, enter a symbolic expression for the purge fraction of the combined recycle-plus-purge flow in terms of F_p and F_r.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-2-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "F_p / (F_p + F_r)",
+        "variables": [
+          "F_p",
+          "F_r"
+        ],
+        "assumptions": {
+          "F_p": {
+            "positive": true
+          },
+          "F_r": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the purge molar flow rate F_p by the total combined stream entering the splitter, F_p + F_r.",
+        "solution": "By steady-state total balance at the splitter, the entering stream equals F_p + F_r, so the purge fraction is F_p / (F_p + F_r) = 1 / (1 + F_r / F_p).",
+        "lesson_ids": [
+          "chemical-engineering-foundations-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic chemical engineering symbolic formative item authored with AI assistance; all streams and species are synthetic; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-5:symbolic-cstr-conversion",
+      "type": "symbolic",
+      "prompt": "In a synthetic isothermal, constant-density ideal CSTR carrying out an irreversible first-order reaction A -> B with dimensionless Damkohler number Da = k * tau, enter a symbolic expression for the steady-state fractional conversion X_A in terms of Da.",
+      "points": 1,
+      "objective_ids": [
+        "chemical-engineering-foundations-5-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "Da / (1 + Da)",
+        "variables": [
+          "Da"
+        ],
+        "assumptions": {
+          "Da": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Substitute the first-order rate law r_A = k * C_A0 * (1 - X_A) into the steady CSTR design equation tau = C_A0 * X_A / r_A and solve for X_A in terms of Da.",
+        "solution": "From Da = X_A / (1 - X_A), rearranging gives X_A * (1 + Da) = Da, yielding X_A = Da / (1 + Da) = 1 - 1 / (1 + Da).",
+        "lesson_ids": [
+          "chemical-engineering-foundations-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic chemical engineering symbolic formative item authored with AI assistance; all streams and species are synthetic; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-5:graph-cstr-conversion-damkohler",
+      "type": "graph",
+      "prompt": "Using the synthetic isothermal first-order ideal CSTR conversion measurements below for generic species A -> B obeying X = Da / (1 + Da), compute each Damkohler condition's mean fractional conversion X and plot the three (Da, X) coordinates at Da = 1, 3, and 9.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Damkohler number Da (dimensionless)",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "y_axis": {
+          "label": "Mean CSTR fractional conversion X",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "points": [
+          {
+            "id": "da_1",
+            "label": "Da = 1"
+          },
+          {
+            "id": "da_3",
+            "label": "Da = 3"
+          },
+          {
+            "id": "da_9",
+            "label": "Da = 9"
+          }
+        ],
+        "observations": [
+          {
+            "id": "da_1",
+            "x": 1,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "da_3",
+            "x": 3,
+            "values": [
+              0.73,
+              0.75,
+              0.77
+            ]
+          },
+          {
+            "id": "da_9",
+            "x": 9,
+            "values": [
+              0.88,
+              0.9,
+              0.92
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "chemical-engineering-foundations-5-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "da_1",
+            "x": 1,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "da_3",
+            "x": 3,
+            "y": 0.75,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "da_9",
+            "x": 9,
+            "y": 0.9,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "da_1_x",
+            "criterion": "Low Damkohler number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first reactor condition is plotted at Da = 1."
+            ]
+          },
+          {
+            "id": "da_1_y",
+            "criterion": "Low Damkohler mean conversion coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to X = 0.50 = 1 / (1 + 1)."
+            ]
+          },
+          {
+            "id": "da_3_x",
+            "criterion": "Intermediate Damkohler number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second reactor condition is plotted at Da = 3."
+            ]
+          },
+          {
+            "id": "da_3_y",
+            "criterion": "Intermediate Damkohler mean conversion coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.73, 0.75, 0.77] average to X = 0.75 = 3 / (1 + 3)."
+            ]
+          },
+          {
+            "id": "da_9_x",
+            "criterion": "High Damkohler number coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third reactor condition is plotted at Da = 9."
+            ]
+          },
+          {
+            "id": "da_9_y",
+            "criterion": "High Damkohler mean conversion coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.88, 0.90, 0.92] average to X = 0.90 = 9 / (1 + 9)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic replicate conversions at each Da value and verify X = Da / (1 + Da).",
+        "solution": "The sample means are (1, 0.50), (3, 0.75), and (9, 0.90), illustrating the diminishing-return CSTR hyperbola where raising conversion from 0.50 to 0.90 requires a nine-fold increase in Damkohler number.",
+        "lesson_ids": [
+          "chemical-engineering-foundations-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic chemical engineering interactive graph item authored with AI assistance; all streams and species are synthetic; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "chemical-engineering-foundations-12:graph-reactor-outlet-concentration-tau",
+      "type": "graph",
+      "prompt": "Using the synthetic isothermal ideal CSTR outlet concentration measurements below for first-order consumption of generic species A -> B (feed concentration C_A0 = 2.00 mol/L, rate constant k = 0.50 min⁻¹, so C_A(tau) = C_A0 / (1 + k·tau)), compute each residence time's mean outlet concentration C_A and plot the three (tau, C_A) coordinates at tau = 2, 6, and 14 min.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Mean residence time tau (min)",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "y_axis": {
+          "label": "Mean outlet concentration C_A (mol/L)",
+          "minimum": 0,
+          "maximum": 1.5
+        },
+        "points": [
+          {
+            "id": "tau_2",
+            "label": "2 min"
+          },
+          {
+            "id": "tau_6",
+            "label": "6 min"
+          },
+          {
+            "id": "tau_14",
+            "label": "14 min"
+          }
+        ],
+        "observations": [
+          {
+            "id": "tau_2",
+            "x": 2,
+            "values": [
+              0.97,
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "id": "tau_6",
+            "x": 6,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "tau_14",
+            "x": 14,
+            "values": [
+              0.23,
+              0.25,
+              0.27
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "chemical-engineering-foundations-12-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "tau_2",
+            "x": 2,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "tau_6",
+            "x": 6,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "tau_14",
+            "x": 14,
+            "y": 0.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "tau_2_x",
+            "criterion": "Short residence-time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The shortest residence time is plotted at tau = 2 min."
+            ]
+          },
+          {
+            "id": "tau_2_y",
+            "criterion": "Short residence-time mean outlet concentration",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.97, 1.00, 1.03] average to C_A = 1.00 mol/L."
+            ]
+          },
+          {
+            "id": "tau_6_x",
+            "criterion": "Intermediate residence-time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The middle residence time is plotted at tau = 6 min."
+            ]
+          },
+          {
+            "id": "tau_6_y",
+            "criterion": "Intermediate residence-time mean outlet concentration",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to C_A = 0.50 mol/L."
+            ]
+          },
+          {
+            "id": "tau_14_x",
+            "criterion": "Long residence-time coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The longest residence time is plotted at tau = 14 min."
+            ]
+          },
+          {
+            "id": "tau_14_y",
+            "criterion": "Long residence-time mean outlet concentration",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.23, 0.25, 0.27] average to C_A = 0.25 mol/L."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic replicate outlet concentrations at each residence time and verify C_A(tau) = 2.00 / (1 + 0.50·tau).",
+        "solution": "The sample means are (2, 1.00), (6, 0.50), and (14, 0.25), demonstrating algebraic CSTR concentration decay versus residence time (slower than the exponential decay of an ideal PFR at equal k·tau).",
+        "lesson_ids": [
+          "chemical-engineering-foundations-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic chemical engineering interactive graph item authored with AI assistance; all streams and species are synthetic; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -5687,6 +5687,412 @@
           "Original synthetic physical chemistry practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "physical-chemistry-2:symbolic-ideal-gas-pressure",
+      "type": "symbolic",
+      "prompt": "For a synthetic ideal gas of n moles confined to volume V at absolute temperature T with universal gas constant R (baseline state equation with zero internal pressure), enter a symbolic expression for the gas pressure P in terms of n, R, T, and V.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-2-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "n * R * T / V",
+        "variables": [
+          "n",
+          "R",
+          "T",
+          "V"
+        ],
+        "assumptions": {
+          "n": {
+            "positive": true
+          },
+          "R": {
+            "positive": true
+          },
+          "T": {
+            "positive": true
+          },
+          "V": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Rearrange the ideal-gas state equation P · V = n · R · T to isolate pressure P.",
+        "solution": "Dividing P · V = n · R · T by V yields P = n * R * T / V, for which pi_T = T · (dP/dT)_V - P = 0 confirms zero intermolecular internal pressure.",
+        "lesson_ids": [
+          "physical-chemistry-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic physical chemistry symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-1:symbolic-vdw-pressure",
+      "type": "symbolic",
+      "prompt": "For a synthetic real gas obeying the van der Waals cubic equation of state with molar volume Vm, absolute temperature T, universal gas constant R, attraction parameter a, and excluded-volume parameter b (with Vm > b), enter a symbolic expression for the pressure P in terms of R, T, Vm, a, and b.",
+      "points": 1,
+      "objective_ids": [
+        "physical-chemistry-1-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "R * T / (Vm - b) - a / Vm**2",
+        "variables": [
+          "R",
+          "T",
+          "Vm",
+          "a",
+          "b"
+        ],
+        "assumptions": {
+          "R": {
+            "positive": true
+          },
+          "T": {
+            "positive": true
+          },
+          "Vm": {
+            "positive": true
+          },
+          "a": {
+            "positive": true
+          },
+          "b": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Combine the excluded-volume repulsive term R * T / (Vm - b) with the cohesive attractive pressure reduction -a / Vm**2.",
+        "solution": "The van der Waals equation of state solved for pressure is P = R * T / (Vm - b) - a / Vm**2, reducing to R * T / Vm as a and b vanish.",
+        "lesson_ids": [
+          "physical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic physical chemistry symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-1:graph-pv-isotherm-molar-volume",
+      "type": "graph",
+      "prompt": "Using the synthetic isothermal real-gas pressure measurements below at R·T = 2.50 MPa·L/mol with attractive second virial coefficient B = −0.10 L/mol (truncated virial model P(V_m) = (R·T / V_m)·(1 + B / V_m), so Z < 1), compute each molar volume's mean pressure P and plot the three (V_m, P) coordinates at V_m = 0.50, 1.00, and 2.50 L/mol.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Molar volume V_m (L/mol)",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "y_axis": {
+          "label": "Mean isotherm pressure P (MPa)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "points": [
+          {
+            "id": "vm_0p50",
+            "label": "0.50 L/mol"
+          },
+          {
+            "id": "vm_1p00",
+            "label": "1.00 L/mol"
+          },
+          {
+            "id": "vm_2p50",
+            "label": "2.50 L/mol"
+          }
+        ],
+        "observations": [
+          {
+            "id": "vm_0p50",
+            "x": 0.5,
+            "values": [
+              3.92,
+              4.0,
+              4.08
+            ]
+          },
+          {
+            "id": "vm_1p00",
+            "x": 1.0,
+            "values": [
+              2.2,
+              2.25,
+              2.3
+            ]
+          },
+          {
+            "id": "vm_2p50",
+            "x": 2.5,
+            "values": [
+              0.93,
+              0.96,
+              0.99
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "physical-chemistry-1-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "vm_0p50",
+            "x": 0.5,
+            "y": 4.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          },
+          {
+            "id": "vm_1p00",
+            "x": 1.0,
+            "y": 2.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          },
+          {
+            "id": "vm_2p50",
+            "x": 2.5,
+            "y": 0.96,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          }
+        ],
+        "rubric": [
+          {
+            "id": "vm_0p50_x",
+            "criterion": "Compressed molar-volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The smallest molar volume is plotted at V_m = 0.50 L/mol."
+            ]
+          },
+          {
+            "id": "vm_0p50_y",
+            "criterion": "Compressed molar-volume mean pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.92, 4.00, 4.08] average to P = 4.00 MPa (below ideal 5.00 MPa)."
+            ]
+          },
+          {
+            "id": "vm_1p00_x",
+            "criterion": "Intermediate molar-volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The middle molar volume is plotted at V_m = 1.00 L/mol."
+            ]
+          },
+          {
+            "id": "vm_1p00_y",
+            "criterion": "Intermediate molar-volume mean pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.20, 2.25, 2.30] average to P = 2.25 MPa (below ideal 2.50 MPa)."
+            ]
+          },
+          {
+            "id": "vm_2p50_x",
+            "criterion": "Expanded molar-volume coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The largest molar volume is plotted at V_m = 2.50 L/mol."
+            ]
+          },
+          {
+            "id": "vm_2p50_y",
+            "criterion": "Expanded molar-volume mean pressure coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.93, 0.96, 0.99] average to P = 0.96 MPa (approaching ideal 1.00 MPa)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate pressures at each molar volume and verify P = (2.50 / V_m) · (1 − 0.10 / V_m).",
+        "solution": "The sample means are (0.50, 4.00), (1.00, 2.25), and (2.50, 0.96), lying below the ideal-gas hyperbola (5.00, 2.50, 1.00 MPa) due to Z < 1 attraction while converging toward ideal behavior at larger V_m.",
+        "lesson_ids": [
+          "physical-chemistry-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic physical chemistry interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "physical-chemistry-6:graph-vant-hoff-linear-plot",
+      "type": "graph",
+      "prompt": "Using the synthetic equilibrium replicate measurements below for an exothermic gas-phase reaction obeying the linear van 't Hoff relation ln K = −4.00 + 3.00 · (1000/T), compute each temperature's mean ln K and plot the three (1000/T, ln K) coordinates at T = 625 K (1000/T = 1.60 K⁻¹), T = 500 K (1000/T = 2.00 K⁻¹), and T = 400 K (1000/T = 2.50 K⁻¹).",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Inverse temperature 1000/T (K⁻¹)",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "y_axis": {
+          "label": "Mean natural log equilibrium constant ln K",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "points": [
+          {
+            "id": "invt_1p6",
+            "label": "1.60 K⁻¹"
+          },
+          {
+            "id": "invt_2p0",
+            "label": "2.00 K⁻¹"
+          },
+          {
+            "id": "invt_2p5",
+            "label": "2.50 K⁻¹"
+          }
+        ],
+        "observations": [
+          {
+            "id": "invt_1p6",
+            "x": 1.6,
+            "values": [
+              0.75,
+              0.8,
+              0.85
+            ]
+          },
+          {
+            "id": "invt_2p0",
+            "x": 2.0,
+            "values": [
+              1.94,
+              2.0,
+              2.06
+            ]
+          },
+          {
+            "id": "invt_2p5",
+            "x": 2.5,
+            "values": [
+              3.42,
+              3.5,
+              3.58
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "physical-chemistry-6-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "invt_1p6",
+            "x": 1.6,
+            "y": 0.8,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          },
+          {
+            "id": "invt_2p0",
+            "x": 2.0,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          },
+          {
+            "id": "invt_2p5",
+            "x": 2.5,
+            "y": 3.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.04
+          }
+        ],
+        "rubric": [
+          {
+            "id": "invt_1p6_x",
+            "criterion": "High-temperature inverse-T coordinate",
+            "points": 0.5,
+            "evidence": [
+              "At T = 625 K, 1000/T = 1.60 K⁻¹."
+            ]
+          },
+          {
+            "id": "invt_1p6_y",
+            "criterion": "High-temperature mean ln K coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.75, 0.80, 0.85] average to ln K = 0.80."
+            ]
+          },
+          {
+            "id": "invt_2p0_x",
+            "criterion": "Mid-temperature inverse-T coordinate",
+            "points": 0.5,
+            "evidence": [
+              "At T = 500 K, 1000/T = 2.00 K⁻¹."
+            ]
+          },
+          {
+            "id": "invt_2p0_y",
+            "criterion": "Mid-temperature mean ln K coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.94, 2.00, 2.06] average to ln K = 2.00."
+            ]
+          },
+          {
+            "id": "invt_2p5_x",
+            "criterion": "Low-temperature inverse-T coordinate",
+            "points": 0.5,
+            "evidence": [
+              "At T = 400 K, 1000/T = 2.50 K⁻¹."
+            ]
+          },
+          {
+            "id": "invt_2p5_y",
+            "criterion": "Low-temperature mean ln K coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.42, 3.50, 3.58] average to ln K = 3.50."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate ln K readings at each 1000/T setting and confirm the linear slope +3.00 K.",
+        "solution": "The sample means are (1.60, 0.80), (2.00, 2.00), and (2.50, 3.50), tracing a linear van 't Hoff line of positive slope −Δ_r H° / (1000·R) = +3.00 K (exothermic reaction with Δ_r H° ≈ −24.94 kJ/mol).",
+        "lesson_ids": [
+          "physical-chemistry-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic physical chemistry interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

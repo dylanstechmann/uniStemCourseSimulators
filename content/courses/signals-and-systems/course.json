@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Signals and Systems course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV spectral/aliasing virtual lab, 1 optional coupled signal-chain project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.003 / Oppenheim-Willsky-Nawab rigor), quantitative scaling and regime tables, and practical signal-chain confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering aliasing-vs-spectral-leakage identifiability, Butterworth order/group-delay trade-offs, and ZOH aperture-droop vs bilinear prewarping diagnostics. Remains partial, unreviewed, and formative-only."
+      "2026-12-19 (0.2.0): Wave 6G quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.003 / Oppenheim-Willsky-Nawab rigor), quantitative scaling and regime tables, and practical signal-chain confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering aliasing-vs-spectral-leakage identifiability, Butterworth order/group-delay trade-offs, and ZOH aperture-droop vs bilinear prewarping diagnostics. Remains partial, unreviewed, and formative-only.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on first-order RC low-pass magnitude squared and two-point moving-average FIR output; 2 interactive SVG coordinate-graph checks on first-order low-pass magnitude |H(jw)| vs. normalized frequency w/wc and discrete exponential impulse response h[n] vs. n; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-FCC scope exclusions."
     ]
   },
   "prerequisites": {
@@ -774,7 +775,9 @@
             "signals-and-systems-4:dt-bibo-support-select",
             "signals-and-systems-4:dt-stability-pole-bound",
             "signals-and-systems-4:fir-vs-iir-structure",
-            "signals-and-systems-4:lccde-alternating-l1-norm"
+            "signals-and-systems-4:lccde-alternating-l1-norm",
+            "signals-and-systems-4:symbolic-two-point-moving-average",
+            "signals-and-systems-4:graph-discrete-exponential-impulse"
           ],
           "card_ids": [
             "signals-and-systems-4-card-1",
@@ -1078,7 +1081,9 @@
             "signals-and-systems-12:filter-design-select",
             "signals-and-systems-12:bw-octave-slope",
             "signals-and-systems-12:linear-phase-fir-symmetry",
-            "signals-and-systems-12:butterworth-order-bound"
+            "signals-and-systems-12:butterworth-order-bound",
+            "signals-and-systems-12:symbolic-rc-lpf-mag-squared",
+            "signals-and-systems-12:graph-lpf-magnitude-vs-norm-freq"
           ],
           "card_ids": [
             "signals-and-systems-12-card-1",
@@ -1361,9 +1366,11 @@
         "signals-and-systems-4:dt-bibo-support-select",
         "signals-and-systems-4:dt-stability-pole-bound",
         "signals-and-systems-4:fir-vs-iir-structure",
-        "signals-and-systems-4:lccde-alternating-l1-norm"
+        "signals-and-systems-4:lccde-alternating-l1-norm",
+        "signals-and-systems-4:symbolic-two-point-moving-average",
+        "signals-and-systems-4:graph-discrete-exponential-impulse"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "signals-and-systems-5-practice",
@@ -1553,9 +1560,11 @@
         "signals-and-systems-12:filter-design-select",
         "signals-and-systems-12:bw-octave-slope",
         "signals-and-systems-12:linear-phase-fir-symmetry",
-        "signals-and-systems-12:butterworth-order-bound"
+        "signals-and-systems-12:butterworth-order-bound",
+        "signals-and-systems-12:symbolic-rc-lpf-mag-squared",
+        "signals-and-systems-12:graph-lpf-magnitude-vs-norm-freq"
       ],
-      "points": 10
+      "points": 14
     },
     {
       "id": "signals-and-systems-13-lab",
@@ -1738,10 +1747,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Wave 6G quantitative deepening of modules 01-12 with first-principles KaTeX proofs, scaling/regime tables, and signal-chain confounders; +12 derivation-level numeric practice items (102 -> 114, 17 seeded variants preserved), +12 retrieval cards (68 -> 80), and expanded integrative Case studio rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 4 and 12. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All signals, impulse responses, filter orders, cutoffs, sample traces, and pole locations are synthetic teaching models rather than physical oscilloscope measurements.",
     "RF spectrum licensing, FCC/ITU regulatory compliance, clinical physiological monitoring or ECG/EEG diagnostic cutoffs, human patient dosing, military radar/jamming engineering, and hardware PCB/silicon fabrication tolerances are explicitly out of scope.",
