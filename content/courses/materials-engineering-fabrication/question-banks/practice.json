@@ -4622,6 +4622,400 @@
           }
         ]
       }
+    },
+    {
+      "id": "materials-engineering-fabrication-5:symbolic-process-capability-cp",
+      "type": "symbolic",
+      "prompt": "For a declared stable, appropriately pooled synthetic fabrication process with upper specification limit USL, lower specification limit LSL, and within-subgroup standard deviation sigma, enter a symbolic expression for the potential process capability index Cp in terms of USL, LSL, and sigma.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-5-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(USL - LSL) / (6 * sigma)",
+        "variables": [
+          "USL",
+          "LSL",
+          "sigma"
+        ],
+        "assumptions": {
+          "USL": {
+            "real": true
+          },
+          "LSL": {
+            "real": true
+          },
+          "sigma": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the bilateral tolerance width (USL − LSL) by the six-sigma natural spread (6 · sigma).",
+        "solution": "Under a declared stable synthetic process model, Cp = (USL - LSL) / (6 * sigma). Capability arithmetic never substitutes for statistical stability or authorized release review.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.5.0): Original synthetic fabrication design-review symbolic formative item authored with AI assistance; all parts and process records are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-4:symbolic-worst-case-tolerance-stack",
+      "type": "symbolic",
+      "prompt": "In a 1D synthetic assembly loop containing three mating fictional parts with unit geometric sensitivities and symmetric bilateral tolerances ±t1, ±t2, and ±t3, enter a symbolic expression for the worst-case assembly half-tolerance T_wc in terms of t1, t2, and t3.",
+      "points": 1,
+      "objective_ids": [
+        "materials-engineering-fabrication-4-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "t1 + t2 + t3",
+        "variables": [
+          "t1",
+          "t2",
+          "t3"
+        ],
+        "assumptions": {
+          "t1": {
+            "positive": true
+          },
+          "t2": {
+            "positive": true
+          },
+          "t3": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Under worst-case stacking with equal unit sensitivities, all three component tolerances assume their extreme limits simultaneously.",
+        "solution": "Worst-case 1D tolerance stacking adds the individual bilateral half-tolerances linearly: T_wc = t1 + t2 + t3, without requiring statistical independence.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.5.0): Original synthetic fabrication design-review symbolic formative item authored with AI assistance; all parts and process records are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-5:graph-cp-vs-sigma",
+      "type": "graph",
+      "prompt": "Using the synthetic capability estimates below for a declared stable, appropriately pooled fictional process with bilateral specification width USL − LSL = 0.60 mm (so Cp(sigma) = 0.60 / (6·sigma) = 0.10 / sigma), compute each standard deviation level's mean Cp and plot the three (sigma, Cp) coordinates at sigma = 0.05, 0.10, and 0.20 mm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Within-subgroup standard deviation sigma (mm)",
+          "minimum": 0,
+          "maximum": 0.25
+        },
+        "y_axis": {
+          "label": "Mean potential process capability Cp (dimensionless)",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "points": [
+          {
+            "id": "sig_0p05",
+            "label": "sigma = 0.05 mm"
+          },
+          {
+            "id": "sig_0p10",
+            "label": "sigma = 0.10 mm"
+          },
+          {
+            "id": "sig_0p20",
+            "label": "sigma = 0.20 mm"
+          }
+        ],
+        "observations": [
+          {
+            "id": "sig_0p05",
+            "x": 0.05,
+            "values": [
+              1.96,
+              2.0,
+              2.04
+            ]
+          },
+          {
+            "id": "sig_0p10",
+            "x": 0.1,
+            "values": [
+              0.97,
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "id": "sig_0p20",
+            "x": 0.2,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "materials-engineering-fabrication-5-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "sig_0p05",
+            "x": 0.05,
+            "y": 2.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          },
+          {
+            "id": "sig_0p10",
+            "x": 0.1,
+            "y": 1.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          },
+          {
+            "id": "sig_0p20",
+            "x": 0.2,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.03
+          }
+        ],
+        "rubric": [
+          {
+            "id": "sig_0p05_x",
+            "criterion": "Tight-spread standard deviation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The tightest process spread is plotted at sigma = 0.05 mm."
+            ]
+          },
+          {
+            "id": "sig_0p05_y",
+            "criterion": "Tight-spread mean Cp coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.96, 2.00, 2.04] average to Cp = 2.00 = 0.60 / (6 × 0.05)."
+            ]
+          },
+          {
+            "id": "sig_0p10_x",
+            "criterion": "Nominal-spread standard deviation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate process spread is plotted at sigma = 0.10 mm."
+            ]
+          },
+          {
+            "id": "sig_0p10_y",
+            "criterion": "Nominal-spread mean Cp coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.97, 1.00, 1.03] average to Cp = 1.00 = 0.60 / (6 × 0.10)."
+            ]
+          },
+          {
+            "id": "sig_0p20_x",
+            "criterion": "Wide-spread standard deviation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The widest process spread is plotted at sigma = 0.20 mm."
+            ]
+          },
+          {
+            "id": "sig_0p20_y",
+            "criterion": "Wide-spread mean Cp coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to Cp = 0.50 = 0.60 / (6 × 0.20)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic Cp replicates at each standard deviation and verify inverse scaling Cp = 0.10 / sigma.",
+        "solution": "The sample means are (0.05, 2.00), (0.10, 1.00), and (0.20, 0.50), illustrating the inverse hyperbolic drop in Cp as process dispersion sigma doubles.",
+        "lesson_ids": [
+          "materials-engineering-fabrication-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.5.0): Original synthetic fabrication design-review interactive graph item authored with AI assistance; all parts and process records are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-engineering-fabrication-1:graph-cantilever-stiffness-thickness",
+      "type": "graph",
+      "prompt": "Using the synthetic tip-stiffness replicates below for a fictional rectangular cantilever bracket of fixed span L = 100 mm, width b = 20 mm, and elastic modulus E = 100 GPa obeying cubic wall-thickness scaling k(t) = E·b·t³ / (4·L³) = 0.50·t³ N/mm, compute each wall thickness's mean tip stiffness k and plot the three (t, k) coordinates at t = 2, 3, and 4 mm.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Cantilever wall thickness t (mm)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "y_axis": {
+          "label": "Mean cantilever tip stiffness k (N/mm)",
+          "minimum": 0,
+          "maximum": 40
+        },
+        "points": [
+          {
+            "id": "t_2mm",
+            "label": "t = 2 mm"
+          },
+          {
+            "id": "t_3mm",
+            "label": "t = 3 mm"
+          },
+          {
+            "id": "t_4mm",
+            "label": "t = 4 mm"
+          }
+        ],
+        "observations": [
+          {
+            "id": "t_2mm",
+            "x": 2,
+            "values": [
+              3.8,
+              4.0,
+              4.2
+            ]
+          },
+          {
+            "id": "t_3mm",
+            "x": 3,
+            "values": [
+              13.2,
+              13.5,
+              13.8
+            ]
+          },
+          {
+            "id": "t_4mm",
+            "x": 4,
+            "values": [
+              31.4,
+              32.0,
+              32.6
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "materials-engineering-fabrication-1-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "t_2mm",
+            "x": 2,
+            "y": 4.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "t_3mm",
+            "x": 3,
+            "y": 13.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          },
+          {
+            "id": "t_4mm",
+            "x": 4,
+            "y": 32.0,
+            "x_tolerance": 0,
+            "y_tolerance": 0.5
+          }
+        ],
+        "rubric": [
+          {
+            "id": "t_2mm_x",
+            "criterion": "Thin-wall thickness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The thin-walled cantilever is plotted at t = 2 mm."
+            ]
+          },
+          {
+            "id": "t_2mm_y",
+            "criterion": "Thin-wall mean cantilever stiffness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.8, 4.0, 4.2] average to k = 4.0 N/mm = 0.50 × 2³."
+            ]
+          },
+          {
+            "id": "t_3mm_x",
+            "criterion": "Intermediate wall thickness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-thickness cantilever is plotted at t = 3 mm."
+            ]
+          },
+          {
+            "id": "t_3mm_y",
+            "criterion": "Intermediate-wall mean cantilever stiffness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [13.2, 13.5, 13.8] average to k = 13.5 N/mm = 0.50 × 3³."
+            ]
+          },
+          {
+            "id": "t_4mm_x",
+            "criterion": "Thick-wall thickness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The doubled-thickness cantilever is plotted at t = 4 mm."
+            ]
+          },
+          {
+            "id": "t_4mm_y",
+            "criterion": "Thick-wall mean cantilever stiffness coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [31.4, 32.0, 32.6] average to k = 32.0 N/mm = 0.50 × 4³."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic stiffness replicates at each wall thickness and verify cubic scaling k = 0.50 · t³ N/mm.",
+        "solution": "The sample means are (2, 4.0), (3, 13.5), and (4, 32.0), demonstrating that doubling wall thickness from 2 mm to 4 mm multiplies bending stiffness eight-fold (2³ = 8).",
+        "lesson_ids": [
+          "materials-engineering-fabrication-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.5.0): Original synthetic fabrication design-review interactive graph item authored with AI assistance; all parts and process records are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

@@ -6,7 +6,7 @@
   "domain": "Materials and manufacturing engineering",
   "level": "Year 4 / industry design review",
   "maturity": "partial",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "Original readings, fictional components and suppliers, synthetic datasets, worked examples, practice and variants, retrieval cards and zero-point cases developed with substantial AI assistance on 2026-11-26. All third-party and owner-repository sources are link-only; no source content, code, CAD, figure, table, problem or data imported.",
-      "2026-12-22 (0.4.0): Stream 9A-3 Wave-6 first-principles KaTeX deepening of all 12 core readings (1,300-1,650 words each with display derivations, quantitative regime tables, and fabrication failure-mode/boundary audits); added +12 derivation-level numeric practice items with authored-variants-v1 alternates (84 -> 96 items, 42 -> 54 base numeric + 54 alternates, 98 -> 110 practice points) and +12 retrieval cards (42 -> 54) while preserving all 14 lessons, 3 CSV learner resources, 6 zero-point cases, worked_example strings, and strict non-operational/no-release boundaries."
+      "2026-12-22 (0.4.0): Stream 9A-3 Wave-6 first-principles KaTeX deepening of all 12 core readings (1,300-1,650 words each with display derivations, quantitative regime tables, and fabrication failure-mode/boundary audits); added +12 derivation-level numeric practice items with authored-variants-v1 alternates (84 -> 96 items, 42 -> 54 base numeric + 54 alternates, 98 -> 110 practice points) and +12 retrieval cards (42 -> 54) while preserving all 14 lessons, 3 CSV learner resources, 6 zero-point cases, worked_example strings, and strict non-operational/no-release boundaries.",
+      "2026-12-24 (0.5.0): Added 4 original synthetic formative items (2 symbolic rational-expression checks on process capability index Cp and 3-component worst-case tolerance stacking; 2 interactive SVG coordinate-graph checks on Cp vs. process standard deviation sigma and cantilever beam stiffness vs. wall thickness cubic scaling; 96 -> 100 items, 110 -> 118 practice points) across Lessons 1, 4, and 5 while preserving partial, unreviewed, formative-only status and fail-closed non-operational boundaries."
     ]
   },
   "prerequisites": {
@@ -626,7 +627,8 @@
             "materials-engineering-fabrication-1:hard-constraints",
             "materials-engineering-fabrication-1:evidence-uncertainty",
             "materials-engineering-fabrication-1:selection-audit",
-            "materials-engineering-fabrication-1:ashby-beam-index"
+            "materials-engineering-fabrication-1:ashby-beam-index",
+            "materials-engineering-fabrication-1:graph-cantilever-stiffness-thickness"
           ],
           "card_ids": [
             "materials-engineering-fabrication-1-card-1",
@@ -737,7 +739,8 @@
             "materials-engineering-fabrication-4:datum-gdt",
             "materials-engineering-fabrication-4:rss-independence",
             "materials-engineering-fabrication-4:stack-inspection",
-            "materials-engineering-fabrication-4:correlated-stack-sigma"
+            "materials-engineering-fabrication-4:correlated-stack-sigma",
+            "materials-engineering-fabrication-4:symbolic-worst-case-tolerance-stack"
           ],
           "card_ids": [
             "materials-engineering-fabrication-4-card-1",
@@ -774,7 +777,9 @@
             "materials-engineering-fabrication-5:gauge-rr",
             "materials-engineering-fabrication-5:control-capability",
             "materials-engineering-fabrication-5:traceability-audit",
-            "materials-engineering-fabrication-5:observed-capability-grr"
+            "materials-engineering-fabrication-5:observed-capability-grr",
+            "materials-engineering-fabrication-5:symbolic-process-capability-cp",
+            "materials-engineering-fabrication-5:graph-cp-vs-sigma"
           ],
           "card_ids": [
             "materials-engineering-fabrication-5-card-1",
@@ -1110,9 +1115,10 @@
         "materials-engineering-fabrication-1:hard-constraints",
         "materials-engineering-fabrication-1:evidence-uncertainty",
         "materials-engineering-fabrication-1:selection-audit",
-        "materials-engineering-fabrication-1:ashby-beam-index"
+        "materials-engineering-fabrication-1:ashby-beam-index",
+        "materials-engineering-fabrication-1:graph-cantilever-stiffness-thickness"
       ],
-      "points": 8
+      "points": 11
     },
     {
       "id": "materials-engineering-fabrication-2-practice",
@@ -1179,9 +1185,10 @@
         "materials-engineering-fabrication-4:datum-gdt",
         "materials-engineering-fabrication-4:rss-independence",
         "materials-engineering-fabrication-4:stack-inspection",
-        "materials-engineering-fabrication-4:correlated-stack-sigma"
+        "materials-engineering-fabrication-4:correlated-stack-sigma",
+        "materials-engineering-fabrication-4:symbolic-worst-case-tolerance-stack"
       ],
-      "points": 8
+      "points": 9
     },
     {
       "id": "materials-engineering-fabrication-5-practice",
@@ -1202,9 +1209,11 @@
         "materials-engineering-fabrication-5:gauge-rr",
         "materials-engineering-fabrication-5:control-capability",
         "materials-engineering-fabrication-5:traceability-audit",
-        "materials-engineering-fabrication-5:observed-capability-grr"
+        "materials-engineering-fabrication-5:observed-capability-grr",
+        "materials-engineering-fabrication-5:symbolic-process-capability-cp",
+        "materials-engineering-fabrication-5:graph-cp-vs-sigma"
       ],
-      "points": 8
+      "points": 12
     },
     {
       "id": "materials-engineering-fabrication-6-practice",
@@ -1476,6 +1485,11 @@
       "version": "0.4.0",
       "date": "2026-12-22",
       "summary": "Deepened all 12 core readings in modules/*.md to 1,300-1,650 words each with first-principles KaTeX derivations (Ashby structural indices, Hall-Petch strengthening, serial scrap-cost cascades, correlated stack variance, Gauge R&R capability attenuation, binomial zero-defect confidence bounds, shell-plus-infill mass bounds and error uncertainty, 1D semi-infinite Chvorinov conduction and biaxial thermoelastic stress, Voigt/Reuss bounds and 3/16 bilayer warpage, Merchant cutting and Goodman residual-stress knockdown, Volkersen shear-lag ODE and LEFM critical flaw bounds, and Weibull weakest-link volume scaling with galvanic area-ratio amplification), quantitative regime tables, and fabrication failure-mode limits. Appended +12 derivation-level numeric practice items with authored-variants-v1 alternates (84 -> 96 items worth 110 practice points; 54 base numeric and 54 alternate numeric forms) and +12 retrieval cards (42 -> 54), preserving all 14 lessons, 3 CSV resources, 6 zero-point cases, worked_example strings, and fail-closed non-operational boundaries."
+    },
+    {
+      "version": "0.5.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (96 -> 100 items, 110 -> 118 practice points) across Lessons 1, 4, and 5. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [

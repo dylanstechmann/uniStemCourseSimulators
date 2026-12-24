@@ -217,20 +217,22 @@ DISPLAY_FRAGMENTS = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.3.0")
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Materials Science", "0.4.0")
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0"]
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0"]
     assert "partial foundational university survey" in MANIFEST["description"]
     assert MANIFEST["prerequisites"]["course_ids"] == ["general-chemistry-1"]
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == ["physics-mechanics", "calculus-1"]
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 96 and len(CARDS) == 54 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 110
+    assert len(BANK) == 100 and len(CARDS) == 54 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(q["points"] for q in BANK.values()) == 118
     assert sum(1 for q in BANK.values() if "randomization" in q) == 24
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
@@ -238,12 +240,14 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len({criterion["id"] for case in CASES for criterion in case["rubric"]}) == sum(len(case["rubric"]) for case in CASES)
     scheduled = [lid for week in MANIFEST["duration"]["weeks"] for lid in week["lesson_ids"]]
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
+    extra_questions = {5: 2, 6: 2}
+    extra_points = {5: 4, 6: 4}
     for number, lesson in enumerate(LESSONS, start=1):
         expected_id = f"{CID}-project-guide" if number == 8 else f"{CID}-{number}"
         assert lesson["id"] == expected_id
-        expected_q_count = 6 if number in (7, 8) else 7
+        expected_q_count = (6 if number in (7, 8) else 7) + extra_questions.get(number, 0)
         expected_c_count = 3 if number in (7, 8) else 4
-        expected_pts = 7 if number in (7, 8) else 8
+        expected_pts = (7 if number in (7, 8) else 8) + extra_points.get(number, 0)
         assert len(lesson["objectives"]) == 3
         assert len(lesson["question_ids"]) == expected_q_count
         assert len(lesson["card_ids"]) == expected_c_count

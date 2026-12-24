@@ -3840,6 +3840,396 @@
           }
         ]
       }
+    },
+    {
+      "id": "materials-science-5:symbolic-engineering-stress",
+      "type": "symbolic",
+      "prompt": "For a fictional uniaxial tensile specimen carrying axial tensile force F over its initial undeformed cross-sectional area A0, enter a symbolic expression for the engineering uniaxial stress σ_eng in terms of F and A0.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-5-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "F / A0",
+        "variables": [
+          "F",
+          "A0"
+        ],
+        "assumptions": {
+          "F": {
+            "positive": true
+          },
+          "A0": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the axial tensile load F by the original undeformed cross-sectional area A0 rather than the instantaneous deformed area.",
+        "solution": "Engineering uniaxial stress references the initial cross-sectional area A0: σ_eng = F / A0.",
+        "lesson_ids": [
+          "materials-science-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic materials science symbolic formative item authored with AI assistance; all materials and measurements are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-6:symbolic-voigt-composite-modulus",
+      "type": "symbolic",
+      "prompt": "For a fictional unidirectional continuous-fiber composite loaded parallel to aligned fibers under idealized isostrain (Voigt upper-bound) conditions with fiber volume fraction f, fiber elastic modulus Ef, and matrix elastic modulus Em (matrix volume fraction 1 − f), enter a symbolic expression for the longitudinal composite modulus E_Voigt in terms of f, Ef, and Em.",
+      "points": 1,
+      "objective_ids": [
+        "materials-science-6-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "f * Ef + (1 - f) * Em",
+        "variables": [
+          "f",
+          "Ef",
+          "Em"
+        ],
+        "assumptions": {
+          "f": {
+            "nonnegative": true
+          },
+          "Ef": {
+            "positive": true
+          },
+          "Em": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Combine the fiber modulus Ef weighted by volume fraction f with the matrix modulus Em weighted by the remaining matrix fraction (1 − f).",
+        "solution": "Under idealized parallel isostrain loading, the Voigt upper bound is E_Voigt = f * Ef + (1 - f) * Em = Em + f * (Ef - Em).",
+        "lesson_ids": [
+          "materials-science-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic materials science symbolic formative item authored with AI assistance; all materials and measurements are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-5:graph-elastic-plastic-stress-strain",
+      "type": "graph",
+      "prompt": "Using the synthetic uniaxial tensile stress replicates below for a fictional bilinear elastic-plastic coupon (linear elastic slope E = 20.0 GPa up to yield at ε_y = 1.0% and σ_y = 200 MPa, followed by linear plastic strain hardening at tangent modulus E_t = 4.0 GPa for ε > 1.0%), compute each strain level's mean engineering stress σ and plot the three (ε, σ) coordinates at ε = 0.5%, 1.0%, and 2.5%.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Engineering strain ε (%)",
+          "minimum": 0,
+          "maximum": 3
+        },
+        "y_axis": {
+          "label": "Mean engineering stress σ (MPa)",
+          "minimum": 0,
+          "maximum": 300
+        },
+        "points": [
+          {
+            "id": "eps_0p5",
+            "label": "ε = 0.5% (elastic)"
+          },
+          {
+            "id": "eps_1p0",
+            "label": "ε = 1.0% (yield)"
+          },
+          {
+            "id": "eps_2p5",
+            "label": "ε = 2.5% (plastic)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "eps_0p5",
+            "x": 0.5,
+            "values": [
+              98,
+              100,
+              102
+            ]
+          },
+          {
+            "id": "eps_1p0",
+            "x": 1.0,
+            "values": [
+              197,
+              200,
+              203
+            ]
+          },
+          {
+            "id": "eps_2p5",
+            "x": 2.5,
+            "values": [
+              256,
+              260,
+              264
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "materials-science-5-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "eps_0p5",
+            "x": 0.5,
+            "y": 100,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          },
+          {
+            "id": "eps_1p0",
+            "x": 1.0,
+            "y": 200,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          },
+          {
+            "id": "eps_2p5",
+            "x": 2.5,
+            "y": 260,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "eps_0p5_x",
+            "criterion": "Elastic-regime engineering strain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The elastic-regime sample is plotted at ε = 0.5%."
+            ]
+          },
+          {
+            "id": "eps_0p5_y",
+            "criterion": "Elastic-regime mean engineering stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [98, 100, 102] average to σ = 100 MPa along the 200 MPa/% elastic line."
+            ]
+          },
+          {
+            "id": "eps_1p0_x",
+            "criterion": "Yield-point engineering strain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The yield transition point is plotted at ε = 1.0%."
+            ]
+          },
+          {
+            "id": "eps_1p0_y",
+            "criterion": "Yield-point mean engineering stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [197, 200, 203] average to σ = 200 MPa at the yield knee."
+            ]
+          },
+          {
+            "id": "eps_2p5_x",
+            "criterion": "Plastic-hardening engineering strain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The plastic-hardening sample is plotted at ε = 2.5%."
+            ]
+          },
+          {
+            "id": "eps_2p5_y",
+            "criterion": "Plastic-hardening mean engineering stress coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [256, 260, 264] average to σ = 260 MPa = 200 + 40 × (2.5 − 1.0)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic stress replicates at each strain value and verify the slope change from 200 MPa/% (elastic) to 40 MPa/% (plastic hardening) beyond ε = 1.0%.",
+        "solution": "The sample means are (0.5, 100), (1.0, 200), and (2.5, 260), showing the steep linear elastic ramp followed by a flatter linear plastic-hardening branch above yield.",
+        "lesson_ids": [
+          "materials-science-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic materials science interactive graph item authored with AI assistance; all materials and measurements are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "materials-science-6:graph-voigt-modulus-volume-fraction",
+      "type": "graph",
+      "prompt": "Using the synthetic longitudinal stiffness replicates below for a fictional unidirectional composite obeying the idealized Voigt isostrain bound E_Voigt(f) = f·Ef + (1 − f)·Em with Ef = 200 GPa and Em = 20 GPa, compute each volume fraction's mean modulus E_Voigt and plot the three (f, E_Voigt) coordinates at f = 0.2, 0.5, and 0.8.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Fiber volume fraction f (dimensionless)",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "y_axis": {
+          "label": "Mean Voigt longitudinal modulus E_Voigt (GPa)",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "points": [
+          {
+            "id": "f_0p2",
+            "label": "f = 0.2"
+          },
+          {
+            "id": "f_0p5",
+            "label": "f = 0.5"
+          },
+          {
+            "id": "f_0p8",
+            "label": "f = 0.8"
+          }
+        ],
+        "observations": [
+          {
+            "id": "f_0p2",
+            "x": 0.2,
+            "values": [
+              54,
+              56,
+              58
+            ]
+          },
+          {
+            "id": "f_0p5",
+            "x": 0.5,
+            "values": [
+              108,
+              110,
+              112
+            ]
+          },
+          {
+            "id": "f_0p8",
+            "x": 0.8,
+            "values": [
+              162,
+              164,
+              166
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "materials-science-6-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "f_0p2",
+            "x": 0.2,
+            "y": 56,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          },
+          {
+            "id": "f_0p5",
+            "x": 0.5,
+            "y": 110,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          },
+          {
+            "id": "f_0p8",
+            "x": 0.8,
+            "y": 164,
+            "x_tolerance": 0,
+            "y_tolerance": 2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "f_0p2_x",
+            "criterion": "Low fiber-fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-reinforcement composite is plotted at f = 0.2."
+            ]
+          },
+          {
+            "id": "f_0p2_y",
+            "criterion": "Low fiber-fraction mean Voigt modulus coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [54, 56, 58] average to E_Voigt = 56 GPa = 0.2(200) + 0.8(20)."
+            ]
+          },
+          {
+            "id": "f_0p5_x",
+            "criterion": "Mid fiber-fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The equimolar-volume composite is plotted at f = 0.5."
+            ]
+          },
+          {
+            "id": "f_0p5_y",
+            "criterion": "Mid fiber-fraction mean Voigt modulus coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [108, 110, 112] average to E_Voigt = 110 GPa = 0.5(200) + 0.5(20)."
+            ]
+          },
+          {
+            "id": "f_0p8_x",
+            "criterion": "High fiber-fraction coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-reinforcement composite is plotted at f = 0.8."
+            ]
+          },
+          {
+            "id": "f_0p8_y",
+            "criterion": "High fiber-fraction mean Voigt modulus coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [162, 164, 166] average to E_Voigt = 164 GPa = 0.8(200) + 0.2(20)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic modulus replicates at each fiber volume fraction and verify E_Voigt(f) = 20 + 180·f GPa.",
+        "solution": "The sample means are (0.2, 56), (0.5, 110), and (0.8, 164), tracing the linear Voigt isostrain upper bound between matrix modulus 20 GPa and fiber modulus 200 GPa.",
+        "lesson_ids": [
+          "materials-science-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.4.0): Original synthetic materials science interactive graph item authored with AI assistance; all materials and measurements are synthetic fictional teaching constructions; no external problem, code or dataset imported."
+        ]
+      }
     }
   ]
 }

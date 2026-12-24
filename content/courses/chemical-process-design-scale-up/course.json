@@ -6,7 +6,7 @@
   "domain": "Chemical process engineering",
   "level": "Year 4 / industry design review",
   "maturity": "partial",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -14,7 +14,8 @@
     "source_sha256": null,
     "migration_version": null,
     "modifications": [
-      "Original readings, generic-species/equipment scenarios, synthetic datasets, worked examples, practice and variants, retrieval cards and zero-point cases developed with substantial AI assistance on 2026-11-26. All third-party and owner-repository sources are used link-only in this package; no source content, code, figure, table, problem or data imported."
+      "Original readings, generic-species/equipment scenarios, synthetic datasets, worked examples, practice and variants, retrieval cards and zero-point cases developed with substantial AI assistance on 2026-11-26. All third-party and owner-repository sources are used link-only in this package; no source content, code, figure, table, problem or data imported.",
+      "2026-12-24 (0.4.0): Added 4 original synthetic formative items (2 symbolic rational-expression checks on sensible heat exchanger duty and steady-state purge-stream inert balance; 2 interactive SVG coordinate-graph checks on balanced counter-current heat-exchanger stream temperature profile vs. normalized axial position and required purge flow vs. recycle inert ceiling; 96 -> 100 items, 113 -> 121 practice points) across Lessons 1, 9, and 11 while preserving partial, unreviewed, formative-only status, generic species A/B/I, and fail-closed G0-G7 non-operational boundaries."
     ]
   },
   "prerequisites": {
@@ -626,7 +627,8 @@
             "chemical-process-design-scale-up-1:design-basis-gap",
             "chemical-process-design-scale-up-1:convergence-boundary",
             "chemical-process-design-scale-up-1:multiobjective-audit",
-            "chemical-process-design-scale-up-1:capital-recovery-factor"
+            "chemical-process-design-scale-up-1:capital-recovery-factor",
+            "chemical-process-design-scale-up-1:symbolic-sensible-exchanger-duty"
           ],
           "card_ids": [
             "chemical-process-design-scale-up-1-card-1",
@@ -940,7 +942,9 @@
             "chemical-process-design-scale-up-10:reactive-distillation-window",
             "chemical-process-design-scale-up-10:fehe-positive-feedback",
             "chemical-process-design-scale-up-10:reactor-network-audit",
-            "chemical-process-design-scale-up-10:recycle-conversion-yield"
+            "chemical-process-design-scale-up-10:recycle-conversion-yield",
+            "chemical-process-design-scale-up-10:symbolic-purge-inert-balance",
+            "chemical-process-design-scale-up-10:graph-purge-flow-vs-inert-ceiling"
           ],
           "card_ids": [
             "chemical-process-design-scale-up-10-card-1",
@@ -1011,7 +1015,8 @@
             "chemical-process-design-scale-up-12:pinch-golden-rules",
             "chemical-process-design-scale-up-12:hen-stream-splitting",
             "chemical-process-design-scale-up-12:hen-operability-audit",
-            "chemical-process-design-scale-up-12:exergy-carnot-work"
+            "chemical-process-design-scale-up-12:exergy-carnot-work",
+            "chemical-process-design-scale-up-12:graph-countercurrent-hx-temperature-profile"
           ],
           "card_ids": [
             "chemical-process-design-scale-up-12-card-1",
@@ -1114,9 +1119,10 @@
         "chemical-process-design-scale-up-1:design-basis-gap",
         "chemical-process-design-scale-up-1:convergence-boundary",
         "chemical-process-design-scale-up-1:multiobjective-audit",
-        "chemical-process-design-scale-up-1:capital-recovery-factor"
+        "chemical-process-design-scale-up-1:capital-recovery-factor",
+        "chemical-process-design-scale-up-1:symbolic-sensible-exchanger-duty"
       ],
-      "points": 8
+      "points": 9
     },
     {
       "id": "chemical-process-design-scale-up-2-practice",
@@ -1329,9 +1335,11 @@
         "chemical-process-design-scale-up-10:reactive-distillation-window",
         "chemical-process-design-scale-up-10:fehe-positive-feedback",
         "chemical-process-design-scale-up-10:reactor-network-audit",
-        "chemical-process-design-scale-up-10:recycle-conversion-yield"
+        "chemical-process-design-scale-up-10:recycle-conversion-yield",
+        "chemical-process-design-scale-up-10:symbolic-purge-inert-balance",
+        "chemical-process-design-scale-up-10:graph-purge-flow-vs-inert-ceiling"
       ],
-      "points": 8
+      "points": 12
     },
     {
       "id": "chemical-process-design-scale-up-10-practice",
@@ -1375,9 +1383,10 @@
         "chemical-process-design-scale-up-12:pinch-golden-rules",
         "chemical-process-design-scale-up-12:hen-stream-splitting",
         "chemical-process-design-scale-up-12:hen-operability-audit",
-        "chemical-process-design-scale-up-12:exergy-carnot-work"
+        "chemical-process-design-scale-up-12:exergy-carnot-work",
+        "chemical-process-design-scale-up-12:graph-countercurrent-hx-temperature-profile"
       ],
-      "points": 8
+      "points": 11
     },
     {
       "id": "chemical-process-design-scale-up-12-practice",
@@ -1475,6 +1484,11 @@
       "version": "0.3.0",
       "date": "2026-12-22",
       "summary": "Wave-9A first-principles KaTeX derivation deepening across all 12 core readings (1,420-1,635 words each with display/inline KaTeX derivations, quantitative dimensionless scale-up, pinch/exergy, containment, safety beta-factor, separation-train, and TEA/uncertainty trade-off tables, and explicit engineering failure modes), appending +12 derivation-level numeric practice items with seeded authored-variants-v1 variants (84 -> 96 items; 42 -> 54 base numeric + 54 variants; 101 -> 113 practice points) and +12 retrieval cards (42 -> 54). All 0.1.0 and 0.2.0 lessons, worked examples, IDs, cases, CSVs, G0-G7 fail-closed gates and non-operational disclaimers preserved."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (96 -> 100 items, 113 -> 121 practice points) across Lessons 1, 9, and 11. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [

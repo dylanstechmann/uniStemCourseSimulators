@@ -6,7 +6,7 @@
   "domain": "Mechanical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Mechanical Design course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV reliability virtual lab, 1 optional coupled drivetrain project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.72 / 2.75 / Shigley-Budynas-Nisbett / Norton / Juvinall rigor), quantitative scaling and regime comparison tables, and field/tribology confounder subsections; reconciled v0.1.0 worked-example rounding typos; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering DE-Goodman fatigue vs. critical-speed shaft identifiability, bolted-joint separation vs. bearing L10 trade-offs, and AGMA bending-vs.-contact mode separation. Remains partial, unreviewed, and formative-only."
+      "2026-12-21 (0.2.0): Wave 6K quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 2.72 / 2.75 / Shigley-Budynas-Nisbett / Norton / Juvinall rigor), quantitative scaling and regime comparison tables, and field/tribology confounder subsections; reconciled v0.1.0 worked-example rounding typos; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded authored-variants-v1 variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering DE-Goodman fatigue vs. critical-speed shaft identifiability, bolted-joint separation vs. bearing L10 trade-offs, and AGMA bending-vs.-contact mode separation. Remains partial, unreviewed, and formative-only.",
+      "2026-12-24 (0.3.0): Added 4 original synthetic formative items (2 symbolic rational-expression checks on static yield factor of safety and ideal spur-gear output torque; 2 interactive SVG coordinate-graph checks on bolted-joint load sharing fraction vs. bolt-to-member stiffness ratio and spur-gear output torque vs. tooth ratio; 114 -> 118 items, 183 -> 191 practice points) across Lessons 2, 7, and 11 while preserving partial, unreviewed, formative-only status and non-certification/non-PE-licensure exclusions."
     ]
   },
   "prerequisites": {
@@ -700,7 +701,8 @@
             "mechanical-design-2:static-criteria-select",
             "mechanical-design-2:pure-torsion-ratio",
             "mechanical-design-2:ductile-vs-brittle-choice",
-            "mechanical-design-2:modified-mohr-sf"
+            "mechanical-design-2:modified-mohr-sf",
+            "mechanical-design-2:symbolic-static-safety-factor"
           ],
           "card_ids": [
             "mechanical-design-2-card-1",
@@ -888,7 +890,8 @@
             "mechanical-design-7:fasteners-select",
             "mechanical-design-7:acme-vs-square",
             "mechanical-design-7:bolt-stiffness-design",
-            "mechanical-design-7:power-screw-efficiency"
+            "mechanical-design-7:power-screw-efficiency",
+            "mechanical-design-7:graph-bolted-joint-load-fraction"
           ],
           "card_ids": [
             "mechanical-design-7-card-1",
@@ -1037,7 +1040,9 @@
             "mechanical-design-11:gear-concepts-select",
             "mechanical-design-11:hunting-tooth-concept",
             "mechanical-design-11:helical-advantage",
-            "mechanical-design-11:hertzian-gear-geometry-i"
+            "mechanical-design-11:hertzian-gear-geometry-i",
+            "mechanical-design-11:symbolic-spur-gear-output-torque",
+            "mechanical-design-11:graph-gear-output-torque-ratio"
           ],
           "card_ids": [
             "mechanical-design-11-card-1",
@@ -1309,9 +1314,10 @@
         "mechanical-design-2:static-criteria-select",
         "mechanical-design-2:pure-torsion-ratio",
         "mechanical-design-2:ductile-vs-brittle-choice",
-        "mechanical-design-2:modified-mohr-sf"
+        "mechanical-design-2:modified-mohr-sf",
+        "mechanical-design-2:symbolic-static-safety-factor"
       ],
-      "points": 11
+      "points": 12
     },
     {
       "id": "mechanical-design-3-practice",
@@ -1429,9 +1435,10 @@
         "mechanical-design-7:fasteners-select",
         "mechanical-design-7:acme-vs-square",
         "mechanical-design-7:bolt-stiffness-design",
-        "mechanical-design-7:power-screw-efficiency"
+        "mechanical-design-7:power-screw-efficiency",
+        "mechanical-design-7:graph-bolted-joint-load-fraction"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "mechanical-design-8-practice",
@@ -1525,9 +1532,11 @@
         "mechanical-design-11:gear-concepts-select",
         "mechanical-design-11:hunting-tooth-concept",
         "mechanical-design-11:helical-advantage",
-        "mechanical-design-11:hertzian-gear-geometry-i"
+        "mechanical-design-11:hertzian-gear-geometry-i",
+        "mechanical-design-11:symbolic-spur-gear-output-torque",
+        "mechanical-design-11:graph-gear-output-torque-ratio"
       ],
-      "points": 11
+      "points": 15
     },
     {
       "id": "mechanical-design-12-practice",
@@ -1734,10 +1743,15 @@
       "version": "0.2.0",
       "date": "2026-12-21",
       "summary": "Wave 6K quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and field/tribology confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items, 183 -> 191 practice points) across Lessons 2, 7, and 11. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All component geometries, material strengths, S-N parameters, bearing ratings, gear factors, and tolerances are synthetic teaching models rather than certified lot test data.",
     "Professional Engineer (PE) stamping, engineering licensure, ASME/ISO/AGMA/SAE code qualification, production release, operational CNC/welding/heat-treatment recipes, and clinical/medical implant dosing or FDA/EMA regulatory approval are explicitly out of scope.",

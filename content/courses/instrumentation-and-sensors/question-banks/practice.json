@@ -5293,6 +5293,397 @@
           "Original synthetic instrumentation and sensors single-choice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "instrumentation-and-sensors-4:symbolic-quarter-bridge-output",
+      "type": "symbolic",
+      "prompt": "In a synthetic quarter-bridge Wheatstone strain circuit driven by excitation voltage V_ex with three nominal resistances R and one active gauge arm at R + dR (where |dR| << R), enter a rational symbolic expression for the linearized small-signal differential output voltage V_out in terms of V_ex, dR, and R.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "V_ex * dR / (4 * R)",
+        "variables": [
+          "V_ex",
+          "dR",
+          "R"
+        ],
+        "assumptions": {
+          "V_ex": {
+            "positive": true
+          },
+          "dR": {
+            "real": true
+          },
+          "R": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Expand V_out = V_ex · ((R + dR) / (2 · R + dR) - 1/2) to first order in the small fractional change dR / R.",
+        "solution": "Simplifying gives V_ex · dR / (4 · R + 2 · dR), which linearizes for |dR| << R to the quarter-bridge small-signal output V_out = V_ex · dR / (4 · R).",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic instrumentation and sensors symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-12:symbolic-adc-quantization-step",
+      "type": "symbolic",
+      "prompt": "An ideal synthetic uniform Analog-to-Digital Converter spans full-scale reference voltage range V_ref partitioned evenly across N_codes total quantization codes. Enter a rational symbolic expression for the ideal quantization step size (1 LSB) in terms of V_ref and N_codes.",
+      "points": 1,
+      "objective_ids": [
+        "instrumentation-and-sensors-12-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "V_ref / N_codes",
+        "variables": [
+          "V_ref",
+          "N_codes"
+        ],
+        "assumptions": {
+          "V_ref": {
+            "positive": true
+          },
+          "N_codes": {
+            "positive": true,
+            "integer": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Divide the total full-scale reference span V_ref equally by the total number of discrete digital codes N_codes.",
+        "solution": "Uniformly dividing the reference voltage span V_ref into N_codes equal intervals yields one least-significant-bit step size q = V_ref / N_codes.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic instrumentation and sensors symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-4:graph-wheatstone-output-vs-microstrain",
+      "type": "graph",
+      "prompt": "Using the synthetic bridge readout replicates below for a linearized quarter-bridge foil strain gauge (V_ex = 8.00 V, gauge factor G_F = 2.00, sensitivity 0.00400 mV per microstrain, obeying V_out = (V_ex · G_F / 4) · strain), compute each microstrain level's mean bridge output voltage V_out and plot the three (microstrain, V_out) coordinates at 250, 500, and 1000 με.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Axial microstrain (με)",
+          "minimum": 0,
+          "maximum": 1200
+        },
+        "y_axis": {
+          "label": "Mean linearized bridge output V_out (mV)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "points": [
+          {
+            "id": "strain_250",
+            "label": "250 microstrain"
+          },
+          {
+            "id": "strain_500",
+            "label": "500 microstrain"
+          },
+          {
+            "id": "strain_1000",
+            "label": "1000 microstrain"
+          }
+        ],
+        "observations": [
+          {
+            "id": "strain_250",
+            "x": 250,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          },
+          {
+            "id": "strain_500",
+            "x": 500,
+            "values": [
+              1.97,
+              2.0,
+              2.03
+            ]
+          },
+          {
+            "id": "strain_1000",
+            "x": 1000,
+            "values": [
+              3.96,
+              4.0,
+              4.04
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-4-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "strain_250",
+            "x": 250,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "strain_500",
+            "x": 500,
+            "y": 2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "strain_1000",
+            "x": 1000,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "strain_250_x",
+            "criterion": "Low axial microstrain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The low-strain test condition is plotted at 250 με."
+            ]
+          },
+          {
+            "id": "strain_250_y",
+            "criterion": "Low-strain mean bridge output voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.98, 1.00, 1.02] average to V_out = 1.00 mV."
+            ]
+          },
+          {
+            "id": "strain_500_x",
+            "criterion": "Mid axial microstrain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-strain test condition is plotted at 500 με."
+            ]
+          },
+          {
+            "id": "strain_500_y",
+            "criterion": "Mid-strain mean bridge output voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.97, 2.00, 2.03] average to V_out = 2.00 mV."
+            ]
+          },
+          {
+            "id": "strain_1000_x",
+            "criterion": "High axial microstrain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-strain test condition is plotted at 1000 με."
+            ]
+          },
+          {
+            "id": "strain_1000_y",
+            "criterion": "High-strain mean bridge output voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.96, 4.00, 4.04] average to V_out = 4.00 mV."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three voltage replicates at each strain level and verify the linear sensitivity 4.00 μV per microstrain (0.00400 mV/με).",
+        "solution": "The sample means are (250, 1.00), (500, 2.00), and (1000, 4.00), confirming the small-signal linear quarter-bridge transfer slope of 0.00400 mV/με.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic instrumentation and sensors interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "instrumentation-and-sensors-10:graph-averaged-rms-noise-vs-samples",
+      "type": "graph",
+      "prompt": "Using the synthetic uncorrelated white-noise readout replicates below for a sensor channel with single-sample RMS noise 120 μV (obeying averaged RMS noise sigma_avg(N) = 120 / sqrt(N) μV), compute each sample count's mean averaged RMS noise and plot the three (N, sigma_avg) coordinates at N = 1, 4, and 16 samples.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Averaged sample count N",
+          "minimum": 0,
+          "maximum": 20
+        },
+        "y_axis": {
+          "label": "Mean averaged RMS noise (μV)",
+          "minimum": 0,
+          "maximum": 140
+        },
+        "points": [
+          {
+            "id": "n_1",
+            "label": "N = 1 sample"
+          },
+          {
+            "id": "n_4",
+            "label": "N = 4 samples"
+          },
+          {
+            "id": "n_16",
+            "label": "N = 16 samples"
+          }
+        ],
+        "observations": [
+          {
+            "id": "n_1",
+            "x": 1,
+            "values": [
+              118.0,
+              120.0,
+              122.0
+            ]
+          },
+          {
+            "id": "n_4",
+            "x": 4,
+            "values": [
+              58.5,
+              60.0,
+              61.5
+            ]
+          },
+          {
+            "id": "n_16",
+            "x": 16,
+            "values": [
+              29.0,
+              30.0,
+              31.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "instrumentation-and-sensors-10-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "n_1",
+            "x": 1,
+            "y": 120,
+            "x_tolerance": 0,
+            "y_tolerance": 1
+          },
+          {
+            "id": "n_4",
+            "x": 4,
+            "y": 60,
+            "x_tolerance": 0,
+            "y_tolerance": 1
+          },
+          {
+            "id": "n_16",
+            "x": 16,
+            "y": 30,
+            "x_tolerance": 0,
+            "y_tolerance": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "n_1_x",
+            "criterion": "Single-sample count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The unaveraged baseline is plotted at N = 1 sample."
+            ]
+          },
+          {
+            "id": "n_1_y",
+            "criterion": "Single-sample mean RMS noise coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [118.0, 120.0, 122.0] average to 120.0 μV = 120 / sqrt(1)."
+            ]
+          },
+          {
+            "id": "n_4_x",
+            "criterion": "Four-sample averaging count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The four-sample average is plotted at N = 4 samples."
+            ]
+          },
+          {
+            "id": "n_4_y",
+            "criterion": "Four-sample mean RMS noise coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [58.5, 60.0, 61.5] average to 60.0 μV = 120 / sqrt(4)."
+            ]
+          },
+          {
+            "id": "n_16_x",
+            "criterion": "Sixteen-sample averaging count coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The sixteen-sample average is plotted at N = 16 samples."
+            ]
+          },
+          {
+            "id": "n_16_y",
+            "criterion": "Sixteen-sample mean RMS noise coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [29.0, 30.0, 31.0] average to 30.0 μV = 120 / sqrt(16)."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three noise replicates at each N and confirm inverse-square-root reduction 120 / sqrt(N).",
+        "solution": "The sample means are (1, 120.0), (4, 60.0), and (16, 30.0), demonstrating that each 2x reduction in uncorrelated white RMS noise requires 4x as many averaged samples.",
+        "lesson_ids": [
+          "instrumentation-and-sensors-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic instrumentation and sensors interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

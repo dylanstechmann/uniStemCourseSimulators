@@ -342,8 +342,8 @@ DATA_INTERPRETATION_020 = {
 
 
 def test_structure_assessment_links_and_generated_schemas():
-    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.3.0")
-    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0"]
+    assert (MANIFEST["title"], MANIFEST["version"]) == ("Chemical Process Design & Scale-Up", "0.4.0")
+    assert [entry["version"] for entry in MANIFEST["history"]] == ["0.1.0", "0.2.0", "0.3.0", "0.4.0"]
     assert (MANIFEST["maturity"], MANIFEST["review"]["status"]) == ("partial", "unreviewed")
     assert MANIFEST["license"] == "CC-BY-4.0" and MANIFEST["content_origin"]["kind"] == "original"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
@@ -357,8 +357,10 @@ def test_structure_assessment_links_and_generated_schemas():
     assert len(MANIFEST["outcomes"]) == 14 and len(OBJECTIVES) == 42
     assert len(MANIFEST["modules"]) == 12 and len(LESSONS) == 14
     assert [len(m["lessons"]) for m in MANIFEST["modules"]] == [1, 1, 1, 1, 1, 3, 1, 1, 1, 1, 1, 1]
-    assert len(BANK) == 96 and len(CARDS) == 54 and len(CASES) == 6
-    assert sum(q["points"] for q in BANK.values()) == 113
+    assert len(BANK) == 100 and len(CARDS) == 54 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") == 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") == 2
+    assert sum(q["points"] for q in BANK.values()) == 121
     assert len([case for case in CASES if ":project-m" in case["id"]]) == 5
     assert all(case["mode"] == "self-assessment" for case in CASES)
     assert all(criterion["points"] == 0 for case in CASES for criterion in case["rubric"])
@@ -367,10 +369,12 @@ def test_structure_assessment_links_and_generated_schemas():
     assert sorted(scheduled) == sorted(lesson["id"] for lesson in LESSONS)
     di_lessons = {f"{CID}-10", f"{CID}-12", f"{CID}-13"}
     core_lessons = {f"{CID}-{n}" for n in [*range(1, 7), *range(8, 14)]}
+    extra_questions = {f"{CID}-1": 1, f"{CID}-9": 2, f"{CID}-11": 1}
+    extra_points = {f"{CID}-1": 1, f"{CID}-9": 4, f"{CID}-11": 3}
     for lesson in LESSONS:
         is_core = lesson["id"] in core_lessons
         assert len(lesson["objectives"]) == 3
-        assert len(lesson["question_ids"]) == (7 if is_core else 6)
+        assert len(lesson["question_ids"]) == (7 if is_core else 6) + extra_questions.get(lesson["id"], 0)
         assert len(lesson["card_ids"]) == (4 if is_core else 3)
         if lesson["id"] == f"{CID}-project-guide":
             aid = f"{CID}-project-rehearsal-practice"
@@ -381,7 +385,7 @@ def test_structure_assessment_links_and_generated_schemas():
             out_num = num if num <= 7 else num + 1
         assessment = next(a for a in MANIFEST["assessments"] if a["id"] == aid)
         base_points = 8 if lesson["id"] in di_lessons else 7
-        expected_points = base_points + (1 if is_core else 0)
+        expected_points = base_points + (1 if is_core else 0) + extra_points.get(lesson["id"], 0)
         assert assessment["mode"] == "practice" and assessment["points"] == expected_points
         assert set(assessment["question_ids"]) == set(lesson["question_ids"])
         assert set(assessment["objective_ids"]) == {*lesson["objectives"], f"{CID}-outcome-{out_num}"}

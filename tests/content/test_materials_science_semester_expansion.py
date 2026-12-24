@@ -142,5 +142,5 @@ def test_expansion_week_ordering_choices_and_syllabus_alignment():
             assert grade(item, AttemptRequest(response=ans)).score == pytest.approx(item["points"])
             assert grade(item, AttemptRequest(response=[wrong])).score == 0
     syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
-    assert "Version: 0.3.0." in syllabus
-    assert "42 objectives, fourteen outcomes, 96 items worth 110 practice points and 54 cards" in syllabus
+    assert "Version: 0.4.0." in syllabus
+    assert "42 objectives, fourteen outcomes, 100 items worth 118 practice points and 54 cards" in syllabus

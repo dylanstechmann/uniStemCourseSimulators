@@ -5088,6 +5088,408 @@
           "Original synthetic digital electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "digital-electronics-5:symbolic-cmos-dynamic-power",
+      "type": "symbolic",
+      "prompt": "In a synthetic CMOS digital logic block with switching activity factor alpha, effective load capacitance C, supply voltage V, and clock frequency f, enter a rational symbolic expression for the average dynamic switching power P_dyn in terms of alpha, C, V, and f.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "alpha * C * V**2 * f",
+        "variables": [
+          "alpha",
+          "C",
+          "V",
+          "f"
+        ],
+        "assumptions": {
+          "alpha": {
+            "nonnegative": true
+          },
+          "C": {
+            "positive": true
+          },
+          "V": {
+            "positive": true
+          },
+          "f": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Each full 0-to-V-to-0 switching cycle draws C · V² of energy from the supply, occurring at average rate alpha · f.",
+        "solution": "Multiplying energy per full switching transition (C · V²) by the average transition rate (alpha · f) gives P_dyn = alpha · C · V² · f.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic digital electronics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-9:symbolic-setup-time-slack",
+      "type": "symbolic",
+      "prompt": "In an ideal zero-skew, zero-jitter synchronous register-to-register path with clock period T_clk, launch flip-flop clock-to-Q propagation delay t_cq, combinational logic propagation delay t_comb, and capture flip-flop setup time t_su, enter a rational symbolic expression for the setup-time slack in terms of T_clk, t_cq, t_comb, and t_su.",
+      "points": 1,
+      "objective_ids": [
+        "digital-electronics-9-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "T_clk - t_cq - t_comb - t_su",
+        "variables": [
+          "T_clk",
+          "t_cq",
+          "t_comb",
+          "t_su"
+        ],
+        "assumptions": {
+          "T_clk": {
+            "positive": true
+          },
+          "t_cq": {
+            "positive": true
+          },
+          "t_comb": {
+            "nonnegative": true
+          },
+          "t_su": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Subtract the latest data arrival delay plus setup requirement (t_cq + t_comb + t_su) from the available clock period T_clk.",
+        "solution": "Setup timing requires t_cq + t_comb + t_su <= T_clk, so the remaining setup-time slack is T_clk - t_cq - t_comb - t_su.",
+        "lesson_ids": [
+          "digital-electronics-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic digital electronics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:graph-cmos-dynamic-power-voltage",
+      "type": "graph",
+      "prompt": "Using the synthetic dynamic power replicates below for a CMOS logic block (activity factor alpha = 0.25, switched capacitance C = 20.0 pF, clock frequency f = 200 MHz, obeying P_dyn(V) = alpha · C · f · V² = 1.00 · V² mW), compute each supply voltage's mean dynamic switching power P_dyn and plot the three (V, P_dyn) coordinates at V = 1.0, 1.5, and 2.0 V.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Supply voltage V (V)",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "y_axis": {
+          "label": "Mean dynamic switching power P_dyn (mW)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "points": [
+          {
+            "id": "v_1p0",
+            "label": "V = 1.0 V"
+          },
+          {
+            "id": "v_1p5",
+            "label": "V = 1.5 V"
+          },
+          {
+            "id": "v_2p0",
+            "label": "V = 2.0 V"
+          }
+        ],
+        "observations": [
+          {
+            "id": "v_1p0",
+            "x": 1,
+            "values": [
+              0.98,
+              1.0,
+              1.02
+            ]
+          },
+          {
+            "id": "v_1p5",
+            "x": 1.5,
+            "values": [
+              2.22,
+              2.25,
+              2.28
+            ]
+          },
+          {
+            "id": "v_2p0",
+            "x": 2,
+            "values": [
+              3.96,
+              4.0,
+              4.04
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-5-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "v_1p0",
+            "x": 1,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "v_1p5",
+            "x": 1.5,
+            "y": 2.25,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "v_2p0",
+            "x": 2,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "v_1p0_x",
+            "criterion": "Low supply-voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The lowest voltage operating point is plotted at V = 1.0 V."
+            ]
+          },
+          {
+            "id": "v_1p0_y",
+            "criterion": "Low supply-voltage mean dynamic power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.98, 1.00, 1.02] average to P_dyn = 1.00 mW = 1.00 × 1.0²."
+            ]
+          },
+          {
+            "id": "v_1p5_x",
+            "criterion": "Mid supply-voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The intermediate voltage operating point is plotted at V = 1.5 V."
+            ]
+          },
+          {
+            "id": "v_1p5_y",
+            "criterion": "Mid supply-voltage mean dynamic power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [2.22, 2.25, 2.28] average to P_dyn = 2.25 mW = 1.00 × 1.5²."
+            ]
+          },
+          {
+            "id": "v_2p0_x",
+            "criterion": "High supply-voltage coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The highest voltage operating point is plotted at V = 2.0 V."
+            ]
+          },
+          {
+            "id": "v_2p0_y",
+            "criterion": "High supply-voltage mean dynamic power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.96, 4.00, 4.04] average to P_dyn = 4.00 mW = 1.00 × 2.0²."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three power replicates at each supply voltage and check the quadratic scaling P_dyn = 1.00 · V².",
+        "solution": "The sample means are (1.0, 1.00), (1.5, 2.25), and (2.0, 4.00), showing that doubling supply voltage from 1.0 V to 2.0 V quadruples dynamic switching power.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic digital electronics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "digital-electronics-5:graph-gate-delay-vs-fanout",
+      "type": "graph",
+      "prompt": "Using the synthetic propagation delay replicates below for a unit CMOS inverter following the linear logical-effort delay model t_pd(h) = 20.0 + 20.0 · h ps (parasitic self-loading delay 20.0 ps, slope 20.0 ps per unit electrical fan-out load h = C_out / C_in), compute each fan-out's mean propagation delay t_pd and plot the three (h, t_pd) coordinates at h = 1, 2, and 4.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Electrical fan-out load h (C_out / C_in)",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "y_axis": {
+          "label": "Mean propagation delay t_pd (ps)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "fo_1",
+            "label": "h = 1 (FO1)"
+          },
+          {
+            "id": "fo_2",
+            "label": "h = 2 (FO2)"
+          },
+          {
+            "id": "fo_4",
+            "label": "h = 4 (FO4)"
+          }
+        ],
+        "observations": [
+          {
+            "id": "fo_1",
+            "x": 1,
+            "values": [
+              39.0,
+              40.0,
+              41.0
+            ]
+          },
+          {
+            "id": "fo_2",
+            "x": 2,
+            "values": [
+              59.0,
+              60.0,
+              61.0
+            ]
+          },
+          {
+            "id": "fo_4",
+            "x": 4,
+            "values": [
+              99.0,
+              100.0,
+              101.0
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "digital-electronics-5-objective-2"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "fo_1",
+            "x": 1,
+            "y": 40,
+            "x_tolerance": 0,
+            "y_tolerance": 1
+          },
+          {
+            "id": "fo_2",
+            "x": 2,
+            "y": 60,
+            "x_tolerance": 0,
+            "y_tolerance": 1
+          },
+          {
+            "id": "fo_4",
+            "x": 4,
+            "y": 100,
+            "x_tolerance": 0,
+            "y_tolerance": 1
+          }
+        ],
+        "rubric": [
+          {
+            "id": "fo_1_x",
+            "criterion": "Unit fan-out load coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The FO1 test condition is plotted at h = 1."
+            ]
+          },
+          {
+            "id": "fo_1_y",
+            "criterion": "Unit fan-out mean propagation delay coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [39.0, 40.0, 41.0] average to t_pd = 40.0 ps = 20.0 + 20.0 × 1."
+            ]
+          },
+          {
+            "id": "fo_2_x",
+            "criterion": "Double fan-out load coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The FO2 test condition is plotted at h = 2."
+            ]
+          },
+          {
+            "id": "fo_2_y",
+            "criterion": "Double fan-out mean propagation delay coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [59.0, 60.0, 61.0] average to t_pd = 60.0 ps = 20.0 + 20.0 × 2."
+            ]
+          },
+          {
+            "id": "fo_4_x",
+            "criterion": "Quad fan-out load coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The FO4 test condition is plotted at h = 4."
+            ]
+          },
+          {
+            "id": "fo_4_y",
+            "criterion": "Quad fan-out mean propagation delay coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [99.0, 100.0, 101.0] average to t_pd = 100.0 ps = 20.0 + 20.0 × 4."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three delay replicates at each electrical fan-out h and confirm the affine relation t_pd(h) = 20.0 + 20.0 · h ps.",
+        "solution": "The sample means are (1, 40.0), (2, 60.0), and (4, 100.0), showing the nonzero parasitic intercept at h = 0 (20.0 ps) plus linear delay growth with capacitive fan-out.",
+        "lesson_ids": [
+          "digital-electronics-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic digital electronics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

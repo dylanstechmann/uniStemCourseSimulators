@@ -6,7 +6,7 @@
   "domain": "Electrical and computer engineering",
   "level": "Year 2",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Digital Logic and Computer Interfaces course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV timing/CDC virtual lab, 1 optional coupled digital-interface project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.004 / 6.111 / Harris-Harris / Weste-Harris rigor), quantitative scaling/regime tables, and silicon/board confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering setup-vs-hold signed skew separation, metastability MTBF exponent sensitivity, and Logical Effort / pipelining throughput-latency diagnostics. Remains partial, unreviewed, and formative-only."
+      "2026-12-20 (0.2.0): Wave 6J quantitative deepening of core reading modules 01-12 with first-principles KaTeX derivations (MIT 6.004 / 6.111 / Harris-Harris / Weste-Harris rigor), quantitative scaling/regime tables, and silicon/board confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 seeded variants), 12 retrieval cards (68 -> 80), and expanded Case studio rubric covering setup-vs-hold signed skew separation, metastability MTBF exponent sensitivity, and Logical Effort / pipelining throughput-latency diagnostics. Remains partial, unreviewed, and formative-only.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on CMOS dynamic switching power and synchronous setup-time slack; 2 interactive SVG coordinate-graph checks on CMOS dynamic power vs. supply voltage V and logic gate propagation delay vs. fan-out load; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-sign-off/non-certification/non-clinical scope exclusions."
     ]
   },
   "prerequisites": {
@@ -807,7 +808,10 @@
             "digital-electronics-5:power-delay-select",
             "digital-electronics-5:elmore-ladder",
             "digital-electronics-5:short-circuit-power",
-            "digital-electronics-5:logical-effort-path-delay"
+            "digital-electronics-5:logical-effort-path-delay",
+            "digital-electronics-5:symbolic-cmos-dynamic-power",
+            "digital-electronics-5:graph-cmos-dynamic-power-voltage",
+            "digital-electronics-5:graph-gate-delay-vs-fanout"
           ],
           "card_ids": [
             "digital-electronics-5-card-1",
@@ -954,7 +958,8 @@
             "digital-electronics-9:timing-closure-select",
             "digital-electronics-9:max-tolerable-skew",
             "digital-electronics-9:jitter-setup-effect",
-            "digital-electronics-9:useful-skew-fmax-mhz"
+            "digital-electronics-9:useful-skew-fmax-mhz",
+            "digital-electronics-9:symbolic-setup-time-slack"
           ],
           "card_ids": [
             "digital-electronics-9-card-1",
@@ -1371,9 +1376,12 @@
         "digital-electronics-5:power-delay-select",
         "digital-electronics-5:elmore-ladder",
         "digital-electronics-5:short-circuit-power",
-        "digital-electronics-5:logical-effort-path-delay"
+        "digital-electronics-5:logical-effort-path-delay",
+        "digital-electronics-5:symbolic-cmos-dynamic-power",
+        "digital-electronics-5:graph-cmos-dynamic-power-voltage",
+        "digital-electronics-5:graph-gate-delay-vs-fanout"
       ],
-      "points": 10
+      "points": 17
     },
     {
       "id": "digital-electronics-6-practice",
@@ -1467,9 +1475,10 @@
         "digital-electronics-9:timing-closure-select",
         "digital-electronics-9:max-tolerable-skew",
         "digital-electronics-9:jitter-setup-effect",
-        "digital-electronics-9:useful-skew-fmax-mhz"
+        "digital-electronics-9:useful-skew-fmax-mhz",
+        "digital-electronics-9:symbolic-setup-time-slack"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "digital-electronics-10-practice",
@@ -1724,10 +1733,15 @@
       "version": "0.2.0",
       "date": "2026-12-20",
       "summary": "Wave 6J quantitative deepening: expanded core reading modules 01-12 with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and silicon/board confounder subsections; added 12 derivation-level numeric practice items (102 -> 114, preserving 17 variants), 12 retrieval cards (68 -> 80), and deepened Case studio identifiability criteria. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 5 and 9. Remains partial, unreviewed, and formative-only with null workload."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All gate delays, threshold voltages, noise-margin bounds, flip-flop apertures, metastability constants, and bus traces are synthetic teaching models rather than measured silicon characterization.",
     "Foundry PDK sign-off, ASIC tape-out DRC/LVS rules, vendor FPGA bitstream generation, safety-critical hardware certification (DO-254, IEC 61508), clinical translation, FDA/EMA regulatory approval, commercial medical-device distribution, and human dosing calculations are explicitly out of scope.",
