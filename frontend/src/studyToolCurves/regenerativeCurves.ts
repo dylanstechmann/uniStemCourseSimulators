@@ -1,5 +1,5 @@
 import type { StudyTool } from "../studyTools";
-import { fmt, sampleIndices } from "./shared";
+import { fmt, fmtSci, sampleIndices } from "./shared";
 import type { CurveMarker, CurvePoint, StudyToolCurve } from "./shared";
 
 export function buildRegenerativeCurve(
@@ -818,6 +818,196 @@ export function buildRegenerativeCurve(
           fmt(totalPts[idx].x),
           fmt(totalPts[idx].y),
           fmt(termPts[idx].y),
+        ]),
+      };
+    }
+
+    case "microfluidic-poiseuille-peclet": {
+      if (
+        v.heightUm <= 0 ||
+        v.widthUm <= 0 ||
+        v.lengthMm <= 0 ||
+        v.flowRateUlMin <= 0 ||
+        v.viscosityMPaS <= 0 ||
+        v.diffusivityUm2S <= 0
+      )
+        return null;
+      const hM = v.heightUm * 1e-6;
+      const wM = v.widthUm * 1e-6;
+      const lM = v.lengthMm * 1e-3;
+      const qM3S = (v.flowRateUlMin * 1e-9) / 60;
+      const muPaS = v.viscosityMPaS * 1e-3;
+      const dM2S = v.diffusivityUm2S * 1e-12;
+      const rhSi = (12 * muPaS * lM) / (wM * hM * hM * hM);
+      const deltaPActive = (rhSi * qM3S) / 1000;
+      const tauWActive = (6 * muPaS * qM3S) / (wM * hM * hM);
+      const uMS = qM3S / (wM * hM);
+      const dhM = (2 * wM * hM) / (wM + hM);
+      const re = (1000 * uMS * dhM) / muPaS;
+      const pe = (uMS * wM) / dM2S;
+      const lMixMm = pe * v.widthUm * 1e-3;
+      if (
+        !Number.isFinite(deltaPActive) ||
+        deltaPActive <= 0 ||
+        !Number.isFinite(8.4 * deltaPActive) ||
+        !Number.isFinite(tauWActive) ||
+        !Number.isFinite(re) ||
+        !Number.isFinite(pe) ||
+        !Number.isFinite(lMixMm)
+      )
+        return null;
+      const xMin = 0.5 * v.heightUm;
+      const xMax = 2.0 * v.heightUm;
+      const n = 50;
+      const dpPts: CurvePoint[] = [];
+      const linPts: CurvePoint[] = [];
+      const tauVals: number[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const hUm = xMin + (i / n) * (xMax - xMin);
+        const ratio = v.heightUm / hUm;
+        dpPts.push({ x: hUm, y: deltaPActive * ratio ** 3 });
+        linPts.push({ x: hUm, y: deltaPActive * ratio });
+        tauVals.push(tauWActive * ratio ** 2);
+      }
+      const idxs = sampleIndices(dpPts.length);
+      return {
+        title:
+          "Microchannel pressure drop ΔP vs. channel height h (h⁻³ scaling)",
+        caption: `Halving channel height raises slit Hagen–Poiseuille pressure drop by 8× (ΔP ∝ h⁻³) and wall shear by 4×. Active channel operates at Re = ${fmtSci(re)}, Pe = ${fmtSci(pe)}, and cross-width diffusive mixing length Lmix = ${fmtSci(lMixMm)} mm.`,
+        xLabel: "Channel height h (μm)",
+        yLabel: "Pressure drop ΔP (kPa)",
+        xMin,
+        xMax,
+        yMin: 0,
+        yMax: 8.4 * deltaPActive,
+        series: [
+          {
+            label: "Slit Hagen–Poiseuille ΔP(h) ∝ h⁻³ (kPa)",
+            tone: "primary",
+            style: "solid",
+            points: dpPts,
+          },
+          {
+            label: "Inverse-height reference ΔP₀·(h₀/h) (kPa)",
+            tone: "secondary",
+            style: "dashed",
+            points: linPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active h = ${fmtSci(v.heightUm)} μm (ΔP = ${fmtSci(deltaPActive)} kPa, τw = ${fmtSci(tauWActive)} Pa)`,
+            x: v.heightUm,
+            y: deltaPActive,
+            tone: "accent",
+          },
+          {
+            label: `Half height h/2 = ${fmtSci(xMin)} μm (8× ΔP = ${fmtSci(8 * deltaPActive)} kPa)`,
+            x: xMin,
+            y: 8 * deltaPActive,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Height h (μm)",
+          "Slit ΔP ∝ h⁻³ (kPa)",
+          "Wall shear τw (Pa)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(dpPts[idx].x),
+          fmtSci(dpPts[idx].y),
+          fmtSci(tauVals[idx]),
+        ]),
+      };
+    }
+
+    case "bioinformatics-fba-hill-fdr": {
+      if (
+        v.activatorNm < 0 ||
+        v.kdNm <= 0 ||
+        v.hillN <= 0 ||
+        v.hillN > 20 ||
+        v.vMax <= 0 ||
+        v.searchSpaceM <= 0 ||
+        v.bitScore < 0 ||
+        v.bitScore > 900 ||
+        !Number.isInteger(v.rankK) ||
+        v.rankK < 1 ||
+        !Number.isInteger(v.totalHypothesesM) ||
+        v.totalHypothesesM < 1 ||
+        v.rankK > v.totalHypothesesM ||
+        v.fdrAlpha <= 0 ||
+        v.fdrAlpha > 1
+      )
+        return null;
+      const eValue = v.searchSpaceM * 1e6 * 2 ** -v.bitScore;
+      if (!Number.isFinite(eValue) || eValue <= 0) return null;
+      const pBh = (v.rankK / v.totalHypothesesM) * v.fdrAlpha;
+      const ratioActive = v.activatorNm / v.kdNm;
+      if (!Number.isFinite(ratioActive)) return null;
+      const evalHillPct = (r: number, hillN: number) => {
+        if (r <= 0) return 0;
+        if (r >= 1) return 100 / (1 + (1 / r) ** hillN);
+        const rn = r ** hillN;
+        return (100 * rn) / (1 + rn);
+      };
+      const xMax = Math.max(4, ratioActive * 1.35);
+      if (!Number.isFinite(xMax) || xMax <= 0) return null;
+      const n = 56;
+      const hillPts: CurvePoint[] = [];
+      const refPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const r = (i / n) * xMax;
+        hillPts.push({ x: r, y: evalHillPct(r, v.hillN) });
+        refPts.push({ x: r, y: evalHillPct(r, 1) });
+      }
+      const thetaActivePct = evalHillPct(ratioActive, v.hillN);
+      const exprActive = (v.vMax * thetaActivePct) / 100;
+      const switchSpanLog2 = Math.log2(81) / v.hillN;
+      const idxs = sampleIndices(hillPts.length);
+      return {
+        title:
+          "Hill transcriptional switch occupancy θ vs. activator ratio x/K",
+        caption: `Cooperativity n = ${fmtSci(v.hillN)} narrows the 10%–90% activation window to ${fmtSci(switchSpanLog2)} log₂-fold doublings (compared with 6.34 doublings at n = 1). Paired bioinformatics checks yield Karlin–Altschul E = ${fmtSci(eValue)} and Benjamini–Hochberg threshold pBH = ${fmtSci(pBh)}.`,
+        xLabel: "Relative activator concentration x/K",
+        yLabel: "Fractional occupancy θ (%)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: 105,
+        series: [
+          {
+            label: `Hill switch occupancy θ(x/K) (n = ${fmtSci(v.hillN)})`,
+            tone: "primary",
+            style: "solid",
+            points: hillPts,
+          },
+          {
+            label: "Non-cooperative reference (n = 1)",
+            tone: "secondary",
+            style: "dashed",
+            points: refPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active x/K = ${fmtSci(ratioActive)} (θ = ${fmtSci(thetaActivePct)}%, V = ${fmtSci(exprActive)} a.u.)`,
+            x: ratioActive,
+            y: thetaActivePct,
+            tone: "accent",
+          },
+          {
+            label: "Half-maximal switch x/K = 1 (θ = 50%)",
+            x: 1,
+            y: 50,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: ["Ratio x/K", "Hill θ (%)", "n = 1 ref (%)"],
+        tableRows: idxs.map((idx) => [
+          fmtSci(hillPts[idx].x),
+          fmtSci(hillPts[idx].y),
+          fmtSci(refPts[idx].y),
         ]),
       };
     }

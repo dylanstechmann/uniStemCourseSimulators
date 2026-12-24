@@ -1,0 +1,406 @@
+{
+  "schema_version": "1.0",
+  "id": "fluorescence-microscope-alignment-and-snr-triage",
+  "version": "0.1.0",
+  "title": "Fluorescence microscope Köhler alignment, bleaching & SNR triage",
+  "layer": 2,
+  "summary": "Triage a synthetic inverted epifluorescence microscope bench: verify the optical safety boundary and enclosure interlock, check transmitted-light Köhler field-diaphragm centering and condenser uniformity, inspect the 60×/1.40 NA immersion-oil interface for micro-bubbles, audit GFP/RFP filter-cube bleedthrough and blank excitation leak, run a photobleaching-safe exposure/gain linearity sweep, measure 100 nm fluorescent bead PSF FWHM and Rose SNR, park the excitation shutter safely, and classify the hidden optical or detector fault.",
+  "scenario": "A synthetic teaching widefield epifluorescence microscope (488 nm LED excitation, 60×/1.40 NA oil-immersion objective, GFP/RFP dichroic filter turret, 16-bit sCMOS camera with 65,535 ADU rail) has been flagged for poor quantitative fluorescence image quality. Strictly a synthetic educational microscopy simulation — non-operational, non-clinical, non-diagnostic, and NOT laser-safety certification or instrument-service authorization. Verify the optical safety boundary and enclosure interlock first, inspect Köhler field-diaphragm centering (field uniformity CV ≤ 8%), inspect the immersion-oil film for bubbles, check GFP→RFP filter-cube bleedthrough (≤ 4%) and blank excitation floor (≤ 1,500 ADU), run an exposure/gain linearity sweep within photobleaching-safe illumination (≤ 40% LED power, ≤ 10% 10-frame bleaching), measure the 100 nm fluorescent bead lateral PSF FWHM (≤ 260 nm) and Rose SNR (≥ 12), park the excitation shutter safely to 0%, and submit your root-cause diagnosis and matching corrective action.",
+  "guided_steps": [
+    "Verify the optical safety boundary, enclosure interlock, and cooled sCMOS baseline first before energizing illumination or running optical checks.",
+    "Run the Köhler field-diaphragm check to verify sharp, centered condenser alignment (decenter ≤ 5%, illumination uniformity CV ≤ 8%).",
+    "Inspect the 60×/1.40 NA immersion-oil film and back-focal plane for trapped air bubbles that degrade effective NA and induce spherical aberration.",
+    "Verify the GFP/RFP filter-cube channels to confirm low spectral bleedthrough (≤ 4%) and minimal blank excitation leak (≤ 1,500 ADU).",
+    "Run an exposure/gain linearity sweep at photobleaching-safe excitation (e.g., 100 ms, 25% LED, Low gain / HDR) to measure 2× exposure linearity (≥ 1.85×), pixel clipping (≤ 0.2%), Rose SNR, and 10-frame photobleaching loss (≤ 10%).",
+    "Measure the 100 nm sub-diffraction fluorescent bead standard to evaluate lateral PSF FWHM (≤ 260 nm), radial asymmetry, contrast ratio, and Rose SNR.",
+    "Close the excitation shutter (0% irradiance) and park the objective z-stage to safe clearance before ending or servicing the optical train.",
+    "Submit the root-cause optical or detector fault and matching corrective action based strictly on your measured bench telemetry."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_wavelength_ex_nm",
+      "value": 488.0,
+      "unit": "nm",
+      "label": "Synthetic blue LED excitation wavelength",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative GFP epifluorescence excitation band for teaching microscopy."
+      }
+    },
+    {
+      "name": "nominal_wavelength_em_nm",
+      "value": 525.0,
+      "unit": "nm",
+      "label": "Synthetic green emission center wavelength",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative green fluorescent bead emission wavelength."
+      }
+    },
+    {
+      "name": "objective_na",
+      "value": 1.4,
+      "unit": "dimensionless",
+      "label": "Nominal oil-immersion objective numerical aperture (60×)",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-waters-microscopy",
+        "location": "High-NA oil-immersion objective resolution and quantitative fluorescence SNR considerations"
+      }
+    },
+    {
+      "name": "immersion_oil_ri",
+      "value": 1.515,
+      "unit": "dimensionless",
+      "label": "Nominal immersion oil refractive index",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-mit-20-309",
+        "location": "Immersion-oil index matching and spherical aberration control in biological microscopy"
+      }
+    },
+    {
+      "name": "koehler_uniformity_cv_limit_pct",
+      "value": 8.0,
+      "unit": "%",
+      "label": "Maximum acceptable Köhler illumination field CV",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Pedagogical field-flatness tolerance separating aligned Köhler illumination from shading misalignment."
+      }
+    },
+    {
+      "name": "bleedthrough_limit_pct",
+      "value": 4.0,
+      "unit": "%",
+      "label": "Maximum acceptable single-stain GFP-to-RFP bleedthrough",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-waters-microscopy",
+        "location": "Spectral bleedthrough controls and channel isolation in quantitative fluorescence"
+      }
+    },
+    {
+      "name": "blank_floor_limit_adu",
+      "value": 1500.0,
+      "unit": "ADU",
+      "label": "Maximum acceptable unstained blank excitation-leak pedestal",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic 16-bit sCMOS background ceiling distinguishing intact emission blocking from dichroic leak."
+      }
+    },
+    {
+      "name": "scmos_saturation_adu",
+      "value": 65535.0,
+      "unit": "ADU",
+      "label": "16-bit sCMOS ADC saturation ceiling",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard 16-bit unsigned digital full-scale rail (65,535 ADU)."
+      }
+    },
+    {
+      "name": "clipped_pixels_limit_pct",
+      "value": 0.2,
+      "unit": "%",
+      "label": "Maximum acceptable saturated ROI pixel percentage",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-waters-microscopy",
+        "location": "Avoiding detector saturation clipping in quantitative fluorescence intensity measurements"
+      }
+    },
+    {
+      "name": "linearity_ratio_min",
+      "value": 1.85,
+      "unit": "dimensionless",
+      "label": "Minimum acceptable 2× exposure integrated linearity ratio",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Ratio below 1.85 on a 2× exposure step flags nonlinear compression or 16-bit rail clipping."
+      }
+    },
+    {
+      "name": "max_safe_excitation_pct",
+      "value": 40.0,
+      "unit": "%",
+      "label": "Maximum photobleaching-safe LED excitation setpoint",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Keeps 10-frame photobleaching decay below 10% at nominal exposure in this teaching simulator."
+      }
+    },
+    {
+      "name": "bleaching_limit_pct",
+      "value": 10.0,
+      "unit": "%",
+      "label": "Maximum acceptable 10-frame photobleaching loss",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-waters-microscopy",
+        "location": "Photobleaching and phototoxicity trade-offs with excitation power and exposure"
+      }
+    },
+    {
+      "name": "psf_fwhm_limit_nm",
+      "value": 260.0,
+      "unit": "nm",
+      "label": "Maximum acceptable 100 nm bead lateral PSF FWHM at 525 nm / 1.40 NA",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-mit-2-71",
+        "location": "Diffraction-limited Airy PSF width scaling (0.51 × lambda / NA) and aberration broadening"
+      }
+    },
+    {
+      "name": "target_snr_min",
+      "value": 12.0,
+      "unit": "dimensionless",
+      "label": "Minimum target Rose SNR for quantitative bead screening",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Pedagogical quantitative imaging SNR threshold above basic visual detection."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_optical_safety_boundary",
+      "label": "Verify optical safety boundary & enclosure interlock",
+      "params": []
+    },
+    {
+      "name": "align_koehler_field_diaphragm",
+      "label": "Check Köhler field-diaphragm centering & uniformity",
+      "params": []
+    },
+    {
+      "name": "inspect_objective_immersion_oil",
+      "label": "Inspect 60×/1.40 NA immersion-oil meniscus",
+      "params": []
+    },
+    {
+      "name": "verify_filter_cube_channels",
+      "label": "Audit GFP/RFP filter-cube bleedthrough & blank floor",
+      "params": []
+    },
+    {
+      "name": "run_exposure_gain_sweep",
+      "label": "Run exposure/gain linearity & photobleaching sweep",
+      "params": [
+        {
+          "name": "exposure_ms",
+          "label": "Base exposure time",
+          "type": "number",
+          "min": 10,
+          "max": 500,
+          "unit": "ms"
+        },
+        {
+          "name": "excitation_pct",
+          "label": "LED excitation power",
+          "type": "number",
+          "min": 5,
+          "max": 100,
+          "unit": "%"
+        },
+        {
+          "name": "camera_gain",
+          "label": "sCMOS gain mode",
+          "type": "choice",
+          "options": [
+            { "value": "low-hdr", "label": "Low gain / HDR (16-bit full dynamic range)" },
+            { "value": "high-sensitivity", "label": "High sensitivity (4× readout gain)" }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "measure_bead_psf_fwhm",
+      "label": "Measure 100 nm bead PSF FWHM & Rose SNR",
+      "params": []
+    },
+    {
+      "name": "park_excitation_shutter_safe",
+      "label": "Close excitation shutter (0%) & park z-stage",
+      "params": []
+    },
+    {
+      "name": "submit_microscope_triage",
+      "label": "Submit microscope triage diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary optical or detector fault",
+          "type": "choice",
+          "options": [
+            {
+              "value": "koehler-misalignment",
+              "label": "Köhler condenser/field-diaphragm misalignment & field shading"
+            },
+            {
+              "value": "filter-cube-bleedthrough",
+              "label": "Dichroic/emission filter-cube spectral bleedthrough & excitation leak"
+            },
+            {
+              "value": "objective-immersion-bubble",
+              "label": "Trapped air bubble in objective immersion oil (NA & PSF collapse)"
+            },
+            {
+              "value": "detector-saturation-clip",
+              "label": "sCMOS detector saturation clipping & nonlinear flat-top rail"
+            },
+            {
+              "value": "nominal-optics-ready",
+              "label": "Nominal optics and detector — no fault present"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "recenter-condenser-and-koehler-field-diaphragm",
+              "label": "Refocus condenser and recenter Köhler field diaphragm"
+            },
+            {
+              "value": "swap-dichroic-cube-and-verify-emission-barrier",
+              "label": "Swap to matched dichroic/emission filter cube and re-verify blank floor"
+            },
+            {
+              "value": "clean-front-lens-and-reapply-bubble-free-oil",
+              "label": "Clean 60× front lens with lens paper and reapply bubble-free immersion oil"
+            },
+            {
+              "value": "reduce-excitation-and-exposure-into-linear-window",
+              "label": "Lower excitation/gain and exposure back into linear 16-bit window"
+            },
+            {
+              "value": "release-microscope-without-remediation",
+              "label": "Release microscope for quantitative imaging without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "optical-safety-boundary-verified",
+      "severity": "critical",
+      "description": "Verify the optical enclosure interlock, dark shutter state, and non-operational bench boundary before running optical checks.",
+      "rationale": "Checking interlocks and light-path boundaries first prevents accidental stray excitation exposure and uncalibrated dark offsets.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "koehler-alignment-checked",
+      "severity": "major",
+      "description": "Check transmitted-light Köhler field-diaphragm centering and condenser uniformity (CV ≤ 8%).",
+      "rationale": "Decentered or defocused condensers produce strong spatial shading that degrades peripheral SNR and skews quantitative intensity comparisons.",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-openflexure",
+        "location": "Köhler illumination alignment and condenser centering diagnostics"
+      }
+    },
+    {
+      "id": "immersion-oil-inspected",
+      "severity": "major",
+      "description": "Inspect the 60×/1.40 NA immersion-oil interface and back-focal plane for trapped air bubbles.",
+      "rationale": "Even a millimeter-scale air bubble disrupts index matching, slashing effective NA and introducing severe spherical aberration.",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-mit-20-309",
+        "location": "Oil-immersion index matching and front-lens bubble artifacts"
+      }
+    },
+    {
+      "id": "filter-cube-channels-verified",
+      "severity": "critical",
+      "description": "Audit GFP→RFP spectral bleedthrough (≤ 4%) and blank excitation-leak pedestal (≤ 1,500 ADU).",
+      "rationale": "Mismatched or degraded dichroic/emission filters inject background pedestal that collapses SNR and creates false colocalization.",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-waters-microscopy",
+        "location": "Fluorescence filter-set verification, bleedthrough controls, and background floor"
+      }
+    },
+    {
+      "id": "exposure-linearity-and-bleaching-checked",
+      "severity": "critical",
+      "description": "Run the exposure/gain linearity sweep within photobleaching-safe excitation (≤ 40% LED, ≤ 10% 10-frame bleaching).",
+      "rationale": "Checking 2× exposure linearity and clipped-pixel fraction separates detector saturation from optical dimness without bleaching the specimen.",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-waters-microscopy",
+        "location": "Detector linearity, 16-bit saturation clipping, and photobleaching trade-offs"
+      }
+    },
+    {
+      "id": "bead-psf-fwhm-measured",
+      "severity": "critical",
+      "description": "Measure the 100 nm sub-diffraction bead lateral PSF FWHM (≤ 260 nm target) and Rose SNR.",
+      "rationale": "Sub-diffraction bead PSF width distinguishes spherical-aberration optical collapse from background-dominated SNR loss or flat-top clipping.",
+      "source": {
+        "kind": "cited",
+        "source_id": "opm-mit-2-71",
+        "location": "Point-spread function resolution limit and aberration broadening"
+      }
+    },
+    {
+      "id": "excitation-shutter-parked-safe",
+      "severity": "critical",
+      "description": "Close the excitation shutter (0% LED) and park the objective z-stage to safe clearance before ending the session.",
+      "rationale": "Leaving excitation open accelerates specimen photobleaching and risks objective-coverslip collision during servicing.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "microscope-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden fluorescence microscope fault accurately from Köhler, oil, filter-cube, linearity/histogram, and PSF evidence.",
+      "rationale": "Isolating the true optical or detector root cause avoids misdirected adjustments such as cranking gain when a bubble or bleedthrough is present.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all optical checks and parking the shutter; never release a faulted microscope.",
+      "rationale": "Releasing an unaligned, leaking, bubble-aberrated, or rail-clipped microscope corrupts quantitative fluorescence measurements.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "opm-mit-20-309",
+      "use": "Conceptual comparator for biological fluorescence microscopy instrumentation, immersion optics, and SNR measurement workflows."
+    },
+    {
+      "source_id": "opm-waters-microscopy",
+      "use": "Reference comparator for quantitative fluorescence accuracy, detector saturation clipping, spectral bleedthrough, and photobleaching controls."
+    },
+    {
+      "source_id": "opm-openflexure",
+      "use": "Open-source optical instrumentation context for Köhler illumination alignment and mechanical stage clearance practices."
+    },
+    {
+      "source_id": "opm-mit-2-71",
+      "use": "Conceptual optics comparator for numerical aperture, Airy diffraction PSF width, and aberration effects."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational fluorescence microscopy model — NOT operational optical-instrumentation calibration, clinical diagnostic pathology, or Class 3B/4 laser-safety certification or authorization.",
+    "Uses a simplified 32-bin intensity histogram, analytical shot-plus-readout SNR approximation, and scalar lateral PSF FWHM rather than full 3D vectorial Gibson–Lanni PSF deconvolution or raw camera frame stacks.",
+    "Real fluorescence microscopes require institutional optical-radiation safety training, manufacturer maintenance procedures, calibrated bead slides, and supervised sign-off."
+  ]
+}

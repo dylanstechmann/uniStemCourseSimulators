@@ -1,5 +1,5 @@
 import type { StudyTool } from "../studyTools";
-import { fmt, sampleIndices } from "./shared";
+import { fmt, fmtSci, sampleIndices } from "./shared";
 import type {
   CurveMarker,
   CurvePoint,
@@ -1519,6 +1519,98 @@ export function buildFoundationalCurve(
           fmt(p1Pts[idx].x),
           fmt(p1Pts[idx].y),
           fmt(cvPts[idx].y),
+        ]),
+      };
+    }
+
+    case "optics-abbe-gaussian-snr": {
+      if (
+        v.wavelengthNm <= 0 ||
+        v.na <= 0 ||
+        v.refractiveIndex < 1 ||
+        v.na > v.refractiveIndex ||
+        v.focalLengthMm <= 0 ||
+        v.objectDistMm <= 0 ||
+        Math.abs(v.objectDistMm - v.focalLengthMm) <=
+          1e-12 * Math.max(v.objectDistMm, v.focalLengthMm) ||
+        v.signalPhotons < 0 ||
+        v.backgroundPhotons < 0 ||
+        v.readNoiseE < 0
+      )
+        return null;
+      const floorVar = v.backgroundPhotons + v.readNoiseE * v.readNoiseE;
+      const activeNoiseVar = v.signalPhotons + floorVar;
+      if (!Number.isFinite(activeNoiseVar) || activeNoiseVar <= 0) return null;
+      const activeSnr = v.signalPhotons / Math.sqrt(activeNoiseVar);
+      const dAbbe = v.wavelengthNm / (2 * v.na);
+      const dRayleigh = (0.61 * v.wavelengthNm) / v.na;
+      const mag = -v.focalLengthMm / (v.objectDistMm - v.focalLengthMm);
+      const xMax = Math.max(1000, v.signalPhotons * 2.2, floorVar * 4);
+      if (
+        !Number.isFinite(activeSnr) ||
+        !Number.isFinite(dAbbe) ||
+        !Number.isFinite(dRayleigh) ||
+        !Number.isFinite(mag) ||
+        !Number.isFinite(xMax) ||
+        xMax <= 0
+      )
+        return null;
+      const n = 50;
+      const snrPts: CurvePoint[] = [];
+      const shotPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const ns = (i / n) * xMax;
+        const denom = Math.sqrt(ns + floorVar);
+        snrPts.push({ x: ns, y: denom > 0 ? ns / denom : 0 });
+        shotPts.push({ x: ns, y: Math.sqrt(ns) });
+      }
+      const yMax = Math.max(1, Math.sqrt(xMax) * 1.08);
+      const markers: CurveMarker[] = [
+        {
+          label: `Active Ns = ${fmtSci(v.signalPhotons)} photons (SNR = ${fmtSci(activeSnr)})`,
+          x: v.signalPhotons,
+          y: activeSnr,
+          tone: "accent",
+        },
+      ];
+      if (floorVar > 0 && floorVar <= xMax) {
+        markers.push({
+          label: `Shot/floor crossover Ns = Nbg + σr² = ${fmtSci(floorVar)}`,
+          x: floorVar,
+          y: floorVar / Math.sqrt(2 * floorVar),
+          tone: "secondary",
+        });
+      }
+      const idxs = sampleIndices(snrPts.length);
+      return {
+        title: "Fluorescence SNR vs. signal photon count Ns",
+        caption: `Background and camera read variance (Nbg + σr² = ${fmtSci(floorVar)}) depress low-photon SNR below the ideal shot-noise ceiling √Ns. Paired optics give dAbbe = ${fmtSci(dAbbe)} nm, dRayleigh = ${fmtSci(dRayleigh)} nm, and thin-lens magnification M = ${fmtSci(mag)}×.`,
+        xLabel: "Signal photons Ns (photons)",
+        yLabel: "Signal-to-noise ratio (SNR)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Total SNR = Ns / √(Ns + Nbg + σr²)",
+            tone: "primary",
+            style: "solid",
+            points: snrPts,
+          },
+          {
+            label: "Ideal shot-noise ceiling √Ns",
+            tone: "secondary",
+            style: "dashed",
+            points: shotPts,
+          },
+        ],
+        markers,
+        tableHeaders: ["Signal Ns (photons)", "Total SNR", "Shot ceiling √Ns"],
+        tableRows: idxs.map((idx) => [
+          fmtSci(snrPts[idx].x),
+          fmtSci(snrPts[idx].y),
+          fmtSci(shotPts[idx].y),
         ]),
       };
     }

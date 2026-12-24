@@ -378,6 +378,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "differential-equations",
       "precalculus",
       "physics-em",
+      "computational-biology-bioinformatics",
+      "machine-learning-autonomous-science",
     ],
   },
   {
@@ -393,6 +395,31 @@ export const benchCatalog: BenchProtocolMeta[] = [
       "engineering-design-experimental-methods",
       "drug-discovery-translation",
       "genetics",
+      "computational-biology-bioinformatics",
+      "machine-learning-autonomous-science",
+    ],
+  },
+  {
+    id: "fluorescence-microscope-alignment-and-snr-triage",
+    title: "Fluorescence microscope Köhler alignment, bleaching & SNR triage",
+    category: "core-science",
+    courseIds: [
+      "optics-photonics-microscopy",
+      "cell-biology",
+      "biophysics",
+      "biomedical-engineering-design",
+    ],
+  },
+  {
+    id: "microfluidic-droplet-chip-and-bubble-triage",
+    title:
+      "Microfluidic flow-focusing chip priming, bubble purge & droplet CV triage",
+    category: "automation-electronics-biofab",
+    courseIds: [
+      "microfluidics-lab-on-a-chip",
+      "fluid-mechanics",
+      "autonomous-labs-automation",
+      "tissue-engineered-drug-discovery",
     ],
   },
 ];

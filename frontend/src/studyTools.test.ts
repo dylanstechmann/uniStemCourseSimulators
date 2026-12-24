@@ -1,3 +1,4 @@
+import katex from "katex";
 import { describe, expect, it } from "vitest";
 import {
   calculateStudyTool,
@@ -330,7 +331,7 @@ describe("scientific study calculations", () => {
 
 describe("materials and chemical engineering study tools", () => {
   it("registers the study tools and their engineering course relationships", () => {
-    expect(studyTools).toHaveLength(59);
+    expect(studyTools).toHaveLength(63);
     expect(
       studyTools.find((tool) => tool.id === "water-storage-interval")
         ?.courseIds,
@@ -767,8 +768,8 @@ describe("storage vs generation dispatch and booking custody tool", () => {
 
 describe("Wave 4 cross-track study tools", () => {
   it("categorizes every tool across the 4 track groups and resolves course-linked tools", () => {
-    expect(studyTools).toHaveLength(59);
-    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(82);
+    expect(studyTools).toHaveLength(63);
+    expect(new Set(studyTools.flatMap((tool) => tool.courseIds)).size).toBe(86);
     const validCategories = new Set(studyToolCategories.map((item) => item.id));
     for (const tool of studyTools) {
       expect(validCategories.has(tool.category)).toBe(true);
@@ -778,6 +779,7 @@ describe("Wave 4 cross-track study tools", () => {
       "wlc-polymer-force",
       "nernst-ghk-membrane",
       "boltzmann-partition-quantum-well",
+      "optics-abbe-gaussian-snr",
     ]);
     expect(
       studyToolsForCourse("nuclear-engineering").map((tool) => tool.id),
@@ -1233,8 +1235,8 @@ describe("radiation detection and measurement study tools", () => {
 });
 
 describe("Wave 13 domain-native study tools", () => {
-  it("reaches 59 tools with expected category counts", () => {
-    expect(studyTools).toHaveLength(59);
+  it("reaches 63 tools with expected category counts", () => {
+    expect(studyTools).toHaveLength(63);
     const counts = Object.fromEntries(
       studyToolCategories.map((cat) => [
         cat.id,
@@ -1242,9 +1244,9 @@ describe("Wave 13 domain-native study tools", () => {
       ]),
     );
     expect(counts).toEqual({
-      foundational: 19,
-      regenerative: 10,
-      "autonomous-labs": 8,
+      foundational: 20,
+      regenerative: 12,
+      "autonomous-labs": 9,
       "facilities-nuclear": 22,
     });
   });
@@ -1624,5 +1626,225 @@ describe("Wave 14 nuclear integration study tools", () => {
         thickness3: "100",
       }),
     ).toThrow(/underflows to zero in double precision/);
+  });
+});
+
+describe("Wave 15C-1 new course study tools", () => {
+  const wave15Ids: StudyToolId[] = [
+    "optics-abbe-gaussian-snr",
+    "microfluidic-poiseuille-peclet",
+    "bioinformatics-fba-hill-fdr",
+    "bayes-opt-gp-acquisition",
+  ];
+
+  it("renders valid strict KaTeX equationTex for all 63 tools and avoids raw E-notation in Wave 15C-1 copy", () => {
+    expect(studyTools).toHaveLength(63);
+    for (const tool of studyTools) {
+      expect(tool.equationTex.trim().length).toBeGreaterThan(0);
+      const html = katex.renderToString(tool.equationTex, {
+        displayMode: true,
+        throwOnError: true,
+        strict: "error",
+      });
+      expect(html).toContain("katex");
+      expect(html).not.toContain("katex-error");
+    }
+
+    const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+    for (const id of wave15Ids) {
+      const tool = studyTools.find((item) => item.id === id)!;
+      expect(tool.assumptions.toLowerCase()).toContain("synthetic");
+      expect(tool.assumptions.toLowerCase()).toContain("non-operational");
+      expect(tool.assumptions.toLowerCase()).toContain("limitations");
+      for (const text of [
+        tool.title,
+        tool.description,
+        tool.equation,
+        tool.assumptions,
+        ...tool.fields.map((field) => field.label),
+      ]) {
+        expect(text).not.toMatch(rawENotation);
+      }
+      for (const row of calculate(id)) {
+        expect(row.label).not.toMatch(rawENotation);
+        expect(row.unit).not.toMatch(rawENotation);
+      }
+    }
+  });
+
+  it("computes Abbe/Rayleigh/axial resolution, thin-lens imaging, and fluorescence SNR", () => {
+    const res = calculate("optics-abbe-gaussian-snr");
+    expect(res[0].value).toBeCloseTo(520 / (2 * 1.2), 6);
+    expect(res[1].value).toBeCloseTo((0.61 * 520) / 1.2, 6);
+    expect(res[2].value).toBeCloseTo((2 * 1.33 * 520) / (1.2 * 1.2), 6);
+    expect(res[3].value).toBeCloseTo(150, 6);
+    expect(res[4].value).toBeCloseTo(-2, 6);
+    expect(res[5].value).toBeCloseTo(400 / Math.sqrt(400 + 40 + 9), 6);
+
+    const virtualImg = calculate("optics-abbe-gaussian-snr", {
+      objectDistMm: "25",
+    });
+    expect(virtualImg[3].value).toBeCloseTo(-50, 6);
+    expect(virtualImg[4].value).toBeCloseTo(2, 6);
+
+    const zeroSignal = calculate("optics-abbe-gaussian-snr", {
+      signalPhotons: "0",
+    });
+    expect(zeroSignal[5].value).toBe(0);
+
+    expect(() =>
+      calculate("optics-abbe-gaussian-snr", {
+        na: "1.4",
+        refractiveIndex: "1.33",
+      }),
+    ).toThrow(/cannot exceed the immersion refractive index/);
+    expect(() =>
+      calculate("optics-abbe-gaussian-snr", { objectDistMm: "50" }),
+    ).toThrow(/image forms at infinity/);
+    expect(() =>
+      calculate("optics-abbe-gaussian-snr", {
+        signalPhotons: "0",
+        backgroundPhotons: "0",
+        readNoiseE: "0",
+      }),
+    ).toThrow(/noise floor is non-zero/);
+    expect(() =>
+      calculate("optics-abbe-gaussian-snr", { refractiveIndex: "0.9" }),
+    ).toThrow(/at least 1/);
+    expect(
+      studyToolsForCourse("optics-photonics-microscopy").map((t) => t.id),
+    ).toEqual(["optics-abbe-gaussian-snr"]);
+  });
+
+  it("computes microchannel Hagen–Poiseuille resistance, h⁻³ scaling, shear, Re, Pe, and Lmix", () => {
+    const res = calculate("microfluidic-poiseuille-peclet");
+    expect(res[0].value).toBeCloseTo(9.6, 6);
+    expect(res[0].unit).toBe("kPa·s/μL");
+    expect(res[1].value).toBeCloseTo(1.6, 6);
+    expect(res[2].value).toBeCloseTo(50 / 3, 6);
+    expect(res[3].value).toBeCloseTo(2.0, 6);
+    expect(res[4].value).toBeCloseTo(4 / 3, 6);
+    expect(res[5].value).toBeCloseTo(20000 / 3, 4);
+    expect(res[6].value).toBeCloseTo(4000 / 3, 4);
+
+    const halfHeight = calculate("microfluidic-poiseuille-peclet", {
+      heightUm: "25",
+    });
+    expect(halfHeight[0].value).toBeCloseTo(res[0].value * 8, 6);
+    expect(halfHeight[1].value).toBeCloseTo(res[1].value * 8, 6);
+    expect(halfHeight[2].value).toBeCloseTo(res[2].value * 2, 6);
+    expect(halfHeight[3].value).toBeCloseTo(res[3].value * 4, 6);
+
+    expect(() =>
+      calculate("microfluidic-poiseuille-peclet", { heightUm: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("microfluidic-poiseuille-peclet", { flowRateUlMin: "-1" }),
+    ).toThrow(/greater than 0/);
+    expect(() =>
+      calculate("microfluidic-poiseuille-peclet", { diffusivityUm2S: "0" }),
+    ).toThrow(/greater than 0/);
+    expect(
+      studyToolsForCourse("microfluidics-lab-on-a-chip").map((t) => t.id),
+    ).toEqual(["microfluidic-poiseuille-peclet"]);
+  });
+
+  it("computes Hill switch occupancy, sensitivity, Karlin–Altschul E-value, and BH threshold", () => {
+    const res = calculate("bioinformatics-fba-hill-fdr");
+    const theta = 1.2 ** 3 / (1 + 1.2 ** 3);
+    expect(res[0].value).toBeCloseTo(theta * 100, 6);
+    expect(res[1].value).toBeCloseTo(100 * theta, 6);
+    expect(res[2].value).toBeCloseTo(3 * (1 - theta), 6);
+    expect(res[3].value).toBeCloseTo(Math.log2(81) / 3, 6);
+    expect(res[4].value).toBeCloseTo(100e6 * 2 ** -36, 12);
+    expect(res[5].value).toBeCloseTo(0.00125, 8);
+
+    const zeroAct = calculate("bioinformatics-fba-hill-fdr", {
+      activatorNm: "0",
+    });
+    expect(zeroAct[0].value).toBe(0);
+    expect(zeroAct[1].value).toBe(0);
+    expect(zeroAct[2].value).toBeCloseTo(3, 6);
+
+    const halfAct = calculate("bioinformatics-fba-hill-fdr", {
+      activatorNm: "50",
+    });
+    expect(halfAct[0].value).toBeCloseTo(50, 6);
+    expect(halfAct[2].value).toBeCloseTo(1.5, 6);
+
+    const saturated = calculate("bioinformatics-fba-hill-fdr", {
+      activatorNm: "1e100",
+      hillN: "20",
+    });
+    expect(saturated[0].value).toBeCloseTo(100, 6);
+
+    expect(() =>
+      calculate("bioinformatics-fba-hill-fdr", { rankK: "2.5" }),
+    ).toThrow(/integer/);
+    expect(() =>
+      calculate("bioinformatics-fba-hill-fdr", { totalHypothesesM: "10.5" }),
+    ).toThrow(/integer/);
+    expect(() =>
+      calculate("bioinformatics-fba-hill-fdr", {
+        rankK: "1001",
+        totalHypothesesM: "1000",
+      }),
+    ).toThrow(/cannot exceed total hypotheses/);
+    expect(() =>
+      calculate("bioinformatics-fba-hill-fdr", { bitScore: "950" }),
+    ).toThrow(/at most 900/);
+    expect(() =>
+      calculate("bioinformatics-fba-hill-fdr", {
+        searchSpaceM: "1e-100",
+        bitScore: "900",
+      }),
+    ).toThrow(/underflows to zero/);
+    expect(
+      studyToolsForCourse("computational-biology-bioinformatics").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["bioinformatics-fba-hill-fdr"]);
+  });
+
+  it("computes Bayesian UCB, standardized improvement, F1, Dice-from-IoU, and ridge shrinkage", () => {
+    const res = calculate("bayes-opt-gp-acquisition");
+    expect(res[0].value).toBeCloseTo(1.02, 6);
+    expect(res[1].value).toBeCloseTo(0.5, 6);
+    expect(res[2].value).toBeCloseTo((2 * 0.85 * 0.75) / (0.85 + 0.75), 6);
+    expect(res[3].value).toBeCloseTo((2 * 0.65) / 1.65, 6);
+    expect(res[4].value).toBeCloseTo(0.8, 6);
+
+    const boundaries = calculate("bayes-opt-gp-acquisition", {
+      gpMean: "-0.5",
+      fBest: "-0.2",
+      kappa: "0",
+      precision: "0",
+      recall: "0",
+      iou: "1",
+      lambdaRatio: "0",
+    });
+    expect(boundaries[0].value).toBeCloseTo(-0.5, 6);
+    expect(boundaries[1].value).toBeCloseTo(-2.5, 6);
+    expect(boundaries[2].value).toBe(0);
+    expect(boundaries[3].value).toBe(1);
+    expect(boundaries[4].value).toBe(1);
+
+    expect(() => calculate("bayes-opt-gp-acquisition", { gpStd: "0" })).toThrow(
+      /greater than 0/,
+    );
+    expect(() =>
+      calculate("bayes-opt-gp-acquisition", { kappa: "-0.1" }),
+    ).toThrow(/at least 0/);
+    expect(() =>
+      calculate("bayes-opt-gp-acquisition", { precision: "1.1" }),
+    ).toThrow(/at most 1/);
+    expect(() =>
+      calculate("bayes-opt-gp-acquisition", { iou: "-0.05" }),
+    ).toThrow(/at least 0/);
+    expect(
+      studyToolsForCourse("machine-learning-autonomous-science").map(
+        (t) => t.id,
+      ),
+    ).toEqual(["bayes-opt-gp-acquisition"]);
   });
 });

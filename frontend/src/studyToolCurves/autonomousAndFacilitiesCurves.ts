@@ -1,5 +1,5 @@
 import type { StudyTool } from "../studyTools";
-import { fmt, sampleIndices } from "./shared";
+import { fmt, fmtSci, sampleIndices } from "./shared";
 import type {
   CurveMarker,
   CurvePoint,
@@ -2649,6 +2649,146 @@ export function buildAutonomousOrFacilitiesCurve(
           const sCr = (Math.PI * Math.PI * eMpa) / (lam * lam);
           return [fmt(lam), fmt(govPts[idx].y), fmt(sCr)];
         }),
+      };
+    }
+
+    case "bayes-opt-gp-acquisition": {
+      if (
+        v.gpStd <= 0 ||
+        v.kappa < 0 ||
+        v.precision < 0 ||
+        v.precision > 1 ||
+        v.recall < 0 ||
+        v.recall > 1 ||
+        v.iou < 0 ||
+        v.iou > 1 ||
+        v.lambdaRatio < 0
+      )
+        return null;
+      const ucbPoint = v.gpMean + v.kappa * v.gpStd;
+      const zPoint = (v.gpMean - v.fBest) / v.gpStd;
+      const f1 =
+        v.precision + v.recall === 0
+          ? 0
+          : (2 * v.precision * v.recall) / (v.precision + v.recall);
+      const dice = (2 * v.iou) / (1 + v.iou);
+      const ridgeShrink = 1 / (1 + v.lambdaRatio);
+      const scale = Math.max(v.gpStd, 0.05);
+      if (
+        !Number.isFinite(ucbPoint) ||
+        !Number.isFinite(zPoint) ||
+        !Number.isFinite(scale)
+      )
+        return null;
+      const meanAt = (x: number) =>
+        v.gpMean +
+        scale *
+          (0.9 * Math.exp(-(((x - 0.3) / 0.14) ** 2)) +
+            0.55 * Math.exp(-(((x - 0.78) / 0.18) ** 2)) -
+            0.45);
+      const stdAt = (x: number) => {
+        const dist = Math.min(
+          Math.abs(x - 0.08),
+          Math.abs(x - 0.32),
+          Math.abs(x - 0.56),
+        );
+        return v.gpStd * (0.18 + 1.35 * (1 - Math.exp(-((dist / 0.11) ** 2))));
+      };
+      const n = 60;
+      const ucbPts: CurvePoint[] = [];
+      const meanPts: CurvePoint[] = [];
+      const lowerPts: CurvePoint[] = [];
+      let xArgmax = 0;
+      let ucbArgmax = -Infinity;
+      let xMeanMax = 0;
+      let meanMax = -Infinity;
+      for (let i = 0; i <= n; i += 1) {
+        const x = i / n;
+        const m = meanAt(x);
+        const s = stdAt(x);
+        const u = m + v.kappa * s;
+        const l = m - v.kappa * s;
+        ucbPts.push({ x, y: u });
+        meanPts.push({ x, y: m });
+        lowerPts.push({ x, y: l });
+        if (u > ucbArgmax) {
+          ucbArgmax = u;
+          xArgmax = x;
+        }
+        if (m > meanMax) {
+          meanMax = m;
+          xMeanMax = x;
+        }
+      }
+      const rawMin = Math.min(
+        ...lowerPts.map((p) => p.y),
+        ...meanPts.map((p) => p.y),
+      );
+      const rawMax = Math.max(
+        ...ucbPts.map((p) => p.y),
+        ...meanPts.map((p) => p.y),
+      );
+      if (!Number.isFinite(rawMin) || !Number.isFinite(rawMax)) return null;
+      const ySpan = Math.max(rawMax - rawMin, 0.1);
+      const yMin = rawMin - 0.1 * ySpan;
+      const yMax = rawMax + 0.1 * ySpan;
+      const tradeOffNote =
+        Math.abs(xArgmax - xMeanMax) > 0.05
+          ? `exploration weight κ = ${fmtSci(v.kappa)} shifts argmax UCB to x* = ${fmtSci(xArgmax)} in the high-uncertainty region`
+          : `exploitation dominates at κ = ${fmtSci(v.kappa)}, keeping argmax UCB near the posterior mean peak xμ = ${fmtSci(xMeanMax)}`;
+      const idxs = sampleIndices(ucbPts.length);
+      return {
+        title:
+          "Synthetic 1D GP posterior band & UCB acquisition over x ∈ [0, 1]",
+        caption: `Observed anchors at x ∈ {0.08, 0.32, 0.56} pinch posterior std while leaving an unexplored gap near x ≈ 0.78: ${tradeOffNote}. Point metrics: UCB = ${fmtSci(ucbPoint)}, z = ${fmtSci(zPoint)}, F₁ = ${fmtSci(f1)}, Dice = ${fmtSci(dice)}, ridge shrinkage = ${fmtSci(ridgeShrink)}.`,
+        xLabel: "Candidate design parameter x",
+        yLabel: "Surrogate objective & ±κσ band",
+        xMin: 0,
+        xMax: 1,
+        yMin,
+        yMax,
+        zeroLineY: true,
+        series: [
+          {
+            label: "UCB(x) = μ(x) + κσ(x)",
+            tone: "primary",
+            style: "solid",
+            points: ucbPts,
+          },
+          {
+            label: "Surrogate posterior mean μ(x)",
+            tone: "secondary",
+            style: "dashed",
+            points: meanPts,
+          },
+          {
+            label: "Lower confidence bound μ(x) − κσ(x)",
+            tone: "tertiary",
+            style: "dotted",
+            points: lowerPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Argmax UCB x* = ${fmtSci(xArgmax)} (UCB = ${fmtSci(ucbArgmax)})`,
+            x: xArgmax,
+            y: ucbArgmax,
+            tone: "accent",
+          },
+          {
+            label: `Mean peak xμ = ${fmtSci(xMeanMax)} (μ = ${fmtSci(meanMax)})`,
+            x: xMeanMax,
+            y: meanMax,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: ["Design x", "Mean μ(x)", "UCB μ + κσ", "Lower μ − κσ"],
+        tableRows: idxs.map((idx) => [
+          fmtSci(ucbPts[idx].x),
+          fmtSci(meanPts[idx].y),
+          fmtSci(ucbPts[idx].y),
+          fmtSci(lowerPts[idx].y),
+        ]),
       };
     }
 

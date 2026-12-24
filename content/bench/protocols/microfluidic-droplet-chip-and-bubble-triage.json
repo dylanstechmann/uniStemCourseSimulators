@@ -1,0 +1,438 @@
+{
+  "schema_version": "1.0",
+  "id": "microfluidic-droplet-chip-and-bubble-triage",
+  "version": "0.1.0",
+  "title": "Microfluidic flow-focusing chip priming, bubble purge & droplet CV triage",
+  "layer": 2,
+  "summary": "Operate a synthetic PDMS flow-focusing microfluidic droplet generator bench: inspect chip seals and the non-clinical/non-GMP fluidic boundary, prime gently with degassed buffer, stabilize outlet back-pressure, sweep continuous/dispersed flow ratios inside the dripping Capillary-number (Ca) window, purge the inline bubble trap, inspect droplet diameter CV% and sphericity, depressurize and park pumps safely, and diagnose trapped air, wetting inversion, syringe compliance pulsation, or orifice debris occlusion.",
+  "scenario": "A synthetic teaching 50 × 50 µm PDMS-on-glass flow-focusing droplet chip (fluorinated oil continuous phase, viscosity 1.8 mPa·s, interfacial tension 5.0 mN/m; aqueous buffer dispersed phase) is exhibiting unstable droplet generation. Strictly a synthetic educational microfluidics teaching model — non-clinical, non-GMP, non-diagnostic, and NOT intended for therapeutic encapsulation, human-subject processing, or pressurized hardware certification. Inspect the chip seals and zeroed pressure transducers first, prime gently (≤ 15 µL/min) with degassed buffer, stabilize outlet back-pressure (10–20 kPa), sweep continuous/dispersed flow rates inside the dripping Capillary-number window (0.008 ≤ Ca ≤ 0.045, flow ratio Qc/Qd between 2.0 and 6.0; e.g., Qc = 10 µL/min, Qd = 3 µL/min), execute the inline bubble-trap purge, inspect downstream droplet diameter CV% (target ≤ 3.5%) and sphericity (≥ 0.90), depressurize and park pumps safely to 0 kPa, and submit your root-cause diagnosis and stabilization sign-off.",
+  "guided_steps": [
+    "Inspect the PDMS-glass chip seals, tubing fittings, waste catch, zeroed pressure sensors, and non-clinical/non-GMP boundary first before priming.",
+    "Prime the microfluidic channels gently (≤ 15 µL/min, e.g., 8 µL/min) using degassed feed fluid to avoid nucleating new micro-bubbles or stressing PDMS bonds.",
+    "Stabilize outlet back-pressure inside the 10–20 kPa window (e.g., 15 kPa) and check baseline chip ΔP (≤ 65 kPa), hydraulic resistance ratio, and pressure-ripple amplitude (≤ 2.0 kPa).",
+    "Sweep continuous oil (Qc) and dispersed aqueous (Qd) flow rates inside the dripping Capillary window (0.008 ≤ Ca ≤ 0.045, Qc/Qd 2.0–6.0; e.g., Qc = 10 µL/min, Qd = 3 µL/min) and check junction wall contact angle (≥ 95°).",
+    "Run the inline bubble-trap purge to test whether venting trapped upstream gas collapses pressure excursions and restores smooth flow.",
+    "Inspect downstream droplet diameter distribution, CV% (target ≤ 3.5%), sphericity (≥ 0.90), and optical morphology cues.",
+    "Depressurize the fluidic manifold to 0.0 kPa and park pumps at 0 µL/min before concluding or servicing the chip.",
+    "Submit your microfluidic root-cause fault diagnosis and matching stabilization/remediation sign-off."
+  ],
+  "parameters": [
+    {
+      "name": "orifice_width_um",
+      "value": 50.0,
+      "unit": "µm",
+      "label": "Flow-focusing cross-junction orifice width",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-mit-6-777j",
+        "location": "Microfluidic channel geometry and soft-lithography flow-focusing device dimensions"
+      }
+    },
+    {
+      "name": "channel_depth_um",
+      "value": 50.0,
+      "unit": "µm",
+      "label": "Microfluidic channel etch depth",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Square 50 × 50 µm cross-section for representative PDMS droplet generation."
+      }
+    },
+    {
+      "name": "oil_viscosity_mpa_s",
+      "value": 1.8,
+      "unit": "mPa·s",
+      "label": "Synthetic fluorinated continuous-phase dynamic viscosity",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative fluorinated carrier oil viscosity at room temperature."
+      }
+    },
+    {
+      "name": "interfacial_tension_mn_m",
+      "value": 5.0,
+      "unit": "mN/m",
+      "label": "Surfactant-stabilized oil-water interfacial tension",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-mit-2-25",
+        "location": "Capillary number Ca = mu * u / gamma governing interfacial droplet pinch-off"
+      }
+    },
+    {
+      "name": "prime_flow_max_ul_min",
+      "value": 15.0,
+      "unit": "µL/min",
+      "label": "Maximum gentle channel priming flow rate",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Upper gentle priming bound keeping startup shear and pressure below PDMS delamination limits."
+      }
+    },
+    {
+      "name": "backpressure_min_kpa",
+      "value": 10.0,
+      "unit": "kPa",
+      "label": "Minimum recommended outlet back-pressure",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Suppresses dissolved-gas micro-bubble nucleation inside microfluidic manifolds."
+      }
+    },
+    {
+      "name": "backpressure_max_kpa",
+      "value": 20.0,
+      "unit": "kPa",
+      "label": "Maximum recommended outlet back-pressure",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Maintains comfortable bond-pressure margin during droplet generation."
+      }
+    },
+    {
+      "name": "ca_window_min",
+      "value": 0.008,
+      "unit": "dimensionless",
+      "label": "Lower Capillary number bound of target dripping window",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-mit-2-25",
+        "location": "Squeezing-to-dripping Capillary number transition in confined microchannels"
+      }
+    },
+    {
+      "name": "ca_window_max",
+      "value": 0.045,
+      "unit": "dimensionless",
+      "label": "Upper Capillary number bound before dripping-to-jetting transition",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-mit-10-302",
+        "location": "Viscous-to-capillary stress balance and jetting instability onset"
+      }
+    },
+    {
+      "name": "flow_ratio_min",
+      "value": 2.0,
+      "unit": "dimensionless",
+      "label": "Minimum continuous-to-dispersed flow ratio Qc/Qd",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Prevents plug crowding and immediate downstream coalescence."
+      }
+    },
+    {
+      "name": "flow_ratio_max",
+      "value": 6.0,
+      "unit": "dimensionless",
+      "label": "Maximum continuous-to-dispersed flow ratio Qc/Qd",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Maintains clean single-droplet dripping without excessive oil dilution."
+      }
+    },
+    {
+      "name": "pressure_drop_limit_kpa",
+      "value": 65.0,
+      "unit": "kPa",
+      "label": "Maximum safe PDMS-glass chip pressure drop ΔP",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-nist-fluid",
+        "location": "Microfluidic flow-rate and differential-pressure metrology bounds"
+      }
+    },
+    {
+      "name": "pressure_ripple_limit_kpa",
+      "value": 2.0,
+      "unit": "kPa",
+      "label": "Maximum acceptable manifold pressure ripple peak-to-peak",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-nist-fluid",
+        "location": "Flow stability and pulsation diagnostics in microfluidic pump systems"
+      }
+    },
+    {
+      "name": "contact_angle_min_deg",
+      "value": 95.0,
+      "unit": "°",
+      "label": "Minimum hydrophobic PDMS water contact angle for W/O droplets",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Aqueous phase must remain non-wetting on fluorosilane-treated walls to pinch off cleanly."
+      }
+    },
+    {
+      "name": "droplet_cv_limit_pct",
+      "value": 3.5,
+      "unit": "%",
+      "label": "Target monodisperse droplet-diameter coefficient of variation (CV%)",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard pedagogical monodispersity threshold for flow-focusing droplet generators."
+      }
+    },
+    {
+      "name": "droplet_sphericity_min",
+      "value": 0.9,
+      "unit": "dimensionless",
+      "label": "Minimum acceptable spherical droplet circularity/sphericity index",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Separates spherical detached droplets from wall-pinned elongated slugs."
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "inspect_chip_and_fluidic_boundary",
+      "label": "Inspect chip seals & fluidic safety boundary",
+      "params": []
+    },
+    {
+      "name": "prime_degassed_buffer",
+      "label": "Prime chip with buffer",
+      "params": [
+        {
+          "name": "prime_flow_ul_min",
+          "label": "Priming flow rate",
+          "type": "number",
+          "min": 2,
+          "max": 30,
+          "unit": "µL/min"
+        },
+        {
+          "name": "degassed",
+          "label": "Use vacuum-degassed feed fluid",
+          "type": "boolean"
+        }
+      ]
+    },
+    {
+      "name": "stabilize_outlet_backpressure",
+      "label": "Stabilize outlet back-pressure & check ripple",
+      "params": [
+        {
+          "name": "backpressure_kpa",
+          "label": "Outlet back-pressure",
+          "type": "number",
+          "min": 0,
+          "max": 40,
+          "unit": "kPa"
+        }
+      ]
+    },
+    {
+      "name": "sweep_flow_ratio_capillary",
+      "label": "Sweep Qc/Qd flow ratio & Capillary number (Ca)",
+      "params": [
+        {
+          "name": "q_continuous_ul_min",
+          "label": "Continuous oil flow rate Qc",
+          "type": "number",
+          "min": 2,
+          "max": 30,
+          "unit": "µL/min"
+        },
+        {
+          "name": "q_dispersed_ul_min",
+          "label": "Dispersed aqueous flow rate Qd",
+          "type": "number",
+          "min": 0.5,
+          "max": 10,
+          "unit": "µL/min"
+        }
+      ]
+    },
+    {
+      "name": "purge_inline_bubble_trap",
+      "label": "Purge inline bubble trap & check ΔP shift",
+      "params": []
+    },
+    {
+      "name": "inspect_droplet_cv",
+      "label": "Inspect droplet-diameter CV% & morphology",
+      "params": []
+    },
+    {
+      "name": "depressurize_and_park_pumps",
+      "label": "Depressurize manifold (0 kPa) & park pumps",
+      "params": []
+    },
+    {
+      "name": "submit_droplet_triage",
+      "label": "Submit droplet triage diagnosis & stabilization sign-off",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary microfluidic chip fault",
+          "type": "choice",
+          "options": [
+            {
+              "value": "trapped-air-bubble",
+              "label": "Trapped compressible air bubble upstream of cross-junction"
+            },
+            {
+              "value": "surface-wetting-inversion",
+              "label": "PDMS surface wetting inversion (hydrophobic coating loss & wall pinning)"
+            },
+            {
+              "value": "syringe-compliance-pulsation",
+              "label": "Syringe-pump compliance & periodic lead-screw pulsation"
+            },
+            {
+              "value": "channel-debris-occlusion",
+              "label": "Particulate debris occlusion inside flow-focusing orifice"
+            },
+            {
+              "value": "nominal-monodisperse-run",
+              "label": "Nominal monodisperse chip operation — no fault present"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Stabilization & remediation sign-off",
+          "type": "choice",
+          "options": [
+            {
+              "value": "purge-inline-trap-and-degas-feed-lines",
+              "label": "Purge inline bubble trap, vacuum-degas feeds, and re-verify steady CV%"
+            },
+            {
+              "value": "replace-chip-and-restore-hydrophobic-coating",
+              "label": "Replace chip and restore hydrophobic fluorosilane channel surface treatment"
+            },
+            {
+              "value": "switch-to-glass-syringe-or-pressure-controller",
+              "label": "Switch to rigid glass syringe or closed-loop pressure controller to damp pulsation"
+            },
+            {
+              "value": "depressurize-prefilter-reagents-and-replace-chip",
+              "label": "Depressurize chip, 0.22 µm pre-filter reagents, and replace occluded device"
+            },
+            {
+              "value": "approve-chip-run-without-remediation",
+              "label": "Approve chip run for production without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "fluidic-boundary-inspected-first",
+      "severity": "critical",
+      "description": "Inspect the PDMS chip seals, waste catch, zeroed pressure sensors, and non-clinical/non-GMP boundary before priming.",
+      "rationale": "Pre-pressurization checks catch unseated tubing and unzeroed gauges before fluid leaks or bond failures occur.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "degassed-buffer-primed",
+      "severity": "major",
+      "description": "Prime the microfluidic chip gently (≤ 15 µL/min) using vacuum-degassed feed fluids.",
+      "rationale": "Gentle degassed priming prevents introducing new micro-bubbles and highlights elevated priming resistance early.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-mit-6-777j",
+        "location": "Microfluidic priming practices and bubble-free channel wetting"
+      }
+    },
+    {
+      "id": "outlet-backpressure-stabilized",
+      "severity": "major",
+      "description": "Stabilize outlet back-pressure within 10–20 kPa to quantify chip ΔP, resistance ratio, and pressure ripple.",
+      "rationale": "Controlled back-pressure suppresses gas outgassing while revealing periodic syringe ripple or orifice overpressure.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-nist-fluid",
+        "location": "Differential-pressure stability and flow-ripple metrology"
+      }
+    },
+    {
+      "id": "capillary-flow-ratio-swept",
+      "severity": "critical",
+      "description": "Sweep continuous and dispersed flow rates inside the dripping Ca window (0.008–0.045, Qc/Qd 2.0–6.0).",
+      "rationale": "Operating inside the dripping Capillary window ensures breakup instability stems from a true device fault rather than jetting overdrive.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-mit-2-25",
+        "location": "Capillary number and flow-ratio scaling of flow-focusing droplet pinch-off"
+      }
+    },
+    {
+      "id": "inline-bubble-trap-purged",
+      "severity": "major",
+      "description": "Execute the inline bubble-trap purge to test whether venting gas resolves pressure excursions and droplet instability.",
+      "rationale": "Comparing ΔP and ripple before and after trap purging cleanly separates compressible air bubbles from wetting, pulsation, or debris.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "droplet-cv-inspected",
+      "severity": "critical",
+      "description": "Inspect downstream droplet diameter CV% (target ≤ 3.5%), sphericity (≥ 0.90), and morphology.",
+      "rationale": "Pairing CV% with sphericity and pressure waveform distinguishes wall-pinned wetting slugs, rhythmic compliance oscillation, and orifice satellites.",
+      "source": {
+        "kind": "cited",
+        "source_id": "mloc-mit-10-302",
+        "location": "Interfacial transport, droplet size uniformity, and wetting effects"
+      }
+    },
+    {
+      "id": "pumps-depressurized-safe",
+      "severity": "critical",
+      "description": "Depressurize the fluidic manifold to 0.0 kPa and park pumps at 0 µL/min before concluding or servicing the chip.",
+      "rationale": "Disconnecting pressurized microfluidic lines risks sudden spray, bond rupture, and sample loss.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "microfluidic-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden microfluidic chip fault accurately from priming, pressure-drop, ripple, purge, contact-angle, and CV% evidence.",
+      "rationale": "Each failure mechanism requires a distinct intervention; misdiagnosing wetting or occlusion as air wastes time and risks PDMS rupture.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "stabilization-signoff-safe",
+      "severity": "critical",
+      "description": "Select the matching stabilization and remediation sign-off after full verification and safe depressurization.",
+      "rationale": "Approving a faulted or uninspected droplet run without remediation yields polydisperse droplets or delamination failure.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "mloc-mit-6-777j",
+      "use": "Conceptual comparator for PDMS microfluidic device architecture, soft-lithography dimensions, and channel priming."
+    },
+    {
+      "source_id": "mloc-mit-2-25",
+      "use": "Fluid-mechanics comparator for Capillary-number scaling and interfacial breakup regimes in confined microchannels."
+    },
+    {
+      "source_id": "mloc-mit-10-302",
+      "use": "Transport-processes comparator for laminar hydraulic resistance, surface tension, and droplet pinch-off stability."
+    },
+    {
+      "source_id": "mloc-nist-fluid",
+      "use": "Metrology reference context for microfluidic flow-rate accuracy, differential pressure, and pulsation diagnostics."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational microfluidic droplet-generation teaching model — non-clinical, non-GMP, non-diagnostic, and NOT for therapeutic encapsulation, human-subject processing, or pressurized hardware certification.",
+    "Uses lumped Hagen–Poiseuille hydraulic resistance, scalar Capillary-number scaling, and synthetic 12-droplet imaging trains rather than full 3D two-phase Navier–Stokes / Volume-of-Fluid CFD.",
+    "Real microfluidic laboratories follow institutional chemical-safety protocols, fluorinated-solvent handling guidelines, pressure-relief interlocks, and validated SOPs."
+  ]
+}
