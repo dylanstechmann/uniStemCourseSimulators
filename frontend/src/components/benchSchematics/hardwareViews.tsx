@@ -1565,3 +1565,734 @@ export function buildLiquidHandlerView(run: BenchRun) {
     svg,
   };
 }
+
+/* 6. Gamma-Ray MCA Calibration, Dead-Time & Currie MDA Triage --------------- */
+
+function themeFill(state: BadgeState): string {
+  if (state === "ok") return "var(--ok-bg)";
+  if (state === "warn") return "var(--warn-bg)";
+  if (state === "alert") return "var(--alert-bg)";
+  return "var(--wash)";
+}
+
+function themeStroke(state: BadgeState): string {
+  if (state === "ok") return "var(--pine)";
+  if (state === "warn") return "var(--warn-border)";
+  if (state === "alert") return "var(--red)";
+  return "var(--graph-border)";
+}
+
+function themeInk(state: BadgeState): string {
+  if (state === "ok") return "var(--ok-ink)";
+  if (state === "warn") return "var(--warn-ink)";
+  if (state === "alert") return "var(--alert-ink)";
+  return "var(--muted)";
+}
+
+export function buildGammaMcaView(run: BenchRun) {
+  const mca = panelMap(run, "Synthetic gamma MCA bench");
+  const hvRaw =
+    mca.get("HV bias & interlock") ?? "OFF (0 V) — interlock not verified";
+  const bgRaw = mca.get("Paired blank background") ?? "not acquired";
+  const calRaw = mca.get("Dual-line energy calibration") ?? "not run";
+  const smpRaw = mca.get("Sample MCA acquisition") ?? "not acquired";
+  const dtRaw = mca.get("Dead-time & pileup check") ?? "not checked";
+  const curRaw = mca.get("Currie Lc / Ld & MDA") ?? "not computed";
+
+  const hvEnabled = hvRaw.startsWith("ENABLED");
+  const hvParked = hvRaw.startsWith("PARKED SAFE");
+  const hvState: BadgeState = hvEnabled || hvParked ? "ok" : "warn";
+
+  // Pull structured telemetry from latest visible log entries where present
+  const bgEntry = latestActionEntry(run.log, "acquire_background_spectrum");
+  const calEntry = latestActionEntry(run.log, "run_check_source_energy_cal");
+  const smpEntry = latestActionEntry(run.log, "measure_sample_spectrum");
+  const dtEntry = latestActionEntry(run.log, "check_deadtime_and_pileup_ratio");
+  const curEntry = latestActionEntry(
+    run.log,
+    "compute_currie_mda_and_net_counts",
+  );
+
+  const bgEventData = bgEntry?.events.find((e) => e.kind === "readout")?.data;
+  const calEventData = calEntry?.events.find((e) => e.kind === "readout")?.data;
+  const smpEventData = smpEntry?.events.find((e) => e.kind === "readout")?.data;
+  const dtEventData = dtEntry?.events.find((e) => e.kind === "readout")?.data;
+  const curEventData = curEntry?.events.find((e) => e.kind === "readout")?.data;
+
+  // Latest spectrum bins from whichever acquisition action ran most recently
+  let spectrumBins: number[] | null = null;
+  let spectrumKind: "background" | "check-source" | "sample" | null = null;
+  let activePeakCh: number | null = null;
+  let activePeak1332Ch: number | null = null;
+  for (let i = run.log.length - 1; i >= 0; i -= 1) {
+    const ev = run.log[i].events.find((e) => e.kind === "readout");
+    const bins = ev?.data?.spectrum_bins;
+    if (Array.isArray(bins) && bins.length > 0) {
+      spectrumBins = bins.map((v) => Number(v) || 0);
+      const kind = ev?.data?.spectrum_kind;
+      if (
+        kind === "background" ||
+        kind === "check-source" ||
+        kind === "sample"
+      ) {
+        spectrumKind = kind;
+      }
+      if (typeof ev?.data?.peak_channel === "number") {
+        activePeakCh = ev.data.peak_channel;
+      } else if (typeof ev?.data?.ch_662 === "number") {
+        activePeakCh = ev.data.ch_662;
+      }
+      if (typeof ev?.data?.ch_1332 === "number") {
+        activePeak1332Ch = ev.data.ch_1332;
+      }
+      break;
+    }
+  }
+
+  // Calibration state
+  const calRun = calRaw !== "not run" || calEventData !== undefined;
+  const calOffset =
+    typeof calEventData?.offset_662_kev === "number"
+      ? calEventData.offset_662_kev
+      : (() => {
+          const m = calRaw.match(/\(([+-]?\d+(?:\.\d+)?)\s*keV\)/);
+          return m ? Number(m[1]) : null;
+        })();
+  const calPass =
+    typeof calEventData?.cal_pass === "boolean"
+      ? calEventData.cal_pass
+      : calRaw.includes("(PASS)");
+  const calDrift = calRun && !calPass;
+  const calState: BadgeState = !calRun ? "neutral" : calDrift ? "alert" : "ok";
+
+  if (activePeakCh === null) {
+    const chMatch = smpRaw.match(/peak ch\s*(\d+(?:\.\d+)?)/);
+    if (chMatch) activePeakCh = Number(chMatch[1]);
+    else if (typeof calEventData?.ch_662 === "number") {
+      activePeakCh = calEventData.ch_662;
+    }
+  }
+
+  // Background state
+  const bgDone = bgRaw !== "not acquired" || bgEventData !== undefined;
+  const bgCps =
+    typeof bgEventData?.bg_roi_cps === "number"
+      ? bgEventData.bg_roi_cps
+      : parseFirstNumber(bgRaw);
+  const bgElevated =
+    typeof bgEventData?.elevated_bg === "boolean"
+      ? bgEventData.elevated_bg
+      : bgRaw.includes("[ELEVATED]");
+
+  // Dead-time & pileup state
+  const dtDone = dtRaw !== "not checked" || dtEventData !== undefined;
+  const dtPct =
+    typeof dtEventData?.deadtime_pct === "number"
+      ? dtEventData.deadtime_pct
+      : typeof smpEventData?.deadtime_pct === "number"
+        ? smpEventData.deadtime_pct
+        : (() => {
+            const m = dtRaw.match(/DT\s*(\d+(?:\.\d+)?)%/);
+            return m ? Number(m[1]) : null;
+          })();
+  const ltPct =
+    typeof dtEventData?.livetime_pct === "number"
+      ? dtEventData.livetime_pct
+      : typeof smpEventData?.livetime_pct === "number"
+        ? smpEventData.livetime_pct
+        : dtPct !== null
+          ? Math.max(0, 100 - dtPct)
+          : null;
+  const pileupPct =
+    typeof dtEventData?.pileup_ratio_pct === "number"
+      ? dtEventData.pileup_ratio_pct
+      : typeof smpEventData?.pileup_ratio_pct === "number"
+        ? smpEventData.pileup_ratio_pct
+        : (() => {
+            const m = dtRaw.match(/pileup\s*(\d+(?:\.\d+)?)%/);
+            return m ? Number(m[1]) : null;
+          })();
+  const dtAlert =
+    (dtPct !== null && dtPct >= 15) ||
+    (pileupPct !== null && pileupPct > 2.5) ||
+    dtRaw.includes("OVERLOAD ALERT");
+  const dtState: BadgeState =
+    dtPct === null && !dtDone ? "neutral" : dtAlert ? "alert" : "ok";
+
+  // Currie MDA state
+  const curDone = curRaw !== "not computed" || curEventData !== undefined;
+  const netCps =
+    typeof curEventData?.net_roi_cps === "number"
+      ? curEventData.net_roi_cps
+      : (() => {
+          const m = curRaw.match(/net\s*(-?\d+(?:\.\d+)?)\s*cps/);
+          return m ? Number(m[1]) : null;
+        })();
+  const lcCounts =
+    typeof curEventData?.lc_counts === "number"
+      ? curEventData.lc_counts
+      : (() => {
+          const m = curRaw.match(/Lc\s*(\d+(?:\.\d+)?)/);
+          return m ? Number(m[1]) : null;
+        })();
+  const ldCounts =
+    typeof curEventData?.ld_counts === "number"
+      ? curEventData.ld_counts
+      : (() => {
+          const m = curRaw.match(/Ld\s*(\d+(?:\.\d+)?)/);
+          return m ? Number(m[1]) : null;
+        })();
+  const mdaBq =
+    typeof curEventData?.mda_bq === "number"
+      ? curEventData.mda_bq
+      : (() => {
+          const m = curRaw.match(/MDA\s*(\d+(?:\.\d+)?)\s*Bq/);
+          return m ? Number(m[1]) : null;
+        })();
+  const mdaPass =
+    typeof curEventData?.mda_pass === "boolean"
+      ? curEventData.mda_pass
+      : curRaw.includes("(PASS)");
+  const mdaState: BadgeState = !curDone ? "neutral" : mdaPass ? "ok" : "alert";
+
+  // MCA spectrum plot geometry (x=200..614, y=34..122, channels 0..1600)
+  const plotX = 200;
+  const plotY = 34;
+  const plotW = 414;
+  const plotH = 88;
+  const chToX = (ch: number) =>
+    plotX + (Math.max(0, Math.min(1600, ch)) / 1600) * plotW;
+  const roiX1 = chToX(620);
+  const roiX2 = chToX(704);
+
+  let polyPoints = "";
+  let fillPoints = "";
+  if (spectrumBins && spectrumBins.length > 0) {
+    const maxVal = Math.max(1, ...spectrumBins);
+    const maxRoot = Math.sqrt(maxVal);
+    const binW = 1600 / spectrumBins.length;
+    const pts = spectrumBins.map((count, idx) => {
+      const chMid = (idx + 0.5) * binW;
+      const x = chToX(chMid);
+      const frac = Math.sqrt(Math.max(0, count)) / maxRoot;
+      const y = plotY + plotH - frac * (plotH - 8);
+      return `${x.toFixed(1)},${y.toFixed(1)}`;
+    });
+    polyPoints = pts.join(" ");
+    const firstX = chToX(0.5 * binW).toFixed(1);
+    const lastX = chToX((spectrumBins.length - 0.5) * binW).toFixed(1);
+    const baseY = (plotY + plotH).toFixed(1);
+    fillPoints = `${firstX},${baseY} ${polyPoints} ${lastX},${baseY}`;
+  }
+
+  const traceStroke =
+    calDrift || dtAlert
+      ? "var(--red)"
+      : spectrumKind === "check-source"
+        ? "var(--legend-tertiary)"
+        : "var(--pine)";
+  const traceFill =
+    calDrift || dtAlert
+      ? "var(--alert-bg)"
+      : spectrumKind === "check-source"
+        ? "var(--avail-bg)"
+        : "var(--pine-soft)";
+
+  const spectrumHeaderLabel =
+    spectrumKind === "sample"
+      ? `Sample (${smpRaw.split(",")[0] ?? "active"})`
+      : spectrumKind === "check-source"
+        ? "Dual-line check source (662 & 1332 keV)"
+        : spectrumKind === "background"
+          ? "Paired blank background"
+          : smpRaw !== "not acquired"
+            ? `Sample (${smpRaw.split(",")[0]})`
+            : "Standby — no spectrum acquired";
+
+  const dtBarMax = 50;
+  const dtBarW = 138;
+  const dtFillW =
+    dtPct !== null
+      ? (Math.min(dtBarMax, Math.max(0, dtPct)) / dtBarMax) * dtBarW
+      : 0;
+  const dtLimitX = 24 + (15 / dtBarMax) * dtBarW;
+
+  const badges: StatusBadge[] = [
+    {
+      label: hvEnabled
+        ? "HV: 900 V ON (Interlock PASS)"
+        : hvParked
+          ? "HV: 0 V (PARKED SAFE)"
+          : "HV: 0 V (Unverified)",
+      state: hvState,
+    },
+    {
+      label: !calRun
+        ? "Energy cal: not run"
+        : calDrift && calOffset !== null
+          ? `Energy cal: DRIFT (${calOffset >= 0 ? "+" : ""}${calOffset.toFixed(1)} keV)`
+          : calOffset !== null
+            ? `Energy cal: PASS (${calOffset >= 0 ? "+" : ""}${calOffset.toFixed(1)} keV)`
+            : `Energy cal: ${calPass ? "PASS" : "DRIFT"}`,
+      state: calState,
+    },
+    {
+      label:
+        dtPct !== null
+          ? `Dead-time: ${dtPct.toFixed(1)}%${pileupPct !== null ? ` · Pileup: ${pileupPct.toFixed(1)}%` : ""}${dtAlert ? " (OVERLOAD)" : ""}`
+          : "Dead-time: not checked",
+      state: dtState,
+    },
+    {
+      label:
+        curDone && mdaBq !== null
+          ? `Currie MDA: ${mdaBq.toFixed(2)} Bq (${mdaPass ? "PASS" : "FAIL / < MDA"})`
+          : "Currie MDA: not computed",
+      state: mdaState,
+    },
+  ];
+
+  const svg = (
+    <>
+      <desc>
+        {`Gamma MCA schematic. ${badges.map((b) => b.label).join(". ")}.`}
+      </desc>
+      {/* Theme-aware canvas backdrop overriding light frame default */}
+      <rect
+        x="1"
+        y="1"
+        width="638"
+        height="218"
+        rx="8"
+        fill="var(--graph-bg)"
+        stroke="var(--graph-border)"
+      />
+
+      {/* Left top card: HV Bias, Interlock & Calibration Summary */}
+      <rect
+        x="14"
+        y="12"
+        width="158"
+        height="94"
+        rx="6"
+        fill={themeFill(hvState)}
+        stroke={themeStroke(hvState)}
+        strokeWidth="1.5"
+      />
+      <text
+        x="24"
+        y="28"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
+        HV Bias &amp; Interlock
+      </text>
+      <circle
+        cx="29"
+        cy="45"
+        r="5.5"
+        fill={
+          hvEnabled
+            ? "var(--pine)"
+            : hvParked
+              ? "var(--legend-tertiary)"
+              : "var(--warn-ink)"
+        }
+        stroke="var(--graph-bg)"
+        strokeWidth="1.2"
+      />
+      <text
+        x="41"
+        y="49"
+        fontSize="10.5"
+        fontWeight="700"
+        fill={themeInk(hvState)}
+      >
+        {hvEnabled ? "900 V ENABLED" : hvParked ? "0 V PARKED SAFE" : "0 V OFF"}
+      </text>
+      <text x="24" y="66" fontSize="9.5" fill="var(--graph-text)">
+        Interlock:{" "}
+        {hvEnabled ? "PASS (closed)" : hvParked ? "standby" : "unverified"}
+      </text>
+      <text
+        x="24"
+        y="82"
+        fontSize="9.5"
+        fontWeight={calDrift ? "700" : "600"}
+        fill={themeInk(calState)}
+      >
+        {!calRun
+          ? "Cal 662: pending"
+          : calDrift
+            ? `Cal: ${calOffset !== null ? `${calOffset >= 0 ? "+" : ""}${calOffset.toFixed(1)} keV` : ""} DRIFT!`
+            : `Cal: ${calOffset !== null ? `${calOffset >= 0 ? "+" : ""}${calOffset.toFixed(1)} keV` : "OK"} (PASS)`}
+      </text>
+      <text
+        x="24"
+        y="98"
+        fontSize="9.5"
+        fontWeight={bgElevated ? "700" : "400"}
+        fill={bgElevated ? "var(--alert-ink)" : "var(--muted)"}
+      >
+        {bgDone && bgCps !== null
+          ? `Blank: ${bgCps.toFixed(2)} cps${bgElevated ? " HIGH!" : ""}`
+          : "Blank ROI: pending"}
+      </text>
+
+      {/* Left bottom card: MCA Dead-Time % Bar & Pileup */}
+      <rect
+        x="14"
+        y="114"
+        width="158"
+        height="94"
+        rx="6"
+        fill={themeFill(dtState)}
+        stroke={themeStroke(dtState)}
+        strokeWidth="1.5"
+      />
+      <text
+        x="24"
+        y="130"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
+        Dead-Time &amp; Pileup
+      </text>
+      <rect
+        x="24"
+        y="138"
+        width={dtBarW}
+        height="14"
+        rx="3"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
+        strokeWidth="1"
+      />
+      {dtPct !== null && (
+        <rect
+          x="24"
+          y="139"
+          width={Math.max(2, dtFillW)}
+          height="12"
+          rx="2"
+          fill={dtAlert ? "var(--red)" : "var(--pine)"}
+        />
+      )}
+      {/* 15% dead-time limit marker */}
+      <line
+        x1={dtLimitX}
+        y1="136"
+        x2={dtLimitX}
+        y2="156"
+        stroke="var(--warn-ink)"
+        strokeWidth="1.4"
+        strokeDasharray="2 2"
+      />
+      <text
+        x={dtLimitX + 3}
+        y="165"
+        fontSize="8.5"
+        fontWeight="600"
+        fill="var(--warn-ink)"
+      >
+        15% cap
+      </text>
+      <text x="162" y="165" textAnchor="end" fontSize="8.5" fill="var(--muted)">
+        50%
+      </text>
+      <text
+        x="24"
+        y="182"
+        fontSize="9.5"
+        fontWeight="700"
+        fill={themeInk(dtState)}
+      >
+        {dtPct !== null && ltPct !== null
+          ? `DT ${dtPct.toFixed(1)}% · LT ${ltPct.toFixed(1)}%`
+          : "DT / LT: pending"}
+      </text>
+      <text
+        x="24"
+        y="198"
+        fontSize="9.5"
+        fontWeight={pileupPct !== null && pileupPct > 2.5 ? "700" : "400"}
+        fill={
+          pileupPct !== null && pileupPct > 2.5
+            ? "var(--alert-ink)"
+            : "var(--graph-text)"
+        }
+      >
+        {pileupPct !== null
+          ? `Pileup: ${pileupPct.toFixed(1)}%${pileupPct > 2.5 ? " HIGH!" : " (≤ 2.5%)"}`
+          : "Pileup ratio: pending"}
+      </text>
+
+      {/* Right top card: Live Synthetic MCA Energy Spectrum */}
+      <rect
+        x="184"
+        y="12"
+        width="442"
+        height="136"
+        rx="6"
+        fill="var(--paper)"
+        stroke="var(--graph-border)"
+        strokeWidth="1.4"
+      />
+      <text
+        x="196"
+        y="27"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
+        Synthetic MCA Spectrum (√counts)
+      </text>
+      <text
+        x="616"
+        y="27"
+        textAnchor="end"
+        fontSize="9.5"
+        fontWeight="600"
+        fill="var(--muted)"
+      >
+        {spectrumHeaderLabel}
+      </text>
+
+      {/* Plot backdrop & grid */}
+      <rect
+        x={plotX}
+        y={plotY}
+        width={plotW}
+        height={plotH}
+        fill="var(--graph-bg)"
+        stroke="var(--graph-grid)"
+        strokeWidth="1"
+      />
+      {[400, 800, 1200].map((ch) => (
+        <line
+          key={ch}
+          x1={chToX(ch)}
+          y1={plotY}
+          x2={chToX(ch)}
+          y2={plotY + plotH}
+          stroke="var(--graph-grid)"
+          strokeDasharray="3 3"
+        />
+      ))}
+
+      {/* Highlighted fixed 662 keV ROI window (ch 620–704) */}
+      <rect
+        x={roiX1}
+        y={plotY + 1}
+        width={roiX2 - roiX1}
+        height={plotH - 2}
+        fill={calDrift ? "var(--alert-bg)" : "var(--pine-soft)"}
+        opacity="0.85"
+      />
+      <line
+        x1={roiX1}
+        y1={plotY}
+        x2={roiX1}
+        y2={plotY + plotH}
+        stroke={calDrift ? "var(--red)" : "var(--pine)"}
+        strokeWidth="1.2"
+        strokeDasharray="3 2"
+      />
+      <line
+        x1={roiX2}
+        y1={plotY}
+        x2={roiX2}
+        y2={plotY + plotH}
+        stroke={calDrift ? "var(--red)" : "var(--pine)"}
+        strokeWidth="1.2"
+        strokeDasharray="3 2"
+      />
+      <text
+        x={(roiX1 + roiX2) / 2}
+        y={plotY + 10}
+        textAnchor="middle"
+        fontSize="8.5"
+        fontWeight="700"
+        fill={calDrift ? "var(--alert-ink)" : "var(--pine)"}
+      >
+        ROI 662
+      </text>
+
+      {/* Live histogram trace or standby baseline */}
+      {polyPoints ? (
+        <>
+          <polygon points={fillPoints} fill={traceFill} opacity="0.45" />
+          <polyline
+            points={polyPoints}
+            fill="none"
+            stroke={traceStroke}
+            strokeWidth="2"
+            strokeLinejoin="round"
+          />
+          {activePeakCh !== null && (
+            <>
+              <line
+                x1={chToX(activePeakCh)}
+                y1={plotY + 13}
+                x2={chToX(activePeakCh)}
+                y2={plotY + plotH}
+                stroke={calDrift ? "var(--red)" : "var(--warn-ink)"}
+                strokeWidth="1.2"
+                strokeDasharray="2 2"
+              />
+              <text
+                x={Math.max(plotX + 38, chToX(activePeakCh) - 6)}
+                y={plotY + 23}
+                textAnchor="end"
+                fontSize="8.5"
+                fontWeight="700"
+                fill={calDrift ? "var(--alert-ink)" : "var(--graph-text)"}
+              >
+                ch {activePeakCh.toFixed(0)}
+                {calDrift ? " DRIFT" : ""}
+              </text>
+            </>
+          )}
+          {activePeak1332Ch !== null && (
+            <text
+              x={Math.min(plotX + plotW - 6, chToX(activePeak1332Ch))}
+              y={plotY + 23}
+              textAnchor="middle"
+              fontSize="8.5"
+              fontWeight="700"
+              fill="var(--legend-tertiary)"
+            >
+              1332→ch {activePeak1332Ch.toFixed(0)}
+            </text>
+          )}
+          {dtAlert && spectrumKind === "sample" && (
+            <text
+              x={chToX(1324)}
+              y={plotY + 46}
+              textAnchor="middle"
+              fontSize="8.5"
+              fontWeight="700"
+              fill="var(--alert-ink)"
+            >
+              Pileup sum-tail
+            </text>
+          )}
+        </>
+      ) : (
+        <>
+          <line
+            x1={plotX + 6}
+            y1={plotY + plotH - 8}
+            x2={plotX + plotW - 6}
+            y2={plotY + plotH - 8}
+            stroke="var(--graph-border)"
+            strokeWidth="1.4"
+            strokeDasharray="5 4"
+          />
+          <text
+            x={plotX + plotW / 2}
+            y={plotY + plotH / 2 + 4}
+            textAnchor="middle"
+            fontSize="10"
+            fill="var(--muted)"
+          >
+            Acquire blank, check-source, or sample spectrum to plot MCA
+            histogram
+          </text>
+        </>
+      )}
+
+      {/* X-axis baseline & channel ticks */}
+      <line
+        x1={plotX}
+        y1={plotY + plotH}
+        x2={plotX + plotW}
+        y2={plotY + plotH}
+        stroke="var(--graph-axis)"
+        strokeWidth="1.2"
+      />
+      {[0, 400, 662, 1000, 1332, 1600].map((ch) => (
+        <text
+          key={ch}
+          x={chToX(ch)}
+          y="137"
+          textAnchor={ch === 0 ? "start" : ch === 1600 ? "end" : "middle"}
+          fontSize="8.5"
+          fill="var(--muted)"
+        >
+          {ch === 1600 ? "1600 ch" : String(ch)}
+        </text>
+      ))}
+
+      {/* Right bottom card: Currie MDA & Paired Net-Count Status */}
+      <rect
+        x="184"
+        y="156"
+        width="442"
+        height="52"
+        rx="6"
+        fill={themeFill(mdaState)}
+        stroke={themeStroke(mdaState)}
+        strokeWidth="1.5"
+      />
+      <text
+        x="196"
+        y="174"
+        fontSize="10.5"
+        fontWeight="700"
+        fill="var(--graph-text)"
+      >
+        Currie Lc / Ld &amp; Paired Net Counts
+      </text>
+      <text x="196" y="194" fontSize="9.5" fill="var(--graph-text)">
+        {curDone
+          ? `Net: ${netCps !== null ? `${netCps.toFixed(2)} cps` : "—"} · Lc: ${lcCounts !== null ? lcCounts.toFixed(1) : "—"} · Ld: ${ldCounts !== null ? ldCounts.toFixed(1) : "—"} cts`
+          : "Acquire blank + sample, then compute paired-time Currie MDA"}
+      </text>
+
+      {/* Currie MDA status badge inside SVG */}
+      <rect
+        x="492"
+        y="163"
+        width="124"
+        height="38"
+        rx="5"
+        fill="var(--paper)"
+        stroke={themeStroke(mdaState)}
+        strokeWidth="1.5"
+      />
+      <text
+        x="554"
+        y="179"
+        textAnchor="middle"
+        fontSize="10"
+        fontWeight="700"
+        fill={themeInk(mdaState)}
+      >
+        {curDone && mdaBq !== null
+          ? `MDA ${mdaBq.toFixed(2)} Bq`
+          : "Currie MDA"}
+      </text>
+      <text
+        x="554"
+        y="194"
+        textAnchor="middle"
+        fontSize="9.5"
+        fontWeight="700"
+        fill={themeInk(mdaState)}
+      >
+        {!curDone ? "PENDING" : mdaPass ? "PASS (≤ 2.50)" : "FAIL (< MDA)"}
+      </text>
+    </>
+  );
+
+  return {
+    heading: "Synthetic gamma MCA spectrum, dead-time & Currie MDA schematic",
+    caption:
+      "Displays HV bias/interlock state, MCA dead-time and pileup gauges, live √counts energy spectrum against the fixed 662 keV ROI, and paired-time Currie MDA pass/fail status.",
+    badges,
+    svg,
+  };
+}

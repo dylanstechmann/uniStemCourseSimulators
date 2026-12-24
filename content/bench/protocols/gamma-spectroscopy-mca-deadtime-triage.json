@@ -1,0 +1,404 @@
+{
+  "schema_version": "1.0",
+  "id": "gamma-spectroscopy-mca-deadtime-triage",
+  "version": "0.1.0",
+  "title": "Gamma-ray MCA calibration, dead-time & Currie MDA triage",
+  "layer": 2,
+  "summary": "Operate a synthetic teaching multichannel analyzer (MCA) gamma-spectroscopy bench: verify the HV bias interlock before counting, acquire a paired blank background spectrum, run a dual-line 662/1332 keV energy-calibration check, acquire a sample spectrum with configurable geometry and shaping time, audit non-paralyzable dead-time and pulse pileup, compute paired-time Currie Lc/Ld/MDA, park HV bias safely to 0 V, and diagnose calibration drift, dead-time overload, or elevated-background MDA failure.",
+  "scenario": "A synthetic teaching NaI(Tl)-style multichannel analyzer (MCA, 1600 channels, nominal 1.000 keV/ch, fixed 662 keV ROI ch 620–704) is queued for pre-run QA and unknown sample screening. Strictly a synthetic pedagogical simulation — non-operational, non-radiological-licensing, non-dosimetry, and contains no real radioisotope handling instructions. Verify the HV interlock to ramp synthetic bias to 900 V, acquire a paired blank background spectrum (recommended 300 s live time), verify linear energy calibration against synthetic 662 keV and 1332 keV reference lines (tolerance ±10 keV), measure the unknown synthetic sample at standard screening geometry (10 cm standoff, 2.0 µs shaping time, 300 s live time), check MCA dead-time (< 15%) and pileup ratio (≤ 2.5%), compute paired-time Currie Lc/Ld/MDA (method spec ≤ 2.50 Bq), park HV bias safely to 0 V before closing, and submit your diagnosis and corrective action.",
+  "guided_steps": [
+    "Run the HV bias and interlock check first to confirm the safety interlock loop is closed and ramp synthetic detector bias to the nominal 900 V plateau.",
+    "Acquire a paired blank background spectrum (recommended 300 s live time) to measure ambient ROI count rate (nominal ≤ 1.50 cps; elevated background will inflate Currie Lc/Ld/MDA).",
+    "Run the synthetic dual-line check-source energy calibration (662 keV & 1332 keV markers). Confirm linear slope near 1.000 keV/ch and centroid offsets within ±10 keV so the 662 keV peak sits centered in ROI ch 620–704.",
+    "Acquire the unknown synthetic sample spectrum at the standard screening geometry (10 cm source-to-detector distance, 2.0 µs shaping time, 300 s live time). If overload is suspected, you may also probe larger distance (e.g. 20 cm) or 1.0 µs shaping to observe inverse-square and resolving-time relief.",
+    "Audit MCA dead-time fraction (DT = 1 − LT/RT, limit < 15%) and upper-energy pileup sum-peak ratio (limit ≤ 2.5%) to distinguish high-rate pileup overload from healthy counting.",
+    "Compute dead-time-corrected gross and blank ROI rates plus paired-time Currie critical level Lc, detection limit Ld, and synthetic MDA against the ≤ 2.50 Bq method ceiling. Remember that results below Lc/MDA are reported as '< MDA', never as zero.",
+    "Ramp synthetic HV bias safely down to 0 V (parked standby) before concluding or servicing the detector chain.",
+    "Submit your MCA triage diagnosis and matching corrective action: release the spectrum only when calibration, dead-time/pileup, and Currie MDA all pass on a nominal run."
+  ],
+  "parameters": [
+    {
+      "name": "nominal_hv_bias_v",
+      "value": 900.0,
+      "unit": "V",
+      "label": "Nominal synthetic detector HV bias plateau",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Representative synthetic scintillation-PMT teaching bias setpoint."
+      }
+    },
+    {
+      "name": "cal_low_kev",
+      "value": 662.0,
+      "unit": "keV",
+      "label": "Lower synthetic gamma energy calibration reference line",
+      "source": {
+        "kind": "cited",
+        "source_id": "rdm-bnl-nudat3",
+        "location": "Standard 662 keV gamma reference energy context for teaching calibration"
+      }
+    },
+    {
+      "name": "cal_high_kev",
+      "value": 1332.0,
+      "unit": "keV",
+      "label": "Upper synthetic gamma energy calibration reference line",
+      "source": {
+        "kind": "cited",
+        "source_id": "rdm-bnl-nudat3",
+        "location": "Standard 1332 keV gamma reference energy context for dual-line calibration"
+      }
+    },
+    {
+      "name": "cal_offset_tolerance_kev",
+      "value": 10.0,
+      "unit": "keV",
+      "label": "Maximum acceptable calibration centroid offset at 662 keV",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Pedagogical MCA calibration check tolerance keeping the 662 keV peak centered in its fixed ROI."
+      }
+    },
+    {
+      "name": "roi_low_ch",
+      "value": 620,
+      "unit": "ch",
+      "label": "Lower channel bound of fixed 662 keV photopeak ROI",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Nominal ±42 channel window around channel 662 for a ~7.5% FWHM teaching scintillator."
+      }
+    },
+    {
+      "name": "roi_high_ch",
+      "value": 704,
+      "unit": "ch",
+      "label": "Upper channel bound of fixed 662 keV photopeak ROI",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Nominal ±42 channel window around channel 662 for a ~7.5% FWHM teaching scintillator."
+      }
+    },
+    {
+      "name": "nominal_bg_roi_max_cps",
+      "value": 1.5,
+      "unit": "cps",
+      "label": "Nominal ambient ROI background ceiling",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Teaching QC threshold separating nominal shielded background (~0.8 cps) from elevated background."
+      }
+    },
+    {
+      "name": "deadtime_limit_pct",
+      "value": 15.0,
+      "unit": "%",
+      "label": "Maximum acceptable MCA dead-time fraction",
+      "source": {
+        "kind": "cited",
+        "source_id": "rdm-mit-ocw-22-s902-syllabus",
+        "location": "Dead-time loss regime and non-paralyzable live-time correction bounds"
+      }
+    },
+    {
+      "name": "pileup_ratio_limit_pct",
+      "value": 2.5,
+      "unit": "%",
+      "label": "Maximum acceptable upper-tail pileup sum-peak ratio",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Pedagogical threshold flagging random coincidence pileup distortion."
+      }
+    },
+    {
+      "name": "adc_base_deadtime_us",
+      "value": 8.0,
+      "unit": "µs",
+      "label": "Synthetic MCA ADC fixed conversion dead-time",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Combined with 6 × shaping_time_us to model non-paralyzable pulse-processing dead-time."
+      }
+    },
+    {
+      "name": "nominal_distance_cm",
+      "value": 10.0,
+      "unit": "cm",
+      "label": "Standard calibrated source-to-detector standoff distance",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Reference geometry for synthetic efficiency calibration and screening."
+      }
+    },
+    {
+      "name": "photopeak_efficiency_10cm",
+      "value": 0.15,
+      "unit": "dimensionless",
+      "label": "Synthetic 662 keV photopeak efficiency at 10 cm",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Scales inversely with standoff distance squared as (10 / d)^2 in this teaching model."
+      }
+    },
+    {
+      "name": "emission_probability",
+      "value": 0.85,
+      "unit": "dimensionless",
+      "label": "Synthetic 662 keV gamma emission probability P_gamma",
+      "source": {
+        "kind": "simulation-typical",
+        "note": "Standard pedagogical branching fraction for the synthetic 662 keV reference line."
+      }
+    },
+    {
+      "name": "mda_target_bq",
+      "value": 2.5,
+      "unit": "Bq",
+      "label": "Target synthetic Currie minimum detectable activity (MDA) ceiling",
+      "source": {
+        "kind": "cited",
+        "source_id": "rdm-mit-ocw-22-09",
+        "location": "Currie critical level Lc, detection limit Ld, and minimum detectable activity (MDA) method specification"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "verify_hv_and_interlock_status",
+      "label": "Verify HV interlock & ramp bias (900 V)",
+      "params": []
+    },
+    {
+      "name": "acquire_background_spectrum",
+      "label": "Acquire paired blank background spectrum",
+      "params": [
+        {
+          "name": "live_time_s",
+          "label": "Background live time",
+          "type": "number",
+          "min": 60,
+          "max": 1200,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "name": "run_check_source_energy_cal",
+      "label": "Run dual-line 662/1332 keV energy calibration",
+      "params": []
+    },
+    {
+      "name": "measure_sample_spectrum",
+      "label": "Acquire unknown sample MCA spectrum",
+      "params": [
+        {
+          "name": "distance_cm",
+          "label": "Source-to-detector distance",
+          "type": "number",
+          "min": 5,
+          "max": 30,
+          "unit": "cm"
+        },
+        {
+          "name": "shaping_time_us",
+          "label": "Amplifier shaping time",
+          "type": "choice",
+          "options": [
+            { "value": "2.0", "label": "2.0 µs (nominal screening)" },
+            { "value": "1.0", "label": "1.0 µs (fast, lower dead-time)" },
+            { "value": "4.0", "label": "4.0 µs (slow, higher dead-time)" }
+          ]
+        },
+        {
+          "name": "live_time_s",
+          "label": "Sample preset live time",
+          "type": "number",
+          "min": 60,
+          "max": 1200,
+          "unit": "s"
+        }
+      ]
+    },
+    {
+      "name": "check_deadtime_and_pileup_ratio",
+      "label": "Audit MCA dead-time % & pileup ratio",
+      "params": []
+    },
+    {
+      "name": "compute_currie_mda_and_net_counts",
+      "label": "Compute Currie Lc/Ld/MDA & net counts",
+      "params": []
+    },
+    {
+      "name": "park_hv_bias_safe",
+      "label": "Park HV bias safely to 0 V standby",
+      "params": []
+    },
+    {
+      "name": "submit_mca_triage_diagnosis",
+      "label": "Submit MCA triage diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "MCA triage finding",
+          "type": "choice",
+          "options": [
+            {
+              "value": "nominal-calibrated-mda-pass",
+              "label": "Nominal calibration, low dead-time (< 15%), and Currie MDA pass"
+            },
+            {
+              "value": "gain-calibration-drift",
+              "label": "Amplifier/PMT gain calibration drift (662/1332 keV shifted off ROI)"
+            },
+            {
+              "value": "deadtime-pileup-overload",
+              "label": "Elevated dead-time (> 15%) and pulse pileup overload"
+            },
+            {
+              "value": "elevated-background-mda-failure",
+              "label": "Elevated ambient background inflating Currie Ld/MDA above limit"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "accept-spectrum-and-release",
+              "label": "Accept calibrated synthetic spectrum & Currie result"
+            },
+            {
+              "value": "recalibrate-gain-and-reacquire",
+              "label": "Recalibrate HV/amplifier gain and re-acquire spectrum"
+            },
+            {
+              "value": "increase-standoff-or-shorten-shaping",
+              "label": "Increase standoff distance and/or shorten shaping time to reduce dead-time"
+            },
+            {
+              "value": "remediate-shielding-background-and-recount",
+              "label": "Remediate shielding/stray background and recount paired blank & sample"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "hv-interlock-verified-first",
+      "severity": "critical",
+      "description": "Verify the detector HV interlock and ramp synthetic HV bias to the nominal plateau before acquiring MCA spectra.",
+      "rationale": "Confirming the HV-inhibit interlock and bias plateau prevents uncalibrated counting and protects detector electronics.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "background-spectrum-acquired",
+      "severity": "major",
+      "description": "Acquire a paired blank background spectrum under the same ROI settings before evaluating net counts and Currie limits.",
+      "rationale": "Paired blank subtraction requires a measured background count and live time to compute scaled blank expectation and paired variance.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rdm-mit-ocw-22-09",
+        "location": "Paired blank counting and background variance propagation"
+      }
+    },
+    {
+      "id": "energy-calibration-checked",
+      "severity": "critical",
+      "description": "Run the dual-line 662 keV / 1332 keV check-source calibration to verify channel-to-energy linearity and ROI alignment.",
+      "rationale": "Amplifier or PMT gain drift shifts photopeaks outside fixed ROIs, causing false non-detects or misidentified spectral lines.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rdm-purdue-nucl-205",
+        "location": "Dual-line MCA energy calibration and gain-stability verification context"
+      }
+    },
+    {
+      "id": "sample-spectrum-acquired",
+      "severity": "major",
+      "description": "Acquire the synthetic sample MCA spectrum with explicit standoff geometry, shaping time, and live-time settings.",
+      "rationale": "Documented geometry, pulse-shaping time, and live time are required to interpret dead-time losses, efficiency, and activity.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "deadtime-and-pileup-audited",
+      "severity": "critical",
+      "description": "Audit MCA dead-time fraction (DT < 15%) and upper-tail pileup sum-peak ratio (≤ 2.5%) before trusting peak counts.",
+      "rationale": "High count rates distort pulse heights via random pileup and invalidate linear dead-time approximations even when live-time clocks run.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rdm-mit-ocw-22-s902-syllabus",
+        "location": "Dead-time loss, resolving time, and spectral pileup diagnostics"
+      }
+    },
+    {
+      "id": "currie-mda-evaluated",
+      "severity": "critical",
+      "description": "Compute dead-time-corrected gross and blank ROI rates along with paired-time Currie Lc, Ld, and MDA.",
+      "rationale": "Separating critical level Lc from method detection limit Ld/MDA prevents false claims of zero activity when background inflates uncertainty.",
+      "source": {
+        "kind": "cited",
+        "source_id": "rdm-mit-ocw-22-09",
+        "location": "Currie decision level Lc, detection limit Ld, and MDA calculation"
+      }
+    },
+    {
+      "id": "hv-bias-parked-safe",
+      "severity": "critical",
+      "description": "Ramp synthetic HV bias safely down to 0 V standby before concluding the MCA triage session.",
+      "rationale": "Leaving high voltage energized on an unattended or faulted detector bench risks electronics damage and unsafe servicing.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "mca-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden MCA bench condition accurately from calibration, dead-time/pileup, background, and Currie MDA evidence.",
+      "rationale": "Accurate root-cause attribution separates electronic gain drift, count-rate geometry overload, and ambient shielding/background issues.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    },
+    {
+      "id": "corrective-action-safe",
+      "severity": "critical",
+      "description": "Accept and release the spectrum only when all checks pass on a healthy run; otherwise select the matching corrective action.",
+      "rationale": "Releasing a gain-drifted, pileup-overloaded, or MDA-failed spectrum corrupts quantitative spectroscopy reporting.",
+      "source": {
+        "kind": "simulation-typical"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "rdm-mit-ocw-22-09",
+      "use": "Conceptual comparator for gamma-ray spectroscopy, MCA pulse processing, counting statistics, and Currie Lc/Ld/MDA methodology."
+    },
+    {
+      "source_id": "rdm-mit-ocw-22-s902-syllabus",
+      "use": "Conceptual comparator for detector dead-time models, live-time correction, and counting uncertainty propagation."
+    },
+    {
+      "source_id": "rdm-purdue-nucl-205",
+      "use": "Undergraduate laboratory curriculum comparator for dual-line MCA energy calibration and spectroscopy QC workflows."
+    },
+    {
+      "source_id": "rdm-bnl-nudat3",
+      "use": "Reference context for standard 662 keV and 1332 keV gamma calibration energy markers (no ENSDF records imported)."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic teaching MCA simulation — NOT operational radiological instrumentation guidance, regulatory licensing, personnel dosimetry, or real radioisotope handling instructions.",
+    "Uses a simplified 64-bin synthetic Gaussian-plus-Compton spectrum, non-paralyzable dead-time approximation, inverse-square point efficiency scaling, and Gaussian Currie Lc/Ld formulas rather than full Monte Carlo detector-response transport or nuclide-library unfolding.",
+    "Real gamma-spectroscopy laboratories operate under licensed radiation-safety programs, calibrated check sources, documented quality-assurance manuals, and trained supervision."
+  ]
+}

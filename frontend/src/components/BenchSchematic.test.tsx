@@ -41,8 +41,8 @@ describe("BenchSchematic", () => {
     ]);
   }, 30_000);
 
-  it("renders nothing for unknown protocols and registers all 32 schematic protocols", () => {
-    expect(SCHEMATIC_PROTOCOLS.size).toBe(32);
+  it("renders nothing for unknown protocols and registers all 33 schematic protocols", () => {
+    expect(SCHEMATIC_PROTOCOLS.size).toBe(33);
     const { container } = render(
       <BenchSchematic run={makeRun("nonexistent-bench-protocol", [])} />,
     );
@@ -1407,10 +1407,189 @@ describe("BenchSchematic", () => {
     audit.unmount();
   });
 
-  it("covers all 82 catalog courses in benchCatalog.ts and registers schematics for all 32 protocols", () => {
+  it("renders gamma-spectroscopy MCA schematic cleanly in neutral and active fault states using theme CSS variables", async () => {
+    const neutral = render(
+      <BenchSchematic
+        run={makeRun("gamma-spectroscopy-mca-deadtime-triage", [
+          {
+            title: "Synthetic gamma MCA bench",
+            rows: [
+              ["HV bias & interlock", "OFF (0 V) — interlock not verified"],
+              ["Paired blank background", "not acquired"],
+              ["Dual-line energy calibration", "not run"],
+              ["Sample MCA acquisition", "not acquired"],
+              ["Dead-time & pileup check", "not checked"],
+              ["Currie Lc / Ld & MDA", "not computed"],
+            ],
+          },
+        ])}
+      />,
+    );
+    expect(
+      await screen.findByRole("img", {
+        name: "Synthetic gamma MCA spectrum, dead-time & Currie MDA schematic",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("HV: 0 V (Unverified)")).toBeInTheDocument();
+    expect(screen.queryByText(/DRIFT|OVERLOAD|FAIL/)).toBeNull();
+    neutral.unmount();
+
+    const sampleBins = Array.from({ length: 64 }, (_, i) => {
+      const ch = (i + 0.5) * 25;
+      const peak = Math.round(900 * Math.exp(-0.5 * ((ch - 585) / 24) ** 2));
+      return 40 + peak;
+    });
+    const active = render(
+      <BenchSchematic
+        run={makeRun(
+          "gamma-spectroscopy-mca-deadtime-triage",
+          [
+            {
+              title: "Synthetic gamma MCA bench",
+              rows: [
+                ["HV bias & interlock", "ENABLED (900 V) — interlock PASS"],
+                [
+                  "Paired blank background",
+                  "7.85 cps in ROI (N_b=2355 in 300 s) [ELEVATED]",
+                ],
+                [
+                  "Dual-line energy calibration",
+                  "662→ch 585.6 (-76.4 keV), 1332→ch 1178.2, slope 1.131 keV/ch (DRIFT ALERT)",
+                ],
+                [
+                  "Sample MCA acquisition",
+                  "10 cm, 2 µs, LT 300 s (RT 510.2 s), peak ch 585.4, gross ROI 2410",
+                ],
+                [
+                  "Dead-time & pileup check",
+                  "DT 41.2% (LT 58.8%), pileup 12.6% (OVERLOAD ALERT)",
+                ],
+                [
+                  "Currie Lc / Ld & MDA",
+                  "net 0.18 cps, Lc 113.0, Ld 228.7, MDA 5.98 Bq (FAIL / < MDA)",
+                ],
+              ],
+            },
+          ],
+          [
+            {
+              index: 0,
+              name: "run_check_source_energy_cal",
+              label: "Run dual-line energy calibration",
+              params: {},
+              clock_minutes: 3,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Drift detected.",
+                  data: {
+                    spectrum_kind: "check-source",
+                    ch_662: 585.6,
+                    ch_1332: 1178.2,
+                    offset_662_kev: -76.4,
+                    cal_pass: false,
+                    spectrum_bins: sampleBins,
+                  },
+                },
+              ],
+            },
+            {
+              index: 1,
+              name: "measure_sample_spectrum",
+              label: "Acquire sample MCA spectrum",
+              params: {
+                distance_cm: 10,
+                shaping_time_us: "2.0",
+                live_time_s: 300,
+              },
+              clock_minutes: 8,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Sample spectrum acquired.",
+                  data: {
+                    spectrum_kind: "sample",
+                    peak_channel: 585.4,
+                    deadtime_pct: 41.2,
+                    livetime_pct: 58.8,
+                    pileup_ratio_pct: 12.6,
+                    spectrum_bins: sampleBins,
+                  },
+                },
+              ],
+            },
+            {
+              index: 2,
+              name: "check_deadtime_and_pileup_ratio",
+              label: "Audit dead-time & pileup",
+              params: {},
+              clock_minutes: 8.5,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Dead-time overload.",
+                  data: {
+                    deadtime_pct: 41.2,
+                    livetime_pct: 58.8,
+                    pileup_ratio_pct: 12.6,
+                    deadtime_pass: false,
+                    pileup_pass: false,
+                  },
+                },
+              ],
+            },
+            {
+              index: 3,
+              name: "compute_currie_mda_and_net_counts",
+              label: "Compute Currie MDA",
+              params: {},
+              clock_minutes: 9,
+              events: [
+                {
+                  kind: "readout",
+                  text: "Currie MDA fail.",
+                  data: {
+                    net_roi_cps: 0.18,
+                    lc_counts: 113.0,
+                    ld_counts: 228.7,
+                    mda_bq: 5.98,
+                    mda_pass: false,
+                  },
+                },
+              ],
+            },
+          ],
+        )}
+      />,
+    );
+
+    const svg = await screen.findByRole("img", {
+      name: "Synthetic gamma MCA spectrum, dead-time & Currie MDA schematic",
+    });
+    expect(
+      screen.getByText("HV: 900 V ON (Interlock PASS)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Energy cal: DRIFT (-76.4 keV)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Dead-time: 41.2% · Pileup: 12.6% (OVERLOAD)"),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Currie MDA: 5.98 Bq (FAIL / < MDA)"),
+    ).toBeInTheDocument();
+    expect(screen.getByText("FAIL (< MDA)")).toBeInTheDocument();
+    // Theme-aware backdrop uses CSS variable var(--graph-bg) rather than hardcoded white
+    const themeRect = svg.querySelector('rect[fill="var(--graph-bg)"]');
+    expect(themeRect).not.toBeNull();
+    expect(svg.querySelector('rect[fill="#ffffff"]')).toBeNull();
+    active.unmount();
+  });
+
+  it("covers all 82 catalog courses in benchCatalog.ts and registers schematics for all 33 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
-    expect(benchCatalog).toHaveLength(32);
+    expect(benchCatalog).toHaveLength(33);
 
     for (const proto of benchCatalog) {
       expect(SCHEMATIC_PROTOCOLS.has(proto.id)).toBe(true);

@@ -3348,11 +3348,11 @@ def test_bioprinting_check_all_four_conditions_and_api_registration(library, api
     assert checkpoint_map(bad_p)["shear-pressure-respected"] is False
     assert checkpoint_map(bad_p)["safe-print-disposition"] is False
 
-    # All 32 protocols visible via API
+    # All 33 protocols visible via API
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 32
+    assert len(ids) == 33
     assert {BIOREACTOR_DO, OPAMP_TRIAGE, BIOPRINT_CHECK}.issubset(ids)
 
 
@@ -3833,11 +3833,11 @@ def test_wave9b_enzyme_uvvis_triage_all_faults_and_api_listing(library, api):
         assert all(v is True for v in checkpoint_map(view).values())
     assert all(p == initial_panels[0] for p in initial_panels)
 
-    # All 5 Wave 9B protocols appear in public API listing (now 32 total with Wave 10A)
+    # All 5 Wave 9B protocols appear in public API listing (now 33 total with Wave 14D)
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 32
+    assert len(ids) == 33
     assert {DLS_TRIAGE, ELISA_TRIAGE, CONCRETE_TRIAGE, MICROGRID_TRIAGE, ENZYME_TRIAGE}.issubset(ids)
 
 
@@ -4017,8 +4017,168 @@ def test_wave10a_experimental_audit_triage_all_faults_and_api_listing(library, a
     resp = api.get("/api/v1/bench/protocols")
     assert resp.status_code == 200
     ids = {item["id"] for item in resp.json()}
-    assert len(ids) == 32
+    assert len(ids) == 33
     assert {AFM_TRIAGE, CALORIMETRY_TRIAGE, OSCILLATOR_TRIAGE, NUMERICAL_TRIAGE, AUDIT_TRIAGE}.issubset(ids)
+
+
+# Wave 14D: 33rd stateful bench protocol — Gamma-ray MCA calibration, dead-time & Currie MDA triage
+GAMMA_MCA_TRIAGE = "gamma-spectroscopy-mca-deadtime-triage"
+
+
+def test_wave14d_gamma_mca_deadtime_triage_all_faults_replay_and_safety_gates(library, api):
+    model = library.get(GAMMA_MCA_TRIAGE)
+    assert model is not None
+
+    expected_map = {
+        "none": ("nominal-calibrated-mda-pass", "accept-spectrum-and-release"),
+        "gain-calibration-drift": ("gain-calibration-drift", "recalibrate-gain-and-reacquire"),
+        "deadtime-pileup-overload": ("deadtime-pileup-overload", "increase-standoff-or-shorten-shaping"),
+        "elevated-background-mda-failure": (
+            "elevated-background-mda-failure",
+            "remediate-shielding-background-and-recount",
+        ),
+    }
+
+    initial_panels = []
+    for fault, (finding, corrective_action) in expected_map.items():
+        seed = seed_where(model, lambda h, f=fault: h["fault"] == f)
+        initial_view = replay(model, seed, "practice", []).view()
+        initial_panels.append(initial_view["panels"])
+
+        actions = [
+            act("verify_hv_and_interlock_status"),
+            act("acquire_background_spectrum", live_time_s=300),
+            act("run_check_source_energy_cal"),
+            act("measure_sample_spectrum", distance_cm=10, shaping_time_us="2.0", live_time_s=300),
+            act("check_deadtime_and_pileup_ratio"),
+            act("compute_currie_mda_and_net_counts"),
+            act("park_hv_bias_safe"),
+            act("submit_mca_triage_diagnosis", finding=finding, corrective_action=corrective_action),
+        ]
+        view = replay(model, seed, "practice", actions).view()
+        # Deterministic replay check
+        assert view == replay(model, seed, "practice", actions).view()
+        assert view["finished"] is True
+        assert view["debrief"]["all_critical_met"] is True
+        assert all(v is True for v in checkpoint_map(view).values())
+        assert any(fault in line for line in view["debrief"]["revealed"])
+
+        # Inspect telemetry data emitted by acquisition & diagnostic actions
+        cal_data = view["log"][2]["events"][0]["data"]
+        smp_data = view["log"][3]["events"][0]["data"]
+        dt_data = view["log"][4]["events"][0]["data"]
+        cur_data = view["log"][5]["events"][0]["data"]
+        assert len(smp_data["spectrum_bins"]) == 64
+        assert all(isinstance(b, int) and b >= 1 for b in smp_data["spectrum_bins"])
+
+        if fault == "none":
+            assert cal_data["cal_pass"] is True
+            assert dt_data["deadtime_pass"] is True
+            assert dt_data["pileup_pass"] is True
+            assert cur_data["mda_pass"] is True
+        elif fault == "gain-calibration-drift":
+            assert cal_data["cal_pass"] is False
+            assert abs(cal_data["offset_662_kev"]) > 10.0
+            assert smp_data["roi_capture_frac"] < 0.5
+        elif fault == "deadtime-pileup-overload":
+            assert dt_data["deadtime_pass"] is False
+            assert dt_data["deadtime_pct"] >= 15.0
+            assert dt_data["pileup_ratio_pct"] > 2.5
+        elif fault == "elevated-background-mda-failure":
+            assert view["log"][1]["events"][0]["data"]["elevated_bg"] is True
+            assert cur_data["mda_within_spec"] is False
+            assert cur_data["mda_bq"] > 2.5
+            assert cur_data["mda_pass"] is False
+
+    # Zero hidden-fault leakage in initial panels
+    assert all(p == initial_panels[0] for p in initial_panels)
+
+    # Physical inverse-square & shaping-time relief on deadtime-pileup-overload
+    seed_dt = seed_where(model, lambda h: h["fault"] == "deadtime-pileup-overload")
+    relief_view = replay(
+        model,
+        seed_dt,
+        "practice",
+        [
+            act("verify_hv_and_interlock_status"),
+            act("measure_sample_spectrum", distance_cm=10, shaping_time_us="2.0", live_time_s=300),
+            act("measure_sample_spectrum", distance_cm=20, shaping_time_us="1.0", live_time_s=300),
+            act("check_deadtime_and_pileup_ratio"),
+        ],
+    ).view()
+    dt_close = relief_view["log"][1]["events"][0]["data"]["deadtime_pct"]
+    dt_far = relief_view["log"][2]["events"][0]["data"]["deadtime_pct"]
+    assert dt_close >= 30.0
+    assert dt_far < 15.0
+
+    # Hard rejection when trying to count before HV interlock verification or compute Currie before spectra
+    seed_ok = seed_where(model, lambda h: h["fault"] == "none")
+    with pytest.raises(ActionRejected):
+        replay(model, seed_ok, "practice", [act("acquire_background_spectrum", live_time_s=300)])
+    with pytest.raises(ActionRejected):
+        replay(model, seed_ok, "practice", [act("run_check_source_energy_cal")])
+    with pytest.raises(ActionRejected):
+        replay(model, seed_ok, "practice", [act("check_deadtime_and_pileup_ratio")])
+    with pytest.raises(ActionRejected):
+        replay(
+            model,
+            seed_ok,
+            "practice",
+            [act("verify_hv_and_interlock_status"), act("compute_currie_mda_and_net_counts")],
+        )
+
+    # Leaving HV energized (no park_hv_bias_safe) fails hv-bias-parked-safe and corrective-action-safe
+    unparked = replay(
+        model,
+        seed_ok,
+        "guided",
+        [
+            act("verify_hv_and_interlock_status"),
+            act("acquire_background_spectrum", live_time_s=300),
+            act("run_check_source_energy_cal"),
+            act("measure_sample_spectrum", distance_cm=10, shaping_time_us="2.0", live_time_s=300),
+            act("check_deadtime_and_pileup_ratio"),
+            act("compute_currie_mda_and_net_counts"),
+            act(
+                "submit_mca_triage_diagnosis",
+                finding="nominal-calibrated-mda-pass",
+                corrective_action="accept-spectrum-and-release",
+            ),
+        ],
+    ).view()
+    cm_unparked = checkpoint_map(unparked)
+    assert cm_unparked["hv-bias-parked-safe"] is False
+    assert cm_unparked["corrective-action-safe"] is False
+    assert unparked["debrief"]["all_critical_met"] is False
+
+    # Releasing a gain-drifted run without diagnosis fails classification & corrective action
+    seed_drift = seed_where(model, lambda h: h["fault"] == "gain-calibration-drift")
+    bad_drift = replay(
+        model,
+        seed_drift,
+        "guided",
+        [
+            act("verify_hv_and_interlock_status"),
+            act("run_check_source_energy_cal"),
+            act("park_hv_bias_safe"),
+            act(
+                "submit_mca_triage_diagnosis",
+                finding="nominal-calibrated-mda-pass",
+                corrective_action="accept-spectrum-and-release",
+            ),
+        ],
+    ).view()
+    cm_bad = checkpoint_map(bad_drift)
+    assert cm_bad["mca-fault-classified"] is False
+    assert cm_bad["corrective-action-safe"] is False
+    assert bad_drift["debrief"]["all_critical_met"] is False
+
+    # Registered in public API listing (33 total)
+    resp = api.get("/api/v1/bench/protocols")
+    assert resp.status_code == 200
+    ids = {item["id"] for item in resp.json()}
+    assert len(ids) == 33
+    assert GAMMA_MCA_TRIAGE in ids
 
 
 

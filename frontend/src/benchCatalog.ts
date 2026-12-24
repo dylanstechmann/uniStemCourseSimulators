@@ -180,6 +180,18 @@ export const benchCatalog: BenchProtocolMeta[] = [
     ],
   },
   {
+    id: "gamma-spectroscopy-mca-deadtime-triage",
+    title: "Gamma-ray MCA calibration, dead-time & Currie MDA triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "radiation-detection-measurement",
+      "nuclear-systems-integration-capstone",
+      "nuclear-engineering",
+      "nuclear-thermal-hydraulics-materials",
+      "instrumentation-and-sensors",
+    ],
+  },
+  {
     id: "hplc-van-deemter-and-column-triage",
     title: "RP-HPLC van Deemter & column fault triage",
     category: "facilities-nuclear",
