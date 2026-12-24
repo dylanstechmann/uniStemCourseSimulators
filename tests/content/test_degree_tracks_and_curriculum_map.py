@@ -21,6 +21,12 @@ EXPECTED_TRACK_IDS = {
     "track-regenerative-medicine-bioengineering",
     "track-autonomous-labs-robotics",
     "track-lab-facilities-energy-nuclear-materials",
+    "track-nuclear-engineering-radiation-systems",
+    "track-electrical-computer-engineering",
+    "track-mechanical-thermal-materials-engineering",
+    "track-chemical-bioprocess-materials-engineering",
+    "track-molecular-drug-discovery-pharmacology",
+    "track-civil-structural-closed-loop-habitats",
 }
 
 WAVE3_PROMOTED_AND_NEW_IDS = {
@@ -107,7 +113,7 @@ def test_degree_tracks_and_new_catalog_nodes_validate_and_stay_acyclic():
 
     tracks = curriculum.get("degree_tracks", [])
     assert {t["id"] for t in tracks} == EXPECTED_TRACK_IDS
-    assert len(tracks) == 4
+    assert len(tracks) == 10
 
     catalog_nodes = {node["id"]: node for node in curriculum["catalog_only"]}
     assert len(catalog_nodes) == 0
