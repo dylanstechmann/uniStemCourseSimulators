@@ -1,6 +1,6 @@
 # Neutron Moderation, Elastic Scattering Kinematics, Logarithmic Energy Decrement, and Slowing-Down Density
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. Elastic Moderation and Lethargy Coordinates
 

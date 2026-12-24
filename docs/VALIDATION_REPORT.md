@@ -7338,3 +7338,61 @@ Merged remote `18d994f` (Wave 13a–13d: eight additional domain Study Tools, 32
 | `git diff --cached --check`; staged secrets guard | PASS; `secrets-guard: clean (67 file(s))`. |
 
 The full `tests/content/test_content_validation.py` file, full backend monorepo suite and full Playwright suite were not rerun in this combined pass. No independent subject review was performed; the previously reviewed nuclear scientific content was preserved, and no nuclear formula or content hunk was changed by conflict resolution. Counts measure authored material only and do not establish semester depth, measured workload, scientific correctness, radiation safety or university equivalence.
+
+## Nuclear systems integration capstone and facilities-nuclear Study Tools (2026-12-23)
+
+Wave 14 adds the eight-week `nuclear-systems-integration-capstone` package: eight lessons, 24 objectives, eight assessments, 48 practice questions, 40 retrieval cards, two substantive cases plus five zero-point project milestones. The capstone is integrated into the nuclear degree-track advanced pool, the core detector/shield/decay-heat integration project, the source registry (eight link-only `nsic-*` records), the settlement course-zone mapping and the existing `synthetic-radiation-shielding-interlock-audit` Bench Practice protocol. Six existing nuclear readings were deepened above 1,000 prose words, and NTHM worked-example arithmetic was corrected. Four facilities-nuclear Study Tools were added: `decay-heat-shutdown-budget`, `activation-saturation-activity`, `fuel-pin-radial-conduction` and `multilayer-shield-transmission`; catalog totals are now 59 Study Tools, 22 facilities-nuclear tools and 82 linked courses.
+
+The frozen settlement contribution and replay pins were not regenerated. `docs/COURSE_GAP_REPORT.md` and `docs/ASSESSMENT_CANDIDATE_REPORT.md` were regenerated with the new package; `docs/OBJECTIVE_RESPONSE_MODE_REPORT.md` was restored because its generator output switched an unrelated cell-biology report scope and did not belong in this wave.
+
+| Actual check | Result |
+| --- | --- |
+| `tools/validate_content.py` | PASS: **82 courses, 1,601 lessons, 10,270 questions, 6,552 cards, 497 cases; 0 errors and 0 warnings**. |
+| `test_nuclear_systems_integration_capstone_package.py` | PASS: **27 passed**. |
+| `test_content_validation.py::test_preserved_inventory_is_honest_partial` | PASS. The full module exceeded a 600 s timeout and was not used as evidence here. |
+| `test_degree_tracks_and_curriculum_map.py` | PASS: **8 passed** in 247 s. |
+| Settlement contribution tests | PASS: **36 passed**. |
+| Backend `test_content_repository.py`; `test_authored_items.py` + `test_variants.py`; `test_api.py` | PASS: **33 passed**; authored/variant suite passed; **44 passed**. |
+| Frontend `npm test` | PASS: **27 files, 362 tests in 59.49 s**. |
+| Frontend `npm run typecheck`, `npm run lint`, `npm run build` | PASS; ESLint and Prettier clean; production build passed with the existing chunk-size advisory. |
+| Playwright `e2e/study-tools.spec.ts` against local FastAPI + Vite | PASS: **6 tests in 47.9 s**, including all four new tools, SVG titles, sampled tables, zero API writes, keyboard controls, mobile overflow and axe WCAG 2.1 A/AA scans. |
+| `ruff check .`; `tools/check_security.py --bundle frontend/dist` | PASS; **3,917 source files, 0 findings**. |
+| `tools/objective_coverage.py --check`; `tools/assessment_candidates.py --check` | PASS for the two regenerated Wave 14 reports. |
+
+The full `tests/content/test_content_validation.py` module and full backend monorepo suite were not rerun. No independent subject review was performed. Counts measure authored material only and do not establish semester depth, numerical correctness, radiation safety, engineering adequacy or university equivalence. No commit, tag or push occurred.
+
+### Wave 14 review-fix validation (2026-12-23)
+
+The review blockers were corrected without changing the 82-course inventory. The capstone now uses a consistent 74-point assessment total (`8, 9, 8, 9, 9, 9, 22, 0`) with matching question sums, corrected Way-Wigner and combined-uncertainty values, a passing R2 audit classification, finite grading tolerances, normalized assay mass-fraction fields, and explicit source citations in all eight readings. The source registry and map now agree on eight mapped capstone records, including NIST XCOM and current DOE links, with MIT OCW's noncommercial share-alike license and link-only IAEA/DOE/NIST/NRC terms recorded. NE/NTHM moved to `0.3.0` with corrected slip, pressure, burnup, shielding and identifiability derivations. The multilayer-shield Study Tool accepts transparent layers and zero thickness, rejects inconsistent zero-tau buildup cases, handles underflow without reporting a false infinite rate, and accepts zero mu while rejecting negative values when drawing response curves.
+
+| Actual command/check | Result |
+| --- | --- |
+| `tools/validate_content.py --root .` | PASS: **82 courses, 1,601 lessons, 10,270 questions, 6,552 cards, 497 cases; 0 errors and 0 warnings**. |
+| `pytest -o addopts='' -q -n 4 tests/content/test_content_validation.py` | PASS: **107 passed in 801.73 s**. |
+| Capstone, NE, NTHM, RDM and lesson-link tests | PASS: **300 passed in 291.96 s**. |
+| Curriculum-map, assessment-candidate, settlement and course-archive tests | PASS: **36 passed in 226.03 s**. |
+| Full backend suite | PASS: **18,076 passed, 5 skipped in 166.12 s**. |
+| Frontend `npm test -- --run` | PASS: **27 files, 364 tests in 76.02 s**. |
+| Frontend `npm run typecheck`, `npm run lint`, `npm run build` | PASS; ESLint and Prettier clean; production build completed with the existing chunk-size advisory. |
+| `npx playwright test e2e/study-tools.spec.ts` against local FastAPI + Vite | PASS: **6 passed in 43.7 s**, including the new tools, zero API writes, mobile overflow and axe WCAG 2.1 A/AA checks. |
+| `ruff check .`; `tools/check_security.py --bundle frontend/dist` | PASS; **3,917 source files, 0 findings**. |
+| `tools/objective_coverage.py --check`; `tools/assessment_candidates.py --check`; `git diff --check` | PASS. |
+
+These are agent-run checks, not independent subject or safety review. Counts measure authored material only. No commit, tag or push occurred.
+
+## Release-integrity metadata correction (2026-12-24)
+
+A read-only scan of all 82 packages checked **1,584 assessments** and found exactly two declared-points versus question-bank-sum mismatches; both were straightforward assessment metadata errors and neither changed any question, answer key, card, case or CSV. `radiation-detection-measurement` `0.2.0` declared 9 points for `radiation-detection-measurement-10-practice`, while its seven items sum to 11 (`1+1+3+1+2+2+1`); the manifest now declares 11 and the package moves to `0.3.0`, with its history, syllabus, current version tables and package version assertion updated. `robotics` `0.9.0` declared 9 points for `robotics-1-practice`, while its three one-point items sum to 3; the manifest now declares 3 and the package moves to `0.9.1`, preserving the `0.9.0` snapshot as `docs/ROBOTICS_REVIEW_SNAPSHOT-0.9.0.md` and repinning the current snapshot to 39 files / 661,286 bytes, archive SHA-256 `c3659589e898fe58ef7b4add5175b984f880d1272fb38ee4a5675c81e66ec300`, manifest SHA-256 `9603577deb9884010f879a492b0e815aeb2d5313b75123bc8ec762fb15dfff9f`. Package regressions now assert that every RDM and robotics assessment's declared points equal the sum of its question-bank item points. The misleading capstone comment in `backend/tests/test_case_studio.py` now describes five milestone cases plus two substantive cases overall; the passing assertion of six cases beyond the base case remains unchanged. `docs/ASSESSMENT_CANDIDATE_REPORT.md` was regenerated and current version tables updated.
+
+| Actual command/check | Result |
+| --- | --- |
+| 82-package read-only assessment point-sum scan | **1,584 assessments checked; 2 mismatches found (RDM and robotics), 0 skipped; both corrected, 0 remaining**. |
+| RDM, capstone, robotics, course-archive and case-studio package tests (8 files) | PASS: **189 passed, 2 dependency-deprecation warnings in 41.54 s**. |
+| `tests/content/test_degree_tracks_and_curriculum_map.py`, `tests/content/test_assessment_candidates.py` | PASS: **18 passed in 199.81 s**. |
+| `tools/validate_content.py --root .` | PASS: **82 courses, 1,601 lessons, 10,270 questions, 6,552 cards, 497 cases; 0 errors, 0 warnings**. |
+| `tools/assessment_candidates.py --check`; `tools/objective_coverage.py --check`; `git diff --check` | PASS. |
+| `ruff check .` | PASS: `All checks passed!` |
+| `tools/check_security.py --bundle frontend/dist` | PASS: **3,918 source files, 0 findings**. |
+| Frontend and browser suites | Not rerun; no frontend files changed, so the prior 364 tests / 27 files and 6 Study Tools Playwright results remain applicable. |
+
+The full `tests/content/test_content_validation.py` module and full backend monorepo suite were not rerun in this follow-up. These are agent-run consistency checks, not independent subject or safety review. Counts measure authored material only. No commit, tag or push occurred.

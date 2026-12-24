@@ -60,6 +60,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | molecular-biology | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nanomedicine | partial | 17 | 51 | 120 | 68 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-engineering | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
+| nuclear-systems-integration-capstone | partial | 8 | 24 | 48 | 40 | 0 | 0 | 0 | 6 | 0 | 0 |
 | nuclear-thermal-hydraulics-materials | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | numerical-methods | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | organic-chemistry | partial | 23 | 68 | 155 | 84 | 0 | 0 | 0 | 4 | 0 | 0 |
@@ -88,7 +89,7 @@ comprehensive coverage. Every package is still `partial` and unreviewed.
 | tissue-engineered-drug-discovery | partial | 17 | 51 | 114 | 80 | 0 | 0 | 0 | 6 | 0 | 0 |
 | transport | partial | 25 | 68 | 150 | 85 | 0 | 0 | 0 | 7 | 0 | 0 |
 
-Totals: 81 packages, 1593 lessons, 4583 objectives, 10222 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 502 course outcomes that no lesson objective links to, 0 that no assessment lists.
+Totals: 82 packages, 1601 lessons, 4607 objectives, 10270 practice items, 0 lesson objectives with no assessment mapping, 0 with no practice item, 0 linked to no course outcome; 0 of 508 course outcomes that no lesson objective links to, 0 that no assessment lists.
 
 Each assessment with items lists the course outcomes its own items assess (item, then its tagged lesson objective,
 then that objective's outcome links), and `tools/validate_content.py` rejects an outcome that none of the

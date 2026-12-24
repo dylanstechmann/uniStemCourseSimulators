@@ -1,6 +1,6 @@
 # Radiation Damage Microstructure: Cascade Efficiency, Point-Defect Rate Theory, and Sink Strength
 
-**Course:** Nuclear Thermal-Hydraulics, Shielding & Fuel Materials (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no reactor licensing, operational startup, or regulatory qualification claims.
+**Course:** Nuclear Thermal-Hydraulics, Shielding & Fuel Materials (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no reactor licensing, operational startup, or regulatory qualification claims.
 
 ## 1. From Atomic Collision Cascades to Macroscopic Microstructure Evolution
 

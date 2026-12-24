@@ -1,0 +1,222 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nuclear-systems-integration-capstone",
+  "cases": [
+    {
+      "id": "nuclear-systems-integration-capstone:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 7). Set up the integrated audit pipeline: compute net count rate, activity with transmission, two-layer transmission, decay-heat proxy, centerline temperature, and fuel-cycle mass balance. Document units, formula choices, and missing-value handling.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-pipeline-criterion-1",
+          "criterion": "I computed each link with consistent units and stated whether activity included transmission.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-pipeline-criterion-2",
+          "criterion": "I preserved missing CSV values and documented skip or interpolation rules.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-pipeline-criterion-3",
+          "criterion": "I labeled every input synthetic-original and recorded formula assumptions.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 7). Reconcile rehearsal candidates R1 and R2 against the five screens and compare your arithmetic with the separate worked example. Explain the per-link failure pattern rather than reporting one aggregate score.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-1",
+        "nuclear-systems-integration-capstone-7-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-rehearsal-criterion-1",
+          "criterion": "I reproduced R1 and R2 values within rounding and compared them with the worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-rehearsal-criterion-2",
+          "criterion": "I reported each screen separately and identified which links failed.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-rehearsal-criterion-3",
+          "criterion": "I explained the physical or algebraic reason for each failure.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 7). Complete the screening table for P1 through P4, propagate the activity-chain uncertainty, and report below-screen or undefined results as bounds rather than detections.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-candidates-criterion-1",
+          "criterion": "I computed all audit links for every candidate and handled the negative-net row correctly.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-candidates-criterion-2",
+          "criterion": "I propagated counting, efficiency, emission-probability and transmission uncertainty into activity.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-candidates-criterion-3",
+          "criterion": "I reported the activity margin and its dominant uncertainty term.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone:project-m4-identifiability",
+      "prompt": "Capstone milestone 4 (suggested week 7). Perform a sensitivity and identifiability analysis: vary efficiency, attenuation, gap conductance and cooling time within stated ranges, determine which decisions flip, and explain why one count rate and one thickness cannot identify all parameters.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-2",
+        "nuclear-systems-integration-capstone-7-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-identifiability-criterion-1",
+          "criterion": "I varied at least four parameters and identified which pass/fail decisions are sensitive to each.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-identifiability-criterion-2",
+          "criterion": "I quantified a flip threshold or robustness margin for at least one near-boundary candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-identifiability-criterion-3",
+          "criterion": "I explained the activity-efficiency and mu-buildup degeneracies and proposed orthogonal probes.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 8). Write the scope and limitations section: state at least two idealizing assumptions, propose an analytical check for each, and separate synthetic threshold screening from radiation safety, licensing, waste classification, calibration traceability and human-dose compliance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-scope-criterion-1",
+          "criterion": "I stated at least two idealizations and a non-operational analytical check for each.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-scope-criterion-2",
+          "criterion": "I explicitly disclaimed safety, licensing, waste classification, traceability and dose compliance.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-scope-criterion-3",
+          "criterion": "I identified which unevaluated failure mode could dominate the conclusion.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone:case-integration-identifiability",
+      "prompt": "A synthetic station reports one net count rate, one two-layer transmission, one centerline temperature and a decay-heat proxy with an arbitrary scale. Explain quantitatively why these scalars do not uniquely identify activity, efficiency, attenuation, buildup, gap conductance and fuel conductivity. Compute the per-link screen results for P1 and P3, identify which pass/fail decisions are robust, and design orthogonal probes with an uncertainty budget. Do not make safety, licensing or calibration-traceability claims.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-1",
+        "nuclear-systems-integration-capstone-7-objective-2",
+        "nuclear-systems-integration-capstone-7-objective-3",
+        "nuclear-systems-integration-capstone-8-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "case-ident-criterion-1",
+          "criterion": "I showed that the count rate constrains only a product of activity, efficiency, emission probability and transmission, and that one thickness cannot separate attenuation from buildup.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-ident-criterion-2",
+          "criterion": "I computed P1 and P3 per-link results and distinguished robust from fragile screens.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-ident-criterion-3",
+          "criterion": "I proposed orthogonal probes such as a calibrated source, a second thickness, and a gap-conductance or fuel-temperature measurement, and compared separation with uncertainty.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-ident-criterion-4",
+          "criterion": "I separated model-consistent conclusions from safety, licensing and traceability claims.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone:case-fuel-cycle-proxy",
+      "prompt": "A synthetic fuel-cycle ledger provides feed, product and tails assays, burnup, heavy-metal mass, specific activity, cooling time, half-life and decay energy. Solve the binary mass balance, verify closure, compute burnup energy and a cooled activity and decay-heat proxy, and explain why none of these establishes waste classification, repository performance or a real fuel-cycle design. Identify the interface quantities shared with the reactor ledger.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-1",
+        "nuclear-systems-integration-capstone-6-objective-2",
+        "nuclear-systems-integration-capstone-6-objective-3",
+        "nuclear-systems-integration-capstone-8-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-fuel-criterion-1",
+          "criterion": "I solved product and tails mass from the assays and reported closure within the stated tolerance.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-fuel-criterion-2",
+          "criterion": "I computed burnup energy, cooled activity and decay-heat proxy with consistent unit conversions.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-fuel-criterion-3",
+          "criterion": "I identified heavy-metal mass and burnup as the reactor-to-fuel-cycle interface quantities.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-fuel-criterion-4",
+          "criterion": "I explicitly distinguished an activity proxy from waste classification, dose and repository performance.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 # Core Thermal Limits: Axial Cosine Heat Flux, 1D Fuel-Pin Conduction, and Coolant Enthalpy Rise
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. Connecting Neutron Flux to Linear Heat Generation Rate
 

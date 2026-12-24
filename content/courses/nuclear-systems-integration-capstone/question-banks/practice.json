@@ -1,0 +1,2120 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nuclear-systems-integration-capstone",
+  "license": "CC-BY-4.0",
+  "questions": [
+    {
+      "id": "nuclear-systems-integration-capstone-1:mission-energy",
+      "type": "numeric",
+      "prompt": "A synthetic mission needs 48 MWe at 0.40 conversion efficiency for 30.0 days. Calculate the required thermal energy in TJ. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 311.04,
+        "unit": "",
+        "tolerance": 1.5552,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "First divide electrical power by efficiency, then multiply by the duration in seconds and convert to TJ.",
+        "solution": "P_th = 48/0.40 = 120 MW; E = 120 MW * 30 d * 86400 s/d = 3.1104e14 J = 311.04 TJ.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1:coolant-flow",
+      "type": "numeric",
+      "prompt": "A 120 MWt single-phase coolant loop has cp = 5.5 kJ/(kg*K) and a 35.0 K temperature rise. Calculate the screening mass flow in kg/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 623.3766233766233,
+        "unit": "kg/s",
+        "tolerance": 3.1168831168831166,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use m_dot = P_th/(cp*Delta T) with P in watts.",
+        "solution": "m_dot = 1.20e8/(5500*35) = 623.4 kg/s.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1:boundary-select",
+      "type": "single_choice",
+      "prompt": "Which statement is the most defensible system-boundary declaration for a synthetic reactor-like heat source?",
+      "options": [
+        "The boundary includes the fuel, primary coolant, shield and defined heat sink, names each interface, and excludes licensing, waste classification and real operation.",
+        "The boundary includes every institution that might regulate the system because a wider boundary is always more rigorous.",
+        "The boundary includes only the fuel pin because all other components are outside the neutron calculation.",
+        "The boundary is unnecessary when the analysis uses SI units and a spreadsheet."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A useful boundary names interfaces, conserved quantities, time states and exclusions.",
+        "solution": "Option 0 states the physical system, the interfaces and the exclusions. A wider institutional boundary would introduce claims the model cannot support.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1:unit-ledger",
+      "type": "data_interpretation",
+      "prompt": "A synthetic ledger row gives 48 MWe, 0.40 efficiency, 30.0 days, cp = 5.5 kJ/(kg*K) and Delta T = 35.0 K. Enter numeric responses as bare numbers.",
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "thermal_power_mw",
+            "type": "numeric",
+            "answer": 120.0,
+            "unit": "",
+            "tolerance": 0.6,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "energy_tj",
+            "type": "numeric",
+            "answer": 311.04,
+            "unit": "",
+            "tolerance": 1.5552000000000001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convert electrical to thermal power first, then multiply by the duration in seconds.",
+        "solution": "P_th = 48/0.40 = 120 MW; E = 120 MW * 2.592e6 s = 311.04 TJ.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "thermal_power_mw",
+          "type": "numeric",
+          "prompt": "Required thermal power in MW.",
+          "points": 1,
+          "unit": ""
+        },
+        {
+          "id": "energy_tj",
+          "type": "numeric",
+          "prompt": "Integrated thermal energy in TJ.",
+          "points": 1,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1:interface-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about interfaces and time states in an integration ledger.",
+      "options": [
+        "A coolant pipe carrying enthalpy is an interface with a state, an owner and an uncertainty.",
+        "A burnup-averaged reactivity is automatically valid at startup because reactivity is dimensionless.",
+        "Mixing full-power flow with shutdown decay heat without relabeling the state is a ledger error.",
+        "A detector count rate outside a shield is an interface between the radiation and detection models."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Interfaces are where units, ownership or physical state changes.",
+        "solution": "Statements 0, 2 and 3 are correct. A cycle-average reactivity is not a startup value, even though both are dimensionless.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1:exclusion-select",
+      "type": "single_choice",
+      "prompt": "Which item is correctly excluded from the synthetic capstone boundary?",
+      "options": [
+        "Fuel-cycle feed/product/tails mass balance",
+        "A real facility licensing determination",
+        "Fuel-pin radial conduction",
+        "Two-layer shield transmission"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1
+      },
+      "feedback": {
+        "hint": "Separate an algebraic screening result from an institutional determination.",
+        "solution": "Licensing is an institutional determination outside the model. The other three are in-scope screening calculations.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2:six-factor",
+      "type": "numeric",
+      "prompt": "A synthetic core has eta=1.90, f=0.72, p=0.78, epsilon=1.04, fast non-leakage 0.96 and thermal non-leakage 0.97. Calculate k_eff. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 1.03337275392,
+        "unit": "",
+        "tolerance": 0.0051668637696,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply all six factors.",
+        "solution": "k_inf = 1.90*0.72*0.78*1.04 = 1.1097; k_eff = 1.1097*0.96*0.97 = 1.0334.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2:reactivity-pcm",
+      "type": "numeric",
+      "prompt": "A synthetic core has k_eff = 1.0025. Calculate its reactivity in pcm. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 249.37655860348596,
+        "unit": "",
+        "tolerance": 1.2468827930174298,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use rho = (k_eff - 1)/k_eff and multiply by 1e5.",
+        "solution": "rho = 0.0025/1.0025 = 0.0024938; in pcm this is 249.38 pcm.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2:burnup",
+      "type": "numeric",
+      "prompt": "A synthetic core produces 900,000 MWd of thermal energy from 30.0 t of heavy metal. Calculate the average burnup in MWd/kgHM. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 30.0,
+        "unit": "",
+        "tolerance": 0.15,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide MWd by heavy-metal mass in kilograms.",
+        "solution": "BU = 900000 MWd / 30000 kgHM = 30 MWd/kgHM. Convert tonnes to kilograms before dividing; the denominator convention is heavy metal, not total fuel mass.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2:reactivity-units",
+      "type": "data_interpretation",
+      "prompt": "A synthetic core has k_eff = 1.0025 and beta_eff = 0.0065. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "rho",
+            "type": "numeric",
+            "answer": 0.0024937655860348597,
+            "unit": "",
+            "tolerance": 1e-06,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "pcm",
+            "type": "numeric",
+            "answer": 249.37655860348596,
+            "unit": "",
+            "tolerance": 1.2468827930174298,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "dollars",
+            "type": "numeric",
+            "answer": 0.3836562440053631,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Convert the same rho three ways without recomputing k_eff from a rounded pcm value.",
+        "solution": "rho = 0.00249377; pcm = 249.3766; dollars = 0.00249377/0.0065 = 0.38366.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "rho",
+          "type": "numeric",
+          "prompt": "Enter the dimensionless reactivity rho.",
+          "points": 1,
+          "unit": ""
+        },
+        {
+          "id": "pcm",
+          "type": "numeric",
+          "prompt": "Enter the reactivity in pcm.",
+          "points": 1,
+          "unit": ""
+        },
+        {
+          "id": "dollars",
+          "type": "numeric",
+          "prompt": "Enter the reactivity in dollars.",
+          "points": 1,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2:feedback-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the six-factor and feedback screens.",
+      "options": [
+        "A negative fuel-temperature coefficient tends to reduce reactivity as fuel temperature rises.",
+        "A positive void coefficient always makes a reactor safer because voids remove absorber mass.",
+        "The six-factor product is a spatially collapsed screening model, not a lattice-code replacement.",
+        "Reporting reactivity in dollars requires the effective delayed-neutron fraction."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Keep the sign and scope of each feedback statement explicit.",
+        "solution": "Statements 0, 2 and 3 are correct. A positive void coefficient tends to increase reactivity, which is not automatically safer.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2:depletion-select",
+      "type": "single_choice",
+      "prompt": "Which statement best describes the capstone depletion proxy?",
+      "options": [
+        "It tracks a declared fissile fraction and fictitious absorber to show cycle reactivity allocation, not a real burnup chain.",
+        "It predicts the exact plutonium isotopic inventory at discharge.",
+        "It replaces a depletion code because the six-factor formula already contains all fission products.",
+        "It is valid only when the reactor is subcritical."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The proxy is a bookkeeping device, not an isotopic inventory calculation.",
+        "solution": "The proxy tracks declared fractions and is not a real burnup chain or plutonium inventory prediction.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3:surface-heat-flux",
+      "type": "numeric",
+      "prompt": "A fuel pin has a linear heat rate of 18.0 kW/m and a diameter of 9.5 mm. Calculate the average surface heat flux in MW/m^2. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.6031134685587612,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide q-prime by the circumference pi*D, with D in metres.",
+        "solution": "q-double-prime = 18000/(pi*0.0095) = 6.0311e5 W/m^2 = 0.60311 MW/m^2.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3:channel-delta-t",
+      "type": "numeric",
+      "prompt": "A synthetic channel receives 50.0 kW and carries 0.350 kg/s of coolant with cp = 5.5 kJ/(kg*K). Calculate the bulk temperature rise in K. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 25.974025974025977,
+        "unit": "K",
+        "tolerance": 0.12987012987012989,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use Delta T = P/(m_dot*cp).",
+        "solution": "Delta T = 50000/(0.35*5500) = 25.97 K.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3:way-wigner",
+      "type": "numeric",
+      "prompt": "A 3000 MWt core operated for 365 days. Using the finite-irradiation Way-Wigner screen 0.0622*(t^-0.2 - (t+T)^-0.2), calculate the decay-heat fraction at 1.0 day after shutdown as a percent. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.44375940946323483,
+        "unit": "%",
+        "tolerance": 0.001,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert both times to seconds before applying the exponent.",
+        "solution": "t = 86400 s, T = 3.1536e7 s; fraction = 0.0044376 = 0.4438%.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3:decay-heat-energy",
+      "type": "data_interpretation",
+      "prompt": "A 3000 MWt core operated for 365 days. At 1.0 day after shutdown, the finite-irradiation Way-Wigner fraction is used. Enter numeric responses as bare numbers.",
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "fraction_percent",
+            "type": "numeric",
+            "answer": 0.44375940946323483,
+            "unit": "%",
+            "tolerance": 0.001,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "power_mw",
+            "type": "numeric",
+            "answer": 13.312782283897045,
+            "unit": "",
+            "tolerance": 0.02,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "The fraction multiplies the pre-shutdown thermal power.",
+        "solution": "The fraction is 0.4438%; the power is 13.3128 MW.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "fraction_percent",
+          "type": "numeric",
+          "prompt": "Decay-heat fraction in percent.",
+          "points": 1,
+          "unit": "%"
+        },
+        {
+          "id": "power_mw",
+          "type": "numeric",
+          "prompt": "Decay-heat power in MW.",
+          "points": 1,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3:margin-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about thermal-hydraulic screening margins.",
+      "options": [
+        "A DNBR proxy compares an estimated CHF to a local heat flux and is not a licensed safety limit.",
+        "The average surface heat flux already includes axial and azimuthal peaking.",
+        "A decay-heat fraction without a time origin is not a useful input.",
+        "The coolant temperature rise depends on mass flow even when the power is fixed."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          2,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate an average from a peak and a model from a limit.",
+        "solution": "Statements 0, 2 and 3 are correct. An average heat flux does not include peaking.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3:decay-select",
+      "type": "single_choice",
+      "prompt": "Which decay-heat statement is most defensible for the capstone?",
+      "options": [
+        "Finite-irradiation Way-Wigner is a screening approximation and does not resolve individual fission products.",
+        "Way-Wigner is exact for every fuel history because the 0.066 coefficient is a physical constant.",
+        "Decay heat is negligible after one hour and can be omitted from every thermal budget.",
+        "Decay heat can be computed from burnup alone without a cooling time."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "The model is an approximation and needs an irradiation and cooling history.",
+        "solution": "Way-Wigner is a fitted screening approximation; it is not exact and needs an irradiation and cooling time.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4:centerline-temp",
+      "type": "numeric",
+      "prompt": "A synthetic pin has q-prime=18.0 kW/m, coolant 290 C, r_co=4.75 mm, r_ci=4.20 mm, k_clad=16 W/(m*K), h_gap=6000 W/(m^2*K), r_f=4.10 mm, k_f=3.5 W/(m*K), and h_film=30000 W/(m^2*K). Calculate the centerline temperature in C. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 857.8480114617013,
+        "unit": "",
+        "tolerance": 4.289240057308507,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Add the film, cladding, gap and fuel temperature rises to the coolant temperature.",
+        "solution": "Rises are 20.10, 22.03, 116.45 and 409.26 K; T_cl = 857.85 C.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4:gap-rise",
+      "type": "numeric",
+      "prompt": "For a pin with q-prime=18.0 kW/m, fuel radius 4.10 mm and gap conductance 6000 W/(m^2*K), calculate the gap temperature rise in K. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 116.4548364087039,
+        "unit": "K",
+        "tolerance": 0.5822741820435196,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use Delta T_gap = q-prime/(2*pi*r_f*h_gap).",
+        "solution": "Delta T_gap = 18000/(2*pi*0.0041*6000) = 116.45 K.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4:dpa",
+      "type": "numeric",
+      "prompt": "A synthetic cladding receives a fluence of 2.0e22 n/cm^2 with an effective displacement cross section of 3000 barns. Calculate the displacement-per-atom proxy. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 60.0,
+        "unit": "",
+        "tolerance": 0.3,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Convert barns to cm^2 with 1 barn = 1e-24 cm^2.",
+        "solution": "dpa = 2.0e22 * 3000 * 1e-24 = 60.000.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4:thermal-resistance",
+      "type": "data_interpretation",
+      "prompt": "A synthetic pin has q-prime=18.0 kW/m and the geometry and properties in the centerline example. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "film_rise_k",
+            "type": "numeric",
+            "answer": 20.10378228529204,
+            "unit": "K",
+            "tolerance": 0.1005189114264602,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "clad_rise_k",
+            "type": "numeric",
+            "answer": 22.033824817117342,
+            "unit": "K",
+            "tolerance": 0.11016912408558671,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "total_rise_k",
+            "type": "numeric",
+            "answer": 567.8480114617013,
+            "unit": "K",
+            "tolerance": 2.8392400573085066,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Each layer contributes a resistance times the same linear heat rate.",
+        "solution": "Film 20.10 K, clad 22.03 K, total 567.85 K.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "film_rise_k",
+          "type": "numeric",
+          "prompt": "Coolant-film temperature rise in K.",
+          "points": 1,
+          "unit": "K"
+        },
+        {
+          "id": "clad_rise_k",
+          "type": "numeric",
+          "prompt": "Cladding conduction temperature rise in K.",
+          "points": 1,
+          "unit": "K"
+        },
+        {
+          "id": "total_rise_k",
+          "type": "numeric",
+          "prompt": "Sum of all four temperature rises in K.",
+          "points": 1,
+          "unit": "K"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4:material-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the fuel-pin material screen.",
+      "options": [
+        "Displacement damage is not the same as helium production, oxidation or hydride embrittlement.",
+        "A swelling proxy with a square-root dpa fit is a phenomenological screen, not a failure criterion.",
+        "The gap conductance is a fixed material property that cannot change with burnup.",
+        "A centerline-temperature pass does not evaluate cladding creep rupture or pellet-cladding interaction."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate the modeled damage proxy from unevaluated failure modes.",
+        "solution": "Statements 0, 1 and 3 are correct. Gap conductance changes with burnup and fission-gas release.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4:failure-select",
+      "type": "single_choice",
+      "prompt": "A candidate passes the centerline-temperature screen. What may the memo correctly conclude?",
+      "options": [
+        "The candidate has passed one declared thermal screen, while other failure modes remain unevaluated.",
+        "The candidate is qualified for operation because centerline temperature is the only failure mode.",
+        "The cladding will not oxidize because the thermal screen passed.",
+        "The fuel is licensed because the calculated temperature is below 900 C."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A screen pass is narrower than a qualification or licensing conclusion.",
+        "solution": "The only supported conclusion is that one declared screen passed; other failure modes and institutional claims remain outside the model.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5:multilayer-transmission",
+      "type": "numeric",
+      "prompt": "A two-layer synthetic shield has 5.0 cm at mu=0.20 cm^-1 and B=1.05, then 2.0 cm at mu=0.25 cm^-1 and B=1.02. Calculate the product-form transmission. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0.23897240151896837,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply the two layer transmissions B*exp(-mu*x).",
+        "solution": "T = 1.05*exp(-1.0)*1.02*exp(-0.5) = 0.238972.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5:inferred-activity",
+      "type": "numeric",
+      "prompt": "A synthetic detector records a net 1.50 cps. The efficiency is 0.35, emission probability is 0.85, and the two-layer transmission is 0.238972. Calculate the inferred activity in Bq. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 21.098741003874796,
+        "unit": "Bq",
+        "tolerance": 0.10549370501937398,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the net rate by efficiency, emission probability and transmission.",
+        "solution": "A = 1.5/(0.35*0.85*0.238972) = 21.0987 Bq.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5:source-term-proxy",
+      "type": "numeric",
+      "prompt": "For a synthetic activity of 21.09 Bq, transmission 0.238972 and release fraction 1.0e-4 per second, calculate the source-term proxy in Bq/s. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0.000504201680672269,
+        "unit": "Bq/s",
+        "tolerance": 1e-09,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply activity by transmission and the declared release fraction.",
+        "solution": "Proxy = 21.09*0.238972*1e-4 = 0.000504 Bq/s under the stated convention.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5:transmission-tradeoff",
+      "type": "data_interpretation",
+      "prompt": "A two-layer synthetic shield has 5.0 cm at mu=0.20 cm^-1 and B=1.05, then 2.0 cm at mu=0.25 cm^-1 and B=1.02. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "layer1_t",
+            "type": "numeric",
+            "answer": 0.38627341323001446,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "layer2_t",
+            "type": "numeric",
+            "answer": 0.6186612729068861,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "total_t",
+            "type": "numeric",
+            "answer": 0.23897240151896837,
+            "unit": "",
+            "tolerance": 0.005,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compute each layer first, then multiply.",
+        "solution": "Layer transmissions are 0.386273 and 0.618661; total 0.238972.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "layer1_t",
+          "type": "numeric",
+          "prompt": "First-layer transmission B1*exp(-mu1*x1).",
+          "points": 1,
+          "unit": ""
+        },
+        {
+          "id": "layer2_t",
+          "type": "numeric",
+          "prompt": "Second-layer transmission B2*exp(-mu2*x2).",
+          "points": 1,
+          "unit": ""
+        },
+        {
+          "id": "total_t",
+          "type": "numeric",
+          "prompt": "Product of the two layer transmissions.",
+          "points": 1,
+          "unit": ""
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5:detection-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about detection-limit screening.",
+      "options": [
+        "A positive net count is not sufficient evidence of a detection when the result is below the MDA.",
+        "The MDA depends on blank counts, counting times, efficiency and emission probability.",
+        "A single count rate identifies activity and efficiency separately without a calibration.",
+        "A below-MDA result should be reported as an upper bound rather than a detected quantity."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Separate a positive count from a statistically supported detection.",
+        "solution": "Statements 0, 1 and 3 are correct. A single count rate cannot separate activity from efficiency.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5:shielding-select",
+      "type": "single_choice",
+      "prompt": "Which statement is the most defensible use of a two-layer transmission screen?",
+      "options": [
+        "It estimates a model-consistent transmission under declared buildup factors and does not establish shield adequacy or radiation safety.",
+        "It proves that a real shield meets a license condition because the product of two buildup factors is conservative.",
+        "It can identify attenuation and buildup separately from one thickness measurement.",
+        "It replaces a radiation-transport calculation for every energy and geometry."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A screening transmission is not an adequacy or licensing proof.",
+        "solution": "The screen is model-consistent only under its declared buildup factors; it is not a shield-adequacy or licensing determination.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-5"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6:product-mass",
+      "type": "numeric",
+      "prompt": "A synthetic separation ledger has feed 1000 kg at 0.0071, product at 0.045 and tails at 0.0025. Calculate the product mass in kg. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 108.23529411764706,
+        "unit": "kg",
+        "tolerance": 0.5411764705882353,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Use P = F*(xf-xw)/(xp-xw).",
+        "solution": "P = 1000*(0.0071-0.0025)/(0.045-0.0025) = 108.2353 kg.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6:feed-factor",
+      "type": "numeric",
+      "prompt": "For a synthetic product of 100.0 kg at 0.045, feed at 0.0071 and tails at 0.0025, calculate the required feed mass in kg. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 923.9130434782609,
+        "unit": "kg",
+        "tolerance": 4.619565217391305,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Rearrange the mass balance or multiply the feed factor by product mass.",
+        "solution": "F = 100*(0.045-0.0025)/(0.0071-0.0025) = 923.9130 kg.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6:burnup-energy",
+      "type": "numeric",
+      "prompt": "A synthetic fuel batch has 30.0 MWd/kgHM burnup and 30.0 t of heavy metal. Calculate the total burnup energy in PJ. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 77.76,
+        "unit": "",
+        "tolerance": 0.38880000000000003,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply burnup by heavy-metal mass, convert MWd to J, then convert to PJ.",
+        "solution": "900000 MWd * 8.64e10 J/MWd = 7.776e16 J = 77.76 PJ.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6:mass-balance",
+      "type": "data_interpretation",
+      "prompt": "A synthetic separation ledger has feed 1000 kg at 0.0071, product at 0.045 and tails at 0.0025. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-1"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "product_kg",
+            "type": "numeric",
+            "answer": 108.23529411764706,
+            "unit": "kg",
+            "tolerance": 0.5411764705882353,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "tails_kg",
+            "type": "numeric",
+            "answer": 891.7647058823529,
+            "unit": "kg",
+            "tolerance": 4.458823529411765,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "closure_kg",
+            "type": "numeric",
+            "answer": 0.0,
+            "unit": "kg",
+            "tolerance": 1e-09,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Solve product mass from the isotope balance, then use total mass for tails.",
+        "solution": "P = 108.2353 kg, W = 891.7647 kg, closure = 0.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "product_kg",
+          "type": "numeric",
+          "prompt": "Enter the product mass in kg.",
+          "points": 1,
+          "unit": "kg"
+        },
+        {
+          "id": "tails_kg",
+          "type": "numeric",
+          "prompt": "Enter the tails mass in kg.",
+          "points": 1,
+          "unit": "kg"
+        },
+        {
+          "id": "closure_kg",
+          "type": "numeric",
+          "prompt": "Mass-balance closure residual F - P - W in kg.",
+          "points": 1,
+          "unit": "kg"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6:fuel-cycle-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about the narrow fuel-cycle screen.",
+      "options": [
+        "The burnup denominator is heavy-metal mass, not total fuel mass.",
+        "Separative work and cascade stage design are outside the capstone boundary.",
+        "A waste proxy is a waste classification when it reports activity per kilogram.",
+        "Product and tails masses must sum to the feed mass within a declared tolerance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-2"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Keep mass balance, burnup and classification separate.",
+        "solution": "Statements 0, 1 and 3 are correct. An activity proxy is not a waste classification.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6:waste-proxy-select",
+      "type": "single_choice",
+      "prompt": "A synthetic fuel-cycle row reports 3.75e13 Bq after cooling. What is the defensible interpretation?",
+      "options": [
+        "A model-consistent activity proxy under the declared specific activity, mass, half-life and cooling time.",
+        "A regulatory waste classification because the activity is above an arbitrary threshold.",
+        "A human dose commitment because activity and dose are the same quantity.",
+        "A repository performance estimate because one effective half-life is conservative."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Activity is not dose, classification, or repository performance.",
+        "solution": "The number is an activity proxy under the stated model; it is not a classification, dose, or repository result.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7:audit-activity",
+      "type": "numeric",
+      "prompt": "A synthetic audit candidate has gross 1320 counts in 600 s, background 600 counts in 600 s, efficiency 0.35, emission probability 0.85 and two-layer transmission 0.559111. Calculate the inferred activity in Bq. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 7.214333560299964,
+        "unit": "Bq",
+        "tolerance": 0.03607166780149982,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Net rate is gross/time minus background/time; divide by efficiency, emission probability and transmission.",
+        "solution": "n = 2.2 - 1.0 = 1.2 cps; A = 1.2/(0.35*0.85*0.559111) = 7.2143 Bq.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7:audit-transmission",
+      "type": "numeric",
+      "prompt": "A synthetic audit candidate has 2.0 cm at mu=0.20 cm^-1 and B=1.05 followed by 1.0 cm at mu=0.25 cm^-1 and B=1.02. Calculate the product-form transmission. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-2"
+      ],
+      "solution_spec": {
+        "answer": 0.5591110269110482,
+        "unit": "",
+        "tolerance": 0.005,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply both layer transmissions.",
+        "solution": "T = 1.05*exp(-0.4)*1.02*exp(-0.25) = 0.559111.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7:audit-heat",
+      "type": "numeric",
+      "prompt": "A synthetic audit candidate has activity 7.21433 Bq, gamma energy 1.25 MeV, unit multiplicity and heat scale S=1.0e12. Calculate the decay-heat proxy in W. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 1.4448295825243291,
+        "unit": "W",
+        "tolerance": 0.007224147912621646,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Multiply S*A*E*multiplicity by 1.602e-13 J/MeV.",
+        "solution": "P = 1e12*7.21433*1.25*1*1.602e-13 = 1.4448 W.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7:audit-screens",
+      "type": "structured",
+      "prompt": "A synthetic audit candidate P1 has net rate 1.2 cps, activity 7.21 Bq, transmission 0.559, centerline temperature 763 C and heat proxy 1.445 W. Candidate R2 has net rate 0.5 cps, activity 2.461 Bq, transmission 0.6829, centerline temperature 984 C and heat proxy 0.493 W. The declared screens are net >=0.80 cps, activity <=10 Bq, transmission <=0.60, centerline <=900 C and heat <=4.0 W.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-1"
+      ],
+      "response_fields": [
+        {
+          "id": "p1_decision",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "How should P1 be classified against the declared screens?",
+          "options": [
+            "P1 passes all five declared screens under the stated model",
+            "P1 fails activity because 7.21 Bq is close to 10 Bq",
+            "P1 fails transmission because any value above 0.50 is unacceptable",
+            "P1 cannot be evaluated without a real calibration certificate"
+          ]
+        },
+        {
+          "id": "r2_decision",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "R2 has net 0.5 cps, activity 2.461 Bq, transmission 0.6829, centerline 984 C and heat proxy 0.493 W. What is the correct finding?",
+          "options": [
+            "R2 fails the rate, transmission and thermal screens while passing activity and heat",
+            "R2 passes because its activity is below 10 Bq",
+            "R2 fails only because its transmission is above 0.60",
+            "R2 is unidentifiable and cannot be screened at all"
+          ]
+        },
+        {
+          "id": "identifiability",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "A single transmission measurement at one thickness mainly fails to separate which pair?",
+          "options": [
+            "Attenuation coefficient and buildup factor",
+            "Count rate and counting time",
+            "Coolant temperature and pin radius",
+            "Feed assay and product assay in a closed mass balance"
+          ]
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "p1_decision",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "r2_decision",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "identifiability",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "p1_decision",
+            "criterion": "Reports the per-screen pass rather than converting a teaching screen into a certification.",
+            "points": 1,
+            "evidence": [
+              "net 1.2 >= 0.80",
+              "activity 7.21 <= 10",
+              "transmission 0.559 <= 0.60",
+              "temperature 763 <= 900",
+              "heat 1.445 <= 4.0"
+            ]
+          },
+          {
+            "id": "r2_decision",
+            "criterion": "Reports the per-link failure pattern instead of a single aggregate score.",
+            "points": 1,
+            "evidence": [
+              "net 0.5 < 0.80",
+              "transmission 0.6829 > 0.60",
+              "centerline 984 > 900",
+              "activity 2.461 <= 10",
+              "heat 0.493 <= 4.0"
+            ]
+          },
+          {
+            "id": "identifiability",
+            "criterion": "States the mu-buildup degeneracy and does not claim unique parameter identification.",
+            "points": 1,
+            "evidence": [
+              "one thickness gives one equation in mu and B",
+              "multi-thickness probe needed"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Compare each value to its own screen, then state which parameters one measurement cannot separate.",
+        "solution": "P1 passes all five screens nominally; R2 fails rate, transmission and thermal while passing activity and heat; one thickness cannot separate mu from B.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7:audit-uncertainty",
+      "type": "data_interpretation",
+      "prompt": "For a synthetic activity of 7.21433 Bq, counting uncertainty is 0.05 cps on a 1.2 cps net rate, efficiency uncertainty is 2.0%, emission-probability uncertainty is 0.5% and transmission uncertainty is 3.0%. Enter numeric responses as bare numbers.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "combined_rel_percent",
+            "type": "numeric",
+            "answer": 5.532730890899278,
+            "unit": "%",
+            "tolerance": 0.02766365445449639,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "activity_sigma_bq",
+            "type": "numeric",
+            "answer": 0.3991496614632297,
+            "unit": "Bq",
+            "tolerance": 0.0019957483073161485,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          },
+          {
+            "id": "screen_margin_bq",
+            "type": "numeric",
+            "answer": 2.7856664397000364,
+            "unit": "Bq",
+            "tolerance": 0.013928332198500181,
+            "unit_required": false,
+            "significant_figures": null,
+            "dimensions": null
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Add independent relative variances in quadrature, multiply by activity, then subtract from 10 Bq.",
+        "solution": "u_rel = sqrt(4.17^2+2^2+0.5^2+3^2) = 5.5327%; sigma_A = 0.39915 Bq; margin = 10 - 7.2143 = +2.78567 Bq.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "combined_rel_percent",
+          "type": "numeric",
+          "prompt": "Combined relative standard uncertainty in percent.",
+          "points": 1,
+          "unit": "%"
+        },
+        {
+          "id": "activity_sigma_bq",
+          "type": "numeric",
+          "prompt": "Absolute activity standard uncertainty in Bq.",
+          "points": 1,
+          "unit": "Bq"
+        },
+        {
+          "id": "screen_margin_bq",
+          "type": "numeric",
+          "prompt": "Margin to the 10 Bq activity screen in Bq.",
+          "points": 1,
+          "unit": "Bq"
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7:identifiability-select",
+      "type": "multiple_select",
+      "prompt": "Select every accurate statement about identifiability and orthogonal probes in the capstone audit.",
+      "options": [
+        "A calibrated source in the same geometry helps separate activity from efficiency.",
+        "A second shield thickness helps separate attenuation from buildup if the model form is adequate.",
+        "A single centerline temperature uniquely identifies gap conductance and fuel conductivity separately.",
+        "A live-time sweep or dual-source measurement can help separate dead time from source strength."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "Ask which independent measurement breaks each degeneracy.",
+        "solution": "Statements 0, 1 and 3 are correct. One temperature cannot separate gap conductance from fuel conductivity.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8:memo-margin",
+      "type": "numeric",
+      "prompt": "A synthetic activity screen has a 2.78567 Bq margin and an activity standard uncertainty of 0.39915 Bq. Calculate the screening z-score margin/u. Enter the numerical value only.",
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 6.979002385942538,
+        "unit": "",
+        "tolerance": 0.03489501192971269,
+        "unit_required": false,
+        "significant_figures": null,
+        "dimensions": null
+      },
+      "feedback": {
+        "hint": "Divide the raw margin by the combined standard uncertainty.",
+        "solution": "z = 2.78567/0.39915 = 6.9790.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8:memo-evidence",
+      "type": "single_choice",
+      "prompt": "Which input label is most honest for an efficiency value copied from a generic detector datasheet but not calibrated in the actual geometry?",
+      "options": [
+        "Assumed, because it has no independent in-geometry calibration support",
+        "Calculated, because the datasheet contains a number",
+        "Measured, because the detector manufacturer measured something",
+        "Unidentified, because no efficiency value can ever be used"
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-1"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "Evidence class depends on provenance and geometry, not on the existence of a number.",
+        "solution": "The value is assumed for this audit because it is not calibrated in the actual geometry.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8:memo-claims",
+      "type": "structured",
+      "prompt": "A draft memo says: \"P1 passes all screens, so the shield is adequate and the candidate is licensable.\" Use the capstone claim categories.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-2"
+      ],
+      "response_fields": [
+        {
+          "id": "numeric_claim",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "Which part is a numerical or model claim?",
+          "options": [
+            "P1 passes the declared algebraic screens under the stated assumptions",
+            "The candidate is licensable",
+            "The shield is adequate for real operation",
+            "The design is safe"
+          ]
+        },
+        {
+          "id": "operational_claim",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "Which part is an operational claim outside the capstone boundary?",
+          "options": [
+            "The candidate is licensable",
+            "The net rate is 1.2 cps",
+            "The transmission is 0.559",
+            "The activity is 7.21 Bq"
+          ]
+        },
+        {
+          "id": "required_fix",
+          "type": "single_choice",
+          "points": 1,
+          "prompt": "What revision is required?",
+          "options": [
+            "Replace the operational conclusion with a conditional screening statement and list the unevaluated limits",
+            "Delete the numbers so no one can misunderstand them",
+            "Add the word safe because the screens passed",
+            "Report a single aggregate score instead of per-link findings"
+          ]
+        }
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "numeric_claim",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "operational_claim",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "required_fix",
+            "type": "single_choice",
+            "answer": 0
+          }
+        ],
+        "rubric": [
+          {
+            "id": "numeric_claim",
+            "criterion": "Separates a model-consistent screening statement from an operational claim.",
+            "points": 1,
+            "evidence": [
+              "screens are declared teaching thresholds",
+              "no licensing analysis performed"
+            ]
+          },
+          {
+            "id": "operational_claim",
+            "criterion": "Identifies licensability as an institutional claim, not a computed result.",
+            "points": 1,
+            "evidence": [
+              "licensing excluded",
+              "no regulatory basis"
+            ]
+          },
+          {
+            "id": "required_fix",
+            "criterion": "Requests a boundary-consistent rewrite rather than hiding or overstating the result.",
+            "points": 1,
+            "evidence": [
+              "state synthetic and formative",
+              "name unevaluated failure modes"
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Classify each sentence as numerical, model or operational before revising.",
+        "solution": "The screen pass is a model claim; licensability and adequacy are operational claims outside scope; the fix is a conditional screening statement with limits.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8:memo-classify",
+      "type": "data_interpretation",
+      "prompt": "A draft memo uses four inputs: a calculated activity, a declared efficiency, an assumed gap conductance and an unidentified attenuation-buildup pair. Match each description to its evidence class.",
+      "points": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-2"
+      ],
+      "solution_spec": {
+        "field_specs": [
+          {
+            "id": "activity_class",
+            "type": "single_choice",
+            "answer": 0
+          },
+          {
+            "id": "gap_class",
+            "type": "single_choice",
+            "answer": 2
+          },
+          {
+            "id": "mu_b_class",
+            "type": "single_choice",
+            "answer": 3
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Use provenance, not numerical precision, to assign the label.",
+        "solution": "Activity is calculated; the gap value is assumed; the mu-buildup pair is unidentified from one thickness.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      },
+      "response_fields": [
+        {
+          "id": "activity_class",
+          "type": "single_choice",
+          "prompt": "The activity obtained from the count-rate chain is best labeled as which class?",
+          "points": 1,
+          "options": [
+            "Calculated",
+            "Declared",
+            "Assumed",
+            "Unidentified"
+          ]
+        },
+        {
+          "id": "gap_class",
+          "type": "single_choice",
+          "prompt": "A gap conductance chosen without measurement is best labeled as which class?",
+          "points": 1,
+          "options": [
+            "Calculated",
+            "Declared",
+            "Assumed",
+            "Unidentified"
+          ]
+        },
+        {
+          "id": "mu_b_class",
+          "type": "single_choice",
+          "prompt": "A mu-buildup pair that one thickness cannot separate is best labeled as which class?",
+          "points": 1,
+          "options": [
+            "Calculated",
+            "Declared",
+            "Assumed",
+            "Unidentified"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8:memo-limits",
+      "type": "multiple_select",
+      "prompt": "Select every limitation that belongs in the capstone memo boundary statement.",
+      "options": [
+        "The audit does not establish radiation safety, licensing or waste classification.",
+        "The audit uses synthetic data and teaching screens rather than facility measurements.",
+        "The audit proves that a real fuel pin will not fail because the centerline screen passed.",
+        "The audit does not establish calibration traceability or human-dose compliance."
+      ],
+      "points": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": [
+          0,
+          1,
+          3
+        ],
+        "partial_credit": "correct-minus-incorrect-clamped-v1"
+      },
+      "feedback": {
+        "hint": "A limitation states what the model cannot establish, not what it proves.",
+        "solution": "Statements 0, 1 and 3 are appropriate limitations. A real fuel-pin qualification is not established.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8:memo-review",
+      "type": "single_choice",
+      "prompt": "A reviewer finds that a thermal pass has a 42 K margin but the gap-conductance range implies a 116 K swing. What is the best response?",
+      "options": [
+        "Report the thermal screen as conditional and identify gap conductance as the dominant uncertainty.",
+        "Report an unconditional pass because the nominal value is below the screen.",
+        "Delete the thermal calculation because the uncertainty is larger than the margin.",
+        "Change the screen to 1000 C so the pass becomes robust."
+      ],
+      "points": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-3"
+      ],
+      "solution_spec": {
+        "answer": 0
+      },
+      "feedback": {
+        "hint": "A fragile pass is still a pass, but it must be reported with its flip condition.",
+        "solution": "The memo should report a conditional pass, the dominant uncertainty and the condition that could flip the result.",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "Original synthetic nuclear-systems integration capstone practice item developed with AI assistance on 2026-12-23; no external problem, prose, code, or dataset imported."
+        ]
+      }
+    }
+  ]
+}

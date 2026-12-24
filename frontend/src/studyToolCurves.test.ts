@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 55 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(55);
+  it("covers all 59 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(59);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -316,5 +316,81 @@ describe("interactive Study Tool SVG curves", () => {
     expect(curve!.series).toHaveLength(2);
     expect(curve!.markers).toHaveLength(2);
     expect(buildStudyToolCurve(tool, { ...input, quantumN: "2.2" })).toBeNull();
+  });
+});
+
+describe("Wave 14 nuclear integration curves", () => {
+  it("renders decay, activation, radial-conduction and multilayer transmission curves", () => {
+    for (const id of [
+      "decay-heat-shutdown-budget",
+      "activation-saturation-activity",
+      "fuel-pin-radial-conduction",
+      "multilayer-shield-transmission",
+    ] as StudyToolId[]) {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input);
+      expect(curve).not.toBeNull();
+      expect(curve!.series.length).toBeGreaterThanOrEqual(2);
+      for (const series of curve!.series) {
+        for (const pt of series.points) {
+          expect(Number.isFinite(pt.x)).toBe(true);
+          expect(Number.isFinite(pt.y)).toBe(true);
+        }
+      }
+      expect(curve!.markers.length).toBeGreaterThanOrEqual(2);
+    }
+    const decay = buildStudyToolCurve(
+      ...(() => {
+        const d = defaultsFor("decay-heat-shutdown-budget");
+        return [d.tool, d.input] as const;
+      })(),
+    );
+    expect(decay!.markers[1].label).toContain("Threshold time");
+    const fuel = defaultsFor("fuel-pin-radial-conduction");
+    expect(
+      buildStudyToolCurve(fuel.tool, { ...fuel.input, screeningLimitC: "0" }),
+    ).toBeNull();
+    const shield = defaultsFor("multilayer-shield-transmission");
+    expect(
+      buildStudyToolCurve(shield.tool, { ...shield.input, thickness3: "0" }),
+    ).not.toBeNull();
+    for (const input of [
+      { ...shield.input, mu1: "0" },
+      {
+        ...shield.input,
+        mu1: "1000",
+        mu2: "1000",
+        mu3: "1000",
+        thickness1: "100",
+        thickness2: "100",
+        thickness3: "100",
+      },
+    ]) {
+      const curve = buildStudyToolCurve(shield.tool, input);
+      expect(curve).not.toBeNull();
+      for (const series of curve!.series) {
+        for (const pt of series.points) {
+          expect(Number.isFinite(pt.x)).toBe(true);
+          expect(Number.isFinite(pt.y)).toBe(true);
+        }
+      }
+    }
+    expect(
+      buildStudyToolCurve(shield.tool, {
+        ...shield.input,
+        thickness1: "0",
+        thickness2: "0",
+        thickness3: "0",
+      }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(shield.tool, {
+        ...shield.input,
+        thickness1: "0",
+        thickness2: "0",
+        thickness3: "0",
+        buildup: "1",
+      }),
+    ).toBeNull();
   });
 });

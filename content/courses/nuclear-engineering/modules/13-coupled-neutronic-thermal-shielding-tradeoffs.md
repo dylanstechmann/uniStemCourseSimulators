@@ -1,6 +1,6 @@
 # Coupled Neutronic, Thermal, and Shielding Multi-Constraint Trade-Offs
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. Why Single-Domain Optimization Fails in Nuclear Systems
 

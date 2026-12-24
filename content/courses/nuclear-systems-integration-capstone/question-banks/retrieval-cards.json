@@ -1,0 +1,367 @@
+{
+  "schema_version": "1.0",
+  "course_id": "nuclear-systems-integration-capstone",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "nuclear-systems-integration-capstone-1-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-1",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-1"
+      ],
+      "front": "What four parts should a system-boundary statement contain?",
+      "back": "The physical system, the interfaces and conserved quantities crossing them, the time window or state labels, and the claims excluded from the study. A boundary without an exclusion statement invites unsupported operational conclusions."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-1",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-2"
+      ],
+      "front": "Why must every ledger row carry a state label?",
+      "back": "A value computed for one state, such as full-power steady operation, is not automatically valid for another state, such as shutdown decay-heat removal or cycle-average burnup. Mixing states hides invalid substitutions."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-1",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-3"
+      ],
+      "front": "How do you convert a linear heat rate to average surface heat flux?",
+      "back": "Divide the linear heat rate q-prime by the heated perimeter per unit length, pi times the pin diameter D: q-double-prime = q-prime/(pi D). Keep q-prime and D in matching length units."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-1",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-1"
+      ],
+      "front": "What does the single-phase coolant flow relation assume?",
+      "back": "It assumes steady state, no phase change, constant specific heat, no boundary heat loss, and a known bulk temperature rise. It is a screening estimate, not a pump or thermal-design specification."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1-card-5",
+      "lesson_id": "nuclear-systems-integration-capstone-1",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-2"
+      ],
+      "front": "What is an interface budget?",
+      "back": "A ledger that allocates a conserved quantity, such as enthalpy, neutrons or fuel-cycle mass, among the terms that cross an interface, and requires the terms to close within a declared tolerance."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-2",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-1"
+      ],
+      "front": "Write the six-factor formula for effective multiplication.",
+      "back": "k_eff = eta f p epsilon P_FNL P_TNL, where eta is fission yield per fuel absorption, f is thermal utilization, p is resonance escape, epsilon is fast fission, and the last two are fast and thermal non-leakage probabilities."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-2",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-2"
+      ],
+      "front": "How is reactivity defined and converted to pcm?",
+      "back": "rho = (k_eff - 1)/k_eff. One pcm is 1e-5 in rho, so rho_pcm = 100000*(k_eff - 1)/k_eff. A dollar is rho divided by beta_eff."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-2",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-3"
+      ],
+      "front": "How is average burnup computed?",
+      "back": "Burnup is integrated thermal energy divided by heavy-metal mass. In conventional units, BU = P_th*Delta t/M_HM in MWd per kilogram or per tonne of heavy metal, and the denominator convention must be stated."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-2",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-1"
+      ],
+      "front": "Why is a burnup-averaged reactivity not a startup reactivity?",
+      "back": "Depletion changes fissile and absorber inventories over the cycle, so the beginning-of-cycle excess reactivity differs from the cycle-average value. A dimensionless unit does not make the two states interchangeable."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-card-5",
+      "lesson_id": "nuclear-systems-integration-capstone-2",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-2"
+      ],
+      "front": "What does the capstone depletion proxy model, and what does it not model?",
+      "back": "It tracks a declared fissile fraction and a fictitious absorber to illustrate cycle reactivity allocation. It is not a real burnup chain, plutonium inventory, or fission-product poisoning calculation."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-3",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-1"
+      ],
+      "front": "How do you compute average surface heat flux from a linear heat rate?",
+      "back": "Use q-double-prime = q-prime/(pi D), where D is the pin diameter. The result is an azimuthal average and does not include axial or radial peaking."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-3",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-2"
+      ],
+      "front": "How do you compute a single-phase channel temperature rise?",
+      "back": "Delta T = P_channel/(m_dot*cp). The result assumes steady state, constant cp, no phase change and no heat loss; parallel-channel flow maldistribution is not represented."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-3",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-3"
+      ],
+      "front": "What is the finite-irradiation Way-Wigner decay-heat screen?",
+      "back": "P/P0 approximately equals 0.0622*[t^-0.2 - (t+T_irr)^-0.2], with t and T_irr in seconds. It is a fitted screening approximation, not an isotopic decay-heat calculation."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-3",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-1"
+      ],
+      "front": "What does a DNBR proxy compare?",
+      "back": "It compares an estimated critical heat flux to a local heat flux. A value above a teaching screen is a model-consistent margin, not a licensed safety limit or a CHF correlation validation."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-card-5",
+      "lesson_id": "nuclear-systems-integration-capstone-3",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-2"
+      ],
+      "front": "Why is a decay-heat fraction without a time origin unusable?",
+      "back": "Decay heat falls strongly with time after shutdown and depends on irradiation history. A fraction with no cooling time and irradiation time cannot be compared with another fraction or used in an energy budget."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-4",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-1"
+      ],
+      "front": "Write the series-resistance centerline temperature model.",
+      "back": "T_cl = T_coolant + q-prime/(2*pi*r_co*h_film) + q-prime*ln(r_co/r_ci)/(2*pi*k_clad) + q-prime/(2*pi*r_f*h_gap) + q-prime/(4*pi*k_f). Each term is a temperature rise for the same linear heat rate."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-4",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-2"
+      ],
+      "front": "Why does the fuel conduction term use 4*pi rather than 2*pi?",
+      "back": "For uniform volumetric heat generation in a solid cylinder, the temperature rise from centerline to surface is q-prime/(4*pi*k_f). The factor four comes from integrating the radially increasing enclosed heat flow."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-4",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-3"
+      ],
+      "front": "How is a displacement-per-atom proxy computed from fluence?",
+      "back": "dpa is approximately fluence times an effective displacement cross section, with the cross section converted to the same area unit. For fluence in n/cm^2 and cross section in barns, multiply by 1e-24 cm^2 per barn."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-4",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-1"
+      ],
+      "front": "What failure modes does the thermal screen not evaluate?",
+      "back": "It does not evaluate cladding creep rupture, oxidation-driven wall thinning, hydride embrittlement, pellet-cladding interaction, or fission-gas release. A centerline-temperature pass is only one screening result."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-card-5",
+      "lesson_id": "nuclear-systems-integration-capstone-4",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-2"
+      ],
+      "front": "Why can gap conductance dominate the thermal uncertainty?",
+      "back": "The gap temperature rise is inversely proportional to gap conductance, and gap conductance changes with burnup, gap size and fission-gas composition. A poorly known gap value can shift the centerline by more than the screen margin."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-5",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-1"
+      ],
+      "front": "Write the two-layer product-form transmission.",
+      "back": "T = B1*exp(-mu1*x1)*B2*exp(-mu2*x2). Each layer contributes a buildup factor and an exponential attenuation; multiplying the two is an approximation when the spectrum changes between layers."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-5",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-2"
+      ],
+      "front": "How is activity inferred from a net peak count rate?",
+      "back": "A = r/(epsilon*P_gamma*T), where r is the net peak rate, epsilon is full-energy-peak efficiency, P_gamma is emission probability, and T is transmission. The factors must be independently known for the activity to be identifiable."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-5",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-3"
+      ],
+      "front": "What is the paired-time Currie detection limit?",
+      "back": "V = mu_b*(1 + t_g/t_b), L_c = 1.645*sqrt(V), and L_d = 2.71 + 3.29*sqrt(V), where mu_b is the blank expectation scaled to the gross time. The MDA divides L_d by t_g*epsilon*P_gamma*T."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-5",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-1"
+      ],
+      "front": "Why is a below-MDA result reported as an upper bound?",
+      "back": "The measurement does not establish a detected activity at the stated confidence, so the defensible statement is a bound consistent with the blank and the model, not a point detection or a zero."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-card-5",
+      "lesson_id": "nuclear-systems-integration-capstone-5",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-2"
+      ],
+      "front": "What does a source-term proxy omit?",
+      "back": "It omits chemical form, transport, deposition, exposure pathways, dosimetry and regulatory criteria. It is a narrow activity or release bookkeeping metric, not a dose or compliance result."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-6",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-1"
+      ],
+      "front": "Solve for product mass in a binary separation balance.",
+      "back": "From F=P+W and F*x_f=P*x_p+W*x_w, P = F*(x_f-x_w)/(x_p-x_w). The tails mass is W=F-P, and closure is F-P-W."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-6",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-2"
+      ],
+      "front": "What is the feed factor, and what is it not?",
+      "back": "The feed factor is F/P = (x_p-x_w)/(x_f-x_w), the feed mass per product mass. It is not separative work, which depends on the value function and cascade design and is outside the capstone boundary."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-6",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-3"
+      ],
+      "front": "How do you compute burnup energy from burnup and heavy-metal mass?",
+      "back": "Multiply burnup in MWd/kgHM by heavy-metal mass in kg, then convert MWd to joules with 8.64e10 J/MWd. State whether the burnup denominator is kilograms or tonnes."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-6",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-1"
+      ],
+      "front": "What is the difference between an activity proxy and a waste classification?",
+      "back": "An activity proxy is a model-consistent activity per mass or inventory under declared assumptions. Waste classification depends on radionuclide inventory, concentration limits, chemical form, packaging and regulation, none of which the proxy resolves."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-card-5",
+      "lesson_id": "nuclear-systems-integration-capstone-6",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-2"
+      ],
+      "front": "Why must the reactor and fuel-cycle ledgers share the same heavy-metal mass and burnup?",
+      "back": "The discharged fuel is the interface between the two ledgers. If one uses 30 t at 30 MWd/kgHM and the other uses a different mass or burnup, the integrated inventory is inconsistent even when each ledger closes internally."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-7",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-1"
+      ],
+      "front": "What are the five integrated audit links?",
+      "back": "Net count rate to activity; two-layer transmission; decay-heat proxy; fuel-pin centerline temperature; and fuel-cycle feed/product/tails mass balance with a waste proxy. Each link has its own assumptions and failure modes."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-7",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-2"
+      ],
+      "front": "How do you propagate independent relative uncertainties in the activity chain?",
+      "back": "Add the relative variances in quadrature: (u_A/A)^2 = (u_r/r)^2 + (u_epsilon/epsilon)^2 + (u_P/P)^2 + (u_T/T)^2. Correlated inputs require covariance terms and cannot use this simple sum."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-7",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-3"
+      ],
+      "front": "What is a screening z-score, and what is it not?",
+      "back": "For margin M and combined standard uncertainty u, z=M/u. It compares a margin with its uncertainty. It is not a probability, a safety factor, or a compliance determination."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-7",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-1"
+      ],
+      "front": "Name two parameter degeneracies in the audit and a probe for each.",
+      "back": "Activity versus efficiency is degenerate in one count rate; a calibrated source in the same geometry helps separate them. Attenuation versus buildup is degenerate at one thickness; a second thickness helps if the model form is adequate."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7-card-5",
+      "lesson_id": "nuclear-systems-integration-capstone-7",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-2"
+      ],
+      "front": "What makes a candidate pass fragile rather than robust?",
+      "back": "A pass is fragile when the screen margin is smaller than a plausible input variation or when a dominant parameter is unidentified. The memo should report the flip condition, not just the nominal pass."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8-card-1",
+      "lesson_id": "nuclear-systems-integration-capstone-8",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-1"
+      ],
+      "front": "What six sections should a capstone design-review memo contain?",
+      "back": "Boundary and scope; input ledger; integration results; uncertainty and identifiability; decision and limiting link; and limitations and claims. The results and limitations should be adjacent and auditable."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8-card-2",
+      "lesson_id": "nuclear-systems-integration-capstone-8",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-2"
+      ],
+      "front": "What are the four evidence classes used in the memo?",
+      "back": "Calculated, declared, assumed, and unidentified. The label describes provenance and independence, not the numerical precision or the importance of the input."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8-card-3",
+      "lesson_id": "nuclear-systems-integration-capstone-8",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-3"
+      ],
+      "front": "Distinguish a numerical claim, a model claim and an operational claim.",
+      "back": "A numerical claim is an arithmetic statement; a model claim concerns behavior under stated model assumptions; an operational claim asserts something about the real world, such as safety, licensability or adequacy, and is outside the capstone."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8-card-4",
+      "lesson_id": "nuclear-systems-integration-capstone-8",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-1"
+      ],
+      "front": "How should a fragile thermal pass be reported?",
+      "back": "Report the nominal pass, the raw margin, the dominant uncertainty and the condition that could flip the result. Do not convert a nominal pass into an unconditional safety or qualification claim."
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8-card-5",
+      "lesson_id": "nuclear-systems-integration-capstone-8",
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-8-objective-2"
+      ],
+      "front": "What must the memo boundary statement explicitly exclude?",
+      "back": "Radiation safety, licensing, waste classification, calibration traceability, human-dose compliance, real facility design, source handling, and any claim that a synthetic screen qualifies hardware for operation."
+    }
+  ]
+}

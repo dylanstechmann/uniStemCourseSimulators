@@ -371,3 +371,69 @@ test("Wave 8 newly plotted Study Tools and lazy Bench Practice schematics pass W
     ),
   ).toBe(true);
 });
+
+test("capstone nuclear integration Study Tools render accessible SVG curves with zero API writes and no mobile overflow", async ({
+  page,
+}) => {
+  const writes: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/api/") &&
+      !["GET", "HEAD", "OPTIONS"].includes(request.method())
+    )
+      writes.push(request.url());
+  });
+
+  for (const target of [
+    {
+      id: "decay-heat-shutdown-budget",
+      heading: "Decay-heat shutdown budget",
+      svgTitle: "Single-exponential decay-heat screening budget",
+      tableHeader: "Decay heat Q(t) (MW)",
+    },
+    {
+      id: "activation-saturation-activity",
+      heading: "Activation saturation & cooling activity",
+      svgTitle: "Single-product activation build-up and cooling",
+      tableHeader: "Activity A(t) (TBq)",
+    },
+    {
+      id: "fuel-pin-radial-conduction",
+      heading: "Fuel-pin radial conduction",
+      svgTitle: "Radial fuel-pin temperature profile",
+      tableHeader: "Temperature T(r) (°C)",
+    },
+    {
+      id: "multilayer-shield-transmission",
+      heading: "Multilayer slab shield transmission",
+      svgTitle: "Piecewise multilayer shield transmission",
+      tableHeader: "Depth x (cm)",
+    },
+  ]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`/#/tools/${target.id}`);
+    await expect(
+      page.getByRole("heading", { name: target.heading, exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(
+      page.getByRole("img", { name: target.svgTitle }),
+    ).toBeVisible();
+    await page.getByText("View sampled curve values").click();
+    await expect(
+      page.getByRole("columnheader", { name: target.tableHeader }),
+    ).toBeVisible();
+    const accessibility = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(accessibility.violations).toEqual([]);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  expect(writes).toEqual([]);
+});

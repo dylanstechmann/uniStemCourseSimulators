@@ -53,7 +53,11 @@ export type StudyToolId =
   | "cache-amat-amdahl-roofline"
   | "lumped-biot-heat-exchanger"
   | "euler-buckling-column-capacity"
-  | "boltzmann-partition-quantum-well";
+  | "boltzmann-partition-quantum-well"
+  | "decay-heat-shutdown-budget"
+  | "activation-saturation-activity"
+  | "fuel-pin-radial-conduction"
+  | "multilayer-shield-transmission";
 
 export type StudyToolCategory =
   "foundational" | "regenerative" | "autonomous-labs" | "facilities-nuclear";
@@ -2539,6 +2543,240 @@ export const studyTools: StudyTool[] = [
   },
 
   {
+    id: "decay-heat-shutdown-budget",
+    category: "facilities-nuclear",
+    title: "Decay-heat shutdown budget",
+    description:
+      "Estimate a single-exponential decay-heat proxy after shutdown, integrated removed energy, remaining energy and time to cross a declared screening threshold.",
+    equation:
+      "Q(t) = Q₀ f₀ exp(−t/τ); E(t) = Q₀ f₀ τ(1 − exp(−t/τ)); tthr = τ ln(Q₀ f₀/Qthr)",
+    equationTex:
+      "\\begin{gathered} Q(t) = Q_0 f_0 e^{-t/\\tau}, \\quad E(t) = Q_0 f_0 \\tau\\left(1-e^{-t/\\tau}\\right) \\\\ t_{\\text{thr}} = \\tau \\ln\\!\\left(\\frac{Q_0 f_0}{Q_{\\text{thr}}}\\right) \\end{gathered}",
+    assumptions:
+      "A single effective exponential is a screening surrogate for a multi-timescale decay-heat curve; it omits fission-product chains, actinide decay, shutdown-history corrections and feedback. It is not a reactor safety, licensing or emergency-planning calculation.",
+    fields: [
+      {
+        id: "thermalPower",
+        label: "Pre-shutdown thermal power Q₀ (MW)",
+        initial: "3000",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "shutdownFraction",
+        label: "Decay-heat fraction at shutdown f₀",
+        initial: "0.065",
+        minimum: 0,
+        exclusiveMinimum: true,
+        maximum: 1,
+      },
+      {
+        id: "tauHours",
+        label: "Effective decay-heat time constant τ (h)",
+        initial: "2.5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "elapsedHours",
+        label: "Elapsed time after shutdown t (h)",
+        initial: "1",
+        minimum: 0,
+      },
+      {
+        id: "thresholdMw",
+        label: "Declared heat-removal screening threshold Qthr (MW)",
+        initial: "10",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+    ],
+    courseIds: [
+      "nuclear-systems-integration-capstone",
+      "nuclear-thermal-hydraulics-materials",
+    ],
+  },
+  {
+    id: "activation-saturation-activity",
+    category: "facilities-nuclear",
+    title: "Activation saturation & cooling activity",
+    description:
+      "Compute constant-flux activation production rate, saturation activity, build-up during irradiation and activity after a decay interval under a single-product model.",
+    equation:
+      "R = Nσφ; Asat = R; A(tirr) = Asat(1 − e^(−λtirr)); Acool = A(tirr)e^(−λtcool); λ = ln2/T₁/₂",
+    equationTex:
+      "\\begin{gathered} R = N\\sigma\\phi, \\quad A_{\\text{sat}} = R, \\quad A(t_{\\text{irr}}) = A_{\\text{sat}}\\left(1-e^{-\\lambda t_{\\text{irr}}}\\right) \\\\ A_{\\text{cool}} = A(t_{\\text{irr}})e^{-\\lambda t_{\\text{cool}}}, \\quad \\lambda = \\frac{\\ln 2}{T_{1/2}} \\end{gathered}",
+    assumptions:
+      "Constant flux and cross section, one target/product pair, no burn-up, self-shielding, competing reactions or branching, and activity measured at a well-defined cooling time. Synthetic teaching model only — not activation-analysis qualification, dosimetry, waste classification or licensing evidence.",
+    fields: [
+      {
+        id: "targetAtomsE24",
+        label: "Target atoms N (10²⁴ atoms)",
+        initial: "1",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "crossSectionB",
+        label: "Effective capture cross section σ (barns)",
+        initial: "1",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "flux",
+        label: "Constant particle flux φ (cm⁻²·s⁻¹)",
+        initial: "1e13",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "halfLifeH",
+        label: "Product half-life T₁/₂ (h)",
+        initial: "2.7",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "irradiationH",
+        label: "Irradiation time tirr (h)",
+        initial: "2",
+        minimum: 0,
+      },
+      {
+        id: "coolingH",
+        label: "Decay/cooling time tcool (h)",
+        initial: "1",
+        minimum: 0,
+      },
+    ],
+    courseIds: [
+      "nuclear-systems-integration-capstone",
+      "radiation-detection-measurement",
+    ],
+  },
+  {
+    id: "fuel-pin-radial-conduction",
+    category: "facilities-nuclear",
+    title: "Fuel-pin radial conduction",
+    description:
+      "Estimate cylindrical fuel-pin volumetric heat generation, centerline temperature, mid-radius temperature, surface heat flux and margin to a declared centerline screening limit.",
+    equation:
+      "q''' = q′/(πR²); ΔT₀ = q′/(4πk); T(r) = Ts + q′(R² − r²)/(4πkR²); q″s = q′/(2πR)",
+    equationTex:
+      "\\begin{gathered} q''' = \\frac{q'}{\\pi R^2}, \\quad \\Delta T_0 = \\frac{q'}{4\\pi k}, \\quad T(r) = T_s + \\frac{q'}{4\\pi k}\\left(1-\\frac{r^2}{R^2}\\right) \\ q''_s = \\frac{q'}{2\\pi R} \\end{gathered}",
+    assumptions:
+      "Steady one-dimensional radial conduction in a solid cylindrical fuel region with uniform volumetric generation and constant conductivity; no gap, cladding, pellet cracking, redistribution, temperature-dependent k or restructuring. The centerline limit is a declared synthetic screening value, not a fuel-performance or safety limit.",
+    fields: [
+      {
+        id: "linearPower",
+        label: "Linear power q′ (kW/m)",
+        initial: "18",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "fuelRadiusMm",
+        label: "Fuel pellet radius R (mm)",
+        initial: "4.5",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "conductivity",
+        label: "Effective fuel conductivity k (W/(m·K))",
+        initial: "3",
+        minimum: 0,
+        exclusiveMinimum: true,
+      },
+      {
+        id: "surfaceTempC",
+        label: "Fuel surface temperature Ts (°C)",
+        initial: "400",
+        minimum: -100,
+        maximum: 3000,
+      },
+      {
+        id: "screeningLimitC",
+        label: "Declared centerline screening limit (°C)",
+        initial: "1200",
+        minimum: 0,
+        maximum: 5000,
+      },
+    ],
+    courseIds: [
+      "nuclear-systems-integration-capstone",
+      "nuclear-thermal-hydraulics-materials",
+    ],
+  },
+  {
+    id: "multilayer-shield-transmission",
+    category: "facilities-nuclear",
+    title: "Multilayer slab shield transmission",
+    description:
+      "Evaluate narrow-beam transmission through up to three slabs with layer thicknesses and linear attenuation coefficients, optional declared buildup factor, total optical depth and transmitted rate.",
+    equation: "τtot = Σ μᵢxᵢ; T = B exp(−Σ μᵢxᵢ); Iout = I₀B exp(−Σ μᵢxᵢ)",
+    equationTex:
+      "\\begin{gathered} \\tau_{\\text{tot}} = \\sum_i \\mu_i x_i, \\quad T = B e^{-\\sum_i \\mu_i x_i} \\ I_{\\text{out}} = I_0 B e^{-\\sum_i \\mu_i x_i} \\end{gathered}",
+    assumptions:
+      "Narrow-beam exponential attenuation with one user-supplied effective buildup factor B for the whole stack; no material-specific buildup interpolation, oblique path, leakage, scattering albedo, streaming or source geometry. Synthetic teaching model only — not shield design, radiation protection or licensing evidence.",
+    fields: [
+      {
+        id: "mu1",
+        label: "Layer 1 linear attenuation μ₁ (cm⁻¹)",
+        initial: "0.15",
+        minimum: 0,
+      },
+      {
+        id: "thickness1",
+        label: "Layer 1 thickness x₁ (cm)",
+        initial: "2",
+        minimum: 0,
+      },
+      {
+        id: "mu2",
+        label: "Layer 2 linear attenuation μ₂ (cm⁻¹)",
+        initial: "0.3",
+        minimum: 0,
+      },
+      {
+        id: "thickness2",
+        label: "Layer 2 thickness x₂ (cm)",
+        initial: "2",
+        minimum: 0,
+      },
+      {
+        id: "mu3",
+        label: "Layer 3 linear attenuation μ₃ (cm⁻¹)",
+        initial: "0.08",
+        minimum: 0,
+      },
+      {
+        id: "thickness3",
+        label: "Layer 3 thickness x₃ (cm)",
+        initial: "4",
+        minimum: 0,
+      },
+      {
+        id: "initialRate",
+        label: "Incident rate I₀ (units/h)",
+        initial: "1000",
+        minimum: 0,
+      },
+      {
+        id: "buildup",
+        label: "Declared stack buildup factor B (≥1)",
+        initial: "1.2",
+        minimum: 1,
+      },
+    ],
+    courseIds: [
+      "nuclear-systems-integration-capstone",
+      "radiation-detection-measurement",
+    ],
+  },
+
+  {
     id: "qpcr-amplification-efficiency",
     category: "regenerative",
     title: "qPCR efficiency & ΔΔCt fold-change",
@@ -4572,6 +4810,192 @@ export function calculateStudyTool(
           value: qMax / values.decayPower,
           unit: "",
         },
+      ];
+      break;
+    }
+
+    case "decay-heat-shutdown-budget": {
+      const initialDecayMw = values.thermalPower * values.shutdownFraction;
+      if (values.thresholdMw >= initialDecayMw) {
+        throw new Error(
+          "Declared screening threshold must be below decay power at shutdown.",
+        );
+      }
+      const qMw =
+        initialDecayMw * Math.exp(-values.elapsedHours / values.tauHours);
+      const expo = Math.exp(-values.elapsedHours / values.tauHours);
+      const removedMwh = initialDecayMw * values.tauHours * (1 - expo);
+      const remainingMwh = initialDecayMw * values.tauHours * expo;
+      const timeToThresholdH =
+        values.tauHours * Math.log(initialDecayMw / values.thresholdMw);
+      result = [
+        {
+          label: "Decay heat at shutdown Q₀f₀",
+          value: initialDecayMw,
+          unit: "MW",
+        },
+        { label: "Decay heat at elapsed time Q(t)", value: qMw, unit: "MW" },
+        {
+          label: "Fraction of shutdown decay heat remaining",
+          value: 100 * expo,
+          unit: "%",
+        },
+        {
+          label: "Energy removed through elapsed time",
+          value: removedMwh,
+          unit: "MWh",
+        },
+        {
+          label: "Energy remaining after elapsed time",
+          value: remainingMwh,
+          unit: "MWh",
+        },
+        {
+          label: "Time to screening threshold",
+          value: timeToThresholdH,
+          unit: "h",
+        },
+      ];
+      break;
+    }
+
+    case "activation-saturation-activity": {
+      const production =
+        values.targetAtomsE24 * values.crossSectionB * values.flux;
+      if (!Number.isFinite(production)) {
+        throw new Error(
+          "Activation production rate exceeds the numeric range.",
+        );
+      }
+      const lambda = Math.LN2 / values.halfLifeH;
+      const saturationFraction = 1 - Math.exp(-lambda * values.irradiationH);
+      const airr = production * saturationFraction;
+      const acool = airr * Math.exp(-lambda * values.coolingH);
+      if (!Number.isFinite(airr) || !Number.isFinite(acool)) {
+        throw new Error("Activation activity exceeds the numeric range.");
+      }
+      result = [
+        {
+          label: "Saturated production/activity rate R",
+          value: production / 1e12,
+          unit: "TBq",
+        },
+        {
+          label: "Saturation activity Asat",
+          value: production / 1e12,
+          unit: "TBq",
+        },
+        {
+          label: "Saturation fraction after irradiation",
+          value: 100 * saturationFraction,
+          unit: "%",
+        },
+        {
+          label: "Activity at end of irradiation",
+          value: airr / 1e12,
+          unit: "TBq",
+        },
+        {
+          label: "Cooling reduction factor",
+          value: Math.exp(-lambda * values.coolingH),
+          unit: "",
+        },
+        {
+          label: "Activity after cooling",
+          value: acool / 1e12,
+          unit: "TBq",
+        },
+      ];
+      break;
+    }
+
+    case "fuel-pin-radial-conduction": {
+      const radiusM = values.fuelRadiusMm * 1e-3;
+      const qPrimeWm = values.linearPower * 1e3;
+      const qVolMwm3 = qPrimeWm / (Math.PI * radiusM * radiusM) / 1e6;
+      const deltaT = qPrimeWm / (4 * Math.PI * values.conductivity);
+      const centerlineC = values.surfaceTempC + deltaT;
+      const midRadiusC = values.surfaceTempC + 0.75 * deltaT;
+      const surfaceFluxMwm2 = qPrimeWm / (2 * Math.PI * radiusM) / 1e6;
+      result = [
+        {
+          label: "Volumetric heat generation q‴",
+          value: qVolMwm3,
+          unit: "MW/m³",
+        },
+        { label: "Centerline temperature rise ΔT₀", value: deltaT, unit: "K" },
+        { label: "Centerline temperature T₀", value: centerlineC, unit: "°C" },
+        {
+          label: "Temperature at r = R/2",
+          value: midRadiusC,
+          unit: "°C",
+        },
+        {
+          label: "Fuel surface heat flux q″s",
+          value: surfaceFluxMwm2,
+          unit: "MW/m²",
+        },
+        {
+          label: "Centerline margin to screening limit",
+          value: values.screeningLimitC - centerlineC,
+          unit: "K",
+        },
+      ];
+      break;
+    }
+
+    case "multilayer-shield-transmission": {
+      const tau =
+        values.mu1 * values.thickness1 +
+        values.mu2 * values.thickness2 +
+        values.mu3 * values.thickness3;
+      if (!Number.isFinite(tau)) {
+        throw new Error(
+          "Total optical depth exceeds the calculator’s numeric range.",
+        );
+      }
+      if (tau === 0 && values.buildup !== 1) {
+        throw new Error(
+          "At zero total optical depth, the buildup factor must be 1 so transmission remains bounded by the incident rate.",
+        );
+      }
+      const trans = Math.exp(-tau);
+      if (trans === 0) {
+        throw new Error(
+          "Total optical depth is so large that exp(−τ) underflows to zero in double precision. Use a smaller total optical depth.",
+        );
+      }
+      const adjusted = values.buildup * trans;
+      if (!Number.isFinite(adjusted) || adjusted <= 0) {
+        throw new Error(
+          "The buildup-adjusted transmission exceeds the calculator’s numeric range. Use smaller inputs.",
+        );
+      }
+      const outRate = values.initialRate * adjusted;
+      if (!Number.isFinite(outRate)) {
+        throw new Error(
+          "The transmitted rate exceeds the calculator’s numeric range. Use smaller inputs.",
+        );
+      }
+      result = [
+        {
+          label: "Total slab thickness",
+          value: values.thickness1 + values.thickness2 + values.thickness3,
+          unit: "cm",
+        },
+        { label: "Total optical depth τtot", value: tau, unit: "" },
+        {
+          label: "Uncollided transmission exp(−τtot)",
+          value: trans,
+          unit: "",
+        },
+        {
+          label: "Buildup-adjusted transmission B·exp(−τtot)",
+          value: adjusted,
+          unit: "",
+        },
+        { label: "Transmitted rate Iout", value: outRate, unit: "units/h" },
+        { label: "Attenuation factor I₀/Iout", value: 1 / adjusted, unit: "" },
       ];
       break;
     }

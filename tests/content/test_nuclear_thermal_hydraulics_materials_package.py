@@ -1,4 +1,4 @@
-"""Nuclear Thermal-Hydraulics, Shielding & Fuel Materials 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Nuclear Thermal-Hydraulics, Shielding & Fuel Materials 0.3.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -511,7 +511,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_nthm_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -737,3 +737,51 @@ def test_nthm_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_THM1", "P_THM2", "P_THM3", "P_THM4", "X_THM"):
         assert cid in guide
     assert "1.250" in guide
+
+
+def test_review_regressions_for_void_slip_wall_temperature_and_versions():
+    coupled = (
+        COURSE / "modules/14-coupled-thermal-hydraulics-shielding-materials.md"
+    ).read_text(encoding="utf-8")
+    assert "separated-flow, constant-slip mass-flux split" in coupled
+    assert "S=\\frac{u_g}{u_f}" in coupled
+    assert "not a homogeneous-mixture assumption" in coupled
+    assert "A unit mass of mixture occupies a vapor volume" not in coupled
+
+    synthesis = (
+        COURSE / "modules/15-cumulative-quantitative-synthesis.md"
+    ).read_text(encoding="utf-8")
+    for expected in (
+        "24.35\\text{ kPa}",
+        "\\alpha=0.7966",
+        "\\alpha=0.6619",
+        "about 8.4 K",
+        "about 0.88 K",
+        "about 7.5 K",
+        "about 19.5%",
+        "about 4.9%",
+    ):
+        assert expected in synthesis
+    assert "24.36" not in synthesis
+    assert "1363.6" not in synthesis
+    assert "different rounding path" not in synthesis
+    assert "S=2.0$ it gives $\\alpha=0.6619$" in synthesis
+
+    # Independent checks of the corrected zero-slip direction and pressure split.
+    def alpha(slip: float) -> float:
+        return 1.0 / (1.0 + (0.84 / 0.16) * (36.0 / 740.0) * slip)
+
+    assert alpha(1.0) == pytest.approx(0.7966, abs=1e-4)
+    assert alpha(2.0) == pytest.approx(0.6619, abs=1e-4)
+    assert alpha(1.70) == pytest.approx(0.69726, abs=1e-5)
+    q = 1.40
+    p = 15.5
+    dt_nom = 22.65 * q**0.5 * math.exp(-p / 8.70)
+    p_low = 0.9 * p
+    dt_low = 22.65 * q**0.5 * math.exp(-p_low / 8.70)
+    assert dt_low / dt_nom - 1.0 == pytest.approx(0.195, abs=0.002)
+    assert 22.65 * (1.1 * q) ** 0.5 * math.exp(-p / 8.70) / dt_nom - 1.0 == pytest.approx(
+        0.049, abs=0.001
+    )
+    for path in (COURSE / "modules").glob("*.md"):
+        assert "partial version 0.3.0" in path.read_text(encoding="utf-8"), path.name

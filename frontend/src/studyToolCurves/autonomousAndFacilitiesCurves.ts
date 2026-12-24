@@ -1984,6 +1984,336 @@ export function buildAutonomousOrFacilitiesCurve(
       };
     }
 
+    case "decay-heat-shutdown-budget": {
+      if (
+        v.thermalPower <= 0 ||
+        v.shutdownFraction <= 0 ||
+        v.shutdownFraction > 1 ||
+        v.tauHours <= 0 ||
+        v.elapsedHours < 0 ||
+        v.thresholdMw <= 0
+      )
+        return null;
+      const initial = v.thermalPower * v.shutdownFraction;
+      if (v.thresholdMw >= initial) return null;
+      const tThreshold = v.tauHours * Math.log(initial / v.thresholdMw);
+      const xMax = Math.max(
+        v.elapsedHours * 1.2,
+        tThreshold * 1.05,
+        v.tauHours * 0.5,
+      );
+      const n = 60;
+      const decayPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const t = (i / n) * xMax;
+        decayPts.push({ x: t, y: initial * Math.exp(-t / v.tauHours) });
+      }
+      const thresholdLine: CurvePoint[] = [
+        { x: 0, y: v.thresholdMw },
+        { x: xMax, y: v.thresholdMw },
+      ];
+      const activeQ = initial * Math.exp(-v.elapsedHours / v.tauHours);
+      const idxs = sampleIndices(decayPts.length);
+      return {
+        title: "Single-exponential decay-heat screening budget",
+        caption:
+          "Decay power falls from the shutdown value toward a declared heat-removal screening threshold; the shaded marker is the selected elapsed time. This surrogate omits multi-timescale fission-product chains.",
+        xLabel: "Time after shutdown t (h)",
+        yLabel: "Decay heat Q(t) (MW)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: initial * 1.05,
+        series: [
+          {
+            label: "Decay heat Q₀f₀e^(−t/τ)",
+            tone: "primary",
+            style: "solid",
+            points: decayPts,
+          },
+          {
+            label: "Declared screening threshold",
+            tone: "secondary",
+            style: "dashed",
+            points: thresholdLine,
+          },
+        ],
+        markers: [
+          {
+            label: `Active t = ${fmt(v.elapsedHours)} h (Q = ${fmt(activeQ)} MW)`,
+            x: v.elapsedHours,
+            y: activeQ,
+            tone: "accent",
+          },
+          {
+            label: `Threshold time t = ${fmt(tThreshold)} h`,
+            x: tThreshold,
+            y: v.thresholdMw,
+            tone: "tertiary",
+          },
+        ],
+        tableHeaders: ["Time t (h)", "Decay heat Q(t) (MW)"],
+        tableRows: idxs.map((idx) => [
+          fmt(decayPts[idx].x),
+          fmt(decayPts[idx].y),
+        ]),
+      };
+    }
+
+    case "activation-saturation-activity": {
+      if (
+        v.targetAtomsE24 <= 0 ||
+        v.crossSectionB <= 0 ||
+        v.flux <= 0 ||
+        v.halfLifeH <= 0 ||
+        v.irradiationH < 0 ||
+        v.coolingH < 0
+      )
+        return null;
+      const production = v.targetAtomsE24 * v.crossSectionB * v.flux;
+      if (!Number.isFinite(production)) return null;
+      const lambda = Math.LN2 / v.halfLifeH;
+      const saturation = production / 1e12;
+      const xMax = Math.max(
+        v.irradiationH + v.coolingH * 1.2,
+        v.irradiationH + 2 * v.halfLifeH,
+        1e-9,
+      );
+      const n = 60;
+      const actPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const t = (i / n) * xMax;
+        const y =
+          t <= v.irradiationH
+            ? production * (1 - Math.exp(-lambda * t))
+            : production *
+              (1 - Math.exp(-lambda * v.irradiationH)) *
+              Math.exp(-lambda * (t - v.irradiationH));
+        actPts.push({ x: t, y: y / 1e12 });
+      }
+      const satLine: CurvePoint[] = [
+        { x: 0, y: saturation },
+        { x: xMax, y: saturation },
+      ];
+      const activeTime = v.irradiationH + v.coolingH;
+      const activeActivity =
+        (production *
+          (1 - Math.exp(-lambda * v.irradiationH)) *
+          Math.exp(-lambda * v.coolingH)) /
+        1e12;
+      const idxs = sampleIndices(actPts.length);
+      return {
+        title: "Single-product activation build-up and cooling",
+        caption: `Activity builds toward saturation during irradiation, then decays after end of irradiation; selected cooling time gives ${fmt(activeActivity)} TBq. Constant flux, one product and no burn-up are assumed.`,
+        xLabel: "Elapsed time from start of irradiation t (h)",
+        yLabel: "Activity A(t) (TBq)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: saturation * 1.05,
+        series: [
+          {
+            label: "Activation/cooling activity",
+            tone: "primary",
+            style: "solid",
+            points: actPts,
+          },
+          {
+            label: "Saturation activity Asat",
+            tone: "secondary",
+            style: "dashed",
+            points: satLine,
+          },
+        ],
+        markers: [
+          {
+            label: `End of irradiation t = ${fmt(v.irradiationH)} h`,
+            x: v.irradiationH,
+            y: (production * (1 - Math.exp(-lambda * v.irradiationH))) / 1e12,
+            tone: "secondary",
+          },
+          {
+            label: `Active cooling t = ${fmt(activeTime)} h`,
+            x: activeTime,
+            y: activeActivity,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: ["Time t (h)", "Activity A(t) (TBq)"],
+        tableRows: idxs.map((idx) => [fmt(actPts[idx].x), fmt(actPts[idx].y)]),
+      };
+    }
+
+    case "fuel-pin-radial-conduction": {
+      if (
+        v.linearPower <= 0 ||
+        v.fuelRadiusMm <= 0 ||
+        v.conductivity <= 0 ||
+        v.screeningLimitC <= 0
+      )
+        return null;
+      const qPrimeWm = v.linearPower * 1e3;
+      const deltaT = qPrimeWm / (4 * Math.PI * v.conductivity);
+      const centerline = v.surfaceTempC + deltaT;
+      const xMax = v.fuelRadiusMm;
+      const n = 48;
+      const tempPts: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const rMm = (i / n) * xMax;
+        const frac = rMm / v.fuelRadiusMm;
+        tempPts.push({
+          x: rMm,
+          y: v.surfaceTempC + deltaT * (1 - frac * frac),
+        });
+      }
+      const limitLine: CurvePoint[] = [
+        { x: 0, y: v.screeningLimitC },
+        { x: xMax, y: v.screeningLimitC },
+      ];
+      const yLow = Math.min(v.surfaceTempC, centerline, v.screeningLimitC);
+      const yHigh = Math.max(v.surfaceTempC, centerline, v.screeningLimitC);
+      const idxs = sampleIndices(tempPts.length);
+      return {
+        title: "Radial fuel-pin temperature profile",
+        caption: `Uniform-generation cylinder with constant conductivity: centerline ${fmt(centerline)} °C versus the declared ${fmt(v.screeningLimitC)} °C screening limit. No gap, cladding, cracking or temperature-dependent conductivity is modeled.`,
+        xLabel: "Radial position r (mm)",
+        yLabel: "Fuel temperature T(r) (°C)",
+        xMin: 0,
+        xMax,
+        yMin: yLow - 50,
+        yMax: yHigh + 50,
+        series: [
+          {
+            label: "T(r) = Ts + ΔT₀(1 − r²/R²)",
+            tone: "primary",
+            style: "solid",
+            points: tempPts,
+          },
+          {
+            label: "Declared centerline screening limit",
+            tone: "secondary",
+            style: "dashed",
+            points: limitLine,
+          },
+        ],
+        markers: [
+          {
+            label: `Centerline T₀ = ${fmt(centerline)} °C`,
+            x: 0,
+            y: centerline,
+            tone: "accent",
+          },
+          {
+            label: `Surface Ts = ${fmt(v.surfaceTempC)} °C`,
+            x: v.fuelRadiusMm,
+            y: v.surfaceTempC,
+            tone: "tertiary",
+          },
+        ],
+        tableHeaders: ["Radius r (mm)", "Temperature T(r) (°C)"],
+        tableRows: idxs.map((idx) => [
+          fmt(tempPts[idx].x),
+          fmt(tempPts[idx].y),
+        ]),
+      };
+    }
+
+    case "multilayer-shield-transmission": {
+      if (
+        v.mu1 < 0 ||
+        v.mu2 < 0 ||
+        v.mu3 < 0 ||
+        v.thickness1 < 0 ||
+        v.thickness2 < 0 ||
+        v.thickness3 < 0 ||
+        v.initialRate < 0 ||
+        v.buildup < 1
+      )
+        return null;
+      const total = v.thickness1 + v.thickness2 + v.thickness3;
+      if (total <= 0) return null;
+      const maxRate = v.initialRate * v.buildup;
+      if (!Number.isFinite(maxRate)) return null;
+      const tauAt = (x: number) => {
+        if (x <= v.thickness1) return v.mu1 * x;
+        if (x <= v.thickness1 + v.thickness2) {
+          return v.mu1 * v.thickness1 + v.mu2 * (x - v.thickness1);
+        }
+        return (
+          v.mu1 * v.thickness1 +
+          v.mu2 * v.thickness2 +
+          v.mu3 * (x - v.thickness1 - v.thickness2)
+        );
+      };
+      const totalTau = tauAt(total);
+      if (!Number.isFinite(totalTau) || (totalTau === 0 && v.buildup !== 1))
+        return null;
+      const n = 60;
+      const uncoll: CurvePoint[] = [];
+      const adjusted: CurvePoint[] = [];
+      for (let i = 0; i <= n; i += 1) {
+        const x = (i / n) * total;
+        const raw = v.initialRate * Math.exp(-tauAt(x));
+        uncoll.push({ x, y: raw });
+        adjusted.push({ x, y: v.buildup * raw });
+      }
+      const outRate = v.initialRate * v.buildup * Math.exp(-totalTau);
+      if (!Number.isFinite(outRate)) return null;
+      const idxs = sampleIndices(uncoll.length);
+      return {
+        title: "Piecewise multilayer shield transmission",
+        caption: `Three-slab narrow-beam stack with total optical depth ${fmt(totalTau)} and one declared buildup factor B = ${fmt(v.buildup)}. Interfaces occur at ${fmt(v.thickness1)} cm and ${fmt(v.thickness1 + v.thickness2)} cm.`,
+        xLabel: "Depth into shield x (cm)",
+        yLabel: "Synthetic rate (units/h)",
+        xMin: 0,
+        xMax: total,
+        yMin: 0,
+        yMax: Math.max(v.initialRate * v.buildup, 1) * 1.05,
+        series: [
+          {
+            label: "Buildup-adjusted B·I₀e^(−τ(x))",
+            tone: "primary",
+            style: "solid",
+            points: adjusted,
+          },
+          {
+            label: "Uncollided I₀e^(−τ(x))",
+            tone: "secondary",
+            style: "dashed",
+            points: uncoll,
+          },
+        ],
+        markers: [
+          {
+            label: `Interface 1 x = ${fmt(v.thickness1)} cm`,
+            x: v.thickness1,
+            tone: "secondary",
+          },
+          {
+            label: `Interface 2 x = ${fmt(v.thickness1 + v.thickness2)} cm`,
+            x: v.thickness1 + v.thickness2,
+            tone: "secondary",
+          },
+          {
+            label: `Exit rate ${fmt(outRate)} units/h`,
+            x: total,
+            y: outRate,
+            tone: "accent",
+          },
+        ],
+        tableHeaders: [
+          "Depth x (cm)",
+          "Uncollided rate (units/h)",
+          "Buildup-adjusted rate (units/h)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmt(uncoll[idx].x),
+          fmt(uncoll[idx].y),
+          fmt(adjusted[idx].y),
+        ]),
+      };
+    }
+
     case "planar-2link-kinematics-jacobian": {
       if (
         v.l1 <= 0 ||

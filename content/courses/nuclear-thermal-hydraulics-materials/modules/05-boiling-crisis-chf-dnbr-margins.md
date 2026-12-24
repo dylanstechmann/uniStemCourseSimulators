@@ -1,6 +1,6 @@
 # Boiling Crisis: Departure from Nucleate Boiling (DNB), Dryout, and DNBR Thermal Margins
 
-**Course:** Nuclear Thermal-Hydraulics, Shielding & Fuel Materials (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no reactor licensing, operational startup, or regulatory qualification claims.
+**Course:** Nuclear Thermal-Hydraulics, Shielding & Fuel Materials (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no reactor licensing, operational startup, or regulatory qualification claims.
 
 ## 1. Physical Mechanisms of the Boiling Crisis: DNB vs. Dryout
 

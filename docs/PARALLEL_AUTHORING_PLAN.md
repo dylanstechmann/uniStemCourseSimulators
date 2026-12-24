@@ -161,13 +161,13 @@ The single Integrator merges validated worker branches one at a time onto `integ
 
 ## 6. Wave-Scheduled Course Status Across All 16 Requested Disciplines
 
-Every discipline requested for self-study and open-source engineering capability now has full authored partial packages across **81 total courses** (`0` remaining `catalog_only` nodes in `content/curriculum-map.json`):
+Every discipline requested for self-study and open-source engineering capability now has full authored partial packages across **82 total courses** (`0` remaining `catalog_only` nodes in `content/curriculum-map.json`):
 - **Wave 1 (`b7bfb6b`, 2026-12-13)**: `biomaterials` (`0.6.0`), `biophysics` (`0.1.0`), `nanomedicine` (`0.1.0`), `materials-science` (`0.2.0`), alongside the 31 prior packages (`general-chemistry-2` `0.7.0` WIP remains untouched on `main`).
 - **Wave 2 (`checkpoint/wave2-tracks-2026-12-14`, 2026-12-14)**: Deepened `chemical-engineering-foundations` (`0.2.0`), `materials-engineering-fabrication` (`0.3.0`), and `biochemistry` (`0.8.0`), and promoted 12 new 14-week partial packages out of `catalog_only`: `thermodynamics`, `molecular-biology`, `organic-chemistry-2`, `analytical-chemistry`, `nuclear-engineering`, `power-systems-lab-energy`, `immunology`, `stem-cell-biology`, `regenerative-medicine`, `construction-engineering`, `autonomous-labs-automation`, and `computer-architecture-embedded-systems`.
 - **Wave 3 (2026-12-14 / 2026-12-15)**: Promoted all **31 remaining `catalog_only` nodes** to 14-week `0.1.0` partial packages, authored **2 net-new 14-week `0.1.0` packages** (`statistical-quantum-physics`, `structural-design-site-systems`), and deepened `chemical-process-design-scale-up` to 14 weeks (`0.2.0`).
 - **Wave 13 (2026-12-23)**: Added `radiation-detection-measurement` (`0.2.0`), a 17-lesson synthetic counting/spectroscopy course with a connected detector-shield audit capstone and five linked facilities-nuclear study tools; all work remains partial, unreviewed, and formative-only.
 
-| Discipline | Authored Partial Packages (81 total) | Remaining Queued `catalog_only` Nodes (0 total) | Deepening & Next Gates |
+| Discipline | Authored Partial Packages (82 total) | Remaining Queued `catalog_only` Nodes (0 total) | Deepening & Next Gates |
 | :--- | :--- | :--- | :--- |
 | **1. Biology** | `cell-biology` (`0.62.1`), `genetics` (`0.10.1`), `cell-culture-practice` (`0.5.0`), `geroscience` (`0.12.0`), `physiology` (`0.8.0`), `molecular-biology` (`0.1.0`, Wave 2), `immunology` (`0.1.0`, Wave 2), `stem-cell-biology` (`0.1.0`, Wave 2), `developmental-biology` (`0.1.0`, Wave 3), `microbiology` (`0.1.0`, Wave 3), `cell-culture-stem-cell-lab` (`0.1.0`, Wave 3) | — | Independent subject review and measured workload. |
 | **2. Biochemistry** | `biochemistry` (`0.8.0`, deepened in Wave 2) | — | Independent subject review and measured workload. |
@@ -184,7 +184,7 @@ Every discipline requested for self-study and open-source engineering capability
 | **13. Computer Engineering** | `programming` (`0.7.0`), `computer-architecture-embedded-systems` (`0.1.0`, Wave 2), `embedded-systems` (`0.1.0`, Wave 3), `digital-electronics` (`0.1.0`, Wave 3), `numerical-methods` (`0.1.0`, Wave 3), `precalculus` (`0.1.0`, Wave 3) | — | Independent subject review and measured workload. |
 | **14. Autonomous Labs & Robotics** | `robotics` (`0.8.1`), `autonomous-labs-automation` (`0.1.0`, Wave 2), `robotics-mechatronics` (`0.1.0`, Wave 3), `engineering-design-experimental-methods` (`0.1.0`, Wave 3) | — | Independent subject review and measured workload. |
 | **15. Construction Engineering** | `agriculture-construction-habitats` (`0.16.0`), `construction-engineering` (`0.1.0`, Wave 2), `structural-design-site-systems` (`0.1.0`, Wave 3) | — | Independent subject review and measured workload. |
-| **16. Nuclear Engineering** | `nuclear-engineering` (`0.1.0`, Wave 2), `nuclear-thermal-hydraulics-materials` (`0.1.0`, Wave 3), `radiation-detection-measurement` (`0.2.0`, Wave 13) | — | Independent subject review and measured workload. |
+| **16. Nuclear Engineering** | `nuclear-engineering` (`0.3.0`, Wave 2), `nuclear-thermal-hydraulics-materials` (`0.3.0`, Wave 3), `radiation-detection-measurement` (`0.3.0`, Wave 13), `nuclear-systems-integration-capstone` (`0.1.0`, Wave 14) | — | Independent subject review and measured workload. |
 
 ### Parallel Wave Execution Example
 

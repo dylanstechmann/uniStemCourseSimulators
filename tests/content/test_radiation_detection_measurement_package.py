@@ -1,4 +1,4 @@
-"""Radiation Detection 0.2.0 package validation, provenance, CSV checks, independent recalculations."""
+"""Radiation Detection 0.3.0 package validation, provenance, CSV checks, independent recalculations."""
 
 from __future__ import annotations
 
@@ -252,9 +252,21 @@ def format_numeric(value: float, unit: str) -> str:
     return f"{value:.12g}" if not unit else f"{value:.12g} {unit}"
 
 
+def test_assessment_points_match_question_bank_item_sums():
+    assessments = [a for a in MANIFEST["assessments"] if a.get("question_ids")]
+    assert assessments
+    for assessment in assessments:
+        bank = json.loads((COURSE / assessment["path"]).read_text(encoding="utf-8"))["questions"]
+        by_id = {q["id"]: q for q in bank}
+        assert set(assessment["question_ids"]) <= set(by_id), assessment["id"]
+        assert assessment["points"] == sum(
+            by_id[qid]["points"] for qid in assessment["question_ids"]
+        ), assessment["id"]
+
+
 def test_package_structure_provenance_sources_and_curriculum():
     assert MANIFEST["id"] == CID
-    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["version"] == "0.3.0"
     assert MANIFEST["maturity"] == "partial"
     assert MANIFEST["license"] == "CC-BY-4.0"
     assert MANIFEST["review"]["status"] == "unreviewed"
@@ -365,6 +377,7 @@ def test_package_structure_provenance_sources_and_curriculum():
     )
     assert set(project_entry["course_ids"]) == {
         "nuclear-engineering", "nuclear-thermal-hydraulics-materials", CID,
+        "nuclear-systems-integration-capstone",
     }
     assert {"rdm-mit-ocw-22-09", "rdm-nist-xcom", "rdm-bnl-nudat3"} == set(project_entry["source_ids"])
 
