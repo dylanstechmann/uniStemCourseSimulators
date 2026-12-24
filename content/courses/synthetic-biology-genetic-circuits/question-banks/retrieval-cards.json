@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "synthetic-biology-genetic-circuits",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "synthetic-biology-genetic-circuits-1-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-1",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-1-objective-1"
+      ],
+      "front": "Define PoPS and RIPS as synthetic biology signal-transfer currencies.",
+      "back": "PoPS (Polymerases Per Second) measures transcriptional initiation flux across a promoter or terminator boundary; RIPS (Ribosomes Per Second) measures translational polypeptide initiation flux across an RBS-CDS boundary."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-1-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-1",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-1-objective-1"
+      ],
+      "front": "Write steady-state mRNA and protein counts from promoter PoPS, RBS rate k_RBS, and decay rates.",
+      "back": "Converting per-second fluxes to per-minute gives M_ss = 60*N_c*Phi_P / gamma_m, RIPS = k_RBS*M_ss, and P_ss = 3,600*N_c*Phi_P*k_RBS / (gamma_m*gamma_p)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-1-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-1",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-1-objective-1"
+      ],
+      "front": "How does translational burst size b = (60*k_RBS) / gamma_m differentiate promoter vs. RBS tuning?",
+      "back": "Doubling expression via a stronger promoter raises mRNA count M_ss at fixed burst size b (lower noise), whereas doubling via a stronger RBS doubles burst size b and amplifies intrinsic protein noise."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-1-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-1",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-1-objective-2"
+      ],
+      "front": "How do two independent transcriptional terminators combine in series?",
+      "back": "Read-through fractions multiply: rho_total = (1 - T_e1)*(1 - T_e2), total efficiency is 1 - rho_total, and termination insulation ratios multiply as T_S,total = T_S1 * T_S2."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-1-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-1",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-1-objective-3"
+      ],
+      "front": "Name three physical mechanisms that break idealized plug-and-play part modularity.",
+      "back": "RBS-CDS junction RNA secondary-structure folding, DNA supercoiling and transcriptional interference between nearby promoters, and cellular ribosome saturation / growth-rate dilution coupling."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-2-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-2",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-2-objective-1"
+      ],
+      "front": "Write the repressed Hill transcription transfer function including basal leakiness y_min.",
+      "back": "y_rep(R) = y_min + (y_max - y_min) * K^n / (K^n + R^n), which equals (y_max + y_min)/2 at R = K and approaches basal leakage floor y_min as R grows large."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-2-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-2",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-2-objective-1"
+      ],
+      "front": "How does the statistical-mechanics dissociation constant K_d depend on N_NS and binding energy Delta_epsilon?",
+      "back": "K_d = N_NS * exp(Delta_epsilon / (k_B*T)); more nonspecific chromosomal decoy sites N_NS raise K_d linearly while tighter (more negative) operator binding energy lowers K_d exponentially."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-2-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-2",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-2-objective-2"
+      ],
+      "front": "State the 90%-to-10% Hill ultrasensitivity switching span formula and its values for n = 1, 2, 4.",
+      "back": "R_10 / R_90 = 81^(1/n), shrinking sharply from 81-fold for monomeric n = 1 to 9-fold for dimeric n = 2 and 3-fold for tetrameric n = 4."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-2-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-2",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-2-objective-2"
+      ],
+      "front": "What is the geometric-mean impedance-matching condition for two cascaded transcriptional gates?",
+      "back": "Gate 2's threshold K_2 should sit near sqrt(y_min1 * y_max1) so Gate 1's output cleanly straddles K_2 without leaky-gate repression or under-driven failure."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-2-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-2",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-2-objective-3"
+      ],
+      "front": "Why does operator titration on high-copy plasmids distort simple Hill transfer curves?",
+      "back": "When DNA operator copy number approaches or exceeds repressor count, bound complexes deplete free repressor [R]_free = [R]_tot - [R]_bound, shifting thresholds and steepening apparent cooperativity."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-3-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-3",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-3-objective-1"
+      ],
+      "front": "Why can an open-loop constitutive gene not speed up its response half-time by strengthening its promoter beta?",
+      "back": "Solving y(t) = (beta/gamma)*(1 - exp(-gamma*t)) = 0.5*(beta/gamma) cancels beta completely, fixing t_1/2 = ln(2)/gamma strictly to degradation and dilution rate gamma."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-3-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-3",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-3-objective-1"
+      ],
+      "front": "Write the linearized effective relaxation rate gamma_eff and logarithmic sensitivity S_beta for negative autoregulation.",
+      "back": "gamma_eff = gamma * (1 + n * theta_occ) > gamma (faster response) and S_beta = 1 / (1 + n * theta_occ) < 1 (parameter and copy-number perturbation buffering)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-3-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-3",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-3-objective-1"
+      ],
+      "front": "Explain physically why strong negative autoregulation reaches steady state much faster than simple regulation.",
+      "back": "Strong NAR uses a high-strength promoter (beta >> gamma*K) to accelerate linearly at maximum speed while y < K, then automatically throttles itself once y reaches K."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-3-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-3",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-3-objective-2"
+      ],
+      "front": "State the exact bistability condition and fixed-point roots for zero-leak dimeric positive autoregulation (n = 2).",
+      "back": "Bistability requires beta / gamma > 2K, yielding stable OFF (y = 0), unstable threshold y_- = (beta/gamma - sqrt((beta/gamma)^2 - 4K^2))/2, and stable ON y_+."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-3-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-3",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-3-objective-3"
+      ],
+      "front": "What is critical slowing down in positive autoregulation, and how does excessive basal leakage break a PAR latch?",
+      "back": "Near the saddle-node bifurcation beta/gamma -> 2K, gamma_eff = gamma*(1 - n*(1 - theta_act)) approaches zero (slow recovery); excessive basal leak beta_0 eliminates the OFF fixed point completely."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-4-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-4",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-4-objective-1"
+      ],
+      "front": "Describe the phase-plane geometry of a bistable symmetric genetic toggle switch.",
+      "back": "Two monotonically decreasing Hill nullclines intersect three times: two stable asymmetric corner attractors separated by an interior saddle point whose stable manifold forms the separatrix."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-4-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-4",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-4-objective-2"
+      ],
+      "front": "State the Jacobian eigenvalues and exact bistability condition at the symmetric toggle-switch fixed point (u*, u*).",
+      "back": "Eigenvalues are lambda_1 = -1 + s and lambda_2 = -1 - s where s = n*(u*)^n / (1 + (u*)^n); bistability requires s > 1, equivalently (n - 1)*(u*)^n > 1 (alpha > 2 for n = 2)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-4-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-4",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-4-objective-2"
+      ],
+      "front": "Why is bistability algebraically impossible in a symmetric monomeric toggle switch (n = 1)?",
+      "back": "At n = 1, s = u* / (1 + u*) < 1 for every positive u*, keeping antisymmetric eigenvalue lambda_1 = -1 + s strictly negative everywhere."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-4-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-4",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-4-objective-1"
+      ],
+      "front": "Write the closed-form asymmetric stable attractors for a symmetric dimeric (n = 2) toggle switch with alpha > 2.",
+      "back": "Asymmetric roots obey the exact invariant u*v = 1 and u^2 - alpha*u + 1 = 0, giving u_+/- = (alpha +/- sqrt(alpha^2 - 4)) / 2 and v = 1/u."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-4-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-4",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-4-objective-3"
+      ],
+      "front": "Write the minimal switching pulse duration t_sw to cross separatrix u* from u(0) = 0 under full inducer relief.",
+      "back": "From u(t_tilde) = alpha*(1 - exp(-t_tilde)) = u*, minimal dimensionless duration is t_tilde_sw = -ln(1 - u*/alpha), or t_sw = -ln(1 - u*/alpha) / gamma."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-5-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-5",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-5-objective-1"
+      ],
+      "front": "Why does an odd-numbered repressor ring favor oscillation whereas an even-numbered ring favors bistability?",
+      "back": "An odd ring multiplies negative edges to net negative feedback (-1)^3 = -1 supporting phase-lagged oscillations, whereas an even ring yields net positive feedback (-1)^2 = +1 supporting bistability."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-5-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-5",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-5-objective-2"
+      ],
+      "front": "State the Hopf bifurcation threshold for the reduced 3-ODE protein-only repressilator.",
+      "back": "Complex circulant eigenvalues lambda_1,2 = (-1 + s/2) +/- i*(sqrt(3)/2)*s cross into instability when s > 2, requiring (n - 2)*(p*)^n > 2 and strictly n > 2."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-5-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-5",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-5-objective-2"
+      ],
+      "front": "How does the 6-ODE repressilator with explicit mRNA dynamics allow oscillations even for dimeric n = 2?",
+      "back": "Three mRNA stages add phase lag, yielding Hopf condition (1 + beta)^2 / beta < 3*s^2 / (4 - 2*s); at matched decay beta = 1, LHS hits minimum 4, lowering required slope to s > 4/3 < 2."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-5-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-5",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-5-objective-3"
+      ],
+      "front": "Write the oscillation frequency and critical delay tau_c for a linearized single-gene delayed negative-feedback loop.",
+      "back": "When gain k > gamma, onset frequency is omega = sqrt(k^2 - gamma^2), critical delay is tau_c = arccos(-gamma/k) / omega, and onset period is T_osc = 2*pi / omega."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-5-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-5",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-5-objective-3"
+      ],
+      "front": "Why can single-cell oscillators appear flat when measured in bulk population fluorescence?",
+      "back": "Intrinsic stochastic copy-number noise causes independent cellular clocks to drift out of phase over time, averaging out to a constant bulk signal without synchronization."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-6-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-6",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-6-objective-1"
+      ],
+      "front": "Distinguish coherent from incoherent feed-forward loops (FFLs).",
+      "back": "In coherent FFLs the indirect path sign (X->Y->Z) matches the direct path sign (X->Z); in incoherent FFLs the indirect path opposes the direct sign (e.g., I1-FFL: X activates Y and Z while Y represses Z)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-6-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-6",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-6-objective-1"
+      ],
+      "front": "Contrast the sign-sensitive delay of C1-FFL under AND versus OR promoter integration logic.",
+      "back": "C1-FFL with AND logic delays ON steps by T_on = (1/gamma_y)*ln(1/(1 - K_yz/Y_ss)) (filtering brief ON spikes) and shuts OFF immediately; OR logic turns ON immediately and buffers brief OFF dropouts."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-6-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-6",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-6-objective-2"
+      ],
+      "front": "Write the exact peak timing t_peak for an exponentially gated I1-FFL pulse dZ/dt = beta_z*exp(-gamma_y*t) - gamma_z*Z.",
+      "back": "Setting dZ/dt = 0 yields t_peak = ln(gamma_z / gamma_y) / (gamma_z - gamma_y) (reducing to 1/gamma when gamma_z = gamma_y)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-6-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-6",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-6-objective-3"
+      ],
+      "front": "Show why the strong-repression I1-FFL achieves exact steady-state adaptation.",
+      "back": "With Y* = (beta_y/gamma_y)*X_0 and dZ/dt = beta_z*(X/Y) - gamma_z*Z, input X_0 cancels identically in Z* = (beta_z*gamma_y) / (beta_y*gamma_z)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-6-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-6",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-6-objective-3"
+      ],
+      "front": "What defines Weber-law Fold-Change Detection (FCD) in an I1-FFL, and when does it break down?",
+      "back": "Normalizing Y_tilde = Y/Y*(X_0) cancels X_0 from the entire dynamic trajectory Z(t), making pulse shape depend solely on fold-change F = X_1/X_0; it breaks down under X saturation or weak repression Y <= K_yz."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-7-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-7",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-7-objective-1"
+      ],
+      "front": "Write the linear proteome-partitioning growth-rate feedback law and selective fitness cost s(c).",
+      "back": "With unburdened growth g_0, burden coefficient b, and load c, g(c) = g_0 / (1 + b*c), heterologous share is b*c / (1 + b*c), and selective cost is s(c) = (g_0 - g)/g_0 = b*c / (1 + b*c)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-7-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-7",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-7-objective-2"
+      ],
+      "front": "At what dimensionless burden u = b*c does volumetric heterologous productivity P_rate = k_prod*g_0*u/(1+u)^2 peak?",
+      "back": "Differentiating u/(1+u)^2 gives (1 - u)/(1 + u)^3 = 0 at u* = b*c* = 1, where host growth equals g_0/2 and P_rate,max = k_prod*g_0 / 4."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-7-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-7",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-7-objective-2"
+      ],
+      "front": "Explain how two transcriptionally unlinked synthetic cassettes exhibit negative isocost crosstalk.",
+      "back": "Both cassettes draw from the same finite host ribosome pool, scaling output by 1 / (1 + b*c_A + b*c_B) so inducing gene B reduces gene A output without direct regulatory wiring."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-7-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-7",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-7-objective-3"
+      ],
+      "front": "State the growth-arrest runaway threshold for a stable burden protein with g(y) = g_0 / (1 + y/K_g).",
+      "back": "Because dilution rate g(y)*y saturates at ceiling g_0*K_g, a finite steady state y* = (beta/g_0)/(1 - beta/(g_0*K_g)) exists only for synthesis rate beta < g_0*K_g."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-7-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-7",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-7-objective-3"
+      ],
+      "front": "Why does pushing expression demand past b*c = 1 harm engineering performance on two simultaneous fronts?",
+      "back": "Beyond b*c = 1, volumetric productivity strictly declines while selective cost s climbs toward 1, causing both lower output and faster evolutionary loss or viability collapse."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-8-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-8",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-8-objective-1"
+      ],
+      "front": "Write the binomial random-partitioning plasmid loss probability per cell division for copy number N_p.",
+      "back": "With 2*N_p independently segregating plasmid copies at cytokinesis, p_loss(N_p) = 2*(1/2)^(2*N_p) = 2^(1 - 2*N_p), dropping exponentially with N_p unless multimers form."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-8-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-8",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-8-objective-2"
+      ],
+      "front": "Write the logistic mutant takeover equation f(T) and evolutionary circuit half-life T_50.",
+      "back": "f(T) = f_0*exp(s*T) / (1 - f_0 + f_0*exp(s*T)) and T_50 = (1/s)*ln((1 - f_0)/f_0), measuring generations until broken/plasmid-free cells reach 50%."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-8-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-8",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-8-objective-2"
+      ],
+      "front": "Why is reducing circuit burden s more impactful on T_50 than reducing initial mutant seeding f_0?",
+      "back": "T_50 scales inversely with burden (1/s, so halving s doubles T_50) but only logarithmically with 1/f_0 (a 100-fold drop in f_0 adds less than 70% lifetime)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-8-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-8",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-8-objective-3"
+      ],
+      "front": "Write the mutation-selection balance equilibrium mutant fraction under positive maintenance selection s_pos > mu.",
+      "back": "Balancing forward mutational loss mu*(1 - f) against purifying selection s_pos*f*(1 - f) yields equilibrium mutant load f_eq = mu / s_pos."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-8-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-8",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-8-objective-3"
+      ],
+      "front": "Why does plasmid antibiotic selection fail to prevent long-term evolutionary inactivation of high-burden circuits?",
+      "back": "Antibiotic selection eliminates only plasmid-free segregants; point mutations or homologous deletions within the circuit cassette silence burden while preserving the plasmid's antibiotic resistance gene."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-9-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-9",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-9-objective-1"
+      ],
+      "front": "Write the CRISPRi steric fold-repression formula with and without basal promoter escape floor epsilon.",
+      "back": "FR = (1 + [C]/K_d) / (1 + epsilon*[C]/K_d), which simplifies to 1 + [C]/K_d at zero escape and saturates asymptotically at 1/epsilon as [C] grows large."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-9-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-9",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-9-objective-1"
+      ],
+      "front": "How does co-expressing M distinct sgRNAs partition a finite total cellular dCas9 pool D_tot?",
+      "back": "Active complex for guide i is [C_i] = D_tot * w_i / (1 + sum(w_j)) where w_j = [g_j]/K_g,j; adding strong competitor guides dilutes [C_1] and de-represses Target 1."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-9-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-9",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-9-objective-2"
+      ],
+      "front": "Relate CRISPRi mismatch binding free-energy penalty Delta_G_tilde to off-target dissociation constant and specificity ratio.",
+      "back": "K_d,off = K_d,on * exp(Delta_G_tilde), giving excess repression specificity ratio S_spec = (FR_on - 1)/(FR_off - 1) = K_d,off / K_d,on = exp(Delta_G_tilde)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-9-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-9",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-9-objective-2"
+      ],
+      "front": "What active dCas9 complex concentration maximizes contrast between an on-target locus and a mismatched off-target locus?",
+      "back": "The geometric mean [C]_opt = sqrt(K_d,on * K_d,off) maximizes on-target occupancy while avoiding heavy off-target saturation that occurs once [C] approaches K_d,off."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-9-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-9",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-9-objective-3"
+      ],
+      "front": "Why do dividing cells clear bound dCas9 complexes faster than thermal in vitro off-rates predict?",
+      "back": "Advancing DNA replication forks sweep stably bound dCas9-sgRNA complexes off target promoters once per cell division cycle, imposing an effective non-equilibrium clearance rate."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-10-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-10",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-10-objective-1"
+      ],
+      "front": "Define pure desired-edit yield P_pure and product purity Pi for an independent target-plus-bystander editing window.",
+      "back": "P_pure = eta_t*(1 - eta_b), total modified fraction is P_mod = eta_t + eta_b - eta_t*eta_b, and product purity among edited alleles is Pi = P_pure / P_mod."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-10-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-10",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-10-objective-1"
+      ],
+      "front": "How does processive (positively correlated) bystander editing change pure single-edit yield P_pure?",
+      "back": "Processivity elevates joint double-edits P_both above eta_t*eta_b, directly depressing pure single-edit yield P_pure = eta_t - P_both below the independence estimate."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-10-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-10",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-10-objective-2"
+      ],
+      "front": "Write the Rule-of-Three one-sided 95% upper confidence bound when X = 0 variant reads appear in N independent reads.",
+      "back": "f_upper,95% = 1 - 0.05^(1/N) approx -ln(0.05)/N approx 2.996 / N; thus 0/1,000 reads bounds true off-target frequency only below 0.30%, never literally zero."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-10-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-10",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-10-objective-2"
+      ],
+      "front": "Why are matched untreated controls and Benjamini-Hochberg FDR essential when auditing multiple candidate off-target loci?",
+      "back": "Untreated controls quantify instrument base-call error floor epsilon, while BH step-up thresholds p_(k) <= (k/m)*q prevent random error spikes across m sites from inflating false-positive calls."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-10-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-10",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-10-objective-3"
+      ],
+      "front": "How do PCR duplicates distort off-target statistical confidence bounds if not deduplicated with UMIs?",
+      "back": "Treating PCR copies as independent observations inflates apparent read depth N, producing artificially tight (overconfident) upper confidence bounds on rare off-target rates."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-11-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-11",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-11-objective-1"
+      ],
+      "front": "Compare asymptotic batch TX-TL reporter yield under TX-only depletion versus coupled TX+TL resource depletion.",
+      "back": "TX-only depletion yields P_inf = (k_TL*alpha_m) / (gamma_m*k_dep); coupled TX+TL depletion yields P_inf,coupled = (k_TL*alpha_m) / (2*k_dep*(gamma_m + k_dep)), roughly half when gamma_m >> k_dep."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-11-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-11",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-11-objective-1"
+      ],
+      "front": "Write the batch TX-TL mRNA peak time under exponential resource decay k_dep and mRNA decay gamma_m.",
+      "back": "Solving dM/dt = alpha_m*exp(-k_dep*t) - gamma_m*M = 0 yields exact peak timing t_peak,m = ln(gamma_m / k_dep) / (gamma_m - k_dep)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-11-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-11",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-11-objective-2"
+      ],
+      "front": "Define Del Vecchio's retroactivity loading factor R(x) for downstream DNA operator sites.",
+      "back": "R(x) = p_tot * K_d / (K_d + x)^2; downstream binding slows free transcription-factor dynamics via dx/dt = (u(t) - gamma*x) / (1 + R(x)) like a capacitive load."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-11-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-11",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-11-objective-2"
+      ],
+      "front": "Where is retroactivity loading R(x) strongest along a transcription factor's operating range?",
+      "back": "R(x) peaks at low signal x -> 0 where R(0) = p_tot / K_d, causing the sharpest transient slowdown whenever downstream operator density exceeds K_d."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-11-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-11",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-11-objective-3"
+      ],
+      "front": "Name two key biophysical discrepancies between batch cell-free TX-TL prototyping and living bacterial hosts.",
+      "back": "Batch TX-TL lacks cell-division dilution (gamma_p approx 0) and suffers non-renewed energy/phosphate exhaustion, whereas dividing cells couple protein dilution and ribosomal burden to growth rate."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-12-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-12",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-12-objective-1"
+      ],
+      "front": "Define containment decades d_i and state how strictly independent biocontainment layers combine.",
+      "back": "d_i = -log10(p_i); for strictly independent layers, escape probabilities multiply (p_ind = prod p_i) so containment decades add linearly (D_ind = sum d_i)."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-12-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-12",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-12-objective-1"
+      ],
+      "front": "Compute population escape risk P(X >= 1) from per-cell escape rate p_eff and population size N.",
+      "back": "With expected escapers lambda = N*p_eff, Poisson escape probability is P(X >= 1) = 1 - exp(-N*p_eff), which equals 63.2% when N*p_eff = 1."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-12-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-12",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-12-objective-2"
+      ],
+      "front": "Write the effective escape probability when a common-mode failure channel p_cm couples k nominal layers.",
+      "back": "p_eff = 1 - (1 - p_cm)*(1 - p_ind) approx p_cm + p_ind, pinning effective containment D_eff near min(d_cm, D_ind) regardless of how many extra coupled layers are stacked."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-12-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-12",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-12-objective-3"
+      ],
+      "front": "Write the zero-escaper sample size bound needed to certify p_eff <= p_target at confidence level (1 - alpha).",
+      "back": "N_assay >= -ln(alpha) / p_target; at 95% confidence (alpha = 0.05) and p_target = 10^(-8), at least 3.00 * 10^8 viable cells must be screened with zero escapers."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-12-card-5",
+      "lesson_id": "synthetic-biology-genetic-circuits-12",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-12-objective-3"
+      ],
+      "front": "Why does a leaky containment kill-switch under permissive conditions erode biosafety before challenge?",
+      "back": "Leaky baseline toxicity imposes fitness cost s > 0 during normal growth, actively selecting for loss-of-function escaper mutants before cells ever reach the non-permissive boundary."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-13-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-13",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-13-objective-1"
+      ],
+      "front": "Write the background-subtracted RPU and bead-calibrated MEFL conversion formulas.",
+      "back": "RPU = (F_sample - F_auto) / (F_ref - F_auto), and MEFL = C_bead*(F_sample - F_auto) = C_MEFL/RPU * RPU, removing instrument gain dependence and host autofluorescence bias."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-13-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-13",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-13-objective-2"
+      ],
+      "front": "Write the first-order Taylor RSS uncertainty propagation formula and fractional variance share w_i.",
+      "back": "u_c^2(Y) = sum((dY/dtheta_i)^2 * u_i^2), and each input's fractional variance share is w_i = ((dY/dtheta_i)^2 * u_i^2) / u_c^2(Y), identifying the dominant uncertainty bottleneck."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-13-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-13",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-13-objective-2"
+      ],
+      "front": "Why does basal leakage uncertainty u(y_min) typically dominate the dynamic-range uncertainty budget?",
+      "back": "Because relative variance adds as (u(y_max)/y_max)^2 + (u(y_min)/y_min)^2 and low-level basal fluorescence y_min near autofluorescence has a much larger relative error than bright y_max."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-13-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-13",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-13-objective-3"
+      ],
+      "front": "Contrast Type A repeatability uncertainty against Type B systematic calibration uncertainty.",
+      "back": "Type A (u_A = s_rep / sqrt(n)) shrinks with additional replicates, whereas Type B (bead lot tolerance, reference drift) sets an irreducible floor u_c = sqrt(u_A^2 + u_B^2) >= u_B."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-14-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-14",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-14-objective-1"
+      ],
+      "front": "How must missing replicates (`TC_09`) and detector-saturated measurements (`TC_10`) be treated in transfer-curve reconciliation?",
+      "back": "Preserve blank cells in TC_09 without zero-filling (which biases means downward) and quarantine clipped TC_10 from Hill fits so upper plateaus are not flattened."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-14-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-14",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-14-objective-2"
+      ],
+      "front": "In `labs/burden-growth-feedback-synthetic.csv`, how do `BG_07` and `BG_08` differ analytically?",
+      "back": "BG_07 violates the 0.25 1/h host viability floor (physiological collapse leaving steady-state yield undefined), whereas BG_08 is an unmeasured assay whose blanks must never be zero-filled."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-14-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-14",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-14-objective-2"
+      ],
+      "front": "Why do `BG_03` (c = 10) and `BG_05` (c = 40) share identical productivity 26.67 RPU/h in the virtual lab?",
+      "back": "Because u/(1 + u)^2 is symmetric under u -> 1/u around the peak u* = 1: both u = 0.50 and u = 2.00 equal 2/9, yet u = 2.00 incurs double the selective cost and half the T_50."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-14-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-14",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-14-objective-3"
+      ],
+      "front": "What two distinct containment pitfalls do `BC_05` and `BC_08` illustrate in `labs/biocontainment-escape-audit-synthetic.csv`?",
+      "back": "BC_05 shows a 5.0-decade common-mode floor collapsing 12.0 nominal independent decades down to 1,000 escapers; BC_08 enforces preserving an unmeasured Layer 2 assay without copying Layer 1."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-15-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-15",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-1"
+      ],
+      "front": "List the five independent quantitative links evaluated in the synthetic circuit capstone audit.",
+      "back": "Link 1 dynamic range DR >= 25, Link 2 toggle bistability eigenvalue lambda_1 >= 0.25, Link 3 host burden retention g/g_0 >= 0.70 and g >= 0.25 1/h, Link 4 evolutionary T_50 >= 25 gen, and Link 5 independent containment D_eff >= 8.0 decades."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-15-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-15",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-2"
+      ],
+      "front": "Why does capstone candidate `P_SYN_2` pass Link 3 host burden yet fail Link 4 evolutionary stability?",
+      "back": "P_SYN_2 holds 74.07% growth retention (>= 70%), yet its elevated initial escaper fraction f_0 = 0.010 cuts T_50 to 17.72 generations (< 25.0), proving Links 3 and 4 are non-redundant."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-15-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-15",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-2"
+      ],
+      "front": "What exact per-link failures distinguish `P_SYN_3` from `P_SYN_4` in `assignments/capstone-candidates.csv`?",
+      "back": "P_SYN_3 fails leaky dynamic range (15-fold) and 6.0-decade common-mode containment; P_SYN_4 fails viability-collapsed burden (g = 0.20 < 0.25), fast evolutionary decay, and blank decades_2."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-15-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-15",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-15-objective-3"
+      ],
+      "front": "What scope boundary applies to a candidate passing all five capstone screens?",
+      "back": "Passing all five synthetic algebraic inequalities demonstrates only internal spreadsheet compliance; it grants zero wet-lab viability proof, GMP qualification, clinical validity, or biosafety certification."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-16-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-16",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-16-objective-1"
+      ],
+      "front": "Write the five coupled logarithmic elasticities with respect to expression load c in the cumulative synthesis chain.",
+      "back": "E_c^y = -2*theta_occ, E_c^g = -u/(1+u), E_c^s = 1/(1+u), E_c^(T_50) = -1/(1+u), and E_c^(P_rate) = (1 - u)/(1 + u), where u = b*c."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-16-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-16",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-16-objective-2"
+      ],
+      "front": "Why does a 4x RBS upgrade from u = 0.50 to u = 2.00 produce 0% net productivity gain despite positive local elasticity +0.333?",
+      "back": "The finite jump skips over the productivity peak u* = 1.0 onto its symmetric mirror point u = 2.00 where u/(1+u)^2 = 2/9 is unchanged, while cutting growth and T_50 in half."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-16-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-16",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-16-objective-2"
+      ],
+      "front": "What burden-free molecular redesign beats quadrupling RBS strength for tightening promoter repression?",
+      "back": "Tightening repressor-operator binding affinity K (lowering K at constant load c) increases R/K identically without consuming extra host ribosomes or shortening T_50."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-16-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-16",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-16-objective-3"
+      ],
+      "front": "How does dilution-rate feedback make real host-circuit coupling even steeper than linear scaling R(c) = kappa_R*c?",
+      "back": "Because heterologous load slows growth g(c), protein dilution declines, causing steady-state protein concentration R proportional to c / g(c) to rise superlinearly with load."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-17-card-1",
+      "lesson_id": "synthetic-biology-genetic-circuits-17",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-17-objective-1"
+      ],
+      "front": "Distinguish structural non-identifiability from practical non-identifiability via the sensitivity Jacobian.",
+      "back": "Structural non-identifiability means rank(J) < p (exact null-space symmetry unresolvable even with noise-free data); practical non-identifiability means full-rank J is poorly conditioned relative to finite noise."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-17-card-2",
+      "lesson_id": "synthetic-biology-genetic-circuits-17",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-17-objective-1"
+      ],
+      "front": "What orthogonal measurement resolves the promoter-RBS product symmetry (Phi_P * k_RBS) in steady-state fluorescence?",
+      "back": "Measuring steady-state transcript level M_ss proportional to Phi_P/gamma_m (or single-cell protein Fano noise isolating burst size b) adds an independent Jacobian row lifting rank from 1 to 2."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-17-card-3",
+      "lesson_id": "synthetic-biology-genetic-circuits-17",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-17-objective-2"
+      ],
+      "front": "How do you break the structural confounding between intrinsic degradation gamma and downstream retroactivity R?",
+      "back": "A single loaded decay curve identifies only gamma / (1 + R); varying or removing downstream operator load p_tot (unloading R -> 0) separates gamma from R cleanly in transient decay."
+    },
+    {
+      "id": "synthetic-biology-genetic-circuits-17-card-4",
+      "lesson_id": "synthetic-biology-genetic-circuits-17",
+      "objective_ids": [
+        "synthetic-biology-genetic-circuits-17-objective-3"
+      ],
+      "front": "Why does achieving SNR_disc > 4 between Hill Model M1 and Model M2 not constitute literal mechanistic proof?",
+      "back": "Model discrimination establishes only relative superiority within the tested model family; both models may still omit basal leakage, sequestration, or host-burden feedback."
+    }
+  ]
+}

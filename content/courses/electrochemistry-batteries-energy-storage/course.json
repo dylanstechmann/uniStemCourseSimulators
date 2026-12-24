@@ -1,0 +1,1780 @@
+{
+  "schema_version": "1.0",
+  "id": "electrochemistry-batteries-energy-storage",
+  "title": "Electrochemistry, Batteries & Facility Energy Storage",
+  "description": "First-principles electrochemistry, batteries, and stationary facility energy storage linking Nernst thermodynamics and cell EMF, Pourbaix stability diagrams and corrosion margins, Butler-Volmer electrode kinetics and Tafel overpotential, Fickian limiting current and Cottrell diffusion transients, Randles electrochemical impedance spectroscopy (EIS) and Warburg diffusion, Li-ion and LFP intercalation mechanics and OCV curves, C-rate and Peukert capacity scaling with round-trip efficiency, parabolic SEI growth and capacity-fade degradation, redox flow batteries and shunt-current trade-offs, PEM water electrolysis and fuel-cell polarization, Bernardi ohmic-plus-entropic thermal generation and cell balancing, off-grid microgrid autonomy storage sizing, synthetic EIS/cycling/PEM virtual labs, storage architecture uncertainty budgets, cumulative coupled synthesis, and diagnostic model-identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Chemical engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-24 (0.2.0): Initial AI-assisted original Electrochemistry, Batteries & Facility Energy Storage course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 interactive SVG coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic facility storage capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly non-operational, no UL/fire-safety/battery-pack-certification or grid-interconnection authorization, and link-only third-party references; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "general-chemistry-2",
+      "thermodynamics",
+      "circuits-1"
+    ],
+    "recommended_course_ids": [
+      "physical-chemistry",
+      "power-systems-lab-energy"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Redox stoichiometry, chemical equilibrium, and acid-base pH equilibria (or completion of general-chemistry-2)",
+      "First and second laws of thermodynamics, Gibbs free energy, enthalpy, and entropy (or completion of thermodynamics)",
+      "DC resistive networks, RC transients, and AC phasor impedance (or completion of circuits-1)"
+    ],
+    "statement": "Recommended sequence: General Chemistry 2, Thermodynamics, and Circuits 1; recommend Physical Chemistry and Power Systems & Lab Energy. These project-planned dependencies do not establish university admission, credit transfer, professional engineering licensure, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "electrochemistry-batteries-energy-storage-outcome-1",
+      "description": "Apply Nernst thermodynamics, standard electrode potentials, and Pourbaix E–pH stability diagrams to predict cell EMF, reaction spontaneity, water-stability windows, and corrosion immunity/passivation margins.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-outcome-2",
+      "description": "Analyze Butler-Volmer electrode kinetics, Tafel overpotentials, Fickian limiting currents, Cottrell diffusion transients, and Randles–Warburg electrochemical impedance spectroscopy (EIS) to separate ohmic, kinetic, and mass-transport losses.",
+      "bloom": "apply"
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-outcome-3",
+      "description": "Evaluate intercalation electrode mechanics, Li-ion/LFP open-circuit voltage curves, C-rate and Peukert capacity scaling, round-trip energy efficiency, and SEI capacity-fade degradation laws across cycling regimes.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-outcome-4",
+      "description": "Design and compare stationary electrochemical energy-conversion and storage architectures—redox flow batteries with shunt-current trade-offs, PEM water electrolyzers and fuel cells, coupled ohmic-plus-entropic thermal management with cell balancing, and off-grid microgrid lab autonomy sizing.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-outcome-5",
+      "description": "Reconcile synthetic electrochemical impedance (EIS), galvanostatic cycling/fade, and PEM polarization datasets with quadrature uncertainty propagation while preserving missing observations and kinetic/transport regime boundaries.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-outcome-6",
+      "description": "Integrate electrochemical, thermal, degradation, autonomy, and uncertainty models in a synthetic facility storage audit and model-identifiability case study while strictly separating algebraic screening from UL/fire-safety certification, battery-pack qualification, or grid-interconnection authorization.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "electrochemistry-batteries-energy-storage-1-objective-1",
+      "description": "Apply the Nernst equation and Latimer free-energy conservation to compute equilibrium cell EMF, concentration-cell voltages, and equilibrium constants.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-1"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-1-objective-2",
+      "description": "Relate Gibbs free energy, reaction enthalpy, and reaction entropy to standard potential, entropic temperature coefficient ∂E/∂T, and thermoneutral voltage.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-1"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-1-objective-3",
+      "description": "Compute Faradaic active-mass stoichiometry and diagnose non-ideal activity limits in concentrated battery electrolytes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-1"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-2-objective-1",
+      "description": "Compute aqueous HER and OER equilibrium potentials across pH and interpret the 1.229 V thermodynamic water-stability window.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-1"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-2-objective-2",
+      "description": "Derive Pourbaix E–pH slopes for coupled proton-electron reactions and compute standard metal corrosion-immunity thresholds.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-1"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-2-objective-3",
+      "description": "Quantify Faradaic corrosion penetration rates and separate thermodynamic passivation fields from kinetic overpotentials and localized pitting.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-1"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-3-objective-1",
+      "description": "Apply the Butler-Volmer rate law and its low-overpotential linear limit to calculate charge-transfer resistance R_ct from exchange current density.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-3-objective-2",
+      "description": "Derive Tafel slopes and extract activation overpotential and electrocatalytic exchange-current improvements in the high-overpotential limit.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-3-objective-3",
+      "description": "Formulate linearized cell terminal-voltage curves V(I) = E_oc − I(R_s + R_ct) and diagnose kinetic or mass-transport nonlinearity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-4-objective-1",
+      "description": "Compute steady-state Fickian limiting current densities across Nernst diffusion layers and explain supporting-electrolyte migration suppression.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-4-objective-2",
+      "description": "Calculate concentration overpotential near limiting current and apply Levich square-root rotation scaling.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-4-objective-3",
+      "description": "Evaluate planar Cottrell t⁻¹/² current decay, Sand depletion transition times, and long-time natural-convection breakdown limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-5-objective-1",
+      "description": "Derive Randles equivalent-circuit complex impedance and extract R_s and R_ct from Nyquist intercepts and semicircle coordinates.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-5-objective-2",
+      "description": "Compute double-layer capacitance C_dl from summit frequency f* and extract low-frequency Warburg diffusion impedance components.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-5-objective-3",
+      "description": "Evaluate Kramers-Kronig linearity and stationarity prerequisites, high-frequency inductance, and equivalent-circuit non-uniqueness.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-6-objective-1",
+      "description": "Calculate theoretical Faradaic gravimetric specific capacities and N/P-balanced active-electrode capacity for Li-ion and LFP hosts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-6-objective-2",
+      "description": "Analyze regular-solution solid-solution versus two-phase miscibility-gap OCV plateaus and quantify flat-plateau SOC voltage sensitivity.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-6-objective-3",
+      "description": "Evaluate inactive-mass dilution from electrode to cell specific energy and diagnose mechanical stress and undersized-N/P lithium plating.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-7-objective-1",
+      "description": "Convert C-rates and compute Peukert effective discharge capacity while identifying low-current and rest-recovery model limits.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-7-objective-2",
+      "description": "Decompose DC and AC round-trip energy efficiency into Coulombic, voltaic, and squared inverter-efficiency factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-7-objective-3",
+      "description": "Compute impedance-matched Ragone maximum electrical power ceilings and interpret constant-duration Ragone diagonals.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-8-objective-1",
+      "description": "Derive diffusion-limited parabolic sqrt(t) SEI thickening and compute square-root-N capacity retention and 80% SOH cycle counts.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-8-objective-2",
+      "description": "Quantify Arrhenius calendar-aging rate acceleration, quadratic calendar-life scaling, and Coulombic-efficiency retention compounding.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-8-objective-3",
+      "description": "Distinguish LLI, LAM, and cold high-rate lithium-plating degradation knees across cycling regimes.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-9-objective-1",
+      "description": "Size all-vanadium redox flow battery tank energy independently of stack power and explain single-element crossover rebalancing.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-9-objective-2",
+      "description": "Compute stoichiometric electrolyte flow rates, dual-pump hydraulic losses, and bipolar-stack manifold shunt-current power losses.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-9-objective-3",
+      "description": "Evaluate RFB electro-hydraulic port trade-offs, thermal precipitation bounds, and long-duration economics versus Li-ion.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-10-objective-1",
+      "description": "Compute PEM water-electrolyzer and PEM fuel-cell polarization voltages by combining reversible, activation, ohmic, and concentration terms.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-10-objective-2",
+      "description": "Calculate Faradaic hydrogen mass production rates, specific energy consumption (kW·h/kg), and HHV voltage efficiency.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-10-objective-3",
+      "description": "Evaluate power-to-hydrogen-to-power round-trip efficiency and diagnose thin-membrane H₂ crossover turndown limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-11-objective-1",
+      "description": "Apply Bernardi's heat-generation balance combining irreversible I²R ohmic heat with sign-reversing reversible entropic heat.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-11-objective-2",
+      "description": "Calculate lumped thermal time constants, adiabatic heating rates, and steady-state temperature rise while flagging high-Biot core limits.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-11-objective-3",
+      "description": "Quantify series-string weakest-cell capacity derating and compare passive bleed-resistor energy loss against active cell balancing.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-12-objective-1",
+      "description": "Size off-grid microgrid nameplate energy incorporating DoD, inverter, temperature, and end-of-life SOH derating.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-12-objective-2",
+      "description": "Design series-parallel pack string topologies and verify peak DC bus current, C-rate ceilings, and ohmic voltage sag.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-12-objective-3",
+      "description": "Compute synthetic capital-only LCOS throughput economics and separate algebraic sizing from UL/NFPA/IEEE 1547 approvals.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-13-objective-1",
+      "description": "Reconcile synthetic Randles EIS Nyquist data, extract R_s, R_ct, and C_dl, exclude Warburg diffusion tails, and preserve blank observations.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-5"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-13-objective-2",
+      "description": "Fit parabolic sqrt(N) cycling capacity fade across benign rows while flagging cold lithium-plating knees and un-imputed blanks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-5"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-13-objective-3",
+      "description": "Reconcile PEM electrolyzer Tafel-ohmic polarization curves, quantify bubble mass-transport loss, and document unidentifiable states.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-5"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-14-objective-1",
+      "description": "Select stationary storage chemistries across duration, round-trip efficiency, cycle life, and thermal operating constraints.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-4",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-14-objective-2",
+      "description": "Order an electrochemical metrology hierarchy anchored by four-wire Kelvin resistance sensing to eliminate cable-drop bias.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-5",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-14-objective-3",
+      "description": "Construct quadrature uncertainty budgets and variance-share rankings for thermal rise and autonomy sizing while noting correlated thermal drift.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-5",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-15-objective-1",
+      "description": "Implement the five-link synthetic facility energy-storage audit chain with verified unit conversions and synthetic-original provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-15-objective-2",
+      "description": "Screen rehearsal and candidate banks against declared synthetic teaching thresholds and diagnose per-link bottlenecks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-15-objective-3",
+      "description": "Separate synthetic algebraic screening strictly from UL 9540/9540A/1973 certification, NFPA 855 fire clearance, pack qualification, and IEEE 1547 interconnection.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-16-objective-1",
+      "description": "Chain polarization, efficiency, Bernardi heating, Arrhenius SEI fade, and autonomy margins into one coupled storage balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-5",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-16-objective-2",
+      "description": "Quantify coupled resistance-aging sensitivities and parallel-oversizing Pareto trade-offs across CAPEX, sag, heating, and life.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-5",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-16-objective-3",
+      "description": "Distinguish pack-average conclusions surviving synthesis from hidden single-cell stragglers and core hot spots.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-17-objective-1",
+      "description": "Diagnose sensitivity Jacobian rank deficiency between ohmic resistance, Butler-Volmer exchange current, and LLI/LAM fade modes.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-5",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-17-objective-2",
+      "description": "Design minimal orthogonal probes (multi-current sweep, zero-heating EIS, dQ/dV) and compute model-discrimination SNR against noise.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-17-objective-3",
+      "description": "Distinguish pairwise model discrimination from physical validation and compute conservative peak thermal bounds under model ambiguity.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Nernst thermodynamics, Gibbs cell EMF & Faradaic stoichiometry",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-1"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Pourbaix E–pH diagrams, water-stability window & corrosion margins",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-2"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Butler-Volmer kinetics, Tafel overpotential & linearized terminal voltage",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-3"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Fickian limiting current, concentration overpotential & Cottrell transients",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-4"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Randles EIS equivalent circuits, Nyquist arcs & Warburg diffusion",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-5"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Li-ion/LFP intercalation mechanics, specific capacity & OCV plateaus",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-6"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "C-rate, Peukert capacity scaling, Ragone limits & round-trip efficiency",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-7"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Parabolic SEI growth, Arrhenius calendar aging & cycle capacity fade",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-8"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "Redox flow batteries: tank sizing, pumping power & shunt currents",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-9"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "PEM water electrolysis, fuel-cell polarization & hydrogen storage efficiency",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-10"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Bernardi ohmic + entropic thermal generation & pack cell balancing",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-11"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Off-grid microgrid storage sizing plus synthetic EIS/cycling/PEM virtual lab",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-12",
+          "electrochemistry-batteries-energy-storage-13"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-12-practice",
+          "electrochemistry-batteries-energy-storage-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Storage architecture selection & uncertainty budgets plus capstone guide",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-14",
+          "electrochemistry-batteries-energy-storage-15"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-14-practice",
+          "electrochemistry-batteries-energy-storage-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative electro-thermal-aging synthesis, identifiability case & capstone self-check",
+        "lesson_ids": [
+          "electrochemistry-batteries-energy-storage-16",
+          "electrochemistry-batteries-energy-storage-17"
+        ],
+        "assessment_ids": [
+          "electrochemistry-batteries-energy-storage-16-practice",
+          "electrochemistry-batteries-energy-storage-17-practice",
+          "electrochemistry-batteries-energy-storage-integrative-project",
+          "electrochemistry-batteries-energy-storage-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-1",
+      "title": "Nernst Thermodynamics, Activity Quotients & Electrochemical Cell EMF",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-mit-10-626-syllabus",
+        "ebes-openstax-electrochem"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-1",
+          "title": "Nernst Thermodynamics, Activity Quotients & Electrochemical Cell EMF",
+          "reading": "modules/01-nernst-thermodynamics-and-cell-emf.md",
+          "worked_example": "A synthetic two-electron Zn/Cu²⁺ galvanic cell at 298.15 K (E° = 1.100 V, ΔS° = −15.0 J/(mol·K), Q = 5.00) yields ΔG° = −212.27 kJ/mol, Nernst EMF E = 1.0793 V, entropic coefficient ∂E°/∂T = −0.0777 mV/K, thermoneutral voltage E_th = 1.1232 V, and 2.439 g zinc oxidized during a 2.00 A, 1.00 h discharge.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-1-objective-1",
+            "electrochemistry-batteries-energy-storage-1-objective-2",
+            "electrochemistry-batteries-energy-storage-1-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-1:nernst-cell-emf",
+            "electrochemistry-batteries-energy-storage-1:standard-gibbs-kj",
+            "electrochemistry-batteries-energy-storage-1:entropic-coeff-mv-k",
+            "electrochemistry-batteries-energy-storage-1:faraday-zn-mass",
+            "electrochemistry-batteries-energy-storage-1:thermoneutral-entropy-audit",
+            "electrochemistry-batteries-energy-storage-1:nernst-thermodynamics-select",
+            "electrochemistry-batteries-energy-storage-1:nernst-conc-cell-decade"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-1-card-1",
+            "electrochemistry-batteries-energy-storage-1-card-2",
+            "electrochemistry-batteries-energy-storage-1-card-3",
+            "electrochemistry-batteries-energy-storage-1-card-4",
+            "electrochemistry-batteries-energy-storage-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-2",
+      "title": "Pourbaix E–pH Diagrams, Aqueous Stability Windows & Corrosion Margins",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-mit-3-012",
+        "ebes-openstax-electrochem"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-2",
+          "title": "Pourbaix E–pH Diagrams, Aqueous Stability Windows & Corrosion Margins",
+          "reading": "modules/02-pourbaix-stability-and-corrosion-margins.md",
+          "worked_example": "At neutral pH 7.00 and 298.15 K, water's 1.229 V thermodynamic window spans −0.4141 V (HER) to +0.8149 V (OER) vs. SHE, sitting well above iron's immunity threshold (−0.6175 V at a_Fe²⁺ = 1.0×10⁻⁶); hematite reduction slopes −177.5 mV/pH, and a 0.100 A/m² corrosion current penetrates carbon steel at 0.116 mm/year.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-2-objective-1",
+            "electrochemistry-batteries-energy-storage-2-objective-2",
+            "electrochemistry-batteries-energy-storage-2-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-2:pourbaix-her-neutral",
+            "electrochemistry-batteries-energy-storage-2:pourbaix-oer-neutral",
+            "electrochemistry-batteries-energy-storage-2:pourbaix-hematite-slope",
+            "electrochemistry-batteries-energy-storage-2:iron-immunity-potential",
+            "electrochemistry-batteries-energy-storage-2:steel-corrosion-rate-audit",
+            "electrochemistry-batteries-energy-storage-2:pourbaix-stability-select",
+            "electrochemistry-batteries-energy-storage-2:aqueous-high-voltage-survival"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-2-card-1",
+            "electrochemistry-batteries-energy-storage-2-card-2",
+            "electrochemistry-batteries-energy-storage-2-card-3",
+            "electrochemistry-batteries-energy-storage-2-card-4",
+            "electrochemistry-batteries-energy-storage-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-3",
+      "title": "Butler-Volmer Electrode Kinetics, Exchange Current Density & Tafel Overpotential",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-mit-10-626-notes",
+        "ebes-openstax-electrochem"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-3",
+          "title": "Butler-Volmer Electrode Kinetics, Exchange Current Density & Tafel Overpotential",
+          "reading": "modules/03-butler-volmer-kinetics-and-tafel-overpotential.md",
+          "worked_example": "A synthetic planar electrode at 298.15 K (α_a = α_c = 0.50, i_0 = 2.00 mA/cm²) exhibits charge-transfer resistance R_ct = 12.85 Ω·cm² and Tafel slope 118.32 mV/dec; at 20.0 mA/cm², exact Butler-Volmer gives 118.82 mV (within 0.42% of Tafel), while a linearized cell (E_oc = 3.60 V, R_tot = 0.040 Ω) drops cleanly to 3.40, 3.00, and 2.40 V at 5, 15, and 30 A.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-3-objective-1",
+            "electrochemistry-batteries-energy-storage-3-objective-2",
+            "electrochemistry-batteries-energy-storage-3-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-3:charge-transfer-resistance",
+            "electrochemistry-batteries-energy-storage-3:tafel-slope-298",
+            "electrochemistry-batteries-energy-storage-3:symmetric-bv-overpotential",
+            "electrochemistry-batteries-energy-storage-3:linearized-terminal-v",
+            "electrochemistry-batteries-energy-storage-3:tafel-vs-linear-audit",
+            "electrochemistry-batteries-energy-storage-3:butler-volmer-select",
+            "electrochemistry-batteries-energy-storage-3:electrocatalyst-i0-meaning",
+            "electrochemistry-batteries-energy-storage-3:symbolic-linearized-terminal-voltage",
+            "electrochemistry-batteries-energy-storage-3:graph-cell-polarization-curve"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-3-card-1",
+            "electrochemistry-batteries-energy-storage-3-card-2",
+            "electrochemistry-batteries-energy-storage-3-card-3",
+            "electrochemistry-batteries-energy-storage-3-card-4",
+            "electrochemistry-batteries-energy-storage-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-4",
+      "title": "Fickian Mass Transport, Limiting Current Density & Cottrell Diffusion Transients",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-mit-10-626-notes",
+        "ebes-mit-3-012"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-4",
+          "title": "Fickian Mass Transport, Limiting Current Density & Cottrell Diffusion Transients",
+          "reading": "modules/04-limiting-current-and-cottrell-diffusion.md",
+          "worked_example": "For a one-electron aqueous redox species (D = 6.00×10⁻¹⁰ m²/s, C_b = 100 mol/m³, δ = 50 μm), steady-state limiting current is 11.58 mA/cm², operating at 90% i_L adds 59.16 mV concentration overpotential, a quiescent Cottrell step delivers 6.67 mA/cm² at t = 4.00 s, and a constant 200 A/m² draw depletes the surface at Sand time 1.097 s.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-4-objective-1",
+            "electrochemistry-batteries-energy-storage-4-objective-2",
+            "electrochemistry-batteries-energy-storage-4-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-4:fickian-limiting-current",
+            "electrochemistry-batteries-energy-storage-4:concentration-overpotential",
+            "electrochemistry-batteries-energy-storage-4:cottrell-step-current",
+            "electrochemistry-batteries-energy-storage-4:sand-transition-time",
+            "electrochemistry-batteries-energy-storage-4:levich-rde-scaling-audit",
+            "electrochemistry-batteries-energy-storage-4:mass-transport-select",
+            "electrochemistry-batteries-energy-storage-4:cottrell-diagnostic-plot"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-4-card-1",
+            "electrochemistry-batteries-energy-storage-4-card-2",
+            "electrochemistry-batteries-energy-storage-4-card-3",
+            "electrochemistry-batteries-energy-storage-4-card-4",
+            "electrochemistry-batteries-energy-storage-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-5",
+      "title": "Electrochemical Impedance Spectroscopy (EIS): Randles Circuit & Warburg Diffusion",
+      "source_ids": [
+        "ebes-mit-10-626-notes",
+        "ebes-mit-10-626",
+        "ebes-nist-electrochem"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-5",
+          "title": "Electrochemical Impedance Spectroscopy (EIS): Randles Circuit & Warburg Diffusion",
+          "reading": "modules/05-randles-eis-and-warburg-impedance.md",
+          "worked_example": "A synthetic Randles cell (R_s = 0.025 Ω, R_ct = 0.075 Ω, C_dl = 0.020 F, σ_W = 0.040 Ω·s⁻¹/²) traces a kinetic semicircle centered at 0.0625 Ω with apex −Z'' = 0.0375 Ω at f* = 106.10 Hz and shifts into a 45° Warburg diffusion tail reaching Z' = 0.1505 Ω and −Z'' = 0.0505 Ω at 0.10 Hz.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-5-objective-1",
+            "electrochemistry-batteries-energy-storage-5-objective-2",
+            "electrochemistry-batteries-energy-storage-5-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-5:randles-summit-freq",
+            "electrochemistry-batteries-energy-storage-5:randles-off-apex-zreal",
+            "electrochemistry-batteries-energy-storage-5:randles-off-apex-zimag",
+            "electrochemistry-batteries-energy-storage-5:warburg-real-part",
+            "electrochemistry-batteries-energy-storage-5:nyquist-rc-warburg-diagnosis",
+            "electrochemistry-batteries-energy-storage-5:eis-diagnostics-select",
+            "electrochemistry-batteries-energy-storage-5:eis-high-freq-inductance",
+            "electrochemistry-batteries-energy-storage-5:graph-randles-nyquist-points"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-5-card-1",
+            "electrochemistry-batteries-energy-storage-5-card-2",
+            "electrochemistry-batteries-energy-storage-5-card-3",
+            "electrochemistry-batteries-energy-storage-5-card-4",
+            "electrochemistry-batteries-energy-storage-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-6",
+      "title": "Li-Ion & LFP Intercalation Mechanics, Specific Capacity & Open-Circuit Voltage Curves",
+      "source_ids": [
+        "ebes-mit-3-012",
+        "ebes-mit-10-626-notes",
+        "ebes-mit-10-626"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-6",
+          "title": "Li-Ion & LFP Intercalation Mechanics, Specific Capacity & Open-Circuit Voltage Curves",
+          "reading": "modules/06-li-ion-lfp-intercalation-and-ocv-curves.md",
+          "worked_example": "Olivine LiFePO₄ has theoretical capacity 169.89 mA·h/g; balancing practical 160 mA·h/g LFP against 350 mA·h/g graphite at N/P = 1.10 yields 106.46 mA·h/g active and 190.3 W·h/kg cell specific energy at 55% active mass, while its flat 40 mV plateau turns a 5 mV voltage error into 12.5% SOC uncertainty.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-6-objective-1",
+            "electrochemistry-batteries-energy-storage-6-objective-2",
+            "electrochemistry-batteries-energy-storage-6-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-6:lfp-theo-capacity",
+            "electrochemistry-batteries-energy-storage-6:active-balanced-capacity",
+            "electrochemistry-batteries-energy-storage-6:cell-specific-energy",
+            "electrochemistry-batteries-energy-storage-6:regular-solution-omega-crit",
+            "electrochemistry-batteries-energy-storage-6:lfp-soc-observability-audit",
+            "electrochemistry-batteries-energy-storage-6:intercalation-select",
+            "electrochemistry-batteries-energy-storage-6:np-ratio-undersized-hazard"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-6-card-1",
+            "electrochemistry-batteries-energy-storage-6-card-2",
+            "electrochemistry-batteries-energy-storage-6-card-3",
+            "electrochemistry-batteries-energy-storage-6-card-4",
+            "electrochemistry-batteries-energy-storage-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-7",
+      "title": "C-Rate, Peukert Capacity Scaling, Ragone Trade-Offs & Round-Trip Efficiency",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-doe-oe-storage",
+        "ebes-nist-electrochem"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-7",
+          "title": "C-Rate, Peukert Capacity Scaling, Ragone Trade-Offs & Round-Trip Efficiency",
+          "reading": "modules/07-c-rate-peukert-capacity-and-round-trip-efficiency.md",
+          "worked_example": "A synthetic 100 A·h LFP cell (C/20 reference, Peukert k = 1.08, E_oc = 3.30 V, R_int = 0.0020 Ω) delivers 78.69 A·h at 1C (47.2 min), achieves 94.79% DC and 83.76% AC round-trip efficiency through a 94% inverter, and reaches a 1361.25 W matched-load Ragone ceiling at 50% instantaneous efficiency.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-7-objective-1",
+            "electrochemistry-batteries-energy-storage-7-objective-2",
+            "electrochemistry-batteries-energy-storage-7-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-7:peukert-lfp-capacity",
+            "electrochemistry-batteries-energy-storage-7:round-trip-dc-eff",
+            "electrochemistry-batteries-energy-storage-7:round-trip-ac-eff",
+            "electrochemistry-batteries-energy-storage-7:ragone-pmax-cell",
+            "electrochemistry-batteries-energy-storage-7:ragone-matched-load-audit",
+            "electrochemistry-batteries-energy-storage-7:crate-peukert-select",
+            "electrochemistry-batteries-energy-storage-7:peukert-rest-recovery",
+            "electrochemistry-batteries-energy-storage-7:symbolic-round-trip-efficiency"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-7-card-1",
+            "electrochemistry-batteries-energy-storage-7-card-2",
+            "electrochemistry-batteries-energy-storage-7-card-3",
+            "electrochemistry-batteries-energy-storage-7-card-4",
+            "electrochemistry-batteries-energy-storage-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-8",
+      "title": "SEI Growth Kinetics, Calendar vs. Cycle Aging & Capacity-Fade Models",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-mit-3-012",
+        "ebes-nist-electrochem"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-8",
+          "title": "SEI Growth Kinetics, Calendar vs. Cycle Aging & Capacity-Fade Models",
+          "reading": "modules/08-sei-growth-and-capacity-fade-degradation.md",
+          "worked_example": "Under parabolic cycle fade (k_cyc = 0.250 %/sqrt(cycle)), a synthetic cell retains 90.0% SOH at 1600 cycles and reaches 80% SOH at 6400 cycles; raising temperature 20 K (298.15 to 318.15 K, E_a = 45 kJ/mol) accelerates SEI kinetics 3.13× and cuts parabolic calendar life 9.80×, while raising η_C from 0.9990 to 0.9998 multiplies N_80 five-fold from 223 to 1116 cycles.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-8-objective-1",
+            "electrochemistry-batteries-energy-storage-8-objective-2",
+            "electrochemistry-batteries-energy-storage-8-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-8:parabolic-soh-1600",
+            "electrochemistry-batteries-energy-storage-8:parabolic-n80-cycles",
+            "electrochemistry-batteries-energy-storage-8:arrhenius-calendar-factor",
+            "electrochemistry-batteries-energy-storage-8:coulombic-n80-cycles",
+            "electrochemistry-batteries-energy-storage-8:coulombic-precision-audit",
+            "electrochemistry-batteries-energy-storage-8:sei-degradation-select",
+            "electrochemistry-batteries-energy-storage-8:parabolic-deceleration-ratio"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-8-card-1",
+            "electrochemistry-batteries-energy-storage-8-card-2",
+            "electrochemistry-batteries-energy-storage-8-card-3",
+            "electrochemistry-batteries-energy-storage-8-card-4",
+            "electrochemistry-batteries-energy-storage-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-9",
+      "title": "Redox Flow Batteries: Power–Energy Decoupling, Stoichiometric Pumping & Shunt Currents",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-doe-oe-storage",
+        "ebes-mit-10-626-notes"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-9",
+          "title": "Redox Flow Batteries: Power–Energy Decoupling, Stoichiometric Pumping & Shunt Currents",
+          "reading": "modules/09-redox-flow-batteries-and-shunt-currents.md",
+          "worked_example": "A synthetic 40-cell VRFB (5.20 kW stack at 100 A, two 5000 L tanks at 1.60 mol/L) stores 222.99 kW·h usable energy (22.3 W·h/L), circulates 38.87 L/min per tank at λ = 5.0 consuming 148.06 W pumping power (2.85%), and incurs 13.06 W manifold shunt loss at R_p = 800 Ω—which jumps 8× to 104.5 W if stacked to 80 cells.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-9-objective-1",
+            "electrochemistry-batteries-energy-storage-9-objective-2",
+            "electrochemistry-batteries-energy-storage-9-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-9:vrfb-tank-energy",
+            "electrochemistry-batteries-energy-storage-9:vrfb-stoich-flow",
+            "electrochemistry-batteries-energy-storage-9:vrfb-pumping-power",
+            "electrochemistry-batteries-energy-storage-9:vrfb-shunt-power",
+            "electrochemistry-batteries-energy-storage-9:vrfb-stack-doubling-audit",
+            "electrochemistry-batteries-energy-storage-9:vrfb-architecture-select",
+            "electrochemistry-batteries-energy-storage-9:vrfb-vs-liion-duration"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-9-card-1",
+            "electrochemistry-batteries-energy-storage-9-card-2",
+            "electrochemistry-batteries-energy-storage-9-card-3",
+            "electrochemistry-batteries-energy-storage-9-card-4",
+            "electrochemistry-batteries-energy-storage-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-10",
+      "title": "PEM Water Electrolysis, Fuel-Cell Polarization & Hydrogen Storage Efficiency",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-mit-10-626-syllabus",
+        "ebes-doe-oe-storage"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-10",
+          "title": "PEM Water Electrolysis, Fuel-Cell Polarization & Hydrogen Storage Efficiency",
+          "reading": "modules/10-pem-water-electrolysis-and-fuel-cell-polarization.md",
+          "worked_example": "A synthetic PEM electrolyzer at 1.00 A/cm² operates at 1.760 V (46.80 kW·h/kg H₂, 84.15% HHV efficiency), producing 0.3761 kg/h H₂ in a 50-cell 200 A stack; pairing with 90% compression and a 0.700 V PEM fuel cell (47.27% HHV) yields 35.80% DC-to-DC round-trip efficiency.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-10-objective-1",
+            "electrochemistry-batteries-energy-storage-10-objective-2",
+            "electrochemistry-batteries-energy-storage-10-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-10:pem-electrolyzer-voltage",
+            "electrochemistry-batteries-energy-storage-10:pem-h2-specific-energy",
+            "electrochemistry-batteries-energy-storage-10:pem-stack-h2-rate",
+            "electrochemistry-batteries-energy-storage-10:pemfc-polarization-audit",
+            "electrochemistry-batteries-energy-storage-10:p2g2p-roundtrip-audit",
+            "electrochemistry-batteries-energy-storage-10:pem-electrochem-select",
+            "electrochemistry-batteries-energy-storage-10:pem-turndown-crossover"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-10-card-1",
+            "electrochemistry-batteries-energy-storage-10-card-2",
+            "electrochemistry-batteries-energy-storage-10-card-3",
+            "electrochemistry-batteries-energy-storage-10-card-4",
+            "electrochemistry-batteries-energy-storage-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-11",
+      "title": "Coupled Ohmic & Entropic Thermal Generation, Adiabatic Rise & Pack Cell Balancing",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-mit-3-012",
+        "ebes-doe-oe-storage"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-11",
+          "title": "Coupled Ohmic & Entropic Thermal Generation, Adiabatic Rise & Pack Cell Balancing",
+          "reading": "modules/11-thermal-generation-and-cell-balancing.md",
+          "worked_example": "A synthetic 100 A·h prismatic LFP cell (1.85 kg, R_int = 0.0020 Ω, ∂E/∂T = −0.20 mV/K, G_th = 1.50 W/K) generates 25.96 W at 1C discharge (20.00 W ohmic plus 5.96 W entropic, ΔT_ss = 17.31 K, τ_th = 20.56 min) versus only 14.04 W at 1C charge, while passively bleeding a 4.0 A·h cell mismatch through 33 Ω takes 40.0 h.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-11-objective-1",
+            "electrochemistry-batteries-energy-storage-11-objective-2",
+            "electrochemistry-batteries-energy-storage-11-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-11:bernardi-discharge-heat",
+            "electrochemistry-batteries-energy-storage-11:lumped-thermal-tau",
+            "electrochemistry-batteries-energy-storage-11:steady-state-dt",
+            "electrochemistry-batteries-energy-storage-11:passive-bleed-duration",
+            "electrochemistry-batteries-energy-storage-11:adiabatic-pulse-audit",
+            "electrochemistry-batteries-energy-storage-11:thermal-balancing-select",
+            "electrochemistry-batteries-energy-storage-11:weakest-series-cell"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-11-card-1",
+            "electrochemistry-batteries-energy-storage-11-card-2",
+            "electrochemistry-batteries-energy-storage-11-card-3",
+            "electrochemistry-batteries-energy-storage-11-card-4",
+            "electrochemistry-batteries-energy-storage-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-12",
+      "title": "Off-Grid & Microgrid Facility Autonomy Storage Sizing, Inverter Losses & LCOS",
+      "source_ids": [
+        "ebes-doe-oe-storage",
+        "ebes-mit-10-626",
+        "ebes-nist-electrochem"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-12",
+          "title": "Off-Grid & Microgrid Facility Autonomy Storage Sizing, Inverter Losses & LCOS",
+          "reading": "modules/12-off-grid-microgrid-storage-sizing.md",
+          "worked_example": "Serving 240 kW·h over two autonomy days (DoD 0.85, η_inv 0.94, SOH_EOL 0.80) requires at least 375.47 kW·h nameplate; a 400 kW·h 125S10P LFP rack supplies 40 kW peak at 106.38 A DC with 3.19% ohmic sag and achieves synthetic capital-only LCOS of 0.2067 CU/(kW·h) over 3600 cycles.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-12-objective-1",
+            "electrochemistry-batteries-energy-storage-12-objective-2",
+            "electrochemistry-batteries-energy-storage-12-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-12:autonomy-nameplate-sizing",
+            "electrochemistry-batteries-energy-storage-12:peak-dc-bus-current",
+            "electrochemistry-batteries-energy-storage-12:pack-ohmic-sag-pct",
+            "electrochemistry-batteries-energy-storage-12:synthetic-lcos-capex",
+            "electrochemistry-batteries-energy-storage-12:string-topology-lcos-audit",
+            "electrochemistry-batteries-energy-storage-12:microgrid-sizing-select",
+            "electrochemistry-batteries-energy-storage-12:power-vs-energy-limited"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-12-card-1",
+            "electrochemistry-batteries-energy-storage-12-card-2",
+            "electrochemistry-batteries-energy-storage-12-card-3",
+            "electrochemistry-batteries-energy-storage-12-card-4",
+            "electrochemistry-batteries-energy-storage-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-13",
+      "title": "Virtual Lab: Synthetic EIS Nyquist Fitting, Galvanostatic Cycling Fade & PEM Polarization Calibration",
+      "source_ids": [
+        "ebes-nist-electrochem",
+        "ebes-mit-10-626-notes",
+        "ebes-mit-10-626"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-13",
+          "title": "Virtual Lab: Synthetic EIS Nyquist Fitting, Galvanostatic Cycling Fade & PEM Polarization Calibration",
+          "reading": "modules/13-virtual-lab-eis-and-cycling-calibration.md",
+          "worked_example": "Reconciling three synthetic lab CSVs extracts R_s = 0.025 Ω, R_ct = 0.075 Ω, C_dl = 0.020 F while flagging Warburg row E6 (0.10 Hz); fits parabolic SEI k_cyc = 0.250 %/sqrt(cycle) while flagging cold-plating knee C6 (74.0% vs. 85.0%); isolates +0.150 V PEM bubble loss at P5; and leaves blank rows E4, C4, and P4 un-imputed.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-13-objective-1",
+            "electrochemistry-batteries-energy-storage-13-objective-2",
+            "electrochemistry-batteries-energy-storage-13-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-13:lab-eis-e4-pred",
+            "electrochemistry-batteries-energy-storage-13:lab-pem-p4-pred",
+            "electrochemistry-batteries-energy-storage-13:lab-c6-knee-reconciliation",
+            "electrochemistry-batteries-energy-storage-13:lab-reconciliation-structured",
+            "electrochemistry-batteries-energy-storage-13:lab-audit-select",
+            "electrochemistry-batteries-energy-storage-13:lab-c4-reporting-rule"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-13-card-1",
+            "electrochemistry-batteries-energy-storage-13-card-2",
+            "electrochemistry-batteries-energy-storage-13-card-3",
+            "electrochemistry-batteries-energy-storage-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-14",
+      "title": "Storage Architecture Selection, Electrochemical Metrology Hierarchy & Combined Uncertainty Budgets",
+      "source_ids": [
+        "ebes-nist-electrochem",
+        "ebes-doe-oe-storage",
+        "ebes-mit-10-626"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-14",
+          "title": "Storage Architecture Selection, Electrochemical Metrology Hierarchy & Combined Uncertainty Budgets",
+          "reading": "modules/14-storage-architecture-selection-and-uncertainty-budgets.md",
+          "worked_example": "Four-wire Kelvin sensing at 20.0 A and 0.0840 V recovers true 4.20 mΩ module resistance free of two-wire cable bias, while propagating u_r(I) = 3.0%, u_r(R) = 5.0%, and u_r(G_th) = 4.0% into ohmic thermal rise yields u_r(ΔT_ss) = 8.78%, with current contributing 46.75% of total variance.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-14-objective-1",
+            "electrochemistry-batteries-energy-storage-14-objective-2",
+            "electrochemistry-batteries-energy-storage-14-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-14:budget-dt-ohm-unc",
+            "electrochemistry-batteries-energy-storage-14:kelvin-four-wire-check",
+            "electrochemistry-batteries-energy-storage-14:variance-share-shunt-upgrade",
+            "electrochemistry-batteries-energy-storage-14:architecture-selection-structured",
+            "electrochemistry-batteries-energy-storage-14:metrology-uncertainty-select",
+            "electrochemistry-batteries-energy-storage-14:correlated-cold-drift"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-14-card-1",
+            "electrochemistry-batteries-energy-storage-14-card-2",
+            "electrochemistry-batteries-energy-storage-14-card-3",
+            "electrochemistry-batteries-energy-storage-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-15",
+      "title": "Capstone Project Guide: Synthetic Facility Microgrid Energy-Storage Integration Audit",
+      "source_ids": [
+        "ebes-doe-oe-storage",
+        "ebes-mit-10-626",
+        "ebes-nist-electrochem"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-15",
+          "title": "Capstone Project Guide: Synthetic Facility Microgrid Energy-Storage Integration Audit",
+          "reading": "assignments/capstone-storage-audit-guide.md",
+          "worked_example": "Rehearsal bank R_ESS_1 passes all five synthetic teaching screens (Ψ_E = 1.0653, sag = 3.19%, η_RT,AC = 83.76%, ΔT_ss = 9.06 K, SOH = 85.0%, LCOS = 0.2067), whereas R_ESS_2 passes autonomy and thermal rise while failing sag (8.52%), efficiency (63.87%), SOH (76.0%), and LCOS (0.3617); P_ESS_2 is the unique all-pass evaluation candidate.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-15-objective-1",
+            "electrochemistry-batteries-energy-storage-15-objective-2",
+            "electrochemistry-batteries-energy-storage-15-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-15:capstone-ress1-psi-e",
+            "electrochemistry-batteries-energy-storage-15:capstone-ress2-eta-rt",
+            "electrochemistry-batteries-energy-storage-15:capstone-pess1-thermal-audit",
+            "electrochemistry-batteries-energy-storage-15:capstone-memo-structured",
+            "electrochemistry-batteries-energy-storage-15:capstone-audit-select",
+            "electrochemistry-batteries-energy-storage-15:capstone-pess1-repair"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-15-card-1",
+            "electrochemistry-batteries-energy-storage-15-card-2",
+            "electrochemistry-batteries-energy-storage-15-card-3",
+            "electrochemistry-batteries-energy-storage-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-16",
+      "title": "Cumulative Synthesis: Coupled Electro-Thermal-Degradation-Autonomy Storage Balance",
+      "source_ids": [
+        "ebes-mit-10-626",
+        "ebes-doe-oe-storage",
+        "ebes-mit-3-012"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-16",
+          "title": "Cumulative Synthesis: Coupled Electro-Thermal-Degradation-Autonomy Storage Balance",
+          "reading": "modules/15-cumulative-synthesis-coupled-storage-balance.md",
+          "worked_example": "Aging R_ESS_1 pack resistance +50% (0.120 to 0.180 Ω) raises sag +50% to 4.79%, boosts total peak heat +34.1% to 2671.5 W, lifts ΔT_ss from 9.06 to 12.14 K, accelerates Arrhenius SEI fade +19.1%, and cuts parabolic calendar life 1.42×—whereas +25% parallel oversizing lowers sag and ohmic heat by 20%.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-16-objective-1",
+            "electrochemistry-batteries-energy-storage-16-objective-2",
+            "electrochemistry-batteries-energy-storage-16-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-16:synthesis-aged-dt",
+            "electrochemistry-batteries-energy-storage-16:synthesis-aged-arrhenius",
+            "electrochemistry-batteries-energy-storage-16:synthesis-oversize-sag-audit",
+            "electrochemistry-batteries-energy-storage-16:synthesis-audit-structured",
+            "electrochemistry-batteries-energy-storage-16:synthesis-select",
+            "electrochemistry-batteries-energy-storage-16:synthesis-to-identifiability-bridge"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-16-card-1",
+            "electrochemistry-batteries-energy-storage-16-card-2",
+            "electrochemistry-batteries-energy-storage-16-card-3",
+            "electrochemistry-batteries-energy-storage-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Battery Diagnostics",
+      "source_ids": [
+        "ebes-nist-electrochem",
+        "ebes-mit-10-626-notes",
+        "ebes-mit-10-626"
+      ],
+      "lessons": [
+        {
+          "id": "electrochemistry-batteries-energy-storage-17",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Battery Diagnostics",
+          "reading": "modules/16-case-analysis-electrochemical-model-identifiability.md",
+          "worked_example": "Purely ohmic model M1 (R_s,1 = 0.05709 Ω) and ohmic-plus-Butler-Volmer model M2 (R_s,2 = 0.0200 Ω, I_0 = 0.500 A) match identically at 2.00 A (0.11418 V); probing at 6.00 A separates them by −94.50 mV (47.3 σ at 2.0 mV noise) versus only 2.6 σ at 0.40 A, while conservative thermal screening carries M1's 2.055 W bound.",
+          "objectives": [
+            "electrochemistry-batteries-energy-storage-17-objective-1",
+            "electrochemistry-batteries-energy-storage-17-objective-2",
+            "electrochemistry-batteries-energy-storage-17-objective-3"
+          ],
+          "question_ids": [
+            "electrochemistry-batteries-energy-storage-17:case-m2-high-current",
+            "electrochemistry-batteries-energy-storage-17:case-m2-low-current",
+            "electrochemistry-batteries-energy-storage-17:case-discrimination-snr",
+            "electrochemistry-batteries-energy-storage-17:case-discrimination-structured",
+            "electrochemistry-batteries-energy-storage-17:case-identifiability-select",
+            "electrochemistry-batteries-energy-storage-17:case-conservative-thermal-bound"
+          ],
+          "card_ids": [
+            "electrochemistry-batteries-energy-storage-17-card-1",
+            "electrochemistry-batteries-energy-storage-17-card-2",
+            "electrochemistry-batteries-energy-storage-17-card-3",
+            "electrochemistry-batteries-energy-storage-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "electrochemistry-batteries-energy-storage-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Nernst Thermodynamics, Activity Quotients & Electrochemical Cell EMF practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-1-objective-1",
+        "electrochemistry-batteries-energy-storage-1-objective-2",
+        "electrochemistry-batteries-energy-storage-1-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-1"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-1:nernst-cell-emf",
+        "electrochemistry-batteries-energy-storage-1:standard-gibbs-kj",
+        "electrochemistry-batteries-energy-storage-1:entropic-coeff-mv-k",
+        "electrochemistry-batteries-energy-storage-1:faraday-zn-mass",
+        "electrochemistry-batteries-energy-storage-1:thermoneutral-entropy-audit",
+        "electrochemistry-batteries-energy-storage-1:nernst-thermodynamics-select",
+        "electrochemistry-batteries-energy-storage-1:nernst-conc-cell-decade"
+      ],
+      "points": 9
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Pourbaix E–pH Diagrams, Aqueous Stability Windows & Corrosion Margins practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-2-objective-1",
+        "electrochemistry-batteries-energy-storage-2-objective-2",
+        "electrochemistry-batteries-energy-storage-2-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-1"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-2:pourbaix-her-neutral",
+        "electrochemistry-batteries-energy-storage-2:pourbaix-oer-neutral",
+        "electrochemistry-batteries-energy-storage-2:pourbaix-hematite-slope",
+        "electrochemistry-batteries-energy-storage-2:iron-immunity-potential",
+        "electrochemistry-batteries-energy-storage-2:steel-corrosion-rate-audit",
+        "electrochemistry-batteries-energy-storage-2:pourbaix-stability-select",
+        "electrochemistry-batteries-energy-storage-2:aqueous-high-voltage-survival"
+      ],
+      "points": 9
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Butler-Volmer Electrode Kinetics, Exchange Current Density & Tafel Overpotential practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-3-objective-1",
+        "electrochemistry-batteries-energy-storage-3-objective-2",
+        "electrochemistry-batteries-energy-storage-3-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-3:charge-transfer-resistance",
+        "electrochemistry-batteries-energy-storage-3:tafel-slope-298",
+        "electrochemistry-batteries-energy-storage-3:symmetric-bv-overpotential",
+        "electrochemistry-batteries-energy-storage-3:linearized-terminal-v",
+        "electrochemistry-batteries-energy-storage-3:tafel-vs-linear-audit",
+        "electrochemistry-batteries-energy-storage-3:butler-volmer-select",
+        "electrochemistry-batteries-energy-storage-3:electrocatalyst-i0-meaning",
+        "electrochemistry-batteries-energy-storage-3:symbolic-linearized-terminal-voltage",
+        "electrochemistry-batteries-energy-storage-3:graph-cell-polarization-curve"
+      ],
+      "points": 13
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fickian Mass Transport, Limiting Current Density & Cottrell Diffusion Transients practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-4-objective-1",
+        "electrochemistry-batteries-energy-storage-4-objective-2",
+        "electrochemistry-batteries-energy-storage-4-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-4:fickian-limiting-current",
+        "electrochemistry-batteries-energy-storage-4:concentration-overpotential",
+        "electrochemistry-batteries-energy-storage-4:cottrell-step-current",
+        "electrochemistry-batteries-energy-storage-4:sand-transition-time",
+        "electrochemistry-batteries-energy-storage-4:levich-rde-scaling-audit",
+        "electrochemistry-batteries-energy-storage-4:mass-transport-select",
+        "electrochemistry-batteries-energy-storage-4:cottrell-diagnostic-plot"
+      ],
+      "points": 9
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Electrochemical Impedance Spectroscopy (EIS): Randles Circuit & Warburg Diffusion practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-5-objective-1",
+        "electrochemistry-batteries-energy-storage-5-objective-2",
+        "electrochemistry-batteries-energy-storage-5-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-2"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-5:randles-summit-freq",
+        "electrochemistry-batteries-energy-storage-5:randles-off-apex-zreal",
+        "electrochemistry-batteries-energy-storage-5:randles-off-apex-zimag",
+        "electrochemistry-batteries-energy-storage-5:warburg-real-part",
+        "electrochemistry-batteries-energy-storage-5:nyquist-rc-warburg-diagnosis",
+        "electrochemistry-batteries-energy-storage-5:eis-diagnostics-select",
+        "electrochemistry-batteries-energy-storage-5:eis-high-freq-inductance",
+        "electrochemistry-batteries-energy-storage-5:graph-randles-nyquist-points"
+      ],
+      "points": 12
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Li-Ion & LFP Intercalation Mechanics, Specific Capacity & Open-Circuit Voltage Curves practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-6-objective-1",
+        "electrochemistry-batteries-energy-storage-6-objective-2",
+        "electrochemistry-batteries-energy-storage-6-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-6:lfp-theo-capacity",
+        "electrochemistry-batteries-energy-storage-6:active-balanced-capacity",
+        "electrochemistry-batteries-energy-storage-6:cell-specific-energy",
+        "electrochemistry-batteries-energy-storage-6:regular-solution-omega-crit",
+        "electrochemistry-batteries-energy-storage-6:lfp-soc-observability-audit",
+        "electrochemistry-batteries-energy-storage-6:intercalation-select",
+        "electrochemistry-batteries-energy-storage-6:np-ratio-undersized-hazard"
+      ],
+      "points": 9
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "C-Rate, Peukert Capacity Scaling, Ragone Trade-Offs & Round-Trip Efficiency practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-7-objective-1",
+        "electrochemistry-batteries-energy-storage-7-objective-2",
+        "electrochemistry-batteries-energy-storage-7-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-7:peukert-lfp-capacity",
+        "electrochemistry-batteries-energy-storage-7:round-trip-dc-eff",
+        "electrochemistry-batteries-energy-storage-7:round-trip-ac-eff",
+        "electrochemistry-batteries-energy-storage-7:ragone-pmax-cell",
+        "electrochemistry-batteries-energy-storage-7:ragone-matched-load-audit",
+        "electrochemistry-batteries-energy-storage-7:crate-peukert-select",
+        "electrochemistry-batteries-energy-storage-7:peukert-rest-recovery",
+        "electrochemistry-batteries-energy-storage-7:symbolic-round-trip-efficiency"
+      ],
+      "points": 10
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "SEI Growth Kinetics, Calendar vs. Cycle Aging & Capacity-Fade Models practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-8-objective-1",
+        "electrochemistry-batteries-energy-storage-8-objective-2",
+        "electrochemistry-batteries-energy-storage-8-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-3"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-8:parabolic-soh-1600",
+        "electrochemistry-batteries-energy-storage-8:parabolic-n80-cycles",
+        "electrochemistry-batteries-energy-storage-8:arrhenius-calendar-factor",
+        "electrochemistry-batteries-energy-storage-8:coulombic-n80-cycles",
+        "electrochemistry-batteries-energy-storage-8:coulombic-precision-audit",
+        "electrochemistry-batteries-energy-storage-8:sei-degradation-select",
+        "electrochemistry-batteries-energy-storage-8:parabolic-deceleration-ratio"
+      ],
+      "points": 9
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Redox Flow Batteries: Power–Energy Decoupling, Stoichiometric Pumping & Shunt Currents practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-9-objective-1",
+        "electrochemistry-batteries-energy-storage-9-objective-2",
+        "electrochemistry-batteries-energy-storage-9-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-9:vrfb-tank-energy",
+        "electrochemistry-batteries-energy-storage-9:vrfb-stoich-flow",
+        "electrochemistry-batteries-energy-storage-9:vrfb-pumping-power",
+        "electrochemistry-batteries-energy-storage-9:vrfb-shunt-power",
+        "electrochemistry-batteries-energy-storage-9:vrfb-stack-doubling-audit",
+        "electrochemistry-batteries-energy-storage-9:vrfb-architecture-select",
+        "electrochemistry-batteries-energy-storage-9:vrfb-vs-liion-duration"
+      ],
+      "points": 9
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "PEM Water Electrolysis, Fuel-Cell Polarization & Hydrogen Storage Efficiency practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-10-objective-1",
+        "electrochemistry-batteries-energy-storage-10-objective-2",
+        "electrochemistry-batteries-energy-storage-10-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-10:pem-electrolyzer-voltage",
+        "electrochemistry-batteries-energy-storage-10:pem-h2-specific-energy",
+        "electrochemistry-batteries-energy-storage-10:pem-stack-h2-rate",
+        "electrochemistry-batteries-energy-storage-10:pemfc-polarization-audit",
+        "electrochemistry-batteries-energy-storage-10:p2g2p-roundtrip-audit",
+        "electrochemistry-batteries-energy-storage-10:pem-electrochem-select",
+        "electrochemistry-batteries-energy-storage-10:pem-turndown-crossover"
+      ],
+      "points": 10
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coupled Ohmic & Entropic Thermal Generation, Adiabatic Rise & Pack Cell Balancing practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-11-objective-1",
+        "electrochemistry-batteries-energy-storage-11-objective-2",
+        "electrochemistry-batteries-energy-storage-11-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-11:bernardi-discharge-heat",
+        "electrochemistry-batteries-energy-storage-11:lumped-thermal-tau",
+        "electrochemistry-batteries-energy-storage-11:steady-state-dt",
+        "electrochemistry-batteries-energy-storage-11:passive-bleed-duration",
+        "electrochemistry-batteries-energy-storage-11:adiabatic-pulse-audit",
+        "electrochemistry-batteries-energy-storage-11:thermal-balancing-select",
+        "electrochemistry-batteries-energy-storage-11:weakest-series-cell"
+      ],
+      "points": 9
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Off-Grid & Microgrid Facility Autonomy Storage Sizing, Inverter Losses & LCOS practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-12-objective-1",
+        "electrochemistry-batteries-energy-storage-12-objective-2",
+        "electrochemistry-batteries-energy-storage-12-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-4"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-12:autonomy-nameplate-sizing",
+        "electrochemistry-batteries-energy-storage-12:peak-dc-bus-current",
+        "electrochemistry-batteries-energy-storage-12:pack-ohmic-sag-pct",
+        "electrochemistry-batteries-energy-storage-12:synthetic-lcos-capex",
+        "electrochemistry-batteries-energy-storage-12:string-topology-lcos-audit",
+        "electrochemistry-batteries-energy-storage-12:microgrid-sizing-select",
+        "electrochemistry-batteries-energy-storage-12:power-vs-energy-limited"
+      ],
+      "points": 9
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic EIS Nyquist Fitting, Galvanostatic Cycling Fade & PEM Polarization Calibration (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-13-objective-1",
+        "electrochemistry-batteries-energy-storage-13-objective-2",
+        "electrochemistry-batteries-energy-storage-13-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-5"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-13:lab-eis-e4-pred",
+        "electrochemistry-batteries-energy-storage-13:lab-pem-p4-pred",
+        "electrochemistry-batteries-energy-storage-13:lab-c6-knee-reconciliation",
+        "electrochemistry-batteries-energy-storage-13:lab-reconciliation-structured",
+        "electrochemistry-batteries-energy-storage-13:lab-audit-select",
+        "electrochemistry-batteries-energy-storage-13:lab-c4-reporting-rule"
+      ],
+      "points": 10
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Storage Architecture Selection, Electrochemical Metrology Hierarchy & Combined Uncertainty Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-14-objective-1",
+        "electrochemistry-batteries-energy-storage-14-objective-2",
+        "electrochemistry-batteries-energy-storage-14-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-4",
+        "electrochemistry-batteries-energy-storage-outcome-5",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-14:budget-dt-ohm-unc",
+        "electrochemistry-batteries-energy-storage-14:kelvin-four-wire-check",
+        "electrochemistry-batteries-energy-storage-14:variance-share-shunt-upgrade",
+        "electrochemistry-batteries-energy-storage-14:architecture-selection-structured",
+        "electrochemistry-batteries-energy-storage-14:metrology-uncertainty-select",
+        "electrochemistry-batteries-energy-storage-14:correlated-cold-drift"
+      ],
+      "points": 10
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic facility microgrid energy-storage integration audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-15-objective-1",
+        "electrochemistry-batteries-energy-storage-15-objective-2",
+        "electrochemistry-batteries-energy-storage-15-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-15:capstone-ress1-psi-e",
+        "electrochemistry-batteries-energy-storage-15:capstone-ress2-eta-rt",
+        "electrochemistry-batteries-energy-storage-15:capstone-pess1-thermal-audit",
+        "electrochemistry-batteries-energy-storage-15:capstone-memo-structured",
+        "electrochemistry-batteries-energy-storage-15:capstone-audit-select",
+        "electrochemistry-batteries-energy-storage-15:capstone-pess1-repair"
+      ],
+      "points": 10
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Electro-Thermal-Degradation-Autonomy Storage Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-16-objective-1",
+        "electrochemistry-batteries-energy-storage-16-objective-2",
+        "electrochemistry-batteries-energy-storage-16-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-5",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-16:synthesis-aged-dt",
+        "electrochemistry-batteries-energy-storage-16:synthesis-aged-arrhenius",
+        "electrochemistry-batteries-energy-storage-16:synthesis-oversize-sag-audit",
+        "electrochemistry-batteries-energy-storage-16:synthesis-audit-structured",
+        "electrochemistry-batteries-energy-storage-16:synthesis-select",
+        "electrochemistry-batteries-energy-storage-16:synthesis-to-identifiability-bridge"
+      ],
+      "points": 10
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Battery Diagnostics practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "electrochemistry-batteries-energy-storage-17-objective-1",
+        "electrochemistry-batteries-energy-storage-17-objective-2",
+        "electrochemistry-batteries-energy-storage-17-objective-3",
+        "electrochemistry-batteries-energy-storage-outcome-5",
+        "electrochemistry-batteries-energy-storage-outcome-6"
+      ],
+      "question_ids": [
+        "electrochemistry-batteries-energy-storage-17:case-m2-high-current",
+        "electrochemistry-batteries-energy-storage-17:case-m2-low-current",
+        "electrochemistry-batteries-energy-storage-17:case-discrimination-snr",
+        "electrochemistry-batteries-energy-storage-17:case-discrimination-structured",
+        "electrochemistry-batteries-energy-storage-17:case-identifiability-select",
+        "electrochemistry-batteries-energy-storage-17:case-conservative-thermal-bound"
+      ],
+      "points": 10
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic facility microgrid energy-storage integration audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "electrochemistry-batteries-energy-storage-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Electrochemical model-discrimination and parameter-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/eis-randles-nyquist-synthetic.csv",
+    "labs/cycling-capacity-fade-synthetic.csv",
+    "labs/pem-polarization-curve-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Initial AI-assisted original Electrochemistry, Batteries & Facility Energy Storage course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional synthetic facility storage capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, and strictly non-operational (no UL/fire-safety/pack-certification or grid-interconnection authorization)."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All cells, EIS spectra, cycling curves, PEM polarization records, thermal parameters, LCOS figures, and storage candidates are original synthetic teaching models rather than measurements of commercial batteries or grid installations.",
+    "Strictly non-operational: UL 9540, UL 9540A, UL 1973, UN 38.3, and IEC 62619 battery-pack certification, NFPA 855 fire-safety clearance, hazardous-electrolyte or pressurized-hydrogen handling, NEC Article 706 electrical permitting, and IEEE 1547 utility grid-interconnection authorization are explicitly out of scope.",
+    "Full pseudo-two-dimensional (P2D / Doyle-Fuller-Newman) porous-electrode PDEs, 3D thermal-runaway CFD combustion solvers, and live BMS firmware calibration are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "LCOS comparisons use arbitrary synthetic unitless currency (CU) rather than live equipment quotes or utility tariff schedules."
+  ],
+  "intentionally_omitted": [
+    "UL 9540, UL 9540A, UL 1973, UN 38.3, and IEC 62619 battery-pack certification, fire-propagation testing, and NFPA 855 hazardous-location fire-safety approval.",
+    "IEEE 1547 utility grid-interconnection engineering, NEC Article 706 electrical installation permitting, and arc-flash protection studies.",
+    "Wet-lab electrolyte mixing, lithium-metal handling, sulfuric-acid vanadium transfer, and pressurized hydrogen storage instructions.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

@@ -1,0 +1,1783 @@
+{
+  "schema_version": "1.0",
+  "id": "precision-manufacturing-open-hardware-fabrication",
+  "title": "Precision Manufacturing, CNC Machining & Open-Hardware Fabrication",
+  "description": "First-principles precision manufacturing, CNC machining, metrology, and open-hardware fabrication linking manufacturing process taxonomy and Ashby selection, orthogonal cutting and Merchant shear mechanics, CNC milling and turning MRR and spindle power budgets, Taylor tool-life scaling and ideal surface roughness, additive manufacturing thermal warping and build anisotropy, sheet-metal bend allowance and casting/molding shrinkage, exact-constraint design with kinematic couplings and monolithic flexures, Abbe and cosine geometric errors with thermal-expansion structural loops, GD&T datum frames and worst-case/RSS stack-ups, coordinate metrology and SPC control charts (Cp/Cpk), open-hardware make-versus-buy BOM amortization, workholding clamping and chatter stability, synthetic virtual labs, process-selection uncertainty budgets, cumulative synthesis, and model-identifiability case analysis. Original, unreviewed, and formative-only.",
+  "domain": "Materials and manufacturing engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-24 (0.2.0): Initial AI-assisted original Precision Manufacturing, CNC Machining & Open-Hardware Fabrication course package across 14 proposed weeks (17 modules/lessons, 51 lesson objectives mapped to 6 course outcomes, 118 practice items including 17 seeded authored-variants-v1 numeric items, 2 AST-allowlisted SymPy symbolic items, and 2 interactive SVG coordinate-graph items, 80 retrieval cards, 3 synthetic virtual-lab CSVs, optional synthetic precision optical-stage capstone audit with rehearsal/candidate CSVs and separate worked example, and 6 Case studio self-assessments). Strictly non-operational, no CNC machine-safety authorization, production release approval, or structural sign-off; link-only third-party references; no external prose, figures, problems, or datasets imported."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "mechanics-of-materials",
+      "materials-science",
+      "mechanical-design"
+    ],
+    "recommended_course_ids": [
+      "materials-engineering-fabrication",
+      "statistics"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Elastic beam bending, torsion, axial stress, and yield criteria (or completion of mechanics-of-materials)",
+      "Metallic alloys, polymers, thermal expansion, and strain hardening (or completion of materials-science)",
+      "Machine elements, bolted joints, fits, and engineering tolerances (or completion of mechanical-design)"
+    ],
+    "statement": "Recommended sequence: Mechanics of Materials, Materials Science, and Mechanical Design; recommend Materials Engineering & Fabrication and Statistics. These project-planned dependencies do not establish university admission, credit transfer, machine-shop authorization, or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-outcome-1",
+      "description": "Apply manufacturing process taxonomy, Ashby performance-cost screening, orthogonal cutting and Merchant shear mechanics, CNC milling/turning kinematics, spindle power budgets, Taylor tool-life scaling, and kinematic surface-finish models to predict machining loads, throughput, and finish.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-outcome-2",
+      "description": "Quantify polymer and metal additive-manufacturing thermal distortion and build anisotropy, sheet-metal bend allowances and springback, and casting/molding shrinkage tolerances across prototype and batch production routes.",
+      "bloom": "apply"
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-outcome-3",
+      "description": "Design and analyze exact-constraint mechanisms, Maxwell and Kelvin kinematic couplings, monolithic compliant flexures, Abbe and cosine geometric error budgets, and structural thermal-expansion loops.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-outcome-4",
+      "description": "Evaluate GD&T datum reference frames, worst-case and RSS tolerance stack-ups, coordinate metrology measurement uncertainty, SPC control charts and capability indices (Cp, Cpk), and open-hardware make-versus-buy BOM amortization for research laboratories.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-outcome-5",
+      "description": "Reconcile synthetic CNC machining, Taylor tool-wear, and CMM/SPC metrology datasets against first-principles models with quadrature uncertainty propagation while preserving missing observations and regime limits.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-outcome-6",
+      "description": "Design and audit a synthetic precision optical-stage and open-hardware fixture fabrication package, separating coupled sensitivity budgets and parameter identifiability from CNC machine-safety authorization, production release approval, or structural sign-off.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-objective-1",
+      "description": "Compute unit manufacturing cost across batch sizes and solve break-even crossover quantities between low-tooling and hard-tooled processes.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-objective-2",
+      "description": "Evaluate Ashby structural and thermal-stability merit indices to screen candidate engineering alloys and polymers.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-objective-3",
+      "description": "Quantify billet buy-to-fly ratios, process-capability tolerance envelopes, and shape-complexity constraints in process selection.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-objective-1",
+      "description": "Compute chip thickness ratio, shear-plane angle, chip velocity, and primary-zone shear strain from orthogonal cutting geometry.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-objective-2",
+      "description": "Resolve cutting and thrust dynamometer forces onto the rake face and shear plane to evaluate friction coefficient, shear stress, and Merchant's shear-angle relation.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-objective-3",
+      "description": "Evaluate specific cutting energy, thermal heat partitioning into the chip, and conditions where built-up edge or segmented chips violate Merchant assumptions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-objective-1",
+      "description": "Calculate spindle rotational speed, milling table feed rate, turning feed velocity, and volumetric material removal rate from tool and cut geometry.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-objective-2",
+      "description": "Compute net cutting power, gross spindle motor demand, and spindle torque against machine power-torque curves using specific cutting energy.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-objective-3",
+      "description": "Quantify radial chip thinning and cantilever end-mill deflection to diagnose chatter, rubbing, and wall taper in CNC setups.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-objective-1",
+      "description": "Fit and apply Taylor's tool-life scaling law to predict flank-wear life across changes in cutting speed and tool material grades.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-objective-2",
+      "description": "Derive and calculate ideal turning arithmetic roughness, peak-to-valley height, and ball-end mill cusp height from feed, stepover, and tool nose radius.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-objective-3",
+      "description": "Evaluate minimum-cost and maximum-production cutting speeds and identify where tool runout, built-up edge, or minimum uncut chip thickness degrade ideal finish.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-objective-1",
+      "description": "Compute FDM extrusion flow rate, staircase cusp error on sloped surfaces, SLA Jacobs cure depth, and powder-bed volumetric energy density.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-objective-2",
+      "description": "Derive and calculate thermal-gradient warping deflection and evaluate how build-chamber heating and part aspect ratio mitigate curl.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-objective-3",
+      "description": "Quantify build-orientation strength anisotropy and diagnose lack-of-fusion, keyholing, and over-cure defects across FDM, SLA, and powder-bed fusion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-objective-1",
+      "description": "Compute sheet-metal bend allowance, bend deduction, flat-pattern developed length, and V-die air-bending tonnage from K-factor and material properties.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-objective-2",
+      "description": "Derive elastic springback recovery and minimum bend-radius strain limits to compute over-bend compensation angles.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-objective-3",
+      "description": "Apply Chvorinov's solidification modulus rule, linear mold-shrinkage scaling, and draft-angle geometry to size casting patterns and injection-mold cavities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-2"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-objective-1",
+      "description": "Apply exact-constraint degree-of-freedom counting to design Maxwell and Kelvin kinematic couplings and eliminate over-constrained assembly distortion.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-objective-2",
+      "description": "Compute Hertzian contact radius, approach deflection, and peak contact pressure in precision kinematic-coupling preload interfaces.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-objective-3",
+      "description": "Derive stiffness, maximum bending stress, safe stroke, parasitic arc error, and natural frequency for monolithic parallel-blade compliant flexures.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-objective-1",
+      "description": "Compute first-order Abbe offset positioning errors and second-order cosine misalignment errors across linear stages and metrology instruments.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-objective-2",
+      "description": "Formulate differential thermal-expansion structural loops and solve athermal material-length matching conditions to minimize thermal drift.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-objective-3",
+      "description": "Evaluate machine-frame thermal time constants, temperature-gradient bowing, and homogeneous error-budget aggregation across multi-axis precision assemblies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-objective-1",
+      "description": "Construct 3-2-1 GD&T datum reference frames and compute virtual conditions, MMC bonus tolerances, and floating or fixed fastener clearance formulas.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-objective-2",
+      "description": "Perform 1D worst-case and root-sum-square (RSS) tolerance stack-up loops to predict minimum clearance and interference risk.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-objective-3",
+      "description": "Evaluate statistical assembly yield sensitivity to mean shifts and distinguish when worst-case versus inflated RSS limits are engineering-justified.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-objective-1",
+      "description": "Evaluate CMM MPE uncertainty, expanded GUM uncertainty, Test Uncertainty Ratio (TUR), and Gage R&R tolerance percentage.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-objective-2",
+      "description": "Construct Shewhart X-bar and R control limits using NIST subgroup constants and diagnose out-of-control drift versus random common-cause scatter.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-objective-3",
+      "description": "Compute process capability indices Cp and Cpk and distinguish inherent process spread from systematic mean-shift centering error.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-objective-1",
+      "description": "Formulate yield-adjusted make-versus-buy cost models incorporating NRE design, fixture amortization, COTS BOM, and machine/labor time.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-objective-2",
+      "description": "Compute break-even unit counts, modular fixture payback thresholds, and open-hardware cost-reduction factors for research-lab builds.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-objective-3",
+      "description": "Audit open-hardware fabrication packages for design-for-assembly, COTS standard-part substitution, and hidden rework or metrology overhead.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-objective-1",
+      "description": "Calculate frictional workholding clamp loads and thin-wall clamping deflections that introduce post-release flatness error.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-objective-2",
+      "description": "Combine spindle, tool-holder, end-mill, and fixture compliances in series to compute effective loop stiffness and cutting-force form error.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-objective-3",
+      "description": "Apply Tlusty's unconditional regenerative chatter limit and tooth-passing frequency matching to evaluate stable axial depths of cut.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-1",
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-13-objective-1",
+      "description": "Reconcile synthetic CNC milling power and end-mill deflection records against specific cutting energy while flagging chatter breakdowns and preserving blanks.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-13-objective-2",
+      "description": "Fit Taylor tool-life constants and kinematic roughness across valid speeds while excluding built-up edge anomalies and unmeasured blanks.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-13-objective-3",
+      "description": "Audit synthetic CMM bore subgroups with Shewhart X-bar/R limits and capability indices to separate common-cause scatter from tool-wear mean drift.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-5"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-14-objective-1",
+      "description": "Select open-hardware fabrication routes from multi-constraint matrices spanning dimensional tolerance, surface roughness, thermal stability, and batch amortization.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-4",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-14-objective-2",
+      "description": "Order dimensional metrology instruments by SI traceability and compute expanded GUM uncertainty and Test Uncertainty Ratio (TUR).",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-5",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-14-objective-3",
+      "description": "Construct quadrature and correlated error budgets for precision assemblies and identify dominant variance drivers for cost-effective upgrades.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-5",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-15-objective-1",
+      "description": "Implement the five-link synthetic precision-stage fabrication audit chain with consistent SI conversions and synthetic-original provenance.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-15-objective-2",
+      "description": "Screen rehearsal and evaluation fabrication candidates against declared teaching thresholds and report per-link failure patterns.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-15-objective-3",
+      "description": "Separate synthetic algebraic screening strictly from CNC machine-safety authorization, production release approval, and structural sign-off claims.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-16-objective-1",
+      "description": "Chain machining loads, cantilever tool deflection, flexure mechanics, thermal-Abbe error budgets, capability indices, and unit economics into one coupled balance.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-5",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-16-objective-2",
+      "description": "Quantify coupled perturbation sensitivities and stiffness-versus-stress and cycle-time-versus-deflection Pareto trade-offs across fabrication variables.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-5",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-16-objective-3",
+      "description": "Identify which engineering conclusions survive coupled sensitivity synthesis and where scalar inspection checks leave machine or part states unverified.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-17-objective-1",
+      "description": "Diagnose structural non-identifiability and sensitivity-Jacobian rank deficiency among linear scale error, Abbe offset error, thermal drift, and tool wear.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-5",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-17-objective-2",
+      "description": "Design minimal orthogonal metrology probes (cold-start vs. warm-up, Abbe-offset shift, and multi-station travel sweeps) and compute discrimination SNR.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-17-objective-3",
+      "description": "Distinguish model discrimination from full machine validation and compute conservative positioning bounds under competing error models.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 14,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "Manufacturing process taxonomy, batch economics & Ashby selection",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-1"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Orthogonal metal cutting & Merchant shear-plane mechanics",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-2"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "CNC milling & turning kinematics, MRR & spindle power budgets",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-3"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Taylor tool-life scaling, ideal surface roughness & cutting economics",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-4"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Additive manufacturing thermal warping, anisotropy & layer-bond limits",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-5"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Sheet-metal bend allowance, springback & casting/molding shrinkage",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-6"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Exact-constraint design, kinematic couplings & monolithic flexures",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-7"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-7-practice"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Abbe offset error, cosine error & thermal-expansion structural loops",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-8"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-8-practice"
+        ]
+      },
+      {
+        "week": 9,
+        "title": "GD&T datum reference frames & worst-case/RSS tolerance stack-ups",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-9"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-9-practice"
+        ]
+      },
+      {
+        "week": 10,
+        "title": "Coordinate metrology, Gage R&R & SPC control charts (Cp/Cpk)",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-10"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-10-practice"
+        ]
+      },
+      {
+        "week": 11,
+        "title": "Open-hardware make-vs.-buy BOM amortization & fixture cost reduction",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-11"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-11-practice"
+        ]
+      },
+      {
+        "week": 12,
+        "title": "Fixture clamping & chatter margins plus synthetic CNC/metrology virtual lab",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-12",
+          "precision-manufacturing-open-hardware-fabrication-13"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-12-practice",
+          "precision-manufacturing-open-hardware-fabrication-13-lab"
+        ]
+      },
+      {
+        "week": 13,
+        "title": "Process-selection uncertainty budgets plus capstone project guide",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-14",
+          "precision-manufacturing-open-hardware-fabrication-15"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-14-practice",
+          "precision-manufacturing-open-hardware-fabrication-project-rehearsal-practice"
+        ]
+      },
+      {
+        "week": 14,
+        "title": "Cumulative fabrication synthesis, model identifiability & capstone case",
+        "lesson_ids": [
+          "precision-manufacturing-open-hardware-fabrication-16",
+          "precision-manufacturing-open-hardware-fabrication-17"
+        ],
+        "assessment_ids": [
+          "precision-manufacturing-open-hardware-fabrication-16-practice",
+          "precision-manufacturing-open-hardware-fabrication-17-practice",
+          "precision-manufacturing-open-hardware-fabrication-integrative-project",
+          "precision-manufacturing-open-hardware-fabrication-case"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; weekly reading, practice, synthetic virtual lab, and optional capstone durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-1",
+      "title": "Manufacturing Process Taxonomy, Economic Batch Scaling & Ashby Process Selection",
+      "source_ids": [
+        "pmoh-mit-2-007",
+        "pmoh-mit-2-007-syllabus",
+        "pmoh-nist-manufacturing"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-1",
+          "title": "Manufacturing Process Taxonomy, Economic Batch Scaling & Ashby Process Selection",
+          "reading": "modules/01-manufacturing-process-taxonomy-and-ashby-selection.md",
+          "worked_example": "Comparing 3-axis CNC machining (300 CU setup, 45.0 CU/part) against aluminum die casting (18,300 CU die, 9.0 CU/part) gives crossover N* = 500 parts, billet buy-to-fly B_fly = 4.00 (75% scrap), and Ashby indices M_1 = 97.3 and M_th = 7.08 MW/m for 6061-T6 aluminum versus 0.936 MW/m for 304 stainless steel.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-1-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-1-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-1-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-1:batch-crossover-n",
+            "precision-manufacturing-open-hardware-fabrication-1:unit-cost-cnc-batch",
+            "precision-manufacturing-open-hardware-fabrication-1:buy-to-fly-plate",
+            "precision-manufacturing-open-hardware-fabrication-1:ashby-beam-index",
+            "precision-manufacturing-open-hardware-fabrication-1:thermal-ashby-screen",
+            "precision-manufacturing-open-hardware-fabrication-1:taxonomy-select",
+            "precision-manufacturing-open-hardware-fabrication-1:process-gate-choice"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-1-card-1",
+            "precision-manufacturing-open-hardware-fabrication-1-card-2",
+            "precision-manufacturing-open-hardware-fabrication-1-card-3",
+            "precision-manufacturing-open-hardware-fabrication-1-card-4",
+            "precision-manufacturing-open-hardware-fabrication-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-2",
+      "title": "Orthogonal Metal Cutting, Chip Compression & Merchant Shear-Plane Mechanics",
+      "source_ids": [
+        "pmoh-mit-2-007",
+        "pmoh-nist-manufacturing",
+        "pmoh-nist-mep"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-2",
+          "title": "Orthogonal Metal Cutting, Chip Compression & Merchant Shear-Plane Mechanics",
+          "reading": "modules/02-orthogonal-cutting-and-merchant-shear-mechanics.md",
+          "worked_example": "In synthetic orthogonal steel turning (w = 3.0 mm, t_0 = 0.20 mm, t_c = 0.40 mm, alpha = 10°, F_c = 960 N, F_t = 420 N), r_c = 0.500 gives shear angle phi = 28.34°, shear strain gamma_s = 2.186, friction mu_f = 0.6651 (beta = 33.63°), shear stress tau_s = 510.7 MPa, u_c = 1600 MPa, and Merchant prediction phi_M = 33.19°.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-2-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-2-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-2-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-2:orthogonal-shear-angle",
+            "precision-manufacturing-open-hardware-fabrication-2:orthogonal-shear-strain",
+            "precision-manufacturing-open-hardware-fabrication-2:rake-friction-coeff",
+            "precision-manufacturing-open-hardware-fabrication-2:specific-cutting-energy",
+            "precision-manufacturing-open-hardware-fabrication-2:merchant-angle-audit",
+            "precision-manufacturing-open-hardware-fabrication-2:merchant-select",
+            "precision-manufacturing-open-hardware-fabrication-2:heat-partition-choice"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-2-card-1",
+            "precision-manufacturing-open-hardware-fabrication-2-card-2",
+            "precision-manufacturing-open-hardware-fabrication-2-card-3",
+            "precision-manufacturing-open-hardware-fabrication-2-card-4",
+            "precision-manufacturing-open-hardware-fabrication-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-3",
+      "title": "CNC Milling & Turning Kinematics: Feed, Speed, MRR & Spindle Power Budgets",
+      "source_ids": [
+        "pmoh-mit-2-007",
+        "pmoh-mit-2-007-syllabus",
+        "pmoh-nist-manufacturing"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-3",
+          "title": "CNC Milling & Turning Kinematics: Feed, Speed, MRR & Spindle Power Budgets",
+          "reading": "modules/03-cnc-milling-turning-mrr-and-spindle-power.md",
+          "worked_example": "In 6061-T6 milling run C1 (D = 10.0 mm, z = 3, V_c = 220 m/min, f_z = 0.050 mm/tooth, w = 4.0 mm, d = 3.0 mm, u_c = 720 MPa, eta_m = 0.80, L_o = 25.0 mm), N = 7002.8 min⁻¹, v_f = 1050.4 mm/min, MRR = 12.61 cm³/min, P_m = 189.1 W, F_t = 41.25 N, and static tip deflection is 0.89 μm (jumping 8× to 7.12 μm at 50 mm stickout).",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-3-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-3-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-3-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-3:cnc-milling-mrr",
+            "precision-manufacturing-open-hardware-fabrication-3:cnc-spindle-rpm",
+            "precision-manufacturing-open-hardware-fabrication-3:cnc-gross-power",
+            "precision-manufacturing-open-hardware-fabrication-3:endmill-deflection-stickout",
+            "precision-manufacturing-open-hardware-fabrication-3:radial-chip-thinning-check",
+            "precision-manufacturing-open-hardware-fabrication-3:cnc-kinematics-select",
+            "precision-manufacturing-open-hardware-fabrication-3:cutter-diameter-scaling",
+            "precision-manufacturing-open-hardware-fabrication-3:symbolic-milling-mrr"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-3-card-1",
+            "precision-manufacturing-open-hardware-fabrication-3-card-2",
+            "precision-manufacturing-open-hardware-fabrication-3-card-3",
+            "precision-manufacturing-open-hardware-fabrication-3-card-4",
+            "precision-manufacturing-open-hardware-fabrication-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-4",
+      "title": "Taylor Tool-Life Scaling, Kinematic Surface Roughness & Cutting Economics",
+      "source_ids": [
+        "pmoh-mit-2-007",
+        "pmoh-nist-manufacturing",
+        "pmoh-nist-mep"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-4",
+          "title": "Taylor Tool-Life Scaling, Kinematic Surface Roughness & Cutting Economics",
+          "reading": "modules/04-taylor-tool-life-and-surface-roughness.md",
+          "worked_example": "For alloy-steel turning with carbide (n = 0.25, C = 300, r = 0.80 mm), raising speed +20% from 150 to 180 m/min cuts Taylor life −51.8% from 16.00 to 7.72 min; feed f = 0.16 mm/rev gives R_max = 4.00 μm and R_a = 1.00 μm, while Gilbert's high-efficiency window spans V_opt = 145.6 to V_max = 191.7 m/min.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-4-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-4-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-4-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-4:taylor-tool-life",
+            "precision-manufacturing-open-hardware-fabrication-4:turning-ideal-ra",
+            "precision-manufacturing-open-hardware-fabrication-4:ballmill-scallop-height",
+            "precision-manufacturing-open-hardware-fabrication-4:gilbert-min-cost-speed",
+            "precision-manufacturing-open-hardware-fabrication-4:gilbert-vmax-window",
+            "precision-manufacturing-open-hardware-fabrication-4:taylor-roughness-select",
+            "precision-manufacturing-open-hardware-fabrication-4:runout-roughness-cause",
+            "precision-manufacturing-open-hardware-fabrication-4:symbolic-turning-ra"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-4-card-1",
+            "precision-manufacturing-open-hardware-fabrication-4-card-2",
+            "precision-manufacturing-open-hardware-fabrication-4-card-3",
+            "precision-manufacturing-open-hardware-fabrication-4-card-4",
+            "precision-manufacturing-open-hardware-fabrication-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-5",
+      "title": "Additive Manufacturing Physics: FDM/SLA/SLS Thermal Warping, Anisotropy & Layer-Bond Limits",
+      "source_ids": [
+        "pmoh-nist-manufacturing",
+        "pmoh-mit-2-007",
+        "pmoh-nist-mep"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-5",
+          "title": "Additive Manufacturing Physics: FDM/SLA/SLS Thermal Warping, Anisotropy & Layer-Bond Limits",
+          "reading": "modules/05-additive-manufacturing-warping-and-anisotropy.md",
+          "worked_example": "An FDM ABS bar (L = 120 mm, H = 8.0 mm, alpha = 85 ppm/K) curls 1.339 mm across an open-frame 70 K drop (falling to 0.478 mm in a 25 K heated chamber) with Q_ext = 5.40 mm³/s and 173 μm staircase cusp at 30°, while SLA resin cures to C_d = 150.3 μm and metal LPBF delivers E_v = 62.5 J/mm³.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-5-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-5-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-5-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-5:am-thermal-warp",
+            "precision-manufacturing-open-hardware-fabrication-5:fdm-extrusion-flow",
+            "precision-manufacturing-open-hardware-fabrication-5:sla-jacobs-cure",
+            "precision-manufacturing-open-hardware-fabrication-5:lpbf-energy-density",
+            "precision-manufacturing-open-hardware-fabrication-5:am-staircase-anisotropy",
+            "precision-manufacturing-open-hardware-fabrication-5:am-physics-select",
+            "precision-manufacturing-open-hardware-fabrication-5:fdm-z-weakness-cause"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-5-card-1",
+            "precision-manufacturing-open-hardware-fabrication-5-card-2",
+            "precision-manufacturing-open-hardware-fabrication-5-card-3",
+            "precision-manufacturing-open-hardware-fabrication-5-card-4",
+            "precision-manufacturing-open-hardware-fabrication-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-6",
+      "title": "Sheet-Metal Forming, Bend Allowance, Springback & Casting/Molding Shrinkage Tolerances",
+      "source_ids": [
+        "pmoh-mit-2-007",
+        "pmoh-mit-2-007-syllabus",
+        "pmoh-nist-manufacturing"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-6",
+          "title": "Sheet-Metal Forming, Bend Allowance, Springback & Casting/Molding Shrinkage Tolerances",
+          "reading": "modules/06-sheet-metal-bending-and-casting-shrinkage.md",
+          "worked_example": "A 90° bend in 2.0 mm 5052-H32 aluminum (R_i = 3.0 mm, K = 0.40, 40 and 60 mm flanges) yields BA = 5.969 mm, BD = 4.031 mm, L_flat = 95.97 mm, springback 1.32°, and V-die force 7.58 kN; a cast plate solidifies in 1.28 min before its 2.50 min riser, and POM at 2% shrinkage needs an 81.63 mm cavity for an 80.00 mm part.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-6-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-6-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-6-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-6:sheet-flat-pattern",
+            "precision-manufacturing-open-hardware-fabrication-6:sheet-springback-angle",
+            "precision-manufacturing-open-hardware-fabrication-6:vdie-bending-force",
+            "precision-manufacturing-open-hardware-fabrication-6:mold-cavity-shrinkage",
+            "precision-manufacturing-open-hardware-fabrication-6:chvorinov-riser-audit",
+            "precision-manufacturing-open-hardware-fabrication-6:forming-casting-select",
+            "precision-manufacturing-open-hardware-fabrication-6:bend-cracking-alloy"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-6-card-1",
+            "precision-manufacturing-open-hardware-fabrication-6-card-2",
+            "precision-manufacturing-open-hardware-fabrication-6-card-3",
+            "precision-manufacturing-open-hardware-fabrication-6-card-4",
+            "precision-manufacturing-open-hardware-fabrication-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-7",
+      "title": "Exact-Constraint Design, Kinematic Couplings & Monolithic Compliant Flexures",
+      "source_ids": [
+        "pmoh-mit-2-75",
+        "pmoh-mit-2-75-syllabus",
+        "pmoh-mit-2-007"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-7",
+          "title": "Exact-Constraint Design, Kinematic Couplings & Monolithic Compliant Flexures",
+          "reading": "modules/07-exact-constraint-kinematic-couplings-and-flexures.md",
+          "worked_example": "A 6-contact hardened steel Maxwell coupling (R = 6.0 mm, P_n = 21.21 N) develops a = 93.9 μm, approach 1.47 μm, and peak Hertz pressure 1149 MPa, while a 4-blade 6061-T6 monolithic flexure (L_f = 40 mm, b_f = 12 mm, t_f = 1.0 mm) yields k_x = 51.75 N/mm, sigma_max = 103.5 MPa at 0.80 mm stroke, arc error 9.60 μm, and f_n = 93.5 Hz.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-7-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-7-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-7-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-7:flexure-stiffness-kx",
+            "precision-manufacturing-open-hardware-fabrication-7:flexure-peak-stress",
+            "precision-manufacturing-open-hardware-fabrication-7:flexure-natural-freq",
+            "precision-manufacturing-open-hardware-fabrication-7:hertz-contact-pressure",
+            "precision-manufacturing-open-hardware-fabrication-7:flexure-arc-and-constraint",
+            "precision-manufacturing-open-hardware-fabrication-7:exact-constraint-select",
+            "precision-manufacturing-open-hardware-fabrication-7:soft-aluminum-groove-hazard"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-7-card-1",
+            "precision-manufacturing-open-hardware-fabrication-7-card-2",
+            "precision-manufacturing-open-hardware-fabrication-7-card-3",
+            "precision-manufacturing-open-hardware-fabrication-7-card-4",
+            "precision-manufacturing-open-hardware-fabrication-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-8",
+      "title": "Abbe Offset Error, Cosine Error & Thermal-Expansion Structural Loops",
+      "source_ids": [
+        "pmoh-mit-2-75",
+        "pmoh-mit-2-75-syllabus",
+        "pmoh-nist-mep"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-8",
+          "title": "Abbe Offset Error, Cosine Error & Thermal-Expansion Structural Loops",
+          "reading": "modules/08-abbe-cosine-errors-and-thermal-loops.md",
+          "worked_example": "An 80 μrad pitch error over 120 mm Abbe offset produces 9.60 μm positioning error versus only 2.50 μm cosine error for 5 mrad misalignment over 200 mm; an opposing 250 mm aluminum/steel loop drifts 15.0 μm over 5 K, a 120 mm aluminum riser pairs athermally with 244.1 mm steel, and a 45 kg cast-iron column has tau_th = 43.1 min.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-8-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-8-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-8-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-8:abbe-positioning-error",
+            "precision-manufacturing-open-hardware-fabrication-8:cosine-alignment-error",
+            "precision-manufacturing-open-hardware-fabrication-8:differential-thermal-loop",
+            "precision-manufacturing-open-hardware-fabrication-8:frame-thermal-tau",
+            "precision-manufacturing-open-hardware-fabrication-8:athermal-loop-matching",
+            "precision-manufacturing-open-hardware-fabrication-8:abbe-thermal-select",
+            "precision-manufacturing-open-hardware-fabrication-8:caliper-vs-micrometer-abbe",
+            "precision-manufacturing-open-hardware-fabrication-8:graph-abbe-error-vs-offset",
+            "precision-manufacturing-open-hardware-fabrication-8:graph-thermal-drift-vs-delta-t"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-8-card-1",
+            "precision-manufacturing-open-hardware-fabrication-8-card-2",
+            "precision-manufacturing-open-hardware-fabrication-8-card-3",
+            "precision-manufacturing-open-hardware-fabrication-8-card-4",
+            "precision-manufacturing-open-hardware-fabrication-8-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-9",
+      "title": "GD&T Datum Reference Frames, Bonus Tolerance & Worst-Case / RSS Tolerance Stack-Ups",
+      "source_ids": [
+        "pmoh-mit-2-75",
+        "pmoh-nist-mep",
+        "pmoh-nist-manufacturing"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-9",
+          "title": "GD&T Datum Reference Frames, Bonus Tolerance & Worst-Case / RSS Tolerance Stack-Ups",
+          "reading": "modules/09-gdt-datums-and-tolerance-stackups.md",
+          "worked_example": "For an M6 bolt in a 6.60 ± 0.10 mm hole (H_min = 6.50 mm), floating position is 0.50 mm at MMC (expanding to 0.65 mm at 6.65 mm actual size) versus 0.25 mm fixed per plate; a 4-part spacer loop (G_0 = 0.250 mm, tolerances ±0.08/0.05/0.04/0.03 mm) gives T_WC = 0.200 mm, T_RSS = 0.1068 mm, and Z_clear = 7.02.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-9-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-9-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-9-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-9:mmc-bonus-position",
+            "precision-manufacturing-open-hardware-fabrication-9:fixed-fastener-allocation",
+            "precision-manufacturing-open-hardware-fabrication-9:stackup-worst-case-min",
+            "precision-manufacturing-open-hardware-fabrication-9:stackup-rss-half-tol",
+            "precision-manufacturing-open-hardware-fabrication-9:stackup-yield-and-correlation",
+            "precision-manufacturing-open-hardware-fabrication-9:gdt-stack-select",
+            "precision-manufacturing-open-hardware-fabrication-9:bender-inflation-reason"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-9-card-1",
+            "precision-manufacturing-open-hardware-fabrication-9-card-2",
+            "precision-manufacturing-open-hardware-fabrication-9-card-3",
+            "precision-manufacturing-open-hardware-fabrication-9-card-4",
+            "precision-manufacturing-open-hardware-fabrication-9-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-10",
+      "title": "Coordinate Metrology, Gage R&R, SPC Control Charts & Capability Indices (Cp, Cpk)",
+      "source_ids": [
+        "pmoh-nist-spc",
+        "pmoh-nist-mep",
+        "pmoh-nist-manufacturing"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-10",
+          "title": "Coordinate Metrology, Gage R&R, SPC Control Charts & Capability Indices (Cp, Cpk)",
+          "reading": "modules/10-coordinate-metrology-and-spc-control-charts.md",
+          "worked_example": "A CMM with u_A = 0.80 μm and u_B = 1.50 μm (U = 3.40 μm) inspecting a 20.000 ± 0.025 mm bore achieves TUR = 7.35 and %GRR_tol = 12.0%; baseline n = 5 subgroups (Rbar = 0.0140 mm, sigma_w = 6.02 μm) set UCL_Xbar = 20.0081 mm and C_p = 1.385, while a +16 μm wear shift collapses C_pk to 0.498.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-10-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-10-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-10-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-10:metrology-tur",
+            "precision-manufacturing-open-hardware-fabrication-10:gage-rr-tolerance-pct",
+            "precision-manufacturing-open-hardware-fabrication-10:spc-ucl-xbar",
+            "precision-manufacturing-open-hardware-fabrication-10:spc-cpk-shifted",
+            "precision-manufacturing-open-hardware-fabrication-10:spc-cp-vs-cpk-diagnosis",
+            "precision-manufacturing-open-hardware-fabrication-10:metrology-spc-select",
+            "precision-manufacturing-open-hardware-fabrication-10:cmm-aliasing-trap"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-10-card-1",
+            "precision-manufacturing-open-hardware-fabrication-10-card-2",
+            "precision-manufacturing-open-hardware-fabrication-10-card-3",
+            "precision-manufacturing-open-hardware-fabrication-10-card-4",
+            "precision-manufacturing-open-hardware-fabrication-10-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-11",
+      "title": "Open-Hardware Make-vs.-Buy BOM Amortization & Fixture Cost Reduction for Research Labs",
+      "source_ids": [
+        "pmoh-mit-2-007",
+        "pmoh-nist-manufacturing",
+        "pmoh-mit-2-75"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-11",
+          "title": "Open-Hardware Make-vs.-Buy BOM Amortization & Fixture Cost Reduction for Research Labs",
+          "reading": "modules/11-open-hardware-bom-amortization-and-fixture-economics.md",
+          "worked_example": "Fabricating 12 open-hardware stages (C_fix = 1200 CU, c_var = 180 CU, yield Y = 0.90) delivers c_unit = 300.0 CU—a 4.00-fold reduction below the 1200 CU commercial unit (N_BE = 1.20 units)—while a 360 CU pallet fixture saving 0.45 h/part at 40 CU/h pays back on labor alone in 20 parts.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-11-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-11-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-11-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-11:oh-amortized-unit-cost",
+            "precision-manufacturing-open-hardware-fabrication-11:oh-cost-reduction-fold",
+            "precision-manufacturing-open-hardware-fabrication-11:oh-breakeven-units",
+            "precision-manufacturing-open-hardware-fabrication-11:oh-fixture-payback",
+            "precision-manufacturing-open-hardware-fabrication-11:oh-yield-collapse-audit",
+            "precision-manufacturing-open-hardware-fabrication-11:oh-economics-select",
+            "precision-manufacturing-open-hardware-fabrication-11:university-shop-overhead-bias"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-11-card-1",
+            "precision-manufacturing-open-hardware-fabrication-11-card-2",
+            "precision-manufacturing-open-hardware-fabrication-11-card-3",
+            "precision-manufacturing-open-hardware-fabrication-11-card-4",
+            "precision-manufacturing-open-hardware-fabrication-11-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-12",
+      "title": "Fixture Clamping Mechanics, Cutting-Load Stiffness & Chatter Stability Margins",
+      "source_ids": [
+        "pmoh-mit-2-75",
+        "pmoh-mit-2-007",
+        "pmoh-nist-mep"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-12",
+          "title": "Fixture Clamping Mechanics, Cutting-Load Stiffness & Chatter Stability Margins",
+          "reading": "modules/12-fixture-stiffness-clamping-and-chatter-margins.md",
+          "worked_example": "Resisting F_t = 360 N via serrated jaws (mu_c = 0.30, S_F = 2.50) demands 3.00 kN clamp load, clamping 600 N across a 6 mm aluminum wall bows it 171.8 μm, series stiffness (30, 12, 20 N/μm) drops to 6.00 N/μm (b_lim = 0.494 mm vs. 2.77 mm at 25 N/μm), and 12,000 min⁻¹ on 3 flutes hits f_tp = 600 Hz.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-12-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-12-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-12-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-12:fixture-clamp-force",
+            "precision-manufacturing-open-hardware-fabrication-12:vise-wall-bow",
+            "precision-manufacturing-open-hardware-fabrication-12:series-loop-stiffness",
+            "precision-manufacturing-open-hardware-fabrication-12:tlusty-chatter-limit",
+            "precision-manufacturing-open-hardware-fabrication-12:stability-lobe-toothpass",
+            "precision-manufacturing-open-hardware-fabrication-12:fixture-chatter-select",
+            "precision-manufacturing-open-hardware-fabrication-12:chatter-material-switch"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-12-card-1",
+            "precision-manufacturing-open-hardware-fabrication-12-card-2",
+            "precision-manufacturing-open-hardware-fabrication-12-card-3",
+            "precision-manufacturing-open-hardware-fabrication-12-card-4",
+            "precision-manufacturing-open-hardware-fabrication-12-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-13",
+      "title": "Virtual Lab: Synthetic CNC Cutting-Power, Taylor Tool-Wear & CMM/SPC Metrology Reconciliation",
+      "source_ids": [
+        "pmoh-nist-mep",
+        "pmoh-nist-spc",
+        "pmoh-mit-2-007"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-13",
+          "title": "Virtual Lab: Synthetic CNC Cutting-Power, Taylor Tool-Wear & CMM/SPC Metrology Reconciliation",
+          "reading": "modules/13-virtual-lab-cnc-power-tool-wear-and-spc-metrology.md",
+          "worked_example": "Reconciling the three synthetic lab CSVs verifies rigid milling runs C1–C3 and C6 while flagging C5 chatter (+46% power, 215 μm taper), fits Taylor n = 0.25 and C = 300 across T1–T3 and T5 while excluding low-speed BUE T6 (3.60 μm Ra), detects S6 wear drift (C_pk = 0.498), and preserves blank rows C4, T4, and S4 un-imputed.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-13-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-13-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-13-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-13:lab-c3-power",
+            "precision-manufacturing-open-hardware-fabrication-13:lab-t4-taylor-predict",
+            "precision-manufacturing-open-hardware-fabrication-13:lab-c5-chatter-reconcile",
+            "precision-manufacturing-open-hardware-fabrication-13:lab-audit-structured",
+            "precision-manufacturing-open-hardware-fabrication-13:lab-reconcile-select",
+            "precision-manufacturing-open-hardware-fabrication-13:lab-s4-missing-rule"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-13-card-1",
+            "precision-manufacturing-open-hardware-fabrication-13-card-2",
+            "precision-manufacturing-open-hardware-fabrication-13-card-3",
+            "precision-manufacturing-open-hardware-fabrication-13-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-14",
+      "title": "Process-Selection Uncertainty Budgets, Metrology Hierarchy & Combined Error Aggregation",
+      "source_ids": [
+        "pmoh-nist-mep",
+        "pmoh-nist-spc",
+        "pmoh-mit-2-75"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-14",
+          "title": "Process-Selection Uncertainty Budgets, Metrology Hierarchy & Combined Error Aggregation",
+          "reading": "modules/14-process-selection-uncertainty-budgets-and-metrology.md",
+          "worked_example": "Combining u_Abbe = 6.0, u_th = 8.0, u_tool = 3.0, and u_CMM = 2.0 μm gives u_c = 10.63 μm (thermal drift drives 56.6% of variance vs. 3.5% for CMM, so athermalizing cuts u_c 24.2% to 8.06 μm), TUR = 15.0 on ±60 μm tolerance, and correlated aluminum/steel loops yield 4.80 μm opposing versus 14.08 μm additive.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-14-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-14-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-14-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-14:budget-combined-uc",
+            "precision-manufacturing-open-hardware-fabrication-14:budget-cmm-tur-check",
+            "precision-manufacturing-open-hardware-fabrication-14:budget-variance-share",
+            "precision-manufacturing-open-hardware-fabrication-14:selection-hierarchy-structured",
+            "precision-manufacturing-open-hardware-fabrication-14:uncertainty-select",
+            "precision-manufacturing-open-hardware-fabrication-14:correlated-opposing-trap"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-14-card-1",
+            "precision-manufacturing-open-hardware-fabrication-14-card-2",
+            "precision-manufacturing-open-hardware-fabrication-14-card-3",
+            "precision-manufacturing-open-hardware-fabrication-14-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-15",
+      "title": "Capstone Project Guide: Synthetic Precision Optical-Stage & Open-Hardware Fabrication Audit",
+      "source_ids": [
+        "pmoh-mit-2-75",
+        "pmoh-mit-2-007",
+        "pmoh-nist-mep",
+        "pmoh-nist-spc"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-15",
+          "title": "Capstone Project Guide: Synthetic Precision Optical-Stage & Open-Hardware Fabrication Audit",
+          "reading": "assignments/capstone-fabrication-audit-guide.md",
+          "worked_example": "Rehearsal candidate R_STAGE_1 passes all five synthetic fabrication screens (P_m = 189.1 W, delta_tool = 0.89 μm, SF_flex = 2.667, eps_RSS = 7.78 μm, C_pk = 1.630, F_cost = 4.00 fold), whereas R_STAGE_2 passes machining and cost while failing flexure (1.071), error budget (31.71 μm), and C_pk (0.867), and P_STAGE_2 uniquely passes among P_STAGE_1–4.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-15-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-15-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-15-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-15:capstone-rstage1-rss",
+            "precision-manufacturing-open-hardware-fabrication-15:capstone-rstage2-sf",
+            "precision-manufacturing-open-hardware-fabrication-15:capstone-pstage1-audit",
+            "precision-manufacturing-open-hardware-fabrication-15:capstone-memo-structured",
+            "precision-manufacturing-open-hardware-fabrication-15:capstone-select",
+            "precision-manufacturing-open-hardware-fabrication-15:capstone-single-fix-pstage1"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-15-card-1",
+            "precision-manufacturing-open-hardware-fabrication-15-card-2",
+            "precision-manufacturing-open-hardware-fabrication-15-card-3",
+            "precision-manufacturing-open-hardware-fabrication-15-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-16",
+      "title": "Cumulative Synthesis: Coupled Cutting-Deflection-Thermal-Tolerance-Cost Fabrication Balance",
+      "source_ids": [
+        "pmoh-mit-2-75",
+        "pmoh-mit-2-007",
+        "pmoh-nist-mep"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-16",
+          "title": "Cumulative Synthesis: Coupled Cutting-Deflection-Thermal-Tolerance-Cost Fabrication Balance",
+          "reading": "modules/15-cumulative-synthesis-coupled-fabrication-balance.md",
+          "worked_example": "Perturbing R_STAGE_1 stickout +20% (25 to 30 mm) raises delta_tool +72.8% (0.89 to 1.54 μm) with zero power shift, +15% blade thickness raises k_x +52.1% (78.71 N/mm) while cutting SF_flex −13.0% (2.319), and shortening P_STAGE_1 stickout from 52 to 22 mm drops delta_tool to 7.40 μm and eps_RSS to 9.72 μm.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-16-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-16-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-16-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-16:synthesis-stickout-perturb",
+            "precision-manufacturing-open-hardware-fabrication-16:synthesis-blade-undercut-kx",
+            "precision-manufacturing-open-hardware-fabrication-16:synthesis-pstage1-rescue-rss",
+            "precision-manufacturing-open-hardware-fabrication-16:synthesis-audit-structured",
+            "precision-manufacturing-open-hardware-fabrication-16:synthesis-select",
+            "precision-manufacturing-open-hardware-fabrication-16:synthesis-identifiability-bridge"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-16-card-1",
+            "precision-manufacturing-open-hardware-fabrication-16-card-2",
+            "precision-manufacturing-open-hardware-fabrication-16-card-3",
+            "precision-manufacturing-open-hardware-fabrication-16-card-4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-module-17",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Machining & Metrology",
+      "source_ids": [
+        "pmoh-nist-mep",
+        "pmoh-nist-spc",
+        "pmoh-mit-2-75"
+      ],
+      "lessons": [
+        {
+          "id": "precision-manufacturing-open-hardware-fabrication-17",
+          "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Machining & Metrology",
+          "reading": "modules/16-case-analysis-manufacturing-model-identifiability.md",
+          "worked_example": "Linear scale model M1 (s_1 = 120 ppm) and coupled Abbe-plus-thermal model M2 (theta_2 = 60 μrad, alpha_eff = 12 ppm/K) both predict +24.00 μm at (200 mm, 200 mm, 5 K); orthogonal cold-start (24 vs 12 μm, 8.0σ), zero-Abbe (24 vs 12 μm, 8.0σ), and short-travel x = 20 mm (2.40 vs 13.20 μm, 7.2σ) probes lift Jacobian rank from 1 to 3 cleanly.",
+          "objectives": [
+            "precision-manufacturing-open-hardware-fabrication-17-objective-1",
+            "precision-manufacturing-open-hardware-fabrication-17-objective-2",
+            "precision-manufacturing-open-hardware-fabrication-17-objective-3"
+          ],
+          "question_ids": [
+            "precision-manufacturing-open-hardware-fabrication-17:case-m2-short-travel",
+            "precision-manufacturing-open-hardware-fabrication-17:case-m2-cold-probe",
+            "precision-manufacturing-open-hardware-fabrication-17:case-probe-snr",
+            "precision-manufacturing-open-hardware-fabrication-17:case-identifiability-structured",
+            "precision-manufacturing-open-hardware-fabrication-17:case-select",
+            "precision-manufacturing-open-hardware-fabrication-17:case-conservative-envelope"
+          ],
+          "card_ids": [
+            "precision-manufacturing-open-hardware-fabrication-17-card-1",
+            "precision-manufacturing-open-hardware-fabrication-17-card-2",
+            "precision-manufacturing-open-hardware-fabrication-17-card-3",
+            "precision-manufacturing-open-hardware-fabrication-17-card-4"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Manufacturing Process Taxonomy, Economic Batch Scaling & Ashby Process Selection practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-1-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-1-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-1-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-1:batch-crossover-n",
+        "precision-manufacturing-open-hardware-fabrication-1:unit-cost-cnc-batch",
+        "precision-manufacturing-open-hardware-fabrication-1:buy-to-fly-plate",
+        "precision-manufacturing-open-hardware-fabrication-1:ashby-beam-index",
+        "precision-manufacturing-open-hardware-fabrication-1:thermal-ashby-screen",
+        "precision-manufacturing-open-hardware-fabrication-1:taxonomy-select",
+        "precision-manufacturing-open-hardware-fabrication-1:process-gate-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Orthogonal Metal Cutting, Chip Compression & Merchant Shear-Plane Mechanics practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-2-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-2-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-2-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-2:orthogonal-shear-angle",
+        "precision-manufacturing-open-hardware-fabrication-2:orthogonal-shear-strain",
+        "precision-manufacturing-open-hardware-fabrication-2:rake-friction-coeff",
+        "precision-manufacturing-open-hardware-fabrication-2:specific-cutting-energy",
+        "precision-manufacturing-open-hardware-fabrication-2:merchant-angle-audit",
+        "precision-manufacturing-open-hardware-fabrication-2:merchant-select",
+        "precision-manufacturing-open-hardware-fabrication-2:heat-partition-choice"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "CNC Milling & Turning Kinematics: Feed, Speed, MRR & Spindle Power Budgets practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-3-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-3-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-3-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-3:cnc-milling-mrr",
+        "precision-manufacturing-open-hardware-fabrication-3:cnc-spindle-rpm",
+        "precision-manufacturing-open-hardware-fabrication-3:cnc-gross-power",
+        "precision-manufacturing-open-hardware-fabrication-3:endmill-deflection-stickout",
+        "precision-manufacturing-open-hardware-fabrication-3:radial-chip-thinning-check",
+        "precision-manufacturing-open-hardware-fabrication-3:cnc-kinematics-select",
+        "precision-manufacturing-open-hardware-fabrication-3:cutter-diameter-scaling",
+        "precision-manufacturing-open-hardware-fabrication-3:symbolic-milling-mrr"
+      ],
+      "points": 10
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Taylor Tool-Life Scaling, Kinematic Surface Roughness & Cutting Economics practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-4-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-4-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-4-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-1"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-4:taylor-tool-life",
+        "precision-manufacturing-open-hardware-fabrication-4:turning-ideal-ra",
+        "precision-manufacturing-open-hardware-fabrication-4:ballmill-scallop-height",
+        "precision-manufacturing-open-hardware-fabrication-4:gilbert-min-cost-speed",
+        "precision-manufacturing-open-hardware-fabrication-4:gilbert-vmax-window",
+        "precision-manufacturing-open-hardware-fabrication-4:taylor-roughness-select",
+        "precision-manufacturing-open-hardware-fabrication-4:runout-roughness-cause",
+        "precision-manufacturing-open-hardware-fabrication-4:symbolic-turning-ra"
+      ],
+      "points": 10
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Additive Manufacturing Physics: FDM/SLA/SLS Thermal Warping, Anisotropy & Layer-Bond Limits practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-5-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-5-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-5-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-2"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-5:am-thermal-warp",
+        "precision-manufacturing-open-hardware-fabrication-5:fdm-extrusion-flow",
+        "precision-manufacturing-open-hardware-fabrication-5:sla-jacobs-cure",
+        "precision-manufacturing-open-hardware-fabrication-5:lpbf-energy-density",
+        "precision-manufacturing-open-hardware-fabrication-5:am-staircase-anisotropy",
+        "precision-manufacturing-open-hardware-fabrication-5:am-physics-select",
+        "precision-manufacturing-open-hardware-fabrication-5:fdm-z-weakness-cause"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Sheet-Metal Forming, Bend Allowance, Springback & Casting/Molding Shrinkage Tolerances practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-6-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-6-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-6-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-2"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-6:sheet-flat-pattern",
+        "precision-manufacturing-open-hardware-fabrication-6:sheet-springback-angle",
+        "precision-manufacturing-open-hardware-fabrication-6:vdie-bending-force",
+        "precision-manufacturing-open-hardware-fabrication-6:mold-cavity-shrinkage",
+        "precision-manufacturing-open-hardware-fabrication-6:chvorinov-riser-audit",
+        "precision-manufacturing-open-hardware-fabrication-6:forming-casting-select",
+        "precision-manufacturing-open-hardware-fabrication-6:bend-cracking-alloy"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-7-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Exact-Constraint Design, Kinematic Couplings & Monolithic Compliant Flexures practice",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-7-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-7-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-7-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-7:flexure-stiffness-kx",
+        "precision-manufacturing-open-hardware-fabrication-7:flexure-peak-stress",
+        "precision-manufacturing-open-hardware-fabrication-7:flexure-natural-freq",
+        "precision-manufacturing-open-hardware-fabrication-7:hertz-contact-pressure",
+        "precision-manufacturing-open-hardware-fabrication-7:flexure-arc-and-constraint",
+        "precision-manufacturing-open-hardware-fabrication-7:exact-constraint-select",
+        "precision-manufacturing-open-hardware-fabrication-7:soft-aluminum-groove-hazard"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-8-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Abbe Offset Error, Cosine Error & Thermal-Expansion Structural Loops practice",
+      "path": "question-banks/practice.json",
+      "week": 8,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-8-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-8-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-8-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-8:abbe-positioning-error",
+        "precision-manufacturing-open-hardware-fabrication-8:cosine-alignment-error",
+        "precision-manufacturing-open-hardware-fabrication-8:differential-thermal-loop",
+        "precision-manufacturing-open-hardware-fabrication-8:frame-thermal-tau",
+        "precision-manufacturing-open-hardware-fabrication-8:athermal-loop-matching",
+        "precision-manufacturing-open-hardware-fabrication-8:abbe-thermal-select",
+        "precision-manufacturing-open-hardware-fabrication-8:caliper-vs-micrometer-abbe",
+        "precision-manufacturing-open-hardware-fabrication-8:graph-abbe-error-vs-offset",
+        "precision-manufacturing-open-hardware-fabrication-8:graph-thermal-drift-vs-delta-t"
+      ],
+      "points": 15
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-9-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "GD&T Datum Reference Frames, Bonus Tolerance & Worst-Case / RSS Tolerance Stack-Ups practice",
+      "path": "question-banks/practice.json",
+      "week": 9,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-9-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-9-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-9-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-9:mmc-bonus-position",
+        "precision-manufacturing-open-hardware-fabrication-9:fixed-fastener-allocation",
+        "precision-manufacturing-open-hardware-fabrication-9:stackup-worst-case-min",
+        "precision-manufacturing-open-hardware-fabrication-9:stackup-rss-half-tol",
+        "precision-manufacturing-open-hardware-fabrication-9:stackup-yield-and-correlation",
+        "precision-manufacturing-open-hardware-fabrication-9:gdt-stack-select",
+        "precision-manufacturing-open-hardware-fabrication-9:bender-inflation-reason"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-10-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Coordinate Metrology, Gage R&R, SPC Control Charts & Capability Indices (Cp, Cpk) practice",
+      "path": "question-banks/practice.json",
+      "week": 10,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-10-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-10-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-10-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-10:metrology-tur",
+        "precision-manufacturing-open-hardware-fabrication-10:gage-rr-tolerance-pct",
+        "precision-manufacturing-open-hardware-fabrication-10:spc-ucl-xbar",
+        "precision-manufacturing-open-hardware-fabrication-10:spc-cpk-shifted",
+        "precision-manufacturing-open-hardware-fabrication-10:spc-cp-vs-cpk-diagnosis",
+        "precision-manufacturing-open-hardware-fabrication-10:metrology-spc-select",
+        "precision-manufacturing-open-hardware-fabrication-10:cmm-aliasing-trap"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-11-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Open-Hardware Make-vs.-Buy BOM Amortization & Fixture Cost Reduction for Research Labs practice",
+      "path": "question-banks/practice.json",
+      "week": 11,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-11-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-11-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-11-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-4"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-11:oh-amortized-unit-cost",
+        "precision-manufacturing-open-hardware-fabrication-11:oh-cost-reduction-fold",
+        "precision-manufacturing-open-hardware-fabrication-11:oh-breakeven-units",
+        "precision-manufacturing-open-hardware-fabrication-11:oh-fixture-payback",
+        "precision-manufacturing-open-hardware-fabrication-11:oh-yield-collapse-audit",
+        "precision-manufacturing-open-hardware-fabrication-11:oh-economics-select",
+        "precision-manufacturing-open-hardware-fabrication-11:university-shop-overhead-bias"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-12-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fixture Clamping Mechanics, Cutting-Load Stiffness & Chatter Stability Margins practice",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-12-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-12-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-12-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-1",
+        "precision-manufacturing-open-hardware-fabrication-outcome-3"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-12:fixture-clamp-force",
+        "precision-manufacturing-open-hardware-fabrication-12:vise-wall-bow",
+        "precision-manufacturing-open-hardware-fabrication-12:series-loop-stiffness",
+        "precision-manufacturing-open-hardware-fabrication-12:tlusty-chatter-limit",
+        "precision-manufacturing-open-hardware-fabrication-12:stability-lobe-toothpass",
+        "precision-manufacturing-open-hardware-fabrication-12:fixture-chatter-select",
+        "precision-manufacturing-open-hardware-fabrication-12:chatter-material-switch"
+      ],
+      "points": 9
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-13-lab",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Virtual Lab: Synthetic CNC Cutting-Power, Taylor Tool-Wear & CMM/SPC Metrology Reconciliation (open practice)",
+      "path": "question-banks/practice.json",
+      "week": 12,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-13-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-13-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-13-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-5"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-13:lab-c3-power",
+        "precision-manufacturing-open-hardware-fabrication-13:lab-t4-taylor-predict",
+        "precision-manufacturing-open-hardware-fabrication-13:lab-c5-chatter-reconcile",
+        "precision-manufacturing-open-hardware-fabrication-13:lab-audit-structured",
+        "precision-manufacturing-open-hardware-fabrication-13:lab-reconcile-select",
+        "precision-manufacturing-open-hardware-fabrication-13:lab-s4-missing-rule"
+      ],
+      "points": 10
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-14-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Process-Selection Uncertainty Budgets, Metrology Hierarchy & Combined Error Aggregation practice",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-14-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-14-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-14-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-4",
+        "precision-manufacturing-open-hardware-fabrication-outcome-5",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-14:budget-combined-uc",
+        "precision-manufacturing-open-hardware-fabrication-14:budget-cmm-tur-check",
+        "precision-manufacturing-open-hardware-fabrication-14:budget-variance-share",
+        "precision-manufacturing-open-hardware-fabrication-14:selection-hierarchy-structured",
+        "precision-manufacturing-open-hardware-fabrication-14:uncertainty-select",
+        "precision-manufacturing-open-hardware-fabrication-14:correlated-opposing-trap"
+      ],
+      "points": 10
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-project-rehearsal-practice",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: synthetic precision optical-stage & open-hardware fabrication audit (open, ungraded practice)",
+      "path": "question-banks/practice.json",
+      "week": 13,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-15-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-15-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15:capstone-rstage1-rss",
+        "precision-manufacturing-open-hardware-fabrication-15:capstone-rstage2-sf",
+        "precision-manufacturing-open-hardware-fabrication-15:capstone-pstage1-audit",
+        "precision-manufacturing-open-hardware-fabrication-15:capstone-memo-structured",
+        "precision-manufacturing-open-hardware-fabrication-15:capstone-select",
+        "precision-manufacturing-open-hardware-fabrication-15:capstone-single-fix-pstage1"
+      ],
+      "points": 10
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-16-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Cumulative Synthesis: Coupled Cutting-Deflection-Thermal-Tolerance-Cost Fabrication Balance practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-16-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-16-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-16-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-5",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-16:synthesis-stickout-perturb",
+        "precision-manufacturing-open-hardware-fabrication-16:synthesis-blade-undercut-kx",
+        "precision-manufacturing-open-hardware-fabrication-16:synthesis-pstage1-rescue-rss",
+        "precision-manufacturing-open-hardware-fabrication-16:synthesis-audit-structured",
+        "precision-manufacturing-open-hardware-fabrication-16:synthesis-select",
+        "precision-manufacturing-open-hardware-fabrication-16:synthesis-identifiability-bridge"
+      ],
+      "points": 10
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-17-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Machining & Metrology practice",
+      "path": "question-banks/practice.json",
+      "week": 14,
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-17-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-17-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-17-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-outcome-5",
+        "precision-manufacturing-open-hardware-fabrication-outcome-6"
+      ],
+      "question_ids": [
+        "precision-manufacturing-open-hardware-fabrication-17:case-m2-short-travel",
+        "precision-manufacturing-open-hardware-fabrication-17:case-m2-cold-probe",
+        "precision-manufacturing-open-hardware-fabrication-17:case-probe-snr",
+        "precision-manufacturing-open-hardware-fabrication-17:case-identifiability-structured",
+        "precision-manufacturing-open-hardware-fabrication-17:case-select",
+        "precision-manufacturing-open-hardware-fabrication-17:case-conservative-envelope"
+      ],
+      "points": 10
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic precision optical-stage & open-hardware fabrication audit milestones M1–M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication-case",
+      "type": "case",
+      "mode": "self-assessment",
+      "title": "Synthetic machining and metrology model-discrimination and parameter-identifiability case self-check (ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 14,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/cnc-milling-power-deflection-synthetic.csv",
+    "labs/taylor-tool-life-roughness-synthetic.csv",
+    "labs/cmm-spc-bore-metrology-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assignments/capstone-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Initial AI-assisted original Precision Manufacturing, CNC Machining & Open-Hardware Fabrication course package across 14 proposed weeks (17 modules/lessons, 118 practice items with 17 seeded variants, 2 symbolic items, 2 interactive graph items, 80 retrieval cards, 5 synthetic CSV tables, optional synthetic precision optical-stage capstone audit with separate worked example, and 6 Case studio self-checks). Remains partial, unreviewed, formative-only, and strictly non-operational."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All machining power logs, Taylor tool-wear tables, CMM/SPC bore records, flexure budgets, and cost comparisons are original synthetic teaching models rather than measurements from real CNC equipment or commercial suppliers.",
+    "Strictly non-operational: this package provides no CNC machine-safety authorization, shop-floor lockout/tagout clearance, G-code collision verification, production release approval, ISO/IEC 17025 metrology accreditation, or structural engineering sign-off.",
+    "Full 3D thermo-mechanical finite-element machining or LPBF distortion solvers, multi-mode chatter lobe solvers, and high-cycle fatigue fracture-mechanics models are not implemented.",
+    "Practice item answers and worked solutions are intentionally public formative feedback rather than protected examination keys.",
+    "All numerical items omit significant-figure penalties (significant_figures = null) and use bounded tolerances.",
+    "Open-hardware cost-reduction audits use arbitrary synthetic unitless currency (CU) rather than live vendor quotes or shop-floor pricing."
+  ],
+  "intentionally_omitted": [
+    "CNC machine-safety authorization, shop-floor operator sign-off, lockout/tagout procedures, and verified machine-specific G-code post-processors.",
+    "Production release approval, aerospace/automotive/medical quality management certification (AS9100, IATF 16949, ISO 13485), and stamped structural engineering sign-off.",
+    "Accredited ISO/IEC 17025 calibration certificates, live commercial tooling catalogs, and chemical/laser/powder occupational safety SOPs.",
+    "Summative graded examinations, protected assessment keys, and qualified human subject-matter review."
+  ]
+}

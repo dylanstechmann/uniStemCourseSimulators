@@ -577,6 +577,26 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "secondary_zones": ("bio-lab", "training-center", "medical-research"),
         "rationale": "Regularized empirical risk minimization, gradient conditioning, probability calibration, microscopy segmentation metrics, Gaussian-process Bayesian optimization for DBTL assay loops, and distribution-shift audits anchor autonomous experimentation in robotics-bay while supporting bio-lab, training-center, and medical-research modeling.",
     },
+    "electrochemistry-batteries-energy-storage": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard", "robotics-bay"),
+        "rationale": "Nernst thermodynamics, Butler-Volmer polarization, Randles EIS diagnostics, SEI capacity-fade models, PEM electrolysis, and off-grid LFP/redox-flow storage sizing anchor resilient facility power autonomy in life-support while interfacing with fabrication-yard thermal hardware and robotics-bay battery packs.",
+    },
+    "precision-manufacturing-open-hardware-fabrication": {
+        "primary_zone": "fabrication-yard",
+        "secondary_zones": ("robotics-bay", "bio-lab"),
+        "rationale": "Merchant cutting mechanics, Taylor tool-life scaling, additive-manufacturing anisotropy, kinematic couplings, Abbe/thermal error loops, GD&T RSS stacks, and open-hardware BOM amortization anchor self-fabricated lab equipment in fabrication-yard while reducing hardware costs across robotics-bay and bio-lab.",
+    },
+    "synthetic-biology-genetic-circuits": {
+        "primary_zone": "bio-lab",
+        "secondary_zones": ("medical-research", "gene-editing-evidence"),
+        "rationale": "Quantitative Hill transfer curves, toggle-switch bistability, feed-forward motifs, ribosomal-burden trade-offs, cell-free TX-TL kinetics, and conceptual biocontainment escape-rate modeling anchor benign computational bioengineering in bio-lab alongside medical-research and gene-editing-evidence workflows.",
+    },
+    "hvac-cleanrooms-environmental-control": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard", "bio-lab"),
+        "rationale": "Building thermal envelopes, psychrometrics, ERV sensible heat recovery, cubic fan affinity laws, HEPA MPPS filtration, well-mixed ACH particle decay, and multi-zone differential pressure cascades anchor closed-loop environmental conditioning in life-support while interfacing with fabrication-yard enclosures and bio-lab clean spaces.",
+    },
 }
 
 

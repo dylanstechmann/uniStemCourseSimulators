@@ -1,0 +1,11 @@
+dose_id,data_status,circuit_id,repressor_nM,rep_1_rpu,rep_2_rpu,rep_3_rpu,ref_mefl_per_rpu,qc_status,notes
+TC_01,synthetic-original,INV_A,0.0,101.0,102.0,103.0,1000,ok,unrepressed baseline plateau matching y_max = 102.0 RPU
+TC_02,synthetic-original,INV_A,10.0,81.0,82.0,83.0,1000,ok,low repressor dose matching Hill model 82.00 RPU
+TC_03,synthetic-original,INV_A,20.0,51.0,52.0,53.0,1000,ok,midpoint dose R = K matching 52.00 RPU
+TC_04,synthetic-original,INV_A,40.0,21.5,22.0,22.5,1000,ok,repressed 2K dose matching 22.00 RPU
+TC_05,synthetic-original,INV_A,60.0,11.5,12.0,12.5,1000,ok,repressed 3K dose matching 12.00 RPU
+TC_06,synthetic-original,INV_A,80.0,7.70,7.88,8.06,1000,ok,deep repression 4K dose matching 7.88 RPU
+TC_07,synthetic-original,INV_A,200.0,2.90,2.99,3.08,1000,ok,10K dose approaching basal leak floor at 2.99 RPU
+TC_08,synthetic-original,INV_A,1000.0,1.98,2.04,2.10,1000,ok,50K dose yielding 2.04 RPU (0.04 RPU residual tail above 2.00 floor)
+TC_09,synthetic-original,INV_A,30.0,32.8,,,1000,missing-replicates,missing rep_2 and rep_3 entries; preserve blanks and never zero-fill
+TC_10,synthetic-original,INV_A,5.0,100.0,100.0,100.0,1000,detector-saturated,plate-reader gain clipped all replicates at 100.0 RPU; quarantine from Hill fits

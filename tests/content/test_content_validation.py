@@ -170,10 +170,10 @@ def test_preserved_inventory_is_honest_partial(repository):
     result = validate_repository(repository)
     assert result.ok, result.errors
     assert result.inventory == independent_inventory(repository)
-    # 86 authored partial courses, with 6 cases per standard 14-week package
+    # 90 authored partial courses, with 6 cases per standard 14-week package
     # (1 integrative + 5 project milestones, 6 E&M milestones, 8 cell-culture-practice cases,
-    # 7 biomaterials cases, and 7 capstone cases) totaling 521 self-assessment cases.
-    assert result.inventory["courses"] == 86 and result.inventory["cases"] == 521
+    # 7 biomaterials cases, and 7 capstone cases) totaling 545 self-assessment cases.
+    assert result.inventory["courses"] == 90 and result.inventory["cases"] == 545
     assert sum(warning["code"] == "legacy-depth" for warning in result.warnings) == 0
     # Assessments list the course outcomes their items assess, so no package has an unmapped outcome.
     assert not [warning for warning in result.warnings if warning["code"] == "objective-coverage"]
@@ -357,7 +357,7 @@ def test_curriculum_map_has_ten_pathways_and_separated_engineering_subjects(repo
     assert len(curriculum["pathways"]) >= 10
     assert curriculum["catalog_only"] == []
     authored_ids = {p.parent.name for p in (repository / "content/courses").glob("*/course.json")}
-    assert len(authored_ids) == 86
+    assert len(authored_ids) == 90
     for node_id in (
         "thermodynamics",
         "numerical-methods",

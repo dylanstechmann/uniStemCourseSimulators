@@ -1,0 +1,188 @@
+{
+  "schema_version": "1.0",
+  "course_id": "precision-manufacturing-open-hardware-fabrication",
+  "cases": [
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication:project-m1-pipeline",
+      "prompt": "Capstone milestone 1 (suggested week 13). Build the five-link precision-stage fabrication audit pipeline for the rehearsal and candidate CSVs: compute spindle speed, table feed, MRR, gross spindle power, static cantilever tool deflection, parallel-blade monolithic flexure stiffness and yield safety factor, combined quadrature Abbe/thermal/deflection/CMM positioning error budget, dowel-bore Cpk capability index, and yield-adjusted open-hardware cost-reduction factor. Document SI unit conversions, formulas, and synthetic-original provenance.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m1-criterion-1",
+          "criterion": "I converted all cutting, flexure, metrology, and economic inputs accurately and implemented all five coupled screening equations (P_m, δ_tool, SF_flex, ε_RSS, C_pk, F_cost).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-2",
+          "criterion": "I verified effective carbide core diameter D_eff = 0.80 D and radial load F_r = 0.50 F_t in the cantilever deflection formula and used consistent micrometer scaling in ε_RSS.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m1-criterion-3",
+          "criterion": "I labeled all rows synthetic-original and documented every idealizing assumption explicitly.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication:project-m2-rehearsal",
+      "prompt": "Capstone milestone 2 (suggested week 13). Reconcile rehearsal candidates R_STAGE_1 and R_STAGE_2 against all five synthetic screens and verify agreement with assignments/capstone-worked-example.md. Explain physically why R_STAGE_2 passes machining and open-hardware cost screens while failing flexure safety factor, combined positioning error budget, and dowel-bore Cpk.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-15-objective-2"
+      ],
+      "rubric": [
+        {
+          "id": "project-m2-criterion-1",
+          "criterion": "I reproduced all five quantitative outputs for R_STAGE_1 and R_STAGE_2 within rounding against the separate worked example.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-2",
+          "criterion": "I reported the exact per-link pass/fail pattern rather than collapsing distinct mechanical and metrology failures into a single score.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m2-criterion-3",
+          "criterion": "I traced R_STAGE_2 failures to specific geometry and process drivers (short thick flexure blades, 180 mm Abbe offset, uncompensated 200 mm aluminum loop, and 12 μm bore mean shift).",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication:project-m3-candidates",
+      "prompt": "Capstone milestone 3 (suggested week 13). Complete the five-link screening table for candidates P_STAGE_1 through P_STAGE_4, propagate realistic machining stickout, Abbe angular error, and thermal-loop uncertainties into ε_RSS, and identify each candidate's limiting engineering bottleneck.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-14-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m3-criterion-1",
+          "criterion": "I computed all five outputs accurately for P_STAGE_1 through P_STAGE_4 and identified P_STAGE_2 as the unique all-pass evaluation candidate.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-2",
+          "criterion": "I quantified variance shares in ε_RSS and showed which single error source dominates each failing positioning budget.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m3-criterion-3",
+          "criterion": "I distinguished P_STAGE_1's stickout deflection/RSS failure from P_STAGE_3's flexure/capability/cost failures and P_STAGE_4's Abbe-thermal/batch-cost failures.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication:project-m4-sensitivity",
+      "prompt": "Capstone milestone 4 (suggested week 13). Perform a sensitivity and identifiability audit: perturb tool stickout L_o (+20%), flexure blade thickness t_f (+10%), and bore mean offset Δμ across candidates, identify which pass/fail flags flip, and explain why a single warm-state positioning reading at one travel station cannot separate linear scale error, Abbe pitch error, and thermal loop drift.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-16-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-17-objective-1"
+      ],
+      "rubric": [
+        {
+          "id": "project-m4-criterion-1",
+          "criterion": "I perturbed L_o, t_f, and Δμ quantitatively and identified exact robustness margins and cubic/linear scaling exponents.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-2",
+          "criterion": "I explained the stiffness-versus-stress trade-off in monolithic flexure thickness and the cycle-time-versus-deflection trade-off in milling stickout.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m4-criterion-3",
+          "criterion": "I diagnosed single-station scale/Abbe/thermal degeneracy and proposed minimal orthogonal metrology probes to restore full identifiability.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication:project-m5-scope",
+      "prompt": "Capstone milestone 5 (suggested week 14). Author the scope and non-operational boundary memo: state at least two idealizing assumptions (for example, static cantilever tool load without regenerative chatter, elastic stress check without fatigue stress-concentration factors at root fillets, lumped uniform temperature rise, or fixed scrap rate), propose an analytical check for each, and explicitly disclaim CNC machine-safety authorization, production release approval, accredited metrology certification, and structural sign-off.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-15-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "project-m5-criterion-1",
+          "criterion": "I stated at least two explicit physical idealizations in the five-link synthetic fabrication audit.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-2",
+          "criterion": "I proposed a concrete non-operational analytical check or bounding calculation for each idealization.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "project-m5-criterion-3",
+          "criterion": "I explicitly disclaimed CNC machine-safety authorization, production release approval, accredited ISO/IEC 17025 metrology certification, and structural engineering sign-off.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    },
+    {
+      "id": "precision-manufacturing-open-hardware-fabrication:case",
+      "prompt": "A synthetic CNC axis exhibits +24.00 μm positioning error at travel x_0 = 200 mm, Abbe offset L_Abbe,0 = 200 mm, and warm-up rise ΔT_0 = 5.0 K—consistent with both linear scale-error model M1 (s_1 = 120.0 μm/m) and coupled Abbe-plus-thermal model M2 (θ_2 = 60.0 μrad, α_eff = 12.0 μm/(m·K)). Show via sensitivity Jacobian rank why single-station measurement leaves linear scale, Abbe pitch, and thermal expansion degenerate, compute the quantitative model separation across cold-start, zero-Abbe, and short-travel probes against a 1.5 μm CMM noise floor, design minimal orthogonal metrology probes, and report conservative positioning bounds without claiming machine-safety authorization or production release approval.",
+      "mode": "self-assessment",
+      "objective_ids": [
+        "precision-manufacturing-open-hardware-fabrication-13-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-16-objective-3",
+        "precision-manufacturing-open-hardware-fabrication-17-objective-1",
+        "precision-manufacturing-open-hardware-fabrication-17-objective-2",
+        "precision-manufacturing-open-hardware-fabrication-17-objective-3"
+      ],
+      "rubric": [
+        {
+          "id": "case-criterion-1",
+          "criterion": "I demonstrated Jacobian rank deficiency for single-station warm-state axis positioning and single-bore SPC drift readings, explaining why repeat probing at one setpoint cannot break degeneracy.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-2",
+          "criterion": "I computed M1 versus M2 predictions at cold start ΔT = 0 K (24.00 vs 12.00 μm, 8.0σ), zero Abbe offset L_Abbe = 0 mm (24.00 vs 12.00 μm, 8.0σ), and short travel x = 20 mm (2.40 vs 13.20 μm, 7.2σ).",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-3",
+          "criterion": "I designed minimal orthogonal probes (cold-vs-warm test, Abbe-offset shift, multi-station laser/artifact travel sweep, and fresh-insert vs reference-pin bore check) and listed remaining confounders.",
+          "points": 0,
+          "levels": []
+        },
+        {
+          "id": "case-criterion-4",
+          "criterion": "I reported conservative positioning bounds across competing models and explicitly disclaimed CNC machine-safety authorization, production release approval, and structural sign-off.",
+          "points": 0,
+          "levels": []
+        }
+      ]
+    }
+  ]
+}

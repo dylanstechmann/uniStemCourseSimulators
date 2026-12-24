@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "hvac-cleanrooms-environmental-control",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-1",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-1-objective-1"
+      ],
+      "front": "Write the series thermal resistance and overall U-value for a multilayer wall with interior and exterior surface films.",
+      "back": "R_tot = R_si + Σ(L_j / k_j) + R_so in m²·K/W, and U = 1 / R_tot in W/(m²·K); steady heat loss is Q_cond = U · A · ΔT."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-1",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-1-objective-2"
+      ],
+      "front": "How is the parallel-path composite U-value computed for a framed wall with stud area fraction f_stud?",
+      "back": "Weight each path's U-value by area fraction: U_eff = f_stud / R_stud + (1 − f_stud) / R_cav, with R_eff = 1 / U_eff."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-1",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-1-objective-2"
+      ],
+      "front": "How do parallel-path (U_par) and isothermal-plane (U_iso) approximations bracket true 2D transmittance U_true?",
+      "back": "U_par ≤ U_true ≤ U_iso: parallel-path forbids lateral spreading (lower heat-flow bound), whereas isothermal planes allow infinite lateral spreading into conductive studs (upper bound)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-1",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-1-objective-3"
+      ],
+      "front": "Write the interior surface temperature equation T_si and state the condensation hazard condition.",
+      "back": "T_si = T_i − (R_si / R_tot)(T_i − T_o); condensation occurs whenever T_si drops to or below indoor air dew-point temperature T_dp."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-1-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-1",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-1-objective-3"
+      ],
+      "front": "Why does adding uniform increments of opaque wall R-value produce diminishing reductions in conductive heat loss?",
+      "back": "Because Q_cond = A·ΔT / (R_base + R_ins) is hyperbolic in R_ins, the first insulation increment removes the largest load while glazing, bridges, and infiltration soon dominate."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-2",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-2-objective-1"
+      ],
+      "front": "Write the whole-envelope transmission heat-transfer coefficient H_tr including linear and point thermal bridges.",
+      "back": "H_tr = Σ U_j A_j + Σ Ψ_k L_k + Σ χ_m (in W/K), where Ψ has units W/(m·K) and χ has units W/K."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-2",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-2-objective-1"
+      ],
+      "front": "How does a linear slab-edge thermal bridge (Ψ, L_bridge) modify an opaque wall's effective U-value?",
+      "back": "U_eff = U_0 + (Ψ · L_bridge) / A_wall; uninsulated concrete slab edges can easily degrade a super-insulated wall by +50% to +70%."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-2",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-2-objective-2"
+      ],
+      "front": "Define glazing Solar Heat Gain Coefficient (SHGC) and instantaneous window solar heat gain.",
+      "back": "SHGC = τ_s + N_i α_s (directly transmitted plus inward-flowing absorbed solar fraction), and Q_sol = SHGC · A_g · I_inc · F_shade."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-2",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-2-objective-2"
+      ],
+      "front": "Why does exterior shading cut summer cooling load far more effectively than interior roller blinds?",
+      "back": "Exterior louvers intercept and reject solar radiation outdoors before it enters the glazing, whereas interior blinds absorb sunlight inside the room as convective cooling load."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-2-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-2",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-2-objective-3"
+      ],
+      "front": "Define the dimensionless cold-spot temperature factor f_Rsi and why mold risk appears above dew point.",
+      "back": "f_Rsi = (T_si,min − T_o) / (T_i − T_o); mold germinates once boundary-layer relative humidity near a cold corner stays ≥ 80%, well before 100% RH liquid condensation."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-3",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-3-objective-1"
+      ],
+      "front": "State the blower-door power-law leakage relation and the standard ACH_50 airtightness definition.",
+      "back": "Q(ΔP) = C · (ΔP)^n (typical building n ≈ 0.65), and ACH_50 = 3600 · Q_50 / V (in 1/h) at ΔP = 50 Pa."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-3",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-3-objective-1"
+      ],
+      "front": "Write the Effective Leakage Area (ELA) relation at reference pressure ΔP_ref.",
+      "back": "ELA = (Q(ΔP_ref) / C_d) · sqrt(ρ / (2 ΔP_ref)); always state the convention explicitly (LBL uses ΔP_ref = 4.0 Pa and C_d = 1.0)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-3",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-3-objective-2"
+      ],
+      "front": "Write the hydrostatic buoyancy stack-pressure equation and state its required temperature units.",
+      "back": "ΔP_stack = ρ_o g H (1 − T_o / T_i) = ρ_o g H (T_i − T_o) / T_i, where both T_i and T_o must be in absolute Kelvin (K)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-3",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-3-objective-2"
+      ],
+      "front": "How does the LBL infiltration model combine stack-driven and wind-driven airflows?",
+      "back": "In quadrature (root-sum-of-squares): Q_inf = sqrt(Q_stack² + Q_wind²), rather than linear addition, because both act across shared nonlinear cracks."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-3-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-3",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-3-objective-3"
+      ],
+      "front": "Write the steady sensible infiltration heat load and contrast winter versus summer stack airflow direction.",
+      "back": "Q_inf,sens = ρ_o c_p Q_inf ΔT; winter stack pushes cold air inward below the NPL and warm air out above it, while summer reverse stack reverses that vertical loop."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-4",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-4-objective-1"
+      ],
+      "front": "State the ideal-gas humidity ratio W formula from water vapor partial pressure p_v and barometric pressure P_atm.",
+      "back": "W = 0.62198 · p_v / (P_atm − p_v) in kg_w/kg_da (multiply by 1000 for g/kg), where p_v = φ · p_sat(T)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-4",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-4-objective-1"
+      ],
+      "front": "What happens to humidity ratio W, dew point T_dp, and relative humidity φ when cold winter air is heated sensibly?",
+      "back": "W and T_dp remain strictly constant (no moisture added), while rising p_sat(T) drives relative humidity φ sharply downward, elevating ESD risks."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-4",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-4-objective-2"
+      ],
+      "front": "Write the moist-air specific enthalpy equation h in kJ/kg_da and compare 1 K sensible versus 1 g/kg latent changes.",
+      "back": "h = 1.006 T + W(2501 + 1.86 T) with W in kg/kg; 1 g/kg of moisture adds ~2.5 kJ/kg—more than twice the enthalpy of a 1 K temperature rise."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-4",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-4-objective-3"
+      ],
+      "front": "How is dew-point temperature T_dp inverted from actual vapor pressure p_v using Magnus-Tetens?",
+      "back": "Let γ = ln(p_v / 610.94); then T_dp = 243.04 γ / (17.625 − γ) in °C; liquid condensation begins whenever a surface cools to T_s ≤ T_dp."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-4-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-4",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-4-objective-1"
+      ],
+      "front": "Why does high altitude (lower P_atm) increase humidity ratio W at fixed temperature and relative humidity?",
+      "back": "In W = 0.62198 p_v / (P_atm − p_v), lowering barometric pressure P_atm shrinks the dry-air denominator while p_v = φ p_sat(T) stays unchanged."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-5",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-5-objective-1"
+      ],
+      "front": "Write the sensible, latent, and total cooling-coil load equations for dry-air mass flow m_a.",
+      "back": "Q_s = m_a c_p,m (T_1 − T_2), Q_L = m_a h_fg (W_1 − W_2), and Q_tot = m_a (h_1 − h_2) ≈ Q_s + Q_L."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-5",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-5-objective-2"
+      ],
+      "front": "Define the Sensible Heat Ratio (SHR) and contrast a dry electronics cleanroom against humid outdoor air.",
+      "back": "SHR = Q_s / (Q_s + Q_L); dry equipment-loaded cleanrooms sit near SHR ≈ 0.90–0.98, whereas humid summer ventilation intakes sit near 0.25–0.50."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-5",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-5-objective-2"
+      ],
+      "front": "Write the steady liquid condensate mass removal rate across a dehumidifying cooling coil.",
+      "back": "m_w = m_a (W_1 − W_2) in kg/s (multiply by 3600 for kg/h), nonzero whenever coil surface T_ADP falls below entering air dew point."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-5",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-5-objective-3"
+      ],
+      "front": "Define cooling-coil Bypass Factor (BF) in terms of entering, leaving, and Apparatus Dew Point (ADP) temperatures.",
+      "back": "BF = (T_2 − T_ADP) / (T_1 − T_ADP), so T_2 = BF · T_1 + (1 − BF) · T_ADP; deeper coils with lower face velocity reduce BF."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-5-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-5",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-5-objective-3"
+      ],
+      "front": "Why is terminal reheat after dehumidification paid twice energetically, and what architecture eliminates it?",
+      "back": "Chillers spend electricity overcooling air to condense moisture, then boilers/heaters burn energy warming it back up; a Dedicated Outdoor Air System (DOAS) decouples latent from sensible cooling."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-6",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-6-objective-1"
+      ],
+      "front": "Write the adiabatic mixing-box conservation equations for outdoor-air mass fraction f_OA.",
+      "back": "W_m = f_OA W_o + (1 − f_OA) W_r, h_m = f_OA h_o + (1 − f_OA) h_r, and T_m ≈ f_OA T_o + (1 − f_OA) T_r."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-6",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-6-objective-2"
+      ],
+      "front": "State balanced HRV sensible effectiveness ε_s and balanced ERV total enthalpy effectiveness ε_h.",
+      "back": "ε_s = (T_s − T_o) / (T_r − T_o) and ε_h = (h_o − h_s) / (h_o − h_r); recovered cooling/heating power is Q_rec = ε_h · m_o · |h_o − h_r|."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-6",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-6-objective-3"
+      ],
+      "front": "How is ERV net electrical power savings evaluated when accounting for supply and exhaust core pressure drops?",
+      "back": "P_net,saved = Q_rec / COP − 2 Q_o ΔP_core / (1000 η_f); during mild shoulder seasons (h_o ≈ h_r), bypass dampers prevent wasted fan power."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-6",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-6-objective-3"
+      ],
+      "front": "Why does an enthalpy economizer (h_o < h_r) outperform a dry-bulb economizer (T_o < T_r) in humid climates?",
+      "back": "Mild muggy outdoor air can have T_o < T_r while carrying far higher latent enthalpy h_o > h_r, causing dry-bulb economizers to increase total chiller load."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-6-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-6",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-6-objective-3"
+      ],
+      "front": "Why must rotary enthalpy wheels and permeable membrane ERVs never serve hazardous chemical fume-hood exhaust?",
+      "back": "Purge-sector leakage and membrane vapor sorption carry toxic vapors back into clean supply air; hazardous exhausts require physically separated liquid run-around glycol loops."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-7",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-7-objective-1"
+      ],
+      "front": "Write the hydraulic diameter D_h and Darcy-Weisbach plus fitting pressure drop for a rectangular duct.",
+      "back": "D_h = 2ab / (a + b), and ΔP = (f L / D_h + Σ K_j) · (1/2) ρ v² = K_sys Q²."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-7",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-7-objective-2"
+      ],
+      "front": "Write wire-to-air fan electrical power and the sensible airstream temperature rise across an inline supply fan.",
+      "back": "P_elec = Q ΔP_tot / η_tot, and ΔT_fan = ΔP_tot / (ρ c_p η_tot); at 1000 Pa and η_tot = 0.60, fan heat adds 1.38 K directly to supply air."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-7",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-7-objective-3"
+      ],
+      "front": "State the three fan affinity laws for flow, pressure, and shaft power on a fixed quadratic system curve.",
+      "back": "Q_2/Q_1 = N_2/N_1, ΔP_2/ΔP_1 = (N_2/N_1)², and P_2/P_1 = (N_2/N_1)³ = (Q_2/Q_1)³; trimming speed 20% cuts ideal fan power 48.8%."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-7",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-7-objective-3"
+      ],
+      "front": "Why does VFD speed turndown save dramatically more energy than closing a throttling damper at constant fan speed?",
+      "back": "VFDs ride down the parabolic system curve (P ∝ Q³), whereas throttling dampers steepen the curve and push fan pressure upward at full speed, wasting power as turbulence and noise."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-7-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-7",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-7-objective-3"
+      ],
+      "front": "How does HEPA linear resistance (ΔP ∝ Q¹) or a fixed VAV static-pressure setpoint alter the cubic fan power exponent?",
+      "back": "Both flatten the real power exponent from 3.0 toward 2.0–2.5 because pressure drops less steeply than Q² unless static-pressure reset control is active."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-8",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-8-objective-1"
+      ],
+      "front": "Why do fibrous HEPA filters exhibit a Most Penetrating Particle Size (MPPS) minimum around 0.12 to 0.30 μm?",
+      "back": "Brownian diffusion captures smaller nanoparticles (< 0.1 μm) strongly while interception and inertial impaction capture larger particles (> 0.5 μm), leaving a capture minimum at MPPS."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-8",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-8-objective-1"
+      ],
+      "front": "Write the educational reference power-law cumulative particle scaling C_n(d) for class index N.",
+      "back": "C_n(d) = 10^N (0.1 / d_μm)^2.08; at d = 0.5 μm, N = 5 yields ~3520 1/m³ and each class step changes concentration by exactly 10×."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-8",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-8-objective-2"
+      ],
+      "front": "Write the filter Figure of Merit (FOM) and the series penetration rule for multi-stage filter banks.",
+      "back": "FOM = −ln(P) / ΔP (in 1/Pa, higher means better filtration per Pascal), and for stages in series P_tot = Π(1 − η_k)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-8",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-8-objective-3"
+      ],
+      "front": "Write effective penetration P_eff for a HEPA filter with parallel gasket bypass fraction f_bypass.",
+      "back": "P_eff = (1 − f_bypass)(1 − η_media) + f_bypass; even a 0.1% leak increases H14 penetration (0.00005) by 21×, downgrading it below H13."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-8-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-8",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-8-objective-3"
+      ],
+      "front": "Why do particulate HEPA filters fail to remove volatile organic compound (VOC) solvent vapors?",
+      "back": "HEPA glass microfibers capture suspended aerosol particles via van der Waals contact, whereas gas-phase molecules pass freely through at ~0% efficiency without activated carbon adsorption."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-9",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-9-objective-1"
+      ],
+      "front": "State the well-mixed cleanroom steady-state airborne particle concentration C_ss in the clean-recirculation limit.",
+      "back": "C_ss = G / (Q · η), showing that cutting internal particle generation G reduces C_ss directly without paying the cubic fan-power penalty of higher Q."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-9",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-9-objective-2"
+      ],
+      "front": "Write the cleanroom recovery half-time t_1/2 and 100:1 (two-decade) recovery time t_100 in minutes.",
+      "back": "t_1/2 = 60 ln(2) / (K_mix · ACH · η) ≈ 41.59 / N_app, and t_100 = 60 ln(100) / (K_mix · ACH · η) ≈ 276.3 / N_app (6.644 half-times)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-9",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-9-objective-2"
+      ],
+      "front": "How does exponential burst decay C(t) depend on ACH, HEPA efficiency η, and ventilation mixing factor K_mix?",
+      "back": "C(t) = C_0 exp(−K_mix · ACH · η · t_h) (for G = 0 and negligible deposition); halving K_mix doubles recovery time."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-9",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-9-objective-3"
+      ],
+      "front": "How does ceiling-supply / low-wall-return airflow improve K_mix over ceiling-supply / ceiling-return layouts?",
+      "back": "Low-wall returns force clean supply air to sweep down through the occupied bench zone instead of short-circuiting horizontally across the ceiling back into adjacent return grilles."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-9-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-9",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-9-objective-3"
+      ],
+      "front": "Contrast particle clearance in a unidirectional (laminar downflow) bay against a non-unidirectional turbulent cleanroom.",
+      "back": "Unidirectional bays sweep particles out by single-pass plug flow in one transit time H/v (~7 s), whereas turbulent cleanrooms dilute particles exponentially with time constant 1/N_eff."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-10",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-10-objective-1"
+      ],
+      "front": "Write the orifice crack-leakage equation solving for both leakage flow |ΔQ| and room differential pressure |ΔP|.",
+      "back": "|ΔQ| = C_d A_crack sqrt(2|ΔP|/ρ), and |ΔP| = (1/2) ρ (ΔQ / (C_d A_crack))² (standard C_d = 0.61, ρ = 1.20 kg/m³)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-10",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-10-objective-2"
+      ],
+      "front": "Contrast positive cleanroom pressurization against negative containment pressurization.",
+      "back": "Positive cleanrooms use ΔQ > 0 (ΔP > 0) to push clean air outward for product protection; negative containment labs use ΔQ < 0 (ΔP < 0) to pull air inward so hazards cannot escape."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-10",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-10-objective-2"
+      ],
+      "front": "Distinguish cascade, bubble, and sink airlocks between adjacent laboratory zones.",
+      "back": "Cascade airlocks step monotonically; bubble airlocks sit positive to both neighbors to push air outward both ways; sink airlocks sit negative to both neighbors to capture leakage from both sides."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-10",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-10-objective-3"
+      ],
+      "front": "How does doubling accidental wall-crack area A_crack affect steady differential pressure ΔP at fixed offset ΔQ?",
+      "back": "Because ΔP ∝ A_crack⁻², doubling crack area drops ΔP by a factor of four—and opening a 1.8 m² un-interlocked door collapses ΔP by over 5000×."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-10-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-10",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-10-objective-3"
+      ],
+      "front": "Write the thermal-buoyancy exchange velocity v_ex across an open doorway and explain its cleanroom hazard.",
+      "back": "v_ex ≈ (1/3) sqrt(g H_d |ΔT| / T_avg); even a 2 K room-to-corridor temperature difference drives ~0.125 m/s two-way exchange that defeats weak open-door offset velocities."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-11",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-11-objective-1"
+      ],
+      "front": "Write the chemical fume-hood exhaust rate equation and explain how VAV sash closure cuts energy.",
+      "back": "Q_fh = v_face W_sash H_sash; closing a VAV sash from 0.45 m to 0.15 m cuts exhaust 3×, slashing make-up air conditioning load by 67% and ideal fan power sharply."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-11",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-11-objective-2"
+      ],
+      "front": "Contrast make-up air energy penalties of a Class II Type A2 versus Class II Type B2 biosafety cabinet.",
+      "back": "Room-exhausted Type A2 recirculates HEPA-filtered air inside the room (zero MUA penalty), whereas 100% hard-ducted Type B2 exhausts continuously outdoors, imposing a massive year-round MUA load."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-11",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-11-objective-2"
+      ],
+      "front": "Why do laboratories recover heat from chemical fume-hood exhaust using liquid run-around glycol loops?",
+      "back": "Separated supply and exhaust coils connected only by pumped brine pipes guarantee zero exhaust-to-supply air leakage despite lower sensible effectiveness (~0.45–0.55)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-11",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-11-objective-3"
+      ],
+      "front": "Write the annual make-up air sensible heating (kW·h) and enthalpy cooling (kW·h) equations.",
+      "back": "E_heat = ρ c_p Q_MUA ΔT_avg τ_h / 1000 (with c_p = 1006 J/(kg·K)), and E_cool = ρ Q_MUA Δh_avg τ_c (with Δh_avg in kJ/kg)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-11-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-11",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-11-objective-1"
+      ],
+      "front": "Why must minimum roof exhaust-stack exit velocity be preserved when VAV fume hoods turn down?",
+      "back": "To maintain plume momentum and dilution height so hazardous laboratory exhaust does not re-entrain into building outdoor-air intakes."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-12",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-12-objective-1"
+      ],
+      "front": "How does shrinking clean volume from a 120 m³ room to a 15 m³ modular enclosure scale FFU airflow and power?",
+      "back": "Because Q_req = ACH · V / 3600 scales linearly with volume V, an 8× smaller mini-environment requires 8× fewer FFUs, 8× less fan power, and 8× fewer HEPA replacements at equal ACH."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-12",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-12-objective-1"
+      ],
+      "front": "Write the steady temperature rise ΔT_enc across an open-bottom FFU clean enclosure with bench heat Q_equip.",
+      "back": "ΔT_enc = (N_FFU P_unit + Q_equip) / (ρ c_p Q_cool); in tightly sealed recirculating boxes without a cooling coil, that heat drives steady overheating."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-12",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-12-objective-2"
+      ],
+      "front": "Define Specific Moisture Extraction Rate (SMER) and compute dehumidifier electrical power from moisture load.",
+      "back": "SMER = m_w,tot / P_dehum in kg/(kW·h), so P_dehum = m_w,tot / SMER; refrigerant units reach ~1.5–2.5 while desiccant rotors run ~0.5–0.9."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-12",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-12-objective-2"
+      ],
+      "front": "Why are desiccant rotor dehumidifiers required instead of vapor-compression coils for ultra-low dew points (< 5 °C)?",
+      "back": "Condensate freezes into insulating frost on chilled refrigerant evaporator coils near 0 °C, whereas thermally regenerated desiccant wheels extract vapor smoothly down to −40 °C dew point."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-12-card-5",
+      "lesson_id": "hvac-cleanrooms-environmental-control-12",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-12-objective-3"
+      ],
+      "front": "What thermal side effect occurs when a standalone portable dehumidifier runs inside a sealed clean enclosure?",
+      "back": "It rejects both its electrical compressor/fan power and the latent heat of vapor condensation directly back into the room as sensible heat."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-13-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-13",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-13-objective-1"
+      ],
+      "front": "How do you extract apparent mixing factor K_mix from a synthetic cleanroom particle-decay measurement?",
+      "back": "Compute N_app = −(60 / t_min) ln(C_meas / C_0) and divide by nominal ACH · η; well-mixed intact runs cluster near 1.00 while short-circuiting/bypass drops K_mix sharply."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-13-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-13",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-13-objective-2"
+      ],
+      "front": "How are blower-door parameters (C, n) extracted from valid multi-point logs, and why must row B5 be excluded?",
+      "back": "Log-log regression of ln Q = ln C + n ln(ΔP) over fixed-aperture rows (B1–B3, B6); row B5 (85 Pa unlatched damper pop) violates constant crack geometry and biases n upward."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-13-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-13",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-13-objective-3"
+      ],
+      "front": "How does Virtual Lab row E5 demonstrate thermal-bridge breakdown in 1D heat-flux-meter wall reconciliation?",
+      "back": "At identical 0.160 m nominal insulation and ΔT = 30 K, E5 measures 10.250 W/m² (+50.3% above center-of-panel E3's 6.818 W/m²), cutting apparent R from 4.40 to 2.93 m²·K/W."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-13-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-13",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-13-objective-1"
+      ],
+      "front": "State the mandatory reconciliation policy for blank measurement rows (P4, B4, E4) in virtual-lab CSVs.",
+      "back": "Preserve blanks as missing—never zero-fill or silently overwrite with fitted predictions; label any model estimate explicitly as unverified interpolation."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-14-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-14",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-14-objective-1"
+      ],
+      "front": "Write the Pitot-static velocity equation and explain why Pitot accuracy degrades at low duct speeds.",
+      "back": "v = sqrt(2 ΔP_dyn / ρ); because ΔP_dyn ∝ v², velocity pressure falls to ~1.35 Pa at 1.5 m/s where small manometer zero-drift creates large relative velocity error."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-14-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-14",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-14-objective-2"
+      ],
+      "front": "State the Poisson relative statistical uncertainty of an optical particle counter and the count needed for ±5% precision.",
+      "back": "u_r(C) = 1 / sqrt(N_cnt); reaching ≤ 5% counting uncertainty requires sampling enough air volume to collect at least N_cnt ≥ 400 particles."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-14-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-14",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-14-objective-3"
+      ],
+      "front": "Write the combined quadrature relative uncertainty for cubic fan power P = K_sys Q³ / η_tot.",
+      "back": "u_r(P) = sqrt(9 u_r(Q)² + u_r(K_sys)² + u_r(η_tot)²); the factor of 9 makes airflow measurement uncertainty the dominant variance driver."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-14-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-14",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-14-objective-3"
+      ],
+      "front": "Why does controlling room ΔP via open-loop supply-minus-exhaust duct flow subtraction fail in cleanrooms?",
+      "back": "Subtracting two large noisy flows (e.g., 1.00 ± 0.03 minus 0.92 ± 0.03 m³/s) inflates relative uncertainty in ΔQ above ±50%; direct differential pressure transducer feedback is required."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-15-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-15",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-1"
+      ],
+      "front": "List the five synthetic screening links audited in the modular lab cleanroom capstone.",
+      "back": "1) Thermal envelope U_eff ≤ 0.35 & Q_env ≤ 2500 W; 2) Cleanliness C_ss ≤ 3520 & t_1/2 ≤ 2.50 min; 3) Pressure 12 ≤ ΔP ≤ 30 Pa; 4) MUA ≤ 8.00 kW; 5) FPI ≤ 35.0 W/m²."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-15-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-15",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-1"
+      ],
+      "front": "Simplify effective HEPA efficiency η_eff with intact efficiency η_HEPA and parallel bypass fraction f_bypass.",
+      "back": "η_eff = 1 − [(1 − f_bypass)(1 − η_HEPA) + f_bypass] = (1 − f_bypass) · η_HEPA."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-15-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-15",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-2"
+      ],
+      "front": "Why must capstone screening tables report per-link pass/fail flags rather than one composite weighted score?",
+      "back": "Because low fan power (P_LAB_3) cannot compensate for losing positive pressurization or HEPA containment, and high cleanliness (P_LAB_4) cannot excuse over-pressurization and 75 W/m² FPI."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-15-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-15",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-15-objective-3"
+      ],
+      "front": "What professional and regulatory authorities are explicitly EXCLUDED from the synthetic cleanroom capstone audit?",
+      "back": "It confers no PE mechanical design stamp, no ISO 14644 cleanroom certification, no ASHRAE legal code sign-off, and no BSL commissioning authorization."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-16-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-16",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-16-objective-1"
+      ],
+      "front": "Eliminate Q_sup to state the coupled Pareto scaling of cleanroom fan power P_fan in terms of G, C_ss, and η_eff.",
+      "back": "P_fan ∝ (G / (C_ss · η_eff))³: cutting C_ss in half via fan speed costs 8× fan power, whereas halving generation G achieves the same cleanliness at zero extra fan power."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-16-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-16",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-16-objective-1"
+      ],
+      "front": "Why does every 1.0 kW of unnecessary cleanroom fan power cost (1 + 1/COP) kW of total site electricity?",
+      "back": "Fan shaft electricity dissipates as sensible heat inside the recirculated airstream, forcing the cooling plant to draw an additional 1/COP kW to reject that heat."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-16-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-16",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-16-objective-2"
+      ],
+      "front": "In rehearsal cleanroom R_LAB_1, what happens to FPI when supply airflow increases +20% on a fixed quadratic duct curve?",
+      "back": "Fan power surges by 1.20³ = 1.728× (+72.8%), pushing FPI from 25.00 to 43.20 W/m² (failing ≤ 35 W/m²) for only a 16.7% drop in recovery half-time."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-16-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-16",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-16-objective-3"
+      ],
+      "front": "How does an unsealed +25% crack-area expansion couple room pressure cascades directly to outdoor make-up air energy?",
+      "back": "At fixed offset, ΔP drops by 1.25⁻² = 0.64×; restoring setpoint ΔP forces +25% higher ΔQ_offset and extra conditioned outdoor make-up air."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-17-card-1",
+      "lesson_id": "hvac-cleanrooms-environmental-control-17",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-17-objective-1"
+      ],
+      "front": "Write the single-point cleanroom sensitivity Jacobian for C_ss = G / (Q_sup η_eff) and state its rank.",
+      "back": "S = [1, −1, −1] with rank 1 < 3; repeating steady OPC counts at one fan speed shrinks random noise but never separates G, Q_sup, and η_eff."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-17-card-2",
+      "lesson_id": "hvac-cleanrooms-environmental-control-17",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-17-objective-2"
+      ],
+      "front": "What minimal orthogonal probe pair restores full rank 3 to the cleanroom (G, Q_sup, η_eff) diagnostic model?",
+      "back": "Direct supply airflow measurement (calibrated balometer or Pitot traverse) plus an upstream/downstream HEPA aerosol scan (or unoccupied burst decay test)."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-17-card-3",
+      "lesson_id": "hvac-cleanrooms-environmental-control-17",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-17-objective-2"
+      ],
+      "front": "Define practical model-discrimination SNR and explain why 15 Pa beats 100 Pa for separating n = 0.50 vs. n = 0.80.",
+      "back": "SNR_disc = |Q_2 − Q_1| / σ_Q ≥ 3; 15 Pa already achieves 5.53σ safely without risking the 100 Pa damper-pop regime breakdown seen in Virtual Lab B5."
+    },
+    {
+      "id": "hvac-cleanrooms-environmental-control-17-card-4",
+      "lesson_id": "hvac-cleanrooms-environmental-control-17",
+      "objective_ids": [
+        "hvac-cleanrooms-environmental-control-17-objective-3"
+      ],
+      "front": "Why does rejecting rival Model M1 in favor of Model M2 at 15 Pa not prove M2 is physically exact?",
+      "back": "Model discrimination proves only relative superiority over tested rivals; unmodeled wind pressure drift, flexible duct boots, or thermal stack changes can still bias fitted parameters."
+    }
+  ]
+}
