@@ -1,6 +1,6 @@
-import { Fragment, useId, useMemo, useRef, useState } from "react";
-import { benchProtocolsForCourse } from "../benchCatalog";
-import { studyToolsForCourse } from "../studyTools";
+import { Fragment, useEffect, useId, useMemo, useRef, useState } from "react";
+import { benchCatalog, benchProtocolsForCourse } from "../benchCatalog";
+import { studyTools, studyToolsForCourse } from "../studyTools";
 import type {
   CourseSummary,
   CurriculumMap,
@@ -10,6 +10,21 @@ import type {
 } from "../types";
 import { MaturityBadge } from "./MaturityBadge";
 
+const INTERDISCIPLINARY_MISSION_TRACK_IDS = new Set([
+  "track-foundational-stem-engineering-core",
+  "track-regenerative-medicine-bioengineering",
+  "track-autonomous-labs-robotics",
+  "track-lab-facilities-energy-nuclear-materials",
+]);
+
+type TrackGroup = "all" | "missions" | "disciplines";
+
+function classifyTrackGroup(trackId: string): "missions" | "disciplines" {
+  return INTERDISCIPLINARY_MISSION_TRACK_IDS.has(trackId)
+    ? "missions"
+    : "disciplines";
+}
+
 export function CourseCatalog({
   courses,
   enrollments,
@@ -17,6 +32,7 @@ export function CourseCatalog({
   curriculum,
   sources = [],
   compact = false,
+  initialTrackId,
 }: {
   courses: CourseSummary[];
   enrollments: Enrollment[];
@@ -24,20 +40,58 @@ export function CourseCatalog({
   curriculum?: CurriculumMap | null;
   sources?: Source[];
   compact?: boolean;
+  initialTrackId?: string;
 }) {
+  const tracks = useMemo(
+    () => curriculum?.degree_tracks ?? [],
+    [curriculum?.degree_tracks],
+  );
+  const initialMatchedTrack = initialTrackId
+    ? tracks.find((track) => track.id === initialTrackId)
+    : undefined;
   const [search, setSearch] = useState("");
   const [domain, setDomain] = useState("all");
   const [level, setLevel] = useState("all");
-  const [trackId, setTrackId] = useState("all");
+  const [trackId, setTrackId] = useState(
+    () => initialMatchedTrack?.id ?? "all",
+  );
+  const [trackGroup, setTrackGroup] = useState<TrackGroup>("all");
   const [onlyBenchPractice, setOnlyBenchPractice] = useState(false);
   const [onlyEnrolled, setOnlyEnrolled] = useState(false);
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
   const [sortBy, setSortBy] = useState<"curriculum" | "title" | "lessons">(
     "curriculum",
   );
-  const [openTracks, setOpenTracks] = useState<Record<string, boolean>>({});
+  const [openTracks, setOpenTracks] = useState<Record<string, boolean>>(() =>
+    initialMatchedTrack ? { [initialMatchedTrack.id]: true } : {},
+  );
+  const lastAppliedInitialTrackRef = useRef<string | undefined>(
+    initialMatchedTrack?.id,
+  );
   const catalogHeadingRef = useRef<HTMLHeadingElement>(null);
   const idPrefix = useId();
+
+  useEffect(() => {
+    if (!initialTrackId) {
+      if (lastAppliedInitialTrackRef.current !== undefined) {
+        lastAppliedInitialTrackRef.current = undefined;
+        setTrackId("all");
+      }
+      return;
+    }
+    const matched = tracks.find((track) => track.id === initialTrackId);
+    if (!matched) return;
+    if (lastAppliedInitialTrackRef.current === matched.id) return;
+    lastAppliedInitialTrackRef.current = matched.id;
+    setTrackId(matched.id);
+    setOpenTracks((previous) =>
+      previous[matched.id] ? previous : { ...previous, [matched.id]: true },
+    );
+    setTrackGroup((previous) => {
+      if (previous === "all") return previous;
+      return classifyTrackGroup(matched.id) === previous ? previous : "all";
+    });
+  }, [initialTrackId, tracks]);
   const enrolledCourseIds = useMemo(
     () => new Set(enrollments.map((item) => item.course_id)),
     [enrollments],
@@ -78,10 +132,56 @@ export function CourseCatalog({
     () => [...new Set(courses.map((course) => course.level))].sort(),
     [courses],
   );
-  const tracks = useMemo(
-    () => curriculum?.degree_tracks ?? [],
-    [curriculum?.degree_tracks],
+  const missionTrackCount = useMemo(
+    () =>
+      tracks.filter((track) => classifyTrackGroup(track.id) === "missions")
+        .length,
+    [tracks],
   );
+  const disciplineTrackCount = tracks.length - missionTrackCount;
+  const hasBothTrackGroups = missionTrackCount > 0 && disciplineTrackCount > 0;
+  const effectiveTrackGroup: TrackGroup = hasBothTrackGroups
+    ? trackGroup
+    : "all";
+  const visibleTracks = useMemo(() => {
+    if (effectiveTrackGroup === "all") return tracks;
+    return tracks.filter(
+      (track) => classifyTrackGroup(track.id) === effectiveTrackGroup,
+    );
+  }, [tracks, effectiveTrackGroup]);
+  const allVisibleTracksOpen =
+    visibleTracks.length > 0 &&
+    visibleTracks.every((track) => Boolean(openTracks[track.id]));
+  const trackResourceCounts = useMemo(
+    () =>
+      new Map(
+        tracks.map((track) => {
+          const trackCourseIds = new Set([
+            ...track.foundation_course_ids,
+            ...track.core_course_ids,
+            ...track.advanced_or_queued_course_ids,
+          ]);
+          const studyToolCount = studyTools.filter((tool) =>
+            tool.courseIds.some((id) => trackCourseIds.has(id)),
+          ).length;
+          const benchProtocolCount = benchCatalog.filter((protocol) =>
+            protocol.courseIds.some((id) => trackCourseIds.has(id)),
+          ).length;
+          return [track.id, { studyToolCount, benchProtocolCount }];
+        }),
+      ),
+    [tracks],
+  );
+  function handleToggleAllVisibleTracks() {
+    const nextOpen = !allVisibleTracksOpen;
+    setOpenTracks((previous) => {
+      const next = { ...previous };
+      for (const track of visibleTracks) {
+        next[track.id] = nextOpen;
+      }
+      return next;
+    });
+  }
   const nodes = useMemo(
     () => new Map((curriculum?.nodes ?? []).map((node) => [node.id, node])),
     [curriculum?.nodes],
@@ -191,8 +291,9 @@ export function CourseCatalog({
             <div>
               <h2 id="degree-tracks-heading">Goal-Driven Degree Tracks</h2>
               <p>
-                {tracks.length} interdisciplinary self-study tracks · courses,
-                prerequisites, and open-source hands-on builds
+                {hasBothTrackGroups
+                  ? `${tracks.length} self-study tracks (${missionTrackCount} interdisciplinary missions · ${disciplineTrackCount} discipline degrees) · courses, prerequisites, and open-source hands-on builds`
+                  : `${tracks.length} interdisciplinary self-study tracks · courses, prerequisites, and open-source hands-on builds`}
               </p>
             </div>
           </div>
@@ -202,8 +303,47 @@ export function CourseCatalog({
             cost-reducing lab or hardware building. They are not HR degree
             certificates, academic credit, or accredited credentials.
           </p>
+          <div className="track-toolbar">
+            {hasBothTrackGroups && (
+              <div
+                className="track-group-filters"
+                role="group"
+                aria-label="Filter degree tracks by type"
+              >
+                <button
+                  type="button"
+                  aria-pressed={effectiveTrackGroup === "all"}
+                  onClick={() => setTrackGroup("all")}
+                >
+                  All tracks ({tracks.length})
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={effectiveTrackGroup === "missions"}
+                  onClick={() => setTrackGroup("missions")}
+                >
+                  Interdisciplinary missions ({missionTrackCount})
+                </button>
+                <button
+                  type="button"
+                  aria-pressed={effectiveTrackGroup === "disciplines"}
+                  onClick={() => setTrackGroup("disciplines")}
+                >
+                  Discipline degrees ({disciplineTrackCount})
+                </button>
+              </div>
+            )}
+            <button
+              type="button"
+              className="track-expand-toggle"
+              aria-expanded={allVisibleTracksOpen}
+              onClick={handleToggleAllVisibleTracks}
+            >
+              {allVisibleTracksOpen ? "Collapse all" : "Expand all"}
+            </button>
+          </div>
           <div className="pathway-grid">
-            {tracks.map((track) => {
+            {visibleTracks.map((track) => {
               const allTrackIds = [
                 ...track.foundation_course_ids,
                 ...track.core_course_ids,
@@ -220,6 +360,9 @@ export function CourseCatalog({
               const enrolledInTrack = allTrackIds.filter((id) =>
                 enrolledCourseIds.has(id),
               ).length;
+              const resourceCounts = trackResourceCounts.get(track.id);
+              const linkedToolCount = resourceCounts?.studyToolCount ?? 0;
+              const linkedBenchCount = resourceCounts?.benchProtocolCount ?? 0;
               const progressLabelId = `${idPrefix}-track-progress-${track.id}`;
               const isTrackOpen = Boolean(openTracks[track.id]);
               const stages = [
@@ -243,6 +386,7 @@ export function CourseCatalog({
                 <details
                   className="card track-card"
                   key={track.id}
+                  open={isTrackOpen}
                   onToggle={(event) => {
                     const nextOpen = event.currentTarget.open;
                     setOpenTracks((previous) =>
@@ -285,6 +429,26 @@ export function CourseCatalog({
                       max={Math.max(1, allTrackIds.length)}
                       aria-labelledby={progressLabelId}
                     />
+                  </div>
+                  <div className="track-resources">
+                    <div className="track-resource-pills">
+                      <span className="tag">
+                        {linkedToolCount} linked study{" "}
+                        {linkedToolCount === 1 ? "tool" : "tools"}
+                      </span>
+                      <span className="tag">
+                        {linkedBenchCount} linked bench{" "}
+                        {linkedBenchCount === 1 ? "lab" : "labs"}
+                      </span>
+                    </div>
+                    <div className="track-resource-links">
+                      <a className="track-resource-link" href="#/tools">
+                        Open study tools
+                      </a>
+                      <a className="track-resource-link" href="#/bench">
+                        Open bench practice
+                      </a>
+                    </div>
                   </div>
                   <p className="notice track-disclaimer">
                     {track.non_credential_disclaimer}

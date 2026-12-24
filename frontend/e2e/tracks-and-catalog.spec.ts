@@ -75,12 +75,34 @@ test("goal-driven degree tracks render with disclaimers, keyboard navigation, tr
     ),
   ).toBeVisible();
 
-  expect(curriculum.degree_tracks).toHaveLength(4);
+  expect(curriculum.degree_tracks).toHaveLength(10);
   for (const track of curriculum.degree_tracks) {
     await expect(
       tracksSection.locator("summary", { hasText: track.title }),
     ).toBeVisible();
   }
+
+  // Verify Wave 14 group filters ("All tracks", "Interdisciplinary missions", "Discipline degrees") and Expand/Collapse all.
+  const trackFilterGroup = tracksSection.getByRole("group", {
+    name: "Filter degree tracks by type",
+  });
+  await expect(trackFilterGroup).toBeVisible();
+  await expect(
+    trackFilterGroup.getByRole("button", { name: "All tracks (10)" }),
+  ).toHaveAttribute("aria-pressed", "true");
+  await trackFilterGroup
+    .getByRole("button", { name: "Discipline degrees (6)" })
+    .click();
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(6);
+  await expect(
+    tracksSection.locator("summary", {
+      hasText: "Nuclear Engineering & Radiation Systems",
+    }),
+  ).toBeVisible();
+  await trackFilterGroup
+    .getByRole("button", { name: "All tracks (10)" })
+    .click();
+  await expect(tracksSection.locator("details.track-card")).toHaveCount(10);
 
   // Expand the Regenerative Medicine & Bioengineering track via keyboard.
   const regenTrack = curriculum.degree_tracks.find(

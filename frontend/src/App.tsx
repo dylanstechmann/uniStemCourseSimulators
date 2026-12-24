@@ -222,6 +222,7 @@ export default function App() {
   const qIdx = route.indexOf("?");
   const routePath = qIdx === -1 ? route : route.slice(0, qIdx);
   const routeQuery = qIdx === -1 ? "" : route.slice(qIdx + 1);
+  const routeParams = new URLSearchParams(routeQuery);
   const segments = routePath.split("/").filter(Boolean);
   const courseId = segments[0] === "course" ? decode(segments[1]) : undefined;
   const archivedVersion =
@@ -250,6 +251,9 @@ export default function App() {
               : segments[0] === "learning"
                 ? "learning"
                 : "courses";
+  const rawTrackParam = routeParams.get("track")?.trim() ?? "";
+  const initialTrackId =
+    page === "courses" && rawTrackParam ? rawTrackParam : undefined;
   const currentEnrollments = enrollments.filter((enrollment) =>
     courses.some(
       (course) =>
@@ -512,6 +516,7 @@ export default function App() {
               bookmarks={bookmarks}
               curriculum={curriculum}
               sources={sources}
+              initialTrackId={initialTrackId}
             />
           )}
         </main>
@@ -520,7 +525,11 @@ export default function App() {
           Course depth and review status are reported explicitly.
         </footer>
       </div>
-      <QuickJumpDialog courses={courses} dialogRef={quickJumpRef} />
+      <QuickJumpDialog
+        courses={courses}
+        degreeTracks={curriculum?.degree_tracks ?? []}
+        dialogRef={quickJumpRef}
+      />
     </div>
   );
 }

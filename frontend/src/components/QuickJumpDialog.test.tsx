@@ -4,7 +4,7 @@ import { useRef } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { benchCatalog } from "../benchCatalog";
 import { studyTools } from "../studyTools";
-import type { CourseSummary } from "../types";
+import type { CourseSummary, DegreeTrack } from "../types";
 import { openQuickJumpDialog, QuickJumpDialog } from "./QuickJumpDialog";
 
 const courses: CourseSummary[] = [
@@ -32,7 +32,7 @@ const courses: CourseSummary[] = [
   },
 ];
 
-function Harness() {
+function Harness({ degreeTracks }: { degreeTracks?: DegreeTrack[] } = {}) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   return (
     <>
@@ -42,7 +42,11 @@ function Harness() {
       >
         Open palette
       </button>
-      <QuickJumpDialog courses={courses} dialogRef={dialogRef} />
+      <QuickJumpDialog
+        courses={courses}
+        degreeTracks={degreeTracks}
+        dialogRef={dialogRef}
+      />
     </>
   );
 }
@@ -152,6 +156,64 @@ describe("QuickJumpDialog native modal palette", () => {
     // Press and release outside MUST close the dialog
     fireEvent.pointerDown(dialog, { clientX: 10, clientY: 10 });
     fireEvent.pointerUp(dialog, { clientX: 12, clientY: 12 });
+    expect(dialog.open).toBe(false);
+  });
+
+  it("indexes Degree tracks with dynamic scope count and #/courses?track= deep links", async () => {
+    const user = userEvent.setup();
+    const degreeTracks: DegreeTrack[] = [
+      {
+        id: "track-nuclear-engineering-radiation-systems",
+        title: "Nuclear Engineering & Radiation Systems",
+        goal: "Neutron transport, shielding, decay heat, and synthetic detection audits.",
+        non_credential_disclaimer: "Self-study planning track only.",
+        foundation_course_ids: ["biophysics"],
+        core_course_ids: ["circuits"],
+        advanced_or_queued_course_ids: ["nuclear-engineering"],
+        hands_on_projects: [
+          {
+            id: "synthetic-shield-audit",
+            title: "Synthetic Shield & Decay-Heat Audit",
+            summary: "Analyze shielding and decay heat budgets.",
+            cost_and_sourcing_focus: "Open-source spreadsheet/Python workflow.",
+            course_ids: ["nuclear-engineering"],
+          },
+          {
+            id: "thermal-hydraulics-sizing",
+            title: "Steady-State Thermal-Hydraulics Sizing",
+            summary: "Size coolant loops and margins.",
+            cost_and_sourcing_focus: "Open-source calculation templates.",
+            course_ids: ["nuclear-engineering"],
+          },
+        ],
+      },
+    ];
+
+    const { container } = render(<Harness degreeTracks={degreeTracks} />);
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+
+    await user.click(screen.getByRole("button", { name: "Open palette" }));
+    expect(dialog.open).toBe(true);
+    expect(
+      screen.getByText(
+        `Search across ${degreeTracks.length} degree tracks, ${courses.length} courses, ${studyTools.length} study tools, and ${benchCatalog.length} bench simulations.`,
+      ),
+    ).toBeInTheDocument();
+
+    const searchInput = screen.getByRole("searchbox", {
+      name: "Jump to course, tool, or bench lab",
+    });
+    await user.type(searchInput, "Nuclear Engineering");
+
+    const trackLink = screen.getByRole("link", {
+      name: /Nuclear Engineering & Radiation Systems.*Degree track.*3 courses · 2 hands-on builds/,
+    });
+    expect(trackLink).toHaveAttribute(
+      "href",
+      "#/courses?track=track-nuclear-engineering-radiation-systems",
+    );
+
+    await user.click(trackLink);
     expect(dialog.open).toBe(false);
   });
 });

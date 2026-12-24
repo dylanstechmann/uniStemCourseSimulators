@@ -1,6 +1,8 @@
 import { render, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it } from "vitest";
+import { benchCatalog } from "../benchCatalog";
+import { studyTools } from "../studyTools";
 import type { CourseSummary, CurriculumMap, Source } from "../types";
 import { CourseCatalog } from "./CourseCatalog";
 
@@ -789,5 +791,407 @@ describe("catalog maturity and filtering", () => {
     await user.click(bookmarkedBtn);
     expect(bookmarkedBtn).toHaveAttribute("aria-pressed", "true");
     expect(cardTitles()).toEqual(["Analytical Chemistry"]);
+  });
+
+  it("filters degree tracks by type, syncs Expand all/Collapse all aria-expanded, and displays dynamic linked tool & bench counts", async () => {
+    const user = userEvent.setup();
+    const multiTrackCourses: CourseSummary[] = [
+      ...courses,
+      {
+        id: "nuclear-engineering",
+        title: "Nuclear Engineering Foundations",
+        description: "Neutron transport, shielding, and reactor kinetics.",
+        domain: "Engineering",
+        level: "Year 4",
+        maturity: "partial",
+        version: "0.2.0",
+        lesson_count: 12,
+        limitations: ["Prototype simulation scope."],
+      },
+    ];
+    const multiTrackCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Planning map with mission and discipline tracks.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Reason about cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "None.",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Analyze circuit models.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "None.",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "nuclear-engineering",
+          title: "Nuclear Engineering Foundations",
+          domain: "Engineering",
+          level: "Year 4",
+          maturity: "partial",
+          description: "Reactor kinetics and radiation shielding.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "None.",
+          },
+          package_id: "nuclear-engineering",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-foundational-stem-engineering-core",
+          title: "Foundational STEM & Quantitative Engineering Core",
+          goal: "Build quantitative foundations across science and engineering.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: ["circuits"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-regenerative-medicine-bioengineering",
+          title: "Regenerative Medicine, Anti-Aging & Bioengineering",
+          goal: "Connect cell biology to biofabrication workflows.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-electrical-computer-engineering",
+          title: "Electrical & Computer Engineering",
+          goal: "Model circuits, signals, and embedded electronics.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["circuits"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-nuclear-engineering-radiation-systems",
+          title: "Nuclear Engineering & Radiation Systems",
+          goal: "Analyze neutron transport, shielding, and decay heat.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["nuclear-engineering"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    const { container } = render(
+      <CourseCatalog
+        courses={multiTrackCourses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={multiTrackCurriculum}
+      />,
+    );
+
+    const tracksSection = screen
+      .getByRole("heading", { name: "Goal-Driven Degree Tracks" })
+      .closest("section")!;
+    const groupBar = within(tracksSection).getByRole("group", {
+      name: "Filter degree tracks by type",
+    });
+
+    const allBtn = within(groupBar).getByRole("button", {
+      name: "All tracks (4)",
+    });
+    const missionsBtn = within(groupBar).getByRole("button", {
+      name: "Interdisciplinary missions (2)",
+    });
+    const disciplinesBtn = within(groupBar).getByRole("button", {
+      name: "Discipline degrees (2)",
+    });
+    expect(allBtn).toHaveAttribute("aria-pressed", "true");
+    expect(missionsBtn).toHaveAttribute("aria-pressed", "false");
+    expect(disciplinesBtn).toHaveAttribute("aria-pressed", "false");
+
+    // Non-exclusive details cards have no `name` attribute and start collapsed.
+    const getVisibleTrackCards = () =>
+      Array.from(
+        tracksSection.querySelectorAll("details.track-card"),
+      ) as HTMLDetailsElement[];
+    expect(getVisibleTrackCards()).toHaveLength(4);
+    for (const card of getVisibleTrackCards()) {
+      expect(card).not.toHaveAttribute("name");
+      expect(card.open).toBe(false);
+    }
+
+    // Expand all / Collapse all aria-expanded synchronization
+    const expandAllBtn = within(tracksSection).getByRole("button", {
+      name: "Expand all",
+    });
+    expect(expandAllBtn).toHaveAttribute("aria-expanded", "false");
+
+    await user.click(expandAllBtn);
+    expect(
+      within(tracksSection).getByRole("button", { name: "Collapse all" }),
+    ).toHaveAttribute("aria-expanded", "true");
+    expect(getVisibleTrackCards().every((card) => card.open)).toBe(true);
+
+    // Manually closing one track returns to mixed state ("Expand all", aria-expanded="false")
+    await user.click(
+      within(tracksSection).getByText("Electrical & Computer Engineering"),
+    );
+    await waitFor(() => {
+      const toggle = within(tracksSection).getByRole("button", {
+        name: "Expand all",
+      });
+      expect(toggle).toHaveAttribute("aria-expanded", "false");
+    });
+
+    // Clicking Expand all again opens every visible track, and Collapse all closes all
+    await user.click(
+      within(tracksSection).getByRole("button", { name: "Expand all" }),
+    );
+    expect(getVisibleTrackCards().every((card) => card.open)).toBe(true);
+    await user.click(
+      within(tracksSection).getByRole("button", { name: "Collapse all" }),
+    );
+    expect(getVisibleTrackCards().every((card) => !card.open)).toBe(true);
+    expect(
+      within(tracksSection).getByRole("button", { name: "Expand all" }),
+    ).toHaveAttribute("aria-expanded", "false");
+
+    // Filter to Discipline degrees only
+    await user.click(disciplinesBtn);
+    expect(disciplinesBtn).toHaveAttribute("aria-pressed", "true");
+    expect(allBtn).toHaveAttribute("aria-pressed", "false");
+    expect(getVisibleTrackCards()).toHaveLength(2);
+    expect(
+      within(tracksSection).getByText("Electrical & Computer Engineering"),
+    ).toBeInTheDocument();
+    expect(
+      within(tracksSection).getByText(
+        "Nuclear Engineering & Radiation Systems",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(tracksSection).queryByText(
+        "Foundational STEM & Quantitative Engineering Core",
+      ),
+    ).not.toBeInTheDocument();
+
+    // Verify dynamic linked Study tools & Bench practice counts and links
+    const expectedNuclearTools = studyTools.filter((tool) =>
+      tool.courseIds.includes("nuclear-engineering"),
+    ).length;
+    const expectedNuclearBench = benchCatalog.filter((protocol) =>
+      protocol.courseIds.includes("nuclear-engineering"),
+    ).length;
+    expect(expectedNuclearTools).toBeGreaterThan(0);
+
+    const nuclearCard = tracksSection.querySelector(
+      "details.track-card:last-of-type",
+    ) as HTMLDetailsElement;
+    await user.click(
+      within(nuclearCard).getByText("Nuclear Engineering & Radiation Systems"),
+    );
+    expect(nuclearCard.open).toBe(true);
+    expect(
+      within(nuclearCard).getByText(
+        `${expectedNuclearTools} linked study ${expectedNuclearTools === 1 ? "tool" : "tools"}`,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(nuclearCard).getByText(
+        `${expectedNuclearBench} linked bench ${expectedNuclearBench === 1 ? "lab" : "labs"}`,
+      ),
+    ).toBeInTheDocument();
+    expect(
+      within(nuclearCard).getByRole("link", { name: "Open study tools" }),
+    ).toHaveAttribute("href", "#/tools");
+    expect(
+      within(nuclearCard).getByRole("link", { name: "Open bench practice" }),
+    ).toHaveAttribute("href", "#/bench");
+
+    // Filter to Interdisciplinary missions only
+    await user.click(missionsBtn);
+    expect(missionsBtn).toHaveAttribute("aria-pressed", "true");
+    expect(getVisibleTrackCards()).toHaveLength(2);
+    expect(
+      within(tracksSection).getByText(
+        "Foundational STEM & Quantitative Engineering Core",
+      ),
+    ).toBeInTheDocument();
+    expect(
+      container.querySelectorAll("section.track-section details.track-card"),
+    ).toHaveLength(2);
+  });
+
+  it("deep-links to a degree track via initialTrackId, opening its card, ensuring visibility, and filtering the catalog", async () => {
+    const user = userEvent.setup();
+    const deepLinkCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Deep-link test map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Reason about cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "None.",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Analyze circuit models.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "None.",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regenerative-medicine-bioengineering",
+          title: "Regenerative Medicine, Anti-Aging & Bioengineering",
+          goal: "Cell and tissue engineering.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-electrical-computer-engineering",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuit analysis and embedded systems.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["circuits"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    const { container, rerender } = render(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={deepLinkCurriculum}
+        initialTrackId="track-electrical-computer-engineering"
+      />,
+    );
+
+    const tracksSection = screen
+      .getByRole("heading", { name: "Goal-Driven Degree Tracks" })
+      .closest("section")!;
+    const trackCards = Array.from(
+      tracksSection.querySelectorAll("details.track-card"),
+    ) as HTMLDetailsElement[];
+    expect(trackCards[0].open).toBe(false);
+    expect(trackCards[1].open).toBe(true);
+
+    const status = screen.getByRole("status");
+    expect(status).toHaveTextContent(/Electrical & Computer Engineering/);
+    const grid = container.querySelector(".course-grid") as HTMLElement;
+    expect(
+      within(grid).getByRole("link", { name: "Circuits I" }),
+    ).toBeInTheDocument();
+    expect(
+      within(grid).queryByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).not.toBeInTheDocument();
+
+    // Switch group filter to Discipline degrees, then deep-link to a mission track
+    await user.click(
+      within(tracksSection).getByRole("button", {
+        name: "Discipline degrees (1)",
+      }),
+    );
+    expect(
+      within(tracksSection).queryByText(
+        "Regenerative Medicine, Anti-Aging & Bioengineering",
+      ),
+    ).not.toBeInTheDocument();
+
+    rerender(
+      <CourseCatalog
+        courses={courses}
+        enrollments={[]}
+        bookmarks={[]}
+        curriculum={deepLinkCurriculum}
+        initialTrackId="track-regenerative-medicine-bioengineering"
+      />,
+    );
+
+    expect(
+      within(tracksSection).getByRole("button", { name: "All tracks (2)" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    const updatedCards = Array.from(
+      tracksSection.querySelectorAll("details.track-card"),
+    ) as HTMLDetailsElement[];
+    expect(updatedCards[0].open).toBe(true);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /Regenerative Medicine, Anti-Aging & Bioengineering/,
+    );
+    expect(
+      within(grid).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toBeInTheDocument();
   });
 });

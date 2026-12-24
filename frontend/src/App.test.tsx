@@ -749,3 +749,192 @@ describe("persisted accessibility reading preferences", () => {
     ).toHaveAttribute("href", "#/course/circuits");
   });
 });
+
+describe("degree track hash deep-linking and QuickJump integration", () => {
+  it("routes #/courses?track=<id> and #/?track=<id> into CourseCatalog and exposes degree tracks in QuickJumpDialog", async () => {
+    const user = userEvent.setup();
+    const catalogCourses: Course[] = [
+      {
+        id: "cell-biology",
+        title: "Foundations of Cell and Molecular Biology",
+        description: "Reason about cell experiments.",
+        domain: "Life sciences",
+        level: "Year 1",
+        maturity: "partial",
+        version: "0.2.0",
+        lesson_count: 6,
+        limitations: [],
+        prerequisites: {
+          course_ids: [],
+          recommended_course_ids: [],
+          concurrent_course_ids: [],
+          knowledge: [],
+          statement: "",
+        },
+        outcomes: [],
+        lesson_objectives: [],
+        modules: [],
+        weeks: [],
+        syllabus_markdown: "Test syllabus.",
+        license: "CC-BY-4.0",
+        review_status: "unreviewed",
+        assessment_policy: {},
+      },
+      {
+        id: "circuits",
+        title: "Circuits I",
+        description: "Analyze resistive and RC circuits.",
+        domain: "Engineering",
+        level: "Year 2",
+        maturity: "partial",
+        version: "0.1.0",
+        lesson_count: 8,
+        limitations: [],
+        prerequisites: {
+          course_ids: [],
+          recommended_course_ids: [],
+          concurrent_course_ids: [],
+          knowledge: [],
+          statement: "",
+        },
+        outcomes: [],
+        lesson_objectives: [],
+        modules: [],
+        weeks: [],
+        syllabus_markdown: "Test syllabus.",
+        license: "CC-BY-4.0",
+        review_status: "unreviewed",
+        assessment_policy: {},
+      },
+    ];
+    const trackCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Track deep-link map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regenerative-medicine-bioengineering",
+          title: "Regenerative Medicine, Anti-Aging & Bioengineering",
+          goal: "Cell biology and biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-electrical-computer-engineering",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuit analysis and embedded systems.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["circuits"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [
+            {
+              id: "open-daq",
+              title: "Open Sensor & DAQ Harness",
+              summary: "Signal conditioning harness.",
+              cost_and_sourcing_focus: "Commodity op-amps and ADCs.",
+              course_ids: ["circuits"],
+            },
+          ],
+        },
+      ],
+    };
+
+    vi.spyOn(api, "session").mockResolvedValue({
+      user: null,
+      csrf_token: null,
+    });
+    vi.spyOn(api, "courses").mockResolvedValue(catalogCourses);
+    vi.spyOn(api, "sources").mockResolvedValue([]);
+    vi.spyOn(api, "curriculum").mockResolvedValue(trackCurriculum);
+
+    window.location.hash = "/?track=track-electrical-computer-engineering";
+    const { container } = render(<App />);
+
+    expect(
+      await screen.findByRole("heading", { name: "Goal-Driven Degree Tracks" }),
+    ).toBeInTheDocument();
+
+    const trackCards = Array.from(
+      container.querySelectorAll("section.track-section details.track-card"),
+    ) as HTMLDetailsElement[];
+    expect(trackCards[0].open).toBe(false);
+    expect(trackCards[1].open).toBe(true);
+    expect(screen.getByRole("status")).toHaveTextContent(
+      /Electrical & Computer Engineering/,
+    );
+
+    // Quick jump includes degree tracks and links to #/courses?track=<id>
+    await user.click(screen.getByRole("button", { name: "Quick jump" }));
+    const dialog = container.querySelector("dialog") as HTMLDialogElement;
+    expect(dialog.open).toBe(true);
+    expect(
+      screen.getByText(/Search across 2 degree tracks/),
+    ).toBeInTheDocument();
+
+    const jumpSearch = screen.getByRole("searchbox", {
+      name: "Jump to course, tool, or bench lab",
+    });
+    await user.type(jumpSearch, "Regenerative Medicine");
+    const regenLink = screen.getByRole("link", {
+      name: /Regenerative Medicine, Anti-Aging & Bioengineering.*Degree track/,
+    });
+    expect(regenLink).toHaveAttribute(
+      "href",
+      "#/courses?track=track-regenerative-medicine-bioengineering",
+    );
+
+    await user.click(regenLink);
+    expect(dialog.open).toBe(false);
+    expect(window.location.hash).toBe(
+      "#/courses?track=track-regenerative-medicine-bioengineering",
+    );
+
+    expect(await screen.findByRole("status")).toHaveTextContent(
+      /Regenerative Medicine, Anti-Aging & Bioengineering/,
+    );
+    expect(trackCards[0].open).toBe(true);
+  });
+});

@@ -884,6 +884,48 @@ ol {
 .pathway-disclaimer {
   margin-bottom: 18px;
 }
+.track-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 14px;
+  margin: 0 0 16px;
+}
+.track-group-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.track-group-filters button {
+  min-block-size: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.9rem;
+  font-size: 13px;
+  border-radius: 999px;
+}
+.track-group-filters button[aria-pressed="true"] {
+  background: var(--primary-bg);
+  border-color: var(--primary-bg);
+  color: var(--primary-ink);
+  box-shadow: inset 0 -2px 0 var(--lime);
+}
+.track-group-filters button[aria-pressed="true"]:hover {
+  background: var(--primary-hover);
+  border-color: var(--primary-hover);
+}
+.track-expand-toggle {
+  min-block-size: 44px;
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  font-size: 13px;
+  white-space: nowrap;
+}
+.track-expand-toggle[aria-expanded="true"] {
+  background: var(--pine-soft);
+  border-color: var(--pine);
+  color: var(--pine-dark);
+}
 .pathway-grid {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -975,6 +1017,41 @@ ol {
   background: var(--pine);
   border-radius: var(--progress-bar-radius);
   transition: inline-size 0.3s;
+}
+.track-resources {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 14px;
+  margin: 0 0 14px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: var(--wash);
+}
+.track-resource-pills,
+.track-resource-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.track-resource-pills .tag {
+  border: 1px solid var(--notice-border);
+}
+.track-resource-link {
+  display: inline-flex;
+  align-items: center;
+  min-block-size: 32px;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+@media (pointer: coarse) {
+  .track-resource-link {
+    min-block-size: 44px;
+    min-height: 44px;
+  }
 }
 .track-prereq-map {
   margin: 14px 0 18px;
@@ -3030,6 +3107,8 @@ footer {
 .high-contrast .lesson-toc-button,
 .high-contrast .lesson-sequence-link,
 .high-contrast .gradebook-filters button,
+.high-contrast .track-group-filters button,
+.high-contrast .track-expand-toggle,
 .high-contrast .notebook-actions button,
 .high-contrast .case-export-actions button {
   border-color: var(--ink);
@@ -3352,6 +3431,7 @@ dialog::backdrop {
   .copy-control,
   .bench-debrief-actions,
   .gradebook-filters,
+  .track-toolbar,
   .notebook-actions,
   .case-export-actions,
   dialog,
