@@ -4,6 +4,7 @@ import { api } from "../api";
 import type {
   AssessmentPlan,
   Course,
+  CurriculumMap,
   Gradebook,
   Lesson,
   ReviewQueue,
@@ -637,5 +638,249 @@ describe("course schedule activity deep links", () => {
         name: "All lessons marked read — open Review queue",
       }),
     ).toHaveAttribute("href", "#/course/cell-biology/review");
+  });
+
+  it("renders Degree tracks containing this course with stage badges and clickable links on the overview", async () => {
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Test track membership map.",
+      nodes: [],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-foundational",
+          title: "Foundational STEM Core",
+          goal: "Build STEM fundamentals.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-regen",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Biofabrication workflows.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["cell-biology"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-biophysics-capstone",
+          title: "Quantitative Systems Biology",
+          goal: "Advanced biological modeling.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: ["cell-biology"],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-unrelated",
+          title: "Nuclear Engineering Systems",
+          goal: "Reactor physics.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["nuclear-engineering"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(course);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[course]}
+        curriculum={curriculum}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const heading = await screen.findByRole("heading", {
+      name: "Degree tracks containing this course",
+    });
+    const section = heading.closest("section") as HTMLElement;
+    expect(section).toHaveAttribute(
+      "aria-labelledby",
+      "course-degree-tracks-heading",
+    );
+
+    const items = within(section).getAllByRole("listitem");
+    expect(items).toHaveLength(3);
+    expect(items[0]).toHaveTextContent("Foundation");
+    expect(
+      within(items[0]).getByRole("link", { name: "Foundational STEM Core" }),
+    ).toHaveAttribute("href", "#/courses?track=track-foundational");
+
+    expect(items[1]).toHaveTextContent("Core");
+    expect(
+      within(items[1]).getByRole("link", {
+        name: "Regenerative Medicine & Bioengineering",
+      }),
+    ).toHaveAttribute("href", "#/courses?track=track-regen");
+
+    expect(items[2]).toHaveTextContent("Advanced");
+    expect(
+      within(items[2]).getByRole("link", {
+        name: "Quantitative Systems Biology",
+      }),
+    ).toHaveAttribute("href", "#/courses?track=track-biophysics-capstone");
+
+    expect(
+      within(section).queryByText("Nuclear Engineering Systems"),
+    ).toBeNull();
+
+    // Hidden when no tracks contain the course
+    rerender(
+      <CourseWorkspace
+        id={course.id}
+        showGradebook={false}
+        catalog={[course]}
+        curriculum={{ ...curriculum, degree_tracks: [] }}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(
+      screen.queryByRole("heading", {
+        name: "Degree tracks containing this course",
+      }),
+    ).toBeNull();
+  });
+
+  it("renders prerequisite enrollment-readiness chips when hasSession is true and links cataloged prerequisites", async () => {
+    const courseWithPrereqs: Course = {
+      ...course,
+      id: "biomaterials",
+      title: "Biomaterials & Polymer Scaffolds",
+      prerequisites: {
+        course_ids: ["cell-biology", "organic-chemistry", "queued-polymers"],
+        recommended_course_ids: [],
+        concurrent_course_ids: [],
+        knowledge: ["Basic stoichiometry"],
+        statement: "Complete prerequisite courses before biomaterials.",
+      },
+    };
+    const organicChemistry: Course = {
+      ...course,
+      id: "organic-chemistry",
+      title: "Organic Chemistry",
+      domain: "Chemistry",
+    };
+    const curriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Prerequisite readiness fixture.",
+      nodes: [
+        {
+          id: "queued-polymers",
+          title: "Queued Polymer Chemistry",
+          domain: "Chemistry",
+          level: "Year 2",
+          maturity: "catalog-only",
+          description: "Not yet authored.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: null,
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [],
+    };
+    vi.spyOn(api, "course").mockResolvedValue(courseWithPrereqs);
+
+    const { rerender } = render(
+      <CourseWorkspace
+        id={courseWithPrereqs.id}
+        showGradebook={false}
+        catalog={[course, organicChemistry, courseWithPrereqs]}
+        curriculum={curriculum}
+        enrolledCourseIds={["cell-biology"]}
+        enrolled={false}
+        hasSession
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+
+    const reqHeading = await screen.findByRole("heading", {
+      name: "Required course dependencies",
+    });
+    const reqList = reqHeading.nextElementSibling as HTMLElement;
+    const reqItems = within(reqList).getAllByRole("listitem");
+    expect(reqItems).toHaveLength(3);
+
+    // 1. Enrolled catalog prerequisite -> link + ✓ Enrolled
+    expect(
+      within(reqItems[0]).getByRole("link", {
+        name: "Foundations of Cell and Molecular Biology",
+      }),
+    ).toHaveAttribute("href", "#/course/cell-biology");
+    const enrolledChip = within(reqItems[0]).getByText("Enrolled");
+    expect(enrolledChip).toHaveTextContent("✓ Enrolled");
+    expect(enrolledChip).toHaveAttribute("data-satisfied", "true");
+    expect(enrolledChip).toHaveClass("is-satisfied");
+
+    // 2. Unenrolled catalog prerequisite -> link + ○ Not yet enrolled
+    expect(
+      within(reqItems[1]).getByRole("link", { name: "Organic Chemistry" }),
+    ).toHaveAttribute("href", "#/course/organic-chemistry");
+    const pendingChip = within(reqItems[1]).getByText("Not yet enrolled");
+    expect(pendingChip).toHaveTextContent("○ Not yet enrolled");
+    expect(pendingChip).toHaveAttribute("data-satisfied", "false");
+    expect(pendingChip).toHaveClass("is-pending");
+
+    // 3. Uncataloged queued prerequisite -> plain text (no link) + ○ Not yet enrolled
+    expect(within(reqItems[2]).queryByRole("link")).toBeNull();
+    expect(reqItems[2]).toHaveTextContent("Queued Polymer Chemistry");
+    const queuedChip = within(reqItems[2]).getByText("Not yet enrolled");
+    expect(queuedChip).toHaveTextContent("○ Not yet enrolled");
+    expect(queuedChip).toHaveAttribute("data-satisfied", "false");
+
+    // Public reader (hasSession=false) does not display enrollment-readiness chips
+    rerender(
+      <CourseWorkspace
+        id={courseWithPrereqs.id}
+        showGradebook={false}
+        catalog={[course, organicChemistry, courseWithPrereqs]}
+        curriculum={curriculum}
+        enrolledCourseIds={[]}
+        enrolled={false}
+        hasSession={false}
+        bookmarked={false}
+        sources={[]}
+        onEnroll={async () => {}}
+        onUpgrade={async () => {}}
+        onBookmark={async () => {}}
+      />,
+    );
+    expect(within(reqList).queryByText(/Enrolled|Not yet enrolled/)).toBeNull();
   });
 });

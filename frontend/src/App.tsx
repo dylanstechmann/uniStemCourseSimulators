@@ -496,6 +496,8 @@ export default function App() {
               showReview={segments[2] === "review"}
               showCases={segments[lessonSegment] === "cases"}
               catalog={courses}
+              curriculum={curriculum}
+              enrolledCourseIds={enrollments.map((item) => item.course_id)}
               enrollmentVersion={
                 enrollments.find((item) => item.course_id === courseId)
                   ?.content_version

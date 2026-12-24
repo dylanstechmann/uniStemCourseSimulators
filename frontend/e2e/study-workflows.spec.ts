@@ -778,3 +778,117 @@ test("Wave 15: 15-track deep links into Study Tools/Bench Practice, My learning 
     await deleteGuestSession(page);
   }
 });
+
+test("Wave 16: Course Overview track badges & prerequisite readiness, study-plan Markdown export, electrochemistry study tool, and Battery EIS + Cleanroom HEPA schematics pass WCAG AA", async ({
+  page,
+}) => {
+  try {
+    // 1. Expand a new Wave 16 discipline track & verify Download study plan (.md) + track Study Tools deep link
+    await page.goto(
+      "/#/courses?track=track-energy-systems-electrochemistry-thermal",
+    );
+    const energyCard = page.locator("details.track-card", {
+      hasText: "Energy Systems, Electrochemistry & Sustainable Facility Power",
+    });
+    await expect(energyCard).toHaveAttribute("open", "", { timeout: 15_000 });
+    const downloadPlanBtn = energyCard.getByRole("button", {
+      name: "Download study plan (.md) for Energy Systems, Electrochemistry & Sustainable Facility Power",
+    });
+    await expect(downloadPlanBtn).toBeVisible();
+    const downloadPromise = page.waitForEvent("download");
+    await downloadPlanBtn.click();
+    const download = await downloadPromise;
+    expect(download.suggestedFilename()).toContain(
+      "track-energy-systems-electrochemistry-thermal",
+    );
+    await expectWcagAA(page);
+
+    // 2. Open the new Electrochemistry Study Tool via track-scoped Study Tools link
+    await energyCard
+      .getByRole("link", {
+        name: "Open track study tools for Energy Systems, Electrochemistry & Sustainable Facility Power",
+      })
+      .click();
+    await expect(page).toHaveURL(
+      /#\/tools\?track=track-energy-systems-electrochemistry-thermal$/,
+    );
+    await page
+      .getByRole("link", {
+        name: "Electrochemical Nernst potential, cell polarization & round-trip efficiency",
+      })
+      .click();
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(page.locator('svg[role="img"]').first()).toBeVisible();
+    await expect(page.locator(".katex").first()).toBeVisible();
+    await expectWcagAA(page);
+
+    // 3. Verify both Wave 16 Bench Practice simulators + SVG schematics in Dark mode
+    await page.goto(
+      "/#/bench/battery-eis-and-capacity-fade-triage?seed=11&mode=guided",
+    );
+    await expect(
+      page.getByRole("heading", {
+        name: "Lithium-cell cycling, EIS impedance & thermal-interlock triage",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Start run", exact: true }).click();
+    await expect(page.locator(".bench-schematic svg")).toBeVisible();
+    await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+    await expectWcagAA(page);
+
+    await page.goto(
+      "/#/bench/cleanroom-hepa-pressure-cascade-triage?seed=23&mode=guided",
+    );
+    await expect(
+      page.getByRole("heading", {
+        name: "Cleanroom positive-pressure cascade, HEPA integrity & particle-count triage",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
+    await page.getByRole("button", { name: "Start run", exact: true }).click();
+    await expect(page.locator(".bench-schematic svg")).toBeVisible();
+    await expectWcagAA(page);
+    await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+
+    // 4. Guest session: enroll in a prerequisite, verify Course Overview track badges + prerequisite readiness chips
+    await page.goto("/#/account");
+    await page
+      .getByRole("button", { name: "Start guest session", exact: true })
+      .click();
+    await expect(
+      page.getByRole("heading", { name: "Guest session", exact: true }),
+    ).toBeVisible({ timeout: 15_000 });
+
+    await page.goto("/#/course/thermodynamics");
+    await page
+      .getByRole("button", { name: "Enroll in partial course", exact: true })
+      .click();
+    await expect(page.getByText("Enrolled", { exact: true })).toBeVisible({
+      timeout: 20_000,
+    });
+
+    await page.goto("/#/course/electrochemistry-batteries-energy-storage");
+    await expect(
+      page.getByRole("heading", {
+        name: "Degree tracks containing this course",
+        exact: true,
+      }),
+    ).toBeVisible({ timeout: 15_000 });
+    await expect(
+      page.locator(".course-track-membership-list a", {
+        hasText:
+          "Energy Systems, Electrochemistry & Sustainable Facility Power",
+      }),
+    ).toBeVisible();
+    await expect(
+      page.locator(".course-prereq-status-chip.is-satisfied").first(),
+    ).toBeVisible();
+    await expect(
+      page.locator(".course-prereq-status-chip.is-pending").first(),
+    ).toBeVisible();
+    await expectWcagAA(page);
+  } finally {
+    await deleteGuestSession(page);
+  }
+});

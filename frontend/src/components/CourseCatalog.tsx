@@ -1,9 +1,14 @@
 import { Fragment, useEffect, useId, useMemo, useRef, useState } from "react";
 import { benchCatalog, benchProtocolsForCourse } from "../benchCatalog";
 import { studyTools, studyToolsForCourse } from "../studyTools";
+import {
+  buildTrackStudyPlanMarkdown,
+  downloadTrackStudyPlanMarkdown,
+} from "../trackExport";
 import type {
   CourseSummary,
   CurriculumMap,
+  CurriculumNode,
   DegreeTrack,
   Enrollment,
   Source,
@@ -93,6 +98,83 @@ function CopyTrackLinkButton({ track }: { track: DegreeTrack }) {
   );
 }
 
+function DownloadTrackPlanButton({
+  track,
+  nodesById,
+  enrolledCourseIds,
+}: {
+  track: DegreeTrack;
+  nodesById: ReadonlyMap<string, CurriculumNode>;
+  enrolledCourseIds: ReadonlySet<string>;
+}) {
+  const [feedback, setFeedback] = useState<{
+    state: "idle" | "downloaded" | "failed";
+    message: string;
+  }>({ state: "idle", message: "" });
+  const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const lastMessageRef = useRef("");
+
+  useEffect(() => {
+    return () => {
+      if (timerRef.current !== null) {
+        clearTimeout(timerRef.current);
+      }
+    };
+  }, []);
+
+  function handleDownload() {
+    if (timerRef.current !== null) {
+      clearTimeout(timerRef.current);
+      timerRef.current = null;
+    }
+    const markdown = buildTrackStudyPlanMarkdown({
+      track,
+      nodesById,
+      enrolledCourseIds,
+      studyTools,
+      benchProtocols: benchCatalog,
+    });
+    const ok = downloadTrackStudyPlanMarkdown(track, markdown);
+    let message = ok ? "Downloaded study plan" : "Download failed";
+    if (message === lastMessageRef.current) {
+      message += "\u00A0";
+    }
+    lastMessageRef.current = message;
+    setFeedback({ state: ok ? "downloaded" : "failed", message });
+    timerRef.current = setTimeout(() => {
+      setFeedback({ state: "idle", message: "" });
+      timerRef.current = null;
+    }, 2000);
+  }
+
+  return (
+    <span className="copy-control track-download-control">
+      <button
+        type="button"
+        className="copy-button"
+        onClick={handleDownload}
+        data-downloaded={feedback.state === "downloaded" ? "" : undefined}
+        data-failed={feedback.state === "failed" ? "" : undefined}
+      >
+        Download study plan (.md){" "}
+        <span className="sr-only">for {track.title}</span>
+      </button>
+      <span
+        className="copy-status"
+        aria-live="polite"
+        aria-atomic="true"
+        data-state={feedback.state}
+      >
+        {feedback.message ? (
+          <span role="status" aria-live="polite">
+            {feedback.message}
+          </span>
+        ) : null}
+      </span>
+    </span>
+  );
+}
+
 export function CourseCatalog({
   courses,
   enrollments,
@@ -125,6 +207,7 @@ export function CourseCatalog({
   );
   const [trackGroup, setTrackGroup] = useState<TrackGroup>("all");
   const [onlyBenchPractice, setOnlyBenchPractice] = useState(false);
+  const [onlyPrereqsMet, setOnlyPrereqsMet] = useState(false);
   const [onlyEnrolled, setOnlyEnrolled] = useState(false);
   const [onlyBookmarked, setOnlyBookmarked] = useState(false);
   const [sortBy, setSortBy] = useState<"curriculum" | "title" | "lessons">(
@@ -167,6 +250,9 @@ export function CourseCatalog({
   const bookmarkedCourseIds = useMemo(() => new Set(bookmarks), [bookmarks]);
   const effectiveOnlyEnrolled = onlyEnrolled && enrollments.length > 0;
   const effectiveOnlyBookmarked = onlyBookmarked && bookmarks.length > 0;
+  const hasCurriculumNodes = (curriculum?.nodes?.length ?? 0) > 0;
+  const effectiveOnlyPrereqsMet = onlyPrereqsMet && hasCurriculumNodes;
+  const prereqsMetInputId = `${idPrefix}-prereqs-met`;
   const courseExtras = useMemo(
     () =>
       new Map(
@@ -283,11 +369,16 @@ export function CourseCatalog({
   const filtered = useMemo(() => {
     const matches = courses.filter((course) => {
       const extras = courseExtras.get(course.id);
+      const prereqIds = nodes.get(course.id)?.prerequisites.course_ids ?? [];
+      const prereqsMet = prereqIds.every((prereqId) =>
+        enrolledCourseIds.has(prereqId),
+      );
       return (
         (domain === "all" || course.domain === domain) &&
         (level === "all" || course.level === level) &&
         (!selectedTrackCourseIds || selectedTrackCourseIds.has(course.id)) &&
         (!onlyBenchPractice || (extras?.benchCount ?? 0) > 0) &&
+        (!effectiveOnlyPrereqsMet || prereqsMet) &&
         (!effectiveOnlyEnrolled || enrolledCourseIds.has(course.id)) &&
         (!effectiveOnlyBookmarked || bookmarkedCourseIds.has(course.id)) &&
         (!normalizedSearch ||
@@ -307,11 +398,13 @@ export function CourseCatalog({
   }, [
     courses,
     courseExtras,
+    nodes,
     normalizedSearch,
     domain,
     level,
     selectedTrackCourseIds,
     onlyBenchPractice,
+    effectiveOnlyPrereqsMet,
     effectiveOnlyEnrolled,
     effectiveOnlyBookmarked,
     enrolledCourseIds,
@@ -538,6 +631,11 @@ export function CourseCatalog({
                       Filter catalog to this track
                     </button>
                     <CopyTrackLinkButton track={track} />
+                    <DownloadTrackPlanButton
+                      track={track}
+                      nodesById={nodes}
+                      enrolledCourseIds={enrolledCourseIds}
+                    />
                   </div>
                   {isTrackOpen && (
                     <details className="track-prereq-map">
@@ -1065,6 +1163,20 @@ export function CourseCatalog({
             />
             <span>Has bench practice</span>
           </label>
+          {hasCurriculumNodes && (
+            <label
+              htmlFor={prereqsMetInputId}
+              className="catalog-filter-toggle"
+            >
+              <input
+                id={prereqsMetInputId}
+                type="checkbox"
+                checked={onlyPrereqsMet}
+                onChange={(event) => setOnlyPrereqsMet(event.target.checked)}
+              />
+              <span>Prerequisites met</span>
+            </label>
+          )}
           {enrollments.length > 0 && (
             <button
               type="button"
