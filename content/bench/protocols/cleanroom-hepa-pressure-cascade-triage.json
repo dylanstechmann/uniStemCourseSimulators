@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0",
+  "id": "cleanroom-hepa-pressure-cascade-triage",
+  "version": "0.1.0",
+  "title": "Cleanroom positive-pressure cascade, HEPA integrity & particle-count triage",
+  "layer": 2,
+  "summary": "Triage a synthetic 3-zone ISO-7 cleanroom suite (ISO-7 Suite → Airlock → Corridor): zero the differential manometer and verify non-certification scope, scan the 3-zone pressure cascade, read prefilter and HEPA static pressure drops, scan terminal HEPA face velocity and downstream perimeter leak integrity, run a 0.5 µm optical particle-counter sweep against the ISO-7 ceiling, inspect airlock door seals and interlocks, verify AHU damper/blower safe standby, and classify the hidden HVAC or containment fault.",
+  "scenario": "A synthetic teaching ISO-7 cleanroom suite (ISO-7 Suite → Gowning Airlock → Corridor at 0.0 Pa reference) has triggered an environmental monitoring alert for elevated 0.5 µm particle counts or pressure-cascade excursion. Strictly a synthetic educational HVAC and cleanroom simulation — non-operational, non-GMP, NOT ISO 14644 cleanroom certification, and NOT NEBB/CETA commissioning authorization. Zero the differential manometer to the corridor reference first, scan the 3-zone cascade (target ≥ +12.0 Pa per step), read MERV-13 prefilter (≤ 250 Pa) and terminal H14 HEPA (≤ 350 Pa) static pressure drops, scan HEPA face velocity (0.36–0.54 m/s) and downstream perimeter penetration (≤ 0.01%) at ≤ 5 cm/s probe speed, run a ≥ 10 L optical particle-counter sweep at 0.5 µm (ISO-7 limit ≤ 352,000 particles/m³), inspect the airlock door sweep seal (≤ 1.0 mm) and magnetic interlock, verify AHU damper/blower safe standby, and submit your root-cause diagnosis and corrective action.",
+  "guided_steps": [
+    "Zero the differential manometer against the 0.0 Pa corridor reference and confirm the non-certification educational scope boundary first.",
+    "Scan the 3-zone pressure cascade (ISO-7 Suite → Airlock → Corridor) to verify ≥ +12.0 Pa positive steps and check for pressure reversal.",
+    "Read MERV-13 prefilter (≤ 250 Pa) and terminal H14 HEPA (≤ 350 Pa) static pressure drops to detect filter loading or airflow starvation.",
+    "Scan terminal HEPA face velocity (0.36–0.54 m/s) and downstream perimeter leak penetration (≤ 0.01%) at a slow probe speed (≤ 5 cm/s, e.g. 3 cm/s).",
+    "Run a statistically valid 0.5 µm optical particle-counter sweep (≥ 10 L, e.g. 28.3 L) and compare against the ISO-7 threshold (≤ 352,000 /m³).",
+    "Inspect the airlock door sweep seal (≤ 1.0 mm gap) and dual-door interlock permissive logic.",
+    "Verify AHU damper/blower safe standby and apply the maintenance hold tag before concluding the triage run.",
+    "Submit the root-cause cleanroom fault and matching corrective action based strictly on your measured diagnostics."
+  ],
+  "parameters": [
+    {
+      "name": "cascade_step_min_pa",
+      "value": 12.0,
+      "unit": "Pa",
+      "label": "Minimum target positive differential pressure per cleanroom cascade step",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-nist-buildings",
+        "location": "Multizone building airflow and positive differential pressure cascade guidance for contamination control"
+      }
+    },
+    {
+      "name": "prefilter_dp_limit_pa",
+      "value": 250.0,
+      "unit": "Pa",
+      "label": "Maximum MERV-13 prefilter static pressure drop before changeout",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-doe-bto",
+        "location": "HVAC air-handling filtration pressure-drop loading and fan-energy/airflow degradation"
+      }
+    },
+    {
+      "name": "hepa_dp_limit_pa",
+      "value": 350.0,
+      "unit": "Pa",
+      "label": "Maximum terminal H14 HEPA static pressure drop ceiling",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Synthetic terminal HEPA static-pressure loading alarm threshold."
+      }
+    },
+    {
+      "name": "hepa_face_velocity_min_m_s",
+      "value": 0.36,
+      "unit": "m/s",
+      "label": "Minimum nominal HEPA diffuser face velocity",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-mit-4-401",
+        "location": "Supply air-change velocity bounds and indoor environmental airflow distribution"
+      }
+    },
+    {
+      "name": "hepa_face_velocity_max_m_s",
+      "value": 0.54,
+      "unit": "m/s",
+      "label": "Maximum nominal HEPA diffuser face velocity",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-mit-4-401",
+        "location": "Upper supply face-velocity bound for controlled room air distribution"
+      }
+    },
+    {
+      "name": "hepa_leak_limit_pct",
+      "value": 0.01,
+      "unit": "%",
+      "label": "Maximum acceptable downstream HEPA perimeter penetration",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Teaching perimeter-seal integrity criterion separating intact knife-edge seals from gasket bypass."
+      }
+    },
+    {
+      "name": "hepa_scan_speed_max_cm_s",
+      "value": 5.0,
+      "unit": "cm/s",
+      "label": "Maximum probe traverse speed for HEPA perimeter leak scanning",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Ensures sufficient probe dwell time to resolve localized perimeter seal leaks."
+      }
+    },
+    {
+      "name": "iso7_05um_limit_per_m3",
+      "value": 352000,
+      "unit": "particles/m3",
+      "label": "Synthetic ISO-7 ceiling for 0.5 µm airborne particles",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-nist-buildings",
+        "location": "Indoor airborne particulate classification threshold comparator for cleanroom environments"
+      }
+    },
+    {
+      "name": "min_particle_sample_volume_l",
+      "value": 10.0,
+      "unit": "L",
+      "label": "Minimum optical particle-counter sample volume per zone sweep",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Prevents noisy under-sampled counts; standard teaching sweep is 28.3 L (1 ft³)."
+      }
+    },
+    {
+      "name": "door_gap_limit_mm",
+      "value": 1.0,
+      "unit": "mm",
+      "label": "Maximum acceptable airlock door sweep gasket clearance",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-doe-bto",
+        "location": "Envelope airtightness and doorway leakage control for pressurized building zones"
+      }
+    }
+  ],
+  "actions": [
+    {
+      "name": "zero_manometer_and_verify_scope",
+      "label": "Zero differential manometer & verify scope boundary",
+      "params": []
+    },
+    {
+      "name": "scan_zone_pressure_cascade",
+      "label": "Scan 3-zone cascade pressures (Suite → Airlock → Corridor)",
+      "params": []
+    },
+    {
+      "name": "read_filter_static_pressure_drops",
+      "label": "Read prefilter & terminal HEPA static ΔP",
+      "params": []
+    },
+    {
+      "name": "scan_hepa_face_and_perimeter_leak",
+      "label": "Scan HEPA face velocity & perimeter leak integrity",
+      "params": [
+        {
+          "name": "scan_speed_cm_s",
+          "label": "Probe scan speed",
+          "type": "number",
+          "min": 1,
+          "max": 15,
+          "unit": "cm/s"
+        }
+      ]
+    },
+    {
+      "name": "sweep_optical_particle_counter",
+      "label": "Sweep 0.5 µm optical particle counter",
+      "params": [
+        {
+          "name": "sample_volume_l",
+          "label": "Sample air volume",
+          "type": "number",
+          "min": 1,
+          "max": 60,
+          "unit": "L"
+        }
+      ]
+    },
+    {
+      "name": "inspect_door_seal_and_interlock",
+      "label": "Inspect airlock door gasket seal & interlock",
+      "params": []
+    },
+    {
+      "name": "verify_damper_blower_safe_standby",
+      "label": "Verify AHU damper/blower safe standby & hold tag",
+      "params": []
+    },
+    {
+      "name": "submit_cleanroom_triage",
+      "label": "Submit cleanroom triage diagnosis & corrective action",
+      "params": [
+        {
+          "name": "finding",
+          "label": "Primary cleanroom cascade or HEPA fault",
+          "type": "choice",
+          "options": [
+            {
+              "value": "hepa-gasket-bypass",
+              "label": "Terminal HEPA perimeter gasket bypass leak (> 0.01% penetration)"
+            },
+            {
+              "value": "exhaust-damper-reversal",
+              "label": "Exhaust-damper runaway causing negative Suite→Airlock pressure reversal"
+            },
+            {
+              "value": "prefilter-loading-drop",
+              "label": "Clogged prefilter bank (> 250 Pa ΔP) starving HEPA face velocity & cascade"
+            },
+            {
+              "value": "door-interlock-leak",
+              "label": "Airlock door interlock fault & torn sweep seal collapsing cascade"
+            },
+            {
+              "value": "nominal-cleanroom-ready",
+              "label": "Nominal ISO-7 cascade, HEPA integrity, and particle counts — no fault present"
+            }
+          ]
+        },
+        {
+          "name": "corrective_action",
+          "label": "Corrective action & disposition",
+          "type": "choice",
+          "options": [
+            {
+              "value": "reseat-hepa-knife-edge-gasket-and-retest-integrity",
+              "label": "Reseat terminal HEPA knife-edge gasket and re-verify downstream integrity scan"
+            },
+            {
+              "value": "rebalance-exhaust-damper-actuator-and-restore-positive-cascade",
+              "label": "Rebalance exhaust-damper actuator and restore ≥ +12 Pa positive cascade"
+            },
+            {
+              "value": "replace-loaded-prefilter-bank-and-verify-supply-ach",
+              "label": "Replace loaded MERV-13 prefilter bank and verify supply velocity & ACH"
+            },
+            {
+              "value": "repair-airlock-door-sweep-and-restore-interlock-logic",
+              "label": "Repair airlock door sweep gasket and restore dual-door interlock logic"
+            },
+            {
+              "value": "certify-and-release-suite-without-remediation",
+              "label": "Release cleanroom suite for production without remediation"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "checkpoints": [
+    {
+      "id": "manometer-zero-and-scope-verified",
+      "severity": "critical",
+      "description": "Zero the differential manometer against the 0.0 Pa corridor reference and confirm non-certification scope.",
+      "rationale": "An unzeroed differential manometer biases every cascade pressure reading and obscures small pressure reversals.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Mandatory educational instrumentation baseline."
+      }
+    },
+    {
+      "id": "cascade-pressure-scanned",
+      "severity": "critical",
+      "description": "Scan the 3-zone pressure cascade (ISO-7 Suite → Airlock → Corridor) against the ≥ +12.0 Pa step target.",
+      "rationale": "Positive outward differential pressure steps prevent airborne particle infiltration from less-clean adjacent zones.",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-nist-buildings",
+        "location": "Multizone pressure-cascade verification and airflow directionality control"
+      }
+    },
+    {
+      "id": "filter-pressure-drops-read",
+      "severity": "major",
+      "description": "Read MERV-13 prefilter (≤ 250 Pa) and terminal HEPA (≤ 350 Pa) static pressure drops.",
+      "rationale": "Elevated prefilter static pressure drop distinguishes upstream supply starvation from terminal filter bypass or door leakage.",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-doe-bto",
+        "location": "Filter pressure-drop monitoring and AHU airflow starvation diagnostics"
+      }
+    },
+    {
+      "id": "hepa-integrity-and-velocity-scanned",
+      "severity": "critical",
+      "description": "Scan HEPA face velocity (0.36–0.54 m/s) and downstream perimeter penetration (≤ 0.01%) at ≤ 5 cm/s.",
+      "rationale": "Scanning slowly across the perimeter seal detects knife-edge gasket bypasses that elevate room particle counts even under normal cascade pressure.",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-mit-4-401",
+        "location": "Supply air diffuser face velocity and filtration containment integrity"
+      }
+    },
+    {
+      "id": "particle-counter-sweep-completed",
+      "severity": "critical",
+      "description": "Run a statistically valid (≥ 10 L) 0.5 µm optical particle-counter sweep against the 352,000 /m³ ISO-7 ceiling.",
+      "rationale": "Adequate air-sample volume confirms whether airborne particulate cleanliness exceeds ISO-7 limits.",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-nist-buildings",
+        "location": "Optical airborne particle sampling and cleanliness threshold verification"
+      }
+    },
+    {
+      "id": "door-seal-and-interlock-checked",
+      "severity": "major",
+      "description": "Inspect airlock door perimeter seals (≤ 1.0 mm) and dual-door interlock permissive logic.",
+      "rationale": "Torn door sweeps or defeated airlock interlocks bleed off positive pressure rapidly and entrain corridor particles.",
+      "source": {
+        "kind": "cited",
+        "source_id": "hcec-doe-bto",
+        "location": "Doorway envelope leakage and pressurized-zone containment"
+      }
+    },
+    {
+      "id": "ahu-safe-standby-verified",
+      "severity": "critical",
+      "description": "Verify AHU damper/blower safe standby and apply the maintenance hold tag before concluding triage.",
+      "rationale": "Placing the AHU controls in documented safe standby with a hold tag prevents unverified suite entry during repair.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Safe bench teardown gate."
+      }
+    },
+    {
+      "id": "cleanroom-fault-classified",
+      "severity": "major",
+      "description": "Classify the hidden cleanroom cascade, filter, HEPA, or door-interlock fault from visible bench telemetry.",
+      "rationale": "Separating HEPA gasket bypass, exhaust reversal, prefilter loading, and door leakage ensures targeted remediation.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Diagnostic synthesis across multizone pressure, filter ΔP, integrity scan, particles, and door check."
+      }
+    },
+    {
+      "id": "corrective-action-matched",
+      "severity": "critical",
+      "description": "Select the matching corrective action after completing all checks and AHU standby; never release a faulted suite.",
+      "rationale": "Releasing a cleanroom suite with reversed cascade, HEPA bypass, or ISO-7 exceedance compromises product and process integrity.",
+      "source": {
+        "kind": "simulation-model",
+        "note": "Critical safe-disposition gate."
+      }
+    }
+  ],
+  "sources": [
+    {
+      "source_id": "hcec-mit-4-401",
+      "use": "Conceptual building-systems reference for room air distribution, diffuser face velocity, and environmental airflow control."
+    },
+    {
+      "source_id": "hcec-nist-buildings",
+      "use": "Reference context for multizone airflow modeling, differential pressure cascades, and airborne particle transport."
+    },
+    {
+      "source_id": "hcec-doe-bto",
+      "use": "HVAC air-handling context for filter static pressure drop loading, envelope leakage, and damper/fan balancing."
+    }
+  ],
+  "limitations": [
+    "Strictly a synthetic educational HVAC and cleanroom simulation — non-operational, non-GMP, NOT ISO 14644 cleanroom certification, and NOT NEBB or CETA commissioning authorization.",
+    "Uses simplified lumped multizone pressure-cascade and scalar particulate relationships rather than full computational fluid dynamics (CFD) or aerosol-photometer challenge rigs.",
+    "Real cleanroom qualification requires accredited certifiers, calibrated NIST-traceable micromanometers and optical particle counters, documented SOPs, and quality-assurance sign-off."
+  ]
+}

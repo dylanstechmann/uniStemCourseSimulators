@@ -178,6 +178,17 @@ const Wave15OpticsMicrofluidicsSchematic = lazy(async () => {
   };
 });
 
+const Wave16HardwareEnergySchematic = lazy(async () => {
+  const mod = await import("./benchSchematics/wave16HardwareEnergyViews");
+  return {
+    default: makeGroupComponent({
+      "battery-eis-and-capacity-fade-triage": mod.buildBatteryEisCapacityView,
+      "cleanroom-hepa-pressure-cascade-triage":
+        mod.buildCleanroomHepaCascadeView,
+    }),
+  };
+});
+
 const GROUP_COMPONENTS: Record<
   SchematicGroup,
   ComponentType<{ run: BenchRun }>
@@ -189,6 +200,7 @@ const GROUP_COMPONENTS: Record<
   "wave9-engineering": Wave9EngineeringSchematic,
   "wave10-core-science": Wave10CoreScienceSchematic,
   "wave15-optics-microfluidics": Wave15OpticsMicrofluidicsSchematic,
+  "wave16-hardware-energy": Wave16HardwareEnergySchematic,
 };
 
 export default function BenchSchematic({ run }: { run: BenchRun }) {

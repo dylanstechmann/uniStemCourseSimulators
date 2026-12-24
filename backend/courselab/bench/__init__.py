@@ -11,11 +11,13 @@ from pydantic import BaseModel, ConfigDict, Field, ValidationError, model_valida
 from .afm_mechanobiology_triage import AfmMechanobiologyTriageModel
 from .aseptic_change import AsepticMediumChange
 from .autoclave import AutoclaveValidation
+from .battery_eis_triage import BatteryEisCapacityTriageModel
 from .bioprinting_check import ScaffoldBioprintingCheck
 from .bioreactor_do_cascade import BioreactorDissolvedOxygenCascade
 from .bsc import BiosafetyCabinetSession
 from .calorimetry_gas_triage import CalorimetryGasTriageModel
 from .cell_count import HemocytometerCount
+from .cleanroom_hepa_cascade_triage import CleanroomHepaCascadeTriageModel
 from .concrete_rebar_qa_triage import ConcreteRebarQaTriageModel
 from .contamination import ContaminationDiagnosis
 from .cryopreservation import CryopreservationRun
@@ -60,6 +62,7 @@ MODELS: dict[str, type[ProtocolModel]] = {
         NumericalSolverTriageModel, ExperimentalAuditTriageModel,
         GammaMcaDeadtimeTriageModel,
         FluorescenceMicroscopeTriageModel, MicrofluidicDropletTriageModel,
+        BatteryEisCapacityTriageModel, CleanroomHepaCascadeTriageModel,
     )
 }
 

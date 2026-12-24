@@ -2792,6 +2792,332 @@ export function buildAutonomousOrFacilitiesCurve(
       };
     }
 
+    case "electrochem-nernst-butler-volmer": {
+      if (
+        v.E0 <= 0 ||
+        v.T <= 0 ||
+        !Number.isInteger(v.n) ||
+        v.n < 1 ||
+        v.n > 12 ||
+        v.Q_rxn <= 0 ||
+        v.I < 0 ||
+        v.R_s < 0 ||
+        v.R_ct < 0 ||
+        v.eta_c < 0 ||
+        v.eta_c > 100 ||
+        v.V_c <= 0
+      )
+        return null;
+      const rGas = 8.314462618;
+      const faraday = 96485.33212;
+      const eOc = v.E0 - ((rGas * v.T) / (v.n * faraday)) * Math.log(v.Q_rxn);
+      if (!Number.isFinite(eOc) || eOc <= 0) return null;
+      const rSOhm = v.R_s * 1e-3;
+      const rCtOhm = v.R_ct * 1e-3;
+      const rTot = rSOhm + rCtOhm;
+      const etaActive = v.I * rTot;
+      if (!Number.isFinite(etaActive) || etaActive > eOc) return null;
+      const rawVd = eOc - etaActive;
+      const vDActive = rawVd <= 1e-12 * eOc ? 0 : rawVd;
+      const pDActive = vDActive * v.I;
+      const etaEActive = v.eta_c * (vDActive / v.V_c);
+      const pOhmActive = v.I * v.I * rSOhm;
+      let xMax: number;
+      let iMp: number | null = null;
+      let pMax: number | null = null;
+      if (rTot > 0) {
+        const iSc = eOc / rTot;
+        if (!Number.isFinite(iSc) || iSc <= 0) return null;
+        iMp = iSc / 2;
+        pMax = (eOc * eOc) / (4 * rTot);
+        xMax =
+          iSc <= Math.max(v.I * 8, 25)
+            ? iSc
+            : Math.min(iSc, Math.max(v.I * 3, 10));
+      } else {
+        xMax = Math.max(v.I * 2, 5);
+      }
+      if (!Number.isFinite(xMax) || xMax <= 0) return null;
+      const nPts = 50;
+      const vPts: CurvePoint[] = [];
+      const pPts: CurvePoint[] = [];
+      const ohmVals: number[] = [];
+      for (let i = 0; i <= nPts; i += 1) {
+        const cur = (i / nPts) * xMax;
+        const vd = Math.max(0, eOc - cur * rTot);
+        const pd = vd * cur;
+        if (!Number.isFinite(vd) || !Number.isFinite(pd)) return null;
+        vPts.push({ x: cur, y: vd });
+        pPts.push({ x: cur, y: pd });
+        ohmVals.push(cur * cur * rSOhm);
+      }
+      const yMax = Math.max(eOc, ...pPts.map((pt) => pt.y), 1) * 1.12;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+      const markers: CurveMarker[] = [
+        {
+          label: `Active I = ${fmtSci(v.I)} A (V_d = ${fmtSci(vDActive)} V, P_d = ${fmtSci(pDActive)} W)`,
+          x: v.I,
+          y: vDActive,
+          tone: "accent",
+        },
+        {
+          label: `Active discharge power P_d = ${fmtSci(pDActive)} W`,
+          x: v.I,
+          y: pDActive,
+          tone: "tertiary",
+        },
+      ];
+      if (iMp !== null && pMax !== null && iMp <= xMax) {
+        markers.push({
+          label: `Peak power I_mp = ${fmtSci(iMp)} A (P_max = ${fmtSci(pMax)} W)`,
+          x: iMp,
+          y: pMax,
+          tone: "secondary",
+        });
+      }
+      const peakNote =
+        iMp !== null && pMax !== null
+          ? ` Peak discharge power reaches ${fmtSci(pMax)} W at I_mp = ${fmtSci(iMp)} A.`
+          : "";
+      const idxs = sampleIndices(vPts.length);
+      return {
+        title: "Cell polarization voltage V_d(I) & discharge power P_d(I)",
+        caption: `Nernst E_oc = ${fmtSci(eOc)} V drops linearly by η_tot = ${fmtSci(etaActive)} V at I = ${fmtSci(v.I)} A, giving η_E = ${fmtSci(etaEActive)}% and ohmic heating I²R_s = ${fmtSci(pOhmActive)} W.${peakNote} Synthetic teaching model only.`,
+        xLabel: "Discharge current I (A)",
+        yLabel: "Voltage V_d (V) & power P_d (W)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: "Terminal discharge voltage V_d(I) (V)",
+            tone: "primary",
+            style: "solid",
+            points: vPts,
+          },
+          {
+            label: "Discharge power P_d(I) = V_d·I (W)",
+            tone: "secondary",
+            style: "dashed",
+            points: pPts,
+          },
+        ],
+        markers,
+        tableHeaders: [
+          "Current I (A)",
+          "Voltage V_d (V)",
+          "Power P_d (W)",
+          "Ohmic I²R_s (W)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(vPts[idx].x),
+          fmtSci(vPts[idx].y),
+          fmtSci(pPts[idx].y),
+          fmtSci(ohmVals[idx]),
+        ]),
+      };
+    }
+
+    case "manufacturing-taylor-mrr-abbe": {
+      if (
+        v.V <= 0 ||
+        v.C_taylor <= 0 ||
+        v.n_taylor <= 0 ||
+        v.n_taylor > 1 ||
+        v.d <= 0 ||
+        v.w <= 0 ||
+        v.v_f <= 0 ||
+        v.f_rev <= 0 ||
+        v.r_nose <= 0 ||
+        v.L_abbe < 0 ||
+        v.theta_urad < 0 ||
+        v.alpha_ppm < 0 ||
+        v.dT < 0
+      )
+        return null;
+      const tActive = (v.C_taylor / v.V) ** (1 / v.n_taylor);
+      if (!Number.isFinite(tActive) || tActive <= 0) return null;
+      const mrr = (v.d * v.w * v.v_f) / 1000;
+      const rA = ((v.f_rev * v.f_rev) / (32 * v.r_nose)) * 1000;
+      const eAbbe = v.L_abbe * v.theta_urad * 1e-3;
+      const eTh = v.L_abbe * v.alpha_ppm * v.dT * 1e-3;
+      const eTot = eAbbe + eTh;
+      const xMin = Math.max(0.5 * v.V, v.V * 6 ** -v.n_taylor);
+      const xMax = Math.min(2.0 * v.V, v.V * 0.15 ** -v.n_taylor);
+      if (
+        !Number.isFinite(xMin) ||
+        !Number.isFinite(xMax) ||
+        xMax <= xMin ||
+        xMin <= 0
+      )
+        return null;
+      const nPts = 52;
+      const taylorPts: CurvePoint[] = [];
+      const refPts: CurvePoint[] = [];
+      for (let i = 0; i <= nPts; i += 1) {
+        const speed = xMin + (i / nPts) * (xMax - xMin);
+        const tVal = (v.C_taylor / speed) ** (1 / v.n_taylor);
+        const tRef = tActive * (v.V / speed);
+        if (!Number.isFinite(tVal) || !Number.isFinite(tRef)) return null;
+        taylorPts.push({ x: speed, y: tVal });
+        refPts.push({ x: speed, y: tRef });
+      }
+      const yMax = Math.max(taylorPts[0].y, refPts[0].y, tActive) * 1.08;
+      if (!Number.isFinite(yMax) || yMax <= 0) return null;
+      const markers: CurveMarker[] = [
+        {
+          label: `Active V = ${fmtSci(v.V)} m/min (T_life = ${fmtSci(tActive)} min)`,
+          x: v.V,
+          y: tActive,
+          tone: "accent",
+        },
+      ];
+      const vPlus20 = 1.2 * v.V;
+      if (vPlus20 <= xMax) {
+        const tPlus20 = (v.C_taylor / vPlus20) ** (1 / v.n_taylor);
+        if (Number.isFinite(tPlus20)) {
+          markers.push({
+            label: `+20% speed (${fmtSci(vPlus20)} m/min → ${fmtSci(tPlus20)} min)`,
+            x: vPlus20,
+            y: tPlus20,
+            tone: "secondary",
+          });
+        }
+      }
+      const idxs = sampleIndices(taylorPts.length);
+      return {
+        title: "Taylor tool life T(V) vs. cutting speed V",
+        caption: `Power-law exponent n = ${fmtSci(v.n_taylor)} yields steep T ∝ V^(−1/n) tool-life drop compared with inverse-linear scaling. Paired checks: MRR = ${fmtSci(mrr)} cm³/min, R_a = ${fmtSci(rA)} μm, combined Abbe + thermal error e_tot = ${fmtSci(eTot)} μm. Synthetic teaching model only.`,
+        xLabel: "Cutting speed V (m/min)",
+        yLabel: "Taylor tool life T (min)",
+        xMin,
+        xMax,
+        yMin: 0,
+        yMax,
+        series: [
+          {
+            label: `Taylor life T(V) = (C/V)^(1/n) (n = ${fmtSci(v.n_taylor)})`,
+            tone: "primary",
+            style: "solid",
+            points: taylorPts,
+          },
+          {
+            label: "Inverse-linear reference T_active·(V_active/V) (n = 1)",
+            tone: "secondary",
+            style: "dashed",
+            points: refPts,
+          },
+        ],
+        markers,
+        tableHeaders: [
+          "Cutting speed V (m/min)",
+          "Taylor life T (min)",
+          "n = 1 ref (min)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(taylorPts[idx].x),
+          fmtSci(taylorPts[idx].y),
+          fmtSci(refPts[idx].y),
+        ]),
+      };
+    }
+
+    case "hvac-cleanroom-ach-psychrometrics": {
+      if (
+        v.ACH <= 0 ||
+        v.eta_hepa <= 0 ||
+        v.eta_hepa > 100 ||
+        v.t_min < 0 ||
+        v.A_env < 0 ||
+        v.U < 0 ||
+        v.dT < 0 ||
+        v.eps_erv < 0 ||
+        v.eps_erv > 100 ||
+        v.Q_vent < 0
+      )
+        return null;
+      const kEff = v.ACH * (v.eta_hepa / 100);
+      if (!Number.isFinite(kEff) || kEff <= 0) return null;
+      const t99 = (60 * Math.log(100)) / kEff;
+      const xMax = Math.max(t99 * 2.1, v.t_min * 1.25, 5);
+      if (!Number.isFinite(t99) || !Number.isFinite(xMax) || xMax <= 0)
+        return null;
+      const nPts = 52;
+      const activePts: CurvePoint[] = [];
+      const halfPts: CurvePoint[] = [];
+      const targetPts: CurvePoint[] = [
+        { x: 0, y: 1 },
+        { x: xMax, y: 1 },
+      ];
+      for (let i = 0; i <= nPts; i += 1) {
+        const t = (i / nPts) * xMax;
+        activePts.push({ x: t, y: 100 * Math.exp((-kEff * t) / 60) });
+        halfPts.push({ x: t, y: 100 * Math.exp((-0.5 * kEff * t) / 60) });
+      }
+      const remActive = 100 * Math.exp((-kEff * v.t_min) / 60);
+      const qCond = (v.U * v.A_env * v.dT) / 1000;
+      const qVentGross = 1.2 * 1.005 * v.Q_vent * v.dT;
+      const qSaved = (v.eps_erv / 100) * qVentGross;
+      const qVentNet = (1 - v.eps_erv / 100) * qVentGross;
+      const idxs = sampleIndices(activePts.length);
+      return {
+        title:
+          "Cleanroom airborne particle concentration C(t)/C0 vs. recovery time",
+        caption: `HEPA-adjusted decay k_eff = ${fmtSci(kEff)} h⁻¹ reaches 99% clean-up (1% remaining) in t_99 = ${fmtSci(t99)} min vs. ${fmtSci(2 * t99)} min at half-ACH. Paired sensible loads: Q_cond = ${fmtSci(qCond)} kW, Q_vent_net = ${fmtSci(qVentNet)} kW, ERV saved Q_saved = ${fmtSci(qSaved)} kW. Synthetic teaching model only.`,
+        xLabel: "Elapsed recovery time t (min)",
+        yLabel: "Normalized concentration C(t)/C0 (%)",
+        xMin: 0,
+        xMax,
+        yMin: 0,
+        yMax: 105,
+        series: [
+          {
+            label: `Active ${fmtSci(v.ACH)} ACH (k_eff = ${fmtSci(kEff)} h⁻¹)`,
+            tone: "primary",
+            style: "solid",
+            points: activePts,
+          },
+          {
+            label: `Half-ACH reference (${fmtSci(v.ACH / 2)} ACH)`,
+            tone: "secondary",
+            style: "dashed",
+            points: halfPts,
+          },
+          {
+            label: "1% clean-up target (99% reduction)",
+            tone: "tertiary",
+            style: "dotted",
+            points: targetPts,
+          },
+        ],
+        markers: [
+          {
+            label: `Active t = ${fmtSci(v.t_min)} min (${fmtSci(remActive)}% remaining)`,
+            x: v.t_min,
+            y: remActive,
+            tone: "accent",
+          },
+          {
+            label: `1% clean-up target t_99 = ${fmtSci(t99)} min`,
+            x: t99,
+            y: 1,
+            tone: "secondary",
+          },
+        ],
+        tableHeaders: [
+          "Time t (min)",
+          "Active C(t)/C0 (%)",
+          "Half-ACH C(t)/C0 (%)",
+        ],
+        tableRows: idxs.map((idx) => [
+          fmtSci(activePts[idx].x),
+          fmtSci(activePts[idx].y),
+          fmtSci(halfPts[idx].y),
+        ]),
+      };
+    }
+
     default:
       return null;
   }

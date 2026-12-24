@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 63 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(63);
+  it("covers all 67 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(67);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -498,6 +498,129 @@ describe("Wave 15C-1 new course study tool curves", () => {
     "microfluidic-poiseuille-peclet",
     "bioinformatics-fba-hill-fdr",
     "bayes-opt-gp-acquisition",
+  ] as StudyToolId[])(
+    "emits zero raw E-notation across captions, labels, markers, and tables for %s",
+    (id) => {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input)!;
+      const texts = [
+        curve.title,
+        curve.caption,
+        curve.xLabel,
+        curve.yLabel,
+        ...curve.series.map((s) => s.label),
+        ...curve.markers.map((m) => m.label),
+        ...curve.tableHeaders,
+        ...curve.tableRows.flat(),
+      ];
+      for (const text of texts) {
+        expect(text).not.toMatch(rawENotation);
+      }
+    },
+  );
+});
+
+describe("Wave 16C-1 new course study tool curves", () => {
+  const rawENotation = /\b\d+(?:\.\d+)?e[+-]?\d+\b/i;
+
+  it("builds electrochemical polarization voltage and discharge power curves with active and peak markers", () => {
+    const { tool, input } = defaultsFor("electrochem-nernst-butler-volmer");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers).toHaveLength(3);
+    expect(curve!.markers[0].x).toBe(2.0);
+    expect(curve!.series[0].points[0].y).toBeGreaterThan(
+      curve!.series[0].points[curve!.series[0].points.length - 1].y,
+    );
+
+    const zeroRes = buildStudyToolCurve(tool, {
+      ...input,
+      R_s: "0",
+      R_ct: "0",
+    });
+    expect(zeroRes).not.toBeNull();
+    expect(zeroRes!.markers).toHaveLength(2);
+
+    expect(buildStudyToolCurve(tool, { ...input, I: "25" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, n: "1.5" })).toBeNull();
+  });
+
+  it("builds Taylor tool life power-law curve with steep drop above active cutting speed", () => {
+    const { tool, input } = defaultsFor("manufacturing-taylor-mrr-abbe");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.series).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(150);
+    expect(curve!.markers[0].y).toBeCloseTo(16, 6);
+    const pts = curve!.series[0].points;
+    expect(pts[0].y).toBeGreaterThan(pts[pts.length - 1].y);
+
+    const steepExponent = buildStudyToolCurve(tool, {
+      ...input,
+      n_taylor: "0.1",
+    });
+    expect(steepExponent).not.toBeNull();
+    expect(steepExponent!.markers[0].x).toBe(150);
+
+    expect(buildStudyToolCurve(tool, { ...input, n_taylor: "1.5" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        V: "1",
+        C_taylor: "1000",
+        n_taylor: "0.001",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds unburdened vs. burden-attenuated Hill repression curves across R/K", () => {
+    const { tool, input } = defaultsFor("synbio-rbs-toggle-burden");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers[0].x).toBeCloseTo(2, 6);
+    expect(curve!.markers[0].y).toBeCloseTo(19.2, 6);
+    for (let i = 0; i < curve!.series[0].points.length; i += 1) {
+      expect(curve!.series[1].points[i].y).toBeLessThanOrEqual(
+        curve!.series[0].points[i].y + 1e-12,
+      );
+    }
+
+    expect(buildStudyToolCurve(tool, { ...input, f_leak: "1.2" })).toBeNull();
+    expect(
+      buildStudyToolCurve(tool, {
+        ...input,
+        R: "1e100",
+        n: "20",
+        f_leak: "0",
+      }),
+    ).toBeNull();
+  });
+
+  it("builds cleanroom particle decay curve comparing active ACH vs. half-ACH with 1% clean-up marker", () => {
+    const { tool, input } = defaultsFor("hvac-cleanroom-ach-psychrometrics");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.series).toHaveLength(3);
+    expect(curve!.markers).toHaveLength(2);
+    expect(curve!.markers[0].x).toBe(10);
+    expect(curve!.markers[1].y).toBe(1);
+    for (let i = 1; i < curve!.series[0].points.length; i += 1) {
+      expect(curve!.series[0].points[i].y).toBeLessThan(
+        curve!.series[1].points[i].y,
+      );
+    }
+
+    expect(buildStudyToolCurve(tool, { ...input, eta_hepa: "0" })).toBeNull();
+    expect(buildStudyToolCurve(tool, { ...input, eps_erv: "120" })).toBeNull();
+  });
+
+  it.each([
+    "electrochem-nernst-butler-volmer",
+    "manufacturing-taylor-mrr-abbe",
+    "synbio-rbs-toggle-burden",
+    "hvac-cleanroom-ach-psychrometrics",
   ] as StudyToolId[])(
     "emits zero raw E-notation across captions, labels, markers, and tables for %s",
     (id) => {
