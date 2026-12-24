@@ -5243,6 +5243,396 @@
           "Original synthetic analog electronics practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "analog-electronics-6:symbolic-cs-degenerated-gain",
+      "type": "symbolic",
+      "prompt": "In a synthetic source-degenerated common-source (CS) MOSFET amplifier with small-signal transconductance gm, drain load resistance Rd, and unbypassed source resistance Rs (neglecting channel-length modulation and body effect), enter a symbolic expression for the midband voltage gain magnitude |A_v| in terms of gm, Rd, and Rs.",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-6-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(gm * Rd) / (1 + gm * Rs)",
+        "variables": [
+          "gm",
+          "Rd",
+          "Rs"
+        ],
+        "assumptions": {
+          "gm": {
+            "positive": true
+          },
+          "Rd": {
+            "positive": true
+          },
+          "Rs": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Apply the small-signal T-model or KCL at the source node so v_gs = v_in / (1 + gm · Rs), then multiply drain current gm · v_gs by Rd.",
+        "solution": "Source degeneration divides the input across the gate-source junction so v_gs = v_in / (1 + gm · Rs), giving output magnitude |v_out| = gm · Rd · v_in / (1 + gm · Rs) and |A_v| = (gm · Rd) / (1 + gm · Rs) = Rd / (1/gm + Rs).",
+        "lesson_ids": [
+          "analog-electronics-6"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic analog electronics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-11:symbolic-feedback-closed-loop-gain",
+      "type": "symbolic",
+      "prompt": "In a synthetic unilateral negative-feedback amplifier model with positive open-loop forward gain A and feedback factor beta, enter a symbolic expression for the closed-loop gain A_CL in terms of A and beta.",
+      "points": 1,
+      "objective_ids": [
+        "analog-electronics-11-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "A / (1 + A * beta)",
+        "variables": [
+          "A",
+          "beta"
+        ],
+        "assumptions": {
+          "A": {
+            "positive": true
+          },
+          "beta": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Start from y = A · (x - beta · y) for negative feedback and solve algebraically for the ratio y / x.",
+        "solution": "Rearranging y = A · (x - beta · y) gives y · (1 + A · beta) = A · x, so A_CL = A / (1 + A · beta) = 1 / (1/A + beta), approaching 1/beta when loop gain A · beta >> 1.",
+        "lesson_ids": [
+          "analog-electronics-11"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic analog electronics symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-1:graph-diode-small-signal-conductance",
+      "type": "graph",
+      "prompt": "Using the synthetic forward-biased silicon diode replicate measurements below (ideality factor n = 1.20, thermal voltage V_T = 25.0 mV, so n·V_T = 30.0 mV), compute each bias group's mean small-signal incremental conductance g_d = I_DQ / (n·V_T) and plot the three (I_DQ, g_d) coordinates at I_DQ = 0.6, 1.5, and 3.0 mA.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "DC bias current I_DQ (mA)",
+          "minimum": 0,
+          "maximum": 3.5
+        },
+        "y_axis": {
+          "label": "Mean small-signal conductance g_d (mS)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "points": [
+          {
+            "id": "id_0p6",
+            "label": "0.6 mA"
+          },
+          {
+            "id": "id_1p5",
+            "label": "1.5 mA"
+          },
+          {
+            "id": "id_3p0",
+            "label": "3.0 mA"
+          }
+        ],
+        "observations": [
+          {
+            "id": "id_0p6",
+            "x": 0.6,
+            "values": [
+              19.6,
+              20.0,
+              20.4
+            ]
+          },
+          {
+            "id": "id_1p5",
+            "x": 1.5,
+            "values": [
+              49.2,
+              50.0,
+              50.8
+            ]
+          },
+          {
+            "id": "id_3p0",
+            "x": 3.0,
+            "values": [
+              98.5,
+              100.0,
+              101.5
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-1-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "id_0p6",
+            "x": 0.6,
+            "y": 20,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          },
+          {
+            "id": "id_1p5",
+            "x": 1.5,
+            "y": 50,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          },
+          {
+            "id": "id_3p0",
+            "x": 3.0,
+            "y": 100,
+            "x_tolerance": 0,
+            "y_tolerance": 0.2
+          }
+        ],
+        "rubric": [
+          {
+            "id": "id_0p6_x",
+            "criterion": "Low-bias diode current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first bias level is plotted at I_DQ = 0.6 mA."
+            ]
+          },
+          {
+            "id": "id_0p6_y",
+            "criterion": "Low-bias mean diode conductance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [19.6, 20.0, 20.4] average to g_d = 20.0 mS = 0.6 mA / 30 mV."
+            ]
+          },
+          {
+            "id": "id_1p5_x",
+            "criterion": "Mid-bias diode current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second bias level is plotted at I_DQ = 1.5 mA."
+            ]
+          },
+          {
+            "id": "id_1p5_y",
+            "criterion": "Mid-bias mean diode conductance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [49.2, 50.0, 50.8] average to g_d = 50.0 mS = 1.5 mA / 30 mV."
+            ]
+          },
+          {
+            "id": "id_3p0_x",
+            "criterion": "High-bias diode current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third bias level is plotted at I_DQ = 3.0 mA."
+            ]
+          },
+          {
+            "id": "id_3p0_y",
+            "criterion": "High-bias mean diode conductance coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [98.5, 100.0, 101.5] average to g_d = 100.0 mS = 3.0 mA / 30 mV."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three synthetic replicate conductances in each row and verify g_d = I_DQ / 0.030 V.",
+        "solution": "The sample means are (0.6, 20.0), (1.5, 50.0), and (3.0, 100.0), showing linear proportionality g_d = I_DQ / (n·V_T) in the exponential Shockley regime.",
+        "lesson_ids": [
+          "analog-electronics-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic analog electronics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "analog-electronics-12:graph-opamp-gbw-bandwidth",
+      "type": "graph",
+      "prompt": "Using the synthetic single-pole op-amp replicate bandwidth measurements below (constant gain-bandwidth product GBW = 10.0 MHz), compute each gain setting's mean closed-loop -3 dB bandwidth f_CL = GBW / G_n and plot the three (G_n, f_CL) coordinates at closed-loop noise gains G_n = 2, 5, and 10 V/V.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Closed-loop noise gain G_n (V/V)",
+          "minimum": 0,
+          "maximum": 12
+        },
+        "y_axis": {
+          "label": "Mean closed-loop bandwidth f_CL (MHz)",
+          "minimum": 0,
+          "maximum": 6
+        },
+        "points": [
+          {
+            "id": "gn_2",
+            "label": "G_n = 2"
+          },
+          {
+            "id": "gn_5",
+            "label": "G_n = 5"
+          },
+          {
+            "id": "gn_10",
+            "label": "G_n = 10"
+          }
+        ],
+        "observations": [
+          {
+            "id": "gn_2",
+            "x": 2,
+            "values": [
+              4.9,
+              5.0,
+              5.1
+            ]
+          },
+          {
+            "id": "gn_5",
+            "x": 5,
+            "values": [
+              1.95,
+              2.0,
+              2.05
+            ]
+          },
+          {
+            "id": "gn_10",
+            "x": 10,
+            "values": [
+              0.96,
+              1.0,
+              1.04
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "analog-electronics-12-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "gn_2",
+            "x": 2,
+            "y": 5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "gn_5",
+            "x": 5,
+            "y": 2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "gn_10",
+            "x": 10,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "gn_2_x",
+            "criterion": "Low noise-gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first non-inverting configuration is plotted at G_n = 2 V/V."
+            ]
+          },
+          {
+            "id": "gn_2_y",
+            "criterion": "Low noise-gain mean bandwidth coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [4.90, 5.00, 5.10] average to f_CL = 5.00 MHz = 10.0 MHz / 2."
+            ]
+          },
+          {
+            "id": "gn_5_x",
+            "criterion": "Mid noise-gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second configuration is plotted at G_n = 5 V/V."
+            ]
+          },
+          {
+            "id": "gn_5_y",
+            "criterion": "Mid noise-gain mean bandwidth coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.95, 2.00, 2.05] average to f_CL = 2.00 MHz = 10.0 MHz / 5."
+            ]
+          },
+          {
+            "id": "gn_10_x",
+            "criterion": "High noise-gain coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third configuration is plotted at G_n = 10 V/V."
+            ]
+          },
+          {
+            "id": "gn_10_y",
+            "criterion": "High noise-gain mean bandwidth coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.96, 1.00, 1.04] average to f_CL = 1.00 MHz = 10.0 MHz / 10."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate bandwidths for each noise gain and confirm G_n · f_CL = 10.0 MHz.",
+        "solution": "The sample means are (2, 5.00), (5, 2.00), and (10, 1.00), tracing the constant gain-bandwidth hyperbola f_CL = 10.0 MHz / G_n.",
+        "lesson_ids": [
+          "analog-electronics-12"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic analog electronics interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

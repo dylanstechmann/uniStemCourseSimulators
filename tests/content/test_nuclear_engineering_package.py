@@ -1,4 +1,4 @@
-"""Nuclear Engineering 0.2.0 package validation, provenance, CSV & independent recalculations."""
+"""Nuclear Engineering 0.4.0 package validation, provenance, CSV & independent recalculations."""
 
 from __future__ import annotations
 
@@ -439,7 +439,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_nuclear_engineering_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.4.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -453,8 +453,15 @@ def test_nuclear_engineering_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 17 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 51
-    assert len(BANK) == 114 and len(CARDS) == 80 and len(CASES) == 6
+    assert len(BANK) == 118 and len(CARDS) == 80 and len(CASES) == 6
+    assert sum(q["type"] == "symbolic" for q in BANK.values()) >= 2
+    assert sum(q["type"] == "graph" for q in BANK.values()) >= 2
     assert sum(len(q.get("randomization", {}).get("variants", [])) for q in BANK.values()) == 17
+    for assessment in MANIFEST["assessments"]:
+        if assessment["question_ids"]:
+            assert assessment["points"] == sum(
+                BANK[qid]["points"] for qid in assessment["question_ids"]
+            ), assessment["id"]
 
     expected_sources = {
         "nuceng-mit-ocw-22-01-fall-2016",
@@ -644,3 +651,58 @@ def test_nuclear_engineering_csv_traces_rehearsal_and_project_candidates():
     for cid in ("P_N1", "P_N2", "P_N3", "P_N4"):
         assert cid in guide
     assert "4.480" in guide
+
+
+def test_review_regressions_for_burnup_shielding_and_identifiability():
+    synthesis = (COURSE / "modules/14-cumulative-quantitative-synthesis.md").read_text(
+        encoding="utf-8"
+    )
+    assert "1000 times the value in GWd/tHM" in synthesis
+    assert "understates the broad-beam transmission by a factor of 7.48" in synthesis
+    assert "non-conservative" in synthesis
+    assert "conservative by a factor of 7.48" not in synthesis
+
+    identifiability = (
+        COURSE / "modules/15-model-identifiability-case-analysis.md"
+    ).read_text(encoding="utf-8")
+    k_c1 = 1.180 / (1.0 + 60.0 * 5.00e-3)
+    k_c2 = 1.240 / (1.0 + 80.0 * 5.00e-3)
+    delta_rho_pcm = (1.0 / k_c2 - 1.0 / k_c1) * 1e5
+    assert delta_rho_pcm == pytest.approx(2733.7, abs=0.1)
+    assert "2733.7" in identifiability and "2,733.7" in identifiability
+    assert "1.67" in identifiability
+    assert "2.7\\sigma" in identifiability
+    assert "2200" not in identifiability and "2,200" not in identifiability
+    assert "still does not separately identify" in identifiability
+    assert "not $\\rho$ and $\\beta_{\\text{eff}}$ separately" in identifiability
+    for path in (COURSE / "modules").glob("*.md"):
+        assert "partial version 0.3.0" in path.read_text(encoding="utf-8"), path.name
+
+
+def test_nuclear_engineering_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (f"{CID}-2:symbolic-macroscopic-mfp", "1 / N / sigma_t", "N * sigma_t"),
+        (f"{CID}-7:symbolic-prompt-jump-ratio", "1 / (1 - rho / beta)", "beta / (beta + rho)"),
+    ]
+    for qid, equiv, wrong in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        assert grade(item, AttemptRequest(response=item["solution_spec"]["expression"])).correct, qid
+        assert grade(item, AttemptRequest(response=equiv)).correct, qid
+        assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+    for qid in (
+        f"{CID}-5:graph-buckling-keff-curve",
+        f"{CID}-8:graph-xenon-saturation-worth",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
+        for p in pts:
+            assert p["x"] == obs[p["id"]]["x"]
+            assert p["y"] == pytest.approx(sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"]))
+        good = {**{f"{p['id']}_x": str(p["x"]) for p in pts}, **{f"{p['id']}_y": str(p["y"]) for p in pts}}
+        bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
+        assert grade(item, AttemptRequest(response=good)).correct, qid
+        assert grade(item, AttemptRequest(response=bad)).score == 0, qid

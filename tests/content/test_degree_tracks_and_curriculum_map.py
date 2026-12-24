@@ -21,6 +21,12 @@ EXPECTED_TRACK_IDS = {
     "track-regenerative-medicine-bioengineering",
     "track-autonomous-labs-robotics",
     "track-lab-facilities-energy-nuclear-materials",
+    "track-nuclear-engineering-radiation-systems",
+    "track-electrical-computer-engineering",
+    "track-mechanical-thermal-materials-engineering",
+    "track-chemical-bioprocess-materials-engineering",
+    "track-molecular-drug-discovery-pharmacology",
+    "track-civil-structural-closed-loop-habitats",
 }
 
 WAVE3_PROMOTED_AND_NEW_IDS = {
@@ -107,14 +113,14 @@ def test_degree_tracks_and_new_catalog_nodes_validate_and_stay_acyclic():
 
     tracks = curriculum.get("degree_tracks", [])
     assert {t["id"] for t in tracks} == EXPECTED_TRACK_IDS
-    assert len(tracks) == 4
+    assert len(tracks) == 10
 
     catalog_nodes = {node["id"]: node for node in curriculum["catalog_only"]}
     assert len(catalog_nodes) == 0
 
-    # Authored packages must never also reside in catalog_only, and all 80 courses must be authored and tracked.
+    # Authored packages must never also reside in catalog_only, and all 82 courses must be authored and tracked.
     authored_ids = {p.parent.name for p in (ROOT / "content/courses").glob("*/course.json")}
-    assert len(authored_ids) == 80
+    assert len(authored_ids) == 82
     assert ({"biophysics", "nanomedicine", "biomaterials", "materials-science"} | PROMOTED_NEW_NODE_IDS) <= authored_ids
     assert not (authored_ids & set(catalog_nodes))
     tracked_ids = {

@@ -1,6 +1,6 @@
 # Reactivity Feedback and Xenon-135 / Samarium-149 Fission-Product Poisoning
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. Temperature and Density Reactivity Feedback Coefficients
 

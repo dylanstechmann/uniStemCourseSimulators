@@ -5642,6 +5642,404 @@
           "Original synthetic mechanics of materials practice item developed with AI assistance on 2026-12-14; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "mechanics-of-materials-1:symbolic-axial-elongation",
+      "type": "symbolic",
+      "prompt": "In a synthetic uniform linear-elastic prismatic bar of length L, cross-sectional area A, and Young's modulus E subjected to axial tensile load P within the proportional limit, enter a symbolic expression for the longitudinal elongation delta in terms of P, L, E, and A.",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-1-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(P * L) / (E * A)",
+        "variables": [
+          "P",
+          "L",
+          "E",
+          "A"
+        ],
+        "assumptions": {
+          "P": {
+            "positive": true
+          },
+          "L": {
+            "positive": true
+          },
+          "E": {
+            "positive": true
+          },
+          "A": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Combine engineering axial stress sigma = P / A, Hooke's law eps = sigma / E, and uniform strain delta = eps · L.",
+        "solution": "Substituting sigma = P / A into linear-elastic Hooke's law gives eps = P / (E · A), and multiplying by bar length L yields delta = (P · L) / (E · A).",
+        "lesson_ids": [
+          "mechanics-of-materials-1"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic mechanics of materials symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-4:symbolic-flexure-bending-stress",
+      "type": "symbolic",
+      "prompt": "In a synthetic symmetric linear-elastic Euler-Bernoulli beam carrying internal bending moment M about its centroidal neutral axis with second moment of area I, enter a symbolic expression for the bending normal stress magnitude sigma at distance y from the neutral axis in terms of M, y, and I.",
+      "points": 1,
+      "objective_ids": [
+        "mechanics-of-materials-4-objective-3"
+      ],
+      "solution_spec": {
+        "expression": "(M * y) / I",
+        "variables": [
+          "M",
+          "y",
+          "I"
+        ],
+        "assumptions": {
+          "M": {
+            "positive": true
+          },
+          "y": {
+            "positive": true
+          },
+          "I": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Relate beam curvature kappa = M / (E · I) to linear fiber strain eps = kappa · y and apply uniaxial Hooke's law sigma = E · eps.",
+        "solution": "Under Euler-Bernoulli kinematics, sigma = E · (M / (E · I)) · y = (M · y) / I = M / (I / y), independent of modulus E for a homogeneous linear-elastic section.",
+        "lesson_ids": [
+          "mechanics-of-materials-4"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic mechanics of materials symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-2:graph-axial-load-elongation",
+      "type": "graph",
+      "prompt": "Using the synthetic uniaxial tension replicate elongations below for a uniform prismatic alloy bar (L = 2.00 m, A = 500 mm², E = 200 GPa, axial stiffness k = E·A/L = 50.0 kN/mm), compute each load level's mean elongation delta and plot the three (P, delta) coordinates at P = 25, 50, and 100 kN.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Axial tensile load P (kN)",
+          "minimum": 0,
+          "maximum": 120
+        },
+        "y_axis": {
+          "label": "Mean axial elongation delta (mm)",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "points": [
+          {
+            "id": "p_25",
+            "label": "25 kN"
+          },
+          {
+            "id": "p_50",
+            "label": "50 kN"
+          },
+          {
+            "id": "p_100",
+            "label": "100 kN"
+          }
+        ],
+        "observations": [
+          {
+            "id": "p_25",
+            "x": 25,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "p_50",
+            "x": 50,
+            "values": [
+              0.97,
+              1.0,
+              1.03
+            ]
+          },
+          {
+            "id": "p_100",
+            "x": 100,
+            "values": [
+              1.96,
+              2.0,
+              2.04
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "mechanics-of-materials-2-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "p_25",
+            "x": 25,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "p_50",
+            "x": 50,
+            "y": 1,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          },
+          {
+            "id": "p_100",
+            "x": 100,
+            "y": 2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.02
+          }
+        ],
+        "rubric": [
+          {
+            "id": "p_25_x",
+            "criterion": "Low axial load coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first tensile load condition is plotted at P = 25 kN."
+            ]
+          },
+          {
+            "id": "p_25_y",
+            "criterion": "Low axial load mean elongation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to delta = 0.50 mm = 25 / 50."
+            ]
+          },
+          {
+            "id": "p_50_x",
+            "criterion": "Mid axial load coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second tensile load condition is plotted at P = 50 kN."
+            ]
+          },
+          {
+            "id": "p_50_y",
+            "criterion": "Mid axial load mean elongation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.97, 1.00, 1.03] average to delta = 1.00 mm = 50 / 50."
+            ]
+          },
+          {
+            "id": "p_100_x",
+            "criterion": "High axial load coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third tensile load condition is plotted at P = 100 kN."
+            ]
+          },
+          {
+            "id": "p_100_y",
+            "criterion": "High axial load mean elongation coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.96, 2.00, 2.04] average to delta = 2.00 mm = 100 / 50."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate elongations at each load and verify delta = P / (50.0 kN/mm).",
+        "solution": "The sample means are (25, 0.50), (50, 1.00), and (100, 2.00), tracing the linear elastic compliance line delta = P · L / (E · A).",
+        "lesson_ids": [
+          "mechanics-of-materials-2"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic mechanics of materials interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "mechanics-of-materials-10:graph-cantilever-cubic-deflection",
+      "type": "graph",
+      "prompt": "Using the synthetic cantilever beam replicate tip deflections below under a constant end load P = 3.00 kN and flexural rigidity EI = 2000 kN·m² (where delta_tip = P·L³ / (3·EI) = 0.50·L³ mm for span L in meters), compute each span's mean tip deflection and plot the three (L, delta_tip) coordinates at L = 1, 2, and 3 m.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Cantilever span L (m)",
+          "minimum": 0,
+          "maximum": 4
+        },
+        "y_axis": {
+          "label": "Mean tip deflection delta_tip (mm)",
+          "minimum": 0,
+          "maximum": 16
+        },
+        "points": [
+          {
+            "id": "span_1m",
+            "label": "L = 1 m"
+          },
+          {
+            "id": "span_2m",
+            "label": "L = 2 m"
+          },
+          {
+            "id": "span_3m",
+            "label": "L = 3 m"
+          }
+        ],
+        "observations": [
+          {
+            "id": "span_1m",
+            "x": 1,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "span_2m",
+            "x": 2,
+            "values": [
+              3.9,
+              4.0,
+              4.1
+            ]
+          },
+          {
+            "id": "span_3m",
+            "x": 3,
+            "values": [
+              13.2,
+              13.5,
+              13.8
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "mechanics-of-materials-10-objective-1"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "span_1m",
+            "x": 1,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "span_2m",
+            "x": 2,
+            "y": 4,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "span_3m",
+            "x": 3,
+            "y": 13.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "span_1m_x",
+            "criterion": "Short-span cantilever length coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first cantilever configuration is plotted at L = 1 m."
+            ]
+          },
+          {
+            "id": "span_1m_y",
+            "criterion": "Short-span mean tip deflection coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to delta_tip = 0.50 mm = 0.50 × 1³."
+            ]
+          },
+          {
+            "id": "span_2m_x",
+            "criterion": "Mid-span cantilever length coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second cantilever configuration is plotted at L = 2 m."
+            ]
+          },
+          {
+            "id": "span_2m_y",
+            "criterion": "Mid-span mean tip deflection coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [3.90, 4.00, 4.10] average to delta_tip = 4.00 mm = 0.50 × 2³."
+            ]
+          },
+          {
+            "id": "span_3m_x",
+            "criterion": "Long-span cantilever length coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third cantilever configuration is plotted at L = 3 m."
+            ]
+          },
+          {
+            "id": "span_3m_y",
+            "criterion": "Long-span mean tip deflection coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [13.2, 13.5, 13.8] average to delta_tip = 13.50 mm = 0.50 × 3³."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate tip deflections for each span and confirm cubic scaling delta_tip = 0.50 · L³ mm.",
+        "solution": "The sample means are (1, 0.50), (2, 4.00), and (3, 13.50), demonstrating cubic L³ Euler-Bernoulli cantilever deflection growth.",
+        "lesson_ids": [
+          "mechanics-of-materials-10"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic mechanics of materials interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

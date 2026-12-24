@@ -6,7 +6,7 @@
   "domain": "Nuclear engineering",
   "level": "Year 4",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,9 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Nuclear Thermal-Hydraulics, Shielding & Fuel Materials course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV two-phase/DNBR/materials virtual lab, 1 optional coupled screening project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 22.312 / 22.313J / 22.14 / Todreas-Kazimi / Was quantitative derivation depth with step-by-step first-principles KaTeX proofs, quantitative scaling/regime comparison tables, and model-breakdown/engineering-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative nuclear-thermal-hydraulics-materials:case rubric while preserving partial, unreviewed, formative-only status."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 22.312 / 22.313J / 22.14 / Todreas-Kazimi / Was quantitative derivation depth with step-by-step first-principles KaTeX proofs, quantitative scaling/regime comparison tables, and model-breakdown/engineering-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative nuclear-thermal-hydraulics-materials:case rubric while preserving partial, unreviewed, formative-only status.",
+      "2026-12-23 (0.3.0): Corrected NTHM14 separated-flow constant-slip void-fraction derivation, NTHM15 pressure/sensitivity interpretation and 24.35 kPa acceleration drop, and cumulative/identifiability claims across modules 14-16. Added review-driven metadata without changing the 17 modules, 114 practice items, 80 cards or 6 Case entries.",
+      "2026-12-24 (0.4.0): Added 4 original formative items (2 symbolic rational-expression checks on Zuber-Findlay drift-flux void fraction and single-phase loop coolant temperature rise; 2 interactive SVG coordinate-graph checks on linear-quality CHF scaling and void-swelling incubation; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-operational/non-licensing scope exclusions."
     ]
   },
   "prerequisites": {
@@ -697,7 +699,8 @@
             "nuclear-thermal-hydraulics-materials-2:kinematics-select",
             "nuclear-thermal-hydraulics-materials-2:c0-meaning",
             "nuclear-thermal-hydraulics-materials-2:subcooled-void-regime",
-            "nuclear-thermal-hydraulics-materials-2:drift-flux-effective-slip"
+            "nuclear-thermal-hydraulics-materials-2:drift-flux-effective-slip",
+            "nuclear-thermal-hydraulics-materials-2:symbolic-drift-flux-void"
           ],
           "card_ids": [
             "nuclear-thermal-hydraulics-materials-2-card-1",
@@ -808,7 +811,8 @@
             "nuclear-thermal-hydraulics-materials-5:chf-select",
             "nuclear-thermal-hydraulics-materials-5:mdnbr-downstream",
             "nuclear-thermal-hydraulics-materials-5:dnb-vs-dryout",
-            "nuclear-thermal-hydraulics-materials-5:tong-nonuniform-dnbr"
+            "nuclear-thermal-hydraulics-materials-5:tong-nonuniform-dnbr",
+            "nuclear-thermal-hydraulics-materials-5:graph-chf-quality-scaling"
           ],
           "card_ids": [
             "nuclear-thermal-hydraulics-materials-5-card-1",
@@ -845,7 +849,8 @@
             "nuclear-thermal-hydraulics-materials-6:mixing-nc-select",
             "nuclear-thermal-hydraulics-materials-6:power-double-nc",
             "nuclear-thermal-hydraulics-materials-6:mixing-vs-diversion",
-            "nuclear-thermal-hydraulics-materials-6:subchannel-asymptotic-dh"
+            "nuclear-thermal-hydraulics-materials-6:subchannel-asymptotic-dh",
+            "nuclear-thermal-hydraulics-materials-6:symbolic-coolant-temp-rise"
           ],
           "card_ids": [
             "nuclear-thermal-hydraulics-materials-6-card-1",
@@ -993,7 +998,8 @@
             "nuclear-thermal-hydraulics-materials-10:swelling-creep-select",
             "nuclear-thermal-hydraulics-materials-10:swelling-window-cutoffs",
             "nuclear-thermal-hydraulics-materials-10:dbtt-mechanism",
-            "nuclear-thermal-hydraulics-materials-10:brailsford-bullough-peak-swelling"
+            "nuclear-thermal-hydraulics-materials-10:brailsford-bullough-peak-swelling",
+            "nuclear-thermal-hydraulics-materials-10:graph-void-swelling-incubation"
           ],
           "card_ids": [
             "nuclear-thermal-hydraulics-materials-10-card-1",
@@ -1126,7 +1132,7 @@
           "id": "nuclear-thermal-hydraulics-materials-14",
           "title": "Coupled Thermal-Hydraulic, Shielding & Fuel-Materials Design Margins",
           "reading": "modules/14-coupled-thermal-hydraulics-shielding-materials.md",
-          "worked_example": "A six-domain synthetic concept (x_e = 0.140, S = 1.65, q'' = 1.25 MW/m^2, q''_CHF = 2.25 MW/m^2, Q_dec = 12.0 MW, R_loop = 2600 m^-4, dz_th = 8.00 m, optical removal 10.35, q' = 32.0 kW/m, p = 0.050) achieves alpha_exit = 0.6698, MDNBR = 1.800, dT_nc = 51.71 K, T_n = 3.200×10⁻⁵, T_cl = 1450.8 K, and 2.727% swelling.",
+          "worked_example": "A six-domain synthetic concept (x_e = 0.140, S = 1.65, q'' = 1.25 MW/m^2, q''_CHF = 2.25 MW/m^2, Q_dec = 12.0 MW, R_loop = 2600 m^-4, dz_th = 8.00 m, optical removal 10.35, q' = 32.0 kW/m, p = 0.050) achieves alpha_exit = 0.6698, MDNBR = 1.800, dT_nc = 51.71 K, T_n = 3.200×10⁻⁵, T_cl = 1450.77 K, and 2.727% swelling.",
           "objectives": [
             "nuclear-thermal-hydraulics-materials-14-objective-1",
             "nuclear-thermal-hydraulics-materials-14-objective-2",
@@ -1196,7 +1202,7 @@
           "id": "nuclear-thermal-hydraulics-materials-15",
           "title": "Cumulative Quantitative Synthesis: Multi-Physics Physical Limits",
           "reading": "modules/15-cumulative-quantitative-synthesis.md",
-          "worked_example": "An end-to-end audit (x = 0.160, S = 1.70, G = 2400 kg/(m^2·s), P = 15.5 MPa, q'' = 1.40 MW/m^2, q' = 30.0 kW/m, p = 0.050, delta_ox = 85.0 um, t_clad = 570 um) yields alpha = 0.6970, HEM dp_acc = 24.36 kPa, Thom wall T_w = 622.51 K, fuel centerline T_cl = 1363.6 K, and cladding ECR = 9.559%.",
+          "worked_example": "An end-to-end audit (x = 0.160, S = 1.70, G = 2400 kg/(m^2·s), P = 15.5 MPa, q'' = 1.40 MW/m^2, q' = 30.0 kW/m, p = 0.050, delta_ox = 85.0 um, t_clad = 570 um) yields alpha = 0.69726, HEM dp_acc = 24.35 kPa, Thom wall T_w = 622.51 K, fuel centerline T_cl = 1387.00 K, and cladding ECR = 9.559%.",
           "objectives": [
             "nuclear-thermal-hydraulics-materials-15-objective-1",
             "nuclear-thermal-hydraulics-materials-15-objective-2",
@@ -1300,9 +1306,10 @@
         "nuclear-thermal-hydraulics-materials-2:kinematics-select",
         "nuclear-thermal-hydraulics-materials-2:c0-meaning",
         "nuclear-thermal-hydraulics-materials-2:subcooled-void-regime",
-        "nuclear-thermal-hydraulics-materials-2:drift-flux-effective-slip"
+        "nuclear-thermal-hydraulics-materials-2:drift-flux-effective-slip",
+        "nuclear-thermal-hydraulics-materials-2:symbolic-drift-flux-void"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-thermal-hydraulics-materials-3-practice",
@@ -1372,9 +1379,10 @@
         "nuclear-thermal-hydraulics-materials-5:chf-select",
         "nuclear-thermal-hydraulics-materials-5:mdnbr-downstream",
         "nuclear-thermal-hydraulics-materials-5:dnb-vs-dryout",
-        "nuclear-thermal-hydraulics-materials-5:tong-nonuniform-dnbr"
+        "nuclear-thermal-hydraulics-materials-5:tong-nonuniform-dnbr",
+        "nuclear-thermal-hydraulics-materials-5:graph-chf-quality-scaling"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "nuclear-thermal-hydraulics-materials-6-practice",
@@ -1396,9 +1404,10 @@
         "nuclear-thermal-hydraulics-materials-6:mixing-nc-select",
         "nuclear-thermal-hydraulics-materials-6:power-double-nc",
         "nuclear-thermal-hydraulics-materials-6:mixing-vs-diversion",
-        "nuclear-thermal-hydraulics-materials-6:subchannel-asymptotic-dh"
+        "nuclear-thermal-hydraulics-materials-6:subchannel-asymptotic-dh",
+        "nuclear-thermal-hydraulics-materials-6:symbolic-coolant-temp-rise"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-thermal-hydraulics-materials-7-practice",
@@ -1492,9 +1501,10 @@
         "nuclear-thermal-hydraulics-materials-10:swelling-creep-select",
         "nuclear-thermal-hydraulics-materials-10:swelling-window-cutoffs",
         "nuclear-thermal-hydraulics-materials-10:dbtt-mechanism",
-        "nuclear-thermal-hydraulics-materials-10:brailsford-bullough-peak-swelling"
+        "nuclear-thermal-hydraulics-materials-10:brailsford-bullough-peak-swelling",
+        "nuclear-thermal-hydraulics-materials-10:graph-void-swelling-incubation"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "nuclear-thermal-hydraulics-materials-11-practice",
@@ -1725,10 +1735,20 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Deepened 12 core readings (modules 01-12) with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114), 12 retrieval cards (68 -> 80), and a deepened nuclear-thermal-hydraulics-materials:case rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "2026-12-23 (0.3.0): Corrected NTHM14 separated-flow constant-slip void-fraction derivation, NTHM15 pressure/sensitivity interpretation and 24.35 kPa acceleration drop, and cumulative/identifiability claims across modules 14-16. Added review-driven metadata without changing the 17 modules, 114 practice items, 80 cards or 6 Case entries."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 2, 5, 6, and 10. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All channel geometries, drift-flux coefficients, CHF scalings, shield attenuation parameters, defect rate constants, cladding oxidation rates, and fuel conductivity parameters are synthetic teaching models rather than experimental data.",
     "Reactor operating authorization, NRC or international regulatory licensing, operational startup/scram/control-rod pull recipes, isotopic enrichment or weapons-proliferation design, human biological radiation dosing, clinical radiotherapy, and commercial facility distribution are explicitly out of scope.",

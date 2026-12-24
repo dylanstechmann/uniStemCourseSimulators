@@ -8,9 +8,10 @@ import {
 } from "react";
 import { benchCatalog, benchCategories } from "../benchCatalog";
 import { studyTools } from "../studyTools";
-import type { CourseSummary } from "../types";
+import type { CourseSummary, DegreeTrack } from "../types";
 
-type QuickJumpKind = "Course" | "Study tool" | "Bench practice";
+type QuickJumpKind =
+  "Degree track" | "Course" | "Study tool" | "Bench practice";
 
 type QuickJumpItem = {
   key: string;
@@ -47,9 +48,11 @@ export function closeQuickJumpDialog(dialog: HTMLDialogElement | null): void {
 
 export function QuickJumpDialog({
   courses,
+  degreeTracks = [],
   dialogRef,
 }: {
   courses: CourseSummary[];
+  degreeTracks?: DegreeTrack[];
   dialogRef: RefObject<HTMLDialogElement | null>;
 }) {
   const [query, setQuery] = useState("");
@@ -130,6 +133,30 @@ export function QuickJumpDialog({
     const benchLabelByCategory = new Map(
       benchCategories.map((category) => [category.id, category.label]),
     );
+    const trackItems: QuickJumpItem[] = degreeTracks.map((track) => {
+      const courseIds = new Set([
+        ...track.foundation_course_ids,
+        ...track.core_course_ids,
+        ...track.advanced_or_queued_course_ids,
+      ]);
+      return {
+        key: `track:${track.id}`,
+        kind: "Degree track",
+        title: track.title,
+        subtitle: `${courseIds.size} courses · ${track.hands_on_projects.length} hands-on builds`,
+        href: `#/courses?track=${encodeURIComponent(track.id)}`,
+        titleLower: track.title.toLowerCase(),
+        haystack: [
+          track.title,
+          track.goal,
+          track.id,
+          "degree track",
+          ...track.hands_on_projects.map((project) => project.title),
+        ]
+          .join(" ")
+          .toLowerCase(),
+      };
+    });
     const courseItems: QuickJumpItem[] = courses.map((course) => ({
       key: `course:${course.id}`,
       kind: "Course",
@@ -173,14 +200,15 @@ export function QuickJumpDialog({
           .toLowerCase(),
       };
     });
-    return [...courseItems, ...toolItems, ...benchItems];
-  }, [courses]);
+    return [...trackItems, ...courseItems, ...toolItems, ...benchItems];
+  }, [courses, degreeTracks]);
 
   const normalizedQuery = query.trim().toLowerCase();
 
   const { visibleItems, totalMatches } = useMemo(() => {
     if (!normalizedQuery) {
       const counts: Record<QuickJumpKind, number> = {
+        "Degree track": 0,
         Course: 0,
         "Study tool": 0,
         "Bench practice": 0,
@@ -226,8 +254,9 @@ export function QuickJumpDialog({
         <div>
           <h2 id={titleId}>Quick jump</h2>
           <p className="muted quick-jump-scope">
-            Search across {courses.length} courses, {studyTools.length} study
-            tools, and {benchCatalog.length} bench simulations.
+            {degreeTracks.length > 0
+              ? `Search across ${degreeTracks.length} degree tracks, ${courses.length} courses, ${studyTools.length} study tools, and ${benchCatalog.length} bench simulations.`
+              : `Search across ${courses.length} courses, ${studyTools.length} study tools, and ${benchCatalog.length} bench simulations.`}
           </p>
         </div>
         <button
@@ -251,7 +280,7 @@ export function QuickJumpDialog({
           enterKeyHint="search"
           value={query}
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Type a course, calculator, or bench simulation…"
+          placeholder="Type a degree track, course, calculator, or bench simulation…"
           autoComplete="off"
         />
       </div>
@@ -284,7 +313,8 @@ export function QuickJumpDialog({
         </ul>
       ) : (
         <p className="empty quick-jump-empty">
-          No courses, study tools, or bench simulations match “{query.trim()}”.
+          No degree tracks, courses, study tools, or bench simulations match “
+          {query.trim()}”.
         </p>
       )}
     </dialog>

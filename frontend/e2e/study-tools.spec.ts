@@ -177,6 +177,79 @@ test("Wave 7 bioethics and biosafety calculators render accessible SVG curves wi
   expect(writes).toEqual([]);
 });
 
+test("radiation detection and measurement Study Tools render accessible SVG curves with zero API writes and no mobile overflow", async ({
+  page,
+}) => {
+  const writes: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/api/") &&
+      !["GET", "HEAD", "OPTIONS"].includes(request.method())
+    ) {
+      writes.push(request.url());
+    }
+  });
+
+  for (const target of [
+    {
+      id: "bateman-decay-counting",
+      heading: "Bateman two-member decay & counting",
+      svgTitle: "Synthetic two-member Bateman chain",
+      tableHeader: "Time t (h)",
+    },
+    {
+      id: "one-group-inhour-prompt-jump",
+      heading: "One-group inhour & prompt jump",
+      svgTitle: "One-group inhour period vs reactivity",
+      tableHeader: "Reactivity ρ (pcm)",
+    },
+    {
+      id: "counting-statistics-mda",
+      heading: "Counting statistics & Currie MDA",
+      svgTitle: "Currie Lc and Ld counts vs blank counts",
+      tableHeader: "Background counts Nb",
+    },
+    {
+      id: "dnbr-quality-margin",
+      heading: "Quality-dependent DNBR margin",
+      svgTitle: "Synthetic DNBR vs equilibrium quality",
+      tableHeader: "Equilibrium quality xe",
+    },
+    {
+      id: "natural-circulation-margin",
+      heading: "Closed-loop natural-circulation margin",
+      svgTitle: "Natural-circulation mass flow vs decay power",
+      tableHeader: "Decay power Q̇ (MW)",
+    },
+  ]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`/#/tools/${target.id}`);
+    await expect(
+      page.getByRole("heading", { name: target.heading, exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(
+      page.getByRole("img", { name: target.svgTitle }),
+    ).toBeVisible();
+    await page.getByText("View sampled curve values").click();
+    await expect(
+      page.getByRole("columnheader", { name: target.tableHeader }),
+    ).toBeVisible();
+    const accessibility = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(accessibility.violations).toEqual([]);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  expect(writes).toEqual([]);
+});
+
 test("Wave 8 newly plotted Study Tools and lazy Bench Practice schematics pass WCAG 2.1 AA and mobile viewport checks", async ({
   page,
 }) => {
@@ -297,4 +370,70 @@ test("Wave 8 newly plotted Study Tools and lazy Bench Practice schematics pass W
       () => document.documentElement.scrollWidth <= window.innerWidth,
     ),
   ).toBe(true);
+});
+
+test("capstone nuclear integration Study Tools render accessible SVG curves with zero API writes and no mobile overflow", async ({
+  page,
+}) => {
+  const writes: string[] = [];
+  page.on("request", (request) => {
+    if (
+      request.url().includes("/api/") &&
+      !["GET", "HEAD", "OPTIONS"].includes(request.method())
+    )
+      writes.push(request.url());
+  });
+
+  for (const target of [
+    {
+      id: "decay-heat-shutdown-budget",
+      heading: "Decay-heat shutdown budget",
+      svgTitle: "Single-exponential decay-heat screening budget",
+      tableHeader: "Decay heat Q(t) (MW)",
+    },
+    {
+      id: "activation-saturation-activity",
+      heading: "Activation saturation & cooling activity",
+      svgTitle: "Single-product activation build-up and cooling",
+      tableHeader: "Activity A(t) (TBq)",
+    },
+    {
+      id: "fuel-pin-radial-conduction",
+      heading: "Fuel-pin radial conduction",
+      svgTitle: "Radial fuel-pin temperature profile",
+      tableHeader: "Temperature T(r) (°C)",
+    },
+    {
+      id: "multilayer-shield-transmission",
+      heading: "Multilayer slab shield transmission",
+      svgTitle: "Piecewise multilayer shield transmission",
+      tableHeader: "Depth x (cm)",
+    },
+  ]) {
+    await page.setViewportSize({ width: 1280, height: 900 });
+    await page.goto(`/#/tools/${target.id}`);
+    await expect(
+      page.getByRole("heading", { name: target.heading, exact: true }),
+    ).toBeVisible();
+    await page.getByRole("button", { name: "Calculate", exact: true }).click();
+    await expect(
+      page.getByRole("img", { name: target.svgTitle }),
+    ).toBeVisible();
+    await page.getByText("View sampled curve values").click();
+    await expect(
+      page.getByRole("columnheader", { name: target.tableHeader }),
+    ).toBeVisible();
+    const accessibility = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    expect(accessibility.violations).toEqual([]);
+
+    await page.setViewportSize({ width: 390, height: 844 });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= window.innerWidth,
+      ),
+    ).toBe(true);
+  }
+  expect(writes).toEqual([]);
 });

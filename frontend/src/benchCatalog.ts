@@ -174,7 +174,21 @@ export const benchCatalog: BenchProtocolMeta[] = [
     courseIds: [
       "nuclear-engineering",
       "nuclear-thermal-hydraulics-materials",
+      "radiation-detection-measurement",
+      "nuclear-systems-integration-capstone",
       "lab-biosafety",
+    ],
+  },
+  {
+    id: "gamma-spectroscopy-mca-deadtime-triage",
+    title: "Gamma-ray MCA calibration, dead-time & Currie MDA triage",
+    category: "facilities-nuclear",
+    courseIds: [
+      "radiation-detection-measurement",
+      "nuclear-systems-integration-capstone",
+      "nuclear-engineering",
+      "nuclear-thermal-hydraulics-materials",
+      "instrumentation-and-sensors",
     ],
   },
   {

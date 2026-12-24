@@ -1,6 +1,6 @@
 # Neutron Interactions, Microscopic and Macroscopic Cross Sections, Mean Free Path, and Flux Reaction Rates
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. Microscopic Cross Sections and Reaction Channels
 

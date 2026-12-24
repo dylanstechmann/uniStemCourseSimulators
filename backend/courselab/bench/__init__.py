@@ -28,6 +28,7 @@ from .enzyme_uvvis_triage import EnzymeUvVisTriageModel
 from .experimental_audit_triage import ExperimentalAuditTriageModel
 from .exposure import ExposureResponse
 from .forced_oscillator_triage import ForcedOscillatorTriageModel
+from .gamma_mca_deadtime_triage import GammaMcaDeadtimeTriageModel
 from .hplc_column_triage import HplcColumnTriage
 from .hpsc_maintenance import HpscMaintenance
 from .liquid_handler_calibration import AutonomousLiquidHandlerCalibration
@@ -55,6 +56,7 @@ MODELS: dict[str, type[ProtocolModel]] = {
         MicrogridRelayTriageModel, EnzymeUvVisTriageModel,
         AfmMechanobiologyTriageModel, CalorimetryGasTriageModel, ForcedOscillatorTriageModel,
         NumericalSolverTriageModel, ExperimentalAuditTriageModel,
+        GammaMcaDeadtimeTriageModel,
     )
 }
 

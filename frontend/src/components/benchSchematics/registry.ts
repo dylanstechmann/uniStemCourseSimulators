@@ -7,8 +7,9 @@ export type SchematicGroup =
   | "wave10-core-science";
 
 export const SCHEMATIC_GROUP_BY_PROTOCOL: Record<string, SchematicGroup> = {
-  // Wave 4–5 hardware & engineering schematics (5)
+  // Wave 4–5 & 14D hardware & engineering schematics (6)
   "synthetic-radiation-shielding-interlock-audit": "hardware",
+  "gamma-spectroscopy-mca-deadtime-triage": "hardware",
   "electronic-bench-power-and-opamp-triage": "hardware",
   "bioreactor-dissolved-oxygen-cascade": "hardware",
   "scaffold-bioprinting-rheology-and-crosslink-check": "hardware",

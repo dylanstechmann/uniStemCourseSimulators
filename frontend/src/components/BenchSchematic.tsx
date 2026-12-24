@@ -80,6 +80,7 @@ const HardwareSchematic = lazy(async () => {
   return {
     default: makeGroupComponent({
       "synthetic-radiation-shielding-interlock-audit": mod.buildShieldingView,
+      "gamma-spectroscopy-mca-deadtime-triage": mod.buildGammaMcaView,
       "electronic-bench-power-and-opamp-triage": mod.buildOpAmpView,
       "bioreactor-dissolved-oxygen-cascade": mod.buildBioreactorView,
       "scaffold-bioprinting-rheology-and-crosslink-check":

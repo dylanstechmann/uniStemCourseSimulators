@@ -5224,6 +5224,408 @@
           "Original synthetic power-systems and energy-budget practice item developed with AI assistance; no external problem, prose, code, or dataset imported."
         ]
       }
+    },
+    {
+      "id": "power-systems-lab-energy-3:symbolic-feeder-voltage-drop-ratio",
+      "type": "symbolic",
+      "prompt": "In a synthetic balanced three-phase radial distribution feeder model operating at nominal line-to-line voltage V and delivering active power P and lagging reactive power Q through per-phase series resistance R and reactance X (all in consistent SI units), enter a symbolic expression for the linearized fractional voltage drop ratio DeltaV / V in terms of P, Q, R, X, and V.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-3-objective-2"
+      ],
+      "solution_spec": {
+        "expression": "(P * R + Q * X) / V^2",
+        "variables": [
+          "P",
+          "Q",
+          "R",
+          "X",
+          "V"
+        ],
+        "assumptions": {
+          "P": {
+            "positive": true
+          },
+          "Q": {
+            "positive": true
+          },
+          "R": {
+            "positive": true
+          },
+          "X": {
+            "positive": true
+          },
+          "V": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Project the series impedance drop along the receiving-end voltage phasor to obtain DeltaV / V = (P · R + Q · X) / V².",
+        "solution": "For small power angles in a balanced three-phase feeder, the linearized fractional drop is DeltaV / V = (P · R + Q · X) / V² = P·R/V² + Q·X/V², scaling inversely with nominal voltage squared.",
+        "lesson_ids": [
+          "power-systems-lab-energy-3"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic power systems symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-9:symbolic-microgrid-autonomy-duration",
+      "type": "symbolic",
+      "prompt": "In a synthetic islanded microgrid storage ledger where a battery bank holds usable DC energy E_usable and feeds a constant critical AC load power P_load through an inverter of conversion efficiency eta_inv, enter a symbolic expression for the outage autonomy duration t_aut in terms of E_usable, eta_inv, and P_load.",
+      "points": 1,
+      "objective_ids": [
+        "power-systems-lab-energy-9-objective-1"
+      ],
+      "solution_spec": {
+        "expression": "(E_usable * eta_inv) / P_load",
+        "variables": [
+          "E_usable",
+          "eta_inv",
+          "P_load"
+        ],
+        "assumptions": {
+          "E_usable": {
+            "positive": true
+          },
+          "eta_inv": {
+            "positive": true
+          },
+          "P_load": {
+            "positive": true
+          }
+        }
+      },
+      "feedback": {
+        "hint": "Multiply usable DC battery energy E_usable by inverter conversion efficiency eta_inv to find delivered AC energy, then divide by P_load.",
+        "solution": "Because inverter conversion losses reduce deliverable AC energy to E_usable · eta_inv, dividing by constant critical AC load power P_load gives t_aut = (E_usable · eta_inv) / P_load.",
+        "lesson_ids": [
+          "power-systems-lab-energy-9"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic power systems symbolic formative item authored with AI assistance; no external problem or data imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-7:graph-inverter-fp-droop-curve",
+      "type": "graph",
+      "prompt": "Using the synthetic grid-forming inverter replicate frequency measurements below (no-load frequency f_0 = 60.00 Hz, linear droop slope m_p = 0.0050 Hz/kW, so f = f_0 - m_p · P), compute each output level's mean steady-state frequency and plot the three (P, f) coordinates at P = 0, 80, and 160 kW.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Inverter active power output P (kW)",
+          "minimum": 0,
+          "maximum": 200
+        },
+        "y_axis": {
+          "label": "Mean steady-state frequency f (Hz)",
+          "minimum": 59,
+          "maximum": 60.5
+        },
+        "points": [
+          {
+            "id": "p_0kw",
+            "label": "0 kW"
+          },
+          {
+            "id": "p_80kw",
+            "label": "80 kW"
+          },
+          {
+            "id": "p_160kw",
+            "label": "160 kW"
+          }
+        ],
+        "observations": [
+          {
+            "id": "p_0kw",
+            "x": 0,
+            "values": [
+              59.98,
+              60.0,
+              60.02
+            ]
+          },
+          {
+            "id": "p_80kw",
+            "x": 80,
+            "values": [
+              59.58,
+              59.6,
+              59.62
+            ]
+          },
+          {
+            "id": "p_160kw",
+            "x": 160,
+            "values": [
+              59.17,
+              59.2,
+              59.23
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "power-systems-lab-energy-7-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "p_0kw",
+            "x": 0,
+            "y": 60,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "p_80kw",
+            "x": 80,
+            "y": 59.6,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          },
+          {
+            "id": "p_160kw",
+            "x": 160,
+            "y": 59.2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.01
+          }
+        ],
+        "rubric": [
+          {
+            "id": "p_0kw_x",
+            "criterion": "No-load inverter active power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The no-load droop intercept is plotted at P = 0 kW."
+            ]
+          },
+          {
+            "id": "p_0kw_y",
+            "criterion": "No-load mean frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [59.98, 60.00, 60.02] average to f = 60.00 Hz."
+            ]
+          },
+          {
+            "id": "p_80kw_x",
+            "criterion": "Mid-load inverter active power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The mid-load operating point is plotted at P = 80 kW."
+            ]
+          },
+          {
+            "id": "p_80kw_y",
+            "criterion": "Mid-load mean frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [59.58, 59.60, 59.62] average to f = 59.60 Hz = 60.00 - 0.0050 × 80."
+            ]
+          },
+          {
+            "id": "p_160kw_x",
+            "criterion": "High-load inverter active power coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The high-load operating point is plotted at P = 160 kW."
+            ]
+          },
+          {
+            "id": "p_160kw_y",
+            "criterion": "High-load mean frequency coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [59.17, 59.20, 59.23] average to f = 59.20 Hz = 60.00 - 0.0050 × 160."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three frequency replicates for each active power level and verify f(P) = 60.00 - 0.0050 · P.",
+        "solution": "The sample means are (0, 60.00), (80, 59.60), and (160, 59.20), tracing the linear grid-forming f-P droop characteristic.",
+        "lesson_ids": [
+          "power-systems-lab-energy-7"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic power systems interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
+    },
+    {
+      "id": "power-systems-lab-energy-8:graph-battery-ohmic-loss-scaling",
+      "type": "graph",
+      "prompt": "Using the synthetic Thevenin battery pack replicate internal-heating measurements below (internal resistance R_int = 0.20 Ω, where internal Ohmic power loss is P_loss = I² · R_int / 1000 in kW), compute each discharge group's mean loss and plot the three (I, P_loss) coordinates at discharge currents I = 50, 100, and 200 A.",
+      "graph_spec": {
+        "x_axis": {
+          "label": "Battery discharge current I (A)",
+          "minimum": 0,
+          "maximum": 250
+        },
+        "y_axis": {
+          "label": "Mean internal Ohmic loss P_loss (kW)",
+          "minimum": 0,
+          "maximum": 10
+        },
+        "points": [
+          {
+            "id": "i_50a",
+            "label": "50 A"
+          },
+          {
+            "id": "i_100a",
+            "label": "100 A"
+          },
+          {
+            "id": "i_200a",
+            "label": "200 A"
+          }
+        ],
+        "observations": [
+          {
+            "id": "i_50a",
+            "x": 50,
+            "values": [
+              0.48,
+              0.5,
+              0.52
+            ]
+          },
+          {
+            "id": "i_100a",
+            "x": 100,
+            "values": [
+              1.96,
+              2.0,
+              2.04
+            ]
+          },
+          {
+            "id": "i_200a",
+            "x": 200,
+            "values": [
+              7.85,
+              8.0,
+              8.15
+            ]
+          }
+        ]
+      },
+      "points": 3,
+      "objective_ids": [
+        "power-systems-lab-energy-8-objective-3"
+      ],
+      "solution_spec": {
+        "points": [
+          {
+            "id": "i_50a",
+            "x": 50,
+            "y": 0.5,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "i_100a",
+            "x": 100,
+            "y": 2,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          },
+          {
+            "id": "i_200a",
+            "x": 200,
+            "y": 8,
+            "x_tolerance": 0,
+            "y_tolerance": 0.05
+          }
+        ],
+        "rubric": [
+          {
+            "id": "i_50a_x",
+            "criterion": "Low discharge-current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The first discharge level is plotted at I = 50 A."
+            ]
+          },
+          {
+            "id": "i_50a_y",
+            "criterion": "Low discharge-current mean loss coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [0.48, 0.50, 0.52] average to P_loss = 0.50 kW = 50² × 0.20 / 1000."
+            ]
+          },
+          {
+            "id": "i_100a_x",
+            "criterion": "Mid discharge-current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The second discharge level is plotted at I = 100 A."
+            ]
+          },
+          {
+            "id": "i_100a_y",
+            "criterion": "Mid discharge-current mean loss coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [1.96, 2.00, 2.04] average to P_loss = 2.00 kW = 100² × 0.20 / 1000."
+            ]
+          },
+          {
+            "id": "i_200a_x",
+            "criterion": "High discharge-current coordinate",
+            "points": 0.5,
+            "evidence": [
+              "The third discharge level is plotted at I = 200 A."
+            ]
+          },
+          {
+            "id": "i_200a_y",
+            "criterion": "High discharge-current mean loss coordinate",
+            "points": 0.5,
+            "evidence": [
+              "Replicates [7.85, 8.00, 8.15] average to P_loss = 8.00 kW = 200² × 0.20 / 1000."
+            ]
+          }
+        ]
+      },
+      "feedback": {
+        "hint": "Average the three replicate loss measurements at each current and verify quadratic scaling P_loss = I² · 0.20 / 1000 kW.",
+        "solution": "The sample means are (50, 0.50), (100, 2.00), and (200, 8.00), showing that each doubling of discharge current quadruples internal battery I²R heating loss.",
+        "lesson_ids": [
+          "power-systems-lab-energy-8"
+        ],
+        "misconception_ids": []
+      },
+      "visibility": "public-practice-authoring",
+      "provenance": {
+        "kind": "original",
+        "modifications": [
+          "2026-12-24 (0.3.0): Original synthetic power systems interactive graph item authored with AI assistance; no external dataset imported."
+        ]
+      }
     }
   ]
 }

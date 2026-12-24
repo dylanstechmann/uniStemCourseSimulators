@@ -32,7 +32,12 @@ def test_existing_plan_has_usable_project_and_current_index(path):
     assert len(projects) == 1
     project = projects[0]
     assert (project["mode"], project["points"], project["question_ids"]) == ("self-assessment", 0, [])
-    guides = [lesson for lesson in lessons if "project" in lesson["id"] and lesson["reading"].startswith("assignments/")]
+    guides = [
+        lesson
+        for lesson in lessons
+        if lesson["reading"].startswith("assignments/")
+        and (lesson["id"].endswith("project-guide") or "project guide" in lesson["title"].lower())
+    ]
     assert len(guides) == 1
     guide = guides[0]
     assert (path.parent / guide["reading"]).is_file()

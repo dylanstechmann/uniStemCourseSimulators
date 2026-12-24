@@ -1,6 +1,6 @@
 # Point Reactor Kinetics: Delayed Neutrons, the Inhour Equation, Prompt-Jump Approximation, and Reactivity Units
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. Prompt vs. Delayed Neutrons and Reactivity Scales
 

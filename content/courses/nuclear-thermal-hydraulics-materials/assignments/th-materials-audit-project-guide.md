@@ -54,7 +54,7 @@ Complete the seven project tasks across Milestones M1–M5:
 
 ## 4. Rehearsal Candidates (`R_THM_1` and `R_THM_2`)
 
-Before evaluating `P_THM1`–`P_THM4`, verify your script or hand calculation on [th-materials-rehearsal.csv](/api/v1/courses/nuclear-thermal-hydraulics-materials/resources/assignments/th-materials-rehearsal.csv). In this rehearsal pair, `R_THM_1` clears every threshold ($\alpha_{\text{exit}} = 0.6698$, $\text{MDNBR} = 1.800$, $\Delta T_{\text{nc}} = 51.71\text{ K}$, $T_n = 3.200 \times 10^{-5}$, $T_{cl} = 1450.8\text{ K}$, $\Delta V/V_0 = 2.727\%$), whereas `R_THM_2` violates all six bounds.
+Before evaluating `P_THM1`–`P_THM4`, verify your script or hand calculation on [th-materials-rehearsal.csv](/api/v1/courses/nuclear-thermal-hydraulics-materials/resources/assignments/th-materials-rehearsal.csv). In this rehearsal pair, `R_THM_1` clears every threshold ($\alpha_{\text{exit}} = 0.6698$, $\text{MDNBR} = 1.800$, $\Delta T_{\text{nc}} = 51.71\text{ K}$, $T_n = 3.200 \times 10^{-5}$, $T_{cl} = 1450.77\text{ K}$, $\Delta V/V_0 = 2.727\%$), whereas `R_THM_2` violates all six bounds.
 
 ## 5. Worked Example: Separate Synthetic Candidate `X_THM`
 

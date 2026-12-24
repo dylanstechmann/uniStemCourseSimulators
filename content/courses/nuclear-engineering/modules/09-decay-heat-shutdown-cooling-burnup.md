@@ -1,6 +1,6 @@
 # Decay Heat Generation, Shutdown Cooling Energy Budgets, and Fuel Burnup Depletion Balances
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. Decay Heat Physics and Specific Fuel Burnup
 

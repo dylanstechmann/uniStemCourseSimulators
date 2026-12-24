@@ -15,7 +15,7 @@ import { StudyTools } from "./StudyTools";
 
 beforeAll(async () => {
   await import("./MathMarkdown");
-}, 30_000);
+}, 60_000);
 
 describe("study tools", () => {
   it("shows the shortfall when recovered water arrives after a withdrawal", async () => {
@@ -510,7 +510,7 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(50\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(59\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
@@ -534,7 +534,7 @@ describe("materials and chemical engineering tools", () => {
     );
 
     const nuclearBtn = screen.getByRole("button", {
-      name: /Facilities, Energy & Nuclear \(13\)/,
+      name: /Facilities, Energy & Nuclear \(22\)/,
     });
     await user.click(nuclearBtn);
     expect(
@@ -542,7 +542,7 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        /Showing 13 calculators in Facilities, Energy & Nuclear/,
+        /Showing 22 calculators in Facilities, Energy & Nuclear/,
       ),
     ).toBeInTheDocument();
   });
@@ -574,8 +574,8 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides valid KaTeX equationTex for all 50 study tools and renders KaTeX equations cleanly", async () => {
-    expect(studyTools).toHaveLength(50);
+  it("provides valid KaTeX equationTex for all 59 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(59);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -849,5 +849,33 @@ describe("materials and chemical engineering tools", () => {
         value: originalClipboard,
       });
     }
+  });
+  it("allows zero attenuation and rejects a buildup factor at zero optical depth", async () => {
+    const user = userEvent.setup();
+    render(<StudyTools toolId="multilayer-shield-transmission" courses={[]} />);
+    for (const name of [
+      "Layer 1 thickness x₁ (cm)",
+      "Layer 2 thickness x₂ (cm)",
+      "Layer 3 thickness x₃ (cm)",
+    ]) {
+      const input = screen.getByRole("spinbutton", { name });
+      await user.clear(input);
+      await user.type(input, "0");
+    }
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "zero total optical depth",
+    );
+    await user.click(screen.getByRole("button", { name: "Reset example" }));
+    const mu = screen.getByRole("spinbutton", {
+      name: "Layer 1 linear attenuation μ₁ (cm⁻¹)",
+    });
+    await user.clear(mu);
+    await user.type(mu, "0");
+    await user.click(screen.getByRole("button", { name: "Calculate" }));
+    expect(screen.queryByRole("alert")).toBeNull();
+    expect(
+      screen.getByText("Total optical depth τtot").nextElementSibling,
+    ).toHaveTextContent("0.92");
   });
 });

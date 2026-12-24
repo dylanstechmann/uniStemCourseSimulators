@@ -1,6 +1,6 @@
 # Cumulative Quantitative Synthesis: Multi-Physics Physical Limits in a Synthetic Core–Shield System
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.1.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. End-to-End Conservation Chain from Nucleus to Ex-Core Shield
 
@@ -37,3 +37,28 @@ Consider a fictional cylindrical core–shield assembly with $k_\infty = 1.240$,
 ## 4. Model Assumptions and Scope Boundaries
 
 Every equation in this synthesis applies first-principles deterministic lumped or one-dimensional approximations to synthetic parameter sets. Coupled 3D spatial flux redistribution, isotopic depletion matrices, two-phase boiling heat transfer, and Monte Carlo variance-reduction shielding lie outside these simplified analytical equations. No real reactor facility, licensing safety margin, or operational procedure is represented or endorsed.
+
+
+## 5. Cross-Module Ledger and Uncertainty Propagation
+
+A cumulative calculation is only as trustworthy as the ledger that connects its modules. The criticality chain begins with $k_\infty$ and $M^2$, which are themselves collapsed quantities derived from cross sections, number densities, and spectrum. The burnup chain begins with thermal power and heavy-metal mass, not with the neutron flux that produced the power. The decay-heat chain begins with an irradiation time and a cooling time, not with the burnup alone. The conduction chain begins with a linear heat rate and a set of thermal resistances, not with the average core power divided by an assumed pin count. Writing these beginnings explicitly prevents a downstream number from being used as though it were a direct measurement.
+
+The units form a second ledger. The criticality calculation uses $M^2$ in cm$^2$ and $B_g^2$ in cm$^{-2}$, so the product is dimensionless. The burnup calculation uses MWd divided by tHM, which is numerically 1000 times the value in GWd/tHM; equivalently, MWd/tHM divided by 1000 gives GWd/tHM. The denominator convention must be stated. The decay-heat screen uses seconds in both time arguments because the exponent is empirical and not dimensionless in the usual sense. The conduction screen uses watts per metre and kelvin per watt-metre, so the result is kelvin. The shield screen uses a linear attenuation coefficient in cm$^{-1}$ and a thickness in cm, so the exponent is dimensionless. A unit error in any one of these chains usually survives the arithmetic and appears only as an implausible magnitude.
+
+Uncertainty propagation should follow the same graph. If $k_\infty$ has a relative standard uncertainty of 1% and $M^2B_g^2$ has a relative uncertainty of 5%, the relative uncertainty in $1+M^2B_g^2$ is not simply 5%; it is weighted by the share of the denominator. For the example, $M^2B_g^2=0.2048$ and $1+M^2B_g^2=1.2048$, so the leakage term is about 17% of the denominator. A 5% uncertainty in that term contributes roughly $0.05\times0.17=0.85\%$ to the denominator, which combines in quadrature with the 1% numerator uncertainty. The resulting $k_{\rm eff}$ uncertainty is about 1.3%, not 5%. That kind of cancellation is useful, but it must be shown rather than assumed.
+
+The burnup number has a different uncertainty structure. Power calibration, operating time, and heavy-metal mass enter multiplicatively, so their relative uncertainties add in quadrature. A 2% power uncertainty and a 1% mass uncertainty give about 2.2% burnup uncertainty if the time is exact. The decay-heat screen adds the uncertainty of the fitted coefficient and the sensitivity to the irradiation history. The conduction screen adds the uncertainty of the linear heat rate, the gap conductance, and the fuel conductivity. These are not interchangeable percentages, and a single "overall uncertainty" would hide the dominant term.
+
+A reviewer can therefore ask a sharper question than "is the answer right?" The question is whether the dominant uncertainty in each downstream metric has been identified. If the criticality margin is dominated by leakage, the review should focus on the buckling and migration-area inputs. If the burnup is dominated by power calibration, the review should focus on the power measurement. If the centerline temperature is dominated by gap conductance, the review should focus on the gap model. The cumulative calculation is valuable precisely because it makes those dependencies visible.
+
+## 6. Limit Checks and a Worked Reconciliation
+
+The limiting checks in the main text can be turned into numerical assertions. At $B_g^2=0$, the example gives $k_{\rm eff}=1.240$, so the reaction of the model to a vanishing buckling is consistent with the definition of $k_\infty$. At $x_{\rm sh}=0$, the buildup factor is one and the transmission is one, so the shield model reduces to no shield. At $M^2=0$, the leakage denominator is one and the core is infinite-medium; the same limit should hold in any corrected calculation. At $P_0=0$, the burnup and decay-heat terms vanish while the criticality calculation remains a property of the material and geometry. These checks do not prove the model is right, but they catch sign errors and missing terms.
+
+A useful reconciliation is to compute the same physical quantity through two routes. The burnup can be computed from power and time, and independently from the declared heavy-metal mass and the target burnup. For the example, 200 MW for 250 days gives 50,000 MWd; dividing by 20 tHM gives 2,500 MWd/tHM. If a second route starts from 2.5 GWd/tHM and 20 tHM, it must recover 50,000 MWd before converting units. Agreement to the displayed precision is evidence that the denominator convention is consistent. Disagreement by a factor of 1,000 is the signature of a kilograms-versus-tonnes error, which is exactly the kind of mistake that a cumulative ledger is meant to expose.
+
+The same idea applies to the shield. The optical depth is $\mu x=8.10$. The uncollided transmission is $e^{-8.10}=3.035\times10^{-4}$. The linear buildup factor is $1+0.80(8.10)=7.48$, so the broad-beam transmission is $7.48\times3.035\times10^{-4}=2.270\times10^{-3}$. If a reviewer reports only the uncollided value, it understates the broad-beam transmission by a factor of 7.48 and is non-conservative for a transmission bound; it is not the same model. The memo should state which transmission is being used and why.
+
+## 7. Scope and Evidence Boundary
+
+The synthesis uses deterministic lumped or one-dimensional equations with synthetic constants. It does not resolve three-dimensional flux redistribution, isotopic depletion chains, two-phase boiling, or Monte Carlo transport. It also does not establish a licensing safety margin, a facility operating procedure, or a qualification of any real component. The numerical checks are internally consistent by construction; they are not experimental validation. The appropriate conclusion is that the synthetic ledger closes under its stated assumptions, not that a real system would behave the same way.

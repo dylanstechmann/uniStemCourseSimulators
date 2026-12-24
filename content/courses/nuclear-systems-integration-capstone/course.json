@@ -1,0 +1,905 @@
+{
+  "schema_version": "1.0",
+  "id": "nuclear-systems-integration-capstone",
+  "title": "Nuclear Systems Integration Capstone",
+  "description": "Eight-week synthetic integration capstone linking system-boundary and mission sizing, neutronics and burnup, thermal-hydraulic and decay-heat margins, fuel-pin conduction and material damage, shielding and detection, fuel-cycle mass balance, uncertainty and identifiability, and a design-review memo. Original, unreviewed, and formative-only.",
+  "domain": "Nuclear engineering",
+  "level": "Year 4",
+  "maturity": "partial",
+  "version": "0.2.0",
+  "license": "CC-BY-4.0",
+  "content_origin": {
+    "kind": "original",
+    "source_path": null,
+    "source_sha256": null,
+    "migration_version": null,
+    "modifications": [
+      "2026-12-23 (0.1.0): Initial AI-assisted original Nuclear Systems Integration Capstone package across eight proposed weeks (8 lessons, 48 practice items, 40 retrieval cards, 4 synthetic CSV tables, a scheduled capstone guide with rehearsal and candidate data, 5 zero-point project milestones and 2 substantive case records). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
+      "2026-12-24 (0.2.0): Added 4 original formative items (2 symbolic rational-expression checks on mission coolant mass flow rate and reactivity in dollars; 2 interactive SVG coordinate-graph checks on fuel-pin centerline temperature scaling and specific burnup vs. irradiation duration; 48 -> 52 items) while preserving partial, unreviewed, formative-only status and non-operational/non-licensing scope exclusions."
+    ]
+  },
+  "prerequisites": {
+    "course_ids": [
+      "nuclear-engineering",
+      "nuclear-thermal-hydraulics-materials",
+      "radiation-detection-measurement"
+    ],
+    "recommended_course_ids": [
+      "statistics",
+      "differential-equations",
+      "materials-science"
+    ],
+    "concurrent_course_ids": [],
+    "knowledge": [
+      "Reactor physics, neutron transport and reactivity fundamentals",
+      "Single-phase and two-phase thermal-hydraulics and fuel-pin heat transfer",
+      "Radiation detection, shielding and counting statistics"
+    ],
+    "statement": "Recommended sequence: Nuclear Engineering; Nuclear Thermal-Hydraulics & Materials; Radiation Detection, Spectroscopy & Measurement; recommend Statistics, Differential Equations and Materials Science. These project-planned dependencies do not establish admission, licensing or course-equivalency rules."
+  },
+  "outcomes": [
+    {
+      "id": "nuclear-systems-integration-capstone-outcome-1",
+      "description": "Bound a synthetic nuclear system using explicit interfaces, conserved quantities, units, time states and exclusions, and size a mission heat load and coolant flow.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-outcome-2",
+      "description": "Quantify neutron multiplication, reactivity, burnup and depletion proxies while distinguishing screening models from lattice or depletion codes.",
+      "bloom": "apply"
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-outcome-3",
+      "description": "Evaluate thermal-hydraulic margins and decay-heat removal using declared heat flux, coolant, critical-heat-flux and cooling screens.",
+      "bloom": "evaluate"
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-outcome-4",
+      "description": "Assess fuel-pin radial conduction and material-damage proxies while naming unevaluated failure modes.",
+      "bloom": "analyze"
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-outcome-5",
+      "description": "Screen multilayer shielding, detector activity inference, source terms and fuel-cycle mass balances with explicit model limits.",
+      "bloom": "apply"
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-outcome-6",
+      "description": "Integrate evidence, uncertainty, identifiability and limitations into a design-review memo without making licensing, safety, waste-classification or traceability claims.",
+      "bloom": "create"
+    }
+  ],
+  "lesson_objectives": [
+    {
+      "id": "nuclear-systems-integration-capstone-1-objective-1",
+      "description": "Define a system boundary, unit ledger and time-state labels for a synthetic nuclear integration study.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-1"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1-objective-2",
+      "description": "Size mission thermal power, integrated energy and single-phase coolant flow from declared demand and temperature rise.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-1"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-1-objective-3",
+      "description": "Identify interfaces and correctly exclude licensing, waste, safety and real-operation claims from the boundary.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-1"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-objective-1",
+      "description": "Compute six-factor multiplication and distinguish infinite from effective multiplication.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-2"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-objective-2",
+      "description": "Convert multiplication to reactivity in dimensionless, pcm and dollar units.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-2"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-objective-3",
+      "description": "Compute burnup, estimate fissile consumption and interpret depletion and feedback proxies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-2"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-objective-1",
+      "description": "Compute average surface heat flux and coolant temperature rise from pin geometry and channel power.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-3"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-objective-2",
+      "description": "Evaluate critical-heat-flux and thermal margin proxies without treating them as licensed limits.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-3"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-objective-3",
+      "description": "Estimate finite-irradiation decay heat and state its time and model dependencies.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-3"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-objective-1",
+      "description": "Compute fuel-pin centerline temperature from film, cladding, gap and fuel series resistances.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-4"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-objective-2",
+      "description": "Interpret gap conductance and material-property effects on the radial temperature split.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-4"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-objective-3",
+      "description": "Estimate displacement damage and swelling proxies while distinguishing them from unevaluated failure modes.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-4"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-objective-1",
+      "description": "Compute multilayer shield transmission with declared attenuation and buildup factors.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-5"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-objective-2",
+      "description": "Infer activity from a count rate and evaluate detection-limit and MDA statements.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-5"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-objective-3",
+      "description": "Construct a narrow source-term proxy and state why it is not a dose or compliance result.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-5"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-objective-1",
+      "description": "Solve feed/product/tails mass balance and report closure for a binary separation screen.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-6"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-objective-2",
+      "description": "Compute feed factor, burnup energy and heavy-metal-consistent fuel-cycle quantities.",
+      "bloom": "apply",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-6"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-objective-3",
+      "description": "Interpret activity and decay-heat waste proxies without classifying waste or designing a fuel cycle.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-6"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7-objective-1",
+      "description": "Assemble the integrated audit chain from count rate through activity, transmission, thermal and heat screens.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-5"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7-objective-2",
+      "description": "Propagate activity-chain uncertainty and quantify screening margins and flip conditions.",
+      "bloom": "analyze",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-5"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-7-objective-3",
+      "description": "Demonstrate parameter degeneracies and propose orthogonal probes that break them.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-6"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8-objective-1",
+      "description": "Synthesize per-link results into a design-review memo with explicit evidence classes.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-6"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8-objective-2",
+      "description": "Distinguish numerical, model and operational claims and label inputs as calculated, declared, assumed or unidentified.",
+      "bloom": "evaluate",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-6"
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-8-objective-3",
+      "description": "Write boundary and review-response statements that preserve uncertainty and exclude unsupported claims.",
+      "bloom": "create",
+      "course_outcome_ids": [
+        "nuclear-systems-integration-capstone-outcome-6"
+      ]
+    }
+  ],
+  "duration": {
+    "instructional_weeks": 8,
+    "equivalent_structure": null,
+    "weeks": [
+      {
+        "week": 1,
+        "title": "System Boundary, Mission Sizing & Interface Ledgers",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-1"
+        ],
+        "assessment_ids": [
+          "nuclear-systems-integration-capstone-1-practice"
+        ]
+      },
+      {
+        "week": 2,
+        "title": "Neutronics, Reactivity & Burnup",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-2"
+        ],
+        "assessment_ids": [
+          "nuclear-systems-integration-capstone-2-practice"
+        ]
+      },
+      {
+        "week": 3,
+        "title": "Thermal-Hydraulic Margins & Decay-Heat Removal",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-3"
+        ],
+        "assessment_ids": [
+          "nuclear-systems-integration-capstone-3-practice"
+        ]
+      },
+      {
+        "week": 4,
+        "title": "Fuel-Pin Performance & Material Damage",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-4"
+        ],
+        "assessment_ids": [
+          "nuclear-systems-integration-capstone-4-practice"
+        ]
+      },
+      {
+        "week": 5,
+        "title": "Shielding, Detection & Source-Term Screening",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-5"
+        ],
+        "assessment_ids": [
+          "nuclear-systems-integration-capstone-5-practice"
+        ]
+      },
+      {
+        "week": 6,
+        "title": "Fuel-Cycle Mass Balance, Burnup & Waste Proxy",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-6"
+        ],
+        "assessment_ids": [
+          "nuclear-systems-integration-capstone-6-practice"
+        ]
+      },
+      {
+        "week": 7,
+        "title": "Capstone Project Guide: Synthetic Nuclear-System Integration Audit",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-7"
+        ],
+        "assessment_ids": [
+          "nuclear-systems-integration-capstone-project-rehearsal"
+        ]
+      },
+      {
+        "week": 8,
+        "title": "Capstone Design-Review Memo",
+        "lesson_ids": [
+          "nuclear-systems-integration-capstone-8"
+        ],
+        "assessment_ids": [
+          "nuclear-systems-integration-capstone-integrative-project"
+        ]
+      }
+    ]
+  },
+  "workload": {
+    "estimated_total_hours": null,
+    "estimated_hours_per_week": null,
+    "basis": "Unmeasured partial package; reading, practice, audit and memo durations have not been empirically calibrated."
+  },
+  "modules": [
+    {
+      "id": "nuclear-systems-integration-capstone-module-1",
+      "title": "System Boundary, Mission Sizing & Interface Ledgers",
+      "source_ids": [
+        "nsic-mit-ocw-22-02",
+        "nsic-nrc-reactor-concepts",
+        "nsic-iaea-nuclear-energy"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-1",
+          "title": "System Boundary, Mission Sizing & Interface Ledgers",
+          "reading": "modules/01-system-boundary-mission-sizing.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-1-objective-1",
+            "nuclear-systems-integration-capstone-1-objective-2",
+            "nuclear-systems-integration-capstone-1-objective-3"
+          ],
+          "worked_example": "A 48 MWe, 0.40-efficient mission needs 120 MWt and 311.04 TJ over 30 days; a 35 K rise at cp=5.5 kJ/(kg*K) gives 623.4 kg/s. The reading states the boundary, units, assumptions, intermediate arithmetic and limits so a reviewer can reproduce the result without treating the synthetic screen as an operational determination.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-1:mission-energy",
+            "nuclear-systems-integration-capstone-1:coolant-flow",
+            "nuclear-systems-integration-capstone-1:boundary-select",
+            "nuclear-systems-integration-capstone-1:unit-ledger",
+            "nuclear-systems-integration-capstone-1:interface-select",
+            "nuclear-systems-integration-capstone-1:exclusion-select",
+            "nuclear-systems-integration-capstone-1:symbolic-mission-coolant-flow"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-1-card-1",
+            "nuclear-systems-integration-capstone-1-card-2",
+            "nuclear-systems-integration-capstone-1-card-3",
+            "nuclear-systems-integration-capstone-1-card-4",
+            "nuclear-systems-integration-capstone-1-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-2",
+      "title": "Neutronics, Reactivity & Burnup",
+      "source_ids": [
+        "nsic-doe-nuclear-physics-v1",
+        "nsic-doe-reactor-theory-v2",
+        "nsic-mit-ocw-22-02"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-2",
+          "title": "Neutronics, Reactivity & Burnup",
+          "reading": "modules/02-neutronics-reactivity-burnup.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-2-objective-1",
+            "nuclear-systems-integration-capstone-2-objective-2",
+            "nuclear-systems-integration-capstone-2-objective-3"
+          ],
+          "worked_example": "eta=1.90, f=0.72, p=0.78, epsilon=1.04, and non-leakage 0.96 and 0.97 give k_eff=1.0334 and rho=3229.5 pcm; 900,000 MWd over 30 t (30,000 kgHM) gives 30 MWd/kgHM.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-2:six-factor",
+            "nuclear-systems-integration-capstone-2:reactivity-pcm",
+            "nuclear-systems-integration-capstone-2:burnup",
+            "nuclear-systems-integration-capstone-2:reactivity-units",
+            "nuclear-systems-integration-capstone-2:feedback-select",
+            "nuclear-systems-integration-capstone-2:depletion-select",
+            "nuclear-systems-integration-capstone-2:symbolic-reactivity-dollars"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-2-card-1",
+            "nuclear-systems-integration-capstone-2-card-2",
+            "nuclear-systems-integration-capstone-2-card-3",
+            "nuclear-systems-integration-capstone-2-card-4",
+            "nuclear-systems-integration-capstone-2-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-3",
+      "title": "Thermal-Hydraulic Margins & Decay-Heat Removal",
+      "source_ids": [
+        "nsic-doe-thermodynamics-heat-transfer",
+        "nsic-nrc-reactor-concepts",
+        "nsic-iaea-nuclear-energy"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-3",
+          "title": "Thermal-Hydraulic Margins & Decay-Heat Removal",
+          "reading": "modules/03-thermal-hydraulic-margins-decay-heat.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-3-objective-1",
+            "nuclear-systems-integration-capstone-3-objective-2",
+            "nuclear-systems-integration-capstone-3-objective-3"
+          ],
+          "worked_example": "A 3000 MWt core after 365 days gives a 0.4438% decay-heat fraction at one day; an 18 kW/m pin at 9.5 mm has 0.60311 MW/m^2 average surface heat flux.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-3:surface-heat-flux",
+            "nuclear-systems-integration-capstone-3:channel-delta-t",
+            "nuclear-systems-integration-capstone-3:way-wigner",
+            "nuclear-systems-integration-capstone-3:decay-heat-energy",
+            "nuclear-systems-integration-capstone-3:margin-select",
+            "nuclear-systems-integration-capstone-3:decay-select"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-3-card-1",
+            "nuclear-systems-integration-capstone-3-card-2",
+            "nuclear-systems-integration-capstone-3-card-3",
+            "nuclear-systems-integration-capstone-3-card-4",
+            "nuclear-systems-integration-capstone-3-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-4",
+      "title": "Fuel-Pin Performance & Material Damage",
+      "source_ids": [
+        "nsic-doe-material-science",
+        "nsic-doe-thermodynamics-heat-transfer",
+        "nsic-iaea-nuclear-energy"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-4",
+          "title": "Fuel-Pin Performance & Material Damage",
+          "reading": "modules/04-fuel-pin-performance-material-damage.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-4-objective-1",
+            "nuclear-systems-integration-capstone-4-objective-2",
+            "nuclear-systems-integration-capstone-4-objective-3"
+          ],
+          "worked_example": "A q-prime=18 kW/m pin with the declared radii and properties has a 567.84 K total radial rise and an 857.8 C centerline; 2.0×10²² n/cm^2 at 3000 barns gives 60 dpa.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-4:centerline-temp",
+            "nuclear-systems-integration-capstone-4:gap-rise",
+            "nuclear-systems-integration-capstone-4:dpa",
+            "nuclear-systems-integration-capstone-4:thermal-resistance",
+            "nuclear-systems-integration-capstone-4:material-select",
+            "nuclear-systems-integration-capstone-4:failure-select",
+            "nuclear-systems-integration-capstone-4:graph-pin-centerline-scaling"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-4-card-1",
+            "nuclear-systems-integration-capstone-4-card-2",
+            "nuclear-systems-integration-capstone-4-card-3",
+            "nuclear-systems-integration-capstone-4-card-4",
+            "nuclear-systems-integration-capstone-4-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-5",
+      "title": "Shielding, Detection & Source-Term Screening",
+      "source_ids": [
+        "nsic-nist-xcom",
+        "nsic-doe-nuclear-physics-v1",
+        "nsic-iaea-nuclear-energy"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-5",
+          "title": "Shielding, Detection & Source-Term Screening",
+          "reading": "modules/05-shielding-detection-source-term.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-5-objective-1",
+            "nuclear-systems-integration-capstone-5-objective-2",
+            "nuclear-systems-integration-capstone-5-objective-3"
+          ],
+          "worked_example": "A 5 cm and 2 cm shield with B=1.05 and 1.02 gives T=0.23897; a 1.5 cps net rate at 0.35 efficiency and 0.85 emission probability implies 21.09 Bq.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-5:multilayer-transmission",
+            "nuclear-systems-integration-capstone-5:inferred-activity",
+            "nuclear-systems-integration-capstone-5:source-term-proxy",
+            "nuclear-systems-integration-capstone-5:transmission-tradeoff",
+            "nuclear-systems-integration-capstone-5:detection-select",
+            "nuclear-systems-integration-capstone-5:shielding-select"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-5-card-1",
+            "nuclear-systems-integration-capstone-5-card-2",
+            "nuclear-systems-integration-capstone-5-card-3",
+            "nuclear-systems-integration-capstone-5-card-4",
+            "nuclear-systems-integration-capstone-5-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-6",
+      "title": "Fuel-Cycle Mass Balance, Burnup & Waste Proxy",
+      "source_ids": [
+        "nsic-doe-nuclear-physics-v1",
+        "nsic-iaea-nuclear-energy",
+        "nsic-nrc-reactor-concepts"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-6",
+          "title": "Fuel-Cycle Mass Balance, Burnup & Waste Proxy",
+          "reading": "modules/06-fuel-cycle-mass-balance-waste-proxy.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-6-objective-1",
+            "nuclear-systems-integration-capstone-6-objective-2",
+            "nuclear-systems-integration-capstone-6-objective-3"
+          ],
+          "worked_example": "Feed 1000 kg at 0.0071, product 0.045 and tails 0.0025 give 108.235 kg product, 891.765 kg tails and zero closure; 30 MWd/kgHM over 30 t is 77.76 PJ.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-6:product-mass",
+            "nuclear-systems-integration-capstone-6:feed-factor",
+            "nuclear-systems-integration-capstone-6:burnup-energy",
+            "nuclear-systems-integration-capstone-6:mass-balance",
+            "nuclear-systems-integration-capstone-6:fuel-cycle-select",
+            "nuclear-systems-integration-capstone-6:waste-proxy-select",
+            "nuclear-systems-integration-capstone-6:graph-burnup-irradiation-scaling"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-6-card-1",
+            "nuclear-systems-integration-capstone-6-card-2",
+            "nuclear-systems-integration-capstone-6-card-3",
+            "nuclear-systems-integration-capstone-6-card-4",
+            "nuclear-systems-integration-capstone-6-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-7",
+      "title": "Capstone Project Guide: Synthetic Nuclear-System Integration Audit",
+      "source_ids": [
+        "nsic-mit-ocw-22-02",
+        "nsic-iaea-nuclear-energy",
+        "nsic-nrc-reactor-concepts"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-7",
+          "title": "Capstone Project Guide: Synthetic Nuclear-System Integration Audit",
+          "reading": "assignments/capstone-integration-audit-guide.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-7-objective-1",
+            "nuclear-systems-integration-capstone-7-objective-2",
+            "nuclear-systems-integration-capstone-7-objective-3"
+          ],
+          "worked_example": "Rehearsal R1 gives n=1.0 cps, T=0.5591, A=6.0119 Bq, a 794.75 C centerline and 1.204 W heat proxy; R2 fails rate, transmission and thermal screens. The reading states the boundary, units, assumptions, intermediate arithmetic and limits so a reviewer can reproduce the result without treating the synthetic screen as an operational determination.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-7:audit-activity",
+            "nuclear-systems-integration-capstone-7:audit-transmission",
+            "nuclear-systems-integration-capstone-7:audit-heat",
+            "nuclear-systems-integration-capstone-7:audit-screens",
+            "nuclear-systems-integration-capstone-7:audit-uncertainty",
+            "nuclear-systems-integration-capstone-7:identifiability-select"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-7-card-1",
+            "nuclear-systems-integration-capstone-7-card-2",
+            "nuclear-systems-integration-capstone-7-card-3",
+            "nuclear-systems-integration-capstone-7-card-4",
+            "nuclear-systems-integration-capstone-7-card-5"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-module-8",
+      "title": "Capstone Design-Review Memo",
+      "source_ids": [
+        "nsic-nrc-reactor-concepts",
+        "nsic-iaea-nuclear-energy",
+        "nsic-doe-material-science"
+      ],
+      "lessons": [
+        {
+          "id": "nuclear-systems-integration-capstone-8",
+          "title": "Capstone Design-Review Memo",
+          "reading": "modules/08-capstone-design-review-memo.md",
+          "objectives": [
+            "nuclear-systems-integration-capstone-8-objective-1",
+            "nuclear-systems-integration-capstone-8-objective-2",
+            "nuclear-systems-integration-capstone-8-objective-3"
+          ],
+          "worked_example": "A 2.78567 Bq activity margin with a 0.39915 Bq combined uncertainty gives z=6.979; a 42 K thermal margin against a 116 K swing is a conditional pass. The reading states the boundary, units, assumptions, intermediate arithmetic and limits so a reviewer can reproduce the result without treating the synthetic screen as an operational determination.",
+          "question_ids": [
+            "nuclear-systems-integration-capstone-8:memo-margin",
+            "nuclear-systems-integration-capstone-8:memo-evidence",
+            "nuclear-systems-integration-capstone-8:memo-claims",
+            "nuclear-systems-integration-capstone-8:memo-classify",
+            "nuclear-systems-integration-capstone-8:memo-limits",
+            "nuclear-systems-integration-capstone-8:memo-review"
+          ],
+          "card_ids": [
+            "nuclear-systems-integration-capstone-8-card-1",
+            "nuclear-systems-integration-capstone-8-card-2",
+            "nuclear-systems-integration-capstone-8-card-3",
+            "nuclear-systems-integration-capstone-8-card-4",
+            "nuclear-systems-integration-capstone-8-card-5"
+          ]
+        }
+      ]
+    }
+  ],
+  "assessments": [
+    {
+      "id": "nuclear-systems-integration-capstone-1-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "System Boundary, Mission Sizing & Interface Ledgers practice",
+      "path": "question-banks/practice.json",
+      "week": 1,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-1-objective-1",
+        "nuclear-systems-integration-capstone-1-objective-2",
+        "nuclear-systems-integration-capstone-1-objective-3",
+        "nuclear-systems-integration-capstone-outcome-1"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-1:mission-energy",
+        "nuclear-systems-integration-capstone-1:coolant-flow",
+        "nuclear-systems-integration-capstone-1:boundary-select",
+        "nuclear-systems-integration-capstone-1:unit-ledger",
+        "nuclear-systems-integration-capstone-1:interface-select",
+        "nuclear-systems-integration-capstone-1:exclusion-select",
+        "nuclear-systems-integration-capstone-1:symbolic-mission-coolant-flow"
+      ],
+      "points": 9
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-2-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Neutronics, Reactivity & Burnup practice",
+      "path": "question-banks/practice.json",
+      "week": 2,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-2-objective-1",
+        "nuclear-systems-integration-capstone-2-objective-2",
+        "nuclear-systems-integration-capstone-2-objective-3",
+        "nuclear-systems-integration-capstone-outcome-2"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-2:six-factor",
+        "nuclear-systems-integration-capstone-2:reactivity-pcm",
+        "nuclear-systems-integration-capstone-2:burnup",
+        "nuclear-systems-integration-capstone-2:reactivity-units",
+        "nuclear-systems-integration-capstone-2:feedback-select",
+        "nuclear-systems-integration-capstone-2:depletion-select",
+        "nuclear-systems-integration-capstone-2:symbolic-reactivity-dollars"
+      ],
+      "points": 10
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-3-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Thermal-Hydraulic Margins & Decay-Heat Removal practice",
+      "path": "question-banks/practice.json",
+      "week": 3,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-3-objective-1",
+        "nuclear-systems-integration-capstone-3-objective-2",
+        "nuclear-systems-integration-capstone-3-objective-3",
+        "nuclear-systems-integration-capstone-outcome-3"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-3:surface-heat-flux",
+        "nuclear-systems-integration-capstone-3:channel-delta-t",
+        "nuclear-systems-integration-capstone-3:way-wigner",
+        "nuclear-systems-integration-capstone-3:decay-heat-energy",
+        "nuclear-systems-integration-capstone-3:margin-select",
+        "nuclear-systems-integration-capstone-3:decay-select"
+      ],
+      "points": 8
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-4-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fuel-Pin Performance & Material Damage practice",
+      "path": "question-banks/practice.json",
+      "week": 4,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-4-objective-1",
+        "nuclear-systems-integration-capstone-4-objective-2",
+        "nuclear-systems-integration-capstone-4-objective-3",
+        "nuclear-systems-integration-capstone-outcome-4"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-4:centerline-temp",
+        "nuclear-systems-integration-capstone-4:gap-rise",
+        "nuclear-systems-integration-capstone-4:dpa",
+        "nuclear-systems-integration-capstone-4:thermal-resistance",
+        "nuclear-systems-integration-capstone-4:material-select",
+        "nuclear-systems-integration-capstone-4:failure-select",
+        "nuclear-systems-integration-capstone-4:graph-pin-centerline-scaling"
+      ],
+      "points": 12
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-5-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Shielding, Detection & Source-Term Screening practice",
+      "path": "question-banks/practice.json",
+      "week": 5,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-5-objective-1",
+        "nuclear-systems-integration-capstone-5-objective-2",
+        "nuclear-systems-integration-capstone-5-objective-3",
+        "nuclear-systems-integration-capstone-outcome-5"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-5:multilayer-transmission",
+        "nuclear-systems-integration-capstone-5:inferred-activity",
+        "nuclear-systems-integration-capstone-5:source-term-proxy",
+        "nuclear-systems-integration-capstone-5:transmission-tradeoff",
+        "nuclear-systems-integration-capstone-5:detection-select",
+        "nuclear-systems-integration-capstone-5:shielding-select"
+      ],
+      "points": 9
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-6-practice",
+      "type": "practice",
+      "mode": "practice",
+      "title": "Fuel-Cycle Mass Balance, Burnup & Waste Proxy practice",
+      "path": "question-banks/practice.json",
+      "week": 6,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-6-objective-1",
+        "nuclear-systems-integration-capstone-6-objective-2",
+        "nuclear-systems-integration-capstone-6-objective-3",
+        "nuclear-systems-integration-capstone-outcome-6"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-6:product-mass",
+        "nuclear-systems-integration-capstone-6:feed-factor",
+        "nuclear-systems-integration-capstone-6:burnup-energy",
+        "nuclear-systems-integration-capstone-6:mass-balance",
+        "nuclear-systems-integration-capstone-6:fuel-cycle-select",
+        "nuclear-systems-integration-capstone-6:waste-proxy-select",
+        "nuclear-systems-integration-capstone-6:graph-burnup-irradiation-scaling"
+      ],
+      "points": 12
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-project-rehearsal",
+      "type": "data-analysis",
+      "mode": "practice",
+      "title": "Capstone rehearsal: integrated audit and identifiability practice (open, ungraded)",
+      "path": "question-banks/practice.json",
+      "week": 7,
+      "objective_ids": [
+        "nuclear-systems-integration-capstone-7-objective-1",
+        "nuclear-systems-integration-capstone-7-objective-2",
+        "nuclear-systems-integration-capstone-7-objective-3",
+        "nuclear-systems-integration-capstone-8-objective-1",
+        "nuclear-systems-integration-capstone-8-objective-2",
+        "nuclear-systems-integration-capstone-8-objective-3",
+        "nuclear-systems-integration-capstone-outcome-5",
+        "nuclear-systems-integration-capstone-outcome-6"
+      ],
+      "question_ids": [
+        "nuclear-systems-integration-capstone-7:audit-activity",
+        "nuclear-systems-integration-capstone-7:audit-transmission",
+        "nuclear-systems-integration-capstone-7:audit-heat",
+        "nuclear-systems-integration-capstone-7:audit-screens",
+        "nuclear-systems-integration-capstone-7:audit-uncertainty",
+        "nuclear-systems-integration-capstone-7:identifiability-select",
+        "nuclear-systems-integration-capstone-8:memo-margin",
+        "nuclear-systems-integration-capstone-8:memo-evidence",
+        "nuclear-systems-integration-capstone-8:memo-claims",
+        "nuclear-systems-integration-capstone-8:memo-classify",
+        "nuclear-systems-integration-capstone-8:memo-limits",
+        "nuclear-systems-integration-capstone-8:memo-review"
+      ],
+      "points": 22
+    },
+    {
+      "id": "nuclear-systems-integration-capstone-integrative-project",
+      "type": "project",
+      "mode": "self-assessment",
+      "title": "Synthetic nuclear-system integration audit project milestones M1-M5 in Case studio (optional self-check; ungraded)",
+      "path": "rubrics/case-studio.json",
+      "week": 8,
+      "objective_ids": [],
+      "question_ids": [],
+      "points": 0
+    }
+  ],
+  "grading_policy": {
+    "mode": "formative-only",
+    "categories": [],
+    "attempt_policy": "Unlimited formative retries; no summative grade or academic credit is awarded.",
+    "solution_release": "Public practice solutions are shown after an attempt for self-study; they are not restricted exam keys.",
+    "late_policy": "No deadlines or late penalties apply in this partial formative package.",
+    "appeals": "No instructor review workflow is implemented; report unclear or defective items to repository maintainers."
+  },
+  "retrieval_cards": "question-banks/retrieval-cards.json",
+  "practice_question_bank": "question-banks/practice.json",
+  "case_rubrics": "rubrics/case-studio.json",
+  "source_map": "source-map.json",
+  "syllabus": "syllabus.md",
+  "learner_resources": [
+    "labs/integrated-audit-synthetic.csv",
+    "labs/fuel-cycle-mass-balance-synthetic.csv",
+    "assignments/capstone-rehearsal.csv",
+    "assessment-specs/integration-audit-candidates.csv"
+  ],
+  "review": {
+    "status": "unreviewed",
+    "reviewed_version": null,
+    "reviewers": []
+  },
+  "accessibility": {
+    "language": "en",
+    "reading_format": "markdown",
+    "math_format": "latex-with-text-alternative",
+    "diagram_policy": "No third-party figures or diagrams are imported; equations are presented in LaTeX with plain-text interpretations.",
+    "known_issues": [
+      "LaTeX equations and tabular CSV summaries require formal assistive-technology verification."
+    ],
+    "review_status": "unreviewed"
+  },
+  "history": [
+    {
+      "version": "0.1.0",
+      "date": "2026-12-23",
+      "summary": "Initial AI-assisted original Nuclear Systems Integration Capstone package across eight proposed weeks, with 48 practice items, 40 retrieval cards, four synthetic CSV tables, a scheduled capstone guide, five project milestones and two case records. Remains partial, unreviewed and formative-only."
+    },
+    {
+      "version": "0.2.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (48 -> 52 items) across Lessons 1, 2, 4, and 6. Remains partial, unreviewed, and formative-only."
+    }
+  ],
+  "limitations": [
+    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, licensing basis or semester equivalency.",
+    "Total and weekly learner workload remain unmeasured (null).",
+    "All sources, powers, assays, temperatures, transmissions, activities and fuel-cycle values are synthetic teaching models rather than measurements or facility data.",
+    "The audit does not establish radiation safety, licensing, waste classification, calibration traceability, human-dose compliance or real facility design."
+  ],
+  "intentionally_omitted": [
+    "Real source acquisition, fuel fabrication, shielding construction and reactor operating procedures.",
+    "Licensing, safety-case preparation, waste classification and repository performance assessment.",
+    "Enrichment cascade design, reprocessing recipes, safeguards procedures and weapons-related material.",
+    "Summative graded examinations, protected assessment keys and qualified human subject-matter review."
+  ]
+}

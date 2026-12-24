@@ -534,3 +534,135 @@ test("Wave 13 My learning dashboard, Catalog filters/sort, Continue reading CTA,
     await deleteGuestSession(page);
   }
 });
+
+test("Wave 14 Quick Jump Degree Track deep-link, Expand/Collapse all, and 33rd Gamma MCA Bench simulator in Light & Dark modes", async ({
+  page,
+}) => {
+  const writes = monitorApiWrites(page);
+
+  await page.goto("/#/courses");
+  await expect(
+    page.getByRole("heading", {
+      name: "Goal-Driven Degree Tracks",
+      exact: true,
+    }),
+  ).toBeVisible({ timeout: 15_000 });
+
+  // Quick Jump search for a Discipline Degree Track deep-links to #/courses?track=...
+  await page.getByRole("button", { name: "Quick jump", exact: true }).click();
+  const dialog = page.locator("dialog.quick-jump-dialog");
+  await expect(dialog).toBeVisible();
+  await dialog
+    .getByLabel("Jump to course, tool, or bench lab")
+    .fill("Nuclear Engineering & Radiation Systems");
+  await dialog
+    .getByRole("link", { name: /Nuclear Engineering & Radiation Systems/ })
+    .first()
+    .click();
+  await expect(page).toHaveURL(
+    /#\/courses\?track=track-nuclear-engineering-radiation-systems$/,
+  );
+  await expect(dialog).toBeHidden();
+
+  const nuclearCard = page.locator("details.track-card", {
+    hasText: "Nuclear Engineering & Radiation Systems",
+  });
+  await expect(nuclearCard).toHaveAttribute("open", "");
+  await expect(nuclearCard.locator(".track-resources")).toContainText(
+    /linked study tools/i,
+  );
+  await expect(nuclearCard.locator(".track-resources")).toContainText(
+    /linked bench labs/i,
+  );
+  await expect(page.locator(".track-filter-status")).toContainText(
+    "Nuclear Engineering & Radiation Systems",
+  );
+  await expectWcagAA(page);
+
+  // Expand all / Collapse all non-exclusive toggle
+  const toggleAllBtn = page.getByRole("button", {
+    name: /^(Expand all|Collapse all)$/,
+  });
+  await expect(toggleAllBtn).toHaveAttribute("aria-expanded", "false");
+  await toggleAllBtn.click();
+  await expect(toggleAllBtn).toHaveAttribute("aria-expanded", "true");
+  await toggleAllBtn.click();
+  await expect(toggleAllBtn).toHaveAttribute("aria-expanded", "false");
+
+  // 33rd Bench Practice simulator: gamma-spectroscopy-mca-deadtime-triage
+  await page.goto(
+    "/#/bench/gamma-spectroscopy-mca-deadtime-triage?seed=42&mode=guided",
+  );
+  await expect(
+    page.getByRole("heading", {
+      name: "Gamma-ray MCA calibration, dead-time & Currie MDA triage",
+      exact: true,
+    }),
+  ).toBeVisible({ timeout: 15_000 });
+
+  await page.getByRole("button", { name: "Start run", exact: true }).click();
+  await expect(page.locator(".bench-schematic svg")).toBeVisible();
+
+  const actionSelect = page.getByRole("combobox", { name: "Action" });
+  const doItButton = page.getByRole("button", { name: "Do it", exact: true });
+  const logEntries = page.locator(".bench-log > li");
+
+  await actionSelect.selectOption("verify_hv_and_interlock_status");
+  await doItButton.click();
+  await expect(logEntries).toHaveCount(1);
+
+  await actionSelect.selectOption("acquire_background_spectrum");
+  await page
+    .getByRole("spinbutton", { name: /Background live time/ })
+    .fill("300");
+  await doItButton.click();
+  await expect(logEntries).toHaveCount(2);
+
+  await actionSelect.selectOption("run_check_source_energy_cal");
+  await doItButton.click();
+  await expect(logEntries).toHaveCount(3);
+
+  await actionSelect.selectOption("measure_sample_spectrum");
+  await page
+    .getByRole("spinbutton", { name: /Source-to-detector distance/ })
+    .fill("10");
+  await page
+    .getByRole("combobox", { name: /Amplifier shaping time/ })
+    .selectOption("2.0");
+  await page
+    .getByRole("spinbutton", { name: /Sample preset live time/ })
+    .fill("300");
+  await doItButton.click();
+  await expect(logEntries).toHaveCount(4);
+
+  await actionSelect.selectOption("check_deadtime_and_pileup_ratio");
+  await doItButton.click();
+  await expect(logEntries).toHaveCount(5);
+
+  await actionSelect.selectOption("compute_currie_mda_and_net_counts");
+  await doItButton.click();
+  await expect(logEntries).toHaveCount(6);
+
+  // Verify live SVG MCA schematic passes WCAG AA in Dark mode too
+  await page.getByRole("button", { name: "Dark mode", exact: true }).click();
+  await expectWcagAA(page);
+
+  await actionSelect.selectOption("park_hv_bias_safe");
+  await doItButton.click();
+  await expect(logEntries).toHaveCount(7);
+
+  await actionSelect.selectOption("submit_mca_triage_diagnosis");
+  await doItButton.click();
+
+  await expect(page.locator("#debrief-title")).toBeVisible();
+  await expect(
+    page.getByRole("button", {
+      name: "Copy debrief (Markdown)",
+      exact: true,
+    }),
+  ).toBeVisible();
+  await expectWcagAA(page);
+  expect(
+    writes.filter((req) => !req.includes("/api/v1/bench/protocols/")),
+  ).toEqual([]);
+});

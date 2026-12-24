@@ -1,0 +1,585 @@
+"""Nuclear Systems Integration Capstone 0.2.0 package, provenance, CSV and recalculations."""
+
+from __future__ import annotations
+
+import csv
+import json
+import math
+import re
+from collections import Counter
+from pathlib import Path
+
+import pytest
+
+from courselab.grading import grade
+from courselab.schemas import AttemptRequest
+
+ROOT = Path(__file__).resolve().parents[2]
+COURSE = ROOT / "content/courses/nuclear-systems-integration-capstone"
+CID = "nuclear-systems-integration-capstone"
+MANIFEST = json.loads((COURSE / "course.json").read_text(encoding="utf-8"))
+BANK = {
+    q["id"]: q
+    for q in json.loads((COURSE / "question-banks/practice.json").read_text(encoding="utf-8"))[
+        "questions"
+    ]
+}
+CARDS = json.loads((COURSE / "question-banks/retrieval-cards.json").read_text(encoding="utf-8"))["cards"]
+CASES = json.loads((COURSE / "rubrics/case-studio.json").read_text(encoding="utf-8"))["cases"]
+SOURCE_MAP = json.loads((COURSE / "source-map.json").read_text(encoding="utf-8"))
+REGISTRY = {
+    s["id"]: s
+    for s in json.loads((ROOT / "content/sources/registry.json").read_text(encoding="utf-8"))[
+        "sources"
+    ]
+}
+CURRICULUM = json.loads((ROOT / "content/curriculum-map.json").read_text(encoding="utf-8"))
+SOURCE_IDS = {
+    "nsic-mit-ocw-22-02",
+    "nsic-nrc-reactor-concepts",
+    "nsic-iaea-nuclear-energy",
+    "nsic-doe-nuclear-physics-v1",
+    "nsic-doe-reactor-theory-v2",
+    "nsic-doe-thermodynamics-heat-transfer",
+    "nsic-doe-material-science",
+    "nsic-nist-xcom",
+}
+MEV_TO_J = 1.602176634e-13
+
+
+def load_csv(relative: str) -> list[dict[str, str]]:
+    with (COURSE / relative).open(encoding="utf-8", newline="") as handle:
+        return list(csv.DictReader(handle))
+
+
+def fmt(value: float, unit: str = "") -> str:
+    return f"{value:.12g}" + (f" {unit}" if unit else "")
+
+
+def audit_row(row: dict[str, str]) -> dict[str, float | str | None]:
+    tg = float(row["gross_time_s"])
+    tb = float(row["background_time_s"])
+    gross = float(row["gross_counts"])
+    background = float(row["background_counts"])
+    net = gross / tg - background / tb
+    transmission = (
+        float(row["layer1_buildup"])
+        * math.exp(-float(row["layer1_mu_per_cm"]) * float(row["layer1_thickness_cm"]))
+        * float(row["layer2_buildup"])
+        * math.exp(-float(row["layer2_mu_per_cm"]) * float(row["layer2_thickness_cm"]))
+    )
+    activity = None
+    heat = None
+    if net > 0:
+        activity = net / (
+            float(row["efficiency"]) * float(row["emission_probability"]) * transmission
+        )
+        heat = (
+            float(row["heat_scale_S"])
+            * activity
+            * float(row["gamma_energy_MeV"])
+            * float(row["gamma_multiplicity"])
+            * MEV_TO_J
+        )
+    q = float(row["linear_heat_kW_m"]) * 1000.0
+    r_co = float(row["clad_outer_radius_mm"]) / 1000.0
+    r_ci = float(row["clad_inner_radius_mm"]) / 1000.0
+    r_f = float(row["fuel_radius_mm"]) / 1000.0
+    k_clad = float(row["clad_k_W_mK"])
+    h_gap = float(row["gap_conductance_kW_m2K"]) * 1000.0
+    k_fuel = float(row["fuel_k_W_mK"])
+    h_film = float(row["film_h_kW_m2K"]) * 1000.0
+    centerline = (
+        float(row["coolant_temp_C"])
+        + q / (2.0 * math.pi * r_co * h_film)
+        + q * math.log(r_co / r_ci) / (2.0 * math.pi * k_clad)
+        + q / (2.0 * math.pi * r_f * h_gap)
+        + q / (4.0 * math.pi * k_fuel)
+    )
+    return {
+        "net": net,
+        "transmission": transmission,
+        "activity": activity,
+        "heat": heat,
+        "centerline": centerline,
+    }
+
+
+def failed_screens(values: dict[str, float | str | None]) -> set[str]:
+    failed: set[str] = set()
+    if values["net"] is None or float(values["net"]) < 0.80:
+        failed.add("rate")
+    if values["activity"] is None or float(values["activity"]) > 10.0:
+        failed.add("activity")
+    if values["transmission"] is None or float(values["transmission"]) > 0.60:
+        failed.add("transmission")
+    if values["centerline"] is None or float(values["centerline"]) > 900.0:
+        failed.add("thermal")
+    if values["heat"] is None or float(values["heat"]) > 4.0:
+        failed.add("heat")
+    return failed
+
+
+def test_package_inventory_provenance_sources_and_curriculum():
+    assert MANIFEST["id"] == CID
+    assert MANIFEST["version"] == "0.2.0"
+    assert MANIFEST["maturity"] == "partial"
+    assert MANIFEST["license"] == "CC-BY-4.0"
+    assert MANIFEST["review"]["status"] == "unreviewed"
+    assert MANIFEST["grading_policy"]["mode"] == "formative-only"
+    assert MANIFEST["content_origin"]["kind"] == "original"
+    assert any("AI-assisted" in item for item in MANIFEST["content_origin"]["modifications"])
+    assert MANIFEST["prerequisites"]["course_ids"] == [
+        "nuclear-engineering",
+        "nuclear-thermal-hydraulics-materials",
+        "radiation-detection-measurement",
+    ]
+    assert len(MANIFEST["modules"]) == 8
+    assert len(MANIFEST["lesson_objectives"]) == 24
+    assert len(MANIFEST["outcomes"]) == 6
+    assert len(MANIFEST["assessments"]) == 8
+    assert len(BANK) == 52
+    assert sum(q["type"] == "symbolic" for q in BANK.values()) >= 2
+    assert sum(q["type"] == "graph" for q in BANK.values()) >= 2
+    assert len(CARDS) == 40
+    assert len(CASES) == 7
+    assert len(SOURCE_MAP["modules"]) == 8
+    assert MANIFEST["duration"]["instructional_weeks"] == 8
+    assert len(MANIFEST["duration"]["weeks"]) == 8
+
+    all_lessons = []
+    for module in MANIFEST["modules"]:
+        assert len(module["lessons"]) == 1
+        lesson = module["lessons"][0]
+        all_lessons.append(lesson)
+        assert lesson["id"] == f"{CID}-{module['id'].rsplit('-', 1)[-1]}"
+        assert len(lesson["objectives"]) == 3
+        assert len(lesson["card_ids"]) == 5
+        assert len(lesson["question_ids"]) in {6, 7}
+        assert (COURSE / lesson["reading"]).is_file()
+        assert (COURSE / lesson["reading"]).stat().st_size > 1000
+    assert len({lesson["id"] for lesson in all_lessons}) == 8
+
+    objective_ids = {objective["id"] for objective in MANIFEST["lesson_objectives"]}
+    counts = Counter(objective for q in BANK.values() for objective in q["objective_ids"])
+    assert set(counts) == objective_ids
+    assert set(counts.values()) == {2, 3}
+    assert all(set(q["objective_ids"]) <= objective_ids for q in BANK.values())
+    assert all(q["points"] > 0 for q in BANK.values())
+
+    card_ids = {card["id"] for card in CARDS}
+    for lesson in all_lessons:
+        assert set(lesson["card_ids"]) <= card_ids
+        assert len({card["lesson_id"] for card in CARDS if card["id"] in lesson["card_ids"]}) == 1
+    for lesson_number in range(1, 9):
+        assert len([c for c in CARDS if c["lesson_id"] == f"{CID}-{lesson_number}"]) == 5
+
+    assert all(
+        s["reuse_mode"] == "link-only-reference"
+        and s["permissions"]["linking"] is True
+        and not any(s["permissions"][k] for k in ("quotation", "adaptation", "redistribution"))
+        and not s["imported_assets"]
+        for sid, s in REGISTRY.items()
+        if sid in SOURCE_IDS
+    )
+    assert {tuple(REGISTRY[sid]["mapped_courses"]) for sid in SOURCE_IDS} == {(CID,)}
+    assert all(set(module["source_ids"]) <= SOURCE_IDS for module in MANIFEST["modules"])
+    assert all(set(entry["source_ids"]) <= SOURCE_IDS for entry in SOURCE_MAP["modules"])
+
+    source_map_modules = {
+        module_id: set(entry["source_ids"])
+        for entry in SOURCE_MAP["modules"]
+        for module_id in [entry["module_id"]]
+    }
+    assert {
+        module["id"]: set(module["source_ids"]) for module in MANIFEST["modules"]
+    } == source_map_modules
+    for sid in SOURCE_IDS:
+        expected_modules = {
+            module_id
+            for module_id, ids in source_map_modules.items()
+            if sid in ids
+        }
+        assert set(REGISTRY[sid]["mapped_modules"]) == expected_modules, sid
+
+
+def test_assessments_cover_objectives_and_guided_project():
+    assessments = {a["id"]: a for a in MANIFEST["assessments"]}
+    assert {a["week"] for a in assessments.values()} == set(range(1, 9))
+    expected_points = {1: 9, 2: 10, 3: 8, 4: 12, 5: 9, 6: 12, 7: 22, 8: 0}
+    assert {a["week"]: a["points"] for a in assessments.values()} == expected_points
+    assert sum(a["points"] for a in assessments.values()) == 82
+    for assessment in assessments.values():
+        assert assessment["question_ids"] or assessment["type"] == "project"
+        assert set(assessment["question_ids"]) <= set(BANK)
+        if assessment["question_ids"]:
+            assert sum(BANK[q]["points"] for q in assessment["question_ids"]) == assessment["points"]
+
+    weeks = {week["week"]: week for week in MANIFEST["duration"]["weeks"]}
+    guide_lesson = next(
+        lesson
+        for module in MANIFEST["modules"]
+        for lesson in module["lessons"]
+        if "project guide" in lesson["title"].casefold()
+    )
+    assert guide_lesson["reading"].startswith("assignments/")
+    assert guide_lesson["id"] == f"{CID}-7"
+    rehearsal = next(a for a in assessments.values() if a["id"].endswith("project-rehearsal"))
+    assert set(guide_lesson["question_ids"]) <= set(rehearsal["question_ids"])
+    assert set(BANK[q]["objective_ids"][0] for q in rehearsal["question_ids"]) == {
+        f"{CID}-7-objective-1",
+        f"{CID}-7-objective-2",
+        f"{CID}-7-objective-3",
+        f"{CID}-8-objective-1",
+        f"{CID}-8-objective-2",
+        f"{CID}-8-objective-3",
+    }
+    assert weeks[7]["assessment_ids"] == [rehearsal["id"]]
+    project = assessments[f"{CID}-integrative-project"]
+    assert project["type"] == "project"
+    assert project["mode"] == "self-assessment"
+    assert project["points"] == 0
+    assert project["question_ids"] == []
+    assert weeks[8]["assessment_ids"] == [project["id"]]
+
+    milestone_ids = {case["id"] for case in CASES if ":project-m" in case["id"]}
+    assert milestone_ids == {f"{CID}:project-m{i}-{suffix}" for i, suffix in [
+        (1, "pipeline"), (2, "rehearsal"), (3, "candidates"), (4, "identifiability"), (5, "scope")
+    ]}
+    for case in CASES:
+        if ":project-m" in case["id"]:
+            assert sum(criterion["points"] for criterion in case["rubric"]) == 0
+            assert len(case["rubric"]) >= 3
+
+    track = next(
+        node
+        for node in CURRICULUM["degree_tracks"]
+        if node["id"] == "track-lab-facilities-energy-nuclear-materials"
+    )
+    assert CID in track["advanced_or_queued_course_ids"]
+    project_track = next(
+        project
+        for project in track["hands_on_projects"]
+        if project["id"] == "nuclear-ex-core-detector-shield-decay-heat-integration"
+    )
+    assert CID in project_track["course_ids"]
+
+
+NUM_CASES = [
+    (f"{CID}-1:mission-energy", 48.0 / 0.40 * 30.0 * 86400.0 / 1e6, ""),
+    (f"{CID}-1:coolant-flow", 120e6 / (5500.0 * 35.0), "kg/s"),
+    (f"{CID}-2:six-factor", 1.90 * 0.72 * 0.78 * 1.04 * 0.96 * 0.97, ""),
+    (f"{CID}-2:reactivity-pcm", (1.0025 - 1.0) / 1.0025 * 1e5, ""),
+    (f"{CID}-2:burnup", 900000.0 / 30000.0, ""),
+    (f"{CID}-3:surface-heat-flux", 18000.0 / (math.pi * 0.0095) / 1e6, ""),
+    (f"{CID}-3:channel-delta-t", 50000.0 / (0.350 * 5500.0), "K"),
+    (
+        f"{CID}-3:way-wigner",
+        0.0622 * (86400.0 ** -0.2 - (86400.0 + 365.0 * 86400.0) ** -0.2) * 100.0,
+        "%",
+    ),
+    (
+        f"{CID}-4:centerline-temp",
+        290.0
+        + 18000.0 / (2.0 * math.pi * 0.00475 * 30000.0)
+        + 18000.0 * math.log(0.00475 / 0.00420) / (2.0 * math.pi * 16.0)
+        + 18000.0 / (2.0 * math.pi * 0.00410 * 6000.0)
+        + 18000.0 / (4.0 * math.pi * 3.5),
+        "",
+    ),
+    (f"{CID}-4:gap-rise", 18000.0 / (2.0 * math.pi * 0.00410 * 6000.0), "K"),
+    (f"{CID}-4:dpa", 2.0e22 * 3000.0 * 1e-24, ""),
+    (
+        f"{CID}-5:multilayer-transmission",
+        1.05 * math.exp(-0.20 * 5.0) * 1.02 * math.exp(-0.25 * 2.0),
+        "",
+    ),
+    (
+        f"{CID}-5:inferred-activity",
+        1.5 / (0.35 * 0.85 * 1.05 * math.exp(-1.0) * 1.02 * math.exp(-0.5)),
+        "Bq",
+    ),
+    (
+        f"{CID}-5:source-term-proxy",
+        21.098741003874796 * 0.23897240151896837 * 1e-4,
+        "Bq/s",
+    ),
+    (f"{CID}-6:product-mass", 1000.0 * (0.0071 - 0.0025) / (0.045 - 0.0025), "kg"),
+    (f"{CID}-6:feed-factor", 100.0 * (0.045 - 0.0025) / (0.0071 - 0.0025), "kg"),
+    (f"{CID}-6:burnup-energy", 30.0 * 30000.0 * 8.64e10 / 1e15, ""),
+    (
+        f"{CID}-7:audit-activity",
+        1.2 / (0.35 * 0.85 * (1.05 * math.exp(-0.4) * 1.02 * math.exp(-0.25))),
+        "Bq",
+    ),
+    (
+        f"{CID}-7:audit-transmission",
+        1.05 * math.exp(-0.4) * 1.02 * math.exp(-0.25),
+        "",
+    ),
+    (
+        f"{CID}-7:audit-heat",
+        1e12
+        * (1.2 / (0.35 * 0.85 * (1.05 * math.exp(-0.4) * 1.02 * math.exp(-0.25))))
+        * 1.25
+        * MEV_TO_J,
+        "W",
+    ),
+    (
+        f"{CID}-8:memo-margin",
+        (10.0 - 7.214333560299964)
+        / (
+            7.214333560299964
+            * math.sqrt((0.05 / 1.2) ** 2 + 0.02**2 + 0.005**2 + 0.03**2)
+        ),
+        "",
+    ),
+]
+
+
+@pytest.mark.parametrize("qid,expected,unit", NUM_CASES)
+def test_numeric_items_recompute_and_grade(qid: str, expected: float, unit: str):
+    item = BANK[qid]
+    spec = item["solution_spec"]
+    assert spec["answer"] == pytest.approx(expected, abs=spec["tolerance"]), qid
+    assert grade(item, AttemptRequest(response=fmt(expected, unit))).correct, qid
+    wrong = expected * 1.25 + spec["tolerance"] * 3.0 + 1.0
+    assert not grade(item, AttemptRequest(response=fmt(wrong, unit))).correct, qid
+
+
+def test_data_interpretation_recompute_and_grade():
+    t5 = 1.05 * math.exp(-1.0) * 1.02 * math.exp(-0.5)
+    t7 = 1.05 * math.exp(-0.4) * 1.02 * math.exp(-0.25)
+    a7 = 1.2 / (0.35 * 0.85 * t7)
+    u = math.sqrt((0.05 / 1.2) ** 2 + 0.02**2 + 0.005**2 + 0.03**2)
+    expected = {
+        f"{CID}-1:unit-ledger": {"thermal_power_mw": 120.0, "energy_tj": 311.04},
+        f"{CID}-2:reactivity-units": {
+            "rho": (1.0025 - 1.0) / 1.0025,
+            "pcm": (1.0025 - 1.0) / 1.0025 * 1e5,
+            "dollars": ((1.0025 - 1.0) / 1.0025) / 0.0065,
+        },
+        f"{CID}-3:decay-heat-energy": {
+            "fraction_percent": NUM_CASES[7][1],
+            "power_mw": NUM_CASES[7][1] / 100.0 * 3000.0,
+        },
+        f"{CID}-4:thermal-resistance": {
+            "film_rise_k": 18000.0 / (2.0 * math.pi * 0.00475 * 30000.0),
+            "clad_rise_k": 18000.0 * math.log(0.00475 / 0.00420) / (2.0 * math.pi * 16.0),
+            "total_rise_k": NUM_CASES[8][1] - 290.0,
+        },
+        f"{CID}-5:transmission-tradeoff": {
+            "layer1_t": 1.05 * math.exp(-1.0),
+            "layer2_t": 1.02 * math.exp(-0.5),
+            "total_t": t5,
+        },
+        f"{CID}-6:mass-balance": {
+            "product_kg": 1000.0 * (0.0071 - 0.0025) / (0.045 - 0.0025),
+            "tails_kg": 1000.0 - 1000.0 * (0.0071 - 0.0025) / (0.045 - 0.0025),
+            "closure_kg": 0.0,
+        },
+        f"{CID}-7:audit-uncertainty": {
+            "combined_rel_percent": u * 100.0,
+            "activity_sigma_bq": u * a7,
+            "screen_margin_bq": 10.0 - a7,
+        },
+        f"{CID}-8:memo-classify": {"activity_class": 0, "gap_class": 2, "mu_b_class": 3},
+    }
+    for qid, fields in expected.items():
+        item = BANK[qid]
+        specs = {spec["id"]: spec for spec in item["solution_spec"]["field_specs"]}
+        response = {}
+        for fid, spec in specs.items():
+            value = fields[fid]
+            if spec["type"] == "numeric":
+                assert spec["answer"] == pytest.approx(value, abs=spec["tolerance"]), (qid, fid)
+                response[fid] = fmt(value)
+            else:
+                assert spec["answer"] == value, (qid, fid)
+                response[fid] = str(value)
+        assert grade(item, AttemptRequest(response=response)).correct, qid
+
+
+def test_choice_and_structured_items_grade():
+    for qid, item in sorted(BANK.items()):
+        if item["type"] == "single_choice":
+            ans = item["solution_spec"]["answer"]
+            assert grade(item, AttemptRequest(response=ans)).correct, qid
+            assert not grade(item, AttemptRequest(response=(ans + 1) % len(item["options"]))).correct, qid
+        elif item["type"] == "multiple_select":
+            ans = item["solution_spec"]["answer"]
+            assert grade(item, AttemptRequest(response=ans)).correct, qid
+            wrong = [i for i in range(len(item["options"])) if i not in ans]
+            assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+        elif item["type"] == "structured":
+            assert {field["id"] for field in item["response_fields"]} == {
+                criterion["id"] for criterion in item["solution_spec"]["rubric"]
+            }
+            for field in item["solution_spec"]["field_specs"]:
+                if field["type"] == "single_choice":
+                    response = {}
+                    for other in item["solution_spec"]["field_specs"]:
+                        response[other["id"]] = str(other["answer"])
+                    assert grade(item, AttemptRequest(response=response)).correct, qid
+
+
+def test_csv_fixtures_recompute_and_screen():
+    audit = {row["candidate_id"]: audit_row(row) for row in load_csv("labs/integrated-audit-synthetic.csv")}
+    assert set(audit) == {"A1", "A2", "A3", "A4"}
+    assert audit["A1"]["activity"] == pytest.approx(6.0119, abs=1e-3)
+    assert audit["A1"]["centerline"] == pytest.approx(794.75, abs=0.05)
+    assert audit["A1"]["heat"] == pytest.approx(1.2040, abs=1e-3)
+    assert failed_screens(audit["A1"]) == set()
+    assert failed_screens(audit["A2"]) == {"transmission"}
+    assert audit["A4"]["activity"] is None and audit["A4"]["heat"] is None
+    assert {"rate"} <= failed_screens(audit["A4"])
+
+    rehearsal = {row["candidate_id"]: audit_row(row) for row in load_csv("assignments/capstone-rehearsal.csv")}
+    assert set(rehearsal) == {"R1", "R2"}
+    assert rehearsal["R1"]["activity"] == pytest.approx(6.0119, abs=1e-3)
+    assert rehearsal["R1"]["centerline"] == pytest.approx(794.75, abs=0.05)
+    assert failed_screens(rehearsal["R1"]) == set()
+    assert rehearsal["R2"]["centerline"] == pytest.approx(984.04, abs=0.1)
+    assert failed_screens(rehearsal["R2"]) == {"rate", "transmission", "thermal"}
+
+    candidates = {
+        row["candidate_id"]: audit_row(row)
+        for row in load_csv("assessment-specs/integration-audit-candidates.csv")
+    }
+    assert set(candidates) == {"P1", "P2", "P3", "P4"}
+    assert candidates["P1"]["activity"] == pytest.approx(7.2143, abs=1e-3)
+    assert candidates["P1"]["centerline"] == pytest.approx(763.21, abs=0.1)
+    assert failed_screens(candidates["P1"]) == set()
+    assert failed_screens(candidates["P2"]) == {"activity"}
+    assert failed_screens(candidates["P3"]) == {"transmission", "thermal"}
+    assert candidates["P4"]["activity"] is None
+    assert {"rate"} <= failed_screens(candidates["P4"])
+
+    fuel = {row["case_id"]: row for row in load_csv("labs/fuel-cycle-mass-balance-synthetic.csv")}
+    assert set(fuel) == {"FC1", "FC2", "FC3", "FC4"}
+    fc1 = fuel["FC1"]
+    f = float(fc1["feed_mass_kg"])
+    xf = float(fc1["feed_assay_mass_fraction"])
+    xp = float(fc1["product_assay_mass_fraction"])
+    xw = float(fc1["tails_assay_mass_fraction"])
+    product = f * (xf - xw) / (xp - xw)
+    assert product == pytest.approx(108.235294, abs=1e-6)
+    assert f - product - (f - product) == pytest.approx(0.0, abs=1e-12)
+    burnup_energy = float(fc1["burnup_MWd_per_kg"]) * float(fc1["heavy_metal_kg"]) * 8.64e10 / 1e15
+    assert burnup_energy == pytest.approx(77.76, abs=1e-9)
+    activity0 = float(fc1["specific_activity_Bq_per_kg"]) * float(fc1["heavy_metal_kg"])
+    activity = activity0 * math.exp(
+        -math.log(2.0) * float(fc1["cooling_days"]) / float(fc1["half_life_days"])
+    )
+    assert activity == pytest.approx(3.75e13, rel=1e-9)
+    heat = activity * float(fc1["decay_energy_MeV"]) * MEV_TO_J
+    assert heat == pytest.approx(4.806, abs=1e-3)
+
+
+def test_tolerances_reject_nonphysical_tiny_answers_and_feedback_matches_solutions():
+    for qid, item in BANK.items():
+        if item["type"] == "numeric":
+            specs = [item["solution_spec"]]
+        elif item["type"] == "data_interpretation":
+            specs = item["solution_spec"]["field_specs"]
+        else:
+            continue
+        for spec in specs:
+            if spec.get("type", "numeric") != "numeric":
+                continue
+            answer = abs(float(spec["answer"]))
+            if answer > 0:
+                assert 0 < spec["tolerance"] < answer, (qid, spec["id"])
+
+    rho_spec = BANK[f"{CID}-2:reactivity-units"]["solution_spec"]["field_specs"][0]
+    assert rho_spec["tolerance"] == 1e-6
+    for bad in ("0", "-0.001", "0.01"):
+        assert not grade(
+            BANK[f"{CID}-2:reactivity-units"], AttemptRequest(response={"rho": bad, "pcm": "249.3766", "dollars": "0.38366"})
+        ).correct
+    source_spec = BANK[f"{CID}-5:source-term-proxy"]["solution_spec"]
+    assert source_spec["tolerance"] == 1e-9
+    for bad in ("0", "-0.0005"):
+        response = bad
+        assert not grade(BANK[f"{CID}-5:source-term-proxy"], AttemptRequest(response=response)).correct
+
+    assert "7.2143" in BANK[f"{CID}-7:audit-activity"]["feedback"]["solution"]
+    assert "16.8790" not in BANK[f"{CID}-7:audit-activity"]["feedback"]["solution"]
+    uncertainty = BANK[f"{CID}-7:audit-uncertainty"]["feedback"]["solution"]
+    assert "0.39915" in uncertainty and "2.78567" in uncertainty
+    assert "0.9339" not in uncertainty and "-6.8790" not in uncertainty
+    assert "0.60311" in BANK[f"{CID}-3:surface-heat-flux"]["feedback"]["solution"]
+    screens = BANK[f"{CID}-7:audit-screens"]
+    assert all(token in screens["prompt"] for token in ("0.6829", "2.461", "0.493"))
+    assert "rate, transmission and thermal" in screens["response_fields"][1]["options"][0]
+    evidence = screens["solution_spec"]["rubric"][1]["evidence"]
+    assert any("0.6829" in item for item in evidence)
+    assert any("2.461" in item for item in evidence)
+    assert any("0.493" in item for item in evidence)
+
+
+def test_nuclear_source_rights_and_urls_are_specific_and_current():
+    mit = REGISTRY["nsic-mit-ocw-22-02"]
+    iaea = REGISTRY["nsic-iaea-nuclear-energy"]
+    xcom = REGISTRY["nsic-nist-xcom"]
+    assert "CC-BY-NC-SA-4.0" in mit["license"]
+    assert "Public domain" not in mit["license"]
+    assert "IAEA copyright" in iaea["license"]
+    assert xcom["url"] == "https://www.nist.gov/pml/xcom-photon-cross-sections-database"
+    for sid in SOURCE_IDS:
+        url = REGISTRY[sid]["url"]
+        assert "sites/prod/files/2013/06/f2" not in url
+        assert url.startswith("https://")
+
+
+def test_readings_state_boundaries_and_no_imported_assets():
+    for module in MANIFEST["modules"]:
+        text = (COURSE / module["lessons"][0]["reading"]).read_text(encoding="utf-8")
+        assert "## Derivation" in text
+        assert "## Fully worked example" in text
+        assert "## Limits" in text or "## Out of scope" in text
+    for entry in SOURCE_MAP["modules"]:
+        text = (COURSE / entry["reading"]).read_text(encoding="utf-8")
+        for sid in entry["source_ids"]:
+            assert sid in text, (entry["module_id"], sid)
+    syllabus = (COURSE / "syllabus.md").read_text(encoding="utf-8")
+    assert len(re.findall(r"^\| [1-8] \|", syllabus, flags=re.MULTILINE)) == 8
+    assert MANIFEST["version"] in syllabus
+    assert "NIST XCOM" in syllabus and "NIST ESTAR" not in syllabus
+
+
+def test_capstone_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (
+            f"{CID}-1:symbolic-mission-coolant-flow",
+            "(P_e / eta_th) / (c_p * dT)",
+            "(P_e * eta_th) / (c_p * dT)",
+        ),
+        (
+            f"{CID}-2:symbolic-reactivity-dollars",
+            "(1 - 1 / k) / beta_eff",
+            "(k - 1) / beta_eff",
+        ),
+    ]
+    for qid, equiv, wrong in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        assert grade(item, AttemptRequest(response=item["solution_spec"]["expression"])).correct, qid
+        assert grade(item, AttemptRequest(response=equiv)).correct, qid
+        assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+    for qid in (
+        f"{CID}-4:graph-pin-centerline-scaling",
+        f"{CID}-6:graph-burnup-irradiation-scaling",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        obs = {o["id"]: o for o in item["graph_spec"]["observations"]}
+        for p in pts:
+            assert p["x"] == obs[p["id"]]["x"]
+            assert p["y"] == pytest.approx(sum(obs[p["id"]]["values"]) / len(obs[p["id"]]["values"]))
+        good = {**{f"{p['id']}_x": str(p["x"]) for p in pts}, **{f"{p['id']}_y": str(p["y"]) for p in pts}}
+        bad = {**{f"{p['id']}_x": str(p["x"] + 100) for p in pts}, **{f"{p['id']}_y": str(p["y"] + 100) for p in pts}}
+        assert grade(item, AttemptRequest(response=good)).correct, qid
+        assert grade(item, AttemptRequest(response=bad)).score == 0, qid

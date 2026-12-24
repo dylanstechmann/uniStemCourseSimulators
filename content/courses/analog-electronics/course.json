@@ -6,7 +6,7 @@
   "domain": "Electrical engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,8 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Analog Electronics course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV amplifier bias/bandwidth/noise virtual lab, 1 optional sensor AFE design project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 6.012 / 6.301 / Sedra-Smith quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/hardware-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative analog-electronics:case rubric while preserving partial, unreviewed, formative-only status."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 6.012 / 6.301 / Sedra-Smith quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/hardware-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative analog-electronics:case rubric while preserving partial, unreviewed, formative-only status.",
+      "2026-12-24 (0.3.0): Added 4 original formative items (2 symbolic rational-expression checks on source-degenerated CS MOSFET gain and negative-feedback closed-loop gain; 2 interactive SVG coordinate-graph checks on diode small-signal conductance scaling and op-amp gain-bandwidth product trade-off; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-clinical/non-tape-out scope exclusions."
     ]
   },
   "prerequisites": {
@@ -660,7 +661,8 @@
             "analog-electronics-1:diode-models-select",
             "analog-electronics-1:diffusion-cap",
             "analog-electronics-1:series-resistance-limit",
-            "analog-electronics-1:deep-deriv-calc"
+            "analog-electronics-1:deep-deriv-calc",
+            "analog-electronics-1:graph-diode-small-signal-conductance"
           ],
           "card_ids": [
             "analog-electronics-1-card-1",
@@ -845,7 +847,8 @@
             "analog-electronics-6:mos-amp-select",
             "analog-electronics-6:cg-rin",
             "analog-electronics-6:gm-id-tradeoff",
-            "analog-electronics-6:deep-deriv-calc"
+            "analog-electronics-6:deep-deriv-calc",
+            "analog-electronics-6:symbolic-cs-degenerated-gain"
           ],
           "card_ids": [
             "analog-electronics-6-card-1",
@@ -1030,7 +1033,8 @@
             "analog-electronics-11:feedback-select",
             "analog-electronics-11:pm60-ratio",
             "analog-electronics-11:pole-splitting",
-            "analog-electronics-11:deep-deriv-calc"
+            "analog-electronics-11:deep-deriv-calc",
+            "analog-electronics-11:symbolic-feedback-closed-loop-gain"
           ],
           "card_ids": [
             "analog-electronics-11-card-1",
@@ -1067,7 +1071,8 @@
             "analog-electronics-12:opamp-select",
             "analog-electronics-12:noise-bw-factor",
             "analog-electronics-12:slew-vs-gbw",
-            "analog-electronics-12:deep-deriv-calc"
+            "analog-electronics-12:deep-deriv-calc",
+            "analog-electronics-12:graph-opamp-gbw-bandwidth"
           ],
           "card_ids": [
             "analog-electronics-12-card-1",
@@ -1276,9 +1281,10 @@
         "analog-electronics-1:diode-models-select",
         "analog-electronics-1:diffusion-cap",
         "analog-electronics-1:series-resistance-limit",
-        "analog-electronics-1:deep-deriv-calc"
+        "analog-electronics-1:deep-deriv-calc",
+        "analog-electronics-1:graph-diode-small-signal-conductance"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "analog-electronics-2-practice",
@@ -1396,9 +1402,10 @@
         "analog-electronics-6:mos-amp-select",
         "analog-electronics-6:cg-rin",
         "analog-electronics-6:gm-id-tradeoff",
-        "analog-electronics-6:deep-deriv-calc"
+        "analog-electronics-6:deep-deriv-calc",
+        "analog-electronics-6:symbolic-cs-degenerated-gain"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analog-electronics-7-practice",
@@ -1516,9 +1523,10 @@
         "analog-electronics-11:feedback-select",
         "analog-electronics-11:pm60-ratio",
         "analog-electronics-11:pole-splitting",
-        "analog-electronics-11:deep-deriv-calc"
+        "analog-electronics-11:deep-deriv-calc",
+        "analog-electronics-11:symbolic-feedback-closed-loop-gain"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "analog-electronics-12-practice",
@@ -1540,9 +1548,10 @@
         "analog-electronics-12:opamp-select",
         "analog-electronics-12:noise-bw-factor",
         "analog-electronics-12:slew-vs-gbw",
-        "analog-electronics-12:deep-deriv-calc"
+        "analog-electronics-12:deep-deriv-calc",
+        "analog-electronics-12:graph-opamp-gbw-bandwidth"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "analog-electronics-13-lab",
@@ -1725,10 +1734,15 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Deepened 12 core readings (modules 01-12) with first-principles KaTeX derivations, scaling/regime tables, and hardware-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114), 12 retrieval cards (68 -> 80), and a deepened analog-electronics:case rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 1, 6, 11, and 12. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.3.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All semiconductor parameters, amplifier traces, Miller capacitances, noise floors, and AFE candidates are synthetic teaching models rather than experimental silicon measurements.",
     "High-voltage AC mains safety isolation, switched-mode power-converter magnetics, foundry IC tape-out fabrication recipes, clinical medical-device regulatory approval (FDA/EMA), human patient-contact isolation testing, and commercial product distribution are explicitly out of scope.",

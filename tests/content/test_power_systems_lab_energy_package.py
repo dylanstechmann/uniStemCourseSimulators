@@ -1,4 +1,4 @@
-"""Electrical Power, Microgrids & Facility Energy Systems 0.2.0 validation, provenance, CSV & recalculations."""
+"""Electrical Power, Microgrids & Facility Energy Systems 0.3.0 validation, provenance, CSV & recalculations."""
 
 from __future__ import annotations
 
@@ -434,7 +434,7 @@ def expected_di_map() -> dict[str, dict[str, object]]:
 
 
 def test_power_systems_package_structure_provenance_and_exclusions():
-    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.2.0", "partial")
+    assert (MANIFEST["id"], MANIFEST["version"], MANIFEST["maturity"]) == (CID, "0.3.0", "partial")
     assert MANIFEST["review"]["status"] == "unreviewed"
     assert MANIFEST["grading_policy"]["mode"] == "formative-only"
     assert MANIFEST["workload"]["estimated_total_hours"] is None
@@ -442,7 +442,9 @@ def test_power_systems_package_structure_provenance_and_exclusions():
     assert MANIFEST["prerequisites"]["recommended_course_ids"] == []
     assert len(MANIFEST["modules"]) == 16 and len(MANIFEST["duration"]["weeks"]) == 14
     assert len(MANIFEST["outcomes"]) == 6 and len(MANIFEST["lesson_objectives"]) == 48
-    assert len(BANK) == 108 and len(CARDS) == 76 and len(CASES) == 6
+    assert len(BANK) == 112 and len(CARDS) == 76 and len(CASES) == 6
+    assert sum(1 for q in BANK.values() if q["type"] == "symbolic") >= 2
+    assert sum(1 for q in BANK.values() if q["type"] == "graph") >= 2
     assert len({q["type"] for q in BANK.values()}) >= 4
     assert {qid for qid, q in BANK.items() if q["type"] == "numeric"} == set(expected_numeric_map())
     lesson_qids = {
@@ -639,3 +641,42 @@ def test_power_systems_csv_lab_rehearsal_and_project_candidates():
     )
     assert "P_A" in guide and "P_D" in guide
     assert "P_B" in guide and "21.62" in guide
+
+
+def test_power_systems_symbolic_and_graph_items_grade():
+    symbolic_cases = [
+        (
+            f"{CID}-3:symbolic-feeder-voltage-drop-ratio",
+            "P * R / V^2 + Q * X / V^2",
+            "(P * R + Q * X) / V",
+        ),
+        (
+            f"{CID}-9:symbolic-microgrid-autonomy-duration",
+            "(E_usable / P_load) * eta_inv",
+            "E_usable / (eta_inv * P_load)",
+        ),
+    ]
+    for qid, equiv, wrong in symbolic_cases:
+        item = BANK[qid]
+        assert item["type"] == "symbolic"
+        assert grade(item, AttemptRequest(response=item["solution_spec"]["expression"])).correct, qid
+        assert grade(item, AttemptRequest(response=equiv)).correct, qid
+        assert not grade(item, AttemptRequest(response=wrong)).correct, qid
+
+    for qid in (
+        f"{CID}-7:graph-inverter-fp-droop-curve",
+        f"{CID}-8:graph-battery-ohmic-loss-scaling",
+    ):
+        item = BANK[qid]
+        assert item["type"] == "graph"
+        pts = item["solution_spec"]["points"]
+        good = {
+            **{f"{p['id']}_x": str(p["x"]) for p in pts},
+            **{f"{p['id']}_y": str(p["y"]) for p in pts},
+        }
+        bad = {
+            **{f"{p['id']}_x": str(p["x"] + 100) for p in pts},
+            **{f"{p['id']}_y": str(p["y"] + 100) for p in pts},
+        }
+        assert grade(item, AttemptRequest(response=good)).correct, qid
+        assert grade(item, AttemptRequest(response=bad)).score == 0, qid

@@ -6,7 +6,7 @@
   "domain": "Nuclear engineering",
   "level": "Year 3",
   "maturity": "partial",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "license": "CC-BY-4.0",
   "content_origin": {
     "kind": "original",
@@ -15,7 +15,9 @@
     "migration_version": null,
     "modifications": [
       "2026-12-14 (0.1.0): Initial AI-assisted original Nuclear Engineering course package across 14 proposed weeks (17 modules/lessons, 102 practice items with 17 seeded authored-variants-v1 variants, 68 retrieval cards, 1 synthetic CSV criticality/kinetics/shielding virtual lab, 1 optional coupled core-shielding project guide with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries). All third-party comparators and references are strictly link-only; no external prose, figures, problems, or datasets imported.",
-      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 22.01 / 22.05 / 22.06 / Lamarsh-Baratta / Duderstadt-Hamilton quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics (fixing an odd KaTeX delimiter in module 07, the reflector-savings arctan argument in module 06, and the post-shutdown xenon peak-time formula in module 08); added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative nuclear-engineering:case rubric while preserving partial, unreviewed, formative-only status."
+      "2026-12-19 (0.2.0): Deepened 12 core readings (modules 01-12) to MIT 22.01 / 22.05 / 22.06 / Lamarsh-Baratta / Duderstadt-Hamilton quantitative rigor with step-by-step first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics (fixing an odd KaTeX delimiter in module 07, the reflector-savings arctan argument in module 06, and the post-shutdown xenon peak-time formula in module 08); added 12 derivation-level numeric practice items (102 -> 114 total, preserving 17 variants), 12 retrieval cards (68 -> 80 total), and a deepened quantitative nuclear-engineering:case rubric while preserving partial, unreviewed, formative-only status.",
+      "2026-12-23 (0.3.0): Corrected NE14 burnup unit conversion and the uncollided-shielding conservatism statement; corrected NE15 buckling separation to 2733.7 pcm, the 1.67x condition, approximately 2.7-sigma conditioning at 100x smaller spacing, and prompt-jump/period identifiability. Added current review-driven metadata without changing the 17 modules, 114 practice items, 80 cards or 6 Case entries.",
+      "2026-12-24 (0.4.0): Added 4 original formative items (2 symbolic rational-expression checks on macroscopic neutron mean free path and sub-prompt-critical prompt-jump ratio; 2 interactive SVG coordinate-graph checks on bare-core buckling k_eff and equilibrium xenon-135 reactivity saturation; 114 -> 118 items) while preserving partial, unreviewed, formative-only status and non-operational/non-licensing scope exclusions."
     ]
   },
   "prerequisites": {
@@ -701,7 +703,8 @@
             "nuclear-engineering-2:cross-section-facts",
             "nuclear-engineering-2:capture-fission-alpha",
             "nuclear-engineering-2:survival-prob",
-            "nuclear-engineering-2:doppler-width-ev"
+            "nuclear-engineering-2:doppler-width-ev",
+            "nuclear-engineering-2:symbolic-macroscopic-mfp"
           ],
           "card_ids": [
             "nuclear-engineering-2-card-1",
@@ -812,7 +815,8 @@
             "nuclear-engineering-5:criticality-factors-select",
             "nuclear-engineering-5:slab-buckling",
             "nuclear-engineering-5:minimum-buckling-shape",
-            "nuclear-engineering-5:optimal-cylinder-height"
+            "nuclear-engineering-5:optimal-cylinder-height",
+            "nuclear-engineering-5:graph-buckling-keff-curve"
           ],
           "card_ids": [
             "nuclear-engineering-5-card-1",
@@ -886,7 +890,8 @@
             "nuclear-engineering-7:kinetics-select",
             "nuclear-engineering-7:negative-step-jump",
             "nuclear-engineering-7:prompt-supercritical-period",
-            "nuclear-engineering-7:multigroup-effective-lambda"
+            "nuclear-engineering-7:multigroup-effective-lambda",
+            "nuclear-engineering-7:symbolic-prompt-jump-ratio"
           ],
           "card_ids": [
             "nuclear-engineering-7-card-1",
@@ -923,7 +928,8 @@
             "nuclear-engineering-8:feedback-poison-select",
             "nuclear-engineering-8:overmoderated-sign",
             "nuclear-engineering-8:xenon-peak-cause",
-            "nuclear-engineering-8:xenon-peak-time-h"
+            "nuclear-engineering-8:xenon-peak-time-h",
+            "nuclear-engineering-8:graph-xenon-saturation-worth"
           ],
           "card_ids": [
             "nuclear-engineering-8-card-1",
@@ -1237,7 +1243,7 @@
           "id": "nuclear-engineering-16",
           "title": "Case Analysis: Model Discrimination & Parameter Identifiability in Synthetic Nuclear Systems",
           "reading": "modules/15-model-identifiability-case-analysis.md",
-          "worked_example": "Two models (C1: k_inf=1.180, M^2=60.0 cm^2; C2: k_inf=1.240, M^2=80.0 cm^2) both give k_eff=1.000 at B_g^2=3.00 × 10⁻³ cm^-2, yet separate by 2200 pcm (0.9077 vs. 0.8857) at B_g^2=5.00 × 10⁻³ cm^-2, proving multi-geometry probes break buckling degeneracy.",
+          "worked_example": "Two models (C1: k_inf=1.180, M^2=60.0 cm^2; C2: k_inf=1.240, M^2=80.0 cm^2) both give k_eff=1.000 at B_g^2=3.00 × 10⁻³ cm^-2, yet separate by 2733.7 pcm in reactivity (0.9077 vs. 0.8857; delta k = 0.02198) at B_g^2=5.00 × 10⁻³ cm^-2, proving multi-geometry probes break buckling degeneracy.",
           "objectives": [
             "nuclear-engineering-16-objective-1",
             "nuclear-engineering-16-objective-2",
@@ -1306,9 +1312,10 @@
         "nuclear-engineering-2:cross-section-facts",
         "nuclear-engineering-2:capture-fission-alpha",
         "nuclear-engineering-2:survival-prob",
-        "nuclear-engineering-2:doppler-width-ev"
+        "nuclear-engineering-2:doppler-width-ev",
+        "nuclear-engineering-2:symbolic-macroscopic-mfp"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-3-practice",
@@ -1378,9 +1385,10 @@
         "nuclear-engineering-5:criticality-factors-select",
         "nuclear-engineering-5:slab-buckling",
         "nuclear-engineering-5:minimum-buckling-shape",
-        "nuclear-engineering-5:optimal-cylinder-height"
+        "nuclear-engineering-5:optimal-cylinder-height",
+        "nuclear-engineering-5:graph-buckling-keff-curve"
       ],
-      "points": 11
+      "points": 14
     },
     {
       "id": "nuclear-engineering-6-practice",
@@ -1426,9 +1434,10 @@
         "nuclear-engineering-7:kinetics-select",
         "nuclear-engineering-7:negative-step-jump",
         "nuclear-engineering-7:prompt-supercritical-period",
-        "nuclear-engineering-7:multigroup-effective-lambda"
+        "nuclear-engineering-7:multigroup-effective-lambda",
+        "nuclear-engineering-7:symbolic-prompt-jump-ratio"
       ],
-      "points": 10
+      "points": 11
     },
     {
       "id": "nuclear-engineering-8-practice",
@@ -1450,9 +1459,10 @@
         "nuclear-engineering-8:feedback-poison-select",
         "nuclear-engineering-8:overmoderated-sign",
         "nuclear-engineering-8:xenon-peak-cause",
-        "nuclear-engineering-8:xenon-peak-time-h"
+        "nuclear-engineering-8:xenon-peak-time-h",
+        "nuclear-engineering-8:graph-xenon-saturation-worth"
       ],
-      "points": 10
+      "points": 13
     },
     {
       "id": "nuclear-engineering-9-practice",
@@ -1731,10 +1741,20 @@
       "version": "0.2.0",
       "date": "2026-12-19",
       "summary": "Deepened 12 core readings (modules 01-12) with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics; added 12 derivation-level numeric practice items (102 -> 114), 12 retrieval cards (68 -> 80), and a deepened nuclear-engineering:case rubric. Remains partial, unreviewed, and formative-only."
+    },
+    {
+      "version": "0.3.0",
+      "date": "2026-12-23",
+      "summary": "2026-12-23 (0.3.0): Corrected NE14 burnup unit conversion and the uncollided-shielding conservatism statement; corrected NE15 buckling separation to 2733.7 pcm, the 1.67x condition, approximately 2.7-sigma conditioning at 100x smaller spacing, and prompt-jump/period identifiability. Added current review-driven metadata without changing the 17 modules, 114 practice items, 80 cards or 6 Case entries."
+    },
+    {
+      "version": "0.4.0",
+      "date": "2026-12-24",
+      "summary": "Added 2 symbolic rational-expression items and 2 interactive SVG graph items to the public practice bank (114 -> 118 items) across Lessons 2, 5, 7, and 8. Remains partial, unreviewed, and formative-only."
     }
   ],
   "limitations": [
-    "This package is an unreviewed, formative-only educational simulation (version 0.2.0); it provides no university credit, credential, or semester equivalency.",
+    "This package is an unreviewed, formative-only educational simulation (version 0.4.0); it provides no university credit, credential, or semester equivalency.",
     "Total and weekly learner workload remain unmeasured (null).",
     "All cores, cross sections, flux traces, thermal resistances, buildup coefficients, and radiation-damage parameters are synthetic teaching models rather than experimental measurements.",
     "Reactor operating authorization, NRC or international regulatory licensing, operational startup/scram/control-rod recipes, isotopic enrichment or weapons-proliferation design, human biological radiation dosing, clinical radiotherapy, and commercial facility distribution are explicitly out of scope.",
