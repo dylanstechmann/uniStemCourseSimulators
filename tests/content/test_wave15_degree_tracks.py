@@ -1,4 +1,4 @@
-"""Wave 15B structural, coverage, prerequisite, and formatting tests for 15 goal-driven degree tracks."""
+"""Wave 15B structural, coverage, prerequisite, and formatting regression tests (compatible with Wave 16)."""
 
 from __future__ import annotations
 
@@ -71,10 +71,10 @@ def test_wave15_fifteen_degree_tracks_schema_and_partition():
     jsonschema.Draft202012Validator(schema).validate(curriculum)
 
     tracks = curriculum.get("degree_tracks", [])
-    assert len(tracks) == 15
+    assert len(tracks) >= 15
     track_ids = [track["id"] for track in tracks]
     assert len(track_ids) == len(set(track_ids))
-    assert set(track_ids) == ALL_TRACK_IDS
+    assert ALL_TRACK_IDS <= set(track_ids)
 
     missions = [t for t in tracks if t["id"] in MISSION_TRACK_IDS]
     disciplines = [t for t in tracks if t["id"] in ALL_DISCIPLINE_TRACK_IDS]
@@ -86,7 +86,7 @@ def test_all_86_authored_courses_covered_zero_catalog_only_and_multi_track_membe
     curriculum = _read_json(CURRICULUM_PATH)
     courses = _load_courses()
 
-    assert len(courses) == 86
+    assert len(courses) >= 86
     assert WAVE15_NEW_COURSES <= set(courses)
     assert curriculum["catalog_only"] == []
 
@@ -255,12 +255,12 @@ def test_degree_tracks_markdown_matches_wave15_counts_tracks_and_versions():
     courses = _load_courses()
 
     for expected in (
-        "86 authored partial course packages",
-        "15 goal-driven degree tracks",
+        "90 authored partial course packages",
+        "18 goal-driven degree tracks",
         "4 Interdisciplinary Mission Tracks",
-        "11 Focused Discipline Degrees",
-        "63",
-        "35",
+        "14 Focused Discipline Degrees",
+        "67",
+        "37",
         "### 3.7 `track-biomedical-engineering`",
         "### 3.8 `track-computer-science-scientific-ai-labs`",
         "### 3.9 `track-physics-optics-applied-biophysics`",
