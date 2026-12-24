@@ -1,0 +1,727 @@
+{
+  "schema_version": "1.0",
+  "course_id": "radiation-detection-measurement",
+  "license": "CC-BY-4.0",
+  "cards": [
+    {
+      "id": "radiation-detection-measurement-1-card-1",
+      "lesson_id": "radiation-detection-measurement-1",
+      "objective_ids": [
+        "radiation-detection-measurement-1-objective-1"
+      ],
+      "front": "Define activity and how it relates to a gamma emission rate.",
+      "back": "Activity A is transformations per second (Bq); the gamma emission rate of a line is A times its emission probability P_gamma; after time t, A = A0*exp(-ln2*t/T_half)."
+    },
+    {
+      "id": "radiation-detection-measurement-1-card-2",
+      "lesson_id": "radiation-detection-measurement-1",
+      "objective_ids": [
+        "radiation-detection-measurement-1-objective-2"
+      ],
+      "front": "Which detector class suits alpha, gamma and neutron radiation respectively?",
+      "back": "Alphas: thin-window gas proportional or silicon surface-barrier detectors. Gammas: high-Z/high-density scintillators or semiconductors (NaI(Tl), HPGe). Neutrons: conversion detectors (He-3, BF3, Li-6) with moderation for fast neutrons."
+    },
+    {
+      "id": "radiation-detection-measurement-1-card-3",
+      "lesson_id": "radiation-detection-measurement-1",
+      "objective_ids": [
+        "radiation-detection-measurement-1-objective-3"
+      ],
+      "front": "Distinguish intrinsic, geometric and absolute peak efficiency.",
+      "back": "Intrinsic peak efficiency is the probability an incident gamma creates a full-energy-peak count; geometric efficiency is the fraction of emitted radiation intersecting the detector; absolute peak efficiency combines intrinsic and geometric factors plus window/dead-time transmission."
+    },
+    {
+      "id": "radiation-detection-measurement-1-card-4",
+      "lesson_id": "radiation-detection-measurement-1",
+      "objective_ids": [
+        "radiation-detection-measurement-1-objective-3"
+      ],
+      "front": "What does an isotropic point source's uncollided fluence rate scale as?",
+      "back": "Fluence rate phi = A*P_gamma/(4*pi*d^2), so it falls as 1/d^2 with distance before attenuation and scattering corrections."
+    },
+    {
+      "id": "radiation-detection-measurement-1-card-5",
+      "lesson_id": "radiation-detection-measurement-1",
+      "objective_ids": [
+        "radiation-detection-measurement-1-objective-3"
+      ],
+      "front": "Why must detector efficiency be calibrated rather than assumed constant?",
+      "back": "Efficiency depends on gamma energy, detector material and size, source-detector geometry, attenuation in source/holder and discriminator thresholds; it is measured with traceable sources in the actual geometry."
+    },
+    {
+      "id": "radiation-detection-measurement-2-card-1",
+      "lesson_id": "radiation-detection-measurement-2",
+      "objective_ids": [
+        "radiation-detection-measurement-2-objective-1"
+      ],
+      "front": "Define linear and mass attenuation coefficients and half-value layer.",
+      "back": "mu = n*sigma has units cm^-1; mu/rho is the mass attenuation coefficient in cm^2/g with mu = (mu/rho)*rho; the half-value layer is ln2/mu."
+    },
+    {
+      "id": "radiation-detection-measurement-2-card-2",
+      "lesson_id": "radiation-detection-measurement-2",
+      "objective_ids": [
+        "radiation-detection-measurement-2-objective-1"
+      ],
+      "front": "Which photon mechanism dominates at low energy/high Z, intermediate energy/low Z and above 1.022 MeV?",
+      "back": "Photoelectric absorption dominates at low energy and high Z; Compton scattering dominates at intermediate energies in low-Z material; pair production becomes important above 1.022 MeV and grows with energy and Z."
+    },
+    {
+      "id": "radiation-detection-measurement-2-card-3",
+      "lesson_id": "radiation-detection-measurement-2",
+      "objective_ids": [
+        "radiation-detection-measurement-2-objective-2"
+      ],
+      "front": "When is broad-beam transmission larger than exp(-mu*x)?",
+      "back": "When scattered photons are redirected into the detector; this is modeled as T = B*exp(-mu*x) with buildup factor B >= 1, so broad-beam transmission exceeds the narrow-beam estimate."
+    },
+    {
+      "id": "radiation-detection-measurement-2-card-4",
+      "lesson_id": "radiation-detection-measurement-2",
+      "objective_ids": [
+        "radiation-detection-measurement-2-objective-3"
+      ],
+      "front": "How is reaction Q shared in a two-body neutron capture?",
+      "back": "By momentum conservation the lighter product receives the larger kinetic energy: E_light = Q*m_heavy/(m_light + m_heavy); for He-3(n,p)T the proton gets 573 keV and the triton 191 keV."
+    },
+    {
+      "id": "radiation-detection-measurement-2-card-5",
+      "lesson_id": "radiation-detection-measurement-2",
+      "objective_ids": [
+        "radiation-detection-measurement-2-objective-3"
+      ],
+      "front": "What is an average W-value in gases, and why does it matter?",
+      "back": "W is the mean energy to create one electron-ion pair, about 26 eV in argon and about 30 eV in many gases; deposited energy divided by W sets the number of primary pairs and thus the pulse charge."
+    },
+    {
+      "id": "radiation-detection-measurement-3-card-1",
+      "lesson_id": "radiation-detection-measurement-3",
+      "objective_ids": [
+        "radiation-detection-measurement-3-objective-1"
+      ],
+      "front": "For a gross count N, what are the Poisson mean, variance and relative uncertainty?",
+      "back": "The mean and variance both equal mu; the observed standard uncertainty is approximately sqrt(N) and the relative standard uncertainty is 1/sqrt(N), so 10,000 counts are needed for 1%."
+    },
+    {
+      "id": "radiation-detection-measurement-3-card-2",
+      "lesson_id": "radiation-detection-measurement-3",
+      "objective_ids": [
+        "radiation-detection-measurement-3-objective-2"
+      ],
+      "front": "Give the standard uncertainty of a net count rate from gross and background counts.",
+      "back": "For r = Ng/tg - Nb/tb, sigma_r = sqrt(Ng/tg^2 + Nb/tb^2); the variances add because the two measurements are independent."
+    },
+    {
+      "id": "radiation-detection-measurement-3-card-3",
+      "lesson_id": "radiation-detection-measurement-3",
+      "objective_ids": [
+        "radiation-detection-measurement-3-objective-2"
+      ],
+      "front": "Why can counting the background longer than the gross sample be optimal?",
+      "back": "When the net signal is small compared with background, the background term dominates sigma_r^2; for a fixed total time, allocating more time to the background lowers the combined uncertainty."
+    },
+    {
+      "id": "radiation-detection-measurement-3-card-4",
+      "lesson_id": "radiation-detection-measurement-3",
+      "objective_ids": [
+        "radiation-detection-measurement-3-objective-3"
+      ],
+      "front": "How does efficiency uncertainty propagate into activity?",
+      "back": "A = r/(epsilon*P_gamma) gives (u_A/A)^2 = (u_r/r)^2 + (u_epsilon/epsilon)^2 + (u_P/P)^2 + ..., with relative terms added in quadrature for independent inputs."
+    },
+    {
+      "id": "radiation-detection-measurement-3-card-5",
+      "lesson_id": "radiation-detection-measurement-3",
+      "objective_ids": [
+        "radiation-detection-measurement-3-objective-3"
+      ],
+      "front": "When do Poisson statistics fail as a model?",
+      "back": "When dead time or pile-up is significant, the source decays during counting, background drifts, or the reported quantity is a difference of correlated measurements; then the simple Poisson variance is inadequate."
+    },
+    {
+      "id": "radiation-detection-measurement-4-card-1",
+      "lesson_id": "radiation-detection-measurement-4",
+      "objective_ids": [
+        "radiation-detection-measurement-4-objective-1"
+      ],
+      "front": "State the non-paralyzable dead-time relation and its validity condition.",
+      "back": "m = n/(1 + n*tau), so n = m/(1 - m*tau); the correction requires m*tau < 1 and diverges as m*tau approaches one."
+    },
+    {
+      "id": "radiation-detection-measurement-4-card-2",
+      "lesson_id": "radiation-detection-measurement-4",
+      "objective_ids": [
+        "radiation-detection-measurement-4-objective-1"
+      ],
+      "front": "State the paralyzable dead-time relation and its high-rate behavior.",
+      "back": "m = n*exp(-n*tau); m peaks at 1/(e*tau) when n = 1/tau and then decreases as n rises, so a stronger source can give a lower observed count rate."
+    },
+    {
+      "id": "radiation-detection-measurement-4-card-3",
+      "lesson_id": "radiation-detection-measurement-4",
+      "objective_ids": [
+        "radiation-detection-measurement-4-objective-1"
+      ],
+      "front": "How does dead time affect count-loss scaling at low rate?",
+      "back": "At low rate n - m is approximately m^2*tau, a quadratic loss; at high rate the loss becomes severe and model-dependent, so the dead-time value and model must be verified."
+    },
+    {
+      "id": "radiation-detection-measurement-4-card-4",
+      "lesson_id": "radiation-detection-measurement-4",
+      "objective_ids": [
+        "radiation-detection-measurement-4-objective-2"
+      ],
+      "front": "What is the simple pile-up overlap probability, and what two effects does pile-up have?",
+      "back": "For pulse width tau_s and rate m, P_pileup is about 1 - exp(-2*m*tau_s) (approximately 2*m*tau_s at low rate). Pile-up loses counts and shifts pulses upward, creating continuum and false high-energy peaks."
+    },
+    {
+      "id": "radiation-detection-measurement-4-card-5",
+      "lesson_id": "radiation-detection-measurement-4",
+      "objective_ids": [
+        "radiation-detection-measurement-4-objective-3"
+      ],
+      "front": "Name two practical diagnostics for dead time and pile-up.",
+      "back": "Measure count rate versus distance/absorber or through source decay, or repeat with a different shaping time; a saturated or rate-dependent spectrum indicates dead-time/pile-up distortion."
+    },
+    {
+      "id": "radiation-detection-measurement-5-card-1",
+      "lesson_id": "radiation-detection-measurement-5",
+      "objective_ids": [
+        "radiation-detection-measurement-5-objective-1"
+      ],
+      "front": "Describe the ionization, proportional and GM regimes.",
+      "back": "Ionization: all primary pairs collected, no gas gain, charge proportional to energy. Proportional: avalanche gain 10^2-10^5 while preserving proportionality. GM: avalanche saturates, all pulses similar, energy information lost."
+    },
+    {
+      "id": "radiation-detection-measurement-5-card-2",
+      "lesson_id": "radiation-detection-measurement-5",
+      "objective_ids": [
+        "radiation-detection-measurement-5-objective-2"
+      ],
+      "front": "What charge is collected from a deposit E in a gas with W and gain M?",
+      "back": "Q = (E/W)*e*M, with E and W in compatible energy units and e = 1.602e-19 C; example: 5900 eV/26 eV = 227 pairs, times gain 2e4 gives about 0.73 pC."
+    },
+    {
+      "id": "radiation-detection-measurement-5-card-3",
+      "lesson_id": "radiation-detection-measurement-5",
+      "objective_ids": [
+        "radiation-detection-measurement-5-objective-2"
+      ],
+      "front": "Why does a GM tube need quenching, and what happens without it?",
+      "back": "Quenching gas absorbs avalanche photons and prevents repeated discharge; without it the tube can stay in continuous discharge, paralyze and age rapidly."
+    },
+    {
+      "id": "radiation-detection-measurement-5-card-4",
+      "lesson_id": "radiation-detection-measurement-5",
+      "objective_ids": [
+        "radiation-detection-measurement-5-objective-3"
+      ],
+      "front": "What is a GM plateau and how is it used?",
+      "back": "It is the voltage range where the count rate for a fixed source changes slowly with voltage; operating in the middle avoids insufficient avalanche at low voltage and continuous discharge at high voltage."
+    },
+    {
+      "id": "radiation-detection-measurement-5-card-5",
+      "lesson_id": "radiation-detection-measurement-5",
+      "objective_ids": [
+        "radiation-detection-measurement-5-objective-3"
+      ],
+      "front": "What are the main limitations of a GM survey meter?",
+      "back": "Low and energy-dependent gamma efficiency, no energy resolution, high dead time (tens to hundreds of microseconds), possible paralysis at high rate, and sensitivity to voltage/temperature and aging."
+    },
+    {
+      "id": "radiation-detection-measurement-6-card-1",
+      "lesson_id": "radiation-detection-measurement-6",
+      "objective_ids": [
+        "radiation-detection-measurement-6-objective-1"
+      ],
+      "front": "How many photoelectrons are produced from deposited energy E?",
+      "back": "N_pe = E*Y*(f_col*QE), where Y is light yield per MeV and f_col*QE is the combined light collection and quantum efficiency; for 662 keV in NaI(Tl) with factor 0.22, N_pe is about 5534."
+    },
+    {
+      "id": "radiation-detection-measurement-6-card-2",
+      "lesson_id": "radiation-detection-measurement-6",
+      "objective_ids": [
+        "radiation-detection-measurement-6-objective-2"
+      ],
+      "front": "What is the photostatistical FWHM resolution limit?",
+      "back": "R_FWHM = 2.355*sigma/E = 2.355/sqrt(N_pe), showing that more photoelectrons improve resolution; observed resolution is broader because of excess noise and non-proportionality."
+    },
+    {
+      "id": "radiation-detection-measurement-6-card-3",
+      "lesson_id": "radiation-detection-measurement-6",
+      "objective_ids": [
+        "radiation-detection-measurement-6-objective-2"
+      ],
+      "front": "How does PMT gain depend on dynode parameters?",
+      "back": "G = delta^n, where delta is the secondary-emission ratio and n is the number of stages; gain drifts with temperature and high voltage and must be stabilized."
+    },
+    {
+      "id": "radiation-detection-measurement-6-card-4",
+      "lesson_id": "radiation-detection-measurement-6",
+      "objective_ids": [
+        "radiation-detection-measurement-6-objective-3"
+      ],
+      "front": "Which non-ideal effects broaden a scintillator's observed resolution?",
+      "back": "Photocathode/dynode multiplication statistics, crystal non-proportionality, optical non-uniformity, afterglow, electronic noise and gamma energy deposition variability."
+    },
+    {
+      "id": "radiation-detection-measurement-6-card-5",
+      "lesson_id": "radiation-detection-measurement-6",
+      "objective_ids": [
+        "radiation-detection-measurement-6-objective-3"
+      ],
+      "front": "List two trade-offs of SiPM readout versus PMT.",
+      "back": "SiPMs are compact, magnetic-field tolerant and low bias, but have dark counts, optical crosstalk, afterpulsing and saturation near the microcell count; PMTs have large area and low dark noise but need high voltage and are field-sensitive."
+    },
+    {
+      "id": "radiation-detection-measurement-7-card-1",
+      "lesson_id": "radiation-detection-measurement-7",
+      "objective_ids": [
+        "radiation-detection-measurement-7-objective-1"
+      ],
+      "front": "Why do semiconductor detectors have better energy resolution than gas detectors?",
+      "back": "They create many more charge carriers per MeV because the pair-creation energy is about 2.96 eV in Ge and 3.6 eV in Si compared with about 26-30 eV per ion pair in gases, reducing statistical width."
+    },
+    {
+      "id": "radiation-detection-measurement-7-card-2",
+      "lesson_id": "radiation-detection-measurement-7",
+      "objective_ids": [
+        "radiation-detection-measurement-7-objective-2"
+      ],
+      "front": "Write the Fano-limited FWHM for a semiconductor detector.",
+      "back": "FWHM_int = 2.355*sqrt(F*w*E), with w in the same energy unit as E; F is the Fano factor (about 0.12 for Ge) and is less than one, improving resolution beyond pure Poisson."
+    },
+    {
+      "id": "radiation-detection-measurement-7-card-3",
+      "lesson_id": "radiation-detection-measurement-7",
+      "objective_ids": [
+        "radiation-detection-measurement-7-objective-2"
+      ],
+      "front": "Why must HPGe be cooled, and why can Si operate near room temperature?",
+      "back": "Ge has a narrow band gap and large thermal leakage current at room temperature, which adds shot noise; Si's wider band gap keeps leakage lower, though cooling or long shaping may still be used."
+    },
+    {
+      "id": "radiation-detection-measurement-7-card-4",
+      "lesson_id": "radiation-detection-measurement-7",
+      "objective_ids": [
+        "radiation-detection-measurement-7-objective-1"
+      ],
+      "front": "What is the role of reverse bias and depletion in a semiconductor detector?",
+      "back": "Reverse bias creates a wide depletion region with a strong electric field where electron-hole pairs are collected quickly; depletion width grows as sqrt(V/N), and full depletion makes the whole active volume sensitive."
+    },
+    {
+      "id": "radiation-detection-measurement-7-card-5",
+      "lesson_id": "radiation-detection-measurement-7",
+      "objective_ids": [
+        "radiation-detection-measurement-7-objective-3"
+      ],
+      "front": "Compare HPGe, Si and CZT for gamma spectroscopy.",
+      "back": "HPGe: excellent resolution but cryogenic and costly. Si: thin, low-Z, good for X-rays/charged particles but poor high-energy gamma stopping. CZT: room temperature and high Z, but hole trapping and polarization limit resolution and uniformity."
+    },
+    {
+      "id": "radiation-detection-measurement-8-card-1",
+      "lesson_id": "radiation-detection-measurement-8",
+      "objective_ids": [
+        "radiation-detection-measurement-8-objective-1"
+      ],
+      "front": "What trade-off does shaping time control?",
+      "back": "Shorter shaping reduces pile-up and parallel noise but increases series noise and can cause ballistic deficit; longer shaping lowers series noise but increases overlap and leakage-current noise."
+    },
+    {
+      "id": "radiation-detection-measurement-8-card-2",
+      "lesson_id": "radiation-detection-measurement-8",
+      "objective_ids": [
+        "radiation-detection-measurement-8-objective-2"
+      ],
+      "front": "How do two known peaks calibrate an MCA?",
+      "back": "For E = a + b*c, b = (E2 - E1)/(c2 - c1) and a = E1 - b*c1; a third peak checks linearity, and the calibration is repeated after gain or bias changes."
+    },
+    {
+      "id": "radiation-detection-measurement-8-card-3",
+      "lesson_id": "radiation-detection-measurement-8",
+      "objective_ids": [
+        "radiation-detection-measurement-8-objective-2"
+      ],
+      "front": "What does a lower-level discriminator do and how can it bias results?",
+      "back": "It rejects pulses below a threshold above noise, improving signal-to-background ratio but also removing genuine low-energy events, so efficiency near threshold must be calibrated."
+    },
+    {
+      "id": "radiation-detection-measurement-8-card-4",
+      "lesson_id": "radiation-detection-measurement-8",
+      "objective_ids": [
+        "radiation-detection-measurement-8-objective-3"
+      ],
+      "front": "What can pulse-shape discrimination separate?",
+      "back": "Events with different ionization density or pulse rise/decay times, such as alpha versus beta events in liquid scintillation or single-site versus multi-site events in semiconductors."
+    },
+    {
+      "id": "radiation-detection-measurement-8-card-5",
+      "lesson_id": "radiation-detection-measurement-8",
+      "objective_ids": [
+        "radiation-detection-measurement-8-objective-3"
+      ],
+      "front": "What does live-time correction fix in an MCA?",
+      "back": "It extends acquisition time to compensate for time lost while the analyzer processes pulses; it does not restore pile-up events recorded at incorrect pulse heights or random-summing losses."
+    },
+    {
+      "id": "radiation-detection-measurement-9-card-1",
+      "lesson_id": "radiation-detection-measurement-9",
+      "objective_ids": [
+        "radiation-detection-measurement-9-objective-1"
+      ],
+      "front": "What are the relationships among sigma, FWHM and resolution?",
+      "back": "For a Gaussian peak FWHM = 2.3548*sigma, and energy resolution R = FWHM/E (often given in percent); narrower peaks give better separation of nearby lines."
+    },
+    {
+      "id": "radiation-detection-measurement-9-card-2",
+      "lesson_id": "radiation-detection-measurement-9",
+      "objective_ids": [
+        "radiation-detection-measurement-9-objective-2"
+      ],
+      "front": "How is absolute full-energy-peak efficiency computed from a source measurement?",
+      "back": "epsilon = N_p/(A*P_gamma*t), where N_p is the net peak area, A is source activity, P_gamma is emission probability and t is live time; efficiency is energy- and geometry-dependent."
+    },
+    {
+      "id": "radiation-detection-measurement-9-card-3",
+      "lesson_id": "radiation-detection-measurement-9",
+      "objective_ids": [
+        "radiation-detection-measurement-9-objective-3"
+      ],
+      "front": "Where do single- and double-escape peaks appear?",
+      "back": "At E - 511 keV and E - 1022 keV respectively, when one or both 511 keV annihilation photons from pair production escape the detector; they are candidates, not automatic identifications."
+    },
+    {
+      "id": "radiation-detection-measurement-9-card-4",
+      "lesson_id": "radiation-detection-measurement-9",
+      "objective_ids": [
+        "radiation-detection-measurement-9-objective-3"
+      ],
+      "front": "What is true-coincidence summing and when is it worst?",
+      "back": "Two or more cascade gammas deposit energy within the resolving time, creating a sum peak and removing counts from individual photopeaks; it is worst in close geometry with high cascade multiplicity and high efficiency."
+    },
+    {
+      "id": "radiation-detection-measurement-9-card-5",
+      "lesson_id": "radiation-detection-measurement-9",
+      "objective_ids": [
+        "radiation-detection-measurement-9-objective-3"
+      ],
+      "front": "How does peak area uncertainty depend on peak and background counts?",
+      "back": "Approximately sigma_area = sqrt(N_p + 2*N_b) for a side-channel background estimate, with N_b the background counts under the peak region; fitting and calibration systematics add separately."
+    },
+    {
+      "id": "radiation-detection-measurement-10-card-1",
+      "lesson_id": "radiation-detection-measurement-10",
+      "objective_ids": [
+        "radiation-detection-measurement-10-objective-1"
+      ],
+      "front": "Write the two-window alpha/beta spillover equations.",
+      "back": "Ca = Ra*(1 - e_ab) + e_ba*Rb and Cb = e_ab*Ra + (1 - e_ba)*Rb; solving the coupled linear system yields corrected rates, with coefficients measured using pure standards."
+    },
+    {
+      "id": "radiation-detection-measurement-10-card-2",
+      "lesson_id": "radiation-detection-measurement-10",
+      "objective_ids": [
+        "radiation-detection-measurement-10-objective-2"
+      ],
+      "front": "Why does liquid scintillation counting achieve high efficiency for low-energy beta emitters?",
+      "back": "Mixing the sample with the cocktail puts the source inside the detector, giving nearly 4*pi geometry and avoiding window/self-absorption losses; two PMTs in coincidence reduce dark noise."
+    },
+    {
+      "id": "radiation-detection-measurement-10-card-3",
+      "lesson_id": "radiation-detection-measurement-10",
+      "objective_ids": [
+        "radiation-detection-measurement-10-objective-3"
+      ],
+      "front": "What are the three main quench mechanisms in liquid scintillation?",
+      "back": "Chemical quench (impurities intercept energy transfer), color quench (sample absorbs emitted light) and photon quench (turbidity/phase separation scatters or absorbs photons); all reduce light output."
+    },
+    {
+      "id": "radiation-detection-measurement-10-card-4",
+      "lesson_id": "radiation-detection-measurement-10",
+      "objective_ids": [
+        "radiation-detection-measurement-10-objective-3"
+      ],
+      "front": "How is a simple linear quench correction applied?",
+      "back": "epsilon(q) = epsilon0*(1 - k*q), where q is a quench index and k is fitted from quenched standards; the corrected efficiency is then used to convert count rate to activity, with curve uncertainty included."
+    },
+    {
+      "id": "radiation-detection-measurement-10-card-5",
+      "lesson_id": "radiation-detection-measurement-10",
+      "objective_ids": [
+        "radiation-detection-measurement-10-objective-3"
+      ],
+      "front": "Why do chemiluminescence and static produce spurious counts in LSC?",
+      "back": "They generate light bursts not caused by radioactive decays, usually shortly after sample preparation; delayed counting, dark adaptation and blank subtraction reduce the effect, and they are not corrected by quench curves."
+    },
+    {
+      "id": "radiation-detection-measurement-11-card-1",
+      "lesson_id": "radiation-detection-measurement-11",
+      "objective_ids": [
+        "radiation-detection-measurement-11-objective-1"
+      ],
+      "front": "List the three common thermal-neutron conversion reactions and their Q values.",
+      "back": "He-3(n,p)T (Q = 0.764 MeV), B-10(n,alpha)Li-7 (Q = 2.79 MeV ground state) and Li-6(n,alpha)T (Q = 4.78 MeV); the charged products deposit energy and make large pulses."
+    },
+    {
+      "id": "radiation-detection-measurement-11-card-2",
+      "lesson_id": "radiation-detection-measurement-11",
+      "objective_ids": [
+        "radiation-detection-measurement-11-objective-2"
+      ],
+      "front": "Why do neutron detectors need moderators for fast neutrons?",
+      "back": "Thermal-neutron capture cross sections are much larger than fast-neutron cross sections; hydrogen-rich moderators slow fast neutrons by elastic scattering, increasing capture probability at the cost of a non-flat energy response."
+    },
+    {
+      "id": "radiation-detection-measurement-11-card-3",
+      "lesson_id": "radiation-detection-measurement-11",
+      "objective_ids": [
+        "radiation-detection-measurement-11-objective-3"
+      ],
+      "front": "What is the activation-foil equation and its saturation limit?",
+      "back": "A(t_irr) = N*sigma*phi*(1 - exp(-lambda*t_irr)) with lambda = ln2/T_half; as t_irr becomes long compared with T_half, A approaches the saturation value N*sigma*phi."
+    },
+    {
+      "id": "radiation-detection-measurement-11-card-4",
+      "lesson_id": "radiation-detection-measurement-11",
+      "objective_ids": [
+        "radiation-detection-measurement-11-objective-3"
+      ],
+      "front": "How does a cadmium cover help in foil activation?",
+      "back": "Cadmium strongly absorbs thermal neutrons, so comparing bare and cadmium-covered foils helps isolate the epithermal/fast contribution from the thermal component."
+    },
+    {
+      "id": "radiation-detection-measurement-11-card-5",
+      "lesson_id": "radiation-detection-measurement-11",
+      "objective_ids": [
+        "radiation-detection-measurement-11-objective-3"
+      ],
+      "front": "Why can one neutron count rate not determine a neutron spectrum?",
+      "back": "The count rate is an integral of phi(E)*R(E) over energy, where R(E) is the detector response; a single integral cannot invert the spectrum, so multiple detectors or known spectra are needed."
+    },
+    {
+      "id": "radiation-detection-measurement-12-card-1",
+      "lesson_id": "radiation-detection-measurement-12",
+      "objective_ids": [
+        "radiation-detection-measurement-12-objective-1"
+      ],
+      "front": "Name four typical background sources in a radiation detector.",
+      "back": "Terrestrial gamma rays (K-40, U/Th chains), cosmic-ray muons and secondary neutrons, radon progeny/air contamination, and electronic noise or detector/shielding activity."
+    },
+    {
+      "id": "radiation-detection-measurement-12-card-2",
+      "lesson_id": "radiation-detection-measurement-12",
+      "objective_ids": [
+        "radiation-detection-measurement-12-objective-2"
+      ],
+      "front": "Define mu_b, Lc and Ld in the course Currie convention.",
+      "back": "mu_b = Nb*tg/tb is the blank expectation in the gross counting interval; V = mu_b*(1 + tg/tb); Lc = 1.645*sqrt(V) is the decision threshold and Ld = 2.71 + 3.29*sqrt(V) is the detection limit in counts; both reduce to the familiar equal-time coefficients when tg = tb."
+    },
+    {
+      "id": "radiation-detection-measurement-12-card-3",
+      "lesson_id": "radiation-detection-measurement-12",
+      "objective_ids": [
+        "radiation-detection-measurement-12-objective-2"
+      ],
+      "front": "Write the MDA formula and explain each factor.",
+      "back": "MDA = Ld/(tg*epsilon*P_gamma); dividing counts by counting time, efficiency and emission probability converts the detection limit to activity, so MDA depends on the measurement conditions."
+    },
+    {
+      "id": "radiation-detection-measurement-12-card-4",
+      "lesson_id": "radiation-detection-measurement-12",
+      "objective_ids": [
+        "radiation-detection-measurement-12-objective-2"
+      ],
+      "front": "What is the difference between Lc and Ld, and why use MDA?",
+      "back": "Lc decides whether one observed count indicates a signal above blank; Ld describes the true signal needed for 95% detection; MDA converts Ld into an activity limit for a defined method and reporting purpose."
+    },
+    {
+      "id": "radiation-detection-measurement-12-card-5",
+      "lesson_id": "radiation-detection-measurement-12",
+      "objective_ids": [
+        "radiation-detection-measurement-12-objective-3"
+      ],
+      "front": "What QC checks belong in a routine measurement program?",
+      "back": "Blanks, calibration-source peak position and efficiency checks, duplicate samples, background trend charts with warning/action limits, and records of geometry, settings, times and environmental conditions."
+    },
+    {
+      "id": "radiation-detection-measurement-13-card-1",
+      "lesson_id": "radiation-detection-measurement-13",
+      "objective_ids": [
+        "radiation-detection-measurement-13-objective-1"
+      ],
+      "front": "What are the lab CSV's provenance and missing-value rules?",
+      "back": "The data are labeled synthetic-original and are fabricated for teaching; blank cells are missing values that must remain missing or be explicitly documented, never silently replaced with zero."
+    },
+    {
+      "id": "radiation-detection-measurement-13-card-2",
+      "lesson_id": "radiation-detection-measurement-13",
+      "objective_ids": [
+        "radiation-detection-measurement-13-objective-1"
+      ],
+      "front": "Describe the lab's counting-rate pipeline.",
+      "back": "Compute net rate r = Ng/tg - Nb/tb, its Poisson uncertainty, then non-paralyzable dead-time correction n = m/(1 - m*tau) requiring m*tau < 1, then activity A = n/(epsilon*P_gamma)."
+    },
+    {
+      "id": "radiation-detection-measurement-13-card-3",
+      "lesson_id": "radiation-detection-measurement-13",
+      "objective_ids": [
+        "radiation-detection-measurement-13-objective-2"
+      ],
+      "front": "How is the synthetic MCA calibrated in the lab?",
+      "back": "Use two known channel-energy peaks to fit E = a + b*c, compute the unknown peak energy, and check whether a candidate peak lies 511 or 1022 keV below a stronger peak before calling it an escape peak."
+    },
+    {
+      "id": "radiation-detection-measurement-13-card-4",
+      "lesson_id": "radiation-detection-measurement-13",
+      "objective_ids": [
+        "radiation-detection-measurement-13-objective-3"
+      ],
+      "front": "How is the lab's Currie MDA computed and compared with activity?",
+      "back": "Compute mu_b = Nb*tg/tb, Ld = 2.71 + 3.29*sqrt(V), V = mu_b*(1 + tg/tb), then MDA = Ld/(tg*epsilon*P_gamma); if activity is below MDA, report an upper bound rather than a detection."
+    },
+    {
+      "id": "radiation-detection-measurement-14-card-1",
+      "lesson_id": "radiation-detection-measurement-14",
+      "objective_ids": [
+        "radiation-detection-measurement-14-objective-1"
+      ],
+      "front": "What requirements should be specified before selecting a detector?",
+      "back": "Radiation type and energy range, required energy resolution, efficiency, maximum count rate, timing, portability, environmental stability, geometry, calibration traceability and budget."
+    },
+    {
+      "id": "radiation-detection-measurement-14-card-2",
+      "lesson_id": "radiation-detection-measurement-14",
+      "objective_ids": [
+        "radiation-detection-measurement-14-objective-2"
+      ],
+      "front": "Describe a calibration hierarchy from standards to daily checks.",
+      "back": "Primary/certified activity standards give traceability; working calibration establishes energy scale, efficiency versus energy and resolution in the sample geometry; periodic check sources and background checks verify stability."
+    },
+    {
+      "id": "radiation-detection-measurement-14-card-3",
+      "lesson_id": "radiation-detection-measurement-14",
+      "objective_ids": [
+        "radiation-detection-measurement-14-objective-3"
+      ],
+      "front": "How is a combined relative uncertainty built for an activity result?",
+      "back": "List counting, efficiency calibration, emission probability, dead-time and decay-data terms; add independent relative terms in quadrature, treat correlated terms separately, and identify the dominant term."
+    },
+    {
+      "id": "radiation-detection-measurement-14-card-4",
+      "lesson_id": "radiation-detection-measurement-14",
+      "objective_ids": [
+        "radiation-detection-measurement-14-objective-3"
+      ],
+      "front": "Give two common calibration traceability gaps.",
+      "back": "Using a calibration source in a different geometry/container from the sample without correction, and applying an efficiency curve from another detector or outdated emission probabilities."
+    },
+    {
+      "id": "radiation-detection-measurement-15-card-1",
+      "lesson_id": "radiation-detection-measurement-15",
+      "objective_ids": [
+        "radiation-detection-measurement-15-objective-1"
+      ],
+      "front": "What are the five synthetic screens in the capstone?",
+      "back": "Dead-time-corrected net rate >= 0.50 cps; efficiency-corrected activity <= 8.0 Bq; broad-beam shield transmission <= 0.25; MDA <= 3.0 Bq; decay-heat proxy <= 4.0 W, all using the stated synthetic data and formulas."
+    },
+    {
+      "id": "radiation-detection-measurement-15-card-2",
+      "lesson_id": "radiation-detection-measurement-15",
+      "objective_ids": [
+        "radiation-detection-measurement-15-objective-2"
+      ],
+      "front": "Why does the capstone include an arbitrary scale S = 1.0e12 in the heat proxy?",
+      "back": "Without S, activity in Bq times MeV gives power around 1e-12 W; S is a declared teaching scale that brings the synthetic proxy into the watt range for tabular comparison, not a physical conversion."
+    },
+    {
+      "id": "radiation-detection-measurement-15-card-3",
+      "lesson_id": "radiation-detection-measurement-15",
+      "objective_ids": [
+        "radiation-detection-measurement-15-objective-2"
+      ],
+      "front": "How should a candidate that fails one screen be reported?",
+      "back": "Report the per-link computed values and pass/fail flags, identify the limiting link(s), and avoid collapsing the audit to one aggregate score that hides which constraint failed."
+    },
+    {
+      "id": "radiation-detection-measurement-15-card-4",
+      "lesson_id": "radiation-detection-measurement-15",
+      "objective_ids": [
+        "radiation-detection-measurement-15-objective-3"
+      ],
+      "front": "What must the capstone's scope statement exclude?",
+      "back": "It must exclude radiation-safety, licensing, waste-classification, human-dose compliance, detector calibration traceability and real thermal-hydraulic margin claims; passing synthetic screens establishes only algebraic threshold satisfaction."
+    },
+    {
+      "id": "radiation-detection-measurement-16-card-1",
+      "lesson_id": "radiation-detection-measurement-16",
+      "objective_ids": [
+        "radiation-detection-measurement-16-objective-1"
+      ],
+      "front": "Write the multiplicative peak count-rate chain.",
+      "back": "m_peak = A*P_gamma*T_shield(E)*epsilon_peak(E)*F_geo*F_dead, where T_shield = B*exp(-mu*x); every factor is energy-, geometry- or rate-dependent."
+    },
+    {
+      "id": "radiation-detection-measurement-16-card-2",
+      "lesson_id": "radiation-detection-measurement-16",
+      "objective_ids": [
+        "radiation-detection-measurement-16-objective-2"
+      ],
+      "front": "Write the synthetic decay-heat proxy and state its units.",
+      "back": "P_proxy = S*A*E_gamma*N_gamma*1.602e-13 W/(Bq*MeV), with S = 1.0e12 an arbitrary synthetic scale; the result is a bookkeeping proxy in W, not a reactor decay-heat calculation."
+    },
+    {
+      "id": "radiation-detection-measurement-16-card-3",
+      "lesson_id": "radiation-detection-measurement-16",
+      "objective_ids": [
+        "radiation-detection-measurement-16-objective-3"
+      ],
+      "front": "Why can one thickness not separate mu and buildup B?",
+      "back": "At fixed thickness x, T = B*exp(-mu*x) is a single equation in two unknowns, defining a trade-off curve of (mu, B) pairs with equal transmission."
+    },
+    {
+      "id": "radiation-detection-measurement-16-card-4",
+      "lesson_id": "radiation-detection-measurement-16",
+      "objective_ids": [
+        "radiation-detection-measurement-16-objective-3"
+      ],
+      "front": "What probes break these degeneracies?",
+      "back": "A calibrated source of known activity in the sample geometry fixes absolute efficiency/activity; transmission at multiple thicknesses constrains mu and B; multiple gamma energies constrain the efficiency and attenuation curves."
+    },
+    {
+      "id": "radiation-detection-measurement-17-card-1",
+      "lesson_id": "radiation-detection-measurement-17",
+      "objective_ids": [
+        "radiation-detection-measurement-17-objective-3"
+      ],
+      "front": "What is the difference between structural and practical identifiability?",
+      "back": "Structural identifiability asks whether parameters could be determined with perfect data of the chosen type; practical identifiability asks whether they can be determined given actual noise, uncertainties and available probes."
+    },
+    {
+      "id": "radiation-detection-measurement-17-card-2",
+      "lesson_id": "radiation-detection-measurement-17",
+      "objective_ids": [
+        "radiation-detection-measurement-17-objective-2"
+      ],
+      "front": "How does a sensitivity matrix diagnose unidentifiability?",
+      "back": "J_ij = dy_i/dtheta_j; if columns are proportional or the rank is less than the number of parameters, some parameter combinations leave the observables unchanged, so they are locally unidentifiable from those observations."
+    },
+    {
+      "id": "radiation-detection-measurement-17-card-3",
+      "lesson_id": "radiation-detection-measurement-17",
+      "objective_ids": [
+        "radiation-detection-measurement-17-objective-1"
+      ],
+      "front": "Why is repeating the same measurement condition not an orthogonal probe?",
+      "back": "Repeating the same condition reduces random counting noise but leaves systematic degeneracies unchanged; breaking degeneracy requires a probe with a different sensitivity direction, such as a second thickness or energy."
+    },
+    {
+      "id": "radiation-detection-measurement-17-card-4",
+      "lesson_id": "radiation-detection-measurement-17",
+      "objective_ids": [
+        "radiation-detection-measurement-17-objective-2"
+      ],
+      "front": "For D1 (mu = 0.20, B = 1.0) and D2 (mu = 0.22, B = 1.127) matched at 6 cm, what is the 2 cm separation?",
+      "back": "D1 gives exp(-0.4) = 0.670; D2 gives 1.127*exp(-0.44) = 0.726; the relative separation is (0.726 - 0.670)/0.670 = 8.3%, which must exceed combined uncertainty to discriminate."
+    }
+  ]
+}

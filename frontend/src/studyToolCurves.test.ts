@@ -17,8 +17,8 @@ function defaultsFor(id: StudyToolId) {
 const ALL_TOOL_IDS: StudyToolId[] = studyTools.map((tool) => tool.id);
 
 describe("interactive Study Tool SVG curves", () => {
-  it("covers all 50 Study Tools with finite curve series and accessible tables", () => {
-    expect(ALL_TOOL_IDS).toHaveLength(50);
+  it("covers all 59 Study Tools with finite curve series and accessible tables", () => {
+    expect(ALL_TOOL_IDS).toHaveLength(59);
   });
 
   it.each(ALL_TOOL_IDS)(
@@ -162,6 +162,71 @@ describe("interactive Study Tool SVG curves", () => {
     expect(inv!.markers.length).toBeGreaterThanOrEqual(1);
   });
 
+  it("keeps default and near-prompt inhour curves readable with in-range markers", () => {
+    const { tool, input } = defaultsFor("one-group-inhour-prompt-jump");
+    for (const rhoPcm of ["150", "640"]) {
+      const curve = buildStudyToolCurve(tool, { ...input, rhoPcm });
+      expect(curve).not.toBeNull();
+      expect(curve!.yLabel).toContain("log");
+      expect(curve!.yMax - curve!.yMin).toBeGreaterThan(1);
+      expect(curve!.yMax - curve!.yMin).toBeLessThan(15);
+      const marker = curve!.markers[0];
+      const markerY = marker.y ?? Number.NaN;
+      expect(marker.x).toBeGreaterThanOrEqual(curve!.xMin);
+      expect(marker.x).toBeLessThanOrEqual(curve!.xMax);
+      expect(markerY).toBeGreaterThanOrEqual(curve!.yMin);
+      expect(markerY).toBeLessThanOrEqual(curve!.yMax);
+    }
+  });
+
+  it("sweeps DNBR over quality with the active marker in range and no axial claim", () => {
+    const { tool, input } = defaultsFor("dnbr-quality-margin");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.xLabel).toContain("Equilibrium quality");
+    expect(curve!.caption.toLowerCase()).toContain("no axial position");
+    expect(curve!.caption.toLowerCase()).not.toContain("axial cosine");
+    const marker = curve!.markers[0];
+    const markerY = marker.y ?? Number.NaN;
+    expect(marker.x).toBeGreaterThanOrEqual(curve!.xMin);
+    expect(marker.x).toBeLessThanOrEqual(curve!.xMax);
+    expect(markerY).toBeGreaterThanOrEqual(curve!.yMin);
+    expect(markerY).toBeLessThanOrEqual(curve!.yMax);
+  });
+
+  it("keeps the counting curve marker in range and uses paired-time limits", () => {
+    const { tool, input } = defaultsFor("counting-statistics-mda");
+    const curve = buildStudyToolCurve(tool, input);
+    expect(curve).not.toBeNull();
+    expect(curve!.caption).toContain("V = μb(1 + tg/tb)");
+    const marker = curve!.markers[0];
+    const markerY = marker.y ?? Number.NaN;
+    expect(marker.x).toBeGreaterThanOrEqual(curve!.xMin);
+    expect(marker.x).toBeLessThanOrEqual(curve!.xMax);
+    expect(markerY).toBeGreaterThanOrEqual(curve!.yMin);
+    expect(markerY).toBeLessThanOrEqual(curve!.yMax);
+  });
+
+  it("keeps the Bateman curve continuous near the old equal-rate threshold", () => {
+    const { tool, input } = defaultsFor("bateman-decay-counting");
+    const below = buildStudyToolCurve(tool, {
+      ...input,
+      parentHalfLife: "10",
+      daughterHalfLife: `${10 / (1 + 0.5e-12)}`,
+    });
+    const above = buildStudyToolCurve(tool, {
+      ...input,
+      parentHalfLife: "10",
+      daughterHalfLife: `${10 / (1 + 2e-12)}`,
+    });
+    expect(below).not.toBeNull();
+    expect(above).not.toBeNull();
+    expect(
+      Math.abs((above!.markers[0].y ?? 0) - (below!.markers[0].y ?? 0)) /
+        Math.abs(below!.markers[0].y ?? 1),
+    ).toBeLessThan(1e-5);
+  });
+
   it("builds qPCR log10 curve and rejects out-of-range standard-curve slopes", () => {
     const { tool, input } = defaultsFor("qpcr-amplification-efficiency");
     const curve = buildStudyToolCurve(tool, input);
@@ -251,5 +316,81 @@ describe("interactive Study Tool SVG curves", () => {
     expect(curve!.series).toHaveLength(2);
     expect(curve!.markers).toHaveLength(2);
     expect(buildStudyToolCurve(tool, { ...input, quantumN: "2.2" })).toBeNull();
+  });
+});
+
+describe("Wave 14 nuclear integration curves", () => {
+  it("renders decay, activation, radial-conduction and multilayer transmission curves", () => {
+    for (const id of [
+      "decay-heat-shutdown-budget",
+      "activation-saturation-activity",
+      "fuel-pin-radial-conduction",
+      "multilayer-shield-transmission",
+    ] as StudyToolId[]) {
+      const { tool, input } = defaultsFor(id);
+      const curve = buildStudyToolCurve(tool, input);
+      expect(curve).not.toBeNull();
+      expect(curve!.series.length).toBeGreaterThanOrEqual(2);
+      for (const series of curve!.series) {
+        for (const pt of series.points) {
+          expect(Number.isFinite(pt.x)).toBe(true);
+          expect(Number.isFinite(pt.y)).toBe(true);
+        }
+      }
+      expect(curve!.markers.length).toBeGreaterThanOrEqual(2);
+    }
+    const decay = buildStudyToolCurve(
+      ...(() => {
+        const d = defaultsFor("decay-heat-shutdown-budget");
+        return [d.tool, d.input] as const;
+      })(),
+    );
+    expect(decay!.markers[1].label).toContain("Threshold time");
+    const fuel = defaultsFor("fuel-pin-radial-conduction");
+    expect(
+      buildStudyToolCurve(fuel.tool, { ...fuel.input, screeningLimitC: "0" }),
+    ).toBeNull();
+    const shield = defaultsFor("multilayer-shield-transmission");
+    expect(
+      buildStudyToolCurve(shield.tool, { ...shield.input, thickness3: "0" }),
+    ).not.toBeNull();
+    for (const input of [
+      { ...shield.input, mu1: "0" },
+      {
+        ...shield.input,
+        mu1: "1000",
+        mu2: "1000",
+        mu3: "1000",
+        thickness1: "100",
+        thickness2: "100",
+        thickness3: "100",
+      },
+    ]) {
+      const curve = buildStudyToolCurve(shield.tool, input);
+      expect(curve).not.toBeNull();
+      for (const series of curve!.series) {
+        for (const pt of series.points) {
+          expect(Number.isFinite(pt.x)).toBe(true);
+          expect(Number.isFinite(pt.y)).toBe(true);
+        }
+      }
+    }
+    expect(
+      buildStudyToolCurve(shield.tool, {
+        ...shield.input,
+        thickness1: "0",
+        thickness2: "0",
+        thickness3: "0",
+      }),
+    ).toBeNull();
+    expect(
+      buildStudyToolCurve(shield.tool, {
+        ...shield.input,
+        thickness1: "0",
+        thickness2: "0",
+        thickness3: "0",
+        buildup: "1",
+      }),
+    ).toBeNull();
   });
 });

@@ -92,6 +92,16 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
             "to structural alloy selection in fabrication-yard."
         ),
     },
+    "radiation-detection-measurement": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard",),
+        "rationale": (
+            "Synthetic radiation detection, counting statistics, gamma spectroscopy, dead-time "
+            "and Currie detection-limit models support closed-loop habitat radiation monitoring, "
+            "decay-heat proxy budgets and shielding verification ledgers, with secondary detector "
+            "and shield-material screening alignment to fabrication-yard."
+        ),
+    },
     "power-systems-lab-energy": {
         "primary_zone": "life-support",
         "secondary_zones": ("robotics-bay", "fabrication-yard", "farm"),
@@ -531,6 +541,11 @@ COURSE_ZONE_MAPPING: dict[str, dict[str, Any]] = {
         "primary_zone": "life-support",
         "secondary_zones": ("fabrication-yard",),
         "rationale": "Thermal-hydraulic coolant loops, natural-circulation decay heat removal, and shielding/structural fuel materials directly support closed-loop facility thermal management (life-support) and structural material limits (fabrication-yard).",
+    },
+    "nuclear-systems-integration-capstone": {
+        "primary_zone": "life-support",
+        "secondary_zones": ("fabrication-yard", "training-center"),
+        "rationale": "Synthetic eight-week integration audit links neutronics, thermal-hydraulic margins, decay-heat and fuel-cycle ledgers, fuel-pin conduction, shielding/detection screening and uncertainty budgets to closed-loop facility power and thermal management (life-support), structural material limits (fabrication-yard) and quantitative systems training (training-center).",
     },
     "statistical-quantum-physics": {
         "primary_zone": "training-center",

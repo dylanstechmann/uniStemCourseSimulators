@@ -174,6 +174,8 @@ export const benchCatalog: BenchProtocolMeta[] = [
     courseIds: [
       "nuclear-engineering",
       "nuclear-thermal-hydraulics-materials",
+      "radiation-detection-measurement",
+      "nuclear-systems-integration-capstone",
       "lab-biosafety",
     ],
   },

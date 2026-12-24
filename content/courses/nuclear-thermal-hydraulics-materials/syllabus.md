@@ -1,6 +1,6 @@
 # Nuclear Thermal-Hydraulics, Shielding & Fuel Materials
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 Quantitative upper-division nuclear engineering linking single- and two-phase coolant hydraulics, drift-flux void closure, two-phase pressure drop, subcooled and saturated flow boiling, boiling-crisis DNBR margins, subchannel mixing, natural-circulation decay-heat loops, multi-layer removal-diffusion shielding and capture gammas, neutron activation kinetics, point-defect rate theory, void swelling and embrittlement, zirconium cladding oxidation/hydriding, and oxide fuel thermal conductivity integrals and fission-gas release across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV thermal-hydraulics and materials virtual lab (`labs/thermal-hydraulics-materials-lab.md`), 1 optional coupled thermal-hydraulics & fuel-materials screening project guide (`assignments/th-materials-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and engineering-confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants across numeric items), 80 retrieval cards, 1 synthetic CSV thermal-hydraulics and materials virtual lab (`labs/thermal-hydraulics-materials-lab.md`), 1 optional coupled thermal-hydraulics & fuel-materials screening project guide (`assignments/th-materials-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

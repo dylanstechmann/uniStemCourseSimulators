@@ -1407,7 +1407,7 @@ describe("BenchSchematic", () => {
     audit.unmount();
   });
 
-  it("covers all 80 catalog courses in benchCatalog.ts and registers schematics for all 32 protocols", () => {
+  it("covers all 82 catalog courses in benchCatalog.ts and registers schematics for all 32 protocols", () => {
     expect(benchCategories.map((c) => c.id)).toContain("core-science");
     expect(benchCategories).toHaveLength(5);
     expect(benchCatalog).toHaveLength(32);
@@ -1427,7 +1427,7 @@ describe("BenchSchematic", () => {
       })
       .sort();
 
-    expect(courseIds).toHaveLength(80);
+    expect(courseIds).toHaveLength(82);
     const unlinked = courseIds.filter(
       (id) => benchProtocolsForCourse(id).length === 0,
     );

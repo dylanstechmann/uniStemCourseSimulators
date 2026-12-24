@@ -61,8 +61,9 @@ No course or candidate is activated by this command. `--check` detects report dr
 | microbiology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | molecular-biology | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | nanomedicine | 0.3.0 | partial | unreviewed | formative-only | 0 |
-| nuclear-engineering | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| nuclear-thermal-hydraulics-materials | 0.2.0 | partial | unreviewed | formative-only | 0 |
+| nuclear-engineering | 0.3.0 | partial | unreviewed | formative-only | 0 |
+| nuclear-systems-integration-capstone | 0.1.0 | partial | unreviewed | formative-only | 0 |
+| nuclear-thermal-hydraulics-materials | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | numerical-methods | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry | 0.8.0 | partial | unreviewed | formative-only | 0 |
 | organic-chemistry-2 | 0.2.0 | partial | unreviewed | formative-only | 0 |
@@ -74,8 +75,9 @@ No course or candidate is activated by this command. `--check` detects report dr
 | power-systems-lab-energy | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | precalculus | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | programming | 0.8.0 | partial | unreviewed | formative-only | 0 |
+| radiation-detection-measurement | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | regenerative-medicine | 0.2.0 | partial | unreviewed | formative-only | 0 |
-| robotics | 0.9.0 | partial | unreviewed | formative-only | 0 |
+| robotics | 0.9.1 | partial | unreviewed | formative-only | 0 |
 | robotics-mechatronics | 0.3.0 | partial | unreviewed | formative-only | 0 |
 | signals-and-systems | 0.2.0 | partial | unreviewed | formative-only | 0 |
 | signals-control | 0.7.0 | partial | unreviewed | formative-only | 0 |

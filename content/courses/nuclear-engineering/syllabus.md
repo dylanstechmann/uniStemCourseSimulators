@@ -1,6 +1,6 @@
 # Nuclear Engineering: Neutron Transport & Reactor Physics
 
-**Maturity: partial. Version: 0.2.0.**
+**Maturity: partial. Version: 0.3.0.**
 
 First-principles quantitative nuclear engineering linking nuclear binding and reaction $Q$-values, Bateman decay chains, microscopic/macroscopic neutron cross sections, elastic moderation, Fick's-law diffusion, bare and reflected criticality balances, point reactor kinetics, reactivity feedback, xenon/samarium poisoning, Way–Wigner decay heat, gamma/neutron shielding with buildup, introductory 1D fuel-pin thermal margins, NRT displacement damage, and coupled core–shielding trade-offs across synthetic models.
 
@@ -40,7 +40,7 @@ This is a proposed unreviewed scope, not a measured semester. Every week lists i
 
 ## Assessment and study policy
 
-Current formative inventory (version 0.2.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants across numeric, data interpretation, multiple-select, and single-choice items), 80 retrieval cards, 1 synthetic CSV criticality/kinetics/shielding virtual lab (`labs/nuclear-kinetics-shielding-lab.md`), 1 optional core–shielding audit project guide (`assignments/core-shielding-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
+Current formative inventory (version 0.3.0, formative-only): 17 modules/lessons (12 deepened core readings with first-principles KaTeX derivations, quantitative scaling/regime tables, and model-breakdown/engineering-confounder diagnostics), 114 public practice items (with 17 seeded `authored-variants-v1` variants across numeric, data interpretation, multiple-select, and single-choice items), 80 retrieval cards, 1 synthetic CSV criticality/kinetics/shielding virtual lab (`labs/nuclear-kinetics-shielding-lab.md`), 1 optional core–shielding audit project guide (`assignments/core-shielding-audit-project-guide.md`) with rehearsal and candidate CSVs, and 6 self-assessment Case studio entries. All checks are ungraded practice with unlimited retries and no academic credit.
 
 ## Scope exclusions and limitations
 

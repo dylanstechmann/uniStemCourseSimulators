@@ -1,6 +1,6 @@
 # One-Speed Neutron Transport vs. Fick's-Law Diffusion, Extrapolation Distance, and Diffusion Length
 
-**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.2.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
+**Course:** Nuclear Engineering: Neutron Transport & Reactor Physics (partial version 0.3.0; unreviewed and formative-only). **Status:** original synthetic instructional reading with no operational, licensing, enrichment, or clinical claims.
 
 ## 1. The Neutron Balance and Linear Transport vs. Diffusion
 
