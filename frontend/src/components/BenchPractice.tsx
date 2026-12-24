@@ -26,6 +26,7 @@ import type {
   BenchProtocol,
   BenchProtocolSummary,
   BenchRun,
+  DegreeTrack,
 } from "../types";
 
 const PipetteBench3D = lazy(() => import("./PipetteBench3D"));
@@ -365,15 +366,45 @@ function initialValue(param: BenchParam): BenchParamValue {
 export function BenchPractice({
   protocolId,
   initialQuery,
+  degreeTracks = [],
+  initialTrackId,
 }: {
   protocolId?: string;
   initialQuery?: string;
+  degreeTracks?: DegreeTrack[];
+  initialTrackId?: string;
 }) {
+  const initialMatchedTrack = initialTrackId
+    ? degreeTracks.find((track) => track.id === initialTrackId)
+    : undefined;
   const [protocols, setProtocols] = useState<BenchProtocolSummary[]>([]);
   const [category, setCategory] = useState<BenchCategory | "all">("all");
   const [query, setQuery] = useState("");
+  const [selectedTrackId, setSelectedTrackId] = useState(
+    () => initialMatchedTrack?.id ?? "all",
+  );
+  const lastAppliedInitialTrackRef = useRef<string | undefined>(
+    initialMatchedTrack?.id,
+  );
   const [error, setError] = useState("");
   const searchId = useId();
+  const trackSelectId = useId();
+
+  useEffect(() => {
+    if (!initialTrackId) {
+      if (lastAppliedInitialTrackRef.current !== undefined) {
+        lastAppliedInitialTrackRef.current = undefined;
+        setSelectedTrackId("all");
+      }
+      return;
+    }
+    const matched = degreeTracks.find((track) => track.id === initialTrackId);
+    if (!matched) return;
+    if (lastAppliedInitialTrackRef.current === matched.id) return;
+    lastAppliedInitialTrackRef.current = matched.id;
+    setSelectedTrackId(matched.id);
+  }, [initialTrackId, degreeTracks]);
+
   useEffect(() => {
     api
       .benchProtocols()
@@ -384,8 +415,44 @@ export function BenchPractice({
     () => new Map(benchCatalog.map((meta) => [meta.id, meta.courseIds])),
     [],
   );
-  const selected =
-    protocols.find((item) => item.id === protocolId) || protocols[0];
+  const trackCourseSets = useMemo(
+    () =>
+      new Map(
+        degreeTracks.map((track) => [
+          track.id,
+          new Set([
+            ...track.foundation_course_ids,
+            ...track.core_course_ids,
+            ...track.advanced_or_queued_course_ids,
+          ]),
+        ]),
+      ),
+    [degreeTracks],
+  );
+  const trackProtocolCounts = useMemo(
+    () =>
+      new Map(
+        degreeTracks.map((track) => {
+          const trackCourseIds = trackCourseSets.get(track.id) ?? new Set();
+          const count = protocols.filter((item) => {
+            const courseIds = courseIdsByProtocol.get(item.id) ?? [];
+            return courseIds.some((cid) => trackCourseIds.has(cid));
+          }).length;
+          return [track.id, count];
+        }),
+      ),
+    [degreeTracks, trackCourseSets, protocols, courseIdsByProtocol],
+  );
+  const selectedTrack = useMemo(
+    () => degreeTracks.find((track) => track.id === selectedTrackId) ?? null,
+    [degreeTracks, selectedTrackId],
+  );
+  const selectedTrackCourseIds = selectedTrack
+    ? (trackCourseSets.get(selectedTrack.id) ?? null)
+    : null;
+  const selectedTrackProtocolCount = selectedTrack
+    ? (trackProtocolCounts.get(selectedTrack.id) ?? 0)
+    : 0;
   const normalizedQuery = query.trim().toLowerCase();
   const visibleProtocols = useMemo(
     () =>
@@ -396,15 +463,31 @@ export function BenchPractice({
         ) {
           return false;
         }
-        if (!normalizedQuery) return true;
         const courseIds = courseIdsByProtocol.get(item.id) ?? [];
+        if (
+          selectedTrackCourseIds &&
+          !courseIds.some((cid) => selectedTrackCourseIds.has(cid))
+        ) {
+          return false;
+        }
+        if (!normalizedQuery) return true;
         const haystack = [item.title, item.summary, item.id, ...courseIds]
           .join(" ")
           .toLowerCase();
         return haystack.includes(normalizedQuery);
       }),
-    [protocols, category, normalizedQuery, courseIdsByProtocol],
+    [
+      protocols,
+      category,
+      selectedTrackCourseIds,
+      normalizedQuery,
+      courseIdsByProtocol,
+    ],
   );
+  const selected =
+    (protocolId
+      ? protocols.find((item) => item.id === protocolId)
+      : visibleProtocols[0]) || protocols[0];
   const availableCategories = benchCategories.filter((cat) =>
     protocols.some((item) => benchCategoryForProtocol(item.id) === cat.id),
   );
@@ -435,15 +518,41 @@ export function BenchPractice({
         </p>
       )}
       {protocols.length > 0 && (
-        <search className="bench-search" aria-label="Search bench protocols">
-          <label htmlFor={searchId}>Search bench protocols</label>
-          <input
-            id={searchId}
-            type="search"
-            value={query}
-            onChange={(event) => setQuery(event.target.value)}
-            placeholder="e.g. pipette, HPLC, bioreactor, or cell-biology"
-          />
+        <search
+          className={`bench-search${degreeTracks.length > 0 ? " has-track-filter" : ""}`}
+          aria-label="Search bench protocols"
+        >
+          <div className="filter-field">
+            <label htmlFor={searchId}>Search bench protocols</label>
+            <input
+              id={searchId}
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="e.g. pipette, HPLC, bioreactor, or cell-biology"
+            />
+          </div>
+          {degreeTracks.length > 0 && (
+            <div className="track-select-filter">
+              <label htmlFor={trackSelectId}>Degree track</label>
+              <select
+                id={trackSelectId}
+                value={selectedTrackId}
+                onChange={(event) => setSelectedTrackId(event.target.value)}
+              >
+                <option value="all">All degree tracks</option>
+                {degreeTracks.map((track) => {
+                  const count = trackProtocolCounts.get(track.id) ?? 0;
+                  return (
+                    <option key={track.id} value={track.id}>
+                      {track.title} ({count}{" "}
+                      {count === 1 ? "bench lab" : "bench labs"})
+                    </option>
+                  );
+                })}
+              </select>
+            </div>
+          )}
         </search>
       )}
       {availableCategories.length > 1 && (
@@ -476,6 +585,23 @@ export function BenchPractice({
           })}
         </div>
       )}
+      {protocols.length > 0 && selectedTrack && (
+        <div className="notice track-filter-banner" role="status">
+          <p>
+            Filtered to degree track: <strong>{selectedTrack.title}</strong> (
+            {selectedTrackProtocolCount}{" "}
+            {selectedTrackProtocolCount === 1 ? "bench lab" : "bench labs"})
+          </p>
+          <div className="track-filter-banner-actions">
+            <a href={`#/courses?track=${encodeURIComponent(selectedTrack.id)}`}>
+              View track in catalog
+            </a>
+            <button type="button" onClick={() => setSelectedTrackId("all")}>
+              Clear track filter
+            </button>
+          </div>
+        </div>
+      )}
       {visibleProtocols.length > 0 && (
         <nav
           className="tabs study-tool-navigation"
@@ -484,7 +610,11 @@ export function BenchPractice({
           {visibleProtocols.map((item) => (
             <a
               key={item.id}
-              href={`#/bench/${encodeURIComponent(item.id)}`}
+              href={
+                selectedTrack
+                  ? `#/bench/${encodeURIComponent(item.id)}?track=${encodeURIComponent(selectedTrack.id)}`
+                  : `#/bench/${encodeURIComponent(item.id)}`
+              }
               aria-current={selected?.id === item.id ? "page" : undefined}
             >
               {item.title}
@@ -496,6 +626,7 @@ export function BenchPractice({
         <p className="muted" role="status">
           No bench protocols match{" "}
           {normalizedQuery ? `“${query.trim()}”` : "the current filter"}
+          {selectedTrack ? ` in ${selectedTrack.title}` : ""}
           {category !== "all" ? ` in ${activeCategoryLabel}` : ""}. Clear the
           search or switch categories to browse all {protocols.length}{" "}
           protocols.
@@ -505,6 +636,7 @@ export function BenchPractice({
         <p className="muted" role="status">
           Showing {visibleProtocols.length} protocol
           {visibleProtocols.length === 1 ? "" : "s"}
+          {selectedTrack ? ` in ${selectedTrack.title}` : ""}
           {category !== "all" ? ` in ${activeCategoryLabel}` : ""}
           {normalizedQuery ? ` matching “${query.trim()}”` : ""}. Select a
           protocol above to switch from {selected.title}.

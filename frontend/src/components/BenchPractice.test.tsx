@@ -10,7 +10,7 @@ import userEvent from "@testing-library/user-event";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { api, ApiError } from "../api";
 import { benchCatalog, benchProtocolsForCourse } from "../benchCatalog";
-import type { BenchProtocol, BenchRun } from "../types";
+import type { BenchProtocol, BenchRun, DegreeTrack } from "../types";
 import { BenchPractice } from "./BenchPractice";
 
 const sceneMocks = vi.hoisted(() => ({ asepticError: false }));
@@ -875,5 +875,124 @@ describe("bench practice", () => {
       URL.createObjectURL = originalCreateObjectURL;
       URL.revokeObjectURL = originalRevokeObjectURL;
     }
+  });
+
+  it("filters bench protocols by degree track via initialTrackId and select control without colliding with replay query params", async () => {
+    const user = userEvent.setup();
+    const opAmpProtocol: BenchProtocol = {
+      ...protocol,
+      id: "electronic-bench-power-and-opamp-triage",
+      title: "Dual-rail bench PSU bring-up and op-amp amplifier fault triage",
+      actions: [
+        { name: "enable_power_rails", label: "Enable rails", params: [] },
+      ],
+    };
+    const degreeTracks: DegreeTrack[] = [
+      {
+        id: "track-electrical-computer-engineering",
+        title: "Electrical & Computer Engineering",
+        goal: "Analyze circuits and analog benches.",
+        non_credential_disclaimer: "Self-study planning track only.",
+        foundation_course_ids: [],
+        core_course_ids: ["circuits-1"],
+        advanced_or_queued_course_ids: [],
+        hands_on_projects: [],
+      },
+      {
+        id: "track-regenerative-medicine-bioengineering",
+        title: "Regenerative Medicine & Bioengineering",
+        goal: "Cell culture and biosafety workflows.",
+        non_credential_disclaimer: "Self-study planning track only.",
+        foundation_course_ids: ["cell-culture-practice"],
+        core_course_ids: [],
+        advanced_or_queued_course_ids: [],
+        hands_on_projects: [],
+      },
+    ];
+
+    vi.spyOn(api, "benchProtocols").mockResolvedValue([
+      protocol,
+      asepticProtocol,
+      opAmpProtocol,
+    ]);
+    vi.spyOn(api, "benchProtocol").mockImplementation(async (id) => {
+      if (id === opAmpProtocol.id) return opAmpProtocol;
+      if (id === asepticProtocol.id) return asepticProtocol;
+      return protocol;
+    });
+
+    render(
+      <BenchPractice
+        protocolId={opAmpProtocol.id}
+        initialQuery="seed=5150&mode=practice&track=track-electrical-computer-engineering"
+        degreeTracks={degreeTracks}
+        initialTrackId="track-electrical-computer-engineering"
+      />,
+    );
+
+    const trackSelect = await screen.findByLabelText("Degree track");
+    expect(trackSelect).toHaveValue("track-electrical-computer-engineering");
+    expect(
+      screen.getByRole("option", { name: "All degree tracks" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("option", {
+        name: "Electrical & Computer Engineering (1 bench lab)",
+      }),
+    ).toBeInTheDocument();
+
+    const banner = screen
+      .getByText(/Filtered to degree track:/)
+      .closest(".track-filter-banner") as HTMLElement;
+    expect(banner).toHaveTextContent(
+      "Filtered to degree track: Electrical & Computer Engineering (1 bench lab)",
+    );
+    expect(
+      within(banner).getByRole("link", { name: "View track in catalog" }),
+    ).toHaveAttribute(
+      "href",
+      "#/courses?track=track-electrical-computer-engineering",
+    );
+
+    // Replay seed & mode remain intact alongside ?track=
+    expect(await screen.findByLabelText("Replay seed (optional)")).toHaveValue(
+      "5150",
+    );
+    expect(screen.getByRole("combobox", { name: "Mode" })).toHaveValue(
+      "practice",
+    );
+
+    const nav = screen.getByRole("navigation", { name: "Bench protocols" });
+    expect(
+      within(nav).getByRole("link", { name: opAmpProtocol.title }),
+    ).toHaveAttribute(
+      "href",
+      "#/bench/electronic-bench-power-and-opamp-triage?track=track-electrical-computer-engineering",
+    );
+    expect(
+      within(nav).queryByRole("link", { name: asepticProtocol.title }),
+    ).toBeNull();
+
+    // Clear track filter restores all protocols
+    await user.click(
+      within(banner).getByRole("button", { name: "Clear track filter" }),
+    );
+    expect(trackSelect).toHaveValue("all");
+    expect(screen.queryByText(/Filtered to degree track:/)).toBeNull();
+    expect(
+      within(nav).getByRole("link", { name: asepticProtocol.title }),
+    ).toBeInTheDocument();
+
+    // Select regenerative track from dropdown
+    await user.selectOptions(
+      trackSelect,
+      "track-regenerative-medicine-bioengineering",
+    );
+    expect(
+      within(nav).getByRole("link", { name: asepticProtocol.title }),
+    ).toBeInTheDocument();
+    expect(
+      within(nav).queryByRole("link", { name: opAmpProtocol.title }),
+    ).toBeNull();
   });
 });

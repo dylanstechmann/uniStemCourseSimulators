@@ -18,7 +18,7 @@ import type {
   StudyToolCategory,
   StudyToolResult,
 } from "../studyTools";
-import type { CourseSummary } from "../types";
+import type { CourseSummary, DegreeTrack } from "../types";
 import { StudyToolChart } from "./StudyToolChart";
 
 const MathMarkdown = lazy(() => import("./MathMarkdown"));
@@ -276,25 +276,96 @@ export function StudyTools({
   toolId,
   initialQuery,
   courses,
+  degreeTracks = [],
+  initialTrackId,
 }: {
   toolId?: string;
   initialQuery?: string;
   courses: CourseSummary[];
+  degreeTracks?: DegreeTrack[];
+  initialTrackId?: string;
 }) {
+  const initialMatchedTrack = initialTrackId
+    ? degreeTracks.find((track) => track.id === initialTrackId)
+    : undefined;
   const [category, setCategory] = useState<StudyToolCategory | "all">("all");
   const [query, setQuery] = useState("");
+  const [selectedTrackId, setSelectedTrackId] = useState(
+    () => initialMatchedTrack?.id ?? "all",
+  );
+  const lastAppliedInitialTrackRef = useRef<string | undefined>(
+    initialMatchedTrack?.id,
+  );
   const searchId = useId();
+  const trackSelectId = useId();
+
+  useEffect(() => {
+    if (!initialTrackId) {
+      if (lastAppliedInitialTrackRef.current !== undefined) {
+        lastAppliedInitialTrackRef.current = undefined;
+        setSelectedTrackId("all");
+      }
+      return;
+    }
+    const matched = degreeTracks.find((track) => track.id === initialTrackId);
+    if (!matched) return;
+    if (lastAppliedInitialTrackRef.current === matched.id) return;
+    lastAppliedInitialTrackRef.current = matched.id;
+    setSelectedTrackId(matched.id);
+  }, [initialTrackId, degreeTracks]);
+
   const courseTitlesById = useMemo(
     () => new Map(courses.map((course) => [course.id, course.title])),
     [courses],
   );
-  const selected =
-    studyTools.find((tool) => tool.id === toolId) || studyTools[0];
+  const trackCourseSets = useMemo(
+    () =>
+      new Map(
+        degreeTracks.map((track) => [
+          track.id,
+          new Set([
+            ...track.foundation_course_ids,
+            ...track.core_course_ids,
+            ...track.advanced_or_queued_course_ids,
+          ]),
+        ]),
+      ),
+    [degreeTracks],
+  );
+  const trackToolCounts = useMemo(
+    () =>
+      new Map(
+        degreeTracks.map((track) => {
+          const trackCourseIds = trackCourseSets.get(track.id) ?? new Set();
+          const count = studyTools.filter((tool) =>
+            tool.courseIds.some((cid) => trackCourseIds.has(cid)),
+          ).length;
+          return [track.id, count];
+        }),
+      ),
+    [degreeTracks, trackCourseSets],
+  );
+  const selectedTrack = useMemo(
+    () => degreeTracks.find((track) => track.id === selectedTrackId) ?? null,
+    [degreeTracks, selectedTrackId],
+  );
+  const selectedTrackCourseIds = selectedTrack
+    ? (trackCourseSets.get(selectedTrack.id) ?? null)
+    : null;
+  const selectedTrackToolCount = selectedTrack
+    ? (trackToolCounts.get(selectedTrack.id) ?? 0)
+    : 0;
   const normalizedQuery = query.trim().toLowerCase();
   const visibleTools = useMemo(
     () =>
       studyTools.filter((tool) => {
         if (category !== "all" && tool.category !== category) {
+          return false;
+        }
+        if (
+          selectedTrackCourseIds &&
+          !tool.courseIds.some((cid) => selectedTrackCourseIds.has(cid))
+        ) {
           return false;
         }
         if (!normalizedQuery) return true;
@@ -310,8 +381,12 @@ export function StudyTools({
           .toLowerCase();
         return haystack.includes(normalizedQuery);
       }),
-    [category, normalizedQuery, courseTitlesById],
+    [category, selectedTrackCourseIds, normalizedQuery, courseTitlesById],
   );
+  const selected =
+    (toolId
+      ? studyTools.find((tool) => tool.id === toolId)
+      : visibleTools[0]) || studyTools[0];
   const activeCategoryLabel =
     category === "all"
       ? "All tracks"
@@ -328,15 +403,40 @@ export function StudyTools({
         Explore the equations behind course examples. Check the units and
         assumptions, then change an input to see how the result responds.
       </p>
-      <search className="tool-search" aria-label="Search study tools">
-        <label htmlFor={searchId}>Search study tools</label>
-        <input
-          id={searchId}
-          type="search"
-          value={query}
-          onChange={(event) => setQuery(event.target.value)}
-          placeholder="e.g. Beer–Lambert, pH, WLC, or biophysics"
-        />
+      <search
+        className={`tool-search${degreeTracks.length > 0 ? " has-track-filter" : ""}`}
+        aria-label="Search study tools"
+      >
+        <div className="filter-field">
+          <label htmlFor={searchId}>Search study tools</label>
+          <input
+            id={searchId}
+            type="search"
+            value={query}
+            onChange={(event) => setQuery(event.target.value)}
+            placeholder="e.g. Beer–Lambert, pH, WLC, or biophysics"
+          />
+        </div>
+        {degreeTracks.length > 0 && (
+          <div className="track-select-filter">
+            <label htmlFor={trackSelectId}>Degree track</label>
+            <select
+              id={trackSelectId}
+              value={selectedTrackId}
+              onChange={(event) => setSelectedTrackId(event.target.value)}
+            >
+              <option value="all">All degree tracks</option>
+              {degreeTracks.map((track) => {
+                const count = trackToolCounts.get(track.id) ?? 0;
+                return (
+                  <option key={track.id} value={track.id}>
+                    {track.title} ({count} {count === 1 ? "tool" : "tools"})
+                  </option>
+                );
+              })}
+            </select>
+          </div>
+        )}
       </search>
       <div
         className="tool-category-filters"
@@ -366,6 +466,23 @@ export function StudyTools({
           );
         })}
       </div>
+      {selectedTrack && (
+        <div className="notice track-filter-banner" role="status">
+          <p>
+            Filtered to degree track: <strong>{selectedTrack.title}</strong> (
+            {selectedTrackToolCount}{" "}
+            {selectedTrackToolCount === 1 ? "tool" : "tools"})
+          </p>
+          <div className="track-filter-banner-actions">
+            <a href={`#/courses?track=${encodeURIComponent(selectedTrack.id)}`}>
+              View track in catalog
+            </a>
+            <button type="button" onClick={() => setSelectedTrackId("all")}>
+              Clear track filter
+            </button>
+          </div>
+        </div>
+      )}
       {visibleTools.length > 0 && (
         <nav
           className="tabs study-tool-navigation"
@@ -374,7 +491,11 @@ export function StudyTools({
           {visibleTools.map((tool) => (
             <a
               key={tool.id}
-              href={`#/tools/${tool.id}`}
+              href={
+                selectedTrack
+                  ? `#/tools/${encodeURIComponent(tool.id)}?track=${encodeURIComponent(selectedTrack.id)}`
+                  : `#/tools/${tool.id}`
+              }
               aria-current={selected.id === tool.id ? "page" : undefined}
             >
               {tool.title}
@@ -386,6 +507,7 @@ export function StudyTools({
         <p className="muted" role="status">
           No study tools match{" "}
           {normalizedQuery ? `“${query.trim()}”` : "the current filter"}
+          {selectedTrack ? ` in ${selectedTrack.title}` : ""}
           {category !== "all" ? ` in ${activeCategoryLabel}` : ""}. Clear the
           search or switch tracks to browse all {studyTools.length} calculators.
         </p>
@@ -393,6 +515,7 @@ export function StudyTools({
         <p className="muted" role="status">
           Showing {visibleTools.length} calculator
           {visibleTools.length === 1 ? "" : "s"}
+          {selectedTrack ? ` in ${selectedTrack.title}` : ""}
           {category !== "all" ? ` in ${activeCategoryLabel}` : ""}
           {normalizedQuery ? ` matching “${query.trim()}”` : ""}. Select a
           calculator above to switch from {selected.title}.

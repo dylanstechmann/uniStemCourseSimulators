@@ -10,7 +10,7 @@ import userEvent from "@testing-library/user-event";
 import katex from "katex";
 import { afterEach, beforeAll, describe, expect, it, vi } from "vitest";
 import { studyTools } from "../studyTools";
-import type { CourseSummary } from "../types";
+import type { CourseSummary, DegreeTrack } from "../types";
 import { StudyTools } from "./StudyTools";
 
 beforeAll(async () => {
@@ -510,11 +510,11 @@ describe("materials and chemical engineering tools", () => {
       name: "Filter calculators by track",
     });
     expect(filterGroup).toBeInTheDocument();
-    const allBtn = screen.getByRole("button", { name: /All tools \(59\)/ });
+    const allBtn = screen.getByRole("button", { name: /All tools \(63\)/ });
     expect(allBtn).toHaveAttribute("aria-pressed", "true");
 
     const regenBtn = screen.getByRole("button", {
-      name: /Regenerative & Bioengineering \(10\)/,
+      name: /Regenerative & Bioengineering \(12\)/,
     });
     await user.click(regenBtn);
     expect(regenBtn).toHaveAttribute("aria-pressed", "true");
@@ -574,8 +574,8 @@ describe("materials and chemical engineering tools", () => {
     ).toBeInTheDocument();
   });
 
-  it("provides valid KaTeX equationTex for all 59 study tools and renders KaTeX equations cleanly", async () => {
-    expect(studyTools).toHaveLength(59);
+  it("provides valid KaTeX equationTex for all 63 study tools and renders KaTeX equations cleanly", async () => {
+    expect(studyTools).toHaveLength(63);
     for (const tool of studyTools) {
       expect(tool.equationTex.trim().length).toBeGreaterThan(0);
       const html = katex.renderToString(tool.equationTex, {
@@ -877,5 +877,121 @@ describe("materials and chemical engineering tools", () => {
     expect(
       screen.getByText("Total optical depth τtot").nextElementSibling,
     ).toHaveTextContent("0.92");
+  });
+
+  it("filters calculators by degree track via initialTrackId and select control, with Clear track filter and catalog back-link", async () => {
+    const user = userEvent.setup();
+    const degreeTracks: DegreeTrack[] = [
+      {
+        id: "track-electrical-computer-engineering",
+        title: "Electrical & Computer Engineering",
+        goal: "Analyze circuits and signals.",
+        non_credential_disclaimer: "Self-study planning track only.",
+        foundation_course_ids: [],
+        core_course_ids: ["circuits"],
+        advanced_or_queued_course_ids: [],
+        hands_on_projects: [],
+      },
+      {
+        id: "track-regenerative-medicine-bioengineering",
+        title: "Regenerative Medicine & Bioengineering",
+        goal: "Cell biology and biophysics.",
+        non_credential_disclaimer: "Self-study planning track only.",
+        foundation_course_ids: ["cell-biology"],
+        core_course_ids: ["biophysics"],
+        advanced_or_queued_course_ids: [],
+        hands_on_projects: [],
+      },
+    ];
+    const expectedEceCount = studyTools.filter((tool) =>
+      tool.courseIds.includes("circuits"),
+    ).length;
+    const expectedRegenCount = studyTools.filter((tool) =>
+      tool.courseIds.some((id) => id === "cell-biology" || id === "biophysics"),
+    ).length;
+
+    const { rerender } = render(
+      <StudyTools
+        courses={[]}
+        degreeTracks={degreeTracks}
+        initialTrackId="track-electrical-computer-engineering"
+      />,
+    );
+
+    const trackSelect = screen.getByLabelText("Degree track");
+    expect(trackSelect).toHaveValue("track-electrical-computer-engineering");
+    expect(
+      screen.getByRole("option", { name: "All degree tracks" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("option", {
+        name: `Electrical & Computer Engineering (${expectedEceCount} ${expectedEceCount === 1 ? "tool" : "tools"})`,
+      }),
+    ).toBeInTheDocument();
+
+    const banner = screen
+      .getByText(/Filtered to degree track:/)
+      .closest(".track-filter-banner") as HTMLElement;
+    expect(banner).toHaveTextContent(
+      `Filtered to degree track: Electrical & Computer Engineering (${expectedEceCount} ${expectedEceCount === 1 ? "tool" : "tools"})`,
+    );
+    expect(
+      within(banner).getByRole("link", { name: "View track in catalog" }),
+    ).toHaveAttribute(
+      "href",
+      "#/courses?track=track-electrical-computer-engineering",
+    );
+
+    const nav = screen.getByRole("navigation", {
+      name: "Scientific calculators",
+    });
+    expect(
+      within(nav).getByRole("link", { name: "RC charging and discharging" }),
+    ).toHaveAttribute(
+      "href",
+      "#/tools/rc?track=track-electrical-computer-engineering",
+    );
+    expect(within(nav).queryByRole("link", { name: "Dilution" })).toBeNull();
+
+    // Clear track filter restores all tools
+    await user.click(
+      within(banner).getByRole("button", { name: "Clear track filter" }),
+    );
+    expect(trackSelect).toHaveValue("all");
+    expect(screen.queryByText(/Filtered to degree track:/)).toBeNull();
+    expect(
+      within(nav).getByRole("link", { name: "Dilution" }),
+    ).toBeInTheDocument();
+
+    // Selecting another track via dropdown filters to its tools
+    await user.selectOptions(
+      trackSelect,
+      "track-regenerative-medicine-bioengineering",
+    );
+    expect(
+      screen
+        .getByText(/Filtered to degree track:/)
+        .closest(".track-filter-banner"),
+    ).toHaveTextContent(
+      `Filtered to degree track: Regenerative Medicine & Bioengineering (${expectedRegenCount} ${expectedRegenCount === 1 ? "tool" : "tools"})`,
+    );
+    expect(
+      within(nav).getByRole("link", { name: "Worm-like chain (WLC) force" }),
+    ).toBeInTheDocument();
+    expect(
+      within(nav).queryByRole("link", { name: "RC charging and discharging" }),
+    ).toBeNull();
+
+    // Updating initialTrackId syncs the filter on hash navigation
+    rerender(
+      <StudyTools
+        courses={[]}
+        degreeTracks={degreeTracks}
+        initialTrackId="track-regenerative-medicine-bioengineering"
+      />,
+    );
+    expect(trackSelect).toHaveValue(
+      "track-regenerative-medicine-bioengineering",
+    );
   });
 });

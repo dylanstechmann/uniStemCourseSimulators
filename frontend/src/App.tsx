@@ -253,7 +253,10 @@ export default function App() {
                 : "courses";
   const rawTrackParam = routeParams.get("track")?.trim() ?? "";
   const initialTrackId =
-    page === "courses" && rawTrackParam ? rawTrackParam : undefined;
+    (page === "courses" || page === "tools" || page === "bench") &&
+    rawTrackParam
+      ? rawTrackParam
+      : undefined;
   const currentEnrollments = enrollments.filter((enrollment) =>
     courses.some(
       (course) =>
@@ -457,6 +460,8 @@ export default function App() {
                 toolId={decode(segments[1])}
                 initialQuery={routeQuery}
                 courses={courses}
+                degreeTracks={curriculum?.degree_tracks ?? []}
+                initialTrackId={initialTrackId}
               />
             </Suspense>
           ) : page === "bench" ? (
@@ -464,6 +469,8 @@ export default function App() {
               <BenchPractice
                 protocolId={decode(segments[1])}
                 initialQuery={routeQuery}
+                degreeTracks={curriculum?.degree_tracks ?? []}
+                initialTrackId={initialTrackId}
               />
             </Suspense>
           ) : page === "notebook" ? (
@@ -508,6 +515,7 @@ export default function App() {
               bookmarks={bookmarks}
               hasSession={sessionReady && !!session.user}
               needsVersionReview={needsNotebookReview}
+              curriculum={curriculum}
             />
           ) : (
             <CourseCatalog

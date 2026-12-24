@@ -1,6 +1,13 @@
-import { render, screen, waitFor, within } from "@testing-library/react";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { benchCatalog } from "../benchCatalog";
 import { studyTools } from "../studyTools";
 import type { CourseSummary, CurriculumMap, Source } from "../types";
@@ -395,7 +402,8 @@ describe("catalog maturity and filtering", () => {
       'search[aria-label="Filter courses"]',
     ) as HTMLElement | null;
     expect(searchLandmark).not.toBeNull();
-    expect(screen.getAllByText("4 study tools")).toHaveLength(2);
+    expect(screen.getByText("5 study tools")).toBeInTheDocument();
+    expect(screen.getByText("4 study tools")).toBeInTheDocument();
     await userEvent.selectOptions(
       within(searchLandmark!).getByLabelText("Level"),
       "Year 2",
@@ -1036,11 +1044,21 @@ describe("catalog maturity and filtering", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      within(nuclearCard).getByRole("link", { name: "Open study tools" }),
-    ).toHaveAttribute("href", "#/tools");
+      within(nuclearCard).getByRole("link", {
+        name: "Open track study tools for Nuclear Engineering & Radiation Systems",
+      }),
+    ).toHaveAttribute(
+      "href",
+      "#/tools?track=track-nuclear-engineering-radiation-systems",
+    );
     expect(
-      within(nuclearCard).getByRole("link", { name: "Open bench practice" }),
-    ).toHaveAttribute("href", "#/bench");
+      within(nuclearCard).getByRole("link", {
+        name: "Open track bench labs for Nuclear Engineering & Radiation Systems",
+      }),
+    ).toHaveAttribute(
+      "href",
+      "#/bench?track=track-nuclear-engineering-radiation-systems",
+    );
 
     // Filter to Interdisciplinary missions only
     await user.click(missionsBtn);
@@ -1193,5 +1211,169 @@ describe("catalog maturity and filtering", () => {
         name: "Foundations of Cell and Molecular Biology",
       }),
     ).toBeInTheDocument();
+  });
+
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.restoreAllMocks();
+  });
+
+  it("provides disambiguated track links and an accessible Copy track link button with live feedback and error handling", async () => {
+    const writeText = vi.fn().mockResolvedValue(undefined);
+    const originalClipboard = navigator.clipboard;
+    Object.defineProperty(navigator, "clipboard", {
+      configurable: true,
+      value: { writeText },
+    });
+
+    const multiTrackCurriculum: CurriculumMap = {
+      schema_version: "1.0",
+      description: "Disambiguated controls map.",
+      nodes: [
+        {
+          id: "cell-biology",
+          title: "Foundations of Cell and Molecular Biology",
+          domain: "Life sciences",
+          level: "Year 1",
+          maturity: "partial",
+          description: "Cells.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "cell-biology",
+          related_package_ids: [],
+          relation_note: null,
+        },
+        {
+          id: "circuits",
+          title: "Circuits I",
+          domain: "Engineering",
+          level: "Year 2",
+          maturity: "partial",
+          description: "Circuits.",
+          prerequisites: {
+            course_ids: [],
+            recommended_course_ids: [],
+            concurrent_course_ids: [],
+            knowledge: [],
+            statement: "",
+          },
+          package_id: "circuits",
+          related_package_ids: [],
+          relation_note: null,
+        },
+      ],
+      pathways: [],
+      alignment_maps: [],
+      degree_tracks: [
+        {
+          id: "track-regenerative-medicine-bioengineering",
+          title: "Regenerative Medicine & Bioengineering",
+          goal: "Cell biology and biofabrication.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: ["cell-biology"],
+          core_course_ids: [],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+        {
+          id: "track-electrical-computer-engineering",
+          title: "Electrical & Computer Engineering",
+          goal: "Circuits and embedded electronics.",
+          non_credential_disclaimer: "Self-study planning track only.",
+          foundation_course_ids: [],
+          core_course_ids: ["circuits"],
+          advanced_or_queued_course_ids: [],
+          hands_on_projects: [],
+        },
+      ],
+    };
+
+    try {
+      render(
+        <CourseCatalog
+          courses={courses}
+          enrollments={[]}
+          bookmarks={[]}
+          curriculum={multiTrackCurriculum}
+        />,
+      );
+
+      // Expand both tracks so all links and copy buttons are exposed simultaneously
+      fireEvent.click(screen.getByRole("button", { name: "Expand all" }));
+
+      expect(
+        screen.getByRole("link", {
+          name: "Open track study tools for Regenerative Medicine & Bioengineering",
+        }),
+      ).toHaveAttribute(
+        "href",
+        "#/tools?track=track-regenerative-medicine-bioengineering",
+      );
+      expect(
+        screen.getByRole("link", {
+          name: "Open track bench labs for Electrical & Computer Engineering",
+        }),
+      ).toHaveAttribute(
+        "href",
+        "#/bench?track=track-electrical-computer-engineering",
+      );
+
+      const copyBtn = screen.getByRole("button", {
+        name: "Copy track link for Electrical & Computer Engineering",
+      });
+      const copyControl = copyBtn.closest(".copy-control") as HTMLElement;
+      expect(copyBtn).toHaveAttribute("type", "button");
+      expect(copyBtn).toBeEnabled();
+      expect(within(copyControl).queryByRole("status")).toBeNull();
+
+      vi.useFakeTimers();
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(writeText).toHaveBeenCalledWith(
+        `${window.location.origin}${window.location.pathname}#/courses?track=track-electrical-computer-engineering`,
+      );
+      expect(copyBtn).toBeEnabled();
+      expect(copyBtn).toHaveAttribute("data-copied", "");
+
+      const status = within(copyControl).getByRole("status");
+      expect(copyBtn.contains(status)).toBe(false);
+      expect(status.textContent).toBe("Copied track link");
+
+      // Repeat click appends \u00A0 for VoiceOver repeat announcement
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Copied track link\u00A0",
+      );
+
+      // Clears after 2000ms
+      act(() => {
+        vi.advanceTimersByTime(2000);
+      });
+      expect(within(copyControl).queryByRole("status")).toBeNull();
+
+      // Failure path
+      writeText.mockRejectedValueOnce(new Error("Clipboard denied"));
+      await act(async () => {
+        fireEvent.click(copyBtn);
+      });
+      expect(copyBtn).toBeEnabled();
+      expect(copyBtn).toHaveAttribute("data-failed", "");
+      expect(within(copyControl).getByRole("status").textContent).toBe(
+        "Copy failed",
+      );
+    } finally {
+      Object.defineProperty(navigator, "clipboard", {
+        configurable: true,
+        value: originalClipboard,
+      });
+    }
   });
 });
